@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+"""Why this file exists: run the JS5 checks (fall-2026/hsuan-t/js5-gate-register-run/) the way a
+user or TA does, and keep each command and its output as evidence under <run>/evidence/
+(docs/skills/verify-job-search-agent/features/js5-verify.md). It never changes the checkout.
+
+Usage (from the repository root):
+  docs/skills/verify-job-search-agent/scripts/js5-verify verify <run>   run verify.py in this checkout
+  docs/skills/verify-job-search-agent/scripts/js5-verify order  <run>   run check_order.py in this checkout
+  docs/skills/verify-job-search-agent/scripts/js5-verify tests  <run>   run the lock test and the order tests, verbose
+  docs/skills/verify-job-search-agent/scripts/js5-verify break  <run>   copy the checkout to a temp folder, add one
+                                                                        failing old test there, run verify.py in the copy
+                                                                        (the copy is deleted afterwards)
+Each verb prints the command's own stdout/stderr, saves them to <run>/evidence/js5-<verb>.txt,
+appends a line to <run>/evidence/actions.jsonl and exits with the command's exit code (2 = wrong usage
+of this helper, printed as JSON).
+"""
+
+import json
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+ROOT = next(p for p in Path(__file__).resolve().parents if (p / ".git").exists())
+JS5 = "fall-2026/hsuan-t/js5-gate-register-run"
+SKIP = shutil.ignore_patterns(".git", ".venv", ".verify-runs", "agent_tasks", "__pycache__", ".pytest_cache",
+                              "node_modules", ".claude")
+BROKEN = "def test_scratch_copy_breaks_on_purpose():\n    assert False\n"
+
+
+def python() -> str:
+    venv = ROOT / ".venv" / "bin" / "python"
+    return str(venv) if venv.exists() else sys.executable
+
+
+def run_and_keep(run: Path, verb: str, argv: list[str], cwd: Path) -> int:
+    done = subprocess.run(argv, cwd=cwd, capture_output=True, text=True)
+    shown = ["python" if i == 0 else a for i, a in enumerate(argv)]
+    evidence = run / "evidence"
+    evidence.mkdir(parents=True, exist_ok=True)
+    text = f"$ {' '.join(shown)}   (cwd: {cwd})\nexit code: {done.returncode}\n--- stdout\n{done.stdout}--- stderr\n{done.stderr}"
+    (evidence / f"js5-{verb}.txt").write_text(text, encoding="utf-8")
+    with open(evidence / "actions.jsonl", "a", encoding="utf-8") as f:
+        f.write(json.dumps({"at": time.strftime("%Y-%m-%dT%H:%M:%S"), "action": f"js5-{verb}", "command": shown,
+                            "cwd": str(cwd), "exit_code": done.returncode}) + "\n")
+    sys.stdout.write(done.stdout)
+    sys.stderr.write(done.stderr)
+    return done.returncode
+
+
+def scratch(run: Path) -> Path:
+    # The copy goes in the system temp folder, not <run>: verify.py looks upward for `.git`, and
+    # <run> may sit inside this checkout (.verify-runs/), where it would find the real checkout.
+    copy = Path(tempfile.mkdtemp(prefix="js5-scratch-")) / "repo"
+    shutil.copytree(ROOT, copy, ignore=SKIP)
+    (copy / "tests" / "test_scratch_broken.py").write_text(BROKEN, encoding="utf-8")
+    return copy
+
+
+def main(argv: list[str]) -> int:
+    if len(argv) != 2 or argv[0] not in ("verify", "order", "tests", "break"):
+        print(json.dumps({"ok": False, "error": __doc__.split("Usage")[1]}))
+        return 2
+    verb, run = argv[0], Path(argv[1]).resolve()
+    if verb == "verify":
+        return run_and_keep(run, verb, [python(), f"{JS5}/verify.py"], ROOT)
+    if verb == "order":
+        return run_and_keep(run, verb, [python(), f"{JS5}/check_order.py"], ROOT)
+    if verb == "tests":
+        return run_and_keep(run, verb, [python(), "-m", "pytest", "-v", "-p", "no:cacheprovider", "-rsx",
+                                        "tests/test_notes_lock_processes.py", f"{JS5}/tests/test_check_order.py"], ROOT)
+    copy = scratch(run)
+    try:
+        return run_and_keep(run, verb, [python(), f"{JS5}/verify.py"], copy)
+    finally:
+        shutil.rmtree(copy.parent, ignore_errors=True)
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

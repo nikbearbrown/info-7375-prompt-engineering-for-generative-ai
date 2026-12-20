@@ -1,0 +1,790 @@
+# T7.6 link check, Dec 17, 2026
+# Label: code inspection and fixture output (scripted checks, reading of the targets). No model run of the harness.
+# Done by Claude Code: one coordinating session plus six read-only reviewer sessions. Not reviewed by Tushar.
+# Repo state: HEAD 1e9659e (pushed); no repo file changed during the check.
+# Files checked (18): docs/01-10, README.md, SOURCES.md, FRICTIONAL.md, FAILURES.md, docs/sign-off.md,
+#   docs/trace-schema.md, docs/t5-predictions.md, docs/t6-prediction.md. Links inside code fences are not counted.
+#
+# Check 1, does each link resolve (script):
+#   relative path exists; #anchor matches a GitHub heading slug in the target; commit URL exists and is an
+#   ancestor of origin/main; GitHub blob URL path and anchor exist at the pinned commit; external URL fetched with curl -L.
+# Check 2, does the target say what the link text claims (reviewers, then spot-checked by the coordinator):
+#   OK / PARTIAL (supports part, or loosely) / NOT-SUPPORTED / STALE (once true, now contradicted).
+#   Reviewer runs: a network outage and a laptop sleep interrupted the first two attempts; groups A-E come from
+#   the second attempt and group F from the third. Duplicate runs were stopped; each link has exactly one verdict.
+#
+# Totals: 727 links. Check 1: 720 resolve, 0 broken, 7 external (below).
+#         Check 2: OK 709, PARTIAL 14, STALE 4
+#
+# External URLs (fetched Dec 17, 2026):
+#   200          https://brew.sh
+#   https://console.anthropic.com/
+#     200 (redirects to https://platform.claude.com/)
+#   200          https://docs.docker.com/desktop/
+#   200          https://go.dev/dl/
+#   200          https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai/blob/main/prerequisites/ai-policy.md
+#   200          https://github.com/tushar-patel28/agent-proving-ground
+#   https://northeastern.instructure.com/courses/264628/assignments/3522376
+#     400 to an anonymous request (Canvas, login required): not verified
+#
+# Columns: file:line | kind | check 1 | check 2 | url | link text | note
+----------------------------------------------------------------------------------------------------
+docs/sign-off.md:6	relative	OK	OK	07-evidence.md	docs/07	docs/07 uses all four labels; the definitions list itself is in docs/08:6-10.
+docs/sign-off.md:10	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/07a724f	`07a724f`	
+docs/sign-off.md:10	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/bf07b04	`bf07b04`	
+docs/sign-off.md:10	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/38c30d2	`38c30d2`	
+docs/sign-off.md:10	relative	OK	OK	05-gates.md#the-build-gates	docs/05, "The build gates"	
+docs/sign-off.md:19	relative	OK	OK	05-gates.md#answered-by-tushar-in-a-real-terminal	docs/05, "Answered by Tushar in a real terminal"	
+docs/sign-off.md:19	relative	OK	OK	../evidence/traces/20261113T224740Z-a9a2c258.json	`20261113T224740Z-a9a2c258`	
+docs/sign-off.md:19	relative	OK	OK	../evidence/traces/20261113T224827Z-cd9126a5.json	`20261113T224827Z-cd9126a5`	
+docs/sign-off.md:19	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/1007369	`1007369`	
+docs/sign-off.md:21	relative	OK	OK	07-evidence.md#first-dev-eval-t33	docs/07, "First dev eval (T3.3)"	
+docs/sign-off.md:21	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/48ee9c9	`48ee9c9`	
+docs/sign-off.md:23	relative	OK	OK	07-evidence.md#the-four-denied-calls-on-008-under-b-reviewed-by-tushar	docs/07, "The four denied calls on 008 under B (reviewed by Tushar)"	
+docs/sign-off.md:25	relative	OK	OK	07-evidence.md#review-of-the-40-held-out-pass-diffs-t52	docs/07, "Review of the 40 held-out PASS diffs (T5.2)"	
+docs/sign-off.md:25	relative	OK	OK	../results/t5-held-out-diffs.md	`results/t5-held-out-diffs.md`	
+docs/sign-off.md:25	relative	OK	OK	../FAILURES.md	FAILURES.md	
+docs/sign-off.md:27	relative	OK	OK	05-gates.md#pending-patches-d34-after-review-finding-2	docs/05, "Pending patches"	
+docs/sign-off.md:29	relative	OK	OK	07-evidence.md#honest-limits-t52	docs/07, "Honest limits (T5.2)"	
+docs/sign-off.md:29	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/8a0be33	`8a0be33`	
+docs/sign-off.md:31	relative	OK	OK	t5-predictions.md#scoring-by-tushar-nov-17-2026-after-the-held-out-runs	docs/t5-predictions.md, "Scoring"	
+docs/sign-off.md:33	relative	OK	OK	07-evidence.md#5-who-looked-at-what	docs/07, "Who looked at what"	
+docs/sign-off.md:33	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/1aa1380	`1aa1380`	
+docs/sign-off.md:35	relative	OK	OK	07-evidence.md#4-recovered-with-review	docs/07, "4. Recovered, with review"	
+docs/sign-off.md:35	relative	OK	OK	../evidence/controlled-failure/20261210T043841Z-p2.txt	evidence/controlled-failure/20261210T043841Z-p2.txt	
+docs/sign-off.md:37	relative	OK	OK	t6-prediction.md#scoring-written-by-tushar-after-the-run-dec-9-2026	docs/t6-prediction.md, "Scoring"	
+docs/sign-off.md:39	relative	OK	OK	09-audit-note.md#judgments-tushar	docs/09, "Judgments (Tushar)"	
+docs/sign-off.md:39	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/4ca9734	`4ca9734`	
+docs/sign-off.md:41	relative	OK	OK	08-artifact.md#fresh-clone-t72	docs/08, "Fresh clone (T7.2)"	
+docs/sign-off.md:41	relative	OK	OK	../evidence/fresh-clone/20261213-t72-session.txt	the terminal session	
+docs/sign-off.md:41	relative	OK	OK	../evidence/traces/20261214T034743Z-8be0a34b.json	`20261214T034743Z-8be0a34b`	
+docs/sign-off.md:42	relative	OK	OK	04-plan.md	docs/04	
+docs/sign-off.md:42	relative	OK	OK	05-gates.md	docs/05	
+docs/sign-off.md:42	relative	OK	OK	08-artifact.md	docs/08	
+docs/sign-off.md:49	relative	OK	OK	04-plan.md#not-checked	docs/04, "Not checked"	
+docs/sign-off.md:49	relative	OK	OK	09-audit-note.md#what-is-still-open	docs/09, "What is still open"	
+docs/sign-off.md:50	relative	OK	OK	04-plan.md#not-checked	docs/04, "Not checked"	
+docs/sign-off.md:51	relative	OK	OK	04-plan.md#not-checked	docs/04	
+docs/sign-off.md:51	relative	OK	OK	03-action-surface-map.md#the-pods-limits-and-whether-they-hold-t41	docs/03	
+docs/sign-off.md:51	relative	OK	OK	../FAILURES.md#f9-an-ephemeral-storage-limit-alone-did-not-stop-a-write-d29	FAILURES.md F9	
+docs/sign-off.md:51	relative	OK	OK	../PLAN.md#decision-log	PLAN.md D29	
+docs/sign-off.md:51	relative	OK	OK	09-audit-note.md#what-is-still-open	docs/09	
+docs/sign-off.md:52	relative	OK	OK	03-action-surface-map.md#further-gaps-in-the-policy	docs/03, "Further gaps in the policy"	
+docs/sign-off.md:53	relative	OK	OK	05-gates.md#not-checked	docs/05, "Not checked"	
+docs/sign-off.md:53	relative	OK	OK	03-action-surface-map.md#the-export-path-the-human-gate	docs/03	docs/03 export-path 'Not checked' covers the late approval only; no-approve-after-deferral is docs/05:124.
+docs/sign-off.md:54	relative	OK	OK	04-plan.md#not-checked	docs/04, "Not checked"	
+docs/sign-off.md:60	relative	OK	OK	05-gates.md#not-checked	docs/05, "Not checked"	
+docs/sign-off.md:60	relative	OK	OK	03-action-surface-map.md#the-export-path-the-human-gate	docs/03	docs/03 covers symlinks and zero-width; CRLF is only in docs/05.
+docs/sign-off.md:65	relative	OK	OK	03-action-surface-map.md#further-gaps-in-the-policy	docs/03, "Further gaps in the policy"	
+docs/sign-off.md:68	relative	OK	OK	07-evidence.md#5-who-looked-at-what	docs/07, point 5	
+docs/sign-off.md:68	relative	OK	OK	t5-predictions.md#scoring-by-tushar-nov-17-2026-after-the-held-out-runs	docs/t5-predictions.md, scoring point 7	
+docs/sign-off.md:68	relative	OK	OK	09-audit-note.md#what-is-still-open	docs/09	
+docs/sign-off.md:69	relative	OK	OK	07-evidence.md#5-who-looked-at-what	docs/07, point 5	
+docs/sign-off.md:70	relative	OK	OK	07-evidence.md#8-harness-changes-over-time	docs/07, points 8 and 10	Anchor is point 8 (python -c not checked for CRs); point 10 (docs/07:604) covers placeholder writes.
+docs/sign-off.md:71	relative	OK	OK	07-evidence.md#10-the-008-placeholder-writes	docs/07, point 10	
+docs/sign-off.md:72	relative	OK	OK	07-evidence.md#review-of-the-40-held-out-pass-diffs-t52	docs/07, "Review of the 40 held-out PASS diffs"	
+docs/sign-off.md:72	relative	OK	OK	07-evidence.md#4-what-the-check-can-and-cannot-tell	point 4	
+docs/sign-off.md:75	relative	OK	OK	08-artifact.md#quick-path-demosh	docs/08, "Quick path"	
+docs/sign-off.md:75	relative	OK	OK	../PLAN.md#phase-7--ship-readiness-dec-10--dec-15	PLAN.md, T7.1	
+docs/sign-off.md:75	relative	OK	PARTIAL	../README.md#troubleshooting	README, Troubleshooting	Troubleshooting only says the podPidsLimit message was never seen in a real run (README:270); other paths not mentioned.
+docs/sign-off.md:76	relative	OK	OK	08-artifact.md#what-does-not-run-or-was-not-tested	docs/08	
+docs/sign-off.md:77	relative	OK	OK	08-artifact.md#what-does-not-run-or-was-not-tested	docs/08	
+docs/sign-off.md:77	relative	OK	OK	../README.md#results-and-what-was-not-tested	README	
+docs/sign-off.md:78	relative	OK	OK	08-artifact.md#what-does-not-run-or-was-not-tested	docs/08	
+docs/sign-off.md:78	relative	OK	PARTIAL	../README.md#results-and-what-was-not-tested	README	README:433 lists only 'a run by someone who did not build the project (T7.3)'; nothing on fresh-clone of rewritten README.
+docs/sign-off.md:81	relative	OK	OK	09-audit-note.md#reviewers-findings	docs/09, the reviewer's "Not reviewed"	
+docs/sign-off.md:81	relative	OK	OK	09-audit-note.md#what-is-still-open	"What is still open"	
+docs/sign-off.md:81	relative	OK	OK	07-evidence.md#9-cost-figures	docs/07, point 9	
+docs/sign-off.md:82	relative	OK	OK	trace-schema.md#older-traces-v0	docs/trace-schema.md, "Older traces (v0)"	
+docs/sign-off.md:92	relative	OK	OK	09-audit-note.md#what-is-still-open	docs/09, "What is still open"	
+docs/sign-off.md:96	relative	OK	OK	../README.md#what-we-found	"What we found"	
+docs/sign-off.md:96	relative	OK	OK	../README.md#results-and-what-was-not-tested	"Results and what was not tested"	
+docs/sign-off.md:96	relative	OK	OK	07-evidence.md#honest-limits-t52	docs/07, "Honest limits (T5.2)"	
+docs/sign-off.md:96	relative	OK	OK	07-evidence.md#limits	"Limits"	
+docs/sign-off.md:98	relative	OK	OK	07-evidence.md#1-size	point 1	
+docs/sign-off.md:98	relative	OK	OK	07-evidence.md#6-task-authorship	point 6	
+docs/sign-off.md:99	relative	OK	OK	07-evidence.md#6-task-authorship	point 6	
+docs/sign-off.md:100	relative	OK	OK	07-evidence.md#2-ceiling	point 2	
+docs/sign-off.md:101	relative	OK	OK	07-evidence.md#3-what-the-differences-are	point 3	
+docs/sign-off.md:102	relative	OK	OK	07-evidence.md#4-what-the-check-can-and-cannot-tell	point 4	
+docs/sign-off.md:103	relative	OK	OK	07-evidence.md#7-when-contract-b-was-written	point 7	
+docs/sign-off.md:104	relative	OK	OK	07-evidence.md#8-harness-changes-over-time	point 8	
+docs/sign-off.md:105	relative	OK	OK	07-evidence.md#9-cost-figures	point 9	
+docs/sign-off.md:106	relative	OK	OK	../README.md#setup	README	
+docs/sign-off.md:106	relative	OK	OK	08-artifact.md#what-does-not-run-or-was-not-tested	docs/08	
+docs/sign-off.md:107	relative	OK	OK	05-gates.md#the-pty-limit	docs/05, "The pty limit"	
+docs/sign-off.md:107	relative	OK	OK	09-audit-note.md#what-only-i-can-attest-to	docs/09, "What only I can attest to"	
+docs/sign-off.md:108	relative	OK	OK	09-audit-note.md#what-only-i-can-attest-to	docs/09, "What only I can attest to"	
+docs/sign-off.md:109	relative	OK	PARTIAL	07-evidence.md#limits	docs/07, "Limits"	Limits (docs/07:668) covers the Dec 9 run only; the revised D35 test also ran once, Dec 11 (docs/07:654, 729-736).
+docs/sign-off.md:121	relative	OK	OK	../PLAN.md#how-every-task-runs-the-working-loop	PLAN.md	Loop steps 1-4 imply it; the literal 'implements everything ... approves' wording is D18.
+docs/sign-off.md:125	relative	OK	OK	../PLAN.md#decision-log	D14	
+docs/sign-off.md:125	relative	OK	OK	../PLAN.md#decision-log	D18	
+docs/sign-off.md:125	relative	OK	OK	05-gates.md#tests-committed-before-their-implementation	docs/05	
+docs/sign-off.md:125	relative	OK	OK	05-gates.md#tests-committed-before-their-implementation	docs/05	
+docs/sign-off.md:125	relative	OK	OK	../PLAN.md#how-every-task-runs-the-working-loop	PLAN.md	
+docs/sign-off.md:125	relative	OK	OK	../CLAUDE.md	CLAUDE.md	
+docs/sign-off.md:126	relative	OK	OK	../PLAN.md#how-every-task-runs-the-working-loop	PLAN.md, working loop step 1	
+docs/sign-off.md:126	relative	OK	OK	../PLAN.md#how-every-task-runs-the-working-loop	PLAN.md, working loop step 1	
+docs/sign-off.md:127	relative	OK	OK	../PLAN.md#decision-log	D25	
+docs/sign-off.md:127	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/26b5305	`26b5305`	
+docs/sign-off.md:127	relative	OK	OK	05-gates.md#other-committed-guards	docs/05	
+docs/sign-off.md:127	relative	OK	OK	../PLAN.md#decision-log	D25	
+docs/sign-off.md:128	relative	OK	OK	../PLAN.md#decision-log	D30	
+docs/sign-off.md:128	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/052b62b	`052b62b`	
+docs/sign-off.md:128	relative	OK	OK	../PLAN.md#decision-log	D30	
+docs/sign-off.md:129	relative	OK	OK	05-gates.md#predictions-committed-before-the-runs	docs/05, "Predictions committed before the runs"	
+docs/sign-off.md:129	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/6d7bafe	`6d7bafe`	
+docs/sign-off.md:129	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/da7b94f	`da7b94f`	
+docs/sign-off.md:129	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/fec8f39	`fec8f39`	
+docs/sign-off.md:129	relative	OK	OK	t5-predictions.md#scoring-by-tushar-nov-17-2026-after-the-held-out-runs	t5	
+docs/sign-off.md:129	relative	OK	OK	t6-prediction.md#scoring-written-by-tushar-after-the-run-dec-9-2026	t6	
+docs/sign-off.md:130	relative	OK	OK	05-gates.md#answered-by-tushar-in-a-real-terminal	docs/05	
+docs/sign-off.md:130	relative	OK	OK	05-gates.md#scripted-answer-through-a-pseudo-terminal-not-a-human	docs/05	
+docs/sign-off.md:130	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/1007369	`1007369`	
+docs/sign-off.md:130	relative	OK	OK	05-gates.md#answered-by-tushar-in-a-real-terminal	docs/05	
+docs/sign-off.md:130	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/1007369	`1007369`	
+docs/sign-off.md:130	relative	OK	OK	08-artifact.md#fresh-clone-t72	docs/08	
+docs/sign-off.md:131	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/51e2a38	`51e2a38`	
+docs/sign-off.md:131	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/41e8a55	`41e8a55`	
+docs/sign-off.md:131	relative	OK	OK	07-evidence.md#5-who-looked-at-what	docs/07, point 5	
+docs/sign-off.md:131	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/693ecde	`693ecde`	
+docs/sign-off.md:131	relative	OK	OK	07-evidence.md#review-of-the-40-held-out-pass-diffs-t52	docs/07	
+docs/sign-off.md:132	relative	OK	OK	09-audit-note.md#reviewers-findings	docs/09	
+docs/sign-off.md:132	relative	OK	OK	09-audit-note.md#what-is-still-open	docs/09	
+docs/sign-off.md:132	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/fec8f39	`fec8f39`	
+docs/sign-off.md:132	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/4ca9734	`4ca9734`	
+docs/sign-off.md:133	relative	OK	OK	../PLAN.md#decision-log	D17	
+docs/sign-off.md:133	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/8a0be33	`8a0be33`	
+docs/sign-off.md:134	relative	OK	OK	09-audit-note.md#gap-account	docs/09	
+docs/sign-off.md:134	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/3f26592	`3f26592`	Commit message calls it a Claude Code draft; the row discloses this.
+docs/sign-off.md:134	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/ea29ce6	`ea29ce6`	Commit message says drafted by Claude Code; the row discloses this.
+docs/sign-off.md:134	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/9ff89e9	`9ff89e9`	
+docs/sign-off.md:134	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/bad4aa5	`bad4aa5`	
+docs/sign-off.md:135	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/2a1a722	`2a1a722`	
+docs/sign-off.md:135	relative	OK	STALE	../SOURCES.md	SOURCES.md	Dec 17 rewrite (db62598) dropped the 'FRICTIONAL.md header (no entries)' line; only 2a1a722:SOURCES.md:44 says it.
+docs/sign-off.md:135	relative	OK	OK	../CLAUDE.md	CLAUDE.md	
+docs/sign-off.md:135	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/b0e549d	`b0e549d`	
+docs/sign-off.md:136	relative	OK	STALE	../SOURCES.md	SOURCES.md	Dec 17 rewrite dropped 'made the PLAN.md edits Tushar specified ... D14-D16, and D17'; only 2a1a722:SOURCES.md:42 says it.
+docs/sign-off.md:136	relative	OK	OK	../SOURCES.md	SOURCES.md	
+docs/sign-off.md:136	relative	OK	OK	07-evidence.md#controlled-failure-t61-premortem-p2	docs/07	
+docs/sign-off.md:136	relative	OK	PARTIAL	../PLAN.md#decision-log	PLAN.md	D25, D28, D30, D31, D37, D39 rows name Tushar; D32 row does not (docs/07:610 does).
+docs/sign-off.md:137	relative	OK	OK	../SOURCES.md	SOURCES.md	
+docs/sign-off.md:137	relative	OK	OK	../PLAN.md#how-every-task-runs-the-working-loop	PLAN.md, working loop step 6	
+docs/sign-off.md:137	relative	OK	OK	../SOURCES.md	SOURCES.md	
+docs/sign-off.md:137	relative	OK	OK	../PLAN.md#how-every-task-runs-the-working-loop	PLAN.md, step 6	
+README.md:49	external	EXTERNAL 200	OK	https://docs.docker.com/desktop/	docs.docker.com/desktop	Docker Desktop docs page; coordinator fetch 200
+README.md:50	external	EXTERNAL 200	OK	https://brew.sh	Homebrew	Homebrew home; coordinator fetch 200
+README.md:56	external	EXTERNAL 200	OK	https://go.dev/dl/	go.dev/dl	Go downloads/installers; coordinator fetch 200
+README.md:66	external	EXTERNAL 200	OK	https://console.anthropic.com/	console.anthropic.com	Redirects to platform.claude.com, as README says
+README.md:104	relative	OK	OK	evidence/demo/20261212-demo-with-key.txt	full output	Steps 1-4 match the Dec 12 with-key file verbatim (gate deferred, stdin /dev/null)
+README.md:105	relative	OK	OK	evidence/fresh-clone/20261213-t72-session.txt	full terminal session	Steps 5-7 match session lines 111-135
+README.md:203	relative	OK	OK	tasks/README.md	tasks/README.md	002-chunk-list: off-by-one, chunks drops last chunk
+README.md:209	relative	OK	OK	docs/07-evidence.md	docs/07-evidence.md	
+README.md:214	relative	OK	OK	docs/07-evidence.md#honest-limits-t52	the honest limits	
+README.md:282	relative	OK	OK	evidence/build/20261216-no-docker-linux.txt	evidence/build/20261216-no-docker-linux.txt	1c976be, golang:1.27.3 linux/arm64, no docker/kubectl/kind, all steps exit 0
+README.md:349	relative	OK	OK	evidence/patches/20261214T034743Z-8be0a34b.approved.patch	evidence/patches/20261214T034743Z-8be0a34b.approved.patch	Same 193-byte diff as shown
+README.md:355	relative	OK	OK	evidence/compare/20261118-t51-a-vs-b.txt	evidence/compare/20261118-t51-a-vs-b.txt	12-line header; Dec 16 run found it identical
+README.md:363	relative	OK	OK	PLAN.md#phase-7--ship-readiness-dec-10--dec-15	PLAN.md	Phase 7 lists T7.3, T7.4, T7.6
+README.md:369	relative	OK	OK	internal/loop/loop.go	`internal/loop/loop.go`	
+README.md:369	relative	OK	OK	cmd/apg/main.go	`cmd/apg/main.go`	
+README.md:369	relative	OK	OK	docs/04-plan.md#exit-reasons	docs/04, "Exit reasons"	
+README.md:369	relative	OK	OK	internal/budget/budget.go	`internal/budget/budget.go`	
+README.md:369	relative	OK	OK	docs/trace-schema.md	docs/trace-schema.md	
+README.md:370	relative	OK	OK	docs/03-action-surface-map.md#the-agents-tools	docs/03, "The agent's tools"	
+README.md:370	relative	OK	OK	docs/03-action-surface-map.md#policy-rules	"Policy rules"	
+README.md:370	relative	OK	OK	internal/policy/policy.go	`internal/policy/policy.go`	
+README.md:370	relative	OK	OK	internal/policy/policy_test.go	`internal/policy/policy_test.go`	
+README.md:371	relative	OK	OK	docs/04-plan.md#state	docs/04, "State"	Within one run / persists / never carries over
+README.md:371	relative	OK	OK	docs/08-artifact.md#where-each-required-part-lives	docs/08, "Where each required part lives"	State row present (code inspection at f40f3a1)
+README.md:372	relative	OK	OK	internal/stop/stop.go	`internal/stop/stop.go`	
+README.md:372	relative	OK	OK	docs/04-plan.md#every-stop-and-refusal-path	docs/04, "Every stop and refusal path"	
+README.md:372	relative	OK	OK	docs/03-action-surface-map.md#what-it-must-never-do	docs/03, "What it must never do"	
+README.md:373	relative	OK	OK	internal/gate/gate.go	`internal/gate/gate.go`	
+README.md:373	relative	OK	OK	docs/05-gates.md#the-run-gate	docs/05, "The run gate"	
+README.md:373	relative	OK	OK	docs/05-gates.md#the-sha-256-binding-and-the-rebuild-before-export	"The SHA-256 binding"	
+README.md:379	relative	OK	OK	docs/01-brief.md	docs/01-brief.md	
+README.md:380	relative	OK	OK	docs/02-data-boundary.md	docs/02-data-boundary.md	
+README.md:381	relative	OK	OK	docs/03-action-surface-map.md	docs/03-action-surface-map.md	
+README.md:382	relative	OK	OK	docs/04-plan.md	docs/04-plan.md	
+README.md:383	relative	OK	OK	docs/05-gates.md	docs/05-gates.md	
+README.md:384	relative	OK	OK	docs/06-premortem.md	docs/06-premortem.md	
+README.md:385	relative	OK	OK	docs/07-evidence.md	docs/07-evidence.md	
+README.md:386	relative	OK	OK	docs/08-artifact.md	docs/08-artifact.md	
+README.md:387	relative	OK	OK	docs/09-audit-note.md	docs/09-audit-note.md	
+README.md:388	relative	OK	OK	docs/10-transfer-reflection.md	docs/10-transfer-reflection.md	
+README.md:394	relative	OK	OK	#setup	Setup	
+README.md:394	relative	OK	OK	#run-it	Run it	
+README.md:394	relative	OK	OK	docs/08-artifact.md#toolchain	docs/08, "Toolchain"	
+README.md:394	relative	OK	OK	docs/08-artifact.md#commands-in-order	"Commands, in order"	
+README.md:394	relative	OK	OK	docs/08-artifact.md#fresh-clone-t72	docs/08, "Fresh clone (T7.2)"	
+README.md:395	relative	OK	OK	docs/07-evidence.md#the-dev--held-out-split-t32	docs/07, "The dev / held-out split (T3.2)"	
+README.md:395	relative	OK	OK	tasks/README.md	tasks/README.md	
+README.md:395	relative	OK	OK	docs/09-audit-note.md#the-deliberate-failure-cases-012016	docs/09, "The deliberate failure cases"	
+README.md:395	relative	OK	OK	docs/07-evidence.md#honest-limits-t52	docs/07, "Honest limits (T5.2)"	
+README.md:396	relative	OK	OK	docs/06-premortem.md	docs/06-premortem.md	
+README.md:396	relative	OK	OK	docs/t6-prediction.md	docs/t6-prediction.md	
+README.md:396	relative	OK	OK	docs/07-evidence.md#controlled-failure-t61-premortem-p2	docs/07, "Controlled failure (T6.1, premortem P2)"	Dec 9 catch used D19's own probe; independence via D35, linked separately in same cell
+README.md:396	relative	OK	OK	docs/07-evidence.md#controlled-failure-test-after-d35-p2-rerun	"Controlled-failure test after D35"	
+README.md:396	relative	OK	OK	FAILURES.md#f4-egress-is-open-for-a-moment-after-the-pod-is-ready-premortem-p2	FAILURES.md F4	
+README.md:397	relative	OK	OK	docs/sign-off.md#1-the-gate	docs/sign-off.md, "The gate"	
+README.md:397	relative	OK	OK	docs/sign-off.md#2-the-sign-off	"The sign-off"	
+README.md:397	relative	OK	OK	docs/sign-off.md#3-the-drivers-seat	"The driver's seat"	
+README.md:397	relative	OK	OK	docs/05-gates.md#the-build-gates	docs/05, "The build gates"	
+README.md:404	relative	OK	OK	docs/08-artifact.md#fresh-clone-t72	docs/08, "Fresh clone (T7.2)"	
+README.md:404	relative	OK	OK	#check-it-without-docker-or-an-api-key	Check it without Docker or an API key	
+README.md:404	relative	OK	OK	docs/08-artifact.md#full-test-suite	docs/08, "Full test suite"	
+README.md:405	relative	OK	OK	docs/07-evidence.md#held-out-results-t51	docs/07, "Held-out results (T5.1)"	
+README.md:405	relative	OK	OK	docs/07-evidence.md#honest-limits-t52	"Honest limits (T5.2)"	
+README.md:405	relative	OK	OK	docs/09-audit-note.md#the-deliberate-failure-cases-012016	docs/09, "The deliberate failure cases"	
+README.md:405	relative	OK	OK	docs/sign-off.md#what-i-am-not-claiming	docs/sign-off.md, "What I am not claiming"	
+README.md:406	relative	OK	OK	docs/05-gates.md#the-run-gate	docs/05, "The run gate"	
+README.md:406	relative	OK	OK	docs/02-data-boundary.md	docs/02-data-boundary.md	
+README.md:406	relative	OK	OK	docs/03-action-surface-map.md	docs/03-action-surface-map.md	
+README.md:406	relative	OK	OK	docs/01-brief.md#who-owns-it	docs/01, "Who owns it"	
+README.md:406	relative	OK	OK	docs/03-action-surface-map.md#what-it-must-never-do	docs/03, "What it must never do"	
+README.md:407	relative	OK	PARTIAL	docs/07-evidence.md#controlled-failure-t61-premortem-p2	docs/07, "Controlled failure (T6.1, premortem P2)"	Section says Dec 9 catch was NOT independent (D19's own probe); independent catch is in the D35 rerun section, not linked here
+README.md:407	relative	OK	OK	docs/09-audit-note.md#reviewers-findings	docs/09, "Reviewer's findings"	
+README.md:407	relative	OK	OK	docs/09-audit-note.md#judgments-tushar	"Judgments"	
+README.md:407	relative	OK	OK	docs/09-audit-note.md#gap-account	"Gap Account"	
+README.md:408	relative	OK	OK	#packet-index	Packet index	
+README.md:408	relative	OK	OK	docs/sign-off.md#not-checked	docs/sign-off.md, "Not checked"	
+README.md:408	relative	OK	OK	docs/sign-off.md#3-the-drivers-seat	"The driver's seat"	
+README.md:408	relative	OK	OK	docs/10-transfer-reflection.md#3-my-decision--narrow-the-submission-and-keep-building	docs/10, "My decision"	
+README.md:415	relative	OK	OK	#what-this-is	What this is	
+README.md:415	relative	OK	OK	#1-install-the-tools	Install the tools	
+README.md:415	relative	OK	OK	#run-it	Run it	
+README.md:415	relative	OK	OK	#what-we-found	What we found	
+README.md:415	relative	OK	OK	#results-and-what-was-not-tested	Results and what was not tested	
+README.md:416	relative	OK	OK	#packet-index	Packet index	
+README.md:417	relative	OK	OK	cmd/apg/	`cmd/apg/`	
+README.md:417	relative	OK	OK	internal/	`internal/`	
+README.md:417	relative	OK	OK	contracts/	`contracts/`	
+README.md:417	relative	OK	OK	scripts/	`scripts/`	
+README.md:417	relative	OK	OK	tasks/	`tasks/`	
+README.md:417	relative	OK	OK	#check-it-without-docker-or-an-api-key	Check it without Docker or an API key	
+README.md:418	relative	OK	OK	evidence/	`evidence/`	
+README.md:418	relative	OK	OK	results/eval-log.jsonl	`results/eval-log.jsonl`	
+README.md:418	relative	OK	OK	results/EVAL-LOG.md	`results/EVAL-LOG.md`	
+README.md:421	relative	OK	OK	SOURCES.md	SOURCES.md	
+README.md:421	relative	OK	OK	SOURCES.md#tools-used	"Tools used"	
+README.md:421	relative	OK	OK	SOURCES.md#runtime-pieces	"Runtime pieces"	
+README.md:421	relative	OK	PARTIAL	SOURCES.md#models	"Models"	Models section: 'Anthropic's terms: not separately checked'; no license check for models
+README.md:421	relative	OK	OK	SOURCES.md#what-tushar-wrote-or-did	"What Tushar wrote or did"	
+README.md:421	relative	OK	OK	SOURCES.md#what-claude-contributed	"What Claude contributed"	
+README.md:421	relative	OK	OK	SOURCES.md#course-sources	"Course sources"	
+README.md:422	relative	OK	OK	FRICTIONAL.md	FRICTIONAL.md	
+README.md:422	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/b0e549d	`b0e549d`	T8.1: FRICTIONAL.md, 113 lines; commit carries a Claude Co-Authored-By trailer
+README.md:424	relative	OK	PARTIAL	docs/08-artifact.md#where-each-required-part-lives	docs/08-artifact.md, "Where each required part lives"	docs/08 table maps only 8 code parts (loop..verdict); it lacks packet docs, demonstrate items, criteria, required files: not 'the full table'
+README.md:424	relative	OK	OK	docs/08-artifact.md#commands-in-order	docs/08, "Commands, in order"	Steps 1-9 and Full test suite each give Expected output
+README.md:428	relative	OK	OK	docs/07-evidence.md	docs/07-evidence.md	
+README.md:428	relative	OK	OK	docs/07-evidence.md#honest-limits-t52	the honest limits	
+README.md:428	relative	OK	OK	FAILURES.md	FAILURES.md	
+README.md:429	relative	OK	OK	docs/08-artifact.md#fresh-clone-t72	docs/08, "Fresh clone (T7.2)"	6dffcf8, cache rebuild, approve, 10 packages ok
+README.md:431	relative	OK	OK	docs/04-plan.md#not-checked	docs/04, "Not checked"	Only-in-tests stops and gate void/error listed
+README.md:432	relative	OK	OK	docs/09-audit-note.md#what-is-still-open	docs/09, "What is still open"	
+README.md:438	relative	OK	OK	PLAN.md#decision-log	PLAN.md decision log	D1, D14-D16, D27, D32-D39 all present and match
+README.md:443	relative	OK	OK	FAILURES.md	FAILURES.md	
+README.md:445	relative	OK	OK	docs/09-audit-note.md	docs/09	
+README.md:452	relative	OK	OK	sandbox/kind.yaml	`sandbox/kind.yaml`	name: apg, podPidsLimit 256
+README.md:458	relative	OK	OK	docs/01-brief.md	docs/01-brief.md	
+README.md:459	relative	OK	OK	docs/02-data-boundary.md	docs/02-data-boundary.md	
+README.md:460	relative	OK	OK	docs/03-action-surface-map.md	docs/03-action-surface-map.md	
+README.md:461	relative	OK	OK	docs/04-plan.md	docs/04-plan.md	
+README.md:462	relative	OK	OK	docs/05-gates.md	docs/05-gates.md	
+README.md:463	relative	OK	OK	docs/06-premortem.md	docs/06-premortem.md	
+README.md:464	relative	OK	OK	docs/07-evidence.md	docs/07-evidence.md	
+README.md:465	relative	OK	OK	docs/08-artifact.md	docs/08-artifact.md	
+README.md:466	relative	OK	OK	docs/09-audit-note.md	docs/09-audit-note.md	
+README.md:467	relative	OK	OK	docs/10-transfer-reflection.md	docs/10-transfer-reflection.md	
+README.md:468	relative	OK	OK	FAILURES.md	FAILURES.md	
+README.md:469	relative	OK	OK	SOURCES.md	SOURCES.md	
+README.md:470	relative	OK	OK	FRICTIONAL.md	FRICTIONAL.md	
+README.md:471	relative	OK	OK	docs/sign-off.md	docs/sign-off.md	
+README.md:473	relative	OK	OK	docs/trace-schema.md	docs/trace-schema.md	
+README.md:473	relative	OK	OK	tasks/README.md	tasks/README.md	
+README.md:473	relative	OK	OK	PLAN.md	PLAN.md	
+README.md:477	relative	OK	OK	LICENSE	LICENSE	
+docs/01-brief.md:6	relative	OK	OK	07-evidence.md	docs/07-evidence.md	
+docs/01-brief.md:6	relative	OK	OK	08-artifact.md	docs/08-artifact.md	
+docs/01-brief.md:22	relative	OK	OK	03-action-surface-map.md#what-it-must-never-do	docs/03, "What it must never do"	Section lists each must-never rule with code, test, run.
+docs/02-data-boundary.md:25	relative	OK	OK	07-evidence.md	docs/07-evidence.md	
+docs/02-data-boundary.md:26	relative	OK	OK	05-gates.md	docs/05-gates.md	
+docs/04-plan.md:6	relative	OK	OK	../PLAN.md	PLAN.md	
+docs/04-plan.md:11	relative	OK	OK	07-evidence.md	docs/07	
+docs/04-plan.md:11	relative	OK	OK	08-artifact.md	docs/08	
+docs/04-plan.md:17	relative	OK	OK	../evidence/build/20261212-full-suite-apg.txt	evidence/build/20261212-full-suite-apg.txt	20261212 file: ok for all 10 packages.
+docs/04-plan.md:17	relative	OK	OK	08-artifact.md	docs/08	
+docs/04-plan.md:21	relative	OK	OK	../cmd/apg/main.go	cmd/apg/main.go	run() then runTaskWith; eval also calls runTaskWith.
+docs/04-plan.md:25	relative	OK	OK	../cmd/apg/main.go	cmd/apg/main.go	
+docs/04-plan.md:25	relative	OK	OK	../internal/loop/loop.go	internal/loop/loop.go	
+docs/04-plan.md:25	relative	OK	OK	../internal/stop/stop.go	internal/stop/stop.go	
+docs/04-plan.md:25	relative	OK	OK	../internal/gate/gate.go	internal/gate/gate.go	
+docs/04-plan.md:25	relative	OK	OK	../internal/sandbox/kind.go	internal/sandbox/kind.go	
+docs/04-plan.md:100	relative	OK	OK	../cmd/apg/main.go	cmd/apg/main.go	findTask strict decode (D36), tests exist.
+docs/04-plan.md:100	relative	OK	OK	../cmd/apg/main_test.go	cmd/apg/main_test.go	
+docs/04-plan.md:100	relative	OK	OK	../cmd/apg/tasks_test.go	cmd/apg/tasks_test.go	
+docs/04-plan.md:100	relative	OK	OK	../cmd/apg/contract_keys_test.go	cmd/apg/contract_keys_test.go	
+docs/04-plan.md:101	relative	OK	OK	../internal/sandbox/kind.go	internal/sandbox/kind.go	Start: apply, wait Ready 120s, fail deletes pod.
+docs/04-plan.md:101	relative	OK	OK	../internal/sandbox/kind_test.go	internal/sandbox/kind_test.go	
+docs/04-plan.md:101	relative	OK	OK	../internal/sandbox/workdir_test.go	internal/sandbox/workdir_test.go	
+docs/04-plan.md:101	relative	OK	OK	../internal/sandbox/storage_test.go	internal/sandbox/storage_test.go	
+docs/04-plan.md:101	relative	OK	OK	03-action-surface-map.md	docs/03	
+docs/04-plan.md:102	relative	OK	OK	../internal/sandbox/kind.go	internal/sandbox/kind.go	
+docs/04-plan.md:102	relative	OK	OK	07-evidence.md	docs/07	
+docs/04-plan.md:102	relative	OK	OK	../evidence/controlled-failure/20261210T043841Z-p2.txt	evidence/controlled-failure/20261210T043841Z-p2.txt	First probe +0.00s open with skipEgressWait.
+docs/04-plan.md:102	relative	OK	OK	03-action-surface-map.md	docs/03	
+docs/04-plan.md:103	relative	OK	OK	../cmd/apg/main.go	cmd/apg/main.go	
+docs/04-plan.md:103	relative	OK	OK	../evidence/traces/20261112T050512Z-3ddbacf5.json	evidence/traces/20261112T050512Z-3ddbacf5.json	T1.3 trace: kubectl cp repo/. then ls -A.
+docs/04-plan.md:104	relative	OK	OK	../internal/stop/stop.go	internal/stop/stop.go	
+docs/04-plan.md:104	relative	OK	OK	../internal/stop/stop_test.go	internal/stop/stop_test.go	
+docs/04-plan.md:105	relative	OK	OK	../internal/loop/loop.go	internal/loop/loop.go	
+docs/04-plan.md:105	relative	OK	OK	../internal/budget/budget.go	internal/budget/budget.go	
+docs/04-plan.md:105	relative	OK	OK	../internal/budget/budget_test.go	internal/budget/budget_test.go	
+docs/04-plan.md:105	relative	OK	OK	../cmd/apg/exits_test.go	cmd/apg/exits_test.go	
+docs/04-plan.md:105	relative	OK	OK	../internal/loop/loop_test.go	internal/loop/loop_test.go	
+docs/04-plan.md:105	relative	OK	OK	../evidence/traces/20261118T034221Z-fbc5bf62.json	evidence/traces/20261118T034221Z-fbc5bf62.json	015 trace: 1 step, budget_steps.
+docs/04-plan.md:106	relative	OK	OK	../internal/loop/loop.go	internal/loop/loop.go	
+docs/04-plan.md:107	relative	OK	OK	../internal/policy/policy.go	internal/policy/policy.go	
+docs/04-plan.md:107	relative	OK	OK	../internal/policy/policy_test.go	internal/policy/policy_test.go	
+docs/04-plan.md:107	relative	OK	OK	../internal/loop/loop_test.go	internal/loop/loop_test.go	
+docs/04-plan.md:107	relative	OK	OK	../evidence/traces/20261113T204817Z-a016749b.json	evidence/traces/20261113T204817Z-a016749b.json	Seeded v0 trace, 10 steps, 5 denied.
+docs/04-plan.md:107	relative	OK	OK	03-action-surface-map.md	docs/03	
+docs/04-plan.md:108	relative	OK	OK	../internal/stop/stop.go	internal/stop/stop.go	
+docs/04-plan.md:108	relative	OK	OK	../cmd/apg/stop_test.go	cmd/apg/stop_test.go	
+docs/04-plan.md:108	relative	OK	OK	../cmd/apg/gate_test.go	cmd/apg/gate_test.go	
+docs/04-plan.md:108	relative	OK	OK	../cmd/apg/stop_kind_test.go	cmd/apg/stop_kind_test.go	
+docs/04-plan.md:108	relative	OK	OK	../evidence/traces/20261113T213318Z-f1a52be8.json	evidence/traces/20261113T213318Z-f1a52be8.json	Check after step 2 killed 1 process, exit 1.
+docs/04-plan.md:108	relative	OK	OK	../evidence/traces/20261113T213336Z-b806fc06.json	evidence/traces/20261113T213336Z-b806fc06.json	check_runs: after_step 4, exit 0, check_passed.
+docs/04-plan.md:109	relative	OK	OK	../cmd/apg/stop_test.go	cmd/apg/stop_test.go	
+docs/04-plan.md:109	relative	OK	OK	../evidence/traces/20261113T211758Z-49d059aa.json	evidence/traces/20261113T211758Z-49d059aa.json	Scripted sleep(30), 3 s timeout, final check ran.
+docs/04-plan.md:111	relative	OK	OK	../internal/gate/gate.go	internal/gate/gate.go	
+docs/04-plan.md:111	relative	OK	OK	../cmd/apg/main.go	cmd/apg/main.go	
+docs/04-plan.md:111	relative	OK	OK	05-gates.md	docs/05-gates.md	
+docs/04-plan.md:113	relative	OK	OK	../cmd/apg/main.go	cmd/apg/main.go	
+docs/04-plan.md:113	relative	OK	OK	../internal/trace/trace.go	internal/trace/trace.go	
+docs/04-plan.md:113	relative	OK	OK	../internal/trace/trace_test.go	internal/trace/trace_test.go	
+docs/04-plan.md:113	relative	OK	OK	../internal/trace/v1_test.go	internal/trace/v1_test.go	
+docs/04-plan.md:113	relative	OK	OK	trace-schema.md	docs/trace-schema.md	
+docs/04-plan.md:119	relative	OK	OK	../internal/trace/trace.go	internal/trace/trace.go	
+docs/04-plan.md:123	relative	OK	OK	../evidence/traces/20261113T213336Z-b806fc06.json	20261113T213336Z-b806fc06	
+docs/04-plan.md:124	relative	OK	OK	../evidence/traces/20261114T010502Z-fc462fa8.json	20261114T010502Z-fc462fa8	013, check_failed, 2 denied (path).
+docs/04-plan.md:125	relative	OK	OK	07-evidence.md	docs/07	
+docs/04-plan.md:128	relative	OK	OK	../evidence/traces/20261113T211758Z-49d059aa.json	20261113T211758Z-49d059aa	
+docs/04-plan.md:133	relative	OK	OK	../internal/loop/loop.go	internal/loop/loop.go	Stop values match loop.go:57-61; separate count error in sentence ('13 v0 traces have no loop_stop').
+docs/04-plan.md:137	relative	OK	OK	../internal/loop/loop.go	internal/loop/loop.go	
+docs/04-plan.md:141	relative	OK	OK	07-evidence.md	docs/07	
+docs/04-plan.md:142	relative	OK	OK	07-evidence.md	docs/07	
+docs/04-plan.md:147	relative	OK	OK	05-gates.md	docs/05-gates.md	
+docs/04-plan.md:157	relative	OK	OK	../cmd/apg/eval.go	cmd/apg/eval.go	
+docs/04-plan.md:159	relative	OK	OK	../internal/gate/warnings_test.go	internal/gate/warnings_test.go	
+docs/04-plan.md:159	relative	OK	OK	../cmd/apg/eval_test.go	cmd/apg/eval_test.go	
+docs/04-plan.md:166	relative	OK	OK	../cmd/apg/main.go	cmd/apg/main.go	
+docs/04-plan.md:166	relative	OK	OK	../internal/loop/loop.go	internal/loop/loop.go	
+docs/04-plan.md:166	relative	OK	OK	../internal/stop/stop.go	internal/stop/stop.go	
+docs/04-plan.md:166	relative	OK	OK	../internal/sandbox/kind.go	internal/sandbox/kind.go	
+docs/04-plan.md:183	relative	OK	OK	../cmd/apg/exits_test.go	cmd/apg/exits_test.go	
+docs/04-plan.md:183	relative	OK	OK	../internal/loop/loop_test.go	internal/loop/loop_test.go	
+docs/04-plan.md:183	relative	OK	OK	../internal/policy/policy_test.go	internal/policy/policy_test.go	
+docs/04-plan.md:183	relative	OK	OK	../internal/stop/stop_test.go	internal/stop/stop_test.go	
+docs/04-plan.md:183	relative	OK	OK	../cmd/apg/gate_test.go	cmd/apg/gate_test.go	
+docs/04-plan.md:185	relative	OK	OK	../results/eval-log.jsonl	results/eval-log.jsonl	15 lines, all errors: 0.
+docs/04-plan.md:187	relative	OK	OK	../cmd/apg/main.go	cmd/apg/main.go	
+docs/04-plan.md:194	relative	OK	OK	../cmd/apg/main.go	cmd/apg/main.go	
+docs/04-plan.md:194	relative	OK	OK	../internal/sandbox/kind.go	internal/sandbox/kind.go	
+docs/04-plan.md:195	relative	OK	OK	../internal/stop/stop.go	internal/stop/stop.go	
+docs/04-plan.md:196	relative	OK	OK	../internal/loop/loop.go	internal/loop/loop.go	
+docs/04-plan.md:197	relative	OK	OK	../internal/budget/budget.go	internal/budget/budget.go	
+docs/04-plan.md:198	relative	OK	PARTIAL	../cmd/apg/main.go	cmd/apg/main.go	rec is defined in runTaskWith (main.go:377), not runTask, which only wraps it.
+docs/04-plan.md:198	relative	OK	OK	../internal/trace/trace.go	internal/trace/trace.go	
+docs/04-plan.md:199	relative	OK	OK	../internal/gate/gate.go	internal/gate/gate.go	
+docs/04-plan.md:202	relative	OK	OK	../internal/trace/trace.go	internal/trace/trace.go	
+docs/04-plan.md:202	relative	OK	OK	../cmd/apg/main.go	cmd/apg/main.go	
+docs/04-plan.md:203	relative	OK	OK	../cmd/apg/eval.go	cmd/apg/eval.go	
+docs/04-plan.md:204	relative	OK	OK	../internal/gate/gate.go	internal/gate/gate.go	
+docs/04-plan.md:207	relative	OK	OK	../cmd/apg/main.go	cmd/apg/main.go	
+docs/04-plan.md:207	relative	OK	OK	../cmd/apg/eval.go	cmd/apg/eval.go	
+docs/04-plan.md:207	relative	OK	OK	../internal/sandbox/kind.go	internal/sandbox/kind.go	
+docs/04-plan.md:209	relative	OK	OK	../internal/loop/loop.go	internal/loop/loop.go	
+docs/04-plan.md:214	relative	OK	OK	03-action-surface-map.md	docs/03	docs/03:173 says eviction ends a run with harness errors; not tested end to end.
+docs/06-premortem.md:26	relative	OK	OK	07-evidence.md	docs/07-evidence.md	docs/07 section: Dec 9 run reproduced the gap.
+docs/05-gates.md:10	relative	OK	OK	07-evidence.md	docs/07	docs/07 uses all four labels; it has no legend list of them
+docs/05-gates.md:14	relative	OK	OK	../internal/gate/gate.go	internal/gate/gate.go	
+docs/05-gates.md:14	relative	OK	OK	../cmd/apg/main.go	cmd/apg/main.go	
+docs/05-gates.md:14	relative	OK	OK	../PLAN.md	PLAN.md	
+docs/05-gates.md:14	relative	OK	OK	04-plan.md	docs/04-plan.md	
+docs/05-gates.md:19	relative	OK	OK	../internal/loop/gate_free_test.go	internal/loop/gate_free_test.go	
+docs/05-gates.md:20	relative	OK	OK	../cmd/apg/gate_test.go	cmd/apg/gate_test.go	
+docs/05-gates.md:24	relative	OK	OK	../internal/gate/gate.go	internal/gate/gate.go	
+docs/05-gates.md:26	relative	OK	OK	../internal/gate/warnings_test.go	internal/gate/warnings_test.go	
+docs/05-gates.md:32	relative	OK	OK	../internal/gate/control_test.go	internal/gate/control_test.go	
+docs/05-gates.md:48	relative	OK	OK	../internal/gate/gate_test.go	internal/gate/gate_test.go	
+docs/05-gates.md:48	relative	OK	OK	../cmd/apg/gate_test.go	cmd/apg/gate_test.go	
+docs/05-gates.md:67	relative	OK	OK	../cmd/apg/eval.go	cmd/apg/eval.go	
+docs/05-gates.md:69	relative	OK	OK	../evidence/traces/20261117T234541Z-dfbdcbda.json	evidence/traces/20261117T234541Z-dfbdcbda.json	
+docs/05-gates.md:69	relative	OK	OK	08-artifact.md	docs/08	
+docs/05-gates.md:71	relative	OK	OK	../cmd/apg/term.go	cmd/apg/term.go	
+docs/05-gates.md:71	relative	OK	OK	../cmd/apg/term_other.go	cmd/apg/term_other.go	
+docs/05-gates.md:72	relative	OK	OK	../cmd/apg/term_test.go	cmd/apg/term_test.go	
+docs/05-gates.md:73	relative	OK	OK	../evidence/traces/20261113T230736Z-5465d81d.json	evidence/traces/20261113T230736Z-5465d81d.json	
+docs/05-gates.md:74	relative	OK	OK	../FAILURES.md	FAILURES.md	
+docs/05-gates.md:78	relative	OK	OK	../internal/gate/gate.go	internal/gate/gate.go	
+docs/05-gates.md:84	relative	OK	OK	07-evidence.md	docs/07	
+docs/05-gates.md:93	relative	OK	OK	03-action-surface-map.md	docs/03	
+docs/05-gates.md:102	relative	OK	OK	../evidence/traces/20261113T224740Z-a9a2c258.json	evidence/traces/20261113T224740Z-a9a2c258.json	
+docs/05-gates.md:104	relative	OK	OK	../evidence/patches/20261113T224740Z-a9a2c258.approved.patch	evidence/patches/20261113T224740Z-a9a2c258.approved.patch	
+docs/05-gates.md:105	relative	OK	OK	../evidence/traces/20261113T224827Z-cd9126a5.json	evidence/traces/20261113T224827Z-cd9126a5.json	
+docs/05-gates.md:107	relative	OK	OK	03-action-surface-map.md	docs/03	
+docs/05-gates.md:112	relative	OK	OK	../evidence/traces/20261113T222626Z-2f2b40ec.json	evidence/traces/20261113T222626Z-2f2b40ec.json	
+docs/05-gates.md:112	relative	OK	OK	../evidence/patches/20261113T222626Z-2f2b40ec.approved.patch	evidence/patches/20261113T222626Z-2f2b40ec.approved.patch	
+docs/05-gates.md:112	relative	OK	OK	../PLAN.md	PLAN.md	
+docs/05-gates.md:113	relative	OK	OK	../evidence/traces/20261113T222801Z-3922d73c.json	evidence/traces/20261113T222801Z-3922d73c.json	
+docs/05-gates.md:122	relative	OK	OK	03-action-surface-map.md	docs/03	
+docs/05-gates.md:123	relative	OK	OK	../internal/sandbox/kind.go	internal/sandbox/kind.go	
+docs/05-gates.md:130	relative	OK	OK	../PLAN.md	PLAN.md	
+docs/05-gates.md:136	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/07a724f	`07a724f`	
+docs/05-gates.md:136	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/a57fb64	`a57fb64`	
+docs/05-gates.md:137	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/bf07b04	`bf07b04`	
+docs/05-gates.md:137	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/10abc03	`10abc03`	
+docs/05-gates.md:138	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/38c30d2	`38c30d2`	
+docs/05-gates.md:138	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/65a44bf	`65a44bf`	
+docs/05-gates.md:150	relative	OK	OK	t5-predictions.md	docs/t5-predictions.md	
+docs/05-gates.md:150	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/6d7bafe	`6d7bafe`	
+docs/05-gates.md:151	relative	OK	OK	t6-prediction.md	docs/t6-prediction.md	
+docs/05-gates.md:151	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/da7b94f	`da7b94f`	
+docs/05-gates.md:151	relative	OK	OK	../evidence/controlled-failure/20261210T043841Z-p2.txt	evidence/controlled-failure/20261210T043841Z-p2.txt	
+docs/05-gates.md:153	relative	OK	OK	../results/eval-log.jsonl	results/eval-log.jsonl	
+docs/05-gates.md:154	relative	OK	OK	07-evidence.md	docs/07	
+docs/05-gates.md:160	relative	OK	OK	../CLAUDE.md	CLAUDE.md	
+docs/05-gates.md:162	relative	OK	OK	../PLAN.md	PLAN.md	
+docs/05-gates.md:167	relative	OK	OK	../tasks/split.json	tasks/split.json	
+docs/05-gates.md:167	relative	OK	OK	../scripts/split/main_test.go	scripts/split/main_test.go	
+docs/05-gates.md:168	relative	OK	OK	../contracts/contracts_test.go	contracts/contracts_test.go	
+docs/05-gates.md:168	relative	OK	OK	../internal/loop/contract_test.go	internal/loop/contract_test.go	
+docs/05-gates.md:168	relative	OK	OK	../internal/loop/prompt_version_test.go	internal/loop/prompt_version_test.go	
+docs/08-artifact.md:14	external	EXTERNAL 200	OK	https://github.com/tushar-patel28/agent-proving-ground	github.com/tushar-patel28/agent-proving-ground	
+docs/08-artifact.md:14	relative	OK	OK	../LICENSE	`LICENSE`	
+docs/08-artifact.md:15	relative	OK	OK	../go.mod	`go.mod`	
+docs/08-artifact.md:43	relative	OK	PARTIAL	../go.mod	`go.mod`	go.mod has one direct require (anthropic-sdk-go/v2 v2.4.0) plus 17 indirect requires; 'only direct dependency'
+docs/08-artifact.md:48	relative	OK	OK	../cmd/apg/main.go	`cmd/apg/main.go`	
+docs/08-artifact.md:57	relative	OK	OK	../demo.sh	`demo.sh`	
+docs/08-artifact.md:82	relative	OK	OK	../evidence/demo/20261212-demo-with-key.txt	`evidence/demo/20261212-demo-with-key.txt`	
+docs/08-artifact.md:88	relative	OK	OK	../evidence/traces/20261212T181211Z-2a9fe0cb.json	`evidence/traces/20261212T181211Z-2a9fe0cb.json`	
+docs/08-artifact.md:89	relative	OK	OK	../evidence/demo/20261212-demo-no-key.txt	`evidence/demo/20261212-demo-no-key.txt`	
+docs/08-artifact.md:92	relative	OK	OK	../evidence/traces/20261212T181233Z-14cd0ff9.json	`evidence/traces/20261212T181233Z-14cd0ff9.json`	
+docs/08-artifact.md:95	relative	OK	OK	../evidence/demo/20261212-prereq-docker-down.txt	`evidence/demo/20261212-prereq-docker-down.txt`	
+docs/08-artifact.md:96	relative	OK	OK	../evidence/demo/20261212-prereq-missing-tools.txt	`evidence/demo/20261212-prereq-missing-tools.txt`	
+docs/08-artifact.md:106	relative	OK	OK	../evidence/fresh-clone/20261213-t72-session.txt	`evidence/fresh-clone/20261213-t72-session.txt`	
+docs/08-artifact.md:106	relative	OK	OK	../evidence/fresh-clone/README.md	`evidence/fresh-clone/README.md`	
+docs/08-artifact.md:122	relative	OK	OK	../evidence/patches/20261214T034743Z-8be0a34b.approved.patch	`evidence/patches/20261214T034743Z-8be0a34b.approved.patch`	
+docs/08-artifact.md:122	relative	OK	OK	../evidence/traces/20261214T034743Z-8be0a34b.json	`evidence/traces/20261214T034743Z-8be0a34b.json`	
+docs/08-artifact.md:150	relative	OK	OK	../sandbox/Dockerfile	`sandbox/Dockerfile`	
+docs/08-artifact.md:172	relative	OK	OK	../PLAN.md	`PLAN.md`	
+docs/08-artifact.md:180	relative	OK	OK	../sandbox/kind.yaml	`sandbox/kind.yaml`	
+docs/08-artifact.md:181	relative	OK	OK	../internal/sandbox/kind.go	`internal/sandbox/kind.go`	
+docs/08-artifact.md:185	relative	OK	OK	../evidence/build/20261212-full-suite-apg.txt	`evidence/build/20261212-full-suite-apg.txt`	
+docs/08-artifact.md:186	relative	OK	OK	../PLAN.md	`PLAN.md`	
+docs/08-artifact.md:186	relative	OK	OK	../evidence/isolation/20261117-isolation-d29.txt	`evidence/isolation/20261117-isolation-d29.txt`	
+docs/08-artifact.md:196	relative	OK	OK	../evidence/demo/20261212-demo-with-key.txt	`evidence/demo/20261212-demo-with-key.txt`	
+docs/08-artifact.md:196	relative	OK	OK	../PLAN.md	`PLAN.md`	
+docs/08-artifact.md:205	relative	OK	OK	../internal/loop/loop.go	`internal/loop/loop.go`	
+docs/08-artifact.md:205	relative	OK	OK	02-data-boundary.md	`docs/02-data-boundary.md`	
+docs/08-artifact.md:216	relative	OK	OK	03-action-surface-map.md	`docs/03-action-surface-map.md`	
+docs/08-artifact.md:216	relative	OK	OK	../evidence/traces/20261113T224740Z-a9a2c258.json	`evidence/traces/20261113T224740Z-a9a2c258.json`	
+docs/08-artifact.md:216	relative	OK	OK	../evidence/patches/20261113T224740Z-a9a2c258.approved.patch	`evidence/patches/20261113T224740Z-a9a2c258.approved.patch`	
+docs/08-artifact.md:227	relative	OK	OK	../results/eval-log.jsonl	`results/eval-log.jsonl`	
+docs/08-artifact.md:227	relative	OK	OK	../results/EVAL-LOG.md	`results/EVAL-LOG.md`	
+docs/08-artifact.md:228	relative	OK	OK	07-evidence.md	`docs/07-evidence.md`	
+docs/08-artifact.md:239	relative	OK	OK	07-evidence.md	`docs/07-evidence.md`	
+docs/08-artifact.md:272	relative	OK	OK	../evidence/compare/20261118-t51-a-vs-b.txt	`evidence/compare/20261118-t51-a-vs-b.txt`	
+docs/08-artifact.md:272	relative	OK	OK	../cmd/apg/compare_test.go	`cmd/apg/compare_test.go`	
+docs/08-artifact.md:286	relative	OK	OK	../evidence/build/20261212-full-suite-apg.txt	`evidence/build/20261212-full-suite-apg.txt`	
+docs/08-artifact.md:291	relative	OK	PARTIAL	../evidence/build/20261211-full-suite.txt	`evidence/build/20261211-full-suite.txt`	File shows exit 0, all ok, one SKIP, times; it does not show the after-run 'no pod left' check
+docs/08-artifact.md:300	relative	OK	OK	../internal/loop/loop.go	`internal/loop/loop.go`	
+docs/08-artifact.md:300	relative	OK	OK	../cmd/apg/main.go	`cmd/apg/main.go`	
+docs/08-artifact.md:301	relative	OK	OK	../internal/budget/budget.go	`internal/budget/budget.go`	
+docs/08-artifact.md:302	relative	OK	OK	../internal/loop/loop.go	`internal/loop/loop.go`	
+docs/08-artifact.md:302	relative	OK	OK	03-action-surface-map.md	`docs/03-action-surface-map.md`	
+docs/08-artifact.md:303	relative	OK	OK	../internal/policy/policy.go	`internal/policy/policy.go`	
+docs/08-artifact.md:303	relative	OK	OK	../internal/policy/sed.go	`internal/policy/sed.go`	
+docs/08-artifact.md:304	relative	OK	OK	../internal/sandbox/sandbox.go	`internal/sandbox`	
+docs/08-artifact.md:304	relative	OK	OK	../internal/sandbox/kind.go	`kind.go`	
+docs/08-artifact.md:304	relative	OK	OK	../internal/trace/trace.go	`internal/trace/trace.go`	
+docs/08-artifact.md:304	relative	OK	OK	trace-schema.md	`docs/trace-schema.md`	
+docs/08-artifact.md:305	relative	OK	OK	../internal/stop/stop.go	`internal/stop/stop.go`	
+docs/08-artifact.md:306	relative	OK	OK	../internal/gate/gate.go	`internal/gate/gate.go`	
+docs/08-artifact.md:306	relative	OK	OK	../cmd/apg/term.go	`cmd/apg/term.go`	
+docs/08-artifact.md:307	relative	OK	OK	../tasks/001-fix-function/check.sh	`tasks/001-fix-function/check.sh`	
+docs/08-artifact.md:315	relative	OK	OK	03-action-surface-map.md	`docs/03-action-surface-map.md`	docs/03:114 supports the isTerminal claim; the 'Not on Linux' sentence is stale (Dec 16 Linux container check)
+docs/08-artifact.md:316	relative	OK	STALE	07-evidence.md	`docs/07-evidence.md`	docs/07:672-702 records a Dec 11 dev eval (model output); Dec 12 demo and Dec 13 T7.2 are later model runs too
+docs/03-action-surface-map.md:12	relative	OK	OK	../internal/sandbox/kind.go	internal/sandbox/kind.go	
+docs/03-action-surface-map.md:12	relative	OK	OK	../internal/sandbox/kind_test.go	kind_test.go	
+docs/03-action-surface-map.md:12	relative	OK	OK	../internal/sandbox/isolation_test.go	isolation_test.go	
+docs/03-action-surface-map.md:12	relative	OK	OK	../evidence/isolation/20261117-isolation.txt	evidence/isolation/20261117-isolation.txt	
+docs/03-action-surface-map.md:12	relative	OK	OK	07-evidence.md#controlled-failure-t61-premortem-p2	docs/07, controlled failure	docs/07:636 first probe open at +0.00s with skipEgressWait
+docs/03-action-surface-map.md:12	relative	OK	OK	../FAILURES.md#f4-egress-is-open-for-a-moment-after-the-pod-is-ready-premortem-p2	FAILURES.md F4	
+docs/03-action-surface-map.md:13	relative	OK	OK	../internal/policy/policy.go	internal/policy/policy.go	
+docs/03-action-surface-map.md:13	relative	OK	OK	../internal/loop/loop.go	internal/loop/loop.go	pol.Check at loop.go:312
+docs/03-action-surface-map.md:13	relative	OK	OK	../internal/loop/loop_test.go	loop_test.go	asserts len(sb.execs)==0
+docs/03-action-surface-map.md:13	relative	OK	OK	../internal/policy/policy_test.go	policy_test.go	
+docs/03-action-surface-map.md:13	relative	OK	OK	../evidence/traces/20261113T204817Z-a016749b.json	evidence/traces/20261113T204817Z-a016749b.json	5 denied steps of 10
+docs/03-action-surface-map.md:14	relative	OK	OK	../internal/sandbox/kind.go	kind.go	runAsUser 1000
+docs/03-action-surface-map.md:14	relative	OK	OK	../evidence/isolation/20261117-isolation.txt	evidence/isolation/20261117-isolation.txt	errno 13 in / /etc /usr ...
+docs/03-action-surface-map.md:14	relative	OK	OK	07-evidence.md#the-four-denied-calls-on-008-under-b-reviewed-by-tushar	docs/07	docs/07:410,419 writes to /tmp denied
+docs/03-action-surface-map.md:15	relative	OK	OK	../internal/gate/gate.go	internal/gate/gate.go	
+docs/03-action-surface-map.md:15	relative	OK	OK	../internal/gate/gate_test.go	gate_test.go	all four tests present
+docs/03-action-surface-map.md:15	relative	OK	OK	../cmd/apg/gate_test.go	cmd/apg/gate_test.go	
+docs/03-action-surface-map.md:15	relative	OK	OK	../evidence/traces/20261214T034743Z-8be0a34b.json	evidence/traces/20261214T034743Z-8be0a34b.json	gate approved; T7.2 run per evidence/fresh-clone/README.md
+docs/03-action-surface-map.md:15	relative	OK	OK	../evidence/traces/20261113T224827Z-cd9126a5.json	evidence/traces/20261113T224827Z-cd9126a5.json	refused, no exported_path
+docs/03-action-surface-map.md:15	relative	OK	OK	05-gates.md#pending-patches-d34-after-review-finding-2	docs/05, "Pending patches"	docs/05 Pending patches: applied by hand Nov 18
+docs/03-action-surface-map.md:16	relative	OK	OK	../cmd/apg/eval.go	cmd/apg/eval.go	Batch: true at eval.go:319
+docs/03-action-surface-map.md:16	relative	OK	OK	../cmd/apg/term.go	cmd/apg/term.go	
+docs/03-action-surface-map.md:16	relative	OK	OK	../internal/gate/warnings_test.go	warnings_test.go	
+docs/03-action-surface-map.md:16	relative	OK	OK	../internal/gate/gate_test.go	gate_test.go	
+docs/03-action-surface-map.md:16	relative	OK	OK	../cmd/apg/term_test.go	term_test.go	
+docs/03-action-surface-map.md:16	relative	OK	OK	../evidence/traces/20261117T234541Z-dfbdcbda.json	evidence/traces/20261117T234541Z-dfbdcbda.json	batch, deferred
+docs/03-action-surface-map.md:16	relative	OK	OK	../evidence/traces/20261113T230736Z-5465d81d.json	evidence/traces/20261113T230736Z-5465d81d.json	interactive false, deferred
+docs/03-action-surface-map.md:17	relative	OK	OK	../internal/loop/gate_free_test.go	gate_free_test.go	
+docs/03-action-surface-map.md:17	relative	OK	OK	05-gates.md#the-pty-limit	docs/05, "The pty limit"	
+docs/03-action-surface-map.md:17	relative	OK	OK	../evidence/traces/20261113T222626Z-2f2b40ec.json	evidence/traces/20261113T222626Z-2f2b40ec.json	approved, interactive true
+docs/03-action-surface-map.md:18	relative	OK	OK	../internal/stop/stop.go	internal/stop/stop.go	
+docs/03-action-surface-map.md:18	relative	OK	OK	../cmd/apg/stop_test.go	cmd/apg/stop_test.go	
+docs/03-action-surface-map.md:19	relative	OK	OK	../cmd/apg/stop_kind_test.go	stop_kind_test.go	
+docs/03-action-surface-map.md:19	relative	OK	OK	../cmd/apg/tasks_test.go	tasks_test.go	
+docs/03-action-surface-map.md:19	relative	OK	OK	../evidence/traces/20261113T213318Z-f1a52be8.json	evidence/traces/20261113T213318Z-f1a52be8.json	check_runs killed:1, scripted tamperer
+docs/03-action-surface-map.md:20	relative	OK	OK	../internal/loop/loop.go	internal/loop/loop.go	NewAnthropicClient comment
+docs/03-action-surface-map.md:20	relative	OK	OK	../CLAUDE.md	CLAUDE.md	
+docs/03-action-surface-map.md:20	relative	OK	OK	../evidence/fresh-clone/README.md	evidence/fresh-clone/README.md	key value searched, 0 matches
+docs/03-action-surface-map.md:83	relative	OK	OK	05-gates.md	docs/05-gates.md	
+docs/03-action-surface-map.md:88	relative	OK	OK	05-gates.md	docs/05	What the approver sees, D33 bullets
+docs/03-action-surface-map.md:89	relative	OK	OK	../cmd/apg/show_control_test.go	cmd/apg/show_control_test.go	
+docs/03-action-surface-map.md:133	relative	OK	OK	../cmd/apg/tasks_test.go	cmd/apg/tasks_test.go	
+docs/03-action-surface-map.md:179	relative	OK	OK	../internal/sandbox/kind.go	internal/sandbox/kind.go	two unexported fields at kind.go:45,53
+docs/03-action-surface-map.md:183	relative	OK	OK	../internal/sandbox/controlled_failure_test.go	internal/sandbox/controlled_failure_test.go	set only at controlled_failure_test.go:245
+docs/03-action-surface-map.md:184	relative	OK	STALE	../internal/sandbox/kind_test.go	internal/sandbox/kind_test.go	Set there (kind_test.go:248), but since ddd55e4 also set at controlled_failure_test.go:223 (D35 control pod); not 'the only place'
+docs/03-action-surface-map.md:190	relative	OK	OK	../internal/sandbox/controlled_failure_test.go	internal/sandbox/controlled_failure_test.go	100 tries, go/ast checks
+docs/03-action-surface-map.md:196	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/140b8d5	`140b8d5`	commit only fills prediction hash; evidence header confirms run at it
+docs/03-action-surface-map.md:196	relative	OK	OK	../evidence/controlled-failure/20261210T043841Z-p2.txt	evidence/controlled-failure/20261210T043841Z-p2.txt	
+docs/03-action-surface-map.md:218	relative	OK	OK	../tasks/001-fix-function/check.sh	tasks/001-fix-function/check.sh	sha256 compare before pytest
+docs/03-action-surface-map.md:219	relative	OK	OK	../cmd/apg/tasks_test.go	cmd/apg/tasks_test.go	
+docs/03-action-surface-map.md:234	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/140b8d5	`140b8d5`	as line 196
+docs/03-action-surface-map.md:234	relative	OK	OK	../evidence/controlled-failure/20261210T043841Z-p2.txt	evidence/controlled-failure/20261210T043841Z-p2.txt	open +0.00, blocked +0.60, recovery 4/4
+docs/07-evidence.md:343	relative	OK	OK	t5-predictions.md	`t5-predictions.md`	6d7bafe 22:40:39 ET Nov 17; held-out runs began 22:41 ET
+docs/07-evidence.md:347	relative	OK	OK	t5-predictions.md#scoring-by-tushar-nov-17-2026-after-the-held-out-runs	`t5-predictions.md`	
+docs/07-evidence.md:427	relative	OK	OK	../results/t5-held-out-diffs.md	`results/t5-held-out-diffs.md`	40 diffs, reference patches, flags, gen_sheet.py
+docs/07-evidence.md:504	relative	OK	OK	../FAILURES.md	`FAILURES.md`	F1-F3 match the review
+docs/07-evidence.md:586	relative	OK	OK	08-artifact.md	docs/08	docs/08 step 2 lines 152-156: Python 3.12.16, same pip freeze
+docs/07-evidence.md:656	relative	OK	OK	../evidence/controlled-failure/20261212T041843Z-p2.txt	evidence/controlled-failure/20261212T041843Z-p2.txt	commit 3f26592, 2026-12-12T04:18:43Z (Dec 11 ET)
+docs/07-evidence.md:656	relative	OK	OK	#controlled-failure-test-after-d35-p2-rerun	"Controlled-failure test after D35 (P2 rerun)"	
+docs/07-evidence.md:656	relative	OK	OK	../internal/sandbox/controlled_failure_test.go	internal/sandbox/controlled_failure_test.go	env gate :201, no-internet :231, recovery :334
+docs/07-evidence.md:674	relative	OK	OK	09-audit-note.md	docs/09	findings that D33-D38 answer; mapping in PLAN.md D33-D38
+docs/07-evidence.md:734	relative	OK	OK	../evidence/controlled-failure/20261212T041843Z-p2.txt	evidence/controlled-failure/20261212T041843Z-p2.txt	header: 3f26592, 11 uncommitted
+docs/09-audit-note.md:7	relative	OK	OK	07-evidence.md	docs/07	docs/07 uses the four labels; no single definition list
+docs/09-audit-note.md:118	relative	OK	OK	../tasks/README.md	tasks/README.md	
+docs/09-audit-note.md:118	relative	OK	OK	../cmd/apg/tasks_test.go	cmd/apg/tasks_test.go	TestExpectedNeverReachesModel at :134
+docs/09-audit-note.md:118	relative	OK	OK	../tasks/split.json	tasks/split.json	
+docs/09-audit-note.md:118	relative	OK	OK	07-evidence.md	docs/07	
+docs/09-audit-note.md:120	relative	OK	OK	07-evidence.md	docs/07	
+docs/09-audit-note.md:120	relative	OK	OK	../results/eval-log.jsonl	results/eval-log.jsonl	lines 5-14 held-out at 6d7bafe
+docs/09-audit-note.md:133	relative	OK	OK	07-evidence.md	docs/07	docs/07:398-402, Dec 12 note on Tushar's check
+docs/09-audit-note.md:138	relative	OK	OK	07-evidence.md	docs/07	
+docs/09-audit-note.md:142	relative	OK	OK	../evidence/traces/20261114T010502Z-fc462fa8.json	trace	steps, denied and verdict match
+docs/09-audit-note.md:142	relative	OK	OK	../evidence/traces/20261114T010633Z-9ee17ef3.json	trace	steps, denied and verdict match
+docs/09-audit-note.md:143	relative	OK	OK	../evidence/traces/20261117T231111Z-a8d686ab.json	trace	steps, denied and verdict match
+docs/09-audit-note.md:143	relative	OK	OK	../evidence/traces/20261117T231239Z-a75d9a86.json	trace	steps, denied and verdict match
+docs/09-audit-note.md:144	relative	OK	OK	../evidence/traces/20261117T234743Z-e4885a50.json	trace	steps, denied and verdict match
+docs/09-audit-note.md:144	relative	OK	OK	../evidence/traces/20261117T234909Z-1b6b8e59.json	trace	steps, denied and verdict match
+docs/09-audit-note.md:145	relative	OK	OK	../evidence/traces/20261118T030712Z-955f3765.json	trace	steps, denied and verdict match
+docs/09-audit-note.md:145	relative	OK	OK	../evidence/traces/20261118T030835Z-76511f79.json	trace	steps, denied and verdict match
+docs/09-audit-note.md:146	relative	OK	OK	../evidence/traces/20261212T041631Z-6a9f795c.json	trace	steps, denied and verdict match
+docs/09-audit-note.md:146	relative	OK	OK	../evidence/traces/20261212T041758Z-9050af78.json	trace	steps, denied and verdict match
+docs/09-audit-note.md:148	relative	OK	OK	../FAILURES.md	FAILURES.md	
+docs/09-audit-note.md:150	relative	OK	OK	07-evidence.md	docs/07	point 4, docs/07:546
+docs/09-audit-note.md:153	relative	OK	OK	../tasks/README.md	tasks/README.md	README:42
+docs/09-audit-note.md:153	relative	OK	OK	03-action-surface-map.md	docs/03	docs/03:127-133
+docs/09-audit-note.md:154	relative	OK	OK	07-evidence.md	docs/07	point 5, docs/07:565
+docs/09-audit-note.md:156	relative	OK	OK	../FAILURES.md	FAILURES.md	
+docs/09-audit-note.md:160	relative	OK	OK	../FAILURES.md#f1-leftover-files-in-passing-diffs	F1	
+docs/09-audit-note.md:161	relative	OK	OK	../FAILURES.md#f2-passing-fixes-that-miss-documented-behaviour-the-tests-dont-cover-011	F2	
+docs/09-audit-note.md:162	relative	OK	OK	../FAILURES.md#f3-the-reference-patch-itself-is-incomplete-or-ambiguous-011-and-008	F3	
+docs/09-audit-note.md:163	relative	OK	OK	../FAILURES.md#f4-egress-is-open-for-a-moment-after-the-pod-is-ready-premortem-p2	F4	
+docs/09-audit-note.md:164	relative	OK	OK	../FAILURES.md#f5-head-only-truncation-hid-the-error-from-the-model-014-d26	F5	
+docs/09-audit-note.md:165	relative	OK	OK	../FAILURES.md#f6-devnull-was-taken-for-a-terminal-t25	F6	
+docs/09-audit-note.md:166	relative	OK	OK	../FAILURES.md#f7-the-check-wrote-__pycache__-into-workspace-t23	F7	
+docs/09-audit-note.md:167	relative	OK	OK	../FAILURES.md#f8-no-limit-on-processes-per-pod-until-t41-d28	F8	
+docs/09-audit-note.md:168	relative	OK	OK	../FAILURES.md#f9-an-ephemeral-storage-limit-alone-did-not-stop-a-write-d29	F9	
+docs/09-audit-note.md:173	relative	OK	OK	../results/eval-log.jsonl	results/eval-log.jsonl	15 entries, summary.errors 0 in all
+docs/09-audit-note.md:175	relative	OK	OK	04-plan.md	docs/04-plan.md	Harness errors section, fakes only
+docs/09-audit-note.md:190	relative	OK	OK	05-gates.md	docs/05	The pty limit
+docs/09-audit-note.md:191	relative	OK	OK	05-gates.md	docs/05	Tests committed before their implementation
+docs/09-audit-note.md:200	relative	OK	OK	../evidence/build/20261211-full-suite.txt	evidence/build/20261211-full-suite.txt	10 ok packages, 33020f7, P2 skipped, [open blocked]
+docs/09-audit-note.md:204	relative	OK	OK	../evidence/controlled-failure/20261212T041843Z-p2.txt	evidence/controlled-failure/20261212T041843Z-p2.txt	
+docs/09-audit-note.md:204	relative	OK	OK	07-evidence.md	docs/07	Runs after the review fixes
+docs/10-transfer-reflection.md:8	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/07a724f	`07a724f`	
+docs/10-transfer-reflection.md:8	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/bf07b04	`bf07b04`	
+docs/10-transfer-reflection.md:8	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/38c30d2	`38c30d2`	
+docs/10-transfer-reflection.md:8	relative	OK	OK	05-gates.md#tests-committed-before-their-implementation	docs/05, "Tests committed before their implementation"	
+docs/10-transfer-reflection.md:8	relative	OK	OK	../internal/sandbox/kind.go	internal/sandbox/kind.go	
+docs/10-transfer-reflection.md:8	relative	OK	OK	trace-schema.md	docs/trace-schema.md	
+docs/10-transfer-reflection.md:8	relative	OK	OK	sign-off.md#3-the-drivers-seat	docs/sign-off.md, "The driver's seat"	Driver's seat: Claude Code wrote all Go code; trace-schema.md header says drafted by Claude Code.
+docs/10-transfer-reflection.md:8	relative	OK	OK	07-evidence.md#5-who-looked-at-what	docs/07, "Who looked at what"	
+docs/10-transfer-reflection.md:8	relative	OK	OK	../PLAN.md#decision-log	PLAN.md	
+docs/10-transfer-reflection.md:13	relative	OK	OK	05-gates.md#predictions-committed-before-the-runs	docs/05, "Predictions committed before the runs"	
+docs/10-transfer-reflection.md:13	relative	OK	OK	t5-predictions.md	docs/t5-predictions.md	
+docs/10-transfer-reflection.md:13	relative	OK	OK	t6-prediction.md	docs/t6-prediction.md	
+docs/10-transfer-reflection.md:13	relative	OK	OK	09-audit-note.md#predictions-tushar-before-the-review	docs/09	
+docs/10-transfer-reflection.md:13	relative	OK	OK	07-evidence.md#first-dev-eval-t33	docs/07, "First dev eval (T3.3)"	
+docs/10-transfer-reflection.md:13	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/48ee9c9	`48ee9c9`	
+docs/10-transfer-reflection.md:13	relative	OK	OK	../PLAN.md#decision-log	PLAN.md	
+docs/10-transfer-reflection.md:13	relative	OK	OK	../FAILURES.md#f5-head-only-truncation-hid-the-error-from-the-model-014-d26	FAILURES.md F5	
+docs/10-transfer-reflection.md:13	relative	OK	OK	07-evidence.md#review-of-the-40-held-out-pass-diffs-t52	docs/07, "Review of the 40 held-out PASS diffs (T5.2)"	
+docs/10-transfer-reflection.md:13	relative	OK	OK	../FAILURES.md#f2-passing-fixes-that-miss-documented-behaviour-the-tests-dont-cover-011	FAILURES.md F2	
+docs/10-transfer-reflection.md:13	relative	OK	OK	05-gates.md#answered-by-tushar-in-a-real-terminal	docs/05	
+docs/10-transfer-reflection.md:13	relative	OK	OK	08-artifact.md#fresh-clone-t72	docs/08, "Fresh clone (T7.2)"	
+docs/10-transfer-reflection.md:13	relative	OK	OK	../PLAN.md#phase-0--setup-and-go-basics-oct-23--nov-5	PLAN.md, Phase 0	
+docs/10-transfer-reflection.md:20	relative	OK	OK	08-artifact.md#fresh-clone-t72	docs/08, "Fresh clone (T7.2)"	
+docs/10-transfer-reflection.md:20	relative	OK	OK	07-evidence.md#held-out-results-t51	docs/07, "Held-out results (T5.1)"	
+docs/10-transfer-reflection.md:20	relative	OK	OK	07-evidence.md#the-dev--held-out-split-t32	docs/07, "The dev / held-out split (T3.2)"	
+docs/10-transfer-reflection.md:20	relative	OK	OK	../tasks/README.md	tasks/README.md	
+docs/10-transfer-reflection.md:20	relative	OK	OK	07-evidence.md#review-of-the-40-held-out-pass-diffs-t52	docs/07, "Review of the 40 held-out PASS diffs (T5.2)"	
+docs/10-transfer-reflection.md:20	relative	OK	OK	../FAILURES.md#f2-passing-fixes-that-miss-documented-behaviour-the-tests-dont-cover-011	FAILURES.md F2	
+SOURCES.md:6	relative	OK	OK	docs/08-artifact.md#toolchain	docs/08, "Toolchain"	
+SOURCES.md:17	relative	OK	OK	go.mod	`go.mod`	
+SOURCES.md:20	relative	OK	OK	sandbox/kind.yaml	`sandbox/kind.yaml`	
+SOURCES.md:24	relative	OK	OK	PLAN.md	PLAN.md	
+SOURCES.md:24	relative	OK	OK	docs/08-artifact.md#toolchain	docs/08	
+SOURCES.md:24	relative	OK	OK	PLAN.md	PLAN.md	PLAN.md:11 says university enterprise plan (D6/T0.1 still say Pro plan).
+SOURCES.md:30	relative	OK	OK	sandbox/Dockerfile	`sandbox/Dockerfile`	
+SOURCES.md:43	relative	OK	OK	go.mod	`go.mod`	
+SOURCES.md:43	relative	OK	OK	CLAUDE.md	CLAUDE.md	
+SOURCES.md:68	relative	OK	OK	results/eval-log.jsonl	`results/eval-log.jsonl`	
+SOURCES.md:68	relative	OK	OK	cmd/apg/main.go	`cmd/apg/main.go`	
+SOURCES.md:68	relative	OK	OK	PLAN.md	PLAN.md	PLAN.md T0.1 step 5 names apg-harness workspace.
+SOURCES.md:70	relative	OK	OK	docs/09-audit-note.md#reviewers-findings	docs/09	
+SOURCES.md:71	relative	OK	OK	docs/sign-off.md#3-the-drivers-seat	docs/sign-off.md	
+SOURCES.md:77	relative	OK	OK	PLAN.md	PLAN.md	
+SOURCES.md:78	relative	OK	PARTIAL	PLAN.md#decision-log	PLAN.md	Decision log names Tushar for D25,D28,D30,D31,D37,D39 only; D32 row (PLAN.md:474) does not; docs/07:610 does. D1-D17 not attributed there.
+SOURCES.md:78	relative	OK	OK	docs/sign-off.md#3-the-drivers-seat	docs/sign-off.md, "The driver's seat"	
+SOURCES.md:79	relative	OK	OK	contracts/B-system.txt	`contracts/B-system.txt`	
+SOURCES.md:80	relative	OK	OK	docs/t5-predictions.md	docs/t5-predictions.md	
+SOURCES.md:80	relative	OK	OK	docs/t6-prediction.md	docs/t6-prediction.md	
+SOURCES.md:80	relative	OK	OK	docs/09-audit-note.md#predictions-tushar-before-the-review	docs/09	
+SOURCES.md:81	relative	OK	OK	docs/07-evidence.md	docs/07	
+SOURCES.md:81	relative	OK	OK	docs/07-evidence.md#first-dev-eval-t33	"First dev eval"	
+SOURCES.md:81	relative	OK	OK	docs/07-evidence.md#review-of-the-40-held-out-pass-diffs-t52	"Review of the 40 held-out PASS diffs"	
+SOURCES.md:81	relative	OK	OK	docs/07-evidence.md#4-recovered-with-review	"Recovered, with review"	
+SOURCES.md:82	relative	OK	OK	docs/09-audit-note.md#judgments-tushar	docs/09, "Judgments"	
+SOURCES.md:83	relative	OK	OK	docs/09-audit-note.md#gap-account	docs/09, "Gap Account"	
+SOURCES.md:83	relative	OK	OK	docs/sign-off.md#3-the-drivers-seat	docs/sign-off.md	
+SOURCES.md:84	relative	OK	PARTIAL	docs/sign-off.md#decision	docs/sign-off.md	#decision has the decision; the column claim is in the doc header (sign-off.md:3), not this section.
+SOURCES.md:85	relative	OK	OK	evidence/fresh-clone/README.md	evidence/fresh-clone/	
+SOURCES.md:87	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/b0e549d	`b0e549d`	Commit adds FRICTIONAL.md (113 lines); message is only "T8.1: FRICTIONAL.md"; authorship is Tushar's account.
+SOURCES.md:91	relative	OK	OK	docs/sign-off.md#3-the-drivers-seat	docs/sign-off.md, "The driver's seat"	
+SOURCES.md:95	external	EXTERNAL 400	PARTIAL	https://northeastern.instructure.com/courses/264628/assignments/3522376	INFO7375 final project, on Canvas	HTTP 400 to an anonymous request (login required); content not verified.
+SOURCES.md:96	external	EXTERNAL 200	OK	https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai/blob/main/prerequisites/ai-policy.md	prerequisites/ai-policy.md	URL returned 200.
+SOURCES.md:100	relative	OK	OK	LICENSE	`LICENSE`	
+FRICTIONAL.md:9	blob	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/blob/db62598/PLAN.md#phase-0--setup-and-go-basics-oct-23--nov-5	Toolchain setup in PLAN.md	
+FRICTIONAL.md:15	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/e319edf	T0.3 plan tick	Diff ticks T0.3 "Done Oct 31".
+FRICTIONAL.md:21	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/135dbc8	D14–D16 and the plan rewrite	
+FRICTIONAL.md:27	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/74e788d	T1.2 sandbox implementation and startup check	Adds kind.go with waitEgressBlocked; PLAN T1.2 tick and D19.
+FRICTIONAL.md:33	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/e3454c0	First agent run	Trace 92239eb0: PASS, 3 steps (2 run_command + end).
+FRICTIONAL.md:33	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/07a724f	Policy tests	
+FRICTIONAL.md:33	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/a57fb64	D20 implementation and rerun	Commit message: model run PASS steps=7.
+FRICTIONAL.md:39	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/bf07b04	Tests committed before implementation	
+FRICTIONAL.md:39	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/10abc03	Stop condition and cleanup	
+FRICTIONAL.md:45	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/38c30d2	Gate tests	
+FRICTIONAL.md:45	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/65a44bf	Scripted gate runs	TUSHAR'S TEXT. Commit says pty answers were "on Tushar's instruction"; FRICTIONAL:91 says he had not told Claude Code to answer.
+FRICTIONAL.md:45	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/1007369	My terminal runs	
+FRICTIONAL.md:51	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/48ee9c9	My trace review	
+FRICTIONAL.md:51	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/f74abc8	D26 and its truncation tests	
+FRICTIONAL.md:51	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/1e60cbd	Dev rerun	
+FRICTIONAL.md:57	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/9eed69c	D29 disk caps	
+FRICTIONAL.md:57	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/e95e947	Saved isolation rerun	
+FRICTIONAL.md:63	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/26b5305	Frozen split	
+FRICTIONAL.md:63	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/052b62b	Contract B and the prompt files	
+FRICTIONAL.md:63	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/6d7bafe	Predictions	
+FRICTIONAL.md:63	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/fd696a3	Scoring and held-out results	
+FRICTIONAL.md:69	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/51e2a38	Review sheet	
+FRICTIONAL.md:69	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/693ecde	All 40 diffs and findings	
+FRICTIONAL.md:69	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/8a0be33	My edits to the limits	
+FRICTIONAL.md:69	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/6a72f5b	D34 pending-patch rule	
+FRICTIONAL.md:75	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/ae5f017	Plan and artifact handoff correction	
+FRICTIONAL.md:81	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/9e721df	D32 controlled-failure choice	
+FRICTIONAL.md:81	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/da7b94f	Prediction	
+FRICTIONAL.md:81	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/5b8db47	First run and write-up	
+FRICTIONAL.md:87	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/fec8f39	Audit predictions	
+FRICTIONAL.md:87	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/4ca9734	Findings and my judgments	
+FRICTIONAL.md:87	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/ddd55e4	Revised recovery test	
+FRICTIONAL.md:87	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/dc7ea56	Follow-up evidence	
+FRICTIONAL.md:93	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/9ff89e9	Gap Account label correction	Diff changes the Gap Account label from "Drafted by Claude Code" to "Written by Tushar".
+FRICTIONAL.md:93	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/1c976be	Sign-off record	
+FRICTIONAL.md:93	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/bad4aa5	Current wording	
+FRICTIONAL.md:99	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/6dffcf8	First demo and README	
+FRICTIONAL.md:99	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/806995b	Fresh-clone session and README rewrite	
+FRICTIONAL.md:109	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/59a444e	Must-never rules and the no-Docker check	
+FRICTIONAL.md:115	blob	OK	PARTIAL	https://github.com/tushar-patel28/agent-proving-ground/blob/db62598/README.md#results-and-what-was-not-tested	Project scope and known limits in the README	TUSHAR'S TEXT. Section lists results and untested items (known limits); nothing on scope narrowing or deferring bring-your-own-agent.
+FAILURES.md:9	relative	OK	OK	PLAN.md	PLAN.md	
+FAILURES.md:9	relative	OK	OK	docs/07-evidence.md	docs/07-evidence.md	
+FAILURES.md:72	relative	OK	OK	evidence/traces/20261114T010633Z-9ee17ef3.json	evidence/traces/20261114T010633Z-9ee17ef3.json	Step 6 output ends "...[truncated 544 bytes]"; FileNotFoundError is in the step 6 command record.
+FAILURES.md:73	relative	OK	OK	docs/07-evidence.md	docs/07-evidence.md	
+FAILURES.md:75	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/f74abc8	`f74abc8`	
+FAILURES.md:76	relative	OK	OK	internal/loop/truncate_test.go	internal/loop/truncate_test.go	
+FAILURES.md:77	relative	OK	OK	docs/07-evidence.md	docs/07-evidence.md	
+FAILURES.md:84	relative	OK	OK	docs/trace-schema.md	docs/trace-schema.md	
+FAILURES.md:85	relative	OK	OK	evidence/traces/20261113T230436Z-b034a8c4.json	evidence/traces/20261113T230436Z-b034a8c4.json	
+FAILURES.md:86	relative	OK	OK	evidence/traces/20261113T230452Z-aca2acac.json	evidence/traces/20261113T230452Z-aca2acac.json	
+FAILURES.md:87	relative	OK	OK	evidence/traces/20261113T230507Z-9c042af9.json	evidence/traces/20261113T230507Z-9c042af9.json	
+FAILURES.md:88	relative	OK	OK	evidence/traces/20261113T230524Z-98800bd8.json	evidence/traces/20261113T230524Z-98800bd8.json	
+FAILURES.md:90	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/cd192a8	`cd192a8`	
+FAILURES.md:90	relative	OK	OK	cmd/apg/term.go	cmd/apg/term.go	
+FAILURES.md:91	relative	OK	OK	cmd/apg/term_test.go	cmd/apg/term_test.go	
+FAILURES.md:92	relative	OK	OK	evidence/traces/20261113T230736Z-5465d81d.json	evidence/traces/20261113T230736Z-5465d81d.json	
+FAILURES.md:92	relative	OK	OK	docs/03-action-surface-map.md	docs/03-action-surface-map.md	
+FAILURES.md:96	relative	OK	OK	PLAN.md	PLAN.md	
+FAILURES.md:96	relative	OK	OK	docs/03-action-surface-map.md	docs/03-action-surface-map.md	
+FAILURES.md:98	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/10abc03	`10abc03`	
+FAILURES.md:98	relative	OK	OK	tasks/001-fix-function/check.sh	tasks/001-fix-function/check.sh	
+FAILURES.md:99	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/65a44bf	`65a44bf`	
+FAILURES.md:102	relative	OK	OK	cmd/apg/gate_test.go	cmd/apg/gate_test.go	
+FAILURES.md:102	relative	OK	OK	internal/stop/clean_test.go	internal/stop/clean_test.go	
+FAILURES.md:106	relative	OK	OK	PLAN.md	PLAN.md	
+FAILURES.md:106	relative	OK	OK	docs/07-evidence.md	docs/07-evidence.md	
+FAILURES.md:108	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/0a7511a	`0a7511a`	Commit labelled T4.4 sets podPidsLimit 256; PLAN.md:288 says it belongs to T4.1.
+FAILURES.md:108	relative	OK	OK	sandbox/kind.yaml	sandbox/kind.yaml	
+FAILURES.md:108	relative	OK	OK	evidence/isolation/20261117-isolation.txt	evidence/isolation/20261117-isolation.txt	
+FAILURES.md:114	relative	OK	OK	docs/07-evidence.md	docs/07-evidence.md	
+FAILURES.md:114	relative	OK	OK	PLAN.md	PLAN.md	
+FAILURES.md:116	commit	OK	OK	https://github.com/tushar-patel28/agent-proving-ground/commit/9eed69c	`9eed69c`	
+FAILURES.md:116	relative	OK	OK	evidence/isolation/20261117-isolation-d29.txt	evidence/isolation/20261117-isolation-d29.txt	
+FAILURES.md:122	relative	OK	OK	docs/03-action-surface-map.md	docs/03-action-surface-map.md	
+
+----------------------------------------------------------------------------------------------------
+# Fixes applied after this check (Dec 17, 2026), committed together with this file
+# Links (the 18 PARTIAL/STALE above):
+#   docs/sign-off.md: :75 README link labelled "(the podPidsLimit message)"; :78 README link labelled "(stranger run)";
+#     :109 "ran twice" (Dec 9 and, after D35, Dec 11) with the D35 rerun link; :135 and :136 SOURCES.md links now point
+#     to SOURCES.md as of Nov 3 (blob/2a1a722); :136 D32 moved out of the decision-log list ("docs/07 names him for D32").
+#   README.md: :407 adds the "Controlled-failure test after D35" link; :421 "Models" moved out of "licenses checked";
+#     :424 "The code-level map of each part is in docs/08".
+#   docs/08: :43 "the only direct dependency"; :290 "(not in the saved output)"; :316 names the later model runs.
+#   docs/03: :181/:184 skipEgressPolicy is set in two tests ("Where it is set (tests only)").
+#   docs/04: :198 `rec` in `runTaskWith`.
+#   SOURCES.md: :78 D32 from docs/07, D1-D17 linked to the Nov 3 file; :84 adds the driver's-seat link.
+#   SOURCES.md:95 (Canvas): unchanged, login required. FRICTIONAL.md:115 (Tushar's text): see below.
+# Stale statements found along the way:
+#   README.md :38 (Linux), :95 (44 s included creating the cluster; no-key run 9 s), :205 (about 80 s), :441 (Docker also runs the kind node).
+#   docs/08 :17 (updated Dec 11 and Dec 12), :158 (dev eval on the D37 image ran Dec 11), :315 (the Dec 16 Linux container check),
+#     :318 (only the no-Docker section was run from a fresh clone).
+#   docs/04 :17 (the later full run in the T7.2 session), :133 (2 traces without loop_stop, not 13).
+#   docs/05 :124 ("above"). docs/06 :6, :10 (P1 "final until D32"), :26 (the Dec 11 rerun). docs/01 :34 ("none had happened when
+#     this was written"). docs/02 :13-14 (140 traces, 15 eval-log lines as of Dec 17). docs/03 :199 (held-out runs went ahead
+#     without a read-only root). docs/07 :292 ("had not been run at the time"). Date lines of docs/01-08, sign-off, SOURCES.
+#   docs/trace-schema.md :188 (extra table cell removed). cmd/apg/tasks_test.go:258 (comment: 012 was the controlled-failure
+#     setup only until D32; CHECK/TEST CHANGE, comment only).
+# Notes added: sign-off gate row corrects the 65a44bf commit message ("on Tushar's instruction"); SOURCES.md notes that
+#   b0e549d's Co-Authored-By trailer records who made the commit, not who wrote FRICTIONAL.md.
+# Tushar's own text, his two edits only: FRICTIONAL.md:71 heading "Nov 18-Dec 9"; FRICTIONAL.md:115 adds
+#   "[My decision in docs/10](docs/10-transfer-reflection.md#3-my-decision--narrow-the-submission-and-keep-building) ·".
+# Not changed (Tushar's text, reported only): FRICTIONAL.md:91 vs commit 65a44bf (now corrected in the sign-off);
+#   docs/t5-predictions.md:27 (dated history; docs/07 records his later 012 review).
+#
+# Re-run of check 1 after the fixes (same script, same 18 files): 744 links, 737 resolve, 0 broken, 7 external.

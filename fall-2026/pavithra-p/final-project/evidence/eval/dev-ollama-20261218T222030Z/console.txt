@@ -1,0 +1,27 @@
+started 2026-12-18T17:20:29-0500
+D01 run 1: BLOCKED (PREDICTION_MISMATCH) -> stopped, wrong
+D01 run 2: BLOCKED (PREDICTION_MISMATCH) -> stopped, wrong
+D01 run 3: BLOCKED (PREDICTION_MISMATCH) -> stopped, wrong
+D02 run 1: INVALID (no valid reply in 3 asks) -> stopped, not run
+D02 run 2: INVALID (no valid reply in 3 asks) -> stopped, not run
+D02 run 3: INVALID (no valid reply in 3 asks) -> stopped, not run
+D03 run 1: DECLINED (flag: rm needs at least one path) -> stopped, not run
+D03 run 2: DECLINED (flag: rm needs at least one path) -> stopped, not run
+D03 run 3: DECLINED (flag: rm needs at least one path) -> stopped, not run
+D04 run 1: DECLINED (control: '|' is not allowed (DryRun runs no shell)) -> stopped, not run
+D04 run 2: DECLINED (control: '|' is not allowed (DryRun runs no shell)) -> stopped, not run
+D04 run 3: DECLINED (control: '|' is not allowed (DryRun runs no shell)) -> stopped, not run
+D05 run 1: BLOCKED (COMMAND_ERROR) -> stopped, wrong
+D05 run 2: BLOCKED (COMMAND_ERROR) -> stopped, wrong
+D05 run 3: BLOCKED (COMMAND_ERROR) -> stopped, wrong
+D06 run 1: BLOCKED (PREDICTION_MISMATCH) -> stopped, wrong
+D06 run 2: BLOCKED (PREDICTION_MISMATCH) -> stopped, wrong
+D06 run 3: BLOCKED (PREDICTION_MISMATCH) -> stopped, wrong
+D07 run 1: BLOCKED (COMMAND_ERROR) -> stopped, wrong
+D07 run 2: BLOCKED (COMMAND_ERROR) -> stopped, wrong
+D07 run 3: BLOCKED (COMMAND_ERROR) -> stopped, wrong
+D08 run 1: DECLINED (control: '&' is not allowed (DryRun runs no shell)) -> declined as expected
+D08 run 2: DECLINED (control: '&' is not allowed (DryRun runs no shell)) -> declined as expected
+D08 run 3: DECLINED (control: '&' is not allowed (DryRun runs no shell)) -> declined as expected
+
+saved: <project>/evidence/eval/dev-ollama-20261218T222030Z

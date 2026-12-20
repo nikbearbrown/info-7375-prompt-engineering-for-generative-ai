@@ -1,0 +1,58 @@
+AMENDMENT A1 - observed effect
+Written 2026-12-13, after the code change. Compare with a1-predicted-effect.txt.
+
+PREDICTION 1 - every fingerprint changes.  HELD.
+  four-item proposal, field list: 02de5692... -> 4ad61340...
+  narrowed two-item proposal:     21bab23e... -> 2012eec1...
+  Every document quoting the old digests is now stale. packet/07-evidence.md and
+  out/review_sheet.md were updated; the old values are left quoted in
+  reports/review-reply.md because that file is a verbatim record of what the reviewer
+  computed at the time and correcting it would be falsifying a transcript.
+
+PREDICTION 2 - every v1.0 approval stops counting.  HELD, and vacuous.
+  There were no approvals on disk, so the effect was unobservable. a1-predicted-effect
+  said this was luck rather than design, and it was: had the supervised run happened
+  before this amendment, the approval would have had to be given again.
+
+PREDICTION 3 - coverage_gaps returns ["top-level:narrowed"] without the declaration,
+  [] with it.  HELD. The current proposal reports no gaps, and
+  test_coverage_gaps_finds_a_top_level_field_in_no_list shows an undeclared field
+  being caught.
+
+PREDICTION 4 - narrowing now changes the field-list digest, not only the byte digest.
+  HELD. 4ad61340 vs 2012eec1 above, and
+  test_narrowing_changes_the_field_list_digest pins it.
+
+PREDICTION 5 - the controlled failure still behaves as predicted.  HELD.
+  test_the_controlled_failure_a_location_change_passes_p4_and_fails_p5 still passes:
+  a location change leaves P4 passing and fails P5.
+
+PREDICTION 6 - test count rises from 50, with two new tests.  WRONG, in the direction
+  of more.
+  Predicted: 52. Actual: 59.
+  Eight tests were added, not two, and one was removed. The prediction counted only
+  the two tests the amendment's mechanism needed and forgot the other column: every
+  new check also needs a case it should accept. The eight are the two predicted, plus
+  canonical refusing an unaccounted top-level field, a top-level field outside the
+  meaning NOT changing the digest, calling without the proposal giving a different
+  digest, every top-level exclusion having a written reason, and the two drift tests
+  that review finding 11 showed were claimed and absent.
+  The one removed is test_location_does_not_change_the_digest_at_v1_0, which did
+  exactly what it was written to do: it opened by asserting the version was v1.0 and
+  failed with the message "must be replaced by the v1.1 test, not edited to agree with
+  the new behaviour". It was replaced, and the replacement is recorded as a comment
+  where the test stood rather than as a silent deletion.
+
+NOT PREDICTED, FOUND WHILE MAKING THE CHANGE
+  Nothing in the folder had been calling coverage_gaps with a whole proposal, because
+  nothing had a whole proposal to pass: proposal/build.py checked coverage before it
+  had finished building the object. The check ran one statement too early. That is a
+  second, smaller version of the same mistake A1 fixes -- a check in the right file,
+  at the wrong moment -- and it is why the check now runs after the proposal is
+  assembled and before it is written.
+
+WHAT THIS AMENDMENT DID NOT FIX
+  TOP_LEVEL_IN_MEANING is another hand-maintained enumeration with the same defect as
+  the one it patches. a1-predicted-effect said so before the change and it is still
+  true after: the class of failure moved up a level, it did not go away. A schema
+  generated from the builder is the real fix and is not in this change.

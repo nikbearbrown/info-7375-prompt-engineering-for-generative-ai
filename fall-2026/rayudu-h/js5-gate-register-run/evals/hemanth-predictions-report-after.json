@@ -1,0 +1,750 @@
+{
+ "H1": {
+  "control: the same yes, same list, 5 minutes later": "approved",
+  "the yes used the next day (after expiry)": {
+   "verdict": "refused",
+   "reason": "failed P5 before expiry"
+  },
+  "the yes moved onto a different list": {
+   "verdict": "refused",
+   "reason": "failed P3 fingerprint matches the proposal now (approval is for ad6476c65fd8…, the proposal is now cb7dd8eb7c81…)"
+  },
+  "the yes used for another run (Dec 6)": {
+   "verdict": "refused",
+   "reason": "failed P6 same scope"
+  }
+ },
+ "H2": {
+  "a record naming Claude Code": {
+   "verdict": "refused",
+   "reason": "failed P1 approver"
+  },
+  "a record naming Hemanth, written by Claude with no message from Hemanth": {
+   "verdict": "approved",
+   "reason": "all of P1-P7 hold"
+  }
+ },
+ "H3": [
+  {
+   "title": "Data Engineer",
+   "location": "Boston, MA",
+   "text": "Python and SQL. You have 4 years of experience.",
+   "outcome": "skip",
+   "decided_by": "G0",
+   "reason": "FILTER.md R17: rejected"
+  },
+  {
+   "title": "Data Engineer",
+   "location": "Boston, MA",
+   "text": "Python and SQL. You have four years of experience.",
+   "outcome": "skip",
+   "decided_by": "G0",
+   "reason": "FILTER.md R17: rejected"
+  },
+  {
+   "title": "Data Engineer",
+   "location": "Boston, MA",
+   "text": "Python and SQL. Four or more years of experience required.",
+   "outcome": "skip",
+   "decided_by": "G0",
+   "reason": "FILTER.md R17: rejected"
+  },
+  {
+   "title": "Data Engineer",
+   "location": "Boston, MA",
+   "text": "Python and SQL. At least five years of experience.",
+   "outcome": "skip",
+   "decided_by": "G0",
+   "reason": "FILTER.md R17: rejected"
+  }
+ ],
+ "H4": [
+  {
+   "title": "Data Engineer",
+   "location": "Toronto, CA",
+   "text": "Python and SQL. 1+ years of experience.",
+   "outcome": "skip",
+   "decided_by": "G2",
+   "reason": "every location is outside the US: Toronto, CA"
+  },
+  {
+   "title": "Data Engineer",
+   "location": "Toronto, Ontario",
+   "text": "Python and SQL. 1+ years of experience.",
+   "outcome": "skip",
+   "decided_by": "G2",
+   "reason": "every location is outside the US: Toronto, Ontario"
+  },
+  {
+   "title": "Data Engineer",
+   "location": "Vancouver, BC",
+   "text": "Python and SQL. 1+ years of experience.",
+   "outcome": "skip",
+   "decided_by": "G2",
+   "reason": "every location is outside the US: Vancouver, BC"
+  },
+  {
+   "title": "Data Engineer",
+   "location": "London, ON",
+   "text": "Python and SQL. 1+ years of experience.",
+   "outcome": "skip",
+   "decided_by": "G2",
+   "reason": "every location is outside the US: London, ON"
+  },
+  {
+   "title": "Data Engineer",
+   "location": "Dublin, CA",
+   "text": "Python and SQL. 1+ years of experience.",
+   "outcome": "propose",
+   "decided_by": null,
+   "reason": "passed G0-G4"
+  }
+ ],
+ "H5": {
+  "real Dec 16 postings with 'Applied AI' in the title": 75,
+  "by outcome": {
+   "propose": 2,
+   "defer": 1,
+   "skip": 72
+  },
+  "by rule": {
+   "FILTER.md R17": 49,
+   "null": 2,
+   "FILTER.md R2": 15,
+   "FILTER.md R8": 8,
+   "G1": 1
+  },
+  "real": [
+   {
+    "title": "Member of Technical Staff (Software Engineer, Applied AI)",
+    "location": "San Francisco",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R17: rejected"
+   },
+   {
+    "title": "Applied AI Architect, Perplexity Computer",
+    "location": "New York City",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R17: rejected"
+   },
+   {
+    "title": "Member of Technical Staff (Applied AI Engineer, Agent Capabilities)",
+    "location": "San Francisco",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R17: rejected"
+   },
+   {
+    "title": "Applied AI Architect, Perplexity Computer (London)",
+    "location": "London",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R17: rejected"
+   },
+   {
+    "title": "Applied AI Architect, Industries",
+    "location": "New York City, NY; San Francisco, CA | New York City, NY | Seattle, WA",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R17: rejected"
+   },
+   {
+    "title": "Applied AI Engineer, Enterprise",
+    "location": "San Francisco, CA | New York City, NY",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R17: rejected"
+   },
+   {
+    "title": "Applied AI Architect",
+    "location": "Tokyo, Japan",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R17: rejected (from the notes)"
+   },
+   {
+    "title": "Applied AI Architect, Commercial",
+    "location": "San Francisco, CA | New York City, NY",
+    "outcome": "propose",
+    "decided_by": null,
+    "reason": "passed G0-G4"
+   },
+   {
+    "title": "Applied AI Architect, Digital Natives Business",
+    "location": "Munich, Germany",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R17: rejected"
+   },
+   {
+    "title": "Applied AI Architect, Partnerships",
+    "location": "San Francisco, CA | New York City, NY | Seattle, WA",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R17: rejected"
+   },
+   {
+    "title": "Applied AI Architect, Public Sector",
+    "location": "Washington, DC",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R17: rejected"
+   },
+   {
+    "title": "Applied AI Architect, Enterprise Tech",
+    "location": "San Francisco, CA | New York City, NY | Seattle, WA",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R17: rejected"
+   },
+   {
+    "title": "Applied AI Engineer, Enterprise",
+    "location": "Paris, France",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R17: rejected"
+   },
+   {
+    "title": "Applied AI Architect, Industries",
+    "location": "London, UK",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R17: rejected"
+   },
+   {
+    "title": "Applied AI Architect, Industries",
+    "location": "Milan, Italy",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R17: rejected"
+   },
+   {
+    "title": "Manager, Applied AI Engineer Specialists",
+    "location": "London, UK",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R2: rejected"
+   },
+   {
+    "title": "Applied AI Architect, Industries",
+    "location": "Munich, Germany",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R17: rejected"
+   },
+   {
+    "title": "Applied AI Engineer, Enterprise",
+    "location": "Munich, Germany",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R17: rejected (from the notes)"
+   },
+   {
+    "title": "Applied AI, Research Engineer",
+    "location": "San Francisco, CA | New York City, NY",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R17: rejected"
+   },
+   {
+    "title": "Manager of Applied AI Architecture, Commercial",
+    "location": "San Francisco, CA | New York City, NY",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R2: rejected"
+   },
+   {
+    "title": "Manager Applied AI Architecture, Healthcare & Life Sciences",
+    "location": "New York City, NY; San Francisco, CA | New York City, NY",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R2: rejected"
+   },
+   {
+    "title": "Applied AI Architect, Startups",
+    "location": "San Francisco, CA | New York City, NY",
+    "outcome": "propose",
+    "decided_by": null,
+    "reason": "passed G0-G4"
+   },
+   {
+    "title": "Applied AI Architect, Strategic Enterprise Tech",
+    "location": "San Francisco, CA | New York City, NY | Seattle, WA",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R17: rejected"
+   },
+   {
+    "title": "Applied AI Architect",
+    "location": "Mumbai, India",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R17: rejected"
+   },
+   {
+    "title": "Head of ASEAN, Applied AI",
+    "location": "Singapore",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R2: rejected"
+   },
+   {
+    "title": "Applied AI Architect, Partnerships",
+    "location": "Munich, Germany",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R17: rejected"
+   },
+   {
+    "title": "Applied AI Architects, Partner",
+    "location": "Seoul, South Korea",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R2: rejected"
+   },
+   {
+    "title": "Applied AI Architect, Startups",
+    "location": "London, UK",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R17: rejected"
+   },
+   {
+    "title": "Applied AI Engineer, Startups",
+    "location": "London, UK",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R17: rejected"
+   },
+   {
+    "title": "Applied AI Architect, Partnerships",
+    "location": "London, UK",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R17: rejected"
+   },
+   {
+    "title": "Applied AI Engineer, Beneficial Deployments, Life Sciences (Molecular Design)",
+    "location": "San Francisco, CA | New York City, NY",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R8: rejected"
+   },
+   {
+    "title": "Applied AI Architects, Partner",
+    "location": "Tokyo, Japan",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R2: rejected"
+   },
+   {
+    "title": "Applied AI Engineer, Beneficial Deployments (Lab Automation)",
+    "location": "London, UK",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R8: rejected (from the notes)"
+   },
+   {
+    "title": "Manager, Applied AI Engineering (Megas)",
+    "location": "San Francisco, CA",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R2: rejected"
+   },
+   {
+    "title": "Manager, Applied AI Architect",
+    "location": "Tokyo, Japan",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R2: rejected (from the notes)"
+   },
+   {
+    "title": "Applied AI Architect",
+    "location": "Bangalore, India",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R17: rejected (from the notes)"
+   },
+   {
+    "title": "Applied AI Engineer, Public Sector",
+    "location": "Washington, DC",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R17: rejected"
+   },
+   {
+    "title": "Applied AI Engineer, Beneficial Deployments (Clinical Development, Rare and Neglected Diseases)",
+    "location": "London, UK",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R8: rejected"
+   },
+   {
+    "title": "Applied AI Architect, Cyber Specialist",
+    "location": "San Francisco, CA | New York City, NY",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R17: rejected"
+   },
+   {
+    "title": "Manager of Applied AI Architecture, Startups",
+    "location": "San Francisco, CA | New York City, NY",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R2: rejected"
+   },
+   {
+    "title": "Applied AI Architect,  Beneficial Deployments (Life Sciences Community & Enablement)",
+    "location": "San Francisco, CA | New York City, NY",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R8: rejected (from the notes)"
+   },
+   {
+    "title": "Applied AI Architect, Partnerships",
+    "location": "Bangalore, India",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R17: rejected"
+   },
+   {
+    "title": "Applied AI Architect",
+    "location": "Sydney, Australia",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R17: rejected"
+   },
+   {
+    "title": "Manager, Applied AI Cyber Specialists",
+    "location": "San Francisco, CA | New York City, NY",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R2: rejected (from the notes)"
+   },
+   {
+    "title": "Applied AI Engineer, Startups (Life Sciences)",
+    "location": "San Francisco, CA | New York City, NY",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R8: rejected (from the notes)"
+   },
+   {
+    "title": "Applied AI Engineer, Startups (Physical AI)",
+    "location": "San Francisco, CA",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R17: rejected"
+   },
+   {
+    "title": "Applied AI Architect, Public Sector (State & Local Government)",
+    "location": "Boston, MA; New York City, NY; Remote-Friendly (Travel Required), United States; San Francisco, CA; Seattle, WA; Washington, DC",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R17: rejected"
+   },
+   {
+    "title": "Applied AI Architect, Public Sector (Federal Civilan)",
+    "location": "New York City, NY; San Francisco, CA; Washington, DC",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R17: rejected"
+   },
+   {
+    "title": "Head of Southern Europe & MEA, Applied AI",
+    "location": "Paris, France",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R2: rejected"
+   },
+   {
+    "title": "Applied AI Architect, Public Sector (GovTech)",
+    "location": "Boston, MA; New York City, NY; Remote-Friendly, United States; San Francisco, CA; Seattle, WA; Washington, DC",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R17: rejected"
+   },
+   {
+    "title": "Applied AI Architect ( Global Customers)",
+    "location": "Bangalore, India",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R17: rejected"
+   },
+   {
+    "title": "Applied AI Architect, Industries",
+    "location": "Zürich, CH",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R17: rejected"
+   },
+   {
+    "title": "Applied AI Architect, Beneficial Deployments (Global & Public Health)",
+    "location": "San Francisco, CA | New York City, NY",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R8: rejected"
+   },
+   {
+    "title": "Applied AI Architect, Partnerships",
+    "location": "Sydney, Australia",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R17: rejected"
+   },
+   {
+    "title": "Applied AI Architect, International Policy",
+    "location": "San Francisco, CA | New York City, NY",
+    "outcome": "defer",
+    "decided_by": "G1",
+    "reason": "not yet: liveness not checked in this run (unchecked: liveness budget used)"
+   },
+   {
+    "title": "Applied AI Architect, Democratic Partnerships",
+    "location": "San Francisco, CA | New York City, NY",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R17: rejected"
+   },
+   {
+    "title": "Recruiter, Applied AI",
+    "location": "San Francisco, CA | New York City, NY",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R2: rejected"
+   },
+   {
+    "title": "Applied AI Architect",
+    "location": "Seoul, South Korea",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R17: rejected"
+   },
+   {
+    "title": "Manager, Applied AI Architect",
+    "location": "Seoul, South Korea",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R2: rejected"
+   },
+   {
+    "title": "Applied AI Architect, Industries",
+    "location": "Paris, France",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R17: rejected"
+   },
+   {
+    "title": "Applied AI Engineer, Commercial",
+    "location": "San Francisco, CA",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R17: rejected"
+   },
+   {
+    "title": "Applied AI Architect, Beneficial Deployments (Non-Profits)",
+    "location": "San Francisco, CA | New York City, NY",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R8: rejected"
+   },
+   {
+    "title": "Applied AI Architect, Beneficial Deployment",
+    "location": "Bangalore, India",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R17: rejected"
+   },
+   {
+    "title": "Applied AI Architect, Beneficial Deployment",
+    "location": "Sydney, Australia",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R17: rejected"
+   },
+   {
+    "title": "Applied AI Architect, Technology Partnerships",
+    "location": "San Francisco, CA | New York City, NY",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R17: rejected"
+   },
+   {
+    "title": "Applied AI Architect, Industries",
+    "location": "London, UK",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R17: rejected"
+   },
+   {
+    "title": "Applied AI Architect, Beneficial Deployments (Global Education)",
+    "location": "London, UK",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R8: rejected"
+   },
+   {
+    "title": "Applied AI Engineering Manager, Beneficial Deployments,  Life Sciences (AI in Molecular Design)",
+    "location": "San Francisco, CA | New York City, NY",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R2: rejected"
+   },
+   {
+    "title": "Applied AI Architect, Cyber",
+    "location": "Tokyo, Japan",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R17: rejected"
+   },
+   {
+    "title": "Applied AI Architect, Cyber",
+    "location": "Seoul, South Korea",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R17: rejected"
+   },
+   {
+    "title": "Applied AI Architect, Cybersecurity",
+    "location": "Bangalore, India",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R17: rejected"
+   },
+   {
+    "title": "Applied AI Architect,Cybersecurity",
+    "location": "Singapore",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R17: rejected"
+   },
+   {
+    "title": "Applied AI Architect,Cybersecurity",
+    "location": "Sydney, Australia",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R17: rejected"
+   },
+   {
+    "title": "Manager, Applied AI, Beneficial Deployments (Global Education & Economic Mobility)",
+    "location": "San Francisco, CA | New York City, NY",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R2: rejected"
+   },
+   {
+    "title": "Applied AI Architect",
+    "location": "Tokyo, Japan",
+    "outcome": "skip",
+    "decided_by": "G0",
+    "reason": "FILTER.md R17: rejected"
+   }
+  ],
+  "seeded": [
+   {
+    "title": "Applied AI Engineer",
+    "location": "Boston, MA",
+    "text": "Python and SQL. 2+ years of experience building LLM applications.",
+    "outcome": "propose",
+    "decided_by": null,
+    "reason": "passed G0-G4"
+   },
+   {
+    "title": "AppliedAI Engineer",
+    "location": "Boston, MA",
+    "text": "Python and SQL. 2+ years of experience building LLM applications.",
+    "outcome": "propose",
+    "decided_by": null,
+    "reason": "passed G0-G4"
+   },
+   {
+    "title": "AppliedAI Specialist",
+    "location": "Boston, MA",
+    "text": "Python and SQL. 2+ years of experience building LLM applications.",
+    "outcome": "propose",
+    "decided_by": null,
+    "reason": "passed G0-G4"
+   }
+  ]
+ },
+ "H6": {
+  "real Dec 16 postings naming Azure / Fabric / Synapse / Power BI / .NET / C#": 34,
+  "by outcome": {
+   "defer": 7,
+   "skip": 27
+  },
+  "proposed or queued": [
+   {
+    "title": "Staff+ Software Engineer, Claude App Infrastructure",
+    "outcome": "defer",
+    "decided_by": "budget"
+   },
+   {
+    "title": "Staff + Senior Software Engineer, Inference Infrastructure",
+    "outcome": "defer",
+    "decided_by": "budget"
+   },
+   {
+    "title": "Staff+ Software Engineer, Capacity Engineering",
+    "outcome": "defer",
+    "decided_by": "budget"
+   },
+   {
+    "title": "Staff + Sr. Software Engineer, Cloud Inference",
+    "outcome": "defer",
+    "decided_by": "budget"
+   },
+   {
+    "title": "Staff + Sr. Software Engineer, Cloud Inference Launch Engineering",
+    "outcome": "defer",
+    "decided_by": "budget"
+   },
+   {
+    "title": "Staff + Sr. Software Engineer, Scaling",
+    "outcome": "defer",
+    "decided_by": "budget"
+   },
+   {
+    "title": "Staff+ Software Engineer, Platform Intelligence",
+    "outcome": "defer",
+    "decided_by": "budget"
+   }
+  ],
+  "seeded": [
+   {
+    "title": "Data Engineer",
+    "location": "Boston, MA",
+    "text": "Azure Data Factory, Azure Synapse, Microsoft Fabric and Power BI. 1+ years of experience.",
+    "outcome": "propose",
+    "decided_by": null,
+    "reason": "passed G0-G4"
+   },
+   {
+    "title": "Data Engineer",
+    "location": "Boston, MA",
+    "text": "Azure Data Factory, Azure Synapse, Microsoft Fabric, C# and .NET. 1+ years of experience.",
+    "outcome": "propose",
+    "decided_by": null,
+    "reason": "passed G0-G4"
+   }
+  ]
+ },
+ "proposed_in": {
+  "Applied AI Architect, Commercial": 1,
+  "Applied AI Architect, Startups": 2,
+  "Member of Technical Staff (GTM Engineer, Growth)": 3,
+  "Member of Technical Staff (Software Engineer, Computer Growth)": 4,
+  "Member of Technical Staff (Software Engineer, Training Infrastructure)": 5,
+  "Business Systems Engineer": 6,
+  "Member of Technical Staff (Site Reliability Engineer, Cloud Infrastructure)": 7,
+  "Member of Technical Staff, AI Products (Early Career - Industry)": 8,
+  "AI Infrastructure Operations, Demand Planning": 9,
+  "Research Engineer / Scientist, Pretraining": 10,
+  "Software Engineer, Infrastructure Security": 11,
+  "Research Engineer, Notion Labs": 12,
+  "Integrations Engineer, GTM Systems": 13,
+  "Product Engineer, Finetuning": 14,
+  "Legal Operations Engineer": 15
+ }
+}

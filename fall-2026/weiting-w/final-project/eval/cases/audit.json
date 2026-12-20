@@ -1,0 +1,86 @@
+[
+  {
+    "id": "audit-04a",
+    "category": "animator_param",
+    "description": "StringToHash inside SetBool, correct name",
+    "csharp": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class CaseUnderTest : MonoBehaviour\n{\n    Animator animator; Material mat; PlayerInput input;\n    void Run(Collider other)\n    {\n        animator.SetBool(Animator.StringToHash(\"IsGrounded\"), true);\n    }\n}\n",
+    "expected": [],
+    "failure_case": false
+  },
+  {
+    "id": "audit-04b",
+    "category": "shader_prop",
+    "description": "PropertyToID inside SetFloat, typo",
+    "csharp": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class CaseUnderTest : MonoBehaviour\n{\n    Animator animator; Material mat; PlayerInput input;\n    void Run(Collider other)\n    {\n        mat.SetFloat(Shader.PropertyToID(\"_RimPowr\"), 2f);\n    }\n}\n",
+    "expected": [
+      {
+        "kind": "shader_prop",
+        "name": "_RimPowr",
+        "verdict": "error",
+        "fix": "_RimPower"
+      }
+    ],
+    "failure_case": false
+  },
+  {
+    "id": "audit-05a",
+    "category": "animator_param",
+    "description": "a const string with a typo",
+    "csharp": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class CaseUnderTest : MonoBehaviour\n{\n    Animator animator; Material mat; PlayerInput input;\n    void Run(Collider other)\n    {\n        const string P = \"Jmup\"; animator.SetTrigger(P);\n    }\n}\n",
+    "expected": [
+      {
+        "kind": "animator_param",
+        "name": "Jmup",
+        "verdict": "error",
+        "fix": "Jump"
+      }
+    ],
+    "failure_case": false
+  },
+  {
+    "id": "audit-05b",
+    "category": "tag",
+    "description": "a constant from another class: listed, not a finding",
+    "csharp": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class CaseUnderTest : MonoBehaviour\n{\n    Animator animator; Material mat; PlayerInput input;\n    void Run(Collider other)\n    {\n        if (other.CompareTag(Tags.Player)) { }\n    }\n}\n",
+    "expected": [],
+    "failure_case": false
+  },
+  {
+    "id": "audit-12",
+    "category": "input_action",
+    "description": "different case in FindAction",
+    "csharp": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class CaseUnderTest : MonoBehaviour\n{\n    Animator animator; Material mat; PlayerInput input;\n    void Run(Collider other)\n    {\n        var a = input.actions.FindAction(\"fire\");\n    }\n}\n",
+    "expected": [],
+    "failure_case": false
+  },
+  {
+    "id": "audit-15a",
+    "category": "tag",
+    "description": "FindGameObjectWithTag (singular) with a typo",
+    "csharp": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class CaseUnderTest : MonoBehaviour\n{\n    Animator animator; Material mat; PlayerInput input;\n    void Run(Collider other)\n    {\n        var g = GameObject.FindGameObjectWithTag(\"Plyer\");\n    }\n}\n",
+    "expected": [
+      {
+        "kind": "tag",
+        "name": "Plyer",
+        "verdict": "error",
+        "fix": "Player"
+      }
+    ],
+    "failure_case": false
+  },
+  {
+    "id": "audit-15b",
+    "category": "shader_prop",
+    "description": "Material.SetInteger with a typo",
+    "csharp": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class CaseUnderTest : MonoBehaviour\n{\n    Animator animator; Material mat; PlayerInput input;\n    void Run(Collider other)\n    {\n        mat.SetInteger(\"_RimPowr\", 1);\n    }\n}\n",
+    "expected": [
+      {
+        "kind": "shader_prop",
+        "name": "_RimPowr",
+        "verdict": "error",
+        "fix": "_RimPower"
+      }
+    ],
+    "failure_case": false
+  }
+]

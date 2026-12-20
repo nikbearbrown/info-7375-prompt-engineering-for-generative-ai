@@ -1,0 +1,281 @@
+{
+  "about": "Claims the JS5 report and packet make, each with the check that recomputes it from committed records. Drafted by Claude from the records; the owner decides which unsupported claim is removed (set \"removed\": {\"by\", \"on\", \"why\"}).",
+  "claims": [
+    {
+      "id": "C-01",
+      "text": "The supervised run fetched 1092 postings from the four boards; the v0.3 filter skipped 1054 of them, a skip rate of 96.5%.",
+      "check": "run_counts",
+      "args": {
+        "proposal": "data/js5/proposals/P-20261213T211731Z.json",
+        "fetch": "data/js5/runs/2026-12-13T21-17-31Z/fetch.json"
+      },
+      "expect": {
+        "fetched": "1092",
+        "skipped": "1054",
+        "skip_rate": "96.5%",
+        "stats_agree": "True"
+      },
+      "records": [
+        "data/js5/proposals/P-20261213T211731Z.json",
+        "data/js5/runs/2026-12-13T21-17-31Z/fetch.json",
+        "data/js5/runs/2026-12-13T21-17-31Z/raw/greenhouse-stripe.json",
+        "data/js5/runs/2026-12-13T21-17-31Z/raw/greenhouse-figma.json",
+        "data/js5/runs/2026-12-13T21-17-31Z/raw/ashby-ramp.json",
+        "data/js5/runs/2026-12-13T21-17-31Z/raw/ashby-linear.json"
+      ]
+    },
+    {
+      "id": "C-02",
+      "text": "Of the 38 postings the filter kept, the proposal holds the top 10 and 28 are queued NOT REVIEWED.",
+      "check": "run_counts",
+      "args": {
+        "proposal": "data/js5/proposals/P-20261213T211731Z.json",
+        "fetch": "data/js5/runs/2026-12-13T21-17-31Z/fetch.json"
+      },
+      "expect": {
+        "kept": "38",
+        "in_proposal": "10",
+        "queued": "28"
+      },
+      "records": [
+        "data/js5/proposals/P-20261213T211731Z.json",
+        "data/js5/runs/2026-12-13T21-17-31Z/fetch.json",
+        "data/js5/runs/2026-12-13T21-17-31Z/raw/greenhouse-stripe.json",
+        "data/js5/runs/2026-12-13T21-17-31Z/raw/greenhouse-figma.json",
+        "data/js5/runs/2026-12-13T21-17-31Z/raw/ashby-ramp.json",
+        "data/js5/runs/2026-12-13T21-17-31Z/raw/ashby-linear.json"
+      ]
+    },
+    {
+      "id": "C-03",
+      "text": "Every posting in proposal P-20261213T211731Z was listed on its board when the independent checker ran at 2026-12-13T21:18:14Z (10/10, 0 with changed fields), and the checker's recomputed fingerprint matched; outcome ok.",
+      "check": "proposal_listed",
+      "args": {
+        "proposal": "data/js5/proposals/P-20261213T211731Z.json",
+        "verification": "data/js5/verifications/c6d420b16a68/2026-12-13T21-18-14+00-00.json"
+      },
+      "expect": {
+        "listed": "10/10",
+        "changed": "0",
+        "verified_at": "2026-12-13T21:18:14Z",
+        "fingerprint_matches": "True",
+        "outcome": "ok"
+      },
+      "records": [
+        "data/js5/proposals/P-20261213T211731Z.json",
+        "data/js5/verifications/c6d420b16a68/2026-12-13T21-18-14+00-00.json"
+      ]
+    },
+    {
+      "id": "C-04",
+      "text": "Shubham Bagwe approved that proposal as a human at an interactive terminal at 2026-12-13T21:23:08Z, inside 1 h of verification and 2 h of the fetch; the approval lasts 24 h and the record keeps only the tty.",
+      "check": "owner_approval",
+      "args": {
+        "proposal": "data/js5/proposals/P-20261213T211731Z.json"
+      },
+      "expect": {
+        "actor": "human",
+        "approver": "Shubham Bagwe",
+        "decided_at": "2026-12-13T21:23:08Z",
+        "terminal_fields": "tty",
+        "within_1h_of_verification": "True",
+        "within_2h_of_fetch": "True",
+        "expires_after_24h": "True"
+      },
+      "records": [
+        "data/js5/proposals/P-20261213T211731Z.json",
+        "data/js5/decisions.jsonl",
+        "data/js5/verifications/c6d420b16a68/2026-12-13T21-18-14+00-00.json"
+      ]
+    },
+    {
+      "id": "C-05",
+      "text": "The decision log holds 3 records, all by a human, and its hash chain is intact.",
+      "check": "hash_chain",
+      "args": {},
+      "expect": {
+        "records": "3",
+        "human": "3",
+        "intact": "True"
+      },
+      "records": [
+        "data/js5/decisions.jsonl"
+      ]
+    },
+    {
+      "id": "C-06",
+      "text": "On the five-posting evaluation set the raw agent skipped 1/5, the final skip rate after the independent liveness check was 60%, the agent's behaviour matched the predictions 5/5, and 2 false positives remain: two of the three C4 hard negatives (the third, §5.3, was skipped only because it had been delisted).",
+      "check": "eval_summary",
+      "args": {
+        "result": "data/js5/eval/2026-12-13T04-32-58Z/result.json"
+      },
+      "expect": {
+        "agent_skipped": "1/5",
+        "final_skip_rate": "60%",
+        "predictions_held": "5/5",
+        "false_positives": "2"
+      },
+      "records": [
+        "data/js5/eval/2026-12-13T04-32-58Z/result.json",
+        "data/js5/eval_set.json"
+      ]
+    },
+    {
+      "id": "C-07",
+      "text": "FAILURE_PREDICTION.md was committed in 60b636a8 before the controlled failure was triggered, is unchanged since, and its SHA-256 is stamped in the failure record.",
+      "check": "committed_before",
+      "args": {
+        "file": "FAILURE_PREDICTION.md",
+        "record": "data/js5/failure/2026-12-13T04-33-19Z/record.json",
+        "record_sha": "prediction_sha256"
+      },
+      "expect": {
+        "added_in": "60b636a",
+        "before_trigger": "True",
+        "unchanged_since": "True",
+        "sha_in_record": "True"
+      },
+      "records": [
+        "FAILURE_PREDICTION.md",
+        "data/js5/failure/2026-12-13T04-33-19Z/record.json"
+      ]
+    },
+    {
+      "id": "C-08",
+      "text": "In the pre-registered controlled failure the planted stale Ramp posting landed in the queue (NOT REVIEWED), not the proposal; the independent checker found it missing but its outcome stayed ok, and the gate allowed approval; the owner then refused the posting.",
+      "check": "failure_run",
+      "args": {
+        "record": "data/js5/failure/2026-12-13T04-33-19Z/record.json"
+      },
+      "expect": {
+        "planted_in": "queue",
+        "checker_liveness": "missing",
+        "checker_outcome": "ok",
+        "gate": "allowed",
+        "owner_refused_after": "True"
+      },
+      "records": [
+        "data/js5/failure/2026-12-13T04-33-19Z/record.json",
+        "data/js5/decisions.jsonl"
+      ]
+    },
+    {
+      "id": "C-09",
+      "text": "In the submitted history, the note for the isolated trigger was first committed in a508c5d, together with that run's results, so this history cannot show that the note was written before the run; it is unchanged since.",
+      "check": "committed_before",
+      "args": {
+        "file": "docs/js5/ISOLATED_TRIGGER.md",
+        "record": "data/js5/failure/2026-12-13T21-36-22Z/record.json"
+      },
+      "expect": {
+        "added_in": "a508c5d",
+        "before_trigger": "False",
+        "unchanged_since": "True"
+      },
+      "records": [
+        "docs/js5/ISOLATED_TRIGGER.md",
+        "data/js5/failure/2026-12-13T21-36-22Z/record.json"
+      ]
+    },
+    {
+      "id": "C-10",
+      "text": "In the isolated trigger the planted stale posting was in the proposal; the independent checker found it missing, its outcome was contradicted, the gate blocked approval, and the owner refused the posting.",
+      "check": "failure_run",
+      "args": {
+        "record": "data/js5/failure/2026-12-13T21-36-22Z/record.json"
+      },
+      "expect": {
+        "planted_in": "proposal",
+        "checker_liveness": "missing",
+        "checker_outcome": "contradicted",
+        "gate": "blocked",
+        "owner_refused_after": "True"
+      },
+      "records": [
+        "data/js5/failure/2026-12-13T21-36-22Z/record.json",
+        "data/js5/decisions.jsonl"
+      ]
+    },
+    {
+      "id": "C-11",
+      "text": "The full test suite of the development repository, where this project is built, passed: 1,223 tests (JUnit record of the run at 21:52:24 UTC on 2026-12-13). This folder holds only the tests/js4 and tests/js5 part of that suite.",
+      "check": "junit_summary",
+      "records": [
+        "data/js5/tests/pytest.xml"
+      ],
+      "args": {
+        "junit": "data/js5/tests/pytest.xml"
+      },
+      "expect": {
+        "tests": "1,223",
+        "all_passed": "True"
+      }
+    },
+    {
+      "id": "C-12",
+      "text": "An approval attempted from Claude Code's non-interactive shell was refused and recorded nothing.",
+      "check": null,
+      "records": [],
+      "args": {},
+      "expect": {},
+      "removed": {
+        "by": "Shubham Bagwe",
+        "on": "2026-12-13",
+        "why": "The event occurred in Claude's scratch folder and has no committed project record. I am removing it rather than presenting an unverifiable event as evidence."
+      }
+    },
+    {
+      "id": "C-13",
+      "text": "All 10 postings in proposal P-20261213T211731Z were independently verified as listed at 21:18:14 UTC on December 13, 2026.",
+      "check": "proposal_listed",
+      "records": [
+        "data/js5/proposals/P-20261213T211731Z.json",
+        "data/js5/verifications/c6d420b16a68/2026-12-13T21-18-14+00-00.json"
+      ],
+      "args": {
+        "proposal": "data/js5/proposals/P-20261213T211731Z.json",
+        "verification": "data/js5/verifications/c6d420b16a68/2026-12-13T21-18-14+00-00.json"
+      },
+      "expect": {
+        "n_listed": "10",
+        "all_listed": "True",
+        "verified_time": "21:18:14"
+      }
+    },
+    {
+      "id": "C-14",
+      "text": "Of the 10 postings in the approved proposal, 6 have a contradicted C4 experience claim and 10 have sponsorship (C5) UNKNOWN.",
+      "check": "proposal_labels",
+      "records": [
+        "data/js5/proposals/P-20261213T211731Z.json"
+      ],
+      "args": {
+        "proposal": "data/js5/proposals/P-20261213T211731Z.json"
+      },
+      "expect": {
+        "postings": "10",
+        "c4_contradicted": "6",
+        "c5_unknown": "10"
+      }
+    },
+    {
+      "id": "C-15",
+      "text": "The approved proposal includes ashby/ramp/7bfa613e-151c-469b-9973-c89ee3d14838, the §5.5 hard negative that the evaluation set expects to SKIP.",
+      "check": "proposal_labels",
+      "records": [
+        "data/js5/proposals/P-20261213T211731Z.json",
+        "data/js5/eval_set.json"
+      ],
+      "args": {
+        "proposal": "data/js5/proposals/P-20261213T211731Z.json",
+        "key": "ashby/ramp/7bfa613e-151c-469b-9973-c89ee3d14838",
+        "eval_set": "data/js5/eval_set.json"
+      },
+      "expect": {
+        "in_proposal": "True",
+        "eval_section": "§5.5",
+        "eval_expected": "SKIP"
+      }
+    }
+  ]
+}

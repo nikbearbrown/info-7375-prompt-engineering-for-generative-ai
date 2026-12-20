@@ -1,0 +1,88 @@
+{
+  "stop_reason": "completed",
+  "calls": 3,
+  "prompt_version": "v2",
+  "prompt_sha256": "058ae70ac25d2b67bd50a26cd0af55d78328a31feaed8343bd77e593b19f68d4",
+  "incidents": {
+    "dev-02": [
+      {
+        "run": 1,
+        "answer": {
+          "cause": "db_slow",
+          "cited_lines": [
+            13,
+            14,
+            17,
+            21,
+            27
+          ],
+          "reason": "From line 13 on, every failing /orders request in api is a database query cancelled by the statement timeout after about 2 s, and the gateway 502s at lines 24-40 only follow from those api 503s."
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": true,
+          "cause": true,
+          "abstention": null,
+          "passed": true,
+          "seen": true
+        }
+      },
+      {
+        "run": 2,
+        "answer": {
+          "cause": "db_slow",
+          "cited_lines": [
+            13,
+            14,
+            17,
+            21,
+            27
+          ],
+          "reason": "Every api /orders request fails after about 2 s because its database query is canceled by a statement timeout, and the gateway's 503s and 502s are only downstream symptoms of that."
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": true,
+          "cause": true,
+          "abstention": null,
+          "passed": true,
+          "seen": true
+        }
+      },
+      {
+        "run": 3,
+        "answer": {
+          "cause": "db_slow",
+          "cited_lines": [
+            13,
+            14,
+            17,
+            21,
+            27
+          ],
+          "reason": "The api's GET /orders database queries keep getting canceled by the statement timeout at about 2000 ms, and the gateway's 503 retries and 502 errors are symptoms of that."
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": true,
+          "cause": true,
+          "abstention": null,
+          "passed": true,
+          "seen": true
+        }
+      }
+    ]
+  },
+  "review": {
+    "dev-02": []
+  }
+}

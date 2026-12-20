@@ -1,0 +1,37 @@
+01:44:42.850 api: INFO POST /checkout 201 in 30 ms
+01:44:42.851 api: INFO POST /checkout 201 in 32 ms
+01:44:42.852 gateway: INFO POST /checkout -> 201
+01:44:42.852 gateway: INFO POST /checkout -> 201
+01:44:42.880 api: INFO GET /orders 200 in 1 ms
+01:44:42.881 gateway: INFO GET /orders -> 200
+01:44:42.881 api: INFO GET /orders 200 in 1 ms
+01:44:42.882 gateway: INFO GET /orders -> 200
+01:44:42.901 api: INFO GET /orders 200 in 0 ms
+01:44:42.902 api: INFO GET /orders 200 in 0 ms
+01:44:42.903 gateway: INFO GET /orders -> 200
+01:44:42.903 gateway: INFO GET /orders -> 200
+01:44:43.406 gateway: INFO GET /orders -> 200
+01:44:43.406 api: INFO GET /orders 200 in 1 ms
+01:44:44.415 api: ERROR GET /orders 503 after 1001 ms: no db connection available: couldn't get a connection after 1.00 sec
+01:44:44.416 api: ERROR GET /report 503 after 1003 ms: no db connection available: couldn't get a connection after 1.00 sec
+01:44:44.417 api: ERROR GET /report 503 after 1003 ms: no db connection available: couldn't get a connection after 1.00 sec
+01:44:44.417 api: ERROR GET /report 503 after 1003 ms: no db connection available: couldn't get a connection after 1.00 sec
+01:44:44.418 gateway: WARNING upstream api returned 503 for GET /orders (attempt 1/1)
+01:44:44.418 gateway: ERROR GET /orders -> 502 Bad Gateway after 1 attempt(s)
+01:44:44.431 gateway: WARNING upstream api returned 503 for GET /report (attempt 1/1)
+01:44:44.431 gateway: ERROR GET /report -> 502 Bad Gateway after 1 attempt(s)
+01:44:44.432 api: ERROR GET /orders 503 after 1002 ms: no db connection available: couldn't get a connection after 1.00 sec
+01:44:44.433 gateway: WARNING upstream api returned 503 for GET /report (attempt 1/1)
+01:44:44.433 gateway: ERROR GET /report -> 502 Bad Gateway after 1 attempt(s)
+01:44:44.435 gateway: WARNING upstream api returned 503 for GET /report (attempt 1/1)
+01:44:44.435 gateway: ERROR GET /report -> 502 Bad Gateway after 1 attempt(s)
+01:44:44.435 gateway: WARNING upstream api returned 503 for GET /orders (attempt 1/1)
+01:44:44.435 gateway: ERROR GET /orders -> 502 Bad Gateway after 1 attempt(s)
+01:44:44.907 api: INFO GET /report 200 in 1504 ms
+01:44:44.909 gateway: INFO GET /report -> 200
+01:44:44.909 api: INFO GET /orders 200 in 458 ms
+01:44:44.910 api: INFO GET /orders 200 in 459 ms
+01:44:44.911 gateway: INFO GET /orders -> 200
+01:44:44.912 gateway: INFO GET /orders -> 200
+01:44:44.913 api: INFO GET /report 200 in 1503 ms
+01:44:44.914 gateway: INFO GET /report -> 200

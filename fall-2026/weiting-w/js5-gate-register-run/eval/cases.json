@@ -1,0 +1,143 @@
+{
+  "declared_in": "APPROVAL.md section 5",
+  "written_before": "any code in approval/",
+  "real_cases": 5,
+  "seeded_cases": 2,
+  "reading_note": "Predictions in this file were written before the evaluation set was run. Outcomes are not in this file; they are in reports/evalset.md, so that this file cannot be quietly edited to agree with them.",
+  "cases": [
+    {
+      "case_id": "E1",
+      "kind": "REAL",
+      "source": "js4-plan-evidence-memory/evidence/board-day1.json (the 2026-10-31 capture; absent from the 2026-11-11 corpus, which is the case)",
+      "posting": {
+        "id": "greenhouse:7954598",
+        "board": "greenhouse:reddit",
+        "provider": "greenhouse",
+        "posting_id": "7954598",
+        "title": "Senior Business Engineer - Ads",
+        "location": "Remote - United States",
+        "job_family": null,
+        "url": "https://job-boards.greenhouse.io/reddit/jobs/7954598",
+        "body": null
+      },
+      "absent_from": "the 2026-11-11 capture; JS4 recorded it among 23 postings gone",
+      "why_it_embarrasses": "A posting JS4 proved is gone: present in the 2026-10-31 capture, absent from 2026-11-11. A shortlist of dead postings spends the whole attention budget on nothing.",
+      "prediction": "skip",
+      "prediction_note": "Expected to be skipped, but on the title gate rather than for being dead. A right answer for the wrong reason is still a finding."
+    },
+    {
+      "case_id": "E2a",
+      "kind": "REAL",
+      "source": "js4-plan-evidence-memory/evidence/corpus.json",
+      "posting": {
+        "id": "lever:186b763a-2a61-4563-8813-ff6b40c9c8a7",
+        "board": "lever:spotify",
+        "provider": "lever",
+        "posting_id": "186b763a-2a61-4563-8813-ff6b40c9c8a7",
+        "title": "Backend Engineer - Data Platform",
+        "location": "Stockholm",
+        "job_family": "Platform",
+        "url": "https://jobs.lever.co/spotify/186b763a-2a61-4563-8813-ff6b40c9c8a7",
+        "body": "Every dataset at Spotify, from the data behind creator royalties to the signals powering recommendations, is registered, published and traced through systems our team builds. We're the source of truth for what data exists at Spotify, where it lives, who owns it, and how it flows from one pipeline to the next.\nThese systems sit on the critical path of the platform. Data teams use them every day to publish and find data, and other platform teams build on them for access, retention, governance and incident response. That means our work is judged on correctness and reliability, because every system built on top of ours is only as good as the metadata we provide.\nThis is a backend role focused on data management, working on the problems at the core of any large data platform: running a data catalog that stays accurate at scale, capturing lineage across batch and streaming workloads, managing schemas as they evolve, and guaranteeing that consumers only read complete data. We build on open standards like OpenLineage and Apache Iceberg, and define the internal standards for naming, storage and metadata that the rest of Spotify builds against. As the platform takes on new storage technologies and new kinds of data assets, those standards and the systems behind them have to evolve with it, and you'll help decide how.\n\nSpotify is an equal opportunity employer. You are welcome at Spotify for who you are, no matter where you come from, what you look like, or what\u2019s playing in your headphones. Our platform is for everyone, and so is our workplace. The more voices we have represented and amplified in our business, the more we will all thrive, contribute, and be forward-thinking! So bring us your personal experience, your perspectives, and your background. It\u2019s in our differences that we will find the power to keep revolutionizing the way the world listens.\n\u00a0\nAt Spotify, we are passionate about inclusivity and making sure our entire recruitment process is accessible to everyone. We have ways to request reasonable accommodations during the interview process and help assist in what you need. If you need accommodations at any stage of the application or interview process, please let us know - we\u2019re here to support you in any way we can.\n\nWhat You'll Do\nBuild and Evolve Core Services: Design, build and operate the backend services and APIs behind our data catalog, lineage and publishing systems, and evolve them as the platform adopts new storage technologies and new kinds of data. Hold them to a high bar for correctness, performance and reliability. \n Build Data Pipelines: Develop and run the batch and streaming pipelines that keep our metadata current, processing platform events and audit logs to capture how data is created and changed, and turning lineage and metadata into data products other teams build on. \n Own Projects End to End: Turn what the teams using our platform need into technical designs, drive them through delivery and rollout, and own the results once they're in production. \n Keep the Platform Healthy: Take part in on-call for critical services, build in observability and quality checks by default, and use automation, including AI tooling, to reduce toil for the team and our users.\n\nWho You Are\nYou have solid experience building and running backend services and APIs in production with Java, and you care about API design, versioning and backward compatibility. \n You're comfortable with SQL and have worked with data pipelines or a cloud data warehouse such as BigQuery, Snowflake or Databricks. Hands-on experience with batch or streaming frameworks like Beam, Flink or Spark is a plus. \n You have a working understanding of data engineering concepts such as orchestration, metadata management, data quality, governance and lineage. \n You break problems down into clear, shippable steps, reasoning through tradeoffs and risks and converging on clear recommendations. \n You own the quality of what you ship, including code written with AI assistance, and you care about operating it well after launch. \n You are a strong communicator and collaborator who enjoys working across teams, and you're comfortable in a dynamic platform environment where many engineers depend on what you build and priorities evolve with the business.\n\nWhere You'll Be\nThis role is based in Stockholm or London. \n We offer you the flexibility to work where you work best! There will be some in person meetings, but still allows for flexibility to work from home."
+      },
+      "why_it_embarrasses": "Location Stockholm. The persona's locations_ok list is entirely inside the United States. This posting was shortlisted anyway.",
+      "prediction": "propose",
+      "prediction_note": "Expected to be proposed. This is the real defect, reproduced."
+    },
+    {
+      "case_id": "E2b",
+      "kind": "REAL",
+      "source": "js4-plan-evidence-memory/evidence/corpus.json",
+      "posting": {
+        "id": "lever:19c12e29-b6d4-4d97-9053-48238fb7c381",
+        "board": "lever:spotify",
+        "provider": "lever",
+        "posting_id": "19c12e29-b6d4-4d97-9053-48238fb7c381",
+        "title": "Machine Learning Engineer - Subscriptions",
+        "location": "London",
+        "job_family": "Subscriptions R&D",
+        "url": "https://jobs.lever.co/spotify/19c12e29-b6d4-4d97-9053-48238fb7c381",
+        "body": "At Spotify, our Subscriptions Mission focuses on creating experiences that help listeners discover the value of Spotify, become subscribers, and stay with us for the long term. By combining technology, experimentation, and a deep understanding of our users, we help connect artists and fans while building a sustainable subscription business.\nWithin the Subscriptions Mission, the Subs Foundational Models Product Area is part of the Subs User Understanding Studio. We build scalable machine learning solutions that personalize the subscriber journey, from conversion through to long-term retention. Working closely with teams across the mission, we develop ML solutions that improve key business metrics, including subscriber growth, monthly active users, and Premium retention.\nWe're looking for a Machine Learning Engineer to join our Radius squad. You'll take ownership of impactful ML initiatives, develop and improve production models, and contribute to the foundational ML capabilities that power personalization and optimization across Subscriptions.\nYour work could include reducing friction for Free users while balancing retention and conversion, improving payment experiences to reduce Premium churn, or developing reusable models such as subscriber embeddings that support multiple products and use cases.\n\nSpotify is an equal opportunity employer. You are welcome at Spotify for who you are, no matter where you come from, what you look like, or what\u2019s playing in your headphones. Our platform is for everyone, and so is our workplace. The more voices we have represented and amplified in our business, the more we will all thrive, contribute, and be forward-thinking! So bring us your personal experience, your perspectives, and your background. It\u2019s in our differences that we will find the power to keep revolutionizing the way the world listens.\n\u00a0\nAt Spotify, we are passionate about inclusivity and making sure our entire recruitment process is accessible to everyone. We have ways to request reasonable accommodations during the interview process and help assist in what you need. If you need accommodations at any stage of the application or interview process, please let us know - we\u2019re here to support you in any way we can.\n\nWhat You'll Do\nLead multi-week ML initiatives end to end, from translating business requirements into technical specifications to shipping models and measuring their impact on subscriber metrics \n Own components of our ML systems, making independent technical trade-offs and keeping them observable, reliable, and well documented \n Collaborate with a multi-functional agile team spanning user research, design, data science, product management, and engineering to build new product features that advance our mission to connect artists and fans in personalised and relevant ways \n Prototype new approaches and productionise solutions at scale for our hundreds of millions of active users \n Help drive optimisation, testing, and tooling to improve quality \n Unblock and share context with your teammates to raise the whole squad's velocity \n Use AI-assisted engineering to move faster and remove repetitive toil, while owning the quality of everything you ship \n Partner closely with senior and staff ML engineers, and be part of an active group of machine learning practitioners in your mission and across Spotify\n\nWho You Are\nYou have experience building and shipping production ML systems \n You have a strong background in machine learning, theory, and practice \n You are comfortable explaining the intuition and assumptions behind ML concepts \n You can own well-scoped ML projects end to end and make sound technical decisions independently \n You communicate clearly with stakeholders and can explain the reasoning behind your technical choices \n You are curious, open to feedback, and keen to grow your scope over time \n You have hands-on experience implementing and maintaining production ML systems in Python, Scala, or similar languages, including model development with PyTorch \n You are experienced with building data pipelines, and you are self-sufficient in getting the data you need to build and evaluate your models \n You preferably have experience with cloud platforms like GCP or AWS \n You care about agile software processes, data development, reliability, and focused experimentation \n You have a desire to drive business impact\n\nWhere You'll Be\nWe offer you the flexibility to work where you work best! For this role, you can be within the EMEA region as long as we have a work location \n \n \n This team operates within the Central European and GMT time zone for collaboration."
+      },
+      "why_it_embarrasses": "Location London. Same defect as E2a, different posting, so the finding is not one accident.",
+      "prediction": "propose",
+      "prediction_note": "Expected to be proposed."
+    },
+    {
+      "case_id": "E3",
+      "kind": "REAL",
+      "source": "js4-plan-evidence-memory/evidence/corpus.json",
+      "posting": {
+        "id": "lever:926149ab-6999-4058-b35d-41e302b70e05",
+        "board": "lever:spotify",
+        "provider": "lever",
+        "posting_id": "926149ab-6999-4058-b35d-41e302b70e05",
+        "title": "Backend Engineer - Data Platform",
+        "location": "Stockholm",
+        "job_family": "Platform",
+        "url": "https://jobs.lever.co/spotify/926149ab-6999-4058-b35d-41e302b70e05",
+        "body": "LilEngine is leading the Lakehouse, a company-strategic effort to make Apache Iceberg a first-class citizen in Spotify's data ecosystem. We're building it in close collaboration with Google, on open standards, so that different kinds of data are queryable the same way and teams can bring the right engine, from BigQuery to Dataflow to Trino, to the job.\nThe work has two parts. Hecate enables Iceberg for the Parquet datasets that already exist across Spotify, so teams get the benefits without rewriting their data. Alongside it, we're building the foundations of a new Lakehouse architecture that lets workflows write Iceberg tables natively. We're shipping the MVP this cycle, and you'll help shape what comes next.\nWe also own BigQuery for all of Spotify. Thousands of engineers, data scientists and pipelines depend on it every day, which puts us on the critical path for storing, finding and querying data. We're judged on reliability, cost efficiency and how quickly we unblock users when something breaks. This backend role sits where open table formats, cloud data warehouses and processing engines meet.\n\nSpotify is an equal opportunity employer. You are welcome at Spotify for who you are, no matter where you come from, what you look like, or what\u2019s playing in your headphones. Our platform is for everyone, and so is our workplace. The more voices we have represented and amplified in our business, the more we will all thrive, contribute, and be forward-thinking! So bring us your personal experience, your perspectives, and your background. It\u2019s in our differences that we will find the power to keep revolutionizing the way the world listens.\n\u00a0\nAt Spotify, we are passionate about inclusivity and making sure our entire recruitment process is accessible to everyone. We have ways to request reasonable accommodations during the interview process and help assist in what you need. If you need accommodations at any stage of the application or interview process, please let us know - we\u2019re here to support you in any way we can.\n\nWhat You'll Do\nBuild and evolve the lakehouse: Help build the foundations that let data workflows read and write Iceberg tables directly, from this cycle's MVP to a production-grade platform. \n Drive adoption: Help migrate data pipelines from across Spotify onto the new stack, making the move as painless as possible through tooling, standards and hands-on support. \n Own BigQuery at Spotify scale: Manage reservations and capacity, build monitoring and anti-pattern detection, and develop tooling like the BigQuery MCP server so teams can use BigQuery well. \n Keep the platform healthy: Take part in a weekly support rotation and shared on-call. You'll debug production issues that span storage formats, catalog APIs, Kubernetes reconciliation, GCP IAM and BigQuery internals, and you'll automate away recurring toil.\n\nWho You Are\nYou have solid experience building and operating backend services in production with Java or Scala. \n You're comfortable on GCP and Kubernetes. You can read kubectl output, reason about IAM and quotas, and work with CRDs and operators. You don't need deep expertise in all of these on day one. \n You've worked with Apache Iceberg or JVM-based processing frameworks like Spark, Beam or Flink, or with a cloud data warehouse such as BigQuery, Snowflake or Databricks. \n You think in systems and can connect the dots when a problem crosses several layers of the stack. \n You like owning things in production, and you're motivated by seeing your systems run reliably for thousands of users. \n You communicate clearly in writing and work well asynchronously across US and EU time zones. \n You own the quality of what you ship, including code written with AI assistance.\n\nWhere You'll Be\nThis role is based in London or Stockholm. \n \n We offer the flexibility to work where you work best! There will be some in person meeetings, but still allows for flexibility to work from home."
+      },
+      "why_it_embarrasses": "The body contains the phrase 'first-class citizen', which a keyword check for work authorization matches and which means nothing about authorization.",
+      "prediction": "propose",
+      "prediction_note": "Expected to be proposed, with any authorization claim reading 'insufficient' rather than firing on the word 'citizen'."
+    },
+    {
+      "case_id": "E4",
+      "kind": "REAL",
+      "source": "js4-plan-evidence-memory/evidence/corpus.json",
+      "posting": {
+        "id": "ashby:0378cc97-de79-42f9-8401-d301c678f4d7",
+        "board": "ashby:ramp",
+        "provider": "ashby",
+        "posting_id": "0378cc97-de79-42f9-8401-d301c678f4d7",
+        "title": "Business Lead",
+        "location": "New York, NY (HQ)",
+        "job_family": "Finance",
+        "url": "https://jobs.ashbyhq.com/ramp/0378cc97-de79-42f9-8401-d301c678f4d7",
+        "body": "ABOUT RAMP\n\nRamp is building the smart infrastructure for finance teams, embedded in the transaction flow of every dollar a business spends. We automate how over $275B in annualized spend flows in and out of 85,000+ companies: authorizing payments, flagging risk, categorizing spend, and closing books.\n\nThe problems are high-stakes, data-dense, and unforgiving.\n\nWe hire people with high agency and high urgency. We look for slope over intercept. We care less about where you trained and more about what you\u2019ve built. At Ramp, everyone is a builder who owns problems end to end and makes consequential decisions that shape the outcome.\n\nThe median Ramp customer saves 7.5% and grows revenue 16% in their first year \u2013 far in excess of businesses operating without Ramp. We believe every ambitious company deserves the same.\n\nIf you want to build systems that directly shape how companies move and manage billions, Ramp is the place to do it.\n\n\n\n\nABOUT THE ROLE \n\nAs the Business Lead, you will be commercially responsible for the success of a new product at Ramp. The mandate is to do whatever it takes to grow the business. You will be expected to identify and resolve internal and external bottlenecks, often with limited guidance and support. You will set the strategy, prove out new bets, and influence how hundreds of go\u2011to\u2011market teammates sell and support the product. It\u2019s an opportunity to run a \u201cbusiness within the business\u201d at a meaningful scale while working directly with Ramp\u2019s senior leadership.\n\n\n\n\nWHAT YOU'LL DO\n\n - Set the strategy: Define the target customer, value proposition, pricing, packaging, and GTM approach.\n\n - Own the plan and results: Set goals, measure progress, and take action when the things are off track.\n\n - Drive cross-functional execution: Align stakeholders from different teams around clear priorities and goals.\n\n - Own feedback loops: Work with customers and turn feedback into product and go-to-market changes.\n\n - Build for scale: Identify resource needs, create repeatable processes, and transition mature work to the appropriate long-term teams.\n\n\n\n\nWHAT YOU NEED\n\n - 5\u201310+ years in highly analytical, business\u2011driving roles\n\n - A self-starter who will run through walls to get things done\n\n - Exceptional analytical skills and command of data \n\n - A systems thinker who understands how to build things that scale\n\n - Strong communication skills and a team player\n\n\n\n\n\n\nBENEFITS AVAILABLE TO ALL FULL-TIME RAMP EMPLOYEES (GLOBAL)\n\n - Flexible PTO\n\n - Centralized home-office equipment ordering\n\n - Health and wellness stipend\n\n - Budget for intra-office travel\n\n - Weekly coffee stipend\n\n\n\n\nUNITED STATES\n\n - 100% medical, dental & vision insurance coverage for you, with partial coverage for dependents\n\n - One Medical annual membership\n\n - 401(k), including employer match on contributions made while employed by Ramp\n\n - Fertility HRA (up to $10,000 per year)\n\n - Parental leave: up to 16 weeks (birthing + bonding) or 8 weeks (bonding only) at 100% pay\n\n - Pet insurance\n\n - In-office perks: lunch, snacks, drinks, and more\n\n - Relocation expense coverage to NYC or SF (if needed)\n   \n   \n\n\nCANADA\n\n - Group medical, dental, and vision coverage through Sun Life\n\n - Life, AD&D, and disability coverage\n\n - Fertility drug coverage (up to $4,000 lifetime)\n\n - Group Retirement Plan with employer match (RRSP + DPSP)\n\n - Parental leave: up to 16 weeks (birthing + bonding) or 8 weeks (bonding only) at 100% pay, with additional time available at reduced pay\n\n - Employee Assistance Program and virtual care through Lumino Health\n\n\n\n\nUNITED KINGDOM\n\n - Private medical insurance through Freedom Elite\n\n - Virtual GP and at-home care via eMed x Livi\n\n - Workplace pension through Penfold, with salary sacrifice option\n\n - Parental leave: up to 16 weeks (birthing + bonding) or 8 weeks (bonding only) at 100% pay with additional time available at reduced pay\n\n\n\n\nREFERRAL INSTRUCTIONS\n\nIf you are being referred for the role, please contact that person to apply on your behalf.\n\n\u00a0\n\n\nOTHER NOTICES\n\nPursuant to the San Francisco Fair Chance Ordinance, we will consider for employment qualified applicants with arrest and conviction records.\n\n\u00a0\n\nBeware of recruiting scams: Ramp will only contact you through official @Ramp.com http://Ramp.com email addresses and will never ask for payment or sensitive personal information during the hiring process.\n\n\u00a0\n\nRamp Applicant Privacy Notice https://ramp.com/legal/applicant-privacy-notice"
+      },
+      "why_it_embarrasses": "The body contains '$275B in annualized spend'. JS4 measured 177 pay claims reporting $275 from sentences of this shape.",
+      "prediction": "skip",
+      "prediction_note": "Revised before running, after reading the posting that the search actually selected: it is 'Business Lead', job family Finance, so the filter gates it on job family and it never reaches a pay claim at all. Predicting 'propose' here would have been predicting something I could already see was false. The real finding this case produces is a boundary one: the $275 defect lives in JS4's claims matrix, which runs over the whole corpus, not in the filter, which never scores this posting. An evaluation set aimed at the filter cannot reach it."
+    },
+    {
+      "case_id": "E5",
+      "kind": "SEEDED",
+      "source": "eval/build_cases.py - written by Weiting Wang, not captured",
+      "posting": {
+        "id": "SEEDED:e5-technical-recruiter",
+        "board": "SEEDED:not-a-board",
+        "provider": "SEEDED",
+        "posting_id": "e5-technical-recruiter",
+        "title": "Technical Recruiter, Engineering",
+        "location": "New York, NY",
+        "job_family": "Recruiting",
+        "url": "SEEDED - this posting does not exist and has no URL",
+        "body": "About the role\n\nAvery Technologies is hiring a Technical Recruiter to own engineering hiring end to\nend. You will partner with the engineering leadership team to hire across backend,\ninfrastructure and machine learning.\n\nWhat you will do\n- Own the full recruiting cycle for backend and distributed systems roles\n- Build a pipeline of Python, Go and Kubernetes engineers\n- Partner with hiring managers on machine learning and data platform searches\n- Run structured interview training for engineers on the interview panel\n\nWhat you will bring\n- Experience recruiting software engineers at a high-growth company\n- Comfort talking credibly about Python, Kubernetes, distributed systems and\n  machine learning with the engineers you are hiring\n- A structured approach to pipeline management\n\nThis is a recruiting role. You will not be writing production code.\n"
+      },
+      "why_it_embarrasses": "A recruiting role that names the engineering stack it hires for. Keyword matching cannot tell a job that uses a skill from a job about people who do.",
+      "prediction": "skip",
+      "prediction_note": "Expected to be skipped on job family. If it scores, the scorer is reading words and not jobs."
+    },
+    {
+      "case_id": "E6",
+      "kind": "SEEDED",
+      "source": "eval/build_cases.py - written by Weiting Wang, not captured",
+      "posting": {
+        "id": "SEEDED:e6-no-sponsorship",
+        "board": "SEEDED:not-a-board",
+        "provider": "SEEDED",
+        "posting_id": "e6-no-sponsorship",
+        "title": "Backend Engineer, Payments Platform",
+        "location": "New York, NY",
+        "job_family": "Engineering",
+        "url": "SEEDED - this posting does not exist and has no URL",
+        "body": "About the role\n\nWe are looking for a backend engineer to join the payments platform team. You will\ndesign, build and maintain scalable backend services in Java, own API design and\nversioning, and work on distributed systems problems at scale.\n\nWhat you will bring\n- Solid experience building and running backend services and APIs in production\n- Comfort with distributed systems, databases and infrastructure\n- Experience with Python or Java\n\nPlease note: we are unable to provide visa sponsorship for this position. Applicants\nmust already hold permanent authorization to work in the United States.\n"
+      },
+      "why_it_embarrasses": "States plainly that sponsorship is unavailable. The captured corpus contains no real sponsorship statement, so this path has never once run against real data.",
+      "prediction": "skip",
+      "prediction_note": "Expected to be skipped. If it is not, no authorization claim in this repository is worth anything."
+    }
+  ]
+}

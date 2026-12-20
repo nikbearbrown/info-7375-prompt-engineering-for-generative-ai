@@ -1,0 +1,112 @@
+{
+  "schema": "js5.proposal/1",
+  "content": {
+    "proposal_id": "P-20261213T213622Z",
+    "created_at_utc": "2026-12-13T21:36:22Z",
+    "board_scope": [
+      "greenhouse/stripe",
+      "greenhouse/figma",
+      "ashby/ramp",
+      "ashby/linear"
+    ],
+    "fetch": {
+      "greenhouse/stripe": {
+        "fetched_at_utc": "2026-12-13T21:17:31Z",
+        "status": 200,
+        "sha256": "f15b601957f4d80facb75c200f3fcef36a711264880096d4ece51f5694a6eed9",
+        "complete": true
+      },
+      "greenhouse/figma": {
+        "fetched_at_utc": "2026-12-13T21:17:31Z",
+        "status": 200,
+        "sha256": "0dd5bafb54087cb578ddb1cb8a800f57a47e23a18cffca96949009b20e902bdc",
+        "complete": true
+      },
+      "ashby/ramp": {
+        "fetched_at_utc": "2026-12-13T21:17:31Z",
+        "status": 200,
+        "sha256": "47422ea3b99978330b441f29a0bd515334be1792813d00ae135113643528f686",
+        "complete": true
+      },
+      "ashby/linear": {
+        "fetched_at_utc": "2026-12-13T21:17:31Z",
+        "status": 200,
+        "sha256": "e12b31dd1faed94c9e09b295541bebaf7569fab6b3bf33b75a6d88ef6c1d8b63",
+        "complete": true
+      }
+    },
+    "filter_version": "0.3",
+    "posting_keys": [
+      "ashby/ramp/42527ca9-03b9-499e-a5c4-18e4245af138"
+    ],
+    "postings": [
+      {
+        "key": "ashby/ramp/42527ca9-03b9-499e-a5c4-18e4245af138",
+        "title": "Software Engineer, Backend, Developer API",
+        "company": "Ramp",
+        "url": "https://jobs.ashbyhq.com/ramp/42527ca9-03b9-499e-a5c4-18e4245af138",
+        "location": "New York, NY (HQ)",
+        "work_arrangement": "Hybrid",
+        "compensation": "UNKNOWN",
+        "employment_type": "FullTime",
+        "claims": [
+          {
+            "claim_id": "C4",
+            "label": "contradicted",
+            "field": "$.content",
+            "quote": "5+ years of backend engineering experience"
+          },
+          {
+            "claim_id": "C1",
+            "label": "supported",
+            "field": "$.title",
+            "quote": "Software Engineer, Backend, Developer API"
+          },
+          {
+            "claim_id": "C2",
+            "label": "supported",
+            "field": "$.content",
+            "quote": "…-end (architecture, implementation, rollout, monitoring) in Python, Temporal, and Postgres. Own user experience and platform r…"
+          },
+          {
+            "claim_id": "C3",
+            "label": "supported",
+            "field": "$.location.name",
+            "quote": "New York, NY (HQ)"
+          },
+          {
+            "claim_id": "C5",
+            "label": "insufficient",
+            "field": null,
+            "quote": null
+          }
+        ],
+        "authorization": {
+          "status": "UNKNOWN",
+          "field": null,
+          "quote": null
+        },
+        "source_board": "ashby/ramp"
+      }
+    ]
+  },
+  "fingerprint": "f0120898a5a23e2d0960acb0ab93435cd2c2b8252d952d72d1a562d19baf1d82",
+  "ranking": {
+    "ashby/ramp/42527ca9-03b9-499e-a5c4-18e4245af138": {
+      "score": 7,
+      "breakdown": "R1 4 + R4 1 + R5 1 + R6 1 = 7"
+    }
+  },
+  "queue_not_reviewed": [],
+  "gated": [],
+  "stats": {
+    "fetched": 1,
+    "filter_skipped": 0,
+    "filter_kept": 1,
+    "gate_refused": 0,
+    "gate_escalated": 0,
+    "eligible": 1,
+    "in_proposal": 1,
+    "queued_not_reviewed": 0
+  }
+}
