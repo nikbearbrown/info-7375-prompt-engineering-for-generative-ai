@@ -74,7 +74,7 @@ If you already have the whole course repo, just `cd fall-2026/rayudu-h/final-pro
 python3.12 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-python -m pytest -q          # 43 tests, no key needed
+python -m pytest -q          # 44 tests, no key needed
 ```
 
 ## Run it without a key (replay mode)
