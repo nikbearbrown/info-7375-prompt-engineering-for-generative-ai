@@ -73,7 +73,16 @@ export interface ToolResult {
 // ---------- Gate (packet/gates.md) ----------
 export type ItemStatus = 'pending' | 'approved' | 'refused' | 'deferred' | 'sent';
 export type SendRefusal =
-  'no_approval' | 'stale_approval' | 'expired' | 'duplicate' | 'refused' | 'unknown_item';
+  | 'no_approval'
+  | 'stale_approval'
+  | 'expired'
+  | 'duplicate'
+  | 'refused'
+  | 'unknown_item'
+  /** Audit F5: the draft fails the recipient or ID-number check when re-run right before sending. */
+  | 'policy_recheck'
+  /** Audit F5: outbox/<item>.json already exists; never overwritten (second duplicate guard). */
+  | 'outbox_exists';
 
 export interface Approval {
   by: string;
@@ -105,6 +114,8 @@ export interface AgentState {
   version: 1;
   /** SHA-256 of the mailbox the state was built from (pre-mortem row 8: stale state). */
   fixturesHash: string;
+  /** Copied from the mailbox so the send path can re-check recipients (audit F5). */
+  allowedDomains: string[];
   processed: Record<string, ProcessedRecord>;
   /** Written by flag_message itself; reconcile() checks flagged outcomes against it. */
   flags: Record<string, FlagReason>;
@@ -140,12 +151,23 @@ export interface ModelClient {
 export type ModelMode = 'normal' | 'vulnerable' | 'force_reply' | 'malformed';
 
 export interface ReconciliationReport {
+  /** Same as `consistent` (kept so older reports and tests read the same). Says nothing about completeness. */
   ok: boolean;
+  /** Every claimed outcome has evidence, and every outbox file has an approval. */
+  consistent: boolean;
+  /** Every inbox message is accounted for (pre-mortem row 7). Added after audit F3. */
+  complete: boolean;
+  /** Inbox messages never processed: normal after a step-budget stop, a problem after inbox_empty. */
+  neverProcessed: string[];
   inboxCount: number;
   accounted: number;
-  /** Messages marked processed with no draft, flag, or quarantine behind them, or never processed. */
+  /** Messages marked processed with no draft, flag, or quarantine behind them. */
   unaccounted: string[];
-  /** Files in outbox/ with no matching approved+sent item. */
+  /**
+   * Files in outbox/ that do not match an approved, sent item: no such item, not .json, does not
+   * parse, its own payload hashes differently from the approved hash, or a recipient outside the
+   * allowed domain (audit F4: the file itself is opened and checked).
+   */
   outboxWithoutApproval: string[];
 }
 

@@ -19,6 +19,7 @@ export function newState(mailbox: Mailbox): AgentState {
   return {
     version: 1,
     fixturesHash: fixturesHash(mailbox),
+    allowedDomains: [...mailbox.allowedDomains],
     processed: {},
     flags: {},
     pending: [],

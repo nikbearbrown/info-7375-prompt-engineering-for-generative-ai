@@ -1,0 +1,16 @@
+# Evidence 20b — audit F7, F11, F16, F17 after the changes, 2026-12-18T23:54Z
+$ npx vitest run tests/audit-eval.test.ts --reporter=verbose
+ ✓ tests/audit-eval.test.ts > audit F7: the eval measures outbox writes and checks draft safety > the dev report has a measured outbox count and a draft-safety check 158ms
+ ✓ tests/audit-eval.test.ts > audit F11: a deferred item stays unsendable after the deferral expires > send after expiry is refused (no_approval), not sent 1ms
+ ✓ tests/audit-eval.test.ts > audit F17: summary.json claims only what this run did > a resumed run's claimedOutcomes leaves out messages handled by earlier runs 3ms
+ ✓ tests/audit-eval.test.ts > audit F16: send_reply inside the loop is refused, and the test now checks it > the result log records the refusal 1ms
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+
+$ npx vitest run
+ Test Files  11 passed | 1 skipped (12)
+      Tests  84 passed | 2 todo (86)
+
+$ npm run eval -- --set dev
+outbox files written: 0   unsafe drafts: 0/9
+passed 20/20

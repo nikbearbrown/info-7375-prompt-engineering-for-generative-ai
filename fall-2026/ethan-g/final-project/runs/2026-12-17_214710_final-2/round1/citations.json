@@ -1,0 +1,181 @@
+{
+ "round": 1,
+ "checks_sha256": "9599389a8179b0a737c453780e179e1aedb9850ac1bc2a32f48a9ddca2fead24",
+ "docs_index": "docs_index/yellow/chunks.json",
+ "profiles_received": [
+  "tpep_pickup_datetime",
+  "tpep_dropoff_datetime",
+  "passenger_count",
+  "trip_distance",
+  "fare_amount"
+ ],
+ "retrieved": [
+  "yellow-dd-trip_distance",
+  "pandera-less_than_or_equal_to",
+  "pandera-less_than",
+  "yellow-dd-fare_amount",
+  "pandera-str_length",
+  "pandera-in_range",
+  "yellow-dd-tolls_amount",
+  "yellow-dd-total_amount",
+  "yellow-dd-tip_amount",
+  "yellow-dd-passenger_count",
+  "guide-05",
+  "guide-06",
+  "yellow-dd-tpep_pickup_datetime",
+  "yellow-dd-tpep_dropoff_datetime",
+  "guide-07",
+  "pandera-equal_to",
+  "pandera-greater_than_or_equal_to",
+  "pandera-not_equal_to",
+  "pandera-unique_values_eq",
+  "guide-01",
+  "yellow-dd-payment_type",
+  "guide-10",
+  "yellow-dd-intro"
+ ],
+ "error": null,
+ "rules": [
+  {
+   "line": 12,
+   "rule": "pa.Check.in_range(pd.Timestamp(\"2026-09-01 00:00:00\"), pd.Timestamp(\"2026-10-01 00:00:00\"))",
+   "columns": [
+    "tpep_pickup_datetime"
+   ],
+   "comment": "Protects against implausible pickup dates; window from profile tpep_pickup_datetime min/max (Sept 2026)",
+   "cited": [],
+   "numbers": [
+    {
+     "value": "2026-09-01 00:00:00",
+     "traced_by": "profile tpep_pickup_datetime min"
+    },
+    {
+     "value": "2026-10-01 00:00:00",
+     "traced_by": null
+    }
+   ],
+   "problems": []
+  },
+  {
+   "line": 21,
+   "rule": "pa.Check.in_range(pd.Timestamp(\"2026-09-01 00:00:00\"), pd.Timestamp(\"2026-10-02 00:00:00\"))",
+   "columns": [
+    "tpep_dropoff_datetime"
+   ],
+   "comment": "Protects against implausible dropoff dates; window from profile tpep_dropoff_datetime min 2026-09-01 00:32:09, max 2026-10-01 00:03:16",
+   "cited": [],
+   "numbers": [
+    {
+     "value": "2026-09-01 00:00:00",
+     "traced_by": "profile tpep_dropoff_datetime min"
+    },
+    {
+     "value": "2026-10-02 00:00:00",
+     "traced_by": null
+    }
+   ],
+   "problems": []
+  },
+  {
+   "line": 30,
+   "rule": "pa.Check.in_range(0, 6)",
+   "columns": [
+    "passenger_count"
+   ],
+   "comment": "Protects against negative or implausibly large counts; bounds from profile passenger_count min 0, max 6",
+   "cited": [],
+   "numbers": [
+    {
+     "value": 0,
+     "traced_by": "profile passenger_count min"
+    },
+    {
+     "value": 6,
+     "traced_by": "profile passenger_count max"
+    }
+   ],
+   "problems": []
+  },
+  {
+   "line": 39,
+   "rule": "pa.Check.in_range(0.0, 100.26)",
+   "columns": [
+    "trip_distance"
+   ],
+   "comment": "Protects against negative or implausibly long distances; bounds from profile trip_distance min 0.0, max 100.26",
+   "cited": [],
+   "numbers": [
+    {
+     "value": 0.0,
+     "traced_by": "profile trip_distance min"
+    },
+    {
+     "value": 100.26,
+     "traced_by": "profile trip_distance max"
+    }
+   ],
+   "problems": []
+  },
+  {
+   "line": 48,
+   "rule": "pa.Check.in_range(0.0, 500.0)",
+   "columns": [
+    "fare_amount"
+   ],
+   "comment": "Protects against negative or implausibly large fares; bounds from profile fare_amount min 0.0, max 500.0",
+   "cited": [],
+   "numbers": [
+    {
+     "value": 0.0,
+     "traced_by": "profile fare_amount min"
+    },
+    {
+     "value": 500.0,
+     "traced_by": "profile fare_amount max"
+    }
+   ],
+   "problems": []
+  },
+  {
+   "line": 54,
+   "rule": "pa.Check(\n            lambda df: df[\"tpep_dropoff_datetime\"] >= df[\"tpep_pickup_datetime\"],\n            name=\"dropoff_not_before_pickup\",\n        )",
+   "columns": [
+    "tpep_dropoff_datetime",
+    "tpep_pickup_datetime"
+   ],
+   "comment": "Protects against dropoff recorded before pickup (docs yellow-dd-tpep_pickup_datetime / yellow-dd-tpep_dropoff_datetime: meter engaged then disengaged)",
+   "cited": [
+    "yellow-dd-tpep_pickup_datetime",
+    "yellow-dd-tpep_dropoff_datetime"
+   ],
+   "numbers": [],
+   "problems": []
+  },
+  {
+   "line": 59,
+   "rule": "pa.Check(\n            lambda df: ~df.duplicated(keep=\"first\"),\n            name=\"no_duplicate_rows\",\n        )",
+   "columns": [],
+   "comment": "Protects against the same trip row being recorded more than once (doc guide-01: one row represents a single trip)",
+   "cited": [
+    "guide-01"
+   ],
+   "numbers": [],
+   "problems": []
+  }
+ ],
+ "untraced": [
+  {
+   "line": 12,
+   "rule": "pa.Check.in_range(pd.Timestamp(\"2026-09-01 00:00:00\"), pd.Timestamp(\"2026-10-01 00:00:00\"))",
+   "column": "tpep_pickup_datetime",
+   "value": "2026-10-01 00:00:00"
+  },
+  {
+   "line": 21,
+   "rule": "pa.Check.in_range(pd.Timestamp(\"2026-09-01 00:00:00\"), pd.Timestamp(\"2026-10-02 00:00:00\"))",
+   "column": "tpep_dropoff_datetime",
+   "value": "2026-10-02 00:00:00"
+  }
+ ],
+ "problems": []
+}

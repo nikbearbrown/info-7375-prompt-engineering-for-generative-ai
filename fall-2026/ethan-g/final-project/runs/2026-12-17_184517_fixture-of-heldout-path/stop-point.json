@@ -1,0 +1,159 @@
+{
+ "not_applicable": [],
+ "spec": {
+  "tpep_pickup_datetime": {
+   "meaning": "Taxi trip start timestamp",
+   "invalid": "Null, non-datetime text, or later than dropoff",
+   "reason": "Pickup must precede dropoff; profile shows datetime type"
+  },
+  "tpep_dropoff_datetime": {
+   "meaning": "Taxi trip end timestamp",
+   "invalid": "Null, non-datetime text, or earlier than pickup",
+   "reason": "A trip cannot end before it starts"
+  },
+  "passenger_count": {
+   "meaning": "Number of passengers in the cab",
+   "invalid": "Negative, null, text, or far above 6",
+   "reason": "Profile: range 0-6, 7 distinct values, no nulls"
+  },
+  "trip_distance": {
+   "meaning": "Trip distance in miles",
+   "invalid": "Negative, null, text, or implausibly huge",
+   "reason": "Profile: min 0.0, p99 19.8, max 100.26, no nulls"
+  },
+  "fare_amount": {
+   "meaning": "Metered fare in dollars",
+   "invalid": "Negative, null, text, or implausibly huge",
+   "reason": "Profile: min 0.0, p99 84.9, no nulls"
+  }
+ },
+ "plantings": [
+  {
+   "op": "negative_value",
+   "columns": [
+    "passenger_count"
+   ],
+   "reason": "Counts are 0-6, never negative"
+  },
+  {
+   "op": "negative_value",
+   "columns": [
+    "trip_distance"
+   ],
+   "reason": "Distance min is 0.0"
+  },
+  {
+   "op": "negative_value",
+   "columns": [
+    "fare_amount"
+   ],
+   "reason": "Fare min is 0.0 in profile"
+  },
+  {
+   "op": "out_of_range",
+   "columns": [
+    "passenger_count"
+   ],
+   "reason": "Max is 6; cabs seat few"
+  },
+  {
+   "op": "out_of_range",
+   "columns": [
+    "trip_distance"
+   ],
+   "reason": "p99 is 19.8 miles"
+  },
+  {
+   "op": "out_of_range",
+   "columns": [
+    "fare_amount"
+   ],
+   "reason": "p99 is 84.9"
+  },
+  {
+   "op": "missing_value",
+   "columns": [
+    "tpep_pickup_datetime"
+   ],
+   "reason": "Profile shows no nulls in sample"
+  },
+  {
+   "op": "missing_value",
+   "columns": [
+    "tpep_dropoff_datetime"
+   ],
+   "reason": "Trip end should always be recorded"
+  },
+  {
+   "op": "missing_value",
+   "columns": [
+    "passenger_count"
+   ],
+   "reason": "0 nulls in profile"
+  },
+  {
+   "op": "missing_value",
+   "columns": [
+    "trip_distance"
+   ],
+   "reason": "0 nulls in profile"
+  },
+  {
+   "op": "missing_value",
+   "columns": [
+    "fare_amount"
+   ],
+   "reason": "0 nulls in profile"
+  },
+  {
+   "op": "wrong_type",
+   "columns": [
+    "tpep_pickup_datetime"
+   ],
+   "reason": "Must be datetime"
+  },
+  {
+   "op": "wrong_type",
+   "columns": [
+    "tpep_dropoff_datetime"
+   ],
+   "reason": "Must be datetime"
+  },
+  {
+   "op": "wrong_type",
+   "columns": [
+    "passenger_count"
+   ],
+   "reason": "Must be integer"
+  },
+  {
+   "op": "wrong_type",
+   "columns": [
+    "trip_distance"
+   ],
+   "reason": "Must be float"
+  },
+  {
+   "op": "wrong_type",
+   "columns": [
+    "fare_amount"
+   ],
+   "reason": "Must be float"
+  },
+  {
+   "op": "order_violation",
+   "columns": [
+    "tpep_pickup_datetime",
+    "tpep_dropoff_datetime"
+   ],
+   "reason": "Dropoff must not precede pickup"
+  },
+  {
+   "op": "duplicate_rows",
+   "columns": [],
+   "reason": "Exact duplicate trips are not legitimate records"
+  }
+ ],
+ "plan_sha256": "c77e17f28ac1a53e45c1064a26d052bb0cedbda08c8f61be567ee3355b7b33d6",
+ "how_to_stop": "create a file named STOP in this run folder; its text is the reason"
+}

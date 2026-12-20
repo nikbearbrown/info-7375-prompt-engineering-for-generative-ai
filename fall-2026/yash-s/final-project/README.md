@@ -223,11 +223,11 @@ python3 -B server.py --offline
 ```
 
   Then follow DEMO-SCRIPT.md from "The human gate". Afterwards: `rm -rf /tmp/fp-demo`.
-- **The recording:** *not made yet.*
-  - Filename: `[FILENAME.mp4]`
-  - Length: `[m:ss]`
-  - SHA-256: `[SHA-256]`
-  - Link: [LINK]
+- **The recording:** A Brutalist-style OFFLINE / SIMULATED demonstration, created with Claude Code using real project captures, synthetic Kokoro narration and captions. My TA confirmed that generated narration is acceptable. The simulated approvals shown were submitted by a capture script in an isolated scratch copy, not manually by me.
+  - Filename: `Saraf_Yash_INFO7375_FinalProject_demo.mp4`
+  - Length: `4:20`
+  - SHA-256: `bd35d344efd247184fa6f22e1c5a32f7267539c4440d30f51cd32eae19359087`
+  - Link: [Watch the demo](https://drive.google.com/file/d/103euAYpAeWYee7km9HAwB799IUkS65dP/view?usp=sharing)
 
 ## The stranger run
 

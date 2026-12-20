@@ -1,0 +1,209 @@
+{
+ "what": "rows each candidate cleaning rule would remove, for Ethan's version 2 decision (options, not decisions)",
+ "counted_after": "no missing value in the five columns; fare_amount >= 0; drop-off >= pick-up",
+ "held_out_months_opened": "none",
+ "tables": {
+  "yellow": {
+   "raw_file": "data/raw/yellow_tripdata_2026-09.parquet",
+   "raw_sha256": "32d8d883e3fb9c0d681f4d47b205afe0fcb2a4830739673b4dd3bafbac9b0086",
+   "raw_rows": 3876044,
+   "rows_after_v1_rules": 2671501,
+   "sample_file": "data/clean.parquet",
+   "sample_sha256": "87ac42e9e1a006701896160306f58f02f6e761957a27dcadc90c8cf0a64caf9b",
+   "sample_rows": 10000,
+   "candidates": {
+    "exact duplicate rows (copies after the first)": {
+     "month_rows": 528,
+     "month_percent": 0.02,
+     "sample_rows": 0
+    },
+    "pickup outside the file's month": {
+     "month_rows": 22,
+     "month_percent": 0.001,
+     "sample_rows": 0
+    },
+    "duration 0 (drop-off = pick-up)": {
+     "month_rows": 48160,
+     "month_percent": 1.803,
+     "sample_rows": 193
+    },
+    "distance > 0 but duration 0": {
+     "month_rows": 47248,
+     "month_percent": 1.769,
+     "sample_rows": 192
+    },
+    "duration under 1 minute": {
+     "month_rows": 80199,
+     "month_percent": 3.002,
+     "sample_rows": 312
+    },
+    "duration over 3 hours": {
+     "month_rows": 808,
+     "month_percent": 0.03,
+     "sample_rows": 6
+    },
+    "duration over 24 hours": {
+     "month_rows": 17,
+     "month_percent": 0.001,
+     "sample_rows": 0
+    },
+    "trip_distance 0": {
+     "month_rows": 35293,
+     "month_percent": 1.321,
+     "sample_rows": 145
+    },
+    "trip_distance over 50 miles": {
+     "month_rows": 460,
+     "month_percent": 0.017,
+     "sample_rows": 4
+    },
+    "trip_distance over 100 miles": {
+     "month_rows": 29,
+     "month_percent": 0.001,
+     "sample_rows": 1
+    },
+    "trip_distance over 200 miles": {
+     "month_rows": 9,
+     "month_percent": 0.0,
+     "sample_rows": 0
+    },
+    "speed over 60 mph (duration > 0)": {
+     "month_rows": 1139,
+     "month_percent": 0.043,
+     "sample_rows": 3
+    },
+    "speed over 100 mph (duration > 0)": {
+     "month_rows": 604,
+     "month_percent": 0.023,
+     "sample_rows": 1
+    },
+    "fare_amount 0": {
+     "month_rows": 1516,
+     "month_percent": 0.057,
+     "sample_rows": 3
+    },
+    "fare_amount over 500": {
+     "month_rows": 56,
+     "month_percent": 0.002,
+     "sample_rows": 0
+    },
+    "fare_amount over 1,000": {
+     "month_rows": 4,
+     "month_percent": 0.0,
+     "sample_rows": 0
+    },
+    "passenger_count 0": {
+     "month_rows": 10486,
+     "month_percent": 0.393,
+     "sample_rows": 36
+    },
+    "passenger_count over 6": {
+     "month_rows": 2,
+     "month_percent": 0.0,
+     "sample_rows": 0
+    }
+   }
+  },
+  "green": {
+   "raw_file": "data/raw/green_tripdata_2026-09.parquet",
+   "raw_sha256": "9c5d21070c030254c2915bf9bd22a1bb48b7accff4f6c82d048a6822135c1f94",
+   "raw_rows": 46676,
+   "rows_after_v1_rules": 37697,
+   "sample_file": "data/green/clean.parquet",
+   "sample_sha256": "2fdade8938ef24e1974317c3bc989d5dda88a11d327d249d8e44afcd4f73d307",
+   "sample_rows": 10000,
+   "candidates": {
+    "exact duplicate rows (copies after the first)": {
+     "month_rows": 7,
+     "month_percent": 0.019,
+     "sample_rows": 1
+    },
+    "pickup outside the file's month": {
+     "month_rows": 26,
+     "month_percent": 0.069,
+     "sample_rows": 7
+    },
+    "duration 0 (drop-off = pick-up)": {
+     "month_rows": 23,
+     "month_percent": 0.061,
+     "sample_rows": 3
+    },
+    "distance > 0 but duration 0": {
+     "month_rows": 1,
+     "month_percent": 0.003,
+     "sample_rows": 1
+    },
+    "duration under 1 minute": {
+     "month_rows": 1529,
+     "month_percent": 4.056,
+     "sample_rows": 409
+    },
+    "duration over 3 hours": {
+     "month_rows": 107,
+     "month_percent": 0.284,
+     "sample_rows": 26
+    },
+    "duration over 24 hours": {
+     "month_rows": 1,
+     "month_percent": 0.003,
+     "sample_rows": 1
+    },
+    "trip_distance 0": {
+     "month_rows": 1450,
+     "month_percent": 3.846,
+     "sample_rows": 360
+    },
+    "trip_distance over 50 miles": {
+     "month_rows": 9,
+     "month_percent": 0.024,
+     "sample_rows": 2
+    },
+    "trip_distance over 100 miles": {
+     "month_rows": 2,
+     "month_percent": 0.005,
+     "sample_rows": 0
+    },
+    "trip_distance over 200 miles": {
+     "month_rows": 1,
+     "month_percent": 0.003,
+     "sample_rows": 0
+    },
+    "speed over 60 mph (duration > 0)": {
+     "month_rows": 126,
+     "month_percent": 0.334,
+     "sample_rows": 39
+    },
+    "speed over 100 mph (duration > 0)": {
+     "month_rows": 98,
+     "month_percent": 0.26,
+     "sample_rows": 31
+    },
+    "fare_amount 0": {
+     "month_rows": 74,
+     "month_percent": 0.196,
+     "sample_rows": 23
+    },
+    "fare_amount over 500": {
+     "month_rows": 2,
+     "month_percent": 0.005,
+     "sample_rows": 1
+    },
+    "fare_amount over 1,000": {
+     "month_rows": 0,
+     "month_percent": 0.0,
+     "sample_rows": 0
+    },
+    "passenger_count 0": {
+     "month_rows": 573,
+     "month_percent": 1.52,
+     "sample_rows": 164
+    },
+    "passenger_count over 6": {
+     "month_rows": 16,
+     "month_percent": 0.042,
+     "sample_rows": 4
+    }
+   }
+  }
+ }
+}

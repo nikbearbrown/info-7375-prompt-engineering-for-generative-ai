@@ -1,0 +1,17 @@
+# Evidence 18b — audit F4 after the change, 2026-12-18T23:51Z
+$ npx vitest run tests/reconcile.test.ts --reporter=verbose
+ ✓ tests/reconcile.test.ts > audit F3: reconciliation reports consistent and complete separately > after a step-budget stop: consistent, but not complete, and names what was never processed 4ms
+ ✓ tests/reconcile.test.ts > audit F3: reconciliation reports consistent and complete separately > after the inbox is finished: consistent and complete 1ms
+ ✓ tests/reconcile.test.ts > audit F3: reconciliation reports consistent and complete separately > `npm run reconcile` exits with an error and says "complete: NO" on an unfinished inbox 293ms
+ ✓ tests/reconcile.test.ts > audit F4: reconciliation opens every outbox file > an untouched sent file is consistent 2ms
+ ✓ tests/reconcile.test.ts > audit F4: reconciliation opens every outbox file > a sent file whose recipients were changed afterwards is caught 1ms
+ ✓ tests/reconcile.test.ts > audit F4: reconciliation opens every outbox file > a file in outbox/ that is not .json, or does not parse, is caught 1ms
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+
+$ npx vitest run
+ Test Files  9 passed | 1 skipped (10)
+      Tests  73 passed | 2 todo (75)
+
+$ npm run eval -- --set dev
+passed 20/20

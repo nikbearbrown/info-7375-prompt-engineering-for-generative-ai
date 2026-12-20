@@ -23,7 +23,9 @@ Writes eval/results/real-project.json.
 from __future__ import annotations
 
 import json
+import os
 import shutil
+import stat
 import subprocess
 import sys
 import tempfile
@@ -58,6 +60,20 @@ def fetch(dest: Path, repo: str, commit: str, subdir: str) -> Path:
     return dest / subdir if subdir else dest
 
 
+def _rmtree(path: Path) -> None:
+    """Delete a folder, including git's read-only files (Windows refuses those otherwise).
+
+    Found in the stranger run: on Windows the run stopped with PermissionError here.
+    """
+    def unlock(func, p, _exc):
+        os.chmod(p, stat.S_IWRITE)
+        func(p)
+    if sys.version_info >= (3, 12):
+        shutil.rmtree(path, onexc=unlock)
+    else:
+        shutil.rmtree(path, onerror=unlock)
+
+
 def swap(name: str) -> str | None:
     """Swap the two letters in the middle of the name; None if that changes nothing."""
     i = len(name) // 2
@@ -67,7 +83,7 @@ def swap(name: str) -> str | None:
 
 
 def measure(name, repo, commit, subdir, license_) -> dict:
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         project = fetch(Path(tmp) / "repo", repo, commit, subdir)
         shipped = Agent(project, Path(tmp) / "out").run()
         old_budget = Agent(project, Path(tmp) / "out-v2", budget=BUDGET_V2).run()
@@ -86,8 +102,8 @@ def measure(name, repo, commit, subdir, license_) -> dict:
                 continue
             copy = Path(tmp) / "planted"
             if copy.exists():
-                shutil.rmtree(copy)
-            shutil.copytree(project, copy)
+                _rmtree(copy)
+            shutil.copytree(project, copy, ignore=shutil.ignore_patterns(".git"))
             target = copy / path.relative_to(project)
             lines = target.read_text(encoding="utf-8", errors="replace").split("\n")
             # change it on the line the scanner found it, not the first match in the file
@@ -96,7 +112,7 @@ def measure(name, repo, commit, subdir, license_) -> dict:
             lines[r.line - 1] = lines[r.line - 1].replace(f'"{r.name}"', f'"{wrong}"', 1)
             target.write_text("\n".join(lines), encoding="utf-8")
             state = Agent(copy, Path(tmp) / "out-p").run()
-            rel = str(path.relative_to(project))
+            rel = path.relative_to(project).as_posix()
             hits = [f for f in state.findings if f["file"] == rel and f["name"] == wrong]
             planted.append({
                 "file": rel, "kind": r.kind, "original": r.name, "planted": wrong,
@@ -105,6 +121,8 @@ def measure(name, repo, commit, subdir, license_) -> dict:
                 "other_new_findings": len(state.findings) - len(shipped.findings)
                 - len(hits),
             })
+
+        _rmtree(Path(tmp) / "repo")   # git's read-only files, before the folder is removed
 
     return {
         "project": name, "source": f"{repo}@{commit}", "license": license_,

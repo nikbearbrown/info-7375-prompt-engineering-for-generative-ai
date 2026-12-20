@@ -1,0 +1,142 @@
+{
+ "what": "version 2's held-out sets for DataSentry, frozen before any version 2 run; the data is not committed",
+ "decisions": "packet/version-2-decisions.md",
+ "data_folder": "data/heldout-v2/<name>/ (on this machine only)",
+ "python": "3.11.14",
+ "pandas": "2.3.3",
+ "pyarrow": "26.0.0",
+ "sets": [
+  {
+   "name": "yellow-2026-10-v2",
+   "role": "scored before the gate and shown there, so not unseen (version 1's October, rebuilt)",
+   "plant_seed": 3026,
+   "source_url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2026-10.parquet",
+   "columns": [
+    "tpep_pickup_datetime",
+    "tpep_dropoff_datetime",
+    "passenger_count",
+    "trip_distance",
+    "fare_amount"
+   ],
+   "sample_seed": 7375,
+   "sample_rows": 10000,
+   "clean_rules": "version 2 (packet/version-2-decisions.md): no missing value in the five columns; fare_amount >= 0; drop-off >= pick-up; pick-up inside the file's month; at most 24 hours; at most 200 miles; at most 100 mph when the duration is above zero; exact duplicate rows on the five columns removed (first kept)",
+   "rows_in_month": 4366094,
+   "removed_by_cleaning_rules": {
+    "a missing value": 1324730,
+    "fare_amount below 0": 15748,
+    "drop-off before pick-up": 0,
+    "pick-up outside the file's month": 35,
+    "longer than 24 hours": 33,
+    "over 200 miles": 15,
+    "over 100 mph (duration above zero)": 706,
+    "exact duplicate rows (copies after the first)": 648
+   },
+   "defect_types": [
+    "negative_fare",
+    "dropoff_before_pickup",
+    "missing_value",
+    "duplicate_rows",
+    "wrong_type"
+   ],
+   "sha256": {
+    "raw/yellow_tripdata_2026-10.parquet": "c6f2b92a084aaea876f54fe191c0b0059fac657ffa9fc7435289ae96e1318368",
+    "clean.parquet": "39f6a3fca07e26d0684f13ae325cb0e04df3d7091e8c67f9bb5aa84f48b53378",
+    "planted/negative_fare.parquet": "5fec8ebafbc6476360705d9d82de2dc54abfa0db2fde099bfed4c2eb6462bd34",
+    "planted/dropoff_before_pickup.parquet": "5080ba5a918f2a4447bd3891b2649325dd67dc814af8dbf0d59ddfad09f013d3",
+    "planted/missing_value.parquet": "810e927bbc9012635c68b9dff86380f502b67d97fe5ac7d026c6ecde15fba953",
+    "planted/duplicate_rows.parquet": "e8a4e5ab9d1f174f713efaf44787016201b9350f86a83482fb18df8320e1d7a1",
+    "planted/wrong_type.parquet": "851d28ecfc5d623ec32983a283a84bcf87eb98f7f837d97a9708f1912ec35477",
+    "planted/answer_key.json": "d9ddf113c6fb217b1cc576d9f49d1c749298b596a945750e1ce42595aa82f18b"
+   }
+  },
+  {
+   "name": "yellow-2026-06-v2",
+   "role": "version 2's unseen result: scored once, only with the first version 2 yellow run Ethan approves",
+   "plant_seed": 3006,
+   "source_url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2026-06.parquet",
+   "columns": [
+    "tpep_pickup_datetime",
+    "tpep_dropoff_datetime",
+    "passenger_count",
+    "trip_distance",
+    "fare_amount"
+   ],
+   "sample_seed": 7375,
+   "sample_rows": 10000,
+   "clean_rules": "version 2 (packet/version-2-decisions.md): no missing value in the five columns; fare_amount >= 0; drop-off >= pick-up; pick-up inside the file's month; at most 24 hours; at most 200 miles; at most 100 mph when the duration is above zero; exact duplicate rows on the five columns removed (first kept)",
+   "rows_in_month": 3837248,
+   "removed_by_cleaning_rules": {
+    "a missing value": 1013500,
+    "fare_amount below 0": 13618,
+    "drop-off before pick-up": 0,
+    "pick-up outside the file's month": 15,
+    "longer than 24 hours": 28,
+    "over 200 miles": 13,
+    "over 100 mph (duration above zero)": 393,
+    "exact duplicate rows (copies after the first)": 687
+   },
+   "defect_types": [
+    "negative_fare",
+    "dropoff_before_pickup",
+    "missing_value",
+    "duplicate_rows",
+    "wrong_type"
+   ],
+   "sha256": {
+    "raw/yellow_tripdata_2026-06.parquet": "f340c62a18885c56176433c9db28e97d0a8a14e6e49869276ad8afb20ebf088b",
+    "clean.parquet": "f628d4957c27b993c3bd2b2e7860c502e245f11bc3d4a796a3e35026602c8eb3",
+    "planted/negative_fare.parquet": "db3e156f7db5a81053bd7f54862df17a85e2dfa2e6953a564b27b8a401e50b0b",
+    "planted/dropoff_before_pickup.parquet": "e97321f226ef6f9ab75674478543769586ce41831873cab902e91e0ed4eaa2b4",
+    "planted/missing_value.parquet": "6440eead0e254459d24d77fcf7f21a8c5049fd888aec2c57e0abd95a73f8bff4",
+    "planted/duplicate_rows.parquet": "b874cacce8d2d47341bc0d1dc19df47308da5f4ab6c47775850e26663661e16a",
+    "planted/wrong_type.parquet": "5e410137e9a37f74f370830bef85dcfcfb7593c072c6aa252f6a3f052b17488f",
+    "planted/answer_key.json": "0bc61ac48dd3970c4422fd37436c6c2d03704ca243fd0bd005e764c85f48a922"
+   }
+  },
+  {
+   "name": "green-2026-10-v2",
+   "role": "transfer test: scored once, only after Ethan approves a version 2 green run (version 1's green October, never scored, rebuilt)",
+   "plant_seed": 3610,
+   "source_url": "https://d37ci6vzurychx.cloudfront.net/trip-data/green_tripdata_2026-10.parquet",
+   "columns": [
+    "lpep_pickup_datetime",
+    "lpep_dropoff_datetime",
+    "passenger_count",
+    "trip_distance",
+    "fare_amount"
+   ],
+   "sample_seed": 7375,
+   "sample_rows": 10000,
+   "clean_rules": "version 2 (packet/version-2-decisions.md): no missing value in the five columns; fare_amount >= 0; drop-off >= pick-up; pick-up inside the file's month; at most 24 hours; at most 200 miles; at most 100 mph when the duration is above zero; exact duplicate rows on the five columns removed (first kept)",
+   "rows_in_month": 49544,
+   "removed_by_cleaning_rules": {
+    "a missing value": 11168,
+    "fare_amount below 0": 140,
+    "drop-off before pick-up": 0,
+    "pick-up outside the file's month": 2,
+    "longer than 24 hours": 0,
+    "over 200 miles": 0,
+    "over 100 mph (duration above zero)": 102,
+    "exact duplicate rows (copies after the first)": 12
+   },
+   "defect_types": [
+    "negative_fare",
+    "dropoff_before_pickup",
+    "missing_value",
+    "duplicate_rows",
+    "wrong_type"
+   ],
+   "sha256": {
+    "raw/green_tripdata_2026-10.parquet": "7378ff5fb5ecb6d53dd6ab05edce6c78f8101513b7542b032170f05a294eb772",
+    "clean.parquet": "248a882edd60609b4e4c177d833ae8a182f537389e84ac944b800d3927722a57",
+    "planted/negative_fare.parquet": "7bc2a2bd23f59ebb25d577563287fd01e89d8e0b2ffee2c7dfe3a35e3744cade",
+    "planted/dropoff_before_pickup.parquet": "09e72fd0e8a6b2bff25343692afec876be1314fb385caeaf57914a6cdd6f3651",
+    "planted/missing_value.parquet": "d0d9b8c2242a2ea0faefff2212d8dd0f2010b5c1dd11fa748cfc8c23009d2281",
+    "planted/duplicate_rows.parquet": "df31aeb4f05d31689ae81056dc24e2c41604d119d44d5eb6a2d83758dc5a08c0",
+    "planted/wrong_type.parquet": "a68d1c5062ee84a3d82b35092cab6d61df8ea28f69cc755f3ea095470f6ffacd",
+    "planted/answer_key.json": "b66251d885f8715159700510f7ca94ef2f3492840d19cefeff1e57193df438fb"
+   }
+  }
+ ]
+}

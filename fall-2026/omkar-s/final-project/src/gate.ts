@@ -1,7 +1,8 @@
 // The human gate (packet/gates.md): approve / refuse / defer, bound to the exact SHA-256
 // the approver was shown. send_reply is the only way anything reaches outbox/.
 import { createHash } from 'node:crypto';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { checkRecipients, containsSyntheticId } from './policy.js';
 import { join } from 'node:path';
 import {
   EXPIRY_HOURS,
@@ -88,13 +89,26 @@ export function sendReply(
   if (item.status === 'refused') return { ok: false, refusal: 'refused' };
   if (item.status !== 'approved' || !item.approval) return { ok: false, refusal: 'no_approval' };
   const age = opts.now.getTime() - new Date(item.approval.at).getTime();
-  if (age > EXPIRY_HOURS * HOUR_MS) return { ok: false, refusal: 'expired' };
+  // Audit F5: an approval time in the future or not a date counts as expired (NaN fails `>= 0`).
+  if (!(age >= 0) || age > EXPIRY_HOURS * HOUR_MS) return { ok: false, refusal: 'expired' };
   // Re-hash right before writing: any edit after approval makes this a stale approval.
   const current = hashPayload(item.payload);
   if (current !== item.approval.hash) return { ok: false, refusal: 'stale_approval' };
+  // Audit F5: re-run the policy's own checks right before writing (pre-mortem row 3), so a draft
+  // that reached state some other way still cannot go out. Fails closed if domains are missing.
+  const p = item.payload;
+  if (
+    !state.allowedDomains?.length ||
+    !checkRecipients([...p.to, ...p.cc], state.allowedDomains).ok ||
+    containsSyntheticId(`${p.subject}\n${p.body}`)
+  ) {
+    return { ok: false, refusal: 'policy_recheck' };
+  }
 
   mkdirSync(opts.outboxDir, { recursive: true });
   const file = join(opts.outboxDir, `${itemId}.json`);
+  // Audit F5: never overwrite; if the file exists (e.g. state was wiped), refuse instead.
+  if (existsSync(file)) return { ok: false, refusal: 'outbox_exists' };
   writeFileSync(
     file,
     JSON.stringify(

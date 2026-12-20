@@ -116,6 +116,8 @@ This revision replaces draft 2's points 1–6 where they differ; it matches [the
 ### 1. Sponsor check
 The sponsor matcher is in the `sponsor/` folder, but it is not yet connected to the agent. The planned integration will check each distinct employer after filtering. It should return one of three results: `record found`, `unknown`, or `needs a person`. An ambiguous match should never be selected automatically.
 
+> Update — December 20, 2026: The sponsor-check workflow is now implemented and evaluated. The earlier statement describes the plan at that revision, not the current project state. *(my text, pasted verbatim by Claude Code)*
+
 ### 2. Steps 1–2
 
 1. The agent loads my fixed settings: the fictional Rohan persona, JS3 filter rules v1.1, and the three approved boards: Stripe, Figma, and Notion.

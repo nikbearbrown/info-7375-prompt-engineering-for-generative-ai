@@ -1,0 +1,212 @@
+{
+ "round": 1,
+ "checks_sha256": "ef14a7056f3f9b01db82d8d11dafb0446ea111dbd428efa71d74b0fade866b8b",
+ "docs_index": "docs_index/yellow/chunks.json",
+ "profiles_received": [
+  "tpep_pickup_datetime",
+  "tpep_dropoff_datetime",
+  "passenger_count",
+  "trip_distance",
+  "fare_amount"
+ ],
+ "retrieved": [
+  "yellow-dd-passenger_count",
+  "guide-05",
+  "guide-06",
+  "guide-10",
+  "yellow-dd-total_amount",
+  "yellow-dd-trip_distance",
+  "yellow-dd-fare_amount",
+  "yellow-dd-tolls_amount",
+  "yellow-dd-tpep_pickup_datetime",
+  "yellow-dd-tpep_dropoff_datetime",
+  "guide-07"
+ ],
+ "error": null,
+ "rules": [
+  {
+   "line": 15,
+   "rule": "pa.Check.ge(EARLIEST_OK)",
+   "columns": [
+    "tpep_pickup_datetime"
+   ],
+   "comment": "protects against corrupt/epoch-like pick-up dates far in the past (profile min 2026-09-01, limit >365 days earlier)",
+   "cited": [],
+   "numbers": [
+    {
+     "value": "2025-01-01",
+     "traced_by": null
+    }
+   ],
+   "problems": []
+  },
+  {
+   "line": 17,
+   "rule": "pa.Check.le(LATEST_OK)",
+   "columns": [
+    "tpep_pickup_datetime"
+   ],
+   "comment": "protects against corrupt far-future pick-up dates (profile max 2026-09-30, limit >365 days later)",
+   "cited": [],
+   "numbers": [
+    {
+     "value": "2028-01-01",
+     "traced_by": null
+    }
+   ],
+   "problems": []
+  },
+  {
+   "line": 25,
+   "rule": "pa.Check.ge(EARLIEST_OK)",
+   "columns": [
+    "tpep_dropoff_datetime"
+   ],
+   "comment": "protects against corrupt/epoch-like drop-off dates far in the past (profile min 2026-09-01, limit >365 days earlier)",
+   "cited": [],
+   "numbers": [
+    {
+     "value": "2025-01-01",
+     "traced_by": null
+    }
+   ],
+   "problems": []
+  },
+  {
+   "line": 27,
+   "rule": "pa.Check.le(LATEST_OK)",
+   "columns": [
+    "tpep_dropoff_datetime"
+   ],
+   "comment": "protects against corrupt far-future drop-off dates (profile max 2026-10-01, limit >365 days later)",
+   "cited": [],
+   "numbers": [
+    {
+     "value": "2028-01-01",
+     "traced_by": null
+    }
+   ],
+   "problems": []
+  },
+  {
+   "line": 35,
+   "rule": "pa.Check.in_range(0, 8)",
+   "columns": [
+    "passenger_count"
+   ],
+   "comment": "protects against impossible passenger counts: negative, or above vehicle capacity (profile min 0, max 6 -> upper 8 is >=25% above)",
+   "cited": [],
+   "numbers": [
+    {
+     "value": 0,
+     "traced_by": "profile passenger_count min"
+    },
+    {
+     "value": 8,
+     "traced_by": null
+    }
+   ],
+   "problems": []
+  },
+  {
+   "line": 43,
+   "rule": "pa.Check.in_range(0.0, 60.0)",
+   "columns": [
+    "trip_distance"
+   ],
+   "comment": "protects against negative distances and odometer glitches (profile min 0.0, max 46.47 -> upper 60 is >=25% above)",
+   "cited": [],
+   "numbers": [
+    {
+     "value": 0.0,
+     "traced_by": "profile trip_distance min"
+    },
+    {
+     "value": 60.0,
+     "traced_by": null
+    }
+   ],
+   "problems": []
+  },
+  {
+   "line": 51,
+   "rule": "pa.Check.in_range(0.0, 400.0)",
+   "columns": [
+    "fare_amount"
+   ],
+   "comment": "protects against negative fares and meter glitches (profile min 0.0, max 300.0 -> upper 400 is >=25% above)",
+   "cited": [],
+   "numbers": [
+    {
+     "value": 0.0,
+     "traced_by": "profile fare_amount min"
+    },
+    {
+     "value": 400.0,
+     "traced_by": null
+    }
+   ],
+   "problems": []
+  },
+  {
+   "line": 57,
+   "rule": "pa.Check(\n            lambda df: df[\"tpep_dropoff_datetime\"] >= df[\"tpep_pickup_datetime\"],\n            name=\"dropoff_not_before_pickup\",\n        )",
+   "columns": [
+    "tpep_dropoff_datetime",
+    "tpep_pickup_datetime"
+   ],
+   "comment": "protects against trips whose drop-off precedes pick-up (docs yellow-dd-tpep_pickup_datetime / yellow-dd-tpep_dropoff_datetime: meter engaged then disengaged)",
+   "cited": [
+    "yellow-dd-tpep_pickup_datetime",
+    "yellow-dd-tpep_dropoff_datetime"
+   ],
+   "numbers": [],
+   "problems": []
+  }
+ ],
+ "untraced": [
+  {
+   "line": 15,
+   "rule": "pa.Check.ge(EARLIEST_OK)",
+   "column": "tpep_pickup_datetime",
+   "value": "2025-01-01"
+  },
+  {
+   "line": 17,
+   "rule": "pa.Check.le(LATEST_OK)",
+   "column": "tpep_pickup_datetime",
+   "value": "2028-01-01"
+  },
+  {
+   "line": 25,
+   "rule": "pa.Check.ge(EARLIEST_OK)",
+   "column": "tpep_dropoff_datetime",
+   "value": "2025-01-01"
+  },
+  {
+   "line": 27,
+   "rule": "pa.Check.le(LATEST_OK)",
+   "column": "tpep_dropoff_datetime",
+   "value": "2028-01-01"
+  },
+  {
+   "line": 35,
+   "rule": "pa.Check.in_range(0, 8)",
+   "column": "passenger_count",
+   "value": 8
+  },
+  {
+   "line": 43,
+   "rule": "pa.Check.in_range(0.0, 60.0)",
+   "column": "trip_distance",
+   "value": 60.0
+  },
+  {
+   "line": 51,
+   "rule": "pa.Check.in_range(0.0, 400.0)",
+   "column": "fare_amount",
+   "value": 400.0
+  }
+ ],
+ "problems": []
+}

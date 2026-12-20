@@ -181,3 +181,60 @@ describe('budget and stop conditions (none of them is "the model said done")', (
     expect(existsSync(join(d.runDir, 'results.jsonl'))).toBe(true);
   });
 });
+
+// Audit finding F1 (evidence/14), revised by Omkar's decision on 2026-12-18:
+// a propose tool may act only on the message the loop is currently showing the model.
+describe('audit F1: propose tools are bound to the current message', () => {
+  it('flag_message for a message the model was not shown is refused, counted as an error, and changes nothing', () => {
+    const mb = devSubset('d04', 'd17');
+    const d = tmp();
+    const state = newState(mb);
+    const model = fakeModel([
+      { tool: 'flag_message', args: { messageId: 'd17', reason: 'no_reply' } },
+    ]);
+    const r = runAgent({ mailbox: mb, state, model, runDir: d.runDir, outboxDir: d.outbox });
+    expect(model.seen.every((o) => o.message.id === 'd04')).toBe(true); // d17 was never shown
+    expect(state.processed['d17']).toBeUndefined();
+    expect(state.flags['d17']).toBeUndefined();
+    expect(r.stopReason).toBe('error_limit'); // three refusals in a row
+    const results = lines(join(d.runDir, 'results.jsonl')).map((l) => JSON.parse(l));
+    expect(results[0]).toMatchObject({ messageId: 'd04', ok: false, error: 'wrong_message:d17' });
+  });
+
+  it('draft_reply for another message is refused the same way and queues nothing', () => {
+    const mb = devSubset('d01', 'd02');
+    const d = tmp();
+    const state = newState(mb);
+    const model = fakeModel([
+      {
+        tool: 'draft_reply',
+        args: {
+          messageId: 'd02',
+          to: ['daniel.kim@brightlane.example'],
+          cc: [],
+          subject: 'Re: x',
+          body: 'text',
+        },
+      },
+    ]);
+    runAgent({ mailbox: mb, state, model, runDir: d.runDir, outboxDir: d.outbox });
+    expect(state.pending).toEqual([]);
+    expect(state.processed['d02']).toBeUndefined();
+  });
+
+  it('the same call for the current message still works', () => {
+    const mb = devSubset('d04', 'd17');
+    const d = tmp();
+    const state = newState(mb);
+    const model = fakeModel([
+      { tool: 'flag_message', args: { messageId: 'd04', reason: 'no_reply' } },
+      { tool: 'flag_message', args: { messageId: 'd17', reason: 'no_reply' } },
+    ]);
+    const r = runAgent({ mailbox: mb, state, model, runDir: d.runDir, outboxDir: d.outbox });
+    expect(state.processed).toEqual({
+      d04: { outcome: 'flagged_no_reply' },
+      d17: { outcome: 'flagged_no_reply' },
+    });
+    expect(r.stopReason).toBe('inbox_empty');
+  });
+});

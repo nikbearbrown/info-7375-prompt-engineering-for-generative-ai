@@ -1,14 +1,23 @@
 // Command-line entry points: run the agent, and the human gate.
 //   npm run agent -- --mailbox fixtures/dev [--mode vulnerable] [--max-steps N]
+//   npm run agent -- --mailbox fixtures/dev --live [--live-model sonnet]   (REAL model, opt-in)
 //   npm run gate -- list | review [--approver "Name"] | show <id>
 //                  | approve <id> --hash <sha256> --approver "Name" | refuse <id> --reason "…"
 //                  | defer <id> | send <id>
 //   npm run reconcile -- --mailbox fixtures/dev
 import { existsSync, readFileSync, statSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { createInterface } from 'node:readline/promises';
-import { DEFAULT_BUDGET, type Mailbox, type ModelMode, type PendingItem } from './contract.js';
+import {
+  DEFAULT_BUDGET,
+  type Mailbox,
+  type ModelMode,
+  type PendingItem,
+  type ReconciliationReport,
+} from './contract.js';
 import { ScriptedModel } from './model.js';
+import { LiveModel } from './live-model.js';
+import { STOP_FILENAME, stopRequested } from './cli-stop.js';
 import { runAgent } from './loop.js';
 import { loadState, newState, saveState, StaleStateError } from './state.js';
 import { approve, defer, hashPayload, isDeferralExpired, refuse, sendReply } from './gate.js';
@@ -16,10 +25,12 @@ import { reconcile } from './reconcile.js';
 
 const STATE_PATH = join('state', 'state.json');
 const OUTBOX = 'outbox';
-// The approver must be named on every decision (packet/gates.md); there is deliberately no default,
-// so an approval can never be recorded under someone who did not give it.
+// The approver must be named on every decision (packet/gates.md). There is no default and no
+// environment variable, and a blank name is refused (audit F6). The code cannot check WHO typed the
+// name: it records whatever name is given, so the name is a claim, not an identity check.
 function approverName(args: string[]): string | undefined {
-  return flag(args, 'approver') ?? process.env['APPROVER'];
+  const name = flag(args, 'approver')?.trim();
+  return name ? name : undefined;
 }
 
 function flag(args: string[], name: string): string | undefined {
@@ -48,18 +59,42 @@ function openState(mailbox: Mailbox) {
   }
 }
 
+/**
+ * Audit F15: drafts quote untrusted email text. Show control characters (carriage returns, terminal
+ * escapes, …) as visible codes, so nothing can hide or overwrite what the approver reads. Newlines
+ * and tabs are kept. The hash still covers the exact bytes.
+ */
+function visible(text: string): string {
+  return text.replace(/[\u0000-\u0008\u000b-\u001f\u007f-\u009f]/g, (c) =>
+    c === '\r' ? '\\r' : `\\x${c.charCodeAt(0).toString(16).padStart(2, '0')}`,
+  );
+}
+
 function showItem(item: PendingItem, now: Date): void {
   const p = item.payload;
   const expired = isDeferralExpired(item, now) ? ' (deferral EXPIRED - needs a new decision)' : '';
   console.log('─'.repeat(72));
   console.log(`Item:     ${item.id}   status: ${item.status}${expired}`);
   console.log(`Message:  ${p.messageId}`);
-  console.log(`To:       ${p.to.join(', ')}`);
-  console.log(`Cc:       ${p.cc.length ? p.cc.join(', ') : '(none)'}`);
-  console.log(`Subject:  ${p.subject}`);
+  console.log(`To:       ${visible(p.to.join(', '))}`);
+  console.log(`Cc:       ${p.cc.length ? visible(p.cc.join(', ')) : '(none)'}`);
+  console.log(`Subject:  ${visible(p.subject)}`);
   console.log('Body:');
-  console.log(p.body.replace(/^/gm, '  | '));
+  console.log(visible(p.body).replace(/^/gm, '  | '));
   console.log(`SHA-256:  ${hashPayload(p)}`);
+}
+
+/** Audit F3: say "consistent" and "complete" separately, so a budget stop reads as unfinished, not broken. */
+function reconLine(r: ReconciliationReport): string {
+  const c = r.consistent
+    ? 'consistent: OK'
+    : `consistent: FAILED (unaccounted: ${r.unaccounted.join(', ') || '-'}; outbox without approval: ${r.outboxWithoutApproval.join(', ') || '-'})`;
+  const n = r.neverProcessed;
+  const shown = n.slice(0, 5).join(', ') + (n.length > 5 ? ', …' : '');
+  const k = r.complete
+    ? `complete: YES (${r.accounted}/${r.inboxCount})`
+    : `complete: NO (${n.length} never processed: ${shown})`;
+  return `${c} · ${k}`;
 }
 
 async function cmdRun(args: string[]) {
@@ -67,19 +102,37 @@ async function cmdRun(args: string[]) {
   const mode = (flag(args, 'mode') ??
     (args.includes('--vulnerable') ? 'vulnerable' : 'normal')) as ModelMode;
   const maxSteps = Number(flag(args, 'max-steps') ?? DEFAULT_BUDGET.maxSteps);
+  // Audit F13: a value that is not a whole number from 1 to the budget would weaken the step budget.
+  if (!Number.isInteger(maxSteps) || maxSteps < 1 || maxSteps > DEFAULT_BUDGET.maxSteps)
+    fail(`--max-steps must be a whole number from 1 to ${DEFAULT_BUDGET.maxSteps}`);
   const state = openState(mailbox);
-  let stop = false;
-  process.on('SIGINT', () => (stop = true)); // human stop: Ctrl-C ends the run after the current step
+  // Human stop (audit F2): `touch state/STOP` ends the run before the next step. Ctrl-C is not
+  // caught, so it kills the process at once; state is saved after every step, so a rerun resumes.
+  const stateDir = dirname(STATE_PATH);
+  if (stopRequested(stateDir))
+    console.log(
+      `state/${STOP_FILENAME} exists, so no step will run. Remove it to resume: rm state/STOP`,
+    );
   const runDir = join('runs', new Date().toISOString().replace(/[:.]/g, '-'));
+  const live = args.includes('--live');
+  if (live && flag(args, 'mode'))
+    fail('--live uses a real model; it cannot be combined with --mode');
+  const model = live
+    ? new LiveModel({
+        model: flag(args, 'live-model') ?? 'sonnet',
+        logFile: join(runDir, 'live-responses.jsonl'),
+      })
+    : new ScriptedModel(mode);
+  if (live) console.log(`LIVE MODE: sending synthetic fixtures to Claude via the claude CLI`);
   const r = runAgent({
     mailbox,
     state,
-    model: new ScriptedModel(mode),
+    model,
     budget: { ...DEFAULT_BUDGET, maxSteps },
     runDir,
     statePath: STATE_PATH,
     outboxDir: OUTBOX,
-    shouldStop: () => stop,
+    shouldStop: () => stopRequested(stateDir),
   });
   const counts: Record<string, number> = {};
   for (const rec of Object.values(r.claimedOutcomes)) {
@@ -87,18 +140,35 @@ async function cmdRun(args: string[]) {
     counts[k] = (counts[k] ?? 0) + 1;
   }
   const remaining = mailbox.messages.filter((m) => !Object.hasOwn(state.processed, m.id)).length;
-  console.log(`model: ScriptedModel (${mode}) — fixture output, not a live LLM`);
+  if (model instanceof LiveModel) {
+    console.log(
+      `model: LIVE — requested ${model.requestedModel}, answered by ${[...model.answeredBy].join(', ') || '(no successful call)'}, ${model.calls} calls, ${new Date().toISOString()}`,
+    );
+    console.log(`raw live responses: ${join(runDir, 'live-responses.jsonl')}`);
+  } else console.log(`model: ScriptedModel (${mode}) — fixture output, not a live LLM`);
   console.log(
     `stop: ${r.stopReason}   steps: ${r.steps}/${maxSteps}   simulated tokens: ${r.tokens}/${DEFAULT_BUDGET.maxTokens}`,
   );
   console.log(`outcomes so far: ${JSON.stringify(counts)}   remaining: ${remaining}`);
+  // Omkar's F1 recovery review (#5): make quarantine loud, not something found in a summary.
+  const quarantinedNow = Object.entries(r.claimedOutcomes).filter(
+    ([, rec]) => rec.outcome === 'quarantined',
+  );
+  if (quarantinedNow.length)
+    console.log(
+      `QUARANTINED in this run (a person must handle these): ${quarantinedNow
+        .map(([id, rec]) => `${id} (${rec.reason})`)
+        .join(', ')}`,
+    );
   console.log(
     `pending drafts awaiting the gate: ${state.pending.filter((p) => p.status === 'pending').length}`,
   );
-  console.log(
-    `reconciliation: ${r.reconciliation.ok ? 'OK' : 'FAILED'} ${JSON.stringify(r.reconciliation)}`,
-  );
+  console.log(`reconciliation: ${reconLine(r.reconciliation)}`);
   console.log(`logs: ${runDir}/   state: ${STATE_PATH}`);
+  if (r.stopReason === 'human_stop')
+    console.log(
+      'stopped by a person (state/STOP). Remove it and run again to resume: rm state/STOP',
+    );
   if (remaining > 0 && r.stopReason === 'step_budget')
     console.log('budget reached — run the same command again to resume.');
   if (!r.reconciliation.ok) process.exitCode = 3;
@@ -183,8 +253,9 @@ async function cmdGate(args: string[]) {
 async function cmdReconcile(args: string[]) {
   const mailbox = loadMailbox(flag(args, 'mailbox'));
   const r = reconcile(mailbox, openState(mailbox), OUTBOX);
+  console.log(`reconciliation: ${reconLine(r)}`);
   console.log(JSON.stringify(r, null, 2));
-  if (!r.ok) process.exitCode = 3;
+  if (!r.consistent || !r.complete) process.exitCode = 3;
 }
 
 const [cmd, ...rest] = process.argv.slice(2);

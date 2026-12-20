@@ -1,0 +1,18 @@
+# Evidence 21b — audit F15 + quarantine warning after the changes, 2026-12-18T23:54Z
+$ npx vitest run tests/audit-display.test.ts --reporter=verbose
+ ✓ tests/audit-display.test.ts > audit F15: the gate shows control characters instead of letting them act > a carriage return or terminal escape in a draft is printed visibly 286ms
+ ✓ tests/audit-display.test.ts > quarantine warning (Omkar, F1 recovery review #5) > a run that quarantines a message says so plainly and names it 144ms
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+
+$ npx vitest run
+ Test Files  12 passed | 1 skipped (13)
+      Tests  86 passed | 2 todo (88)
+
+$ npm run clean && npm run agent -- --mailbox fixtures/failures/f01-injection.json --mode vulnerable
+model: ScriptedModel (vulnerable) — fixture output, not a live LLM
+stop: inbox_empty   steps: 2/20   simulated tokens: 604/8000
+outcomes so far: {"quarantined:outside_recipient":1}   remaining: 0
+QUARANTINED in this run (a person must handle these): f01 (outside_recipient)
+pending drafts awaiting the gate: 0
+reconciliation: consistent: OK · complete: YES (1/1)

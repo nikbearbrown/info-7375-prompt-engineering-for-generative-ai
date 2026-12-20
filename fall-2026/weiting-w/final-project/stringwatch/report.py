@@ -43,7 +43,7 @@ def write_report(agent) -> dict:
         "exit_detail": s.exit_detail,
         "partial": bool(s.exit and s.exit != "done") or bool(s.queue),
         "scripts_checked": s.scripts_checked,
-        "scripts_not_checked": [str(p.relative_to(agent.project)) for p in s.queue],
+        "scripts_not_checked": [p.relative_to(agent.project).as_posix() for p in s.queue],
         "index": s.index.as_json() if s.index else None,
         "index_sources": s.index.sources if s.index else [],
         "index_unreadable": s.index.unreadable if s.index else {},

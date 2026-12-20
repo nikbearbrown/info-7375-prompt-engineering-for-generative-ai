@@ -1,0 +1,72 @@
+{
+ "checks": "checks.py",
+ "checks_sha256": "c4a8a1f65dc7b11f6abc8713d1979640f65e728e720996536c3a2d00dccf8a3a",
+ "planted": "planted",
+ "seed": 1026,
+ "plantings": [
+  {
+   "id": "negative_fare",
+   "op": "negative_value",
+   "columns": [
+    "fare_amount"
+   ],
+   "planted": 25,
+   "caught": 25,
+   "verdict": "CAUGHT",
+   "error": null
+  },
+  {
+   "id": "dropoff_before_pickup",
+   "op": "order_violation",
+   "columns": [
+    "tpep_pickup_datetime",
+    "tpep_dropoff_datetime"
+   ],
+   "planted": 25,
+   "caught": 25,
+   "verdict": "CAUGHT",
+   "error": null
+  },
+  {
+   "id": "missing_value",
+   "op": "missing_value",
+   "columns": [
+    "trip_distance"
+   ],
+   "planted": 25,
+   "caught": 25,
+   "verdict": "CAUGHT",
+   "error": null
+  },
+  {
+   "id": "duplicate_rows",
+   "op": "duplicate_rows",
+   "columns": [],
+   "planted": 25,
+   "caught": 25,
+   "verdict": "CAUGHT",
+   "error": null
+  },
+  {
+   "id": "wrong_type",
+   "op": "wrong_type",
+   "columns": [
+    "fare_amount"
+   ],
+   "planted": 1,
+   "caught": 1,
+   "verdict": "CAUGHT",
+   "error": null
+  }
+ ],
+ "clean": {
+  "flagged_rows": 0,
+  "column_failures": [],
+  "crashed_checks": [],
+  "error": null,
+  "pass": true
+ },
+ "caught": 5,
+ "total": 5,
+ "all_caught": true
+}

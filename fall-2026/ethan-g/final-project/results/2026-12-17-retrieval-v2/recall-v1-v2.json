@@ -1,0 +1,766 @@
+{
+ "k": 5,
+ "second_set_written": "Ethan Gomes, 2026-12-17, after version 1 of search_docs was measured and before version 2 was built or run",
+ "versions": {
+  "1": {
+   "first_set": {
+    "k": 5,
+    "asked": 15,
+    "found": 12,
+    "recall": 0.8,
+    "per_question": [
+     {
+      "id": "q01",
+      "question": "What does passenger_count record?",
+      "answer": "yellow-dd-passenger_count",
+      "top": [
+       "yellow-dd-passenger_count",
+       "yellow-dd-total_amount",
+       "guide-10",
+       "yellow-dd-vendorid",
+       "guide-05"
+      ],
+      "rank": 1
+     },
+     {
+      "id": "q02",
+      "question": "What unit is trip distance measured in, and what device reports it?",
+      "answer": "yellow-dd-trip_distance",
+      "top": [
+       "guide-04",
+       "yellow-dd-trip_distance",
+       "pandera-notin",
+       "yellow-dd-fare_amount",
+       "guide-08"
+      ],
+      "rank": 2
+     },
+     {
+      "id": "q03",
+      "question": "Is the pick-up time when the passenger gets in, or when the meter starts?",
+      "answer": "yellow-dd-tpep_pickup_datetime",
+      "top": [
+       "yellow-dd-tpep_pickup_datetime",
+       "yellow-dd-tpep_dropoff_datetime",
+       "guide-05",
+       "guide-06",
+       "guide-03"
+      ],
+      "rank": 1
+     },
+     {
+      "id": "q04",
+      "question": "What event does the drop-off timestamp mark?",
+      "answer": "yellow-dd-tpep_dropoff_datetime",
+      "top": [
+       "yellow-dd-total_amount",
+       "guide-06",
+       "guide-05",
+       "guide-10",
+       "yellow-dd-improvement_surcharge"
+      ],
+      "rank": null
+     },
+     {
+      "id": "q05",
+      "question": "Does the fare amount include tips, tolls and surcharges, or only the metered fare?",
+      "answer": "yellow-dd-fare_amount",
+      "top": [
+       "yellow-dd-total_amount",
+       "yellow-dd-fare_amount",
+       "yellow-dd-ratecodeid",
+       "yellow-dd-tolls_amount",
+       "guide-04"
+      ],
+      "rank": 2
+     },
+     {
+      "id": "q06",
+      "question": "Who reports the number of passengers on a trip?",
+      "answer": "guide-05",
+      "top": [
+       "yellow-dd-passenger_count",
+       "guide-08",
+       "guide-07",
+       "yellow-dd-fare_amount",
+       "yellow-dd-total_amount"
+      ],
+      "rank": null
+     },
+     {
+      "id": "q07",
+      "question": "Does the TLC guarantee that the trip records are accurate?",
+      "answer": "guide-05",
+      "top": [
+       "guide-10",
+       "guide-05",
+       "guide-06",
+       "guide-03",
+       "guide-01"
+      ],
+      "rank": 2
+     },
+     {
+      "id": "q08",
+      "question": "What does a single row in the trip data represent?",
+      "answer": "guide-01",
+      "top": [
+       "guide-01",
+       "guide-04",
+       "pandera-in_range",
+       "yellow-dd-total_amount",
+       "pandera-isin"
+      ],
+      "rank": 1
+     },
+     {
+      "id": "q09",
+      "question": "When did the TLC start receiving taxi trip data from technology providers?",
+      "answer": "guide-02",
+      "top": [
+       "guide-02",
+       "guide-01",
+       "guide-03",
+       "guide-05",
+       "guide-06"
+      ],
+      "rank": 1
+     },
+     {
+      "id": "q10",
+      "question": "Which payment code marks a voided trip or a dispute?",
+      "answer": "yellow-dd-payment_type",
+      "top": [
+       "yellow-dd-payment_type",
+       "yellow-dd-ratecodeid",
+       "guide-10",
+       "yellow-dd-vendorid",
+       "guide-05"
+      ],
+      "rank": 1
+     },
+     {
+      "id": "q11",
+      "question": "How do I check that every value in a column falls between a minimum and a maximum?",
+      "answer": "pandera-in_range",
+      "top": [
+       "pandera-str_length",
+       "pandera-dataframeschema-parameters",
+       "pandera-column-parameters",
+       "guide-04",
+       "pandera-greater_than_or_equal_to"
+      ],
+      "rank": null
+     },
+     {
+      "id": "q12",
+      "question": "How do I make a column reject missing (null) values?",
+      "answer": "pandera-column-parameters",
+      "top": [
+       "pandera-column-parameters",
+       "pandera-dataframeschema-parameters",
+       "yellow-dd-payment_type",
+       "yellow-dd-ratecodeid",
+       "guide-06"
+      ],
+      "rank": 1
+     },
+     {
+      "id": "q13",
+      "question": "How do I reject rows that are duplicated across several columns together?",
+      "answer": "pandera-dataframeschema-parameters",
+      "top": [
+       "pandera-dataframeschema-parameters",
+       "guide-04",
+       "pandera-column-parameters",
+       "yellow-dd-payment_type",
+       "yellow-dd-fare_amount"
+      ],
+      "rank": 1
+     },
+     {
+      "id": "q14",
+      "question": "Does greater_than allow the minimum value itself, or only values above it?",
+      "answer": "pandera-greater_than",
+      "top": [
+       "pandera-greater_than_or_equal_to",
+       "pandera-greater_than",
+       "pandera-str_length",
+       "pandera-in_range",
+       "pandera-less_than_or_equal_to"
+      ],
+      "rank": 2
+     },
+     {
+      "id": "q15",
+      "question": "How do I write a check that compares two columns, such as drop-off coming after pick-up?",
+      "answer": "pandera-dataframeschema-parameters",
+      "top": [
+       "guide-06",
+       "guide-05",
+       "pandera-dataframeschema-parameters",
+       "guide-04",
+       "guide-02"
+      ],
+      "rank": 3
+     }
+    ],
+    "unanswerable": [
+     {
+      "id": "q16",
+      "question": "Can fare_amount be negative?",
+      "top": [
+       "yellow-dd-fare_amount",
+       "guide-04",
+       "pandera-str_contains",
+       "yellow-dd-request_source",
+       "yellow-dd-tolls_amount"
+      ]
+     }
+    ]
+   },
+   "second_set": {
+    "k": 5,
+    "asked": 10,
+    "found": 6,
+    "recall": 0.6,
+    "per_question": [
+     {
+      "id": "q17",
+      "question": "Which tips get filled into the tip column on their own, and which are left out?",
+      "answer": "yellow-dd-tip_amount",
+      "top": [
+       "yellow-dd-tip_amount",
+       "pandera-dataframeschema-parameters",
+       "guide-11",
+       "pandera-column-parameters",
+       "guide-04"
+      ],
+      "rank": 1
+     },
+     {
+      "id": "q18",
+      "question": "What value does the rate code take when the rate wasn't recorded?",
+      "answer": "yellow-dd-ratecodeid",
+      "top": [
+       "yellow-dd-ratecodeid",
+       "yellow-dd-mta_tax",
+       "guide-05",
+       "guide-04",
+       "yellow-dd-total_amount"
+      ],
+      "rank": 1
+     },
+     {
+      "id": "q19",
+      "question": "What values can the flag take that shows a trip was saved in the cab before being uploaded?",
+      "answer": "yellow-dd-store_and_fwd_flag",
+      "top": [
+       "guide-04",
+       "yellow-dd-store_and_fwd_flag",
+       "yellow-dd-improvement_surcharge",
+       "guide-10",
+       "guide-01"
+      ],
+      "rank": 2
+     },
+     {
+      "id": "q20",
+      "question": "Does the airport charge apply to trips ending at an airport, or only to ones starting there?",
+      "answer": "yellow-dd-airport_fee",
+      "top": [
+       "yellow-dd-airport_fee",
+       "guide-10",
+       "yellow-dd-cbd_congestion_fee",
+       "guide-03",
+       "guide-04"
+      ],
+      "rank": 1
+     },
+     {
+      "id": "q21",
+      "question": "How often does the TLC release new trip files, and how long after the period ends?",
+      "answer": "guide-04",
+      "top": [
+       "yellow-dd-payment_type",
+       "guide-01",
+       "guide-04",
+       "guide-05",
+       "yellow-dd-total_amount"
+      ],
+      "rank": 3
+     },
+     {
+      "id": "q22",
+      "question": "Do the pick-up and drop-off zones correspond to real neighbourhoods?",
+      "answer": "guide-11",
+      "top": [
+       "guide-06",
+       "guide-05",
+       "guide-11",
+       "guide-10",
+       "guide-02"
+      ],
+      "rank": 3
+     },
+     {
+      "id": "q23",
+      "question": "How are the published trip files divided up?",
+      "answer": "guide-03",
+      "top": [
+       "yellow-dd-payment_type",
+       "guide-05",
+       "guide-04",
+       "guide-06",
+       "guide-02"
+      ],
+      "rank": null
+     },
+     {
+      "id": "q24",
+      "question": "How do I limit a column to a fixed list of permitted codes?",
+      "answer": "pandera-isin",
+      "top": [
+       "pandera-dataframeschema-parameters",
+       "pandera-column-parameters",
+       "guide-04",
+       "guide-06",
+       "yellow-dd-payment_type"
+      ],
+      "rank": null
+     },
+     {
+      "id": "q25",
+      "question": "How do I forbid a handful of specific placeholder values in a column?",
+      "answer": "pandera-notin",
+      "top": [
+       "pandera-column-parameters",
+       "pandera-dataframeschema-parameters",
+       "guide-06",
+       "guide-11",
+       "pandera-unique_values_eq"
+      ],
+      "rank": null
+     },
+     {
+      "id": "q26",
+      "question": "How do I require each text value to begin with a given regex?",
+      "answer": "pandera-str_matches",
+      "top": [
+       "pandera-column-parameters",
+       "guide-04",
+       "guide-06",
+       "yellow-dd-payment_type",
+       "pandera-str_contains"
+      ],
+      "rank": null
+     }
+    ],
+    "unanswerable": [
+     {
+      "id": "q27",
+      "question": "What is the largest number of riders a yellow cab may carry?",
+      "top": [
+       "guide-04",
+       "guide-08",
+       "yellow-dd-passenger_count",
+       "guide-01",
+       "guide-05"
+      ]
+     },
+     {
+      "id": "q28",
+      "question": "Is a trip with a distance of zero valid?",
+      "top": [
+       "yellow-dd-trip_distance",
+       "yellow-dd-fare_amount",
+       "guide-10",
+       "pandera-dataframeschema-parameters",
+       "guide-04"
+      ]
+     }
+    ]
+   }
+  },
+  "2": {
+   "first_set": {
+    "k": 5,
+    "asked": 15,
+    "found": 13,
+    "recall": 0.867,
+    "per_question": [
+     {
+      "id": "q01",
+      "question": "What does passenger_count record?",
+      "answer": "yellow-dd-passenger_count",
+      "top": [
+       "yellow-dd-passenger_count",
+       "yellow-dd-total_amount",
+       "guide-05",
+       "guide-06",
+       "guide-10"
+      ],
+      "rank": 1
+     },
+     {
+      "id": "q02",
+      "question": "What unit is trip distance measured in, and what device reports it?",
+      "answer": "yellow-dd-trip_distance",
+      "top": [
+       "yellow-dd-trip_distance",
+       "guide-04",
+       "guide-06",
+       "guide-05",
+       "pandera-notin"
+      ],
+      "rank": 1
+     },
+     {
+      "id": "q03",
+      "question": "Is the pick-up time when the passenger gets in, or when the meter starts?",
+      "answer": "yellow-dd-tpep_pickup_datetime",
+      "top": [
+       "yellow-dd-tpep_pickup_datetime",
+       "yellow-dd-tpep_dropoff_datetime",
+       "guide-05",
+       "guide-06",
+       "guide-02"
+      ],
+      "rank": 1
+     },
+     {
+      "id": "q04",
+      "question": "What event does the drop-off timestamp mark?",
+      "answer": "yellow-dd-tpep_dropoff_datetime",
+      "top": [
+       "guide-06",
+       "guide-05",
+       "yellow-dd-total_amount",
+       "guide-10",
+       "guide-02"
+      ],
+      "rank": null
+     },
+     {
+      "id": "q05",
+      "question": "Does the fare amount include tips, tolls and surcharges, or only the metered fare?",
+      "answer": "yellow-dd-fare_amount",
+      "top": [
+       "yellow-dd-total_amount",
+       "yellow-dd-fare_amount",
+       "yellow-dd-tip_amount",
+       "yellow-dd-tolls_amount",
+       "guide-04"
+      ],
+      "rank": 2
+     },
+     {
+      "id": "q06",
+      "question": "Who reports the number of passengers on a trip?",
+      "answer": "guide-05",
+      "top": [
+       "yellow-dd-passenger_count",
+       "guide-05",
+       "guide-08",
+       "guide-10",
+       "guide-07"
+      ],
+      "rank": 2
+     },
+     {
+      "id": "q07",
+      "question": "Does the TLC guarantee that the trip records are accurate?",
+      "answer": "guide-05",
+      "top": [
+       "guide-05",
+       "guide-10",
+       "guide-06",
+       "guide-01",
+       "guide-03"
+      ],
+      "rank": 1
+     },
+     {
+      "id": "q08",
+      "question": "What does a single row in the trip data represent?",
+      "answer": "guide-01",
+      "top": [
+       "guide-01",
+       "guide-04",
+       "pandera-notin",
+       "pandera-isin",
+       "yellow-dd-total_amount"
+      ],
+      "rank": 1
+     },
+     {
+      "id": "q09",
+      "question": "When did the TLC start receiving taxi trip data from technology providers?",
+      "answer": "guide-02",
+      "top": [
+       "guide-02",
+       "guide-01",
+       "guide-05",
+       "guide-03",
+       "guide-07"
+      ],
+      "rank": 1
+     },
+     {
+      "id": "q10",
+      "question": "Which payment code marks a voided trip or a dispute?",
+      "answer": "yellow-dd-payment_type",
+      "top": [
+       "yellow-dd-payment_type",
+       "yellow-dd-ratecodeid",
+       "guide-10",
+       "yellow-dd-vendorid",
+       "guide-05"
+      ],
+      "rank": 1
+     },
+     {
+      "id": "q11",
+      "question": "How do I check that every value in a column falls between a minimum and a maximum?",
+      "answer": "pandera-in_range",
+      "top": [
+       "pandera-str_length",
+       "pandera-dataframeschema-parameters",
+       "pandera-column-parameters",
+       "guide-04",
+       "pandera-greater_than_or_equal_to"
+      ],
+      "rank": null
+     },
+     {
+      "id": "q12",
+      "question": "How do I make a column reject missing (null) values?",
+      "answer": "pandera-column-parameters",
+      "top": [
+       "pandera-column-parameters",
+       "pandera-dataframeschema-parameters",
+       "pandera-unique_values_eq",
+       "yellow-dd-ratecodeid",
+       "yellow-dd-payment_type"
+      ],
+      "rank": 1
+     },
+     {
+      "id": "q13",
+      "question": "How do I reject rows that are duplicated across several columns together?",
+      "answer": "pandera-dataframeschema-parameters",
+      "top": [
+       "pandera-column-parameters",
+       "pandera-dataframeschema-parameters",
+       "guide-04",
+       "guide-02",
+       "pandera-str_contains"
+      ],
+      "rank": 2
+     },
+     {
+      "id": "q14",
+      "question": "Does greater_than allow the minimum value itself, or only values above it?",
+      "answer": "pandera-greater_than",
+      "top": [
+       "pandera-greater_than",
+       "pandera-greater_than_or_equal_to",
+       "pandera-isin",
+       "pandera-in_range",
+       "pandera-str_length"
+      ],
+      "rank": 1
+     },
+     {
+      "id": "q15",
+      "question": "How do I write a check that compares two columns, such as drop-off coming after pick-up?",
+      "answer": "pandera-dataframeschema-parameters",
+      "top": [
+       "guide-06",
+       "guide-02",
+       "guide-05",
+       "pandera-column-parameters",
+       "pandera-dataframeschema-parameters"
+      ],
+      "rank": 5
+     }
+    ],
+    "unanswerable": [
+     {
+      "id": "q16",
+      "question": "Can fare_amount be negative?",
+      "top": [
+       "yellow-dd-fare_amount",
+       "guide-04",
+       "yellow-dd-tolls_amount",
+       "yellow-dd-total_amount",
+       "pandera-str_contains"
+      ]
+     }
+    ]
+   },
+   "second_set": {
+    "k": 5,
+    "asked": 10,
+    "found": 7,
+    "recall": 0.7,
+    "per_question": [
+     {
+      "id": "q17",
+      "question": "Which tips get filled into the tip column on their own, and which are left out?",
+      "answer": "yellow-dd-tip_amount",
+      "top": [
+       "yellow-dd-tip_amount",
+       "yellow-dd-total_amount",
+       "guide-04",
+       "guide-11",
+       "pandera-dataframeschema-parameters"
+      ],
+      "rank": 1
+     },
+     {
+      "id": "q18",
+      "question": "What value does the rate code take when the rate wasn't recorded?",
+      "answer": "yellow-dd-ratecodeid",
+      "top": [
+       "yellow-dd-ratecodeid",
+       "yellow-dd-mta_tax",
+       "guide-06",
+       "guide-04",
+       "guide-05"
+      ],
+      "rank": 1
+     },
+     {
+      "id": "q19",
+      "question": "What values can the flag take that shows a trip was saved in the cab before being uploaded?",
+      "answer": "yellow-dd-store_and_fwd_flag",
+      "top": [
+       "guide-04",
+       "yellow-dd-store_and_fwd_flag",
+       "guide-10",
+       "yellow-dd-improvement_surcharge",
+       "pandera-unique_values_eq"
+      ],
+      "rank": 2
+     },
+     {
+      "id": "q20",
+      "question": "Does the airport charge apply to trips ending at an airport, or only to ones starting there?",
+      "answer": "yellow-dd-airport_fee",
+      "top": [
+       "yellow-dd-airport_fee",
+       "yellow-dd-total_amount",
+       "guide-03",
+       "yellow-dd-ratecodeid",
+       "guide-10"
+      ],
+      "rank": 1
+     },
+     {
+      "id": "q21",
+      "question": "How often does the TLC release new trip files, and how long after the period ends?",
+      "answer": "guide-04",
+      "top": [
+       "yellow-dd-payment_type",
+       "guide-04",
+       "guide-02",
+       "guide-01",
+       "guide-03"
+      ],
+      "rank": 2
+     },
+     {
+      "id": "q22",
+      "question": "Do the pick-up and drop-off zones correspond to real neighbourhoods?",
+      "answer": "guide-11",
+      "top": [
+       "guide-06",
+       "guide-05",
+       "guide-02",
+       "guide-10",
+       "guide-11"
+      ],
+      "rank": 5
+     },
+     {
+      "id": "q23",
+      "question": "How are the published trip files divided up?",
+      "answer": "guide-03",
+      "top": [
+       "guide-03",
+       "guide-02",
+       "yellow-dd-payment_type",
+       "guide-04",
+       "guide-05"
+      ],
+      "rank": 1
+     },
+     {
+      "id": "q24",
+      "question": "How do I limit a column to a fixed list of permitted codes?",
+      "answer": "pandera-isin",
+      "top": [
+       "pandera-dataframeschema-parameters",
+       "pandera-column-parameters",
+       "yellow-dd-payment_type",
+       "guide-04",
+       "yellow-dd-ratecodeid"
+      ],
+      "rank": null
+     },
+     {
+      "id": "q25",
+      "question": "How do I forbid a handful of specific placeholder values in a column?",
+      "answer": "pandera-notin",
+      "top": [
+       "pandera-column-parameters",
+       "pandera-dataframeschema-parameters",
+       "guide-04",
+       "guide-06",
+       "guide-11"
+      ],
+      "rank": null
+     },
+     {
+      "id": "q26",
+      "question": "How do I require each text value to begin with a given regex?",
+      "answer": "pandera-str_matches",
+      "top": [
+       "guide-02",
+       "pandera-column-parameters",
+       "guide-04",
+       "guide-06",
+       "yellow-dd-payment_type"
+      ],
+      "rank": null
+     }
+    ],
+    "unanswerable": [
+     {
+      "id": "q27",
+      "question": "What is the largest number of riders a yellow cab may carry?",
+      "top": [
+       "guide-04",
+       "guide-08",
+       "guide-10",
+       "yellow-dd-passenger_count",
+       "guide-01"
+      ]
+     },
+     {
+      "id": "q28",
+      "question": "Is a trip with a distance of zero valid?",
+      "top": [
+       "yellow-dd-trip_distance",
+       "guide-06",
+       "pandera-column-parameters",
+       "pandera-dataframeschema-parameters",
+       "guide-10"
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

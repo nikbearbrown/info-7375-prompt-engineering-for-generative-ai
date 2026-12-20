@@ -8,6 +8,10 @@ fingerprinted proposal in front of me. Nothing happens until I approve it at a t
 sponsor result (G8), re-checks every posting live (G5–G7), and **prints the URLs for me to open myself**. It never
 applies, emails, messages or logs in.
 
+**Changed since the October pitch:** the pitch was the co-op sponsor check on its own (`final-project-film/`,
+`1dcd25c`); it is now the `check_sponsor` tool inside the JS5 job-search agent, with a permission policy, a G8
+recheck and a G9 signed approval gate. How and why, in my words: [packet/brief.md §7](packet/brief.md#7-how-has-the-project-changed-since-the-october-pitch).
+
 > README written by Claude Code 2026-12-19 from the commits and run records listed below. The packet documents,
 > labels, predictions, rules and decisions are mine (see SOURCES.md for who wrote what).
 
@@ -37,6 +41,19 @@ python3 run.py act out/proposals/<fp8>.json          # G9 signed approval, G8 sp
 # 5. LIVE collection of the three allow-listed boards (network; 3 requests max)
 python3 run.py collect --date YYYY-MM-DD
 ```
+
+**Reading the sponsor evaluation (step 2)** *(added by Claude Code 2026-12-19 after the stranger run's feedback; definitions from
+`eval/run_sponsor_eval.py` lines 10–11)*
+
+- The report is saved in `evidence/eval/` as `sponsor-eval-<date>-<tag>.md` (readable) and `.json`. `<date>` is the
+  **UTC** date, so a run in the evening EST is named with the next day's date. The command prints the path when it finishes.
+- **Entity precision** = automatic `record found` results whose legal entity equals the label in `eval/HOLDOUT.md` ÷ all automatic results.
+  It answers "when the agent decides by itself, is it right?" Expected: **1/1**.
+- **Dataset coverage** = rows that got an automatic `record found` ÷ all held-out rows. It answers "how often can it
+  decide by itself at all?" Expected: **1/5**. The other rows go to a person (1) or are `unknown` (3). `unknown` means
+  "not found in this dataset", not "does not sponsor".
+- **Wrong automatic matches** should be **0**. The D1–D5 table (synthetic cases) should show **pass** on every row.
+- Precision and coverage are reported separately on purpose: a cautious matcher can have high precision and low coverage.
 
 `decide` refuses unless stdin is a terminal and the approver is `arundhati-k`, and signs the approval with a key kept
 outside the repo (`~/.config/info7375-final/approval.key`, mode 600, created on first use); `act` ignores any approval
@@ -70,14 +87,19 @@ need me or the network.
 | Reviewer critique (fresh subagent, clean clone at `f36683f6`) | Claude Code subagent | 8 findings; #1 approvals log could be forged | `evidence/review/critique-2026-12-19.md` |
 | Signed-approval tests before / after (my chosen improvement for finding #1) | Claude Code | 11 errors → 104 OK on both Pythons; the reviewer's forged line now blocked before any live call | `evidence/logs/07-…`, `08-approval-gate-tests-after-code.txt` |
 | Fresh clone of the local repo at `0082aae3`: tests (both Pythons), eval, seeded propose | Claude Code | 95 OK ×2; eval identical to recovery; propose same counts | `evidence/logs/06-fresh-clone-test.txt` (not the stranger run) |
+| Stranger run: a classmate cloned the pushed repo at `f4a63960` on their own Mac (macOS 26.7.3, Python 3.15.2) | classmate | 104 OK; eval identical to recovery (precision 1/1, coverage 1/5, 0 wrong, D1–D5 pass); no stuck points | `STRANGER-RUN.md`, `evidence/stranger/eval-output-pasted-via-teams-2026-12-19.md` (`322bf852`) |
+
+## Demo recording
+
+- **File:** `Kandelkar_Arundhati_INFO7375_FinalProject_demo.mp4` (4:54; in the Canvas zip, not in GitHub)
+- **SHA-256:** `ce5702e7126e3e5c6a9f514dbc9493f850efb41a5d7ef806d277983e84f31e6f`
+- **Link:** [OneDrive (Northeastern sign-in)](https://northeastern-my.sharepoint.com/:v:/g/personal/kandelkar_a_northeastern_edu/IQB479z8STYqRLMbP88fajIWAWgnYHftSZivouTkXlZxFvU?e=nFUrqG)
 
 ## What did not run (yet)
 
 - `run.py collect` (live) in this folder — the postings are SEEDED snapshots collected during JS5.
 - `run.py decide` / `act` in this folder — no approval has been recorded for a final-project proposal; `approvals/`
   and `out/acts/` do not exist yet.
-- The stranger run (STRANGER-RUN.md) — scheduled for after the full push.
-- The demo recording.
 
 ## Known limits
 
