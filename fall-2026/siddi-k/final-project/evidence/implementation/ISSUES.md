@@ -398,3 +398,37 @@ and the general "City, ST (note)" pattern.
 but is also used elsewhere still reads as US ("Munich, DE" is Delaware). v1.2
 already did this when the code ends the location; v1.3 also does it when a
 note follows.
+
+## 13 · 21:22–21:23 ET · development set rerun after the fix: Claude's D07 verdict changed
+
+**Correction to entry 12:** its heading time is wrong too. The fix was
+written 21:19–21:21 ET and committed at 21:21:27 ET (`44212669`).
+
+**Live rerun** (Siddi in D12: "After fixing the location issue, rerun the
+development evaluation"), 21:22:21–21:22:52 ET, 10 live calls, each
+`success`, model `claude-sonnet-5-5`. Saved as
+`evidence/evalset/dev-development-20261220T022221Z/`.
+- The rules filter now keeps D07, so the fix works in the run.
+- **Unexpected:** Claude's judgment of D07 changed from `relevant` (19:18
+  run) to `not_relevant`. Same model, judge prompt, persona and posting. Its
+  new justification: "Title is Data Analyst, which matches none of the
+  target_title_keywords (ML, data engineer, data scientist, AI) ... the role
+  mismatch dominates." The persona's `target_title_keywords` do not contain
+  "analyst"; Siddi labelled D07 keep.
+- D07 is still deferred, now for the opposite disagreement (rules keep,
+  Claude not relevant). The score is the same as before: found 2, held 1,
+  recall 0.67.
+- The other 9 Claude verdicts are the same as in the 19:18 run.
+
+**Replay**, 21:23 ET: the same command with
+`--replay evidence/evalset/dev-development-20261220T001847Z`, no live calls.
+It reuses the 19:18 run's saved Claude answers, so only the rules filter
+differs from that run. Saved as `dev-development-20261220T022315Z-replay/`,
+labelled replay. D07 is proposed: found 3, held 0, recall 1.00, 10 of 10.
+
+**What this shows:**
+- The fix removes the rules filter's wrong reject.
+- One Claude judgment per posting can change between runs on a borderline
+  posting; D07 is one.
+- No change was made because of it. Console output:
+  `13-dev-rerun-after-fix-console.txt`. Held-out set not loaded.
