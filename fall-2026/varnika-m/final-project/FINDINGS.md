@@ -73,3 +73,19 @@ did not review them (she delegated the build: "please do everything on your own"
 - **Changed:** the final gate now records paths relative to this folder (`final/gate.py`, `rel`). The three existing
   records are **not edited**: one is today's evidence, two are byte-identical copies ([COPIED.json](COPIED.json)).
 - The controlled-failure evidence was regenerated; only those path strings changed, and `outcome.json` is identical.
+
+## F9. On Python 3.12, every fetch would have raised OSError (found 15:27 by Claude Code's clean-clone run)
+
+- **What happened.** In a clean clone, Python 3.12.14 gave 2 errors in JS2's transport tests:
+  `sock.settimeout(left)` in `agent/tools.py` raised `OSError: [Errno 9] Bad file descriptor`. Python 3.12's
+  `http.client` closes the response, and with it the socket, as soon as the whole body has been read; Python 3.9's
+  waits for one more read. The call is outside the `try`, so on 3.12 a board's whole, correct answer would have become an
+  unexpected error. The README said "Python 3.9 or newer", and only 3.9.6 had been run.
+- **Today's live fetch is not affected.** It ran on 3.9.6, where the socket stays open until that last read, so this line
+  never raised there (the 156 tests of that moment passed on 3.9.6).
+- **Changed.** A test that makes 3.9 behave like 3.12 was committed first, failing (`b0d43d04`: 1 error on 3.9.6, 2 on
+  3.12.14). Then one guard in `agent/tools.py`: if `settimeout` fails, the socket is treated as closed; a closed socket
+  cannot block, so the next read ends the loop or raises a `FetchError`. 158 tests pass on 3.9.6 and on 3.12.14.
+  This is the only change to a copied JS2 file; [COPIED.json](COPIED.json) still holds the copy's old hash, and claim C13
+  names the file.
+- **Not checked.** A live fetch on Python 3.12, and any Python other than these two.

@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 RUN = "2026-12-20T200432Z"
 STATED = {  # the values the README and the packet state
-    "tests": 156,
+    "tests": 158,
     "fetch_boards": {"greenhouse/anthropic": 725, "lever/palantir": 315, "ashby/linear": 32},
     "fetch_requests": 4,
     "missing_board": "not_found",
@@ -34,7 +34,31 @@ STATED = {  # the values the README and the packet state
                            "4_trail_passed": True},
     "judge_calls": 17, "judge_cost_usd": 0.80,
     "real_lists_written": 0,
+    "links_outside": 3,
 }
+
+
+def links_now():
+    """The same reading as js5.links, split by whether a link stays inside this folder."""
+    from js5.links import LINK
+    import re
+    inside_broken, outside, outside_missing = [], [], []
+    for md in sorted(ROOT.rglob("*.md")):
+        if "seeded" in md.parts:
+            continue
+        for target in LINK.findall(md.read_text(encoding="utf-8")):
+            if re.match(r"[a-z]+:", target) or target.startswith("#"):
+                continue
+            path = (md.parent / target.split("#")[0]).resolve()
+            name = "%s -> %s" % (md.relative_to(ROOT), target)
+            if path == ROOT or ROOT in path.parents:
+                if not path.exists():
+                    inside_broken.append(name)
+            else:
+                outside.append(name)
+                if not path.exists():
+                    outside_missing.append(name)
+    return inside_broken, outside, outside_missing
 
 
 def read(rel):
@@ -124,15 +148,20 @@ def claims():
 
     copied = read("COPIED.json")["files"]
     bad = [f["path"] for f in copied if hashlib.sha256((ROOT / f["path"]).read_bytes()).hexdigest() != f["sha256"]]
-    state = sorted(f["path"] for f in copied if f["path"].startswith("jobs/state/"))
+    state = sorted([f["path"] for f in copied if f["path"].startswith("jobs/state/")] + ["agent/tools.py"])
     claim("C13", "every file copied from JS2–JS5 is unchanged since the copy, except jobs/state/ (the agent's memory, "
-          "which today's fetch updated by design)", "COPIED.json (hashes recomputed now)",
+          "which today's fetch updated by design) and agent/tools.py (the Python 3.12 fix, FINDINGS F9)",
+          "COPIED.json (hashes recomputed now)",
           {"files": len(copied), "changed": state}, {"files": len(copied), "changed": bad})
 
-    links = subprocess.run([sys.executable, "-m", "js5.links"], capture_output=True, text=True, cwd=ROOT)
-    broken = [line for line in links.stdout.splitlines() if line.startswith("BROKEN ")]
-    claim("C14", "every relative link in this folder points to a file that exists", "js5.links (run now)",
-          {"broken": 0}, dict({"broken": len(broken)}, **({"first": broken[:3]} if broken else {})))
+    inside_broken, outside, outside_missing = links_now()
+    claim("C14", "every relative link inside this folder points to a file that exists; %d links leave the folder "
+          "(to ../final-project-film/, on GitHub only)" % STATED["links_outside"], "the links in every .md (read now)",
+          {"inside_broken": 0, "outside": STATED["links_outside"]},
+          dict({"inside_broken": len(inside_broken), "outside": len(outside)},
+               **({"first": inside_broken[:3]} if inside_broken else {})))
+    out[-1]["note"] = ("outside links that resolve here: %d of %d (0 is expected inside the Canvas zip)"
+                       % (len(outside) - len(outside_missing), len(outside)))
     return out
 
 
@@ -143,6 +172,8 @@ def main():
         print("%s %-4s %s" % ("PASS" if r["pass"] else "FAIL", r["id"], r["claim"]))
         if not r["pass"]:
             print("      stated %s\n      found  %s" % (json.dumps(r["stated"]), json.dumps(r["found"])))
+        if r.get("note"):
+            print("      note   %s" % r["note"])
     print("%d of %d claims recomputed and equal to what the packet states" % (sum(r["pass"] for r in rows), len(rows)))
     return 0 if all(r["pass"] for r in rows) else 1
 

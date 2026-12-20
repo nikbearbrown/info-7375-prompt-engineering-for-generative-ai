@@ -22,6 +22,7 @@ checked these lines yet; where a line says "Varnika", it is her own act, recorde
 | Wrote CONTRACT.md, eval/PLAN.md and both amendments, eval/deliberate.json, the controlled-failure prediction | before `final/` existed (`0a8bdcdd`); Amendment 1 contained an unchecked, wrong cause ([FINDINGS F3](FINDINGS.md)) |
 | Wrote **all code in `final/`** and **all tests in `tests/test_final.py`** | tests committed failing before the code (`cb5c26d6` → `271c2f7a`) |
 | Ran the controlled failure, the live fetch, the proposal, the held-out draw, the 17 judge calls, the evaluation, the claims check, the refused `decide`/`apply` from its own shell | every command and output in [packet/07-evidence.md](packet/07-evidence.md) |
+| Ran the clean-clone tests in place of a stranger (Python 3.9.6, 3.12.14, and the folder alone); found the Python 3.12 bug and fixed it, test first | [STRANGER-RUN.md](STRANGER-RUN.md); [FINDINGS F9](FINDINGS.md), `b0d43d04` then the fix |
 | Read the boards' API docs and terms (through a web-fetch subagent) | [packet/02-data-boundary.md](packet/02-data-boundary.md); Varnika has not read them |
 | Wrote every document in this folder, the review predictions, the judgments of the review's findings, the Gap Account draft, the option comparison and its recommendation | labeled in each file |
 | Made local commits only | it never pushed; Varnika pushes |
@@ -40,7 +41,8 @@ checked these lines yet; where a line says "Varnika", it is her own act, recorde
 
 - JS2's loop, policy, tools, board reader, persona check and `check_run.py`; JS3's filter v1.1 and Claude-judge helper;
   JS4's day loading and shortlist; JS5's gate, flag v3, re-check, proposal and links check. All copied unchanged
-  ([COPIED.json](COPIED.json)). `final/gate.py` starts as a copy of `js5/gate.py`; every change is in
+  ([COPIED.json](COPIED.json)), except one guard added to `agent/tools.py` for Python 3.12 ([FINDINGS.md](FINDINGS.md)
+  F9). `final/gate.py` starts as a copy of `js5/gate.py`; every change is in
   [final/gate-changes.diff](final/gate-changes.diff).
 - Python's standard library only. No third-party package, so no third-party licence applies to the code.
 

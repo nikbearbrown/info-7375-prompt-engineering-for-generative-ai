@@ -29,14 +29,14 @@ in [SOURCES.md](SOURCES.md).
 
 ## Toolchain and exact commands
 
-Python 3.9 or newer, nothing to install. A terminal only for `decide`/`apply`; network only for a new fetch; the Claude
+Python 3.9 or newer (tested on 3.9.6 and 3.12.14, macOS), nothing to install. A terminal only for `decide`/`apply`; network only for a new fetch; the Claude
 Code CLI only for new labels or a new review. Full detail: [packet/08-artifact.md](packet/08-artifact.md).
 
 ```bash
 git clone https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai.git
 cd info-7375-prompt-engineering-for-generative-ai/fall-2026/varnika-m/final-project
 
-python3 -m unittest discover -s tests -t .        # Ran 156 tests ... OK
+python3 -m unittest discover -s tests -t .        # Ran 158 tests ... OK
 python3 -m final.controlled_failure               # the controlled failure, SEEDED, offline
 python3 -m final.evaluate 2026-12-20T200432Z      # the evaluation (writes eval/RESULTS.md)
 python3 -m final.claims                           # 14 claims recomputed from the records
@@ -44,7 +44,10 @@ python3 check_run.py jobs/runs/2026-12-20T200432Z.json
 python3 -m final.gate show 2026-12-20T200432Z     # the review sheet the approver reads
 ```
 
-Run them from this folder. They read only saved files: no network, no Claude, no key.
+Run them from this folder. They read only saved files: no network, no Claude, no key. They rewrite their own output
+files (`controlled-failure/evidence/`, `eval/RESULTS.md`, `eval/results.json`, `claims-check.json`) with the same
+content, so `git status` stays clean. If your shell sets `http_proxy`, also set `no_proxy=127.0.0.1,localhost`:
+otherwise two of JS2's tests, which talk to a small local server, fail ([STRANGER-RUN.md](STRANGER-RUN.md)).
 
 ## What ran on 2026-12-20 (Eastern; all by Claude Code)
 
@@ -86,8 +89,9 @@ skipped · all 10 deliberate cases behaved as written beforehand, including the 
 [10 transfer reflection](packet/10-transfer-reflection.md). Also: [FINDINGS.md](FINDINGS.md), [CLAIMS.md](CLAIMS.md),
 [SOURCES.md](SOURCES.md), [FRICTIONAL.md](FRICTIONAL.md), [STRANGER-RUN.md](STRANGER-RUN.md), [DEMO.md](DEMO.md).
 
-Links that start with `../` point to Varnika's earlier assignments in the course repository; they resolve on GitHub,
-not inside the Canvas zip.
+Three links leave this folder: [packet/01-brief.md](packet/01-brief.md) (two) and [SOURCES.md](SOURCES.md) (one) point
+to Varnika's film notes in `../final-project-film/` (the October pitch and the switch from Terraform). They resolve on
+GitHub, not inside the Canvas zip. Every other link stays inside this folder.
 
 ## The three devices
 

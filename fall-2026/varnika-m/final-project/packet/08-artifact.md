@@ -6,7 +6,7 @@ The artifact is this folder: a Python standard-library agent and its records. Th
 
 | What | Version | Needed for |
 |---|---|---|
-| Python 3, standard library only | 3.9 or newer (run here on 3.9.6, macOS) | everything |
+| Python 3, standard library only | 3.9 or newer (tested on 3.9.6 and 3.12.14, macOS; the live fetch ran on 3.9.6) | everything |
 | git | any | the clone |
 | Network (HTTPS GET to the three boards) | — | only a new live fetch |
 | A real terminal (TTY) | — | only `final.gate decide` and `final.gate apply` |
@@ -18,7 +18,7 @@ The artifact is this folder: a Python standard-library agent and its records. Th
 git clone https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai.git
 cd info-7375-prompt-engineering-for-generative-ai/fall-2026/varnika-m/final-project
 
-python3 -m unittest discover -s tests -t .       # expect: Ran 156 tests ... OK
+python3 -m unittest discover -s tests -t .       # expect: Ran 158 tests ... OK
 python3 -m final.controlled_failure              # expect the last line: outcome: {"1_js5_wrote": true, "2_trail_failed": ["T3"], ...}
 python3 -m final.evaluate 2026-12-20T200432Z     # expect the pass-line table of eval/RESULTS.md
 python3 -m final.claims                          # expect: 14 of 14 claims recomputed and equal to what the packet states
@@ -50,7 +50,7 @@ both; only Varnika, at a terminal, can `resume`.
 
 | Path | What it is |
 |---|---|
-| `agent/` | JS2's loop, policy, tools, board reader, persona check (copied unchanged; [../COPIED.json](../COPIED.json)) |
+| `agent/` | JS2's loop, policy, tools, board reader, persona check (copied unchanged, except one guard added to `tools.py` for Python 3.12 after the live fetch: [../FINDINGS.md](../FINDINGS.md) F9; [../COPIED.json](../COPIED.json)) |
 | `js3/`, `js4/`, `js5/` | the filter (v1.1), JS4's day loading and shortlist, JS5's gate, flag v3, re-check (unchanged) |
 | `final/` | flag v4, the final gate, the trail audit, the proposal, the held-out set, the evaluation, the claims check, the controlled failure |
 | `tests/` | JS2's 122 tests, JS5's 16, the final project's 18 |

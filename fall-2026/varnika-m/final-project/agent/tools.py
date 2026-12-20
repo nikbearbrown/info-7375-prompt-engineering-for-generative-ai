@@ -109,7 +109,12 @@ def http_transport(url, timeout, max_bytes):
             if left <= 0:
                 raise FetchError("timeout", "body not finished within %s s" % timeout)
             if sock is not None:
-                sock.settimeout(left)  # one read can no longer outlast the deadline
+                try:
+                    sock.settimeout(left)  # one read can no longer outlast the deadline
+                except OSError:
+                    # Python 3.12 closes the socket with the response once the whole body is read (FINDINGS F9).
+                    # A closed socket cannot block, so the read below ends the loop or raises a FetchError.
+                    sock = None
             try:
                 # read1 returns after a single read from the socket; read(65536) waited for 65536 bytes
                 # (or the whole Content-Length), so a slow body never reached the deadline check.
