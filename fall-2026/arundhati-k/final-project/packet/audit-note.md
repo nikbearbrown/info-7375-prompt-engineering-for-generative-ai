@@ -51,6 +51,7 @@ The reviewer worked from a clean copy and reproduced the committed results, whic
 - Whether the sponsor dataset accurately represents an employer's current sponsorship position. An `unknown` result only means no matching record was found in the dataset.
 - Whether the dataset's similarly named companies are actually parent companies, subsidiaries, or unrelated businesses. The dataset does not provide enough relationship information to confirm this.
 - Whether another person can successfully follow the instructions and run the project independently on their own machine. That requires an actual stranger run.
+  Update — December 20, 2026: The stranger run has now been completed by a classmate. The results and verification are documented in STRANGER-RUN.md (commit 322bf852). *(my text, pasted verbatim by Claude Code)*
 - Whether the conservative human-review rule saves enough time to justify the additional manual work. That depends on how a person uses the system.
 
 The review helped me distinguish between tests passing and the system being safe and useful in real situations. I also learned that a test name or a permission table is not enough evidence unless the actual execution path enforces the behavior.

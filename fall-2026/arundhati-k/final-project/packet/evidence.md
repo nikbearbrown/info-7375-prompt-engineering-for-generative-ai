@@ -36,6 +36,7 @@ history, replacing my "Me / Claude Code (confirm)" placeholders, and added rows 
 | Sponsor matcher evaluation on D1–D5 (`python3 eval/run_sponsor_eval.py --tag recovery`) | me | D1–D5 passed after the Version B recovery change | `evidence/eval/sponsor-eval-2026-12-19-recovery.md` (`99085d7d`) |
 | + fresh clone at `0082aae3`: tests on both Pythons, eval, seeded propose | Claude Code | 95 OK ×2; eval identical to recovery | `evidence/logs/06-fresh-clone-test.txt` (`73123c34`) — not the stranger run |
 | + signed-approval tests before / after (improvement for reviewer finding #1) | Claude Code | 11 errors → 104 OK on Python 3.15.2 and 3.9.6; the reviewer's hand-written approval line is blocked before any live call | `evidence/logs/07-approval-gate-tests-before-code.txt`, `08-approval-gate-tests-after-code.txt` (`41f008c1`) |
+| + stranger run: classmate, fresh clone of the pushed commit `f4a63960`, own Mac | classmate (reported; added by Claude Code) | 104 OK; eval identical to the recovery run; no stuck points | `STRANGER-RUN.md`, `evidence/stranger/eval-output-pasted-via-teams-2026-12-19.md` (`322bf852`) |
 
 ## 3. Real-data output (public data, labelled)
 

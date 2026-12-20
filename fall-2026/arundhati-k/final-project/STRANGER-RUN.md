@@ -38,6 +38,7 @@ Sponsor evaluation:
    * `evidence/eval/sponsor-eval-2026-12-20-stranger.md`
    * `evidence/eval/sponsor-eval-2026-12-20-stranger.json`
 * Precision, coverage, wrong matches, and D1–D5 results: awaiting output verification.
+  Update — December 20, 2026: The classmate's generated evaluation output has been received and checked. The reported metrics and D1–D5 results are recorded below. *(my text, pasted verbatim by Claude Code)*
 
 Feedback: Awaiting the tester's response.
 *(Update 2026-12-19, classmate's words relayed by me, pasted verbatim by Claude Code:)* "The instructions were clear and easy to follow. The project ran successfully on my machine. It would be helpful to include a brief explanation of the sponsor evaluation metrics and where to find the generated report." Full answers in "Tester's feedback" below.
