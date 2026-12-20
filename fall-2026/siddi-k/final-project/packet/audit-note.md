@@ -130,6 +130,33 @@ Totals: 12 genuine, 1 partially genuine, 1 false positive.
 >
 > I don't consider identifying the course through the User-Agent a personal data violation. The reviewer found no remaining personal paths or account names in the exported project. However, I acknowledge that the private backups must remain outside the submission and that the reviewer's access to the account name through its working environment is a privacy consideration.
 
+## 4. How each finding is addressed (D22): status at 2026-12-20 04:45 ET
+
+Everything in §2 and the evaluation, controlled-failure and review evidence was produced **before** these fixes and is
+kept unchanged. The fixes are verified **after**, by regression tests written first (each failing run is kept) and,
+for finding 1, by re-running the controlled-failure release. Summary:
+[evidence/implementation/29-regression-after-priority-1.txt](../evidence/implementation/29-regression-after-priority-1.txt).
+
+| # | Siddi's decision (D22) | Status |
+|---|---|---|
+| 1 | Fix | **Fixed** (`dd0ec056`). The release compares the text hash; the R3b release re-run is now refused |
+| 2 | Fix | **Fixed** (`4706e226`). 17 signed fields instead of 8, in gate and checker; historical approvals kept, no longer count |
+| 4 | Fix | **Fixed** (`db849603`). An expired proposal can't be signed, counted or released |
+| 6 | Fix | **Fixed** (`231f54e7`). The checker enforces signed revokes and unsigned holds itself |
+| 10a | Fix | **Fixed** (`678a8a2b`). Only ssh-keygen's "incorrect passphrase" answer proves protection |
+| 3 | Fix | Not started |
+| 5 | Fix | Not started |
+| 7 | Fix | Not started |
+| 8 | Fix | Not started |
+| 11 | Fix | Not started |
+| 9 | Update | Not started |
+| 10b | Document | Recorded as unverified. Its first step, a `.pub` path, now fails the key check (ISSUES 31) |
+| 12 | Fix if time permits | Not started |
+| 13 | Update | Not started |
+| 14 | Document | Recorded in §3; the backups stay outside the submission |
+
+Full suite after Priority 1: 154 tests OK with Git's ssh-keygen and with Windows' (130 before).
+
 ## Failed cases and limitations from the evaluation
 
 ### H10: both judges agreed, and both were wrong (Siddi, D14: a genuine limitation)

@@ -978,3 +978,14 @@ ssh-keygen; full suite 154 tests OK.
 with passing a `.pub` path to `sign`. That path now fails the key check
 before anything is signed. The ssh-agent behaviour itself was not
 reproduced, so 10b stays recorded as unverified.
+
+## 32 · 04:43–04:46 ET · regression after the Priority 1 fixes
+
+Full suite at `678a8a2b`: 154 tests OK with Git's ssh-keygen, and 154 OK with
+Windows' ssh-keygen first on PATH (130 before the review fixes).
+
+Summary, separating what was evaluated before the fixes (evaluations,
+supervised runs, controlled failure, review: unchanged) from what was verified
+after: `29-regression-after-priority-1.txt`.
+
+Status table in `packet/audit-note.md` §4.
