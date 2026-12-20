@@ -282,3 +282,17 @@ the placeholder `DECISION` was run as written (LOG 17).*
 > The command I ran with the DECISION placeholder should also be recorded as a usability issue. The refusal worked correctly, but the instructions could be clearer for someone running the project for the first time.
 >
 > Once I make my decision, give me the exact PowerShell command with my decision and reason filled in, so I can sign it myself.
+
+## D16 · 2026-12-19, 22:44 ET · refuse the supervised run's proposal
+
+*Provenance: pasted by Siddi at 22:44:28 ET on 2026-12-19, nothing typed around it. It answers Claude's detail on
+`stripe:8379544` (`evidence/supervised-run/stripe-8379544-detail.md`) and the request for a decision and reason. It
+is Siddi's decision. Siddi signs it with their own key in their own terminal; this entry is not the signature.*
+
+> My decision is to refuse this proposal.
+>
+> Although both judges classified the posting as relevant, I don't think the actual responsibilities align closely enough with Jordan's career objectives. The role primarily focuses on billing, pricing and operational efficiency. Matching three technical skills alone isn't sufficient for me to consider it a suitable opportunity.
+>
+> I'm also concerned that the model described the position as remote-friendly without supporting evidence, especially since it made the same claim in JS5.
+>
+> I previously approved this posting in JS5, but after examining its responsibilities more closely, I've reconsidered my decision. This reinforces why I want to retain human supervision even when both judges agree.
