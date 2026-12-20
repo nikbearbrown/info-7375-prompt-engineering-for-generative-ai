@@ -522,3 +522,25 @@ Pasted:
 > Keep the original review, evaluation results and controlled-failure evidence unchanged. Clearly distinguish what was evaluated before the fixes from what was verified afterward.
 >
 > Once the critical fixes are complete, show me the regression results and remaining limitations. I want to make my final sign-off and shipping decision based on the evidence.
+
+## D23 · 2026-12-20, 06:23 ET · Priority 2 approved; the new limitations; actual timestamps only
+
+*Provenance: one message from Siddi at 06:23:56 ET on 2026-12-20, all pasted text with no typed words around it. It
+answers Claude's report of the Priority 1 regression results and remaining limitations. On assistant help, Siddi's
+standing statement (2026-12-17, 20:18:42 ET) is: "An assistant is only helping me summarize our contents so that i
+stay in track, however every decision is made by me.."*
+
+> Yes, proceed with the Priority 2 fixes.
+> I'm satisfied with the critical regression results, particularly the fact that the corrected release mechanism now refuses the original R3b scenario. This demonstrates a measurable improvement following the independent review.
+> Please address Priority 2 in this order:
+>
+> 1. Reproducibility: Make the project self-contained, fix the claims and links commands, and prepare the README.
+> 2. Forgotten refusals: Preserve my previous decisions and display what has changed when a posting returns.
+> 3. Unlogged refusals: Ensure blocked actions leave an appropriate audit record.
+> 4. False fingerprint changes: Distinguish missing historical evidence from actual changes.
+> 5. Invalid timestamps: Handle them gracefully with clear refusal messages.
+>
+> Regarding the newly identified limitations, I accept blocking Canva releases when the posting text cannot be verified. I also want the historical fingerprint incompatibility and the differences between the gate and checker documented clearly.
+> I'm concerned that estimated timestamps have been recorded multiple times. Going forward, use actual system timestamps for every evidence entry. Preserve the previous corrections as part of the development history.
+> Continue working test-first and committing each fix separately. Once Priority 2 is complete, proceed with the approved Priority 3 tasks, prioritizing documentation and submission readiness.
+> Do not rerun the held-out evaluation or modify the original evidence. Keep my final sign-off, shipping decision and GitHub push pending my explicit approval.
