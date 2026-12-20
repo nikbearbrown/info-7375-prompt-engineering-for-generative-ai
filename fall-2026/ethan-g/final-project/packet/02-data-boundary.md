@@ -1,6 +1,6 @@
 # Data boundary
 
-*Drafted by Claude Code from the repository and its records, for Ethan to check. Checked by Ethan on 2026-12-19; changes: none. Rows on the independent review added 2026-12-20 and checked by Ethan on 2026-12-20.*
+*Drafted by Claude Code from the repository and its records, for Ethan to check. Checked by Ethan on 2026-12-19; changes: none. Rows on the independent review added 2026-12-20 and checked by Ethan on 2026-12-20. Rows on the stranger run added 2026-12-20 and checked by Ethan on 2026-12-20.*
 
 Every source and file DataSentry touches, labelled **public, synthetic, internal, personal or unknown** by the policy
 that actually governs it, with where it lives, whether it is committed, and how long it is kept. Nothing is labelled
@@ -25,6 +25,7 @@ unknown.
 | Claude Code login credentials | **personal**, secret | Claude Code's own credential store | Claude Code's store on Ethan's machine | **No, never**: no code reads them (tests/test_must_never.py checks for credentials) | Managed by Claude Code |
 | The reviewer's copy of the repository (added 2026-12-20) | **internal** (a copy of the committed files at `b31b84aa`, without the audit note or git history), plus **public** data rebuilt by the reviewer's own `setup_data.py` run | the project's own; the TLC files under NYC.gov Terms of Use | `Prompt_Engineering/DataSentry_Review_Copy_b31b84aa/` on Ethan's machine, outside the repository (about 966 MB, with the data and a `.venv`) | **No** | Ethan deletes it after submission |
 | The review record (added 2026-12-20) | **internal**: the reviewer's prompt, the exact command, start and end times, and its findings as returned | the project's own | `Prompt_Engineering/DataSentry_Review_Record/` on Ethan's machine, outside the repository | **No**; the prompt and every finding are quoted in [the audit note](09-audit-note.md) | Ethan's to keep or delete |
+| The stranger's name and his run report (added 2026-12-20) | **personal** (Akshit's, a classmate): his first name, his machine and versions, and his account of the run; his Windows user folder appears only as `...` | his agreement to be named, given to Ethan | [STRANGER-RUN.md](../STRANGER-RUN.md), including his report in full | Yes | Permanent once pushed; changed if he asks (see "Other people's data") |
 
 ## What leaves the machine
 
@@ -49,3 +50,12 @@ Nothing else is sent. DataSentry itself sends no messages and posts nothing, and
 - **Contesting a result:** DataSentry makes no decision about any person, driver or trip. Its results are about checks
   (did a set of rules catch planted defects?). Anyone who believes a trip record is wrong would contest it with the
   TLC, which publishes it. No row is changed, flagged to anyone, or published by this project.
+
+**The stranger run (added 2026-12-20).** [STRANGER-RUN.md](../STRANGER-RUN.md) names the classmate who ran the project
+and includes his report.
+
+- **Whose it is:** Akshit's: his first name, the machine and versions he used, and his own account of the run. No
+  surname, contact details or account names; his Windows user folder appears only as `...`.
+- **Consent:** he agreed to be named in the submission.
+- **Changing it:** if he asks, his name is replaced with "a classmate" throughout, including in his report, in a new
+  commit. Earlier commits stay in the git history once pushed.
