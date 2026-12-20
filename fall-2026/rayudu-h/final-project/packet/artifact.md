@@ -14,7 +14,7 @@ Setup (once). The full clone command is in the README.
 cd fall-2026/rayudu-h/final-project
 python3.12 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt          # also needs: brew install tesseract poppler
-python -m pytest -q                      # 44 tests
+python -m pytest -q                      # 47 tests
 ```
 
 | What you want | Command | Needs a key? | Cost |
@@ -31,14 +31,14 @@ At each gate, type `a` to approve, `r` to refuse or `d` to defer. Gate 2 also of
 
 | The assignment asks for | In Fair Rate | Code |
 |---|---|---|
-| **A loop** that observes, decides, acts, records and stops | Read the bill, then Gate 1, then the form, checks, rules and re-read (loop), then Gate 2 (loop on fixes), then the math, then wording, verify and redraft (loop), then the answer | `fairrate/controller.py:135–262` (`_steps`); records at `:68–79` |
-| **Exits it designed** | `done`, `already_basic`, `cant_verify`, `out_of_scope`, `deferred`, `refused`, `over_budget`, `policy_violation` | `controller.py:108–133` (`execute`) |
-| **A budget** | 4 model calls, 2 redrafts, 60 s outside the gates, 13 steps, a $15 spending cap | `controller.py:23, 73–79, 91–93`; `fairrate/model.py:115–116` |
+| **A loop** that observes, decides, acts, records and stops | Read the bill, then Gate 1, then the form, checks, rules and re-read (loop), then Gate 2 (loop on fixes), then the math, then wording, verify and redraft (loop), then the answer | `fairrate/controller.py:147–274` (`_steps`); records at `:70–81` |
+| **Exits it designed** | `done`, `already_basic`, `cant_verify`, `out_of_scope`, `deferred`, `refused`, `over_budget`, `policy_violation`, and `stopped` (window closed or Ctrl-C; added Dec 20) | `controller.py:115–145` (`execute`); `cli.py:75–87` |
+| **A budget** | 4 model calls, 2 redrafts, 60 s outside the gates, 13 steps, a $15 spending cap | `controller.py:24, 75–81, 98–100`; `fairrate/model.py:115–116` |
 | **Tools** | PDF text and OCR (`reader.extract_text`), masking (`reader.mask`), Claude (`ClaudeClient.call`), the six checks (`checks.run_checks`), the price table (`rates.basic_cost`), the number check (`explain.verify_numbers`) | `reader.py:27, 65`; `model.py:106`; `checks.py:87`; `rates.py`; `explain.py:24` |
-| **A permission policy enforced in code** | Reads only the given bill and the project's own data; writes only inside `runs/<id>/`; connects only to `api.anthropic.com`; "accept as read" allowed only in evaluations | `fairrate/policy.py:13, 40–57`; called at `model.py:123` and `controller.py:137–138` |
+| **A permission policy enforced in code** | Reads only the given bill and the project's own data; writes only inside `runs/<id>/`; connects only to `api.anthropic.com`; "accept as read" allowed only in evaluations | `fairrate/policy.py:13, 40–57`; called at `model.py:123` and `controller.py:149–150` |
 | **Memory or state** | Each run's records in `runs/<id>/`; the deferred list (12 hours) in `state.json`; the spending ledger in `spend.json`; saved model answers in `replay/` | `fairrate/gates.py:71–106`; `model.py:78–91, 106–112` |
-| **A stop condition that isn't "the model said it was done"** | Only the exits above end a run. Fixed rules choose each next step from the checks, never from the model. | `checks.py:153` (`decide`), used at `controller.py:178` |
-| **A human gate bound to what the person saw** | Gate 1: the exact masked text, fingerprinted with SHA-256 and checked again before every call. Gate 2: the values and quotes, fingerprinted; a fix cancels the approval. | `controller.py:148–164, 195–220`; `gates.py:22, 44–55` |
+| **A stop condition that isn't "the model said it was done"** | Only the exits above end a run. Fixed rules choose each next step from the checks, never from the model. | `checks.py:153` (`decide`), used at `controller.py:190` |
+| **A human gate bound to what the person saw** | Gate 1: the exact masked text, fingerprinted with SHA-256 and checked again before every call. Gate 2: the values and quotes, fingerprinted; a fix cancels the approval. | `controller.py:160–176, 207–232`; `gates.py:22, 44–55` |
 
 ## One real run: the controlled failure, CF1
 

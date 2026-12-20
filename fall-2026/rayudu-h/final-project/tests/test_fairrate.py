@@ -391,3 +391,67 @@ def test_switch_back_timing_names_both_routes():
     assert step == ("If you cancel through your supplier, you go back to basic service at your next meter reading, "
                     "as long as you ask at least 2 business days before it. If you ask your utility instead, "
                     "the switch happens within 2 business days.")
+
+
+# ---------- closing the window deletes the bill copy (Hemanth: "yes fix the closed window bill delete") ----------
+
+def stopped_run(bill, tmp_path, gate1, gate2, replies):
+    fake = FakeClient(replies)
+    run = Run(bill, lambda pol: fake, gate1, gate2, runs_root=tmp_path)      # keep_bill=False, as in `check`
+    return run, run.execute()
+
+
+def test_ctrl_c_at_gate1_ends_stopped_and_deletes_the_bill_copy(bill, tmp_path):
+    def gate1(m, fp, pol):
+        raise KeyboardInterrupt
+    run, res = stopped_run(bill, tmp_path, gate1, None, [])
+    state = json.loads((run.dir / "state.json").read_text())
+    assert res.outcome == state["status"] == "stopped" and "Gate 1" in res.detail
+    assert not list(run.dir.glob("bill.*")) and bill.exists()        # the copy goes, the original stays
+    assert run.client.sent == []                                     # nothing was sent
+
+
+def test_lost_input_at_gate2_ends_stopped_and_deletes_the_bill_copy(bill, tmp_path):
+    def gate2(v, fp, b, pol):
+        raise EOFError                                               # input() after the window is gone
+    run, res = stopped_run(bill, tmp_path, lambda m, fp, pol: Decision("approve", "person"), gate2, [fields_for()])
+    assert res.outcome == "stopped" and "Gate 2" in res.detail
+    assert not list(run.dir.glob("bill.*"))
+
+
+def test_closing_the_terminal_at_gate1_deletes_the_bill_copy():
+    """A real hang-up: run `check` in a pseudo-terminal, wait for Gate 1, then close the terminal,
+    as closing the Terminal window does. Replay mode, P001 (synthetic), nothing is sent."""
+    import os, pty, select, shutil, signal, sys, time
+    runs = ROOT / "runs"
+    before = {p.name for p in runs.iterdir()} if runs.exists() else set()
+    pid, fd = pty.fork()
+    if pid == 0:                                                     # the child becomes the app in the window
+        os.chdir(ROOT)
+        os.execv(sys.executable, [sys.executable, "-m", "fairrate", "check", "bills/practice/P001.pdf"])
+    out, end = b"", time.monotonic() + 30
+    while b"Approve sending it" not in out and time.monotonic() < end:
+        if select.select([fd], [], [], 1)[0]:
+            try:
+                out += os.read(fd, 4096)
+            except OSError:
+                break
+    assert b"Approve sending it" in out, out[-400:]
+    os.close(fd)                                                     # the window closes
+    for _ in range(100):
+        if os.waitpid(pid, os.WNOHANG)[0]:
+            break
+        time.sleep(0.1)
+    else:
+        os.kill(pid, signal.SIGKILL)
+        pytest.fail("the run did not end after the hang-up")
+    new = [runs / n for n in {p.name for p in runs.iterdir()} - before]
+    try:
+        assert len(new) == 1
+        state = json.loads((new[0] / "state.json").read_text())
+        assert state["status"] == "stopped" and "Gate 1" in state["detail"]
+        assert not list(new[0].glob("bill.*"))
+        assert (ROOT / "bills/practice/P001.pdf").exists()
+    finally:
+        for d in new:
+            shutil.rmtree(d, ignore_errors=True)
