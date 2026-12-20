@@ -39,5 +39,6 @@ Compiled by Claude Code from `git log -- fall-2026/mayank-b/final-project` on 20
 
 ## Still to do (as of this file)
 
-- Mayank's sign-off, after he runs the checks himself.
+Mayank's sign-off is done: [SIGNOFF.md](../SIGNOFF.md), signed 2026-12-20 with conditions.
+
 - The demo video (5 minutes or less, narrated by Mayank). Its file name and SHA-256 are recorded; the file itself is not committed.

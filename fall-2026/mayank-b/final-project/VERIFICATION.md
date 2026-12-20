@@ -7,7 +7,7 @@ Compiled by Claude Code from the commits and `evidence/` on 2026-12-20. Each row
 - **LIVE**: real `claude -p` calls;
 - **human**: a person's own observation.
 
-Mayank's own checks are in `SIGNOFF.md`.
+Mayank's own checks are in [SIGNOFF.md](SIGNOFF.md).
 
 ## Checks that ran
 

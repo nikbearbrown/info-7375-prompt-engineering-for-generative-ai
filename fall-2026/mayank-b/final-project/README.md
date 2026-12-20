@@ -144,6 +144,7 @@ python3 -I scripts/mutations.py
 - `scripts/mutations.py` breaks the code 53 ways on purpose and expects the tests to catch every break. It runs the whole suite once per break, so it takes a minute or two, with a line printed per break (73 seconds on my Mac). When every break is caught, the last line is `53/53 mutations caught`. Where a rule has two layers, one mutation breaks both and its name says so.
 - `tests/test_after_mutation.py` was written after the code, because two of those breaks first went unnoticed. The file says so.
 - `tests/test_review_fixes.py` holds the tests for my verdicts on the independent review (D14), written before the fixes (d9dbe71c, FP-CP31). One test in it was added after the fix, because mutation M38 survived; the test says so. `scripts/test_targets.py` shows that the three tests the review flagged (#14) now fail on code that breaks their rule, and that the old versions did not.
+- [SIGNOFF.md](SIGNOFF.md) lists what I ran myself, what I didn't check, and what I'm not claiming.
 
 ## Known limits
 
