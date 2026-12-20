@@ -482,3 +482,57 @@ Console and check: `14-heldout-final-run-console.txt`.
     rejection.
 
 **Not done:** no change of any kind based on these results.
+
+## 15 · 21:52–21:54 ET · supervised run and its proposal (D14)
+
+Siddi in D14: "Let's proceed with the supervised run. I want to review the
+shortlisted, deferred, refused and reconsidered postings, along with the
+evidence behind each decision, before signing anything."
+
+**Run:** `python -m js4 run`, run `2026-12-20T02-52-00Z`,
+21:51:59–21:53:39 ET, exit 0.
+- Only the three approved boards were contacted, using 42 requests.
+- 70 new postings; 2 kept by the rules filter (v1.3); 0 judged relevant by
+  Claude; 72 Claude calls.
+- Memory is now version 4.
+
+**Before proposing:** JS5's supervised-run proposal was copied unaltered
+(blob `c2583fd2`, from JS5 as pushed, `b227f46b`) into
+`runs/2026-12-13T11-29-30Z/js5/proposal.json`, with `COPIED-FROM-JS5.txt`.
+It is the agent's previous proposal, with 9 deferred postings.
+
+**Proposal:** `python -m js5 propose 2026-12-20T02-52-00Z --reconsider
+2026-12-13T11-29-30Z`, finished 21:54:34 ET.
+- 11 fresh Claude calls for remembered postings.
+- 15 evaluated: propose 1 (`stripe:8379544`), refuse 3 (all gone, HTTP 404),
+  defer 11 (2 new and 9 reconsidered).
+- Fingerprint `7174258a…`, expires 2026-12-21T02:54:34Z.
+- `python -m js5 check` printed "NO VALID APPROVAL" and exited 1.
+- Review sheet for Siddi: `evidence/supervised-run/2026-12-20T02-52-00Z-review.md`.
+- Console: `15-supervised-run-console.txt`.
+
+**Unexpected behaviour, recorded and not changed** (no decision was affected;
+all 9 reconsidered postings stayed deferred for their real reasons):
+
+1. **A false "change" in reconsideration.** For the 7 reconsidered postings
+   with fresh evidence, the agent lists `content_sha256: None -> <hash>` as
+   what changed.
+   - JS5's proposal never recorded that hash, because it was added in the
+     final project (reading 3).
+   - The 12-13 texts, recomputed from `data/collections/2026-12-13T11-29-30Z`,
+     are byte-identical to today's for all 7. Nothing in their text changed.
+   - `reconsider.carry_forward` treats a field missing from the old record
+     as a change. This would also make reading 6 ("no new evidence → stays
+     deferred") fail for a JS5 posting the fresh judges both accepted.
+2. **"Not found in the fresh run" is misleading.** The other 2 reconsidered
+   postings (`stripe:8464634`, `notion:a44f0b68…`) are on today's list, with
+   the same text as on 12-13.
+   - The fresh run evaluates only new postings and day-1 postings, so it
+     produced no evidence for them.
+   - They stay deferred with their 12-13 evidence, which D3 allows ("If the
+     uncertainty remains, keep them deferred"). The message wording is
+     wrong, though.
+3. **A dependency outside the project folder.** The day-1 collection the run
+   reads is `fall-2026/siddi-k/js3-filter-tool-score/data/collections/2026-11-26T02-59-56Z`
+   (`js4/memory.py` `DAY1_DIR`). A fresh clone of the repository has it; a
+   copy of the final-project folder alone would not.
