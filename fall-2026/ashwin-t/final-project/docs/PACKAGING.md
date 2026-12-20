@@ -36,6 +36,28 @@ Nothing further is worth doing until these are done. They are in dependency orde
 
 ---
 
+## Stage 0b — the stranger-run archive, which is not the Canvas ZIP
+
+Two archives exist and they are not interchangeable.
+
+| | stranger-run archive | Canvas ZIP |
+|---|---|---|
+| name | `TraceCase-stranger-run-<commit>.zip` | `Thankachan_Ashwin_INFO7375_FinalProject.zip` |
+| built by | `git archive --format=zip --prefix=tracecase/ HEAD:fall-2026/ashwin-t/final-project` | `python3 scripts/package_canvas.py` |
+| when | now, before the push | Stage 4, after the push |
+| why it exists | the work is committed and **not pushed**, so there is no URL a stranger can clone | the assignment's submission |
+| lives | outside the repository, in `final-film-build/` | outside the repository |
+| top-level folder | `tracecase/` | the submission layout |
+
+The stranger archive is built from `HEAD`, not from the working directory, so it carries exactly
+what the commit carries: no `node_modules`, no `service/target`, no video, no `.git`. It is
+**verified by extracting it into an empty directory with an empty `HOME` and working down
+`README.md` in order** — see the appendix of [STRANGER-RUN.md](../STRANGER-RUN.md). That pass is
+what found the README sequencing bug fixed in `43c44fa8`.
+
+Rebuild it after any further commit, or the commit in its filename is a lie. Do not put it in the
+Canvas ZIP and do not commit it.
+
 ## Stage 1 — the recording
 
 > **Corrected 2026-12-19. The old step 5 put the filename and hash in a file *after* stage 4 had

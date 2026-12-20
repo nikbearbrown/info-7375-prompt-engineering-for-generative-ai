@@ -184,6 +184,22 @@ archive` of the committed tree — the same archive the stranger receives. Also 
 | `python3 faults/generate.py --all --check` | `deterministic: 18 scenario(s) byte-identical across rebuilds` |
 | `python3 scripts/make_scored_reports.py --check` | `4 of 4 scored reports up to date` |
 
+Then the two stacks the offline path does not cover, in the same extraction, with the same empty
+`HOME` — so npm and Maven both started from an empty cache, as they would on a stranger's machine:
+
+| Command | Result |
+|---|---|
+| `npm --prefix web ci` | exit `0`, Node 26.12.0 / npm 11.20.0 |
+| `npx vite build` in `web/` | `✓ built in 759ms`, 387.75 kB JS / 39.30 kB CSS |
+| `npx tsc -b --noEmit` in `web/` | exit `0` |
+| `npx vitest run` in `web/` | `2 passed (2)`, `38 passed (38)` |
+| `./mvnw -q -DskipTests package` in `service/` | exit `0`, `target/service-0.0.1-SNAPSHOT.jar`, 58.7 MB — the wrapper fetched Maven into the empty `~/.m2` |
+
+The console was **built, not served**: `./scripts/dev-ui.sh` binds 8787 and 5173, which were in use
+by the development machine's own servers. Serving it from the archive is untested. Nothing past
+step 7 of §3 — Docker, the live service, Ollama, a real gate approval — was attempted from the
+archive either, and those are still the steps a stranger is expected to get stuck on.
+
 **This pass is the only reason trap 4 above is closed.** Running the README's block in order, in
 one extraction, is what produced the two red results; a check that runs the commands in a
 convenient order would not have found it.
