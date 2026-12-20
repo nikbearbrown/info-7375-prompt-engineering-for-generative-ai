@@ -306,7 +306,7 @@ packaging script compares them.
 
 **Privacy** — no other project's terminal, no file manager, no mail or chat; no path under your home
 directory except this repository. The repository's output is scrubbed (`api/reader.py` rewrites
-`/Users/<anyone>` to `~`, `privacy_check.py` reports CLEAN over 1,224 tracked files) — **your shell
+`/Users/<anyone>` to `~`, `privacy_check.py` reports CLEAN over 1,225 tracked files) — **your shell
 prompt is not**.
 
 **Metadata** — fill all six fields in [RECORDING.md](RECORDING.md) and **commit them before the
