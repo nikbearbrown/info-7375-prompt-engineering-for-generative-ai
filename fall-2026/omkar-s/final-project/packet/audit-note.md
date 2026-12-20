@@ -115,11 +115,21 @@ The held-out results (E12, E13) were run before F1–F17 were acted on and were 
   decided" and asks again, and confirms every choice (→ approved / refused / deferred / skipped).
   Three tests failed before the fix ([evidence/23a](../evidence/23a-gate-review-tests-fail-before-fix.txt))
   and pass after it ([evidence/23b](../evidence/23b-gate-review-tests-pass-after-fix.txt)).
-**Predictions vs findings, and the Gap Account: PENDING (mine to write).**
+**Predictions vs findings, and the Gap Account:** in the next section.
 
-## Gap Account — ✍️ YOU
-<!-- Compare your 3 predictions with the 17 findings (hit / partial / miss). Then: why did you not
-foresee F1? Contingent miss (bad luck this time) or structural gap (something in how you planned)? -->
+## Gap Account
+
+Written by me on 2026-12-20.
+
+Prediction 1 (vs F1, F7, F9): miss. Even stretching F9's live-mode notes doesn't really cover it the reviewer went after concrete code/doc gaps, not whether a live run proves every injection gets caught.
+
+Prediction 2 (vs F14): hit. Pretty exact simple ID and phishing checks slipping past.
+
+Prediction 3 (vs F5): partial hit. No standalone finding for wiping `state/`, though F5 hit the duplicate send side and gave us `outbox_exists`.
+
+Why I missed F1: structural gap, not bad luck. I was focused on what the model says and blocking bad recipients, not whether a tool call in the loop could cross-wire onto another message ID.
+
+G1: neither of us thought about messy typing at the prompt. Read-only review just reads code, so nobody caught what happens when I type `approve` instead of `a` in a terminal.
 
 ## Decision: ship, narrow, defer or stop
 
