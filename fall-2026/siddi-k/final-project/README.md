@@ -15,8 +15,8 @@ exist ([packet/audit-note.md](packet/audit-note.md "expects: written before the 
 others). Siddi's decision is NARROW, and Siddi withholds the final submission sign-off until the remaining tasks are
 done ([transfer-reflection.md](packet/transfer-reflection.md "expects: My final decision is NARROW")). Siddi's own
 clean-clone verification is recorded in STRANGER-RUN.md §2, the demo is recorded (below), and a stranger's run is
-recorded in [STRANGER-RUN.md](STRANGER-RUN.md "expects: ## 1. The stranger run") §1, where Siddi's own account of it is
-still to come. Still to come as well: FRICTIONAL.md.
+recorded in [STRANGER-RUN.md](STRANGER-RUN.md "expects: ## 1. The stranger run") §1 with Siddi's account of it. Still
+to come: FRICTIONAL.md.
 
 ## The demo recording
 

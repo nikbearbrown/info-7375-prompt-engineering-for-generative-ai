@@ -667,3 +667,16 @@ keep the MP4 off GitHub, and paste the facts digest.*
 > I've completed the demo recording. I've already discussed the duration with my instructor, so I'm keeping the current recording.
 >
 > The file is saved at $HOME\Videos\Screen Recordings\Final_Project_Agent.mp4.
+
+## D28 · 2026-12-20, 18:08 ET · the stranger run: the README changes kept, the fingerprint explanation retained
+
+*Provenance: one message from Siddi at 18:08:04 ET on 2026-12-20, all pasted text with no typed words around it. It is
+Siddi's account for STRANGER-RUN.md §1, which holds it whole; its fourth part, quoted below, carries Siddi's decisions on
+the changes Claude made after the stranger runs. On assistant help, Siddi's standing statement (2026-12-17, 20:18:42
+ET) applies. At 18:10:37 ET Siddi answered Claude's question whether the roommate had agreed to be named publicly:
+"Yes, he agreed" (the wording of a reply button Claude had offered).*
+
+> 4. What I changed and learned
+> I agree with the README clarification regarding the Mac command, provided it remains explicitly marked as untested on macOS. I also agree with updating the supported environment documentation to include the successful Windows run using Python 3.12.10.
+> I want to retain the explanation of the historical fingerprint differences because seeing two different fingerprints without context could confuse someone reviewing the project for the first time.
+> This experience helped me understand that passing tests on my own machine doesn't guarantee that someone else can reproduce my results. The stranger run gave me an opportunity to evaluate the usability of my instructions alongside the functionality of the system.

@@ -9,9 +9,35 @@ verification, and Claude's pre-release check.
 
 ## 1. The stranger run
 
-*Siddi's own account is still to come, in Siddi's own words: who each person was (named as they agree to be), what
-they did, where they got stuck, and what Siddi changed. Until then, this section holds only Siddi's messages, quoted
-exactly, the stranger's saved output, and Claude's labelled comparison.*
+**Siddi's account, 2026-12-20 18:08 ET (pasted, verbatim; no typed words around it).** *On assistant help, Siddi's
+standing statement (2026-12-17, 20:18:42 ET, in SOURCES.md) applies.*
+
+> 1. Who performed the stranger run
+> I asked two people to test my project, one using a Mac and my roommate using Windows. I wanted to understand whether someone unfamiliar with the project could follow the README and reproduce the expected results. Vardhan Reddy is pursuing a Master of Science in Computer Science (MSCS) at Northeastern University. He used his HP Pavilion laptop with Windows PowerShell and Python 3.12.10 to complete all nine verification steps.
+> 2. Mac attempt
+> My first friend encountered an issue while attempting to run the project on his Mac, including an error with the `ssh-keygen -?` command. I wasn't able to establish the complete cause of the problem, so I'm treating this as an incomplete attempt. I cannot claim that the project has been successfully verified on macOS.
+> 3. Windows attempt
+> My roommate extracted the project ZIP and completed all nine verification steps using Windows PowerShell and Python 3.12.10. He completed the steps without any significant difficulty.
+> His results included:
+>
+> * 218 tests, with 216 passing and two skipped.
+> * Successful reproduction of the supervised proposal.
+> * Correct refusal of an unauthorized release and verification of the refusal log.
+> * A development replay with 10/10 expected outcomes.
+> * All 150 links passing verification and all 18 claims supported.
+>
+> One interesting finding was that my roommate successfully ran the project using Python 3.12.10, whereas I had tested it using Python 3.13.2. This provided additional evidence of compatibility across Python versions.
+> 4. What I changed and learned
+> I agree with the README clarification regarding the Mac command, provided it remains explicitly marked as untested on macOS. I also agree with updating the supported environment documentation to include the successful Windows run using Python 3.12.10.
+> I want to retain the explanation of the historical fingerprint differences because seeing two different fingerprints without context could confuse someone reviewing the project for the first time.
+> This experience helped me understand that passing tests on my own machine doesn't guarantee that someone else can reproduce my results. The stranger run gave me an opportunity to evaluate the usability of my instructions alongside the functionality of the system.
+
+**Consent to be named (Siddi, 2026-12-20 18:10 ET):** Claude asked whether the roommate had agreed to be named this way
+in a public repository. Siddi answered "Yes, he agreed", the wording of a reply button Claude had offered. This records
+Siddi's statement; there is no record from him here. His Windows account name stays redacted in evidence 68 (D11).
+
+*Below, the record behind it: Siddi's earlier messages, quoted exactly, the stranger's saved output, and Claude's
+labelled comparison.*
 
 ### The run on Windows
 
