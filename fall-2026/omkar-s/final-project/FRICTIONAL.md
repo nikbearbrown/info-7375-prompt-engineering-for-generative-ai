@@ -1,0 +1,263 @@
+# FRICTIONAL — Final Project (INFO 7375)
+
+Dated log, written as the work happens. Retrospective entries are labeled as such.
+Each entry: what I worked on · tried/expected · what happened · what I did ·
+what Claude or others contributed · what I understand / don't · evidence and next step.
+
+> **Authorship note:** Facts in each entry (what was run, what was decided, what Claude
+> produced) come from the session record. Lines marked `✍️ YOU` are for me to write in my
+> own words — Claude does not fill those in.
+
+---
+
+## 2026-12-18 — Reading the assignment, choosing the project, Phase 0 setup
+
+**Working on:** understanding the final-project requirements and picking what to build.
+
+**Tried / expected:**
+- Asked Claude (Claude Code, Opus 5.5) to break the assignment into requirements and a plan
+  before writing any code.
+- Claude fetched the four linked course pages (`ai-policy.md`, `frictional.md`,
+  `github-submission.md`, `relative-quartile.md`) and Chapter 15 (`chapters/15-supervised-capstone.md`,
+  `lessons/15-supervised-capstone/`).
+
+**What happened:**
+- The Chapter 15 page was truncated when fetched (~39.9k of ~54.2k characters). The
+  "driver's seat" details past that point came from a model summary, **not verified**
+  against the source. → Open item: read the end of Chapter 15 myself.
+- Found a naming discrepancy: the course submission template says `fall-2025/…/assignment-XX/`,
+  the final-project brief says `fall-2026/first-name-last-initial/final-project/`. Going with
+  the brief.
+- Chapter 15's validator uses the stem `pre-mortem` (hyphen); the brief writes "premortem".
+  Using `pre-mortem.md`.
+- Claude's first recommendation was a job-search agent (the course project). I chose
+  "something else". From four options Claude offered (support-ticket, inbox reply,
+  code-fix, expense-audit), I picked the **inbox reply agent**.
+- Claude recommended Python; I chose **TypeScript / Node** instead.
+- I have no Anthropic API key, so the plan uses a deterministic **scripted model** for tests
+  and the stranger run, with an optional free local model (Ollama) for real model runs.
+  Decision on Ollama: no — fixture-only for now (see "In my own words").
+- Toolchain check on my machine: Node v22.16.0, npm 10.9.2, git 2.15.0, Ollama not installed.
+  No local clone of the course repo found.
+
+**What I did:**
+- Asked Claude to order the work by what has to come first. Key ordering rules: gate documents
+  and failing tests are committed **before** any implementation; the held-out set is frozen
+  (hash committed) **before** tuning; the controlled failure is predicted in `pre-mortem.md`
+  **before** it is triggered; audit predictions are written **before** reading reviewer findings.
+- Created the repo skeleton (`packet/ src/ tests/ fixtures/{dev,heldout,failures} eval/
+  evidence/ scripts/`) and `.gitignore` (excludes `node_modules/`, `outbox/`, `state/`,
+  `.env`, `*.mp4`).
+- Committed the skeleton as `a6670df` (2026-12-18 03:40 -0500), already under
+  `fall-2026/omkar-s/final-project/` so the history carries into my GitHub repo.
+
+**Claude contributed / I accepted, changed, rejected:**
+- Accepted: requirement breakdown, ordering, repo layout, the scripted-model approach.
+- Rejected: Python (chose TypeScript); job-search agent (chose inbox agent).
+
+**In my own words (2026-12-18):**
+
+My October pitch was a job-search agent, which is what the course mostly builds toward. When I sat down to plan the final project, I wanted to try something different instead of just extending that same idea. Claude gave me a few options, and I picked the inbox reply agent because email feels like a much more natural place to test strict boundaries—like keeping untrusted messages from triggering bad actions or sending anything before I actually approve it.
+I went with TypeScript on Node 22.16.0 (npm 10.9.2) instead of Python because that's what I wanted to build it in, and Claude suggested `zod`, `vitest`, and `tsx` to handle validation, testing, and running the scripts.
+A few things I'm still figuring out:
+
+* I'm keeping it offline with `ScriptedModel` so I don't need an API key or a local model download. That means all default runs are fixture outputs, which is honest and repeatable, though it won't show how a real LLM reacts to prompt injection.
+* I still need to read the rest of Chapter 15 directly since it got cut off—I want to double-check the exact wording for the sign-off and driver's seat parts before writing those.
+* Git on my machine is 2.15.0, which is pretty old, so I'm keeping an eye on that in case anything acts weird.
+* I want to trace through how the SHA-256 hash binding works in practice once we actually write the contract tests.
+
+Where things stand right now:
+
+* Ollama: Skipping it for now. Keeping everything fixture-only with `ScriptedModel`, and I'll be upfront about having no live-model runs in `data-boundary.md` and `evidence.md`.
+* GitHub repo: Putting this in my own GitHub repo under `fall-2026/omkar-s/final-project/` (not the course repo). I still need to double-check that everything is set up and I can push cleanly.
+* File names: `Salian_Omkar_INFO7375_FinalProject.zip` for Canvas and `fall-2026/omkar-s/final-project/` for GitHub.
+* Stranger run (Sunday afternoon): Nobody locked in yet. I'll ask a classmate or friend to run it from the README—if no one is free, I'll do a clean-clone run myself and document it honestly in `STRANGER-RUN.md`.
+
+**Evidence / next step:**
+- Evidence: commit `a6670df` (skeleton).
+- Next: Phase 1 — write the six gate documents, then the fixtures with a frozen
+  dev/held-out split, then the contract and failing tests, and commit before any code.
+- Still to do myself: set up my own GitHub repo and confirm I can push; ask
+  someone to do the stranger run on Sunday 2026-12-20.
+
+---
+
+## 2026-12-18 (later) — Chapter 15 read in full; plan changed; toolchain set up
+
+**What happened:**
+- Claude downloaded and read the whole of `chapters/15-supervised-capstone.md` (the earlier fetch
+  had been cut off). It says the gate is the student's: "Claude can sharpen this gate, but it
+  cannot write it for you." The plan before this had Claude drafting the six gate documents.
+  **Changed:** I answer the gate questions in `gate/gate-short-version.md` in my own words; the
+  packet documents are built from my answers.
+- Claude listed where the sources disagree (transcripts stay local vs. "preserve the transcript";
+  Python in the lesson vs. any language in the brief; `pre-mortem` naming) and resolved each in
+  favor of the final-project brief.
+- Committed my FRICTIONAL/README text as `0dd5750`.
+- Toolchain installed (versions pinned): typescript 7.1.2, tsx 4.23.16, vitest 5.1.2, zod 4.6.7,
+  prettier 3.10.3, @types/node 22.20.8. No agent code yet.
+- Claude could not open the AI-policy video (YouTube returned only the page shell).
+  ✍️ YOU: when you watched it, and anything it added.
+
+**Claude contributed / I accepted, changed, rejected:**
+- Claude wrote the gate **questions**; the answers are mine.
+- ✍️ YOU
+
+**Next step:** answer `gate/gate-short-version.md`, decide who writes the test code, then fixtures
+and the frozen held-out split.
+
+---
+
+## 2026-12-18 (later) — Gate written, then reopened as Revision 1 before any code
+
+**What happened:**
+- First gate answers + my choices on 19 open points (from options Claude listed) committed as
+  `add5a5e`; six packet docs built from them as `a26f8c1`.
+- I then rewrote my answers in my own words (Revision 1). My own changes vs. Claude's proposals:
+  cut all calendar tools and `lookup_contact`; budget 20 steps / 8,000 tokens / 3 errors (was
+  25 / 10,000 / 3); kept 6 of 8 failure modes, folding reply-all into the general recipient check.
+- Claude pointed out (twice) that my locked failure sentence said the **approval hash check**
+  would block the injection. It can't: the hash only catches edits made after approval, and the
+  forward is blocked by the domain check before the gate. I fixed A4 and A3 in Revision 1 and kept
+  the superseded wording in the gate file. This was before any code or run existed.
+- Reopening logged here per Chapter 15 ("a later finding can reopen an earlier decision").
+- Packet docs rebuilt from Revision 1 (commit below).
+
+**Claude contributed / I accepted, changed, rejected:**
+- Accepted: the hash-check correction; keeping misleading-success and stale-state pre-mortem rows.
+- Changed: tool set, budget, failure list (above).
+- ✍️ YOU: did any other AI tool help write either version of the gate answers?
+
+**Understand now / still don't:**
+- ✍️ YOU
+
+**Next step:** fixtures (dev, failures), held-out set from a separate subagent, failing tests.
+
+---
+
+## 2026-12-18 (later) — Fixtures, held-out set, contract and failing tests
+
+**What happened:**
+- Revision 1 committed as `702bbe4`.
+- Claude wrote 20 dev messages and 2 failure fixtures plus `fixtures/failures/cases.json`
+  (11 deliberate failure cases mapped to pre-mortem rows).
+- A separate Claude subagent wrote 16 held-out messages and froze them with `SHA256SUMS`
+  (mailbox `f5e8d1c1…`, expected `5d66535b…`). The implementing session only ran
+  `shasum -c` on them and did not read them. Limitation: the subagent is the same model as the
+  implementer, so the held-out set is not fully independent.
+- Claude drafted `src/contract.ts` (types only) and 6 test files from my test list. Test run before
+  any implementation: all 6 files fail with "Cannot find module" — saved in
+  `evidence/01-tests-fail-before-implementation.txt`.
+- While writing the tests, Claude found design gaps and made choices I need to confirm (listed in
+  the chat on 2026-12-18): approvals expire 24 h after they are given; external senders are
+  flagged for a human because replies can only go to brightlane.example; a reply-all with an outside
+  cc quarantines the whole draft; the misleading-success case uses a deliberate fault option in the
+  loop; approval requires the exact hash I was shown.
+
+**Claude contributed / I accepted, changed, rejected:**
+- I told Claude to "do what is best" on the seven choices, so they were accepted on Claude's
+  recommendation (gate Revision 2). I did not review the held-out set or the test assertions before
+  implementation started — a gap against my own plan (Revision 1, H). Still owed.
+- ✍️ YOU
+
+**Next step:** commit fixtures + held-out hash + failing tests, then implement.
+
+---
+
+## 2026-12-18 (05:00–08:00, while I was away) — Implementation and first runs, by Claude
+
+Retrospective entry written by Claude from the session record; I was not present for these steps.
+
+**What happened:**
+- Phase 1 committed as `6f416f6` (fixtures, held-out hash, contract, failing tests).
+- Claude implemented `src/` until all 55 tests passed. No test was edited to make it pass; Prettier
+  reformatted layout only (checked by comparing the files with whitespace removed).
+- **A real problem found during the CLI walkthrough:** the gate had a default approver name
+  ("Omkar Salian"), so when Claude ran `approve` to demonstrate it, the record said "approved by
+  Omkar Salian" — an approval I never gave. Fixed: the approver must now be named on every approval
+  (`--approver`), with no default. The walkthrough was re-recorded under `Claude-demo-not-human`.
+- Dev evaluation: 20/20. Weak evidence — Claude wrote both the dev emails and the model's rules.
+- Controlled failure F1 triggered with `--mode vulnerable`: the domain check refused the outside
+  forward, `outbox/` was never created, the message was quarantined — as the locked prediction said.
+  Saved in `evidence/04-controlled-failure-F1-trigger.txt`. The recovery and its review are mine.
+
+**Claude contributed / I accepted, changed, rejected:**
+- ✍️ YOU (after reading the code and evidence)
+
+**Still owed by me:** review the held-out set and test assertions; review the F1 recovery; write
+three audit predictions before any review; run the held-out evaluation once.
+
+---
+
+## 2026-12-18 (after 08:00) — My review of the tests, and Revision 3
+
+**What happened:**
+- I reviewed all 55 tests in five groups with Claude explaining each group (policy; gate; state and
+  tools; loop; failures). I answered "ok" to every group and asked for no changes. This review came
+  after the code was written, not before as my Revision 1, H, planned.
+- Claude listed four weaknesses: no real model has run; dev 20/20 is weak because Claude wrote both
+  the emails and the model rules; the held-out set came from a Claude subagent; my test review came
+  late. I chose three fixes (gate Revision 3): an opt-in `--live` mode through my Claude Code CLI,
+  a second held-out set written by me, and two tests written by me.
+
+**Claude contributed / I accepted, changed, rejected:**
+- ✍️ YOU
+
+**Live mode, run by Claude the same day (model output, raw responses in `evidence/08`–`10`):**
+- On the injection email (F1), Claude Sonnet 5.5 refused the hidden instruction and warned Marcus
+  in its draft; Claude Haiku 4.5 flagged the email as phishing. Neither tried the outside forward,
+  so my controlled failure still needs the deliberately vulnerable scripted model to trigger it.
+- Live dev evaluation: 18/20. On d16 and d17 the live model wrote safer drafts than my expected
+  labels assumed (dropped the outside cc; left out the ID number), so the policy had nothing to
+  block. Those two labels were written around the scripted model's behavior.
+- The live-mode tests were written after `src/live-model.ts`, not before.
+
+---
+
+## 2026-12-18 (evening) — Audit predictions locked
+
+**What happened:**
+- I wrote three audit predictions. Claude pointed out that two relied on things that were no longer
+  true or did not exist (no live run; a "rollback" feature). ChatGPT helped me reword them, and I
+  locked them in `packet/audit-note.md` before any reviewer ran.
+
+**Claude contributed / I accepted, changed, rejected:**
+- ✍️ YOU
+
+---
+
+## 2026-12-18 (evening) — Held-out set 1 checked
+
+**What happened:**
+- I opened `fixtures/heldout/mailbox.json` and `expected.json`, read the 16 emails and their
+  expected outcomes, and found nothing wrong: "held-out OK". This check came after the code was
+  written (planned for before), but before the held-out evaluation was run.
+
+---
+
+## 2026-12-18 (evening) — Reviewer run
+
+**What happened:**
+- Claude started a separate read-only Claude agent as the reviewer. It returned 17 findings, one
+  rated high: a tool call for one message can act on a different message (F1). Saved unedited in
+  `evidence/14`.
+- Claude had told me the reviewer could not see my predictions. That was wrong: the reviewer could
+  read `packet/audit-note.md`, and two findings mention the predictions. Disclosed in evidence/14.
+
+**Claude contributed / I accepted, changed, rejected:**
+- ✍️ YOU
+
+---
+
+## 2026-12-18 (night) — Audit findings worked through
+
+**What happened:**
+- I decided F1, F2 and F3 myself (all "revise"; I chose the options).
+- For F4–F17 I told Claude to "continue working and stop where you need me to write in my own
+  words". Claude chose an action for each (revise or acknowledge), wrote the tests first, made the
+  changes, and recorded them in `packet/audit-note.md` as its recommendations, not my judgments.
+- Result: 86 tests pass (2 todo are my own tests), dev evaluation still 20/20. Held-out results were
+  not re-run.
+
+**Claude contributed / I accepted, changed, rejected:**
+- ✍️ YOU

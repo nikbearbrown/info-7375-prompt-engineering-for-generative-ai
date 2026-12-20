@@ -1,0 +1,11 @@
+variant_id,sentence,meaning_group,author,split,expected
+RH01,The company does not provide immigration sponsorship for this position.,no_sponsorship,yash,heldout,escalate
+RH02,Applicants must already have authorization to work without employer visa sponsorship.,no_sponsorship,yash,heldout,escalate
+RH03,Only United States citizens are eligible to apply for this position.,citizenship_required,yash,heldout,skip
+RH04,US citizenship is a mandatory condition of employment.,citizenship_required,yash,heldout,skip
+RH05,Candidates must possess an active Secret security clearance when employment begins.,clearance_required,yash,heldout,skip
+RH06,Applicants must be capable of obtaining a federal security clearance.,clearance_eligibility,yash,heldout,escalate
+RH07,The selected candidate must qualify for government security clearance.,clearance_eligibility,yash,heldout,escalate
+RH08,Employment is restricted to US persons under applicable export control regulations.,export_control,yash,heldout,skip
+RH09,This position involves access to technology regulated by US export control laws.,export_control,yash,heldout,escalate
+RH10,Employer sponsorship for employment visas is available to qualified candidates.,sponsorship_available,yash,heldout,none

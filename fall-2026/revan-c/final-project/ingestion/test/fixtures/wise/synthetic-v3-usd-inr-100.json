@@ -1,0 +1,33 @@
+{
+  "_fixture": { "kind": "synthetic", "note": "Hand-made from the Money Map v3 response shape. NOT real Wise data. Numbers are consistent: targetAmount = (sourceAmount - fee.total) x rate." },
+  "sourceAmount": 100,
+  "sourceCurrency": "USD",
+  "targetCurrency": "INR",
+  "rate": 84.25,
+  "createdTime": "2026-12-15T12:00:00Z",
+  "rateExpirationTime": "2026-12-15T12:30:00Z",
+  "paymentOptions": [
+    { "payIn": "BANK_TRANSFER", "payOut": "BANK_TRANSFER", "sourceCurrency": "USD", "targetCurrency": "INR",
+      "sourceAmount": 100, "targetAmount": 7910.23, "disabled": false,
+      "estimatedDelivery": "2026-12-15T12:32:00Z", "formattedEstimatedDelivery": "in <strong>32 minutes</strong>",
+      "feePercentage": 0.0611, "fee": { "transferwise": 2.5, "payIn": 3.61, "discount": 0, "total": 6.11 } },
+    { "payIn": "DEBIT", "payOut": "BANK_TRANSFER", "sourceCurrency": "USD", "targetCurrency": "INR",
+      "sourceAmount": 100, "targetAmount": 8168.88, "disabled": false,
+      "estimatedDelivery": "2026-12-15T12:00:20Z", "formattedEstimatedDelivery": "in seconds",
+      "fee": { "transferwise": 2.5, "payIn": 0.54, "discount": 0, "total": 3.04 } },
+    { "payIn": "CREDIT", "payOut": "BANK_TRANSFER", "sourceCurrency": "USD", "targetCurrency": "INR",
+      "sourceAmount": 100, "targetAmount": 7961.63, "disabled": false,
+      "estimatedDelivery": "2026-12-15T12:00:20Z",
+      "fee": { "transferwise": 2.5, "payIn": 3.0, "discount": 0, "total": 5.5 } },
+    { "payIn": "APPLE_PAY", "payOut": "BANK_TRANSFER", "sourceCurrency": "USD", "targetCurrency": "INR",
+      "sourceAmount": 100, "targetAmount": 8168.88, "disabled": false,
+      "fee": { "transferwise": 2.5, "payIn": 0.54, "discount": 0, "total": 3.04 } },
+    { "payIn": "BALANCE", "payOut": "BANK_TRANSFER", "sourceCurrency": "USD", "targetCurrency": "INR",
+      "sourceAmount": 100, "targetAmount": 8214.38, "disabled": true,
+      "disabledReason": { "code": "error.payInmethod.disabled", "message": "Open a balance to use this" },
+      "fee": { "transferwise": 2.5, "payIn": 0, "discount": 0, "total": 2.5 } },
+    { "payIn": "VISA_BUSINESS_CREDIT", "payOut": "BANK_TRANSFER", "sourceCurrency": "USD", "targetCurrency": "INR",
+      "sourceAmount": 100, "targetAmount": 7900.00, "disabled": false,
+      "fee": { "transferwise": 2.5, "payIn": 3.73, "discount": 0, "total": 6.23 } }
+  ]
+}

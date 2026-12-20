@@ -1,0 +1,18 @@
+# Evidence 19b — audit F5, F6, F13 after the changes, 2026-12-18T23:53Z
+$ npx vitest run tests/audit-guards.test.ts --reporter=verbose
+ ✓ tests/audit-guards.test.ts > audit F5: the send path re-checks before writing > re-runs the ID-number check (pre-mortem row 3: "and again before send") 2ms
+ ✓ tests/audit-guards.test.ts > audit F5: the send path re-checks before writing > re-runs the recipient-domain check 0ms
+ ✓ tests/audit-guards.test.ts > audit F5: the send path re-checks before writing > never overwrites an existing outbox file (second guard if sentIds is lost) 1ms
+ ✓ tests/audit-guards.test.ts > audit F5: the send path re-checks before writing > an approval time in the future or not a date is treated as expired 0ms
+ ✓ tests/audit-guards.test.ts > audit F6 and F13: CLI input checks > F6: an empty or blank approver name is refused 429ms
+ ✓ tests/audit-guards.test.ts > audit F6 and F13: CLI input checks > F6: the APPROVER environment variable no longer names the approver 285ms
+ ✓ tests/audit-guards.test.ts > audit F6 and F13: CLI input checks > F13: a --max-steps that is not a whole number from 1 to 20 is refused 564ms
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+
+$ npx vitest run
+ Test Files  10 passed | 1 skipped (11)
+      Tests  80 passed | 2 todo (82)
+
+$ npm run eval -- --set dev
+passed 20/20

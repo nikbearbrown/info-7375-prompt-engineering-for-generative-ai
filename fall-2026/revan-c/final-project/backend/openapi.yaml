@@ -1,0 +1,779 @@
+openapi: 3.1.0
+info:
+  title: Reminx API
+  version: 0.1.0
+  description: |
+    Read-only API for remittance quotes collected by Reminx.
+
+    - Money values and rates are decimal strings (for example "8100.25000000"). `null` means unknown, never 0.
+    - Times are UTC, RFC 3339.
+    - Only live data is returned. Fixture (test) data is never returned.
+    - A record is `stale` when it is older than `stale_after_hours` (2) at `checked_at`.
+    - Every response has an `X-Request-Id` header. Errors use the `Error` format.
+    - Rate limit: 60 requests per minute per client (default). Over the limit: 429 with `Retry-After` (seconds).
+servers:
+  - url: https://api-production-3e0814a7.up.railway.app
+    description: Production (Railway)
+  - url: http://localhost:8080
+    description: Local development
+
+paths:
+  /healthz:
+    get:
+      summary: The process is alive.
+      responses:
+        "200":
+          description: Alive.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Status" }
+
+  /readyz:
+    get:
+      summary: The database answers (2 s timeout).
+      responses:
+        "200":
+          description: Ready.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Status" }
+        "503": { $ref: "#/components/responses/Error" }
+
+  /v1/providers:
+    get:
+      summary: All providers, sorted by slug.
+      responses:
+        "200":
+          description: Providers.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: "#/components/schemas/Provider" }
+        "429": { $ref: "#/components/responses/Error" }
+        "500": { $ref: "#/components/responses/Error" }
+        "504": { $ref: "#/components/responses/Error" }
+
+  /v1/corridors:
+    get:
+      summary: All corridors, sorted by code.
+      responses:
+        "200":
+          description: Corridors.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: "#/components/schemas/Corridor" }
+        "429": { $ref: "#/components/responses/Error" }
+        "500": { $ref: "#/components/responses/Error" }
+        "504": { $ref: "#/components/responses/Error" }
+
+  /v1/data-status:
+    get:
+      summary: The newest live run, last success, last data and issues per ingestion job.
+      description: >
+        A job is stale when no run stored data in the last 2 hours. A partial run stored the data
+        of every source that worked, so it counts as data (`last_data_at`), but not as a success
+        (`last_success_at`). `issues` lists the errors of the newest finished run when that run is
+        partial or failed: the sources that did not report all their data. After a success run it is
+        empty (its errors are expected rejections, such as amount limits). `issues` is null when the issues could not be read.
+      responses:
+        "200":
+          description: Status per job.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/DataStatus" }
+        "429": { $ref: "#/components/responses/Error" }
+        "500": { $ref: "#/components/responses/Error" }
+        "504": { $ref: "#/components/responses/Error" }
+
+  /v1/quotes:
+    get:
+      summary: The latest quote per provider, amount and variant in one corridor.
+      description: Only quotes observed in the last 7 days count. Sorted by provider, amount, variant.
+      parameters:
+        - { $ref: "#/components/parameters/Corridor" }
+        - { name: amount, in: query, schema: { $ref: "#/components/schemas/AmountParam" } }
+        - { $ref: "#/components/parameters/Basis" }
+        - { $ref: "#/components/parameters/Provider" }
+        - { $ref: "#/components/parameters/PayIn" }
+        - { $ref: "#/components/parameters/PayOut" }
+        - { $ref: "#/components/parameters/Limit" }
+        - { $ref: "#/components/parameters/Cursor" }
+      responses:
+        "200":
+          description: One page of quotes.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/QuotePage" }
+        "400": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+        "429": { $ref: "#/components/responses/Error" }
+        "500": { $ref: "#/components/responses/Error" }
+        "504": { $ref: "#/components/responses/Error" }
+
+  /v1/routes/history:
+    get:
+      summary: Reconstructed hourly stablecoin payouts for one amount and corridor.
+      description: |
+        Uses current fee schedules and chain support with live observations in [from, to).
+        Each UTC hour needs a stablecoin bid. Supporting inputs may precede the hour
+        within the engine freshness limits. Includes alternate chains. Oldest first.
+        Defaults to the last 24 hours. Maximum range is 7 days.
+      parameters:
+        - { $ref: "#/components/parameters/Corridor" }
+        - { name: amount, in: query, required: true, schema: { $ref: "#/components/schemas/AmountParam" } }
+        - { name: from, in: query, schema: { type: string, format: date-time } }
+        - { name: to, in: query, schema: { type: string, format: date-time } }
+      responses:
+        "200":
+          description: Estimated payouts using observations as of each UTC hour end or partial cutoff.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [from, to, currency, data]
+                properties:
+                  from: { type: string, format: date-time }
+                  to: { type: string, format: date-time }
+                  currency: { type: string }
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      required: [route_id, as_of, recipient_amount, sender_total]
+                      properties:
+                        route_id: { type: string }
+                        as_of: { type: string, format: date-time }
+                        recipient_amount: { $ref: "#/components/schemas/Decimal" }
+                        sender_total: { $ref: "#/components/schemas/Decimal" }
+        "400": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+        "429": { $ref: "#/components/responses/Error" }
+        "500": { $ref: "#/components/responses/Error" }
+        "504": { $ref: "#/components/responses/Error" }
+
+  /v1/quotes/history:
+    get:
+      summary: Stored quotes for one corridor and amount in [from, to), newest first.
+      description: Default range is the last 24 hours. Maximum range is 31 days.
+      parameters:
+        - { $ref: "#/components/parameters/Corridor" }
+        - { name: amount, in: query, required: true, schema: { $ref: "#/components/schemas/AmountParam" } }
+        - { name: from, in: query, description: "Inclusive. Default: to minus 24 hours.", schema: { type: string, format: date-time } }
+        - { name: to, in: query, description: "Exclusive. Default: now.", schema: { type: string, format: date-time } }
+        - { name: variant, in: query, description: "A variant from /v1/quotes.", schema: { type: string, maxLength: 200 } }
+        - { $ref: "#/components/parameters/Basis" }
+        - { $ref: "#/components/parameters/Provider" }
+        - { $ref: "#/components/parameters/PayIn" }
+        - { $ref: "#/components/parameters/PayOut" }
+        - { $ref: "#/components/parameters/Limit" }
+        - { $ref: "#/components/parameters/Cursor" }
+      responses:
+        "200":
+          description: One page of quotes.
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - { $ref: "#/components/schemas/QuotePage" }
+                  - type: object
+                    required: [from, to]
+                    properties:
+                      from: { type: string, format: date-time }
+                      to: { type: string, format: date-time }
+        "400": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+        "429": { $ref: "#/components/responses/Error" }
+        "500": { $ref: "#/components/responses/Error" }
+        "504": { $ref: "#/components/responses/Error" }
+
+  /v1/compare:
+    post:
+      summary: Compare and rank the latest quotes for one corridor and one amount (M4).
+      description: |
+        Deterministic. For each quote, with B = sender_total, R = recipient_amount and
+        F = reference rate (destination units per source unit):
+        effective_rate = R / B; benchmark_recipient = B × F;
+        implied_cost_pct = 100 × (1 − R / (B × F)); implied_cost = B − R / F (source currency).
+
+        Results are ranked by effective_rate (highest first), then recipient amount, then quote id.
+        Quotes that cannot be compared are in `excluded`, with a reason. The reference rate must be
+        within `reference_window_hours` of the quote. implied_cost is a benchmark estimate, not the
+        provider fee. Quotes are indicative. Nothing is stored. No query parameters.
+
+        With `include_routes: true` (M4b), the response also has `routes`: estimated stablecoin routes
+        (Coinbase on-ramp → send on a chain → sale on a local exchange), with the same metrics, a
+        breakdown per leg with evidence (`table:id`), and `direct_rank` (the rank the route would have
+        among `results`). Routes are estimates, not executable prices.
+
+        With `include_banks: true` (M4c), the response also has `banks`: estimated bank transfer costs
+        from published fee schedules (Bank of America, Chase, Wells Fargo, Citi) with an estimated FX
+        spread on the reference rate, with the same metrics, a min/typical/max range, a fee breakdown,
+        evidence and `direct_rank`. Bank results are estimates, not quotes from the bank.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/CompareRequest" }
+      responses:
+        "200":
+          description: Ranked results and excluded quotes. Empty lists when no quote matches.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/CompareResponse" }
+        "400": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+        "413": { $ref: "#/components/responses/Error" }
+        "415": { $ref: "#/components/responses/Error" }
+        "422": { $ref: "#/components/responses/Error" }
+        "429": { $ref: "#/components/responses/Error" }
+        "500": { $ref: "#/components/responses/Error" }
+        "504": { $ref: "#/components/responses/Error" }
+
+  /v1/agent/review:
+    post:
+      summary: Register explicit approval for one exact chat request.
+      description: Send only the SHA-256 of the reviewed UTF-8 JSON bytes. Refuse and defer stay local.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [decision, sha256]
+              properties:
+                decision: { type: string, enum: [approve] }
+                sha256: { type: string, pattern: '^[0-9a-fA-F]{64}$' }
+      responses:
+        "200":
+          description: Single-use ticket valid for two minutes in this API process.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ticket]
+                properties:
+                  ticket: { type: string }
+        "400": { $ref: "#/components/responses/Error" }
+        "415": { $ref: "#/components/responses/Error" }
+        "429": { $ref: "#/components/responses/Error" }
+        "503": { $ref: "#/components/responses/Error" }
+
+  /v1/agent/chat:
+    post:
+      parameters:
+        - name: X-Chat-Approval
+          in: header
+          required: true
+          schema: { type: string }
+          description: Single-use ticket from POST /v1/agent/review for these exact bytes.
+      summary: Ask the Reminx agent one question; the answer streams as server-sent events (M5).
+      description: |
+        Read-only AI agent (Claude) that answers remittance questions with Reminx data. It calls the
+        compare, quotes, history and data-status endpoints, and only copies their numbers.
+        The service keeps no conversation: send the earlier questions and answers as plain text.
+        Roles alternate, starting and ending with `user`; at most 20 user messages (2,000 characters
+        each), 8,000 characters per assistant message, 64 KB per body. No query parameters.
+
+        Limits: the normal rate limit, plus a chat limit per client (default 6 questions per minute),
+        and a daily spend limit for the whole service (then the stream has one `error` event with
+        code `budget_exhausted`). Questions and tool results are sent to Anthropic.
+
+        The 200 response is `text/event-stream`. Events (each `data` is one JSON object):
+        `tool` {name, status: start | done | error}; `text` {text} (the final checked answer);
+        `done` {text (the full answer: show this one), stop_reason, passes, tools, tokens, cost_usd,
+        seconds, model, request_id}; `fallback` {reason, text} (plain results without AI text when
+        the model is not available); `error` {code, message, request_id} with code budget_exhausted,
+        busy, timeout, model_request_error, internal or agent_stream_error. Lines that start with
+        `:` are pings. The stream ends after one `done`, `fallback` or `error` event.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ChatRequest" }
+      responses:
+        "200":
+          description: The answer as server-sent events.
+          content:
+            text/event-stream:
+              schema: { type: string }
+        "403": { $ref: "#/components/responses/Error" }
+        "400": { $ref: "#/components/responses/Error" }
+        "413": { $ref: "#/components/responses/Error" }
+        "415": { $ref: "#/components/responses/Error" }
+        "429": { $ref: "#/components/responses/Error" }
+        "502": { $ref: "#/components/responses/Error" }
+        "503": { $ref: "#/components/responses/Error" }
+
+components:
+  parameters:
+    Corridor:
+      name: corridor
+      in: query
+      required: true
+      description: Corridor code (not case-sensitive). See /v1/corridors.
+      schema: { type: string, pattern: "^[A-Za-z]{2}-[A-Za-z]{2}$", examples: [US-IN] }
+    Basis:
+      name: basis
+      in: query
+      schema: { type: string, enum: [sender_total, send_principal] }
+    Provider:
+      name: provider
+      in: query
+      description: Provider slug. See /v1/providers.
+      schema: { type: string, pattern: "^[a-z0-9_]{1,40}$", examples: [wise] }
+    PayIn:
+      name: pay_in
+      in: query
+      description: Pay-in method code (not case-sensitive).
+      schema: { type: string, examples: [BANK_TRANSFER] }
+    PayOut:
+      name: pay_out
+      in: query
+      description: Pay-out method code (not case-sensitive).
+      schema: { type: string, examples: [BANK_TRANSFER] }
+    Limit:
+      name: limit
+      in: query
+      schema: { type: integer, minimum: 1, maximum: 200, default: 50 }
+    Cursor:
+      name: cursor
+      in: query
+      description: The `next_cursor` of the previous page. Opaque.
+      schema: { type: string }
+
+  responses:
+    Error:
+      description: Error. Codes include invalid_parameter, invalid_body, unsupported_media_type, body_too_large, too_many_quotes, unknown_corridor, not_found, method_not_allowed, rate_limited (429, with Retry-After), timeout, database_unavailable, internal_error, agent_unavailable (503: chat off or agent not reachable), agent_error (502).
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+
+  schemas:
+    Decimal:
+      type: string
+      pattern: "^-?[0-9]+(\\.[0-9]+)?$"
+      examples: ["8100.25000000"]
+    NullableDecimal:
+      oneOf:
+        - { $ref: "#/components/schemas/Decimal" }
+        - { type: "null" }
+    AmountParam:
+      type: string
+      pattern: "^[0-9]{1,12}(\\.[0-9]{1,8})?$"
+      examples: ["100"]
+    Status:
+      type: object
+      required: [status]
+      properties:
+        status: { type: string, enum: [ok, ready] }
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message, request_id]
+          properties:
+            code: { type: string }
+            message: { type: string }
+            request_id: { type: string }
+    Provider:
+      type: object
+      required: [slug, display_name, source_type, enabled]
+      properties:
+        slug: { type: string }
+        display_name: { type: string }
+        source_type: { type: string, enum: [website_endpoint, documented_api, public_api, rpc] }
+        enabled: { type: boolean }
+    Corridor:
+      type: object
+      required: [code, source_country, destination_country, source_currency, destination_currency]
+      properties:
+        code: { type: string }
+        source_country: { type: string }
+        destination_country: { type: string }
+        source_currency: { type: string }
+        destination_currency: { type: string }
+    DataStatus:
+      type: object
+      required: [checked_at, stale_after_hours, data]
+      properties:
+        checked_at: { type: string, format: date-time }
+        stale_after_hours: { type: number }
+        data:
+          type: array
+          items:
+            type: object
+            required: [job, last_run, last_success_at, last_data_at, stale, issues]
+            properties:
+              job: { type: string }
+              last_run:
+                type: object
+                required: [id, status, started_at, finished_at]
+                properties:
+                  id: { type: string, format: uuid }
+                  status: { type: string, enum: [running, success, partial, failed] }
+                  started_at: { type: string, format: date-time }
+                  finished_at: { type: [string, "null"], format: date-time }
+              last_success_at: { type: [string, "null"], format: date-time }
+              last_data_at: { type: [string, "null"], format: date-time, description: "Newest run with status success or partial." }
+              stale: { type: boolean }
+              issues:
+                type: [array, "null"]
+                maxItems: 10
+                items:
+                  type: object
+                  required: [provider, message]
+                  properties:
+                    provider: { type: string, description: "Provider display name, else its slug, else empty." }
+                    message: { type: string }
+    QuotePage:
+      type: object
+      required: [checked_at, stale_after_hours, data, next_cursor]
+      properties:
+        checked_at: { type: string, format: date-time }
+        stale_after_hours: { type: number }
+        data:
+          type: array
+          items: { $ref: "#/components/schemas/Quote" }
+        next_cursor: { type: [string, "null"], description: "null on the last page" }
+    Quote:
+      type: object
+      required: [id, provider, provider_name, corridor, variant, requested_amount, amount_basis,
+                 send_currency, receive_currency, sender_total, principal, recipient_amount, rate,
+                 fee, pay_in, pay_out, payout_service, delivery, quote_type, quality_status,
+                 observed_at, provider_created_at, expires_at, stale, source]
+      properties:
+        id: { type: integer, description: "Row id; use it as evidence." }
+        provider: { type: string }
+        provider_name: { type: string }
+        corridor: { type: string }
+        variant: { type: string }
+        requested_amount: { $ref: "#/components/schemas/Decimal" }
+        amount_basis: { type: string, enum: [sender_total, send_principal] }
+        send_currency: { type: string }
+        receive_currency: { type: string }
+        sender_total: { $ref: "#/components/schemas/NullableDecimal" }
+        principal: { $ref: "#/components/schemas/NullableDecimal" }
+        recipient_amount: { $ref: "#/components/schemas/Decimal" }
+        rate: { $ref: "#/components/schemas/NullableDecimal" }
+        fee:
+          type: object
+          required: [amount, currency, provider, pay_in, discount, inclusion]
+          properties:
+            amount: { $ref: "#/components/schemas/NullableDecimal" }
+            currency: { type: [string, "null"] }
+            provider: { $ref: "#/components/schemas/NullableDecimal" }
+            pay_in: { $ref: "#/components/schemas/NullableDecimal" }
+            discount: { $ref: "#/components/schemas/NullableDecimal" }
+            inclusion: { type: string, enum: [included_in_sender_total, added_on_top, unknown] }
+        pay_in: { $ref: "#/components/schemas/Method" }
+        pay_out: { $ref: "#/components/schemas/Method" }
+        payout_service: { type: [string, "null"] }
+        delivery:
+          type: object
+          required: [min_minutes, max_minutes, speed_label]
+          properties:
+            min_minutes: { type: [integer, "null"] }
+            max_minutes: { type: [integer, "null"] }
+            speed_label: { type: [string, "null"] }
+        quote_type: { type: string, enum: [indicative, firm, unknown] }
+        quality_status: { type: string, enum: [ok, unverified_arithmetic] }
+        observed_at: { type: string, format: date-time }
+        provider_created_at: { type: [string, "null"], format: date-time }
+        expires_at: { type: [string, "null"], format: date-time }
+        stale: { type: boolean }
+        source:
+          type: object
+          required: [endpoint, ref, parser_version, run_id]
+          properties:
+            endpoint: { type: string }
+            ref: { type: string }
+            parser_version: { type: string }
+            run_id: { type: string, format: uuid }
+    Method:
+      type: object
+      required: [code, category]
+      properties:
+        code: { type: string }
+        category: { type: string }
+    ChatRequest:
+      type: object
+      additionalProperties: false
+      required: [messages]
+      properties:
+        messages:
+          type: array
+          minItems: 1
+          maxItems: 39
+          items:
+            type: object
+            additionalProperties: false
+            required: [role, content]
+            properties:
+              role: { type: string, enum: [user, assistant] }
+              content: { type: string, minLength: 1, maxLength: 8000 }
+      examples:
+        - messages:
+            - { role: user, content: "Cheapest way to send $200 to the Philippines?" }
+            - { role: assistant, content: "…earlier answer…" }
+            - { role: user, content: "And for cash pickup?" }
+    CompareRequest:
+      type: object
+      additionalProperties: false
+      required: [corridor, amount]
+      properties:
+        corridor: { type: string, description: "Corridor code, like US-IN (not case-sensitive)." }
+        amount: { $ref: "#/components/schemas/AmountParam" }
+        provider: { type: string, description: "Provider slug, like wise." }
+        pay_in: { type: array, maxItems: 10, items: { type: string }, description: "Pay-in categories, like bank_account. Empty: all." }
+        pay_out: { type: array, maxItems: 10, items: { type: string }, description: "Pay-out categories, like bank_deposit. Empty: all." }
+        include_stale: { type: boolean, default: false, description: "Rank stale quotes too (flag stale)." }
+        include_routes: { type: boolean, default: false, description: "Add estimated stablecoin routes (M4b) in `routes`." }
+        include_banks: { type: boolean, default: false, description: "Add estimated bank transfer costs (M4c) in `banks`." }
+    CompareResponse:
+      type: object
+      required: [checked_at, corridor, amount, stale_after_hours, reference_window_hours, reference, results, excluded, notes]
+      properties:
+        checked_at: { type: string, format: date-time }
+        corridor: { type: string }
+        amount: { type: string }
+        stale_after_hours: { type: number }
+        reference_window_hours: { type: number }
+        reference:
+          oneOf:
+            - { $ref: "#/components/schemas/Reference" }
+            - { type: "null" }
+        results:
+          type: array
+          items: { $ref: "#/components/schemas/CompareResult" }
+        excluded:
+          type: array
+          items: { $ref: "#/components/schemas/Excluded" }
+        notes: { type: array, items: { type: string } }
+        routes: { $ref: "#/components/schemas/Routes" }
+        banks: { $ref: "#/components/schemas/Banks" }
+    Reference:
+      type: object
+      required: [id, source, base, quote, rate, is_fallback, provider_timestamp, observed_at, run_id]
+      properties:
+        id: { type: integer, description: "fx_reference_rates row id; use it as evidence." }
+        source: { type: string }
+        base: { type: string }
+        quote: { type: string }
+        rate: { $ref: "#/components/schemas/Decimal" }
+        is_fallback: { type: boolean, description: "true: the daily fallback source was used." }
+        provider_timestamp: { type: [string, "null"], format: date-time }
+        observed_at: { type: string, format: date-time }
+        run_id: { type: string, format: uuid }
+    CompareResult:
+      type: object
+      required: [rank, quote_id, effective_rate, benchmark_recipient, implied_cost_pct, implied_cost, flags, quote]
+      properties:
+        rank: { type: integer, minimum: 1 }
+        quote_id: { type: integer }
+        effective_rate: { $ref: "#/components/schemas/Decimal" }
+        benchmark_recipient: { $ref: "#/components/schemas/Decimal" }
+        implied_cost_pct: { $ref: "#/components/schemas/Decimal" }
+        implied_cost: { $ref: "#/components/schemas/Decimal" }
+        flags:
+          type: array
+          items: { type: string, enum: [stale, negative_cost, outlier, reference_fallback] }
+        quote: { $ref: "#/components/schemas/Quote" }
+    Excluded:
+      type: object
+      required: [quote_id, provider, variant, reason]
+      properties:
+        quote_id: { type: integer }
+        provider: { type: string }
+        variant: { type: string }
+        reason:
+          type: string
+          enum: [currency_mismatch, quality_not_ok, stale, sender_total_unknown, invalid_amount, no_reference_rate, reference_out_of_window]
+    Routes:
+      type: object
+      description: Only when include_routes is true.
+      required: [results, excluded, no_route_reason, notes]
+      properties:
+        results:
+          type: array
+          items: { $ref: "#/components/schemas/Route" }
+        excluded:
+          type: array
+          items: { $ref: "#/components/schemas/RouteExcluded" }
+        no_route_reason:
+          type: [string, "null"]
+          enum: [no_offramp, invalid_amount, null]
+          description: "Set when no route can exist, for example no exchange for the currency."
+        notes: { type: array, items: { type: string } }
+    Route:
+      type: object
+      description: |
+        The cheapest chain for one funding method, asset and off-ramp. Other valid chains are in
+        `alternatives`. Math (percent values in the fee tables): Q1 = (B − B × fee%) / (price × (1 + spread%));
+        Q2 = Q1 − send fee (USD); sold = Q2 × best bid × (1 − trade%)^trades × (1 − extra%);
+        recipient = sold − withdrawal fees − stamp duty.
+      required: [rank, direct_rank, route_id, timing, funding_method, asset, chain, offramp, sender_total, recipient_amount,
+        effective_rate, benchmark_recipient, implied_cost_pct, implied_cost, fees_checked_on, flags, legs, alternatives]
+      properties:
+        rank: { type: integer, minimum: 1 }
+        direct_rank: { type: integer, minimum: 1, description: "Rank among the direct results (after equal rates)." }
+        route_id: { type: string, description: "funding:asset:chain:offramp, like ach:usdc:base:bitso." }
+        funding_method: { type: string, enum: [ach, card] }
+        timing:
+          type: object
+          description: Static Money Map estimates. Labels can describe one leg only.
+          required: [summary, funding]
+          properties:
+            summary: { type: string }
+            funding: { type: string }
+            network: { type: string }
+            payout: { type: string }
+        asset: { type: string, enum: [USDC, USDT] }
+        chain: { type: string }
+        offramp: { type: string, description: "Exchange provider slug." }
+        sender_total: { $ref: "#/components/schemas/Decimal" }
+        recipient_amount: { $ref: "#/components/schemas/Decimal" }
+        effective_rate: { $ref: "#/components/schemas/Decimal" }
+        benchmark_recipient: { $ref: "#/components/schemas/Decimal" }
+        implied_cost_pct: { $ref: "#/components/schemas/Decimal" }
+        implied_cost: { $ref: "#/components/schemas/Decimal" }
+        fees_checked_on: { type: [string, "null"], description: "Oldest known check date (YYYY-MM or YYYY-MM-DD) of the fees used." }
+        flags:
+          type: array
+          items:
+            type: string
+            enum: [estimated, top_of_book, depth_unknown, fee_unknown, fee_model_unknown, fee_date_unknown, parallel_market,
+              stale, negative_cost, outlier, reference_fallback]
+        legs:
+          type: array
+          items: { $ref: "#/components/schemas/RouteLeg" }
+        alternatives:
+          type: array
+          items:
+            type: object
+            required: [route_id, chain, recipient_amount, effective_rate]
+            properties:
+              route_id: { type: string }
+              chain: { type: string }
+              recipient_amount: { $ref: "#/components/schemas/Decimal" }
+              effective_rate: { $ref: "#/components/schemas/Decimal" }
+    RouteLeg:
+      type: object
+      required: [leg, venue, chain, in_amount, in_currency, out_amount, out_currency, fee, fee_currency, rate, evidence, checked_on]
+      properties:
+        leg: { type: string, enum: [onramp, transfer, offramp] }
+        venue: { type: string }
+        chain: { type: [string, "null"], description: "Transfer leg only." }
+        in_amount: { $ref: "#/components/schemas/Decimal" }
+        in_currency: { type: string }
+        out_amount: { $ref: "#/components/schemas/Decimal" }
+        out_currency: { type: string }
+        fee: { $ref: "#/components/schemas/Decimal" }
+        fee_currency: { type: string }
+        rate: { type: [string, "null"], description: "Off-ramp leg only: best bid (local currency per coin)." }
+        evidence: { type: array, items: { type: string }, description: "table:id of each row used, like exchange_bids:123." }
+        checked_on: { type: [string, "null"], description: "Check date of the static fee row." }
+    RouteExcluded:
+      type: object
+      required: [route_id, reason]
+      properties:
+        route_id: { type: string, description: "The chain is * when the exchange accepts the asset on no chain." }
+        reason:
+          type: string
+          enum: [chain_not_supported, missing_leg_data, stale_leg, insufficient_liquidity, below_minimum, no_reference_rate,
+            reference_out_of_window]
+    Banks:
+      type: object
+      description: Only when include_banks is true.
+      required: [results, excluded, no_bank_reason, notes]
+      properties:
+        results:
+          type: array
+          items: { $ref: "#/components/schemas/Bank" }
+        excluded:
+          type: array
+          items: { $ref: "#/components/schemas/BankExcluded" }
+        no_bank_reason:
+          type: [string, "null"]
+          enum: [invalid_amount, no_banks, no_reference_rate, reference_out_of_window, null]
+          description: "Set when no bank estimate can exist, for example no reference rate."
+        notes: { type: array, items: { type: string } }
+    Bank:
+      type: object
+      description: |
+        One bank product for the corridor (Money Map method). For amount A (USD) and each of min, typical
+        and max: cost = send fee (flat, or by amount tier) + receive fee + SWIFT fee + A × spread% / 100;
+        recipient = (A − cost) × reference rate. recipient_min uses the max cost; recipient_max the min cost.
+        Ranked by effective_rate on the typical value.
+      required: [rank, direct_rank, bank_id, bank, product, name, sender_total, recipient_amount, recipient_min,
+        recipient_max, effective_rate, benchmark_recipient, implied_cost_pct, implied_cost, total_cost, breakdown,
+        speed, fx_note, source, fees_checked_on, flags, evidence]
+      properties:
+        rank: { type: integer, minimum: 1 }
+        direct_rank: { type: integer, minimum: 1, description: "Rank among the direct results (after equal rates)." }
+        bank_id: { type: string, description: "Money Map id, like chase_wire_mx." }
+        bank: { type: string, enum: [bank_of_america, chase, wells_fargo, citi] }
+        product: { type: string, enum: [wire, expresssend, standard] }
+        name: { type: string }
+        sender_total: { type: string, description: "A, in USD." }
+        recipient_amount: { type: string, description: "Typical, in the destination currency." }
+        recipient_min: { type: string }
+        recipient_max: { type: string }
+        effective_rate: { type: string }
+        benchmark_recipient: { type: string }
+        implied_cost_pct: { type: string }
+        implied_cost: { type: string, description: "In USD." }
+        total_cost: { $ref: "#/components/schemas/FeeRange" }
+        breakdown:
+          type: array
+          items: { $ref: "#/components/schemas/BankFeeLine" }
+        speed: { type: [string, "null"] }
+        fx_note: { type: [string, "null"], description: "Where and how the bank converts (Money Map text)." }
+        source: { type: string, description: "The bank fee pages and spread sources." }
+        fees_checked_on: { type: [string, "null"], description: "YYYY-MM or YYYY-MM-DD; null when unknown." }
+        flags:
+          type: array
+          items:
+            type: string
+            enum: [estimated, spread_estimated, fee_date_unknown, stale, negative_cost, outlier, reference_fallback]
+        evidence: { type: array, items: { type: string }, description: "table:id, like bank_fees:12." }
+    BankFeeLine:
+      type: object
+      required: [kind, cost, pct]
+      properties:
+        kind: { type: string, enum: [send, receive, swift, fx_spread] }
+        cost: { $ref: "#/components/schemas/FeeRange" }
+        pct:
+          oneOf:
+            - { $ref: "#/components/schemas/FeeRange" }
+            - { type: "null" }
+          description: "fx_spread only: the spread in percent."
+    FeeRange:
+      type: object
+      description: "Min, typical and max, as decimal strings (USD unless stated)."
+      required: [min, typical, max]
+      properties:
+        min: { type: string }
+        typical: { type: string }
+        max: { type: string }
+    BankExcluded:
+      type: object
+      required: [bank_id, reason]
+      properties:
+        bank_id: { type: string }
+        reason:
+          type: string
+          enum: [usd_payout, above_maximum, below_minimum, fees_exceed_amount, missing_leg_data]

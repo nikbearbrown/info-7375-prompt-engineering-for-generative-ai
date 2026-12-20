@@ -1,0 +1,36 @@
+check:        reread-heldout
+command:      sandbox-exec -p (version 1)(allow default)(deny network-outbound (remote ip "*:*")) /usr/bin/python3 -B evaluation/evaluate.py --reread evaluation/results/heldout.json
+run from:     the final-project folder
+recorder:     Python 3.9.6 (/Library/Developer/CommandLineTools/usr/bin/python3)
+started UTC:  2026-12-19T09:14:57Z
+ended UTC:    2026-12-19T09:14:57Z
+exit code:    0
+git HEAD:     3cd0094532aa62fed76302a74f1758db7abeeb37 2026-12-19 01:11:30 -0800
+uncommitted:  ?? fall-2026/yash-s/final-project/evaluation/results/failure-cases-20261219T091457Z.json
+              ?? fall-2026/yash-s/final-project/evaluation/results/reread-heldout-20261219T091457Z.json
+              ?? fall-2026/yash-s/final-project/verification/results/
+------------------------------------------------------------------------
+REREAD of evaluation/results/heldout.json (sha256 485d8e6e75e9, computed 2026-12-19T04:52:30+00:00). The counts of the source file again, from its saved case rows, with the denominators corrected on 2026-12-19 after the independent audit (finding F9): misses of the cases labeled keep, wrong keeps of the proposed cases, no rule-of-three bound on the pooled summary. No agent outcome was computed, no label file was read, and the source file is unchanged.
+set heldout: 30 cases. ENRICHED SAMPLE (EVALUATION-DESIGN.md 3.2): the held-out set holds all 8 postings the JS5 agent proposed, 16 of 187 skipped technical postings and 6 of 337 other skipped postings. Its overall rates describe this sample only, not either board. The per-stratum counts are the main result.
+agreements: 21 of 30
+misses (keep -> skip), of the cases labeled keep: not measurable: no case is labeled keep [] (22 cases skipped)
+wrong keeps (propose -> drop), of the proposed cases: 2 of 8 ['B-19', 'B-29']
+reasons with evidence: 30 of 30
+confusion (label: propose / skip / escalate):
+  keep            0   0   0
+  drop            2  21   0
+  needs_advice    6   1   0
+  group S1: agreements 0 of 8 (rule of three: consistent with a rate up to about 38%); misses not measurable: no case is labeled keep; wrong keeps 2 of 8
+  group S2: agreements 15 of 16; misses not measurable: no case is labeled keep; wrong keeps none proposed
+  group S3: agreements 6 of 6; misses not measurable: no case is labeled keep; wrong keeps none proposed
+  DISAGREE B-02 (S1): label needs_advice, agent propose: experience unknown: no mandatory year count
+  DISAGREE B-03 (S1): label needs_advice, agent propose: experience unknown: no mandatory year count
+  DISAGREE B-05 (S1): label needs_advice, agent propose: experience unknown: no mandatory year count
+  DISAGREE B-09 (S1): label needs_advice, agent propose: experience unknown: no mandatory year count
+  DISAGREE B-17 (S1): label needs_advice, agent propose: experience unknown: no mandatory year count
+  DISAGREE B-19 (S1): label drop, agent propose: experience unknown: no mandatory year count
+  DISAGREE B-24 (S1): label needs_advice, agent propose: experience unknown: no mandatory year count
+  DISAGREE B-28 (S2): label needs_advice, agent skip: JS3 v1.2 rejected: no matching role
+  DISAGREE B-29 (S1): label drop, agent propose: special review role ('Architect'); experience unknown: no mandatory year count
+
+wrote evaluation/results/reread-heldout-20261219T091457Z.json (382682af4873)

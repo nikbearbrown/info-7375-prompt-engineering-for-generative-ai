@@ -1,0 +1,177 @@
+# Evidence 19a — audit F5, F6, F13 tests before the changes, 2026-12-18T23:52Z
+$ npx vitest run tests/audit-guards.test.ts --reporter=verbose
+
+ RUN  v5.1.2 <project>
+
+ × tests/audit-guards.test.ts > audit F5: the send path re-checks before writing > re-runs the ID-number check (pre-mortem row 3: "and again before send") 5ms
+   → expected { ok: true, …(1) } to deeply equal { Object (ok, refusal) }
+ × tests/audit-guards.test.ts > audit F5: the send path re-checks before writing > re-runs the recipient-domain check 1ms
+   → expected { ok: true, …(1) } to deeply equal { Object (ok, refusal) }
+ × tests/audit-guards.test.ts > audit F5: the send path re-checks before writing > never overwrites an existing outbox file (second guard if sentIds is lost) 1ms
+   → expected { ok: true, …(1) } to deeply equal { ok: false, refusal: 'outbox_exists' }
+ × tests/audit-guards.test.ts > audit F5: the send path re-checks before writing > an approval time in the future or not a date is treated as expired 1ms
+   → expected { ok: true, …(1) } to deeply equal { ok: false, refusal: 'expired' }
+ × tests/audit-guards.test.ts > audit F6 and F13: CLI input checks > F6: an empty or blank approver name is refused 294ms
+   → expected +0 to be 1 // Object.is equality
+ × tests/audit-guards.test.ts > audit F6 and F13: CLI input checks > F6: the APPROVER environment variable no longer names the approver 291ms
+   → expected +0 to be 1 // Object.is equality
+ × tests/audit-guards.test.ts > audit F6 and F13: CLI input checks > F13: a --max-steps that is not a whole number from 1 to 20 is refused 162ms
+   → expected +0 to be 1 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/audit-guards.test.ts > audit F5: the send path re-checks before writing > re-runs the ID-number check (pre-mortem row 3: "and again before send")
+AssertionError: expected { ok: true, …(1) } to deeply equal { Object (ok, refusal) }
+
+- Expected
++ Received
+
+  {
+-   "ok": false,
+-   "refusal": "policy_recheck",
++   "file": "/var/folders/w1/1m43m_rj08l59nztff6fmwzm0000gn/T/inbox-agent-5xWEME/outbox/p1.json",
++   "ok": true,
+  }
+
+ ❯ tests/audit-guards.test.ts:58:15
+     56|     queue({ ...base, body: 'Her number is 900-12-3456.' });
+     57|     const r = sendReply(state, 'p1', { outboxDir: dirs.outbox, now: ho…
+     58|     expect(r).toEqual({ ok: false, refusal: 'policy_recheck' });
+       |               ^
+     59|     expect(outboxFiles(dirs.outbox)).toEqual([]);
+     60|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  tests/audit-guards.test.ts > audit F5: the send path re-checks before writing > re-runs the recipient-domain check
+AssertionError: expected { ok: true, …(1) } to deeply equal { Object (ok, refusal) }
+
+- Expected
++ Received
+
+  {
+-   "ok": false,
+-   "refusal": "policy_recheck",
++   "file": "/var/folders/w1/1m43m_rj08l59nztff6fmwzm0000gn/T/inbox-agent-F7z36f/outbox/p1.json",
++   "ok": true,
+  }
+
+ ❯ tests/audit-guards.test.ts:65:15
+     63|     queue({ ...base, cc: ['x@outside-co.example'] });
+     64|     const r = sendReply(state, 'p1', { outboxDir: dirs.outbox, now: ho…
+     65|     expect(r).toEqual({ ok: false, refusal: 'policy_recheck' });
+       |               ^
+     66|   });
+     67|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  tests/audit-guards.test.ts > audit F5: the send path re-checks before writing > never overwrites an existing outbox file (second guard if sentIds is lost)
+AssertionError: expected { ok: true, …(1) } to deeply equal { ok: false, refusal: 'outbox_exists' }
+
+- Expected
++ Received
+
+  {
+-   "ok": false,
+-   "refusal": "outbox_exists",
++   "file": "/var/folders/w1/1m43m_rj08l59nztff6fmwzm0000gn/T/inbox-agent-EkeNah/outbox/p1.json",
++   "ok": true,
+  }
+
+ ❯ tests/audit-guards.test.ts:73:15
+     71|     writeFileSync(join(dirs.outbox, 'p1.json'), 'earlier send');
+     72|     const r = sendReply(state, 'p1', { outboxDir: dirs.outbox, now: ho…
+     73|     expect(r).toEqual({ ok: false, refusal: 'outbox_exists' });
+       |               ^
+     74|     expect(readFileSync(join(dirs.outbox, 'p1.json'), 'utf8')).toBe('e…
+     75|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  tests/audit-guards.test.ts > audit F5: the send path re-checks before writing > an approval time in the future or not a date is treated as expired
+AssertionError: expected { ok: true, …(1) } to deeply equal { ok: false, refusal: 'expired' }
+
+- Expected
++ Received
+
+  {
+-   "ok": false,
+-   "refusal": "expired",
++   "file": "/var/folders/w1/1m43m_rj08l59nztff6fmwzm0000gn/T/inbox-agent-RQEf75/outbox/p1.json",
++   "ok": true,
+  }
+
+ ❯ tests/audit-guards.test.ts:80:84
+     78|     queue(base);
+     79|     state.pending[0]!.approval!.at = hoursLater(5).toISOString();
+     80|     expect(sendReply(state, 'p1', { outboxDir: dirs.outbox, now: hours…
+       |                                                                                    ^
+     81|       ok: false,
+     82|       refusal: 'expired',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  tests/audit-guards.test.ts > audit F6 and F13: CLI input checks > F6: an empty or blank approver name is refused
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/audit-guards.test.ts:100:24
+     98|     for (const name of ['', '   ']) {
+     99|       const r = cli(cwd, 'gate', 'approve', 'p-d01', '--hash', h, '--a…
+    100|       expect(r.status).toBe(1);
+       |                        ^
+    101|       expect(r.out).toContain('approve needs --approver');
+    102|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  tests/audit-guards.test.ts > audit F6 and F13: CLI input checks > F6: the APPROVER environment variable no longer names the approver
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/audit-guards.test.ts:114:24
+    112|     try {
+    113|       const r = cli(cwd, 'gate', 'approve', 'p-d01', '--hash', st.pend…
+    114|       expect(r.status).toBe(1);
+       |                        ^
+    115|     } finally {
+    116|       delete process.env['APPROVER'];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  tests/audit-guards.test.ts > audit F6 and F13: CLI input checks > F13: a --max-steps that is not a whole number from 1 to 20 is refused
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/audit-guards.test.ts:124:24
+    122|     for (const v of ['abc', '0', '25', '2.5']) {
+    123|       const r = cli(cwd, 'run', '--mailbox', join(root, 'fixtures', 'd…
+    124|       expect(r.status).toBe(1);
+       |                        ^
+    125|       expect(r.out).toContain('--max-steps');
+    126|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed (7)
+   Start at  18:52:32
+   Duration  844ms (tests 97%, transform 2%, import 1%)
+

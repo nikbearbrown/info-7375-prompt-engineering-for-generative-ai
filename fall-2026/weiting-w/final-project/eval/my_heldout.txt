@@ -1,0 +1,8 @@
+var action = input.actions["Move"]; mat.SetTexture("_MainTex", null); | ok  ## Both references are valid
+Debug.Log("Animator parameter Junp is missing"); animator.SetTrigger("Jump"); | ok  ## Typo in a log message, not a parameter reference
+animator.SetFloat("Speeed", 1f); | anim Speeed -> Speed  ## Extra letter
+mat.SetFloat("_OutlineWidht", 0.5f); | shader _OutlineWidht -> _OutlineWidth  ## Transposed letters
+if (other.CompareTag("Pickpu")) { } | tag Pickpu -> Pickup  ## Last two letters are swapped
+var action = input.actions.FindAction("Firre"); | input Firre -> Fire  ## Repeated letter
+int layer = LayerMask.NameToLayer("Checkpoint"); animator.SetBool("IsGroundedd", true); | layer Checkpoint -> ? ;; anim IsGroundedd -> IsGrounded  ## Tag used as a layer, plus an extra letter in an animator parameter
+int n = other.GetInstanceID(); animator.SetTrigger("Hit" + n); | anim "Hit" + n -> unverifiable  ## Parameter name is constructed at runtime

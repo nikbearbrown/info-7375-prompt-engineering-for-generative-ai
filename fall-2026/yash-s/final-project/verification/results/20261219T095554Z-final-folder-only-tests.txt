@@ -1,0 +1,36 @@
+check:        final-folder-only-tests
+command:      /bin/sh -c mkdir /tmp/fp-final-folder-only && git ls-files -z --cached --others --exclude-standard | tar --null -T - -cf - | tar -x -C /tmp/fp-final-folder-only && cd /tmp/fp-final-folder-only && echo "copied: $(find . -type f | wc -l | tr -d " ") files (the files git would commit: tracked, plus untracked and not ignored); JS1-JS5 folders beside it: $(ls -d ../js1-contract-and-watch ../js2-loop-tools-diff ../js3-filter-tool-score ../js4-plan-evidence-memory ../js5-gate-register-run 2>/dev/null | wc -l | tr -d " ")" && sandbox-exec -p "(version 1)(allow default)(deny network-outbound (remote ip \"*:*\"))" /usr/bin/python3 -B -m unittest discover -s tests
+run from:     the final-project folder
+recorder:     Python 3.9.6 (/Library/Developer/CommandLineTools/usr/bin/python3)
+started UTC:  2026-12-19T09:55:54Z
+ended UTC:    2026-12-19T09:56:08Z
+exit code:    0
+git HEAD:     3cd0094532aa62fed76302a74f1758db7abeeb37 2026-12-19 01:11:30 -0800
+uncommitted:  M fall-2026/yash-s/final-project/SIGNOFF.md
+               M fall-2026/yash-s/final-project/SOURCES.md
+               M fall-2026/yash-s/final-project/check_reuse.py
+               M fall-2026/yash-s/final-project/packet/evidence.md
+               M fall-2026/yash-s/final-project/packet/plan.md
+               M fall-2026/yash-s/final-project/packet/transfer-reflection.md
+               M fall-2026/yash-s/final-project/reuse/PINS.json
+               M fall-2026/yash-s/final-project/reuse/diffs/wrong_versions.py.diff
+               M fall-2026/yash-s/final-project/tests/test_check_reuse.py
+               M fall-2026/yash-s/final-project/wrong_versions.py
+              ?? fall-2026/yash-s/final-project/DEMO-SCRIPT.md
+              ?? fall-2026/yash-s/final-project/DRIVERS-SEAT.md
+              ?? fall-2026/yash-s/final-project/STRANGER-RUN.md
+              ?? fall-2026/yash-s/final-project/evaluation/results/failure-cases-20261219T091457Z.json
+              ?? fall-2026/yash-s/final-project/evaluation/results/reread-heldout-20261219T091457Z.json
+              ?? fall-2026/yash-s/final-project/verification/check_links.py
+              ?? fall-2026/yash-s/final-project/verification/results/
+              ?? fall-2026/yash-s/final-project/verification/scripts/preflight-1-clone-and-tests.sh
+              ?? fall-2026/yash-s/final-project/verification/scripts/preflight-2-wrong-versions.sh
+              ?? fall-2026/yash-s/final-project/verification/scripts/preflight-2b-full-run-with-js-folders.sh
+              ?? fall-2026/yash-s/final-project/verification/scripts/preflight-3-reuse-agent-server.sh
+------------------------------------------------------------------------
+copied: 153 files (the files git would commit: tracked, plus untracked and not ignored); JS1-JS5 folders beside it: 0
+...s.................................................s...........................................ssssss...................................................................................................................
+----------------------------------------------------------------------
+Ran 218 tests in 13.036s
+
+OK (skipped=8)

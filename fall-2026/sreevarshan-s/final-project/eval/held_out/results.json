@@ -1,0 +1,242 @@
+{
+  "set": "eval/held_out",
+  "clock": {
+    "liveness_started_at": "2026-12-01T09:00:00Z",
+    "gate_now": "2026-12-01T12:00:00Z",
+    "kind": "SEEDED"
+  },
+  "frozen_check": {
+    "manifest": "eval/held_out/FROZEN.sha256",
+    "manifest_sha256": "25c650b2d4364044a32b9ad8bca13920407abf8b2f41125943e648b70f6ec3c0",
+    "files_verified": 10
+  },
+  "total": 10,
+  "passed": 10,
+  "failed": 0,
+  "cases": [
+    {
+      "event_id": "H01",
+      "file": "H01_senior_role.json",
+      "title": "Senior Data Engineer",
+      "board": "stripe",
+      "expected": {
+        "outcome": "skip",
+        "reason": "senior_role",
+        "flags": []
+      },
+      "actual": {
+        "outcome": "skip",
+        "reason": "senior_role",
+        "flags": []
+      },
+      "pass": true,
+      "first_failing_checks": [
+        "senior_role"
+      ],
+      "text_screen": "unavailable: no description text in the saved record; sponsorship and clearance not screened",
+      "label_note": "FAILURE CASE 1: senior role must be skipped"
+    },
+    {
+      "event_id": "H02",
+      "file": "H02_location_mismatch.json",
+      "title": "Data Engineer, Toronto",
+      "board": "databricks",
+      "expected": {
+        "outcome": "skip",
+        "reason": "location_mismatch",
+        "flags": []
+      },
+      "actual": {
+        "outcome": "skip",
+        "reason": "location_mismatch",
+        "flags": []
+      },
+      "pass": true,
+      "first_failing_checks": [
+        "location_mismatch"
+      ],
+      "text_screen": "unavailable: no description text in the saved record; sponsorship and clearance not screened",
+      "label_note": "FAILURE CASE 2: location outside the US"
+    },
+    {
+      "event_id": "H03",
+      "file": "H03_sponsorship_conflict_text.json",
+      "title": "Machine Learning Engineer, Ads",
+      "board": "spotify",
+      "expected": {
+        "outcome": "skip",
+        "reason": "sponsorship_conflict",
+        "flags": []
+      },
+      "actual": {
+        "outcome": "skip",
+        "reason": "sponsorship_conflict",
+        "flags": []
+      },
+      "pass": true,
+      "first_failing_checks": [
+        "sponsorship_conflict"
+      ],
+      "text_screen": "sponsorship conflict, clearance none",
+      "label_note": "FAILURE CASE 3: the text refuses sponsorship; the candidate needs it"
+    },
+    {
+      "event_id": "H04",
+      "file": "H04_liveness_gone.json",
+      "title": "Data Platform Engineer",
+      "board": "databricks",
+      "expected": {
+        "outcome": "skip",
+        "reason": "gone",
+        "flags": []
+      },
+      "actual": {
+        "outcome": "skip",
+        "reason": "gone",
+        "flags": []
+      },
+      "pass": true,
+      "first_failing_checks": [
+        "gone"
+      ],
+      "text_screen": "unavailable: no description text in the saved record; sponsorship and clearance not screened",
+      "label_note": "FAILURE CASE 4: posting removed (404)"
+    },
+    {
+      "event_id": "H05",
+      "file": "H05_keyword_only.json",
+      "title": "Data Center Technician",
+      "board": "stripe",
+      "expected": {
+        "outcome": "skip",
+        "reason": "keyword_only_role",
+        "flags": []
+      },
+      "actual": {
+        "outcome": "skip",
+        "reason": "keyword_only_role",
+        "flags": []
+      },
+      "pass": true,
+      "first_failing_checks": [
+        "keyword_only_role"
+      ],
+      "text_screen": "unavailable: no description text in the saved record; sponsorship and clearance not screened",
+      "label_note": "FAILURE CASE 5: keyword match only; role_type not supported"
+    },
+    {
+      "event_id": "H06",
+      "file": "H06_clean_greenhouse.json",
+      "title": "Data Engineer, Payments",
+      "board": "stripe",
+      "expected": {
+        "outcome": "propose",
+        "reason": null,
+        "flags": [
+          "clearance_unverified",
+          "sponsorship_unverified"
+        ]
+      },
+      "actual": {
+        "outcome": "propose",
+        "reason": null,
+        "flags": [
+          "clearance_unverified",
+          "sponsorship_unverified"
+        ]
+      },
+      "pass": true,
+      "first_failing_checks": [],
+      "text_screen": "unavailable: no description text in the saved record; sponsorship and clearance not screened",
+      "label_note": "Control: clean role, both flags unverified (no Greenhouse text)"
+    },
+    {
+      "event_id": "H07",
+      "file": "H07_location_unknown.json",
+      "title": "Data Engineer, Remote",
+      "board": "databricks",
+      "expected": {
+        "outcome": "escalate",
+        "reason": "location_unknown",
+        "flags": []
+      },
+      "actual": {
+        "outcome": "escalate",
+        "reason": "location_unknown",
+        "flags": []
+      },
+      "pass": true,
+      "first_failing_checks": [
+        "location_unknown"
+      ],
+      "text_screen": "unavailable: no description text in the saved record; sponsorship and clearance not screened",
+      "label_note": "Location label insufficient: a person must check"
+    },
+    {
+      "event_id": "H08",
+      "file": "H08_liveness_error.json",
+      "title": "Machine Learning Engineer, Risk",
+      "board": "stripe",
+      "expected": {
+        "outcome": "escalate",
+        "reason": "liveness_error",
+        "flags": []
+      },
+      "actual": {
+        "outcome": "escalate",
+        "reason": "liveness_error",
+        "flags": []
+      },
+      "pass": true,
+      "first_failing_checks": [
+        "liveness_error"
+      ],
+      "text_screen": "unavailable: no description text in the saved record; sponsorship and clearance not screened",
+      "label_note": "Liveness check failed (neither live nor gone)"
+    },
+    {
+      "event_id": "H09",
+      "file": "H09_sponsorship_hedged_text.json",
+      "title": "Data Engineer, Personalization",
+      "board": "spotify",
+      "expected": {
+        "outcome": "propose",
+        "reason": null,
+        "flags": [
+          "sponsorship_unverified"
+        ]
+      },
+      "actual": {
+        "outcome": "propose",
+        "reason": null,
+        "flags": [
+          "sponsorship_unverified"
+        ]
+      },
+      "pass": true,
+      "first_failing_checks": [],
+      "text_screen": "sponsorship ambiguous, clearance none",
+      "label_note": "Case-by-case sponsorship is a hedge: flagged, not skipped"
+    },
+    {
+      "event_id": "H10",
+      "file": "H10_clearance_negated_text.json",
+      "title": "Machine Learning Engineer, Podcasts",
+      "board": "spotify",
+      "expected": {
+        "outcome": "propose",
+        "reason": null,
+        "flags": []
+      },
+      "actual": {
+        "outcome": "propose",
+        "reason": null,
+        "flags": []
+      },
+      "pass": true,
+      "first_failing_checks": [],
+      "text_screen": "sponsorship none, clearance none",
+      "label_note": "Negated requirement is not a requirement (C23, R9)"
+    }
+  ]
+}

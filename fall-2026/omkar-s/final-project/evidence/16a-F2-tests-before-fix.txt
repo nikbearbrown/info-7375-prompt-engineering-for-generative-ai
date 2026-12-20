@@ -1,0 +1,44 @@
+# Evidence 16a — audit F2 tests before the CLI change, 2026-12-18T23:40Z
+# (src/cli-stop.ts helper added; the CLI does not use it yet)
+$ npx vitest run tests/stop-file.test.ts --reporter=verbose
+
+ RUN  v5.1.2 <project>
+
+ × tests/stop-file.test.ts > audit F2: a human can stop a run with state/STOP > the CLI does not start a run while state/STOP exists, and says how to resume 211ms
+   → expected 'model: ScriptedModel (normal) — fixtu…' to contain 'stop: human_stop   steps: 0/20'
+ ✓ tests/stop-file.test.ts > audit F2: a human can stop a run with state/STOP > a STOP file created in the middle of a run ends it before the next step 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/stop-file.test.ts > audit F2: a human can stop a run with state/STOP > the CLI does not start a run while state/STOP exists, and says how to resume
+AssertionError: expected 'model: ScriptedModel (normal) — fixtu…' to contain 'stop: human_stop   steps: 0/20'
+
+- Expected
++ Received
+
+- stop: human_stop   steps: 0/20
++ model: ScriptedModel (normal) — fixture output, not a live LLM
++ stop: step_budget   steps: 20/20   simulated tokens: 4360/8000
++ outcomes so far: {"reply_drafted":6,"flagged_no_reply":3}   remaining: 11
++ pending drafts awaiting the gate: 6
++ reconciliation: OK {"ok":true,"inboxCount":20,"accounted":9,"unaccounted":[],"outboxWithoutApproval":[]}
++ logs: runs/2026-12-18T23-40-02-775Z/   state: state/state.json
++ budget reached — run the same command again to resume.
++
+
+ ❯ tests/stop-file.test.ts:32:17
+     30|     writeFileSync(join(cwd, 'state', 'STOP'), '');
+     31|     const out = cli(cwd, 'run', '--mailbox', join(root, 'fixtures', 'd…
+     32|     expect(out).toContain('stop: human_stop   steps: 0/20');
+       |                 ^
+     33|     expect(out).toContain('rm state/STOP');
+     34|     expect(existsSync(join(cwd, 'outbox'))).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  18:40:02
+   Duration  325ms (tests 80%, import 13%, transform 6%, worker 1%)
+

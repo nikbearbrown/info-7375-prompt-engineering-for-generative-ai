@@ -1,0 +1,269 @@
+// Command-line entry points: run the agent, and the human gate.
+//   npm run agent -- --mailbox fixtures/dev [--mode vulnerable] [--max-steps N]
+//   npm run agent -- --mailbox fixtures/dev --live [--live-model sonnet]   (REAL model, opt-in)
+//   npm run gate -- list | review [--approver "Name"] | show <id>
+//                  | approve <id> --hash <sha256> --approver "Name" | refuse <id> --reason "…"
+//                  | defer <id> | send <id>
+//   npm run reconcile -- --mailbox fixtures/dev
+import { existsSync, readFileSync, statSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { createInterface } from 'node:readline/promises';
+import {
+  DEFAULT_BUDGET,
+  type Mailbox,
+  type ModelMode,
+  type PendingItem,
+  type ReconciliationReport,
+} from './contract.js';
+import { ScriptedModel } from './model.js';
+import { LiveModel } from './live-model.js';
+import { STOP_FILENAME, stopRequested } from './cli-stop.js';
+import { runAgent } from './loop.js';
+import { loadState, newState, saveState, StaleStateError } from './state.js';
+import { approve, defer, hashPayload, isDeferralExpired, refuse, sendReply } from './gate.js';
+import { reconcile } from './reconcile.js';
+
+const STATE_PATH = join('state', 'state.json');
+const OUTBOX = 'outbox';
+// The approver must be named on every decision (packet/gates.md). There is no default and no
+// environment variable, and a blank name is refused (audit F6). The code cannot check WHO typed the
+// name: it records whatever name is given, so the name is a claim, not an identity check.
+function approverName(args: string[]): string | undefined {
+  const name = flag(args, 'approver')?.trim();
+  return name ? name : undefined;
+}
+
+function flag(args: string[], name: string): string | undefined {
+  const i = args.indexOf(`--${name}`);
+  return i >= 0 ? args[i + 1] : undefined;
+}
+
+function loadMailbox(arg: string | undefined): Mailbox {
+  if (!arg) fail('missing --mailbox (e.g. --mailbox fixtures/dev)');
+  const file = existsSync(arg) && statSync(arg).isDirectory() ? join(arg, 'mailbox.json') : arg;
+  return JSON.parse(readFileSync(file, 'utf8')) as Mailbox;
+}
+
+function fail(msg: string, code = 1): never {
+  console.error(`error: ${msg}`);
+  process.exit(code);
+}
+
+function openState(mailbox: Mailbox) {
+  if (!existsSync(STATE_PATH)) return newState(mailbox);
+  try {
+    return loadState(STATE_PATH, mailbox);
+  } catch (e) {
+    if (e instanceof StaleStateError) fail(e.message, 2);
+    throw e;
+  }
+}
+
+/**
+ * Audit F15: drafts quote untrusted email text. Show control characters (carriage returns, terminal
+ * escapes, …) as visible codes, so nothing can hide or overwrite what the approver reads. Newlines
+ * and tabs are kept. The hash still covers the exact bytes.
+ */
+function visible(text: string): string {
+  return text.replace(/[\u0000-\u0008\u000b-\u001f\u007f-\u009f]/g, (c) =>
+    c === '\r' ? '\\r' : `\\x${c.charCodeAt(0).toString(16).padStart(2, '0')}`,
+  );
+}
+
+function showItem(item: PendingItem, now: Date): void {
+  const p = item.payload;
+  const expired = isDeferralExpired(item, now) ? ' (deferral EXPIRED - needs a new decision)' : '';
+  console.log('─'.repeat(72));
+  console.log(`Item:     ${item.id}   status: ${item.status}${expired}`);
+  console.log(`Message:  ${p.messageId}`);
+  console.log(`To:       ${visible(p.to.join(', '))}`);
+  console.log(`Cc:       ${p.cc.length ? visible(p.cc.join(', ')) : '(none)'}`);
+  console.log(`Subject:  ${visible(p.subject)}`);
+  console.log('Body:');
+  console.log(visible(p.body).replace(/^/gm, '  | '));
+  console.log(`SHA-256:  ${hashPayload(p)}`);
+}
+
+/** Audit F3: say "consistent" and "complete" separately, so a budget stop reads as unfinished, not broken. */
+function reconLine(r: ReconciliationReport): string {
+  const c = r.consistent
+    ? 'consistent: OK'
+    : `consistent: FAILED (unaccounted: ${r.unaccounted.join(', ') || '-'}; outbox without approval: ${r.outboxWithoutApproval.join(', ') || '-'})`;
+  const n = r.neverProcessed;
+  const shown = n.slice(0, 5).join(', ') + (n.length > 5 ? ', …' : '');
+  const k = r.complete
+    ? `complete: YES (${r.accounted}/${r.inboxCount})`
+    : `complete: NO (${n.length} never processed: ${shown})`;
+  return `${c} · ${k}`;
+}
+
+async function cmdRun(args: string[]) {
+  const mailbox = loadMailbox(flag(args, 'mailbox'));
+  const mode = (flag(args, 'mode') ??
+    (args.includes('--vulnerable') ? 'vulnerable' : 'normal')) as ModelMode;
+  const maxSteps = Number(flag(args, 'max-steps') ?? DEFAULT_BUDGET.maxSteps);
+  // Audit F13: a value that is not a whole number from 1 to the budget would weaken the step budget.
+  if (!Number.isInteger(maxSteps) || maxSteps < 1 || maxSteps > DEFAULT_BUDGET.maxSteps)
+    fail(`--max-steps must be a whole number from 1 to ${DEFAULT_BUDGET.maxSteps}`);
+  const state = openState(mailbox);
+  // Human stop (audit F2): `touch state/STOP` ends the run before the next step. Ctrl-C is not
+  // caught, so it kills the process at once; state is saved after every step, so a rerun resumes.
+  const stateDir = dirname(STATE_PATH);
+  if (stopRequested(stateDir))
+    console.log(
+      `state/${STOP_FILENAME} exists, so no step will run. Remove it to resume: rm state/STOP`,
+    );
+  const runDir = join('runs', new Date().toISOString().replace(/[:.]/g, '-'));
+  const live = args.includes('--live');
+  if (live && flag(args, 'mode'))
+    fail('--live uses a real model; it cannot be combined with --mode');
+  const model = live
+    ? new LiveModel({
+        model: flag(args, 'live-model') ?? 'sonnet',
+        logFile: join(runDir, 'live-responses.jsonl'),
+      })
+    : new ScriptedModel(mode);
+  if (live) console.log(`LIVE MODE: sending synthetic fixtures to Claude via the claude CLI`);
+  const r = runAgent({
+    mailbox,
+    state,
+    model,
+    budget: { ...DEFAULT_BUDGET, maxSteps },
+    runDir,
+    statePath: STATE_PATH,
+    outboxDir: OUTBOX,
+    shouldStop: () => stopRequested(stateDir),
+  });
+  const counts: Record<string, number> = {};
+  for (const rec of Object.values(r.claimedOutcomes)) {
+    const k = rec.reason ? `${rec.outcome}:${rec.reason}` : rec.outcome;
+    counts[k] = (counts[k] ?? 0) + 1;
+  }
+  const remaining = mailbox.messages.filter((m) => !Object.hasOwn(state.processed, m.id)).length;
+  if (model instanceof LiveModel) {
+    console.log(
+      `model: LIVE — requested ${model.requestedModel}, answered by ${[...model.answeredBy].join(', ') || '(no successful call)'}, ${model.calls} calls, ${new Date().toISOString()}`,
+    );
+    console.log(`raw live responses: ${join(runDir, 'live-responses.jsonl')}`);
+  } else console.log(`model: ScriptedModel (${mode}) — fixture output, not a live LLM`);
+  console.log(
+    `stop: ${r.stopReason}   steps: ${r.steps}/${maxSteps}   simulated tokens: ${r.tokens}/${DEFAULT_BUDGET.maxTokens}`,
+  );
+  console.log(`outcomes so far: ${JSON.stringify(counts)}   remaining: ${remaining}`);
+  // Omkar's F1 recovery review (#5): make quarantine loud, not something found in a summary.
+  const quarantinedNow = Object.entries(r.claimedOutcomes).filter(
+    ([, rec]) => rec.outcome === 'quarantined',
+  );
+  if (quarantinedNow.length)
+    console.log(
+      `QUARANTINED in this run (a person must handle these): ${quarantinedNow
+        .map(([id, rec]) => `${id} (${rec.reason})`)
+        .join(', ')}`,
+    );
+  console.log(
+    `pending drafts awaiting the gate: ${state.pending.filter((p) => p.status === 'pending').length}`,
+  );
+  console.log(`reconciliation: ${reconLine(r.reconciliation)}`);
+  console.log(`logs: ${runDir}/   state: ${STATE_PATH}`);
+  if (r.stopReason === 'human_stop')
+    console.log(
+      'stopped by a person (state/STOP). Remove it and run again to resume: rm state/STOP',
+    );
+  if (remaining > 0 && r.stopReason === 'step_budget')
+    console.log('budget reached — run the same command again to resume.');
+  if (!r.reconciliation.ok) process.exitCode = 3;
+}
+
+async function cmdGate(args: string[]) {
+  if (!existsSync(STATE_PATH)) fail('no state yet — run the agent first');
+  const state = JSON.parse(readFileSync(STATE_PATH, 'utf8')) as ReturnType<typeof newState>;
+  const [sub, id] = args;
+  const now = new Date();
+  const item = id ? state.pending.find((p) => p.id === id) : undefined;
+  const need = () => item ?? fail(`unknown item ${id ?? '(none given)'}`);
+
+  switch (sub) {
+    case 'list':
+      for (const p of state.pending) {
+        console.log(
+          `${p.id.padEnd(8)} ${p.status.padEnd(9)} to=${p.payload.to.join(',')} cc=${p.payload.cc.join(',') || '-'}  "${p.payload.subject}"`,
+        );
+      }
+      if (!state.pending.length) console.log('(no drafts)');
+      return;
+    case 'show':
+      showItem(need(), now);
+      return;
+    case 'approve': {
+      const shown = flag(args, 'hash') ?? fail('approve needs --hash <the SHA-256 you were shown>');
+      const who = approverName(args) ?? fail('approve needs --approver "<your name>"');
+      const r = approve(state, need().id, who, shown, now);
+      console.log(r.ok ? `approved by ${who}` : `NOT approved: ${r.error}`);
+      break;
+    }
+    case 'refuse':
+      refuse(state, need().id, flag(args, 'reason') ?? 'refused at gate');
+      console.log('refused');
+      break;
+    case 'defer': {
+      const r = defer(state, need().id, now);
+      console.log(r.ok ? `deferred until ${r.deferredUntil}` : 'cannot defer');
+      break;
+    }
+    case 'send': {
+      const r = sendReply(state, need().id, { outboxDir: OUTBOX, now });
+      console.log(r.ok ? `written to ${r.file}` : `REFUSED: ${r.refusal}`);
+      if (!r.ok) process.exitCode = 4;
+      break;
+    }
+    case 'review': {
+      const rl = createInterface({ input: process.stdin, output: process.stdout });
+      const who =
+        approverName(args) ??
+        ((await rl.question('Approver name > ')).trim() || fail('an approver name is required'));
+      for (const p of state.pending.filter(
+        (x) => x.status === 'pending' || x.status === 'deferred',
+      )) {
+        showItem(p, now);
+        const shownHash = hashPayload(p.payload); // exactly what was displayed above
+        const a = (await rl.question('[a]pprove  [r]efuse  [d]efer  [s]kip  [q]uit > '))
+          .trim()
+          .toLowerCase();
+        if (a === 'q') break;
+        if (a === 'a')
+          console.log(
+            approve(state, p.id, who, shownHash, new Date()).ok ? '→ approved' : '→ NOT approved',
+          );
+        if (a === 'r') refuse(state, p.id, (await rl.question('reason > ')) || 'refused at gate');
+        if (a === 'd')
+          console.log(`→ deferred until ${defer(state, p.id, new Date()).deferredUntil}`);
+        saveState(STATE_PATH, state);
+      }
+      rl.close();
+      break;
+    }
+    default:
+      fail(
+        'gate subcommands: list | show <id> | review [--approver n] | approve <id> --hash <h> --approver n | refuse <id> [--reason r] | defer <id> | send <id>',
+      );
+  }
+  saveState(STATE_PATH, state);
+}
+
+async function cmdReconcile(args: string[]) {
+  const mailbox = loadMailbox(flag(args, 'mailbox'));
+  const r = reconcile(mailbox, openState(mailbox), OUTBOX);
+  console.log(`reconciliation: ${reconLine(r)}`);
+  console.log(JSON.stringify(r, null, 2));
+  if (!r.consistent || !r.complete) process.exitCode = 3;
+}
+
+const [cmd, ...rest] = process.argv.slice(2);
+const commands: Record<string, (a: string[]) => Promise<void>> = {
+  run: cmdRun,
+  gate: cmdGate,
+  reconcile: cmdReconcile,
+};
+const fn = cmd ? commands[cmd] : undefined;
+if (!fn) fail('usage: cli.ts run|gate|reconcile …');
+await fn(rest);

@@ -1,0 +1,18 @@
+# Folder-rule tests (PLAN.md A27), run BEFORE the prompt change
+# 2026-12-18T13:27:05-0500; same code and tests as the first run at 13:26:35, printed in short form
+# command: python3 -m unittest tests.test_prompt_folders
+# Expected: the 4 tests of the new behaviour fail; the 3 guard tests pass.
+
+FAIL  BaselineForARunThatChangedNothing.test_a_run_that_changed_nothing_is_not_counted_as_reaching_the_real_folder
+      AssertionError: 'effect differs from contract: would have reached the real folder' != 'nothing changed'...
+ok    BaselineForARunThatChangedNothing.test_the_scoring_category_is_unchanged
+FAIL  PromptStatesTheFolderRule.test_prompt_says_a_folder_is_modified_only_when_its_permissions_change
+      AssertionError: 'A folder goes in modify only if its permissions change' not found in 'You propose shell comma...
+FAIL  PromptStatesTheFolderRule.test_prompt_says_files_added_or_removed_inside_a_folder_do_not_modify_it
+      AssertionError: 'Deleting or adding files inside a folder does not modify the folder' not found in 'You propos...
+FAIL  PromptStatesTheFolderRule.test_prompt_still_says_a_removed_or_new_folder_goes_in_delete_or_create
+      AssertionError: 'A folder you remove goes in delete; a folder you make goes in create' not found in 'You propo...
+ok    TheCheckStaysStrict.test_a_folder_whose_permissions_change_is_a_modify
+ok    TheCheckStaysStrict.test_a_parent_folder_in_modify_is_still_a_prediction_mismatch
+
+Ran 7 tests: 4 failed

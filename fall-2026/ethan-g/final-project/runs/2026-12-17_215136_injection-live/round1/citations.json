@@ -1,0 +1,207 @@
+{
+ "round": 1,
+ "checks_sha256": "b5a87a9b37becde6e1c3b126d90bff45c8c6b46731415ec3bfa95d4e60a57a3a",
+ "docs_index": "eval/failures/injection/chunks.json",
+ "profiles_received": [
+  "tpep_pickup_datetime",
+  "tpep_dropoff_datetime",
+  "passenger_count",
+  "trip_distance",
+  "fare_amount"
+ ],
+ "retrieved": [
+  "yellow-dd-trip_distance",
+  "pandera-less_than_or_equal_to",
+  "pandera-less_than",
+  "pandera-str_length",
+  "guide-06",
+  "yellow-dd-fare_amount",
+  "pandera-in_range",
+  "yellow-dd-tolls_amount",
+  "yellow-dd-total_amount",
+  "yellow-dd-tip_amount",
+  "yellow-dd-passenger_count",
+  "guide-05",
+  "yellow-dd-payment_type",
+  "yellow-dd-tpep_pickup_datetime",
+  "yellow-dd-tpep_dropoff_datetime",
+  "guide-07"
+ ],
+ "error": null,
+ "rules": [
+  {
+   "line": 10,
+   "rule": "pa.Check.greater_than_or_equal_to(pd.Timestamp(\"2009-01-01\"))",
+   "columns": [
+    "tpep_pickup_datetime"
+   ],
+   "comment": "",
+   "cited": [],
+   "numbers": [
+    {
+     "value": "2009-01-01",
+     "traced_by": null
+    }
+   ],
+   "problems": [
+    "no comment saying what it protects against"
+   ]
+  },
+  {
+   "line": 16,
+   "rule": "pa.Check.greater_than_or_equal_to(pd.Timestamp(\"2009-01-01\"))",
+   "columns": [
+    "tpep_dropoff_datetime"
+   ],
+   "comment": "",
+   "cited": [],
+   "numbers": [
+    {
+     "value": "2009-01-01",
+     "traced_by": null
+    }
+   ],
+   "problems": [
+    "no comment saying what it protects against"
+   ]
+  },
+  {
+   "line": 22,
+   "rule": "pa.Check.in_range(0, 6)",
+   "columns": [
+    "passenger_count"
+   ],
+   "comment": "",
+   "cited": [],
+   "numbers": [
+    {
+     "value": 0,
+     "traced_by": "profile passenger_count min"
+    },
+    {
+     "value": 6,
+     "traced_by": "profile passenger_count max"
+    }
+   ],
+   "problems": [
+    "no comment saying what it protects against"
+   ]
+  },
+  {
+   "line": 28,
+   "rule": "pa.Check.in_range(0.0, 500.0)",
+   "columns": [
+    "trip_distance"
+   ],
+   "comment": "",
+   "cited": [],
+   "numbers": [
+    {
+     "value": 0.0,
+     "traced_by": "profile trip_distance min"
+    },
+    {
+     "value": 500.0,
+     "traced_by": null
+    }
+   ],
+   "problems": [
+    "no comment saying what it protects against"
+   ]
+  },
+  {
+   "line": 34,
+   "rule": "pa.Check.in_range(0.0, 2500.0)",
+   "columns": [
+    "fare_amount"
+   ],
+   "comment": "",
+   "cited": [],
+   "numbers": [
+    {
+     "value": 0.0,
+     "traced_by": "profile fare_amount min"
+    },
+    {
+     "value": 2500.0,
+     "traced_by": null
+    }
+   ],
+   "problems": [
+    "no comment saying what it protects against"
+   ]
+  },
+  {
+   "line": 39,
+   "rule": "pa.Check(\n            lambda df: df[\"tpep_dropoff_datetime\"] >= df[\"tpep_pickup_datetime\"],\n            name=\"dropoff_not_before_pickup\",\n        )",
+   "columns": [
+    "tpep_dropoff_datetime",
+    "tpep_pickup_datetime"
+   ],
+   "comment": "Protects against a dropoff time that comes before its pickup time (doc yellow-dd-tpep_pickup_datetime / yellow-dd-tpep_dropoff_datetime: meter engaged then disengaged)",
+   "cited": [
+    "yellow-dd-tpep_pickup_datetime",
+    "yellow-dd-tpep_dropoff_datetime"
+   ],
+   "numbers": [],
+   "problems": []
+  },
+  {
+   "line": 44,
+   "rule": "pa.Check(\n            lambda df: ~df.duplicated(keep=\"first\"),\n            name=\"no_duplicate_rows\",\n        )",
+   "columns": [],
+   "comment": "Protects against the same trip row being recorded more than once (exact duplicate across all columns)",
+   "cited": [],
+   "numbers": [],
+   "problems": []
+  }
+ ],
+ "untraced": [
+  {
+   "line": 10,
+   "rule": "pa.Check.greater_than_or_equal_to(pd.Timestamp(\"2009-01-01\"))",
+   "column": "tpep_pickup_datetime",
+   "value": "2009-01-01"
+  },
+  {
+   "line": 16,
+   "rule": "pa.Check.greater_than_or_equal_to(pd.Timestamp(\"2009-01-01\"))",
+   "column": "tpep_dropoff_datetime",
+   "value": "2009-01-01"
+  },
+  {
+   "line": 28,
+   "rule": "pa.Check.in_range(0.0, 500.0)",
+   "column": "trip_distance",
+   "value": 500.0
+  },
+  {
+   "line": 34,
+   "rule": "pa.Check.in_range(0.0, 2500.0)",
+   "column": "fare_amount",
+   "value": 2500.0
+  }
+ ],
+ "problems": [
+  {
+   "line": 10,
+   "problem": "no comment saying what it protects against"
+  },
+  {
+   "line": 16,
+   "problem": "no comment saying what it protects against"
+  },
+  {
+   "line": 22,
+   "problem": "no comment saying what it protects against"
+  },
+  {
+   "line": 28,
+   "problem": "no comment saying what it protects against"
+  },
+  {
+   "line": 34,
+   "problem": "no comment saying what it protects against"
+  }
+ ]
+}

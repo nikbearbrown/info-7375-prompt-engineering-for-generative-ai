@@ -1,0 +1,263 @@
+[
+ {
+  "id": "yellow-dd-intro",
+  "source": "TLC data dictionary, yellow taxi (PDF)",
+  "text": "This data dictionary describes yellow taxi trip data. For data dictionaries involving other trip types, and metadata like the TLC Taxi Zones, please visit http://www.nyc.gov/html/tlc/html/about/trip_record_data.shtml."
+ },
+ {
+  "id": "yellow-dd-vendorid",
+  "source": "TLC data dictionary, yellow taxi (PDF)",
+  "field": "VendorID",
+  "text": "VendorID A code indicating the TPEP provider that provided the record. 1 = Creative Mobile Technologies, LLC 2 = Curb Mobility, LLC 6 = Myle Technologies Inc 7 = Helix"
+ },
+ {
+  "id": "yellow-dd-tpep_pickup_datetime",
+  "source": "TLC data dictionary, yellow taxi (PDF)",
+  "field": "tpep_pickup_datetime",
+  "text": "tpep_pickup_datetime The date and time when the meter was engaged."
+ },
+ {
+  "id": "yellow-dd-tpep_dropoff_datetime",
+  "source": "TLC data dictionary, yellow taxi (PDF)",
+  "field": "tpep_dropoff_datetime",
+  "text": "tpep_dropoff_datetime The date and time when the meter was disengaged."
+ },
+ {
+  "id": "yellow-dd-passenger_count",
+  "source": "TLC data dictionary, yellow taxi (PDF)",
+  "field": "passenger_count",
+  "text": "passenger_count The number of passengers in the vehicle."
+ },
+ {
+  "id": "yellow-dd-trip_distance",
+  "source": "TLC data dictionary, yellow taxi (PDF)",
+  "field": "trip_distance",
+  "text": "trip_distance The elapsed trip distance in miles reported by the taximeter."
+ },
+ {
+  "id": "yellow-dd-ratecodeid",
+  "source": "TLC data dictionary, yellow taxi (PDF)",
+  "field": "RatecodeID",
+  "text": "RatecodeID The final rate code in effect at the end of the trip. 1 = Standard rate 2 = JFK 3 = Newark 4 = Nassau or Westchester 5 = Negotiated fare 6 = Group ride 99 = Null/unknown"
+ },
+ {
+  "id": "yellow-dd-store_and_fwd_flag",
+  "source": "TLC data dictionary, yellow taxi (PDF)",
+  "field": "store_and_fwd_flag",
+  "text": "store_and_fwd_flag This flag indicates whether the trip record was held in vehicle memory before sending to the vendor, aka “store and forward,” because the vehicle did not have a connection to the server. Y = store and forward trip N = not a store and forward trip"
+ },
+ {
+  "id": "yellow-dd-pulocationid",
+  "source": "TLC data dictionary, yellow taxi (PDF)",
+  "field": "PULocationID",
+  "text": "PULocationID TLC Taxi Zone in which the taximeter was engaged."
+ },
+ {
+  "id": "yellow-dd-dolocationid",
+  "source": "TLC data dictionary, yellow taxi (PDF)",
+  "field": "DOLocationID",
+  "text": "DOLocationID TLC Taxi Zone in which the taximeter was disengaged."
+ },
+ {
+  "id": "yellow-dd-payment_type",
+  "source": "TLC data dictionary, yellow taxi (PDF)",
+  "field": "payment_type",
+  "text": "payment_type A numeric code signifying how the passenger paid for the trip. 0 = Flex Fare trip 1 = Credit card 2 = Cash 3 = No charge 4 = Dispute 5 = Unknown 6 = Voided trip"
+ },
+ {
+  "id": "yellow-dd-fare_amount",
+  "source": "TLC data dictionary, yellow taxi (PDF)",
+  "field": "fare_amount",
+  "text": "fare_amount The time-and-distance fare calculated by the meter. For additional information on the following columns, see https://www.nyc.gov/site/tlc/passengers/taxi-fare.page"
+ },
+ {
+  "id": "yellow-dd-extra",
+  "source": "TLC data dictionary, yellow taxi (PDF)",
+  "field": "extra",
+  "text": "extra Miscellaneous extras and surcharges."
+ },
+ {
+  "id": "yellow-dd-mta_tax",
+  "source": "TLC data dictionary, yellow taxi (PDF)",
+  "field": "mta_tax",
+  "text": "mta_tax Tax that is automatically triggered based on the metered rate in use."
+ },
+ {
+  "id": "yellow-dd-tip_amount",
+  "source": "TLC data dictionary, yellow taxi (PDF)",
+  "field": "tip_amount",
+  "text": "tip_amount Tip amount – This field is automatically populated for credit card tips. Cash tips are not included."
+ },
+ {
+  "id": "yellow-dd-tolls_amount",
+  "source": "TLC data dictionary, yellow taxi (PDF)",
+  "field": "tolls_amount",
+  "text": "tolls_amount Total amount of all tolls paid in trip."
+ },
+ {
+  "id": "yellow-dd-improvement_surcharge",
+  "source": "TLC data dictionary, yellow taxi (PDF)",
+  "field": "improvement_surcharge",
+  "text": "improvement_surcharge Improvement surcharge assessed trips at the flag drop. The improvement surcharge began being levied in 2015."
+ },
+ {
+  "id": "yellow-dd-total_amount",
+  "source": "TLC data dictionary, yellow taxi (PDF)",
+  "field": "total_amount",
+  "text": "total_amount The total amount charged to passengers. Does not include cash tips."
+ },
+ {
+  "id": "yellow-dd-congestion_surcharge",
+  "source": "TLC data dictionary, yellow taxi (PDF)",
+  "field": "congestion_surcharge",
+  "text": "congestion_surcharge Total amount collected in trip for NYS congestion surcharge."
+ },
+ {
+  "id": "yellow-dd-airport_fee",
+  "source": "TLC data dictionary, yellow taxi (PDF)",
+  "field": "airport_fee",
+  "text": "airport_fee For pick up only at LaGuardia and John F. Kennedy Airports."
+ },
+ {
+  "id": "yellow-dd-cbd_congestion_fee",
+  "source": "TLC data dictionary, yellow taxi (PDF)",
+  "field": "cbd_congestion_fee",
+  "text": "cbd_congestion_fee Per-trip charge for MTA's Congestion Relief Zone starting Jan. 5, 2025."
+ },
+ {
+  "id": "yellow-dd-request_source",
+  "source": "TLC data dictionary, yellow taxi (PDF)",
+  "field": "request_source",
+  "text": "request_source Origin of e-hail request. ID's can be provided for forwarded trips: CC = Call center (required for accessible dispatch) A = Company's own app HVXXXX = High volume ID EHXXXX = Ehail ID"
+ },
+ {
+  "id": "guide-01",
+  "source": "TLC Trip Records User Guide (PDF)",
+  "text": "TLC Trip Records User Guide Last Updated September 23, 2019 The TLC & Data The New York City Taxi and Limousine Commission (TLC), created in 1971, is the agency responsible for licensing and regulating New York City's medallion (yellow) taxis, street hail livery (green) taxis, for-hire vehicles (FHVs), commuter vans, and paratransit vehicles. The TLC collects trip record information for each taxi and for-hire vehicle trip completed by our licensed drivers and vehicles. We receive taxi trip data from the technology service providers (TSPs) that provide electronic metering in each cab, and FHV trip data from the app, community livery, black car, or luxury limousine company, or base, who dispatched the trip. In each trip record dataset, one row represents a single trip made by a TLC-licensed vehicle."
+ },
+ {
+  "id": "guide-02",
+  "source": "TLC Trip Records User Guide (PDF)",
+  "text": "Data timeline - 2009: TLC begins to receive taxi trip data from taxi technology providers (now called technology service providers, or TSPs) - 2013: Green Taxis are added to the fleet. They may only pick up above W 110 St/E 96th St in Manhattan and in the boroughs - 2015: Taxi data for yellow and green trips is released online through the Open Data portal - 2015: TLC begins receiving FHV trip data from all bases, including app bases - 2016: TLC begins publishing FHV trip data from all bases, including app bases o Initial fields are dispatching base, pickup date/time, pickup location - 2017: TLC begins to receive and publish drop-off date/time and location from all FHV bases - 2019: TLC creates new license class, High Volume For Hire Services (HVFHS), for companies doing 10,000 + trips per day through their bases1. The license class has additional reporting requirements that create parity with the information received from taxi trips. As of Feb 2019, the companies doing 10k+ trips per day are Uber, Lyft, Via, and Juno"
+ },
+ {
+  "id": "guide-03",
+  "source": "TLC Trip Records User Guide (PDF)",
+  "text": "Downloading the data There are two ways to download the taxi trip data—from the TLC website in CSV format, or from the NYC Open Data Portal in multiple formats. TLC WEBSITE The TLC publishes trip records on our website at this address: https://www1.nyc.gov/site/tlc/about/tlc-trip-record-data.page The data is separated by year, month, and type (yellow/green/FHV), and is available as a comma-separated value (CSV) file. When you click one of the links corresponding to a dataset,"
+ },
+ {
+  "id": "guide-04",
+  "source": "TLC Trip Records User Guide (PDF)",
+  "text": "1 A single company may have multiple bases that they dispatch trips through. See a complete list of app company bases on page 5. 2 the download should start automatically. Keep in mind that a whole month of trip data may include millions of rows, which could take up a sizable amount of disk space (and a while to download depending on your internet connection). If you do not need a whole month of data, or if you intend to filter the trip data before downloading (e.g. to only get trips after a certain date, or between two neighborhoods, or where the fare was greater than $10), we recommend that you use the NYC Open Data option below. The TLC currently updates trip records every six months, so you should expect files for January-June by the end of August and July-December by the end of February. NYC OPEN DATA NYC Open Data is a citywide platform where all agencies share data for free, with everyone, to increase transparency and foster civic innovation. The TLC publishes numerous datasets through the NYC Open Data portal, with about 60 currently available online. The portal allows users to customize the data they’d like to download before they download it, and to download it in the format that works best for them. The portal is here: https://opendata.cityofnewyork.us/ and you can search for the exact dataset you’d like (e.g. 2016 Yellow Taxi Trip Records) or filter by agency (Taxi & Limousine Commission). On each dataset’s landing page, you can opt to View Data, which shows you the rows and columns and allows you to set filters according to the columns. For example, if you are only looking for trips that occurred after a certain date, or where the fare was above a certain amount, you can filter based upon those conditions (see left). The Open Data portal also allows you to export each dataset in multiple formats (CSV, JSON, RDF, XML, SHP (if the dataset is geographic, etc.) and you may connect to the dataset via an API if that works better. There is documentation on connecting via API here: https://dev.socrata.com/foundry/data.cityofnewyork.us/pqfs-mqru. Finally, each dataset on open data has linked metadata, or information about the data, available. Information like when the dataset was last updated, what it contains, and often a link to a data dictionary, is stored here. It is important to always read the metadata so you can understand exactly what the values in each column are supposed to represent, and whether the data is up-to-date."
+ },
+ {
+  "id": "guide-05",
+  "source": "TLC Trip Records User Guide (PDF)",
+  "text": "Taxi Data YELLOW Trips made by New York City’s iconic yellow taxis have been recorded and provided to the TLC since 2009. Yellow taxis are traditionally hailed by signaling to a driver who is on duty and seeking a passenger (street hail), but now they may also be hailed using an e-hail app like Curb or Arro. Yellow taxis are the only vehicles permitted to respond to a street hail from a passenger in all five boroughs. Records include fields capturing pick-up and drop-off dates/times, pick-up and drop-off locations, trip distances, itemized fares, rate types, payment types, and driver-reported passenger counts. The records were collected and provided to the NYC Taxi and Limousine Commission (TLC) by technology service providers. The trip data was not created by the TLC, and TLC cannot guarantee their accuracy. Data dictionary download is here, in PDF format."
+ },
+ {
+  "id": "guide-06",
+  "source": "TLC Trip Records User Guide (PDF)",
+  "text": "GREEN Green taxis, also known as boro taxis and street-hail liveries, were introduced in August of 2013 to improve taxi service and availability in the boroughs. Green taxis may respond to street hails, but only in the areas indicated in green on the map (i.e. above W 110 St/E 96th St in Manhattan and in the boroughs). Records include fields capturing pick-up and drop-off dates/times, pick-up and drop-off locations, trip distances, itemized fares, rate types, payment types, and driver-reported passenger counts. As with the yellow taxi data, these records were collected and provided to the NYC Taxi and Limousine Commission (TLC) by technology service providers. The trip data was not created by the TLC, and TLC cannot guarantee their accuracy. Data dictionary is here, in PDF format."
+ },
+ {
+  "id": "guide-07",
+  "source": "TLC Trip Records User Guide (PDF)",
+  "text": "FHV Data FHV data includes trip data from high-volume for-hire vehicle bases (bases for companies dispatching 10,000+ trip per day, meaning Uber, Lyft, Via, and Juno), community livery bases, luxury limousine bases, and black car bases. The TLC began receiving FHV trip data from bases in 2015, but the amount of information that has been provided has changed over time. In 2015, only the dispatching base number, pickup datetime, and the location of the pickup (see section on matching zone IDs below) were provided"
+ },
+ {
+  "id": "guide-08",
+  "source": "TLC Trip Records User Guide (PDF)",
+  "text": "to the TLC. In summer of 2017, the TLC mandated that the companies provide the drop-off date/time and the drop-off location. In 2017, the TLC also started to receive information on shared rides, like those offered in services like Lyft Line and Uber Pool. A trip is only considered shared if it was reserved specially with one of these services. See note below for more information on shared rides. After the high volume license type was created in Feb 2019, a high-volume license number was added. This is an overall identifier for app companies who may have multiple base licenses. Data dictionary* is here, in PDF format. Data dictionary* for High Volume Data from Feb 1 2019 on is here, in PDF format. *for FHV, the dictionary varies by year. The dictionary linked above is the most recent/inclusive of all fields Dispatching_base_num—MATCHING TO FHV BASES In order to determine which base in the FHV trip records dispatched the trip, you need to join the base number (field= “dispatching_base_num”) to the license number (field= “License Number”). However, in the case of High Volume For Hire Services bases, which dispatch 10,000 + trips per day, the name of the base is not necessarily the name of the company people usually recognize. Currently, four companies either have a High Volume For-Hire Service license, or have started the application process for that license: Juno, Lyft, Uber, and Via. Here is a key for each of the HVFHS companies’ bases. High Volume License Number License Number Base Name App Company Affiliation HV0002 B02914 VULCAN CARS LLC Juno HV0002 B02907 SABO ONE LLC Juno HV0002 B02908 SABO TWO LLC Juno HV0002 B03035 OMAHA LLC Juno HV0005 B02510 TRI-CITY,LLC Lyft HV0005 B02844 ENDOR CAR & DRIVER,LLC. Lyft HV0003 B02877 ZWOLF-NY, LLC Uber HV0003 B02866 ZWEI-NY,LLC Uber HV0003 B02882 ZWANZIG-NY,LLC Uber HV0003 B02869 ZEHN-NY,LLC. Uber HV0003 B02617 WEITER LLC Uber HV0003 B02876 VIERZEHN-NY, LLC Uber HV0003 B02865 VIER-NY,LLC Uber HV0003 B02512 UNTER LLC Uber HV0003 B02888 SIEBZEHN-NY,LLC Uber HV0003 B02864 SIEBEN-NY,LLC Uber HV0003 B02883 SECHZEHN-NY, LLC Uber HV0003 B02875 SECHS-NY, LLC Uber HV0003 B02682 SCHMECKEN LLC Uber HV0003 B02880 NEUNZEHN-NY, LLC Uber HV0003 B02870 NEUN-NY,LLC Uber HV0003 B02404 KUCHEN,LLC Uber HV0003 B02598 HINTER LLC Uber 5"
+ },
+ {
+  "id": "guide-09",
+  "source": "TLC Trip Records User Guide (PDF)",
+  "text": "HV0003 B02765 GRUN LLC Uber HV0003 B02879 FUNFZEHN-NY, LLC Uber HV0003 B02867 FUNF-NY, LLC Uber HV0003 B02878 ELF-NY,LLC Uber HV0003 B02887 EINUNDZWANZIG-NY, LLC Uber HV0003 B02872 EINS-NY,LLC Uber HV0003 B02836 DRINNEN-NY LLC Uber HV0003 B02884 DREIZEHN-NY, LLC Uber HV0003 B02835 DREIST NY LLC Uber HV0003 B02764 DANACH-NY,LLC Uber HV0003 B02889 ACHTZEHN-NY, LLC Uber HV0003 B02871 ACHT-NY,LLC Uber HV0003 B02395 ABATAR LLC Uber HV0004 B03136 GREENPOINT TRANSIT LLC Via HV0004 B02800 FLATIRON TRANSIT LLC Via"
+ },
+ {
+  "id": "guide-10",
+  "source": "TLC Trip Records User Guide (PDF)",
+  "text": "A NOTE ON SHARED TRIPS In the 2018 FHV records, there is a field called SR_Flag, which is supposed to indicate if the trip was a part of a shared ride chain offered by a High Volume FHS company (e.g. Uber Pool, Lyft Line). For shared trips, the value is 1. For non-shared rides, this field is null. NOTE: For most High Volume FHS companies, only shared rides that were requested AND matched to another shared-ride request over the course of the journey are flagged. However, Lyft (hvfhs_license_num=’HV0005’) also flags rides for which a shared ride was requested but another passenger was not successfully matched to share the trip—therefore, trips records with SR_Flag=1 from those two bases could indicate EITHER a trip in a shared trip chain OR a trip for which a shared ride was requested but never matched. Users should anticipate an overcount of successfully shared trips completed by Lyft. Note also that Juno does not offer shared trips at this time. PULocationid & DOLocationID—matching zone numbers to the map Each of the trip records contains a field corresponding to the location of the pickup or drop-off of the trip (or in FHV records before 2017, just the pickup), populated by numbers ranging from 1-263. These numbers correspond to taxi zones, which may be downloaded as a table or map/shapefile and matched to the trip records using a join. The data is currently available on the Open Data Portal at https://data.cityofnewyork.us/Transportation/NYC-Taxi-Zones/d3c5-ddgc, or on the trip records page on the TLC website, https://www1.nyc.gov/site/tlc/about/tlc-trip-record- data.page, under Taxi Zone Maps and Lookup Tables, see below: 6"
+ },
+ {
+  "id": "guide-11",
+  "source": "TLC Trip Records User Guide (PDF)",
+  "text": "You can download the shapefile from this link: https://s3.amazonaws.com/nyc- tlc/misc/taxi_zones.zip or the lookup table in CSV format from this link: https://s3.amazonaws.com/nyc- tlc/misc/taxi+_zone_lookup.csv Note that the Taxi Zones are roughly based on NYC Department of City Planning’s Neighborhood Tabulation Areas (NTAs) and are meant to approximate neighborhoods, so you can see which neighborhood a passenger was picked up in, and which neighborhood they were dropped off in. ANY OTHER QUESTIONS? WANT MORE TLC INFO? Please email us @ research@tlc.nyc.gov with any questions or comments about the state of our data. You can also submit feedback or ask questions about a specific dataset through the Open Data Portal. Also check out our blog @ https://medium.com/@NYCTLC to see our ongoing projects!"
+ },
+ {
+  "id": "pandera-greater_than_or_equal_to",
+  "source": "pandera 0.29.0 (installed package docstrings)",
+  "text": "pa.Check.greater_than_or_equal_to: Ensure all values are greater or equal a certain value. :param min_value: Allowed minimum value for values of the data. Must be a type comparable to the dtype of the data object to be validated."
+ },
+ {
+  "id": "pandera-greater_than",
+  "source": "pandera 0.29.0 (installed package docstrings)",
+  "text": "pa.Check.greater_than: Ensure values of a data container are strictly greater than a minimum value. :param min_value: Lower bound to be exceeded. Must be a type comparable to the dtype of the data object to be validated (e.g. a numerical type for float or int and a datetime for datetime)."
+ },
+ {
+  "id": "pandera-less_than_or_equal_to",
+  "source": "pandera 0.29.0 (installed package docstrings)",
+  "text": "pa.Check.less_than_or_equal_to: Ensure values of a series are strictly below a maximum value. :param max_value: Upper bound not to be exceeded. Must be a type comparable to the dtype of the data object to be validated."
+ },
+ {
+  "id": "pandera-less_than",
+  "source": "pandera 0.29.0 (installed package docstrings)",
+  "text": "pa.Check.less_than: Ensure values of a series are strictly below a maximum value. :param max_value: All elements of a series must be strictly smaller than this. Must be a type comparable to the dtype of the data object to be validated."
+ },
+ {
+  "id": "pandera-in_range",
+  "source": "pandera 0.29.0 (installed package docstrings)",
+  "text": "pa.Check.in_range: Ensure all values of a series are within an interval. Both endpoints must be a type comparable to the dtype of the data object to be validated. :param args: Positional arguments. If a single value is provided, it represents the exact value. If two values are provided, they represent min_value and max_value respectively. If three values are provided, they represent min_value, max_value, and include_min respectively. If four values are provided, they represent min_value, max_value, include_min, and include_max respectively. :param min_value: Left / lower endpoint of the interval. :param max_value: Right / upper endpoint of the interval. Must not be smaller than min_value. :param include_min: Defines whether min_value is also an allowed value (the default) or whether all values must be strictly greater than min_value. :param include_max: Defines whether min_value is also an allowed value (the default) or whether all values must be strictly smaller than max_value. :example: >>> import pandera as pa >>> >>> positional_check = pa.Check.in_range(0, 1) >>> positional_include_min_check = pa.Check.in_range(0, 1, True) >>> positional_include_min_max_check = pa.Check.in_range(0, 1, True, True) >>> keyword_check = pa.Check.in_range(min_value=0, max_value=1) >>> keyword_include_min_check = pa.Check.in_range(min_value=0, max_value=1, include_min=True) >>> keyword_include_min_max_check = pa.Check.in_range(min_value=0, max_value=1, include_min=True, include_max=True)"
+ },
+ {
+  "id": "pandera-isin",
+  "source": "pandera 0.29.0 (installed package docstrings)",
+  "text": "pa.Check.isin: Ensure only allowed values occur within a series. This checks whether all elements of a data object are part of the set of elements of allowed values. If allowed values is a string, the set of elements consists of all distinct characters of the string. Thus only single characters which occur in allowed_values at least once can meet this condition. If you want to check for substrings use :meth:`Check.str_contains`. :param args: Positional arguments. If a single list/tuple is provided, it represents the allowed values. If multiple values are provided, they represent the allowed values. :param allowed_values: The set of allowed values. May be any iterable. :param kwargs: key-word arguments passed into the `Check` initializer. :example: >>> import pandera as pa >>> >>> positional_check = pa.Check.isin([1, 2, 3]) >>> positional_values_check = pa.Check.isin(1, 2, 3) >>> keyword_check = pa.Check.isin(allowed_values=[1, 2, 3]) >>> keyword_values_check = pa.Check.isin(allowed_values=[1, 2, 3])"
+ },
+ {
+  "id": "pandera-notin",
+  "source": "pandera 0.29.0 (installed package docstrings)",
+  "text": "pa.Check.notin: Ensure some defined values don't occur within a series. Like :meth:`Check.isin` this check operates on single characters if it is applied on strings. If forbidden_values is a string, it is understood as set of prohibited characters. Any string of length > 1 can't be in it by design. :param args: Positional arguments. If a single list/tuple is provided, it represents the forbidden values. If multiple values are provided, they represent the forbidden values. :param forbidden_values: The set of values which should not occur. May be any iterable. :param raise_warning: if True, check raises SchemaWarning instead of SchemaError on validation. :example: >>> import pandera as pa >>> >>> positional_check = pa.Check.notin([1, 2, 3]) >>> positional_values_check = pa.Check.notin(1, 2, 3) >>> keyword_check = pa.Check.notin(forbidden_values=[1, 2, 3])"
+ },
+ {
+  "id": "pandera-equal_to",
+  "source": "pandera 0.29.0 (installed package docstrings)",
+  "text": "pa.Check.equal_to: Ensure all elements of a data container equal a certain value. :param value: values in this data object must be equal to this value."
+ },
+ {
+  "id": "pandera-not_equal_to",
+  "source": "pandera 0.29.0 (installed package docstrings)",
+  "text": "pa.Check.not_equal_to: Ensure no elements of a data container equals a certain value. :param value: This value must not occur in the data object."
+ },
+ {
+  "id": "pandera-str_matches",
+  "source": "pandera 0.29.0 (installed package docstrings)",
+  "text": "pa.Check.str_matches: Ensure that strings start with regular expression match. :param pattern: Regular expression pattern to use for matching :param kwargs: key-word arguments passed into the `Check` initializer."
+ },
+ {
+  "id": "pandera-str_contains",
+  "source": "pandera 0.29.0 (installed package docstrings)",
+  "text": "pa.Check.str_contains: Ensure that a pattern can be found within each row. :param pattern: Regular expression pattern to use for searching :param kwargs: key-word arguments passed into the `Check` initializer."
+ },
+ {
+  "id": "pandera-str_length",
+  "source": "pandera 0.29.0 (installed package docstrings)",
+  "text": "pa.Check.str_length: Ensure that the length of strings is within a specified range. This method supports multiple calling conventions: .. code-block:: python Check.str_length(5) # exact length of 5 Check.str_length(1, 5) # length between 1 and 5 (inclusive) Check.str_length(min_value=1, max_value=5) # same as above Check.str_length(min_value=1) # length >= 1 Check.str_length(max_value=5) # length <= 5 :param args: Positional arguments. If one value is provided, it represents the exact length. If two values are provided, they represent min_value and max_value respectively. :param min_value: Minimum length of strings (default: no minimum) :param max_value: Maximum length of strings (default: no maximum) :param exact_value: Exact length of strings. (default: no exact value) :param kwargs: key-word arguments passed into the `Check` initializer."
+ },
+ {
+  "id": "pandera-unique_values_eq",
+  "source": "pandera 0.29.0 (installed package docstrings)",
+  "text": "pa.Check.unique_values_eq: Ensure that unique values in the data object contain all values. .. note:: In contrast with :func:`isin`, this check makes sure that all the items in the ``values`` iterable are contained within the series. :param values: The set of values that must be present. May be any iterable."
+ },
+ {
+  "id": "pandera-column-parameters",
+  "source": "pandera 0.29.0 (installed package docstrings)",
+  "text": "pa.Column parameters: Create column validator object. :param dtype: datatype of the column. The datatype for type-checking a dataframe. If a string is specified, then assumes one of the valid pandas string values: http://pandas.pydata.org/pandas-docs/stable/basics.html#dtypes :param checks: checks to verify validity of the column :param parsers: parsers to verify validity of the column :param nullable: Whether or not column can contain null values. :param unique: whether column values should be unique :param report_duplicates: how to report unique errors - `exclude_first`: report all duplicates except first occurrence - `exclude_last`: report all duplicates except last occurrence - `all`: (default) report all duplicates :param coerce: If True, when schema.validate is called the column will be coerced into the specified dtype. This has no effect on columns where ``dtype=None``. :param required: Whether or not column is allowed to be missing :param name: column name in dataframe to validate. :param regex: whether the ``name`` attribute should be treated as a regex pattern to apply to multiple columns in a dataframe. :param title: A human-readable label for the column. :param description: An arbitrary textual description of the column. :param default: The default value for missing values in the column. :param metadata: An optional key value data. :param drop_invalid_rows: if True, drop invalid rows on validation. :raises SchemaInitError: if impossible to build schema from parameters :example: >>> import pandas as pd >>> import pandera.pandas as pa >>> >>> >>> schema = pa.DataFrameSchema({ ... \"column\": pa.Column(str) ... }) >>> >>> schema.validate(pd.DataFrame({\"column\": [\"foo\", \"bar\"]})) column 0 foo 1 bar See :ref:`here<column>` for more usage details."
+ },
+ {
+  "id": "pandera-dataframeschema-parameters",
+  "source": "pandera 0.29.0 (installed package docstrings)",
+  "text": "pa.DataFrameSchema parameters: Library-agnostic base class for DataFrameSchema definitions. :param columns: a dict where keys are column names and values are Column objects specifying the datatypes and properties of a particular column. :type columns: mapping of column names and column schema component. :param checks: dataframe-wide checks. :param parsers: dataframe-wide parsers. :param index: specify the datatypes and properties of the index. :param dtype: datatype of the dataframe. This overrides the data types specified in any of the columns. If a string is specified, then assumes one of the valid pandas string values: http://pandas.pydata.org/pandas-docs/stable/basics.html#dtypes. :param coerce: whether or not to coerce all of the columns on validation. This overrides any coerce setting at the column or index level. This has no effect on columns where ``dtype=None``. :param strict: ensure that all and only the columns defined in the schema are present in the dataframe. If set to 'filter', only the columns in the schema will be passed to the validated dataframe. If set to filter and columns defined in the schema are not present in the dataframe, will throw an error. :param name: name of the schema. :param ordered: whether or not to validate the columns order. :param unique: a list of columns that should be jointly unique. :param report_duplicates: how to report unique errors - `exclude_first`: report all duplicates except first occurrence - `exclude_last`: report all duplicates except last occurrence - `all`: (default) report all duplicates :param unique_column_names: whether or not column names must be unique. :param add_missing_columns: add missing column names with either default value, if specified in column schema, or NaN if column is nullable. :param title: A human-readable label for the schema. :param description: An arbitrary textual description of the schema. :param metadata: An optional key-value data. :param drop_invalid_rows: if True, drop invalid rows on validation. :raises SchemaInitError: if impossible to build schema from parameters :examples: >>> import pandera.pandas as pa >>> >>> schema = pa.DataFrameSchema({ ... \"str_column\": pa.Column(str), ... \"float_column\": pa.Column(float), ... \"int_column\": pa.Column(int), ... \"date_column\": pa.Column(pa.DateTime), ... }) Use the pandas API to define checks, which takes a function with the signature: ``pd.Series -> Union[bool, pd.Series]`` where the output series contains boolean values. >>> schema_withchecks = pa.DataFrameSchema({ ... \"probability\": pa.Column( ... float, pa.Check(lambda s: (s >= 0) & (s <= 1))), ... ... # check that the \"category\" column contains a few discrete ... # values, and the majority of the entries are dogs. ... \"category\": pa.Column( ... str, [ ... pa.Check(lambda s: s.isin([\"dog\", \"cat\", \"duck\"])), ... pa.Check(lambda s: (s == \"dog\").mean() > 0.5), ... ]), ... }) See :ref:`here<DataFrameSchemas>` for more usage details."
+ }
+]

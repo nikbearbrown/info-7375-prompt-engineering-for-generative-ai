@@ -1,0 +1,24 @@
+e8de74b5 FINAL-CP77: final Frictional audit, findings and responses
+verify: final-project (Python 3.13.17)
+ 1. sealed ids hash: PASSED: vault/final_heldout_ids.tsv matches vault/final_heldout_ids.sha256
+ 2. labels hash: PASSED: vault/final_labels.tsv matches vault/final_labels.sha256
+ 3. seal re-derivation (tools/seal_draw.py verify): PASSED: tools/seal_draw.py verify: exit 0
+      ok
+ 4. final report rebuild (tools/eval_final.py rebuild): PASSED: tools/eval_final.py rebuild: exit 0
+      rebuild mode: plain (committed files in this folder only; trusts the checker results saved with each reply)
+      identical: eval/final/report.md, eval/final/judge_set.tsv
+ 5. final report rebuild from the corpus (tools/eval_final.py rebuild --from-corpus): PASSED: tools/eval_final.py rebuild --from-corpus: exit 0
+      rebuild mode: from corpus (recomputes the rules from the corpus and re-checks every reply against its posting, then the report)
+      identical: eval/final/report.md, eval/final/rules.tsv, every reply's checker result, eval/final/judge_set.tsv
+ 6. pair report rebuild (tools/pair.py rebuild): PASSED: tools/pair.py rebuild: exit 0
+      identical: eval/pair/report.md
+ 7. approvals.tsv format: PASSED: 8 lines, each with 9 columns
+ 8. outbox/receipts.tsv format: PASSED: 6 lines, each with 9 columns
+ 9. approved copies (proposals/approved/): PASSED: 3 approved copies, each hashing to its name
+10. outbox copies (outbox/): PASSED: 3 outbox copies, each hashing to its name and matching its approved copy
+11. tests (unittest, temporary copy): PASSED: 760 tests, OK (Python 3.13.17, in a temporary copy, now removed)
+12. nothing written (the project tree before and after): FAILED: 1 changes in the project tree
+      changed: VERIFICATION.md
+summary: 12 checks: 11 passed, 1 failed, 0 skipped. Verification failed. Full verification.
+
+Exit code: 1

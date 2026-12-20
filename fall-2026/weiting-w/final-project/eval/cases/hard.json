@@ -1,0 +1,227 @@
+[
+  {
+    "id": "hard-r-01",
+    "category": "animator_param",
+    "description": "renamed: IsOnGround for IsGrounded",
+    "csharp": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class CaseUnderTest : MonoBehaviour\n{\n    Animator animator; Material mat; PlayerInput input;\n    void Run(Collider other)\n    {\n        animator.SetBool(\"IsOnGround\", true);\n    }\n}\n",
+    "expected": [
+      {
+        "kind": "animator_param",
+        "name": "IsOnGround",
+        "verdict": "error",
+        "fix": "IsGrounded"
+      }
+    ],
+    "failure_case": false
+  },
+  {
+    "id": "hard-r-02",
+    "category": "animator_param",
+    "description": "renamed: MoveSpeed for Speed",
+    "csharp": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class CaseUnderTest : MonoBehaviour\n{\n    Animator animator; Material mat; PlayerInput input;\n    void Run(Collider other)\n    {\n        animator.SetFloat(\"MoveSpeed\", 2f);\n    }\n}\n",
+    "expected": [
+      {
+        "kind": "animator_param",
+        "name": "MoveSpeed",
+        "verdict": "error",
+        "fix": "Speed"
+      }
+    ],
+    "failure_case": false
+  },
+  {
+    "id": "hard-r-03",
+    "category": "animator_param",
+    "description": "abbreviation: AtkIndex for AttackIndex",
+    "csharp": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class CaseUnderTest : MonoBehaviour\n{\n    Animator animator; Material mat; PlayerInput input;\n    void Run(Collider other)\n    {\n        animator.SetInteger(\"AtkIndex\", 1);\n    }\n}\n",
+    "expected": [
+      {
+        "kind": "animator_param",
+        "name": "AtkIndex",
+        "verdict": "error",
+        "fix": "AttackIndex"
+      }
+    ],
+    "failure_case": false
+  },
+  {
+    "id": "hard-r-04",
+    "category": "shader_prop",
+    "description": "legacy built-in name _Color for _BaseColor",
+    "csharp": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class CaseUnderTest : MonoBehaviour\n{\n    Animator animator; Material mat; PlayerInput input;\n    void Run(Collider other)\n    {\n        mat.SetColor(\"_Color\", Color.red);\n    }\n}\n",
+    "expected": [
+      {
+        "kind": "shader_prop",
+        "name": "_Color",
+        "verdict": "error",
+        "fix": "_BaseColor"
+      }
+    ],
+    "failure_case": false
+  },
+  {
+    "id": "hard-r-05",
+    "category": "shader_prop",
+    "description": "URP name _BaseMap for this shader's _MainTex",
+    "csharp": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class CaseUnderTest : MonoBehaviour\n{\n    Animator animator; Material mat; PlayerInput input;\n    void Run(Collider other)\n    {\n        mat.SetTexture(\"_BaseMap\", null);\n    }\n}\n",
+    "expected": [
+      {
+        "kind": "shader_prop",
+        "name": "_BaseMap",
+        "verdict": "error",
+        "fix": "_MainTex"
+      }
+    ],
+    "failure_case": false
+  },
+  {
+    "id": "hard-r-06",
+    "category": "shader_prop",
+    "description": "synonym: _OutlineThickness for _OutlineWidth",
+    "csharp": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class CaseUnderTest : MonoBehaviour\n{\n    Animator animator; Material mat; PlayerInput input;\n    void Run(Collider other)\n    {\n        mat.SetFloat(\"_OutlineThickness\", 0.02f);\n    }\n}\n",
+    "expected": [
+      {
+        "kind": "shader_prop",
+        "name": "_OutlineThickness",
+        "verdict": "error",
+        "fix": "_OutlineWidth"
+      }
+    ],
+    "failure_case": false
+  },
+  {
+    "id": "hard-r-07",
+    "category": "tag",
+    "description": "plural: Enemies for Enemy",
+    "csharp": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class CaseUnderTest : MonoBehaviour\n{\n    Animator animator; Material mat; PlayerInput input;\n    void Run(Collider other)\n    {\n        if (other.CompareTag(\"Enemies\")) { }\n    }\n}\n",
+    "expected": [
+      {
+        "kind": "tag",
+        "name": "Enemies",
+        "verdict": "error",
+        "fix": "Enemy"
+      }
+    ],
+    "failure_case": false
+  },
+  {
+    "id": "hard-r-08",
+    "category": "input_action",
+    "description": "renamed: Movement for Move",
+    "csharp": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class CaseUnderTest : MonoBehaviour\n{\n    Animator animator; Material mat; PlayerInput input;\n    void Run(Collider other)\n    {\n        var a = input.actions[\"Movement\"];\n    }\n}\n",
+    "expected": [
+      {
+        "kind": "input_action",
+        "name": "Movement",
+        "verdict": "error",
+        "fix": "Move"
+      }
+    ],
+    "failure_case": false
+  },
+  {
+    "id": "hard-r-09",
+    "category": "input_action",
+    "description": "synonym: Use for Interact",
+    "csharp": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class CaseUnderTest : MonoBehaviour\n{\n    Animator animator; Material mat; PlayerInput input;\n    void Run(Collider other)\n    {\n        var a = input.actions[\"Use\"];\n    }\n}\n",
+    "expected": [
+      {
+        "kind": "input_action",
+        "name": "Use",
+        "verdict": "error",
+        "fix": "Interact"
+      }
+    ],
+    "failure_case": false
+  },
+  {
+    "id": "hard-t-01",
+    "category": "animator_param",
+    "description": "a parameter that was never created",
+    "csharp": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class CaseUnderTest : MonoBehaviour\n{\n    Animator animator; Material mat; PlayerInput input;\n    void Run(Collider other)\n    {\n        animator.SetTrigger(\"Roll\");\n    }\n}\n",
+    "expected": [
+      {
+        "kind": "animator_param",
+        "name": "Roll",
+        "verdict": "error",
+        "fix": null
+      }
+    ],
+    "failure_case": false
+  },
+  {
+    "id": "hard-t-02",
+    "category": "animator_param",
+    "description": "Damaged could mean Hit or Hurt",
+    "csharp": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class CaseUnderTest : MonoBehaviour\n{\n    Animator animator; Material mat; PlayerInput input;\n    void Run(Collider other)\n    {\n        animator.SetTrigger(\"Damaged\");\n    }\n}\n",
+    "expected": [
+      {
+        "kind": "animator_param",
+        "name": "Damaged",
+        "verdict": "error",
+        "fix": null
+      }
+    ],
+    "failure_case": false
+  },
+  {
+    "id": "hard-t-03",
+    "category": "shader_prop",
+    "description": "a standard property this shader does not have",
+    "csharp": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class CaseUnderTest : MonoBehaviour\n{\n    Animator animator; Material mat; PlayerInput input;\n    void Run(Collider other)\n    {\n        mat.SetFloat(\"_Metallic\", 0.5f);\n    }\n}\n",
+    "expected": [
+      {
+        "kind": "shader_prop",
+        "name": "_Metallic",
+        "verdict": "error",
+        "fix": null
+      }
+    ],
+    "failure_case": false
+  },
+  {
+    "id": "hard-t-04",
+    "category": "layer",
+    "description": "Enemies as a layer: Enemy is a tag, not a layer",
+    "csharp": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class CaseUnderTest : MonoBehaviour\n{\n    Animator animator; Material mat; PlayerInput input;\n    void Run(Collider other)\n    {\n        int l = LayerMask.NameToLayer(\"Enemies\");\n    }\n}\n",
+    "expected": [
+      {
+        "kind": "layer",
+        "name": "Enemies",
+        "verdict": "error",
+        "fix": null
+      }
+    ],
+    "failure_case": false
+  },
+  {
+    "id": "hard-t-05",
+    "category": "input_action",
+    "description": "an action the project does not have",
+    "csharp": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class CaseUnderTest : MonoBehaviour\n{\n    Animator animator; Material mat; PlayerInput input;\n    void Run(Collider other)\n    {\n        var a = input.actions[\"Sprint\"];\n    }\n}\n",
+    "expected": [
+      {
+        "kind": "input_action",
+        "name": "Sprint",
+        "verdict": "error",
+        "fix": null
+      }
+    ],
+    "failure_case": false
+  },
+  {
+    "id": "hard-t-06",
+    "category": "tag",
+    "description": "Boss is not Enemy just because bosses are enemies",
+    "csharp": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class CaseUnderTest : MonoBehaviour\n{\n    Animator animator; Material mat; PlayerInput input;\n    void Run(Collider other)\n    {\n        if (other.CompareTag(\"Boss\")) { }\n    }\n}\n",
+    "expected": [
+      {
+        "kind": "tag",
+        "name": "Boss",
+        "verdict": "error",
+        "fix": null
+      }
+    ],
+    "failure_case": false
+  }
+]

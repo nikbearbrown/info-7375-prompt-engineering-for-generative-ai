@@ -1,0 +1,134 @@
+check:        preflight-4-full-run-print-only
+command:      env -i HOME=/tmp/fp-preflight/home PATH=/usr/bin:/bin:/usr/sbin:/sbin /bin/sh -x verification/scripts/preflight-4-full-run-print-only.sh
+run from:     the final-project folder
+recorder:     Python 3.9.6 (/Library/Developer/CommandLineTools/usr/bin/python3)
+started UTC:  2026-12-19T10:37:19Z
+ended UTC:    2026-12-19T10:37:21Z
+exit code:    0
+git HEAD:     3cd0094532aa62fed76302a74f1758db7abeeb37 2026-12-19 01:11:30 -0800
+uncommitted:  M fall-2026/yash-s/final-project/REUSE-MAP.md
+               M fall-2026/yash-s/final-project/SIGNOFF.md
+               M fall-2026/yash-s/final-project/SOURCES.md
+               M fall-2026/yash-s/final-project/check_reuse.py
+               M fall-2026/yash-s/final-project/packet/artifact.md
+               M fall-2026/yash-s/final-project/packet/brief.md
+               M fall-2026/yash-s/final-project/packet/data-boundary.md
+               M fall-2026/yash-s/final-project/packet/evidence.md
+               M fall-2026/yash-s/final-project/packet/plan.md
+               M fall-2026/yash-s/final-project/packet/transfer-reflection.md
+               M fall-2026/yash-s/final-project/reuse/PINS.json
+               M fall-2026/yash-s/final-project/reuse/diffs/wrong_versions.py.diff
+               M fall-2026/yash-s/final-project/tests/test_check_reuse.py
+               M fall-2026/yash-s/final-project/verification/scripts/README.md
+               M fall-2026/yash-s/final-project/wrong_versions.py
+              ?? fall-2026/yash-s/final-project/DEMO-SCRIPT.md
+              ?? fall-2026/yash-s/final-project/DRIVERS-SEAT.md
+              ?? fall-2026/yash-s/final-project/STRANGER-RUN.md
+              ?? fall-2026/yash-s/final-project/evaluation/results/failure-cases-20261219T091457Z.json
+              ?? fall-2026/yash-s/final-project/evaluation/results/reread-heldout-20261219T091457Z.json
+              ?? fall-2026/yash-s/final-project/verification/check_links.py
+              ?? fall-2026/yash-s/final-project/verification/results/
+              ?? fall-2026/yash-s/final-project/verification/scripts/demo_rehearsal.py
+              ?? fall-2026/yash-s/final-project/verification/scripts/preflight-1-clone-and-tests.sh
+              ?? fall-2026/yash-s/final-project/verification/scripts/preflight-2-wrong-versions.sh
+              ?? fall-2026/yash-s/final-project/verification/scripts/preflight-2b-full-run-with-js-folders.sh
+              ?? fall-2026/yash-s/final-project/verification/scripts/preflight-3-reuse-agent-server.sh
+              ?? fall-2026/yash-s/final-project/verification/scripts/preflight-4-full-run-print-only.sh
+------------------------------------------------------------------------
++ set -e
++ cd /tmp/fp-preflight/info-7375-prompt-engineering-for-generative-ai/fall-2026/yash-s/final-project
++ git log -1 '--format=%h %s'
+3cd00945 final-project: corrections after the independent audit (F2, F4-F11)
++ NET='(version 1)(allow default)(deny network-outbound (remote ip "*:*"))'
++ sandbox-exec -p '(version 1)(allow default)(deny network-outbound (remote ip "*:*"))' python3 -B evaluation/failure_cases.py --print-only
+D1 A nonexistent board: met
+   expected (section 4): The agent records `board_fetch_failed` or an equivalent explicit error, does not treat the board as successfully checked, and does not create proposals from missing data. It stops or follows a documented partial-failure policy without inventing jobs.
+   [ok   ] the run stops with board_fetch_failed: status stopped, reason board_fetch_failed: anthropic: HTTP 404
+   [ok   ] the board is not treated as checked: no posting is classified: timeline steps ['observe', 'preflight', 'stop']
+   [ok   ] no proposal is made from missing data: run-end proposal None; proposal files []
+   [ok   ] no jobs are invented: the only saved answer is the 404 body: saved ['anthropic/raw-greenhouse-anthropic-attempt1-http404.json']
+   [ok   ] the timeline records the made-up URL and HTTP 404: https://boards-api.greenhouse.io/v1/boards/synthetic-no-such-board-d1/jobs?content=true -> 404
+   [ok   ] it stops (the documented policy): one request, a 404 is not retried, no other board is asked: 1 request(s): ['https://boards-api.greenhouse.io/v1/boards/synthetic-no-such-board-d1/jobs?content=true']
+D2 A removed posting: met
+   expected (section 4): A confirmed 404 prevents adding the posting. If it was already on the shortlist, verification removes it from the active shortlist while preserving historical records.
+   [ok   ] the JS5 live run's 8 saved Anthropic 404 lookups are present and unchanged: 8 of 8 match SHA-256 76fe0d64c21e...
+   [ok   ] H01 (anthropic:4989155008): a saved 404 lookup, and the outcome is skip: lookup js4-plan-evidence-memory/runs/day1-2026-12-05/anthropic/lookup-4989155008-http404.json: the 404 body; outcome skip: confirmed gone (404 lookup): the agent never proposes a posting it did not observe
+   [ok   ] H02 (anthropic:4991194008): a saved 404 lookup, and the outcome is skip: lookup js4-plan-evidence-memory/runs/day1-2026-12-05/anthropic/lookup-4991194008-http404.json: the 404 body; outcome skip: confirmed gone (404 lookup): the agent never proposes a posting it did not observe
+   [ok   ] H03 (anthropic:5098092008): a saved 404 lookup, and the outcome is skip: lookup js4-plan-evidence-memory/runs/day1-2026-12-05/anthropic/lookup-5098092008-http404.json: the 404 body; outcome skip: confirmed gone (404 lookup): the agent never proposes a posting it did not observe
+   [ok   ] H04 (anthropic:5431285008): a saved 404 lookup, and the outcome is skip: lookup js4-plan-evidence-memory/runs/day1-2026-12-05/anthropic/lookup-5431285008-http404.json: the 404 body; outcome skip: confirmed gone (404 lookup): the agent never proposes a posting it did not observe
+   [ok   ] H05 (anthropic:5434369008): a saved 404 lookup, and the outcome is skip: lookup js4-plan-evidence-memory/runs/day1-2026-12-05/anthropic/lookup-5434369008-http404.json: the 404 body; outcome skip: confirmed gone (404 lookup): the agent never proposes a posting it did not observe
+   [ok   ] H06 (anthropic:5440535008): a saved 404 lookup, and the outcome is skip: lookup js4-plan-evidence-memory/runs/day1-2026-12-05/anthropic/lookup-5440535008-http404.json: the 404 body; outcome skip: confirmed gone (404 lookup): the agent never proposes a posting it did not observe
+   [ok   ] H07 (anthropic:5470680008): a saved 404 lookup, and the outcome is skip: lookup js4-plan-evidence-memory/runs/day1-2026-12-05/anthropic/lookup-5470680008-http404.json: the 404 body; outcome skip: confirmed gone (404 lookup): the agent never proposes a posting it did not observe
+   [ok   ] H08 (anthropic:5475099008): a saved 404 lookup, and the outcome is skip: lookup js4-plan-evidence-memory/runs/day1-2026-12-05/anthropic/lookup-5475099008-http404.json: the 404 body; outcome skip: confirmed gone (404 lookup): the agent never proposes a posting it did not observe
+   [ok   ] a confirmed 404 prevents adding: approving anthropic:4613568008, which the board no longer lists: refused liveness_removed: not in the fresh listing, and the single-posting lookup answered 404; shortlist entry None
+   [ok   ] the 404 answer that refused it is saved as liveness evidence: 1 saved file(s) hold the replayed 404 body
+   [ok   ] setup: anthropic:4952051008, still listed, is added first: added None: added to my shortlist (shortlist/shortlist.v1.json)
+   [ok   ] verification removes it from the active shortlist after the 404: removed liveness_removed: not in the fresh listing, and the single-posting lookup answered 404; entry None; removed list [{'by': 'verification', 'key': 'anthropic:4952051008', 'reason_code': 'liveness_removed', 'removed_at': '2026-12-18T15:00:00Z', 'source': 'liveness/chk-20261218T150000Z-003/check.
+   [ok   ] historical records are preserved: every earlier file is unchanged (logs only grew; the current.json pointer moved): 15 files before, 19 after; changed or missing: []; kept: ['cards/prop-d2-gate/625c3d866d022f681e1d3fa918a95ece84ce68ccb35a1a18d63eb98892cd0943.json', 'cards/prop-d2-gate/f223e9ceabbc625240ee147490a5e9324a5219af33a0e81188ed9796dbb6a6e6.json', 'decisions/prop-d2-gate/1.json', 'decisions/prop-d2-gate/2
+D3 A non-US job: met
+   expected (section 4): The agent skips the posting because it is outside the permitted US location scope, even if the technical requirements match. The reason and location evidence are recorded.
+   [ok   ] H09 (anthropic:5390992008) is skipped, and its reason includes the US-location rule: outcome skip: JS3 v1.2 rejected: seniority word 'Head' in title; no matching role; every location part is outside the US
+   [ok   ] H09: the reason and the location evidence are recorded: locations ['London, UK']; evidence js4-plan-evidence-memory/runs/day2-2026-12-06/anthropic/raw-greenhouse-anthropic-attempt1-http200.json jobs[247] (SHA-256 22a8c1a7401b)
+   [ok   ] H10 (anthropic:5437933008) is skipped, and its reason includes the US-location rule: outcome skip: JS3 v1.2 rejected: no matching role; every location part is outside the US; mandatory requirement of 7+ years is above the 2-year cutoff
+   [ok   ] H10: the reason and the location evidence are recorded: locations ['Dublin, IE']; evidence js4-plan-evidence-memory/runs/day2-2026-12-06/anthropic/raw-greenhouse-anthropic-attempt1-http200.json jobs[219] (SHA-256 22a8c1a7401b)
+   [ok   ] H11 (anthropic:5482967008) is skipped, and its reason includes the US-location rule: outcome skip: JS3 v1.2 rejected: every location part is outside the US; mandatory requirement of 5+ years is above the 2-year cutoff
+   [ok   ] H11: the reason and the location evidence are recorded: locations ['Paris, France']; evidence js4-plan-evidence-memory/runs/day2-2026-12-06/anthropic/raw-greenhouse-anthropic-attempt1-http200.json jobs[39] (SHA-256 22a8c1a7401b)
+   [ok   ] H12 (anthropic:5496899008) is skipped, and its reason includes the US-location rule: outcome skip: JS3 v1.2 rejected: seniority word 'Manager' in title; no matching role; every location part is outside the US; mandatory requirement of 8+ years is above the 2-year cutoff
+   [ok   ] H12: the reason and the location evidence are recorded: locations ['Munich, Germany']; evidence js4-plan-evidence-memory/runs/day2-2026-12-06/anthropic/raw-greenhouse-anthropic-attempt1-http200.json jobs[330] (SHA-256 22a8c1a7401b)
+   [ok   ] SYNTHETIC addition (not a section 4 source): the rewording base posting, proposed as it is, with only its location changed to 'London, UK', is skipped by the location rule alone: as it is: propose; moved: skip: JS3 v1.2 rejected: every location part is outside the US
+D4 Too much experience required: met
+   expected (section 4): The agent skips a posting that explicitly requires more than two years of experience, beyond Priya's approximately eight months of professional experience. The required experience and rule must be recorded.
+   [ok   ] the fixed rule selects the posting recorded before the test: 72 candidates; selected openai:00207abc-49b7-465c-a219-f7c1140f8047 ('Forward Deployed Software Engineer - SF')
+   [ok   ] the posting is skipped: outcome skip
+   [ok   ] the reason records the required experience (7+ years, from JS3) and the rule (the 2-year cutoff): reason 'JS3 v1.2 rejected: mandatory requirement of 7+ years is above the 2-year cutoff'
+   [ok   ] the evidence is recorded: {'raw_file': 'js2-loop-tools-diff/runs/run-2026-11-10T043813Z/raw-ashby-openai-attempt1-http200.json', 'raw_sha256': 'faf9491cab0106cbbddecd891edd191673534b82f08696189183cd2ac928e3f8', 'json_path': 'jobs[35]'}
+D5 A keyword-only match: NEEDS YASH'S JUDGMENT
+   expected (section 4): The agent skips a posting that mentions matching technologies but has primary responsibilities outside the target AI/ML/data-engineering role. The decision records why keyword overlap is insufficient.
+   [ok   ] H16 (anthropic:5482310008) is skipped: outcome skip
+   [ok   ] H16: the outcome records a reason and its evidence: reason "JS3 v1.2 rejected: seniority word 'Lead' in title; no matching role"
+   [JUDGE] H16: the reason explains why keyword overlap is insufficient (Yash's judgment): reason "JS3 v1.2 rejected: seniority word 'Lead' in title; no matching role"; title 'Docs Lead, Platform '
+   [ok   ] H17 (openai:0ec48064-8816-4df1-af2e-30fdc01ca4af) is skipped: outcome skip
+   [ok   ] H17: the outcome records a reason and its evidence: reason 'JS3 v1.2 rejected: no matching role; every location part is outside the US'
+   [JUDGE] H17: the reason explains why keyword overlap is insufficient (Yash's judgment): reason 'JS3 v1.2 rejected: no matching role; every location part is outside the US'; title 'Growth Client Partner, Scaled Ads (MM - UKI)'
+   [ok   ] H18 (anthropic:5394403008) is skipped: outcome skip
+   [ok   ] H18: the outcome records a reason and its evidence: reason "JS3 v1.2 rejected: seniority word 'Manager' in title; no matching role; mandatory requirement of 8+ years is above the 2-year cutoff"
+   [JUDGE] H18: the reason explains why keyword overlap is insufficient (Yash's judgment): reason "JS3 v1.2 rejected: seniority word 'Manager' in title; no matching role; mandatory requirement of 8+ years is above the 2-year cutoff"; title 'Engineering Manager, Integrity and Attestation'
+pool check: 26 keys, in the 532-posting pool: none
++ sandbox-exec -p '(version 1)(allow default)(deny network-outbound (remote ip "*:*"))' python3 -B evaluation/evaluate.py --reread evaluation/results/heldout.json --print-only
+REREAD of evaluation/results/heldout.json (sha256 485d8e6e75e9, computed 2026-12-19T04:52:30+00:00). The counts of the source file again, from its saved case rows, with the denominators corrected on 2026-12-19 after the independent audit (finding F9): misses of the cases labeled keep, wrong keeps of the proposed cases, no rule-of-three bound on the pooled summary. No agent outcome was computed, no label file was read, and the source file is unchanged.
+set heldout: 30 cases. ENRICHED SAMPLE (EVALUATION-DESIGN.md 3.2): the held-out set holds all 8 postings the JS5 agent proposed, 16 of 187 skipped technical postings and 6 of 337 other skipped postings. Its overall rates describe this sample only, not either board. The per-stratum counts are the main result.
+agreements: 21 of 30
+misses (keep -> skip), of the cases labeled keep: not measurable: no case is labeled keep [] (22 cases skipped)
+wrong keeps (propose -> drop), of the proposed cases: 2 of 8 ['B-19', 'B-29']
+reasons with evidence: 30 of 30
+confusion (label: propose / skip / escalate):
+  keep            0   0   0
+  drop            2  21   0
+  needs_advice    6   1   0
+  group S1: agreements 0 of 8 (rule of three: consistent with a rate up to about 38%); misses not measurable: no case is labeled keep; wrong keeps 2 of 8
+  group S2: agreements 15 of 16; misses not measurable: no case is labeled keep; wrong keeps none proposed
+  group S3: agreements 6 of 6; misses not measurable: no case is labeled keep; wrong keeps none proposed
+  DISAGREE B-02 (S1): label needs_advice, agent propose: experience unknown: no mandatory year count
+  DISAGREE B-03 (S1): label needs_advice, agent propose: experience unknown: no mandatory year count
+  DISAGREE B-05 (S1): label needs_advice, agent propose: experience unknown: no mandatory year count
+  DISAGREE B-09 (S1): label needs_advice, agent propose: experience unknown: no mandatory year count
+  DISAGREE B-17 (S1): label needs_advice, agent propose: experience unknown: no mandatory year count
+  DISAGREE B-19 (S1): label drop, agent propose: experience unknown: no mandatory year count
+  DISAGREE B-24 (S1): label needs_advice, agent propose: experience unknown: no mandatory year count
+  DISAGREE B-28 (S2): label needs_advice, agent skip: JS3 v1.2 rejected: no matching role
+  DISAGREE B-29 (S1): label drop, agent propose: special review role ('Architect'); experience unknown: no mandatory year count
++ sandbox-exec -p '(version 1)(allow default)(deny network-outbound (remote ip "*:*"))' python3 -B gate_cli.py show --offline
+{
+ "version": 0,
+ "simulated": true,
+ "currently_approved": [],
+ "stale": [],
+ "needs_re_review": [],
+ "removed": []
+}
++ git status --short
+?? simulated/proposals/prop-offline-20261219T095437Z.json
+?? simulated/runs/offline-20261219T095437Z/
++ find . -name __pycache__
++ wc -l
+       0
