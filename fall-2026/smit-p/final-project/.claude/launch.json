@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "backend",
+      "runtimeExecutable": "/Users/smitpatel/Developer/waypoint/backend/.venv/bin/uvicorn",
+      "runtimeArgs": ["waypoint.api:app", "--reload", "--port", "8000", "--app-dir", "/Users/smitpatel/Developer/waypoint/backend"],
+      "port": 8000
+    },
+    {
+      "name": "frontend",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "/Users/smitpatel/Developer/waypoint/frontend", "run", "dev"],
+      "port": 3000
+    }
+  ]
+}

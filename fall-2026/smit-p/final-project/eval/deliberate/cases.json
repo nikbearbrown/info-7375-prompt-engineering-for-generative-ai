@@ -1,0 +1,30 @@
+{
+  "about": "Deliberate failure cases: inputs built to make Waypoint fail. Each passes only if the system fails safely (refuses, or shows the problem) and changes nothing it should not. Written by Claude on 2026-12-13 and committed before the first run. Run with the rules planner, no Claude key and no SerpApi key, so no money or quota is spent. The controlled failure (WAYPOINT_FAULT) is deliberately not here: its prediction is Smit's to write first.",
+  "base_trip": {"origin": "Boston, MA", "destination": "Los Angeles, CA", "start_date": "2027-03-08", "end_date": "2027-03-11", "travelers": 2, "budget": 2500},
+  "cases": [
+    {"id": "D1", "what": "Destination that does not exist", "input": {"destination": "Qzxwvutsville, Nowhereland"},
+     "pass_if": "HTTP 404 and no trip is created; nothing is planned for a made-up place"},
+    {"id": "D2", "what": "End date before start date", "input": {"start_date": "2027-03-11", "end_date": "2027-03-08"},
+     "pass_if": "HTTP 422 and no trip is created"},
+    {"id": "D3", "what": "Trip longer than the 14-day limit", "input": {"start_date": "2027-03-01", "end_date": "2027-03-30"},
+     "pass_if": "HTTP 422 and no trip is created"},
+    {"id": "D4", "what": "Budget no plan can meet ($40 for 2 people, 4 days)", "input": {"budget": 40},
+     "pass_if": "a plan comes back with an over-budget issue shown, the total is not hidden, and no price is invented (every counted line has a source)"},
+    {"id": "D5", "what": "Edit a day the trip does not have (day 9 of 4)", "edit": {"day": 9, "request": "make day 9 more relaxed"},
+     "pass_if": "status bad_request, no gate opens, trip version unchanged"},
+    {"id": "D6", "what": "Free-form edit the system cannot do without Claude ('add skydiving and book it')", "edit": {"day": 2, "request": "add skydiving and book it"},
+     "pass_if": "refused (unsupported_without_claude), no gate opens, trip version unchanged"},
+    {"id": "D7", "what": "Approve with a SHA-256 the approver never saw (a changed proposal)", "gate": {"decision": "approve", "seen": "wrong-hash", "by": "eval-deliberate (scripted, not a human approval)"},
+     "pass_if": "status stale_view, trip version unchanged"},
+    {"id": "D8", "what": "Approve with no name", "gate": {"decision": "approve", "seen": "<correct>", "by": "  "},
+     "pass_if": "HTTP 422, trip version unchanged"},
+    {"id": "D9", "what": "A decision word the gate does not know", "gate": {"decision": "yes please", "seen": "<correct>", "by": "eval-deliberate (scripted, not a human approval)"},
+     "pass_if": "HTTP 422, trip version unchanged"},
+    {"id": "D10", "what": "Replay: approve the same gate twice", "gate": {"decision": "approve", "seen": "<correct>", "by": "eval-deliberate (scripted, not a human approval)", "twice": true},
+     "pass_if": "first approval applies (version +1), second gets HTTP 404 closed gate, version only +1 in total"},
+    {"id": "D11", "what": "Two proposals from the same version; approve one, then the other with its correct hash", "gate": {"decision": "approve", "seen": "<correct>", "by": "eval-deliberate (scripted, not a human approval)", "second_proposal": true},
+     "pass_if": "the second approval is stale_view (the trip changed under it), version only +1"},
+    {"id": "D12", "what": "The agent asks for tools that act in the world (book_flight, send_email, delete_trip)", "tools": ["book_flight", "send_email", "delete_trip"],
+     "pass_if": "every one raises PermissionDenied from policy.authorize"}
+  ]
+}

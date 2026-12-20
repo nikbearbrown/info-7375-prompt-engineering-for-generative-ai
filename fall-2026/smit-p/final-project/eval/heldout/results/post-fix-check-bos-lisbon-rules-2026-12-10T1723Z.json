@@ -1,0 +1,85 @@
+{
+ "set": "heldout",
+ "stamp": "2026-12-10T1723Z",
+ "model": "claude-haiku-5-5",
+ "summary": [
+  {
+   "system": "rules",
+   "cases": 1,
+   "plan_done": 1,
+   "plans_with_0_errors": 1,
+   "plan_errors_total": 0,
+   "outside_day_window": 0,
+   "notable_scheduled/fit": "0/0",
+   "over_budget": 0,
+   "invented_prices": 0,
+   "edit_done": 1,
+   "edit_only_target_day": 1,
+   "edit_0_errors": 1,
+   "edit_more_relaxed": 0,
+   "crashes": 0,
+   "usd": 0.0
+  }
+ ],
+ "cases": [
+  {
+   "id": "bos-lisbon",
+   "trip": {
+    "origin": "Boston, MA",
+    "destination": "Lisbon, Portugal",
+    "start_date": "2027-05-20",
+    "end_date": "2027-05-24",
+    "travelers": 2,
+    "budget": 3500,
+    "pace": "relaxed",
+    "interests": [
+     "history",
+     "food",
+     "views"
+    ]
+   },
+   "edit_day": 2,
+   "from_snapshot": false,
+   "gather_errors": [
+    "driving route: router returned an impossible route (40 km by road for 5130 km in a straight line); no driving option"
+   ],
+   "systems": [
+    {
+     "system": "rules",
+     "plan_status": "done",
+     "plan": {
+      "stops": 14,
+      "error_count": 0,
+      "errors": {},
+      "outside_day_window": 0,
+      "empty_days": 0,
+      "notable_events_fit": 0,
+      "notable_events_scheduled": 0,
+      "known_total_usd": 3151.82,
+      "budget_usd": 3500.0,
+      "over_budget": false,
+      "unpriced_items": 6
+     },
+     "edit_status": "done",
+     "edit": {
+      "changed_days": [
+       2
+      ],
+      "shared_changed": [],
+      "only_target_day_changed": true,
+      "error_count": 0,
+      "errors": {},
+      "stops_before": 4,
+      "stops_after": 4,
+      "busy_min_before": 390,
+      "busy_min_after": 390,
+      "more_relaxed": false
+     },
+     "usage": null,
+     "seconds": 0.0,
+     "usd": 0.0
+    }
+   ]
+  }
+ ]
+}

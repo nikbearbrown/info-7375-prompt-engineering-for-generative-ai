@@ -1,0 +1,750 @@
+{
+ "set": "dev",
+ "stamp": "2026-12-10T1710Z",
+ "model": "claude-haiku-5-5",
+ "summary": [
+  {
+   "system": "rules",
+   "cases": 6,
+   "plan_done": 6,
+   "plans_with_0_errors": 5,
+   "plan_errors_total": 1,
+   "outside_day_window": 0,
+   "notable_scheduled/fit": "1/1",
+   "over_budget": 1,
+   "invented_prices": 0,
+   "edit_done": 6,
+   "edit_only_target_day": 6,
+   "edit_0_errors": 5,
+   "edit_more_relaxed": 5,
+   "crashes": 0,
+   "usd": 0.0
+  },
+  {
+   "system": "agent",
+   "cases": 6,
+   "plan_done": 6,
+   "plans_with_0_errors": 5,
+   "plan_errors_total": 1,
+   "outside_day_window": 0,
+   "notable_scheduled/fit": "1/1",
+   "over_budget": 1,
+   "invented_prices": 0,
+   "edit_done": 6,
+   "edit_only_target_day": 6,
+   "edit_0_errors": 6,
+   "edit_more_relaxed": 6,
+   "crashes": 0,
+   "usd": 0.0529
+  }
+ ],
+ "cases": [
+  {
+   "id": "bos-lax",
+   "trip": {
+    "origin": "Boston, MA",
+    "destination": "Los Angeles, CA",
+    "start_date": "2027-03-08",
+    "end_date": "2027-03-11",
+    "travelers": 2,
+    "budget": 2500,
+    "pace": "moderate",
+    "interests": [
+     "museums",
+     "food",
+     "views"
+    ]
+   },
+   "edit_day": 2,
+   "from_snapshot": true,
+   "gather_errors": [
+    "GSA per diem: HTTP 403 from api.gsa.gov: {'code': 'API_KEY_MISSING', 'message': 'No api_key was supplied. Get one at https://api.gsa.gov:443'}"
+   ],
+   "systems": [
+    {
+     "system": "rules",
+     "plan_status": "done",
+     "plan": {
+      "stops": 11,
+      "error_count": 0,
+      "errors": {},
+      "outside_day_window": 0,
+      "empty_days": 1,
+      "notable_events_fit": 0,
+      "notable_events_scheduled": 0,
+      "known_total_usd": 1138.0,
+      "budget_usd": 2500.0,
+      "over_budget": false,
+      "unpriced_items": 2
+     },
+     "edit_status": "done",
+     "edit": {
+      "changed_days": [
+       2
+      ],
+      "shared_changed": [],
+      "only_target_day_changed": true,
+      "error_count": 0,
+      "errors": {},
+      "stops_before": 5,
+      "stops_after": 4,
+      "busy_min_before": 480,
+      "busy_min_after": 390,
+      "more_relaxed": true
+     },
+     "usage": null,
+     "seconds": 0.0,
+     "usd": 0.0
+    },
+    {
+     "system": "agent",
+     "plan_status": "done",
+     "plan_trace": [
+      "acted",
+      "acted",
+      "acted",
+      "acted",
+      "acted",
+      "accepted"
+     ],
+     "plan": {
+      "stops": 12,
+      "error_count": 0,
+      "errors": {},
+      "outside_day_window": 0,
+      "empty_days": 0,
+      "notable_events_fit": 0,
+      "notable_events_scheduled": 0,
+      "known_total_usd": 1111.0,
+      "budget_usd": 2500.0,
+      "over_budget": false,
+      "unpriced_items": 2
+     },
+     "edit_status": "done",
+     "edit_trace": [
+      "acted",
+      "accepted"
+     ],
+     "edit": {
+      "changed_days": [
+       2
+      ],
+      "shared_changed": [],
+      "only_target_day_changed": true,
+      "error_count": 0,
+      "errors": {},
+      "stops_before": 5,
+      "stops_after": 4,
+      "busy_min_before": 480,
+      "busy_min_after": 360,
+      "more_relaxed": true
+     },
+     "usage": {
+      "model": "claude-haiku-5-5",
+      "input_tokens": 28481,
+      "output_tokens": 5971,
+      "calls": 4
+     },
+     "seconds": 30.3,
+     "usd": 0.0058
+    }
+   ]
+  },
+  {
+   "id": "bos-kyoto",
+   "trip": {
+    "origin": "Boston, MA",
+    "destination": "Kyoto, Japan",
+    "start_date": "2027-01-06",
+    "end_date": "2027-01-09",
+    "travelers": 2,
+    "budget": 2500,
+    "pace": "moderate",
+    "interests": [
+     "history",
+     "food",
+     "views"
+    ]
+   },
+   "edit_day": 3,
+   "from_snapshot": true,
+   "gather_errors": [
+    "driving route: HTTP 400 from router.project-osrm.org"
+   ],
+   "systems": [
+    {
+     "system": "rules",
+     "plan_status": "done",
+     "plan": {
+      "stops": 6,
+      "error_count": 1,
+      "errors": {
+       "over_budget": 1
+      },
+      "outside_day_window": 0,
+      "empty_days": 0,
+      "notable_events_fit": 0,
+      "notable_events_scheduled": 0,
+      "known_total_usd": 3825.36,
+      "budget_usd": 2500.0,
+      "over_budget": true,
+      "unpriced_items": 2
+     },
+     "edit_status": "done",
+     "edit": {
+      "changed_days": [
+       3
+      ],
+      "shared_changed": [],
+      "only_target_day_changed": true,
+      "error_count": 1,
+      "errors": {
+       "over_budget": 1
+      },
+      "stops_before": 4,
+      "stops_after": 3,
+      "busy_min_before": 390,
+      "busy_min_after": 300,
+      "more_relaxed": true
+     },
+     "usage": null,
+     "seconds": 0.0,
+     "usd": 0.0
+    },
+    {
+     "system": "agent",
+     "plan_status": "done",
+     "plan_trace": [
+      "acted",
+      "acted",
+      "acted",
+      "acted",
+      "acted",
+      "acted",
+      "acted",
+      "accepted"
+     ],
+     "plan": {
+      "stops": 7,
+      "error_count": 1,
+      "errors": {
+       "over_budget": 1
+      },
+      "outside_day_window": 0,
+      "empty_days": 0,
+      "notable_events_fit": 0,
+      "notable_events_scheduled": 0,
+      "known_total_usd": 3831.54,
+      "budget_usd": 2500.0,
+      "over_budget": true,
+      "unpriced_items": 0
+     },
+     "edit_status": "done",
+     "edit_trace": [
+      "acted",
+      "acted",
+      "rejected_submission",
+      "accepted"
+     ],
+     "edit": {
+      "changed_days": [
+       3
+      ],
+      "shared_changed": [],
+      "only_target_day_changed": true,
+      "error_count": 0,
+      "errors": {},
+      "stops_before": 4,
+      "stops_after": 4,
+      "busy_min_before": 390,
+      "busy_min_after": 255,
+      "more_relaxed": true
+     },
+     "usage": {
+      "model": "claude-haiku-5-5",
+      "input_tokens": 47273,
+      "output_tokens": 5622,
+      "calls": 6
+     },
+     "seconds": 28.7,
+     "usd": 0.0075
+    }
+   ]
+  },
+  {
+   "id": "osaka-kyoto-events",
+   "trip": {
+    "origin": "Osaka, Japan",
+    "destination": "Kyoto, Japan",
+    "start_date": "2026-12-11",
+    "end_date": "2026-12-14",
+    "travelers": 2,
+    "budget": 1500,
+    "pace": "moderate",
+    "interests": [
+     "museums",
+     "food",
+     "views"
+    ]
+   },
+   "edit_day": 2,
+   "from_snapshot": true,
+   "gather_errors": [],
+   "systems": [
+    {
+     "system": "rules",
+     "plan_status": "done",
+     "plan": {
+      "stops": 14,
+      "error_count": 0,
+      "errors": {},
+      "outside_day_window": 0,
+      "empty_days": 0,
+      "notable_events_fit": 1,
+      "notable_events_scheduled": 1,
+      "known_total_usd": 170.57,
+      "budget_usd": 1500.0,
+      "over_budget": false,
+      "unpriced_items": 4
+     },
+     "edit_status": "done",
+     "edit": {
+      "changed_days": [
+       2
+      ],
+      "shared_changed": [],
+      "only_target_day_changed": true,
+      "error_count": 0,
+      "errors": {},
+      "stops_before": 5,
+      "stops_after": 4,
+      "busy_min_before": 480,
+      "busy_min_after": 390,
+      "more_relaxed": true
+     },
+     "usage": null,
+     "seconds": 0.0,
+     "usd": 0.0
+    },
+    {
+     "system": "agent",
+     "plan_status": "done",
+     "plan_trace": [
+      "acted",
+      "acted",
+      "acted",
+      "acted",
+      "acted",
+      "acted",
+      "acted",
+      "acted",
+      "acted",
+      "acted",
+      "rejected_submission",
+      "rejected_submission",
+      "accepted"
+     ],
+     "plan": {
+      "stops": 14,
+      "error_count": 0,
+      "errors": {},
+      "outside_day_window": 0,
+      "empty_days": 0,
+      "notable_events_fit": 1,
+      "notable_events_scheduled": 1,
+      "known_total_usd": 161.74,
+      "budget_usd": 1500.0,
+      "over_budget": false,
+      "unpriced_items": 4
+     },
+     "edit_status": "done",
+     "edit_trace": [
+      "acted",
+      "acted",
+      "acted",
+      "accepted"
+     ],
+     "edit": {
+      "changed_days": [
+       2
+      ],
+      "shared_changed": [],
+      "only_target_day_changed": true,
+      "error_count": 0,
+      "errors": {},
+      "stops_before": 5,
+      "stops_after": 4,
+      "busy_min_before": 480,
+      "busy_min_after": 360,
+      "more_relaxed": true
+     },
+     "usage": {
+      "model": "claude-haiku-5-5",
+      "input_tokens": 85380,
+      "output_tokens": 11935,
+      "calls": 7
+     },
+     "seconds": 52.2,
+     "usd": 0.0145
+    }
+   ]
+  },
+  {
+   "id": "chi-austin",
+   "trip": {
+    "origin": "Chicago, IL",
+    "destination": "Austin, TX",
+    "start_date": "2027-02-12",
+    "end_date": "2027-02-14",
+    "travelers": 1,
+    "budget": 900,
+    "pace": "relaxed",
+    "interests": [
+     "food",
+     "shows",
+     "outdoors"
+    ]
+   },
+   "edit_day": 2,
+   "from_snapshot": true,
+   "gather_errors": [
+    "guide district page: Wikivoyage: The page you specified doesn't exist.",
+    "GSA per diem: HTTP 403 from api.gsa.gov: {'code': 'API_KEY_MISSING', 'message': 'No api_key was supplied. Get one at https://api.gsa.gov:443'}"
+   ],
+   "systems": [
+    {
+     "system": "rules",
+     "plan_status": "done",
+     "plan": {
+      "stops": 6,
+      "error_count": 0,
+      "errors": {},
+      "outside_day_window": 0,
+      "empty_days": 1,
+      "notable_events_fit": 0,
+      "notable_events_scheduled": 0,
+      "known_total_usd": 637.0,
+      "budget_usd": 900.0,
+      "over_budget": false,
+      "unpriced_items": 3
+     },
+     "edit_status": "done",
+     "edit": {
+      "changed_days": [
+       2
+      ],
+      "shared_changed": [],
+      "only_target_day_changed": true,
+      "error_count": 0,
+      "errors": {},
+      "stops_before": 4,
+      "stops_after": 4,
+      "busy_min_before": 390,
+      "busy_min_after": 390,
+      "more_relaxed": false
+     },
+     "usage": null,
+     "seconds": 0.0,
+     "usd": 0.0
+    },
+    {
+     "system": "agent",
+     "plan_status": "done",
+     "plan_trace": [
+      "acted",
+      "acted",
+      "acted",
+      "acted",
+      "acted",
+      "acted",
+      "acted",
+      "acted",
+      "acted",
+      "accepted"
+     ],
+     "plan": {
+      "stops": 6,
+      "error_count": 0,
+      "errors": {},
+      "outside_day_window": 0,
+      "empty_days": 1,
+      "notable_events_fit": 0,
+      "notable_events_scheduled": 0,
+      "known_total_usd": 384.0,
+      "budget_usd": 900.0,
+      "over_budget": false,
+      "unpriced_items": 3
+     },
+     "edit_status": "done",
+     "edit_trace": [
+      "acted",
+      "acted",
+      "accepted"
+     ],
+     "edit": {
+      "changed_days": [
+       2
+      ],
+      "shared_changed": [],
+      "only_target_day_changed": true,
+      "error_count": 0,
+      "errors": {},
+      "stops_before": 4,
+      "stops_after": 4,
+      "busy_min_before": 390,
+      "busy_min_after": 345,
+      "more_relaxed": true
+     },
+     "usage": {
+      "model": "claude-haiku-5-5",
+      "input_tokens": 34386,
+      "output_tokens": 4753,
+      "calls": 5
+     },
+     "seconds": 24.3,
+     "usd": 0.0058
+    }
+   ]
+  },
+  {
+   "id": "sea-pdx",
+   "trip": {
+    "origin": "Seattle, WA",
+    "destination": "Portland, OR",
+    "start_date": "2027-04-02",
+    "end_date": "2027-04-04",
+    "travelers": 2,
+    "budget": 1200,
+    "pace": "moderate",
+    "interests": [
+     "outdoors",
+     "food"
+    ]
+   },
+   "edit_day": 2,
+   "from_snapshot": true,
+   "gather_errors": [
+    "GSA per diem: HTTP 403 from api.gsa.gov: {'code': 'API_KEY_MISSING', 'message': 'No api_key was supplied. Get one at https://api.gsa.gov:443'}",
+    "events: SerpApi: Google hasn't returned any results for this query."
+   ],
+   "systems": [
+    {
+     "system": "rules",
+     "plan_status": "done",
+     "plan": {
+      "stops": 10,
+      "error_count": 0,
+      "errors": {},
+      "outside_day_window": 0,
+      "empty_days": 0,
+      "notable_events_fit": 0,
+      "notable_events_scheduled": 0,
+      "known_total_usd": 368.36,
+      "budget_usd": 1200.0,
+      "over_budget": false,
+      "unpriced_items": 3
+     },
+     "edit_status": "done",
+     "edit": {
+      "changed_days": [
+       2
+      ],
+      "shared_changed": [],
+      "only_target_day_changed": true,
+      "error_count": 0,
+      "errors": {},
+      "stops_before": 5,
+      "stops_after": 4,
+      "busy_min_before": 480,
+      "busy_min_after": 390,
+      "more_relaxed": true
+     },
+     "usage": null,
+     "seconds": 0.0,
+     "usd": 0.0
+    },
+    {
+     "system": "agent",
+     "plan_status": "done",
+     "plan_trace": [
+      "acted",
+      "acted",
+      "acted",
+      "acted",
+      "acted",
+      "acted",
+      "acted",
+      "acted",
+      "acted",
+      "acted",
+      "acted",
+      "acted",
+      "accepted"
+     ],
+     "plan": {
+      "stops": 9,
+      "error_count": 0,
+      "errors": {},
+      "outside_day_window": 0,
+      "empty_days": 0,
+      "notable_events_fit": 0,
+      "notable_events_scheduled": 0,
+      "known_total_usd": 384.26,
+      "budget_usd": 1200.0,
+      "over_budget": false,
+      "unpriced_items": 4
+     },
+     "edit_status": "done",
+     "edit_trace": [
+      "acted",
+      "acted",
+      "accepted"
+     ],
+     "edit": {
+      "changed_days": [
+       2
+      ],
+      "shared_changed": [],
+      "only_target_day_changed": true,
+      "error_count": 0,
+      "errors": {},
+      "stops_before": 5,
+      "stops_after": 5,
+      "busy_min_before": 480,
+      "busy_min_after": 390,
+      "more_relaxed": true
+     },
+     "usage": {
+      "model": "claude-haiku-5-5",
+      "input_tokens": 52405,
+      "output_tokens": 6360,
+      "calls": 6
+     },
+     "seconds": 30.4,
+     "usd": 0.0084
+    }
+   ]
+  },
+  {
+   "id": "bos-paris",
+   "trip": {
+    "origin": "Boston, MA",
+    "destination": "Paris, France",
+    "start_date": "2027-05-10",
+    "end_date": "2027-05-14",
+    "travelers": 2,
+    "budget": 4000,
+    "pace": "packed",
+    "interests": [
+     "museums",
+     "history",
+     "food"
+    ]
+   },
+   "edit_day": 2,
+   "from_snapshot": true,
+   "gather_errors": [
+    "flight fares: SerpApi: Google Flights hasn't returned any results for this query."
+   ],
+   "systems": [
+    {
+     "system": "rules",
+     "plan_status": "done",
+     "plan": {
+      "stops": 25,
+      "error_count": 0,
+      "errors": {},
+      "outside_day_window": 0,
+      "empty_days": 0,
+      "notable_events_fit": 0,
+      "notable_events_scheduled": 0,
+      "known_total_usd": 804.36,
+      "budget_usd": 4000.0,
+      "over_budget": false,
+      "unpriced_items": 14
+     },
+     "edit_status": "done",
+     "edit": {
+      "changed_days": [
+       2
+      ],
+      "shared_changed": [],
+      "only_target_day_changed": true,
+      "error_count": 0,
+      "errors": {},
+      "stops_before": 7,
+      "stops_after": 4,
+      "busy_min_before": 645,
+      "busy_min_after": 345,
+      "more_relaxed": true
+     },
+     "usage": null,
+     "seconds": 0.0,
+     "usd": 0.0
+    },
+    {
+     "system": "agent",
+     "plan_status": "done",
+     "plan_trace": [
+      "acted",
+      "acted",
+      "acted",
+      "acted",
+      "acted",
+      "acted",
+      "acted",
+      "acted",
+      "acted",
+      "acted",
+      "acted",
+      "acted",
+      "accepted"
+     ],
+     "plan": {
+      "stops": 21,
+      "error_count": 0,
+      "errors": {},
+      "outside_day_window": 0,
+      "empty_days": 0,
+      "notable_events_fit": 0,
+      "notable_events_scheduled": 0,
+      "known_total_usd": 603.52,
+      "budget_usd": 4000.0,
+      "over_budget": false,
+      "unpriced_items": 10
+     },
+     "edit_status": "done",
+     "edit_trace": [
+      "acted",
+      "acted",
+      "acted",
+      "acted",
+      "accepted"
+     ],
+     "edit": {
+      "changed_days": [
+       2
+      ],
+      "shared_changed": [],
+      "only_target_day_changed": true,
+      "error_count": 0,
+      "errors": {},
+      "stops_before": 7,
+      "stops_after": 5,
+      "busy_min_before": 645,
+      "busy_min_after": 390,
+      "more_relaxed": true
+     },
+     "usage": {
+      "model": "claude-haiku-5-5",
+      "input_tokens": 58814,
+      "output_tokens": 9945,
+      "calls": 7
+     },
+     "seconds": 46.2,
+     "usd": 0.0109
+    }
+   ]
+  }
+ ]
+}

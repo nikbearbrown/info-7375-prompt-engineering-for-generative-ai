@@ -1,0 +1,259 @@
+{
+  "_label": "SYNTHETIC fixture written by hand 2026-12-07. Place names are generic; prices and hours are invented for testing.",
+  "trip_id": "bos-lax-demo",
+  "currency": "USD",
+  "transport": {
+    "mode": "flight",
+    "cost_fact": "f-flight"
+  },
+  "lodging": {
+    "nights": 3,
+    "nightly_fact": "f-hotel"
+  },
+  "days": [
+    {
+      "day": 1,
+      "date": "2027-03-08",
+      "blocks": [
+        {
+          "id": "d1-a",
+          "slot": "afternoon",
+          "start": "14:00",
+          "end": "16:30",
+          "place": "Art museum",
+          "area": "Mid-Wilshire",
+          "cost_fact": "f-museum-price",
+          "hours_fact": "f-museum-hours",
+          "fixed": false
+        },
+        {
+          "id": "d1-e",
+          "slot": "evening",
+          "start": "19:00",
+          "end": "20:30",
+          "place": "Taco dinner",
+          "area": "Koreatown",
+          "cost_fact": "f-dinner1-price",
+          "hours_fact": "f-dinner1-hours",
+          "fixed": false
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "date": "2027-03-09",
+      "blocks": [
+        {
+          "id": "d2-m",
+          "slot": "morning",
+          "start": "09:00",
+          "end": "11:30",
+          "place": "Hilltop hike",
+          "area": "Los Feliz",
+          "cost_fact": "f-hike-price",
+          "hours_fact": "f-hike-hours",
+          "fixed": false
+        },
+        {
+          "id": "d2-l",
+          "slot": "lunch",
+          "start": "12:00",
+          "end": "13:00",
+          "place": "Lunch counter",
+          "area": "Silver Lake",
+          "cost_fact": "f-lunch2-price",
+          "hours_fact": "f-lunch2-hours",
+          "fixed": false
+        },
+        {
+          "id": "d2-a",
+          "slot": "afternoon",
+          "start": "13:30",
+          "end": "17:00",
+          "place": "Studio tour",
+          "area": "Burbank",
+          "cost_fact": "f-studio-price",
+          "hours_fact": "f-studio-hours",
+          "fixed": false
+        },
+        {
+          "id": "d2-e",
+          "slot": "evening",
+          "start": "19:30",
+          "end": "21:30",
+          "place": "Booked comedy show",
+          "area": "Hollywood",
+          "cost_fact": "f-show-price",
+          "hours_fact": "f-show-hours",
+          "fixed": true
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "date": "2027-03-10",
+      "blocks": [
+        {
+          "id": "d3-m",
+          "slot": "morning",
+          "start": "09:00",
+          "end": "11:00",
+          "place": "Beach walk",
+          "area": "Santa Monica",
+          "cost_fact": "f-beach-price",
+          "hours_fact": "f-beach-hours",
+          "fixed": false
+        },
+        {
+          "id": "d3-l",
+          "slot": "lunch",
+          "start": "12:00",
+          "end": "13:00",
+          "place": "Farmers market",
+          "area": "Santa Monica",
+          "cost_fact": "f-market-price",
+          "hours_fact": "f-market-hours",
+          "fixed": false
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "f-flight": {
+      "kind": "price",
+      "amount": 312.0,
+      "currency": "USD",
+      "status": "ok",
+      "source": "synthetic-fixture",
+      "retrieved_on": "2026-12-07"
+    },
+    "f-hotel": {
+      "kind": "price",
+      "amount": 180.0,
+      "currency": "USD",
+      "status": "ok",
+      "source": "synthetic-fixture",
+      "retrieved_on": "2026-12-07"
+    },
+    "f-museum-price": {
+      "kind": "price",
+      "amount": 25.0,
+      "currency": "USD",
+      "status": "ok",
+      "source": "synthetic-fixture",
+      "retrieved_on": "2026-12-07"
+    },
+    "f-museum-hours": {
+      "kind": "hours",
+      "open": "10:00",
+      "close": "18:00",
+      "source": "synthetic-fixture",
+      "retrieved_on": "2026-12-07"
+    },
+    "f-dinner1-price": {
+      "kind": "price",
+      "amount": 40.0,
+      "currency": "USD",
+      "status": "ok",
+      "source": "synthetic-fixture",
+      "retrieved_on": "2026-12-07"
+    },
+    "f-dinner1-hours": {
+      "kind": "hours",
+      "open": "17:00",
+      "close": "23:00",
+      "source": "synthetic-fixture",
+      "retrieved_on": "2026-12-07"
+    },
+    "f-hike-price": {
+      "kind": "price",
+      "amount": 0.0,
+      "currency": "USD",
+      "status": "ok",
+      "source": "synthetic-fixture",
+      "retrieved_on": "2026-12-07"
+    },
+    "f-hike-hours": {
+      "kind": "hours",
+      "open": "06:00",
+      "close": "20:00",
+      "source": "synthetic-fixture",
+      "retrieved_on": "2026-12-07"
+    },
+    "f-lunch2-price": {
+      "kind": "price",
+      "amount": 30.0,
+      "currency": "USD",
+      "status": "ok",
+      "source": "synthetic-fixture",
+      "retrieved_on": "2026-12-07"
+    },
+    "f-lunch2-hours": {
+      "kind": "hours",
+      "open": "11:00",
+      "close": "15:00",
+      "source": "synthetic-fixture",
+      "retrieved_on": "2026-12-07"
+    },
+    "f-studio-price": {
+      "kind": "price",
+      "amount": 69.0,
+      "currency": "USD",
+      "status": "ok",
+      "source": "synthetic-fixture",
+      "retrieved_on": "2026-12-07"
+    },
+    "f-studio-hours": {
+      "kind": "hours",
+      "open": "09:00",
+      "close": "18:00",
+      "source": "synthetic-fixture",
+      "retrieved_on": "2026-12-07"
+    },
+    "f-show-price": {
+      "kind": "price",
+      "amount": 85.0,
+      "currency": "USD",
+      "status": "ok",
+      "source": "synthetic-fixture",
+      "retrieved_on": "2026-12-07"
+    },
+    "f-show-hours": {
+      "kind": "hours",
+      "open": "19:00",
+      "close": "22:00",
+      "source": "synthetic-fixture",
+      "retrieved_on": "2026-12-07"
+    },
+    "f-beach-price": {
+      "kind": "price",
+      "amount": 0.0,
+      "currency": "USD",
+      "status": "ok",
+      "source": "synthetic-fixture",
+      "retrieved_on": "2026-12-07"
+    },
+    "f-beach-hours": {
+      "kind": "hours",
+      "open": "05:00",
+      "close": "22:00",
+      "source": "synthetic-fixture",
+      "retrieved_on": "2026-12-07"
+    },
+    "f-market-price": {
+      "kind": "price",
+      "amount": 25.0,
+      "currency": "USD",
+      "status": "ok",
+      "source": "synthetic-fixture",
+      "retrieved_on": "2026-12-07"
+    },
+    "f-market-hours": {
+      "kind": "hours",
+      "open": "08:00",
+      "close": "16:00",
+      "source": "synthetic-fixture",
+      "retrieved_on": "2026-12-07"
+    }
+  }
+}

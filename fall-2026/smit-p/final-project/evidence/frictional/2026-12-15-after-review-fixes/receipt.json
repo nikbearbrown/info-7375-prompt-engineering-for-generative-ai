@@ -1,0 +1,143 @@
+{
+  "runner": "frictional",
+  "receipt_version": 1,
+  "runtime": {
+    "name": "docker",
+    "version": "28.1.1"
+  },
+  "image": "python:3.12-slim",
+  "image_digest": "python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+  "image_id": "sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+  "image_platform": "linux/arm64",
+  "image_pulled": false,
+  "revision": "885f16e8611016a022a2a4d6d2e81708340d2fa8",
+  "source_tree": "working-tree copy at a supplied revision",
+  "started_at": "2026-12-15T20:30:18Z",
+  "finished_at": "2026-12-15T20:30:30Z",
+  "network": "all",
+  "network_during_setup": "on",
+  "network_during_run": "on",
+  "network_check": "not-needed",
+  "isolated": true,
+  "environment": "posix-container",
+  "timing": "streamed",
+  "container": {
+    "name": "frictional-446690c813b6",
+    "label": "frictional=1",
+    "removed": true
+  },
+  "limits": {
+    "memory": "2g",
+    "cpus": 2,
+    "pids": 512,
+    "timeout_seconds": 900,
+    "log_bytes": 262144,
+    "transcript_lines": 5000,
+    "serve_wait_seconds": 60
+  },
+  "security": {
+    "bind_mounts": false,
+    "runtime_socket": false,
+    "no_new_privileges": true,
+    "cap_drop": "ALL",
+    "cap_add": [
+      "CHOWN",
+      "DAC_OVERRIDE",
+      "FOWNER",
+      "SETGID",
+      "SETUID"
+    ],
+    "user": "image default",
+    "published_port": "127.0.0.1 random host port"
+  },
+  "env": {
+    "CI": "true",
+    "PYTHONUNBUFFERED": "1",
+    "PIP_NO_INPUT": "1",
+    "PIP_DISABLE_PIP_VERSION_CHECK": "1",
+    "NPM_CONFIG_UPDATE_NOTIFIER": "false"
+  },
+  "copy": {
+    "files": 494,
+    "bytes": 528647842,
+    "symlinks_skipped": 0,
+    "cache_dirs_skipped": 9,
+    "credential_like_skipped": 2,
+    "other_skipped": 0
+  },
+  "planned": {
+    "setup": 1,
+    "run": 0,
+    "test": 1,
+    "serve": 1,
+    "history": 0
+  },
+  "commands": [
+    {
+      "phase": "setup",
+      "index": 1,
+      "source": "README.md:46",
+      "cmd": "cd backend && python3 -m venv .venv && .venv/bin/pip install -r requirements.txt",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 6.075,
+      "t_start": 3.836,
+      "t_end": 9.911,
+      "log": "run/logs/setup-1.log",
+      "log_sha256": "3b5f66441b1934e61f52397d5fce96e8321a805e28ed2bccdbc60bfb92cc87b1",
+      "output_truncated": false
+    },
+    {
+      "phase": "test",
+      "index": 1,
+      "source": "README.md:54",
+      "cmd": "cd backend && .venv/bin/python -m unittest discover -s tests -v",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 1.546,
+      "t_start": 9.954,
+      "t_end": 11.5,
+      "log": "run/logs/test-1.log",
+      "log_sha256": "a45322de62097fdb987cf5cd42a4326948305e8d39e9f7410c110ba8ba9c03c1",
+      "output_truncated": false
+    }
+  ],
+  "phases": {
+    "setup": "passed",
+    "run": "not_run",
+    "test": "passed"
+  },
+  "history": [],
+  "serve": {
+    "attempted": true,
+    "source": "README.md:64 (adds --host 0.0.0.0 so the container port is reachable)",
+    "port": 8000,
+    "path": "/api/health",
+    "host_port": 62383,
+    "answered": true,
+    "http_status": 200,
+    "seconds_to_answer": 0.532,
+    "held_seconds": 0,
+    "hold_interrupted": false,
+    "state": "running",
+    "exit_code": null,
+    "log": "run/logs/serve-1.log",
+    "log_sha256": "8e58f3d45b8afb2c69667be5256c280cd6c7a0fc4e72f3e62c8f595a87b0f785"
+  },
+  "overall": {
+    "setup": "passed",
+    "run": "not_run",
+    "test": "passed",
+    "serve": "passed",
+    "history": "not_run"
+  },
+  "transcript": {
+    "path": "run/transcript.jsonl",
+    "lines": 231,
+    "dropped": 0,
+    "sha256": "88ad735da1607d152aa4a5dc4f3c25a4d678206429c50ea6c9f032c7d9935649"
+  },
+  "error": null,
+  "stopped": null,
+  "notes": []
+}

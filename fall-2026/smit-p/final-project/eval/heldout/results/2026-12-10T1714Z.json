@@ -1,0 +1,703 @@
+{
+ "set": "heldout",
+ "stamp": "2026-12-10T1714Z",
+ "model": "claude-haiku-5-5",
+ "summary": [
+  {
+   "system": "rules",
+   "cases": 4,
+   "plan_done": 4,
+   "plans_with_0_errors": 3,
+   "plan_errors_total": 1,
+   "outside_day_window": 0,
+   "notable_scheduled/fit": "0/0",
+   "over_budget": 1,
+   "invented_prices": 0,
+   "edit_done": 4,
+   "edit_only_target_day": 4,
+   "edit_0_errors": 4,
+   "edit_more_relaxed": 3,
+   "crashes": 0,
+   "usd": 0.0
+  },
+  {
+   "system": "agent",
+   "cases": 4,
+   "plan_done": 4,
+   "plans_with_0_errors": 4,
+   "plan_errors_total": 0,
+   "outside_day_window": 0,
+   "notable_scheduled/fit": "0/0",
+   "over_budget": 0,
+   "invented_prices": 0,
+   "edit_done": 4,
+   "edit_only_target_day": 4,
+   "edit_0_errors": 4,
+   "edit_more_relaxed": 4,
+   "crashes": 0,
+   "usd": 0.0377
+  },
+  {
+   "system": "baseline",
+   "cases": 4,
+   "plan_done": 4,
+   "plans_with_0_errors": 3,
+   "plan_errors_total": 2,
+   "outside_day_window": 0,
+   "notable_scheduled/fit": "0/0",
+   "over_budget": 0,
+   "invented_prices": 1,
+   "edit_done": 4,
+   "edit_only_target_day": 4,
+   "edit_0_errors": 4,
+   "edit_more_relaxed": 4,
+   "crashes": 0,
+   "usd": 0.0746
+  }
+ ],
+ "cases": [
+  {
+   "id": "nyc-chicago",
+   "trip": {
+    "origin": "New York, NY",
+    "destination": "Chicago, IL",
+    "start_date": "2027-03-19",
+    "end_date": "2027-03-22",
+    "travelers": 2,
+    "budget": 2000,
+    "pace": "moderate",
+    "interests": [
+     "museums",
+     "views",
+     "food"
+    ]
+   },
+   "edit_day": 2,
+   "from_snapshot": false,
+   "gather_errors": [
+    "events: SerpApi: Google hasn't returned any results for this query."
+   ],
+   "systems": [
+    {
+     "system": "rules",
+     "plan_status": "done",
+     "plan": {
+      "stops": 12,
+      "error_count": 0,
+      "errors": {},
+      "outside_day_window": 0,
+      "empty_days": 0,
+      "notable_events_fit": 0,
+      "notable_events_scheduled": 0,
+      "known_total_usd": 1449.0,
+      "budget_usd": 2000.0,
+      "over_budget": false,
+      "unpriced_items": 1
+     },
+     "edit_status": "done",
+     "edit": {
+      "changed_days": [
+       2
+      ],
+      "shared_changed": [],
+      "only_target_day_changed": true,
+      "error_count": 0,
+      "errors": {},
+      "stops_before": 5,
+      "stops_after": 4,
+      "busy_min_before": 480,
+      "busy_min_after": 390,
+      "more_relaxed": true
+     },
+     "usage": null,
+     "seconds": 0.0,
+     "usd": 0.0
+    },
+    {
+     "system": "agent",
+     "plan_status": "done",
+     "plan_trace": [
+      "acted",
+      "acted",
+      "acted",
+      "acted",
+      "acted",
+      "acted",
+      "rejected_submission",
+      "acted",
+      "acted",
+      "acted",
+      "acted",
+      "accepted"
+     ],
+     "plan": {
+      "stops": 11,
+      "error_count": 0,
+      "errors": {},
+      "outside_day_window": 0,
+      "empty_days": 0,
+      "notable_events_fit": 0,
+      "notable_events_scheduled": 0,
+      "known_total_usd": 1245.0,
+      "budget_usd": 2000.0,
+      "over_budget": false,
+      "unpriced_items": 3
+     },
+     "edit_status": "done",
+     "edit_trace": [
+      "acted",
+      "acted",
+      "accepted"
+     ],
+     "edit": {
+      "changed_days": [
+       2
+      ],
+      "shared_changed": [],
+      "only_target_day_changed": true,
+      "error_count": 0,
+      "errors": {},
+      "stops_before": 5,
+      "stops_after": 4,
+      "busy_min_before": 480,
+      "busy_min_after": 360,
+      "more_relaxed": true
+     },
+     "usage": {
+      "model": "claude-haiku-5-5",
+      "input_tokens": 105820,
+      "output_tokens": 6501,
+      "calls": 7
+     },
+     "seconds": 33.4,
+     "usd": 0.0138
+    },
+    {
+     "system": "baseline",
+     "plan_status": "done",
+     "shape_errors": 0,
+     "plan": {
+      "stops": 12,
+      "error_count": 0,
+      "errors": {},
+      "outside_day_window": 0,
+      "empty_days": 0,
+      "notable_events_fit": 0,
+      "notable_events_scheduled": 0,
+      "known_total_usd": 1343.0,
+      "budget_usd": 2000.0,
+      "over_budget": false,
+      "unpriced_items": 0,
+      "stated_prices": 12,
+      "invented_prices": 0,
+      "mismatched_prices": 0,
+      "stated_total_usd": 1700.0
+     },
+     "edit_status": "done",
+     "edit": {
+      "changed_days": [
+       2
+      ],
+      "shared_changed": [],
+      "only_target_day_changed": true,
+      "error_count": 0,
+      "errors": {},
+      "stops_before": 5,
+      "stops_after": 4,
+      "busy_min_before": 480,
+      "busy_min_after": 360,
+      "more_relaxed": true
+     },
+     "usage": {
+      "model": "claude-haiku-5-5",
+      "calls": 2,
+      "input_tokens": 180057,
+      "output_tokens": 6409
+     },
+     "seconds": 27.8,
+     "usd": 0.0212
+    }
+   ]
+  },
+  {
+   "id": "den-sf",
+   "trip": {
+    "origin": "Denver, CO",
+    "destination": "San Francisco, CA",
+    "start_date": "2027-04-16",
+    "end_date": "2027-04-19",
+    "travelers": 3,
+    "budget": 3000,
+    "pace": "moderate",
+    "interests": [
+     "outdoors",
+     "views",
+     "food"
+    ]
+   },
+   "edit_day": 2,
+   "from_snapshot": false,
+   "gather_errors": [
+    "guide district page: HTTP 429 from en.wikivoyage.org"
+   ],
+   "systems": [
+    {
+     "system": "rules",
+     "plan_status": "done",
+     "plan": {
+      "stops": 12,
+      "error_count": 0,
+      "errors": {},
+      "outside_day_window": 0,
+      "empty_days": 0,
+      "notable_events_fit": 0,
+      "notable_events_scheduled": 0,
+      "known_total_usd": 2235.35,
+      "budget_usd": 3000.0,
+      "over_budget": false,
+      "unpriced_items": 3
+     },
+     "edit_status": "done",
+     "edit": {
+      "changed_days": [
+       2
+      ],
+      "shared_changed": [],
+      "only_target_day_changed": true,
+      "error_count": 0,
+      "errors": {},
+      "stops_before": 5,
+      "stops_after": 4,
+      "busy_min_before": 480,
+      "busy_min_after": 390,
+      "more_relaxed": true
+     },
+     "usage": null,
+     "seconds": 0.0,
+     "usd": 0.0
+    },
+    {
+     "system": "agent",
+     "plan_status": "done",
+     "plan_trace": [
+      "acted",
+      "acted",
+      "acted",
+      "acted",
+      "rejected_submission",
+      "accepted"
+     ],
+     "plan": {
+      "stops": 12,
+      "error_count": 0,
+      "errors": {},
+      "outside_day_window": 0,
+      "empty_days": 0,
+      "notable_events_fit": 0,
+      "notable_events_scheduled": 0,
+      "known_total_usd": 1684.85,
+      "budget_usd": 3000.0,
+      "over_budget": false,
+      "unpriced_items": 0
+     },
+     "edit_status": "done",
+     "edit_trace": [
+      "acted",
+      "acted",
+      "accepted"
+     ],
+     "edit": {
+      "changed_days": [
+       2
+      ],
+      "shared_changed": [],
+      "only_target_day_changed": true,
+      "error_count": 0,
+      "errors": {},
+      "stops_before": 5,
+      "stops_after": 5,
+      "busy_min_before": 480,
+      "busy_min_after": 390,
+      "more_relaxed": true
+     },
+     "usage": {
+      "model": "claude-haiku-5-5",
+      "input_tokens": 55079,
+      "output_tokens": 5836,
+      "calls": 5
+     },
+     "seconds": 28.7,
+     "usd": 0.0084
+    },
+    {
+     "system": "baseline",
+     "plan_status": "done",
+     "shape_errors": 0,
+     "plan": {
+      "stops": 12,
+      "error_count": 2,
+      "errors": {
+       "ungrounded": 2
+      },
+      "outside_day_window": 0,
+      "empty_days": 0,
+      "notable_events_fit": 0,
+      "notable_events_scheduled": 0,
+      "known_total_usd": 1335.35,
+      "budget_usd": 3000.0,
+      "over_budget": false,
+      "unpriced_items": 1,
+      "stated_prices": 11,
+      "invented_prices": 1,
+      "mismatched_prices": 0,
+      "stated_total_usd": 1428.35
+     },
+     "edit_status": "done",
+     "edit": {
+      "changed_days": [
+       2
+      ],
+      "shared_changed": [],
+      "only_target_day_changed": true,
+      "error_count": 0,
+      "errors": {},
+      "stops_before": 5,
+      "stops_after": 4,
+      "busy_min_before": 480,
+      "busy_min_after": 330,
+      "more_relaxed": true
+     },
+     "usage": {
+      "model": "claude-haiku-5-5",
+      "calls": 2,
+      "input_tokens": 235327,
+      "output_tokens": 6265
+     },
+     "seconds": 28.4,
+     "usd": 0.0267
+    }
+   ]
+  },
+  {
+   "id": "bos-lisbon",
+   "trip": {
+    "origin": "Boston, MA",
+    "destination": "Lisbon, Portugal",
+    "start_date": "2027-05-20",
+    "end_date": "2027-05-24",
+    "travelers": 2,
+    "budget": 3500,
+    "pace": "relaxed",
+    "interests": [
+     "history",
+     "food",
+     "views"
+    ]
+   },
+   "edit_day": 2,
+   "from_snapshot": false,
+   "gather_errors": [],
+   "systems": [
+    {
+     "system": "rules",
+     "plan_status": "done",
+     "plan": {
+      "stops": 16,
+      "error_count": 0,
+      "errors": {},
+      "outside_day_window": 0,
+      "empty_days": 0,
+      "notable_events_fit": 0,
+      "notable_events_scheduled": 0,
+      "known_total_usd": 304.24,
+      "budget_usd": 3500.0,
+      "over_budget": false,
+      "unpriced_items": 7
+     },
+     "edit_status": "done",
+     "edit": {
+      "changed_days": [
+       2
+      ],
+      "shared_changed": [],
+      "only_target_day_changed": true,
+      "error_count": 0,
+      "errors": {},
+      "stops_before": 4,
+      "stops_after": 4,
+      "busy_min_before": 390,
+      "busy_min_after": 390,
+      "more_relaxed": false
+     },
+     "usage": null,
+     "seconds": 0.0,
+     "usd": 0.0
+    },
+    {
+     "system": "agent",
+     "plan_status": "done",
+     "plan_trace": [
+      "acted",
+      "acted",
+      "acted",
+      "acted",
+      "acted",
+      "acted",
+      "acted",
+      "acted",
+      "acted",
+      "acted",
+      "acted",
+      "acted",
+      "rejected_submission",
+      "accepted"
+     ],
+     "plan": {
+      "stops": 15,
+      "error_count": 0,
+      "errors": {},
+      "outside_day_window": 0,
+      "empty_days": 0,
+      "notable_events_fit": 0,
+      "notable_events_scheduled": 0,
+      "known_total_usd": 253.2,
+      "budget_usd": 3500.0,
+      "over_budget": false,
+      "unpriced_items": 7
+     },
+     "edit_status": "done",
+     "edit_trace": [
+      "acted",
+      "acted",
+      "accepted"
+     ],
+     "edit": {
+      "changed_days": [
+       2
+      ],
+      "shared_changed": [],
+      "only_target_day_changed": true,
+      "error_count": 0,
+      "errors": {},
+      "stops_before": 4,
+      "stops_after": 4,
+      "busy_min_before": 390,
+      "busy_min_after": 300,
+      "more_relaxed": true
+     },
+     "usage": {
+      "model": "claude-haiku-5-5",
+      "input_tokens": 50448,
+      "output_tokens": 8069,
+      "calls": 6
+     },
+     "seconds": 36.7,
+     "usd": 0.0091
+    },
+    {
+     "system": "baseline",
+     "plan_status": "done",
+     "shape_errors": 0,
+     "plan": {
+      "stops": 16,
+      "error_count": 0,
+      "errors": {},
+      "outside_day_window": 0,
+      "empty_days": 0,
+      "notable_events_fit": 0,
+      "notable_events_scheduled": 0,
+      "known_total_usd": 289.02,
+      "budget_usd": 3500.0,
+      "over_budget": false,
+      "unpriced_items": 5,
+      "stated_prices": 11,
+      "invented_prices": 0,
+      "mismatched_prices": 0,
+      "stated_total_usd": 354.14
+     },
+     "edit_status": "done",
+     "edit": {
+      "changed_days": [
+       2
+      ],
+      "shared_changed": [],
+      "only_target_day_changed": true,
+      "error_count": 0,
+      "errors": {},
+      "stops_before": 4,
+      "stops_after": 4,
+      "busy_min_before": 390,
+      "busy_min_after": 330,
+      "more_relaxed": true
+     },
+     "usage": {
+      "model": "claude-haiku-5-5",
+      "calls": 2,
+      "input_tokens": 79070,
+      "output_tokens": 9593
+     },
+     "seconds": 41.7,
+     "usd": 0.0127
+    }
+   ]
+  },
+  {
+   "id": "lon-edinburgh",
+   "trip": {
+    "origin": "London, United Kingdom",
+    "destination": "Edinburgh, United Kingdom",
+    "start_date": "2027-06-04",
+    "end_date": "2027-06-06",
+    "travelers": 1,
+    "budget": 800,
+    "pace": "moderate",
+    "interests": [
+     "history",
+     "views"
+    ]
+   },
+   "edit_day": 2,
+   "from_snapshot": false,
+   "gather_errors": [],
+   "systems": [
+    {
+     "system": "rules",
+     "plan_status": "done",
+     "plan": {
+      "stops": 10,
+      "error_count": 1,
+      "errors": {
+       "over_budget": 1
+      },
+      "outside_day_window": 0,
+      "empty_days": 0,
+      "notable_events_fit": 0,
+      "notable_events_scheduled": 0,
+      "known_total_usd": 1200.53,
+      "budget_usd": 800.0,
+      "over_budget": true,
+      "unpriced_items": 5
+     },
+     "edit_status": "done",
+     "edit": {
+      "changed_days": [
+       2
+      ],
+      "shared_changed": [],
+      "only_target_day_changed": true,
+      "error_count": 0,
+      "errors": {},
+      "stops_before": 5,
+      "stops_after": 3,
+      "busy_min_before": 480,
+      "busy_min_after": 270,
+      "more_relaxed": true
+     },
+     "usage": null,
+     "seconds": 0.0,
+     "usd": 0.0
+    },
+    {
+     "system": "agent",
+     "plan_status": "done",
+     "plan_trace": [
+      "acted",
+      "acted",
+      "acted",
+      "acted",
+      "acted",
+      "acted",
+      "acted",
+      "accepted"
+     ],
+     "plan": {
+      "stops": 10,
+      "error_count": 0,
+      "errors": {},
+      "outside_day_window": 0,
+      "empty_days": 0,
+      "notable_events_fit": 0,
+      "notable_events_scheduled": 0,
+      "known_total_usd": 432.59,
+      "budget_usd": 800.0,
+      "over_budget": false,
+      "unpriced_items": 6
+     },
+     "edit_status": "done",
+     "edit_trace": [
+      "acted",
+      "acted",
+      "accepted"
+     ],
+     "edit": {
+      "changed_days": [
+       2
+      ],
+      "shared_changed": [],
+      "only_target_day_changed": true,
+      "error_count": 0,
+      "errors": {},
+      "stops_before": 5,
+      "stops_after": 4,
+      "busy_min_before": 480,
+      "busy_min_after": 345,
+      "more_relaxed": true
+     },
+     "usage": {
+      "model": "claude-haiku-5-5",
+      "input_tokens": 36837,
+      "output_tokens": 5440,
+      "calls": 5
+     },
+     "seconds": 25.6,
+     "usd": 0.0064
+    },
+    {
+     "system": "baseline",
+     "plan_status": "done",
+     "shape_errors": 0,
+     "plan": {
+      "stops": 10,
+      "error_count": 0,
+      "errors": {},
+      "outside_day_window": 0,
+      "empty_days": 0,
+      "notable_events_fit": 0,
+      "notable_events_scheduled": 0,
+      "known_total_usd": 247.75,
+      "budget_usd": 800.0,
+      "over_budget": false,
+      "unpriced_items": 5,
+      "stated_prices": 5,
+      "invented_prices": 0,
+      "mismatched_prices": 0,
+      "stated_total_usd": 247.75
+     },
+     "edit_status": "done",
+     "edit": {
+      "changed_days": [
+       2
+      ],
+      "shared_changed": [],
+      "only_target_day_changed": true,
+      "error_count": 0,
+      "errors": {},
+      "stops_before": 5,
+      "stops_after": 4,
+      "busy_min_before": 480,
+      "busy_min_after": 390,
+      "more_relaxed": true
+     },
+     "usage": {
+      "model": "claude-haiku-5-5",
+      "calls": 2,
+      "input_tokens": 114062,
+      "output_tokens": 5154
+     },
+     "seconds": 21.1,
+     "usd": 0.014
+    }
+   ]
+  }
+ ]
+}
