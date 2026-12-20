@@ -59,8 +59,18 @@ Budgets for each bill (Hemanth's D6): 4 model calls, 2 redrafts, 60 seconds not 
 
 ## Set up
 
+Get the code. The course repo is about 1.4 GB, so this fetches only Fair Rate's folder:
+
 ```bash
-cd final-project
+git clone --filter=blob:none --no-checkout --depth 1 https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai.git
+cd info-7375-prompt-engineering-for-generative-ai
+git sparse-checkout set fall-2026/rayudu-h/final-project && git checkout
+cd fall-2026/rayudu-h/final-project
+```
+
+If you already have the whole course repo, just `cd fall-2026/rayudu-h/final-project`. Then:
+
+```bash
 python3.12 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
