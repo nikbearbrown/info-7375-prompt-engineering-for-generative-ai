@@ -87,4 +87,7 @@ Also: [DECISIONS.md](DECISIONS.md) · [PREDICTIONS.md](PREDICTIONS.md) · [FRICT
 [SOURCES.md](SOURCES.md) · [STRANGER-RUN.md](STRANGER-RUN.md)
 
 ## The demo
-✍️ PAVAN: after recording: link, filename, SHA-256 (`shasum -a 256 <file>`). The MP4 is not in GitHub.
+- **Recording:** [Google Drive](https://drive.google.com/file/d/1mepU6HNO7XkmTp4VLqstDC2EsxU03fpd/view?usp=sharing) (3 min 42 s, narrated by me)
+- **Filename:** `Majji_Pavan_INFO7375_FinalProject_demo.mov` (not in GitHub)
+- **SHA-256:** `7bcb30fa046c92545d996955af2b26c381fed8171b10778d362586d1e076ec49`
+- **Shows:** where the loop, tools, state, stop condition and gate live (docs/03); a live v2 run on dev-02 with its seen record; controlled failure D caught and refused at the gate; the narrow decision
