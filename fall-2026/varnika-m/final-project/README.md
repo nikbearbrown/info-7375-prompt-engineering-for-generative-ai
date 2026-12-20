@@ -82,9 +82,10 @@ skipped · all 10 deliberate cases behaved as written beforehand, including the 
 - **A stranger run.** No stranger was available (Varnika's answer). [STRANGER-RUN.md](STRANGER-RUN.md) records the
   clean-clone test Claude Code ran instead, and leaves her own run to her.
 - **Human labels** on the held-out set (a Claude judge labeled it), and **Varnika's review** of today's code and documents.
-- **Varnika's Gap Account lines, her sign-off, and her decision** ([packet/09-audit-note.md](packet/09-audit-note.md),
-  [packet/10-transfer-reflection.md](packet/10-transfer-reflection.md)). Her judgments of the review's 10 findings are
-  done: [review/JUDGMENTS.md](review/JUDGMENTS.md) (about 16:35).
+- **Varnika's own review of today's code and documents.** Her part so far: she judged the review's 10 findings
+  ([review/JUDGMENTS.md](review/JUDGMENTS.md), about 16:35), wrote her Gap Account lines, **withheld** the sign-off,
+  and decided **NARROW** ([packet/09-audit-note.md](packet/09-audit-note.md),
+  [packet/10-transfer-reflection.md](packet/10-transfer-reflection.md), about 16:50).
 - **A second review** of the fixes made after the first one.
 - **The demo recording.** It must be narrated by Varnika; the script is [DEMO.md](DEMO.md).
 
@@ -109,7 +110,8 @@ she did not write a test. The review found what this contract and these tests mi
 the terminal check; finding 3: the trail audit did not bind a list's contents); see [review/JUDGMENTS.md](review/JUDGMENTS.md).
 
 **The sign-off:** in [packet/09-audit-note.md](packet/09-audit-note.md). Claude Code drafted what was checked and what
-was not; **signing or withholding is Varnika's**, and the line is left for her.
+was not; Varnika **withheld** it, in her own words, because she has not reviewed the updated code and documents herself
+and the fixes after the review were not reviewed again.
 
 **The driver's seat:** in [packet/10-transfer-reflection.md](packet/10-transfer-reflection.md): what Claude did, what
 Varnika did, and why the decision, the signature and the gate stay hers.

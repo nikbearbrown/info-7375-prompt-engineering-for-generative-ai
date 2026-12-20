@@ -12,7 +12,8 @@ checked these lines yet; where a line says "Varnika", it is her own act, recorde
 | Today's four scope choices: local commits only; close JS5's gaps; a live run today; no stranger, so a clean-clone test | about 14:50, in Claude Code's question dialog | [CONTRACT.md](CONTRACT.md), "Who chose what" |
 | Asked "what to select?", then said **"please do everything on your own"** | about 14:54 | the same |
 | Judged the review's 10 findings after reading each one and Claude Code's checks: all genuine, one part of finding 5 not supported | about 16:35, in chat | [review/JUDGMENTS.md](review/JUDGMENTS.md), her column and her words |
-| **To do, hers only:** gate decision and apply (optional); her own clean-clone run; the demo recording; her Gap Account lines; the sign-off line; the decision and her reflection lines; FRICTIONAL Part 2; checking this file; pushing; the Canvas upload | — | [README.md](README.md), "What did not run" |
+| Wrote her Gap Account lines, her "Checked by" line, **withheld** the sign-off with her reason, decided **NARROW**, wrote her two transfer answers and why her part stays hers, and FRICTIONAL Part 2 | about 16:50, in chat; Claude Code entered them word for word | [packet/09-audit-note.md](packet/09-audit-note.md), [packet/10-transfer-reflection.md](packet/10-transfer-reflection.md), [FRICTIONAL.md](FRICTIONAL.md) |
+| **To do, hers only:** the demo recording; checking this file; pushing; the Canvas upload. Optional: the gate decision and apply; her own clean-clone run | — | [README.md](README.md), "What did not run" |
 
 ## What Claude Code did (Claude Opus 5.5 in Claude Code 2.1.283, on Varnika's machine)
 

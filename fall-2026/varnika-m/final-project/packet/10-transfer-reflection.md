@@ -1,7 +1,9 @@
 # 10 — Transfer reflection and decision
 
-*Sections 1–3 were drafted by Claude Code from the records of 2026-12-20. Sections 4–6 are Varnika's and are still
-empty. Claude Code's recommendation in section 2 is a recommendation, not her decision.*
+*Sections 1–3 were drafted by Claude Code from the records of 2026-12-20. Sections 4–6 and "Why that part stays
+Varnika's" are Varnika's own words, written in chat on 2026-12-20 at about 16:50 Eastern and entered by Claude Code word
+for word (one typo fixed: "he decisions" → "The decisions"). Claude Code's recommendation in section 2 is a
+recommendation; section 4 is her decision.*
 
 ## 1. What the record says, before the decision
 
@@ -36,22 +38,26 @@ JS5's (NARROW), and the record gives no reason to widen it.
 | Running it | the live fetch, the proposal, the held-out draw, 17 judge calls, the controlled failure, the evaluation, the clean-clone runs, the review | none of today's runs |
 | Deciding | nothing: its `decide` and `apply` were refused | **pending**: the gate decision on proposal `b34b48a4…` is hers alone |
 | Judging the review | checked each finding against the files and proposed a judgment ([../review/JUDGMENTS.md](../review/JUDGMENTS.md)) | read each finding and the checks, and judged all 10 genuine, with one part of finding 5 not supported (about 16:35) |
-| Signing | does not sign | signs or withholds ([09-audit-note.md](09-audit-note.md), section 6) |
+| Signing | does not sign | **withheld** ([09-audit-note.md](09-audit-note.md), section 6) |
 
 **Why that part stays Varnika's.** *(Her words.)*
 
->
+> The decisions stay mine because I am responsible for the outcome. An agent can organize information and suggest
+> options, but it cannot replace my judgment or take responsibility for decisions made in my name.
 
 ## 4. Varnika's decision: ship, narrow, defer or stop
 
-*(Her decision and her reasons, with the evidence she relies on.)*
-
->
+> My decision is NARROW. I would use this agent as a first filter and proposal maker, but I would not let it
+> automatically decide which jobs to apply to. The results show that it can skip many unsuitable postings and catch
+> the must-skip cases, but the held-out evaluation has limitations and the candidate is fictional. A person should
+> review every flagged posting and make the final decision.
 
 ## 5. One task Varnika will hand to an agent more readily after this work
 
->
+> I would let an agent collect job postings, organize them, and apply my written filtering rules, as long as I can
+> inspect the results and it cannot make application decisions or take actions without my approval.
 
 ## 6. One task Varnika will keep practicing herself
 
->
+> I will keep practicing reviewing job descriptions and deciding whether a role matches the actual requirements,
+> because a model can miss important details and cannot understand all of a person's priorities.

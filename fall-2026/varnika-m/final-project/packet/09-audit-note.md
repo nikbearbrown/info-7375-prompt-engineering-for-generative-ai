@@ -115,14 +115,17 @@ For each gap: would a better prompt, a second run, a differently built reviewer,
 would help: someone watching Varnika decide at her terminal; a person labeling a held-out set of postings first seen
 after v4; a reply from the boards about their terms.
 
-*Varnika, in her own words (not written yet):*
+*Varnika, in her own words.* *Written by Varnika in chat on 2026-12-20, about 16:50 Eastern; entered by Claude Code word for word.*
 
->
+> A reviewer reading my files cannot know who really made a decision at the gate, because the records can look the
+> same even if code acted through the terminal. They also cannot know whether a job truly suits a real person, because
+> the candidate in this project is fictional and the labels came from a model. Only a real person can make those
+> decisions and confirm whether the system's suggestions are useful.
 
 ## 6. Sign-off
 
-*Drafted by Claude Code from the record. Only Varnika can sign or withhold, and the "Checked by Varnika" lines are
-hers. Until she fills them in, this sign-off is **not signed**.*
+*Drafted by Claude Code from the record. The "Checked by Varnika" line, the decision to withhold and the reason are
+Varnika's, written in chat on 2026-12-20 at about 16:50 Eastern and entered word for word. **Withheld.***
 
 ```text
 Sign-off — Final project (job-search agent), 2026-12-20
@@ -140,7 +143,8 @@ Checked by Claude Code (not by Varnika), and how:
   - One read-only Claude review; 10 findings, each checked against the cited lines (review/JUDGMENTS.md).
 
 Checked by Varnika, and how:
-  - (hers to fill in; nothing yet)
+  - The review's 10 findings: I read each finding with Claude Code's supporting check. I agreed that all 10 were
+    genuine, while noting that one part of finding 5 was not supported.
 
 Cleared by:
   - Today's scope (local commits, close JS5's gaps, a live run today, no stranger): Varnika, in Claude Code's dialog.
@@ -166,9 +170,12 @@ Not claiming:
   - That 0 errors in 11 held-out items means a low error rate.
   - That a model's labels or a model's review equal a person's.
 
-Signed or withheld: (Varnika: SIGNED or WITHHELD, her name, the date)
+Signed or withheld: WITHHELD — Varnika M — 2026-12-20
 ```
 
-**Why, in Varnika's own words:** *(not written yet)*
+**Why, in Varnika's own words:**
 
->
+> I am withholding my sign-off because I have not independently reviewed the updated code and documents. The tests and
+> claims check passed, but the fixes after the review were not independently reviewed. I also cannot confirm who
+> really made a gate decision or whether the shortlisted jobs would suit a real candidate. I do not want to claim that
+> everything is verified when these limitations remain.

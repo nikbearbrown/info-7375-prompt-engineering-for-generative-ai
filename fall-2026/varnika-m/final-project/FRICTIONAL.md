@@ -67,12 +67,43 @@ whether the boards permit storing whole responses publicly; who typed a decision
 
 ## Part 2 — Varnika's entries
 
-*Not written yet. Only Varnika can write these. Prompts from the course guide:*
+*Written by Varnika in chat on 2026-12-20, about 16:50 Eastern; entered by Claude Code word for word.*
 
-- Date and what I was working on:
-- I tried / expected:
-- What happened:
-- What I did:
-- What Claude contributed, and what I accepted, changed or rejected:
-- What I understand now / still do not understand:
-- Evidence and next step:
+**Date and what I was working on:**
+
+December 20, 2026. I was working on the final project for INFO 7375, a job-search agent that filters job postings and
+prepares a shortlist for review.
+
+**I tried / expected:**
+
+I expected to package and finish the work from JS5. I wanted to close the remaining gaps and understand whether the
+system was reliable enough to use.
+
+**What happened:**
+
+While working on the project, Claude Code found problems in the existing gate and other parts of the system. The
+review also found 10 issues. Some of the findings challenged claims I had previously relied on, especially the
+held-out evaluation and whether the gate could prove that I had personally made a decision.
+
+**What I did:**
+
+I chose the project scope and asked Claude Code to continue with the implementation. I read the 10 review findings and
+its supporting checks. I agreed that all 10 were genuine, while noting that one part of finding 5 was not supported.
+
+**What Claude contributed, and what I accepted, changed or rejected:**
+
+Claude Code wrote most of the code, tests, evaluation documents and review responses. It also identified problems and
+corrected claims that were too strong. I accepted the corrections and the test-first approach. I did not independently
+review all the updated code and documents, so I am not claiming that I verified everything myself.
+
+**What I understand now / still do not understand:**
+
+I understand that passing tests does not prove that a system is safe or that every claim about it is correct. I also
+understand that a gate can have checks but still fail to prove who actually made a decision. I still need to
+understand the updated implementation better and verify its limitations myself.
+
+**Evidence and next step:**
+
+The project has 166 passing tests, 16 of 16 claims recomputed, and a review with 10 genuine findings. The next step is
+to review the updated code and documents myself, make a real decision through the gate, and check whether the trail
+audit passes.
