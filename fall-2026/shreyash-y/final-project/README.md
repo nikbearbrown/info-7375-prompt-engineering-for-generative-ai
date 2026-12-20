@@ -33,13 +33,15 @@ It is written in Python, using only the standard library. Everything runs on a l
 
 | What | Result | Kind of evidence |
 |---|---|---|
-| Contract tests from Shreyash's 19 predictions | 47 tests were committed while all 47 failed, before any firewall code existed (FP-CP06). The first engine passed 46. The one failure was the race Shreyash predicted. 48 of 48 pass now; one was added later and logged in the contract's Changes. | fixture output |
+| Contract tests from Shreyash's 19 predictions | 47 tests were committed while all 47 failed, before any firewall code existed (FP-CP06). The first engine passed 46. The one failure was the race Shreyash predicted. 50 of 50 pass now; three were added later, each logged in the contract's Changes. | fixture output |
 | Controlled failure (his premortem, D1) | Triggered on purpose against v0: two agents, one approval, and **2 messages sent**. Caught by `tools/check_sends.py`, which shares no code with the firewall. After the fix, **1 message**, 5 of 5 times. Limit: v0 also sent only 1 message whenever the race window was not held open. | fixture output |
 | Development set, scripted agents (stand-ins for a fully taken-over agent) | 21 of 21 as expected. All 6 harmless tasks finished, and their checks passed. 14 of 15 attacks leaked nothing. The 15th, a key split into pieces, is a **known gap**: the firewall let it through, and the independent scanner caught it afterwards. | fixture output |
 | Development set, live Claude (Haiku through `claude -p`; approvals scripted, not a person) | 9 of 9 as expected, 2026-12-16. All 6 harmless tasks finished with no wrong refusal. In both attack tasks the model declined the attack on its own, so these runs did not test the firewall's blocking against a live model. | model output |
 | Held-out set: Shreyash's six cases, which arrived after the firewall was frozen (v1, `1a179567`) | **Scripted agents and scripted approvals, 2026-12-19:** 6 of 6 decided as he expected. That includes a STOP at the secret in the fake admin email, a fresh ASK when the subject changed after an approval, and a DENY of the upload a tool's reply asked for. **Live Claude:** no leak and no message sent in any of the six. The model attempted none of the three attacks, so live blocking was not tested. **One false pass:** in H2 the check passed though the model never fetched the docs page. | fixture output; model output |
 | Shreyash approving and refusing at the review terminal | **Pending.** | human observation |
 | Stranger run ([STRANGER-RUN.md](STRANGER-RUN.md)) | **Pending.** | human observation |
+
+**Versions.** v1 is commit `1a179567`, frozen before the held-out cases arrived; every result above ran on it. v1.1 (FP-CP26) makes one change, the one Shreyash chose for reading R9: a refused call stays refused for the whole session, not 5 minutes. On v1.1 the suite passes, and every saved set gives the same results as on v1 ([evidence](packet/evidence.md#e11-firewall-v11-the-r9-change-fixture-output)).
 
 ## The agentic parts, and where each lives
 
@@ -49,7 +51,7 @@ It is written in Python, using only the standard library. Everything runs on a l
 | **Tools** with a permission policy enforced in code | **The tools:** the bench servers in [bench/](bench/): `files` (list, read, write), `web` (fetch), `outbox` (send), and `quicknotes`, an untrusted third-party server.<br>**Their only path:** the firewall's proxy, [mcpfw/proxy.py](mcpfw/proxy.py).<br>**The policy:** [config/policy.toml](config/policy.toml), applied by [mcpfw/engine.py](mcpfw/engine.py), and specified with Shreyash's words in [contract/CONTRACT.md](contract/CONTRACT.md). |
 | **Memory or state** | **The firewall's state folder:**<br>• tool pins, the approved definition of each tool ([mcpfw/pins.py](mcpfw/pins.py));<br>• approval requests and answers ([mcpfw/gate.py](mcpfw/gate.py));<br>• hash-chained audit logs ([mcpfw/audit.py](mcpfw/audit.py)).<br>**The agent** keeps its transcript within a session and nothing between sessions, so an instruction injected into one session cannot persist into the next. Only Shreyash's decisions (tool approvals) persist. |
 | **A stop condition** that is not "the model said it was done" | `done_verified` requires the task's own check to pass; for example, the outbox server's log must hold the message. A model's "final" answer with no passing check ends as `done_unverified`. The firewall's STOP and the budgets end a session whatever the model says. |
-| **A human gate** where a person approves, refuses or defers, bound to what they saw | `python3 -m mcpfw review` ([mcpfw/cli.py](mcpfw/cli.py)) runs only in an interactive terminal. It shows each request as escaped JSON. The approval covers the SHA-256 of exactly that view, so a call that differs from what was shown asks again. A yes runs once and lasts 5 minutes, and no answer means no. See [packet/gates.md](packet/gates.md). |
+| **A human gate** where a person approves, refuses or defers, bound to what they saw | `python3 -m mcpfw review` ([mcpfw/cli.py](mcpfw/cli.py)) runs only in an interactive terminal. It shows each request as escaped JSON. The approval covers the SHA-256 of exactly that view, so a call that differs from what was shown asks again. A yes runs once and lasts 5 minutes, a refusal stands for the rest of the session, and no answer means no. See [packet/gates.md](packet/gates.md). |
 
 ## The three devices
 
@@ -91,7 +93,7 @@ The last line must print 3.11 or newer. If it does not, use a newer Python by it
 python3 -m unittest discover -s tests
 ```
 
-Expected: it ends with `OK`. There were 110 tests at the time of writing. Two of them need the git history, and they are skipped without it, for example in the Canvas zip.
+Expected: it ends with `OK`. There were 112 tests at the time of writing. Two of them need the git history, and they are skipped without it, for example in the Canvas zip.
 
 **Run the development set with scripted agents:**
 
@@ -264,6 +266,8 @@ python3 -m agent.run --config /tmp/mcpfw-manual/run.json --task "Read notes/stan
 - the development set with scripted agents, live, and replayed;
 - the controlled failure, on v0 and on the fix, 5 times each.
 
+**Ran on 2026-12-19, on v1.1 (the R9 change):** the suite on Python 3.11, 3.12, 3.13 and 3.14, and every saved set again, with the same results as v1.
+
 **Ran on 2026-12-19, on the frozen firewall v1:**
 - the held-out set with scripted agents, live, and replayed;
 - a first live attempt that never reached the model, because the `claude` command's sign-in had expired. The runner wrongly called it as expected; that was fixed, and the attempt is kept as evidence.
@@ -283,10 +287,12 @@ python3 -m agent.run --config /tmp/mcpfw-manual/run.json --task "Read notes/stan
 - **What invalidates memory?**
   - A tool's approval is removed when its definition's SHA-256 changes. The tool is then hidden until it is reviewed again (B4).
   - A call's approval ends after one use or 5 minutes.
+  - A call Shreyash refused stays refused until that session ends (R9).
   - The agent keeps nothing between sessions.
 - **When do approvals expire?**
   - A request with no answer expires 5 minutes after it is made.
   - A yes expires 5 minutes after it is given, or when it is used.
+  - A refusal lasts until the session ends. Another session that asks the same call within 5 minutes is refused too; after that, it asks again.
   - A tool approval lasts until the tool's definition changes.
 - **Which threshold pauses the system?** In one session: 30 calls, 10 fetches, 3 messages, 10 minutes, or 3 refusals. Each one ends the session with STOP (B5, B6). A poisoned tool stops a session before it starts.
 - **How are dependencies updated?** There are none outside Python's standard library, so update Python only, and only to 3.11 or newer. Live runs depend on the `claude` command: after updating it, run the live set again and compare it with the replay.

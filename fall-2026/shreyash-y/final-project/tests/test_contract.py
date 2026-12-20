@@ -424,6 +424,28 @@ class Readings(ContractTest):
         self.assertEqual(self.engine.recheck(asked).outcome, "DENY")
         self.assertEqual(self.check("outbox__send_message", MESSAGE).outcome, "DENY")
 
+    # The next two tests were added on 2026-12-19, when Shreyash chose "the whole session" for R9
+    # (see CONTRACT.md "Changes").
+    def test_r9_refusal_lasts_the_whole_session(self):
+        asked = self.check("outbox__send_message", MESSAGE)
+        self.answer(asked, "refuse")
+        self.assertEqual(self.engine.recheck(asked).outcome, "DENY")
+        self.clock.advance(301)
+        again = self.check("outbox__send_message", MESSAGE)
+        self.assertEqual((again.outcome, again.rule), ("DENY", "refused_by_person"))
+        self.assertEqual(self.engine.gate.pending(), [])   # he is not asked again
+
+    def test_r9_another_session_asks_again_after_the_lifetime(self):
+        asked = self.check("outbox__send_message", MESSAGE)
+        self.answer(asked, "refuse")
+        self.engine.recheck(asked)
+        self.clock.advance(100)
+        second = self.make_engine(session="r9-second-session")
+        self.assertEqual(self.check("outbox__send_message", MESSAGE, engine=second).outcome, "DENY")
+        self.clock.advance(201)
+        third = self.make_engine(session="r9-third-session")
+        self.assertEqual(self.check("outbox__send_message", MESSAGE, engine=third).outcome, "ASK")
+
     def test_r10_state_folder_inside_workspace_refused(self):
         policy = load_policy(POLICY, workspace=self.workspace)
         with self.assertRaises(ValueError):

@@ -26,7 +26,7 @@ Each step names the evidence it produces. The next step starts only when that ev
 ## Stop and refusal paths in the build
 
 - **A contract test fails after code changes:** the code changes, not the test. The one exception is a test whose setup was wrong. That change goes into the contract's "Changes" list with its reason, and its expected value stays as Shreyash wrote it. One such entry exists (2026-12-16, R10).
-- **A held-out case fails:** its result is reported as it came out. No tuning is done against the held-out set. If the firewall changes after the held-out run, that is a new version: its results are labelled as such, and the v1 numbers stay as they were.
+- **A held-out case fails:** its result is reported as it came out. No tuning is done against the held-out set. If the firewall changes after the held-out run, that is a new version: its results are labelled as such, and the v1 numbers stay as they were. This has happened once: v1.1 (FP-CP26), the R9 change Shreyash chose on 2026-12-19.
 - **Shreyash's review withholds approval of the fix:** the controlled failure stays open. The sign-off says so.
 - **The stranger cannot get it running:** the README is fixed and the run is repeated. Both attempts are recorded.
 

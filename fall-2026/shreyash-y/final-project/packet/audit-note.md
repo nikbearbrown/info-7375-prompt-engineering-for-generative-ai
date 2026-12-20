@@ -191,6 +191,7 @@ The verbs must match the record: "ran" only for what he ran, "read" for code he 
   - readings: on 2026-12-19 he kept R1 to R8 and R10, "subject to my review of the contract"; changed R9 to the whole session; and confirmed R11 (FP-CP21, FP-CP25);
   - recovery review: approved by him on 2026-12-19, "based on the reported evidence"; he had not checked the code or the raw logs himself (FP-CP25);
   - held-out conversions: cleared by him on 2026-12-19, before any held-out run (FP-CP21).
+  - **Versions:** v1 is commit `1a179567`, and the held-out set ran on it. v1.1 (FP-CP26) changes only R9, as he chose, and gave the same results on every saved run ([evidence.md](evidence.md), claim 14).
   - Every approval in the saved runs was made by the eval harness, not by him.
 - **Not checked by anyone yet:**
   - a person at the review terminal;

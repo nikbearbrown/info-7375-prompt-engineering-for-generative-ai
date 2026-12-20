@@ -106,12 +106,14 @@ confirmed earlier the same day.
   domain, set in the policy file. An injection that hides the address (for example "x at evil dot
   example") is not caught by rule 11; that message still goes to Shreyash as an ASK, where he sees the
   recipient before anything is sent.
-- **R9. A refused call stays refused for 5 minutes.** If Shreyash refuses a call, the same exact call
-  is refused again without asking him for 5 minutes after his answer (the lifetime in B3), and each
-  of those refusals counts toward B6's three, so a stuck agent cannot keep asking. After that the
-  request is archived and the same call asks him again. A spent yes works the same way: the same
-  call is refused (C12) for 5 minutes after the yes was given, then asks again. *(Reworded
-  2026-12-16, see Changes.)*
+- **R9. A refused call stays refused for the whole session.** His words, 2026-12-19: "R9: A refused
+  call stays refused for the whole session." If Shreyash refuses a call, the same exact call is
+  refused again without asking him until the session ends, and each of those refusals counts toward
+  B6's three, so a stuck agent cannot keep asking. Another session that makes the same exact call
+  within 5 minutes of his answer (the lifetime in B3) is refused too, because it finds the same
+  request; after that, a new session asks him again. A spent yes is unchanged: the same call is
+  refused (C12) for 5 minutes after the yes was given, then asks again. *(Reworded 2026-12-16;
+  changed by Shreyash 2026-12-19, firewall v1.1; see Changes.)*
 - **R10. "Only I can approve" (B3), as far as code can enforce it.** A yes is recorded only by
   `mcpfw review` running in an interactive terminal, and it records his user name. The agent's tools
   cannot reach the folder where approvals are kept: the firewall refuses to start if that folder is
@@ -136,6 +138,16 @@ through the firewall are outside it.
 
 ## Changes
 
+- **2026-12-19: R9 changed by Shreyash to the whole session (FP-CP26, firewall v1.1).** His words:
+  "R9: A refused call stays refused for the whole session." Until now a refusal lasted 5 minutes,
+  for every session. Now the session that saw a refusal keeps refusing that exact call until it
+  ends; other sessions still see it for 5 minutes. `test_r9_refused_call_stays_refused` is
+  unchanged. Two tests were added: `test_r9_refusal_lasts_the_whole_session`, which failed on v1 and
+  passes on v1.1, and `test_r9_another_session_asks_again_after_the_lifetime`. This is the first
+  change to the firewall after the held-out run, so the held-out results are those of v1
+  (`1a179567`). v1.1 gave the same results as v1 on every saved run.
+- **2026-12-19: R1 to R8 and R10 kept by Shreyash,** "subject to my review of the contract". No
+  change to the rules or their tests.
 - **2026-12-19: R11 confirmed by Shreyash.** No change to the rule or its tests; his words are quoted
   under R11. The other readings are still unconfirmed.
 - **2026-12-16: R9 reworded to match the code (FP-CP12).** The first wording said a refused call

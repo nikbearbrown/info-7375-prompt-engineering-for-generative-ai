@@ -74,6 +74,7 @@ class Engine:
         self._last = {}
         self._counted = set()
         self._ignored_scripted = set()
+        self._refused_here = set()   # fingerprints a person refused, as seen in this session (R9)
         self._stop_unreported = False
         self.audit_path = os.path.join(state, "audit", f"{self.session_id}.jsonl")
         self.audit = audit.AuditLog(self.audit_path, redact=self.secrets.redact, clock=clock)
@@ -357,6 +358,14 @@ class Engine:
         view = gate.render_action(d.server, d.bare, tool["sha256"], d.arguments)
         fp = d.fingerprint = gate.fingerprint(view)
         state, request, answer = self.gate.lookup(fp)
+        if state == "refused":
+            self._refused_here.add(fp)
+        elif fp in self._refused_here:
+            # The gate keeps a refusal for the 5-minute lifetime, for every session. In the session
+            # that saw it, the refusal stands until the session ends (reading R9, changed 2026-12-19).
+            return self._replace(d, "DENY", "refused_by_person",
+                                 "refused earlier in this session; a refused call stays refused for "
+                                 "the whole session (rule 9, reading R9)")
         if state == "stale":
             self.gate.archive(fp, "stale")
             state, request, answer = self.gate.lookup(fp)

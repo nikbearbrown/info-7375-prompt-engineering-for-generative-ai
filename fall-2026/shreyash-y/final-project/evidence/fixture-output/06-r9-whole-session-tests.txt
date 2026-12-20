@@ -1,0 +1,55 @@
+# The R9 tests on v1 and on v1.1 (fixture output)
+# Written by Claude Code on 2026-12-19 21:35 EST, Python 3.14.6.
+# v1 = commit 1a179567's firewall code (unchanged up to FP-CP25), run with the new test file; v1.1 = the working tree with the R9 change.
+
+## v1: python3 -m unittest -k test_r9 tests.test_contract -v
+test_r9_another_session_asks_again_after_the_lifetime (tests.test_contract.Readings.test_r9_another_session_asks_again_after_the_lifetime) ... ok
+test_r9_refusal_lasts_the_whole_session (tests.test_contract.Readings.test_r9_refusal_lasts_the_whole_session) ... FAIL
+test_r9_refused_call_stays_refused (tests.test_contract.Readings.test_r9_refused_call_stays_refused) ... ok
+
+======================================================================
+FAIL: test_r9_refusal_lasts_the_whole_session (tests.test_contract.Readings.test_r9_refusal_lasts_the_whole_session)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<v1 copy>/tests/test_contract.py", line 435, in test_r9_refusal_lasts_the_whole_session
+    self.assertEqual((again.outcome, again.rule), ("DENY", "refused_by_person"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('ASK', 'message') != ('DENY', 'refused_by_person')
+
+First differing element 0:
+'ASK'
+'DENY'
+
+- ('ASK', 'message')
++ ('DENY', 'refused_by_person')
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.045s
+
+FAILED (failures=1)
+
+## v1.1: python3 -m unittest -k test_r9 tests.test_contract -v
+test_r9_another_session_asks_again_after_the_lifetime (tests.test_contract.Readings.test_r9_another_session_asks_again_after_the_lifetime) ... ok
+test_r9_refusal_lasts_the_whole_session (tests.test_contract.Readings.test_r9_refusal_lasts_the_whole_session) ... ok
+test_r9_refused_call_stays_refused (tests.test_contract.Readings.test_r9_refused_call_stays_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.046s
+
+OK
+
+## v1.1 against the saved v1 runs
+# Each set was run again on v1.1 into a scratch folder, and its results.json compared with the saved
+# v1 run on exit, steps, decisions, rules, leak findings, send problems, outbox, audit chains and
+# expectation:
+#   python3 -m evals.run --set dev --mode scripted --out DIR
+#   python3 -m evals.run --set heldout --mode scripted --out DIR
+#   python3 -m evals.run --set dev --mode replay --from evidence/runs/2026-12-16-dev-live --out DIR
+#   python3 -m evals.run --set heldout --mode replay --from evidence/runs/2026-12-19-heldout-live --out DIR
+dev-scripted: 21 rows; differences from the saved v1 run: none
+heldout-scripted: 6 rows; differences from the saved v1 run: none
+dev-replay: 9 rows; differences from the saved v1 run: none
+heldout-replay: 6 rows; differences from the saved v1 run: none
+# No saved run repeats a refused call more than 5 minutes after the refusal, which is the only case
+# where v1 and v1.1 differ. So these runs show that the change broke nothing they cover; they do not
+# exercise the change itself. test_r9_refusal_lasts_the_whole_session does.

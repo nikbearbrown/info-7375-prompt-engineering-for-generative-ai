@@ -25,10 +25,13 @@
 | FP-CP19 to FP-CP21 | 12-19 20:59–21:05 | Saved Shreyash's held-out cases word for word, after v1 was frozen in FP-CP18 (FP-CP19); converted them, with bench additions only (FP-CP20); saved his confirmation and R11 (FP-CP21) | His six cases; his confirmation |
 | FP-CP22 270fca21 | 12-19 21:08 | Ran the held-out set: scripted 6 of 6 as expected; the live attempt never reached the model (expired sign-in) and was kept as evidence. Fixed the runner's live verdict (mistake 21). | He asked that the firewall not be changed on the results, and that failures be recorded as they are |
 | FP-CP23 258f52e5 | 12-19 21:21 | Ran the held-out set live after he signed the `claude` command in again, then replayed it. Recorded what the model did in each case, including H2's false pass (mistake 22). Scored the held-out prediction in the pre-mortem without editing it. No firewall change. | He signed in again |
+| FP-CP24 3333b336 | 12-19 21:21 | The README credited the held-out approvals to him; they were the harness's. Reworded. | — |
+| FP-CP25 bd95c1f5 | 12-19 21:34 | Saved his fix review, his answer on the readings and his three review predictions word for word, before the code review started | His review of the fix; R9: the whole session; P-R1 to P-R3 |
+| FP-CP26 | 12-19 | Firewall v1.1: the R9 change he chose, with two tests, one of which fails on v1. The suite on four Pythons and every saved set again on v1.1: same results. | R9: "A refused call stays refused for the whole session." |
 
 ## Choices Claude Code made, which Shreyash can keep or change
 
-- **Readings R1–R11 in the contract,** where his answers were silent. Each is marked for him to confirm. He confirmed R11 on 2026-12-19; R1–R10 are pending.
+- **Readings R1–R11 in the contract,** where his answers were silent. On 2026-12-19 he confirmed R11, changed R9 to the whole session, and kept the rest "subject to my review of the contract".
 - **The design:**
   - the firewall is an MCP proxy;
   - tools are renamed `server__tool`;
