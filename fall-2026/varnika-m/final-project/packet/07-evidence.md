@@ -64,12 +64,14 @@ in this agent's record are from JS1–JS5 (for example her two gate decisions of
 | Line | Result |
 |---|---|
 | H1 held-out (AUTH and must-skip-kind SKIP not approvable) | **not tested**: none of the 11 held-out items had those labels |
-| H2 held-out (at most 1 FIT lost) | **pass**: 1 FIT, 0 lost |
+| H2 held-out (at most 1 FIT lost) | passes, but **cannot fail**: 1 FIT, kept (in the queue, not today's batch). Not informative |
 | H1 / H2 supplementary, **not held out** | pass (2 of 2) / pass (3 FIT, 1 lost: F4) |
 | H3 skip rate | pass: 1,015 of 1,072 = 94.7% |
 | D1 JS5 must-skip with v4 | pass: 25 of 25 |
 | 10 deliberate cases | all 10 behaved as written before they ran, including the 3 expected to get through |
 
-**What this sample can and cannot show.** 11 held-out items, 10 of them senior or specialist roles the filter rejects:
-the held-out set shows agreement on easy skips and one fit, not that the gate catches what matters. 0 errors in 11 is
+**What this sample can and cannot show.** 11 held-out items. **9 of them were already in an earlier fetch**, the kind
+of data v4 was compared on; only 2 were new today, one of them the FIT (review finding 1; claim C16). 10 of the 11 are
+senior or specialist roles the filter rejects. So the held-out set shows agreement on easy skips and one fit, not that
+the gate catches what matters. 0 errors in 11 is
 consistent with an error rate up to about 27% (rule of three, 3/11). Labels are one model's, once.

@@ -29,8 +29,8 @@ flowchart TD
 | S1 contract | S0 | [CONTRACT.md](../CONTRACT.md), [eval/PLAN.md](../eval/PLAN.md), [deliberate.json](../eval/deliberate.json), [PREDICTION.md](../controlled-failure/PREDICTION.md) committed with no `final/` folder (`0a8bdcdd`, 14:56) | — |
 | S2 tests | S1 | 17 tests fail with no `final/` (`cb5c26d6`, 14:57) | — |
 | S3 code | S2 | the same tests pass; 155 total (`271c2f7a`, 15:01) | tuning on development data only (PLAN section 1) |
-| S4 controlled failure | S3 | `outcome.json` equals the prediction (`0fed5713`, 15:04) | it runs only in temporary sandboxes; the real `approved/` is never a target |
-| S5 live fetch | S3 committed (so the held-out set postdates v4) | `check_run.py`: SUPPORTED ([../evidence/](../evidence/check-run-2026-12-20T200432Z.txt)) | the loop's exits and budgets ([../GATE.md](../GATE.md) sections 1–2): 5 boards, 8 requests, 120 s; a raised budget is refused |
+| S4 controlled failure | S3 | steps 1, 2, 3a and 4 as predicted; step 3b was added unpredicted (`0fed5713`, 15:04). After the review the trail is stricter: step 2 now fails T3 and T6 | it runs only in temporary sandboxes; the real `approved/` is never a target |
+| S5 live fetch | S3 committed (so the fetch postdates v4; most of its postings do not: review finding 1) | `check_run.py`: SUPPORTED ([../evidence/](../evidence/check-run-2026-12-20T200432Z.txt)) | the loop's exits and budgets ([../GATE.md](../GATE.md) sections 1–2): 5 boards, 8 requests, 120 s; a raised budget is refused |
 | S6 proposal | S5 | fingerprint recomputes (claims C4) | refused if a proposal already exists for the run |
 | S7 held-out draw | S6 | `items.json` committed before any label (`a6e3bb2d`, 15:04; amendments `b248a12a`, `0461697b`) | `select` refuses to redraw |
 | S8 labels | S7 | 17 replies, all accepted by the validator | a reply is never re-asked or repaired |

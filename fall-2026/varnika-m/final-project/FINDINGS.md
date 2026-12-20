@@ -89,3 +89,16 @@ did not review them (she delegated the build: "please do everything on your own"
   This is the only change to a copied JS2 file; [COPIED.json](COPIED.json) still holds the copy's old hash, and claim C13
   names the file.
 - **Not checked.** A live fetch on Python 3.12, and any Python other than these two.
+
+## F10. The read-only review found 10 genuine problems (15:35–15:44; judged by Claude Code)
+
+- One `claude -p` review of `3345fb40`, read-only, with the git log. Its 10 findings are in
+  [review/review-claude-2026-12-20.md](review/review-claude-2026-12-20.md); Claude Code's judgments and the responses are
+  in [review/JUDGMENTS.md](review/JUDGMENTS.md). All 10 were judged genuine; none was a false positive.
+- **The most important ones were missed by every test and by Claude Code.** The held-out set was mostly not held out (9
+  of 11 postings seen before), and the agent can get past the gate's terminal check by importing the gate. Neither is
+  fixed in code: the first is corrected in the plan (Amendment 3), the second is recorded as a limit.
+- **Fixed in code, tests first** (`2cd2610d` → `ba59064d`): the trail audit binds each list's fields and bytes; flag
+  v4.1 catches "Top Secret" alone; the evaluation says when H2 cannot fail; every kept SEEDED folder says SEEDED.
+- **Not reviewed again.** The fixes were checked by the 166 tests, the claims check and the link check only.
+

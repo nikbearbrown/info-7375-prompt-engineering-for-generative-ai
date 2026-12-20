@@ -23,6 +23,7 @@ checked these lines yet; where a line says "Varnika", it is her own act, recorde
 | Wrote **all code in `final/`** and **all tests in `tests/test_final.py`** | tests committed failing before the code (`cb5c26d6` → `271c2f7a`) |
 | Ran the controlled failure, the live fetch, the proposal, the held-out draw, the 17 judge calls, the evaluation, the claims check, the refused `decide`/`apply` from its own shell | every command and output in [packet/07-evidence.md](packet/07-evidence.md) |
 | Ran the clean-clone tests in place of a stranger (Python 3.9.6, 3.12.14, and the folder alone); found the Python 3.12 bug and fixed it, test first | [STRANGER-RUN.md](STRANGER-RUN.md); [FINDINGS F9](FINDINGS.md), `b0d43d04` then the fix |
+| Ran the read-only review, judged its 10 findings (all genuine), fixed 4 in code with tests first and corrected the claims of the rest | [review/JUDGMENTS.md](review/JUDGMENTS.md); `2cd2610d`, `ba59064d`; [FINDINGS F10](FINDINGS.md). Varnika has not judged the findings |
 | Read the boards' API docs and terms (through a web-fetch subagent) | [packet/02-data-boundary.md](packet/02-data-boundary.md); Varnika has not read them |
 | Wrote every document in this folder, the review predictions, the judgments of the review's findings, the Gap Account draft, the option comparison and its recommendation | labeled in each file |
 | Made local commits only | it never pushed; Varnika pushes |
@@ -35,7 +36,7 @@ checked these lines yet; where a line says "Varnika", it is her own act, recorde
 | What | Date | Model reported | Where |
 |---|---|---|---|
 | 17 held-out and supplementary labels (`claude -p`, no tools, empty folder) | 2026-12-20, 15:05–15:08 | `claude-opus-5-5`, `claude-haiku-4-5-20251001` | `eval/heldout/labels*/` (raw replies kept) |
-| The read-only review | 2026-12-20 | in `review/` | [review/](review/) |
+| The read-only review of `3345fb40` (`claude -p --safe-mode`, Read/Grep/Glob only), 10 findings, saved unedited | 2026-12-20, 15:35–15:44 | `claude-opus-5-5`, `claude-haiku-4-5-20251001`; USD 3.25 as the CLI reported | [review/](review/HOW.md) |
 
 ## Code reused
 

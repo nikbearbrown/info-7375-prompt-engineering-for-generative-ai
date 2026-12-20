@@ -21,11 +21,11 @@ in [SOURCES.md](SOURCES.md).
 |---|---|---|
 | **Loop** | `agent/loop.py` `Loop.run` (line 383) | observes (one GET per board), decides (`classify` 67, `should_retry` 90), acts (writes the raw body and the state), records (trace and run record), stops (`decide_exit` 109) with one of four exits: finished, incomplete, budget_exhausted, error ([GATE.md](GATE.md) section 1) |
 | **Budget** | `LIMITS` (line 29) | 5 boards, 8 requests, 120 s, 30 s per request, 20 MB per response; a flag may lower a budget, never raise it |
-| **Tools + permission policy in code** | `agent/tools.py`, `agent/policy.py` | GET only, HTTPS, three allow-listed hosts and board paths (`ALLOWED_PATHS`, line 13), no redirects; reads only `config/ persona/ jobs/ fixtures/`; writes only new files in `jobs/`; a state write that drops seen ids needs `--approve-state-reset` |
+| **Tools + permission policy in code** | `agent/tools.py`, `agent/policy.py` | GET only, HTTPS, three allow-listed hosts and board paths (`ALLOWED_PATHS`, line 13), no redirects; reads only `config/ persona/ jobs/ fixtures/`; writes only new files in `jobs/`; a state write that drops seen ids needs `--approve-state-reset` — **the loop's tools only**: the gate, the proposal and the evaluation write their own files with ordinary Python, outside this policy ([packet/03-action-surface-map.md](packet/03-action-surface-map.md)) |
 | **Memory / state** | `jobs/state/*.json` | seen ids and last ids per board, so each run reports new and gone postings; the gate's state is `state/gate-log.jsonl` and the decision files |
 | **Stop condition** | `decide_exit` and the budgets | every board attempted, or a budget ran out. No model is asked whether it is done; the loop calls no model at all |
-| **Human gate** | `final/gate.py` | a proposal of ≤10 postings is fingerprinted; only Varnika, at a real terminal, can approve / refuse / defer / escalate (`decide`), and only she, at a terminal, can `apply`; apply checks A1a–A9 ([CONTRACT.md](CONTRACT.md), [APPROVAL.md](APPROVAL.md)) |
-| **Independent checks** | `check_run.py`, `js5/recheck.py`, `final/trail.py` | recount each run from the raw bodies; re-check approved postings on the board after the decision; audit every written list back to a logged terminal decision |
+| **Human gate** | `final/gate.py` | a proposal of ≤10 postings is fingerprinted; only Varnika, at a real terminal, can approve / refuse / defer / escalate (`decide`), and only she, at a terminal, can `apply`; apply checks A1a–A9 ([CONTRACT.md](CONTRACT.md), [APPROVAL.md](APPROVAL.md)). The terminal check is a speed bump: code running as the same user can get past it (review finding 2) |
+| **Independent checks** | `check_run.py`, `js5/recheck.py`, `final/trail.py` | recount each run from the raw bodies; re-check approved postings on the board after the decision; audit every written list back to a logged terminal decision, field by field and byte for byte (review finding 3) |
 
 ## Toolchain and exact commands
 
@@ -63,12 +63,12 @@ otherwise two of JS2's tests, which talk to a small local server, fail ([STRANGE
 | 15:04–15:08 | held-out draw (10), a key bug found and fixed, S1 redrawn (1); supplementary set (6, not held out) | committed before labels | `a6e3bb2d`, `b248a12a`, `0461697b`; [FINDINGS F3](FINDINGS.md) |
 | 15:05–15:08 | 17 Claude judge labels (`claude -p`, no tools) | all accepted; USD 0.80 | `eval/heldout/labels*/` |
 | 15:09 | evaluation | see below | [eval/RESULTS.md](eval/RESULTS.md) |
-| 15:15 | `decide` and `apply` from Claude Code's shell | both refused (A1; A1b, A1a, A2); nothing written | [evidence/](evidence/claude-shell-cannot-decide-or-apply.txt) |
+| 15:15 | `decide` and `apply`, the plain commands, from Claude Code's shell | both refused (A1; A1b, A1a, A2); nothing written. This shows the commands refuse a shell with no terminal, not that the agent cannot get past the gate (review finding 2) | [evidence/](evidence/claude-shell-cli-decide-apply-refused.txt) |
 | 15:22–15:32 | clean-clone runs in place of a stranger (Python 3.9.6 and 3.12.14; the folder alone) | found a Python 3.12 bug in the fetch tool, fixed test first; 158 tests OK on both; `git status` clean | [STRANGER-RUN.md](STRANGER-RUN.md), `b0d43d04`, `4d36b209`; [FINDINGS F9](FINDINGS.md) |
 | 15:35 | predictions committed, then one read-only Claude review of that commit | see the audit note | `3345fb40`, [review/](review/), [packet/09-audit-note.md](packet/09-audit-note.md) |
 
 **Evaluation (pass lines fixed before tuning, [eval/PLAN.md](eval/PLAN.md)):** H1 on the held-out set **not tested**
-(no item of those kinds was drawn) · H2 held-out pass (1 FIT, 0 lost) · supplementary (not held out) H1 pass, H2 pass
+(no item of those kinds was drawn) · H2 held-out passes but **cannot fail** (1 FIT, kept; it is in the queue, not today's batch) · **9 of the 11 held-out postings were already in an earlier fetch** ([eval/PLAN.md](eval/PLAN.md), Amendment 3; claim C16) · supplementary (not held out) H1 pass, H2 pass
 with 1 FIT lost to an over-cautious flag ([FINDINGS F4](FINDINGS.md)) · skip rate 94.7% · JS5's 25 must-skip items still
 skipped · all 10 deliberate cases behaved as written beforehand, including the 3 known limits that get through.
 
@@ -81,6 +81,10 @@ skipped · all 10 deliberate cases behaved as written beforehand, including the 
 - **A stranger run.** No stranger was available (Varnika's answer). [STRANGER-RUN.md](STRANGER-RUN.md) records the
   clean-clone test Claude Code ran instead, and leaves her own run to her.
 - **Human labels** on the held-out set (a Claude judge labeled it), and **Varnika's review** of today's code and documents.
+- **Varnika's judgments of the review's 10 findings** ([review/JUDGMENTS.md](review/JUDGMENTS.md) has a column for
+  them), her Gap Account lines, her sign-off, and her decision ([packet/09-audit-note.md](packet/09-audit-note.md),
+  [packet/10-transfer-reflection.md](packet/10-transfer-reflection.md)).
+- **A second review** of the fixes made after the first one.
 - **The demo recording.** It must be narrated by Varnika; the script is [DEMO.md](DEMO.md).
 
 ## The packet (Chapter 15)
@@ -100,7 +104,8 @@ GitHub, not inside the Canvas zip. Every other link stays inside this folder.
 **The gate** (the contract and tests written before the implementation): [CONTRACT.md](CONTRACT.md), [eval/PLAN.md](eval/PLAN.md)
 and [eval/deliberate.json](eval/deliberate.json) in `0a8bdcdd`, and [tests/test_final.py](tests/test_final.py) in `cb5c26d6`,
 both before `final/` existed (`271c2f7a`). **Written by Claude Code**, from Varnika's JS5 contract and her scope choices;
-she did not write a test.
+she did not write a test. The review found what this contract and these tests missed (finding 2: the agent can get past
+the terminal check; finding 3: the trail audit did not bind a list's contents); see [review/JUDGMENTS.md](review/JUDGMENTS.md).
 
 **The sign-off:** in [packet/09-audit-note.md](packet/09-audit-note.md). Claude Code drafted what was checked and what
 was not; **signing or withholding is Varnika's**, and the line is left for her.

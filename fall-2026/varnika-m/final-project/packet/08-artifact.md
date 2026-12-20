@@ -43,7 +43,8 @@ python3 -m final.gate apply RUN --recheck RECHECK_RUN    # Varnika, at her own t
 python3 -m final.trail                                   # the independent audit of what was written
 ```
 
-`decide` and `apply` refuse in any shell without a terminal, which includes Claude Code's. `final.gate pause` stops
+The plain `decide` and `apply` commands refuse a shell without a terminal, which includes Claude Code's. Code that
+imports the gate, or runs it under `script(1)`, gets past that check (review finding 2). `final.gate pause` stops
 both; only Varnika, at a terminal, can `resume`.
 
 ## What each part is
@@ -52,8 +53,8 @@ both; only Varnika, at a terminal, can `resume`.
 |---|---|
 | `agent/` | JS2's loop, policy, tools, board reader, persona check (copied unchanged, except one guard added to `tools.py` for Python 3.12 after the live fetch: [../FINDINGS.md](../FINDINGS.md) F9; [../COPIED.json](../COPIED.json)) |
 | `js3/`, `js4/`, `js5/` | the filter (v1.1), JS4's day loading and shortlist, JS5's gate, flag v3, re-check (unchanged) |
-| `final/` | flag v4, the final gate, the trail audit, the proposal, the held-out set, the evaluation, the claims check, the controlled failure |
-| `tests/` | JS2's 122 tests, JS5's 16, the final project's 18 |
+| `final/` | flag v4.1, the final gate, the trail audit, the proposal, the held-out set, the evaluation, the claims check, the controlled failure |
+| `tests/` | 166: JS2's 122, JS5's 16, the final project's 18, 2 for F9, 8 for the review findings |
 | `jobs/` | today's live fetch and JS5's three (raw bodies, run records, traces), and the agent's memory (`jobs/state/`) |
 | `runs/2026-12-20T200432Z/` | today's proposal, queue, numbers, review sheet |
 | `eval/` | the plan, the development set, the held-out set and its labels, the deliberate cases, the results |

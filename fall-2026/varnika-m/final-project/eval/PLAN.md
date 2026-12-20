@@ -96,3 +96,29 @@ have given: **1 item** (shortfall 5), written to `eval/heldout/items-s1-amendmen
 S2 and S3 stay as drawn: they did not use the buggy keys, but a bug-free draw would have reached them with a different
 random state, so they are not the S2 and S3 a bug-free draw would have picked. The held-out set is now **11 items**.
 The supplementary set (amendment 1) stays, and stays labeled "not held out".
+
+## Amendment 3 — 2026-12-20, about 15:52 Eastern, after the review (Claude Code)
+
+The read-only review of `3345fb40` ([../review/](../review/), finding 1 and finding 5) showed three things this plan
+got wrong or left out. Nothing above is edited; this section corrects it.
+
+1. **Section 2's "Its postings did not exist in this folder when v4 was written" is false.** The fetch was made after v4
+   was committed, but **9 of the 11 held-out postings** had already been returned by an earlier fetch (they are not in
+   today's "new" list, `jobs/runs/2026-12-20T200432Z.json`). The pool excluded the **titles** of the labeled development
+   items, not the postings of the development fetch, and v4 was compared with v3 on all 1,057 postings of that fetch
+   (FINDINGS F2). So most of the held-out set is data v4 could have been tuned on. The leak is probably small (v4
+   changed only 2 development postings, neither in this set), but the guarantee did not hold, and W5's detector (git
+   order) cannot see it. Only **2** held-out postings were new today: `Security Engineer - Threat Intel` and the one
+   FIT, `Software Engineer - Connectivity Platform and Product` (claim C16).
+2. **H2 cannot fail on the held-out set.** With one FIT item, "at most 1 FIT lost" passes whether it is lost or not.
+   `final.evaluate` now says so ("cannot fail ... not informative"). The FIT item is in the **queue**, not today's
+   batch: "approvable" here means "shortlisted and not flagged", so it could reach a later proposal. It was never in
+   front of the approver.
+3. **The order around Amendment 2.** The first `final.evaluate` run (not committed) showed H2 failing, because of the
+   key bug, before Amendment 2 was written (FINDINGS F3). The redraw used the fixed seed and rule, so it could not
+   choose its item from that result. But the S1 item's label (`asked_at` 20:08:15Z) and commit `0461697b` (15:08:15
+   Eastern) share the same second, so the records alone cannot show which came first.
+
+**What a sound held-out set would need:** postings first seen **after** v4 was committed (the 2 above, or a later fetch's
+new postings only), labeled by a person.
+

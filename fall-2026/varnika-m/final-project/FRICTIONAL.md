@@ -25,7 +25,7 @@ item (D1/D2 still needed covering) and logged the reopening. v4 changed 2 of 1,0
 requirements v3 missed, neither on a shortlist (F2). `271c2f7a`, 155 tests.
 
 **15:01–15:04 · The controlled failure.** First run: a syntax error in my own script (an unmatched bracket); fixed.
-Second run: every step matched the prediction. The saved output carried temporary-folder paths; scrubbed them and ran
+Second run: every predicted step matched (the review later pointed out that step 3b had no prediction, finding 7). The saved output carried temporary-folder paths; scrubbed them and ran
 twice more to confirm identical output. Not predicted: the trail audit also fails JS5's genuine list, because JS5 never
 logged a decision hash (F6). Reworded that message so it says why. `0fed5713`.
 

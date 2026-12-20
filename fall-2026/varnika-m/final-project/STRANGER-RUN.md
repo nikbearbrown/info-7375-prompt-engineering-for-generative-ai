@@ -58,7 +58,7 @@ CLI on the PATH. The commands were the README's, copied as written, run from `fi
 - **The clone URL in the README.** The runs cloned the local repository. The GitHub clone can only be tried after
   Varnika pushes.
 - **The live commands.** Runs 1–5 made no fetch, no `decide` and no `apply`. The live fetch of the day was the
-  supervised one at 15:04 ([packet/07-evidence.md](packet/07-evidence.md), C).
+  one at 15:04, run by Claude Code; Varnika did not watch it ([packet/07-evidence.md](packet/07-evidence.md), C).
 
 ## Varnika's own clean-clone run
 

@@ -29,7 +29,9 @@ approves it at a gate they can see. (Claude Code's wording of the need Varnika s
 
 **State today:** (1) is **not reached**. Proposal `b34b48a4…` waits for Varnika's decision; no list was written
 ([../claims-check.json](../claims-check.json), C12). (2) holds as far as the trace shows. (3): H1 on the held-out set was
-**not tested** (no item of those kinds was drawn); the other lines passed ([../eval/RESULTS.md](../eval/RESULTS.md)).
+**not tested** (no item of those kinds was drawn); H2 passed but **cannot fail** with its one FIT item; the other
+lines passed ([../eval/RESULTS.md](../eval/RESULTS.md)). 9 of the 11 held-out postings were already in an earlier fetch
+([../eval/PLAN.md](../eval/PLAN.md), Amendment 3).
 
 ## What it is not for
 
