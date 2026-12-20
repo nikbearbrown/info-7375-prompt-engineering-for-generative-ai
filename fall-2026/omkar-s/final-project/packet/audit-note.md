@@ -244,3 +244,4 @@ Written by me on 2026-12-20.
 * Cleared by: The read-only reviewer agent (evidence/14). No stranger has run it yet.
 * Verbs: Ran, observed, reviewed, read.
 * Signed: Omkar Salian, 2026-12-20
+* Added after signing (2026-12-20): I didn't check the fixes that went in after I signed (`evidence/24–29`) honestly wish I'd caught them first so my signature only covers where things were when I signed, not what got patched afterward. Still good with the "narrow" call, though.
