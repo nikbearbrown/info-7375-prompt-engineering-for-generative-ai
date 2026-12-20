@@ -239,6 +239,22 @@ def release_blockers(recheck: list[dict]) -> list[str]:
             + (f" ({r['reason']})" if r.get("reason") else "") for r in recheck if r.get("verdict") != "live"]
 
 
+def text_blockers(recheck: list[dict]) -> list[str]:
+    """Review finding 1 (Siddi, D22): "compare the current posting's text hash against the approved hash before release.
+    If they differ or the comparison cannot be completed, block the release and require a fresh proposal and approval."
+    """
+    out = []
+    for r in recheck:
+        now, approved = r.get("content_sha256_now"), r.get("content_sha256_approved")
+        if now is None or approved is None:
+            out.append(f"{r['key']}: its text could not be compared with the approved text (none on the board list now"
+                       f" or none approved), so the release is blocked")
+        elif now != approved:
+            out.append(f"{r['key']}: its text changed since approval (approved {approved[:12]}…, on the board now "
+                       f"{now[:12]}…)")
+    return out
+
+
 def changes(old: dict, new: dict) -> list[dict]:
     """What differs between two proposals' shortlisted evidence, posting by posting (§3b: show me what changed)."""
     def idx(p):

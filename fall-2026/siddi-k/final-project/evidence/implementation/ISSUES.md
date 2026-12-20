@@ -830,3 +830,36 @@ Finding 10 is split as Siddi asked:
 
 **Not done:** no fix yet. How each finding is addressed is Siddi's decision,
 asked next.
+
+## 27 · 04:09–04:12 ET · review finding 1 fixed: release compares the posting text
+
+D22: "compare the current posting's text hash against the approved hash before
+release. If they differ or the comparison cannot be completed, block the
+release and require a fresh proposal and approval."
+
+**Test first:** `tests/test_review_f1_release_text.py`. 4 of 5 failed before
+the fix (`19-f1-release-text-test-before-fix.txt`, commit `63fa6d6e`),
+including "a posting whose text changed since approval was released" (exit 0).
+
+**Fix:**
+- `js5/recheck.py` keeps the board list it already fetches (`list_postings`)
+  and records each shortlisted posting's approved hash and the hash of its
+  text on the board now (`text_sha256`, the same hash `proposal.py` uses).
+- `gate.text_blockers` blocks when they differ, or when either is missing.
+- `release` uses it next to the liveness blockers.
+
+**After** (`20-f1-release-text-after-fix.txt`): 5 of 5; full suite 135 tests
+OK.
+
+**The controlled failure, before and after:**
+- The original R3b release (23:45 ET, `5-recovery-console.txt`, unchanged)
+  released the posting.
+- Run again at 04:11 ET under the fix, with Siddi's approval still valid:
+  "release refused: stripe:8144196: its text changed since approval (approved
+  3ec2370e…, on the board now fe20e472…)", exit 1. `fe20e472…` is the hash of
+  the real "4+ years" text.
+
+**Limitation:** SmartRecruiters (Canva) board lists carry no text, so a
+shortlisted Canva posting is always blocked at release ("could not be
+compared"). That follows D22's rule; fetching its detail at release is not
+built.

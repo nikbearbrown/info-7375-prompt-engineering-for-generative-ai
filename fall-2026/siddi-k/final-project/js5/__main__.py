@@ -264,7 +264,7 @@ def main(argv=None) -> int:
     from . import recheck as rc
     rdir = _release_base(prop, a.run_id) / f"release-recheck-{now.strftime('%Y%m%dT%H%M%SZ')}"
     recs, list_errors = rc.recheck(prop, policy.check_write(rdir))
-    blockers = gate.release_blockers(recs)
+    blockers = gate.release_blockers(recs) + gate.text_blockers(recs)      # + review finding 1 (D22)
     policy.write_bytes(rdir / "recheck.json", (json.dumps({"at": gate._iso(now), "fingerprint": fp, "records": recs,
                        "board_list_errors": list_errors, "blockers": blockers}, indent=1, ensure_ascii=False)
                        + "\n").encode("utf-8"))
