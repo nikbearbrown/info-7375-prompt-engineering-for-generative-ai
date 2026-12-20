@@ -104,8 +104,11 @@ def audit_list(root, list_path):
                  and e.get("at") == listed.get("decided_at")]
     if bound:
         detail = "logged terminal decide bound to sha256 %s..." % file_sha[:16]
+    elif same_time and not any("decision_sha256" in e for e in same_time):
+        detail = ("a decide event at that time exists but records no decision hash (JS5's gate never logged one), "
+                  "so this file cannot be bound to it")
     elif same_time:
-        detail = "a decide event at that time exists, but no decision hash in it matches the file (%s...)" % (
+        detail = "a decide event at that time exists, but its decision hash does not match the file now (%s...)" % (
             (file_sha or "")[:16])
     else:
         detail = "NO decide event in the gate log for this decision: nobody decided through the gate"

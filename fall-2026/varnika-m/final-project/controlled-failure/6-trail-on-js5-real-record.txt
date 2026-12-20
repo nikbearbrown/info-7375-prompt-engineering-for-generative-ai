@@ -1,0 +1,10 @@
+Output of: python3 -m final.trail --root ../js5-gate-register-run   (run 2026-12-20 by Claude Code; needs the JS5 folder next to this one)
+
+FAIL approved/apply-later-2026-12-14T004551Z.json
+   ok   T1 proposal found; recomputed f7fa1cc0f5c7810c; list names f7fa1cc0f5c7810c
+   ok   T2 decision decision-f7fa1cc0f5c7.json, by Varnika M, at 2026-12-14T01:12:37+00:00
+   FAIL T3 a decide event at that time exists but records no decision hash (JS5's gate never logged one), so this file cannot be bound to it
+   ok   T4 written 3, approved in the decision 3, flagged among written none
+   ok   T5 re-check 2026-12-14T012158Z started 2026-12-14T01:21:58+00:00 (decided 2026-12-14T01:12:37+00:00, expires 2026-12-15T00:51:22+00:00): ab7e3425 ok, 6fe5515f ok, fb2d3222 ok
+   ok   T6 1 passed apply event(s) that wrote apply-later-2026-12-14T004551Z.json
+trail: 0 of 1 lists trace back to a logged terminal decision
