@@ -63,7 +63,9 @@ cd fall-2026/siddi-k/final-project
 
 **3. The tests** (offline, about a minute): `python -m unittest discover -s tests`
 Expect `Ran 211 tests ... OK`. With Windows' built-in ssh-keygen first on PATH, expect `OK (skipped=2)`: those two
-tests need Git for Windows' ssh-agent.
+tests need Git for Windows' ssh-agent. Some tests print lines such as `APPROVAL COUNTS: approved (test fixture)` or
+`released 1 postings -> runs/R/...` along the way. Those come from synthetic proposals in temporary folders and are
+expected; nothing is written to your copy's `runs/`.
 
 **4. The supervised run's proposal:** `python -m js5 show 2026-12-20T02-52-00Z`
 Expect 15 postings: 1 proposed, 3 refused, 11 deferred, and a RECONSIDERED list.
