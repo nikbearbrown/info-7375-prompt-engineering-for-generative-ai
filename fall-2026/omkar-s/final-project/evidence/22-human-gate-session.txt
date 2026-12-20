@@ -13,8 +13,10 @@
 # (confirmed by the refused send below). Safe outcome, but silent.
 #
 # Terminal transcript (as shown in the tab; first lines are the typed command, wrapped):
+# (Privacy edit, 2026-12-20: the shell prompt's user and computer name are replaced by [prompt];
+# nothing else in this file was changed.)
 
-omkarsalian@Omkars-MacBook-Air final-project % claude_run 'npm run -s
+[prompt] final-project % claude_run 'npm run -s
  clean && npm run -s agent -- --mailbox fixtures/dev > /dev/null && n
 pm run -s agent -- --mailbox fixtures/dev > /dev/null && npm run -s a
 gent -- --mailbox fixtures/dev && npm run gate -- review --approver "
