@@ -20,8 +20,9 @@ only): no caches, no settings, no `__pycache__`, nothing from my working copy.
 | fix | `dce6eb2` | `gtsql/policy.py` catches both exception types; `tools/stage_failure.py --as-v10` switches the v1.1 check off to reproduce the original failure; README updated (Python 3.9+, new commands) | git diff `dce6eb2` |
 | 2 | `dce6eb2` | **Every offline README step passed on both Python 3.9.6 and 3.13.7**: 38 tests OK, 6/6 wrong versions, 30/30 recompute, offline pipeline 10/10, original failure reproduced (FAIL, fan-out, 4.62×), stubborn fan-out → could_not_answer, recovery PASS with 0 disagreements, F1/F2 refused | [evidence/clean-clone/2-after-fix-dce6eb2.txt](evidence/clean-clone/2-after-fix-dce6eb2.txt) |
 
-**Note on hashes:** the transcripts are raw output and print the commit hashes from *before* I rebased onto the
-course repo (`99f3100` is now `c1d6b99`, `cb76fe2` is now `dce6eb2`); the code is identical.
+**Note on hashes:** the tests ran on commits `99f3100` and `cb76fe2`, which became `c1d6b99` and `dce6eb2` when I
+rebased onto the course repo (same code). The transcript files were renamed to the new hashes; their contents are
+unedited raw output.
 
 **Not covered by the clean-clone test:** the live Claude commands (they need a Claude Code login, which a stranger
 would bring themselves; they were run in my own session, see packet/07-evidence.md), Linux and Windows, and a human
