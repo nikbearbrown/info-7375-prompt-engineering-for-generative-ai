@@ -100,3 +100,28 @@ first: the new tests were run before each change (evidence/18a–21a) and after 
 
 The held-out results (E12, E13) were run before F1–F17 were acted on and were not re-run.
 **Predictions vs findings, and the Gap Account: PENDING (mine to write).**
+
+## Gap Account — ✍️ YOU
+<!-- Compare your 3 predictions with the 17 findings (hit / partial / miss). Then: why did you not
+foresee F1? Contingent miss (bad luck this time) or structural gap (something in how you planned)? -->
+
+## Decision: ship, narrow, defer or stop
+
+**Memo A (Claude):** [memo-a-claude.md](memo-a-claude.md) — Claude's comparison on six criteria,
+with a sensitivity analysis. Not the decision.
+
+**Memo B (mine) — ✍️ YOU**
+<!-- Your own comparison: which criteria matter most to you, where you agree or disagree with Memo A,
+and why. -->
+
+**Decision — ✍️ YOU**
+<!-- One of: ship / narrow / defer / stop, and one or two sentences on why. -->
+
+## Sign-off — ✍️ YOU
+- **Checked:**
+- **How:**
+- **Not checked:**
+- **Not claiming:**
+- **Cleared by:**
+- **Verbs:** <!-- the exact verbs you are willing to sign: e.g. "ran", "observed", "reviewed" — not "verified" for what you did not verify -->
+- **Signed or withheld:** <!-- your name and date, or "withheld" and why -->

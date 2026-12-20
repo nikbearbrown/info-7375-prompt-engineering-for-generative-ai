@@ -43,6 +43,9 @@
 - 2026-12-18 — ChatGPT helped reword my three audit predictions (`packet/audit-note.md`) after
   Claude's feedback. The first versions were mine.
 
+- 2026-12-20 — Claude wrote Memo A (`packet/memo-a-claude.md`), a comparison of ship / narrow /
+  defer / stop, at my request. The decision, Memo B and the sign-off are mine.
+
 ## Code contribution estimate (2026-12-18)
 About 1,950 lines of TypeScript in `src/`, `tests/`, `eval/`: written by Claude from my gate and test
 list. Lines typed by me: none so far. My contribution is the design decisions in `gate/`, which the
