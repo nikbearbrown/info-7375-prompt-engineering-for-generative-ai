@@ -115,6 +115,12 @@ run. A change to Python code alone (for example `js4/location.py`) would not
 be flagged. Filter v1.3 came with a new config file, so it would be. No
 held-out run had happened when v1.3 was added.
 
+*Update, 2026-12-20 (review finding 13, D22):* future final runs also
+record the SHA-256 of `js4/`, `js5/` and `check/` and are flagged when any of
+them changed (`db6d1ffe`). The one real final run (2026-12-20 02:40Z) was
+logged before this, without code hashes, so any later final run would be
+flagged as not clean. The held-out set has not been run again (D14).
+
 ## Unresolved limitations, left as they are (D13)
 
 Siddi, D13: "I don't want to make additional changes at this stage. Please document the missing analyst-related

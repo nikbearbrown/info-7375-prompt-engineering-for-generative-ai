@@ -1,0 +1,213 @@
+{
+ "_about": "Every factual claim evidence.md makes, each with the record that supports it. Written by Claude on 2026-12-20; checked by `python -m js5 claims`, which opens each record. A check shows only that the record says what the claim says. `kind` separates code inspection, fixture output, model output and human observation (the brief).",
+ "claims": [
+  {
+   "id": "C1",
+   "kind": "model output",
+   "text": "The development set, live, after the D07 fix: recall 0.67 (2 of 3 suitable live postings found).",
+   "check": {
+    "record": "evidence/evalset/dev-development-20261220T022221Z/results.json",
+    "type": "json_value",
+    "pointer": "/score/recall",
+    "equals": 0.6666666666666666
+   }
+  },
+  {
+   "id": "C2",
+   "kind": "model output (replayed)",
+   "text": "The same set with the first run's saved Claude judgments replayed: recall 1.00.",
+   "check": {
+    "record": "evidence/evalset/dev-development-20261220T022315Z-replay/results.json",
+    "type": "json_value",
+    "pointer": "/score/recall",
+    "equals": 1.0
+   }
+  },
+  {
+   "id": "C3",
+   "kind": "model output",
+   "text": "The held-out set's single final run: 10 of 10 gate outcomes correct.",
+   "check": {
+    "record": "evidence/evalset/heldout-final-20261220T024022Z/results.json",
+    "type": "json_value",
+    "pointer": "/score/correct",
+    "equals": 10
+   }
+  },
+  {
+   "id": "C4",
+   "kind": "model output",
+   "text": "The held-out set had only 2 suitable live postings, so its recall of 1.00 rests on 2 cases.",
+   "check": {
+    "record": "evidence/evalset/heldout-final-20261220T024022Z/results.json",
+    "type": "json_value",
+    "pointer": "/score/suitable_live",
+    "equals": 2
+   }
+  },
+  {
+   "id": "C5",
+   "kind": "human observation",
+   "text": "The held-out set was run once, as a final run.",
+   "check": {
+    "record": "evidence/evalset/heldout-runs.jsonl",
+    "type": "jsonl_count",
+    "where": {
+     "purpose": "final"
+    },
+    "equals": 1
+   }
+  },
+  {
+   "id": "C6",
+   "kind": "model output",
+   "text": "Supervised run A's gate evaluated 15 candidates.",
+   "check": {
+    "record": "runs/2026-12-20T02-52-00Z/js5/proposal.json",
+    "type": "json_value",
+    "pointer": "/evaluated",
+    "equals": 15
+   }
+  },
+  {
+   "id": "C7",
+   "kind": "model output",
+   "text": "Run A proposed 1 posting, refused 3 and deferred 11.",
+   "check": {
+    "record": "runs/2026-12-20T02-52-00Z/js5/proposal.json",
+    "type": "json_value",
+    "pointer": "/counts",
+    "equals": {
+     "propose": 1,
+     "refuse": 3,
+     "defer": 11,
+     "escalate": 0
+    }
+   }
+  },
+  {
+   "id": "C8",
+   "kind": "human observation",
+   "text": "Siddi signed a refusal of run A's proposal.",
+   "check": {
+    "record": "evidence/approvals/approvals.jsonl",
+    "type": "jsonl_count",
+    "where": {
+     "decision": "refuse",
+     "run_id": "2026-12-20T02-52-00Z"
+    },
+    "equals": 1
+   }
+  },
+  {
+   "id": "C9",
+   "kind": "human observation",
+   "text": "No real proposal has been approved.",
+   "check": {
+    "record": "evidence/approvals/approvals.jsonl",
+    "type": "jsonl_count",
+    "where": {
+     "decision": "approve"
+    },
+    "equals": 0
+   }
+  },
+  {
+   "id": "C10",
+   "kind": "model output",
+   "text": "Run B shortlisted the same posting Siddi had refused in run A.",
+   "check": {
+    "record": "runs/2026-12-20T04-34-57Z/js5/proposal.json",
+    "type": "json_value",
+    "pointer": "/shortlist",
+    "equals": [
+     "stripe:8379544"
+    ]
+   }
+  },
+  {
+   "id": "C11",
+   "kind": "human observation",
+   "text": "Siddi made exactly two signed approvals, both of seeded proposals, kept apart from the real register.",
+   "check": {
+    "record": "evidence/controlled-failure/approvals/approvals.jsonl",
+    "type": "jsonl_count",
+    "where": {
+     "decision": "approve",
+     "seeded": true
+    },
+    "equals": 2
+   }
+  },
+  {
+   "id": "C12",
+   "kind": "fixture output",
+   "text": "In the controlled failure, the independent check caught the reuse of R1's approval for R3.",
+   "check": {
+    "record": "evidence/controlled-failure/4-run-B-R3-trigger-console.txt",
+    "type": "contains",
+    "text": "CAUGHT: reuse risk"
+   }
+  },
+  {
+   "id": "C13",
+   "kind": "fixture output",
+   "text": "After review finding 1's fix, the R3b release was refused because the posting's text had changed since approval.",
+   "check": {
+    "record": "evidence/implementation/20-f1-release-text-after-fix.txt",
+    "type": "contains",
+    "text": "its text changed since approval"
+   }
+  },
+  {
+   "id": "C14",
+   "kind": "code inspection",
+   "text": "The independent review reported 14 findings.",
+   "check": {
+    "record": "evidence/audit/reviewer-findings.md",
+    "type": "contains",
+    "text": "### 14. Privacy"
+   }
+  },
+  {
+   "id": "C15",
+   "kind": "fixture output",
+   "text": "A fresh export of the folder alone, outside the repository, passed its 162 tests.",
+   "check": {
+    "record": "evidence/implementation/32-fresh-export-c52751e7.txt",
+    "type": "contains",
+    "text": "Ran 162 tests"
+   }
+  },
+  {
+   "id": "C16",
+   "kind": "fixture output",
+   "text": "After the Priority 3 items, 207 tests pass with Windows' ssh-keygen.",
+   "check": {
+    "record": "evidence/implementation/57-regression-after-priority-3.txt",
+    "type": "contains",
+    "text": "Ran 207 tests in 34.191s OK"
+   }
+  },
+  {
+   "id": "C16b",
+   "kind": "fixture output",
+   "text": "... and with Git's ssh-keygen.",
+   "check": {
+    "record": "evidence/implementation/57-regression-after-priority-3.txt",
+    "type": "contains",
+    "text": "With Git's ssh-keygen (OpenSSH_9.8p1): Ran 207 tests in 34.880s OK"
+   }
+  },
+  {
+   "id": "C17",
+   "kind": "fixture output",
+   "text": "While a throwaway ssh-agent held a passphrase-protected key, the agent's signing returned a signature with no passphrase typed (finding 10b).",
+   "check": {
+    "record": "evidence/implementation/50-f10b-agent-reproduction.txt",
+    "type": "contains",
+    "text": "returned a signature without any passphrase being typed"
+   }
+  }
+ ]
+}

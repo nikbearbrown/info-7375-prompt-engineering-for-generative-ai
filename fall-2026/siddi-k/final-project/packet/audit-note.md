@@ -230,6 +230,11 @@ the differences between the gate and checker documented clearly."
   checker and, since fix 3, `show` do).
 - **Not addressed in code:** 10b, now reproduced (above). Priority 3 findings 9, 12, 13 and 14 are done (table).
 
+## Gap Account
+
+*Not written yet. The brief asks for "what a reviewer of that kind could never reach". It is Siddi's to write, in
+Siddi's own words; Claude records it verbatim and adds nothing of its own.*
+
 ## Failed cases and limitations from the evaluation
 
 ### H10: both judges agreed, and both were wrong (Siddi, D14: a genuine limitation)
