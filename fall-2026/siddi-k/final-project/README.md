@@ -37,6 +37,64 @@ packet, STRANGER-RUN.md, the demo, FRICTIONAL.md and Siddi's sign-off and ship d
   `api.smartrecruiters.com`.
 - Run every command from this folder (`fall-2026/siddi-k/final-project/`).
 
+## First run on a clean machine
+
+For someone who did not build this (the brief's stranger run). Tested on Windows 11 only; macOS and Linux have not
+been tried.
+
+**1. Install, or check you have:**
+- **Python 3.13:** `python --version` should print `Python 3.13.x`. On Windows, if it says "Python was not found", that
+  is the Microsoft Store stub: install Python from python.org and tick "Add python.exe to PATH". Older versions were
+  not tested. On macOS or Linux, type `python3` wherever this README says `python`.
+- **OpenSSH `ssh-keygen`:** `ssh-keygen -?` should print its usage. Windows 10/11 include it; so does Git for Windows.
+- **Nothing else** for steps 3–9. Claude Code is needed only for the optional live run in step 10.
+
+**2. Get the folder:**
+- **From the submitted zip:** extract `Kommuri_Siddi_INFO7375_FinalProject.zip` and open a terminal in the
+  `final-project` folder it contains.
+- **Or from GitHub**, once it is pushed: a sparse clone fetches only this folder.
+
+```bash
+git clone --filter=blob:none --sparse --branch siddi-k/final-project https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai.git info7375
+cd info7375
+git sparse-checkout set fall-2026/siddi-k/final-project
+cd fall-2026/siddi-k/final-project
+```
+
+**3. The tests** (offline, about a minute): `python -m unittest discover -s tests`
+Expect `Ran 211 tests ... OK`. With Windows' built-in ssh-keygen first on PATH, expect `OK (skipped=2)`: those two
+tests need Git for Windows' ssh-agent.
+
+**4. The supervised run's proposal:** `python -m js5 show 2026-12-20T02-52-00Z`
+Expect 15 postings: 1 proposed, 3 refused, 11 deferred, and a RECONSIDERED list.
+
+**5. Does an approval count?** `python -m js5 check 2026-12-20T02-52-00Z`
+Expect `NO VALID APPROVAL` and exit code 1: Siddi refused this proposal.
+
+**6. The independent check:** `python check/fingerprint_check.py runs/2026-12-20T02-52-00Z/js5/proposal.json`
+Expect `NO APPROVAL names this proposal` and exit code 1.
+
+**7. The gate refusing a release:** `python -m js5 release 2026-12-20T02-52-00Z`
+Expect `release refused`. A new line appears in `evidence/refusals.jsonl` in your copy.
+
+**8. The development set, with saved Claude judgments (no live calls):**
+`python -m js5 evalset --set dev --replay evidence/evalset/dev-development-20261220T001847Z`
+Expect `recall 1.00` and `correct 10/10`. It writes a new folder under `evidence/evalset/` in your copy.
+
+**9. The documents' links and claims:** `python -m js5 links` then `python -m js5 claims`
+Expect `0 not OK`, then every claim `SUPPORTED`.
+
+**10. Optional: a live run** (needs Claude Code installed and logged in, and network access). It calls the three job
+boards and makes up to 200 Claude calls, which use your Claude Code usage:
+- if `claude` is not on PATH, set `CLAUDE_BIN` to the full path of the `claude` executable;
+- run `python -m js4 run`, and note the run id it prints;
+- then `python -m js5 propose <that run id>`.
+
+You cannot sign: only Siddi's key is in `config/allowed_signers`. A signature from any other key is refused and
+logged.
+
+Note what you ran, what you saw, and where you got stuck: Siddi writes that up in STRANGER-RUN.md.
+
 ## Commands
 
 Offline (no network, no Claude); these work from a fresh clone:
