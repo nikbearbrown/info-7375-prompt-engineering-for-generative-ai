@@ -117,6 +117,8 @@ change goes into the list at the end and the tests follow.
 - **R11. Tools the policy does not classify.** A tool that is not described in the policy file (for
   example a third-party server's tool) might send data anywhere, so every call to it waits for a yes,
   after the tool itself has been approved.
+  **Confirmed by Shreyash on 2026-12-19:** "For R11, I agree that every QuickNotes call should need my
+  approval, even if the tool was previously approved." ([../inputs/heldout-confirmation-2026-12-19.md](../inputs/heldout-confirmation-2026-12-19.md))
 
 ## What this contract does not promise
 
@@ -129,6 +131,8 @@ through the firewall are outside it.
 
 ## Changes
 
+- **2026-12-19: R11 confirmed by Shreyash.** No change to the rule or its tests; his words are quoted
+  under R11. The other readings are still unconfirmed.
 - **2026-12-16: R9 reworded to match the code (FP-CP12).** The first wording said a refused call
   "stays refused", with no end. Since v0 (FP-CP07), the code has kept a refusal, and a spent yes,
   for the 5-minute lifetime after the answer. After that, the same call asks again. No test
