@@ -17,11 +17,11 @@ are as observed; each one can be re-run. Grouped by kind, because each kind supp
 ## B. Offline, deterministic (anyone can repeat these)
 
 ```bash
-python3 -m unittest discover -s tests -t .        # Ran 158 tests ... OK  (122 JS2, 16 JS5, 18 final, 2 F9)
+python3 -m unittest discover -s tests -t .        # Ran 166 tests ... OK  (122 JS2, 16 JS5, 18 final, 2 F9, 8 review fixes)
 python3 -m final.controlled_failure               # outcome: 1_js5_wrote true, 2_trail_failed [T3],
                                                   #   3a_failed [A1b, A1a], 3b_failed [A1a], 4_written true, 4_trail_passed true
 python3 -m final.evaluate 2026-12-20T200432Z      # writes eval/RESULTS.md (pass lines below)
-python3 -m final.claims                           # 15 of 15 claims recomputed and equal to what the packet states
+python3 -m final.claims                           # 16 of 16 claims recomputed and equal to what the packet states
 python3 -m js5.links                              # in the repo: every relative link points to a file that exists
 python3 check_run.py jobs/runs/2026-12-20T200432Z.json   # Verdict: the run's claim is SUPPORTED (8 of 8 checks)
 python3 -m final.trail                            # trail: no written list in final-project/approved/ (nothing to audit)
