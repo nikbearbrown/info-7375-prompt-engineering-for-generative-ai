@@ -87,7 +87,7 @@ def run_checks(fields: dict, ocr_text: str) -> tuple[Parsed, list[str]]:
     bad_quotes = []
     for name, f in fields.items():                                       # check 1
         v, q = f.get("value", "").strip(), f.get("quote", "").strip()
-        if not v:
+        if not v or name == "on_basic_service":   # a yes/no judgment, not printed text
             continue
         if not q or normalize(q) not in text or normalize(v) not in normalize(q):
             bad_quotes.append(name)

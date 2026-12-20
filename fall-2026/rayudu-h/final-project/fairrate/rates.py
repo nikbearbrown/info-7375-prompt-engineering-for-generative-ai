@@ -18,11 +18,12 @@ from . import ROOT
 TABLE = ROOT / "data" / "rate_table.csv"
 CENT = Decimal("0.01")
 
-ZONES = {  # words that identify each zone on a bill -> zone id
-    "national_grid": ("national grid", "massachusetts electric"),
-    "eversource_east": ("nstar",),
+ZONES = {  # words that identify each zone on a bill -> zone id. Checked in this order: most specific first,
+    # because "Western Massachusetts Electric" (Eversource West) contains "Massachusetts Electric" (National Grid).
     "eversource_west": ("western massachusetts electric", "wmeco"),
+    "eversource_east": ("nstar",),
     "unitil": ("unitil", "fitchburg gas"),
+    "national_grid": ("national grid", "massachusetts electric"),
 }
 
 

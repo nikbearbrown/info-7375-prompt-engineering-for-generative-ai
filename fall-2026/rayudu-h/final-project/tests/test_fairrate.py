@@ -1,0 +1,308 @@
+"""Fair Rate tests: no API key, no network. A fake client stands in for Claude."""
+from __future__ import annotations
+
+import datetime as dt
+import json
+from datetime import date
+from decimal import Decimal
+from pathlib import Path
+
+import pytest
+
+from fairrate import ROOT, checks, explain, gates, generator, model, rates, reader
+from fairrate.controller import Run
+from fairrate.gates import Approval, Decision, accept_as_read, fingerprint
+from fairrate.policy import Policy, Refused
+
+ROWS = rates.load()
+
+
+# ---------- a known bill (the film's example) ----------
+
+SPEC = {"id": "X1", "zone": "national_grid", "kind": "regular", "utility": generator.UTILITY_LINE["national_grid"],
+        "customer": "SAM PLE", "street": "12 Sample Street", "city": "Worcester, MA 01601", "account": "12345-67890",
+        "start": "2026-07-17", "end": "2026-08-15", "kwh": 600, "supplier": "Example Energy",
+        "supplier_phone": "1-800-555-0100", "price": "0.21000", "printed_charge": "126.00"}
+
+
+def fields_for(spec=SPEC, **override):
+    f = {
+        "utility": spec["utility"], "rate_class": "R-1 Residential",
+        "billing_start": "Jul 17, 2026", "billing_end": "Aug 15, 2026", "kwh": "600",
+        "supplier_name": spec["supplier"], "supplier_phone": spec["supplier_phone"],
+        "supplier_price": "$0.21000", "supply_charge": "$126.00", "on_basic_service": "no",
+    }
+    quotes = {"utility": spec["utility"], "rate_class": "Rate: R-1 Residential",
+              "billing_start": "Billing period: Jul 17, 2026 to Aug 15, 2026",
+              "billing_end": "Billing period: Jul 17, 2026 to Aug 15, 2026",
+              "kwh": "Generation Charge 600 kWh x $0.21000", "supplier_name": "Supplier: Example Energy",
+              "supplier_phone": "Supplier phone: 1-800-555-0100", "supplier_price": "Generation Charge 600 kWh x $0.21000",
+              "supply_charge": "$126.00", "on_basic_service": ""}
+    out = {k: {"value": v, "quote": quotes[k] if k != "on_basic_service" else ""} for k, v in f.items()}
+    out["on_basic_service"] = {"value": "no", "quote": ""}
+    for k, v in override.items():
+        out[k] = v
+    return out
+
+
+@pytest.fixture
+def bill(tmp_path):
+    p = tmp_path / "X1.pdf"
+    generator.draw_pdf(SPEC, p)
+    return p
+
+
+class FakeClient:
+    """Returns scripted replies in order: dicts (JSON) or strings (raw text)."""
+
+    def __init__(self, replies):
+        self.replies, self.sent = list(replies), []
+
+    def call(self, kind, system, user, schema):
+        self.sent.append((kind, user))
+        r = self.replies.pop(0) if self.replies else {}
+        text = r if isinstance(r, str) else json.dumps(r)
+        return model.Reply(text, "fake", 10, 10, "0", True, "fake-key", "end_turn")
+
+
+def run_with(bill, replies, gate1=None, gate2=None, tmp=None, clock=None):
+    fake = FakeClient(replies)
+    g1 = gate1 or (lambda m, fp, pol: accept_as_read(pol))
+    g2 = gate2 or (lambda v, fp, b, pol: accept_as_read(pol, v["flagged"]))
+    kw = {"clock": clock} if clock else {}
+    run = Run(bill, lambda pol: fake, g1, g2, eval_mode=True, runs_root=tmp, keep_bill=True, **kw)
+    return run, run.execute(), fake
+
+
+# ---------- calculator and answer keys ----------
+
+def test_calculator_matches_the_hand_answer():
+    basic, lines = rates.basic_cost(ROWS, "national_grid", date(2026, 7, 17), date(2026, 8, 15), Decimal(600))
+    assert basic == Decimal("97.48")                       # 15 days at 0.15372 + 14 days at 0.17185, of 600 kWh / 29
+    assert [l["days"] for l in lines] == [15, 14]
+
+
+def test_exact_half_cent_rounds_up():
+    # P008's case: exact 120.295 must round to 120.30 (one rounding, half-up, at the end)
+    assert rates.cents(Decimal("120.295")) == Decimal("120.30")
+
+
+def test_days_without_a_price_are_named():
+    with pytest.raises(rates.NoPrice) as e:
+        rates.basic_cost(ROWS, "unitil", date(2026, 1, 20), date(2026, 2, 18), Decimal(500))
+    assert e.value.days[0] == date(2026, 1, 20)
+
+
+def test_answer_keys_agree_with_the_calculator_on_every_bill():
+    n = 0
+    for s in ("practice", "test"):
+        for line in open(ROOT / "bills" / s / "keys.jsonl"):
+            k = json.loads(line)
+            if k["expect"]["outcome"] != "done":
+                continue
+            calc, _ = rates.basic_cost(ROWS, k["zone"], date.fromisoformat(k["start"]), date.fromisoformat(k["end"]),
+                                       Decimal(k["kwh"]))
+            assert str(calc) == k["expect"]["basic_cost"], k["id"]
+            n += 1
+    assert n >= 180
+
+
+def test_test_set_matches_its_seal():
+    assert generator.verify_seal() == []
+
+
+def test_zone_from_the_utility_line():
+    assert rates.zone_of("Eversource (NSTAR Electric Company)") == "eversource_east"
+    assert rates.zone_of("Eversource (Western Massachusetts Electric Company)") == "eversource_west"
+    assert rates.zone_of("Consolidated Edison Company of New York") is None
+
+
+# ---------- masking ----------
+
+def test_masking_removes_name_address_and_account_on_every_pdf_bill():
+    leaks = []
+    for s in ("practice", "test"):
+        for line in open(ROOT / "bills" / s / "keys.jsonl"):
+            k = json.loads(line)
+            if not k["file"].endswith(".pdf"):
+                continue
+            text, _ = reader.extract_text(ROOT / "bills" / s / k["file"])
+            masked, _ = reader.mask(text)
+            leaks += [(k["id"], x) for x in (k["customer"], k["street"], k["city"], k["account"]) if x.lower() in masked.lower()]
+    assert leaks == []
+
+
+def test_masking_survives_ocr_debris():
+    masked, applied = reader.mask("Unitil (Fitchburg Gas)\nSAM AVERY\n| 43 Birch Way\ni Lunenburg, MA 01462\n| Acct No. 5970-259105")
+    assert "SAM AVERY" not in masked and "Birch" not in masked and "01462" not in masked and "5970" not in masked
+
+
+# ---------- checks and Hemanth's C1 rules ----------
+
+def test_clean_form_passes_all_checks(bill):
+    text, _ = reader.extract_text(bill)
+    parsed, failed = checks.run_checks(fields_for(), text)
+    assert failed == [] and parsed.zone == "national_grid" and parsed.kwh == Decimal(600)
+
+
+def test_rule_2_flags_a_charge_that_does_not_add_up(bill):
+    text, _ = reader.extract_text(bill)
+    f = fields_for(kwh={"value": "800", "quote": "Generation Charge 600 kWh x $0.21000"})
+    _, failed = checks.run_checks(f, text)
+    assert "2_kwh_times_price_not_charge" in failed
+    assert checks.decide(failed, rereads_used=1)[0] == "gate2"
+
+
+def test_rules_map_each_check_to_hemanths_action():
+    assert checks.decide(["4_utility_not_massachusetts"], 0) == ("out_of_scope", [])
+    assert checks.decide(["5_required_field_missing"], 0) == ("cant_verify", [])
+    assert checks.decide(["6_no_supplier"], 0) == ("already_basic", [])
+    assert checks.decide(["1_quote_not_in_text"], 0) == ("reread", [])           # rule 1: re-read once
+    assert checks.decide(["1_quote_not_in_text"], 1) == ("gate2", ["quotes"])    # ...then flag it
+    assert checks.decide(["3_date_problem"], 0) == ("reread", [])                # rule 3: re-read once
+    assert checks.decide(["3_date_problem"], 1)[1] == ["billing_start", "billing_end"]
+
+
+def test_cents_prices_are_normalized():
+    assert checks.parse_price("21.000 cents/kWh") == Decimal("0.21")
+    assert checks.parse_price("$0.21000") == Decimal("0.21000")
+
+
+# ---------- the gates (the five tests Hemanth accepted on Dec 19) ----------
+
+def test_gate1_change_one_character_after_approval_is_refused(tmp_path):
+    pol = Policy(tmp_path)
+    a = Approval("gate1", fingerprint("masked text"), Decision("approve", "person"))
+    a.require(fingerprint("masked text"), pol)
+    with pytest.raises(Refused):
+        a.require(fingerprint("masked text!"), pol)
+
+
+def test_gate2_change_one_number_after_approval_is_refused(tmp_path):
+    pol = Policy(tmp_path)
+    view = gates.gate2_view(fields_for(), [])
+    a = Approval("gate2", fingerprint(view), Decision("approve", "person"))
+    changed = gates.gate2_view(fields_for(kwh={"value": "601", "quote": "x"}), [])
+    with pytest.raises(Refused):
+        a.require(fingerprint(changed), pol)
+
+
+def test_accept_as_read_outside_evaluation_is_refused(tmp_path):
+    with pytest.raises(Refused):
+        accept_as_read(Policy(tmp_path, eval_mode=False))
+
+
+def test_deferred_run_older_than_12_hours_is_deleted_and_cannot_resume(bill, tmp_path):
+    g1 = lambda m, fp, pol: Decision("defer", "person")
+    run, res, fake = run_with(bill, [], gate1=g1, tmp=tmp_path)
+    assert res.outcome == "deferred" and fake.sent == []
+    later = dt.datetime.now() + dt.timedelta(hours=12, minutes=1)
+    assert gates.purge_expired(tmp_path, now=later) == [res.run_id]
+    with pytest.raises(Refused):
+        gates.check_resumable(tmp_path, res.run_id, Policy(tmp_path / res.run_id), now=later)
+
+
+def test_fix_at_gate2_rechecks_and_needs_a_new_approval(bill, tmp_path):
+    calls = {"n": 0}
+
+    def g2(view, fp, b, pol):
+        calls["n"] += 1
+        return Decision("fix", "person", "supply_charge", "$126.00") if calls["n"] == 1 else Decision("approve", "person")
+    # the model picked the wrong line: delivery's total instead of supply's (the quote IS on the bill)
+    wrong = fields_for(supply_charge={"value": "$104.80", "quote": "Total Delivery Services $104.80"})
+    run, res, _ = run_with(bill, [wrong, {"explanation": "x"}], gate2=g2, tmp=tmp_path)
+    recs = [json.loads(l) for l in open(tmp_path / res.run_id / "approvals.jsonl")]
+    g2recs = [r for r in recs if r["gate"] == "gate2"]
+    assert [r["choice"] for r in g2recs] == ["fix", "approve"]
+    assert g2recs[0]["fingerprint"] != g2recs[1]["fingerprint"]
+    assert res.outcome == "done" and res.claims["basic_cost"] == "97.48"
+
+
+# ---------- the controller: exits and budgets ----------
+
+def test_done_matches_the_hand_answer(bill, tmp_path):
+    words = {"explanation": "Your supplier charged $126.00. Basic service would have cost $97.48. You paid $28.52 more."}
+    run, res, fake = run_with(bill, [fields_for(), words], tmp=tmp_path)
+    assert res.outcome == "done"
+    assert (res.claims["supplier_cost"], res.claims["basic_cost"], res.claims["difference"]) == ("126.00", "97.48", "28.52")
+    assert "How to switch back" in res.answer and "1-800-322-3223" in res.answer
+
+
+def test_gate1_refusal_sends_nothing(bill, tmp_path):
+    run, res, fake = run_with(bill, [fields_for()], gate1=lambda m, fp, pol: Decision("refuse", "person"), tmp=tmp_path)
+    assert res.outcome == "refused" and fake.sent == []
+
+
+def test_only_masked_text_is_sent(bill, tmp_path):
+    run, res, fake = run_with(bill, [fields_for(), {"explanation": "ok"}], tmp=tmp_path)
+    form_user = fake.sent[0][1]
+    for secret in ("SAM PLE", "12 Sample Street", "Worcester, MA 01601", "12345-67890"):
+        assert secret not in form_user
+    words_user = fake.sent[1][1]
+    assert "Sample" not in words_user and "Generation Charge" not in words_user   # wording gets numbers only
+
+
+def test_unreadable_reply_rereads_once_then_cant_verify(bill, tmp_path):
+    run, res, _ = run_with(bill, ["not json", "still not json"], tmp=tmp_path)
+    assert res.outcome == "cant_verify" and res.calls == 2
+
+
+def test_invented_number_is_redrafted_then_template(bill, tmp_path):
+    lie = {"explanation": "You'd save $340 a year by switching."}
+    run, res, _ = run_with(bill, [fields_for(), lie, lie, lie], tmp=tmp_path)
+    assert res.outcome == "done" and res.calls == 4                 # 4-call cap: 1 form + 3 wording
+    assert "$340" not in res.answer and "$97.48" in res.answer       # the template took over
+
+
+def test_time_budget_stops_the_run(bill, tmp_path):
+    t = {"now": 0.0}
+
+    def clock():
+        t["now"] += 20.0
+        return t["now"]
+    run, res, _ = run_with(bill, [fields_for(), {"explanation": "ok"}], tmp=tmp_path, clock=clock)
+    assert res.outcome == "over_budget" and "time" in res.detail
+
+
+def test_flagged_form_without_a_person_ends_cant_verify(bill, tmp_path):
+    wrong = fields_for(supply_charge={"value": "$104.80", "quote": "Total Delivery Services $104.80"})
+    run, res, _ = run_with(bill, [wrong], tmp=tmp_path)
+    assert res.outcome == "cant_verify" and "supply_charge" in res.flagged
+
+
+def test_other_state_is_out_of_scope(bill, tmp_path):
+    f = fields_for(utility={"value": "Consolidated Edison Company of New York", "quote": "x"})
+    run, res, _ = run_with(bill, [f], tmp=tmp_path)
+    assert res.outcome == "out_of_scope"
+
+
+def test_no_supplier_is_already_basic(bill, tmp_path):
+    f = fields_for(supplier_name={"value": "", "quote": ""}, supplier_price={"value": "", "quote": ""},
+                   on_basic_service={"value": "yes", "quote": "Basic Service"})
+    run, res, _ = run_with(bill, [f], tmp=tmp_path)
+    assert res.outcome == "already_basic"
+
+
+# ---------- policy, verifier, replay ----------
+
+def test_policy_refuses_writes_outside_the_run_and_other_hosts(tmp_path):
+    pol = Policy(tmp_path / "run1")
+    with pytest.raises(Refused):
+        pol.check_write(tmp_path / "elsewhere.txt")
+    with pytest.raises(Refused):
+        pol.check_host("example.com")
+    assert pol.check_host("api.anthropic.com") == "api.anthropic.com"
+
+
+def test_verifier_catches_invented_numbers_and_percentages():
+    claims = {"supplier_cost": "126.00", "basic_cost": "97.48", "difference": "28.52", "kwh": "600", "days": 29}
+    assert explain.verify_numbers("You paid $28.52 more over 29 days for 600 kWh.", claims) == []
+    assert explain.verify_numbers("You'd save $340 a year, 23% less.", claims) == ["$340", "23%"]
+    full = dict(claims, start="2026-07-17", end="2026-08-15")
+    assert explain.verify_numbers(explain.template(full), claims) == []
+
+
+def test_replay_without_a_saved_answer_needs_live(tmp_path):
+    c = model.ClaudeClient(Policy(tmp_path), live=False, model="claude-opus-5-5")
+    with pytest.raises(model.NoReplay):
+        c.call("form", "system", "a request nobody saved " + str(tmp_path), model.FORM_SCHEMA)
