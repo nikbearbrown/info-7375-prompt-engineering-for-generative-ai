@@ -40,10 +40,7 @@ def _safe(text: str, key: str | None = None) -> str:
     if key:
         for spelling in (str(Path(key)), Path(key).as_posix(), key):
             text = text.replace(spelling, Path(key).name)
-    home = Path.home()
-    for spelling in (str(home), home.as_posix()):
-        text = text.replace(spelling, "~")
-    return text
+    return signing.scrub(text)          # quoted paths in any spelling, and the home folder (follow-up to finding 7)
 
 
 def _refused(prop: dict, action: str, target: str, reason: str, key: str | None = None) -> int:

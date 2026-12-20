@@ -11,6 +11,7 @@ Changing any of them breaks the signature.
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import subprocess
 import tempfile
@@ -56,6 +57,19 @@ def payload(rec: dict) -> bytes:
                       separators=(",", ":")).encode("utf-8")
 
 
+def scrub(text: str) -> str:
+    """Text without private folder paths, for messages and the refusal log (review finding 7, D22: "without exposing
+    sensitive information"). Any quoted path, in any spelling ssh-keygen prints it (doubled backslashes included),
+    becomes its file name; the home folder in its other spellings becomes ~."""
+    text = re.sub(r'"(?:[^"]*[\\/])?([^"\\/]+)"', r'"\1"', str(text))
+    home = Path.home()
+    posix = home.as_posix()
+    msys = f"/{posix[0].lower()}{posix[2:]}" if len(posix) > 2 and posix[1] == ":" else posix
+    for spelling in (str(home).replace("\\", "\\\\"), str(home), posix, msys):
+        text = text.replace(spelling, "~")
+    return text
+
+
 PASSPHRASE_REFUSED = "incorrect passphrase"     # what ssh-keygen says when a protected key is read with an empty one
 
 
@@ -74,7 +88,7 @@ def key_is_encrypted(key_path) -> bool:
     if PASSPHRASE_REFUSED in said.lower():
         return True
     first = said.splitlines()[0] if said else f"exit code {r.returncode}, no message"
-    first = first.replace(str(key), key.name).replace(key.as_posix(), key.name)     # no home-folder path in the message
+    first = scrub(first.replace(str(key), key.name).replace(key.as_posix(), key.name))   # no folder path (finding 7)
     raise SigningRefused(f"cannot tell whether {key.name} is a passphrase-protected private key, so nothing is signed "
                          f"(ssh-keygen said: {first})")
 

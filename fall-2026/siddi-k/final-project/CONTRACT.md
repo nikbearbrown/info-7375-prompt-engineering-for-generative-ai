@@ -393,11 +393,12 @@ Built by `python tests/contract_inventory.py` from the test files and git; check
 | `tests/test_review_f4_expiry.py` | 5 | 0 | 0 | 5 |
 | `tests/test_review_f5_self_contained.py` | 8 | 0 | 0 | 8 |
 | `tests/test_review_f6_checker_revokes.py` | 5 | 0 | 0 | 5 |
+| `tests/test_review_f7_no_private_paths.py` | 3 | 0 | 0 | 3 |
 | `tests/test_review_f7_refusals_logged.py` | 6 | 0 | 0 | 6 |
 | `tests/test_review_f8_not_recorded.py` | 7 | 0 | 0 | 7 |
 | `tests/test_seeded_separation.py` | 4 | 0 | 0 | 4 |
 | `tests/test_years_gate.py` | 9 | 9 | 0 | 0 |
-| **Total** | **198** | **37** | **83** | **78** |
+| **Total** | **201** | **37** | **83** | **81** |
 
 Tests added after implementation began, with the commit that first added each (date, ET):
 
@@ -464,6 +465,9 @@ Tests added after implementation began, with the commit that first added each (d
 | `test_review_f6_checker_revokes.py` | `TheCheckerHonoursRevokesAndHolds.test_a_signed_revoke_is_permanent_even_after_a_newer_approval` | `91b9408c 12-20 04:19` |
 | `test_review_f6_checker_revokes.py` | `TheCheckerHonoursRevokesAndHolds.test_an_unsigned_hold_fails_the_checker_as_it_fails_the_gate` | `91b9408c 12-20 04:19` |
 | `test_review_f6_checker_revokes.py` | `TheCheckerHonoursRevokesAndHolds.test_a_signed_approval_made_after_the_hold_releases_it_in_both` | `91b9408c 12-20 04:19` |
+| `test_review_f7_no_private_paths.py` | `NoFolderPathInRefusals.test_the_key_check_message_names_the_file_only` | `7ed92024 12-20 07:04` |
+| `test_review_f7_no_private_paths.py` | `NoFolderPathInRefusals.test_the_message_is_clean_when_given_a_path_in_another_spelling` | `7ed92024 12-20 07:04` |
+| `test_review_f7_no_private_paths.py` | `NoFolderPathInRefusals.test_the_refusal_log_has_no_folder_path` | `7ed92024 12-20 07:04` |
 | `test_review_f7_refusals_logged.py` | `BlockedActionsAreLogged.test_a_release_without_a_counting_approval_is_logged` | `adcab068 12-20 06:38` |
 | `test_review_f7_refusals_logged.py` | `BlockedActionsAreLogged.test_a_release_blocked_by_the_recheck_is_logged` | `adcab068 12-20 06:38` |
 | `test_review_f7_refusals_logged.py` | `BlockedActionsAreLogged.test_signing_an_expired_proposal_is_logged` | `adcab068 12-20 06:38` |
