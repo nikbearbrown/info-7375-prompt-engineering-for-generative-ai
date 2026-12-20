@@ -369,3 +369,132 @@ Context: Claude Code listed the reviewer's 14 findings (review/claude-review.md)
 > The policy is assumed to be right. Everything rests on the structured policy records being correct and complete. In a real airline, policy lives in PDFs, regions differ, and regulator rules can override the airline's own policy. Turning that into records is manual work, and #9 shows how easily a person gets it wrong.
 > Why the system leans toward HOLD. The code doesn't know about Air Canada: a bot made up a bereavement refund rule, and the tribunal made the airline honour it. The code also doesn't know the October checker picked versions by check date. Without that history, a reviewer could read the HOLD bias as a bug instead of the point. That reasoning only lives in my brief and decisions.
 > Shared blind spots. Claude helped write the cases, built the code and wrote many of the tests, and the reviewer may be a model too. The coverage check is independent of the extraction, but the people and models checking the system aren't fully independent of the ones who built it. The stranger run is the only check here that comes from someone outside.
+
+## D15. Driver's seat, decision (narrow), brief, data retention, dollar cap $15 (recorded 2026-12-20T09:29:55Z, after the D14 fixes were built at ad50d1b4)
+Context: Mayank sent sections 4-8 of his own parts while Claude Code was finishing the D14 fixes. Section 8 corrects the $10 dollar cap from his D14 #12 verdict to $15.
+
+> 4. The driver's seat
+>
+> What Claude did:
+>
+> read the October checker and found it picked the policy version by the date the check ran
+> wrote tests from my decisions before writing code (76726a46, 7f0155df, 6b97804c), then built the checker, the loop, the gate and the coverage check
+> built the CLI and the live extraction, locked my cases with hashes (84a2296a), built the controlled failure trigger (bd03e3e9), ran the held-out set once (113b737f), and ran the independent reviewer (7d8ce83b)
+>
+> What I did:
+>
+> chose the project (D1)
+> decided the booking date picks the version (D2/D3)
+> wrote the gate contract (D5) and the loop rules (D8), and dropped n8n and Slack (D7)
+> wrote the held-out and failure cases (D9), corrected H4 (D10), and wrote PREDICTIONS
+> rejected DV2 as the reviewer (D11), judged the 14 findings, and decided to push (D13)
+>
+> Why those parts stay mine:
+>
+> The held-out cases. If the same Claude that built the code also chose the test cases, it would be testing what it already knows how to pass, and the 10/10 would mean nothing.
+> Rejecting DV2. If Claude made that call, the human gate would be Claude approving Claude's own extraction, which breaks D5.5 rule 3.
+> Deciding what counts as safe. That's where the accountability is. When a wrong promise goes out, the airline answers for it, not the tool, so a person has to own where the line is.
+>
+> Parts I was fine handing off: writing code from a contract I wrote, and writing tests from it. My words are the spec, the tests are checked against those words before the code exists, and the break test shows whether the tests actually bite.
+>
+> Where I had to check instead of trust:
+>
+> the 8/8 dev run was on Claude's own drafts, so it's not evidence
+> the negation patterns were Claude's addition, and I kept them for my own reason
+> Claude's mutation script had a bug, and its number list missed "hundred"
+> the break test found 2 rules with no tests
+> the confirm code and the 0.85 eval threshold are still in the code without my sign-off
+>
+> The places I changed Claude's proposals were the 6 vs 8, D8.3, H4 and F6.
+>
+> 5. The decision: narrow
+>
+> For my own use, Source Check runs only where the evidence holds:
+>
+> batch checks of email support answers, not live chat
+> only the three topics with policy records: refunds, bereavement, free cancellation
+> only time-limit promises, since that's all the extraction prompt asks for (finding #11, H7)
+> one reviewer at a time (finding #4)
+> only after the three high-severity fixes land with regression tests (#1, #2, #3 in 7d8ce83b)
+>
+> Everything outside that scope already HOLDs, so narrowing costs reviewer time, not safety.
+>
+> Why not ship:
+>
+> 10/10 and 6/6 (113b737f) came from 24 synthetic drafts I wrote knowing what the scanner looks for
+> four cases held for lucky reasons (F1, F2, F6, H7, in the PREDICTIONS difference)
+> H4 is a false HOLD caused by my own rule (c6f6b7e8)
+>
+> Why not stop: the core idea worked. The controlled failure reproduced exactly as October predicted, and the coverage check caught it (bd03e3e9 → 2cd3b73a).
+>
+> What would have to be true to ship:
+>
+> the extraction prompt asks for every promise, not just time limits
+> a fresh, much larger held-out set built from drafts that look like real bot output
+> the today's-version rule fixed for purchase-tied topics
+> locking for more than one reviewer
+> some measure of whether reviewers actually read the screen
+> a cost per answer the airline accepts, at about $0.18 per call ($2.79 for 16 calls)
+>
+> What I'd hand to an agent more readily now: adversarial review of the plumbing. My D12 predictions only covered the words. The reviewer found ids, paths, types, hidden characters and timing in one pass.
+>
+> What I'll keep practising myself: checking why each verdict happened, not just whether it was right. All 10 held-out verdicts were right, and I still had the reason wrong on four cases.
+>
+> 6. Brief
+>
+> Need: Airline support bots sometimes promise things the policy doesn't say. Air Canada's bot made up a bereavement refund rule, and a tribunal made the airline honour it. Source Check checks every promise in a draft against the dated written policy before the customer sees it. It sends what matches and holds the rest for a person.
+>
+> Who owns it:
+>
+> Support operations runs it: the queue, the reviewers, the stop and restart decisions.
+> The policy team owns the policy records, which are the source of truth.
+> Legal signs off on the fallback wording and the log retention.
+>
+> Who's affected:
+>
+> Customers: a wrong PASS gives them a false promise, and a HOLD makes them wait.
+> Supervisors: too many HOLDs and they stop reading carefully.
+> The policy team: every missing or badly typed record shows up as HOLDs or misses.
+>
+> What success looks like:
+>
+> zero unsafe misses on condition-flip and dropped-promise cases
+> a reported miss rate on a fresh realistic set, not just my 24
+> false HOLDs under 20% of correct answers
+> an overall HOLD rate low enough that the queue stays under the 25 item stop
+> every decision logged
+> a reviewer can decide a HOLD in about two minutes from the screen alone
+>
+> What it's not for:
+>
+> judging legal liability
+> deciding whether a specific customer is eligible for a refund
+> writing or fixing answers
+> replacing the policy team
+>
+> When it's the wrong call:
+>
+> the policy isn't written down as dated records
+> most questions are about topics with no policy, so everything HOLDs
+> support is live chat and needs answers in seconds, since a run takes about 15 minutes
+> nobody is staffed to review HOLDs
+> the policy changes faster than the records get updated
+> several reviewers work the queue at once before locking exists
+>
+> 7. Data retention
+>
+> Right now everything is synthetic, so the runs folders stay in the repo as evidence until grading is done, and there's no personal data to delete. The design below is for a real deployment. Legal sets the final numbers, since I'm not a lawyer.
+>
+> The log (decisions, reasons, policy versions, hashes, reviewer ids, and the text actually sent) is kept for 2 years from the decision. That's as long as a customer could reasonably dispute an answer, plus margin. A dispute or legal hold pauses deletion for that ticket. The log holds ticket ids, not names or contact details.
+> state/ (drafts, queue, approvals) is kept for 30 days after the ticket closes, then deleted. Personal details are stripped when a draft enters the inbox, because the reviewer never needs them (D5.1).
+> Who deletes and how I'd know: a scheduled delete job owned by support operations. Each run writes a deletion record to a separate log: the date range, how many files, and a hash of the deleted file list. An auditor can then check deletion happened without seeing what was deleted.
+>
+> 8. Dollar cap
+>
+> $15 per run.
+>
+> A normal run of 50 answers is about 50 calls, around $9 at $0.18 a call, plus some retries. The cap shouldn't stop a normal run, only a runaway one.
+>
+> $15 allows about 83 calls, enough for 50 answers with plenty of retries. It still stops before the 100-call worst case, which is about $18. It also catches the case the call cap can't: if the cost per call jumps, from longer drafts or a model change, the run stops early instead of quietly costing twice as much.
+>
+> The most I'd accept losing to one broken run is about the cost of one normal run. This corrects the $10 I wrote in my verdict on finding #12. $10 would stop a normal run that has a few retries.
