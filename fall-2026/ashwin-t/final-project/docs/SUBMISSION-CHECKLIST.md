@@ -26,16 +26,16 @@ is what this folder is. Where the two disagree, the assignment governs.
 | Requirement | Evidence | Status |
 |---|---|---|
 | a **loop**: observes, decides, acts, records, stops | [`agent/loop.py`](../agent/loop.py); per-step journal in every `steps.json` | ✅ |
-| **exits you designed** | `stop_reason` ∈ supported, insufficient_evidence, tool_error, step_budget, time_budget; all six observed in real runs | ✅ |
+| **exits you designed** | `stop_reason` ∈ supported, insufficient_evidence, tool_error, step_budget, time_budget — **five**, and all five observed across the 61 preserved runs: 32 supported, 14 insufficient_evidence, 6 tool_error, 6 time_budget, 3 step_budget. **Corrected 2026-12-20:** this row said *"all six observed"* beside a list of five | ✅ |
 | a **budget** | step budget 8, time budget 900 s, per-call deadline, prompt char budget against `input_token_ceiling()` | ✅ |
-| **tools** | three read-only: `read_logs`, `read_traces`, `read_deploys` ([`agent/tools/`](../agent/tools)) | ✅ |
+| **tools** | three read-only: `query_traces`, `read_deploys`, `read_logs` ([`agent/tools/`](../agent/tools)). **Corrected 2026-12-20:** this row said `read_traces`, which is not a tool name — `python3 -m agent tools` prints the real three, and a name off the list exits 2 | ✅ |
 | **permission policy enforced in code** | [`agent/policy.py`](../agent/policy.py); a name off the list exits 2; `python3 -m agent tools` prints the allow-list | ✅ |
 | **memory or state** | the run folder is the state: `evidence.json`, `claims.json`, `steps.json`, `manifest.json`, and the snapshot of `logs/ traces/ deploys/` | ✅ |
 | a **stop condition that is not "the model said it was done"** | budgets and the checker; `supported` still requires every citation to resolve | ✅ |
-| **runs from a fresh clone** | [`packet/artifact.md`](../packet/artifact.md) §3 | ⚠️ never executed on a second machine — see F4 below and **Gap Account G6** in [`packet/audit-note.md`](../packet/audit-note.md) |
-| **tests** | **1,008**, `python3 -m unittest`; floor checked externally by `scripts/verify_suite.py`; clean under `-W error::DeprecationWarning` on Python 3.12 and 3.15 | ✅ |
+| **runs from a fresh clone** | [`packet/artifact.md`](../packet/artifact.md) §3; and a `git archive` of the committed tree extracted into an empty directory with an empty `HOME` — the whole README block, the console build and `./mvnw package` from cold caches, recorded in [`STRANGER-RUN.md`](../STRANGER-RUN.md) appendix | ⚠️ **still one machine.** Fresh *checkout* and fresh *caches* are proven; a second machine is not — see F4 below and **Gap Account G6** in [`packet/audit-note.md`](../packet/audit-note.md) |
+| **tests** | **1,047**, `python3 -m unittest` (this row read **1,008** until 2026-12-20); floor checked externally by `scripts/verify_suite.py`; clean under `-W error::DeprecationWarning` on Python 3.12 and 3.15 | ✅ |
 
-**Gaps:** the fresh-clone claim has only ever been exercised on this Mac.
+**Gaps:** the fresh-clone claim has only ever been exercised on this Mac, in a fresh extraction with an empty `HOME`. No second machine, and no second person.
 
 ### A2. Evaluation — 30 points
 
@@ -129,7 +129,7 @@ answered.
 | friction and response, not invented (part of 8) | same | ✅ the friction is dated and reproducible; nothing invented |
 | human and AI contributions (5) | *What I took from Claude, and what I did not* + [`SOURCES.md`](../SOURCES.md) | ✅ written 2026-12-19 in Ashwin's words, six decisions with commits beside them |
 | learning and uncertainty (part of 8) | *What I would do differently*, plus *What is still unresolved, as of 2026-12-19* | ✅ seven changes, each matched to done / retrofitted / not started |
-| traceable to commits, prompts, tests (4) | dated entries; **21 commit hashes checked against `git log`**; **69 commits** touching this directory | ✅ |
+| traceable to commits, prompts, tests (4) | dated entries; **21 commit hashes checked against `git log`**; **79 commits** touching this directory as of 2026-12-20 — re-derive with `git log --oneline -- fall-2026/ashwin-t/final-project | wc -l` | ✅ |
 
 **Claude did not write the two reflective sections.** An earlier attempt to draft first-person
 entries in Ashwin's voice was blocked, correctly, and is recorded in `SOURCES.md`. What Claude
@@ -143,9 +143,9 @@ not his words.
 | Criterion | Evidence | Status |
 |---|---|---|
 | correct location | `fall-2026/ashwin-t/final-project/` | ✅ |
-| complete, organised; caches omitted | **1,185 tracked files** (at commit `8f2379ff`); **0 tracked caches, `.pyc`, `node_modules` or `.DS_Store`** | ✅ |
-| usable README | [`README.md`](../README.md) | ⚠️ gate walkthrough uses the failed `demo-integration` run — see item 2 |
-| identifiable submitted revision, **pushed** | **44 commits local, 0 pushed** | ❌ 👤 push is yours to authorise |
+| complete, organised; caches omitted | **1,225 tracked files** as of 2026-12-20 (**1,185** at commit `8f2379ff`); **0 tracked caches, `.pyc`, `node_modules` or `.DS_Store`** | ✅ |
+| usable README | [`README.md`](../README.md) | ✅ **since 2026-12-19.** The gate walkthrough is `gate_sandbox.py show dev-stale-cache-01-live-06`; `demo-integration` appears only as a preserved refusal. The whole *Running it* block was executed top to bottom from a fresh extraction on 2026-12-20 |
+| identifiable submitted revision, **pushed** | **79 commits local, 0 pushed** as of 2026-12-20. `origin/main` is **351 commits ahead** on paths belonging to other students; a dry-run merge is clean with **0 conflicts** and upstream touches **0 files** under `fall-2026/ashwin-t/` | ❌ 👤 push is yours to authorise |
 | Canvas names the exact commit + run instructions | not yet submitted | ❌ 👤 |
 | recording link, filename, checksum | no recording | ❌ 👤 |
 | no credentials, restricted data, private conversations | [`scripts/privacy_check.py`](../scripts/privacy_check.py) scans **`git ls-files` — what actually goes to GitHub — and the Canvas ZIP with `--zip`**: CLEAN over 1,185 tracked files. Sanitising `presentation/` copies alone would not have prevented publishing the originals. | ✅ |

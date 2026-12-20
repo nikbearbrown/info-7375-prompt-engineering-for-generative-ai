@@ -48,6 +48,25 @@ run against (`faults/`), an evaluation that keeps code's verdicts and a human's 
 (`eval/`), a demo service that can be broken on purpose (`service/`), and a link checker for the
 documents (`scripts/claimcheck.py`).
 
+### Where the five agentic parts live
+
+The assignment asks for a loop, tools with a permission policy enforced in code, memory or state,
+a stop condition that is not the model saying it is done, and a human gate. Each one, and the file
+it is in:
+
+| Part | Where | What makes it real |
+|---|---|---|
+| **Loop** — observes, decides, acts, records, stops | [`agent/loop.py`](agent/loop.py) | every step is journalled to `steps.json` in the run folder, with the tool call and the bytes it returned |
+| **Exits you designed** | `agent/loop.py:708–965` | five `stop_reason` values — `supported`, `insufficient_evidence`, `tool_error`, `step_budget`, `time_budget` — and **all five occur** in the 61 preserved runs (32 / 14 / 6 / 6 / 3) |
+| **A budget** | `agent/loop.py:96–97` | `DEFAULT_STEP_BUDGET = 8`, `DEFAULT_TIME_BUDGET_S = 900.0`, plus a per-call deadline and a prompt character budget checked against the model's context ceiling |
+| **Tools, with the policy in code** | [`agent/tools/`](agent/tools), [`agent/policy.py`](agent/policy.py) | exactly three, all read-only: `query_traces`, `read_deploys`, `read_logs`. A name off the list is refused and exits `2` — `python3 -m agent tools --call rm_rf --args '{}'` demonstrates it. The model is never asked whether a tool is allowed |
+| **Memory / state** | the run folder | `evidence.json`, `claims.json`, `steps.json`, `manifest.json`, and the snapshot of `logs/ traces/ deploys/` the run actually read. Nothing is carried between runs, on purpose: a run that cannot be re-derived from its own folder is not evidence |
+| **Stop condition that is not "the model said it was done"** | `agent/loop.py:934` — `supported(...)`; then [`agent/checker.py`](agent/checker.py) | when the model emits `conclude`, the loop calls `supported()` on its claims against the evidence actually collected. If that returns false the conclusion is **rejected**, the step is journalled as `conclusion REJECTED`, and the loop keeps going — the model does not get to end its own run. Afterwards the checker independently re-resolves every citation against the bytes on disk |
+| **Human gate** | [`agent/gate.py`](agent/gate.py) | `show` / `approve` / `release`. The approval is bound to a fingerprint over the action **and** the live bytes the claims cite; `release` recomputes it and refuses if it moved. `approve` refuses when stdin is not a terminal |
+
+The same table with its evidence links and its gaps is in
+[docs/SUBMISSION-CHECKLIST.md](docs/SUBMISSION-CHECKLIST.md) §A1.
+
 ---
 
 ## Language and toolchain

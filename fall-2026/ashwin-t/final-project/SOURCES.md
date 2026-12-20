@@ -1,8 +1,8 @@
 # Sources, contributions and AI assistance
 
 **TraceCase** — INFO 7375, final project. Ashwin Thankachan.
-Work period: **2026-12-14 to 2026-12-19**. 69 commits touching this directory at the time of
-writing; the figure below of 18 of 33 was true at an earlier checkpoint and is kept because the
+Work period: **2026-12-14 to 2026-12-20**. **79 commits** touching this directory as of
+2026-12-20 — re-derive with `git log --oneline -- fall-2026/ashwin-t/final-project | wc -l`; the figure below of 18 of 33 was true at an earlier checkpoint and is kept because the
 point it makes — that the trailer undercounts — is unchanged.
 
 This project is about whether a claim can be traced to its evidence. A disclosure
