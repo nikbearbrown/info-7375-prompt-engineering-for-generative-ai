@@ -75,3 +75,44 @@ to be checked in the next audit.
 
 The LICENSE question and the unperformed container run remain
 unresolved.
+
+## Final audit — 2026-12-19
+
+The third audit ran on a fresh local clone at FINAL-CP76
+(dbe9c8a3), after the supporting documents and demo
+details were committed.
+
+The report is preserved unchanged in
+[frictional_run3_2026-12-19.md](review/frictional_run3_2026-12-19.md).
+
+| Finding | My ruling | Reason and evidence |
+|---|---|---|
+| Frictional log completeness | Verified fix | Nine dated entries are now recognized, with all five assessed template rows filled for each entry. |
+| Commit-day log coverage | Verified fix | All eight commit days are within one day of a recorded log entry. |
+| README completeness | Verified fix | All seven expected headings remain recognized. The independent stranger run also established that the instructions were usable. |
+| Missing prediction results | Reasoned disagreement | I matched all 24 numeric predictions to their corresponding After entries by topic. The audit recognizes 23 predictions and eight outcomes because its parsing method does not reliably match our separate Before and After sections. |
+| CONTRIBUTIONS.md template fields | Reasoned disagreement | The document records my responsibilities, AI contributions, independent human contribution, evidence and limitations using a different structure from the template. |
+| VERIFICATION.md template fields | Reasoned disagreement | The document records commands, environments, observed results, negative tests and verification limits. The zero-field result does not establish that this evidence is absent. |
+| Failed check and subsequent revision | Verified fix after this audit | I added an explicit account of the Python 3.11 test failure and its correction in Build 4 to VERIFICATION.md. |
+| Unmatched commit reference | Reasoned disagreement | The reference identifies Frictional's own repository commit, as explained in the second audit response. |
+| Two off-convention Python filenames | Reasoned disagreement | The dated review scripts retain their original evidence filenames. |
+| Missing root LICENSE | Still unresolved | My licensing decision remains unchanged. The standalone folder does not contain a separate LICENSE. |
+| Container verification | Still unresolved | No container audit was executed. The independent Debian run is separate evidence. |
+
+### Final assessment
+
+The baseline recognized no dated Frictional entries
+and only one README heading. The final audit recognizes
+nine dated entries, all seven README headings and
+complete commit-day log coverage.
+
+There are no P1 findings. The remaining findings concern
+documentation structure, licensing and unperformed checks.
+
+I do not treat the absence of P1 findings as proof
+that WorthLoop is correct or production-ready.
+The audit was static and did not execute the code.
+
+My release decision remains NARROW. The unresolved
+limitations are recorded in FRICTIONAL.md and the
+transfer reflection.

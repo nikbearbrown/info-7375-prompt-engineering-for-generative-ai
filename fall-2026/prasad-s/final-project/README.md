@@ -177,9 +177,13 @@ Each row below points to its record. My predictions were written before these ru
 
 - **No real posting's packet has been handed off.** All three files in `outbox/` are constructed packets. [DECISIONS.md](DECISIONS.md) D7 states this limit and gives the reasons.
 - **Film item 6**, comparing one posting across approaches, did not run. [FINAL_CONTRACT.md](FINAL_CONTRACT.md) §1 records why.
-- **Remaining submission steps (2026-12-19):**
-  - Complete the final Frictional audit and record responses.
-  - Repeat verification and check the published submission against the final commit.
+- **Final Frictional audit (2026-12-19):** completed
+  against FINAL-CP76. See the
+  [final audit report](review/frictional_run3_2026-12-19.md)
+  and [my responses](FRICTIONAL-RESPONSES.md).
+- **Remaining submission step:** repeat verification
+  and check the published submission against the
+  final commit.
 
 ## Final project packet
 

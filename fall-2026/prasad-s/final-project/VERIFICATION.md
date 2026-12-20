@@ -116,6 +116,26 @@ establish semantic correctness.
 
 See [controlled failure evidence](packet/evidence.md).
 
+### Checks that failed and subsequent revision
+
+An earlier Python 3.11 test run failed
+`test_hand_and_heldout_cannot_be_combined`.
+
+The failure arose from Python 3.11's argument parser
+comparing an argument value with its default by identity.
+Build 4 changed the default handling and explicitly
+rejected the conflicting arguments.
+
+Before Build 4, Python 3.11 ran 729 tests with one
+failure. After the correction, all 743 tests passed.
+Build 6 subsequently passed all 760 tests on Python
+3.11.
+
+The failure and correction are documented in
+[the Build 4 report](review/build4_packets_report_2026-12-16.md).
+I also marked the original test-count prediction as
+not held in PREDICTIONS.md.
+
 ## 6. Documentation verification
 
 The document critique on 2026-12-18 found that
