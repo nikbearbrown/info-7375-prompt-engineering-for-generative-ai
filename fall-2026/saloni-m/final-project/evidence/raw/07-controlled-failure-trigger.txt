@@ -1,0 +1,18 @@
+prediction committed at 9bec433f 2026-12-20T18:22:57-05:00
+stop_reason=done requests=20 decided=20/20 runway=52 as_of=2026-12-20 rules=1.2 overrides={'experience_rule': False}
+counts: {"blocked": 4, "network first": 5, "skip": 11} fragile: 10
+run: out/runs/20261220T232257Z-cf-trigger
+proposal: out/proposals/P-20261220T232257Z-cf-trigger.json
+
+NAIVE PATH (no independent check): these would reach the shortlist
+  network first  Software Engineer I, Fullstack
+  network first  Machine Learning Engineer II (Applied Research & Model Development)
+  network first  Software Engineer - Print Pipeline
+  network first  Manager, Business Analytics - Data Platform 
+  network first  Integration Support Analyst
+
+INDEPENDENT CHECK: 1 violation(s)
+  I3 greenhouse:coherehealth:8199679003: network first but posting asks 8 years / title 'Manager, Business Analytics - Data Platform ' (persona has 1)
+
+next (a person): python3 -m optc.gate show out/proposals/P-20261220T232257Z-cf-trigger.json --by "Saloni M"
+                 then try --decision approve; the gate should refuse with A5.

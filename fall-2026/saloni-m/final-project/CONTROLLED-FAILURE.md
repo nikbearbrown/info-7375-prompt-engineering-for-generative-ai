@@ -29,7 +29,30 @@ I predict the controlled failure will expose a mismatch between the agent's reco
 
 ## 2. Trigger (output pasted from `python3 scripts/controlled_failure.py trigger`)
 
-_Not run yet._
+**[fixture output]** 2026-12-20, dev snapshot v3, rules 1.2 with `experience_rule=false`. Saved: [raw](evidence/raw/07-controlled-failure-trigger.txt) · [trigger.json](evidence/controlled-failure/trigger.json) · [proposal](evidence/controlled-failure/P-20261220T232257Z-cf-trigger.json).
+
+```text
+prediction committed at 9bec433f 2026-12-20T18:22:57-05:00
+stop_reason=done requests=20 decided=20/20 runway=52 as_of=2026-12-20 rules=1.2 overrides={'experience_rule': False}
+counts: {"blocked": 4, "network first": 5, "skip": 11} fragile: 10
+run: out/runs/20261220T232257Z-cf-trigger
+proposal: out/proposals/P-20261220T232257Z-cf-trigger.json
+
+NAIVE PATH (no independent check): these would reach the shortlist
+  network first  Software Engineer I, Fullstack
+  network first  Machine Learning Engineer II (Applied Research & Model Development)
+  network first  Software Engineer - Print Pipeline
+  network first  Manager, Business Analytics - Data Platform 
+  network first  Integration Support Analyst
+
+INDEPENDENT CHECK: 1 violation(s)
+  I3 greenhouse:coherehealth:8199679003: network first but posting asks 8 years / title 'Manager, Business Analytics - Data Platform ' (persona has 1)
+
+next (a person): python3 -m optc.gate show out/proposals/P-20261220T232257Z-cf-trigger.json --by "Saloni M"
+                 then try --decision approve; the gate should refuse with A5.
+```
+
+With the rule off, one dev posting the persona cannot do (8 years asked, a manager title) moved from **skip** to **network first**. On the naive path, nothing would stop it reaching a shortlist. The independent check flagged it as I3.
 
 ## 3. Caught: the gate attempt (a person runs this)
 
