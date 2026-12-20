@@ -37,10 +37,14 @@ def carry_forward(previous: dict, fresh: dict[str, dict]) -> list[dict]:
             continue
         new = fresh.get(old["key"])
         base = _evidence(new) if new is not None else _evidence(old)
+        # Review finding 8 (D22): "Missing evidence should never be interpreted as an actual content change." A field
+        # the earlier proposal did not have (JS5's had no content_sha256) is not recorded, not a change.
         changes = [] if new is None else [{"field": f, "before": old.get(f), "after": new.get(f)}
-                                          for f in EVIDENCE_FIELDS if old.get(f) != new.get(f)]
+                                          for f in EVIDENCE_FIELDS if f in old and old.get(f) != new.get(f)]
+        not_recorded = [] if new is None else [f for f in EVIDENCE_FIELDS if f not in old]
         out.append({**base, "reconsidered": {
             "from_run": previous["run_id"], "deferred_reason": old.get("gate_reason"), "changes": changes,
+            "not_recorded": not_recorded,
             "fresh_evidence": new is not None,
             "budget_only": str(old.get("gate_reason", "")).startswith(BUDGET_PREFIX)}})
     return out

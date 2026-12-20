@@ -124,6 +124,15 @@ def write_new(path: Path, data: bytes) -> bool:
     return True
 
 
+def _deferred_item(run_id: str, key: str, cache: dict) -> dict | None:
+    """The posting as the earlier run's proposal stored it, to tell a field it never recorded from a change."""
+    if run_id not in cache:
+        p = policy.ROOT / "runs" / run_id / "js5" / "proposal.json"
+        cache[run_id] = ({x["key"]: x for x in json.loads(policy.check_read(p).read_text(encoding="utf-8"))["items"]}
+                         if p.is_file() else None)
+    return (cache[run_id] or {}).get(key)
+
+
 def show(prop: dict, earlier: dict | None = None) -> None:
     print(f"run {prop['run_id']}  fingerprint {prop['fingerprint']}  created {prop['created_at']}  "
           f"expires {prop['expires_at']}")
@@ -141,17 +150,28 @@ def show(prop: dict, earlier: dict | None = None) -> None:
     again = [x for x in prop["items"] if x.get("reconsidered")]
     if again:                                    # D3: why it was deferred, what changed, and where it stands now
         print(f"\nRECONSIDERED ({len(again)}): postings deferred in an earlier run, looked at again")
+        cache: dict = {}
         for x in again:
             r = x["reconsidered"]
             print(f"  {x['key']:26} deferred in {r['from_run']}: {r['deferred_reason']}")
             if not r["fresh_evidence"]:
                 print(f"  {'':26}   no fresh evidence: not found in this run")
-            for c in r["changes"]:
+            then = _deferred_item(r["from_run"], x["key"], cache)
+            # Review finding 8 (D22): a field the earlier run did not record is "not recorded", never a change. A
+            # proposal built before the fix stored it as a change from None; the earlier proposal tells them apart.
+            real = [c for c in r["changes"] if not (then is not None and c["field"] not in then)]
+            missing = list(r.get("not_recorded") or []) + [c["field"] for c in r["changes"] if c not in real]
+            for c in real:
                 before, after = c["before"], c["after"]
                 if c["field"] == "content_sha256":
                     before, after = str(before)[:12] + "…", str(after)[:12] + "…"
                 print(f"  {'':26}   {c['field']}: {before} -> {after}")
-            if r["fresh_evidence"] and not r["changes"]:
+            for f in missing:
+                print(f"  {'':26}   {f}: not recorded in {r['from_run']} (not a change)")
+            if len(real) < len(r["changes"]):
+                print(f"  {'':26}   note: this proposal was built before review finding 8, so its stored reason "
+                      "counted that as new evidence")
+            if r["fresh_evidence"] and not real:
                 print(f"  {'':26}   nothing changed but the check time")
             print(f"  {'':26}   now: {x['gate_status']} (rules {x.get('rules_verdict')}, claude {x.get('claude_verdict')}, "
                   f"live {x.get('liveness')} @ {x.get('liveness_checked_at')})")

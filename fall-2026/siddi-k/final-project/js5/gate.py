@@ -21,6 +21,9 @@ STATUSES = ("propose", "refuse", "defer", "escalate")
 FINGERPRINT_FIELDS = ("key", "title", "location", "rules_verdict", "claude_verdict", "liveness", "liveness_checked_at",
                       "content_sha256", "url", "rules_score", "claude_source",
                       "escalation_text", "liveness_reason", "role", "gate_status", "gate_reason", "reconsidered")
+# The fields signed before 2026-12-20. An approval or a stored fingerprint made with them is named as such (review
+# finding 8, D23: "Distinguish missing historical evidence from actual changes"): its evidence can be unchanged.
+LEGACY_FIELDS = FINGERPRINT_FIELDS[:8]
 EXPIRY = timedelta(hours=24)                                     # §1 expiry
 AGENT_IDENTITIES = frozenset({"agent", "claude", "js4", "js5"})  # §2: the agent never approves itself
 
@@ -74,10 +77,10 @@ def escalation_text(text: str) -> str | None:
     return m.group(0) if m else None
 
 
-def fingerprint(run_id: str, date: str, boards: list[str], shortlisted: list[dict]) -> str:
+def fingerprint(run_id: str, date: str, boards: list[str], shortlisted: list[dict], fields=FINGERPRINT_FIELDS) -> str:
     """sha256 of the canonical JSON of exactly what Siddi is asked to approve (§3)."""
     body = {"run_id": run_id, "date": date, "boards": sorted(boards),
-            "postings": sorted(({k: p.get(k) for k in FINGERPRINT_FIELDS} for p in shortlisted), key=lambda p: p["key"])}
+            "postings": sorted(({k: p.get(k) for k in fields} for p in shortlisted), key=lambda p: p["key"])}
     return hashlib.sha256(json.dumps(body, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
 
 
@@ -87,6 +90,16 @@ def current_fingerprint(proposal: dict) -> str:
     (CONTROLLED-FAILURE.md, run 2026-12-13T11-29-30Z)."""
     short = [x for x in proposal["items"] if x["key"] in proposal["shortlist"]]
     return fingerprint(proposal["run_id"], proposal["date"], proposal["boards"], short)
+
+
+def legacy_fingerprint(proposal: dict) -> str:
+    """The same evidence fingerprinted with the 8 fields signed before 2026-12-20 (review finding 8)."""
+    short = [x for x in proposal["items"] if x["key"] in proposal["shortlist"]]
+    return fingerprint(proposal["run_id"], proposal["date"], proposal["boards"], short, fields=LEGACY_FIELDS)
+
+
+LEGACY_NOTE = ("the 8-field fingerprint used before 2026-12-20 (review finding 2, D22); the evidence it covered is "
+               "unchanged, but it did not cover the URL or the other displayed fields")
 
 
 def build_proposal(run_id: str, date: str, boards: list[str], candidates: list[dict], cfg: dict,
@@ -196,7 +209,10 @@ def approval_counts(records: list[dict], proposal: dict, cfg: dict, now: datetim
     signers = cfg.get("allowed_signers")
     reasons: list[str] = []
     fp_now = current_fingerprint(proposal)          # recomputed from the evidence; the stored field is not trusted
+    fp_legacy = legacy_fingerprint(proposal)
     stale = fp_now != proposal.get("fingerprint")
+    stale_why = (f" (the file's stored fingerprint is {LEGACY_NOTE})" if proposal.get("fingerprint") == fp_legacy
+                 else " (the file's stored fingerprint is stale: its evidence changed after it was built)")
     mine = [r for r in records if r.get("run_id") == proposal["run_id"]]
     if not mine:
         return False, ["no approval record names this run"]
@@ -234,10 +250,10 @@ def approval_counts(records: list[dict], proposal: dict, cfg: dict, now: datetim
             ok, msg = sig_ok(r)
             if not ok:
                 why.append(f"signature does not verify for this record's contents: {msg}")
-        if r.get("fingerprint") != fp_now:
-            why.append("fingerprint does not match the current shortlist and evidence"
-                       + (" (the file's stored fingerprint is stale: its evidence changed after it was built)"
-                          if stale else ""))
+        if r.get("fingerprint") == fp_legacy != fp_now:
+            why.append(f"signed under {LEGACY_NOTE}, so it no longer counts; a fresh approval is needed")
+        elif r.get("fingerprint") != fp_now:
+            why.append("fingerprint does not match the current shortlist and evidence" + (stale_why if stale else ""))
         if r.get("proposal_created_at") != proposal.get("created_at"):
             why.append(f"names a different proposal (created {r.get('proposal_created_at')}; this one "
                        f"{proposal.get('created_at')})")
@@ -299,6 +315,8 @@ def changes(old: dict, new: dict) -> list[dict]:
     out = []
     for k in sorted(set(a) | set(b)):
         for f in FINGERPRINT_FIELDS[1:]:
+            if k in a and f not in a[k]:              # review finding 8: not recorded then, not a change
+                continue
             if (a.get(k) or {}).get(f) != (b.get(k) or {}).get(f):
                 out.append({"key": k, "field": f, "before": (a.get(k) or {}).get(f), "after": (b.get(k) or {}).get(f)})
     return out

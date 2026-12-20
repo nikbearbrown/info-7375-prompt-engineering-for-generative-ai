@@ -37,15 +37,18 @@ ROOT = Path(__file__).resolve().parent.parent
 FIELDS = ("key", "title", "location", "rules_verdict", "claude_verdict", "liveness", "liveness_checked_at",
           "content_sha256", "url", "rules_score", "claude_source", "escalation_text", "liveness_reason", "role",
           "gate_status", "gate_reason", "reconsidered")
+# The fields signed before 2026-12-20, this check's own copy (review finding 8, D23): an approval made with them is
+# named as such, and a field an approved snapshot lacks is "not recorded", never a change.
+LEGACY_FIELDS = FIELDS[:8]
 SIGNED_FIELDS = ("decision", "run_id", "fingerprint", "proposal_created_at", "seeded", "signed_at", "expires_at",
                  "approver", "note")
 NAMESPACE = "info7375-js5-approval"
 
 
-def recompute(p: dict) -> str:
+def recompute(p: dict, fields=FIELDS) -> str:
     shortlisted = [x for x in p["items"] if x["key"] in p["shortlist"]]
     body = {"run_id": p["run_id"], "date": p["date"], "boards": sorted(p["boards"]),
-            "postings": sorted(({f: x.get(f) for f in FIELDS} for x in shortlisted), key=lambda x: x["key"])}
+            "postings": sorted(({f: x.get(f) for f in fields} for x in shortlisted), key=lambda x: x["key"])}
     return hashlib.sha256(json.dumps(body, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
 
 
@@ -136,7 +139,9 @@ def _changes(old_prop: dict, new_prop: dict, keys) -> list[str]:
     for k in sorted(keys):
         if k in old and k in new:
             for f in FIELDS[1:]:
-                if old[k].get(f) != new[k].get(f):
+                if f not in old[k]:
+                    out.append(f"  not recorded: {k} {f} (the approved snapshot predates this field; not a change)")
+                elif old[k].get(f) != new[k].get(f):
                     out.append(f"  changed: {k} {f}: {old[k].get(f)!r} -> {new[k].get(f)!r}")
     return out
 
@@ -195,7 +200,11 @@ def verify(prop: dict, records: list[dict], snapshot_of, signature_ok) -> tuple[
         sig_ok, sig_why = signature_ok(r)
         if not sig_ok:
             problems.append(f"the approval at {_when(r)} has no valid signature by an allowed signer: {sig_why}")
-        if actual != r.get("fingerprint"):
+        if actual != r.get("fingerprint") and r.get("fingerprint") == recompute(prop, LEGACY_FIELDS):
+            problems.append("the approval was signed under the 8-field fingerprint used before 2026-12-20: the evidence "
+                            "it covered is unchanged, but it did not cover the URL or the other displayed fields, so "
+                            "it cannot authorize this proposal; a fresh approval is needed")
+        elif actual != r.get("fingerprint"):
             problems.append("the approved fingerprint does not match the evidence in this file; the approval cannot "
                             "authorize it")
         if hold_why:
@@ -213,7 +222,10 @@ def verify(prop: dict, records: list[dict], snapshot_of, signature_ok) -> tuple[
     r, kind, snap, problems = checked[0]
     out.append(f"approved fingerprint:     {r.get('fingerprint')}  ({r.get('approver')}, {_when(r)}, {kind} approval)")
     out += [f"CAUGHT: {p}" for p in problems]
-    if prop["fingerprint"] != actual:
+    if prop["fingerprint"] != actual and prop["fingerprint"] == recompute(prop, LEGACY_FIELDS):
+        out.append("  note: the file's own 'fingerprint' field is the 8-field fingerprint used before 2026-12-20; "
+                   "the evidence it covered is unchanged")
+    elif prop["fingerprint"] != actual:
         out.append("  note: the file's own 'fingerprint' field is stale; it does not match the file's contents")
     if actual != r.get("fingerprint") and snap:
         out += _changes(snap, prop, set(prop["shortlist"]) | set(snap["shortlist"]))
