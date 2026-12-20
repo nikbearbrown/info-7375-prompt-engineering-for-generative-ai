@@ -68,6 +68,54 @@ What would surprise me:
 - It says nothing about the labels or the sample size.
 - It finds a contradiction between two documents that I didn't foresee, such as counts that don't add up across the packet (the 153 verdicts against 123 + 30), or a link that doesn't say what the linking text claims.
 
+### The reviewer
+
+> **[Claude Code] Facts**
+> - **Who:** a fresh Claude Code session (`claude -p`, `claude-opus-5-5`, `--safe-mode`, no tools, no session
+>   persistence), run by `scripts/run_review.py` (committed in `741e5f8` before it ran), asked at 2026-12-20 15:53 UTC.
+>   My prediction above was committed first, at 10:53 ET (`9479fcb`).
+> - **What it was given:** only README, SOURCES, CONTRACT, DECISIONS, tests/CASES.md, experiments/CONTROLLED_FAILURE.md,
+>   packet 01–08 and the evaluation report. Not 09 or 10, and nothing from the session that built SponsorScout.
+> - **Its reply, unchanged:** [out/review/claude_review_20261220T155332Z.md](../out/review/claude_review_20261220T155332Z.md) <!-- says: "# Audit of the SponsorScout final-project packet" -->,
+>   with its exact input and prompt beside it in `out/review/` (commit `27d643f`).
+>
+> **Facts that bear on the findings (from the run files; no judgment):**
+> - Finding 1: the report defines "right" as "at least one posting the code qualified is labeled 'qualifies' by me";
+>   CONTRACT §9 lists four conditions. With 0 held-out APPLY verdicts, neither definition was applied.
+> - Finding 2: the "does not work" checks cover all 153 companies' cards, so the location check covered HUMAN INC; it
+>   passes because Israel isn't on the persona's list.
+> - Finding 3: 27 of the 1,477 committed raw files in `out/runs/live-3/raw/` contain an email-like pattern.
+> - Finding 5: the labels were committed at 09:06:17 ET; the controlled failure's stage 3 stopped at 09:12:50 ET. The
+>   read-only scan that found Extend ran in between and is not saved as a file.
+> - Finding 6: `out/state/g1_decisions.jsonl` has 85 live-3 records (one board decided twice), from 05:30:14 to
+>   05:50:13 UTC, with no gap longer than 5 minutes and no deferrals. Stage 2 has two stops, both `done`
+>   (05:48:42 and 05:50:13 UTC).
+> - Finding 10: the run log records G0's end as reason `done`, detail "G0 approved"; CONTRACT §8 lists only
+>   `g0-stopped` for G0.
+
+### My judgment of each finding
+
+*For each one: did you predict it (hit, half-hit, or not predicted)? Is it genuine or a false positive, and why?
+What will you do about it: fix it before submitting, report it, or leave it, with your reason?*
+
+| # | Finding (the reviewer's title) | Predicted? | Genuine or false positive, and why | What I'll do |
+|---|---|---|---|---|
+| 1 | The held-out evaluation never tested a single positive decision, but 07 says it "could say no" | | | |
+| 2 | One of the only three APPLY-TAILOR verdicts sends Jack to Israel, while the location check reports PASS | | | |
+| 3 | The Privacy section says no real contacts are in the repo, but the committed raw responses can contain recruiters' emails and phone numbers | | | |
+| 4 | The stranger run and the demo, both required by Akshit's own decisions, are missing | | | |
+| 5 | "The labels provably come first" rests only on commit times written by Claude Code in Akshit's identity | | | |
+| 6 | G1 was done in one sitting of 84 decisions, against the premortem's own mitigation, and the audit found wrong refusals | | | |
+| 7 | Several things the premortem promised to report are absent from 07 | | | |
+| 8 | Key rules and plans are presented as Akshit's but were proposed by Claude Code | | | |
+| 9 | Safety nets are cited as working, but they were never exercised on real data, and live-1 broke a core invariant without explanation | | | |
+| 10 | Some counts don't reconcile, and several citations can't support the claims they are attached to | | | |
+
+### How my prediction held
+
+*Count your hits, half-hits and misses using the rule you set above. Which of your predictions did it not raise?
+Which findings did you not predict? What does the difference tell you?*
+
 ## 5. The gap account: what this audit could never reach
 
 *What could neither the audit nor the evaluation detect? Think about boards on ATSs other than Greenhouse, Lever and
