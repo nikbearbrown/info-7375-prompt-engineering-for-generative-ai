@@ -129,8 +129,8 @@ Seven screens exist; the recording uses **three**. The routes are the real ones 
 **Not in the recording:** `/runs`, `/runs/:runId`, `/evidence`, `/approvals`. They work and they are
 screenshotted in `docs/screenshots/`. A tour costs 40 seconds and earns nothing.
 
-**Why both held-out experiments, and in that order.** A is the experiment whose baseline truncated
-on all seven runs, so it is not `reportable_as_clean`; B is the only one with a baseline that
+**Why both held-out experiments, and in that order.** A is the experiment whose **baseline arm**
+truncated on all seven runs — so that arm is not `reportable_as_clean`, while A's agent arm is; B is the only one with a baseline that
 survived. Showing A then B is what makes "held-out reads partial" a fact a viewer can see rather
 than a caveat they have to take on trust. **Ending on Scored** matters because Scored is the report
 the submission's numbers come from — leaving the screen on Frozen would show a report that still

@@ -291,7 +291,7 @@ Frictional and GitHub-posting rubrics score them separately from the code.
 | Band | Points | At risk | Why |
 |---|---|---|---|
 | A1 working system | 40 | low | fresh-clone now verified; only "another machine" is untested |
-| A2 evaluation | 30 | low | held-out ran clean, five deliberate failures written up, **both human passes closed (35/35, 30/30)**; the residual risk is that two of four reports are not `reportable_as_clean` and experiment A has no baseline |
+| A2 evaluation | 30 | low | held-out ran clean, five deliberate failures written up, **both human passes closed (35/35, 30/30)**; the residual risk is that the **baseline arm** of `dev-A` and `held-out-A` is not `reportable_as_clean` — 11 and 7 scenarios truncated at the provider's input-token ceiling — so experiment A has no baseline comparison. The **agent** arm is `reportable_as_clean: true` in all four reports |
 | A3 control | 30 | low | gate exercised live by you, logged, fingerprint-bound |
 | A4 failure + audit | 20 | low | all six findings ruled and the Gap Account signed off 2026-12-19 (**R3**), with a seventh gap added. Nothing left |
 | A5 packet + decision | 15 | low | **complete.** Ten documents, 0 broken links, the decision made (**NARROW**, R4) and the sign-off signed with a restricted scope (**R6**). `brief.md` (**R1**), `premortem.md` (**R2**) and the Gap Account (**R3**) all confirmed 2026-12-19 |

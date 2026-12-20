@@ -300,8 +300,10 @@ Three more limits that matter as much as the Docker one:
   than the agent. What it does show is an absence of demonstrated benefit — the agent never once
   beat the baseline on a scenario the baseline got wrong. Samples are 11 and 7. Experiment A has
   no baseline comparison at all: all 18 of its baseline runs hit the token ceiling. Scoring being
-  complete is not the same as a comparison being clean, and two of the four reports are still
-  `reportable_as_clean: false`. Full detail in [eval/FINAL-RESULTS.md](eval/FINAL-RESULTS.md).
+  complete is not the same as a comparison being clean. **`reportable_as_clean` is a per-arm
+  field**, and the precise state is: the **agent** arm is `true` in all four reports; the
+  **baseline** arm is `false` in `dev-A` (11 scenarios truncated) and `held-out-A` (7), and `true`
+  in `dev-B` and `held-out-B`. Full detail in [eval/FINAL-RESULTS.md](eval/FINAL-RESULTS.md).
 - **One approval has been granted, by a person at a terminal, and then spent.** `ap-0001` was
   approved, refused on a changed fingerprint, and refused again after the evidence was restored —
   the three events are in `evidence/approvals/gate-log.jsonl`. *This item used to read "No approval
