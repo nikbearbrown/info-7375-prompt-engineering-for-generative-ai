@@ -9,6 +9,7 @@ The policy file is [config/policy.json](../config/policy.json); the enforcement 
 | surface | effect | tool | authority needed | enforced by |
 |---|---|---|---|---|
 | Greenhouse job API: one posting | read (network) | `fetch_posting` | none (public); HTTPS GET to `boards-api.greenhouse.io` only | policy host + method + scheme check |
+| posting's own public page (v1.2) | read (network) | `check_page` | none (public); GET to the 8 listed hosts only; every redirect hop re-checked | policy host check + `_PolicyRedirects` |
 | Greenhouse job API: board list | read (network) | `list_board` (collection script only) | same | same |
 | H-1B extract | read (file) | `lookup_sponsor` | file under `data/` | policy path check |
 | config, eval, out | read (file) | `read_json` | file under `config/`, `data/`, `eval/`, `out/` | policy path check |

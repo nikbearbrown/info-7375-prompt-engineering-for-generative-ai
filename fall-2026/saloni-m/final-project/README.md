@@ -79,7 +79,7 @@ python3 -m optc.gate decide out/proposals/<id>.json --decision approve --by "Sal
 python3 -m optc.gate export out/approvals/<record>.json
 ```
 
-Live (public GETs to `boards-api.greenhouse.io` only, at most 60 per run):
+Live (public GETs to `boards-api.greenhouse.io` and each posting's own page on the listed hosts, at most 100 per run):
 
 ```bash
 python3 -m optc.loop --live --set all --label live
@@ -114,9 +114,13 @@ See [packet/evidence.md](packet/evidence.md) for every command, its date and its
 | ran (2026-12-20) | result |
 |---|---|
 | contract tests before the implementation | 49 of 56 errored (the modules did not exist) |
-| contract tests after | filled in by the final run in evidence §1 |
-| 14 deliberate failure cases | 12 caught; 2 are **known gaps** where the agent says apply to a refusing posting (F13, F14) |
-| dev evaluation · held-out evaluation · live run · gate decisions · controlled failure · audit review | [evidence](packet/evidence.md) |
+| contract tests after | 68/68 OK |
+| 15 deliberate failure cases (synthetic) | 13 caught; 2 are **known gaps** where the agent says apply to a refusing posting (F13, F14) |
+| dev evaluation (rules 1.2, corrected labels) | PASS: 0 unsafe, open 20/20, refuses 20/20 |
+| **held-out evaluation (run once)** | **FAIL: 0 unsafe, but open 16/20 and refuses 17/20 (bar 18)**; employer-lookup baseline: 9 unsafe |
+| live run, 40 postings | done, 71 requests; Saloni approved 5 network-first leads for human review only |
+| controlled failure (B6) | predicted, triggered, refused at A5, recovered; the refused attempt was not logged, so it was fixed |
+| audit review | [audit note](packet/audit-note.md) |
 
 **Did not run / not built:** no second labeller; no real time-to-hire data (the hiring lag is a guess); no
 employers outside Massachusetts or Greenhouse; no stranger run (nobody was available; see

@@ -27,11 +27,10 @@ Labels follow the course policy: **public**, **synthetic**, **internal** (mine, 
   could contest an answer by pointing to its posting. The report quotes the exact refusal phrase and the API date,
   so a person can re-check any answer.
 - **Terms of use:** the Greenhouse job-board API is the public, unauthenticated endpoint that boards
-  publish for embedding. I read it at most once per posting per run (budget 60 requests). I did not
-  scrape any career site's HTML.
+  publish for embedding. I read it at most once per posting per run. Since v1.2 the agent also makes one GET to each open posting's own public page, the page a job seeker would open, to look for a "filled" banner (budget 100 requests a run). It does not log in, submit forms, or crawl beyond that one page.
 
 ## What crosses the boundary
 
-Only GETs to `boards-api.greenhouse.io` leave this machine (enforced: [action-surface map](action-surface-map.md)).
+Only GETs leave this machine: to `boards-api.greenhouse.io`, and (v1.2) to each posting's own public page on the 8 hosts listed in `config/policy.json`, with every redirect hop checked against the same list (enforced: [action-surface map](action-surface-map.md)). The page check stores the final URL, the HTTP status and any "filled" phrase, never the page text.
 The audit reviewer, `scripts/review_packet.py`, sends the packet's Markdown text to Claude through the Claude
 Code CLI. It sends no posting text and no personal data.

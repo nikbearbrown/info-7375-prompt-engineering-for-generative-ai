@@ -55,7 +55,7 @@ on "still open" and on "refuses sponsorship" in at least 18 of 20 each. Result:
 - **Language:** Node 20 to **Python 3.13** (standard library). Reason: the final system must run
   from a fresh clone of the course repo without the Reallocation Engine. The v0.2 Node code depended on
   the engine's scorer and data. My JS1–JS5 work was in Python, and it already had a tested hash-bound gate.
-- **Scorer:** the engine's shared scorer is replaced by ten explicit rules (C2), each with one reason code.
+- **Scorer:** the engine's shared scorer is replaced by explicit rules (C2: R1–R10, plus R4b in v1.2), each with one reason code.
 - **New:** the experience rule (closes B6), the ±15-day flip flag, the loop budget, the in-code permission
   policy, the hash-bound gate, and the independent check.
 - **Evaluation set:** 40 postings (20 dev, 20 held-out) were chosen mechanically on 2026-12-20, not the 40 I

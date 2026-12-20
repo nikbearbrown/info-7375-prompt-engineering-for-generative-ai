@@ -10,7 +10,7 @@ key. Exact commands, the toolchain and what ran: [README](../README.md).
 | part | where | proof |
 |---|---|---|
 | loop: observe → decide → act → record → stop | `optc/loop.py` `run()` | `out/runs/<id>/trace.jsonl`; `TestLoop` |
-| exits and budget | the same function: `runway-halt`, `paused`, `budget-requests` (60), `budget-seconds` (300), `errors` (3 in a row), `done`; `config/budgets.json` | `TestLoop` (5 stop tests); `stop_reason` in every `run.json` |
+| exits and budget | the same function: `runway-halt`, `paused`, `budget-requests` (100), `budget-seconds` (300), `errors` (3 in a row), `done`; `config/budgets.json` | `TestLoop` (5 stop tests); `stop_reason` in every `run.json` |
 | tools | `optc/tools.py`: `fetch_posting`, `list_board`, `lookup_sponsor`, `read_json`, `write_text` | — |
 | permission policy, in code | `optc/policy.py` + `config/policy.json` | `TestPolicy` (7 tests); F10–F12 |
 | memory / state | `optc/memory.py` (dated evidence, reused only if ≤ 2 days old); `out/decisions.jsonl` (gate history) | `TestMemory` |
