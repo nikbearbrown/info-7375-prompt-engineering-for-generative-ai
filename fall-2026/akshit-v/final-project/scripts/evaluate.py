@@ -49,6 +49,19 @@ def code_postings(run):
     return {e["id"]: e for e in evals}, decisions, proposals
 
 
+def _audit_row(r, proposals, decisions):
+    """An audit 'yes' row, cross-checked against this run: was that same board proposed, and what did I decide at G1?
+    Matched on the company and the board's slug (the last part of the URL), so job-boards.greenhouse.io/x and
+    boards.greenhouse.io/x are the same board. Facts only; the audit label itself is never changed."""
+    slug = (r["board_url"] or "").rstrip("/").rsplit("/", 1)[-1].lower()
+    hit = next((p for p in proposals if p["company"] == r["company"] and p["slug"].lower() == slug), None)
+    row = {"company": r["company"], "board_url": r["board_url"], "proposed_in_this_run": hit is not None}
+    if hit:
+        row.update({"proposed_url": hit["board_url"], "my_g1": decisions[gates.board_key(hit)]["decision"],
+                    "postings_at_fetch": hit.get("posting_count")})
+    return row
+
+
 def evaluate(run, labels, replay_report=None, scan_paths=()):
     companies = run.read_json("companies.json")["companies"]
     rows = {r["company"]: r for r in run.read_json("verdicts.json")["verdicts"]}
@@ -144,7 +157,12 @@ def evaluate(run, labels, replay_report=None, scan_paths=()):
         rep["unresolved_audit"] = {"checked": len(done), "could_not_check": len(ar) - len(done),
                                    "missed_boards": len(missed), "wilson95": wi,
                                    "pool": pool, "estimated_missed_in_pool": [round(x * pool, 1) for x in wi] if wi else None,
-                                   "missed": [{"company": r["company"], "board_url": r["board_url"]} for r in missed]}
+                                   "missed": [_audit_row(r, proposals, decisions) for r in missed]}
+        never = [m for m in rep["unresolved_audit"]["missed"] if not m["proposed_in_this_run"]]
+        wn = wilson(len(never), len(done))
+        rep["unresolved_audit"]["never_proposed"] = {
+            "count": len(never), "wilson95": wn,
+            "estimated_in_pool": [round(x * pool, 1) for x in wn] if wn else None}
 
     # "does not work" checks that code can make
     checks = {}
@@ -216,7 +234,14 @@ def markdown(rep) -> str:
               f"- Sampled {au['checked'] + au['could_not_check']}; could not check {au['could_not_check']} "
               f"(marked unknown); checked {au['checked']}.",
               f"- Of the {au['checked']} checked, boards SponsorScout missed: **{au['missed_boards']}** (95% Wilson {au['wilson95']})",
-              f"- Scaled to the {au['pool']} unresolved companies: about {au['estimated_missed_in_pool']} missed boards", ""]
+              f"- Scaled to the {au['pool']} unresolved companies: about {au['estimated_missed_in_pool']} missed boards",
+              f"- Of those {au['missed_boards']}, never proposed by SponsorScout in this run: **{au['never_proposed']['count']}** "
+              f"(95% Wilson {au['never_proposed']['wilson95']}; scaled: about {au['never_proposed']['estimated_in_pool']}). "
+              "The others were proposed and did not become approved boards at my G1:", ""]
+        L += ["| company | board I found | proposed in this run | my G1 | postings at fetch |", "|---|---|---|---|---|"]
+        L += [f"| {m['company']} | {m['board_url']} | {'yes' if m['proposed_in_this_run'] else 'no'} | "
+              f"{m.get('my_g1', '-')} | {m.get('postings_at_fetch', '-')} |" for m in au["missed"]]
+        L += [""]
     L += ["## \"Does not work\" checks (CONTRACT §9)", ""]
     for name, ok in rep["does_not_work_checks"]["checks"].items():
         L.append(f"- {'CANNOT JUDGE' if ok is None else 'PASS' if ok else 'FAIL'}: {name}")

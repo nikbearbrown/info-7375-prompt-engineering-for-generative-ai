@@ -53,6 +53,15 @@ Postings I said qualify but the code rejected, by the rule that rejected them: {
 - Sampled 20; could not check 6 (marked unknown); checked 14.
 - Of the 14 checked, boards SponsorScout missed: **5** (95% Wilson [0.163, 0.612])
 - Scaled to the 69 unresolved companies: about [11.2, 42.2] missed boards
+- Of those 5, never proposed by SponsorScout in this run: **3** (95% Wilson [0.076, 0.476]; scaled: about [5.2, 32.8]). The others were proposed and did not become approved boards at my G1:
+
+| company | board I found | proposed in this run | my G1 | postings at fetch |
+|---|---|---|---|---|
+| MANGO TECHNOLOGIES INC | https://jobs.ashbyhq.com/clickup | no | - | - |
+| DEEPFRAUD TECHNOLOGIES INC | https://job-boards.greenhouse.io/evolutioniq | no | - | - |
+| WATERSHED TECHNOLOGY INC | https://jobs.ashbyhq.com/watershed | yes | refuse | 41 |
+| FUELCOMM INC | https://job-boards.greenhouse.io/stackline | no | - | - |
+| COURSERA INC | https://job-boards.greenhouse.io/coursera | yes | refuse | 0 |
 
 ## "Does not work" checks (CONTRACT §9)
 

@@ -58,3 +58,16 @@ class Evaluate(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class AuditCrossCheck(unittest.TestCase):
+    def test_a_found_board_is_matched_to_this_runs_proposal_by_slug(self):
+        from sponsorscout import gates
+        props = [{"company": "Birch Works", "ats": "greenhouse", "slug": "birch", "posting_count": 0,
+                  "board_url": "https://boards.greenhouse.io/birch", "evidence_sha256": "e" * 64}]
+        decisions = {gates.board_key(props[0]): {"decision": "refuse"}}
+        seen = ev._audit_row({"company": "Birch Works", "board_url": "https://job-boards.greenhouse.io/birch/"},
+                             props, decisions)
+        self.assertEqual((seen["proposed_in_this_run"], seen["my_g1"], seen["postings_at_fetch"]), (True, "refuse", 0))
+        other = ev._audit_row({"company": "Birch Works", "board_url": "https://jobs.ashbyhq.com/birchco"}, props, decisions)
+        self.assertFalse(other["proposed_in_this_run"])
