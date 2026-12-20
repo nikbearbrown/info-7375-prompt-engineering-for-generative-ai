@@ -113,7 +113,7 @@ counted from the committed files; none was changed after counting.
 - **LLM disagreement rate (row 10).** 0 of 17 (table above).
 - **Email search (row 13).** On 2026-12-20, at commit 1cb2aec, Claude Code searched every committed file in every
   commit on every branch for Akshit's email address and for `SEC_USER_AGENT=`. The address: 0 hits.
-  `SEC_USER_AGENT=`: only the premortem's own row 13, and the reviewer's copy of it under `out/review/`. The commit
+  `SEC_USER_AGENT=`: only the premortem's own row 13, and a copy of it in `out/review/`, since removed. The commit
   author field carries his git identity, as every git commit does. The zip is searched when it is built.
 
 ## What the sample cannot show
