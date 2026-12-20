@@ -87,12 +87,15 @@ def evaluate(run, labels, replay_report=None, scan_paths=()):
 
     # posting-level agreement over every labeled held-out posting
     cells, disagreements, missing = Counter(), [], []
+    checked = Counter()                     # only the postings I marked "check" in pass 1 and read in full
     for pid, lab in lab_p.items():
         e = posts.get(pid)
         if e is None:
             missing.append(pid)
             continue
         cells[(lab["qualifies"], e["qualifies"])] += 1
+        if (lab.get("pass1") or "").lower() == "check":
+            checked[lab["qualifies"] == e["qualifies"]] += 1
         if lab["qualifies"] != e["qualifies"]:
             why = ("title" if not e["title_rule"]["ok"] else "years" if not e["years_rule"]["ok"] else
                    "location" if not e["location_rule"]["ok"] else "exclusion" if e["exclusion_rule"]["excluded"] else "-")
@@ -106,7 +109,9 @@ def evaluate(run, labels, replay_report=None, scan_paths=()):
         "both_yes": cells[(True, True)], "both_no": cells[(False, False)],
         "i_yes_code_no": cells[(True, False)], "i_no_code_yes": cells[(False, True)],
         "code_misses_by_rule": dict(Counter(d["code_failed_on"] for d in disagreements if d["mine"])),
-        "disagreements": disagreements, "labels_without_a_saved_posting": missing}
+        "disagreements": disagreements, "labels_without_a_saved_posting": missing,
+        "checked_in_full": {"agree": checked[True], "of": sum(checked.values()),
+                            "wilson95": wilson(checked[True], sum(checked.values()))}}
 
     # coverage on the 123 and verdict counts, reported separately
     def coverage(names):
@@ -178,7 +183,11 @@ def markdown(rep) -> str:
     for lab, row in ca["confusion_label_by_code"].items():
         L.append(f"| {lab} | " + " | ".join(str(row.get(v, 0)) for v in VERDICTS + ["not reached"]) + " |")
     L += ["", "## Posting-level agreement (held-out)", "",
-          f"Agree on **{pa['agree']} of {pa['of']}** postings (95% Wilson {pa['wilson95']}).", "",
+          f"Agree on **{pa['agree']} of {pa['of']}** postings (95% Wilson {pa['wilson95']}). Most are titles that are "
+          "plainly not data jobs, which any rule gets right, so this figure flatters the code.", "",
+          f"On the **{pa['checked_in_full']['of']}** postings I marked `check` in pass 1 and read in full: agree on "
+          f"**{pa['checked_in_full']['agree']} of {pa['checked_in_full']['of']}** "
+          f"(95% Wilson {pa['checked_in_full']['wilson95']}).", "",
           "| | code: qualifies | code: doesn't |", "|---|---|---|",
           f"| me: qualifies | {pa['both_yes']} | {pa['i_yes_code_no']} |",
           f"| me: doesn't | {pa['i_no_code_yes']} | {pa['both_no']} |", "",

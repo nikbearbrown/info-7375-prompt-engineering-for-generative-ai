@@ -25,9 +25,9 @@ class Evaluate(unittest.TestCase):
         env.full(companies, [lca_row("Alder Analytics, Inc."), lca_row("Birch Works LLC")], known, routes)
         self.labels = {"_sha256": "x" * 64,
                        "companies": {"Alder Analytics": {"verdict": "APPLY-TAILOR"}, "Birch Works": {"verdict": "APPLY-TAILOR"}},
-                       "postings": {"greenhouse:alder:1": {"company": "Alder Analytics", "qualifies": True},
-                                    "greenhouse:alder:2": {"company": "Alder Analytics", "qualifies": False},
-                                    "greenhouse:birch:1": {"company": "Birch Works", "qualifies": True,
+                       "postings": {"greenhouse:alder:1": {"company": "Alder Analytics", "qualifies": True, "pass1": "check"},
+                                    "greenhouse:alder:2": {"company": "Alder Analytics", "qualifies": False, "pass1": "no"},
+                                    "greenhouse:birch:1": {"company": "Birch Works", "qualifies": True, "pass1": "check",
                                                            "reason": "entry-level analytics role"}}}
 
     def test_measures(self):
@@ -41,6 +41,8 @@ class Evaluate(unittest.TestCase):
         pa = rep["posting_agreement"]
         self.assertEqual((pa["agree"], pa["of"], pa["i_yes_code_no"]), (2, 3, 1))
         self.assertEqual(pa["code_misses_by_rule"], {"title": 1})              # premortem row 5, measured
+        self.assertEqual((pa["checked_in_full"]["agree"], pa["checked_in_full"]["of"]), (1, 2))  # pass-1 "no" rows left out
+        self.assertIn("agree on **1 of 2**", ev.markdown(rep))
         self.assertEqual(rep["coverage"]["dev"]["with_an_approved_board"], 1)
         self.assertEqual(rep["apply_source"], {"from_R": 1, "from_H_only": 1})
         checks = dict(rep["does_not_work_checks"]["checks"])
