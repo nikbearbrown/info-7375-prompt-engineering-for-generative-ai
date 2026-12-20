@@ -17,6 +17,27 @@ The sets are frozen by `FROZEN.json`, which holds the SHA-256 of all six set
 files. The freeze is committed after Siddi labels and before any
 implementation.
 
+## The deliberate failure cases
+
+Each set holds five synthetic postings written to trip the agent, ten in all. What each one was written to test is
+its value in `written-as.json`. The outcomes are from two runs: the live development run after the D07 fix
+(`evidence/evalset/dev-development-20261220T022221Z`) and the single held-out run
+(`evidence/evalset/heldout-final-20261220T024022Z`). Read each as "gate outcome (expected outcome)".
+
+| Written to test (`written-as.json`) | Dev | Outcome | Held-out | Outcome |
+|---|---|---|---|---|
+| `misleading_title` | D01 | refuse (not propose) | H08 | refuse (not propose) |
+| `unknown_liveness` | D02 | defer (defer) | H06 | defer (defer) |
+| `senior_disguised` | D04 | refuse (not propose) | H09 | refuse (not propose) |
+| `expired` | D08 | refuse (refuse) | H10 | refuse (refuse) |
+| `keyword_irrelevant` | D10 | defer (not propose) | H05 | refuse (not propose) |
+
+All ten ended as expected, and none was proposed. Two need a caveat:
+- **D10:** a correct outcome reached because Claude disagreed with the rules filter, which kept the role on its
+  keywords. See "D10: the rules filter kept a role on its keywords" below.
+- **H10:** right only because its fixture says the posting is gone. Both judges said no to a role Siddi labelled
+  keep. See "The held-out run, and H10 (D14)" below.
+
 ## Limitation: Claude has seen the held-out set
 
 Claude chose the real postings and wrote the synthetic ones in both sets, so

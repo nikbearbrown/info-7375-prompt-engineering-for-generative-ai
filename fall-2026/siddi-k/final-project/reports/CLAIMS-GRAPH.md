@@ -22,6 +22,10 @@ graph LR
   C16["C16: After the Priority 3 items, 207 tests pass with Windows' ssh"] -->|SUPPORTED| Ra8da0baa["evidence/implementation/57-regression-after-priority-3.txt"]
   C16b["C16b: ... and with Git's ssh-keygen."] -->|SUPPORTED| Ra8da0baa["evidence/implementation/57-regression-after-priority-3.txt"]
   C17["C17: While a throwaway ssh-agent held a passphrase-protected key,"] -->|SUPPORTED| R6af5d502["evidence/implementation/50-f10b-agent-reproduction.txt"]
+  C18["C18: After D26, 218 tests pass with Git's ssh-keygen."] -->|SUPPORTED| Rc7d6bcd9["evidence/implementation/66-regression-after-d26-and-prerelease-check-2.txt"]
+  C18b["C18b: ... and with Windows' ssh-keygen, 2 tests skipped."] -->|SUPPORTED| Rc7d6bcd9["evidence/implementation/66-regression-after-d26-and-prerelease-check-2.txt"]
+  C19["C19: In Siddi's own clean-clone run of README's steps, the suite "] -->|SUPPORTED| R8a0da07f["evidence/implementation/67-siddi-clean-clone-verification-terminal.txt"]
+  C20["C20: In a stranger's run of README's steps 1-9, with Python 3.12."] -->|SUPPORTED| Rfb7110fb["evidence/implementation/68-stranger-run-terminal.txt"]
 ```
 
 | Claim | Record | Status | What the record shows |
@@ -44,3 +48,7 @@ graph LR
 | **C16** After the Priority 3 items, 207 tests pass with Windows' ssh-keygen. | `evidence/implementation/57-regression-after-priority-3.txt` | SUPPORTED | text found |
 | **C16b** ... and with Git's ssh-keygen. | `evidence/implementation/57-regression-after-priority-3.txt` | SUPPORTED | text found |
 | **C17** While a throwaway ssh-agent held a passphrase-protected key, the agent's signing returned a signature with no passphrase typed (finding 10b). | `evidence/implementation/50-f10b-agent-reproduction.txt` | SUPPORTED | text found |
+| **C18** After D26, 218 tests pass with Git's ssh-keygen. | `evidence/implementation/66-regression-after-d26-and-prerelease-check-2.txt` | SUPPORTED | text found |
+| **C18b** ... and with Windows' ssh-keygen, 2 tests skipped. | `evidence/implementation/66-regression-after-d26-and-prerelease-check-2.txt` | SUPPORTED | text found |
+| **C19** In Siddi's own clean-clone run of README's steps, the suite ran 218 tests. | `evidence/implementation/67-siddi-clean-clone-verification-terminal.txt` | SUPPORTED | text found |
+| **C20** In a stranger's run of README's steps 1-9, with Python 3.12.10, the suite ran 218 tests. | `evidence/implementation/68-stranger-run-terminal.txt` | SUPPORTED | text found |

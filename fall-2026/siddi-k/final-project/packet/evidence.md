@@ -16,6 +16,9 @@ The brief asks evidence to be kept apart by where it comes from. Each claim's `k
 | Command | Kind | Observed | Claim |
 |---|---|---|---|
 | `python -m unittest discover -s tests` | fixture output | 207 tests OK with Windows' and with Git's ssh-keygen (2026-12-20 07:11–07:12 ET) | C16, C16b |
+| the same, after D26 (`50c946b4`) | fixture output | 218 tests OK with Git's ssh-keygen, and OK with 2 skipped with Windows' (2026-12-20 08:58 ET) | C18, C18b |
+| README's "First run on a clean machine", run by Siddi in a zip of `a6286ac0` | fixture output | every step as README expects; 218 tests OK with 2 skipped (2026-12-20 11:18–11:21 ET; STRANGER-RUN.md §2) | C19 |
+| the same steps 1–9, run by a stranger with Python 3.12.10 in a zip of `2705ca3f` | fixture output | every step as README expects; 218 tests OK with 2 skipped (2026-12-20 17:29–17:32 ET; STRANGER-RUN.md §1) | C20 |
 | the same, in an export of the folder alone (`c52751e7`) | fixture output | 162 tests OK; the dev replay gave 10/10 | C15 |
 | `python -m js5 evalset --set dev` (live, after the D07 fix) | model output | recall 0.67 | C1 |
 | `python -m js5 evalset --set dev --replay evidence/evalset/dev-development-20261220T001847Z` | model output (replayed) | recall 1.00 | C2 |

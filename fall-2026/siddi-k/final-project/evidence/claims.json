@@ -208,6 +208,46 @@
     "type": "contains",
     "text": "returned a signature without any passphrase being typed"
    }
+  },
+  {
+   "id": "C18",
+   "kind": "fixture output",
+   "text": "After D26, 218 tests pass with Git's ssh-keygen.",
+   "check": {
+    "record": "evidence/implementation/66-regression-after-d26-and-prerelease-check-2.txt",
+    "type": "contains",
+    "text": "Git's ssh-keygen: Ran 218 tests in 32.770s OK"
+   }
+  },
+  {
+   "id": "C18b",
+   "kind": "fixture output",
+   "text": "... and with Windows' ssh-keygen, 2 tests skipped.",
+   "check": {
+    "record": "evidence/implementation/66-regression-after-d26-and-prerelease-check-2.txt",
+    "type": "contains",
+    "text": "Windows' ssh-keygen first on PATH: Ran 218 tests in 33.587s OK (skipped=2)"
+   }
+  },
+  {
+   "id": "C19",
+   "kind": "fixture output",
+   "text": "In Siddi's own clean-clone run of README's steps, the suite ran 218 tests.",
+   "check": {
+    "record": "evidence/implementation/67-siddi-clean-clone-verification-terminal.txt",
+    "type": "contains",
+    "text": "Ran 218 tests in 31.655s"
+   }
+  },
+  {
+   "id": "C20",
+   "kind": "fixture output",
+   "text": "In a stranger's run of README's steps 1-9, with Python 3.12.10, the suite ran 218 tests.",
+   "check": {
+    "record": "evidence/implementation/68-stranger-run-terminal.txt",
+    "type": "contains",
+    "text": "Ran 218 tests in 55.662s"
+   }
   }
  ]
 }
