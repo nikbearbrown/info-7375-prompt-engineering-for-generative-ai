@@ -72,3 +72,23 @@ board"; that results transfer beyond one day's snapshot.*
 
 *Do you sign, and if yes, for what use exactly? It should match your decision in 10 §1. If you withhold, say what
 would have to be true for you to sign. Then add your name and the date.*
+
+I sign, for a narrowed use only, matching my decision in 10 §1:
+
+- **The NETWORK list:** recent H-1B filers, each with a dated evidence card I can trace to its filing.
+- **A first pass over Greenhouse, Lever and Ashby boards:** saving postings that I then read myself.
+
+I sign this because the evidence chain held. Replay recomputed all 153 verdicts, and the controlled failure was caught before any verdict was built. The tests and the mutation check pass, and the evaluation rebuilds byte for byte.
+
+**What I don't sign for:**
+
+- acting on an APPLY-TAILOR verdict without reading the posting myself;
+- any claim about how often APPLY-TAILOR is right.
+
+**What would have to be true for me to sign for wider use:**
+
+- A new held-out run that can judge the pass line, drawn with a new seed outside the 123 and the current 30. It must give at least 10 APPLY-TAILOR verdicts, with at least 9 right against labels I commit before stage 3.
+- A U.S.-only location check in place of the exclusion list, tested first on fixtures and development data, so a case like Tel Aviv can't produce an APPLY-TAILOR.
+- A completed stranger run, by Ethan or labeled as my own clean-clone run, with the real output and date in STRANGER-RUN.md.
+
+**Signed:** Akshit Verma, 2026-12-20
