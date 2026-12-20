@@ -51,7 +51,7 @@ Why: the contract already qualifies the claim, but a reviewer may still think it
 
 ## 2. The review: who reviewed, what commit, what they were told
 
-*Filled in by Claude Code from the review record, for Ethan to check.*
+Filled in by Claude Code from the review record; checked by Ethan on 2026-12-20.
 
 - **Reviewer:** a fresh, headless Claude Code session (Claude Code 2.1.353) that didn't help build this. It had none of the building conversation, no memory, no MCP servers and no settings files (`--setting-sources ""`, `--strict-mcp-config`). Its only tools were Read, Grep, Glob and Bash (`--tools` and `--allowedTools`, `--permission-mode dontAsk`).
 - **Model:** claude-opus-5-5. The output also lists a few hundred tokens of claude-haiku-5-5, which Claude Code uses for small internal steps; the review itself was Opus.
@@ -388,7 +388,11 @@ Taken from the record, in order. Each is a result that failed, kept as it happen
 - **green-v2:** met the pass line in round 1, but I refused it at the gate (criterion 3 not met), so green October was never scored.
 - **Seven scripted failure cases,** with no model calls (eval/failures/summary.json): injection, held-out path, banned code, refused plan, budget, February before approval, and changed after approval.
 
-To add after the review: any case the reviewer showed failing that I hadn't recorded.
+**Cases the reviewer showed failing that I hadn't recorded.** The reviewer reproduced three failures in a scratch copy of the repository, so no project file or run was changed:
+
+- **Finding 1, the code policy bypass.** A checks file used numpy and pandas calls that check_policy didn't block. It read June 2026's answer key and returned it through read_dev_report. No recorded run used this. Fixed after the review: test in b8afd4a3, fix in 818b6e86.
+- **Finding 3, a limit written as an expression.** le(46.0 \* 1) and ge(pd.to_datetime('2026-09-01')) got past the headroom and date rule with no refusal and no gate warning, while the same limits written as plain values were refused. Not fixed; stated in the README's "Known limits" (ea659aa0).
+- **Finding 6, the report test passing made-up cells.** Fake cells such as "17/18" and "good rows flagged: 7" on the yellow-v2-2 row passed the test meant to catch numbers that aren't in a recorded file. Not fixed; stated in the README's "Known limits" (ea659aa0).
 
 ## 6. Gap Account: what a reviewer like this could never find
 
