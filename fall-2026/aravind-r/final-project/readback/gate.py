@@ -12,9 +12,9 @@ from pathlib import Path
 
 from .attribution import check_edit
 from .canon import canonical, sha256_hex
-from .inputs import load_dataset
+from .inputs import load_dataset, resolve_recorded
 from .ledger import Ledger, LedgerError
-from .loop import DISPLAY_KEYS, latest_rubric, write_card
+from .loop import DISPLAY_KEYS, latest_rubric, run_base_rubric, write_card
 from .policy import GuardedWriter
 
 SHA = re.compile(r"^[0-9a-f]{64}$")
@@ -35,7 +35,9 @@ class Gate(object):
         entries = Ledger.read(self.ledger_path)
         self.run_id = entries[0]["run_id"]
         start = next(e["payload"] for e in entries if e["type"] == "run.start")
-        self.ds = load_dataset(start["data_root"])
+        self.ds = load_dataset(resolve_recorded(start["data_root"]))
+        self.base = run_base_rubric(self.ds, self.run_dir, start)
+        self.seeded = bool(start.get("seeded"))
         self.ledger = Ledger(self.ledger_path, self.run_id)
         self.writer = GuardedWriter(self.run_dir.parent, record=self.ledger.record)
 
@@ -82,7 +84,7 @@ class Gate(object):
         if card is None:
             self._record(card_id, action, "refused_unknown_card", **given)
             raise GateRefused("refused_unknown_card", "no card %r in this run" % card_id)
-        rubric, nv = latest_rubric(self.ds, self.run_dir)
+        rubric, nv = latest_rubric(self.ds, self.run_dir, self.base)
         if card_id != self.active_card_id() or card["rubric_sha256"] != rubric.sha256:
             self._record(card_id, action, "refused_stale_card", **given)
             raise GateRefused("refused_stale_card", "card %s is not the active card for the current rubric" % card_id)
@@ -100,12 +102,13 @@ class Gate(object):
             n = sum(1 for e in self._entries() if e["type"] == "card.created") + 1
             new_display = dict(display, card_id="r%d-%s-%d" % (self._round(), card["clause_id"], n),
                                proposed_text=text)
-            new_card, new_digest = write_card(self.writer, self.ledger, self.run_dir, new_display)
+            new_card, new_digest = write_card(self.writer, self.ledger, self.run_dir, new_display, seeded=self.seeded)
             self._record(card_id, action, "rewritten", card_sha256=digest, new_card_id=new_display["card_id"],
                          new_card_sha256=new_digest)
             self.ledger.append("card.created", {"card_id": new_display["card_id"], "card_sha256": new_digest,
                                                 "clause": card["clause_id"], "round": self._round(),
-                                                "item_ids": card["item_ids"], "supersedes": card_id})
+                                                "item_ids": card["item_ids"], "supersedes": card_id,
+                                                **({"label": "SEEDED"} if self.seeded else {})})
             return "rewritten", new_card
 
         if action == "approve":

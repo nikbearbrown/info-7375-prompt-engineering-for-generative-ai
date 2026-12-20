@@ -126,7 +126,7 @@ def gate_cmd(args):
     except (PolicyDenied, InputError) as e:
         print("refused: %s" % e)
         return 2
-    print(result)
+    print(("SEEDED · " if gate.seeded else "") + result)
     if result == "rewritten":
         print_card(info, sys.stdout)
     elif result == "applied":

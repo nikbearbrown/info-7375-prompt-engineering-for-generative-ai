@@ -13,7 +13,7 @@ import sys
 
 from .attribution import agreement
 from .canon import canonical, sha256_hex
-from .inputs import InputError, load_dataset, load_rubric
+from .inputs import InputError, load_dataset, load_rubric, project_relative
 from .ledger import Ledger, LedgerError
 from .loop import BudgetExhausted, BUDGET, Engine, Refused, default_live_cap
 from .policy import GuardedReader, GuardedWriter, PolicyDenied
@@ -76,7 +76,7 @@ def run_heldout(data, provider, rubric_v1, approve_sha, out_root, budget=BUDGET,
     writer.record = ledger.record
     items = ds.split_ids("heldout")
     label = "FIXTURE" if provider == "fixture" else "LIVE"
-    ledger.append("run.start", {"data_root": str(ds.root), "split": "heldout", "items": items, "provider": provider,
+    ledger.append("run.start", {"data_root": project_relative(ds.root), "split": "heldout", "items": items, "provider": provider,
                                 "label": label, "manifest": man, "approve_sha256": approve_sha, "clauses": changed})
     reader = GuardedReader(ds.root, ledger.record, items=ds.items, policy=ds.policy)
     engine = Engine(ds, prov, ledger, reader, budget, writer.root / "cache", None,

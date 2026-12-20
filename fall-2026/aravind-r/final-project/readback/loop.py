@@ -22,7 +22,7 @@ from pathlib import Path
 from .attribution import WORDING, agreement, check_edit, classify, clears, probe_order
 from .canon import canonical, sha256_hex
 from .grounding import check_cites, shared_evidence
-from .inputs import InputError, load_dataset, load_rubric
+from .inputs import InputError, Rubric, load_dataset, load_rubric, project_relative
 from .ledger import Ledger, LedgerError
 from .policy import GuardedReader, GuardedWriter, PolicyDenied
 from .prompts import JUDGE_SYSTEM, analyst_prompt, judge_prompt, parse_analyst, parse_judge
@@ -296,15 +296,18 @@ def _flags(a0, b0, a1, b1, read):
             "same_test": same_test, "same_evidence": same_evidence, "distinct_readings": valid and not same_test}
 
 
-def write_card(writer, ledger, run_dir, display):
+def write_card(writer, ledger, run_dir, display, seeded=False):
+    """The digest covers the display payload only (CONTRACT.md); a SEEDED label sits beside it."""
     digest = sha256_hex(canonical(display))
     card = dict(display, card_sha256=digest)
+    if seeded:
+        card["label"] = "SEEDED"
     writer.write(run_dir / "cards" / ("%s.json" % display["card_id"]), canonical(card) + b"\n")
     return card, digest
 
 
 def survey(engine, writer, run_dir, run_id, rubric, items, round, threshold=THRESHOLD,
-           stop_at_card=True, round_cap_reached=False):
+           stop_at_card=True, round_cap_reached=False, seeded=False):
     """One round: score, then probe. Returns (stop_reason, cards)."""
     led = engine.ledger
     results = engine.score(rubric, rubric.ids, items, "grade", round)
@@ -356,9 +359,9 @@ def survey(engine, writer, run_dir, run_id, rubric, items, round, threshold=THRE
                        "proposed_text": prop["proposed_text"], "phrase": prop["phrase"],
                        "question": prop["question"], "reading_a": _reading(a1), "reading_b": _reading(b1),
                        "item_ids": [i], "ledger_seqs": seqs}
-            card, digest = write_card(writer, led, run_dir, display)
-            led.append("card.created", {"card_id": display["card_id"], "card_sha256": digest, "clause": c,
-                                        "round": round, "item_ids": [i]})
+            card, digest = write_card(writer, led, run_dir, display, seeded=seeded)
+            led.append("card.created", dict({"card_id": display["card_id"], "card_sha256": digest, "clause": c,
+                                             "round": round, "item_ids": [i]}, **({"label": "SEEDED"} if seeded else {})))
             cards.append(card)
             break
         if cards and stop_at_card:
@@ -366,17 +369,32 @@ def survey(engine, writer, run_dir, run_id, rubric, items, round, threshold=THRE
     return ("awaiting_human" if cards else "nothing_to_ask"), cards
 
 
-def latest_rubric(ds, run_dir):
+def run_base_rubric(ds, run_dir, start):
+    """The rubric a run started from: v0, or for a planted case its variant, which must match
+    the sha256 recorded in run.start (so an edited rubric-variant.md is refused)."""
+    if not (start or {}).get("planted_case"):
+        return ds.rubric
+    path = Path(run_dir) / "rubric-variant.md"
+    raw = path.read_bytes()
+    if sha256_hex(raw) != start.get("rubric_sha256"):
+        raise InputError("%s does not match the rubric_sha256 recorded at run.start" % path)
+    return Rubric(raw.decode("utf-8"), name=path.name)
+
+
+def latest_rubric(ds, run_dir, base=None):
     versions = sorted((int(VERSION.match(p.name).group(1)), p) for p in Path(run_dir).glob("rubric-v*.md")
                       if VERSION.match(p.name) and p.name != "rubric-v0.md")
     if not versions:
-        return ds.rubric, 0
+        return (base or ds.rubric), 0
     n, path = versions[-1]
     return load_rubric(path), n
 
 
 def print_card(card, out):
     display = {k: card[k] for k in DISPLAY_KEYS}
+    if card.get("label") == "SEEDED":
+        out.write("SEEDED card: drafted on a planted vague rubric variant, not on the real rubric. "
+                  "The label is outside the digest.\n")
     out.write("Card awaiting your decision. Exact display payload (the digest covers these bytes):\n")
     out.write(canonical(display).decode("utf-8") + "\n")
     out.write("card_sha256: %s\n" % card["card_sha256"])
@@ -385,7 +403,7 @@ def print_card(card, out):
 
 
 def _start_payload(ds, split, items, provider_name, scenario, inject, threshold):
-    return {"data_root": str(ds.root), "split": split, "items": items, "provider": provider_name,
+    return {"data_root": project_relative(ds.root), "split": split, "items": items, "provider": provider_name,
             "fixture_scenario": scenario if provider_name == "fixture" else None, "inject": inject,
             "rubric_v0_sha256": ds.rubric.sha256, "split_sha256": ds.split_sha256,
             "items_sha256": sha256_hex((ds.root / "items.jsonl").read_bytes()),

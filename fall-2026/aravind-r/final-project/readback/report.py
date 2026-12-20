@@ -23,7 +23,7 @@ main{max-width:1100px;margin:0 auto;padding:24px}
 h1{font-size:24px;margin:0 0 4px}h2{font-size:18px;margin:32px 0 8px;border-bottom:1px solid #ddd;padding-bottom:4px}
 h3{font-size:15px;margin:18px 0 6px}
 .label{display:inline-block;padding:2px 8px;border-radius:4px;font-weight:600;font-size:13px;background:#333;color:#fff}
-.label.FIXTURE{background:#6b4fbb}.label.LIVE{background:#0a7d4f}.label.RECORDED{background:#a05a00}
+.label.FIXTURE{background:#6b4fbb}.label.LIVE{background:#0a7d4f}.label.RECORDED{background:#a05a00}.label.SEEDED{background:#b00058}
 .bad{color:#b00020;font-weight:600}.ok{color:#0a7d4f;font-weight:600}
 table{border-collapse:collapse;margin:8px 0;font-size:14px}th,td{border:1px solid #d6d6d0;padding:4px 8px;text-align:left;vertical-align:top}
 th{background:#f0f0ea}
@@ -84,6 +84,11 @@ def build(run_dir):
           e(label), e(label), e(dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M")), e(path.name),
           "<span class='ok'>verifies</span>" if ok else "<span class='bad'>FAILS VERIFICATION</span>",
           len(entries), e(entries[-1]["sha256"][:16] if entries else "-")))
+    if start.get("seeded"):
+        case = start.get("planted_case") or {}
+        w("<p><span class='label SEEDED'>SEEDED</span> &nbsp;planted case <code>%s</code> (%s, clause %s): "
+          "the rubric was made vague on purpose, so any card here is SEEDED, not a finding about the real "
+          "rubric.</p>" % (e(case.get("id", "?")), e(case.get("kind", "?")), e(case.get("clause", "?"))))
     if label == "FIXTURE":
         w("<p class='small'>FIXTURE: every verdict below came from the deterministic offline fixture, not from a model. "
           "It shows how Readback behaves, not how real judges read the rubric.</p>")

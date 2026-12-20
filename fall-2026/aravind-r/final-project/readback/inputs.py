@@ -196,6 +196,24 @@ def load_split(path, item_ids):
     return split, sha256_hex(raw)
 
 
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+
+
+def project_relative(path):
+    """Path as recorded in ledgers: POSIX, relative to the project root when inside it."""
+    p = Path(path).resolve()
+    try:
+        return p.relative_to(PROJECT_ROOT).as_posix()
+    except ValueError:
+        return str(p)
+
+
+def resolve_recorded(path):
+    """Inverse of project_relative; absolute paths (older ledgers) are kept as they are."""
+    p = Path(path)
+    return p if p.is_absolute() else PROJECT_ROOT / p
+
+
 class Dataset(object):
     def __init__(self, root, rubric_path=None):
         self.root = Path(root).resolve()

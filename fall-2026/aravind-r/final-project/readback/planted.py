@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 from .canon import sha256_hex
-from .inputs import InputError, Rubric, load_dataset
+from .inputs import InputError, Rubric, load_dataset, project_relative
 from .ledger import Ledger, LedgerError
 from .loop import BUDGET, BudgetExhausted, Engine, Refused, default_live_cap, survey
 from .policy import GuardedReader, GuardedWriter, PolicyDenied
@@ -91,14 +91,15 @@ def run_planted(data, cases_path, split, provider, out_root, budget=BUDGET, appr
         writer.record = ledger.record
         if case is not None:
             writer.write(run_dir / "rubric-variant.md", rubric.raw)
-        ledger.append("run.start", {"data_root": str(ds.root), "split": split, "items": items, "provider": provider,
+        ledger.append("run.start", {"data_root": project_relative(ds.root), "seeded": case is not None, "split": split, "items": items, "provider": provider,
                                     "label": label, "planted_case": case, "cases_sha256": cases_sha,
                                     "rubric_sha256": rubric.sha256})
         reader = GuardedReader(ds.root, ledger.record, items=ds.items, policy=ds.policy)
         engine = Engine(ds, prov, ledger, reader, max(remaining, 0), writer.root / "cache", None,
                         default_live_cap() if provider != "fixture" else None)
         try:
-            reason, cards = survey(engine, writer, run_dir, run_id, rubric, items, 0, stop_at_card=False)
+            reason, cards = survey(engine, writer, run_dir, run_id, rubric, items, 0, stop_at_card=False,
+                                   seeded=case is not None)
         except BudgetExhausted:
             reason, cards = "budget_exhausted", []
         except (LedgerError, OSError, InputError, PolicyDenied) as e:
@@ -108,7 +109,11 @@ def run_planted(data, cases_path, split, provider, out_root, budget=BUDGET, appr
         remaining -= engine.calls
         flagged = sorted({c["clause_id"] for c in cards})
         complete = reason in ("awaiting_human", "nothing_to_ask", "all_clauses_agree")
-        outcome[run_id] = {"stop": reason, "complete": complete, "wording_cards": flagged, "calls": engine.calls}
+        card_list = [{"card_id": c["card_id"], "clause": c["clause_id"], "card_sha256": c["card_sha256"],
+                      "path": project_relative(run_dir / "cards" / ("%s.json" % c["card_id"])),
+                      "label": c.get("label", "SEEDED" if case is not None else "BASELINE")} for c in cards]
+        outcome[run_id] = {"stop": reason, "complete": complete, "wording_cards": flagged, "calls": engine.calls,
+                           "cards": card_list}
 
     base = outcome["v0"]
     rows = []
@@ -124,7 +129,8 @@ def run_planted(data, cases_path, split, provider, out_root, budget=BUDGET, appr
             res = "incomplete" if not complete else ("false_flag" if new else "clean")
             false_flags += res == "false_flag"
         rows.append({"id": c["id"], "kind": c["kind"], "clause": c["clause"], "result": res,
-                     "wording_cards": o["wording_cards"], "stop": o["stop"], "calls": o["calls"]})
+                     "wording_cards": o["wording_cards"], "stop": o["stop"], "calls": o["calls"],
+                     "cards": o["cards"]})
     complete_set = all(r["result"] != "incomplete" for r in rows)
     passed = complete_set and hits == PASS_BAR["hits"] and false_flags == PASS_BAR["false_flags"]
     result = {"label": label, "split": split, "items": items, "cases_sha256": cases_sha,
@@ -137,6 +143,11 @@ def run_planted(data, cases_path, split, provider, out_root, budget=BUDGET, appr
     for r in rows:
         out.write("  %-12s %-8s %-6s %-11s %s\n" % (r["id"], r["kind"], r["clause"], r["result"],
                                                   ",".join(r["wording_cards"]) or "-"))
+    for r in [dict(base, id="v0")] + rows:
+        for c in r["cards"]:
+            out.write("  card %-12s %s %s %s · card_sha256 %s\n" % (r["id"], c["label"], c["card_id"], c["path"],
+                                                                  c["card_sha256"]))
+    out.write("Cards on variants are SEEDED: the rubric was made vague on purpose. Nothing here was gated.\n")
     out.write("hits %d/5 · false flags %d/5 · complete set: %s · %s (%s) · calls used %d of %d\n" % (
         hits, false_flags, "yes" if complete_set else "no", "PASS" if passed else "FAIL", label,
         budget - remaining, budget))
