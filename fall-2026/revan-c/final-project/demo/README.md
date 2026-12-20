@@ -1,5 +1,7 @@
 # Reminx walkthrough
 
+[Open the live Reminx dashboard](https://web-production-d45a6eaa.up.railway.app/) · The recording uses a dated price snapshot. Current quotes may differ.
+
 | Recording | Details |
 |---|---|
 | File in Canvas ZIP | `final-project/demo/Reminx.mp4` |

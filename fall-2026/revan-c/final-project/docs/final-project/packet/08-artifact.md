@@ -5,6 +5,10 @@ Previous: [evidence](07-evidence.md) · Next: [audit note](09-audit-note.md)
 The working system is the final-project folder in this submission. The agent is in [`agent/`](../../../agent/). Language: Python 3.12
 (agent), Go (API), TypeScript (ingestion and web).
 
+## Live dashboard
+
+[Open the live Reminx dashboard](https://web-production-d45a6eaa.up.railway.app/) and select $100 to Mexico. For the local approval demo, follow the steps below.
+
 ## Run it offline (no account, no key, no database)
 
 Needs macOS or Linux, Python 3.12 through [uv](https://docs.astral.sh/uv/), and the full project folder

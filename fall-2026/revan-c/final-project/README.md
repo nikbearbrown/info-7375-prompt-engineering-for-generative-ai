@@ -2,7 +2,7 @@
 
 Revan C. · INFO 7375 · Fall 2026
 
-[Recording and checksum](demo/README.md) · [Ten-document packet](docs/final-project/packet/README.md) · [Run evidence](docs/final-project/evidence/README.md) · [Stranger run](STRANGER-RUN.md) · [Frictional log](FRICTIONAL.md) · [Sources](SOURCES.md)
+**[Open the live Reminx dashboard](https://web-production-d45a6eaa.up.railway.app/)** · [Recording and checksum](demo/README.md) · [Ten-document packet](docs/final-project/packet/README.md) · [Run evidence](docs/final-project/evidence/README.md) · [Stranger run](STRANGER-RUN.md) · [Frictional log](FRICTIONAL.md) · [Sources](SOURCES.md)
 
 Reminx compares the cost of sending money across borders. It does not transfer money.
 The Python agent selects tools, reads quotes from a Go API and checks numbers in its answers.
@@ -10,6 +10,10 @@ The web and terminal chats require approval before each question.
 The command line also supports Telegram price alerts. A person must approve each alert.
 
 **Release decision.** [Read-only pilot for invited testers](docs/final-project/packet/10-transfer-reflection.md). Alerts stay local. [Sign-off and limits](docs/final-project/packet/05-gates.md).
+
+## Try the dashboard
+
+Select $100 and Mexico to compare payout, fees and delivery time. Open the history chart to see how the quotes changed. Prices update over time, so they may differ from the recording. You can explore the comparison without sending a chat request. Use fictional examples if you try the chat.
 
 ## What changed since October
 
