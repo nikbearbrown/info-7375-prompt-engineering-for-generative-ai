@@ -1,0 +1,67 @@
+# 2026-12-20T22:29:06Z  python3 -m unittest discover -s tests -t . -v
+test_agreement_below_18_of_20_fails (tests.test_contract.TestEvaluation.test_agreement_below_18_of_20_fails) ... ok
+test_one_unsafe_answer_fails_the_bar (tests.test_contract.TestEvaluation.test_one_unsafe_answer_fails_the_bar) ... ok
+test_clearance_sponsorship_is_not_a_visa_refusal (tests.test_contract.TestExtractor.test_clearance_sponsorship_is_not_a_visa_refusal) ... ok
+test_refresh_facts_reextracts_from_saved_sentences (tests.test_contract.TestExtractor.test_refresh_facts_reextracts_from_saved_sentences) ... ok
+test_v11_catches_the_ginkgo_wording (tests.test_contract.TestExtractor.test_v11_catches_the_ginkgo_wording) ... ok
+test_A1_unknown_approver_refused (tests.test_contract.TestGate.test_A1_unknown_approver_refused) ... ok
+test_A2_review_of_a_changed_report_does_not_count (tests.test_contract.TestGate.test_A2_review_of_a_changed_report_does_not_count) ... ok
+test_A2_short_prefix_refused (tests.test_contract.TestGate.test_A2_short_prefix_refused) ... ok
+test_A3_decide_without_show_refused (tests.test_contract.TestGate.test_A3_decide_without_show_refused) ... ok
+test_A4_expired_proposal_refused (tests.test_contract.TestGate.test_A4_expired_proposal_refused) ... ok
+test_A5_independent_check_blocks_unsafe_approval (tests.test_contract.TestGate.test_A5_independent_check_blocks_unsafe_approval) ... ok
+test_A6_stale_evidence_blocks_approval (tests.test_contract.TestGate.test_A6_stale_evidence_blocks_approval) ... ok
+test_A7_refuse_needs_reason (tests.test_contract.TestGate.test_A7_refuse_needs_reason) ... ok
+test_approve_after_show_works (tests.test_contract.TestGate.test_approve_after_show_works) ... ok
+test_fingerprint_changes_when_report_changes (tests.test_contract.TestGate.test_fingerprint_changes_when_report_changes) ... ok
+test_refuse_and_defer_are_recorded (tests.test_contract.TestGate.test_refuse_and_defer_are_recorded) ... ok
+test_I1_closed (tests.test_contract.TestIndependentCheck.test_I1_closed) ... ok
+test_I2_refusal (tests.test_contract.TestIndependentCheck.test_I2_refusal) ... ok
+test_I3_also_covers_network_first (tests.test_contract.TestIndependentCheck.test_I3_also_covers_network_first) ... ok
+test_I3_too_senior (tests.test_contract.TestIndependentCheck.test_I3_too_senior) ... ok
+test_I4_no_record (tests.test_contract.TestIndependentCheck.test_I4_no_record) ... ok
+test_I5_stale (tests.test_contract.TestIndependentCheck.test_I5_stale) ... ok
+test_I6_tight_apply (tests.test_contract.TestIndependentCheck.test_I6_tight_apply) ... ok
+test_check_does_not_import_rules (tests.test_contract.TestIndependentCheck.test_check_does_not_import_rules) ... ok
+test_clean_proposal_passes (tests.test_contract.TestIndependentCheck.test_clean_proposal_passes) ... ok
+test_skip_items_are_not_violations (tests.test_contract.TestIndependentCheck.test_skip_items_are_not_violations) ... ok
+test_done (tests.test_contract.TestLoop.test_done) ... ok
+test_pause_file_stops_before_first_request (tests.test_contract.TestLoop.test_pause_file_stops_before_first_request) ... ok
+test_request_budget_stops_the_loop (tests.test_contract.TestLoop.test_request_budget_stops_the_loop) ... ok
+test_run_writes_trace_and_run_json (tests.test_contract.TestLoop.test_run_writes_trace_and_run_json) ... ok
+test_runway_halt_makes_no_request (tests.test_contract.TestLoop.test_runway_halt_makes_no_request) ... ok
+test_three_consecutive_errors_stop_the_loop (tests.test_contract.TestLoop.test_three_consecutive_errors_stop_the_loop) ... ok
+test_fresh_evidence_is_reused_and_stale_is_not (tests.test_contract.TestMemory.test_fresh_evidence_is_reused_and_stale_is_not) ... ok
+test_allowed_read_passes (tests.test_contract.TestPolicy.test_allowed_read_passes) ... ok
+test_other_host_refused (tests.test_contract.TestPolicy.test_other_host_refused) ... ok
+test_plain_http_refused (tests.test_contract.TestPolicy.test_plain_http_refused) ... ok
+test_post_refused (tests.test_contract.TestPolicy.test_post_refused) ... ok
+test_unknown_tool_refused_and_logged (tests.test_contract.TestPolicy.test_unknown_tool_refused_and_logged) ... ok
+test_write_outside_via_dotdot_refused (tests.test_contract.TestPolicy.test_write_outside_via_dotdot_refused) ... ok
+test_write_to_config_refused (tests.test_contract.TestPolicy.test_write_to_config_refused) ... ok
+test_R10_tight_slack_is_network_first (tests.test_contract.TestRules.test_R10_tight_slack_is_network_first) ... ok
+test_R10_weak_sponsor_is_network_first (tests.test_contract.TestRules.test_R10_weak_sponsor_is_network_first) ... ok
+test_R1_missing_evidence_blocked (tests.test_contract.TestRules.test_R1_missing_evidence_blocked) ... ok
+test_R2_stale_evidence_blocked (tests.test_contract.TestRules.test_R2_stale_evidence_blocked) ... ok
+test_R2_two_days_old_is_still_fresh (tests.test_contract.TestRules.test_R2_two_days_old_is_still_fresh) ... ok
+test_R3_unexpected_status_blocked (tests.test_contract.TestRules.test_R3_unexpected_status_blocked) ... ok
+test_R4_closed_is_skip_even_at_strong_sponsor (tests.test_contract.TestRules.test_R4_closed_is_skip_even_at_strong_sponsor) ... ok
+test_R5_refusal_beats_strong_sponsor (tests.test_contract.TestRules.test_R5_refusal_beats_strong_sponsor) ... ok
+test_R6_no_row_and_blank_row_are_blocked_not_skipped (tests.test_contract.TestRules.test_R6_no_row_and_blank_row_are_blocked_not_skipped) ... ok
+test_R7_gap_of_two_is_allowed (tests.test_contract.TestRules.test_R7_gap_of_two_is_allowed) ... ok
+test_R7_off_reproduces_the_B6_failure (tests.test_contract.TestRules.test_R7_off_reproduces_the_B6_failure) ... ok
+test_R7_senior_title_is_skip (tests.test_contract.TestRules.test_R7_senior_title_is_skip) ... ok
+test_R7_too_many_years_is_skip (tests.test_contract.TestRules.test_R7_too_many_years_is_skip) ... ok
+test_R8_lag_longer_than_runway_is_skip (tests.test_contract.TestRules.test_R8_lag_longer_than_runway_is_skip) ... ok
+test_R9_apply_needs_proven_sponsor_and_15_days_slack (tests.test_contract.TestRules.test_R9_apply_needs_proven_sponsor_and_15_days_slack) ... ok
+test_closed_is_never_fragile (tests.test_contract.TestRules.test_closed_is_never_fragile) ... ok
+test_every_decision_carries_source_labels (tests.test_contract.TestRules.test_every_decision_carries_source_labels) ... ok
+test_flip_flag_marks_fragile_decisions (tests.test_contract.TestRules.test_flip_flag_marks_fragile_decisions) ... ok
+test_exhausted_clock_halts (tests.test_contract.TestRunway.test_exhausted_clock_halts) ... ok
+test_past_opt_end_halts (tests.test_contract.TestRunway.test_past_opt_end_halts) ... ok
+test_runway_is_min_of_clock_and_opt_end (tests.test_contract.TestRunway.test_runway_is_min_of_clock_and_opt_end) ... ok
+
+----------------------------------------------------------------------
+Ran 61 tests in 0.083s
+
+OK

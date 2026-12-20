@@ -1,5 +1,7 @@
 # Note on eval/labels-v0-snapshot-derived.csv
 
+(Drafted by Claude from what happened on 2026-12-20; Saloni confirmed the choice to re-label.)
+
 The first labels file (saved 2026-12-20 ~5:10 pm ET) was **not** labelled by hand from the live pages,
 as eval/LABELING-RULE.md requires. Its notes repeat the evidence snapshot and the agent's own rule text
 ("Proposed: evidence snapshot API status 404", "Decision proposal: ... required 15-day slack"), and it
