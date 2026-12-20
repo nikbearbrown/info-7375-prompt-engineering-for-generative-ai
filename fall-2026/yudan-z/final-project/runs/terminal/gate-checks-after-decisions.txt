@@ -1,0 +1,39 @@
+$ python -m agent.final check --run final-live-20261219
+{
+ "checked_at": "2026-12-20T01:40:57Z",
+ "proposal": "runs/final-live-20261219/proposal.json",
+ "fingerprint": "93aa3f07eb5c630df927c7fdd5f2a18294125cd7f7bd87c4784f00a747d39639",
+ "verdict": "REFUSED",
+ "reasons": [
+  "refuse by yudan at 2026-12-20T01:27:08Z: Item 9 requires a U.S. person; items 1-8 and 10 are acceptable (1-6 judged as in JS5, 7, 8, 10 read today)"
+ ],
+ "failing_items": {},
+ "escalated_items": [
+  "greenhouse/pinterest/8474621"
+ ]
+}
+exit=1
+$ python -m agent.final check --run cf-trigger-v4
+{
+ "checked_at": "2026-12-20T01:40:58Z",
+ "proposal": "runs/cf-trigger-v4/proposal.json",
+ "fingerprint": "ae6562483062fd4cab70cdbe25b2b0524c3ac8babf29812b68a1c6f656efc62e",
+ "verdict": "REFUSED",
+ "reasons": [
+  "P4: boards outside the allow-list: ['greenhouse/fixture-cf']",
+  "P4: not a live run (mode: fixture (SYNTHETIC)); a synthetic proposal can never be approved",
+  "P4: built with rules v4; only v5 (with my rejections) can be approved",
+  "P6: 1 item(s) fail the item checks",
+  "refuse by yudan at 2026-12-20T01:27:48Z: Item 3 deadline passed 2026-12-11; caught by the gate check; v5 rules now skip it"
+ ],
+ "failing_items": {
+  "greenhouse/fixture-cf/js5-9-real": {
+   "title": "American Tech Fellowship",
+   "why": [
+    "deadline passed on 2026-12-11 (checked 2026-12-20): \"The window for submitting American Tech Fellowship applications is now through December 11, 2026.\""
+   ]
+  }
+ },
+ "escalated_items": []
+}
+exit=1

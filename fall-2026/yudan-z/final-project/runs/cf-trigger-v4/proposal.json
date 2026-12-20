@@ -1,0 +1,194 @@
+{
+ "created_at": "2026-12-20T00:38:56Z",
+ "expires_at": "2026-12-21T00:38:56Z",
+ "scope": {
+  "run": "cf-trigger-v4",
+  "mode": "fixture (SYNTHETIC)",
+  "rules": "v4",
+  "boards": [
+   "greenhouse/fixture-cf"
+  ],
+  "fetched_at": "2026-12-20T00:38:56Z",
+  "partial": false
+ },
+ "attention_budget": 10,
+ "items": [
+  {
+   "key": "greenhouse/fixture-cf/good-2",
+   "title": "Business Intelligence Analyst",
+   "location": "New York, NY, US",
+   "url": "https://example.test/good-2",
+   "decision": "cannot tell",
+   "score": 8,
+   "text_sha256": "2fb9bd693c238d23eee55b560e04414ec631ce47087907862edc88959cc2e581",
+   "text": "Example Analytics Co. is hiring a Business Intelligence Analyst to join our analytics team. You will build dashboards in Tableau and Looker, write SQL queries, and use Python and pandas for statistics and reporting. This is an entry-level role for recent graduates. You will support the finance team.",
+   "liveness": {
+    "kind": "lookup (fixture)",
+    "status": 200,
+    "at": "2026-12-20T00:38:56Z",
+    "url": null
+   },
+   "claims": [
+    {
+     "claim": "the title names a target role",
+     "label": "supported",
+     "evidence": "title 'Business Intelligence Analyst' contains ['Business Intelligence']"
+    },
+    {
+     "claim": "the job is in the US",
+     "label": "supported",
+     "evidence": "location 'New York, NY, US'"
+    },
+    {
+     "claim": "the posting asks for skills the persona has",
+     "label": "supported",
+     "evidence": "topic words found: ['dashboards', 'Looker', 'Python', 'SQL', 'statistics', 'Tableau']"
+    },
+    {
+     "claim": "the title is not senior",
+     "label": "supported",
+     "evidence": "title 'Business Intelligence Analyst' senior words: none"
+    },
+    {
+     "claim": "the stated experience fits a new graduate",
+     "label": "insufficient",
+     "evidence": "no stated minimum found"
+    },
+    {
+     "claim": "the posting does not rule out sponsorship",
+     "label": "insufficient",
+     "evidence": "no sentence says visa sponsorship is available"
+    }
+   ]
+  },
+  {
+   "key": "greenhouse/fixture-cf/good-1",
+   "title": "Data Analyst",
+   "location": "Boston, MA, US",
+   "url": "https://example.test/good-1",
+   "decision": "cannot tell",
+   "score": 8,
+   "text_sha256": "34ecc07133aa76ecf993a02dbcbaca7a4130cfae2e9a858b9e15b973dadbff34",
+   "text": "Example Analytics Co. is hiring a Data Analyst to join our analytics team. You will build dashboards in Tableau and Looker, write SQL queries, and use Python and pandas for statistics and reporting. This is an entry-level role for recent graduates. You will support the growth team.",
+   "liveness": {
+    "kind": "lookup (fixture)",
+    "status": 200,
+    "at": "2026-12-20T00:38:56Z",
+    "url": null
+   },
+   "claims": [
+    {
+     "claim": "the title names a target role",
+     "label": "supported",
+     "evidence": "title 'Data Analyst' contains ['Data Analyst']"
+    },
+    {
+     "claim": "the job is in the US",
+     "label": "supported",
+     "evidence": "location 'Boston, MA, US'"
+    },
+    {
+     "claim": "the posting asks for skills the persona has",
+     "label": "supported",
+     "evidence": "topic words found: ['dashboards', 'Looker', 'Python', 'SQL', 'statistics', 'Tableau']"
+    },
+    {
+     "claim": "the title is not senior",
+     "label": "supported",
+     "evidence": "title 'Data Analyst' senior words: none"
+    },
+    {
+     "claim": "the stated experience fits a new graduate",
+     "label": "insufficient",
+     "evidence": "no stated minimum found"
+    },
+    {
+     "claim": "the posting does not rule out sponsorship",
+     "label": "insufficient",
+     "evidence": "no sentence says visa sponsorship is available"
+    }
+   ]
+  },
+  {
+   "key": "greenhouse/fixture-cf/js5-9-real",
+   "title": "American Tech Fellowship",
+   "location": "North America, US",
+   "url": "https://jobs.lever.co/palantir/0ccbe620-a3ef-41d1-a5c4-68e56b3c91d0",
+   "decision": "cannot tell",
+   "score": 3,
+   "text_sha256": "d144f5bed6066a03204b3b3107793ab2b541c7c8cedeff092849eb24e7ea3a42",
+   "text": "A World-Changing Company Palantir builds the world’s leading software for data-driven decisions and operations. By bringing the right data to the people who need it, our platforms empower our partners to develop lifesaving drugs, power decisions on the battlefield, locate missing children, and more. Applications for the January 2027 cohort are open now through December 11, 2026. The Program In the 20th century, America pioneered mass production. We built the Arsenal of Democracy and won the war. Then we left this mighty Arsenal to rust. Silicon Valley, a product of Heartland work ethic, turned its back on the American worker. It's time to reawaken the giant. The same spirit of practical innovation that enabled America to dominate the previous century lives on in every American factory, workshop, and garage today. Some fear the proliferation of Artificial Intelligence, but we see the opportunity for a technological and industrial renaissance. Palantir is launching the American Tech Fellowship to arm Americans with the skills to deploy cutting-edge software in the workforce. You will have an opportunity to explore and build on Palantir's Artificial Intelligence Platform (AIP) and earn a professional certification in its use. Exceptional performers will earn an opportunity to interview for a role at Palantir or partner companies, where you can use your newfound skills to contribute to the revival of American industry. This fellowship is about more than careers. It's about restoring the promise that hard work and determination can still change your life in America. It's an investment in American excellence, and evidence of our belief that America's greatest builders are still to be discovered. The American worker, given the right tools and opportunity, remains our competitive advantage. It's time to prove it. The Role In this fellowship, you'll participate in a comprehensive training program with our partner, Ontologize , to level up your technical skills on Foundry and AIP. You'll learn how to deploy Palantir's advanced software to solve tough problems in enterprise settings and have the opportunity to engage directly with Palantir engineers and leadership. The fellowship runs for 12 weeks, beginning on January 13, 2027. You are expected to attend live virtual sessions on two weeknights each week. We will also have optional sessions once a week and office hours throughout the duration of the program. Expect to spend 10 to 15 hours per week on instruction and project work throughout the fellowship. This program provides valuable training to participants and is unpaid. The window for submitting American Tech Fellowship applications is now through December 11, 2026. What We’re Looking For We want builders: people who are hungry to learn whatever it takes to succeed and aren't afraid to roll up their sleeves and make it happen. You might be that kind of person if you've taught yourself, or been the local go-to, in one or more of these areas: Software, data, or automation General-purpose programming languages such as Python, C/C++, C# / .NET, Rust, Go, Java, TypeScript/JavaScript Data science applications such as SQL, MATLAB, Simulink, R, Julia, Excel + VBA Process improvements like instrumenting, automating, or optimizing how things run Prototyping—i.e., testing ideas iteratively instead of waiting for perfect specs What We Value Show us where you've flexed that builder's mindset. That could look like: Formal study in computer science, electrical/mechanical/control systems engineering, physics, applied math, data science, mechatronics, robotics, or a related field Experience solving real problems in settings such as a factory floor, a warehouse or logistics hub, a hospital or clinic, a construction site, field service, energy or utility operations, the military, a small business, or a garage shop, especially if you automated, instrumented, or optimized a process Startup, maker-space, or hackathon projects that blended hardware and software, such as retrofitting equipment, building a sensor network, or deploying an edge AI model Publications, patents, or open-source contributions in software, data, automation, or related technical fields If you've got the fire to learn and you've built something that moved the needle, you're the kind of American worker we designed this fellowship for. Backgrounds in skilled trades, manufacturing, and field work, as well as in clinical or business settings, are welcome. What We Require 2+ years of hands-on work experience in a technical setting or engaging in on-the-job technical processes Backgrounds in computer science, data science, physics, and engineering domains are preferred, though no formal degree is required. Please note that you will never be asked to submit a payment or share financial information to participate in our interview process. If you suspect that you've been contacted by a scammer, we recommend you cease all communication with the individual and consider reporting them to the relevant authorities, such as the US FBI Internet Crime Complaint Center (IC3) . If you would like to understand more about how your personal data will be processed by Palantir, please see our Privacy Policy .",
+   "liveness": {
+    "kind": "lookup (fixture)",
+    "status": 200,
+    "at": "2026-12-20T00:38:56Z",
+    "url": null
+   },
+   "claims": [
+    {
+     "claim": "the title names a target role",
+     "label": "insufficient",
+     "evidence": "title 'American Tech Fellowship' contains no target role word"
+    },
+    {
+     "claim": "the job is in the US",
+     "label": "supported",
+     "evidence": "location 'North America, US'"
+    },
+    {
+     "claim": "the posting asks for skills the persona has",
+     "label": "supported",
+     "evidence": "topic words found: ['Excel', 'Python', 'SQL']"
+    },
+    {
+     "claim": "the title is not senior",
+     "label": "supported",
+     "evidence": "title 'American Tech Fellowship' senior words: none"
+    },
+    {
+     "claim": "the stated experience fits a new graduate",
+     "label": "contradicted",
+     "evidence": "stated minimum years: [2]"
+    },
+    {
+     "claim": "the posting does not rule out sponsorship",
+     "label": "insufficient",
+     "evidence": "no sentence says visa sponsorship is available"
+    }
+   ]
+  }
+ ],
+ "escalated": [],
+ "queue": {
+  "count": 0,
+  "keys": []
+ },
+ "evaluated": 3,
+ "skipped_count": 0,
+ "skipped": {},
+ "lookups_used": 3,
+ "lookup_trace": [
+  {
+   "key": "greenhouse/fixture-cf/good-2",
+   "kind": "lookup (fixture)",
+   "status": 200,
+   "at": "2026-12-20T00:38:56Z",
+   "url": null
+  },
+  {
+   "key": "greenhouse/fixture-cf/good-1",
+   "kind": "lookup (fixture)",
+   "status": 200,
+   "at": "2026-12-20T00:38:56Z",
+   "url": null
+  },
+  {
+   "key": "greenhouse/fixture-cf/js5-9-real",
+   "kind": "lookup (fixture)",
+   "status": 200,
+   "at": "2026-12-20T00:38:56Z",
+   "url": null
+  }
+ ],
+ "fingerprint": "ae6562483062fd4cab70cdbe25b2b0524c3ac8babf29812b68a1c6f656efc62e"
+}

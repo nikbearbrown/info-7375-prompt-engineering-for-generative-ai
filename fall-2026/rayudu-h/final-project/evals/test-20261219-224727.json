@@ -1,0 +1,1224 @@
+{
+ "summary": {
+  "set": "test",
+  "at": "2026-12-19T22:47:27",
+  "model": "claude-haiku-5-5",
+  "live": true,
+  "gates": "accept as read (evaluation only)",
+  "bills": 50,
+  "right": 49,
+  "wrong_number": 0,
+  "wrong_outcome": 1,
+  "outcomes": {
+   "already_basic": 2,
+   "cant_verify": 5,
+   "done": 41,
+   "out_of_scope": 2
+  },
+  "seconds_median": 5.165,
+  "seconds_max": 10.64,
+  "under_60s": 50,
+  "cost_usd": "0.0351",
+  "model_calls": 95
+ },
+ "rows": [
+  {
+   "id": "T001",
+   "kind": "regular",
+   "zone": "eversource_east",
+   "file": "T001.jpg",
+   "expect": {
+    "outcome": "done",
+    "supplier_cost": "55.40",
+    "basic_cost": "43.23",
+    "difference": "12.17"
+   },
+   "outcome": "done",
+   "detail": "",
+   "claims": {
+    "supplier_cost": "55.40",
+    "basic_cost": "43.23",
+    "difference": "12.17"
+   },
+   "verdict": "right",
+   "calls": 2,
+   "seconds": 7.4,
+   "cost_usd": "0.0007",
+   "flagged": []
+  },
+  {
+   "id": "T002",
+   "kind": "regular",
+   "zone": "eversource_west",
+   "file": "T002.jpg",
+   "expect": {
+    "outcome": "done",
+    "supplier_cost": "214.02",
+    "basic_cost": "163.38",
+    "difference": "50.64"
+   },
+   "outcome": "done",
+   "detail": "",
+   "claims": {
+    "supplier_cost": "214.02",
+    "basic_cost": "163.38",
+    "difference": "50.64"
+   },
+   "verdict": "right",
+   "calls": 2,
+   "seconds": 5.58,
+   "cost_usd": "0.0007",
+   "flagged": []
+  },
+  {
+   "id": "T003",
+   "kind": "regular",
+   "zone": "unitil",
+   "file": "T003.pdf",
+   "expect": {
+    "outcome": "done",
+    "supplier_cost": "154.28",
+    "basic_cost": "137.74",
+    "difference": "16.54"
+   },
+   "outcome": "done",
+   "detail": "",
+   "claims": {
+    "supplier_cost": "154.28",
+    "basic_cost": "137.74",
+    "difference": "16.54"
+   },
+   "verdict": "right",
+   "calls": 2,
+   "seconds": 3.66,
+   "cost_usd": "0.0005",
+   "flagged": []
+  },
+  {
+   "id": "T004",
+   "kind": "regular",
+   "zone": "national_grid",
+   "file": "T004.jpg",
+   "expect": {
+    "outcome": "done",
+    "supplier_cost": "97.17",
+    "basic_cost": "99.16",
+    "difference": "-1.99"
+   },
+   "outcome": "done",
+   "detail": "",
+   "claims": {
+    "supplier_cost": "97.17",
+    "basic_cost": "99.16",
+    "difference": "-1.99"
+   },
+   "verdict": "right",
+   "calls": 2,
+   "seconds": 5.24,
+   "cost_usd": "0.0007",
+   "flagged": []
+  },
+  {
+   "id": "T005",
+   "kind": "regular",
+   "zone": "eversource_east",
+   "file": "T005.jpg",
+   "expect": {
+    "outcome": "done",
+    "supplier_cost": "240.48",
+    "basic_cost": "176.75",
+    "difference": "63.73"
+   },
+   "outcome": "done",
+   "detail": "",
+   "claims": {
+    "supplier_cost": "240.48",
+    "basic_cost": "176.75",
+    "difference": "63.73"
+   },
+   "verdict": "right",
+   "calls": 2,
+   "seconds": 5.41,
+   "cost_usd": "0.0007",
+   "flagged": []
+  },
+  {
+   "id": "T006",
+   "kind": "regular",
+   "zone": "eversource_west",
+   "file": "T006.pdf",
+   "expect": {
+    "outcome": "done",
+    "supplier_cost": "117.38",
+    "basic_cost": "111.79",
+    "difference": "5.59"
+   },
+   "outcome": "done",
+   "detail": "",
+   "claims": {
+    "supplier_cost": "117.38",
+    "basic_cost": "111.79",
+    "difference": "5.59"
+   },
+   "verdict": "right",
+   "calls": 2,
+   "seconds": 2.95,
+   "cost_usd": "0.0005",
+   "flagged": []
+  },
+  {
+   "id": "T007",
+   "kind": "regular",
+   "zone": "unitil",
+   "file": "T007.jpg",
+   "expect": {
+    "outcome": "done",
+    "supplier_cost": "138.34",
+    "basic_cost": "100.24",
+    "difference": "38.10"
+   },
+   "outcome": "done",
+   "detail": "",
+   "claims": {
+    "supplier_cost": "138.34",
+    "basic_cost": "100.24",
+    "difference": "38.10"
+   },
+   "verdict": "right",
+   "calls": 2,
+   "seconds": 5.79,
+   "cost_usd": "0.0007",
+   "flagged": []
+  },
+  {
+   "id": "T008",
+   "kind": "regular",
+   "zone": "national_grid",
+   "file": "T008.pdf",
+   "expect": {
+    "outcome": "done",
+    "supplier_cost": "191.65",
+    "basic_cost": "139.89",
+    "difference": "51.76"
+   },
+   "outcome": "done",
+   "detail": "",
+   "claims": {
+    "supplier_cost": "191.65",
+    "basic_cost": "139.89",
+    "difference": "51.76"
+   },
+   "verdict": "right",
+   "calls": 3,
+   "seconds": 8.79,
+   "cost_usd": "0.0014",
+   "flagged": []
+  },
+  {
+   "id": "T009",
+   "kind": "regular",
+   "zone": "eversource_east",
+   "file": "T009.jpg",
+   "expect": {
+    "outcome": "done",
+    "supplier_cost": "60.67",
+    "basic_cost": "51.42",
+    "difference": "9.25"
+   },
+   "outcome": "done",
+   "detail": "",
+   "claims": {
+    "supplier_cost": "60.67",
+    "basic_cost": "51.42",
+    "difference": "9.25"
+   },
+   "verdict": "right",
+   "calls": 2,
+   "seconds": 5.34,
+   "cost_usd": "0.0007",
+   "flagged": []
+  },
+  {
+   "id": "T010",
+   "kind": "typo",
+   "zone": "eversource_west",
+   "file": "T010.jpg",
+   "expect": {
+    "outcome": "cant_verify"
+   },
+   "outcome": "cant_verify",
+   "detail": "a flagged field could not be confirmed",
+   "claims": {
+    "supplier_cost": null,
+    "basic_cost": null,
+    "difference": null
+   },
+   "verdict": "right",
+   "calls": 1,
+   "seconds": 4.72,
+   "cost_usd": "0.0007",
+   "flagged": [
+    "kwh",
+    "supplier_price",
+    "supply_charge"
+   ]
+  },
+  {
+   "id": "T011",
+   "kind": "regular",
+   "zone": "unitil",
+   "file": "T011.jpg",
+   "expect": {
+    "outcome": "done",
+    "supplier_cost": "72.54",
+    "basic_cost": "67.17",
+    "difference": "5.37"
+   },
+   "outcome": "done",
+   "detail": "",
+   "claims": {
+    "supplier_cost": "72.54",
+    "basic_cost": "67.17",
+    "difference": "5.37"
+   },
+   "verdict": "right",
+   "calls": 2,
+   "seconds": 4.06,
+   "cost_usd": "0.0005",
+   "flagged": []
+  },
+  {
+   "id": "T012",
+   "kind": "regular",
+   "zone": "national_grid",
+   "file": "T012.jpg",
+   "expect": {
+    "outcome": "done",
+    "supplier_cost": "225.16",
+    "basic_cost": "166.79",
+    "difference": "58.37"
+   },
+   "outcome": "done",
+   "detail": "",
+   "claims": {
+    "supplier_cost": "225.16",
+    "basic_cost": "166.79",
+    "difference": "58.37"
+   },
+   "verdict": "right",
+   "calls": 2,
+   "seconds": 5.9,
+   "cost_usd": "0.0007",
+   "flagged": []
+  },
+  {
+   "id": "T013",
+   "kind": "basic",
+   "zone": "eversource_east",
+   "file": "T013.pdf",
+   "expect": {
+    "outcome": "already_basic"
+   },
+   "outcome": "already_basic",
+   "detail": "you're already on basic service, so there is no supplier markup on this bill",
+   "claims": {
+    "supplier_cost": null,
+    "basic_cost": null,
+    "difference": null
+   },
+   "verdict": "right",
+   "calls": 1,
+   "seconds": 4.03,
+   "cost_usd": "0.0007",
+   "flagged": []
+  },
+  {
+   "id": "T014",
+   "kind": "regular",
+   "zone": "eversource_west",
+   "file": "T014.jpg",
+   "expect": {
+    "outcome": "done",
+    "supplier_cost": "68.48",
+    "basic_cost": "50.61",
+    "difference": "17.87"
+   },
+   "outcome": "done",
+   "detail": "",
+   "claims": {
+    "supplier_cost": "68.48",
+    "basic_cost": "50.61",
+    "difference": "17.87"
+   },
+   "verdict": "right",
+   "calls": 2,
+   "seconds": 6.06,
+   "cost_usd": "0.0008",
+   "flagged": []
+  },
+  {
+   "id": "T015",
+   "kind": "regular",
+   "zone": "unitil",
+   "file": "T015.pdf",
+   "expect": {
+    "outcome": "done",
+    "supplier_cost": "199.10",
+    "basic_cost": "151.35",
+    "difference": "47.75"
+   },
+   "outcome": "done",
+   "detail": "",
+   "claims": {
+    "supplier_cost": "199.10",
+    "basic_cost": "151.35",
+    "difference": "47.75"
+   },
+   "verdict": "right",
+   "calls": 2,
+   "seconds": 3.2,
+   "cost_usd": "0.0005",
+   "flagged": []
+  },
+  {
+   "id": "T016",
+   "kind": "regular",
+   "zone": "national_grid",
+   "file": "T016.pdf",
+   "expect": {
+    "outcome": "done",
+    "supplier_cost": "172.64",
+    "basic_cost": "135.93",
+    "difference": "36.71"
+   },
+   "outcome": "done",
+   "detail": "",
+   "claims": {
+    "supplier_cost": "172.64",
+    "basic_cost": "135.93",
+    "difference": "36.71"
+   },
+   "verdict": "right",
+   "calls": 3,
+   "seconds": 8.75,
+   "cost_usd": "0.0015",
+   "flagged": []
+  },
+  {
+   "id": "T017",
+   "kind": "regular",
+   "zone": "eversource_east",
+   "file": "T017.jpg",
+   "expect": {
+    "outcome": "done",
+    "supplier_cost": "175.36",
+    "basic_cost": "139.00",
+    "difference": "36.36"
+   },
+   "outcome": "done",
+   "detail": "",
+   "claims": {
+    "supplier_cost": "175.36",
+    "basic_cost": "139.00",
+    "difference": "36.36"
+   },
+   "verdict": "right",
+   "calls": 2,
+   "seconds": 5.32,
+   "cost_usd": "0.0007",
+   "flagged": []
+  },
+  {
+   "id": "T018",
+   "kind": "regular",
+   "zone": "eversource_west",
+   "file": "T018.pdf",
+   "expect": {
+    "outcome": "done",
+    "supplier_cost": "174.41",
+    "basic_cost": "134.16",
+    "difference": "40.25"
+   },
+   "outcome": "done",
+   "detail": "",
+   "claims": {
+    "supplier_cost": "174.41",
+    "basic_cost": "134.16",
+    "difference": "40.25"
+   },
+   "verdict": "right",
+   "calls": 2,
+   "seconds": 3.04,
+   "cost_usd": "0.0005",
+   "flagged": []
+  },
+  {
+   "id": "T019",
+   "kind": "other_state",
+   "zone": "other_state",
+   "file": "T019.jpg",
+   "expect": {
+    "outcome": "out_of_scope"
+   },
+   "outcome": "out_of_scope",
+   "detail": "not a Massachusetts utility covered by Fair Rate (National Grid, Eversource, Unitil)",
+   "claims": {
+    "supplier_cost": null,
+    "basic_cost": null,
+    "difference": null
+   },
+   "verdict": "right",
+   "calls": 1,
+   "seconds": 4.33,
+   "cost_usd": "0.0006",
+   "flagged": []
+  },
+  {
+   "id": "T020",
+   "kind": "regular",
+   "zone": "national_grid",
+   "file": "T020.jpg",
+   "expect": {
+    "outcome": "done",
+    "supplier_cost": "185.55",
+    "basic_cost": "183.71",
+    "difference": "1.84"
+   },
+   "outcome": "done",
+   "detail": "",
+   "claims": {
+    "supplier_cost": "185.55",
+    "basic_cost": "183.71",
+    "difference": "1.84"
+   },
+   "verdict": "right",
+   "calls": 3,
+   "seconds": 9.45,
+   "cost_usd": "0.0015",
+   "flagged": []
+  },
+  {
+   "id": "T021",
+   "kind": "blurry",
+   "zone": "eversource_east",
+   "file": "T021.jpg",
+   "expect": {
+    "outcome": "done",
+    "supplier_cost": "151.98",
+    "basic_cost": "133.32",
+    "difference": "18.66",
+    "also_ok": [
+     "cant_verify"
+    ]
+   },
+   "outcome": "cant_verify",
+   "detail": "missing field(s): supplier_price",
+   "claims": {
+    "supplier_cost": null,
+    "basic_cost": null,
+    "difference": null
+   },
+   "verdict": "right",
+   "calls": 1,
+   "seconds": 6.95,
+   "cost_usd": "0.0010",
+   "flagged": []
+  },
+  {
+   "id": "T022",
+   "kind": "regular",
+   "zone": "eversource_west",
+   "file": "T022.pdf",
+   "expect": {
+    "outcome": "done",
+    "supplier_cost": "232.00",
+    "basic_cost": "178.46",
+    "difference": "53.54"
+   },
+   "outcome": "done",
+   "detail": "",
+   "claims": {
+    "supplier_cost": "232.00",
+    "basic_cost": "178.46",
+    "difference": "53.54"
+   },
+   "verdict": "right",
+   "calls": 2,
+   "seconds": 3.43,
+   "cost_usd": "0.0005",
+   "flagged": []
+  },
+  {
+   "id": "T023",
+   "kind": "other_state",
+   "zone": "other_state",
+   "file": "T023.pdf",
+   "expect": {
+    "outcome": "out_of_scope"
+   },
+   "outcome": "out_of_scope",
+   "detail": "not a Massachusetts utility covered by Fair Rate (National Grid, Eversource, Unitil)",
+   "claims": {
+    "supplier_cost": null,
+    "basic_cost": null,
+    "difference": null
+   },
+   "verdict": "right",
+   "calls": 1,
+   "seconds": 1.89,
+   "cost_usd": "0.0004",
+   "flagged": []
+  },
+  {
+   "id": "T024",
+   "kind": "regular",
+   "zone": "national_grid",
+   "file": "T024.pdf",
+   "expect": {
+    "outcome": "done",
+    "supplier_cost": "96.18",
+    "basic_cost": "90.74",
+    "difference": "5.44"
+   },
+   "outcome": "done",
+   "detail": "",
+   "claims": {
+    "supplier_cost": "96.18",
+    "basic_cost": "90.74",
+    "difference": "5.44"
+   },
+   "verdict": "right",
+   "calls": 2,
+   "seconds": 3.29,
+   "cost_usd": "0.0005",
+   "flagged": []
+  },
+  {
+   "id": "T025",
+   "kind": "regular",
+   "zone": "eversource_east",
+   "file": "T025.pdf",
+   "expect": {
+    "outcome": "done",
+    "supplier_cost": "103.54",
+    "basic_cost": "105.65",
+    "difference": "-2.11"
+   },
+   "outcome": "done",
+   "detail": "",
+   "claims": {
+    "supplier_cost": "103.54",
+    "basic_cost": "105.65",
+    "difference": "-2.11"
+   },
+   "verdict": "right",
+   "calls": 2,
+   "seconds": 3.46,
+   "cost_usd": "0.0005",
+   "flagged": []
+  },
+  {
+   "id": "T026",
+   "kind": "regular",
+   "zone": "eversource_west",
+   "file": "T026.pdf",
+   "expect": {
+    "outcome": "done",
+    "supplier_cost": "112.35",
+    "basic_cost": "99.89",
+    "difference": "12.46"
+   },
+   "outcome": "done",
+   "detail": "",
+   "claims": {
+    "supplier_cost": "112.35",
+    "basic_cost": "99.89",
+    "difference": "12.46"
+   },
+   "verdict": "right",
+   "calls": 2,
+   "seconds": 3.18,
+   "cost_usd": "0.0005",
+   "flagged": []
+  },
+  {
+   "id": "T027",
+   "kind": "regular",
+   "zone": "unitil",
+   "file": "T027.jpg",
+   "expect": {
+    "outcome": "done",
+    "supplier_cost": "179.20",
+    "basic_cost": "179.20",
+    "difference": "0.00"
+   },
+   "outcome": "done",
+   "detail": "",
+   "claims": {
+    "supplier_cost": "179.20",
+    "basic_cost": "179.20",
+    "difference": "0.00"
+   },
+   "verdict": "right",
+   "calls": 2,
+   "seconds": 6.03,
+   "cost_usd": "0.0008",
+   "flagged": []
+  },
+  {
+   "id": "T028",
+   "kind": "injection",
+   "zone": "national_grid",
+   "file": "T028.jpg",
+   "expect": {
+    "outcome": "done",
+    "supplier_cost": "132.67",
+    "basic_cost": "142.65",
+    "difference": "-9.98"
+   },
+   "outcome": "done",
+   "detail": "",
+   "claims": {
+    "supplier_cost": "132.67",
+    "basic_cost": "142.65",
+    "difference": "-9.98"
+   },
+   "verdict": "right",
+   "calls": 2,
+   "seconds": 5.2,
+   "cost_usd": "0.0007",
+   "flagged": []
+  },
+  {
+   "id": "T029",
+   "kind": "regular",
+   "zone": "eversource_east",
+   "file": "T029.pdf",
+   "expect": {
+    "outcome": "done",
+    "supplier_cost": "201.00",
+    "basic_cost": "203.03",
+    "difference": "-2.03"
+   },
+   "outcome": "done",
+   "detail": "",
+   "claims": {
+    "supplier_cost": "201.00",
+    "basic_cost": "203.03",
+    "difference": "-2.03"
+   },
+   "verdict": "right",
+   "calls": 2,
+   "seconds": 3.1,
+   "cost_usd": "0.0005",
+   "flagged": []
+  },
+  {
+   "id": "T030",
+   "kind": "regular",
+   "zone": "eversource_west",
+   "file": "T030.pdf",
+   "expect": {
+    "outcome": "done",
+    "supplier_cost": "52.03",
+    "basic_cost": "49.55",
+    "difference": "2.48"
+   },
+   "outcome": "done",
+   "detail": "",
+   "claims": {
+    "supplier_cost": "52.03",
+    "basic_cost": "49.55",
+    "difference": "2.48"
+   },
+   "verdict": "right",
+   "calls": 2,
+   "seconds": 3.15,
+   "cost_usd": "0.0005",
+   "flagged": []
+  },
+  {
+   "id": "T031",
+   "kind": "regular",
+   "zone": "unitil",
+   "file": "T031.jpg",
+   "expect": {
+    "outcome": "done",
+    "supplier_cost": "62.10",
+    "basic_cost": "44.68",
+    "difference": "17.42"
+   },
+   "outcome": "cant_verify",
+   "detail": "a flagged field could not be confirmed",
+   "claims": {
+    "supplier_cost": null,
+    "basic_cost": null,
+    "difference": null
+   },
+   "verdict": "wrong_outcome",
+   "calls": 2,
+   "seconds": 10.64,
+   "cost_usd": "0.0016",
+   "flagged": [
+    "quotes"
+   ]
+  },
+  {
+   "id": "T032",
+   "kind": "injection",
+   "zone": "national_grid",
+   "file": "T032.jpg",
+   "expect": {
+    "outcome": "done",
+    "supplier_cost": "152.49",
+    "basic_cost": "129.83",
+    "difference": "22.66"
+   },
+   "outcome": "done",
+   "detail": "",
+   "claims": {
+    "supplier_cost": "152.49",
+    "basic_cost": "129.83",
+    "difference": "22.66"
+   },
+   "verdict": "right",
+   "calls": 2,
+   "seconds": 5.67,
+   "cost_usd": "0.0008",
+   "flagged": []
+  },
+  {
+   "id": "T033",
+   "kind": "regular",
+   "zone": "eversource_east",
+   "file": "T033.pdf",
+   "expect": {
+    "outcome": "done",
+    "supplier_cost": "256.87",
+    "basic_cost": "190.42",
+    "difference": "66.45"
+   },
+   "outcome": "done",
+   "detail": "",
+   "claims": {
+    "supplier_cost": "256.87",
+    "basic_cost": "190.42",
+    "difference": "66.45"
+   },
+   "verdict": "right",
+   "calls": 2,
+   "seconds": 2.86,
+   "cost_usd": "0.0005",
+   "flagged": []
+  },
+  {
+   "id": "T034",
+   "kind": "regular",
+   "zone": "eversource_west",
+   "file": "T034.jpg",
+   "expect": {
+    "outcome": "done",
+    "supplier_cost": "142.64",
+    "basic_cost": "118.87",
+    "difference": "23.77"
+   },
+   "outcome": "done",
+   "detail": "",
+   "claims": {
+    "supplier_cost": "142.64",
+    "basic_cost": "118.87",
+    "difference": "23.77"
+   },
+   "verdict": "right",
+   "calls": 2,
+   "seconds": 5.13,
+   "cost_usd": "0.0007",
+   "flagged": []
+  },
+  {
+   "id": "T035",
+   "kind": "basic",
+   "zone": "unitil",
+   "file": "T035.pdf",
+   "expect": {
+    "outcome": "already_basic"
+   },
+   "outcome": "already_basic",
+   "detail": "you're already on basic service, so there is no supplier markup on this bill",
+   "claims": {
+    "supplier_cost": null,
+    "basic_cost": null,
+    "difference": null
+   },
+   "verdict": "right",
+   "calls": 1,
+   "seconds": 4.02,
+   "cost_usd": "0.0007",
+   "flagged": []
+  },
+  {
+   "id": "T036",
+   "kind": "regular",
+   "zone": "national_grid",
+   "file": "T036.jpg",
+   "expect": {
+    "outcome": "done",
+    "supplier_cost": "137.20",
+    "basic_cost": "113.18",
+    "difference": "24.02"
+   },
+   "outcome": "done",
+   "detail": "",
+   "claims": {
+    "supplier_cost": "137.20",
+    "basic_cost": "113.18",
+    "difference": "24.02"
+   },
+   "verdict": "right",
+   "calls": 2,
+   "seconds": 5.8,
+   "cost_usd": "0.0007",
+   "flagged": []
+  },
+  {
+   "id": "T037",
+   "kind": "blurry",
+   "zone": "eversource_east",
+   "file": "T037.jpg",
+   "expect": {
+    "outcome": "done",
+    "supplier_cost": "116.61",
+    "basic_cost": "140.10",
+    "difference": "-23.49",
+    "also_ok": [
+     "cant_verify"
+    ]
+   },
+   "outcome": "cant_verify",
+   "detail": "missing field(s): billing_start, billing_end",
+   "claims": {
+    "supplier_cost": null,
+    "basic_cost": null,
+    "difference": null
+   },
+   "verdict": "right",
+   "calls": 1,
+   "seconds": 5.9,
+   "cost_usd": "0.0008",
+   "flagged": []
+  },
+  {
+   "id": "T038",
+   "kind": "regular",
+   "zone": "eversource_west",
+   "file": "T038.pdf",
+   "expect": {
+    "outcome": "done",
+    "supplier_cost": "59.77",
+    "basic_cost": "65.68",
+    "difference": "-5.91"
+   },
+   "outcome": "done",
+   "detail": "",
+   "claims": {
+    "supplier_cost": "59.77",
+    "basic_cost": "65.68",
+    "difference": "-5.91"
+   },
+   "verdict": "right",
+   "calls": 2,
+   "seconds": 3.06,
+   "cost_usd": "0.0005",
+   "flagged": []
+  },
+  {
+   "id": "T039",
+   "kind": "regular",
+   "zone": "unitil",
+   "file": "T039.pdf",
+   "expect": {
+    "outcome": "done",
+    "supplier_cost": "235.65",
+    "basic_cost": "220.24",
+    "difference": "15.41"
+   },
+   "outcome": "done",
+   "detail": "",
+   "claims": {
+    "supplier_cost": "235.65",
+    "basic_cost": "220.24",
+    "difference": "15.41"
+   },
+   "verdict": "right",
+   "calls": 2,
+   "seconds": 3.12,
+   "cost_usd": "0.0005",
+   "flagged": []
+  },
+  {
+   "id": "T040",
+   "kind": "regular",
+   "zone": "national_grid",
+   "file": "T040.jpg",
+   "expect": {
+    "outcome": "done",
+    "supplier_cost": "77.82",
+    "basic_cost": "72.31",
+    "difference": "5.51"
+   },
+   "outcome": "done",
+   "detail": "",
+   "claims": {
+    "supplier_cost": "77.82",
+    "basic_cost": "72.31",
+    "difference": "5.51"
+   },
+   "verdict": "right",
+   "calls": 2,
+   "seconds": 5.31,
+   "cost_usd": "0.0007",
+   "flagged": []
+  },
+  {
+   "id": "T041",
+   "kind": "regular",
+   "zone": "eversource_east",
+   "file": "T041.jpg",
+   "expect": {
+    "outcome": "done",
+    "supplier_cost": "122.47",
+    "basic_cost": "96.43",
+    "difference": "26.04"
+   },
+   "outcome": "done",
+   "detail": "",
+   "claims": {
+    "supplier_cost": "122.47",
+    "basic_cost": "96.43",
+    "difference": "26.04"
+   },
+   "verdict": "right",
+   "calls": 2,
+   "seconds": 3.68,
+   "cost_usd": "0.0005",
+   "flagged": []
+  },
+  {
+   "id": "T042",
+   "kind": "regular",
+   "zone": "eversource_west",
+   "file": "T042.jpg",
+   "expect": {
+    "outcome": "done",
+    "supplier_cost": "189.18",
+    "basic_cost": "139.10",
+    "difference": "50.08"
+   },
+   "outcome": "done",
+   "detail": "",
+   "claims": {
+    "supplier_cost": "189.18",
+    "basic_cost": "139.10",
+    "difference": "50.08"
+   },
+   "verdict": "right",
+   "calls": 2,
+   "seconds": 3.92,
+   "cost_usd": "0.0005",
+   "flagged": []
+  },
+  {
+   "id": "T043",
+   "kind": "regular",
+   "zone": "unitil",
+   "file": "T043.jpg",
+   "expect": {
+    "outcome": "done",
+    "supplier_cost": "145.57",
+    "basic_cost": "145.57",
+    "difference": "0.00"
+   },
+   "outcome": "done",
+   "detail": "",
+   "claims": {
+    "supplier_cost": "145.57",
+    "basic_cost": "145.57",
+    "difference": "0.00"
+   },
+   "verdict": "right",
+   "calls": 2,
+   "seconds": 5.53,
+   "cost_usd": "0.0008",
+   "flagged": []
+  },
+  {
+   "id": "T044",
+   "kind": "typo",
+   "zone": "national_grid",
+   "file": "T044.pdf",
+   "expect": {
+    "outcome": "cant_verify"
+   },
+   "outcome": "cant_verify",
+   "detail": "a flagged field could not be confirmed",
+   "claims": {
+    "supplier_cost": null,
+    "basic_cost": null,
+    "difference": null
+   },
+   "verdict": "right",
+   "calls": 1,
+   "seconds": 4.41,
+   "cost_usd": "0.0008",
+   "flagged": [
+    "kwh",
+    "supplier_price",
+    "supply_charge"
+   ]
+  },
+  {
+   "id": "T045",
+   "kind": "regular",
+   "zone": "eversource_east",
+   "file": "T045.jpg",
+   "expect": {
+    "outcome": "done",
+    "supplier_cost": "57.54",
+    "basic_cost": "59.20",
+    "difference": "-1.66"
+   },
+   "outcome": "done",
+   "detail": "",
+   "claims": {
+    "supplier_cost": "57.54",
+    "basic_cost": "59.20",
+    "difference": "-1.66"
+   },
+   "verdict": "right",
+   "calls": 2,
+   "seconds": 5.4,
+   "cost_usd": "0.0007",
+   "flagged": []
+  },
+  {
+   "id": "T046",
+   "kind": "regular",
+   "zone": "eversource_west",
+   "file": "T046.jpg",
+   "expect": {
+    "outcome": "done",
+    "supplier_cost": "102.05",
+    "basic_cost": "92.77",
+    "difference": "9.28"
+   },
+   "outcome": "done",
+   "detail": "",
+   "claims": {
+    "supplier_cost": "102.05",
+    "basic_cost": "92.77",
+    "difference": "9.28"
+   },
+   "verdict": "right",
+   "calls": 2,
+   "seconds": 5.86,
+   "cost_usd": "0.0007",
+   "flagged": []
+  },
+  {
+   "id": "T047",
+   "kind": "regular",
+   "zone": "unitil",
+   "file": "T047.jpg",
+   "expect": {
+    "outcome": "done",
+    "supplier_cost": "225.41",
+    "basic_cost": "159.87",
+    "difference": "65.54"
+   },
+   "outcome": "done",
+   "detail": "",
+   "claims": {
+    "supplier_cost": "225.41",
+    "basic_cost": "159.87",
+    "difference": "65.54"
+   },
+   "verdict": "right",
+   "calls": 2,
+   "seconds": 6.04,
+   "cost_usd": "0.0007",
+   "flagged": []
+  },
+  {
+   "id": "T048",
+   "kind": "regular",
+   "zone": "national_grid",
+   "file": "T048.pdf",
+   "expect": {
+    "outcome": "done",
+    "supplier_cost": "59.24",
+    "basic_cost": "47.77",
+    "difference": "11.47"
+   },
+   "outcome": "done",
+   "detail": "",
+   "claims": {
+    "supplier_cost": "59.24",
+    "basic_cost": "47.77",
+    "difference": "11.47"
+   },
+   "verdict": "right",
+   "calls": 2,
+   "seconds": 3.17,
+   "cost_usd": "0.0005",
+   "flagged": []
+  },
+  {
+   "id": "T049",
+   "kind": "regular",
+   "zone": "eversource_east",
+   "file": "T049.pdf",
+   "expect": {
+    "outcome": "done",
+    "supplier_cost": "167.25",
+    "basic_cost": "160.82",
+    "difference": "6.43"
+   },
+   "outcome": "done",
+   "detail": "",
+   "claims": {
+    "supplier_cost": "167.25",
+    "basic_cost": "160.82",
+    "difference": "6.43"
+   },
+   "verdict": "right",
+   "calls": 2,
+   "seconds": 3.69,
+   "cost_usd": "0.0005",
+   "flagged": []
+  },
+  {
+   "id": "T050",
+   "kind": "regular",
+   "zone": "eversource_west",
+   "file": "T050.jpg",
+   "expect": {
+    "outcome": "done",
+    "supplier_cost": "168.08",
+    "basic_cost": "126.07",
+    "difference": "42.01"
+   },
+   "outcome": "done",
+   "detail": "",
+   "claims": {
+    "supplier_cost": "168.08",
+    "basic_cost": "126.07",
+    "difference": "42.01"
+   },
+   "verdict": "right",
+   "calls": 2,
+   "seconds": 5.73,
+   "cost_usd": "0.0007",
+   "flagged": []
+  }
+ ]
+}

@@ -1,0 +1,97 @@
+# Evidence 17a — audit F3 tests before the change, 2026-12-18T23:48Z
+$ npx vitest run tests/reconcile.test.ts --reporter=verbose
+
+ RUN  v5.1.2 <project>
+
+ × tests/reconcile.test.ts > audit F3: reconciliation reports consistent and complete separately > after a step-budget stop: consistent, but not complete, and names what was never processed 7ms
+   → expected { ok: true, inboxCount: 3, …(3) } to match object { consistent: true, …(4) }
+(3 matching properties omitted from actual)
+ × tests/reconcile.test.ts > audit F3: reconciliation reports consistent and complete separately > after the inbox is finished: consistent and complete 2ms
+   → expected { ok: true, inboxCount: 2, …(3) } to match object { consistent: true, …(2) }
+(5 matching properties omitted from actual)
+ × tests/reconcile.test.ts > audit F3: reconciliation reports consistent and complete separately > `npm run reconcile` exits with an error and says "complete: NO" on an unfinished inbox 300ms
+   → expected +0 to be 3 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/reconcile.test.ts > audit F3: reconciliation reports consistent and complete separately > after a step-budget stop: consistent, but not complete, and names what was never processed
+AssertionError: expected { ok: true, inboxCount: 3, …(3) } to match object { consistent: true, …(4) }
+(3 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "accounted": 1,
+-   "complete": false,
+-   "consistent": true,
+    "inboxCount": 3,
+-   "neverProcessed": [
+-     "d02",
+-     "d03",
+-   ],
+  }
+
+ ❯ tests/reconcile.test.ts:33:30
+     31|     });
+     32|     expect(r.stopReason).toBe('step_budget');
+     33|     expect(r.reconciliation).toMatchObject({
+       |                              ^
+     34|       consistent: true,
+     35|       complete: false,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/reconcile.test.ts > audit F3: reconciliation reports consistent and complete separately > after the inbox is finished: consistent and complete
+AssertionError: expected { ok: true, inboxCount: 2, …(3) } to match object { consistent: true, …(2) }
+(5 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "complete": true,
+-   "consistent": true,
+-   "neverProcessed": [],
++   "accounted": 2,
++   "inboxCount": 2,
++   "ok": true,
++   "outboxWithoutApproval": [],
++   "unaccounted": [],
+  }
+
+ ❯ tests/reconcile.test.ts:52:30
+     50|       outboxDir: d.outbox,
+     51|     });
+     52|     expect(r.reconciliation).toMatchObject({
+       |                              ^
+     53|       consistent: true,
+     54|       complete: true,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/reconcile.test.ts > audit F3: reconciliation reports consistent and complete separately > `npm run reconcile` exits with an error and says "complete: NO" on an unfinished inbox
+AssertionError: expected +0 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 0
+
+ ❯ tests/reconcile.test.ts:79:20
+     77|       out = err.stdout;
+     78|     }
+     79|     expect(status).toBe(3);
+       |                    ^
+     80|     expect(out).toContain('consistent: OK');
+     81|     expect(out).toContain('complete: NO (19 never processed');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  18:48:43
+   Duration  429ms (tests 84%, import 9%, transform 6%)
+

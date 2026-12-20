@@ -1,0 +1,108 @@
+[
+ {
+  "step": "S6-S7",
+  "postings": 1479,
+  "loc_pass": 1477,
+  "loc_fail": 0,
+  "loc_nc": 2,
+  "q_pass": 1,
+  "q_fail": 0,
+  "n_pass": 1,
+  "n_fail": 0,
+  "pay_pass": 720,
+  "pay_fail": 0,
+  "pay_na": 759,
+  "ph_pass": 200,
+  "ph_fail": 0
+ },
+ {
+  "step": "S7",
+  "event": "lookup",
+  "url": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs/6866549002",
+  "status": 404,
+  "listed_today": false,
+  "outcome": "gone-confirmed",
+  "at": "2026-12-05T23:08:26Z",
+  "key": "greenhouse/databricks/6866549002"
+ },
+ {
+  "step": "S7",
+  "event": "lookup",
+  "url": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs/8931267002",
+  "status": 404,
+  "listed_today": false,
+  "outcome": "gone-confirmed",
+  "at": "2026-12-05T23:08:26Z",
+  "key": "greenhouse/databricks/8931267002"
+ },
+ {
+  "step": "S7",
+  "event": "lookup",
+  "url": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs/7069793002",
+  "status": 404,
+  "listed_today": false,
+  "outcome": "gone-confirmed",
+  "at": "2026-12-05T23:08:26Z",
+  "key": "greenhouse/databricks/7069793002"
+ },
+ {
+  "step": "S7",
+  "event": "lookup",
+  "url": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs/6886281002",
+  "status": 404,
+  "listed_today": false,
+  "outcome": "gone-confirmed",
+  "at": "2026-12-05T23:08:26Z",
+  "key": "greenhouse/databricks/6886281002"
+ },
+ {
+  "step": "S7",
+  "event": "lookup",
+  "url": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs/8220836002",
+  "status": 200,
+  "listed_today": true,
+  "outcome": "still",
+  "at": "2026-12-05T23:08:27Z",
+  "key": "greenhouse/databricks/8220836002"
+ },
+ {
+  "step": "S7",
+  "event": "lookup",
+  "url": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs/8860669002",
+  "status": 200,
+  "listed_today": true,
+  "outcome": "still",
+  "at": "2026-12-05T23:08:27Z",
+  "key": "greenhouse/databricks/8860669002"
+ },
+ {
+  "step": "S7",
+  "requests_used_by_workers": 4,
+  "remaining": 8,
+  "lookups": 6,
+  "seed": 20261205
+ },
+ {
+  "step": "S8",
+  "event": "write",
+  "base": 1,
+  "new": 2,
+  "entries": 1813
+ },
+ {
+  "step": "S10",
+  "summary": "summary.md",
+  "problems": []
+ },
+ {
+  "step": "S10",
+  "summary": "summary-planted.md (one number changed on purpose)",
+  "problems": [
+   {
+    "line": 13,
+    "recomputed": "Totals over refreshed boards: listed 1479, new 247, still 1232, gone 334.",
+    "claimed": "Totals over refreshed boards: listed 1479, new 304, still 1232, gone 334."
+   }
+  ]
+ }
+]

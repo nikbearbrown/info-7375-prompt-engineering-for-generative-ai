@@ -70,3 +70,12 @@ Source: [runs/2026-12-10T09-41-32Z-f1-execute-stale/execute.json](runs/2026-12-1
   - **WRITTEN:** [shortlist/approved-2026-12-10.json](shortlist/approved-2026-12-10.json), with 10 approved items, 61 `queued_not_reviewed` and 1 held. The decision was consumed (`state/consumed/D-20261210T100333Z-cfcc24f7`, which is committed to the repository since JS5-CP7b, so single use survives a clone) *(revised 2026-12-13 after review finding 10, Mayank's call)*.
 - **Second use of the same real decision:** [runs/2026-12-10T10-04-07Z-replay-attempt/execute.json](runs/2026-12-10T10-04-07Z-replay-attempt/execute.json): **REFUSED**, "already used: an approval authorizes one write".
   - Finding: the refusal came only after 62 network requests. The cheap checks (used, expired, revoked) run after the fresh fetch, so they do not save the requests. Recorded, not changed.
+
+## 10. Re-run under the final gate (2026-12-14, after submission; review finding 4)
+- **Command:** `python3 -I js5.py check --proposal P-20261210T092014Z-replay --label f1-recheck-final-gate`. It runs the effect-boundary fresh check with no decision and no write. 63 LIVE requests.
+- **Result** ([runs/2026-12-14T04-33-03Z-f1-recheck-final-gate/check.json](runs/2026-12-14T04-33-03Z-f1-recheck-final-gate/check.json)):
+  - the fingerprint still differs, so the F1 approval would still be refused;
+  - **0 changed fields on the 10 approved items**;
+  - all 71 changes on fields the proposal bound are on queued postings (12 now dead, 15 title, 13 location, 15 text changes) or are scope hashes (four config/code files changed since 2026-11-30).
+- **What this settles:** finding 4 was right. Under the final gate, the stale approval is refused because of the unapproved queue and the scope, not because anything Mayank approved changed. Whether the queue should bind an approval of only the top items is now an open design question for Mayank.
+

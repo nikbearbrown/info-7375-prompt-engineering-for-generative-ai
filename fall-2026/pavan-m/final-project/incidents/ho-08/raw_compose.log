@@ -1,0 +1,58 @@
+gateway-1  | 2026-12-18T01:44:09.390394843Z INFO POST /checkout -> 201
+gateway-1  | 2026-12-18T01:44:09.390559176Z INFO POST /checkout -> 201
+gateway-1  | 2026-12-18T01:44:09.409397135Z INFO GET /orders -> 200
+gateway-1  | 2026-12-18T01:44:09.409823801Z INFO GET /orders -> 200
+gateway-1  | 2026-12-18T01:44:09.424400968Z INFO GET /orders -> 200
+gateway-1  | 2026-12-18T01:44:09.424537051Z INFO GET /orders -> 200
+gateway-1  | 2026-12-18T01:44:14.247599095Z WARNING upstream api returned 502 for POST /checkout (attempt 1/3)
+gateway-1  | 2026-12-18T01:44:14.248497595Z WARNING upstream api returned 502 for POST /checkout (attempt 1/3)
+gateway-1  | 2026-12-18T01:44:16.285283555Z WARNING upstream api returned 502 for POST /checkout (attempt 2/3)
+gateway-1  | 2026-12-18T01:44:16.285903305Z WARNING upstream api returned 502 for POST /checkout (attempt 2/3)
+gateway-1  | 2026-12-18T01:44:18.318379458Z WARNING upstream api returned 502 for POST /checkout (attempt 3/3)
+gateway-1  | 2026-12-18T01:44:18.318491250Z WARNING upstream api returned 502 for POST /checkout (attempt 3/3)
+gateway-1  | 2026-12-18T01:44:18.318518875Z ERROR POST /checkout -> 502 Bad Gateway after 3 attempt(s)
+api-1      | 2026-12-18T01:44:09.386485510Z INFO POST /checkout 201 in 41 ms
+gateway-1  | 2026-12-18T01:44:18.318681791Z ERROR POST /checkout -> 502 Bad Gateway after 3 attempt(s)
+api-1      | 2026-12-18T01:44:09.386591718Z INFO POST /checkout 201 in 44 ms
+api-1      | 2026-12-18T01:44:09.408629510Z INFO GET /orders 200 in 1 ms
+api-1      | 2026-12-18T01:44:09.409129051Z INFO GET /orders 200 in 2 ms
+api-1       | 2026-12-18T01:44:09.423531301Z INFO GET /orders 200 in 0 ms
+payments-1  | 2026-12-18T01:44:10.479112094Z INFO:     Started server process [1]
+api-1       | 2026-12-18T01:44:09.423593010Z INFO GET /orders 200 in 0 ms
+payments-1  | 2026-12-18T01:44:10.479166385Z INFO:     Waiting for application startup.
+api-1       | 2026-12-18T01:44:14.233486220Z ERROR POST /checkout 502 after 2014 ms: payments call timed out after 2.0 s
+api-1       | 2026-12-18T01:44:14.234047512Z ERROR POST /checkout 502 after 2016 ms: payments call timed out after 2.0 s
+api-1       | 2026-12-18T01:44:16.282096013Z ERROR POST /checkout 502 after 2018 ms: payments call timed out after 2.0 s
+gateway-1   | 2026-12-18T01:44:20.391924251Z WARNING upstream api returned 502 for POST /checkout (attempt 1/3)
+gateway-1   | 2026-12-18T01:44:20.392781834Z WARNING upstream api returned 502 for POST /checkout (attempt 1/3)
+gateway-1   | 2026-12-18T01:44:22.443044418Z WARNING upstream api returned 502 for POST /checkout (attempt 2/3)
+gateway-1   | 2026-12-18T01:44:22.444969002Z WARNING upstream api returned 502 for POST /checkout (attempt 2/3)
+gateway-1   | 2026-12-18T01:44:24.526652586Z WARNING upstream api returned 502 for POST /checkout (attempt 3/3)
+gateway-1   | 2026-12-18T01:44:24.526830128Z WARNING upstream api returned 502 for POST /checkout (attempt 3/3)
+api-1       | 2026-12-18T01:44:16.282681638Z ERROR POST /checkout 502 after 2023 ms: payments call timed out after 2.0 s
+api-1       | 2026-12-18T01:44:18.311982333Z ERROR POST /checkout 502 after 2019 ms: payments call timed out after 2.0 s
+api-1       | 2026-12-18T01:44:18.312284666Z ERROR POST /checkout 502 after 2021 ms: payments call timed out after 2.0 s
+api-1       | 2026-12-18T01:44:20.379838292Z ERROR POST /checkout 502 after 2016 ms: payments call timed out after 2.0 s
+payments-1  | 2026-12-18T01:44:10.479194594Z INFO:     Application startup complete.
+api-1       | 2026-12-18T01:44:20.382428459Z ERROR POST /checkout 502 after 2023 ms: payments call timed out after 2.0 s
+api-1       | 2026-12-18T01:44:22.428726460Z ERROR POST /checkout 502 after 2019 ms: payments call timed out after 2.0 s
+api-1       | 2026-12-18T01:44:22.429024627Z ERROR POST /checkout 502 after 2019 ms: payments call timed out after 2.0 s
+payments-1  | 2026-12-18T01:44:10.479507969Z INFO:     Uvicorn running on http://0.0.0.0:8001 (Press CTRL+C to quit)
+gateway-1   | 2026-12-18T01:44:24.526911753Z ERROR POST /checkout -> 502 Bad Gateway after 3 attempt(s)
+payments-1  | 2026-12-18T01:44:17.251985013Z WARNING charge ok but slow: card processor took 5.0 s
+gateway-1   | 2026-12-18T01:44:24.527610794Z ERROR POST /checkout -> 502 Bad Gateway after 3 attempt(s)
+payments-1  | 2026-12-18T01:44:17.253591763Z WARNING charge ok but slow: card processor took 5.0 s
+gateway-1   | 2026-12-18T01:44:24.587750961Z INFO GET /orders -> 200
+payments-1  | 2026-12-18T01:44:19.277627750Z WARNING charge ok but slow: card processor took 5.0 s
+payments-1  | 2026-12-18T01:44:19.277852750Z WARNING charge ok but slow: card processor took 5.0 s
+payments-1  | 2026-12-18T01:44:21.303783501Z WARNING charge ok but slow: card processor took 5.0 s
+payments-1  | 2026-12-18T01:44:21.304044209Z WARNING charge ok but slow: card processor took 5.0 s
+api-1       | 2026-12-18T01:44:24.501969628Z ERROR POST /checkout 502 after 2035 ms: payments call timed out after 2.0 s
+api-1       | 2026-12-18T01:44:24.504296711Z ERROR POST /checkout 502 after 2042 ms: payments call timed out after 2.0 s
+api-1       | 2026-12-18T01:44:24.586639961Z INFO GET /orders 200 in 7 ms
+payments-1  | 2026-12-18T01:44:23.377559794Z WARNING charge ok but slow: card processor took 5.0 s
+payments-1  | 2026-12-18T01:44:23.377739252Z WARNING charge ok but slow: card processor took 5.0 s
+payments-1  | 2026-12-18T01:44:25.425714003Z WARNING charge ok but slow: card processor took 5.0 s
+payments-1  | 2026-12-18T01:44:25.425878503Z WARNING charge ok but slow: card processor took 5.0 s
+payments-1  | 2026-12-18T01:44:27.499449129Z WARNING charge ok but slow: card processor took 5.0 s
+payments-1  | 2026-12-18T01:44:27.499830254Z WARNING charge ok but slow: card processor took 5.0 s

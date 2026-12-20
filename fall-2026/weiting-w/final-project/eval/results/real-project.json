@@ -1,0 +1,1135 @@
+[
+  {
+    "project": "chop-chop",
+    "source": "https://github.com/UnityTechnologies/open-project-1.git@608eac98df29cd97821a6115cd52dfb9027345b1",
+    "license": "Apache-2.0",
+    "shipped": {
+      "exit": "done",
+      "scripts": 311,
+      "budget_used": {
+        "tool_calls": 350,
+        "scripts": 311,
+        "model_calls": 0,
+        "driver_calls": 0
+      },
+      "index_sizes": {
+        "animator_param": 24,
+        "shader_prop": 170,
+        "tag": 14,
+        "layer": 12,
+        "input_action": 53
+      },
+      "references_read": 37,
+      "findings": [],
+      "not_checked": [
+        {
+          "file": "Assets/Addons/DOTween/Modules/DOTweenModuleUnityVersion.cs",
+          "line": 63,
+          "name": "property",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Addons/DOTween/Modules/DOTweenModuleUnityVersion.cs",
+          "line": 190,
+          "name": "propertyID",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Addons/DOTween/Modules/DOTweenModuleUnityVersion.cs",
+          "line": 206,
+          "name": "propertyID",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Scripts/Audio/AudioCueOnTriggerEnter.cs",
+          "line": 17,
+          "name": "_tagToDetect",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Scripts/Characters/Attack.cs",
+          "line": 17,
+          "name": "gameObject.tag",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Scripts/Characters/StateMachine/Actions/AnimatorMoveSpeedActionSO.cs",
+          "line": 15,
+          "name": "parameterName",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Scripts/Characters/StateMachine/Actions/AnimatorMoveSpeedActionSO.cs",
+          "line": 42,
+          "name": "_parameterHash",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Scripts/Characters/StateMachine/Actions/AnimatorParameterActionSO.cs",
+          "line": 22,
+          "name": "parameterName",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Scripts/Characters/StateMachine/Actions/AnimatorParameterActionSO.cs",
+          "line": 64,
+          "name": "_parameterHash",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Scripts/Characters/StateMachine/Actions/AnimatorParameterActionSO.cs",
+          "line": 67,
+          "name": "_parameterHash",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Scripts/Characters/StateMachine/Actions/AnimatorParameterActionSO.cs",
+          "line": 70,
+          "name": "_parameterHash",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Scripts/Characters/StateMachine/Actions/AnimatorParameterActionSO.cs",
+          "line": 73,
+          "name": "_parameterHash",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Scripts/Effects/DissolveHelper.cs",
+          "line": 28,
+          "name": "_Dissolve",
+          "why": "receiver type unknown; not guessed"
+        },
+        {
+          "file": "Assets/Scripts/Effects/DissolveHelper.cs",
+          "line": 55,
+          "name": "_Dissolve",
+          "why": "receiver type unknown; not guessed"
+        },
+        {
+          "file": "Assets/Scripts/StateMachine/ScriptableObjects/StateSO.cs",
+          "line": 36,
+          "name": "i",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        }
+      ]
+    },
+    "budget_v2": {
+      "exit": "budget",
+      "detail": "script limit of 100 reached",
+      "scripts": 100
+    },
+    "planted": {
+      "tried": 35,
+      "reported": 35,
+      "fix_right": 35,
+      "cases": [
+        {
+          "file": "Assets/Scenes/Whiteboxing/Community/Forest/Proposal_3/Scripts/MazeTile.cs",
+          "kind": "tag",
+          "original": "Player",
+          "planted": "Plyaer",
+          "reported": true,
+          "fix": "Player",
+          "fix_right": true,
+          "other_new_findings": 0
+        },
+        {
+          "file": "Assets/Scripts/Animation/RandomIdleAnimationBehaviour.cs",
+          "kind": "animator_param",
+          "original": "RandomIdle",
+          "planted": "RandmoIdle",
+          "reported": true,
+          "fix": "RandomIdle",
+          "fix_right": true,
+          "other_new_findings": 0
+        },
+        {
+          "file": "Assets/Scripts/Characters/StateMachine/Actions/GetHitFlashingEffectActionSO.cs",
+          "kind": "shader_prop",
+          "original": "_MainColor",
+          "planted": "_MaiCnolor",
+          "reported": true,
+          "fix": "_MainColor",
+          "fix_right": true,
+          "other_new_findings": 0
+        },
+        {
+          "file": "Assets/Scripts/Characters/StateMachine/Actions/GetHitFlashingEffectActionSO.cs",
+          "kind": "shader_prop",
+          "original": "_MainColor",
+          "planted": "_MaiCnolor",
+          "reported": true,
+          "fix": "_MainColor",
+          "fix_right": true,
+          "other_new_findings": 0
+        },
+        {
+          "file": "Assets/Scripts/Characters/StateMachine/Actions/GetHitFlashingEffectActionSO.cs",
+          "kind": "shader_prop",
+          "original": "_MainColor",
+          "planted": "_MaiCnolor",
+          "reported": true,
+          "fix": "_MainColor",
+          "fix_right": true,
+          "other_new_findings": 0
+        },
+        {
+          "file": "Assets/Scripts/Input/GameInput.cs",
+          "kind": "input_action",
+          "original": "Move",
+          "planted": "Mvoe",
+          "reported": true,
+          "fix": "Move",
+          "fix_right": true,
+          "other_new_findings": 0
+        },
+        {
+          "file": "Assets/Scripts/Input/GameInput.cs",
+          "kind": "input_action",
+          "original": "Jump",
+          "planted": "Jmup",
+          "reported": true,
+          "fix": "Jump",
+          "fix_right": true,
+          "other_new_findings": 0
+        },
+        {
+          "file": "Assets/Scripts/Input/GameInput.cs",
+          "kind": "input_action",
+          "original": "Attack",
+          "planted": "Atatck",
+          "reported": true,
+          "fix": "Attack",
+          "fix_right": true,
+          "other_new_findings": 0
+        },
+        {
+          "file": "Assets/Scripts/Input/GameInput.cs",
+          "kind": "input_action",
+          "original": "Interact",
+          "planted": "Intreact",
+          "reported": true,
+          "fix": "Interact",
+          "fix_right": true,
+          "other_new_findings": 0
+        },
+        {
+          "file": "Assets/Scripts/Input/GameInput.cs",
+          "kind": "input_action",
+          "original": "Pause",
+          "planted": "Puase",
+          "reported": true,
+          "fix": "Pause",
+          "fix_right": true,
+          "other_new_findings": 0
+        },
+        {
+          "file": "Assets/Scripts/Input/GameInput.cs",
+          "kind": "input_action",
+          "original": "OpenInventory",
+          "planted": "OpenIvnentory",
+          "reported": true,
+          "fix": "OpenInventory",
+          "fix_right": true,
+          "other_new_findings": 0
+        },
+        {
+          "file": "Assets/Scripts/Input/GameInput.cs",
+          "kind": "input_action",
+          "original": "RotateCamera",
+          "planted": "RotatCeamera",
+          "reported": true,
+          "fix": "RotateCamera",
+          "fix_right": true,
+          "other_new_findings": 0
+        },
+        {
+          "file": "Assets/Scripts/Input/GameInput.cs",
+          "kind": "input_action",
+          "original": "MouseControlCamera",
+          "planted": "MouseConrtolCamera",
+          "reported": true,
+          "fix": "MouseControlCamera",
+          "fix_right": true,
+          "other_new_findings": 0
+        },
+        {
+          "file": "Assets/Scripts/Input/GameInput.cs",
+          "kind": "input_action",
+          "original": "MoveSelection",
+          "planted": "MoveSleection",
+          "reported": true,
+          "fix": "MoveSelection",
+          "fix_right": true,
+          "other_new_findings": 0
+        },
+        {
+          "file": "Assets/Scripts/Input/GameInput.cs",
+          "kind": "input_action",
+          "original": "Navigate",
+          "planted": "Navgiate",
+          "reported": true,
+          "fix": "Navigate",
+          "fix_right": true,
+          "other_new_findings": 0
+        },
+        {
+          "file": "Assets/Scripts/Input/GameInput.cs",
+          "kind": "input_action",
+          "original": "Submit",
+          "planted": "Sumbit",
+          "reported": true,
+          "fix": "Submit",
+          "fix_right": true,
+          "other_new_findings": 0
+        },
+        {
+          "file": "Assets/Scripts/Input/GameInput.cs",
+          "kind": "input_action",
+          "original": "Confirm",
+          "planted": "Cofnirm",
+          "reported": true,
+          "fix": "Confirm",
+          "fix_right": true,
+          "other_new_findings": 0
+        },
+        {
+          "file": "Assets/Scripts/Input/GameInput.cs",
+          "kind": "input_action",
+          "original": "Cancel",
+          "planted": "Cacnel",
+          "reported": true,
+          "fix": "Cancel",
+          "fix_right": true,
+          "other_new_findings": 0
+        },
+        {
+          "file": "Assets/Scripts/Input/GameInput.cs",
+          "kind": "input_action",
+          "original": "MouseMove",
+          "planted": "MouesMove",
+          "reported": true,
+          "fix": "MouseMove",
+          "fix_right": true,
+          "other_new_findings": 0
+        },
+        {
+          "file": "Assets/Scripts/Input/GameInput.cs",
+          "kind": "input_action",
+          "original": "Unpause",
+          "planted": "Unapuse",
+          "reported": true,
+          "fix": "Unpause",
+          "fix_right": true,
+          "other_new_findings": 0
+        },
+        {
+          "file": "Assets/Scripts/Input/GameInput.cs",
+          "kind": "input_action",
+          "original": "ChangeTab",
+          "planted": "ChagneTab",
+          "reported": true,
+          "fix": "ChangeTab",
+          "fix_right": true,
+          "other_new_findings": 0
+        },
+        {
+          "file": "Assets/Scripts/Input/GameInput.cs",
+          "kind": "input_action",
+          "original": "InventoryActionButton",
+          "planted": "InventorycAtionButton",
+          "reported": true,
+          "fix": "InventoryActionButton",
+          "fix_right": true,
+          "other_new_findings": 0
+        },
+        {
+          "file": "Assets/Scripts/Input/GameInput.cs",
+          "kind": "input_action",
+          "original": "SaveActionButton",
+          "planted": "SaveActoinButton",
+          "reported": true,
+          "fix": "SaveActionButton",
+          "fix_right": true,
+          "other_new_findings": 0
+        },
+        {
+          "file": "Assets/Scripts/Input/GameInput.cs",
+          "kind": "input_action",
+          "original": "ResetActionButton",
+          "planted": "ResetAcitonButton",
+          "reported": true,
+          "fix": "ResetActionButton",
+          "fix_right": true,
+          "other_new_findings": 0
+        },
+        {
+          "file": "Assets/Scripts/Input/GameInput.cs",
+          "kind": "input_action",
+          "original": "Click",
+          "planted": "Cilck",
+          "reported": true,
+          "fix": "Click",
+          "fix_right": true,
+          "other_new_findings": 0
+        },
+        {
+          "file": "Assets/Scripts/Input/GameInput.cs",
+          "kind": "input_action",
+          "original": "Point",
+          "planted": "Piont",
+          "reported": true,
+          "fix": "Point",
+          "fix_right": true,
+          "other_new_findings": 0
+        },
+        {
+          "file": "Assets/Scripts/Input/GameInput.cs",
+          "kind": "input_action",
+          "original": "RightClick",
+          "planted": "RighCtlick",
+          "reported": true,
+          "fix": "RightClick",
+          "fix_right": true,
+          "other_new_findings": 0
+        },
+        {
+          "file": "Assets/Scripts/Input/GameInput.cs",
+          "kind": "input_action",
+          "original": "CloseInventory",
+          "planted": "CloseIvnentory",
+          "reported": true,
+          "fix": "CloseInventory",
+          "fix_right": true,
+          "other_new_findings": 0
+        },
+        {
+          "file": "Assets/Scripts/Input/GameInput.cs",
+          "kind": "input_action",
+          "original": "MoveSelection",
+          "planted": "MoveSleection",
+          "reported": true,
+          "fix": "MoveSelection",
+          "fix_right": true,
+          "other_new_findings": 0
+        },
+        {
+          "file": "Assets/Scripts/Input/GameInput.cs",
+          "kind": "input_action",
+          "original": "AdvanceDialogue",
+          "planted": "AdvancDeialogue",
+          "reported": true,
+          "fix": "AdvanceDialogue",
+          "fix_right": true,
+          "other_new_findings": 0
+        },
+        {
+          "file": "Assets/Scripts/Input/GameInput.cs",
+          "kind": "input_action",
+          "original": "OpenCheatMenu",
+          "planted": "OpenCehatMenu",
+          "reported": true,
+          "fix": "OpenCheatMenu",
+          "fix_right": true,
+          "other_new_findings": 0
+        },
+        {
+          "file": "Assets/Scripts/Interaction/InteractionManager.cs",
+          "kind": "tag",
+          "original": "Pickable",
+          "planted": "Picakble",
+          "reported": true,
+          "fix": "Pickable",
+          "fix_right": true,
+          "other_new_findings": 0
+        },
+        {
+          "file": "Assets/Scripts/Interaction/InteractionManager.cs",
+          "kind": "tag",
+          "original": "CookingPot",
+          "planted": "CooknigPot",
+          "reported": true,
+          "fix": "CookingPot",
+          "fix_right": true,
+          "other_new_findings": 0
+        },
+        {
+          "file": "Assets/Scripts/SceneManagement/FallCatcher.cs",
+          "kind": "tag",
+          "original": "Player",
+          "planted": "Plyaer",
+          "reported": true,
+          "fix": "Player",
+          "fix_right": true,
+          "other_new_findings": 0
+        },
+        {
+          "file": "Assets/Scripts/SceneManagement/LocationExit.cs",
+          "kind": "tag",
+          "original": "Player",
+          "planted": "Plyaer",
+          "reported": true,
+          "fix": "Player",
+          "fix_right": true,
+          "other_new_findings": 0
+        }
+      ]
+    }
+  },
+  {
+    "project": "boss-room",
+    "source": "https://github.com/Unity-Technologies/com.unity.multiplayer.samples.coop.git@1299ba4fc97d83b634e7d32a86c438ba668d7f9c",
+    "license": "Unity Companion License",
+    "shipped": {
+      "exit": "done",
+      "scripts": 204,
+      "budget_used": {
+        "tool_calls": 235,
+        "scripts": 204,
+        "model_calls": 0,
+        "driver_calls": 0
+      },
+      "index_sizes": {
+        "animator_param": 38,
+        "shader_prop": 200,
+        "tag": 7,
+        "layer": 5,
+        "input_action": 50
+      },
+      "references_read": 29,
+      "findings": [
+        {
+          "file": "Assets/Scripts/CameraUtils/CameraController.cs",
+          "line": 18,
+          "kind": "tag",
+          "name": "CMCamera",
+          "verdict": "unverifiable",
+          "fix": null,
+          "suggested_by": null,
+          "why": "ProjectSettings/TagManager.asset is a Git LFS pointer"
+        },
+        {
+          "file": "Assets/Scripts/Editor/BakingMenu.cs",
+          "line": 15,
+          "kind": "tag",
+          "name": "LightingBaked",
+          "verdict": "unverifiable",
+          "fix": null,
+          "suggested_by": null,
+          "why": "ProjectSettings/TagManager.asset is a Git LFS pointer"
+        },
+        {
+          "file": "Assets/Scripts/Editor/BakingMenu.cs",
+          "line": 16,
+          "kind": "tag",
+          "name": "LightingRealtime",
+          "verdict": "unverifiable",
+          "fix": null,
+          "suggested_by": null,
+          "why": "ProjectSettings/TagManager.asset is a Git LFS pointer"
+        },
+        {
+          "file": "Assets/Scripts/Editor/BakingMenu.cs",
+          "line": 33,
+          "kind": "tag",
+          "name": "LightingProbes",
+          "verdict": "unverifiable",
+          "fix": null,
+          "suggested_by": null,
+          "why": "ProjectSettings/TagManager.asset is a Git LFS pointer"
+        },
+        {
+          "file": "Assets/Scripts/Editor/BakingMenu.cs",
+          "line": 51,
+          "kind": "tag",
+          "name": "LightingReflectionProbe",
+          "verdict": "unverifiable",
+          "fix": null,
+          "suggested_by": null,
+          "why": "ProjectSettings/TagManager.asset is a Git LFS pointer"
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/Action/ActionUtils.cs",
+          "line": 47,
+          "kind": "layer",
+          "name": "PCs",
+          "verdict": "unverifiable",
+          "fix": null,
+          "suggested_by": null,
+          "why": "ProjectSettings/TagManager.asset is a Git LFS pointer"
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/Action/ActionUtils.cs",
+          "line": 49,
+          "kind": "layer",
+          "name": "NPCs",
+          "verdict": "unverifiable",
+          "fix": null,
+          "suggested_by": null,
+          "why": "ProjectSettings/TagManager.asset is a Git LFS pointer"
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/Action/ActionUtils.cs",
+          "line": 80,
+          "kind": "layer",
+          "name": "PCs",
+          "verdict": "unverifiable",
+          "fix": null,
+          "suggested_by": null,
+          "why": "ProjectSettings/TagManager.asset is a Git LFS pointer"
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/Action/ActionUtils.cs",
+          "line": 82,
+          "kind": "layer",
+          "name": "NPCs",
+          "verdict": "unverifiable",
+          "fix": null,
+          "suggested_by": null,
+          "why": "ProjectSettings/TagManager.asset is a Git LFS pointer"
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/Action/ActionUtils.cs",
+          "line": 131,
+          "kind": "layer",
+          "name": "Environment",
+          "verdict": "unverifiable",
+          "fix": null,
+          "suggested_by": null,
+          "why": "ProjectSettings/TagManager.asset is a Git LFS pointer"
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/Action/ConcreteActions/AOEAction.cs",
+          "line": 65,
+          "kind": "layer",
+          "name": "NPCs",
+          "verdict": "unverifiable",
+          "fix": null,
+          "suggested_by": null,
+          "why": "ProjectSettings/TagManager.asset is a Git LFS pointer"
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/Action/ConcreteActions/PickUpAction.cs",
+          "line": 57,
+          "kind": "layer",
+          "name": "NPCs",
+          "verdict": "unverifiable",
+          "fix": null,
+          "suggested_by": null,
+          "why": "ProjectSettings/TagManager.asset is a Git LFS pointer"
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/Action/ConcreteActions/PickUpAction.cs",
+          "line": 64,
+          "kind": "tag",
+          "name": "Heavy",
+          "verdict": "unverifiable",
+          "fix": null,
+          "suggested_by": null,
+          "why": "ProjectSettings/TagManager.asset is a Git LFS pointer"
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/GameplayObjects/Projectiles/PhysicsProjectile.cs",
+          "line": 96,
+          "kind": "layer",
+          "name": "NPCs",
+          "verdict": "unverifiable",
+          "fix": null,
+          "suggested_by": null,
+          "why": "ProjectSettings/TagManager.asset is a Git LFS pointer"
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/GameplayObjects/Projectiles/PhysicsProjectile.cs",
+          "line": 96,
+          "kind": "layer",
+          "name": "Environment",
+          "verdict": "unverifiable",
+          "fix": null,
+          "suggested_by": null,
+          "why": "ProjectSettings/TagManager.asset is a Git LFS pointer"
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/GameplayObjects/Projectiles/PhysicsProjectile.cs",
+          "line": 97,
+          "kind": "layer",
+          "name": "Environment",
+          "verdict": "unverifiable",
+          "fix": null,
+          "suggested_by": null,
+          "why": "ProjectSettings/TagManager.asset is a Git LFS pointer"
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/GameplayObjects/Projectiles/PhysicsProjectile.cs",
+          "line": 98,
+          "kind": "layer",
+          "name": "NPCs",
+          "verdict": "unverifiable",
+          "fix": null,
+          "suggested_by": null,
+          "why": "ProjectSettings/TagManager.asset is a Git LFS pointer"
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/UI/UIStateDisplayHandler.cs",
+          "line": 97,
+          "kind": "tag",
+          "name": "GameCanvas",
+          "verdict": "unverifiable",
+          "fix": null,
+          "suggested_by": null,
+          "why": "ProjectSettings/TagManager.asset is a Git LFS pointer"
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/UserInput/ClientInputSender.cs",
+          "line": 190,
+          "kind": "layer",
+          "name": "Ground",
+          "verdict": "unverifiable",
+          "fix": null,
+          "suggested_by": null,
+          "why": "ProjectSettings/TagManager.asset is a Git LFS pointer"
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/UserInput/ClientInputSender.cs",
+          "line": 191,
+          "kind": "layer",
+          "name": "PCs",
+          "verdict": "unverifiable",
+          "fix": null,
+          "suggested_by": null,
+          "why": "ProjectSettings/TagManager.asset is a Git LFS pointer"
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/UserInput/ClientInputSender.cs",
+          "line": 191,
+          "kind": "layer",
+          "name": "NPCs",
+          "verdict": "unverifiable",
+          "fix": null,
+          "suggested_by": null,
+          "why": "ProjectSettings/TagManager.asset is a Git LFS pointer"
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/UserInput/ClientInputSender.cs",
+          "line": 191,
+          "kind": "layer",
+          "name": "Ground",
+          "verdict": "unverifiable",
+          "fix": null,
+          "suggested_by": null,
+          "why": "ProjectSettings/TagManager.asset is a Git LFS pointer"
+        }
+      ],
+      "not_checked": [
+        {
+          "file": "Assets/Scripts/Editor/SceneBootstrapper.cs",
+          "line": 55,
+          "name": "LoadBootstrapScene",
+          "why": "receiver type unknown; not guessed"
+        },
+        {
+          "file": "Assets/Scripts/Editor/SceneBootstrapper.cs",
+          "line": 58,
+          "name": "LoadBootstrapScene",
+          "why": "receiver type unknown; not guessed"
+        },
+        {
+          "file": "Assets/Scripts/Editor/SceneBootstrapper.cs",
+          "line": 60,
+          "name": "LoadBootstrapScene",
+          "why": "receiver type unknown; not guessed"
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/Action/ConcreteActions/PickUpAction.cs",
+          "line": 69,
+          "name": "PickUpFailed",
+          "why": "receiver type unknown; not guessed"
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/Configuration/VisualizationConfiguration.cs",
+          "line": 71,
+          "name": "m_AliveStateTrigger",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/Configuration/VisualizationConfiguration.cs",
+          "line": 72,
+          "name": "m_FaintedStateTrigger",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/Configuration/VisualizationConfiguration.cs",
+          "line": 73,
+          "name": "m_DeadStateTrigger",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/Configuration/VisualizationConfiguration.cs",
+          "line": 74,
+          "name": "m_AnticipateMoveTrigger",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/Configuration/VisualizationConfiguration.cs",
+          "line": 75,
+          "name": "m_EntryDeathTrigger",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/Configuration/VisualizationConfiguration.cs",
+          "line": 76,
+          "name": "m_EntryFaintedTrigger",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/Configuration/VisualizationConfiguration.cs",
+          "line": 78,
+          "name": "m_SpeedVariable",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/Configuration/VisualizationConfiguration.cs",
+          "line": 79,
+          "name": "m_BaseNodeTag",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/GameState/ClientCharSelectState.cs",
+          "line": 284,
+          "name": "m_AnimationTriggerOnCharChosen",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/GameState/ClientCharSelectState.cs",
+          "line": 300,
+          "name": "m_AnimationTriggerOnCharSelect",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/GameplayObjects/AnimationCallbacks/AnimatorFootstepSounds.cs",
+          "line": 86,
+          "name": "m_AnimatorVariableHash",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/GameplayObjects/AnimationCallbacks/AnimatorFootstepSounds.cs",
+          "line": 142,
+          "name": "m_AnimatorVariable",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/GameplayObjects/Character/ClientCharacter.cs",
+          "line": 197,
+          "name": "m_VisualizationConfiguration.AnticipateMoveTriggerID",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/GameplayObjects/Character/ClientCharacter.cs",
+          "line": 282,
+          "name": "m_VisualizationConfiguration.SpeedVariableID",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/GameplayObjects/Character/ClientCharacter.cs",
+          "line": 299,
+          "name": "m_VisualizationConfiguration.SpeedVariableID",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/GameplayObjects/Character/ServerCharacter.cs",
+          "line": 324,
+          "name": "HitReact1",
+          "why": "receiver type unknown; not guessed"
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/GameplayObjects/Character/ServerCharacterMovement.cs",
+          "line": 72,
+          "name": "NavigationSystem.NavigationSystemTag",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/GameplayObjects/FloorSwitch.cs",
+          "line": 69,
+          "name": "m_AnimatorPressedDownBoolVarID",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/GameplayObjects/SwitchedDoor.cs",
+          "line": 97,
+          "name": "m_AnimatorDoorOpenBoolID",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/UI/UICharSelectPlayerSeat.cs",
+          "line": 93,
+          "name": "m_AnimatorTriggerWhenUnlocked",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/UI/UICharSelectPlayerSeat.cs",
+          "line": 94,
+          "name": "m_AnimatorTriggerWhenLockedIn",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/UI/UICharSelectPlayerSeat.cs",
+          "line": 102,
+          "name": "m_AnimatorTriggerWhenLockedIn",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/UI/UICharSelectPlayerSeat.cs",
+          "line": 103,
+          "name": "m_AnimatorTriggerWhenUnlocked",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Scripts/Utils/ClientPrefs.cs",
+          "line": 22,
+          "name": "MasterVolume",
+          "why": "receiver type unknown; not guessed"
+        },
+        {
+          "file": "Assets/Scripts/Utils/ClientPrefs.cs",
+          "line": 27,
+          "name": "MasterVolume",
+          "why": "receiver type unknown; not guessed"
+        },
+        {
+          "file": "Assets/Scripts/Utils/ClientPrefs.cs",
+          "line": 32,
+          "name": "MusicVolume",
+          "why": "receiver type unknown; not guessed"
+        },
+        {
+          "file": "Assets/Scripts/Utils/ClientPrefs.cs",
+          "line": 37,
+          "name": "MusicVolume",
+          "why": "receiver type unknown; not guessed"
+        }
+      ]
+    },
+    "budget_v2": {
+      "exit": "budget",
+      "detail": "script limit of 100 reached",
+      "scripts": 100
+    },
+    "planted": {
+      "tried": 21,
+      "reported": 21,
+      "fix_right": 2,
+      "cases": [
+        {
+          "file": "Assets/Scripts/Editor/BakingMenu.cs",
+          "kind": "tag",
+          "original": "LightingBaked",
+          "planted": "LightnigBaked",
+          "reported": true,
+          "fix": null,
+          "fix_right": false,
+          "other_new_findings": -1
+        },
+        {
+          "file": "Assets/Scripts/Editor/BakingMenu.cs",
+          "kind": "tag",
+          "original": "LightingRealtime",
+          "planted": "LightinRgealtime",
+          "reported": true,
+          "fix": null,
+          "fix_right": false,
+          "other_new_findings": -1
+        },
+        {
+          "file": "Assets/Scripts/Editor/BakingMenu.cs",
+          "kind": "tag",
+          "original": "LightingProbes",
+          "planted": "LightignProbes",
+          "reported": true,
+          "fix": null,
+          "fix_right": false,
+          "other_new_findings": -1
+        },
+        {
+          "file": "Assets/Scripts/Editor/BakingMenu.cs",
+          "kind": "tag",
+          "original": "LightingReflectionProbe",
+          "planted": "LightingRelfectionProbe",
+          "reported": true,
+          "fix": null,
+          "fix_right": false,
+          "other_new_findings": -1
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/Action/ActionUtils.cs",
+          "kind": "layer",
+          "original": "NPCs",
+          "planted": "NCPs",
+          "reported": true,
+          "fix": null,
+          "fix_right": false,
+          "other_new_findings": -1
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/Action/ActionUtils.cs",
+          "kind": "layer",
+          "original": "NPCs",
+          "planted": "NCPs",
+          "reported": true,
+          "fix": null,
+          "fix_right": false,
+          "other_new_findings": -1
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/Action/ActionUtils.cs",
+          "kind": "layer",
+          "original": "Environment",
+          "planted": "Enviornment",
+          "reported": true,
+          "fix": null,
+          "fix_right": false,
+          "other_new_findings": -1
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/Action/ConcreteActions/AOEAction.cs",
+          "kind": "layer",
+          "original": "NPCs",
+          "planted": "NCPs",
+          "reported": true,
+          "fix": null,
+          "fix_right": false,
+          "other_new_findings": -1
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/GameplayObjects/Projectiles/PhysicsProjectile.cs",
+          "kind": "layer",
+          "original": "NPCs",
+          "planted": "NCPs",
+          "reported": true,
+          "fix": null,
+          "fix_right": false,
+          "other_new_findings": -1
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/GameplayObjects/Projectiles/PhysicsProjectile.cs",
+          "kind": "layer",
+          "original": "Default",
+          "planted": "Deafult",
+          "reported": true,
+          "fix": null,
+          "fix_right": false,
+          "other_new_findings": 0
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/GameplayObjects/Projectiles/PhysicsProjectile.cs",
+          "kind": "layer",
+          "original": "Environment",
+          "planted": "Enviornment",
+          "reported": true,
+          "fix": null,
+          "fix_right": false,
+          "other_new_findings": -1
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/GameplayObjects/Projectiles/PhysicsProjectile.cs",
+          "kind": "layer",
+          "original": "Default",
+          "planted": "Deafult",
+          "reported": true,
+          "fix": null,
+          "fix_right": false,
+          "other_new_findings": 0
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/GameplayObjects/Projectiles/PhysicsProjectile.cs",
+          "kind": "layer",
+          "original": "Environment",
+          "planted": "Enviornment",
+          "reported": true,
+          "fix": null,
+          "fix_right": false,
+          "other_new_findings": -1
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/GameplayObjects/Projectiles/PhysicsProjectile.cs",
+          "kind": "layer",
+          "original": "NPCs",
+          "planted": "NCPs",
+          "reported": true,
+          "fix": null,
+          "fix_right": false,
+          "other_new_findings": -1
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/UI/UIMessageSlot.cs",
+          "kind": "animator_param",
+          "original": "Display",
+          "planted": "Dipslay",
+          "reported": true,
+          "fix": "Display",
+          "fix_right": true,
+          "other_new_findings": 0
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/UI/UIMessageSlot.cs",
+          "kind": "animator_param",
+          "original": "Hide",
+          "planted": "Hdie",
+          "reported": true,
+          "fix": "Hide",
+          "fix_right": true,
+          "other_new_findings": 0
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/UI/UIStateDisplayHandler.cs",
+          "kind": "tag",
+          "original": "MainCamera",
+          "planted": "MainaCmera",
+          "reported": true,
+          "fix": null,
+          "fix_right": false,
+          "other_new_findings": 0
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/UI/UIStateDisplayHandler.cs",
+          "kind": "tag",
+          "original": "GameCanvas",
+          "planted": "GameaCnvas",
+          "reported": true,
+          "fix": null,
+          "fix_right": false,
+          "other_new_findings": -1
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/UserInput/ClientInputSender.cs",
+          "kind": "layer",
+          "original": "Ground",
+          "planted": "Gruond",
+          "reported": true,
+          "fix": null,
+          "fix_right": false,
+          "other_new_findings": -1
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/UserInput/ClientInputSender.cs",
+          "kind": "layer",
+          "original": "NPCs",
+          "planted": "NCPs",
+          "reported": true,
+          "fix": null,
+          "fix_right": false,
+          "other_new_findings": -1
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/UserInput/ClientInputSender.cs",
+          "kind": "layer",
+          "original": "Ground",
+          "planted": "Gruond",
+          "reported": true,
+          "fix": null,
+          "fix_right": false,
+          "other_new_findings": -1
+        }
+      ]
+    }
+  }
+]

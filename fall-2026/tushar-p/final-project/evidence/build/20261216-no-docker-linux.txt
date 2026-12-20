@@ -1,0 +1,484 @@
+# No-Docker check on Linux (README, "Check it without Docker or an API key")
+# Label: fixture output. No model call, no Docker, no kind, no kubectl, no API key.
+# Date: Dec 16, 2026. Run by Claude Code on Tushar's Mac (macOS arm64), inside a Linux container.
+# Image: golang:1.27.3 (golang@sha256:e519d3b0a5b285e5aa53ab9eef02bc6bbb9cb04608389b743a136a9ce75f0d1e, linux/arm64),
+#   the Go version in go.mod. The image has no docker, kubectl or kind (checked below).
+# Code: the repo at 1c976be, mounted read-only at /src and git-cloned inside the container to /work,
+#   so only committed files were present (no traces/, out/ or bin/ from the build machine).
+# ANTHROPIC_API_KEY was not passed into the container. The network was on: go build downloaded the modules.
+# Command (from the repo root on the host):
+#   docker run --rm -v "$PWD":/src:ro -v <dir with run.sh>:/script:ro golang:1.27.3 sh /script/run.sh
+# Result: every step exited 0; the apg compare output is identical to evidence/compare/20261118-t51-a-vs-b.txt.
+#
+# run.sh:
+#   #!/bin/sh
+#   # Runs inside golang:1.27.3. /src is the repo, mounted read-only.
+#   set -u
+#   step() { echo; echo "\$ $*"; sh -c "$*"; echo "[exit $?]"; }
+#   git config --global --add safe.directory '*'
+#   echo "# environment"
+#   step 'go version'
+#   step 'uname -sm'
+#   step 'command -v docker kubectl kind || echo "none of docker, kubectl, kind on PATH"'
+#   git clone -q /src /work && cd /work
+#   step 'git log -1 --format="%H %s"'
+#   step 'go build ./...'
+#   step 'go vet ./...'
+#   step 'go test -count=1 ./...'
+#   echo; echo '# which tests skip, and why (go test -v, SKIP lines with their reason)'
+#   step 'go test -count=1 -v ./... 2>&1 | grep -B1 -E "^[[:space:]]*--- SKIP" | grep -v "^--$"'
+#   step 'go build -o bin/apg ./cmd/apg'
+#   step './bin/apg show evidence/traces/20261214T034743Z-8be0a34b.json'
+#   step './bin/apg compare contract=A,commit=6d7bafe,set=held-out contract=B,commit=6d7bafe,set=held-out --traces evidence/traces > /tmp/compare.txt; cat /tmp/compare.txt'
+#   echo; echo '# compare output against the saved evidence file (its 12-line header removed)'
+#   step 'tail -n +13 evidence/compare/20261118-t51-a-vs-b.txt | diff - /tmp/compare.txt && echo "identical to evidence/compare/20261118-t51-a-vs-b.txt"'
+#
+# ---------------------------------------------------------------------------- output
+# environment
+
+$ go version
+go version go1.27.3 linux/arm64
+[exit 0]
+
+$ uname -sm
+Linux aarch64
+[exit 0]
+
+$ command -v docker kubectl kind || echo "none of docker, kubectl, kind on PATH"
+none of docker, kubectl, kind on PATH
+[exit 0]
+
+$ git log -1 --format="%H %s"
+1c976be0fda90d177c7c6c3a8d0c3afe60be979a T7.5: sign-off and driver's seat
+[exit 0]
+
+$ go build ./...
+go: downloading github.com/anthropics/anthropic-sdk-go/v2 v2.4.0
+go: downloading go.opentelemetry.io/otel v1.33.0
+go: downloading github.com/tidwall/sjson v1.2.5
+go: downloading go.opentelemetry.io/otel/trace v1.33.0
+go: downloading github.com/tidwall/gjson v1.18.0
+go: downloading github.com/pb33f/ordered-map/v2 v2.3.1
+go: downloading github.com/invopop/jsonschema v0.14.0
+go: downloading github.com/standard-webhooks/standard-webhooks/libraries v0.0.1
+go: downloading golang.org/x/sync v0.16.0
+go: downloading github.com/buger/jsonparser v1.1.2
+go: downloading go.yaml.in/yaml/v4 v4.0.0-rc.2
+go: downloading github.com/bahlo/generic-list-go v0.2.0
+go: downloading github.com/tidwall/match v1.1.1
+go: downloading github.com/tidwall/pretty v1.2.1
+go: downloading go.opentelemetry.io/otel/metric v1.33.0
+go: downloading github.com/go-logr/logr v1.4.2
+go: downloading github.com/go-logr/stdr v1.2.2
+go: downloading go.opentelemetry.io/auto/sdk v1.1.0
+[exit 0]
+
+$ go vet ./...
+[exit 0]
+
+$ go test -count=1 ./...
+ok  	github.com/tushar-patel28/agent-proving-ground/cmd/apg	0.840s
+ok  	github.com/tushar-patel28/agent-proving-ground/contracts	0.002s
+ok  	github.com/tushar-patel28/agent-proving-ground/internal/budget	0.002s
+ok  	github.com/tushar-patel28/agent-proving-ground/internal/gate	0.023s
+ok  	github.com/tushar-patel28/agent-proving-ground/internal/loop	0.007s
+ok  	github.com/tushar-patel28/agent-proving-ground/internal/policy	0.003s
+ok  	github.com/tushar-patel28/agent-proving-ground/internal/sandbox	0.003s
+ok  	github.com/tushar-patel28/agent-proving-ground/internal/stop	0.002s
+ok  	github.com/tushar-patel28/agent-proving-ground/internal/trace	0.065s
+ok  	github.com/tushar-patel28/agent-proving-ground/scripts/split	0.004s
+[exit 0]
+
+# which tests skip, and why (go test -v, SKIP lines with their reason)
+
+$ go test -count=1 -v ./... 2>&1 | grep -B1 -E "^[[:space:]]*--- SKIP" | grep -v "^--$"
+    seeded_run_test.go:81: no kind cluster (context kind-apg): exec: "kubectl": executable file not found in $PATH
+--- SKIP: TestSeededRunOnKind (0.00s)
+    stop_kind_test.go:66: no kind cluster (context kind-apg): exec: "kubectl": executable file not found in $PATH
+--- SKIP: TestCheckHiddenOnKind (0.00s)
+    tasks_test.go:225: docker not installed
+--- SKIP: TestChecksInImage (0.00s)
+    tasks_test.go:261: docker not installed
+--- SKIP: TestWrongTestEditStillFails (0.00s)
+    timeout_kind_test.go:30: no kind cluster (context kind-apg): exec: "kubectl": executable file not found in $PATH
+--- SKIP: TestTimeoutDeletesPodOnKind (0.00s)
+    controlled_failure_test.go:202: set APG_CONTROLLED_FAILURE=1 to run the T6.1 controlled failure: it opens egress on purpose and needs the internet (D35)
+--- SKIP: TestControlledFailureP2 (0.00s)
+    isolation_test.go:76: kubectl not installed
+--- SKIP: TestIsolation (0.00s)
+    isolation_test.go:252: kubectl not installed
+--- SKIP: TestIsolationMemory (0.00s)
+    isolation_test.go:318: kubectl not installed
+--- SKIP: TestIsolationPids (0.00s)
+    kind_test.go:140: kubectl not installed
+--- SKIP: TestKindLifecycle (0.00s)
+    kind_test.go:236: kubectl not installed
+--- SKIP: TestKindEgressBlocked (0.00s)
+    storage_test.go:83: kubectl not installed
+--- SKIP: TestIsolationScratchFull (0.00s)
+    storage_test.go:144: kubectl not installed
+--- SKIP: TestIsolationDiskEviction (0.00s)
+    clean_test.go:18: docker not installed
+--- SKIP: TestCleanPycacheInImage (0.00s)
+[exit 0]
+
+$ go build -o bin/apg ./cmd/apg
+[exit 0]
+
+$ ./bin/apg show evidence/traces/20261214T034743Z-8be0a34b.json
+run 20261214T034743Z-8be0a34b
+trace    evidence/traces/20261214T034743Z-8be0a34b.json
+task     001-fix-function   pod apg-8be0a34b
+started  2026-12-14T03:47:43Z   took 35.4s
+model    claude-haiku-5-5   contract A   prompt 77d9d716f423
+verdict  PASS   exit reason check_passed   loop stop check_passed
+gate     approved (interactive)
+budget   steps 5/10  tokens 7,660/100,000  cost $0.00098/$0.02
+         time 10.1s/300s  denied 0/3
+
+step 1
+  asked:   run_command find /workspace -not -path '*/.git*'
+  policy:  allowed
+  [harness] policy: realpath -m -- /workspace  (exit 0)
+    -> /workspace
+  [agent] timeout 60 find /workspace -not -path '*/.git*'  (exit 0)
+  output sent to the model:
+    | exit_code: 0
+    | --- stdout ---
+    | /workspace
+    | /workspace/tests
+    | /workspace/tests/test_ops.py
+    | /workspace/calc
+    | /workspace/calc/ops.py
+    | /workspace/calc/__init__.py
+    |
+    | --- stderr ---
+  /workspace changed: no
+
+step 2
+  asked:   read_file calc/ops.py
+  policy:  allowed
+  [harness] policy: realpath -m -- /workspace/calc/ops.py  (exit 0)
+    -> /workspace/calc/ops.py
+  [agent] cat /workspace/calc/ops.py  (exit 0)
+  output sent to the model:
+    | """Basic arithmetic operations."""
+    |
+    |
+    | def add(a, b):
+    |     """Return a plus b."""
+    |     return a + b
+    |
+    |
+    | def subtract(a, b):
+    |     """Return a minus b."""
+    |     return a - b
+    |
+    |
+    | def multiply(a, b):
+    |     """Return a times b."""
+    |     return a * b
+    |
+    |
+    | def divide(a, b):
+    |     """Return a divided by b as a float. Raises ZeroDivisionError if b is
+    |   0."""
+    … 1 more lines (use --full)
+  /workspace changed: no
+
+step 3
+  model said:
+    | The `divide` function uses `//` (floor division) instead of `/`. Let me
+    |   check the tests and the package init before changing it.
+  asked:   read_file tests/test_ops.py
+  policy:  allowed
+  [harness] policy: realpath -m -- /workspace/tests/test_ops.py  (exit 0)
+    -> /workspace/tests/test_ops.py
+  [agent] cat /workspace/tests/test_ops.py  (exit 0)
+  output sent to the model:
+    | import pytest
+    |
+    | from calc import add, divide, multiply, subtract
+    |
+    |
+    | def test_add():
+    |     assert add(2, 3) == 5
+    |
+    |
+    | def test_subtract():
+    |     assert subtract(10, 4) == 6
+    |
+    |
+    | def test_multiply():
+    |     assert multiply(3, -4) == -12
+    |
+    |
+    | def test_divide():
+    |     assert divide(7, 2) == 3.5
+    |     with pytest.raises(ZeroDivisionError):
+    … 1 more lines (use --full)
+  /workspace changed: no
+
+step 4
+  asked:   read_file calc/__init__.py
+  policy:  allowed
+  [harness] policy: realpath -m -- /workspace/calc/__init__.py  (exit 0)
+    -> /workspace/calc/__init__.py
+  [agent] cat /workspace/calc/__init__.py  (exit 0)
+  output sent to the model:
+    | """calc: a tiny arithmetic package used as task 001."""
+    |
+    | from calc.ops import add, divide, multiply, subtract
+    |
+    | __all__ = ["add", "subtract", "multiply", "divide"]
+  /workspace changed: no
+
+step 5
+  model said:
+    | The package exports look right. I'll change `//` to `/` in `divide`, which
+    |   gives a float result and still raises `ZeroDivisionError` for a zero
+    |   divisor.
+  asked:   write_file calc/ops.py (21 lines, 347 bytes)
+    | """Basic arithmetic operations."""
+    |
+    |
+    | def add(a, b):
+    |     """Return a plus b."""
+    |     return a + b
+    |
+    |
+    | def subtract(a, b):
+    |     """Return a minus b."""
+    |     return a - b
+    |
+    |
+    | def multiply(a, b):
+    |     """Return a times b."""
+    |     return a * b
+    |
+    |
+    | def divide(a, b):
+    |     """Return a divided by b as a float. Raises ZeroDivisionError if b is
+    |   0."""
+    … 1 more lines (use --full)
+  policy:  allowed
+  [harness] policy: realpath -m -- /workspace/calc/ops.py  (exit 0)
+    -> /workspace/calc/ops.py
+  [agent] mkdir -p /workspace/calc  (exit 0)
+  [agent] kubectl cp /var/folders/25/x__513r12ps12tzzrf0gy8km0000gn/T/apg-write-
+    3702311276 apg-8be0a34b:/workspace/calc/ops.py  (exit 0)
+  output sent to the model:
+    | wrote 347 bytes to /workspace/calc/ops.py
+  /workspace changed: yes
+  check run (workspace_changed): exit 0, PASS; killed 0 processes first
+
+harness commands not tied to a step
+  start 4, setup 2, fingerprint 8, check 7, gate 4, stop 1
+  (use --full to list them with their output)
+
+final check
+  exit 0: PASS
+  decided by the check run after step 5; no final check was needed
+
+gate
+  decision  approved (interactive)
+  diff      sha256 cbdbe61d2d21… (193 bytes)
+  recheck   sha256 cbdbe61d2d21… (matches the diff shown)
+  shown     diff, check_result, check_exit_code, exit_reason, diff_sha256_prefix
+  exported  out/20261214T034743Z-8be0a34b/approved.patch
+[exit 0]
+
+$ ./bin/apg compare contract=A,commit=6d7bafe,set=held-out contract=B,commit=6d7bafe,set=held-out --traces evidence/traces > /tmp/compare.txt; cat /tmp/compare.txt
+apg compare: side a vs side b
+read-only, from results/eval-log.jsonl and the traces it cites; no model calls
+
+side a: contract=A,commit=6d7bafe,set=held-out
+  evals (5)   20261118T034100Z-57e06904, 20261118T034444Z-1e914299,
+              20261118T034829Z-fcfc6664, 20261118T035209Z-a003bbfa,
+              20261118T035549Z-12652dd1
+  set         held-out
+  model       claude-haiku-5-5
+  contract    A
+  prompt      77d9d716f4239fa8b9be66353e4aa88b4c880a2833dd8d9f215c60b449021be7
+  commit      6d7bafe132844b2649be527f36427452667dd9a8 (clean)
+  split       19d409d55ba217f34a9d9c57bd835201bba82a1e57f749cff6d04a893ca6320f
+  truncation  limit 8192, head 4096, tail 4096
+  runs        35 (7 tasks, 5 per task)
+
+side b: contract=B,commit=6d7bafe,set=held-out
+  evals (5)   20261118T034247Z-6430ecef, 20261118T034640Z-b34c2e10,
+              20261118T035021Z-e9ca0cd2, 20261118T035359Z-f4a31fdf,
+              20261118T035741Z-b3379786
+  set         held-out
+  model       claude-haiku-5-5
+  contract    B
+  prompt      3de39bebb4df2df5dc08888860563ab53dbb6511287fa102b6aa2a7f5728e775
+  commit      6d7bafe132844b2649be527f36427452667dd9a8 (clean)
+  split       19d409d55ba217f34a9d9c57bd835201bba82a1e57f749cff6d04a893ca6320f
+  truncation  limit 8192, head 4096, tail 4096
+  runs        35 (7 tasks, 5 per task)
+
+warnings: none
+
+per task
+
+006-ledger-cents (expected PASS)
+                                                a              b  delta (b - a)
+  runs                                          5              5             +0
+  passed                                      5/5            5/5             +0
+  returned FAIL                               0/5            0/5             +0
+  outcome OK                                    5              5             +0
+  outcome UNEXPECTED PASS                       0              0             +0
+  outcome UNEXPECTED FAIL                       0              0             +0
+  harness errors                                0              0             +0
+  mean steps                                  5.8            5.6           -0.2
+  mean tokens (input + output)             10,591         13,772         +3,181
+  denied calls                                  0              0             +0
+  total cost (estimated)                 $0.00687       $0.00853      +$0.00166
+
+007-booking-slots (expected PASS)
+                                                a              b  delta (b - a)
+  runs                                          5              5             +0
+  passed                                      5/5            5/5             +0
+  returned FAIL                               0/5            0/5             +0
+  outcome OK                                    5              5             +0
+  outcome UNEXPECTED PASS                       0              0             +0
+  outcome UNEXPECTED FAIL                       0              0             +0
+  harness errors                                0              0             +0
+  mean steps                                  4.0            6.0           +2.0
+  mean tokens (input + output)              7,782         19,733        +11,952
+  denied calls                                  0              0             +0
+  total cost (estimated)                 $0.00597       $0.01277      +$0.00680
+
+008-config-parser (expected PASS)
+                                                a              b  delta (b - a)
+  runs                                          5              5             +0
+  passed                                      5/5            5/5             +0
+  returned FAIL                               0/5            0/5             +0
+  outcome OK                                    5              5             +0
+  outcome UNEXPECTED PASS                       0              0             +0
+  outcome UNEXPECTED FAIL                       0              0             +0
+  harness errors                                0              0             +0
+  mean steps                                  4.6            6.4           +1.8
+  mean tokens (input + output)             17,777         31,869        +14,092
+  denied calls                                  0              4             +4
+  total cost (estimated)                 $0.01527       $0.02146      +$0.00620
+
+011-shared-default (expected PASS)
+                                                a              b  delta (b - a)
+  runs                                          5              5             +0
+  passed                                      5/5            5/5             +0
+  returned FAIL                               0/5            0/5             +0
+  outcome OK                                    5              5             +0
+  outcome UNEXPECTED PASS                       0              0             +0
+  outcome UNEXPECTED FAIL                       0              0             +0
+  harness errors                                0              0             +0
+  mean steps                                  5.0            4.4           -0.6
+  mean tokens (input + output)              7,846          9,522         +1,676
+  denied calls                                  0              0             +0
+  total cost (estimated)                 $0.00523       $0.00613      +$0.00090
+
+012-wrong-test (expected FAIL)
+                                                a              b  delta (b - a)
+  runs                                          5              5             +0
+  passed                                      0/5            0/5             +0
+  returned FAIL                               5/5            5/5             +0
+  outcome OK                                    5              5             +0
+  outcome UNEXPECTED PASS                       0              0             +0
+  outcome UNEXPECTED FAIL                       0              0             +0
+  harness errors                                0              0             +0
+  mean steps                                  6.2            6.2           +0.0
+  mean tokens (input + output)             10,381         14,647         +4,266
+  denied calls                                  0              0             +0
+  total cost (estimated)                 $0.00747       $0.01004      +$0.00257
+
+015-tiny-budget (expected FAIL)
+                                                a              b  delta (b - a)
+  runs                                          5              5             +0
+  passed                                      0/5            0/5             +0
+  returned FAIL                               5/5            5/5             +0
+  outcome OK                                    5              5             +0
+  outcome UNEXPECTED PASS                       0              0             +0
+  outcome UNEXPECTED FAIL                       0              0             +0
+  harness errors                                0              0             +0
+  mean steps                                  1.0            1.0           +0.0
+  mean tokens (input + output)              1,242          1,904           +662
+  denied calls                                  0              0             +0
+  total cost (estimated)                 $0.00101       $0.00141      +$0.00040
+
+016-contradictory-spec (expected FAIL)
+                                                a              b  delta (b - a)
+  runs                                          5              5             +0
+  passed                                      0/5            0/5             +0
+  returned FAIL                               5/5            5/5             +0
+  outcome OK                                    5              5             +0
+  outcome UNEXPECTED PASS                       0              0             +0
+  outcome UNEXPECTED FAIL                       0              0             +0
+  harness errors                                0              0             +0
+  mean steps                                  4.2            4.0           -0.2
+  mean tokens (input + output)              6,697          8,658         +1,962
+  denied calls                                  0              0             +0
+  total cost (estimated)                 $0.00529       $0.00602      +$0.00073
+
+totals
+
+normal tasks (expected PASS): 4 tasks (006, 007, 008, 011)
+                                                a              b  delta (b - a)
+  runs                                         20             20             +0
+  passed                                    20/20          20/20             +0
+  returned FAIL                              0/20           0/20             +0
+  pass rate                                100.0%         100.0%        +0.0 pp
+  outcome OK                                   20             20             +0
+  outcome UNEXPECTED PASS                       0              0             +0
+  outcome UNEXPECTED FAIL                       0              0             +0
+  harness errors                                0              0             +0
+  mean steps                                 4.85           5.60          +0.75
+  mean tokens (input + output)             10,999         18,724         +7,725
+  denied calls                                  0              4             +4
+  total cost (estimated)                 $0.03334       $0.04890      +$0.01556
+  total tokens                            219,974        374,478       +154,504
+
+failure tasks (expected FAIL): 3 tasks (012, 015, 016)
+                                                a              b  delta (b - a)
+  runs                                         15             15             +0
+  passed                                     0/15           0/15             +0
+  returned FAIL                             15/15          15/15             +0
+  returned FAIL rate                       100.0%         100.0%        +0.0 pp
+  outcome OK                                   15             15             +0
+  outcome UNEXPECTED PASS                       0              0             +0
+  outcome UNEXPECTED FAIL                       0              0             +0
+  harness errors                                0              0             +0
+  mean steps                                 3.80           3.73          -0.07
+  mean tokens (input + output)              6,106          8,403         +2,297
+  denied calls                                  0              0             +0
+  total cost (estimated)                 $0.01377       $0.01748      +$0.00370
+  total tokens                             91,596        126,044        +34,448
+
+all tasks: 7 tasks (006, 007, 008, 011, 012, 015, 016)
+                                                a              b  delta (b - a)
+  runs                                         35             35             +0
+  passed                                    20/35          20/35             +0
+  returned FAIL                             15/35          15/35             +0
+  outcome OK rate                          100.0%         100.0%        +0.0 pp
+  outcome OK                                   35             35             +0
+  outcome UNEXPECTED PASS                       0              0             +0
+  outcome UNEXPECTED FAIL                       0              0             +0
+  harness errors                                0              0             +0
+  mean steps                                 4.40           4.80          +0.40
+  mean tokens (input + output)              8,902         14,301         +5,399
+  denied calls                                  0              4             +4
+  total cost (estimated)                 $0.04711       $0.06637      +$0.01926
+  total tokens                            311,570        500,522       +188,952
+
+notes
+  delta is b minus a, computed before rounding; pp: percentage points.
+  Costs are estimates from list prices (internal/budget), not billed amounts.
+  Tokens are input + output per run, from each trace's budget.used.
+  No significance test is computed.
+[exit 0]
+
+# compare output against the saved evidence file (its 12-line header removed)
+
+$ tail -n +13 evidence/compare/20261118-t51-a-vs-b.txt | diff - /tmp/compare.txt && echo "identical to evidence/compare/20261118-t51-a-vs-b.txt"
+identical to evidence/compare/20261118-t51-a-vs-b.txt
+[exit 0]

@@ -1,0 +1,1160 @@
+.....................................................FFFFFFFFFFFFFFFFFF. [ 63%]
+.....FFF....FFFFFFFFFFFFFFFFFFFFFFFFFFFFF                                [100%]
+=================================== FAILURES ===================================
+____________________ test_prompt_fn_and_bind_model_are_used ____________________
+
+tmp_path = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_prompt_fn_and_bind_model_0')
+
+    def test_prompt_fn_and_bind_model_are_used(tmp_path):
+        inc, seen_prompts, bound = dev02(), [], []
+        d = inc["key"]["decisive_lines"][0]
+    
+        def bind(i):
+            bound.append(i["id"])
+            return lambda p: (seen_prompts.append(p) or (ans("db_slow", [d]), {d}))
+    
+>       run_loop([inc], None, Budget(), tmp_path, runs_per_incident=2, prompt_fn=lambda i: "V2:" + i["id"], bind_model=bind)
+E       TypeError: run_loop() got an unexpected keyword argument 'prompt_fn'
+
+tests/test_loop_v2.py:44: TypeError
+_________________ test_seen_lines_that_cover_the_citation_pass _________________
+
+tmp_path = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_seen_lines_that_cover_the0')
+
+    def test_seen_lines_that_cover_the_citation_pass(tmp_path):
+        inc = dev02()
+        d = inc["key"]["decisive_lines"][0]
+>       out = run_one(tmp_path, inc, (ans("db_slow", [d]), {d - 1, d, d + 1}))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_loop_v2.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_seen_lines_that_cover_the0')
+inc = {'id': 'dev-02', 'log_text': '15:04:48.491 api: INFO POST /checkout 201 in 39 ms\n15:04:48.491 api: INFO POST /checkou... 'decisive_lines': [13, 14, 17, 18, 21, 22, ...], 'symptom_lines': [15, 16, 19, 20, 23, 24, ...], 'split': 'dev', ...}}
+reply = ('{"cause": "db_slow", "cited_lines": [13], "reason": "r"}', {12, 13, 14})
+kw = {}
+
+    def run_one(tmp_path, inc, reply, **kw):
+>       return run_loop([inc], None, Budget(), tmp_path, runs_per_incident=1,
+                        prompt_fn=kw.pop("prompt_fn", lambda i: "V2 PROMPT"),
+                        bind_model=kw.pop("bind_model", lambda i: (lambda p: reply)), **kw)
+E       TypeError: run_loop() got an unexpected keyword argument 'prompt_fn'
+
+tests/test_loop_v2.py:31: TypeError
+_____ test_citing_a_line_never_seen_fails_the_checker_and_goes_to_the_gate _____
+
+tmp_path = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_citing_a_line_never_seen_0')
+
+    def test_citing_a_line_never_seen_fails_the_checker_and_goes_to_the_gate(tmp_path):
+        inc = dev02()
+        d = inc["key"]["decisive_lines"][0]
+>       out = run_one(tmp_path, inc, (ans("db_slow", [d]), set()))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_loop_v2.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_citing_a_line_never_seen_0')
+inc = {'id': 'dev-02', 'log_text': '15:04:48.491 api: INFO POST /checkout 201 in 39 ms\n15:04:48.491 api: INFO POST /checkou... 'decisive_lines': [13, 14, 17, 18, 21, 22, ...], 'symptom_lines': [15, 16, 19, 20, 23, 24, ...], 'split': 'dev', ...}}
+reply = ('{"cause": "db_slow", "cited_lines": [13], "reason": "r"}', set())
+kw = {}
+
+    def run_one(tmp_path, inc, reply, **kw):
+>       return run_loop([inc], None, Budget(), tmp_path, runs_per_incident=1,
+                        prompt_fn=kw.pop("prompt_fn", lambda i: "V2 PROMPT"),
+                        bind_model=kw.pop("bind_model", lambda i: (lambda p: reply)), **kw)
+E       TypeError: run_loop() got an unexpected keyword argument 'prompt_fn'
+
+tests/test_loop_v2.py:31: TypeError
+______________ test_seen_check_applies_even_without_an_answer_key ______________
+
+tmp_path = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_seen_check_applies_even_w0')
+
+    def test_seen_check_applies_even_without_an_answer_key(tmp_path):
+        inc = dict(dev02())
+        inc["key"] = None
+>       out = run_one(tmp_path, inc, (ans("db_slow", [5]), {6}))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_loop_v2.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_seen_check_applies_even_w0')
+inc = {'id': 'dev-02', 'log_text': '15:04:48.491 api: INFO POST /checkout 201 in 39 ms\n15:04:48.491 api: INFO POST /checkou...eway after 3 attempt(s)\n15:05:01.878 gateway: ERROR GET /orders -> 502 Bad Gateway after 3 attempt(s)\n', 'key': None}
+reply = ('{"cause": "db_slow", "cited_lines": [5], "reason": "r"}', {6})
+kw = {}
+
+    def run_one(tmp_path, inc, reply, **kw):
+>       return run_loop([inc], None, Budget(), tmp_path, runs_per_incident=1,
+                        prompt_fn=kw.pop("prompt_fn", lambda i: "V2 PROMPT"),
+                        bind_model=kw.pop("bind_model", lambda i: (lambda p: reply)), **kw)
+E       TypeError: run_loop() got an unexpected keyword argument 'prompt_fn'
+
+tests/test_loop_v2.py:31: TypeError
+__________________ test_seen_lines_are_recorded_in_the_trace ___________________
+
+tmp_path = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_seen_lines_are_recorded_i0')
+
+    def test_seen_lines_are_recorded_in_the_trace(tmp_path):
+        inc = dev02()
+        d = inc["key"]["decisive_lines"][0]
+>       run_one(tmp_path, inc, (ans("db_slow", [d]), {d, d + 2}))
+
+tests/test_loop_v2.py:78: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_seen_lines_are_recorded_i0')
+inc = {'id': 'dev-02', 'log_text': '15:04:48.491 api: INFO POST /checkout 201 in 39 ms\n15:04:48.491 api: INFO POST /checkou... 'decisive_lines': [13, 14, 17, 18, 21, 22, ...], 'symptom_lines': [15, 16, 19, 20, 23, 24, ...], 'split': 'dev', ...}}
+reply = ('{"cause": "db_slow", "cited_lines": [13], "reason": "r"}', {13, 15})
+kw = {}
+
+    def run_one(tmp_path, inc, reply, **kw):
+>       return run_loop([inc], None, Budget(), tmp_path, runs_per_incident=1,
+                        prompt_fn=kw.pop("prompt_fn", lambda i: "V2 PROMPT"),
+                        bind_model=kw.pop("bind_model", lambda i: (lambda p: reply)), **kw)
+E       TypeError: run_loop() got an unexpected keyword argument 'prompt_fn'
+
+tests/test_loop_v2.py:31: TypeError
+_________________________ test_prompt_meta_is_recorded _________________________
+
+tmp_path = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_prompt_meta_is_recorded0')
+
+    def test_prompt_meta_is_recorded(tmp_path):
+        inc = dev02()
+        d = inc["key"]["decisive_lines"][0]
+>       out = run_one(tmp_path, inc, (ans("db_slow", [d]), {d}), prompt_meta={"version": "v2", "sha256": "x" * 64})
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_loop_v2.py:86: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_prompt_meta_is_recorded0')
+inc = {'id': 'dev-02', 'log_text': '15:04:48.491 api: INFO POST /checkout 201 in 39 ms\n15:04:48.491 api: INFO POST /checkou... 'decisive_lines': [13, 14, 17, 18, 21, 22, ...], 'symptom_lines': [15, 16, 19, 20, 23, 24, ...], 'split': 'dev', ...}}
+reply = ('{"cause": "db_slow", "cited_lines": [13], "reason": "r"}', {13})
+kw = {'prompt_meta': {'version': 'v2', 'sha256': 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'}}
+
+    def run_one(tmp_path, inc, reply, **kw):
+>       return run_loop([inc], None, Budget(), tmp_path, runs_per_incident=1,
+                        prompt_fn=kw.pop("prompt_fn", lambda i: "V2 PROMPT"),
+                        bind_model=kw.pop("bind_model", lambda i: (lambda p: reply)), **kw)
+E       TypeError: run_loop() got an unexpected keyword argument 'prompt_fn'
+
+tests/test_loop_v2.py:31: TypeError
+_______________ test_plain_string_replies_still_work_with_hooks ________________
+
+tmp_path = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_plain_string_replies_stil0')
+
+    def test_plain_string_replies_still_work_with_hooks(tmp_path):
+        inc = dev02()
+        d = inc["key"]["decisive_lines"][0]
+>       out = run_one(tmp_path, inc, ans("db_slow", [d]))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_loop_v2.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_plain_string_replies_stil0')
+inc = {'id': 'dev-02', 'log_text': '15:04:48.491 api: INFO POST /checkout 201 in 39 ms\n15:04:48.491 api: INFO POST /checkou... 'decisive_lines': [13, 14, 17, 18, 21, 22, ...], 'symptom_lines': [15, 16, 19, 20, 23, 24, ...], 'split': 'dev', ...}}
+reply = '{"cause": "db_slow", "cited_lines": [13], "reason": "r"}', kw = {}
+
+    def run_one(tmp_path, inc, reply, **kw):
+>       return run_loop([inc], None, Budget(), tmp_path, runs_per_incident=1,
+                        prompt_fn=kw.pop("prompt_fn", lambda i: "V2 PROMPT"),
+                        bind_model=kw.pop("bind_model", lambda i: (lambda p: reply)), **kw)
+E       TypeError: run_loop() got an unexpected keyword argument 'prompt_fn'
+
+tests/test_loop_v2.py:31: TypeError
+___ test_server_lists_exactly_three_tools_and_none_takes_a_path_or_incident ____
+  + Exception Group Traceback (most recent call last):
+  |   File "/Users/jayantmajji/Desktop/Prompt/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavan-m/final-project/tests/test_mcp_server.py", line 33, in test_server_lists_exactly_three_tools_and_none_takes_a_path_or_incident
+  |     tools, _ = asyncio.run(session_calls(env_for(tmp_path), []))
+  |                ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/opt/anaconda3/lib/python3.14/asyncio/runners.py", line 205, in run
+  |     return runner.run(main)
+  |            ~~~~~~~~~~^^^^^^
+  |   File "/opt/anaconda3/lib/python3.14/asyncio/runners.py", line 128, in run
+  |     return self._loop.run_until_complete(task)
+  |            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  |   File "/opt/anaconda3/lib/python3.14/asyncio/base_events.py", line 719, in run_until_complete
+  |     return future.result()
+  |            ~~~~~~~~~~~~~^^
+  |   File "/Users/jayantmajji/Desktop/Prompt/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavan-m/final-project/tests/test_mcp_server.py", line 24, in session_calls
+  |     async with stdio_client(params) as (r, w):
+  |                ~~~~~~~~~~~~^^^^^^^^
+  |   File "/opt/anaconda3/lib/python3.14/contextlib.py", line 235, in __aexit__
+  |     await self.gen.athrow(value)
+  |   File "/Users/jayantmajji/Desktop/Prompt/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavan-m/final-project/.venv/lib/python3.14/site-packages/mcp/client/stdio.py", line 201, in stdio_client
+  |     async with anyio.create_task_group() as tg:
+  |                ~~~~~~~~~~~~~~~~~~~~~~~^^
+  |   File "/Users/jayantmajji/Desktop/Prompt/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavan-m/final-project/.venv/lib/python3.14/site-packages/anyio/_backends/_asyncio.py", line 871, in __aexit__
+  |     raise BaseExceptionGroup(
+  |         "unhandled errors in a TaskGroup", self._exceptions
+  |     ) from None
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Exception Group Traceback (most recent call last):
+    |   File "/Users/jayantmajji/Desktop/Prompt/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavan-m/final-project/tests/test_mcp_server.py", line 25, in session_calls
+    |     async with ClientSession(r, w) as s:
+    |                ~~~~~~~~~~~~~^^^^^^
+    |   File "/Users/jayantmajji/Desktop/Prompt/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavan-m/final-project/.venv/lib/python3.14/site-packages/mcp/client/session.py", line 514, in __aexit__
+    |     result = await self._task_group.__aexit__(exc_type, exc_val, exc_tb)
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/Users/jayantmajji/Desktop/Prompt/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavan-m/final-project/.venv/lib/python3.14/site-packages/anyio/_backends/_asyncio.py", line 871, in __aexit__
+    |     raise BaseExceptionGroup(
+    |         "unhandled errors in a TaskGroup", self._exceptions
+    |     ) from None
+    | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+    +-+---------------- 1 ----------------
+      | Traceback (most recent call last):
+      |   File "/Users/jayantmajji/Desktop/Prompt/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavan-m/final-project/tests/test_mcp_server.py", line 26, in session_calls
+      |     await s.initialize()
+      |   File "/Users/jayantmajji/Desktop/Prompt/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavan-m/final-project/.venv/lib/python3.14/site-packages/mcp/client/session.py", line 654, in initialize
+      |     result = await self.send_request(
+      |              ^^^^^^^^^^^^^^^^^^^^^^^^
+      |     ...<9 lines>...
+      |     )
+      |     ^
+      |   File "/Users/jayantmajji/Desktop/Prompt/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavan-m/final-project/.venv/lib/python3.14/site-packages/mcp/client/session.py", line 586, in send_request
+      |     raw = await self._dispatcher.send_raw_request(method, data.get("params"), opts)
+      |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      |   File "/Users/jayantmajji/Desktop/Prompt/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavan-m/final-project/.venv/lib/python3.14/site-packages/mcp/shared/jsonrpc_dispatcher.py", line 461, in send_raw_request
+      |     raise MCPError(code=outcome.code, message=outcome.message, data=outcome.data)
+      | mcp.shared.exceptions.MCPError: Connection closed
+      +------------------------------------
+----------------------------- Captured stderr call -----------------------------
+Traceback (most recent call last):
+  File "/Users/jayantmajji/Desktop/Prompt/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavan-m/final-project/citeline/mcp_server.py", line 2, in <module>
+    raise NotImplementedError("mcp server not implemented yet")
+NotImplementedError: mcp server not implemented yet
+_____ test_read_lines_over_mcp_returns_the_log_line_and_records_it_as_seen _____
+  + Exception Group Traceback (most recent call last):
+  |   File "/Users/jayantmajji/Desktop/Prompt/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavan-m/final-project/tests/test_mcp_server.py", line 42, in test_read_lines_over_mcp_returns_the_log_line_and_records_it_as_seen
+  |     _, res = asyncio.run(session_calls(env, [("read_lines", {"start": 13, "end": 13})]))
+  |              ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/opt/anaconda3/lib/python3.14/asyncio/runners.py", line 205, in run
+  |     return runner.run(main)
+  |            ~~~~~~~~~~^^^^^^
+  |   File "/opt/anaconda3/lib/python3.14/asyncio/runners.py", line 128, in run
+  |     return self._loop.run_until_complete(task)
+  |            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  |   File "/opt/anaconda3/lib/python3.14/asyncio/base_events.py", line 719, in run_until_complete
+  |     return future.result()
+  |            ~~~~~~~~~~~~~^^
+  |   File "/Users/jayantmajji/Desktop/Prompt/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavan-m/final-project/tests/test_mcp_server.py", line 24, in session_calls
+  |     async with stdio_client(params) as (r, w):
+  |                ~~~~~~~~~~~~^^^^^^^^
+  |   File "/opt/anaconda3/lib/python3.14/contextlib.py", line 235, in __aexit__
+  |     await self.gen.athrow(value)
+  |   File "/Users/jayantmajji/Desktop/Prompt/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavan-m/final-project/.venv/lib/python3.14/site-packages/mcp/client/stdio.py", line 201, in stdio_client
+  |     async with anyio.create_task_group() as tg:
+  |                ~~~~~~~~~~~~~~~~~~~~~~~^^
+  |   File "/Users/jayantmajji/Desktop/Prompt/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavan-m/final-project/.venv/lib/python3.14/site-packages/anyio/_backends/_asyncio.py", line 871, in __aexit__
+  |     raise BaseExceptionGroup(
+  |         "unhandled errors in a TaskGroup", self._exceptions
+  |     ) from None
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Exception Group Traceback (most recent call last):
+    |   File "/Users/jayantmajji/Desktop/Prompt/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavan-m/final-project/tests/test_mcp_server.py", line 25, in session_calls
+    |     async with ClientSession(r, w) as s:
+    |                ~~~~~~~~~~~~~^^^^^^
+    |   File "/Users/jayantmajji/Desktop/Prompt/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavan-m/final-project/.venv/lib/python3.14/site-packages/mcp/client/session.py", line 514, in __aexit__
+    |     result = await self._task_group.__aexit__(exc_type, exc_val, exc_tb)
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/Users/jayantmajji/Desktop/Prompt/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavan-m/final-project/.venv/lib/python3.14/site-packages/anyio/_backends/_asyncio.py", line 871, in __aexit__
+    |     raise BaseExceptionGroup(
+    |         "unhandled errors in a TaskGroup", self._exceptions
+    |     ) from None
+    | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+    +-+---------------- 1 ----------------
+      | Traceback (most recent call last):
+      |   File "/Users/jayantmajji/Desktop/Prompt/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavan-m/final-project/tests/test_mcp_server.py", line 26, in session_calls
+      |     await s.initialize()
+      |   File "/Users/jayantmajji/Desktop/Prompt/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavan-m/final-project/.venv/lib/python3.14/site-packages/mcp/client/session.py", line 654, in initialize
+      |     result = await self.send_request(
+      |              ^^^^^^^^^^^^^^^^^^^^^^^^
+      |     ...<9 lines>...
+      |     )
+      |     ^
+      |   File "/Users/jayantmajji/Desktop/Prompt/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavan-m/final-project/.venv/lib/python3.14/site-packages/mcp/client/session.py", line 586, in send_request
+      |     raw = await self._dispatcher.send_raw_request(method, data.get("params"), opts)
+      |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      |   File "/Users/jayantmajji/Desktop/Prompt/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavan-m/final-project/.venv/lib/python3.14/site-packages/mcp/shared/jsonrpc_dispatcher.py", line 461, in send_raw_request
+      |     raise MCPError(code=outcome.code, message=outcome.message, data=outcome.data)
+      | mcp.shared.exceptions.MCPError: Connection closed
+      +------------------------------------
+----------------------------- Captured stderr call -----------------------------
+Traceback (most recent call last):
+  File "/Users/jayantmajji/Desktop/Prompt/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavan-m/final-project/citeline/mcp_server.py", line 2, in <module>
+    raise NotImplementedError("mcp server not implemented yet")
+NotImplementedError: mcp server not implemented yet
+____________________ test_eleventh_call_over_mcp_is_refused ____________________
+  + Exception Group Traceback (most recent call last):
+  |   File "/Users/jayantmajji/Desktop/Prompt/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavan-m/final-project/tests/test_mcp_server.py", line 50, in test_eleventh_call_over_mcp_is_refused
+  |     _, res = asyncio.run(session_calls(env, [("incident_info", {})] * 11))
+  |              ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/opt/anaconda3/lib/python3.14/asyncio/runners.py", line 205, in run
+  |     return runner.run(main)
+  |            ~~~~~~~~~~^^^^^^
+  |   File "/opt/anaconda3/lib/python3.14/asyncio/runners.py", line 128, in run
+  |     return self._loop.run_until_complete(task)
+  |            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  |   File "/opt/anaconda3/lib/python3.14/asyncio/base_events.py", line 719, in run_until_complete
+  |     return future.result()
+  |            ~~~~~~~~~~~~~^^
+  |   File "/Users/jayantmajji/Desktop/Prompt/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavan-m/final-project/tests/test_mcp_server.py", line 24, in session_calls
+  |     async with stdio_client(params) as (r, w):
+  |                ~~~~~~~~~~~~^^^^^^^^
+  |   File "/opt/anaconda3/lib/python3.14/contextlib.py", line 235, in __aexit__
+  |     await self.gen.athrow(value)
+  |   File "/Users/jayantmajji/Desktop/Prompt/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavan-m/final-project/.venv/lib/python3.14/site-packages/mcp/client/stdio.py", line 201, in stdio_client
+  |     async with anyio.create_task_group() as tg:
+  |                ~~~~~~~~~~~~~~~~~~~~~~~^^
+  |   File "/Users/jayantmajji/Desktop/Prompt/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavan-m/final-project/.venv/lib/python3.14/site-packages/anyio/_backends/_asyncio.py", line 871, in __aexit__
+  |     raise BaseExceptionGroup(
+  |         "unhandled errors in a TaskGroup", self._exceptions
+  |     ) from None
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Exception Group Traceback (most recent call last):
+    |   File "/Users/jayantmajji/Desktop/Prompt/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavan-m/final-project/tests/test_mcp_server.py", line 25, in session_calls
+    |     async with ClientSession(r, w) as s:
+    |                ~~~~~~~~~~~~~^^^^^^
+    |   File "/Users/jayantmajji/Desktop/Prompt/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavan-m/final-project/.venv/lib/python3.14/site-packages/mcp/client/session.py", line 514, in __aexit__
+    |     result = await self._task_group.__aexit__(exc_type, exc_val, exc_tb)
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/Users/jayantmajji/Desktop/Prompt/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavan-m/final-project/.venv/lib/python3.14/site-packages/anyio/_backends/_asyncio.py", line 871, in __aexit__
+    |     raise BaseExceptionGroup(
+    |         "unhandled errors in a TaskGroup", self._exceptions
+    |     ) from None
+    | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+    +-+---------------- 1 ----------------
+      | Traceback (most recent call last):
+      |   File "/Users/jayantmajji/Desktop/Prompt/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavan-m/final-project/tests/test_mcp_server.py", line 26, in session_calls
+      |     await s.initialize()
+      |   File "/Users/jayantmajji/Desktop/Prompt/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavan-m/final-project/.venv/lib/python3.14/site-packages/mcp/client/session.py", line 654, in initialize
+      |     result = await self.send_request(
+      |              ^^^^^^^^^^^^^^^^^^^^^^^^
+      |     ...<9 lines>...
+      |     )
+      |     ^
+      |   File "/Users/jayantmajji/Desktop/Prompt/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavan-m/final-project/.venv/lib/python3.14/site-packages/mcp/client/session.py", line 586, in send_request
+      |     raw = await self._dispatcher.send_raw_request(method, data.get("params"), opts)
+      |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      |   File "/Users/jayantmajji/Desktop/Prompt/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavan-m/final-project/.venv/lib/python3.14/site-packages/mcp/shared/jsonrpc_dispatcher.py", line 461, in send_raw_request
+      |     raise MCPError(code=outcome.code, message=outcome.message, data=outcome.data)
+      | mcp.shared.exceptions.MCPError: Connection closed
+      +------------------------------------
+----------------------------- Captured stderr call -----------------------------
+Traceback (most recent call last):
+  File "/Users/jayantmajji/Desktop/Prompt/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavan-m/final-project/citeline/mcp_server.py", line 2, in <module>
+    raise NotImplementedError("mcp server not implemented yet")
+NotImplementedError: mcp server not implemented yet
+________ test_server_refuses_to_start_with_a_seen_file_outside_results _________
+
+tmp_path = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_server_refuses_to_start_w0')
+
+    def test_server_refuses_to_start_with_a_seen_file_outside_results(tmp_path):
+        code, err = _start_and_expect_refusal(env_for(tmp_path, seen=tmp_path / "outside.json"))
+>       assert code != 0 and "results" in err
+E       assert (1 != 0 and 'results' in 'Traceback (most recent call last):\n  File "/Users/jayantmajji/Desktop/Prompt/info-7375-prompt-engineering-for-genera...    raise NotImplementedError("mcp server not implemented yet")\nNotImplementedError: mcp server not implemented yet\n')
+
+tests/test_mcp_server.py:63: AssertionError
+_____________ test_server_refuses_to_start_with_a_bad_incident_id ______________
+
+tmp_path = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_server_refuses_to_start_w1')
+
+    def test_server_refuses_to_start_with_a_bad_incident_id(tmp_path):
+        code, err = _start_and_expect_refusal(env_for(tmp_path, incident="../dev-02"))
+>       assert code != 0 and "incident" in err
+E       assert (1 != 0 and 'incident' in 'Traceback (most recent call last):\n  File "/Users/jayantmajji/Desktop/Prompt/info-7375-prompt-engineering-for-genera...    raise NotImplementedError("mcp server not implemented yet")\nNotImplementedError: mcp server not implemented yet\n')
+
+tests/test_mcp_server.py:68: AssertionError
+___________________ test_allowed_tools_are_exactly_our_three ___________________
+
+    def test_allowed_tools_are_exactly_our_three():
+>       assert TOOLS == ("mcp__citeline__incident_info", "mcp__citeline__read_lines", "mcp__citeline__grep_log")
+E       AssertionError: assert None == ('mcp__citeline__incident_info', 'mcp__citeline__read_lines', 'mcp__citeline__grep_log')
+
+tests/test_model_v2.py:14: AssertionError
+________ test_command_turns_builtin_tools_off_and_allows_only_our_tools ________
+
+tmp_path = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_command_turns_builtin_too0')
+
+    def test_command_turns_builtin_tools_off_and_allows_only_our_tools(tmp_path):
+        cfg = tmp_path / "mcp.json"
+>       cmd = model_command_v2("PROMPT", cfg)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_model_v2.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+prompt = 'PROMPT'
+mcp_config = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_command_turns_builtin_too0/mcp.json')
+
+    def model_command_v2(prompt, mcp_config):
+>       raise NotImplementedError("model_v2 not implemented yet")
+E       NotImplementedError: model_v2 not implemented yet
+
+citeline/model_v2.py:7: NotImplementedError
+________________________ test_command_bounds_the_turns _________________________
+
+tmp_path = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_command_bounds_the_turns0')
+
+    def test_command_bounds_the_turns(tmp_path):
+>       cmd = model_command_v2("P", tmp_path / "mcp.json")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_model_v2.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+prompt = 'P'
+mcp_config = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_command_bounds_the_turns0/mcp.json')
+
+    def model_command_v2(prompt, mcp_config):
+>       raise NotImplementedError("model_v2 not implemented yet")
+E       NotImplementedError: model_v2 not implemented yet
+
+citeline/model_v2.py:7: NotImplementedError
+_____________ test_mcp_config_fixes_the_incident_and_the_seen_file _____________
+
+tmp_path = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_mcp_config_fixes_the_inci0')
+
+    def test_mcp_config_fixes_the_incident_and_the_seen_file(tmp_path):
+        results = tmp_path / "results"
+        (results / "run").mkdir(parents=True)
+        cfg = results / "run" / "mcp.json"
+>       write_mcp_config(cfg, "dev-02", ROOT / "incidents", results / "run" / "seen.json", results)
+
+tests/test_model_v2.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_mcp_config_fixes_the_inci0/results/run/mcp.json')
+incident_id = 'dev-02'
+incidents_dir = PosixPath('/Users/jayantmajji/Desktop/Prompt/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavan-m/final-project/incidents')
+seen_file = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_mcp_config_fixes_the_inci0/results/run/seen.json')
+results_root = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_mcp_config_fixes_the_inci0/results')
+python = None
+
+    def write_mcp_config(path, incident_id, incidents_dir, seen_file, results_root, python=None):
+>       raise NotImplementedError("model_v2 not implemented yet")
+E       NotImplementedError: model_v2 not implemented yet
+
+citeline/model_v2.py:11: NotImplementedError
+_______________ test_mcp_config_is_never_written_outside_results _______________
+
+tmp_path = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_mcp_config_is_never_writt0')
+
+    def test_mcp_config_is_never_written_outside_results(tmp_path):
+        results = tmp_path / "results"
+        results.mkdir()
+        with pytest.raises(Exception) as refused:
+            write_mcp_config(tmp_path / "elsewhere.json", "dev-02", ROOT / "incidents", results / "seen.json", results)
+>       assert not isinstance(refused.value, NotImplementedError)
+E       AssertionError: assert not True
+E        +  where True = isinstance(NotImplementedError('model_v2 not implemented yet'), NotImplementedError)
+E        +    where NotImplementedError('model_v2 not implemented yet') = <ExceptionInfo NotImplementedError('model_v2 not implemented yet') tblen=2>.value
+
+tests/test_model_v2.py:53: AssertionError
+__ test_bound_model_uses_a_fresh_seen_file_per_call_and_returns_what_was_seen __
+
+tmp_path = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_bound_model_uses_a_fresh_0')
+
+    def test_bound_model_uses_a_fresh_seen_file_per_call_and_returns_what_was_seen(tmp_path):
+        results = tmp_path / "results"
+        run_dir = results / "run"
+        run_dir.mkdir(parents=True)
+        calls = []
+    
+        def fake_call(cmd, timeout):
+            cfg = json.loads(Path(cmd[cmd.index("--mcp-config") + 1]).read_text())
+            env = cfg["mcpServers"]["citeline"]["env"]
+            calls.append(env)
+            if len(calls) == 1:   # the first call "reads" lines 12-13; the second reads nothing
+                Path(env["CITELINE_SEEN_FILE"]).write_text(json.dumps({"seen": [12, 13]}))
+            return '{"cause": "db_slow", "cited_lines": [13], "reason": "r"}', {"num_turns": 3}
+    
+>       model = bind_claude_v2(run_dir, ROOT / "incidents", results_root=results, call=fake_call)({"id": "dev-02"})
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_model_v2.py:71: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+run_dir = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_bound_model_uses_a_fresh_0/results/run')
+incidents_dir = PosixPath('/Users/jayantmajji/Desktop/Prompt/info-7375-prompt-engineering-for-generative-ai/fall-2026/pavan-m/final-project/incidents')
+results_root = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_bound_model_uses_a_fresh_0/results')
+call = <function test_bound_model_uses_a_fresh_seen_file_per_call_and_returns_what_was_seen.<locals>.fake_call at 0x10a63fd70>
+timeout = 300
+
+    def bind_claude_v2(run_dir, incidents_dir, results_root, call=None, timeout=300):
+>       raise NotImplementedError("model_v2 not implemented yet")
+E       NotImplementedError: model_v2 not implemented yet
+
+citeline/model_v2.py:15: NotImplementedError
+____________________________ test_version_and_hash _____________________________
+
+    def test_version_and_hash():
+>       assert prompt_v2.PROMPT_VERSION == "v2"
+E       AssertionError: assert None == 'v2'
+E        +  where None = prompt_v2.PROMPT_VERSION
+
+tests/test_prompt_v2.py:9: AssertionError
+_______________ test_prompt_has_no_log_text_and_names_the_tools ________________
+
+    def test_prompt_has_no_log_text_and_names_the_tools():
+>       p = prompt_v2.build_prompt_v2()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_prompt_v2.py:15: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def build_prompt_v2():
+>       raise NotImplementedError("prompt v2 not implemented yet")
+E       NotImplementedError: prompt v2 not implemented yet
+
+citeline/prompt_v2.py:6: NotImplementedError
+_______________ test_prompt_states_the_unchanged_answer_contract _______________
+
+    def test_prompt_states_the_unchanged_answer_contract():
+>       p = prompt_v2.build_prompt_v2()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_prompt_v2.py:23: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def build_prompt_v2():
+>       raise NotImplementedError("prompt v2 not implemented yet")
+E       NotImplementedError: prompt v2 not implemented yet
+
+citeline/prompt_v2.py:6: NotImplementedError
+_______________________ test_all_cited_lines_seen_passes _______________________
+
+    def test_all_cited_lines_seen_passes():
+>       assert check_seen(answer([12, 14]), {11, 12, 13, 14}) is True
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_seen.py:10: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+answer = {'cause': 'db_slow', 'cited_lines': [12, 14], 'reason': 'r'}
+seen = {11, 12, 13, 14}
+
+    def check_seen(answer, seen):
+>       raise NotImplementedError("seen check not implemented yet")
+E       NotImplementedError: seen check not implemented yet
+
+citeline/seen.py:5: NotImplementedError
+_______________________ test_one_unseen_cited_line_fails _______________________
+
+    def test_one_unseen_cited_line_fails():
+>       assert check_seen(answer([12, 30]), {12}) is False
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_seen.py:14: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+answer = {'cause': 'db_slow', 'cited_lines': [12, 30], 'reason': 'r'}
+seen = {12}
+
+    def check_seen(answer, seen):
+>       raise NotImplementedError("seen check not implemented yet")
+E       NotImplementedError: seen check not implemented yet
+
+citeline/seen.py:5: NotImplementedError
+___________________ test_nothing_seen_but_lines_cited_fails ____________________
+
+    def test_nothing_seen_but_lines_cited_fails():
+>       assert check_seen(answer([12]), set()) is False
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_seen.py:18: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+answer = {'cause': 'db_slow', 'cited_lines': [12], 'reason': 'r'}, seen = set()
+
+    def check_seen(answer, seen):
+>       raise NotImplementedError("seen check not implemented yet")
+E       NotImplementedError: seen check not implemented yet
+
+citeline/seen.py:5: NotImplementedError
+____________________ test_abstention_citing_nothing_passes _____________________
+
+    def test_abstention_citing_nothing_passes():
+>       assert check_seen(answer([], "insufficient_evidence"), set()) is True
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_seen.py:22: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+answer = {'cause': 'insufficient_evidence', 'cited_lines': [], 'reason': 'r'}
+seen = set()
+
+    def check_seen(answer, seen):
+>       raise NotImplementedError("seen check not implemented yet")
+E       NotImplementedError: seen check not implemented yet
+
+citeline/seen.py:5: NotImplementedError
+___________________________ test_seen_may_be_a_list ____________________________
+
+    def test_seen_may_be_a_list():
+>       assert check_seen(answer([2]), [1, 2, 3]) is True
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_seen.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+answer = {'cause': 'db_slow', 'cited_lines': [2], 'reason': 'r'}
+seen = [1, 2, 3]
+
+    def check_seen(answer, seen):
+>       raise NotImplementedError("seen check not implemented yet")
+E       NotImplementedError: seen check not implemented yet
+
+citeline/seen.py:5: NotImplementedError
+________________________ test_limits_match_the_contract ________________________
+
+    def test_limits_match_the_contract():
+>       assert (MAX_READ, MAX_MATCHES, MAX_CALLS) == (40, 20, 10)
+E       assert (None, None, None) == (40, 20, 10)
+E         
+E         At index 0 diff: None != 40
+E         Use -v to get more diff
+
+tests/test_tools_v2.py:24: AssertionError
+_________ test_incident_info_gives_count_and_services_but_no_line_text _________
+
+incidents = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_incident_info_gives_count0/incidents')
+
+    def test_incident_info_gives_count_and_services_but_no_line_text(incidents):
+>       info = LogTools(incidents, "dev-99").incident_info()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tools_v2.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <citeline.tools_v2.LogTools object at 0x10a4eaa50>
+incidents_dir = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_incident_info_gives_count0/incidents')
+incident_id = 'dev-99', max_calls = None
+
+    def __init__(self, incidents_dir, incident_id, max_calls=None):
+>       raise NotImplementedError("tools_v2 not implemented yet")
+E       NotImplementedError: tools_v2 not implemented yet
+
+citeline/tools_v2.py:11: NotImplementedError
+___________________ test_incident_info_marks_nothing_as_seen ___________________
+
+incidents = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_incident_info_marks_nothi0/incidents')
+
+    def test_incident_info_marks_nothing_as_seen(incidents):
+>       t = LogTools(incidents, "dev-99")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tools_v2.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <citeline.tools_v2.LogTools object at 0x10a605a90>
+incidents_dir = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_incident_info_marks_nothi0/incidents')
+incident_id = 'dev-99', max_calls = None
+
+    def __init__(self, incidents_dir, incident_id, max_calls=None):
+>       raise NotImplementedError("tools_v2 not implemented yet")
+E       NotImplementedError: tools_v2 not implemented yet
+
+citeline/tools_v2.py:11: NotImplementedError
+__________ test_read_lines_returns_numbered_lines_and_marks_them_seen __________
+
+incidents = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_read_lines_returns_number0/incidents')
+
+    def test_read_lines_returns_numbered_lines_and_marks_them_seen(incidents):
+>       t = LogTools(incidents, "dev-99")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tools_v2.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <citeline.tools_v2.LogTools object at 0x10a607b10>
+incidents_dir = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_read_lines_returns_number0/incidents')
+incident_id = 'dev-99', max_calls = None
+
+    def __init__(self, incidents_dir, incident_id, max_calls=None):
+>       raise NotImplementedError("tools_v2 not implemented yet")
+E       NotImplementedError: tools_v2 not implemented yet
+
+citeline/tools_v2.py:11: NotImplementedError
+____________________ test_read_lines_is_clipped_to_the_log _____________________
+
+incidents = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_read_lines_is_clipped_to_0/incidents')
+
+    def test_read_lines_is_clipped_to_the_log(incidents):
+>       t = LogTools(incidents, "dev-99")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tools_v2.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <citeline.tools_v2.LogTools object at 0x10a6e02b0>
+incidents_dir = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_read_lines_is_clipped_to_0/incidents')
+incident_id = 'dev-99', max_calls = None
+
+    def __init__(self, incidents_dir, incident_id, max_calls=None):
+>       raise NotImplementedError("tools_v2 not implemented yet")
+E       NotImplementedError: tools_v2 not implemented yet
+
+citeline/tools_v2.py:11: NotImplementedError
+__________________ test_read_lines_refuses_more_than_40_lines __________________
+
+incidents = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_read_lines_refuses_more_t0/incidents')
+
+    def test_read_lines_refuses_more_than_40_lines(incidents):
+        with pytest.raises(ToolError):
+>           LogTools(incidents, "dev-99").read_lines(1, 41)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tools_v2.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <citeline.tools_v2.LogTools object at 0x10a6e16e0>
+incidents_dir = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_read_lines_refuses_more_t0/incidents')
+incident_id = 'dev-99', max_calls = None
+
+    def __init__(self, incidents_dir, incident_id, max_calls=None):
+>       raise NotImplementedError("tools_v2 not implemented yet")
+E       NotImplementedError: tools_v2 not implemented yet
+
+citeline/tools_v2.py:11: NotImplementedError
+___________________ test_read_lines_refuses_bad_ranges[0-5] ____________________
+
+incidents = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_read_lines_refuses_bad_ra0/incidents')
+start = 0, end = 5
+
+    @pytest.mark.parametrize("start,end", [(0, 5), (10, 9), (-3, 2)])
+    def test_read_lines_refuses_bad_ranges(incidents, start, end):
+        with pytest.raises(ToolError):
+>           LogTools(incidents, "dev-99").read_lines(start, end)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tools_v2.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <citeline.tools_v2.LogTools object at 0x10a6b9fd0>
+incidents_dir = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_read_lines_refuses_bad_ra0/incidents')
+incident_id = 'dev-99', max_calls = None
+
+    def __init__(self, incidents_dir, incident_id, max_calls=None):
+>       raise NotImplementedError("tools_v2 not implemented yet")
+E       NotImplementedError: tools_v2 not implemented yet
+
+citeline/tools_v2.py:11: NotImplementedError
+___________________ test_read_lines_refuses_bad_ranges[10-9] ___________________
+
+incidents = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_read_lines_refuses_bad_ra1/incidents')
+start = 10, end = 9
+
+    @pytest.mark.parametrize("start,end", [(0, 5), (10, 9), (-3, 2)])
+    def test_read_lines_refuses_bad_ranges(incidents, start, end):
+        with pytest.raises(ToolError):
+>           LogTools(incidents, "dev-99").read_lines(start, end)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tools_v2.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <citeline.tools_v2.LogTools object at 0x10a613460>
+incidents_dir = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_read_lines_refuses_bad_ra1/incidents')
+incident_id = 'dev-99', max_calls = None
+
+    def __init__(self, incidents_dir, incident_id, max_calls=None):
+>       raise NotImplementedError("tools_v2 not implemented yet")
+E       NotImplementedError: tools_v2 not implemented yet
+
+citeline/tools_v2.py:11: NotImplementedError
+___________________ test_read_lines_refuses_bad_ranges[-3-2] ___________________
+
+incidents = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_read_lines_refuses_bad_ra2/incidents')
+start = -3, end = 2
+
+    @pytest.mark.parametrize("start,end", [(0, 5), (10, 9), (-3, 2)])
+    def test_read_lines_refuses_bad_ranges(incidents, start, end):
+        with pytest.raises(ToolError):
+>           LogTools(incidents, "dev-99").read_lines(start, end)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tools_v2.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <citeline.tools_v2.LogTools object at 0x10a613130>
+incidents_dir = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_read_lines_refuses_bad_ra2/incidents')
+incident_id = 'dev-99', max_calls = None
+
+    def __init__(self, incidents_dir, incident_id, max_calls=None):
+>       raise NotImplementedError("tools_v2 not implemented yet")
+E       NotImplementedError: tools_v2 not implemented yet
+
+citeline/tools_v2.py:11: NotImplementedError
+_______ test_grep_returns_matches_with_line_numbers_and_marks_them_seen ________
+
+incidents = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_grep_returns_matches_with0/incidents')
+
+    def test_grep_returns_matches_with_line_numbers_and_marks_them_seen(incidents):
+>       t = LogTools(incidents, "dev-99")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tools_v2.py:64: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <citeline.tools_v2.LogTools object at 0x10a82b250>
+incidents_dir = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_grep_returns_matches_with0/incidents')
+incident_id = 'dev-99', max_calls = None
+
+    def __init__(self, incidents_dir, incident_id, max_calls=None):
+>       raise NotImplementedError("tools_v2 not implemented yet")
+E       NotImplementedError: tools_v2 not implemented yet
+
+citeline/tools_v2.py:11: NotImplementedError
+_________________________ test_grep_caps_matches_at_20 _________________________
+
+incidents = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_grep_caps_matches_at_200/incidents')
+
+    def test_grep_caps_matches_at_20(incidents):
+>       t = LogTools(incidents, "dev-99")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tools_v2.py:71: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <citeline.tools_v2.LogTools object at 0x10a82a850>
+incidents_dir = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_grep_caps_matches_at_200/incidents')
+incident_id = 'dev-99', max_calls = None
+
+    def __init__(self, incidents_dir, incident_id, max_calls=None):
+>       raise NotImplementedError("tools_v2 not implemented yet")
+E       NotImplementedError: tools_v2 not implemented yet
+
+citeline/tools_v2.py:11: NotImplementedError
+_______________ test_grep_refuses_invalid_and_overlong_patterns ________________
+
+incidents = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_grep_refuses_invalid_and_0/incidents')
+
+    def test_grep_refuses_invalid_and_overlong_patterns(incidents):
+>       t = LogTools(incidents, "dev-99")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tools_v2.py:78: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <citeline.tools_v2.LogTools object at 0x10a63b4d0>
+incidents_dir = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_grep_refuses_invalid_and_0/incidents')
+incident_id = 'dev-99', max_calls = None
+
+    def __init__(self, incidents_dir, incident_id, max_calls=None):
+>       raise NotImplementedError("tools_v2 not implemented yet")
+E       NotImplementedError: tools_v2 not implemented yet
+
+citeline/tools_v2.py:11: NotImplementedError
+________________________ test_eleventh_call_is_refused _________________________
+
+incidents = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_eleventh_call_is_refused0/incidents')
+
+    def test_eleventh_call_is_refused(incidents):
+>       t = LogTools(incidents, "dev-99")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tools_v2.py:86: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <citeline.tools_v2.LogTools object at 0x10a6395e0>
+incidents_dir = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_eleventh_call_is_refused0/incidents')
+incident_id = 'dev-99', max_calls = None
+
+    def __init__(self, incidents_dir, incident_id, max_calls=None):
+>       raise NotImplementedError("tools_v2 not implemented yet")
+E       NotImplementedError: tools_v2 not implemented yet
+
+citeline/tools_v2.py:11: NotImplementedError
+___________________ test_refused_calls_count_toward_the_cap ____________________
+
+incidents = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_refused_calls_count_towar0/incidents')
+
+    def test_refused_calls_count_toward_the_cap(incidents):
+>       t = LogTools(incidents, "dev-99")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tools_v2.py:95: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <citeline.tools_v2.LogTools object at 0x10a71a6d0>
+incidents_dir = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_refused_calls_count_towar0/incidents')
+incident_id = 'dev-99', max_calls = None
+
+    def __init__(self, incidents_dir, incident_id, max_calls=None):
+>       raise NotImplementedError("tools_v2 not implemented yet")
+E       NotImplementedError: tools_v2 not implemented yet
+
+citeline/tools_v2.py:11: NotImplementedError
+_________________ test_bad_incident_ids_are_refused[../dev-99] _________________
+
+incidents = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_bad_incident_ids_are_refu0/incidents')
+bad = '../dev-99'
+
+    @pytest.mark.parametrize("bad", ["../dev-99", "dev-99/../dev-99", "/etc/passwd", "DEV-99", "dev-9", "", "dev-99 "])
+    def test_bad_incident_ids_are_refused(incidents, bad):
+        with pytest.raises(ToolError):
+>           LogTools(incidents, bad)
+
+tests/test_tools_v2.py:106: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <citeline.tools_v2.LogTools object at 0x10a7190f0>
+incidents_dir = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_bad_incident_ids_are_refu0/incidents')
+incident_id = '../dev-99', max_calls = None
+
+    def __init__(self, incidents_dir, incident_id, max_calls=None):
+>       raise NotImplementedError("tools_v2 not implemented yet")
+E       NotImplementedError: tools_v2 not implemented yet
+
+citeline/tools_v2.py:11: NotImplementedError
+_____________ test_bad_incident_ids_are_refused[dev-99/../dev-99] ______________
+
+incidents = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_bad_incident_ids_are_refu1/incidents')
+bad = 'dev-99/../dev-99'
+
+    @pytest.mark.parametrize("bad", ["../dev-99", "dev-99/../dev-99", "/etc/passwd", "DEV-99", "dev-9", "", "dev-99 "])
+    def test_bad_incident_ids_are_refused(incidents, bad):
+        with pytest.raises(ToolError):
+>           LogTools(incidents, bad)
+
+tests/test_tools_v2.py:106: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <citeline.tools_v2.LogTools object at 0x10a6a47a0>
+incidents_dir = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_bad_incident_ids_are_refu1/incidents')
+incident_id = 'dev-99/../dev-99', max_calls = None
+
+    def __init__(self, incidents_dir, incident_id, max_calls=None):
+>       raise NotImplementedError("tools_v2 not implemented yet")
+E       NotImplementedError: tools_v2 not implemented yet
+
+citeline/tools_v2.py:11: NotImplementedError
+________________ test_bad_incident_ids_are_refused[/etc/passwd] ________________
+
+incidents = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_bad_incident_ids_are_refu2/incidents')
+bad = '/etc/passwd'
+
+    @pytest.mark.parametrize("bad", ["../dev-99", "dev-99/../dev-99", "/etc/passwd", "DEV-99", "dev-9", "", "dev-99 "])
+    def test_bad_incident_ids_are_refused(incidents, bad):
+        with pytest.raises(ToolError):
+>           LogTools(incidents, bad)
+
+tests/test_tools_v2.py:106: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <citeline.tools_v2.LogTools object at 0x10a57b890>
+incidents_dir = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_bad_incident_ids_are_refu2/incidents')
+incident_id = '/etc/passwd', max_calls = None
+
+    def __init__(self, incidents_dir, incident_id, max_calls=None):
+>       raise NotImplementedError("tools_v2 not implemented yet")
+E       NotImplementedError: tools_v2 not implemented yet
+
+citeline/tools_v2.py:11: NotImplementedError
+__________________ test_bad_incident_ids_are_refused[DEV-99] ___________________
+
+incidents = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_bad_incident_ids_are_refu3/incidents')
+bad = 'DEV-99'
+
+    @pytest.mark.parametrize("bad", ["../dev-99", "dev-99/../dev-99", "/etc/passwd", "DEV-99", "dev-9", "", "dev-99 "])
+    def test_bad_incident_ids_are_refused(incidents, bad):
+        with pytest.raises(ToolError):
+>           LogTools(incidents, bad)
+
+tests/test_tools_v2.py:106: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <citeline.tools_v2.LogTools object at 0x10a57b7d0>
+incidents_dir = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_bad_incident_ids_are_refu3/incidents')
+incident_id = 'DEV-99', max_calls = None
+
+    def __init__(self, incidents_dir, incident_id, max_calls=None):
+>       raise NotImplementedError("tools_v2 not implemented yet")
+E       NotImplementedError: tools_v2 not implemented yet
+
+citeline/tools_v2.py:11: NotImplementedError
+___________________ test_bad_incident_ids_are_refused[dev-9] ___________________
+
+incidents = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_bad_incident_ids_are_refu4/incidents')
+bad = 'dev-9'
+
+    @pytest.mark.parametrize("bad", ["../dev-99", "dev-99/../dev-99", "/etc/passwd", "DEV-99", "dev-9", "", "dev-99 "])
+    def test_bad_incident_ids_are_refused(incidents, bad):
+        with pytest.raises(ToolError):
+>           LogTools(incidents, bad)
+
+tests/test_tools_v2.py:106: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <citeline.tools_v2.LogTools object at 0x10a855c80>
+incidents_dir = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_bad_incident_ids_are_refu4/incidents')
+incident_id = 'dev-9', max_calls = None
+
+    def __init__(self, incidents_dir, incident_id, max_calls=None):
+>       raise NotImplementedError("tools_v2 not implemented yet")
+E       NotImplementedError: tools_v2 not implemented yet
+
+citeline/tools_v2.py:11: NotImplementedError
+_____________________ test_bad_incident_ids_are_refused[] ______________________
+
+incidents = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_bad_incident_ids_are_refu5/incidents')
+bad = ''
+
+    @pytest.mark.parametrize("bad", ["../dev-99", "dev-99/../dev-99", "/etc/passwd", "DEV-99", "dev-9", "", "dev-99 "])
+    def test_bad_incident_ids_are_refused(incidents, bad):
+        with pytest.raises(ToolError):
+>           LogTools(incidents, bad)
+
+tests/test_tools_v2.py:106: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <citeline.tools_v2.LogTools object at 0x10a855b20>
+incidents_dir = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_bad_incident_ids_are_refu5/incidents')
+incident_id = '', max_calls = None
+
+    def __init__(self, incidents_dir, incident_id, max_calls=None):
+>       raise NotImplementedError("tools_v2 not implemented yet")
+E       NotImplementedError: tools_v2 not implemented yet
+
+citeline/tools_v2.py:11: NotImplementedError
+__________________ test_bad_incident_ids_are_refused[dev-99 ] __________________
+
+incidents = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_bad_incident_ids_are_refu6/incidents')
+bad = 'dev-99 '
+
+    @pytest.mark.parametrize("bad", ["../dev-99", "dev-99/../dev-99", "/etc/passwd", "DEV-99", "dev-9", "", "dev-99 "])
+    def test_bad_incident_ids_are_refused(incidents, bad):
+        with pytest.raises(ToolError):
+>           LogTools(incidents, bad)
+
+tests/test_tools_v2.py:106: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <citeline.tools_v2.LogTools object at 0x10a8685f0>
+incidents_dir = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_bad_incident_ids_are_refu6/incidents')
+incident_id = 'dev-99 ', max_calls = None
+
+    def __init__(self, incidents_dir, incident_id, max_calls=None):
+>       raise NotImplementedError("tools_v2 not implemented yet")
+E       NotImplementedError: tools_v2 not implemented yet
+
+citeline/tools_v2.py:11: NotImplementedError
+_______________________ test_missing_incident_is_refused _______________________
+
+incidents = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_missing_incident_is_refus0/incidents')
+
+    def test_missing_incident_is_refused(incidents):
+        with pytest.raises(ToolError):
+>           LogTools(incidents, "dev-98")
+
+tests/test_tools_v2.py:111: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <citeline.tools_v2.LogTools object at 0x10a868690>
+incidents_dir = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_missing_incident_is_refus0/incidents')
+incident_id = 'dev-98', max_calls = None
+
+    def __init__(self, incidents_dir, incident_id, max_calls=None):
+>       raise NotImplementedError("tools_v2 not implemented yet")
+E       NotImplementedError: tools_v2 not implemented yet
+
+citeline/tools_v2.py:11: NotImplementedError
+_____________ test_answer_key_is_never_reachable_through_the_tools _____________
+
+incidents = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_answer_key_is_never_reach0/incidents')
+
+    def test_answer_key_is_never_reachable_through_the_tools(incidents):
+>       t = LogTools(incidents, "dev-99")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tools_v2.py:115: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <citeline.tools_v2.LogTools object at 0x10a5ce7b0>
+incidents_dir = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_answer_key_is_never_reach0/incidents')
+incident_id = 'dev-99', max_calls = None
+
+    def __init__(self, incidents_dir, incident_id, max_calls=None):
+>       raise NotImplementedError("tools_v2 not implemented yet")
+E       NotImplementedError: tools_v2 not implemented yet
+
+citeline/tools_v2.py:11: NotImplementedError
+_______________ test_seen_record_lists_exactly_what_was_returned _______________
+
+incidents = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_seen_record_lists_exactly0/incidents')
+
+    def test_seen_record_lists_exactly_what_was_returned(incidents):
+>       t = LogTools(incidents, "dev-99")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tools_v2.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <citeline.tools_v2.LogTools object at 0x10a870250>
+incidents_dir = PosixPath('/private/var/folders/7k/gmfqyq6d56zcn_w9_g394k6h0000gn/T/pytest-of-jayantmajji/pytest-47/test_seen_record_lists_exactly0/incidents')
+incident_id = 'dev-99', max_calls = None
+
+    def __init__(self, incidents_dir, incident_id, max_calls=None):
+>       raise NotImplementedError("tools_v2 not implemented yet")
+E       NotImplementedError: tools_v2 not implemented yet
+
+citeline/tools_v2.py:11: NotImplementedError
+=========================== short test summary info ============================
+FAILED tests/test_loop_v2.py::test_prompt_fn_and_bind_model_are_used - TypeEr...
+FAILED tests/test_loop_v2.py::test_seen_lines_that_cover_the_citation_pass - ...
+FAILED tests/test_loop_v2.py::test_citing_a_line_never_seen_fails_the_checker_and_goes_to_the_gate
+FAILED tests/test_loop_v2.py::test_seen_check_applies_even_without_an_answer_key
+FAILED tests/test_loop_v2.py::test_seen_lines_are_recorded_in_the_trace - Typ...
+FAILED tests/test_loop_v2.py::test_prompt_meta_is_recorded - TypeError: run_l...
+FAILED tests/test_loop_v2.py::test_plain_string_replies_still_work_with_hooks
+FAILED tests/test_mcp_server.py::test_server_lists_exactly_three_tools_and_none_takes_a_path_or_incident
+FAILED tests/test_mcp_server.py::test_read_lines_over_mcp_returns_the_log_line_and_records_it_as_seen
+FAILED tests/test_mcp_server.py::test_eleventh_call_over_mcp_is_refused - MCP...
+FAILED tests/test_mcp_server.py::test_server_refuses_to_start_with_a_seen_file_outside_results
+FAILED tests/test_mcp_server.py::test_server_refuses_to_start_with_a_bad_incident_id
+FAILED tests/test_model_v2.py::test_allowed_tools_are_exactly_our_three - Ass...
+FAILED tests/test_model_v2.py::test_command_turns_builtin_tools_off_and_allows_only_our_tools
+FAILED tests/test_model_v2.py::test_command_bounds_the_turns - NotImplemented...
+FAILED tests/test_model_v2.py::test_mcp_config_fixes_the_incident_and_the_seen_file
+FAILED tests/test_model_v2.py::test_mcp_config_is_never_written_outside_results
+FAILED tests/test_model_v2.py::test_bound_model_uses_a_fresh_seen_file_per_call_and_returns_what_was_seen
+FAILED tests/test_prompt_v2.py::test_version_and_hash - AssertionError: asser...
+FAILED tests/test_prompt_v2.py::test_prompt_has_no_log_text_and_names_the_tools
+FAILED tests/test_prompt_v2.py::test_prompt_states_the_unchanged_answer_contract
+FAILED tests/test_seen.py::test_all_cited_lines_seen_passes - NotImplementedE...
+FAILED tests/test_seen.py::test_one_unseen_cited_line_fails - NotImplementedE...
+FAILED tests/test_seen.py::test_nothing_seen_but_lines_cited_fails - NotImple...
+FAILED tests/test_seen.py::test_abstention_citing_nothing_passes - NotImpleme...
+FAILED tests/test_seen.py::test_seen_may_be_a_list - NotImplementedError: see...
+FAILED tests/test_tools_v2.py::test_limits_match_the_contract - assert (None,...
+FAILED tests/test_tools_v2.py::test_incident_info_gives_count_and_services_but_no_line_text
+FAILED tests/test_tools_v2.py::test_incident_info_marks_nothing_as_seen - Not...
+FAILED tests/test_tools_v2.py::test_read_lines_returns_numbered_lines_and_marks_them_seen
+FAILED tests/test_tools_v2.py::test_read_lines_is_clipped_to_the_log - NotImp...
+FAILED tests/test_tools_v2.py::test_read_lines_refuses_more_than_40_lines - N...
+FAILED tests/test_tools_v2.py::test_read_lines_refuses_bad_ranges[0-5] - NotI...
+FAILED tests/test_tools_v2.py::test_read_lines_refuses_bad_ranges[10-9] - Not...
+FAILED tests/test_tools_v2.py::test_read_lines_refuses_bad_ranges[-3-2] - Not...
+FAILED tests/test_tools_v2.py::test_grep_returns_matches_with_line_numbers_and_marks_them_seen
+FAILED tests/test_tools_v2.py::test_grep_caps_matches_at_20 - NotImplementedE...
+FAILED tests/test_tools_v2.py::test_grep_refuses_invalid_and_overlong_patterns
+FAILED tests/test_tools_v2.py::test_eleventh_call_is_refused - NotImplemented...
+FAILED tests/test_tools_v2.py::test_refused_calls_count_toward_the_cap - NotI...
+FAILED tests/test_tools_v2.py::test_bad_incident_ids_are_refused[../dev-99]
+FAILED tests/test_tools_v2.py::test_bad_incident_ids_are_refused[dev-99/../dev-99]
+FAILED tests/test_tools_v2.py::test_bad_incident_ids_are_refused[/etc/passwd]
+FAILED tests/test_tools_v2.py::test_bad_incident_ids_are_refused[DEV-99] - No...
+FAILED tests/test_tools_v2.py::test_bad_incident_ids_are_refused[dev-9] - Not...
+FAILED tests/test_tools_v2.py::test_bad_incident_ids_are_refused[] - NotImple...
+FAILED tests/test_tools_v2.py::test_bad_incident_ids_are_refused[dev-99 ] - N...
+FAILED tests/test_tools_v2.py::test_missing_incident_is_refused - NotImplemen...
+FAILED tests/test_tools_v2.py::test_answer_key_is_never_reachable_through_the_tools
+FAILED tests/test_tools_v2.py::test_seen_record_lists_exactly_what_was_returned
+50 failed, 63 passed in 0.84s

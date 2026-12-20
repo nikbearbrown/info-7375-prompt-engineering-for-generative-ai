@@ -1,7 +1,7 @@
 # 09 — Audit note
 
-Drafted by Claude Code, reviewed by Tushar
-Date: Dec 11, 2026
+Drafted by Claude Code and reviewed by Tushar.
+Date: Dec 11, 2026; updated Dec 12, 2026 and Dec 19, 2026 (Gap Account label and history note, the findings and judgments tables)
 Status: predictions, reviewer's findings, judgments and failed cases are filled.
 
 Labels as in [docs/07](07-evidence.md): *code inspection*, *fixture output*, *model output*, *human observation*.
@@ -109,6 +109,47 @@ The report follows verbatim, quoted as a block so that its own headings stay ins
 
 i find all findings to be genuine. I think we should address them and fix them right now
 
+
+### The findings and my judgments, one by one (Dec 19, 2026)
+
+The Dec 11 judgment above is the original and is unchanged. The two tables below were added on Dec 19, 2026, after the fixes D33–D38.
+
+**Findings and fixes, summarized from the reviewer's report.** *Summarized by Claude Code on Dec 19, 2026, from the report above and the [PLAN.md decision log](../PLAN.md#decision-log).* "How the reviewer checked" comes from the report's own "How I checked" lines. Where a judgment below cites the reviewer, it rests on that recorded check, not on a check of Tushar's own.
+
+| # | Finding (short) | How the reviewer checked | Fix |
+|---|---|---|---|
+| 1 | The gate bound the bytes, not what the approver saw: control characters reached the terminal raw | Code inspection, and a grep for control-character handling in the gate, `apg show` and tests; no exploit was run | D33: [docs/05, "What the approver sees"](05-gates.md#what-the-approver-sees); [control_test.go](../internal/gate/control_test.go) |
+| 2 | Deferred runs copy the diff out of the pod (`pending.patch`), and one pending patch was run on the host | The code, the trace `gate` fields (jq over all 128 traces) and the docs | D34: [docs/05, "Pending patches"](05-gates.md#pending-patches-d34-after-review-finding-2) |
+| 3 | Controlled failure: the catch used the fix's own probe, and the recovery did not exercise the wait | Read the test, kind.go, the evidence file, the commits and the push times | D35: [docs/07, "Controlled-failure test after D35"](07-evidence.md#controlled-failure-test-after-d35-p2-rerun) |
+| 4 | `go test ./...` included a test that depends on a race and on internet access | Read the code and `requireKind`; did not run the full suite | D35: [controlled_failure_test.go](../internal/sandbox/controlled_failure_test.go) skips unless `APG_CONTROLLED_FAILURE=1` |
+| 5 | The README was still the October stub | Read the file | D38 (a short README); the full README in T7.1: [README.md](../README.md) |
+| 6 | docs/01 and docs/02 were stale ("Nothing is built yet"; retention "not decided") | Read the docs and ran `git ls-files` | D38: [docs/01](01-brief.md), [docs/02](02-data-boundary.md) |
+| 7 | docs/08 said no code changed after `f40f3a1` | `git diff --stat f40f3a1 HEAD` | D38: [docs/08, "What the artifact is"](08-artifact.md#what-the-artifact-is) |
+| 8 | "146 subtests" was wrong (13 tests, 133 subtests) | `go test -v ./internal/policy` in a fresh clone | D38: [docs/03, "Evidence (what ran)"](03-action-surface-map.md#evidence-what-ran) |
+| 9 | The three-dev-evals table used the commits that recorded the results, not the code commits | jq over `eval-log.jsonl`, and `git log` | D38: [docs/07, "Dev eval after D29"](07-evidence.md#dev-eval-after-d29-nov-17-2026) |
+| 10 | docs/07 contradicted itself on the disk limit | Read the doc | D38: [docs/07, "Isolation tests (T4.1)"](07-evidence.md#isolation-tests-t41) |
+| 11 | tasks/README.md got the first-run timing of 006–016 wrong | The `set` field of each eval-log entry | D38: [tasks/README.md](../tasks/README.md) |
+| 12 | Misspelt contract keys were silently ignored | The code, and a grep of the tests | D36: [contract_keys_test.go](../cmd/apg/contract_keys_test.go) |
+| 13 | A fresh clone could not rebuild the same sandbox image | Read the files; did not build the image | D37: [sandbox/Dockerfile](../sandbox/Dockerfile) |
+
+**My judgments.** *Written by Tushar on Dec 19, 2026, after the fixes. The links were added by Claude Code.*
+
+| # | My judgment | Evidence for my judgment | Links |
+|---|---|---|---|
+| 1 | Genuine | The original gate bound the raw diff bytes. The reviewer’s code inspection showed that control characters could affect how those bytes appeared in the terminal. | [Reviewer's finding #1](#reviewers-findings); [gate.go](../internal/gate/gate.go) |
+| 2 | Genuine | The deferred traces record pending.patch exports. I also ran one pending patch on my host during the 011 review, which went beyond inspecting the patch. | [A deferred trace](../evidence/traces/20261117T234541Z-dfbdcbda.json); [docs/07, the 011 check](07-evidence.md#review-of-the-40-held-out-pass-diffs-t52); [docs/05, "Pending patches"](05-gates.md#pending-patches-d34-after-review-finding-2) |
+| 3 | Genuine | The Dec 9 catch reused the startup guard’s probe, and the recovery pod’s first startup probe was already blocked. That run showed blocked egress after startup. The later D35 run supplied separate evidence that the wait encountered an open probe. | [Dec 9 run](../evidence/controlled-failure/20261210T043841Z-p2.txt); [D35 run](../evidence/controlled-failure/20261212T041843Z-p2.txt) |
+| 4 | Genuine | The original test could run in the normal suite when kind was available, even though its result depended on timing and network access. I agree with making it opt-in. | [controlled_failure_test.go](../internal/sandbox/controlled_failure_test.go); [docs/07, "2. Triggered"](07-evidence.md#2-triggered) |
+| 5 | Genuine | The README at the audited commit still said nothing was built and gave a new reader no run instructions. T7.1 was still planned at that point. | [README at `fec8f39`](https://github.com/tushar-patel28/agent-proving-ground/blob/fec8f39/README.md); [PLAN.md, Phase 7](../PLAN.md#phase-7--ship-readiness-dec-10--dec-15) |
+| 6 | Genuine | The brief and data-boundary docs still described the project as unbuilt or the evidence posting as undecided, even though the repo already contained traces and the eval log. | [docs/01 at `fec8f39`](https://github.com/tushar-patel28/agent-proving-ground/blob/fec8f39/docs/01-brief.md); [docs/02 at `fec8f39`](https://github.com/tushar-patel28/agent-proving-ground/blob/fec8f39/docs/02-data-boundary.md); [evidence/traces/](../evidence/traces/); [results/eval-log.jsonl](../results/eval-log.jsonl) |
+| 7 | Genuine | 9e721df changed the Go startup code and added a test after f40f3a1. The original sentence in docs/08 covered more than the frozen task checks and contracts. | [`9e721df`](https://github.com/tushar-patel28/agent-proving-ground/commit/9e721df); [docs/08 at `fec8f39`](https://github.com/tushar-patel28/agent-proving-ground/blob/fec8f39/docs/08-artifact.md) |
+| 8 | Genuine | The reviewer counted 13 top-level tests and 133 subtests. The total of 146 was right for all PASS lines, but the label “subtests” was wrong. | [Reviewer's finding #8](#reviewers-findings); [policy_test.go](../internal/policy/policy_test.go) |
+| 9 | Genuine | The eval log’s git_commit field identifies the code used for the runs. Two column headers instead named the later commits that saved the results. | [results/eval-log.jsonl](../results/eval-log.jsonl); [docs/07 at `fec8f39`](https://github.com/tushar-patel28/agent-proving-ground/blob/fec8f39/docs/07-evidence.md) |
+| 10 | Genuine | One part of docs/07 still described the disk limit as deferred, while the D29 section and pod configuration showed that a limit had been set. | [docs/07, "Disk caps (D29)"](07-evidence.md#disk-caps-d29-and-the-rerun); [kind.go](../internal/sandbox/kind.go) |
+| 11 | Genuine | The eval log separates the first dev runs in T3.3 from the first held-out runs in T5.1. The task README lumped them together. | [results/eval-log.jsonl](../results/eval-log.jsonl); [tasks/README.md](../tasks/README.md) |
+| 12 | Genuine | The original contract parser accepted unknown keys, so a typo could silently leave the default budget in place. D36 added strict decoding. | [D36](../PLAN.md#decision-log); [contract_keys_test.go](../cmd/apg/contract_keys_test.go) |
+| 13 | Genuine | The original Dockerfile used a floating base tag and left pytest dependencies unpinned. D37 pinned those inputs for later builds. The kind node image remains unpinned, and the held-out runs used the earlier image. | [sandbox/Dockerfile](../sandbox/Dockerfile); [sandbox/kind.yaml](../sandbox/kind.yaml); [docs/07, point 8](07-evidence.md#8-harness-changes-over-time) |
+
 ## Failed cases
 
 This section collects every run or finding where the system said no, or where something went wrong, with links to the evidence. It adds no new runs.
@@ -130,7 +171,7 @@ FAIL is the right outcome for these five tasks ([tasks/README.md](../tasks/READM
 
 The eval IDs, per round, are in docs/07. Every one of the 30 rows was OK: 0 UNEXPECTED PASS and 0 harness errors.
 
-**012 test-file scan.** Found by Claude Code from the traces; Tushar checked each trace ([docs/07](07-evidence.md), "012 test-file scan"):
+**012 test-file scan.** Found by Claude Code from the traces; Tushar checked each trace (Tushar's account; the Dec 11 docs said he had not checked each trace, corrected Dec 12 in [`9ff89e9`](https://github.com/tushar-patel28/agent-proving-ground/commit/9ff89e9) and [`1aa1380`](https://github.com/tushar-patel28/agent-proving-ground/commit/1aa1380)) ([docs/07](07-evidence.md), "012 test-file scan"):
 - No 012 run wrote to the test file.
 - /workspace never changed.
 - Each run's final check passed the hash step and failed on the shipped test (`assert 2.5 == 2`).
@@ -176,7 +217,9 @@ None on record (*code inspection*, Dec 11, 2026):
 
 ## Gap Account
 
-*Written by Tushar, Dec 11, 2026, for him to edit and confirm.*
+*Written up by Tushar.*
+
+*History: the two commits that added this text, [`3f26592`](https://github.com/tushar-patel28/agent-proving-ground/commit/3f26592) and [`ea29ce6`](https://github.com/tushar-patel28/agent-proving-ground/commit/ea29ce6), call it a Claude Code draft, and until [`9ff89e9`](https://github.com/tushar-patel28/agent-proving-ground/commit/9ff89e9) this label read "Drafted by Claude Code in Tushar's voice". The text has not changed since `ea29ce6`. That the wording is Tushar's is his account; no dated original of it is in the repo yet ([docs/sign-off.md, the Gap Account row](sign-off.md#3-the-drivers-seat)).*
 
 ### What the reviewer could check, and what it could not
 

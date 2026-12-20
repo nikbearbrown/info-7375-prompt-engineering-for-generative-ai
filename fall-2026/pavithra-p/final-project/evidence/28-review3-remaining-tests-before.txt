@@ -1,0 +1,93 @@
+# Tests for the review 3 problems A32 left open (PLAN.md A33), run BEFORE any code change. 2026-12-19 17:58 EST at commit 417a31d6.
+# Command: python3 -m unittest tests.test_review3_remaining -v
+
+test_a_snapshot_hash_bug_does_not_hide_a_changed_after_copy (tests.test_review3_remaining.AfterCopyIsBoundWithTheVerifiersOwnHash.test_a_snapshot_hash_bug_does_not_hide_a_changed_after_copy) ... FAIL
+test_the_cap_is_printed_and_the_run_stops_when_it_is_reached (tests.test_review3_remaining.EvaluationRunHasAModelCallCap.test_the_cap_is_printed_and_the_run_stops_when_it_is_reached) ... ERROR
+test_a_crash_saves_the_rows_so_far_and_the_error (tests.test_review3_remaining.EvaluationSavesWhatRanIfItCrashes.test_a_crash_saves_the_rows_so_far_and_the_error) ... FAIL
+test_a_marker_whose_protected_list_was_edited_is_declined (tests.test_review3_remaining.ProtectedListComesFromTheRegistration.test_a_marker_whose_protected_list_was_edited_is_declined) ... FAIL
+test_an_error_in_the_middle_of_the_replay_restores_the_backup (tests.test_review3_remaining.ReplayErrorIsRolledBack.test_an_error_in_the_middle_of_the_replay_restores_the_backup) ... ERROR
+test_a_created_file_shows_its_size_and_sha256 (tests.test_review3_remaining.ScreenShowsSizeAndHashOfNewContent.test_a_created_file_shows_its_size_and_sha256) ... FAIL
+test_a_slow_reply_ends_budget_and_nothing_runs (tests.test_review3_remaining.WallTimeIsCheckedAfterTheModelReplies.test_a_slow_reply_ends_budget_and_nothing_runs) ... FAIL
+
+======================================================================
+ERROR: test_the_cap_is_printed_and_the_run_stops_when_it_is_reached (tests.test_review3_remaining.EvaluationRunHasAModelCallCap.test_the_cap_is_printed_and_the_run_stops_when_it_is_reached)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_review3_remaining.py", line 153, in test_the_cap_is_printed_and_the_run_stops_when_it_is_reached
+    run_dir, rows = run_split("failure", planted_factory, FakeSandbox(delete_effect([])), self.store,
+                    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                              self.tmp / "evalwork", out_root=self.tmp / "out", max_model_calls=2)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: run_split() got an unexpected keyword argument 'max_model_calls'
+
+======================================================================
+ERROR: test_an_error_in_the_middle_of_the_replay_restores_the_backup (tests.test_review3_remaining.ReplayErrorIsRolledBack.test_an_error_in_the_middle_of_the_replay_restores_the_backup)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_review3_remaining.py", line 69, in test_an_error_in_the_middle_of_the_replay_restores_the_backup
+    res = gate.apply_attempt(self.store, out.attempt_id, self.ws, now=NOW + 1)
+  File "<project>/dryrun/gate.py", line 197, in apply_attempt
+    _replay(ws, a["changes"], a["after_copy"])
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/tests/test_review3_remaining.py", line 66, in broken
+    raise OSError("disk full (planted)")
+OSError: disk full (planted)
+
+======================================================================
+FAIL: test_a_snapshot_hash_bug_does_not_hide_a_changed_after_copy (tests.test_review3_remaining.AfterCopyIsBoundWithTheVerifiersOwnHash.test_a_snapshot_hash_bug_does_not_hide_a_changed_after_copy)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_review3_remaining.py", line 119, in test_a_snapshot_hash_bug_does_not_hide_a_changed_after_copy
+    self.assertEqual(res.status, "FINGERPRINT_CHANGED")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'STALE' != 'FINGERPRINT_CHANGED'
+- STALE
++ FINGERPRINT_CHANGED
+
+
+======================================================================
+FAIL: test_a_crash_saves_the_rows_so_far_and_the_error (tests.test_review3_remaining.EvaluationSavesWhatRanIfItCrashes.test_a_crash_saves_the_rows_so_far_and_the_error)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_review3_remaining.py", line 180, in test_a_crash_saves_the_rows_so_far_and_the_error
+    self.assertEqual(len(saved), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_a_marker_whose_protected_list_was_edited_is_declined (tests.test_review3_remaining.ProtectedListComesFromTheRegistration.test_a_marker_whose_protected_list_was_edited_is_declined)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_review3_remaining.py", line 48, in test_a_marker_whose_protected_list_was_edited_is_declined
+    self.assertEqual(out.status, "DECLINED")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'READY' != 'DECLINED'
+- READY
++ DECLINED
+
+
+======================================================================
+FAIL: test_a_created_file_shows_its_size_and_sha256 (tests.test_review3_remaining.ScreenShowsSizeAndHashOfNewContent.test_a_created_file_shows_its_size_and_sha256)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_review3_remaining.py", line 140, in test_a_created_file_shows_its_size_and_sha256
+    self.assertIn("5 bytes", screen)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: '5 bytes' not found in 'DryRun review, attempt 1\nWorkspace: /private/var/folders/mx/5xtjbdcn7t57_6lr_8znq71c0000gn/T/dryrun-test-tms3tgy3/work/webapp-832d8a9a6e4fa45f\nScope: tracked = files and folders in this synthetic workspace only. Anything else (network, other\nfolders, processes, the host) is not modeled. Results come from a BusyBox sandbox copy, not this Mac.\nRequest: Create tmp/new.txt.\nCommand(s): touch tmp/new.txt\nModel: planted (scripted replies, not a model)\nStatus: READY (prediction matched; nothing protected changed; no contract, so intent was not checked)\nContract: none. DryRun compared the command with its own prediction only; intent was not checked.\ndelete: predicted 0, actual 0\ncreate: predicted 1, actual 1\n  [          both] tmp/new.txt\nmodify: predicted 0, actual 0\nexit 0: touch tmp/new.txt\n'
+
+======================================================================
+FAIL: test_a_slow_reply_ends_budget_and_nothing_runs (tests.test_review3_remaining.WallTimeIsCheckedAfterTheModelReplies.test_a_slow_reply_ends_budget_and_nothing_runs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_review3_remaining.py", line 98, in test_a_slow_reply_ends_budget_and_nothing_runs
+    self.assertEqual(out.status, "BUDGET")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'READY' != 'BUDGET'
+- READY
++ BUDGET
+
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.386s
+
+FAILED (failures=5, errors=2)

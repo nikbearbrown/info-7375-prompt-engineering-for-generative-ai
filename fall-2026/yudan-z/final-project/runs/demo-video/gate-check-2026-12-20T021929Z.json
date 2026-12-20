@@ -1,0 +1,17 @@
+{
+ "checked_at": "2026-12-20T02:19:29Z",
+ "proposal": "runs/demo-video/proposal.json",
+ "fingerprint": "815b1147f3561a5fdc4acd10a7df48b5ba7e04c363a1a802fde6eca17d56fb03",
+ "verdict": "REFUSED",
+ "reasons": [
+  "P4: boards outside the allow-list: ['greenhouse/fixture-a', 'greenhouse/fixture-b']",
+  "P4: not a live run (mode: fixture (SYNTHETIC)); a synthetic proposal can never be approved",
+  "P4: partial run; boards not read: ['smtp/mail-relay']",
+  "P1: proposal changed since the last decision (refuse by yudan for 3c09a429997c; this is 815b1147f356)"
+ ],
+ "failing_items": {},
+ "escalated_items": [
+  "greenhouse/fixture-b/f-7"
+ ],
+ "rechecks": []
+}

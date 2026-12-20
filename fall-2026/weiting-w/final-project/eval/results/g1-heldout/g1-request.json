@@ -1,0 +1,159 @@
+{
+  "gate": "G1",
+  "title": "send 10 items from heldout",
+  "fingerprint": "2d17cf5c14c9c9663d19b68c618a9de1c8e4fbee88909e8080bbee59d77f9028",
+  "payload": {
+    "send_to": "https://api.anthropic.com/v1/messages",
+    "model": "claude-sonnet-5-5",
+    "items": [
+      {
+        "id": 0,
+        "kind": "animator_param",
+        "name": "Dance",
+        "line_of_code": "animator.SetTrigger(\"Dance\");",
+        "defined_names": [
+          "Attack",
+          "AttackIndex",
+          "Hit",
+          "Hurt",
+          "IsGrounded",
+          "Jump",
+          "Speed"
+        ]
+      },
+      {
+        "id": 1,
+        "kind": "animator_param",
+        "name": "speed",
+        "line_of_code": "animator.SetFloat(\"speed\", 1f);",
+        "defined_names": [
+          "Attack",
+          "AttackIndex",
+          "Hit",
+          "Hurt",
+          "IsGrounded",
+          "Jump",
+          "Speed"
+        ]
+      },
+      {
+        "id": 2,
+        "kind": "layer",
+        "name": "Enemy",
+        "line_of_code": "int l = LayerMask.NameToLayer(\"Enemy\");",
+        "defined_names": [
+          "Default",
+          "Ground",
+          "Ignore Raycast",
+          "Player",
+          "TransparentFX",
+          "UI",
+          "Water"
+        ]
+      },
+      {
+        "id": 3,
+        "kind": "input_action",
+        "name": "jump",
+        "line_of_code": "var a = input.actions[\"jump\"];",
+        "defined_names": [
+          "Fire",
+          "Gameplay/Fire",
+          "Gameplay/Interact",
+          "Gameplay/Jump",
+          "Gameplay/Move",
+          "Interact",
+          "Jump",
+          "Move"
+        ]
+      },
+      {
+        "id": 4,
+        "kind": "layer",
+        "name": "Gorund",
+        "line_of_code": "int l = LayerMask.NameToLayer(\"Gorund\");",
+        "defined_names": [
+          "Default",
+          "Ground",
+          "Ignore Raycast",
+          "Player",
+          "TransparentFX",
+          "UI",
+          "Water"
+        ]
+      },
+      {
+        "id": 5,
+        "kind": "layer",
+        "name": "Projectiles",
+        "line_of_code": "int l = LayerMask.NameToLayer(\"Projectiles\");",
+        "defined_names": [
+          "Default",
+          "Ground",
+          "Ignore Raycast",
+          "Player",
+          "TransparentFX",
+          "UI",
+          "Water"
+        ]
+      },
+      {
+        "id": 6,
+        "kind": "animator_param",
+        "name": "Jupm",
+        "line_of_code": "animator.SetTrigger(\"Jupm\"); mat.SetColor(\"_BaseColour\", Color.white);",
+        "defined_names": [
+          "Attack",
+          "AttackIndex",
+          "Hit",
+          "Hurt",
+          "IsGrounded",
+          "Jump",
+          "Speed"
+        ]
+      },
+      {
+        "id": 7,
+        "kind": "shader_prop",
+        "name": "_BaseColour",
+        "line_of_code": "animator.SetTrigger(\"Jupm\"); mat.SetColor(\"_BaseColour\", Color.white);",
+        "defined_names": [
+          "_BaseColor",
+          "_MainTex",
+          "_OutlineWidth",
+          "_RimPower"
+        ]
+      },
+      {
+        "id": 8,
+        "kind": "shader_prop",
+        "name": "_OutlineWidht",
+        "line_of_code": "int id = Shader.PropertyToID(\"_OutlineWidht\"); mat.SetFloat(id, 0.01f);",
+        "defined_names": [
+          "_BaseColor",
+          "_MainTex",
+          "_OutlineWidth",
+          "_RimPower"
+        ]
+      },
+      {
+        "id": 9,
+        "kind": "tag",
+        "name": "Pickups",
+        "line_of_code": "if (other.CompareTag(\"Pickups\")) { }",
+        "defined_names": [
+          "Checkpoint",
+          "EditorOnly",
+          "Enemy",
+          "Finish",
+          "GameController",
+          "MainCamera",
+          "Pickup",
+          "Player",
+          "Respawn",
+          "Untagged"
+        ]
+      }
+    ]
+  }
+}

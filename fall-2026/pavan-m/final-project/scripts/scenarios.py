@@ -42,6 +42,12 @@ S = [
     ("ho-03",  "heldout", "dependency_failure",  DEPENDENCY, {"GATEWAY_RETRIES": "1"},                              payments("error500"),         {"orders": 3, "checkouts": 3, "concurrency": 2},    ["payments", "api", "gateway"]),
     ("ho-04",  "heldout", "resource_exhaustion", EXHAUSTION, {"GATEWAY_RETRIES": "3", "DB_POOL_SIZE": "1", "DB_POOL_WAIT_S": "1"}, None,     {"reports": 4, "orders": 4, "concurrency": 6},      ["api", "gateway"]),
     ("ho-05",  "heldout", "db_slow",             DB_SLOW,    {"GATEWAY_RETRIES": "1", "PG_LOG_LOCK_WAITS": "on"},  lock(10),                     {"orders": 4, "checkouts": 3, "concurrency": 3},    ["db", "api", "gateway"]),
+    # Held-out set 2, added 2026-12-17 for v2 BEFORE any v2 code (DECISIONS 12-18). Selected by id.
+    ("ho-06",  "heldout", "db_slow",             DB_SLOW,    {"GATEWAY_RETRIES": "1"},                              lock(13),                     {"orders": 5, "checkouts": 1, "concurrency": 2},    ["api", "gateway"]),
+    ("ho-07",  "heldout", "bad_config",          BAD_CONFIG, {"GATEWAY_RETRIES": "3"},                              redeploy_api(DB_HOST="postgres-replica"), {"orders": 4, "checkouts": 1, "concurrency": 2}, ["api", "gateway"]),
+    ("ho-08",  "heldout", "dependency_failure",  DEPENDENCY, {"GATEWAY_RETRIES": "3"},                              payments("slow"),             {"checkouts": 4, "orders": 1, "concurrency": 2},    ["payments", "api", "gateway"]),
+    ("ho-09",  "heldout", "resource_exhaustion", EXHAUSTION, {"GATEWAY_RETRIES": "1", "DB_POOL_SIZE": "2", "DB_POOL_WAIT_S": "1"}, None,     {"reports": 5, "orders": 5, "concurrency": 7},      ["db", "api", "gateway"]),
+    ("ho-10",  "heldout", "db_slow",             DB_SLOW,    {"GATEWAY_RETRIES": "3", "PG_LOG_LOCK_WAITS": "on"},  lock(11),                     {"orders": 3, "checkouts": 2, "concurrency": 3},    ["db", "api", "gateway"]),
 ]
 
 SCENARIOS = {sid: {"id": sid, "split": split, "cause": cause, "rules": rules, "base": base, "fault": fault,

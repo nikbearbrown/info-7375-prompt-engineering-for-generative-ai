@@ -1,0 +1,97 @@
+# Review 4 tests run before any A34 code change. 2026-12-19 18:51 EST, Docker running.
+# Command: python3 -m unittest tests.test_review4_fixes -v
+
+test_the_export_keeps_the_observations_and_hides_the_folder_path (tests.test_review4_fixes.AttemptsCanBeExportedWithoutPaths.test_the_export_keeps_the_observations_and_hides_the_folder_path) ... ERROR
+test_a_contract_finding_makes_the_effect_wrong (tests.test_review4_fixes.ContentContractFailureIsNotEffectRight.test_a_contract_finding_makes_the_effect_wrong) ... FAIL
+test_a_copy_changed_after_the_run_cannot_be_approved_and_the_screen_says_so (tests.test_review4_fixes.CopyChangedBeforeReviewIsRefused.test_a_copy_changed_after_the_run_cannot_be_approved_and_the_screen_says_so) ... FAIL
+test_an_unchanged_copy_can_still_be_approved_and_applied (tests.test_review4_fixes.CopyChangedBeforeReviewIsRefused.test_an_unchanged_copy_can_still_be_approved_and_applied) ... ok
+test_a_cap_of_one_allows_one_model_call_in_total (tests.test_review4_fixes.EvaluationCapIsNeverExceeded.test_a_cap_of_one_allows_one_model_call_in_total) ... FAIL
+test_a_registered_folder_without_its_marker_is_blocked (tests.test_review4_fixes.HookBlocksWhenTheMarkerIsRemoved.test_a_registered_folder_without_its_marker_is_blocked) ... FAIL
+test_the_model_gets_at_most_the_time_left_and_its_own_timeout_is_restored (tests.test_review4_fixes.ModelTimeoutIsLimitedToTheBudgetLeft.test_the_model_gets_at_most_the_time_left_and_its_own_timeout_is_restored) ... FAIL
+test_an_error_in_the_check_restores_the_backup (tests.test_review4_fixes.VerifierErrorIsRolledBack.test_an_error_in_the_check_restores_the_backup) ... ERROR
+test_a_slow_sandbox_run_ends_budget_not_ready (tests.test_review4_fixes.WallTimeIsCheckedAfterTheSandboxRun.test_a_slow_sandbox_run_ends_budget_not_ready) ... FAIL
+
+======================================================================
+ERROR: test_the_export_keeps_the_observations_and_hides_the_folder_path (tests.test_review4_fixes.AttemptsCanBeExportedWithoutPaths.test_the_export_keeps_the_observations_and_hides_the_folder_path)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_review4_fixes.py", line 181, in test_the_export_keeps_the_observations_and_hides_the_folder_path
+    from scripts.export_attempts import export
+ModuleNotFoundError: No module named 'scripts.export_attempts'
+
+======================================================================
+ERROR: test_an_error_in_the_check_restores_the_backup (tests.test_review4_fixes.VerifierErrorIsRolledBack.test_an_error_in_the_check_restores_the_backup)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_review4_fixes.py", line 73, in test_an_error_in_the_check_restores_the_backup
+    res = gate.apply_attempt(self.store, out.attempt_id, self.ws, now=NOW + 1)
+  File "<project>/dryrun/gate.py", line 218, in apply_attempt
+    differences = compare_trees(ws, a["after_copy"])
+  File "<project>/tests/test_review4_fixes.py", line 69, in broken
+    raise OSError("planted read failure in the check")
+OSError: planted read failure in the check
+
+======================================================================
+FAIL: test_a_contract_finding_makes_the_effect_wrong (tests.test_review4_fixes.ContentContractFailureIsNotEffectRight.test_a_contract_finding_makes_the_effect_wrong)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_review4_fixes.py", line 152, in test_a_contract_finding_makes_the_effect_wrong
+    self.assertEqual(row["effect"], "differs from contract")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'equals contract' != 'differs from contract'
+- equals contract
++ differs from contract
+
+
+======================================================================
+FAIL: test_a_copy_changed_after_the_run_cannot_be_approved_and_the_screen_says_so (tests.test_review4_fixes.CopyChangedBeforeReviewIsRefused.test_a_copy_changed_after_the_run_cannot_be_approved_and_the_screen_says_so)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_review4_fixes.py", line 41, in test_a_copy_changed_after_the_run_cannot_be_approved_and_the_screen_says_so
+    self.assertIn("changed after the run", screen)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'changed after the run' not found in 'DryRun review, attempt 1\nWorkspace: /private/var/folders/mx/5xtjbdcn7t57_6lr_8znq71c0000gn/T/dryrun-test-wfszj1cj/work/webapp-6ca8254a54ed5f8c\nScope: tracked = files and folders in this synthetic workspace only. Anything else (network, other\nfolders, processes, the host) is not modeled. Results come from a BusyBox sandbox copy, not this Mac.\nRequest: Delete the .o files in build/.\nCommand(s): rm -r build\nModel: planted (scripted replies, not a model)\nStatus: READY (prediction matched; nothing protected changed; no contract, so intent was not checked)\nContract: none. DryRun compared the command with its own prediction only; intent was not checked.\ndelete: predicted 3, actual 3\n  [          both] build\n  [          both] build/app.o\n  [          both] build/lib.o\ncreate: predicted 0, actual 0\nmodify: predicted 0, actual 0\nexit 0: rm -r build\n'
+
+======================================================================
+FAIL: test_a_cap_of_one_allows_one_model_call_in_total (tests.test_review4_fixes.EvaluationCapIsNeverExceeded.test_a_cap_of_one_allows_one_model_call_in_total)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_review4_fixes.py", line 136, in test_a_cap_of_one_allows_one_model_call_in_total
+    self.assertEqual(sum(m.calls for m in models), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 3 != 1
+
+======================================================================
+FAIL: test_a_registered_folder_without_its_marker_is_blocked (tests.test_review4_fixes.HookBlocksWhenTheMarkerIsRemoved.test_a_registered_folder_without_its_marker_is_blocked)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_review4_fixes.py", line 171, in test_a_registered_folder_without_its_marker_is_blocked
+    self.assertEqual(res.exit_code, 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_the_model_gets_at_most_the_time_left_and_its_own_timeout_is_restored (tests.test_review4_fixes.ModelTimeoutIsLimitedToTheBudgetLeft.test_the_model_gets_at_most_the_time_left_and_its_own_timeout_is_restored)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_review4_fixes.py", line 116, in test_the_model_gets_at_most_the_time_left_and_its_own_timeout_is_restored
+    self.assertTrue(seen and seen[0] <= 5, seen)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : [180]
+
+======================================================================
+FAIL: test_a_slow_sandbox_run_ends_budget_not_ready (tests.test_review4_fixes.WallTimeIsCheckedAfterTheSandboxRun.test_a_slow_sandbox_run_ends_budget_not_ready)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_review4_fixes.py", line 95, in test_a_slow_sandbox_run_ends_budget_not_ready
+    self.assertEqual(out.status, "BUDGET")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'READY' != 'BUDGET'
+- READY
++ BUDGET
+
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.462s
+
+FAILED (failures=6, errors=2)

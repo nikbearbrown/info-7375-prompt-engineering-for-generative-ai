@@ -1,8 +1,27 @@
 {
   "_source": "APPROVAL.md §5 rules 3, 4, 6 (JS5-CP1; rule 3 as changed by Mayank 2026-12-10, rules 4 and 6 are §11 interpretations 1 and 3, accepted by Mayank 2026-12-10). Patterns are matched case-insensitively; title patterns on the collapsed title, text patterns on textnorm.norm(text).",
-  "version": "1.0",
-  "topic_only_title_words": ["Engineer", "Engineers", "Scientist", "Scientists"],
-  "non_engineering_title_prefixes": ["Recruiter", "Sourcer", "Coordinator", "Counsel", "Account Executive", "Sales", "Partnership", "Partnerships"],
+  "version": "1.1",
+  "topic_only_title_words": [
+    "Engineer",
+    "Engineers",
+    "Scientist",
+    "Scientists"
+  ],
+  "non_engineering_title_prefixes": [
+    "Recruiter",
+    "Sourcer",
+    "Coordinator",
+    "Counsel",
+    "Account Executive",
+    "Sales",
+    "Partnership",
+    "Partnerships"
+  ],
+  "non_engineering_title_words": [
+    "Recruiting",
+    "Recruiter",
+    "Recruiters"
+  ],
   "work_authorization_patterns": [
     "u\\.s\\. citizen",
     "us citizen",
@@ -16,7 +35,8 @@
     "\\bopt\\b(?! ?-? ?(?:in|out)\\b)",
     "\\bcpt\\b"
   ],
-  "budget_items_per_review": 10,
+  "budget_items_per_review": 50,
   "expiry_hours": 24,
-  "approver": "Mayank Bhadrasen"
+  "approver": "Mayank Bhadrasen",
+  "_changes": "1.1 (2026-12-14): non_engineering_title_words added (APPROVAL §12 change 4, from Mayank's 2026-12-13 words); budget 10 -> 50 (APPROVAL §12 change 3, Mayank's decision 2026-12-13)."
 }

@@ -1,0 +1,15 @@
+# Finding #14 AFTER the code fixes. Run 2026-12-20T09-27-12Z by Claude Code.
+# command: python3 -I scripts/test_targets.py
+break: claim may carry extra fields (M19)
+   OLD test_booking_date_inside_a_claim_is_not_used: PASSES on broken code (does not test it)
+   NEW test_booking_date_inside_a_claim_is_not_used: FAILS on broken code (tests it)
+break: decide skips the confirm-code compare (M20)
+   OLD test_edit_is_a_new_draft_checked_from_the_start: PASSES on broken code (does not test it)
+   OLD test_old_screen_code_cannot_approve_edited_text: (not in this version)
+   NEW test_edit_is_a_new_draft_checked_from_the_start: PASSES on broken code (does not test it)
+   NEW test_old_screen_code_cannot_approve_edited_text: FAILS on broken code (tests it)
+break: release trusts the decision file: no file-vs-log or fingerprint compare (M21)
+   OLD test_tied_to_one_ticket: PASSES on broken code (does not test it)
+   NEW test_tied_to_one_ticket: FAILS on broken code (tests it)
+
+NEW versions all reach their check

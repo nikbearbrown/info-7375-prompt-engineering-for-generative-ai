@@ -14,9 +14,10 @@ Build plan for Tushar Patel's INFO7375 final project. Every chat in this Project
 
 ## Current status
 
-- **Phase:** 7 — Ship readiness
-- **Next task:** T7.1
-- **Last updated:** Dec 12, 2026
+- **Phase:** 8 — Submit
+- **Next task:** a new tag and a course re-sync, then T8.4
+- **Last updated:** Dec 19, 2026
+- **Review:** Tushar read the drafted packet files before approving them; the checks he did not repeat himself are under "Not checked" in [docs/sign-off.md](docs/sign-off.md#not-checked) (Dec 19, 2026).
 
 ---
 
@@ -348,7 +349,7 @@ Goal: one task, one kind pod, one trace file, one PASS/FAIL line.
 - **Trigger:** `APG_CONTROLLED_FAILURE=1 APG_EVIDENCE=1 go test ./internal/sandbox -run TestControlledFailureP2 -v -count=1` since D35 (Dec 11). The Dec 9 run used the same command without `APG_CONTROLLED_FAILURE=1`, which did not exist then. The trigger is the test-only `skipEgressWait`; `TestEgressSwitchesTestOnly` shows apg cannot set it.
 - **Caught** (fixture output, at `140b8d5`, evidence/controlled-failure/20261210T043841Z-p2.txt): on the first trigger pod, the first probe was `open` while `deny-all-egress` existed, and the next, at +0.60s, was `blocked`. The probe that caught it was `egressProbe`, the same code the D19 wait uses (review finding #3).
 - **Recovered by re-enabling the existing D19 guard** (the switch off): a normal `Start` had 4 of 4 probes blocked. No new fix was written, so step 4's "review the fix" was Tushar's review of the existing wait. That pod's own Start probe was already `blocked`, so the run did not show the wait closing a gap.
-- **After the review (Dec 11, D35):** the test now runs only with `APG_CONTROLLED_FAILURE=1`, also catches with the independent `tcpProbe` and `dnsProbe`, and requires a recovery pod whose Start saw `open`. Not run yet (docs/07).
+- **After the review (Dec 11, D35):** the test now runs only with `APG_CONTROLLED_FAILURE=1`, also catches with the independent `tcpProbe` and `dnsProbe`, and requires a recovery pod whose Start saw `open`. Ran once on Dec 11 at `3f26592`: caught by `tcpProbe` and `dnsProbe`, and the recovery pod's Start probes read `[open blocked]` ([evidence/controlled-failure/20261212T041843Z-p2.txt](evidence/controlled-failure/20261212T041843Z-p2.txt); docs/07, "Runs after the review fixes").
 - **Write-up:** docs/07, "Controlled failure (T6.1, premortem P2)" (with Tushar's review), and FAILURES.md F4. One run; no reproduction rate is claimed.
 1. Pick one failure from the premortem (for example, the agent edits the test file to make it pass).
 2. Trigger it on purpose. Save the trace.
@@ -377,12 +378,34 @@ Goal: one task, one kind pod, one trace file, one PASS/FAIL line.
 
 ## Phase 7 — Ship readiness (Dec 10 – Dec 15)
 
-1. **T7.1 README and demo script:** what it is, toolchain list, exact commands, results table, what ran, what did not, and a "Changes since the pitch" section. Add `./demo.sh`: checks prerequisites, builds the image, creates the cluster if missing, loads the image, runs task 001, prints the result line and trace path. Update docs/08-artifact.md with demo.sh.
-2. **T7.2 Fresh-clone test:** clone into a new folder, follow only the README. Record the fresh-clone result in docs/08-artifact.md.
-3. **T7.3 Stranger run:** someone who did not help runs it. Write `STRANGER-RUN.md`.
-4. **T7.4 Demo:** 5 minutes or less, showing the loop, tools, and gate. Record its filename and SHA-256. Keep the MP4 out of GitHub.
-5. **T7.5 Sign-off and driver's seat:** what you checked, how, real "Not checked" entries, what you are not claiming. A driver's-seat table: what Claude Code did, what you did, and why.
-6. **T7.6 Link check:** open every link between the ten docs and confirm each says what the link claims.
+1. **T7.1 README and demo script** ✅ Done Dec 12: what it is, toolchain list, exact commands, results table, what ran, what did not, and a "Changes since the pitch" section. Add `./demo.sh`: checks prerequisites, builds the image, creates the cluster if missing, loads the image, runs task 001, prints the result line and trace path. Update docs/08-artifact.md with demo.sh.
+   - **D39:** apg uses its own kind cluster, "apg" (context `kind-apg`), not kind's default "kind". demo.sh created "apg" on Tushar's Mac; the old "kind" cluster was left as it was.
+   - **demo.sh:**
+     - With the key (model output; stdin `/dev/null`): `001  PASS  steps=4  reason=check_passed  gate=deferred`, est. $0.00075 (evidence/demo/20261212-demo-with-key.txt; trace evidence/traces/20261212T181211Z-2a9fe0cb.json).
+     - Without the key: `--no-agent`, `FAIL check_failed`, demo exit 0 (evidence/demo/20261212-demo-no-key.txt).
+     - Prerequisite failures run for real: Docker stopped, each tool missing from PATH (evidence/demo/20261212-prereq-*.txt).
+   - **Full suite on cluster "apg":** all 10 packages ok, isolation tests included, podPidsLimit 256 (evidence/build/20261212-full-suite-apg.txt).
+   - **Docs:** README rewritten for a stranger; docs/08 has the quick path and D39.
+   - **Untested until T7.2:** the interactive gate through demo.sh (every demo run so far had a non-terminal stdin, so the gate deferred). Also checked by code inspection only: the podPidsLimit refusal, failed `docker build`/`kind create`/`kind load`, apg exit 2, and `--rebuild`.
+2. **T7.2 Fresh-clone test** ✅ Done Dec 13: clone into a new folder, follow only the README. Record the fresh-clone result in docs/08-artifact.md.
+   - **Run (Tushar, Dec 13, 2026):** cloned `6dffcf8` into ~/Desktop/apg-fresh and followed the T7.1 README. He deleted cluster "apg" and image `apg-sandbox:dev` first. demo.sh created the cluster fresh and rebuilt the image from the build cache. Already present: the tools, the build cache, the pinned base and kind node images, the Go module cache. So the slow download path was not exercised.
+   - **Result:** `001  PASS  steps=5  reason=check_passed  gate=approved  trace=traces/20261214T034743Z-8be0a34b.json`, est. $0.00098. The first interactive gate through demo.sh: Tushar answered `approve`, and `approved.patch` was written. `apg show` and `go test ./...` (all 10 packages ok) ran in the clone. Session: evidence/fresh-clone/20261213-t72-session.txt; trace and patch copied to evidence/traces/ and evidence/patches/.
+   - **Image ID:** it changed (`5d65b2950779…` to `2d6eb070ea78…`) because the image was deleted and rebuilt; the index digest includes a new provenance attestation. The platform manifest and config (`7edc485a6f1c…`) are the same as the Dec 11 build, and the contents were checked (docs/08, step 2).
+   - **README:** the T7.1 README failed a first-time reader, so it was rewritten for outsiders, with the course material in a last section, "For graders and reviewers".
+3. **T7.3 Stranger run** ✅ Done Dec 18: someone who did not help runs it. Write `STRANGER-RUN.md`.
+   - **Run (Dec 18, 2026):** Harshit, a Northeastern student who did not help build the project, cloned `5e7d3ba` from GitHub and followed the README on his own Mac, with Tushar's help at the API key step (macOS 26.3.3, arm64; Go 1.27.5, Docker 29.1.3, kind 0.33.0, kubectl 1.38.0), with Tushar beside him. It was a first run on his Mac: demo.sh built `apg` and the image and created cluster "apg". Result: `001  PASS  steps=4  reason=check_passed  gate=approved  trace=traces/20261219T041451Z-c860c163.json`; he answered `approve`, then ran `apg show`.
+   - **Stuck:** setting the API key. He copied the Console's example command with the key; Tushar helped him find it and retype the export. README Setup step 2 now says to copy only the key and how to check it.
+   - **Not recorded:** start and end times (so the first run is still untimed), and what he looked at before approving. His point about running your own agent is deferred (docs/10, section 3).
+   - **Evidence:** [STRANGER-RUN.md](STRANGER-RUN.md); evidence/stranger-run/ (demo and show transcripts); trace and approved patch copied to evidence/traces/ and evidence/patches/ (patch SHA-256 equals the trace's `gate.diff_sha256`).
+4. **T7.4 Demo** ✅ Done Dec 19: 5 minutes or less, showing the loop, tools, and gate. Record its filename and SHA-256. Keep the MP4 out of GitHub.
+   - **Recording:** `Patel_Tushar_INFO7375_demo.mov`, 4:42, recorded Dec 19, 2026 with OBS, narrated by Tushar. SHA-256 `720b24cd4aecfedee224da6175e666760cebd68b97fc95f39e6e0c4ef4ceb8ab`; [YouTube, unlisted](https://youtu.be/ESZ0XKjhW4E). The file is not in the repo. Details: [DEMO.md](DEMO.md).
+5. **T7.5 Sign-off and driver's seat** ✅ Done Dec 16: what you checked, how, real "Not checked" entries, what you are not claiming. A driver's-seat table: what Claude Code did, what you did, and why.
+   - **File:** [docs/sign-off.md](docs/sign-off.md), linked from the README's "Where each required part lives" and "Packet index". Drafted by Claude Code from the repo's evidence; the decision and the "why" column are Tushar's own words. Signed by Tushar, Dec 16, 2026.
+   - **Stale lines fixed first** in `bad4aa5`: the D35 test run (docs/07, the T6.1 tick), the latest full-suite run (docs/04), the Gap Account label (docs/09).
+6. **T7.6 Link check** ✅ Done Dec 17: open every link between the ten docs and confirm each says what the link claims.
+   - **Scope:** 727 links in 18 files (docs/01–10, README, SOURCES, FRICTIONAL, FAILURES, docs/sign-off.md, docs/trace-schema.md, the two prediction files).
+   - **Result:** 0 broken; the Canvas link could not be checked without a login. 709 OK, 14 PARTIAL, 4 STALE, 0 NOT-SUPPORTED. All 18 fixed, and so were the stale statements found along the way (listed in the evidence file), all in Claude Code's text. In FRICTIONAL.md, only the two edits Tushar asked for.
+   - **Evidence:** [evidence/link-check/20261217-t76.txt](evidence/link-check/20261217-t76.txt). CHECK/TEST CHANGE: one comment in `cmd/apg/tasks_test.go` (012 was the controlled-failure setup only until D32); no code changed.
 - 🔎 **Research:** GitHub Actions for `go vet` and `go test` (optional, good for the resume), and a terminal recording tool.
 
 **Milestone M7:** a stranger ran it from the README.
@@ -391,11 +414,18 @@ Goal: one task, one kind pod, one trace file, one PASS/FAIL line.
 
 ## Phase 8 — Submit (Dec 16 – Fri Dec 18; Dec 19–20 buffer)
 
-1. **T8.1** Finish `SOURCES.md` and `docs/10-transfer-reflection.md` (ship / narrow / defer / stop, with reasons). Finish `FRICTIONAL.md` in your own words.
-2. **T8.2** Tag `v1.0` in the public repo.
-3. **T8.3** Final sync: run the Course repo sync steps from the `v1.0` tag. Add your repo link, tag, and commit hash to the course folder's README. Commit and push.
+1. **T8.1** ✅ Done Dec 18: Finish `SOURCES.md` and `docs/10-transfer-reflection.md` (ship / narrow / defer / stop, with reasons). Finish `FRICTIONAL.md` in your own words.
+   - **Commits:** SOURCES.md `db62598`; FRICTIONAL.md `b0e549d`; docs/10 `548fdcf` (draft) and `fb83f22` (stranger-run line). docs/10 is final; the README's "draft" marks for it were removed.
+2. **T8.2** ✅ Done Dec 19: Tag `v1.0` in the public repo.
+   - **Tag:** `v1.0` (annotated) on `8d0cbdd` (T7.4: demo recording), pushed to GitHub.
+3. **T8.3** ✅ Done Dec 19: Final sync: run the Course repo sync steps from the `v1.0` tag. Add your repo link, tag, and commit hash to the course folder's README. Commit and push.
+   - **Sync:** `git archive v1.0` copied into `fall-2026/tushar-p/final-project/` (tracked files only, so no `.git`, caches, binaries, `.env`, `traces/` or `out/`); the folder matched the archive exactly before the README note was added. Course repo commit `f639c2fe`, "Final sync from agent-proving-ground@v1.0 (8d0cbdd)", pushed. This PLAN.md update came after v1.0, so the course copy's PLAN.md does not show it.
 4. **T8.4** Build `Patel_Tushar_INFO7375_FinalProject.zip` from that course folder.
 5. **T8.5** Submit on Canvas with the course repo folder link, the commit hash, your repo link and tag, and the run instructions.
+6. **T8.6** ✅ Done Dec 19: Mock grading review corrections (follow-up, added Dec 19): the fixes from a mock grading review of `v1.0`. They cover task authorship, the dated trace counts, the demo run's trace and patch in `evidence/`, Tushar's judgment and evidence on each audit finding (docs/09), the decision and stranger-run text in docs/10, how Tushar reviewed the drafted files, and the stranger run (his permission to be named, his feedback paraphrased, the terminal identifiers removed from the transcripts). Commit as `T8.6: address mock grading review`.
+   - **Commits:** `67ef02e` (the corrections; it also took in Tushar's re-signature, although its message says the signature was unchanged) and the commit that records the re-signing.
+   - **Re-signed:** Tushar re-signed docs/sign-off.md on Dec 19, 2026 (first signed Dec 16).
+   - **Before T8.4 and T8.5:** a new tag; a re-sync to the course folder, filling in the tag and commit in the course README's `final-project/` row.
 
 **Milestone M8:** submitted.
 
@@ -464,6 +494,7 @@ Goal: one task, one kind pod, one trace file, one PASS/FAIL line.
 | D36 | Dec 11 | Strict contract decoding (review finding #12, docs/09). Made after the held-out runs (6d7bafe), in response to the finding. `findTask` decoded contract.json with plain `json.Unmarshal`, so a misspelled key (e.g. `max_cost`) silently fell back to a harness default. It now uses `DisallowUnknownFields` and rejects trailing JSON; this reaches `expected` and `required_output` too. `required_output` (in all 16 contracts, enforced by the check and read only by tasks_test.go) is now declared in the struct so it is accepted. No contract.json changed; all 16 load (`TestAllRealContractsLoadStrictly`). New test file cmd/apg/contract_keys_test.go | Decided |
 | D37 | Dec 11 | Sandbox image pinned (review finding #13, docs/09). Made after the held-out runs (6d7bafe), in response to the finding. The Dockerfile now pins `python:3.12-slim@sha256:5b5fe805d367…` (the Nov 24, 2026 build: Python 3.12.16, Debian 13.8) and pytest's dependencies at the versions in the old image (`pytest==9.2.0`, `iniconfig==2.3.1`, `packaging==26.3`, `pluggy==1.7.0`, `Pygments==2.21.0`). The base the recorded runs used (Nov 5 build, Debian 13.7; image `563da4cf9a41`) was no longer local, and the tag had moved, so it could not be pinned; Tushar chose the Nov 24 digest. Rebuilt as `5d65b2950779`, kind-loaded; same Python, same pip freeze, uid 1000, GNU sed 4.9; the full suite passed on it (evidence/build/20261211-full-suite.txt). The old image is kept locally as `apg-sandbox:pre-d37`. The kind node image is still not pinned (a gap, Tushar's decision). No dev eval on the new image yet | Decided |
 | D38 | Dec 11 | Documentation fixes (review findings #5–#11, docs/09). Made after the held-out runs (6d7bafe), in response to the findings. README replaced with a short, accurate one that points to docs/08 (the full README stays T7.1, #5). docs/01 and docs/02 no longer say "Nothing is built yet"; docs/02 records that traces (evidence/traces/) and the eval log are committed, kept for the life of the repo (#6). docs/08 lists the code changes after f40f3a1 (#7). The policy test count is 13 tests with 133 subtests (146 PASS lines), not "146 subtests" (#8). The dev evals ran at 0345130 and f74abc8; bdc7873 and 1e60cbd only recorded them (#9, docs/03, docs/07, trace-schema.md). docs/07 no longer says the ephemeral-storage limit is unset (#10). tasks/README: the held-out tasks first ran in T5.1 (#11). Docs only | Decided |
+| D39 | Dec 12 | Dedicated kind cluster "apg" (context `kind-apg`), Tushar's choice over a config check. Cause: `NewKind` hard-coded context `kind-kind`, the context of kind's default cluster name, so on another machine `apg` would silently use any existing cluster called "kind", made without `sandbox/kind.yaml` and so without `podPidsLimit: 256`, and put its namespace and pods in it; only `TestIsolationPids` read the kubelet config. Now `sandbox.ClusterName = "apg"` and `sandbox.KubeContext = "kind-apg"` are the only source in Go. `sandbox/kind.yaml` has `name: apg`, and `demo.sh` creates "apg" from it only if missing, never deletes or recreates a cluster, and stops if the cluster's configz `podPidsLimit` is not 256. `TestClusterNameInSync` keeps Go, kind.yaml and demo.sh in step. On Tushar's Mac a new cluster "apg" was created on Dec 12; the old "kind" cluster, used by every run before Dec 12, was left as it was. Made after the held-out runs (6d7bafe). CHECK/TEST CHANGE: the kind-backed tests in `internal/sandbox` (kind_test.go, isolation_test.go) and `cmd/apg` (stop_kind_test.go, timeout_kind_test.go, seeded_run_test.go) use the constants instead of `kind-kind` and `kind-control-plane`; behaviour otherwise unchanged | Decided |
 
 ---
 
@@ -484,3 +515,6 @@ None.
 | M3 | Nov 13 | Suite frozen, eval command works (T3.1–T3.4: 16 tasks, dev/held-out split frozen at 26b5305; `apg eval --set dev` 7/7 expected-PASS passed and 2/2 failure cases said no, eval 20261114T010304Z-8011b8a0; `apg show` prints every step); synced to the course folder | course repo commit 16227643 (from agent-proving-ground@48ee9c9) |
 | M4 | Nov 17 | Isolation tests pass, results saved (T4.1: every pod limit held from inside a real kind pod, with the pids limit D28 and the disk caps D29; evidence/isolation/20261117-isolation.txt and 20261117-isolation-d29.txt); synced to the course folder | course repo commit 1fe748fa (from agent-proving-ground@e95e947) |
 | M5 | Nov 18 | Comparison results saved, limits written (T5.2: docs/07 "Honest limits (T5.2)" and Tushar's review of the 40 held-out PASS diffs; T5.3: `apg compare` on the T5.1 data, evidence/compare/20261118-t51-a-vs-b.txt); synced to the course folder | course repo commit e6ea0bd1 (from agent-proving-ground@ade1992) |
+| M6 | Dec 12 | Controlled failure done, 9 of 10 packet docs drafted (T6.1: premortem P2 triggered and caught, evidence/controlled-failure/20261210T043841Z-p2.txt; T6.2: docs 03, 04, 05, 08, 09, the review at fec8f39, findings #1–#13 fixed in D33–D38, runs after the fixes in docs/07); synced to the course folder | course repo commit ba995672 (from agent-proving-ground@9ff89e9) |
+| M7 | Dec 19 | Ship-ready (T7.1–T7.6): README and demo.sh; fresh clone (T7.2); a stranger ran it from the README (T7.3, STRANGER-RUN.md); demo recorded (T7.4, DEMO.md); sign-off (T7.5); link check (T7.6). Synced in the final sync | course repo commit f639c2fe (from agent-proving-ground@8d0cbdd, tag v1.0) |
+| M8 | Dec 19 | Final sync from tag v1.0 (T8.1–T8.3). Not yet "submitted": the zip (T8.4) and the Canvas submission (T8.5) are still to do | course repo commit f639c2fe (from agent-proving-ground@8d0cbdd, tag v1.0) |

@@ -1,0 +1,10 @@
+{"step": "read_bill", "at": "2026-12-19T22:54:54", "method": "tesseract", "chars": 713, "masked": ["account", "street", "name", "city"]}
+{"step": "gate1", "at": "2026-12-19T22:59:27", "choice": "approve", "fingerprint": "5649df5b53b4"}
+{"step": "check_fields", "at": "2026-12-19T22:59:34", "failed": ["1_quote_not_in_text"], "problems": {"quotes": ["kwh"]}}
+{"step": "rules_c1", "at": "2026-12-19T22:59:34", "action": "reread", "flagged": []}
+{"step": "check_fields", "at": "2026-12-19T22:59:39", "failed": ["1_quote_not_in_text"], "problems": {"quotes": ["kwh"]}}
+{"step": "rules_c1", "at": "2026-12-19T22:59:39", "action": "gate2", "flagged": ["quotes"]}
+{"step": "gate2", "at": "2026-12-19T23:23:16", "choice": "approve", "fingerprint": "7e663343db00", "flagged": ["quotes"]}
+{"step": "compare", "at": "2026-12-19T23:23:16", "supplier": "75.77", "basic": "65.77"}
+{"step": "verify_numbers", "at": "2026-12-19T23:23:17", "bad": []}
+{"step": "answer", "at": "2026-12-19T23:23:17", "chars": 720}

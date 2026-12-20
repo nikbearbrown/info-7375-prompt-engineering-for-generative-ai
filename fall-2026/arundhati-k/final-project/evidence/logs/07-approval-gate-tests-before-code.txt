@@ -1,0 +1,95 @@
+# Signed-approval tests BEFORE the code change — Claude Code 2026-12-19 19:48 EST. Expected: SignedApproval and the updated ActRechecksSponsor fail (finalagent.approvals does not exist).
+## $ python3 -m unittest tests.test_final
+EE..........................EEEEEEEEE...
+======================================================================
+ERROR: test_changed_sponsor_result_blocks_before_any_live_check (tests.test_final.ActRechecksSponsor.test_changed_sponsor_result_blocks_before_any_live_check)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/arundhati/Desktop/INFO7375_Week01/info-7375-prompt-engineering-for-generative-ai/fall-2026/arundhati-k/final-project/tests/test_final.py", line 217, in setUp
+    from finalagent import approvals
+ImportError: cannot import name 'approvals' from 'finalagent' (/Users/arundhati/Desktop/INFO7375_Week01/info-7375-prompt-engineering-for-generative-ai/fall-2026/arundhati-k/final-project/finalagent/__init__.py)
+
+======================================================================
+ERROR: test_unchanged_sponsor_result_is_allowed (tests.test_final.ActRechecksSponsor.test_unchanged_sponsor_result_is_allowed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/arundhati/Desktop/INFO7375_Week01/info-7375-prompt-engineering-for-generative-ai/fall-2026/arundhati-k/final-project/tests/test_final.py", line 217, in setUp
+    from finalagent import approvals
+ImportError: cannot import name 'approvals' from 'finalagent' (/Users/arundhati/Desktop/INFO7375_Week01/info-7375-prompt-engineering-for-generative-ai/fall-2026/arundhati-k/final-project/finalagent/__init__.py)
+
+======================================================================
+ERROR: test_a_line_signed_with_another_key_is_refused (tests.test_final.SignedApproval.test_a_line_signed_with_another_key_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/arundhati/Desktop/INFO7375_Week01/info-7375-prompt-engineering-for-generative-ai/fall-2026/arundhati-k/final-project/tests/test_final.py", line 272, in setUp
+    from finalagent import approvals
+ImportError: cannot import name 'approvals' from 'finalagent' (/Users/arundhati/Desktop/INFO7375_Week01/info-7375-prompt-engineering-for-generative-ai/fall-2026/arundhati-k/final-project/finalagent/__init__.py)
+
+======================================================================
+ERROR: test_editing_the_approver_or_decision_is_refused (tests.test_final.SignedApproval.test_editing_the_approver_or_decision_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/arundhati/Desktop/INFO7375_Week01/info-7375-prompt-engineering-for-generative-ai/fall-2026/arundhati-k/final-project/tests/test_final.py", line 272, in setUp
+    from finalagent import approvals
+ImportError: cannot import name 'approvals' from 'finalagent' (/Users/arundhati/Desktop/INFO7375_Week01/info-7375-prompt-engineering-for-generative-ai/fall-2026/arundhati-k/final-project/finalagent/__init__.py)
+
+======================================================================
+ERROR: test_expiry_comes_from_the_proposal_not_the_log (tests.test_final.SignedApproval.test_expiry_comes_from_the_proposal_not_the_log)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/arundhati/Desktop/INFO7375_Week01/info-7375-prompt-engineering-for-generative-ai/fall-2026/arundhati-k/final-project/tests/test_final.py", line 272, in setUp
+    from finalagent import approvals
+ImportError: cannot import name 'approvals' from 'finalagent' (/Users/arundhati/Desktop/INFO7375_Week01/info-7375-prompt-engineering-for-generative-ai/fall-2026/arundhati-k/final-project/finalagent/__init__.py)
+
+======================================================================
+ERROR: test_extending_expiry_in_the_log_is_refused (tests.test_final.SignedApproval.test_extending_expiry_in_the_log_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/arundhati/Desktop/INFO7375_Week01/info-7375-prompt-engineering-for-generative-ai/fall-2026/arundhati-k/final-project/tests/test_final.py", line 272, in setUp
+    from finalagent import approvals
+ImportError: cannot import name 'approvals' from 'finalagent' (/Users/arundhati/Desktop/INFO7375_Week01/info-7375-prompt-engineering-for-generative-ai/fall-2026/arundhati-k/final-project/finalagent/__init__.py)
+
+======================================================================
+ERROR: test_hand_written_approval_line_is_refused_before_any_live_check (tests.test_final.SignedApproval.test_hand_written_approval_line_is_refused_before_any_live_check)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/arundhati/Desktop/INFO7375_Week01/info-7375-prompt-engineering-for-generative-ai/fall-2026/arundhati-k/final-project/tests/test_final.py", line 272, in setUp
+    from finalagent import approvals
+ImportError: cannot import name 'approvals' from 'finalagent' (/Users/arundhati/Desktop/INFO7375_Week01/info-7375-prompt-engineering-for-generative-ai/fall-2026/arundhati-k/final-project/finalagent/__init__.py)
+
+======================================================================
+ERROR: test_key_file_is_created_readable_by_owner_only_and_outside_the_repo (tests.test_final.SignedApproval.test_key_file_is_created_readable_by_owner_only_and_outside_the_repo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/arundhati/Desktop/INFO7375_Week01/info-7375-prompt-engineering-for-generative-ai/fall-2026/arundhati-k/final-project/tests/test_final.py", line 272, in setUp
+    from finalagent import approvals
+ImportError: cannot import name 'approvals' from 'finalagent' (/Users/arundhati/Desktop/INFO7375_Week01/info-7375-prompt-engineering-for-generative-ai/fall-2026/arundhati-k/final-project/finalagent/__init__.py)
+
+======================================================================
+ERROR: test_no_key_file_means_no_approval_counts (tests.test_final.SignedApproval.test_no_key_file_means_no_approval_counts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/arundhati/Desktop/INFO7375_Week01/info-7375-prompt-engineering-for-generative-ai/fall-2026/arundhati-k/final-project/tests/test_final.py", line 272, in setUp
+    from finalagent import approvals
+ImportError: cannot import name 'approvals' from 'finalagent' (/Users/arundhati/Desktop/INFO7375_Week01/info-7375-prompt-engineering-for-generative-ai/fall-2026/arundhati-k/final-project/finalagent/__init__.py)
+
+======================================================================
+ERROR: test_record_still_refuses_someone_else_and_a_wrong_prefix (tests.test_final.SignedApproval.test_record_still_refuses_someone_else_and_a_wrong_prefix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/arundhati/Desktop/INFO7375_Week01/info-7375-prompt-engineering-for-generative-ai/fall-2026/arundhati-k/final-project/tests/test_final.py", line 272, in setUp
+    from finalagent import approvals
+ImportError: cannot import name 'approvals' from 'finalagent' (/Users/arundhati/Desktop/INFO7375_Week01/info-7375-prompt-engineering-for-generative-ai/fall-2026/arundhati-k/final-project/finalagent/__init__.py)
+
+======================================================================
+ERROR: test_signed_approval_by_the_owner_is_allowed (tests.test_final.SignedApproval.test_signed_approval_by_the_owner_is_allowed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/arundhati/Desktop/INFO7375_Week01/info-7375-prompt-engineering-for-generative-ai/fall-2026/arundhati-k/final-project/tests/test_final.py", line 272, in setUp
+    from finalagent import approvals
+ImportError: cannot import name 'approvals' from 'finalagent' (/Users/arundhati/Desktop/INFO7375_Week01/info-7375-prompt-engineering-for-generative-ai/fall-2026/arundhati-k/final-project/finalagent/__init__.py)
+
+----------------------------------------------------------------------
+Ran 40 tests in 0.014s
+
+FAILED (errors=11)

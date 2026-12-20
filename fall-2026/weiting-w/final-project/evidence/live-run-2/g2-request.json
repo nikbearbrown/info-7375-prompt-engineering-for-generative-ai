@@ -1,0 +1,47 @@
+{
+  "gate": "G2",
+  "title": "mark these findings as reviewed",
+  "fingerprint": "7bf4153467062f398c809c8f51142f5e094705cf0f637a6749c69b2a8e402196",
+  "payload": [
+    {
+      "file": "Assets/Scripts/EnemyHit.cs",
+      "line": 11,
+      "kind": "tag",
+      "name": "Enemey",
+      "verdict": "error",
+      "fix": "Enemy"
+    },
+    {
+      "file": "Assets/Scripts/EnemyHit.cs",
+      "line": 13,
+      "kind": "animator_param",
+      "name": "Hut",
+      "verdict": "error",
+      "fix": null
+    },
+    {
+      "file": "Assets/Scripts/EnemyHit.cs",
+      "line": 14,
+      "kind": "animator_param",
+      "name": "\"Attack\" + combo",
+      "verdict": "unverifiable",
+      "fix": null
+    },
+    {
+      "file": "Assets/Scripts/EnemyHit.cs",
+      "line": 15,
+      "kind": "shader_prop",
+      "name": "_RimPowr",
+      "verdict": "error",
+      "fix": "_RimPower"
+    },
+    {
+      "file": "Assets/Scripts/SwordGlow.cs",
+      "line": 9,
+      "kind": "shader_prop",
+      "name": "_GlowColour",
+      "verdict": "error",
+      "fix": "_Glow_Color"
+    }
+  ]
+}
