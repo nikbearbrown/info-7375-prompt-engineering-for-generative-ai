@@ -49,7 +49,7 @@ are recorded only when he gives them; until then they are marked pending. Relate
   - rewrote the README;
   - recorded the P-01 and P-03 observed results. The outcome marks are left to Aditya.
     Claude did not retrain, change the threshold or read the held-out set. Aditya has not yet reviewed these changes.
-- 2026-12-19, Aditya: "I have completed my personal controlled-failure and reviewed recovery demonstration in the dashboard." His decisions:
+- 2026-12-18, Aditya: "I have completed my personal controlled-failure and reviewed recovery demonstration in the dashboard." His decisions:
   - D-01: "Retain the existing 15% development FPR cap, epoch 2 and threshold 0.05. … I accept the lack of margin and want the held-out evaluation to disclose whether the model generalizes without retrospective optimization."
   - D-02: "Report both the standalone fine-tuned model and the complete model-plus-rules workflow separately. Preserve the original model-only D4 pass criteria. Explicitly quantify rule rescues, incorrect suppressions, missed concerns and false positives by case type."
   - P-01: "Yes, subject to verification of my actual demonstration."
@@ -57,7 +57,7 @@ are recorded only when he gives them; until then they are marked pending. Relate
   - P-02: kept pending.
   - Authorization: "exactly ONE final held-out evaluation under the frozen protocol", provided the prerequisites passed.
     The coordinator decisions in the demonstration (approve, revise, approve) are his, by his account; the database records the typed label "Aditya Raj (fictional coordinator)".
-- 2026-12-19, Claude:
+- 2026-12-18, Claude:
   - extracted the demonstration from a byte copy of the database (V-11);
   - wrote the frozen final pipeline and the freeze, dry-ran it on development data, verified the seal and ran the held-out evaluation once (V-12);
   - corrected its own mislabel of the two workflow misses in a separate post-hoc file;

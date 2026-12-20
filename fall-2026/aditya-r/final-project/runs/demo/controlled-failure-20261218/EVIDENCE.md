@@ -1,7 +1,8 @@
 # Controlled failure and reviewed recovery: Aditya's demonstration, 2026-12-18
 
 **What this is.** The record of the controlled-failure demonstration that Aditya Raj ran in the dashboard on
-2026-12-18. His account is his message of 2026-12-19: "I have completed my personal controlled-failure and
+2026-12-18. His account is his message of 2026-12-18 (EST; received after the demonstration and before commit
+`a0d225d0`, 18:12 EST; date corrected 2026-12-20, R2-01): "I have completed my personal controlled-failure and
 reviewed recovery demonstration in the dashboard." Claude (Opus 5.5) extracted everything below from the
 application's own database and the server's console log, on 2026-12-18, after the demonstration. Nothing here
 was typed in by hand. A step that is not in the records is marked as not recorded.

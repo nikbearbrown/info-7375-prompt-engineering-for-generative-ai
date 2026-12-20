@@ -518,7 +518,7 @@ Claude. Aditya has not reviewed it.
 
 ---
 
-## V-13 — A fresh clone installs, takes the packaged model, passes every suite and serves the dashboard (2026-12-19)
+## V-13 — A fresh clone installs, takes the packaged model, passes every suite and serves the dashboard (2026-12-18)
 
 **Claim:** Following the README from a fresh clone of the branch gives a working system: with no model, tests skip and nothing is faked; with the packaged model, all suites pass and the dashboard works.
 
@@ -549,7 +549,7 @@ Claude. Aditya has not reviewed it.
 
 ---
 
-## V-14 — The dashboard shows the final results and the recorded demonstration without held-out text, in both themes (2026-12-19)
+## V-14 — The dashboard shows the final results and the recorded demonstration without held-out text, in both themes (2026-12-18)
 
 **Claim:** The Evaluation view leads with the held-out result (D4 and D6 verdicts, model-only and workflow numbers, errors by id, limits). The Overview banner and the Controlled Failure Lab show the result and the recorded demonstration. No held-out sentence reaches the browser. All nine views render without clipping at 390 px in both themes.
 

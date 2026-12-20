@@ -1,7 +1,7 @@
 # SOURCES — DayThread final project
 
 What was used, what Aditya wrote, what Claude contributed, and the third-party licenses. Drafted by
-Claude (Opus 5.5) on 2026-12-19 from the repository, the installed package metadata and the commit
+Claude (Opus 5.5) on 2026-12-18 from the repository, the installed package metadata and the commit
 history. Aditya's own words are quoted from [CONTRIBUTIONS.md](CONTRIBUTIONS.md). Related:
 [README.md](README.md) · [LICENSE](LICENSE).
 
@@ -25,7 +25,7 @@ Quoted from the record; a summary of his account, not a substitute for it.
 
 ## What Claude contributed
 
-Claude Opus 5.5 (`claude-opus-5-5`) in Claude Code (VS Code extension), 2026-12-16 to 2026-12-19.
+Claude Opus 5.5 (`claude-opus-5-5`) in Claude Code (VS Code extension), 2026-12-16 to 2026-12-20.
 Commits that Claude made carry a `Co-Authored-By: Claude` trailer.
 - **Code:**
   - the `daythread/` core;
@@ -60,7 +60,7 @@ one report from the run on 2026-12-19, copied unchanged from the files Aditya su
 - **Who did what:** the Claude Code session on his machine did the install and the tests; by
   Aditya's account, Kshitij did the dashboard workflow.
 
-### Rough code split (line counts, 2026-12-19)
+### Rough code split (line counts, 2026-12-18)
 
 | Part | Lines | Author |
 |---|---:|---|
@@ -72,7 +72,7 @@ one report from the run on 2026-12-19, copied unchanged from the files Aditya su
 
 ## Third-party software and models
 
-Licenses as recorded in the installed package metadata (2026-12-19) or the source's licence file.
+Licenses as recorded in the installed package metadata (2026-12-18) or the source's licence file.
 
 | Component | Version | License | Use |
 |---|---|---|---|

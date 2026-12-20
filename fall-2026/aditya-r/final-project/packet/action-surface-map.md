@@ -35,7 +35,7 @@ prove who clicked, because there is no authentication in this build ([gates](gat
 
 - **Aditya (worksheet A3, written 2026-12-16; transcribed verbatim 2026-12-17):** "I’ll play the fictional coordinator in the demo and controlled-failure review. I’ll inspect the evidence in the running page and choose approve, refuse or defer myself. Automated decisions belong in the test results and must be labeled simulated." Deferral re-queues and never extends or creates an expiry (worksheet C7, quoted in [gates §5.2](gates.md)).
 
-## Checked against the code (Claude, 2026-12-19)
+## Checked against the code (Claude, 2026-12-18)
 
 The rows above were compared with `daythread/api.py`, `daythread/policy.py` and every write
 endpoint in `server/app.py`. The table is kept as written. The differences:

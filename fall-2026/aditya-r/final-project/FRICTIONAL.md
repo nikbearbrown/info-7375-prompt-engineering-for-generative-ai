@@ -372,9 +372,9 @@ not been pushed yet, so those commits resolve only in a clone that has the branc
 
 ---
 
-## 2026-12-19 — Recording Aditya's demonstration from the database, not from memory (Claude's observation)
+## 2026-12-18 — Recording Aditya's demonstration from the database, not from memory (Claude's observation)
 
-**Date and what I was working on:** 2026-12-19 (records from 2026-12-18), capturing the controlled-failure demonstration Aditya ran in the dashboard. Account: Claude's observation. Aditya's statement: "I have completed my personal controlled-failure and reviewed recovery demonstration in the dashboard."
+**Date and what I was working on:** 2026-12-18 (records from 2026-12-18), capturing the controlled-failure demonstration Aditya ran in the dashboard. Account: Claude's observation. Aditya's statement: "I have completed my personal controlled-failure and reviewed recovery demonstration in the dashboard."
 
 **I tried / expected:** to find each step he named (damaged summary, raw detection, original approval, material revision, superseded-proposal refusal, fresh approval, simulated receipt, duplicate-execution refusal) as a database record, without filling anything in.
 
@@ -401,9 +401,9 @@ not been pushed yet, so those commits resolve only in a clone that has the branc
 
 ---
 
-## 2026-12-19 — The single held-out run: D4 passed with no margin, D6 failed, and Claude's own label for the failure was wrong (Claude's observation)
+## 2026-12-18 — The single held-out run: D4 passed with no margin, D6 failed, and Claude's own label for the failure was wrong (Claude's observation)
 
-**Date and what I was working on:** 2026-12-18 23:13 UTC (run) and 2026-12-19 (reading), the one authorized held-out evaluation. Account: Claude's observation. Aditya's authorization: "I authorize exactly ONE final held-out evaluation under the frozen protocol."
+**Date and what I was working on:** 2026-12-18 23:13 UTC = 18:13 EST (run), and the reading later the same evening (EST), the one authorized held-out evaluation. Account: Claude's observation. Aditya's authorization: "I authorize exactly ONE final held-out evaluation under the frozen protocol."
 
 **I tried / expected:** before the run, Claude froze the code, model, thresholds, baselines, data hashes and a leakage stop rule (`c1149c92`), and dry-ran the pipeline on development data (`8c9f4291`). Claude recorded no outcome prediction of its own. Aditya's P-02 (55%) was the prediction on record.
 

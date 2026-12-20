@@ -1,6 +1,6 @@
 # 10. Transfer reflection
 
-Status: **draft, 2026-12-19.** Chapter 15 asks for the recommendation in separable parts. Memo A is
+Status: **draft, 2026-12-18.** Chapter 15 asks for the recommendation in separable parts. Memo A is
 the machine's analysis; Memo B is the person's account and decision. Claude (Opus 5.5) wrote Memo
 A below: an evidence assembly and a comparison of all four options, including doing less, against
 the chapter's criteria. **It recommends nothing.** Memo B, the reflection sections and the decision

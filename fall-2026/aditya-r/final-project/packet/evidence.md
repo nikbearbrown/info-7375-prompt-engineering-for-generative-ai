@@ -1,6 +1,6 @@
 # 7. Evidence
 
-Status: drafted by Claude (Opus 5.5) on 2026-12-19 from the commands and files it ran and read. Each
+Status: drafted by Claude (Opus 5.5) on 2026-12-18 from the commands and files it ran and read. Each
 row separates four kinds of evidence, as the brief requires: code inspection, fixture output (tests
 on synthetic inputs), model output, and human observation. Human observations are Aditya's and are
 quoted. The residual gaps column feeds the "Not checked" line of the sign-off in the
@@ -38,7 +38,7 @@ quoted. The residual gaps column feeds the "Not checked" line of the sign-off in
 ### Fixture output (tests on synthetic inputs)
 
 ```bash
-.venv/bin/python -B -m unittest discover -s tests/acceptance -t .   # Ran 19 tests ... OK      (2026-12-19)
+.venv/bin/python -B -m unittest discover -s tests/acceptance -t .   # Ran 19 tests ... OK      (2026-12-18)
 .venv/bin/python -B -m unittest discover -s tests/claude -t .       # Ran 67 tests ... OK
 .venv/bin/python -B -m unittest discover -s tests/unit -t .         # Ran 28 tests ... OK
 .venv/bin/python -B -m unittest discover -s tests/server -t .       # Ran 8 tests ... OK
@@ -83,8 +83,8 @@ flagged-but-unroutable. FP = 2 (1 hard_negative, 1 near_match); 1 hard_negative 
 | 2026-12-17 | Held-out labels reviewed: "0 labels corrected, 0 edited" (seal commit) | [eval/heldout/SEAL.md](../eval/heldout/SEAL.md), FRICTIONAL |
 | 2026-12-18 | Review round 1 of the training sample | [data/review/round1/](../data/review/round1/SAMPLE-40.md) |
 | 2026-12-18 | "Training has finished successfully using --max-dev-fpr 0.15" | CONTRIBUTIONS |
-| 2026-12-19 | "I have completed my personal controlled-failure and reviewed recovery demonstration in the dashboard." | [demo evidence](../runs/demo/controlled-failure-20261218/EVIDENCE.md) |
-| 2026-12-19 | P-01: "Yes, subject to verification of my actual demonstration." P-03: "Yes. The model made a negation error before deterministic correction." | [PREDICTIONS.md](../PREDICTIONS.md) |
+| 2026-12-18 | "I have completed my personal controlled-failure and reviewed recovery demonstration in the dashboard." | [demo evidence](../runs/demo/controlled-failure-20261218/EVIDENCE.md) |
+| 2026-12-18 | P-01: "Yes, subject to verification of my actual demonstration." P-03: "Yes. The model made a negation error before deterministic correction." | [PREDICTIONS.md](../PREDICTIONS.md) |
 
 ## 7.3 What this evidence cannot show
 

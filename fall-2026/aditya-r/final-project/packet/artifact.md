@@ -1,8 +1,8 @@
 # 8. Artifact
 
-Status: drafted by Claude (Opus 5.5) on 2026-12-19. The working system is this folder, at the commit
+Status: drafted by Claude (Opus 5.5) on 2026-12-18. The working system is this folder, at the commit
 named in the Canvas submission. This page is the exact way to run it, with what you should see at
-each step. It was checked from a fresh clone on 2026-12-19 ([VERIFICATION](../VERIFICATION.md)
+each step. It was checked from a fresh clone on 2026-12-18 ([VERIFICATION](../VERIFICATION.md)
 V-13). Links: [brief](brief.md) · [evidence](evidence.md) · [gates](gates.md) ·
 [action-surface map](action-surface-map.md) · [audit note](audit-note.md).
 

@@ -381,7 +381,7 @@ bypassed.
 ## Style
 
 The Python code aims at PEP 8 with a 120-character line limit. It is not fully compliant. On
-2026-12-19, `pycodestyle --max-line-length=120` reported 63 findings over 63 tracked files: 43
+2026-12-18, `pycodestyle --max-line-length=120` reported 63 findings over 63 tracked files: 43
 long lines, 10 ambiguous single-letter names, and 10 others. `pyflakes` reported 2 unused imports.
 One is in the frozen `eval/final.py`, left unchanged so that its frozen hash holds. The other is in
 Aditya's acceptance tests.

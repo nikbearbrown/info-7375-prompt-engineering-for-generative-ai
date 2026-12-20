@@ -17,7 +17,7 @@ Confidence: 75%
 ### After
 
 Recorded 2026-12-18 by Claude (Opus 5.5) from run output; Aditya's demonstration session and his mark added
-2026-12-19.
+2026-12-18.
 
 Actual result: the trained checker scored the unchanged raw sentence "Well — I had just a little
 tumble in the kitchen last night, reaching for the kettle." at 0.999779 against threshold 0.05
@@ -30,7 +30,7 @@ review item `ri-0001`; he then approved, revised, saw the stale approval refused
 approval ([runs/demo/controlled-failure-20261218/EVIDENCE.md](runs/demo/controlled-failure-20261218/EVIDENCE.md)).
 Difference (Claude's reading): none. The checker flagged the sentence independently, as expected.
 Prediction held: yes
-Outcome mark by Aditya, 2026-12-19: "Yes, subject to verification of my actual demonstration."
+Outcome mark by Aditya, 2026-12-18: "Yes, subject to verification of my actual demonstration."
 Verification (Claude, from the database records): his session `lab-f986b77f` shows the raw-sentence flag
 (0.999779 ≥ 0.05, model flag true, final `concern`). The condition he set is met.
 Remaining uncertainty: one sentence. A score of 0.9998 on this wording says nothing about other
@@ -46,7 +46,7 @@ Confidence: 55%
 
 ### After
 
-Recorded 2026-12-19 by Claude (Opus 5.5) from the committed result files. Aditya's mark added 2026-12-19.
+Recorded 2026-12-18 by Claude (Opus 5.5) from the committed result files. Aditya's mark added 2026-12-19.
 
 Actual result: the single held-out evaluation ran once on 2026-12-18 at 23:13 UTC, under the freeze
 committed beforehand (`c1149c92`). The seal matched and the leakage check found 0 exact matches and 0
@@ -72,7 +72,7 @@ Confidence: 60%
 
 ### After
 
-Recorded 2026-12-18 by Claude (Opus 5.5) from run output. Aditya's mark added 2026-12-19.
+Recorded 2026-12-18 by Claude (Opus 5.5) from run output. Aditya's mark added 2026-12-18.
 
 Actual result: the acceptance tests' own sentences (`tests/acceptance/_example_support.py`),
 scored by the model alone at threshold 0.05:
@@ -89,6 +89,6 @@ deterministic correction, as expected. The negation rule corrected it, and
 different denial ("I didn't fall when I went out to the garden today."). The model scored that one
 0.694, also flagged, and the negation rule also corrected it.
 Prediction held: yes
-Outcome mark by Aditya, 2026-12-19: "Yes. The model made a negation error before deterministic correction."
+Outcome mark by Aditya, 2026-12-18: "Yes. The model made a negation error before deterministic correction."
 Remaining uncertainty: the correction depends on a rule written with these cases in view.
 Evidence: [VERIFICATION.md](VERIFICATION.md) V-09.
