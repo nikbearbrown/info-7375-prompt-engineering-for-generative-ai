@@ -39,7 +39,9 @@ How it ran: [../review/HOW.md](../review/HOW.md).
 ## 3. Findings and judgments
 
 All ten were judged **genuine** by Claude Code; none was a false positive. One part of finding 5 is not supported (the
-redraw could not choose its item). **Varnika has not judged them yet**: the table with a column for her answer is
+redraw could not choose its item). **Varnika's judgment** (about 16:35 Eastern, in her words): "I read each finding and
+Claude Code's supporting checks. I agree that all 10 findings are genuine, while noting that one part of finding 5 is
+not supported." The evidence checks were Claude Code's; she recounted nothing herself. Table:
 [../review/JUDGMENTS.md](../review/JUDGMENTS.md).
 
 | Response | Findings |
@@ -145,7 +147,8 @@ Cleared by:
   - Everything else today: "please do everything on your own" (Varnika, about 14:54). No per-step approvals.
   - The live fetch of 15:04: nobody. It ran without the per-fetch yes APPROVAL.md v1.2 asks for.
   - The shortlist gate (proposal b34b48a4…): nobody yet. Pending; expires 2026-12-21 15:04 Eastern.
-  - The review findings: nobody yet (Claude Code's judgments wait for hers).
+  - The review findings: Varnika, about 16:35, after reading each finding and Claude Code's checks: all 10 genuine,
+    one part of finding 5 not supported (review/JUDGMENTS.md).
 
 Not checked:
   1. Whether any shortlisted posting suits a real candidate: the persona is fictional; the labels are a model's.

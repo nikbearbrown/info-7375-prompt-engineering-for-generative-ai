@@ -35,7 +35,7 @@ JS5's (NARROW), and the record gives no reason to widen it.
 | The gate contract and tests | wrote CONTRACT.md, the eval plan, the 10 deliberate cases and the prediction before any code; wrote 17 tests failing first, then the code; later 1 regression test (F3), 2 for F9 and 8 for the review findings, each failing first | the rules it carries are hers from JS5 (only Varnika M decides; budget 10; 24 hours). **She did not review today's contract, tests or code** |
 | Running it | the live fetch, the proposal, the held-out draw, 17 judge calls, the controlled failure, the evaluation, the clean-clone runs, the review | none of today's runs |
 | Deciding | nothing: its `decide` and `apply` were refused | **pending**: the gate decision on proposal `b34b48a4…` is hers alone |
-| Judging the review | proposed a judgment for each finding ([09-audit-note.md](09-audit-note.md)) | to confirm or change them |
+| Judging the review | checked each finding against the files and proposed a judgment ([../review/JUDGMENTS.md](../review/JUDGMENTS.md)) | read each finding and the checks, and judged all 10 genuine, with one part of finding 5 not supported (about 16:35) |
 | Signing | does not sign | signs or withholds ([09-audit-note.md](09-audit-note.md), section 6) |
 
 **Why that part stays Varnika's.** *(Her words.)*

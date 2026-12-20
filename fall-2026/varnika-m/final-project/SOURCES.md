@@ -11,7 +11,8 @@ checked these lines yet; where a line says "Varnika", it is her own act, recorde
 | Every decision of JS1–JS5 that this agent carries: the boards, the fictional persona, the rule R1–R5 (her `CONTRACT.md` in JS1), her labeling rule and 53 of the 62 JS3 audit labels, the pass lines, budget 10 and expiry 24 h, her two gate decisions of 2026-12-13 | 2026-10-31 to 2026-12-13 | each assignment's own SOURCES.md; copied records in `data/` |
 | Today's four scope choices: local commits only; close JS5's gaps; a live run today; no stranger, so a clean-clone test | about 14:50, in Claude Code's question dialog | [CONTRACT.md](CONTRACT.md), "Who chose what" |
 | Asked "what to select?", then said **"please do everything on your own"** | about 14:54 | the same |
-| **To do, hers only:** gate decision and apply (optional); her own clean-clone run; the demo recording; the sign-off line; the decision and her reflection lines; checking this file; pushing; the Canvas upload | — | [README.md](README.md), "What did not run" |
+| Judged the review's 10 findings after reading each one and Claude Code's checks: all genuine, one part of finding 5 not supported | about 16:35, in chat | [review/JUDGMENTS.md](review/JUDGMENTS.md), her column and her words |
+| **To do, hers only:** gate decision and apply (optional); her own clean-clone run; the demo recording; her Gap Account lines; the sign-off line; the decision and her reflection lines; FRICTIONAL Part 2; checking this file; pushing; the Canvas upload | — | [README.md](README.md), "What did not run" |
 
 ## What Claude Code did (Claude Opus 5.5 in Claude Code 2.1.283, on Varnika's machine)
 
@@ -23,7 +24,7 @@ checked these lines yet; where a line says "Varnika", it is her own act, recorde
 | Wrote **all code in `final/`** and **all tests in `tests/test_final.py`** | tests committed failing before the code (`cb5c26d6` → `271c2f7a`) |
 | Ran the controlled failure, the live fetch, the proposal, the held-out draw, the 17 judge calls, the evaluation, the claims check, the refused `decide`/`apply` from its own shell | every command and output in [packet/07-evidence.md](packet/07-evidence.md) |
 | Ran the clean-clone tests in place of a stranger (Python 3.9.6, 3.12.14, and the folder alone); found the Python 3.12 bug and fixed it, test first | [STRANGER-RUN.md](STRANGER-RUN.md); [FINDINGS F9](FINDINGS.md), `b0d43d04` then the fix |
-| Ran the read-only review, judged its 10 findings (all genuine), fixed 4 in code with tests first and corrected the claims of the rest | [review/JUDGMENTS.md](review/JUDGMENTS.md); `2cd2610d`, `ba59064d`; [FINDINGS F10](FINDINGS.md). Varnika has not judged the findings |
+| Ran the read-only review, judged its 10 findings (all genuine), fixed 4 in code with tests first and corrected the claims of the rest | [review/JUDGMENTS.md](review/JUDGMENTS.md); `2cd2610d`, `ba59064d`; [FINDINGS F10](FINDINGS.md). Varnika judged the findings herself after reading them (see below) |
 | Read the boards' API docs and terms (through a web-fetch subagent) | [packet/02-data-boundary.md](packet/02-data-boundary.md); Varnika has not read them |
 | Wrote every document in this folder, the review predictions, the judgments of the review's findings, the Gap Account draft, the option comparison and its recommendation | labeled in each file |
 | Made local commits only | it never pushed; Varnika pushes |

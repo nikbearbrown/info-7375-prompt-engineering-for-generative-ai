@@ -82,9 +82,9 @@ skipped · all 10 deliberate cases behaved as written beforehand, including the 
 - **A stranger run.** No stranger was available (Varnika's answer). [STRANGER-RUN.md](STRANGER-RUN.md) records the
   clean-clone test Claude Code ran instead, and leaves her own run to her.
 - **Human labels** on the held-out set (a Claude judge labeled it), and **Varnika's review** of today's code and documents.
-- **Varnika's judgments of the review's 10 findings** ([review/JUDGMENTS.md](review/JUDGMENTS.md) has a column for
-  them), her Gap Account lines, her sign-off, and her decision ([packet/09-audit-note.md](packet/09-audit-note.md),
-  [packet/10-transfer-reflection.md](packet/10-transfer-reflection.md)).
+- **Varnika's Gap Account lines, her sign-off, and her decision** ([packet/09-audit-note.md](packet/09-audit-note.md),
+  [packet/10-transfer-reflection.md](packet/10-transfer-reflection.md)). Her judgments of the review's 10 findings are
+  in ([review/JUDGMENTS.md](review/JUDGMENTS.md), about 16:35).
 - **A second review** of the fixes made after the first one.
 - **The demo recording.** It must be narrated by Varnika; the script is [DEMO.md](DEMO.md).
 
