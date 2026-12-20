@@ -22,12 +22,9 @@ approval can be recorded.
 ## 1. My prediction (written and committed before the trigger)
 
 <!-- PREDICTION START -->
-SALONI-WRITES: in your own words, 4–6 sentences, before running anything:
-- which dev posting(s) you think will be recommended with the rule off, and as what;
-- what the independent check will report (which code);
-- what the gate will do if you try to approve that proposal;
-- whether anything will be written to out/shortlist/;
-- one thing you are unsure about.
+Saloni, 2026-12-20, dictated and pasted word for word, committed before the trigger:
+
+I predict the controlled failure will expose a mismatch between the agent's recommendation and the actual eligibility rules: B6, a senior-level role, will be incorrectly marked as network first. I expect the independent gate checker to catch the issue when I3 is checked at gate A5 and refuse the approval. The system should prevent the proposal from being approved rather than silently accepting the incorrect recommendation. I expect the failure and the gate's refusal to be recorded in the audit trail. Recovery should require reviewing the affected recommendation and correcting or deferring the proposal before any approval is considered.
 <!-- PREDICTION END -->
 
 ## 2. Trigger (output pasted from `python3 scripts/controlled_failure.py trigger`)
