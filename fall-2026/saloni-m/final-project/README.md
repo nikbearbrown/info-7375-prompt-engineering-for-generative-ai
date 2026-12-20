@@ -32,10 +32,11 @@ saw. The agent **never** applies, emails, messages, logs in, or calls a model at
 
 ## Exact commands
 
-From a fresh clone:
+From a fresh clone of the project's branch. The project is on the branch `saloni-m/final-project`. On 2026-12-20
+it was not in `main`, so a clone without `--branch` does not contain this folder.
 
 ```bash
-git clone https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai.git
+git clone --branch saloni-m/final-project https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai.git
 cd info-7375-prompt-engineering-for-generative-ai/fall-2026/saloni-m/final-project
 ```
 
@@ -64,6 +65,9 @@ python3 scripts/worked_example.py greenhouse:pathai:8696764002
 ```bash
 python3 -m optc.packet_check
 ```
+
+`optc.packet_check` checks the documents, not the agent. It exits 1 if a link is broken or a place is still
+marked for my own writing (it lists them). That is not an evaluation FAIL, which only `optc.evaluate` reports.
 
 The gate (a person). `<id>` is the proposal file the loop printed:
 
@@ -104,7 +108,7 @@ python3 scripts/controlled_failure.py recover
 Other: `touch config/PAUSED` pauses the agent (stop reason `paused`). `rm -rf out/` deletes every run record.
 `python3 -m optc.check out/proposals/<id>.json` runs the independent check on its own.
 
-**Exit codes:** `0` ok · `1` evaluation FAIL · `3` runway halt · `4` other designed stop · `5` check violations ·
+**Exit codes:** `0` ok · `1` evaluation FAIL (`optc.evaluate`), or a broken link or open writing place (`optc.packet_check`) · `3` runway halt · `4` other designed stop · `5` check violations ·
 `6` gate refused · `7` a failure case missed · `8` held-out refused · `9` prediction not committed.
 
 ## What ran, and what did not

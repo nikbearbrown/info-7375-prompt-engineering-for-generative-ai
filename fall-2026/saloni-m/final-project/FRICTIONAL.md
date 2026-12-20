@@ -81,8 +81,9 @@ The reviewer identified weaknesses I had not anticipated, including shared depen
 
 **Evidence:** `9be7fde8` (my three predictions, before the review); `7d6a7367` (review saved unedited,
 [review/claude-review-20261220T233458Z.json](review/claude-review-20261220T233458Z.json), [raw](evidence/raw/11-review-run.txt));
-`f60032e0` (my 12 verdicts, [packet/audit-note.md](packet/audit-note.md#2-the-reviewers-findings-and-my-verdicts)). The clean-clone
-run showed the ledger problem in practice ([STRANGER-RUN.md](STRANGER-RUN.md), `2677e108`).
+`f60032e0` (my 12 verdicts, [packet/audit-note.md](packet/audit-note.md#2-the-reviewers-findings-and-my-verdicts)). Reading the guard's
+code after the clean-clone run showed that a fresh clone starts without the `out/` ledger; no held-out run was tried
+there ([STRANGER-RUN.md](STRANGER-RUN.md)).
 
 **Next step:** make the once-only guard also read the committed `evidence/raw/heldout-ledger.jsonl`, so a fresh clone refuses
 a second held-out run, and add a test for it.

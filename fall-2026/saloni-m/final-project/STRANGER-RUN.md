@@ -29,12 +29,61 @@ macOS (Darwin 25.5.0), Python 3.13.5, git 2.41.0.
 | `python3 scripts/worked_example.py …` | ran, exit 0 |
 | `python3 -m optc.packet_check` | 113 links resolve; exit 1 only because 14 places for my own writing were still open at that commit |
 
-**Found by this run:** a fresh clone has an empty `out/`, so the held-out ledger is not there, and
-`python3 -m optc.evaluate --set heldout` would run again in a clone. The once-only guard holds only in the
-working copy where it first ran. The committed record of the single run is `evidence/raw/heldout-ledger.jsonl`. This is
-audit finding 4, seen in practice.
+**Found by reading the code, not by this run.** The once-only guard in `optc/evaluate.py` looks only for
+`out/eval/heldout-ledger.jsonl`. `out/` is not committed, so a fresh clone starts without that file, and the
+guard would not refuse a held-out run there on that ground. This run did not try a held-out run, so that is
+read from the code, not observed.
 
-SALONI-WRITES: the date and time you ran it, the commit it cloned, which steps passed, anything that failed or confused you, and what you changed in the README because of it. If you also tried the README by eye, as a stranger would, say where a newcomer would get stuck (e.g. which Python is "python3" on Windows, `<id>` placeholders, the gate commands needing a proposal first).
+The committed [evidence/raw/heldout-ledger.jsonl](evidence/raw/heldout-ledger.jsonl) is a record of the one
+held-out run (2026-12-20T23:17:14Z, rules commit `7dc9f6fd`, not passed). The guard does not read it. A held-out
+run in a clone would be a new run, not the original one. Whether it would give the same numbers is untested.
+This is the weakness in audit finding 4 (the ledger lives in deletable `out/`).
+
+### What this run was, and what it was not
+
+*Drafted by Claude at my request from the files named below.*
+
+**This was a clean-clone run, not a stranger usability test.** No one outside the project has run or
+read this README. Everything below comes from the README, `scripts/clean_clone_check.sh` and its saved
+output ([evidence/raw/12-clean-clone-run.txt](evidence/raw/12-clean-clone-run.txt)).
+
+**Who did what.**
+- Claude wrote `scripts/clean_clone_check.sh`, started it on my machine at 2026-12-20T23:44:56Z, saved
+  its output to the evidence folder and committed it (`2677e108`).
+- I asked for the run and authorized the push it cloned from (`e5d8b519`).
+- I did not run the README's commands by hand from a fresh clone.
+
+**What the clean clone covered.** It ran 5 of the README's commands from an empty folder: the unit
+tests, the failure cases, the dev loop, the worked example and the packet check. All exited 0 except
+the packet check, which exited 1 because 14 writing places were still open at that commit.
+
+It did **not** run `python3 -m optc.evaluate --set dev`, any gate command (`show`, `decide`, `export`),
+the live run, the held-out run or the controlled-failure scripts. Whether those work from a fresh clone
+is untested.
+
+### Where a newcomer could get stuck (from the README and the run, not from watching anyone)
+
+1. **The clone command got the wrong branch.** The README's `git clone` had no `--branch`, so it got
+   `main`. On 2026-12-20, `main` did not contain `fall-2026/saloni-m/`, so the README's next command
+   (`cd …/fall-2026/saloni-m/final-project`) would have failed. The clean-clone script avoided this
+   because it names the branch.
+2. **Exit code 1 meant two things.** The README listed exit `1` only as "evaluation FAIL", but
+   `optc.packet_check` also exits 1 when a link is broken or writing places are open (seen in this run).
+   A newcomer could have read that as a failed evaluation.
+3. **The gate placeholders.** The loop prints `proposal: out/proposals/P-….json` (seen in this run), so
+   `<id>` can be found. The fingerprint for `--reviewed` and the `<record>` path for `export` come from
+   gate output that this run never produced. Whether a newcomer can find them is unknown.
+
+**Unknown, because no stranger ran it:** whether `python3` works as written on Windows or on Python
+versions other than 3.13.5; how long setup takes; whether the README makes sense to someone who does
+not know what OPT, a gate or a fingerprint is.
+
+### What changed in the README because of this run
+
+Items 1 and 2 were fixed in the README after this run: the clone command now has
+`--branch saloni-m/final-project` with a note that the folder is not in `main`, and the README now says
+that exit 1 from `optc.packet_check` means a broken link or an open writing place, not an evaluation FAIL.
+The fixed clone command has not been re-run from a fresh clone. Item 3 is unchanged.
 
 ## What a real stranger run would still have to show
 
