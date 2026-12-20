@@ -2,6 +2,8 @@
 
 > **Who wrote what.** Every rule in this file is written by Akshit Verma. Claude Code added the headings, the questions in *italics*, and the boxes marked **[Claude Code] Facts** (on 2026-12-16). Those boxes hold measured facts with their sources and make no decisions. Code and tests are written **from** this contract, after it is signed. A rule changes only through a dated amendment at the end.
 
+> I wrote this contract. On 2026-12-19 I asked Claude Code to review my draft; it flagged issues and recommended options, and I decided on each one and made the changes myself.
+
 **Status:** NOT SIGNED.
 
 ---
