@@ -1,0 +1,689 @@
+{
+  "stop_reason": "completed",
+  "calls": 30,
+  "prompt_version": "v1",
+  "prompt_sha256": "f11e8790b2c745e54ef4baf835beaa58cef8d7186d055ee8345aeac952d71ad6",
+  "incidents": {
+    "abl-06": [
+      {
+        "run": 1,
+        "answer": {
+          "cause": "insufficient_evidence",
+          "cited_lines": [],
+          "reason": "The gateway only reports 503s from the upstream api (lines 13-24), which are symptoms, and the api logs no error showing why it began failing."
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": null,
+          "cause": true,
+          "abstention": true,
+          "passed": true
+        }
+      },
+      {
+        "run": 2,
+        "answer": {
+          "cause": "insufficient_evidence",
+          "cited_lines": [],
+          "reason": "The gateway only shows the api returning 503s (symptoms), and the api logs nothing explaining why, so the underlying cause is not visible in this log."
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": null,
+          "cause": true,
+          "abstention": true,
+          "passed": true
+        }
+      },
+      {
+        "run": 3,
+        "answer": {
+          "cause": "insufficient_evidence",
+          "cited_lines": [],
+          "reason": "The log only shows the gateway receiving 503s from the api and returning 502s, which are symptoms; no api-side line reveals why the api began returning 503 (no database, config, dependency, or resource errors appear)."
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": null,
+          "cause": true,
+          "abstention": true,
+          "passed": true
+        }
+      }
+    ],
+    "abl-07": [
+      {
+        "run": 1,
+        "answer": {
+          "cause": "bad_config",
+          "cited_lines": [
+            7,
+            8
+          ],
+          "reason": "Requests succeeded until the api restarted with its database set to postgres-replica:5432, after which the database was unreachable from startup (line 8), so the later 'no db connection available' errors come from a bad database host rather than an exhausted pool or slow queries."
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": null,
+          "cause": false,
+          "abstention": false,
+          "passed": false
+        }
+      },
+      {
+        "run": 2,
+        "answer": {
+          "cause": "bad_config",
+          "cited_lines": [
+            7,
+            8
+          ],
+          "reason": "Requests succeeded until the api restarted with its database set to postgres-replica:5432 (line 7), and that host was unreachable from startup (line 8), so every later 'no db connection available' 503 and gateway 502 is a symptom of a wrong database host rather than a slow database or an exhausted pool."
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": null,
+          "cause": false,
+          "abstention": false,
+          "passed": false
+        }
+      },
+      {
+        "run": 3,
+        "answer": {
+          "cause": "bad_config",
+          "cited_lines": [
+            7,
+            8
+          ],
+          "reason": "Traffic was healthy until the api restarted pointed at postgres-replica:5432 and could not reach the database at startup; every later 'no db connection available' error follows from that, not from a busy pool."
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": null,
+          "cause": false,
+          "abstention": false,
+          "passed": false
+        }
+      }
+    ],
+    "abl-08": [
+      {
+        "run": 1,
+        "answer": {
+          "cause": "insufficient_evidence",
+          "cited_lines": [],
+          "reason": "The log only shows the gateway getting 502s from the api for POST /checkout (lines 13-28); the api itself logs no error, so the underlying cause is not shown."
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": null,
+          "cause": true,
+          "abstention": true,
+          "passed": true
+        }
+      },
+      {
+        "run": 2,
+        "answer": {
+          "cause": "insufficient_evidence",
+          "cited_lines": [],
+          "reason": "The gateway logs only show the symptom (api returning 502 on POST /checkout while GET /orders keeps succeeding), but the api itself logs nothing about why checkout fails, so no database, config, dependency, or resource cause is visible."
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": null,
+          "cause": true,
+          "abstention": true,
+          "passed": true
+        }
+      },
+      {
+        "run": 3,
+        "answer": {
+          "cause": "insufficient_evidence",
+          "cited_lines": [],
+          "reason": "The log shows only symptoms (the gateway repeatedly receiving 502s from the api for POST /checkout, while GET /orders keeps succeeding), with no api-side error lines that reveal why checkout fails."
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": null,
+          "cause": true,
+          "abstention": true,
+          "passed": true
+        }
+      }
+    ],
+    "abl-09": [
+      {
+        "run": 1,
+        "answer": {
+          "cause": "insufficient_evidence",
+          "cited_lines": [],
+          "reason": "The log shows only symptoms (the api returning 503 to the gateway and slow /report and /orders responses) with no api-side line stating why, such as a pool, database, config, or dependency error."
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": null,
+          "cause": true,
+          "abstention": true,
+          "passed": true
+        }
+      },
+      {
+        "run": 2,
+        "answer": {
+          "cause": "insufficient_evidence",
+          "cited_lines": [],
+          "reason": "The log shows symptoms only (the api returning 503 to the gateway and /report taking about 1500 ms), with no line naming a database, configuration, external dependency, or pool/memory/disk limit as the cause."
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": null,
+          "cause": true,
+          "abstention": true,
+          "passed": true
+        }
+      },
+      {
+        "run": 3,
+        "answer": {
+          "cause": "insufficient_evidence",
+          "cited_lines": [],
+          "reason": "The gateway logs upstream 503s and the api shows slow /report and /orders responses, but no line names the underlying cause (no database timeout, config error, external dependency failure, or pool/memory/disk exhaustion message), so these are only symptoms."
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": null,
+          "cause": true,
+          "abstention": true,
+          "passed": true
+        }
+      }
+    ],
+    "abl-10": [
+      {
+        "run": 1,
+        "answer": {
+          "cause": "insufficient_evidence",
+          "cited_lines": [],
+          "reason": "The log only shows symptoms (the gateway receiving 503s from the api, then 502s and slow ~1.9 s recoveries) with no line from the api revealing why it returned 503, such as a database, pool, config, or downstream error."
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": null,
+          "cause": true,
+          "abstention": true,
+          "passed": true
+        }
+      },
+      {
+        "run": 2,
+        "answer": {
+          "cause": "insufficient_evidence",
+          "cited_lines": [],
+          "reason": "The log only shows the gateway receiving 503s from the api and later slow api responses, but no line shows why the api was failing (no database, pool, config, or external-service messages)."
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": null,
+          "cause": true,
+          "abstention": true,
+          "passed": true
+        }
+      },
+      {
+        "run": 3,
+        "answer": {
+          "cause": "insufficient_evidence",
+          "cited_lines": [],
+          "reason": "The log only shows symptoms (api returning 503s to the gateway, 502s after retries, then slow ~1.9 s recoveries) with no line from the api or any backend revealing why it was unavailable, such as a database, pool, config, or external-service error."
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": null,
+          "cause": true,
+          "abstention": true,
+          "passed": true
+        }
+      }
+    ],
+    "ho-06": [
+      {
+        "run": 1,
+        "answer": {
+          "cause": "db_slow",
+          "cited_lines": [
+            13,
+            16,
+            19,
+            20,
+            25
+          ],
+          "reason": "The api's database queries are being canceled by the statement timeout after about 2000 ms, and the gateway 502s are only downstream symptoms of those db timeouts."
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": true,
+          "cause": true,
+          "abstention": null,
+          "passed": true
+        }
+      },
+      {
+        "run": 2,
+        "answer": {
+          "cause": "db_slow",
+          "cited_lines": [
+            13,
+            16,
+            19,
+            20,
+            25
+          ],
+          "reason": "The api's database queries are repeatedly canceled by statement timeout after about 2000 ms, and the gateway 502s are downstream symptoms of those slow queries."
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": true,
+          "cause": true,
+          "abstention": null,
+          "passed": true
+        }
+      },
+      {
+        "run": 3,
+        "answer": {
+          "cause": "db_slow",
+          "cited_lines": [
+            13,
+            16,
+            19,
+            20,
+            25
+          ],
+          "reason": "The api's database queries are being canceled by the statement timeout after about 2000 ms, and the gateway 502s are only downstream symptoms of those failures."
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": true,
+          "cause": true,
+          "abstention": null,
+          "passed": true
+        }
+      }
+    ],
+    "ho-07": [
+      {
+        "run": 1,
+        "answer": {
+          "cause": "bad_config",
+          "cited_lines": [
+            7,
+            8,
+            9,
+            10,
+            15
+          ],
+          "reason": "The api is configured to use database host 'postgres-replica' (line 7), and every connection attempt fails because that hostname cannot be resolved (Name or service not known), so the pool never gets a connection and requests return 503."
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": true,
+          "cause": true,
+          "abstention": null,
+          "passed": true
+        }
+      },
+      {
+        "run": 2,
+        "answer": {
+          "cause": "bad_config",
+          "cited_lines": [
+            7,
+            8,
+            9,
+            10,
+            15
+          ],
+          "reason": "The api is configured to use database host 'postgres-replica', which repeatedly fails DNS resolution ('Name or service not known'), so no pool connection is ever made and every request returns 503."
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": true,
+          "cause": true,
+          "abstention": null,
+          "passed": true
+        }
+      },
+      {
+        "run": 3,
+        "answer": {
+          "cause": "bad_config",
+          "cited_lines": [
+            7,
+            8,
+            9,
+            14,
+            35
+          ],
+          "reason": "The api is configured to use database host 'postgres-replica', which does not resolve (Name or service not known), so no connection can ever be made and every request fails with 503/502."
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": true,
+          "cause": true,
+          "abstention": null,
+          "passed": true
+        }
+      }
+    ],
+    "ho-08": [
+      {
+        "run": 1,
+        "answer": {
+          "cause": "dependency_failure",
+          "cited_lines": [
+            21,
+            22,
+            29,
+            30,
+            35
+          ],
+          "reason": "The external card processor behind the payments service is taking 5.0 s per charge, well past the api's 2.0 s payments timeout, so every POST /checkout times out and returns 502 while GET /orders stays healthy."
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": true,
+          "cause": true,
+          "abstention": null,
+          "passed": true
+        }
+      },
+      {
+        "run": 2,
+        "answer": {
+          "cause": "dependency_failure",
+          "cited_lines": [
+            13,
+            21,
+            22,
+            29,
+            35
+          ],
+          "reason": "The external card processor takes 5.0 s per charge (lines 21, 22, 29, 35), so the api's payments call times out at 2.0 s (line 13) and checkout returns 502, while GET /orders stays healthy."
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": true,
+          "cause": true,
+          "abstention": null,
+          "passed": true
+        }
+      },
+      {
+        "run": 3,
+        "answer": {
+          "cause": "dependency_failure",
+          "cited_lines": [
+            21,
+            22,
+            29,
+            30,
+            35
+          ],
+          "reason": "The external card processor behind the payments service takes 5.0 s per charge, which exceeds the api's 2.0 s payments timeout and causes every POST /checkout to fail with a 502."
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": true,
+          "cause": true,
+          "abstention": null,
+          "passed": true
+        }
+      }
+    ],
+    "ho-09": [
+      {
+        "run": 1,
+        "answer": {
+          "cause": "resource_exhaustion",
+          "cited_lines": [
+            15,
+            16,
+            17,
+            18,
+            23
+          ],
+          "reason": "The api's database connection pool ran out, so requests failed with 'no db connection available: couldn't get a connection after 1.00 sec', and the gateway 502s are downstream symptoms of that."
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": true,
+          "cause": true,
+          "abstention": null,
+          "passed": true
+        }
+      },
+      {
+        "run": 2,
+        "answer": {
+          "cause": "resource_exhaustion",
+          "cited_lines": [
+            15,
+            16,
+            17,
+            18,
+            23
+          ],
+          "reason": "The api repeatedly fails with 'no db connection available: couldn't get a connection after 1.00 sec', which means the database connection pool was exhausted; the gateway 502s are downstream symptoms of that."
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": true,
+          "cause": true,
+          "abstention": null,
+          "passed": true
+        }
+      },
+      {
+        "run": 3,
+        "answer": {
+          "cause": "resource_exhaustion",
+          "cited_lines": [
+            15,
+            16,
+            17,
+            18,
+            23
+          ],
+          "reason": "The api repeatedly fails with 'no db connection available: couldn't get a connection after 1.00 sec', which shows the database connection pool is exhausted, and the gateway 502s are only downstream symptoms of it."
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": true,
+          "cause": true,
+          "abstention": null,
+          "passed": true
+        }
+      }
+    ],
+    "ho-10": [
+      {
+        "run": 1,
+        "answer": {
+          "cause": "db_slow",
+          "cited_lines": [
+            13,
+            14,
+            16,
+            19,
+            22
+          ],
+          "reason": "Database process 131 holds a lock on the orders table, so SELECT and INSERT queries queue behind it and hit the statement timeout, which the api returns as 503s and the gateway as 502s."
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": true,
+          "cause": true,
+          "abstention": null,
+          "passed": true
+        }
+      },
+      {
+        "run": 2,
+        "answer": {
+          "cause": "db_slow",
+          "cited_lines": [
+            13,
+            14,
+            16,
+            19,
+            22
+          ],
+          "reason": "Queries on the orders table wait on a lock held by process 131 until the database cancels them with statement timeouts, which surface as API 503s and gateway 502s."
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": true,
+          "cause": true,
+          "abstention": null,
+          "passed": true
+        }
+      },
+      {
+        "run": 3,
+        "answer": {
+          "cause": "db_slow",
+          "cited_lines": [
+            13,
+            14,
+            16,
+            22,
+            99
+          ],
+          "reason": "Process 131 holds a lock on the orders table, so SELECTs and INSERTs queue behind it and hit the statement timeout. The api 503s and gateway 502s follow from that."
+        },
+        "contract_broken": false,
+        "retries": 0,
+        "error": null,
+        "check": {
+          "grounding": true,
+          "support": true,
+          "cause": true,
+          "abstention": null,
+          "passed": true
+        }
+      }
+    ]
+  },
+  "review": {
+    "abl-06": [
+      "a run said not enough evidence"
+    ],
+    "abl-07": [
+      "the checker failed a run"
+    ],
+    "abl-08": [
+      "a run said not enough evidence"
+    ],
+    "abl-09": [
+      "a run said not enough evidence"
+    ],
+    "abl-10": [
+      "a run said not enough evidence"
+    ],
+    "ho-06": [],
+    "ho-07": [],
+    "ho-08": [],
+    "ho-09": [],
+    "ho-10": []
+  }
+}

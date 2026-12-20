@@ -1,0 +1,27 @@
+{
+ "what": "a diagnosis made after the score, not a new score: which rule flagged which good row of the held-out clean copy",
+ "set": "yellow-2025-02",
+ "scored_result": "approved/2026-12-17_202751_controlled-failure-rerun/heldout-yellow-2025-02.json",
+ "checks_sha256": "c4a8a1f65dc7b11f6abc8713d1979640f65e728e720996536c3a2d00dccf8a3a",
+ "flagged_rows": 1,
+ "flagged": [
+  {
+   "row": 2192,
+   "rules": [
+    {
+     "column": "trip_distance",
+     "check": "trip_distance_plausible_max",
+     "value": "1702.33"
+    }
+   ],
+   "values": {
+    "tpep_pickup_datetime": "2025-02-04T11:13:17",
+    "tpep_dropoff_datetime": "2025-02-04T11:42:33",
+    "passenger_count": 1,
+    "trip_distance": 1702.33,
+    "fare_amount": 38.7
+   }
+  }
+ ],
+ "diagnosed": "2026-12-17T21:14:12-05:00"
+}

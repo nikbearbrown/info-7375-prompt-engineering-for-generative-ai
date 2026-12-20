@@ -1,0 +1,16 @@
+Dev regression check after the audit fixes (2026-12-17)
+Repository HEAD before the fix commit: 70bc0bcc37d53a2c3978205783a812a1705fbde3 (fixes uncommitted in the working tree at run time)
+Fresh runs: uv run python scripts/eval_mini.py --split dev --policy v1|v2 --out-dir <scratch folder>
+Compared with: evidence/scout/eval/dev_* (v1, 2189c2d) and dev_v2_* (v2, d050394)
+Ignored: per-query column(s) ['run_id'] (new timestamped run folders); summary meta keys ['created_utc', 'git', 'seconds']
+
+Scout v1: 42 queries; columns identical=True; differing per-query cells=0; summary block identical=True
+  hit rate 22/42; false-sufficient 17/39; exit codes {'EVIDENCE_SUFFICIENT': 39, 'ABSTAIN_NO_EVIDENCE': 1, 'ABSTAIN_BUDGET': 2}
+  meta keys that differ (informational, not results): ['policy_version', 'verifier']
+Scout v2: 42 queries; columns identical=True; differing per-query cells=0; summary block identical=True
+  hit rate 26/42; false-sufficient 11/37; exit codes {'ABSTAIN_NO_EVIDENCE': 5, 'EVIDENCE_SUFFICIENT': 37}
+  meta keys that differ (informational, not results): none
+
+RESULT: no substantive difference; dev results are identical
+
+Note: the v1 meta difference is that the committed v1 dev file (2189c2d) was written before the --policy option existed, so it has no policy_version or verifier keys; the fresh run records them (v1). It is metadata, not a result.

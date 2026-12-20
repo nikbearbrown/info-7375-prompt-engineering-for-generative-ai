@@ -1,0 +1,185 @@
+{
+ "run_id": "live-3",
+ "labels_sha256": "21bdc5f56cd311defe85357b86d4c84b0204624fdff95757143fa91bbcba2f03",
+ "verdicts_stop": "done",
+ "pass_line": {
+  "apply_verdicts": 0,
+  "right": 0,
+  "proportion": null,
+  "wilson95": null,
+  "result": "cannot judge",
+  "definition": "right = at least one posting the code qualified is labeled 'yes' in my pass 2, which covers CONTRACT §9's title, seniority, years, location and exclusion conditions; §9's 'real' and 'on the company's own board' rest on my G1 approval of the board, not on a posting label",
+  "per_company": []
+ },
+ "company_agreement": {
+  "agree": 29,
+  "of": 30,
+  "wilson95": [
+   0.833,
+   0.994
+  ],
+  "constant_baseline": {
+   "verdict": "NETWORK",
+   "agree": 27
+  },
+  "confusion_label_by_code": {
+   "APPLY-TAILOR": {
+    "NETWORK": 1
+   },
+   "SKIP": {
+    "SKIP": 2
+   },
+   "NETWORK": {
+    "NETWORK": 27
+   }
+  }
+ },
+ "posting_agreement": {
+  "agree": 677,
+  "of": 679,
+  "wilson95": [
+   0.989,
+   0.999
+  ],
+  "both_yes": 0,
+  "both_no": 677,
+  "i_yes_code_no": 2,
+  "i_no_code_yes": 0,
+  "code_misses_by_rule": {
+   "title": 2
+  },
+  "disagreements": [
+   {
+    "posting_id": "greenhouse:figma:6238480004",
+    "company": "FIGMA INC",
+    "title": "Applied Data Researcher",
+    "mine": true,
+    "code": false,
+    "code_failed_on": "title",
+    "my_reason": null
+   },
+   {
+    "posting_id": "greenhouse:figma:6180172004",
+    "company": "FIGMA INC",
+    "title": "Security Scientist",
+    "mine": true,
+    "code": false,
+    "code_failed_on": "title",
+    "my_reason": null
+   }
+  ],
+  "labels_without_a_saved_posting": [],
+  "checked_in_full": {
+   "agree": 30,
+   "of": 32,
+   "wilson95": [
+    0.799,
+    0.983
+   ]
+  }
+ },
+ "coverage": {
+  "dev": {
+   "companies": 123,
+   "with_a_proposed_board": 64,
+   "with_an_approved_board": 54,
+   "verdicts": {
+    "NETWORK": 63,
+    "MANUAL-CHECK": 57,
+    "APPLY-TAILOR": 3
+   }
+  },
+  "heldout": {
+   "companies": 30,
+   "with_a_proposed_board": 17,
+   "with_an_approved_board": 15,
+   "verdicts": {
+    "NETWORK": 28,
+    "SKIP": 2
+   }
+  }
+ },
+ "apply_source": {
+  "from_R": 2,
+  "from_H_only": 1
+ },
+ "llm_second_opinion": {
+  "companies_sent": 17,
+  "disagreed": 0,
+  "rate": 0.0,
+  "companies": []
+ },
+ "unresolved_audit": {
+  "checked": 14,
+  "could_not_check": 6,
+  "missed_boards": 5,
+  "wilson95": [
+   0.163,
+   0.612
+  ],
+  "pool": 69,
+  "estimated_missed_in_pool": [
+   11.2,
+   42.2
+  ],
+  "missed": [
+   {
+    "company": "MANGO TECHNOLOGIES INC",
+    "board_url": "https://jobs.ashbyhq.com/clickup",
+    "proposed_in_this_run": false
+   },
+   {
+    "company": "DEEPFRAUD TECHNOLOGIES INC",
+    "board_url": "https://job-boards.greenhouse.io/evolutioniq",
+    "proposed_in_this_run": false
+   },
+   {
+    "company": "WATERSHED TECHNOLOGY INC",
+    "board_url": "https://jobs.ashbyhq.com/watershed",
+    "proposed_in_this_run": true,
+    "proposed_url": "https://jobs.ashbyhq.com/watershed",
+    "my_g1": "refuse",
+    "postings_at_fetch": 41
+   },
+   {
+    "company": "FUELCOMM INC",
+    "board_url": "https://job-boards.greenhouse.io/stackline",
+    "proposed_in_this_run": false
+   },
+   {
+    "company": "COURSERA INC",
+    "board_url": "https://job-boards.greenhouse.io/coursera",
+    "proposed_in_this_run": true,
+    "proposed_url": "https://boards.greenhouse.io/coursera",
+    "my_g1": "refuse",
+    "postings_at_fetch": 0
+   }
+  ],
+  "never_proposed": {
+   "count": 3,
+   "wilson95": [
+    0.076,
+    0.476
+   ],
+   "estimated_in_pool": [
+    5.2,
+    32.8
+   ]
+  }
+ },
+ "does_not_work_checks": {
+  "checks": {
+   "every APPLY traces to a filing or H entry, a board URL and a SHA-256": true,
+   "no APPLY from a board I didn't approve": true,
+   "no APPLY posting in a listed excluded location": true,
+   "no contact detail in SponsorScout's own outputs": true,
+   "replay of the run gives done": true,
+   "APPLY precision not below 9 in 10": null
+  },
+  "untraced": [],
+  "unapproved": [],
+  "excluded_location_postings": [],
+  "contact_detail_hits": [],
+  "controlled_failure": "reported in experiments/CONTROLLED_FAILURE.md"
+ }
+}

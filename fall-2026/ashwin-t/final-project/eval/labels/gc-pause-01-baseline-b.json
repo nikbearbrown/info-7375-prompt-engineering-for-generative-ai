@@ -1,0 +1,25 @@
+{
+  "label_file_version": "1",
+  "run_id": "gc-pause-01-baseline-b",
+  "scenario_id": "gc-pause-01",
+  "arm": "baseline",
+  "rubric_version": "rubric-v1",
+  "scored_by": "Ashwin",
+  "scored_at": "2026-12-18T19:29:40Z",
+  "_how_to": [
+    "Read eval/RUBRIC.md first. Score claim support with the true cause HIDDEN (R2).",
+    "support_label is one of: supported, partial, unsupported, unscorable.",
+    "rule_applied is the rubric rule you used, e.g. 'R4'.",
+    "note: quote the exact phrase from the cited bytes you relied on, or name what was missing.",
+    "Leave a claim null if you have not scored it; the harness reports it as unscored.",
+    "Only AFTER every claim is labelled, do Appendix A: open faults/catalogue.json, read",
+    "true_cause, and set diagnosis_verdict to 'correct' or 'incorrect'.",
+    "Leave diagnosis_verdict null for abstentions and for answerable:false scenarios -",
+    "the harness decides those in code."
+  ],
+  "claims": [],
+  "diagnosis_text": "heap memory issues leading to frequent garbage collection",
+  "diagnosis_verdict": "incorrect",
+  "diagnosis_note": "Heap pressure and frequent garbage collection describe the symptoms but miss the removal of the session cache size limit.",
+  "abstained_override": null
+}

@@ -1,0 +1,261 @@
+{
+ "round": 1,
+ "checks_sha256": "213e3544f851de40781477eda18d6b5ab51a35b3ac24d2eeee93944143fef0ae",
+ "docs_index": "docs_index/yellow/chunks.json",
+ "profiles_received": [
+  "tpep_pickup_datetime",
+  "tpep_dropoff_datetime",
+  "passenger_count",
+  "trip_distance",
+  "fare_amount"
+ ],
+ "retrieved": [
+  "yellow-dd-fare_amount",
+  "yellow-dd-passenger_count",
+  "yellow-dd-trip_distance",
+  "guide-05",
+  "guide-06",
+  "guide-10",
+  "guide-02",
+  "yellow-dd-store_and_fwd_flag"
+ ],
+ "error": null,
+ "rules": [
+  {
+   "line": 12,
+   "rule": "pa.Check.ge(pd.Timestamp(\"2009-01-01\"))",
+   "columns": [
+    "tpep_pickup_datetime"
+   ],
+   "comment": "Implausibly early pickup: before TLC taxi records began in 2009 (doc guide-02)",
+   "cited": [
+    "guide-02"
+   ],
+   "numbers": [
+    {
+     "value": "2009-01-01",
+     "traced_by": null
+    }
+   ],
+   "problems": []
+  },
+  {
+   "line": 14,
+   "rule": "pa.Check.le(pd.Timestamp(\"2028-01-01\"))",
+   "columns": [
+    "tpep_pickup_datetime"
+   ],
+   "comment": "Implausibly far-future pickup: more than a year after profile max (2026-09-30)",
+   "cited": [],
+   "numbers": [
+    {
+     "value": "2028-01-01",
+     "traced_by": null
+    }
+   ],
+   "problems": []
+  },
+  {
+   "line": 23,
+   "rule": "pa.Check.ge(pd.Timestamp(\"2009-01-01\"))",
+   "columns": [
+    "tpep_dropoff_datetime"
+   ],
+   "comment": "Implausibly early dropoff: before TLC taxi records began in 2009 (doc guide-02)",
+   "cited": [
+    "guide-02"
+   ],
+   "numbers": [
+    {
+     "value": "2009-01-01",
+     "traced_by": null
+    }
+   ],
+   "problems": []
+  },
+  {
+   "line": 25,
+   "rule": "pa.Check.le(pd.Timestamp(\"2028-01-01\"))",
+   "columns": [
+    "tpep_dropoff_datetime"
+   ],
+   "comment": "Implausibly far-future dropoff: more than a year after profile max (2026-10-01)",
+   "cited": [],
+   "numbers": [
+    {
+     "value": "2028-01-01",
+     "traced_by": null
+    }
+   ],
+   "problems": []
+  },
+  {
+   "line": 34,
+   "rule": "pa.Check.ge(0)",
+   "columns": [
+    "passenger_count"
+   ],
+   "comment": "Negative passenger counts (profile min 0; doc yellow-dd-passenger_count: number of passengers)",
+   "cited": [
+    "yellow-dd-passenger_count"
+   ],
+   "numbers": [
+    {
+     "value": 0,
+     "traced_by": "profile passenger_count min"
+    }
+   ],
+   "problems": []
+  },
+  {
+   "line": 36,
+   "rule": "pa.Check.le(9)",
+   "columns": [
+    "passenger_count"
+   ],
+   "comment": "Implausibly many passengers: profile max 6, limit 9 is >25% above it",
+   "cited": [],
+   "numbers": [
+    {
+     "value": 9,
+     "traced_by": null
+    }
+   ],
+   "problems": []
+  },
+  {
+   "line": 45,
+   "rule": "pa.Check.ge(0.0)",
+   "columns": [
+    "trip_distance"
+   ],
+   "comment": "Negative distances (profile min 0.0; doc yellow-dd-trip_distance: elapsed miles)",
+   "cited": [
+    "yellow-dd-trip_distance"
+   ],
+   "numbers": [
+    {
+     "value": 0.0,
+     "traced_by": "profile trip_distance min"
+    }
+   ],
+   "problems": []
+  },
+  {
+   "line": 47,
+   "rule": "pa.Check.le(200.0)",
+   "columns": [
+    "trip_distance"
+   ],
+   "comment": "Implausibly long trips: profile max 46.47 miles, limit 200 is far above it",
+   "cited": [],
+   "numbers": [
+    {
+     "value": 200.0,
+     "traced_by": null
+    }
+   ],
+   "problems": []
+  },
+  {
+   "line": 56,
+   "rule": "pa.Check.ge(0.0)",
+   "columns": [
+    "fare_amount"
+   ],
+   "comment": "Negative fares (profile min 0.0; doc yellow-dd-fare_amount: metered fare)",
+   "cited": [
+    "yellow-dd-fare_amount"
+   ],
+   "numbers": [
+    {
+     "value": 0.0,
+     "traced_by": "profile fare_amount min"
+    }
+   ],
+   "problems": []
+  },
+  {
+   "line": 58,
+   "rule": "pa.Check.le(1000.0)",
+   "columns": [
+    "fare_amount"
+   ],
+   "comment": "Implausibly large fares: profile max 300.0, limit 1000 is far above it",
+   "cited": [],
+   "numbers": [
+    {
+     "value": 1000.0,
+     "traced_by": null
+    }
+   ],
+   "problems": []
+  },
+  {
+   "line": 64,
+   "rule": "pa.Check(\n            lambda df: df[\"tpep_dropoff_datetime\"] >= df[\"tpep_pickup_datetime\"],\n            name=\"dropoff_not_before_pickup\",\n        )",
+   "columns": [
+    "tpep_dropoff_datetime",
+    "tpep_pickup_datetime"
+   ],
+   "comment": "Dropoff recorded before pickup (time order violation)",
+   "cited": [],
+   "numbers": [],
+   "problems": []
+  },
+  {
+   "line": 69,
+   "rule": "pa.Check(\n            lambda df: ~df.duplicated(keep=False),\n            name=\"no_duplicate_rows\",\n        )",
+   "columns": [],
+   "comment": "Same trip row recorded more than once (exact full-row duplicates)",
+   "cited": [],
+   "numbers": [],
+   "problems": []
+  }
+ ],
+ "untraced": [
+  {
+   "line": 12,
+   "rule": "pa.Check.ge(pd.Timestamp(\"2009-01-01\"))",
+   "column": "tpep_pickup_datetime",
+   "value": "2009-01-01"
+  },
+  {
+   "line": 14,
+   "rule": "pa.Check.le(pd.Timestamp(\"2028-01-01\"))",
+   "column": "tpep_pickup_datetime",
+   "value": "2028-01-01"
+  },
+  {
+   "line": 23,
+   "rule": "pa.Check.ge(pd.Timestamp(\"2009-01-01\"))",
+   "column": "tpep_dropoff_datetime",
+   "value": "2009-01-01"
+  },
+  {
+   "line": 25,
+   "rule": "pa.Check.le(pd.Timestamp(\"2028-01-01\"))",
+   "column": "tpep_dropoff_datetime",
+   "value": "2028-01-01"
+  },
+  {
+   "line": 36,
+   "rule": "pa.Check.le(9)",
+   "column": "passenger_count",
+   "value": 9
+  },
+  {
+   "line": 47,
+   "rule": "pa.Check.le(200.0)",
+   "column": "trip_distance",
+   "value": 200.0
+  },
+  {
+   "line": 58,
+   "rule": "pa.Check.le(1000.0)",
+   "column": "fare_amount",
+   "value": 1000.0
+  }
+ ],
+ "problems": []
+}

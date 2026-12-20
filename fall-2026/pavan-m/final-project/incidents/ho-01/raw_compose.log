@@ -1,0 +1,51 @@
+api-1       | 2026-12-15T15:18:36.639382639Z INFO POST /checkout 201 in 20 ms
+api-1       | 2026-12-15T15:18:36.639657305Z INFO POST /checkout 201 in 20 ms
+api-1       | 2026-12-15T15:18:36.655506514Z INFO GET /orders 200 in 0 ms
+api-1       | 2026-12-15T15:18:36.657246055Z INFO GET /orders 200 in 0 ms
+gateway-1   | 2026-12-15T15:18:36.640814180Z INFO POST /checkout -> 201
+payments-1  | 2026-12-15T15:18:36.636118097Z INFO charge ok
+gateway-1   | 2026-12-15T15:18:36.641008097Z INFO POST /checkout -> 201
+api-1       | 2026-12-15T15:18:36.668720055Z INFO GET /orders 200 in 0 ms
+api-1       | 2026-12-15T15:18:36.670159555Z INFO GET /orders 200 in 0 ms
+api-1       | 2026-12-15T15:18:39.788045043Z ERROR POST /checkout 503 after 2010 ms: db query canceled: canceling statement due to statement timeout
+payments-1  | 2026-12-15T15:18:36.636487389Z INFO charge ok
+api-1       | 2026-12-15T15:18:39.788783334Z ERROR POST /checkout 503 after 2011 ms: db query canceled: canceling statement due to statement timeout
+api-1       | 2026-12-15T15:18:41.818761669Z ERROR POST /checkout 503 after 2020 ms: db query canceled: canceling statement due to statement timeout
+gateway-1   | 2026-12-15T15:18:36.656155180Z INFO GET /orders -> 200
+api-1       | 2026-12-15T15:18:41.820145377Z ERROR POST /checkout 503 after 2022 ms: db query canceled: canceling statement due to statement timeout
+gateway-1   | 2026-12-15T15:18:36.657776305Z INFO GET /orders -> 200
+gateway-1   | 2026-12-15T15:18:36.669329430Z INFO GET /orders -> 200
+gateway-1   | 2026-12-15T15:18:36.670714722Z INFO GET /orders -> 200
+gateway-1   | 2026-12-15T15:18:39.790722584Z WARNING upstream api returned 503 for POST /checkout (attempt 1/3)
+gateway-1   | 2026-12-15T15:18:39.790907876Z WARNING upstream api returned 503 for POST /checkout (attempt 1/3)
+gateway-1   | 2026-12-15T15:18:41.827789960Z WARNING upstream api returned 503 for POST /checkout (attempt 2/3)
+payments-1  | 2026-12-15T15:18:37.784379083Z INFO charge ok
+gateway-1   | 2026-12-15T15:18:41.829030544Z WARNING upstream api returned 503 for POST /checkout (attempt 2/3)
+payments-1  | 2026-12-15T15:18:37.784448333Z INFO charge ok
+gateway-1   | 2026-12-15T15:18:43.869279420Z WARNING upstream api returned 503 for POST /checkout (attempt 3/3)
+payments-1  | 2026-12-15T15:18:39.804022293Z INFO charge ok
+api-1       | 2026-12-15T15:18:43.863918253Z ERROR POST /checkout 503 after 2018 ms: db query canceled: canceling statement due to statement timeout
+payments-1  | 2026-12-15T15:18:39.804080334Z INFO charge ok
+payments-1  | 2026-12-15T15:18:41.856787794Z INFO charge ok
+gateway-1   | 2026-12-15T15:18:43.869386003Z WARNING upstream api returned 503 for POST /checkout (attempt 3/3)
+payments-1  | 2026-12-15T15:18:41.856834627Z INFO charge ok
+gateway-1   | 2026-12-15T15:18:43.869595586Z ERROR POST /checkout -> 502 Bad Gateway after 3 attempt(s)
+gateway-1   | 2026-12-15T15:18:43.870740461Z ERROR POST /checkout -> 502 Bad Gateway after 3 attempt(s)
+gateway-1   | 2026-12-15T15:18:45.910851545Z WARNING upstream api returned 503 for GET /orders (attempt 1/3)
+api-1       | 2026-12-15T15:18:43.864311086Z ERROR POST /checkout 503 after 2021 ms: db query canceled: canceling statement due to statement timeout
+api-1       | 2026-12-15T15:18:45.908425337Z ERROR GET /orders 503 after 2001 ms: db query canceled: canceling statement due to statement timeout
+api-1       | 2026-12-15T15:18:45.909240129Z ERROR GET /orders 503 after 2003 ms: db query canceled: canceling statement due to statement timeout
+api-1       | 2026-12-15T15:18:47.926039171Z ERROR GET /orders 503 after 2003 ms: db query canceled: canceling statement due to statement timeout
+api-1       | 2026-12-15T15:18:47.926637921Z ERROR GET /orders 503 after 2003 ms: db query canceled: canceling statement due to statement timeout
+gateway-1   | 2026-12-15T15:18:45.911152087Z WARNING upstream api returned 503 for GET /orders (attempt 1/3)
+gateway-1   | 2026-12-15T15:18:47.927669880Z WARNING upstream api returned 503 for GET /orders (attempt 2/3)
+gateway-1   | 2026-12-15T15:18:47.927936713Z WARNING upstream api returned 503 for GET /orders (attempt 2/3)
+gateway-1   | 2026-12-15T15:18:49.946584922Z WARNING upstream api returned 503 for GET /orders (attempt 3/3)
+gateway-1   | 2026-12-15T15:18:49.946646756Z ERROR GET /orders -> 502 Bad Gateway after 3 attempt(s)
+gateway-1   | 2026-12-15T15:18:49.946990589Z WARNING upstream api returned 503 for GET /orders (attempt 3/3)
+gateway-1   | 2026-12-15T15:18:49.946997756Z ERROR GET /orders -> 502 Bad Gateway after 3 attempt(s)
+gateway-1   | 2026-12-15T15:18:51.911695298Z INFO GET /orders -> 200
+api-1       | 2026-12-15T15:18:49.939230172Z ERROR GET /orders 503 after 2002 ms: db query canceled: canceling statement due to statement timeout
+api-1       | 2026-12-15T15:18:49.939804839Z ERROR GET /orders 503 after 2003 ms: db query canceled: canceling statement due to statement timeout
+api-1       | 2026-12-15T15:18:51.910227090Z WARNING slow query: SELECT orders took 1943 ms
+api-1       | 2026-12-15T15:18:51.910315715Z INFO GET /orders 200 in 1943 ms

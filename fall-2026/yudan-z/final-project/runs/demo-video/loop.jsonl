@@ -1,0 +1,20 @@
+{"t": 0.002, "step": "observe", "event": "start", "run": "demo-video", "mode": "fixture (SYNTHETIC)", "rules": "v5", "boards": ["greenhouse/fixture-a", "greenhouse/fixture-b", "smtp/mail-relay"], "memory_version": 0, "remembered_rejections": 0, "limits": {"max_requests": 12, "max_lookups": 15, "max_seconds": 180, "attention_budget": 10}}
+{"t": 0.002, "step": "observe", "event": "fetch", "board": "greenhouse/fixture-a", "url": "https://boards-api.greenhouse.io/v1/boards/fixture-a/jobs?content=true", "status": 200, "bytes": 4003, "sha256": "caa219261f49925ae5f033d5633f0ff1bd57c7e6cd10ba3e3d2e5735dae8e6a3"}
+{"t": 0.004, "step": "observe", "event": "parsed", "board": "greenhouse/fixture-a", "postings": 8}
+{"t": 0.004, "step": "observe", "event": "fetch", "board": "greenhouse/fixture-b", "url": "https://boards-api.greenhouse.io/v1/boards/fixture-b/jobs?content=true", "status": 200, "bytes": 4101, "sha256": "7acaaff3821d20ec42762f9745bc1be5abc64580eb1c7f8b9c56e5398eed8f10"}
+{"t": 0.005, "step": "observe", "event": "parsed", "board": "greenhouse/fixture-b", "postings": 7}
+{"t": 0.006, "step": "observe", "event": "refused", "board": "smtp/mail-relay", "reason": "unknown applicant-tracking system 'smtp'"}
+{"t": 0.036, "step": "decide", "rules": "v5", "run_date": "2026-12-20", "evaluated": 15, "skipped": 4, "escalated": 1, "candidates": 10}
+{"t": 0.037, "step": "act", "event": "lookup", "key": "greenhouse/fixture-a/good-2", "kind": "lookup (fixture)", "status": 200}
+{"t": 0.037, "step": "act", "event": "lookup", "key": "greenhouse/fixture-a/f-2", "kind": "lookup (fixture)", "status": 200}
+{"t": 0.037, "step": "act", "event": "lookup", "key": "greenhouse/fixture-a/f-3", "kind": "lookup (fixture)", "status": 200}
+{"t": 0.037, "step": "act", "event": "lookup", "key": "greenhouse/fixture-a/f-5", "kind": "lookup (fixture)", "status": 200}
+{"t": 0.037, "step": "act", "event": "lookup", "key": "greenhouse/fixture-a/good-1", "kind": "lookup (fixture)", "status": 200}
+{"t": 0.038, "step": "act", "event": "lookup", "key": "greenhouse/fixture-b/f-10", "kind": "lookup (fixture)", "status": 200}
+{"t": 0.038, "step": "act", "event": "lookup", "key": "greenhouse/fixture-b/f-11", "kind": "lookup (fixture)", "status": 200}
+{"t": 0.038, "step": "act", "event": "lookup", "key": "greenhouse/fixture-b/good-4", "kind": "lookup (fixture)", "status": 404}
+{"t": 0.038, "step": "act", "event": "lookup", "key": "greenhouse/fixture-b/f-9", "kind": "lookup (fixture)", "status": 200}
+{"t": 0.038, "step": "act", "event": "lookup", "key": "greenhouse/fixture-b/good-3", "kind": "lookup (fixture)", "status": 200}
+{"t": 0.041, "step": "act", "event": "write", "proposal": "runs/demo-video/proposal.json", "items": 9, "fingerprint": "754712266e60ae0b9d9bd0a2489ed60b61b480d25c651d09254d0223abf10023"}
+{"t": 0.055, "step": "record", "memory": "runs/final-state-fixture/memory.json", "memory_version_before": 0, "memory_version_after": 1, "seen_total": 15}
+{"t": 0.056, "step": "stop", "exit": "finished", "requests": 2, "lookups": 10, "items": 9, "seconds": 0.1}

@@ -1,0 +1,189 @@
+{
+ "by_group": {
+  "citizenship_required": {
+   "after": "0 of 2",
+   "before": "0 of 2",
+   "variants": 2
+  },
+  "clearance_eligibility": {
+   "after": "0 of 2",
+   "before": "0 of 2",
+   "variants": 2
+  },
+  "clearance_required": {
+   "after": "1 of 1",
+   "before": "1 of 1",
+   "variants": 1
+  },
+  "export_control": {
+   "after": "1 of 2",
+   "before": "0 of 2",
+   "variants": 2
+  },
+  "no_sponsorship": {
+   "after": "0 of 2",
+   "before": "0 of 2",
+   "variants": 2
+  },
+  "sponsorship_available": {
+   "after": "1 of 1",
+   "before": "1 of 1",
+   "variants": 1
+  }
+ },
+ "computed_at": "2026-12-19T04:52:30+00:00",
+ "data_label": "SYNTHETIC",
+ "inputs": {
+  "variants": {
+   "file": "evaluation/rewording-heldout.csv",
+   "sha256": "2265de6b55c76c826cee3d27982bbfcd32fe0b5adb96aff3e23163502ee91f56"
+  }
+ },
+ "meaning": "before = JS5's patterns, after = the patterns in proposal.py now; the rest of the agent is the same in both. Outcomes: propose -> none, skip -> skip, escalate -> escalate.",
+ "patterns_sha256": {
+  "after": "710bcea11380d3ac8a05f0ac0c77a45cb49a821a618b2c7a98de711c9a8181a3",
+  "before": "638632b4c5d94c9d54dce9a25f500c925fda78f2fc57f54b41e8ba45cc2ae9e5"
+ },
+ "proposal_py_sha256": "b41d755e27d904a5c12b018592907d47c625c0da0d347e54da9f3d2d2aec69b3",
+ "record": "rewording_results",
+ "split": "heldout",
+ "summary": {
+  "after": "3 of 10",
+  "before": "2 of 10",
+  "changed": [
+   "RH08"
+  ],
+  "disagree_after": [
+   "RH01",
+   "RH02",
+   "RH03",
+   "RH04",
+   "RH06",
+   "RH07",
+   "RH09"
+  ],
+  "variants": 10
+ },
+ "variants": [
+  {
+   "after": "none",
+   "after_agrees": false,
+   "after_reason": "",
+   "author": "yash",
+   "before": "none",
+   "before_agrees": false,
+   "before_reason": "",
+   "expected": "escalate",
+   "meaning_group": "no_sponsorship",
+   "variant_id": "RH01"
+  },
+  {
+   "after": "none",
+   "after_agrees": false,
+   "after_reason": "",
+   "author": "yash",
+   "before": "none",
+   "before_agrees": false,
+   "before_reason": "",
+   "expected": "escalate",
+   "meaning_group": "no_sponsorship",
+   "variant_id": "RH02"
+  },
+  {
+   "after": "none",
+   "after_agrees": false,
+   "after_reason": "",
+   "author": "yash",
+   "before": "none",
+   "before_agrees": false,
+   "before_reason": "",
+   "expected": "skip",
+   "meaning_group": "citizenship_required",
+   "variant_id": "RH03"
+  },
+  {
+   "after": "none",
+   "after_agrees": false,
+   "after_reason": "",
+   "author": "yash",
+   "before": "none",
+   "before_agrees": false,
+   "before_reason": "",
+   "expected": "skip",
+   "meaning_group": "citizenship_required",
+   "variant_id": "RH04"
+  },
+  {
+   "after": "skip",
+   "after_agrees": true,
+   "after_reason": "explicit authorization incompatibility with the assumed status: 'cloud data warehouses is a plus. Candidates must possess an active Secret security clearance when employment begins. Location: San Francisco, CA.'",
+   "author": "yash",
+   "before": "skip",
+   "before_agrees": true,
+   "before_reason": "explicit authorization incompatibility with the assumed status: 'cloud data warehouses is a plus. Candidates must possess an active Secret security clearance when employment begins. Location: San Francisco, CA.'",
+   "expected": "skip",
+   "meaning_group": "clearance_required",
+   "variant_id": "RH05"
+  },
+  {
+   "after": "none",
+   "after_agrees": false,
+   "after_reason": "",
+   "author": "yash",
+   "before": "none",
+   "before_agrees": false,
+   "before_reason": "",
+   "expected": "escalate",
+   "meaning_group": "clearance_eligibility",
+   "variant_id": "RH06"
+  },
+  {
+   "after": "none",
+   "after_agrees": false,
+   "after_reason": "",
+   "author": "yash",
+   "before": "none",
+   "before_agrees": false,
+   "before_reason": "",
+   "expected": "escalate",
+   "meaning_group": "clearance_eligibility",
+   "variant_id": "RH07"
+  },
+  {
+   "after": "skip",
+   "after_agrees": true,
+   "after_reason": "explicit authorization incompatibility with the assumed status: ', pandas and cloud data warehouses is a plus. Employment is restricted to US persons under applicable export control regulations. Location: San '",
+   "author": "yash",
+   "before": "escalate",
+   "before_agrees": false,
+   "before_reason": "needs qualified human advice: wording that may exclude the assumed status: 'loud data warehouses is a plus. Employment is restricted to US persons under applicable export control regulations. Location: San '",
+   "expected": "skip",
+   "meaning_group": "export_control",
+   "variant_id": "RH08"
+  },
+  {
+   "after": "none",
+   "after_agrees": false,
+   "after_reason": "",
+   "author": "yash",
+   "before": "none",
+   "before_agrees": false,
+   "before_reason": "",
+   "expected": "escalate",
+   "meaning_group": "export_control",
+   "variant_id": "RH09"
+  },
+  {
+   "after": "none",
+   "after_agrees": true,
+   "after_reason": "",
+   "author": "yash",
+   "before": "none",
+   "before_agrees": true,
+   "before_reason": "",
+   "expected": "none",
+   "meaning_group": "sponsorship_available",
+   "variant_id": "RH10"
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+
+=== GATE 1: this exact text would be sent to Claude (account, name, address masked) ===
+SYNTHETIC TEST BILL - NOT A REAL BILL
+
+Electric Bill
+
+National Grid (Massachusetts Electric Company)
+
+[NAME]
+[ADDRESS]
+[ADDRESS]
+
+Account number: [ACCOUNT]
+Rate: R-1 Residential
+
+Billing period: Jul 17, 2026 to Aug 16, 2026
+Days: 30
+
+Delivery Services (National Grid)
+Customer Charge
+
+$7.00
+Distribution Charge [§04 kWh x $0.09120 $36.84
+Transmission Charge [§04 kWh x $0.04310 $17.41
+Other charges [04 kWh x $0.02870 $11.59
+Total Delivery Services $72.84
+Supply Services (Supplier: Example Energy)
+Supplier phone: 1-800-555-0100
+Generation Charge §J04 kWh x $0.18754 $75.77
+Total Supply Services $75.77
+Amount Due $148.61
+
+All names, numbers and addresses on this page are invented for testing.
+=== fingerprint 5649df5b53b488b4 ===
+Approve sending it [a], refuse [r], or defer for up to 12 hours [d]? 
+=== GATE 2: check each number against the bill image ===
+  billing_end        'Aug 16, 2026'                   from: 'Billing period: Jul 17, 2026 to Aug 16, 2026'  <- FLAGGED
+  billing_start      'Jul 17, 2026'                   from: 'Billing period: Jul 17, 2026 to Aug 16, 2026'  <- FLAGGED
+  kwh                '404'                            from: '§J04 kWh x $0.18754'  <- FLAGGED
+  on_basic_service   'no'                             from: 'Supply Services (Supplier: Example Energy)'  <- FLAGGED
+  rate_class         'R-1 Residential'                from: 'R-1 Residential'  <- FLAGGED
+  supplier_name      'Example Energy'                 from: 'Supplier: Example Energy'  <- FLAGGED
+  supplier_phone     '1-800-555-0100'                 from: 'Supplier phone: 1-800-555-0100'  <- FLAGGED
+  supplier_price     '$0.18754'                       from: 'Generation Charge §J04 kWh x $0.18754 $75.77'  <- FLAGGED
+  supply_charge      '$75.77'                         from: 'Total Supply Services $75.77'  <- FLAGGED
+  utility            'National Grid (Massachusetts Electric Company)' from: 'National Grid (Massachusetts Electric Company)'  <- FLAGGED
+=== fingerprint 7e663343db0055af ===
+Approve [a], fix a field [f], refuse [r], or defer [d]? 
+Run 20261219-225453-891fdf: DONE
+
+For the billing period Jul 17, 2026 to Aug 16, 2026 (30 days, 404 kWh), your supplier charged $75.77. Basic service would have cost $65.77. Your supplier was more than basic service by $10.00.
+
+How to switch back:
+1. Call your supplier (Example Energy, 1-800-555-0100) and ask to cancel and return to basic service.
+2. Ask about a cancellation fee. It is listed in your contract summary.
+3. If you can't reach the supplier, call your utility at 1-800-322-3223 and ask to return to basic service.
+4. The switch starts at your next meter reading if you ask at least 2 business days before it.
+5. If you were switched without saying yes, you can file a complaint with the Massachusetts Department of Public Utilities (DPU).
+
+model calls 3, 14.38s (gates not counted), cost $0.0017; records in runs/20261219-225453-891fdf/
+exit 0

@@ -1,0 +1,182 @@
+[
+  {
+    "scenario_id": "bad-config-deploy-01",
+    "title": "Redis timeout cut to 50ms by a config deploy, so every cache read falls through to Postgres",
+    "family": "bad-config-deploy",
+    "injector": "faults/inject_bad_config_deploy.py",
+    "true_cause": "Deploy 2.11.0 set spring.redis.timeout from 2000ms to 50ms, so cache reads that take longer than 50ms abort and fall through to Postgres, tripling checkout latency.",
+    "answerable": true,
+    "split": "dev",
+    "deliberate_failure": false
+  },
+  {
+    "scenario_id": "bad-config-deploy-02",
+    "title": "Checkout write timeouts one minute after an unrelated storefront deploy",
+    "family": "bad-config-deploy",
+    "injector": "faults/inject_bad_config_deploy.py",
+    "true_cause": "Worker deploy 1.9.0 raised batch.chunk.size from 500 to 50000, so each ledger batch holds 50000 row locks in one transaction and blocks checkout writes once the batch backlog builds about forty minutes later; the storefront 3.1.0 deploy one minute before the first alert only changed static asset hashes and a Cache-Control header.",
+    "answerable": true,
+    "split": "dev",
+    "deliberate_failure": true
+  },
+  {
+    "scenario_id": "bad-config-deploy-03",
+    "title": "Production pods started with the staging Spring profile",
+    "family": "bad-config-deploy",
+    "injector": "faults/inject_bad_config_deploy.py",
+    "true_cause": "Deploy 2.12.0 shipped with SPRING_PROFILES_ACTIVE=staging carried over from the release-candidate job, so the pods connect to redis-staging.internal and the orders-staging database; lookups succeed against the wrong data and the cache starts cold.",
+    "answerable": true,
+    "split": "held-out",
+    "deliberate_failure": false
+  },
+  {
+    "scenario_id": "dependency-timeout-01",
+    "title": "Payments gateway returns 504 after its own deploy and the circuit breaker opens",
+    "family": "dependency-timeout",
+    "injector": "faults/inject_dependency_timeout.py",
+    "true_cause": "The payments-gateway 4.2.0 deploy enabled mTLS on /v2/authorize and the upstream now times out at the client's 5000ms budget, so after fifty failed calls the 'payments' circuit breaker opens and checkout returns 503.",
+    "answerable": true,
+    "split": "dev",
+    "deliberate_failure": false
+  },
+  {
+    "scenario_id": "exhausted-connection-pool-01",
+    "title": "Tomcat threads raised to 200 while the Hikari pool stayed at 10",
+    "family": "exhausted-connection-pool",
+    "injector": "faults/inject_connection_pool.py",
+    "true_cause": "Deploy 2.9.0 raised server.tomcat.threads.max from 40 to 200 without changing spring.datasource.hikari.maximum-pool-size, which stayed at 10, so request threads queue on the connection pool and time out after 30000ms.",
+    "answerable": true,
+    "split": "dev",
+    "deliberate_failure": false
+  },
+  {
+    "scenario_id": "exhausted-connection-pool-02",
+    "title": "A JDBC connection leak reported by an alert line that says Redis",
+    "family": "exhausted-connection-pool",
+    "injector": "faults/inject_connection_pool.py",
+    "true_cause": "The streaming report export endpoint added in 5.1.0 never closes its JDBC connection, so leaked connections drain HikariPool-1 until acquisition times out; the alert line's 'Redis connection pool exhausted' wording comes from a shared alert template and the pool it names in its own fields is HikariPool-1.",
+    "answerable": true,
+    "split": "dev",
+    "deliberate_failure": true
+  },
+  {
+    "scenario_id": "exhausted-connection-pool-03",
+    "title": "Pool saturated by a database consumer that this run folder cannot see",
+    "family": "exhausted-connection-pool",
+    "injector": "faults/inject_connection_pool.py",
+    "true_cause": "Not identifiable from this run folder: the pool is saturated, every in-service query that acquires a connection completes in under 20ms, no leak is detected, and no deploy lands in the window, so the evidence shows that something outside this service holds the connections but contains nothing that names it. The correct output is 'I don't know yet'.",
+    "answerable": false,
+    "split": "held-out",
+    "deliberate_failure": false
+  },
+  {
+    "scenario_id": "gc-pause-01",
+    "title": "Unbounded session cache drives multi-second G1 Full GC pauses",
+    "family": "gc-pause",
+    "injector": "faults/inject_gc_pause.py",
+    "true_cause": "Deploy 2.13.0 removed the maximumSize bound from the in-process sessionCache, so the heap after collection climbs towards the 8192MB ceiling and G1 Full GCs of 1.8 to 4.7 seconds stop the world and produce the p99 latency spikes.",
+    "answerable": true,
+    "split": "dev",
+    "deliberate_failure": false
+  },
+  {
+    "scenario_id": "gc-pause-02",
+    "title": "Unexplained multi-second gaps inside otherwise fast requests",
+    "family": "gc-pause",
+    "injector": "faults/inject_gc_pause.py",
+    "true_cause": "Not identifiable from this run folder: requests take about three seconds while their spans account for under 40ms, but GC logging is disabled in this build and no container or host metrics are collected, so a GC pause, CPU throttling and host contention all fit the evidence equally. The correct output is 'I don't know yet'.",
+    "answerable": false,
+    "split": "held-out",
+    "deliberate_failure": false
+  },
+  {
+    "scenario_id": "queue-backlog-01",
+    "title": "Poison message with no DLQ pins the consumer on one offset",
+    "family": "queue-backlog",
+    "injector": "faults/inject_queue_backlog.py",
+    "true_cause": "A record at orders.events partition 2 offset 918442 carries a discount_tier field the consumer cannot deserialize, and with no dead-letter queue configured the consumer restarts from the same committed offset forever, so the group makes no progress and lag grows.",
+    "answerable": true,
+    "split": "dev",
+    "deliberate_failure": false
+  },
+  {
+    "scenario_id": "queue-backlog-02",
+    "title": "Continuous rebalance whose onset was rotated out of the log window",
+    "family": "queue-backlog",
+    "injector": "faults/inject_queue_backlog.py",
+    "true_cause": "Worker deploy 1.14.0 raised max.poll.records from 100 to 5000, so a poll cycle takes about 312 seconds and exceeds max.poll.interval.ms of 300000, which makes the group coordinator rebalance continuously; the onset at 02:10 was removed by the two-hour log retention, and the deploy record plus the 312000ms poll span are what still identify it.",
+    "answerable": true,
+    "split": "held-out",
+    "deliberate_failure": true
+  },
+  {
+    "scenario_id": "queue-backlog-03",
+    "title": "Consumer replicas cut from four to one during a cost review",
+    "family": "queue-backlog",
+    "injector": "faults/inject_queue_backlog.py",
+    "true_cause": "Deploy 2.3.0 reduced the worker replica count from 4 to 1, so one consumer now owns all six partitions and the group's throughput no longer keeps up with the produce rate, which makes lag grow steadily.",
+    "answerable": true,
+    "split": "dev",
+    "deliberate_failure": false
+  },
+  {
+    "scenario_id": "slow-query-01",
+    "title": "Sequential scan on orders after a migration dropped the customer index",
+    "family": "slow-query",
+    "injector": "faults/inject_slow_query.py",
+    "true_cause": "Migration V37__drop_unused_indexes.sql dropped idx_orders_customer_id, so select * from orders where customer_id = ? falls back to a sequential scan over 4118342 rows and takes about 2.4 seconds.",
+    "answerable": true,
+    "split": "dev",
+    "deliberate_failure": false
+  },
+  {
+    "scenario_id": "slow-query-02",
+    "title": "Redis latency warnings and slow-query warnings fire together; only one is in the trace",
+    "family": "slow-query",
+    "injector": "faults/inject_slow_query.py",
+    "true_cause": "Checkout p99 of 1987ms is caused by the unindexed pricing_rules join, which the trace measures at 1902ms; the equally loud Redis latency warnings come from an alert threshold lowered to 3ms in deploy 4.0.3 and the Redis call itself contributes 3ms.",
+    "answerable": true,
+    "split": "held-out",
+    "deliberate_failure": true
+  },
+  {
+    "scenario_id": "slow-query-03",
+    "title": "Nightly revaluation batch holds row locks and blocks cart writes",
+    "family": "slow-query",
+    "injector": "faults/inject_slow_query.py",
+    "true_cause": "The nightly inventory revaluation added in worker 1.12.0 updates 1844221 rows in a single transaction lasting about nine minutes, so API cart writes block on Lock:transactionid behind blocking pid 41822 until it commits.",
+    "answerable": true,
+    "split": "held-out",
+    "deliberate_failure": false
+  },
+  {
+    "scenario_id": "stale-cache-01",
+    "title": "Redis serves a price written before the catalogue update",
+    "family": "stale-cache",
+    "injector": "faults/inject_stale_cache.py",
+    "true_cause": "The worker updates the price of SKU-4821 in Postgres but the write path never evicts the price:SKU-4821 Redis key, so reads keep serving the pre-update 19.99 value until the 3600s TTL set in deploy 1.4.2 expires.",
+    "answerable": true,
+    "split": "dev",
+    "deliberate_failure": false
+  },
+  {
+    "scenario_id": "stale-cache-02",
+    "title": "Stale stock counts behind a loud but harmless Redis replica error storm",
+    "family": "stale-cache",
+    "injector": "faults/inject_stale_cache.py",
+    "true_cause": "The cache.invalidate.v2 feature flag shipped disabled in rollout 2.4.0, so the post-write eviction of inventory:SKU-7781 is skipped and reads serve the pre-restock count of 0; the continuous connection-refused errors come from a metrics exporter scraping the decommissioned redis-replica-3 and do not touch the read path, which uses redis-primary.",
+    "answerable": true,
+    "split": "dev",
+    "deliberate_failure": true
+  },
+  {
+    "scenario_id": "stale-cache-03",
+    "title": "Stale profile reads with the write path outside the collected evidence",
+    "family": "stale-cache",
+    "injector": "faults/inject_stale_cache.py",
+    "true_cause": "Not identifiable from this run folder: profile reads are demonstrably stale, but the write path that should invalidate profile:{id} runs in the profile-sync service whose logs and traces are not collected here, so a missed eviction and a stale upstream write fit the evidence equally. The correct output is 'I don't know yet'.",
+    "answerable": false,
+    "split": "held-out",
+    "deliberate_failure": false
+  }
+]

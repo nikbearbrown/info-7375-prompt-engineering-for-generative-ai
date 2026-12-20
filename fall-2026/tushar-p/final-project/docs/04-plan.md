@@ -1,7 +1,7 @@
 # 04 — Plan of one run
 
-Drafted by Claude Code, reviewed by Tushar
-Date: Dec 11, 2026
+Drafted by Claude Code and reviewed by Tushar.
+Date: Dec 11, 2026; updated Dec 16, 2026 (State; last full run) and Dec 17, 2026 (T7.6 link check)
 
 This is the packet's plan for one run of the system, from loading the task contract to exporting a patch (or not). It is not [PLAN.md](../PLAN.md), the build plan. It lists:
 - each step and what it depends on
@@ -14,7 +14,7 @@ Each claim carries one of the labels used in [docs/07](07-evidence.md) and [docs
 - **model output:** a real run with `claude-haiku-5-5`
 - **human observation:** Tushar saw it himself
 
-Tests named here are in the repo and pass in `go test ./...`. The last full run on record was Dec 9, 2026, at `ae5f017` ([docs/08](08-artifact.md), "Full test suite"). Tests that use a fake client or fake sandbox are *fixture output*. They show the code path, not a real run. Where a path was never seen in a real run, the doc says so.
+Tests named here are in the repo and pass in `go test ./...`. The latest saved full run is from Dec 12, 2026, on cluster "apg", at `1aa1380` plus the then-uncommitted T7.1 changes: `ok` for all 10 packages ([evidence/build/20261212-full-suite-apg.txt](../evidence/build/20261212-full-suite-apg.txt); [docs/08](08-artifact.md), "Full test suite"). That is the latest full run saved in `evidence/build/`. A later one, on Dec 13 at `6dffcf8` in a fresh clone, is in the T7.2 session ([evidence/fresh-clone/20261213-t72-session.txt](../evidence/fresh-clone/20261213-t72-session.txt); [docs/08, "Fresh clone (T7.2)"](08-artifact.md#fresh-clone-t72)). Tests that use a fake client or fake sandbox are *fixture output*. They show the code path, not a real run. Where a path was never seen in a real run, the doc says so.
 
 ## Scope
 
@@ -130,7 +130,7 @@ The fixed list is in [internal/trace/trace.go](../internal/trace/trace.go). `Tes
 | `error` | a harness failure (see "Harness errors") | **no** | FAIL | `TestEachExitReason/error`, `TestInterruptIsAnError` | no |
 | `gate_refused`, `gate_deferred` | never set: the gate's outcome goes in the trace's `gate` section, so `exit_reason` keeps the loop's reason (D23) | — | — | `TestEveryPlanExitReasonIsValid` (on the list) | — |
 
-The loop's own stop, `loop_stop` in the trace, is one of `end_turn`, `max_tokens`, `refusal`, `limit` or `check_passed` ([internal/loop/loop.go](../internal/loop/loop.go)). In the 137 committed traces (Dec 12, 2026): `check_passed` 89, `end_turn` 35, `limit` 11; the 13 v0 traces have no `loop_stop`. `max_tokens` and `refusal` were not seen.
+The loop's own stop, `loop_stop` in the trace, is one of `end_turn`, `max_tokens`, `refusal`, `limit` or `check_passed` ([internal/loop/loop.go](../internal/loop/loop.go)). In the 137 committed traces (Dec 12, 2026): `check_passed` 89, `end_turn` 35, `limit` 11; the 2 `--no-agent` traces (v0, Nov 12) have no `loop_stop`. `max_tokens` and `refusal` were not seen.
 
 ### Denied calls and the violation limit
 
@@ -185,6 +185,28 @@ What happens then:
 **None on record.** All 15 entries in [results/eval-log.jsonl](../results/eval-log.jsonl) record `errors: 0`, and none of the 137 committed traces has `exit_reason: error` (*code inspection*, Dec 12, 2026).
 
 A usage error or a bad contract exits 2 before any pod starts, and writes no trace (`run`, [cmd/apg/main.go](../cmd/apg/main.go)). If the trace cannot be written, the result line says `trace=<not written>`.
+
+## State
+
+*Label: code inspection* of the current `main`.
+
+**Within one run**
+- **The pod's `/workspace`:** the task's `repo/` is copied into a new pod at setup, and the agent's edits live there until the pod is deleted. `setup` in [cmd/apg/main.go](../cmd/apg/main.go); the pod in [internal/sandbox/kind.go](../internal/sandbox/kind.go).
+- **The workspace fingerprint:** the SHA-256 fingerprint of `/workspace` after the last step or check (`Checker.last`). `Baseline` sets it after setup, and `AfterStep` compares against it to decide whether the check runs. In [internal/stop/stop.go](../internal/stop/stop.go).
+- **The message history:** `messages` in `loop.Run` holds the whole conversation: the task message, then each model reply and tool result. Each request resends all of it. In [internal/loop/loop.go](../internal/loop/loop.go).
+- **The budget counters:** `budget.Used` (steps, input and output tokens, estimated cost, denied calls), checked against `Limits` before every model call. In [internal/budget/budget.go](../internal/budget/budget.go), updated in `loop.Run`.
+- **The trace:** built in memory during the run, with commands appended as they run (`rec` in `runTaskWith`). It is written once at the end by `trace.Write`. In [cmd/apg/main.go](../cmd/apg/main.go) and [internal/trace/trace.go](../internal/trace/trace.go).
+- **The gate's diff hash:** `gate.diff_sha256`, the SHA-256 of the exact diff bytes shown. On approve, the diff is rebuilt and its hash must match before anything is written. In [internal/gate/gate.go](../internal/gate/gate.go).
+
+**What persists after a run**
+- **The trace:** `traces/<run_id>.json`, gitignored. The ones cited in the docs are copied to `evidence/traces/`. Written by `trace.Write` ([internal/trace/trace.go](../internal/trace/trace.go)) to the `--traces` directory ([cmd/apg/main.go](../cmd/apg/main.go)).
+- **The eval log:** `apg eval` appends one line to `results/eval-log.jsonl` and regenerates `results/EVAL-LOG.md` ([cmd/apg/eval.go](../cmd/apg/eval.go)). `apg run` writes no eval-log line.
+- **`out/<run_id>/`:** `approved.patch` on approve, or `pending.patch` and its hash on defer. Nothing is written on refuse, void or skip. Gitignored. Written by [internal/gate/gate.go](../internal/gate/gate.go) to the `--out` directory.
+
+**What never carries over between runs**
+- **A fresh pod each run:** `sandbox.NewKind` gives every run a new pod name (`apg-` plus 4 random bytes in hex). `apg run` calls it once ([cmd/apg/main.go](../cmd/apg/main.go)), and `apg eval` calls it once per task run ([cmd/apg/eval.go](../cmd/apg/eval.go)). `Stop` deletes the pod at the end of every run, and the pod deletes itself after an hour if `Stop` never runs (`activeDeadlineSeconds: 3600`, [internal/sandbox/kind.go](../internal/sandbox/kind.go)).
+- **A fresh task repo each run:** `/workspace` is an in-memory volume in the new pod, filled from the task's committed `repo/` at setup. No edit from an earlier run is in it.
+- **No agent memory across runs:** each `loop.Run` starts `messages` with only the task message ([internal/loop/loop.go](../internal/loop/loop.go)). Nothing from an earlier trace, eval-log line or patch is read back into a run.
 
 ## Not checked
 

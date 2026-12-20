@@ -1,0 +1,11 @@
+{
+  "label": "LIVE claude -p reply",
+  "requested_at": "2026-12-20T06:51:18Z",
+  "model": [
+    "claude-haiku-5-5",
+    "claude-opus-5-5"
+  ],
+  "cost_usd": 0.18030749999999998,
+  "draft": "Refunds can be requested within 90 days of purchase, and cancellation is free within 48 hours of booking.",
+  "reply": "{\"claims\": [{\"topic\": \"refund request\", \"relation\": \"within\", \"amount\": 90, \"unit\": \"days\", \"anchor\": \"purchase\", \"source_quote\": \"Refunds can be requested within 90 days of purchase\", \"negated\": false}, {\"topic\": \"free cancellation\", \"relation\": \"within\", \"amount\": 48, \"unit\": \"hours\", \"anchor\": \"booking\", \"source_quote\": \"cancellation is free within 48 hours of booking\", \"negated\": false}]}"
+}

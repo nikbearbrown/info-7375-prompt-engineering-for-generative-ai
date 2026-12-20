@@ -51,10 +51,11 @@ def make_decision(*, proposal_id: str, fingerprint: str, outcome: str, approver:
     }
 
 
-def predicate(decision: dict | None, fresh_fingerprint: str, now: datetime, *, revoked: bool, used: bool) -> tuple[bool, list[str]]:
-    """APPROVAL.md §2 conditions 1-7 (7 is checked again atomically by consume())."""
+def precheck(decision: dict | None, now: datetime, *, revoked: bool, used: bool, allow_simulated: bool = False) -> list[str]:
+    """Every condition that needs no network: run BEFORE the fresh fetch, so a dead approval costs zero requests
+    (Mayank's audit prediction, 2026-12-13). Returns the failed conditions; empty means 'go on to the fresh check'."""
     if decision is None:
-        return False, ["no decision: silence or a timeout authorizes nothing"]
+        return ["no decision: silence or a timeout authorizes nothing"]
     bad = []
     if decision.get("outcome") != "approve":
         bad.append(f"outcome is {decision.get('outcome')!r}, not 'approve'")
@@ -62,27 +63,47 @@ def predicate(decision: dict | None, fresh_fingerprint: str, now: datetime, *, r
         bad.append(f"approved is {decision.get('approved')!r}, not the boolean true")
     if decision.get("approver") != APPROVER:
         bad.append(f"approver {decision.get('approver')!r} may not approve (only {APPROVER!r})")
+    if decision.get("simulated") is not False and not allow_simulated:   # review finding 1
+        bad.append("simulated is not the boolean false: a test fixture cannot authorize a real write")
     fp = decision.get("fingerprint")
     if not isinstance(fp, str) or len(fp) != 64:
         bad.append("decision has no 64-hex fingerprint")
     if decision.get("confirm") != (fp or "")[:12] or not decision.get("confirm"):
         bad.append("confirm is not the first 12 characters of the approved fingerprint")
-    if fp != fresh_fingerprint:
-        bad.append("fingerprint mismatch: the proposal changed since it was approved")
     try:
-        if not now < parse_utc(decision.get("decided_at")) + EXPIRY:
-            bad.append(f"expired: approvals last 24h after {decision.get('decided_at')}")
+        decided = parse_utc(decision.get("decided_at"))
+        deadline = decided + EXPIRY
+        if decision.get("expires_at"):                             # review finding 12: the earlier of the two wins
+            deadline = min(deadline, parse_utc(decision["expires_at"]))
+        if decided > now:
+            bad.append(f"decided_at {decision.get('decided_at')} is in the future: refused, not trusted")
+        elif not now < deadline:
+            bad.append(f"expired: approvals last 24h after {decision.get('decided_at')} (deadline {fmt_utc(deadline)})")
     except GateError as e:
         bad.append(str(e))
     if revoked:
         bad.append("revoked")
     if used:
         bad.append("already used: an approval authorizes one write")
+    return bad
+
+
+def predicate(decision: dict | None, fresh_fingerprint: str, now: datetime, *, revoked: bool, used: bool,
+              allow_simulated: bool = False) -> tuple[bool, list[str]]:
+    """APPROVAL.md §2 conditions 1-7 (7 is checked again atomically by consume()), plus the 2026-12-14 gap fixes."""
+    bad = precheck(decision, now, revoked=revoked, used=used, allow_simulated=allow_simulated)
+    if decision is not None and decision.get("fingerprint") != fresh_fingerprint:
+        bad.append("fingerprint mismatch: the proposal changed since it was approved")
     return (not bad), bad
 
 
 def consumed_path(root, decision_id: str) -> Path:
     return Path(root) / "state" / "consumed" / decision_id
+
+
+def release(root, decision_id: str) -> None:
+    """Undo our own consumption when the write itself was refused (review finding 11): nothing was written."""
+    consumed_path(root, decision_id).unlink()
 
 
 def consume(root, decision_id: str, note: dict) -> bool:

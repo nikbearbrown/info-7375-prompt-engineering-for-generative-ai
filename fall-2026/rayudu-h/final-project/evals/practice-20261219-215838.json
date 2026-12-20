@@ -1,0 +1,93 @@
+{
+ "summary": {
+  "set": "practice",
+  "at": "2026-12-19T21:58:38",
+  "model": "claude-haiku-5-5",
+  "live": true,
+  "gates": "accept as read (evaluation only)",
+  "bills": 3,
+  "right": 3,
+  "wrong_number": 0,
+  "wrong_outcome": 0,
+  "outcomes": {
+   "done": 2,
+   "out_of_scope": 1
+  },
+  "seconds_median": 5.03,
+  "seconds_max": 7.52,
+  "under_60s": 3,
+  "cost_usd": "0.0017",
+  "model_calls": 5
+ },
+ "rows": [
+  {
+   "id": "P001",
+   "kind": "regular",
+   "zone": "eversource_east",
+   "file": "P001.pdf",
+   "expect": {
+    "outcome": "done",
+    "supplier_cost": "114.63",
+    "basic_cost": "124.22",
+    "difference": "-9.59"
+   },
+   "outcome": "done",
+   "detail": "",
+   "claims": {
+    "supplier_cost": "114.63",
+    "basic_cost": "124.22",
+    "difference": "-9.59"
+   },
+   "verdict": "right",
+   "calls": 2,
+   "seconds": 7.52,
+   "cost_usd": "0.0005",
+   "flagged": []
+  },
+  {
+   "id": "P002",
+   "kind": "regular",
+   "zone": "eversource_west",
+   "file": "P002.pdf",
+   "expect": {
+    "outcome": "done",
+    "supplier_cost": "79.91",
+    "basic_cost": "64.45",
+    "difference": "15.46"
+   },
+   "outcome": "done",
+   "detail": "",
+   "claims": {
+    "supplier_cost": "79.91",
+    "basic_cost": "64.45",
+    "difference": "15.46"
+   },
+   "verdict": "right",
+   "calls": 2,
+   "seconds": 4.1,
+   "cost_usd": "0.0005",
+   "flagged": []
+  },
+  {
+   "id": "P003",
+   "kind": "other_state",
+   "zone": "other_state",
+   "file": "P003.jpg",
+   "expect": {
+    "outcome": "out_of_scope"
+   },
+   "outcome": "out_of_scope",
+   "detail": "not a Massachusetts utility covered by Fair Rate (National Grid, Eversource, Unitil)",
+   "claims": {
+    "supplier_cost": null,
+    "basic_cost": null,
+    "difference": null
+   },
+   "verdict": "right",
+   "calls": 1,
+   "seconds": 5.03,
+   "cost_usd": "0.0007",
+   "flagged": []
+  }
+ ]
+}

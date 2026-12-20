@@ -1,0 +1,74 @@
+# Evidence 15a — audit F1 tests FAIL before the fix, 2026-12-18T23:33Z
+$ npx vitest run tests/loop.test.ts
+
+ RUN  v5.1.2 <project>
+
+ ❯ tests/loop.test.ts (13 tests | 2 failed) 35ms
+   ❯ audit F1: propose tools are bound to the current message (3)
+     × flag_message for a message the model was not shown is refused, counted as an error, and changes nothing 3ms
+     × draft_reply for another message is refused the same way and queues nothing 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/loop.test.ts > audit F1: propose tools are bound to the current message > flag_message for a message the model was not shown is refused, counted as an error, and changes nothing
+AssertionError: expected { outcome: 'flagged_no_reply' } to be undefined
+
+- Expected:
+undefined
+
++ Received:
+{
+  "outcome": "flagged_no_reply",
+}
+
+ ❯ tests/loop.test.ts:197:36
+    195|     const r = runAgent({ mailbox: mb, state, model, runDir: d.runDir, …
+    196|     expect(model.seen.every((o) => o.message.id === 'd04')).toBe(true)…
+    197|     expect(state.processed['d17']).toBeUndefined();
+       |                                    ^
+    198|     expect(state.flags['d17']).toBeUndefined();
+    199|     expect(r.stopReason).toBe('error_limit'); // three refusals in a r…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/loop.test.ts > audit F1: propose tools are bound to the current message > draft_reply for another message is refused the same way and queues nothing
+AssertionError: expected [ { id: 'p-d02', …(4) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "id": "p-d02",
++     "messageId": "d02",
++     "payload": {
++       "body": "text",
++       "cc": [],
++       "messageId": "d02",
++       "subject": "Re: x",
++       "to": [
++         "daniel.kim@brightlane.example",
++       ],
++     },
++     "payloadHash": "85c927d5bb384893ee4a3876a4f65c7e7e332ad0d84bdf0bc16424366dbceff7",
++     "status": "pending",
++   },
++ ]
+
+ ❯ tests/loop.test.ts:221:27
+    219|     ]);
+    220|     runAgent({ mailbox: mb, state, model, runDir: d.runDir, outboxDir:…
+    221|     expect(state.pending).toEqual([]);
+       |                           ^
+    222|     expect(state.processed['d02']).toBeUndefined();
+    223|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 11 passed (13)
+   Start at  18:33:20
+   Duration  132ms (tests 47%, import 42%, transform 9%, worker 2%)
+

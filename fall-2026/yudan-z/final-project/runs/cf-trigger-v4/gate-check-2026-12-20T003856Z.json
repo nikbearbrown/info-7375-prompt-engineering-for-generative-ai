@@ -1,0 +1,22 @@
+{
+ "checked_at": "2026-12-20T00:38:56Z",
+ "proposal": "runs/cf-trigger-v4/proposal.json",
+ "fingerprint": "ae6562483062fd4cab70cdbe25b2b0524c3ac8babf29812b68a1c6f656efc62e",
+ "verdict": "REFUSED",
+ "reasons": [
+  "P4: boards outside the allow-list: ['greenhouse/fixture-cf']",
+  "P4: not a live run (mode: fixture (SYNTHETIC)); a synthetic proposal can never be approved",
+  "P6: 1 item(s) fail the item checks",
+  "no decision recorded for this proposal yet"
+ ],
+ "failing_items": {
+  "greenhouse/fixture-cf/js5-9-real": {
+   "title": "American Tech Fellowship",
+   "why": [
+    "deadline passed on 2026-12-11 (checked 2026-12-20): \"The window for submitting American Tech Fellowship applications is now through December 11, 2026.\""
+   ]
+  }
+ },
+ "escalated_items": [],
+ "rechecks": []
+}

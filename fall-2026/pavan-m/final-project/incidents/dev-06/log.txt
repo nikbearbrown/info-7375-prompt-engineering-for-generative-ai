@@ -1,0 +1,42 @@
+15:17:55.103 api: INFO POST /checkout 201 in 28 ms
+15:17:55.103 api: INFO POST /checkout 201 in 34 ms
+15:17:55.104 gateway: INFO POST /checkout -> 201
+15:17:55.104 gateway: INFO POST /checkout -> 201
+15:17:55.122 api: INFO GET /orders 200 in 1 ms
+15:17:55.122 api: INFO GET /orders 200 in 1 ms
+15:17:55.123 gateway: INFO GET /orders -> 200
+15:17:55.124 gateway: INFO GET /orders -> 200
+15:17:55.138 api: INFO GET /orders 200 in 0 ms
+15:17:55.138 api: INFO GET /orders 200 in 0 ms
+15:17:55.138 gateway: INFO GET /orders -> 200
+15:17:55.139 gateway: INFO GET /orders -> 200
+15:17:56.643 api: ERROR GET /report 503 after 1005 ms: no db connection available: couldn't get a connection after 1.00 sec
+15:17:56.643 api: ERROR GET /report 503 after 1000 ms: no db connection available: couldn't get a connection after 1.00 sec
+15:17:56.643 api: ERROR GET /orders 503 after 1003 ms: no db connection available: couldn't get a connection after 1.00 sec
+15:17:56.643 api: ERROR GET /orders 503 after 1000 ms: no db connection available: couldn't get a connection after 1.00 sec
+15:17:56.645 gateway: WARNING upstream api returned 503 for GET /report (attempt 1/1)
+15:17:56.646 gateway: ERROR GET /report -> 502 Bad Gateway after 1 attempt(s)
+15:17:56.646 gateway: WARNING upstream api returned 503 for GET /report (attempt 1/1)
+15:17:56.646 gateway: ERROR GET /report -> 502 Bad Gateway after 1 attempt(s)
+15:17:56.646 gateway: WARNING upstream api returned 503 for GET /orders (attempt 1/1)
+15:17:56.646 gateway: ERROR GET /orders -> 502 Bad Gateway after 1 attempt(s)
+15:17:56.646 gateway: WARNING upstream api returned 503 for GET /orders (attempt 1/1)
+15:17:56.646 gateway: ERROR GET /orders -> 502 Bad Gateway after 1 attempt(s)
+15:17:56.649 api: ERROR GET /report 503 after 1000 ms: no db connection available: couldn't get a connection after 1.00 sec
+15:17:56.650 api: ERROR GET /report 503 after 1000 ms: no db connection available: couldn't get a connection after 1.00 sec
+15:17:56.650 gateway: WARNING upstream api returned 503 for GET /report (attempt 1/1)
+15:17:56.650 gateway: ERROR GET /report -> 502 Bad Gateway after 1 attempt(s)
+15:17:56.651 gateway: WARNING upstream api returned 503 for GET /report (attempt 1/1)
+15:17:56.651 gateway: ERROR GET /report -> 502 Bad Gateway after 1 attempt(s)
+15:17:57.138 api: INFO GET /report 200 in 1507 ms
+15:17:57.139 api: INFO GET /report 200 in 1510 ms
+15:17:57.140 gateway: INFO GET /report -> 200
+15:17:57.141 gateway: INFO GET /report -> 200
+15:17:57.142 api: INFO GET /orders 200 in 477 ms
+15:17:57.142 api: INFO GET /orders 200 in 477 ms
+15:17:57.143 gateway: INFO GET /orders -> 200
+15:17:57.144 api: INFO GET /orders 200 in 479 ms
+15:17:57.144 gateway: INFO GET /orders -> 200
+15:17:57.145 api: INFO GET /orders 200 in 474 ms
+15:17:57.145 gateway: INFO GET /orders -> 200
+15:17:57.146 gateway: INFO GET /orders -> 200

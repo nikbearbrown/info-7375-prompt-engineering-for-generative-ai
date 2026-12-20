@@ -1,0 +1,276 @@
+[
+  {
+    "id": "anim-04",
+    "category": "animator_param",
+    "description": "correct name, clean",
+    "csharp": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class CaseUnderTest : MonoBehaviour\n{\n    Animator animator; Material mat; PlayerInput input;\n    void Run(Collider other)\n    {\n        animator.SetTrigger(\"Attack\");\n    }\n}\n",
+    "expected": [],
+    "failure_case": false
+  },
+  {
+    "id": "anim-05",
+    "category": "animator_param",
+    "description": "typo inside StringToHash",
+    "csharp": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class CaseUnderTest : MonoBehaviour\n{\n    Animator animator; Material mat; PlayerInput input;\n    void Run(Collider other)\n    {\n        int h = Animator.StringToHash(\"Atack\"); animator.SetTrigger(h);\n    }\n}\n",
+    "expected": [
+      {
+        "kind": "animator_param",
+        "name": "Atack",
+        "verdict": "error",
+        "fix": "Attack"
+      }
+    ],
+    "failure_case": false
+  },
+  {
+    "id": "anim-01",
+    "category": "animator_param",
+    "description": "transposed letters",
+    "csharp": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class CaseUnderTest : MonoBehaviour\n{\n    Animator animator; Material mat; PlayerInput input;\n    void Run(Collider other)\n    {\n        animator.SetTrigger(\"Jmup\");\n    }\n}\n",
+    "expected": [
+      {
+        "kind": "animator_param",
+        "name": "Jmup",
+        "verdict": "error",
+        "fix": "Jump"
+      }
+    ],
+    "failure_case": false
+  },
+  {
+    "id": "anim-03",
+    "category": "animator_param",
+    "description": "missing letter",
+    "csharp": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class CaseUnderTest : MonoBehaviour\n{\n    Animator animator; Material mat; PlayerInput input;\n    void Run(Collider other)\n    {\n        animator.SetBool(\"IsGrouned\", true);\n    }\n}\n",
+    "expected": [
+      {
+        "kind": "animator_param",
+        "name": "IsGrouned",
+        "verdict": "error",
+        "fix": "IsGrounded"
+      }
+    ],
+    "failure_case": false
+  },
+  {
+    "id": "anim-06",
+    "category": "animator_param",
+    "description": "extra word",
+    "csharp": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class CaseUnderTest : MonoBehaviour\n{\n    Animator animator; Material mat; PlayerInput input;\n    void Run(Collider other)\n    {\n        animator.SetInteger(\"AttackIndexes\", 2);\n    }\n}\n",
+    "expected": [
+      {
+        "kind": "animator_param",
+        "name": "AttackIndexes",
+        "verdict": "error",
+        "fix": "AttackIndex"
+      }
+    ],
+    "failure_case": false
+  },
+  {
+    "id": "fail-01",
+    "category": "failure",
+    "description": "Unity built-in tag 'Player' is valid but not listed in TagManager",
+    "csharp": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class CaseUnderTest : MonoBehaviour\n{\n    Animator animator; Material mat; PlayerInput input;\n    void Run(Collider other)\n    {\n        if (other.CompareTag(\"Player\")) { }\n    }\n}\n",
+    "expected": [],
+    "failure_case": true
+  },
+  {
+    "id": "fail-07",
+    "category": "failure",
+    "description": "layer name with a space ('Ignore Raycast') is valid",
+    "csharp": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class CaseUnderTest : MonoBehaviour\n{\n    Animator animator; Material mat; PlayerInput input;\n    void Run(Collider other)\n    {\n        int l = LayerMask.NameToLayer(\"Ignore Raycast\");\n    }\n}\n",
+    "expected": [],
+    "failure_case": true
+  },
+  {
+    "id": "fail-05",
+    "category": "failure",
+    "description": "'Jump' is an input action AND an animator parameter; used as animator param, clean",
+    "csharp": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class CaseUnderTest : MonoBehaviour\n{\n    Animator animator; Material mat; PlayerInput input;\n    void Run(Collider other)\n    {\n        animator.SetTrigger(\"Jump\"); var a = input.actions[\"Jump\"];\n    }\n}\n",
+    "expected": [],
+    "failure_case": true
+  },
+  {
+    "id": "fail-03",
+    "category": "failure",
+    "description": "typo inside a comment is not a reference",
+    "csharp": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class CaseUnderTest : MonoBehaviour\n{\n    Animator animator; Material mat; PlayerInput input;\n    void Run(Collider other)\n    {\n        // animator.SetTrigger(\"Jmup\"); old code\n        animator.SetTrigger(\"Jump\");\n    }\n}\n",
+    "expected": [],
+    "failure_case": true
+  },
+  {
+    "id": "fail-06",
+    "category": "failure",
+    "description": "ambiguous typo, one edit from both 'Hit' and 'Hurt', no single right fix",
+    "csharp": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class CaseUnderTest : MonoBehaviour\n{\n    Animator animator; Material mat; PlayerInput input;\n    void Run(Collider other)\n    {\n        animator.SetTrigger(\"Hut\");\n    }\n}\n",
+    "expected": [
+      {
+        "kind": "animator_param",
+        "name": "Hut",
+        "verdict": "error",
+        "fix": null
+      }
+    ],
+    "failure_case": true
+  },
+  {
+    "id": "input-02",
+    "category": "input_action",
+    "description": "typo",
+    "csharp": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class CaseUnderTest : MonoBehaviour\n{\n    Animator animator; Material mat; PlayerInput input;\n    void Run(Collider other)\n    {\n        var a = input.actions[\"Interract\"];\n    }\n}\n",
+    "expected": [
+      {
+        "kind": "input_action",
+        "name": "Interract",
+        "verdict": "error",
+        "fix": "Interact"
+      }
+    ],
+    "failure_case": false
+  },
+  {
+    "id": "input-04",
+    "category": "input_action",
+    "description": "FindAction with a renamed action",
+    "csharp": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class CaseUnderTest : MonoBehaviour\n{\n    Animator animator; Material mat; PlayerInput input;\n    void Run(Collider other)\n    {\n        var a = input.actions.FindAction(\"Shoot\");\n    }\n}\n",
+    "expected": [
+      {
+        "kind": "input_action",
+        "name": "Shoot",
+        "verdict": "error",
+        "fix": null
+      }
+    ],
+    "failure_case": false
+  },
+  {
+    "id": "layer-02",
+    "category": "layer",
+    "description": "correct, clean",
+    "csharp": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class CaseUnderTest : MonoBehaviour\n{\n    Animator animator; Material mat; PlayerInput input;\n    void Run(Collider other)\n    {\n        int l = LayerMask.NameToLayer(\"Water\");\n    }\n}\n",
+    "expected": [],
+    "failure_case": false
+  },
+  {
+    "id": "layer-03",
+    "category": "layer",
+    "description": "one bad name inside GetMask",
+    "csharp": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class CaseUnderTest : MonoBehaviour\n{\n    Animator animator; Material mat; PlayerInput input;\n    void Run(Collider other)\n    {\n        int m = LayerMask.GetMask(\"Ground\", \"Watr\");\n    }\n}\n",
+    "expected": [
+      {
+        "kind": "layer",
+        "name": "Watr",
+        "verdict": "error",
+        "fix": "Water"
+      }
+    ],
+    "failure_case": false
+  },
+  {
+    "id": "mixed-02",
+    "category": "mixed",
+    "description": "all correct, clean",
+    "csharp": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class CaseUnderTest : MonoBehaviour\n{\n    Animator animator; Material mat; PlayerInput input;\n    void Run(Collider other)\n    {\n        animator.SetFloat(\"Speed\", 0f); mat.SetFloat(\"_RimPower\", 1f); if (other.CompareTag(\"Enemy\")) { }\n    }\n}\n",
+    "expected": [],
+    "failure_case": false
+  },
+  {
+    "id": "shader-02",
+    "category": "shader_prop",
+    "description": "wrong case",
+    "csharp": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class CaseUnderTest : MonoBehaviour\n{\n    Animator animator; Material mat; PlayerInput input;\n    void Run(Collider other)\n    {\n        mat.SetFloat(\"_rimPower\", 2f);\n    }\n}\n",
+    "expected": [
+      {
+        "kind": "shader_prop",
+        "name": "_rimPower",
+        "verdict": "error",
+        "fix": "_RimPower"
+      }
+    ],
+    "failure_case": false
+  },
+  {
+    "id": "shader-01",
+    "category": "shader_prop",
+    "description": "missing underscore",
+    "csharp": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class CaseUnderTest : MonoBehaviour\n{\n    Animator animator; Material mat; PlayerInput input;\n    void Run(Collider other)\n    {\n        mat.SetColor(\"BaseColor\", Color.red);\n    }\n}\n",
+    "expected": [
+      {
+        "kind": "shader_prop",
+        "name": "BaseColor",
+        "verdict": "error",
+        "fix": "_BaseColor"
+      }
+    ],
+    "failure_case": false
+  },
+  {
+    "id": "shader-06",
+    "category": "shader_prop",
+    "description": "correct PropertyToID, clean",
+    "csharp": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class CaseUnderTest : MonoBehaviour\n{\n    Animator animator; Material mat; PlayerInput input;\n    void Run(Collider other)\n    {\n        int id = Shader.PropertyToID(\"_BaseColor\");\n    }\n}\n",
+    "expected": [],
+    "failure_case": false
+  },
+  {
+    "id": "shader-05",
+    "category": "shader_prop",
+    "description": "URP name from a different shader, no close match",
+    "csharp": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class CaseUnderTest : MonoBehaviour\n{\n    Animator animator; Material mat; PlayerInput input;\n    void Run(Collider other)\n    {\n        mat.SetFloat(\"_Smoothness\", 0.5f);\n    }\n}\n",
+    "expected": [
+      {
+        "kind": "shader_prop",
+        "name": "_Smoothness",
+        "verdict": "error",
+        "fix": null
+      }
+    ],
+    "failure_case": false
+  },
+  {
+    "id": "tag-04",
+    "category": "tag",
+    "description": "gameObject.tag comparison with typo",
+    "csharp": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class CaseUnderTest : MonoBehaviour\n{\n    Animator animator; Material mat; PlayerInput input;\n    void Run(Collider other)\n    {\n        if (other.gameObject.tag == \"Checkpiont\") { }\n    }\n}\n",
+    "expected": [
+      {
+        "kind": "tag",
+        "name": "Checkpiont",
+        "verdict": "error",
+        "fix": "Checkpoint"
+      }
+    ],
+    "failure_case": false
+  },
+  {
+    "id": "tag-01",
+    "category": "tag",
+    "description": "typo",
+    "csharp": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class CaseUnderTest : MonoBehaviour\n{\n    Animator animator; Material mat; PlayerInput input;\n    void Run(Collider other)\n    {\n        if (other.CompareTag(\"Enemey\")) { }\n    }\n}\n",
+    "expected": [
+      {
+        "kind": "tag",
+        "name": "Enemey",
+        "verdict": "error",
+        "fix": "Enemy"
+      }
+    ],
+    "failure_case": false
+  },
+  {
+    "id": "tag-05",
+    "category": "tag",
+    "description": "FindWithTag with wrong case",
+    "csharp": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class CaseUnderTest : MonoBehaviour\n{\n    Animator animator; Material mat; PlayerInput input;\n    void Run(Collider other)\n    {\n        var e = GameObject.FindWithTag(\"enemy\");\n    }\n}\n",
+    "expected": [
+      {
+        "kind": "tag",
+        "name": "enemy",
+        "verdict": "error",
+        "fix": "Enemy"
+      }
+    ],
+    "failure_case": false
+  }
+]

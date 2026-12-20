@@ -1,0 +1,47 @@
+{
+  "run_id": "dev-exhausted-connection-pool-01-b1",
+  "scenario_id": "exhausted-connection-pool-01",
+  "started_at": "2026-12-18T01:46:54Z",
+  "ended_at": "2026-12-18T01:48:04Z",
+  "model_adapter": "ollama",
+  "runtime_model_calls": 4,
+  "steps_used": 4,
+  "step_budget": 8,
+  "stop_reason": "tool_error",
+  "tool_calls": [
+    {
+      "tool": "read_logs",
+      "args": {
+        "service": "api"
+      },
+      "allowed": true,
+      "at": "2026-12-18T01:46:59Z"
+    },
+    {
+      "tool": "query_traces",
+      "args": {
+        "trace_id": "3bd55f263c1bd796",
+        "min_duration_ms": 0
+      },
+      "allowed": true,
+      "at": "2026-12-18T01:47:21Z"
+    },
+    {
+      "tool": "read_deploys",
+      "args": {},
+      "allowed": true,
+      "at": "2026-12-18T01:47:44Z"
+    },
+    {
+      "tool": "query_traces",
+      "args": {
+        "trace_id": "3bd55f263c1bd796"
+      },
+      "allowed": true,
+      "at": "2026-12-18T01:48:04Z"
+    }
+  ],
+  "evidence_count": 51,
+  "proposal_id": null,
+  "exit_code": 1
+}

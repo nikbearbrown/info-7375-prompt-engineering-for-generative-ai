@@ -1,0 +1,269 @@
+{
+  "summary": {
+    "split": "heldout",
+    "suggester": "rule",
+    "cases": 15,
+    "passed": 15,
+    "failure_cases_passed": "3/3",
+    "expected_findings": 10,
+    "expected_findings_matched": 10,
+    "unexpected_findings": 0,
+    "clean_cases_with_a_false_positive": 0,
+    "clean_cases": 6,
+    "failed_ids": [],
+    "fixes_given_and_right": 6,
+    "fixes_given_and_wrong": 0,
+    "suggestions_rejected_by_verifier": 0
+  },
+  "results": [
+    {
+      "id": "anim-08",
+      "category": "animator_param",
+      "failure_case": false,
+      "passed": true,
+      "exit": "done",
+      "missed": [],
+      "unexpected": [],
+      "findings_outside_case_file": [],
+      "got": [
+        [
+          "animator_param",
+          "Dance",
+          "error",
+          null
+        ]
+      ],
+      "rejected_suggestions": []
+    },
+    {
+      "id": "anim-07",
+      "category": "animator_param",
+      "failure_case": false,
+      "passed": true,
+      "exit": "done",
+      "missed": [],
+      "unexpected": [],
+      "findings_outside_case_file": [],
+      "got": [],
+      "rejected_suggestions": []
+    },
+    {
+      "id": "anim-02",
+      "category": "animator_param",
+      "failure_case": false,
+      "passed": true,
+      "exit": "done",
+      "missed": [],
+      "unexpected": [],
+      "findings_outside_case_file": [],
+      "got": [
+        [
+          "animator_param",
+          "speed",
+          "error",
+          "Speed"
+        ]
+      ],
+      "rejected_suggestions": []
+    },
+    {
+      "id": "fail-02",
+      "category": "failure",
+      "failure_case": true,
+      "passed": true,
+      "exit": "done",
+      "missed": [],
+      "unexpected": [],
+      "findings_outside_case_file": [],
+      "got": [
+        [
+          "animator_param",
+          "\"Attack\" + n",
+          "unverifiable",
+          null
+        ]
+      ],
+      "rejected_suggestions": []
+    },
+    {
+      "id": "fail-04",
+      "category": "failure",
+      "failure_case": true,
+      "passed": true,
+      "exit": "done",
+      "missed": [],
+      "unexpected": [],
+      "findings_outside_case_file": [],
+      "got": [],
+      "rejected_suggestions": []
+    },
+    {
+      "id": "fail-08",
+      "category": "failure",
+      "failure_case": true,
+      "passed": true,
+      "exit": "done",
+      "missed": [],
+      "unexpected": [],
+      "findings_outside_case_file": [],
+      "got": [
+        [
+          "layer",
+          "Enemy",
+          "error",
+          null
+        ]
+      ],
+      "rejected_suggestions": []
+    },
+    {
+      "id": "input-03",
+      "category": "input_action",
+      "failure_case": false,
+      "passed": true,
+      "exit": "done",
+      "missed": [],
+      "unexpected": [],
+      "findings_outside_case_file": [],
+      "got": [],
+      "rejected_suggestions": []
+    },
+    {
+      "id": "input-01",
+      "category": "input_action",
+      "failure_case": false,
+      "passed": true,
+      "exit": "done",
+      "missed": [],
+      "unexpected": [],
+      "findings_outside_case_file": [],
+      "got": [],
+      "rejected_suggestions": []
+    },
+    {
+      "id": "layer-01",
+      "category": "layer",
+      "failure_case": false,
+      "passed": true,
+      "exit": "done",
+      "missed": [],
+      "unexpected": [],
+      "findings_outside_case_file": [],
+      "got": [
+        [
+          "layer",
+          "Gorund",
+          "error",
+          "Ground"
+        ]
+      ],
+      "rejected_suggestions": []
+    },
+    {
+      "id": "layer-04",
+      "category": "layer",
+      "failure_case": false,
+      "passed": true,
+      "exit": "done",
+      "missed": [],
+      "unexpected": [],
+      "findings_outside_case_file": [],
+      "got": [
+        [
+          "layer",
+          "Projectiles",
+          "error",
+          null
+        ]
+      ],
+      "rejected_suggestions": []
+    },
+    {
+      "id": "mixed-01",
+      "category": "mixed",
+      "failure_case": false,
+      "passed": true,
+      "exit": "done",
+      "missed": [],
+      "unexpected": [],
+      "findings_outside_case_file": [],
+      "got": [
+        [
+          "animator_param",
+          "Jupm",
+          "error",
+          "Jump"
+        ],
+        [
+          "shader_prop",
+          "_BaseColour",
+          "error",
+          "_BaseColor"
+        ]
+      ],
+      "rejected_suggestions": []
+    },
+    {
+      "id": "shader-04",
+      "category": "shader_prop",
+      "failure_case": false,
+      "passed": true,
+      "exit": "done",
+      "missed": [],
+      "unexpected": [],
+      "findings_outside_case_file": [],
+      "got": [
+        [
+          "shader_prop",
+          "_OutlineWidht",
+          "error",
+          "_OutlineWidth"
+        ]
+      ],
+      "rejected_suggestions": []
+    },
+    {
+      "id": "shader-03",
+      "category": "shader_prop",
+      "failure_case": false,
+      "passed": true,
+      "exit": "done",
+      "missed": [],
+      "unexpected": [],
+      "findings_outside_case_file": [],
+      "got": [],
+      "rejected_suggestions": []
+    },
+    {
+      "id": "tag-03",
+      "category": "tag",
+      "failure_case": false,
+      "passed": true,
+      "exit": "done",
+      "missed": [],
+      "unexpected": [],
+      "findings_outside_case_file": [],
+      "got": [],
+      "rejected_suggestions": []
+    },
+    {
+      "id": "tag-02",
+      "category": "tag",
+      "failure_case": false,
+      "passed": true,
+      "exit": "done",
+      "missed": [],
+      "unexpected": [],
+      "findings_outside_case_file": [],
+      "got": [
+        [
+          "tag",
+          "Pickups",
+          "error",
+          "Pickup"
+        ]
+      ],
+      "rejected_suggestions": []
+    }
+  ]
+}

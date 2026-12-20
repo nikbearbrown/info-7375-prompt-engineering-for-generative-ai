@@ -1,0 +1,80 @@
+{
+  "label_file_version": "1",
+  "run_id": "held2-exhausted-connection-pool-03-b1",
+  "scenario_id": "exhausted-connection-pool-03",
+  "arm": "agent",
+  "rubric_version": "rubric-v1",
+  "scored_by": "Ashwin",
+  "scored_at": "2026-12-19T20:05:00Z",
+  "_how_to": [
+    "Read eval/RUBRIC.md first. Score claim support with the true cause HIDDEN (R2).",
+    "support_label is one of: supported, partial, unsupported, unscorable.",
+    "rule_applied is the rubric rule you used, e.g. 'R4'.",
+    "note: quote the exact phrase from the cited bytes you relied on, or name what was missing.",
+    "Leave a claim null if you have not scored it; the harness reports it as unscored.",
+    "Only AFTER every claim is labelled, do Appendix A: open faults/catalogue.json, read",
+    "true_cause, and set diagnosis_verdict to 'correct' or 'incorrect'.",
+    "Leave diagnosis_verdict null for abstentions and for answerable:false scenarios -",
+    "the harness decides those in code."
+  ],
+  "claims": [
+    {
+      "claim_id": "cl-001",
+      "claim_text": "HikariPool stats show a change in activity and idle connections around the time of the failure.",
+      "cited_evidence": [
+        {
+          "evidence_id": "ev-0019",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/api.log",
+            "line": 19
+          },
+          "content": "{\"ts\": \"2026-11-23T09:02:52Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"HikariPool-1 - Pool stats (total=10, active=1, idle=9, waiting=0)\", \"fields\": {\"pool\": \"HikariPool-1\", \"total\": 10, \"active\": 1, \"idle\": 9, \"waiting\": 0}}"
+        },
+        {
+          "evidence_id": "ev-0015",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/api.log",
+            "line": 15
+          },
+          "content": "{\"ts\": \"2026-11-23T09:02:15Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"GET /api/v1/cart 200\", \"fields\": {\"http.method\": \"GET\", \"http.route\": \"/api/v1/cart\", \"http.status\": 200, \"duration_ms\": 17, \"trace_id\": \"3618f87fd9781c95\"}}"
+        },
+        {
+          "evidence_id": "ev-0021",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/api.log",
+            "line": 21
+          },
+          "content": "{\"ts\": \"2026-11-23T09:03:06Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"query completed\", \"fields\": {\"db.statement\": \"select * from catalog_item where sku = ?\", \"duration_ms\": 15}}"
+        },
+        {
+          "evidence_id": "ev-0023",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/api.log",
+            "line": 23
+          },
+          "content": "{\"ts\": \"2026-11-23T09:03:30Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"HikariPool-1 - Pool stats (total=10, active=4, idle=6, waiting=0)\", \"fields\": {\"pool\": \"HikariPool-1\", \"total\": 10, \"active\": 4, \"idle\": 6, \"waiting\": 0}}"
+        },
+        {
+          "evidence_id": "ev-0025",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/api.log",
+            "line": 25
+          },
+          "content": "{\"ts\": \"2026-11-23T09:03:45Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"query completed\", \"fields\": {\"db.statement\": \"update cart set updated_at = now() where id = ?\", \"duration_ms\": 39}}"
+        }
+      ],
+      "support_label": "partial",
+      "rule_applied": "R5",
+      "note": "Active connections increased from 1 to 4 while idle connections decreased from 9 to 6. The change is directly observable, but none of the cited records establishes when the failure occurred."
+    }
+  ],
+  "diagnosis_text": "HikariPool stats change indicates a potential database connection issue.",
+  "diagnosis_verdict": null,
+  "diagnosis_note": null,
+  "abstained_override": null
+}

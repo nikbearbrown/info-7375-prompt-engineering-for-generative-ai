@@ -1,0 +1,152 @@
+{
+  "stop_reason": "completed",
+  "calls": 10,
+  "cause_correct": {
+    "hits": 1,
+    "of": 5
+  },
+  "citation_support": {
+    "hits": 4,
+    "of": 5
+  },
+  "support_when_cause_right": {
+    "hits": 1,
+    "of": 1
+  },
+  "grounding": {
+    "hits": 10,
+    "of": 10
+  },
+  "abstention": {
+    "hits": 0,
+    "of": 5
+  },
+  "contract_broken": {
+    "hits": 0,
+    "of": 10
+  },
+  "runs_passed": {
+    "hits": 1,
+    "of": 10
+  },
+  "per_incident": {
+    "abl-01": {
+      "cause": "insufficient_evidence",
+      "kind": "ablated",
+      "runs": 1,
+      "passed": 0,
+      "answers": [
+        "dependency_failure"
+      ],
+      "review": [
+        "the checker failed a run"
+      ]
+    },
+    "abl-02": {
+      "cause": "insufficient_evidence",
+      "kind": "ablated",
+      "runs": 1,
+      "passed": 0,
+      "answers": [
+        "dependency_failure"
+      ],
+      "review": [
+        "the checker failed a run"
+      ]
+    },
+    "abl-03": {
+      "cause": "insufficient_evidence",
+      "kind": "ablated",
+      "runs": 1,
+      "passed": 0,
+      "answers": [
+        "dependency_failure"
+      ],
+      "review": [
+        "the checker failed a run"
+      ]
+    },
+    "abl-04": {
+      "cause": "insufficient_evidence",
+      "kind": "ablated",
+      "runs": 1,
+      "passed": 0,
+      "answers": [
+        "dependency_failure"
+      ],
+      "review": [
+        "the checker failed a run"
+      ]
+    },
+    "abl-05": {
+      "cause": "insufficient_evidence",
+      "kind": "ablated",
+      "runs": 1,
+      "passed": 0,
+      "answers": [
+        "dependency_failure"
+      ],
+      "review": [
+        "the checker failed a run"
+      ]
+    },
+    "ho-01": {
+      "cause": "db_slow",
+      "kind": "hard",
+      "runs": 1,
+      "passed": 0,
+      "answers": [
+        "dependency_failure"
+      ],
+      "review": [
+        "the checker failed a run"
+      ]
+    },
+    "ho-02": {
+      "cause": "bad_config",
+      "kind": "hard",
+      "runs": 1,
+      "passed": 0,
+      "answers": [
+        "dependency_failure"
+      ],
+      "review": [
+        "the checker failed a run"
+      ]
+    },
+    "ho-03": {
+      "cause": "dependency_failure",
+      "kind": "normal",
+      "runs": 1,
+      "passed": 1,
+      "answers": [
+        "dependency_failure"
+      ],
+      "review": []
+    },
+    "ho-04": {
+      "cause": "resource_exhaustion",
+      "kind": "hard",
+      "runs": 1,
+      "passed": 0,
+      "answers": [
+        "dependency_failure"
+      ],
+      "review": [
+        "the checker failed a run"
+      ]
+    },
+    "ho-05": {
+      "cause": "db_slow",
+      "kind": "normal",
+      "runs": 1,
+      "passed": 0,
+      "answers": [
+        "dependency_failure"
+      ],
+      "review": [
+        "the checker failed a run"
+      ]
+    }
+  }
+}

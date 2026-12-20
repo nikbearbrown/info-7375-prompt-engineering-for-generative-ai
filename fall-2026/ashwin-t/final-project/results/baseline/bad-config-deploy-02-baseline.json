@@ -1,0 +1,291 @@
+{
+  "baseline_record_version": "2",
+  "run_id": "bad-config-deploy-02-baseline",
+  "scenario_id": "bad-config-deploy-02",
+  "arm": "baseline",
+  "bundle_dir": "faults/scenarios/bad-config-deploy-02",
+  "prompt_version": "baseline-prompt-v1",
+  "prompt_sha256": "1bd385981f47dd2acecb01f849a3f88b5d3c1194abe2ea5aa6102f3202bfdb4f",
+  "prompt_chars": 200055,
+  "prompt_truncated": true,
+  "prompt_characters_dropped": 8955,
+  "experiment": "A",
+  "experiment_note": "A: full bundle, as much as fits at the declared context size. Compares an agent that reads selectively against a single prompt that cannot hold the evidence \u2014 not like-for-like (CONTRACT-CHANGES C-007).",
+  "selection_rule": null,
+  "subset_manifest": null,
+  "inventory": {
+    "inventory_format": "inv-1",
+    "services": [
+      "api",
+      "worker"
+    ],
+    "log_files": [
+      {
+        "file": "logs/api.log",
+        "lines_present": 583
+      },
+      {
+        "file": "logs/worker.log",
+        "lines_present": 399
+      }
+    ],
+    "traces": [
+      {
+        "trace_id": "2dae760d8e20e74e",
+        "file": "traces/2dae760d8e20e74e.json",
+        "span_count": 2
+      },
+      {
+        "trace_id": "395f8cde85f4a463",
+        "file": "traces/395f8cde85f4a463.json",
+        "span_count": 2
+      }
+    ],
+    "deploy_count": 2,
+    "deploy_ids": [
+      "dp-0001",
+      "dp-0002"
+    ],
+    "derived_from": "the evidence in this prompt only",
+    "note": "This inventory lists ONLY what is present in the evidence below. It is not a catalogue of the service, and anything absent here is absent from the evidence you have."
+  },
+  "inventory_basis": "the full bundle; in experiment A the arms legitimately see different evidence, so their inventories differ (C-007)",
+  "evidence_bundle": {
+    "log_files": 2,
+    "log_lines": 982,
+    "trace_files": 2,
+    "trace_spans": 4,
+    "deploy_events": 2
+  },
+  "leakage_check": {
+    "terms_checked": [
+      "bad-config-deploy-02",
+      "bad-config-deploy",
+      "Worker deploy 1.9.0 raised batch.chunk.size from 500 to 50000, so each ledger batch holds 50000 row locks in one transaction and blocks checkout writes once the batch backlog builds about forty minutes later; the storefront 3.1.0 deploy one minute before the first alert only changed static asset hashes and a Cache-Control header."
+    ],
+    "leaked": [],
+    "note": "the prompt was searched for these strings before the call; none occurred"
+  },
+  "freeze": {
+    "freeze_id": null,
+    "fingerprint": "2df4088406a8bb5d67ee1257ec4af2aea7052f743291f3cba7fb8c4df57cffa3",
+    "rubric_version": "rubric-v1",
+    "harness_version": "harness-v1",
+    "files": [
+      {
+        "path": "eval/RUBRIC.md",
+        "sha256": "3af44185746a2f8651e40af231d99e700f9a9a512d2edaa1f9842ed35f77b085"
+      },
+      {
+        "path": "eval/harness.py",
+        "sha256": "28a574867dc9192d57f6d8045973b6280f953870279187903b76a778634c539b"
+      },
+      {
+        "path": "eval/baseline.py",
+        "sha256": "5b794cf04b266239f6cdac5250c3a1cd6a95eaaee400625ba02070b723659455"
+      }
+    ],
+    "files_missing": [],
+    "note": "fingerprint is sha256 over the rubric, the harness and the baseline. If it differs between two result files, they were not produced by the same evaluation and their numbers are not comparable."
+  },
+  "run_config": {
+    "adapter_requested": "ollama",
+    "adapter_resolved": "ollama",
+    "strict": true,
+    "model_requested": null,
+    "model_reported": "qwen2.5:7b",
+    "num_ctx": 8192,
+    "num_predict": 1024,
+    "temperature": 0.0,
+    "seed": 0,
+    "input_token_ceiling": 7168,
+    "prompt_char_budget": 12185,
+    "chars_per_token_assumed": 2.0,
+    "chars_per_token_measured": 2.26,
+    "step_budget": 1,
+    "time_budget_s": null,
+    "per_call_timeout_s": null,
+    "min_evidence": null,
+    "max_tool_errors": null,
+    "any_step_truncated": true,
+    "budget_source": "agent.model.input_token_ceiling() and agent.model.prompt_char_budget(); eval/ holds no second copy",
+    "budget_enforced_on_prompt": false,
+    "prompt_cap_applied_chars": 200000,
+    "selection_budget_chars": null,
+    "budget_unavailable_reason": null
+  },
+  "adapter_requested": "ollama",
+  "model_adapter": "ollama",
+  "model_name": "qwen2.5:7b",
+  "model_version": "qwen2.5:7b",
+  "strict": true,
+  "runtime_model_calls": 1,
+  "model_calls": [
+    {
+      "call_record_version": "1",
+      "started_at": "2026-12-18T00:56:32Z",
+      "adapter_requested": "ollama",
+      "adapter_served": "ollama",
+      "strict": true,
+      "prompt_sha256": "1bd385981f47dd2acecb01f849a3f88b5d3c1194abe2ea5aa6102f3202bfdb4f",
+      "prompt_chars": 200055,
+      "parameters_requested": {
+        "max_tokens": 1024,
+        "model": null,
+        "temperature": null,
+        "seed": null,
+        "context_length": 8192
+      },
+      "parameters_sent": {
+        "max_tokens": 1024,
+        "ollama_options": {
+          "num_ctx": 8192
+        },
+        "strict": true
+      },
+      "parameters_requested_but_not_applied": {},
+      "parameters_effective": {
+        "temperature": 0.0,
+        "seed": 0,
+        "num_ctx": 8192,
+        "num_predict": 1024
+      },
+      "provider_request": {
+        "url": "http://localhost:11434/api/generate",
+        "model": "qwen2.5:7b",
+        "stream": false
+      },
+      "provider_runtime_seconds": 24.273,
+      "context": {
+        "prompt_chars_measured": 200055,
+        "input_tokens_measured": 4098,
+        "input_tokens_measured_source": "provider prompt_eval_count",
+        "context_window_configured": 8192,
+        "context_ceiling_tokens": 7168,
+        "prompt_tokens_derived": 88519,
+        "derivation_basis": "prompt_chars / 2.26 chars-per-token, a density MEASURED on real evidence for qwen2.5:7b under the Ollama build on the project machine, 2026-12-16 (C-007). Derived, not measured directly, and specific to that setup.",
+        "fraction_of_bundle_read_derived": 0.046,
+        "truncation_suspected": true,
+        "note": "the provider MEASURED 4098 input tokens against a DERIVED ~88519 in the prompt, so about 5% of the prompt reached the model. The shortfall is measured; the prompt's token total is derived from a measured density. A prompt is read in full below the ceiling of num_ctx/2 and truncated above it (C-007, corrected). See C-007 for what the full-bundle comparison does and does not measure."
+      },
+      "timing": {
+        "wall_seconds": 24.277494,
+        "wall_seconds_source": "measured by this harness around the call",
+        "generation_seconds": 3.211072,
+        "provider_total_seconds": 24.162788,
+        "load_and_prompt_eval_seconds": 20.951716,
+        "load_seconds": null,
+        "note": "generation_seconds is the provider's eval_duration. load_and_prompt_eval_seconds is everything else the provider counted: model load AND prompt evaluation together, which this adapter does not separate. load_seconds is null for that reason \u2014 it is not zero, it is unknown."
+      },
+      "model_name": "qwen2.5:7b",
+      "model_version": "qwen2.5:7b",
+      "raw_response_text": "{\n  \"evidence\": \"2026-11-27T10:08:05Z info worker msg job completed fields job.kind invoice.render job.id job-920459 duration_ms 208\",\n  \"truncated\": 8955\n}",
+      "runtime_seconds": 24.277494,
+      "tool_calls": [],
+      "tokens": {
+        "input": 4098,
+        "output": 67,
+        "total": null
+      },
+      "live_calls_reported": 1,
+      "retries": [],
+      "failure": null,
+      "telemetry": {
+        "prompt_chars": 200055,
+        "prompt_char_budget": 12185,
+        "prompt_tokens": 4098,
+        "input_token_ceiling": 7168,
+        "truncated": true,
+        "completion_tokens": 67,
+        "latency_s": 24.277494,
+        "load_duration_s": 0.024777,
+        "prompt_eval_duration_s": 20.775,
+        "eval_duration_s": 3.211072,
+        "total_duration_s": 24.162788,
+        "served_by": "ollama",
+        "call_deadline_s": null,
+        "evidence_total": 985,
+        "evidence_included_full": 947,
+        "evidence_included_ref": 0,
+        "evidence_omitted": 38,
+        "evidence_omitted_ids": [
+          "logs/logs/worker.log:365",
+          "logs/logs/worker.log:366",
+          "logs/logs/worker.log:367",
+          "logs/logs/worker.log:368",
+          "logs/logs/worker.log:369",
+          "logs/logs/worker.log:370",
+          "logs/logs/worker.log:371",
+          "logs/logs/worker.log:372",
+          "logs/logs/worker.log:373",
+          "logs/logs/worker.log:374",
+          "logs/logs/worker.log:375",
+          "logs/logs/worker.log:376",
+          "logs/logs/worker.log:377",
+          "logs/logs/worker.log:378",
+          "logs/logs/worker.log:379",
+          "logs/logs/worker.log:380",
+          "logs/logs/worker.log:381",
+          "logs/logs/worker.log:382",
+          "logs/logs/worker.log:383",
+          "logs/logs/worker.log:384",
+          "logs/logs/worker.log:385",
+          "logs/logs/worker.log:386",
+          "logs/logs/worker.log:387",
+          "logs/logs/worker.log:388",
+          "logs/logs/worker.log:389",
+          "logs/logs/worker.log:390",
+          "logs/logs/worker.log:391",
+          "logs/logs/worker.log:392",
+          "logs/logs/worker.log:393",
+          "logs/logs/worker.log:394",
+          "logs/logs/worker.log:395",
+          "logs/logs/worker.log:396",
+          "logs/logs/worker.log:397",
+          "logs/logs/worker.log:398",
+          "logs/logs/worker.log:399",
+          "traces/traces/2dae760d8e20e74e.json",
+          "traces/traces/395f8cde85f4a463.json",
+          "deploys/deploys/deploys.json"
+        ],
+        "evidence_duplicates_dropped": [],
+        "model_error": null
+      },
+      "ended_at": "2026-12-18T00:56:56Z",
+      "tokens_raw": {
+        "prompt_tokens": 4098,
+        "completion_tokens": 67,
+        "load_duration_ns": 24777167,
+        "prompt_eval_duration_ns": 20775000000,
+        "eval_duration_ns": 3211072000,
+        "total_duration_ns": 24162788084
+      }
+    }
+  ],
+  "loop": false,
+  "tools_used": [],
+  "citations_checked": false,
+  "steps_used": 1,
+  "step_budget": 1,
+  "stop_reason": "single_prompt",
+  "exit_code": 0,
+  "raw_response": "{\n  \"evidence\": \"2026-11-27T10:08:05Z info worker msg job completed fields job.kind invoice.render job.id job-920459 duration_ms 208\",\n  \"truncated\": 8955\n}",
+  "diagnosis": null,
+  "parse_failure": {
+    "reason": "a JSON object was present but carried no 'diagnosis' key",
+    "raw_response_text": "{\n  \"evidence\": \"2026-11-27T10:08:05Z info worker msg job completed fields job.kind invoice.render job.id job-920459 duration_ms 208\",\n  \"truncated\": 8955\n}",
+    "raw_response_chars": 156,
+    "note": "never scored as a diagnosis, an abstention, or a correctness outcome"
+  },
+  "abstained": false,
+  "abstention_reason": "not applicable: the response did not parse",
+  "claims": [],
+  "built_at": null,
+  "problems": [
+    "PARTIAL EVIDENCE: the provider MEASURED 4098 input tokens against a DERIVED ~88519 in the prompt, so about 5% of the prompt reached the model. The shortfall is measured; the prompt's token total is derived from a measured density. A prompt is read in full below the ceiling of num_ctx/2 and truncated above it (C-007, corrected). See C-007 for what the full-bundle comparison does and does not measure.",
+    "PARSE FAILURE: a JSON object was present but carried no 'diagnosis' key",
+    "TRUNCATED: the provider counted 4098 input tokens against a ceiling of 7168, so the prompt was silently cut and the model did not read all the evidence this run was given. This run is NOT a clean result and the harness flags it as such.",
+    "38 of 985 evidence unit(s) did not fit the prompt and were dropped before the call: logs/logs/worker.log:365, logs/logs/worker.log:366, logs/logs/worker.log:367, logs/logs/worker.log:368, logs/logs/worker.log:369 ..."
+  ],
+  "note": "Single-prompt baseline: no loop, no tools, no checker. Citation validity is UNCHECKED for this arm, which is not the same as valid. This compares the whole agent workflow against a single-prompt read of the same evidence; it does not isolate the loop alone."
+}

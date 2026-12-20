@@ -1,0 +1,206 @@
+{
+ "by_group": {
+  "S2": {
+   "agreements": "10 of 10",
+   "cases": 10,
+   "confusion": {
+    "drop": {
+     "escalate": 0,
+     "propose": 0,
+     "skip": 10
+    },
+    "keep": {
+     "escalate": 0,
+     "propose": 0,
+     "skip": 0
+    },
+    "needs_advice": {
+     "escalate": 0,
+     "propose": 0,
+     "skip": 0
+    }
+   },
+   "misses": {
+    "case_ids": [],
+    "count": 0,
+    "labeled_keep": 0,
+    "of_cases": "0 of 10 (rule of three: consistent with a rate up to about 30%)"
+   },
+   "reasons": {
+    "missing": [],
+    "with_reason_and_evidence": "10 of 10"
+   },
+   "wrong_keeps": {
+    "case_ids": [],
+    "count": 0,
+    "of_cases": "0 of 10 (rule of three: consistent with a rate up to about 30%)",
+    "proposed": 0
+   }
+  }
+ },
+ "cases": [
+  {
+   "agent_reason": "JS3 v1.2 rejected: no matching role",
+   "agree": true,
+   "case_id": "D-01",
+   "group": "S2",
+   "label": "drop",
+   "my_reason": "The position expects an unusually strong research record in reinforcement learning and model post-training. Priya has not demonstrated the specialized research background needed for this role.",
+   "outcome": "skip",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "JS3 v1.2 rejected: no matching role",
+   "agree": true,
+   "case_id": "D-02",
+   "group": "S2",
+   "label": "drop",
+   "my_reason": "This is an experienced identity infrastructure engineering role focused on authentication, authorization, credential management, and large-scale distributed systems rather than Priya's target AI/ML or data engineering work.",
+   "outcome": "skip",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "JS3 v1.2 rejected: no matching role; every location part is outside the US; mandatory requirement of 6+ years is above the 2-year cutoff",
+   "agree": true,
+   "case_id": "D-03",
+   "group": "S2",
+   "label": "drop",
+   "my_reason": "The position is based in London rather than the United States. It also focuses on customer value modeling and requires 6 to 10 years of relevant experience.",
+   "outcome": "skip",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "JS3 v1.2 rejected: no matching role",
+   "agree": true,
+   "case_id": "D-04",
+   "group": "S2",
+   "label": "drop",
+   "my_reason": "The primary work is coordinating and editing technical safety publications, managing contributors, and overseeing documentation deadlines rather than building AI/ML or data systems.",
+   "outcome": "skip",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "JS3 v1.2 rejected: excluded title word 'Data Center'; seniority word 'Lead' in title",
+   "agree": true,
+   "case_id": "D-05",
+   "group": "S2",
+   "label": "drop",
+   "my_reason": "This position manages physical security operations, guards, vendors, and incidents at Texas data centers. It is not an AI/ML engineering or data engineering role.",
+   "outcome": "skip",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "JS3 v1.2 rejected: seniority word 'Manager' in title; no matching role",
+   "agree": true,
+   "case_id": "D-06",
+   "group": "S2",
+   "label": "drop",
+   "my_reason": "This manager role centers on misuse threat modeling, safety policy, and model behavior guidelines rather than hands-on AI/ML engineering or data engineering.",
+   "outcome": "skip",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "JS3 v1.2 rejected: score below 65",
+   "agree": true,
+   "case_id": "D-07",
+   "group": "S2",
+   "label": "drop",
+   "my_reason": "The job requires specialized firmware and hardware security auditing, secure boot, cryptography, and low-level vulnerability research, which are outside Priya's AI/ML and data engineering targets.",
+   "outcome": "skip",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "JS3 v1.2 rejected: seniority statement in description: \"Have operated as a senior engineer, tech lead, or deployment owner who is trusted to make technical decisions in ambiguous environments.\"; every location part is outside the US; mandatory requirement of 6+ years is above the 2-year cutoff",
+   "agree": true,
+   "case_id": "D-08",
+   "group": "S2",
+   "label": "drop",
+   "my_reason": "The position is based in London rather than the United States and requires at least 6 years of customer-facing software or ML deployment experience.",
+   "outcome": "skip",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "JS3 v1.2 rejected: no matching role; mandatory requirement of 5+ years is above the 2-year cutoff",
+   "agree": true,
+   "case_id": "D-09",
+   "group": "S2",
+   "label": "drop",
+   "my_reason": "The work is mechanical design and thermal engineering for physical AI infrastructure, requiring CAD, manufacturing experience, and 5 or more years of mechanical engineering. It is not an AI/ML or data engineering role.",
+   "outcome": "skip",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "JS3 v1.2 rejected: seniority word 'Staff' in title",
+   "agree": true,
+   "case_id": "D-10",
+   "group": "S2",
+   "label": "drop",
+   "my_reason": "This is a staff-level engineering position that expects technical leadership of complex production backend systems. Its preferred background includes 8 or more years in backend platforms and 3 or more years leading large projects, beyond Priya's experience.",
+   "outcome": "skip",
+   "reason_and_evidence": true
+  }
+ ],
+ "code_and_rules_sha256": {
+  "evaluate.py": "caa117426d0168f4d4117552912950c7947c32989231a17b8c5a29a33175ae73",
+  "job_filter.py": "1786c1031fc0061d2a2d6737fee9a63d92db5aead5cb71a4f6dd76e3ddb58da4",
+  "proposal.py": "b41d755e27d904a5c12b018592907d47c625c0da0d347e54da9f3d2d2aec69b3",
+  "rules/boilerplate.json": "8327bfe3e91a3ac43c82b5cff0319975ee0508d330ed9937e12644d050329916",
+  "rules/filter_rules.json": "50eacdb13bd6b9a774c8c0fb2d42d2588c354e6ce2700c34bfce79320ca96f23",
+  "rules/us_locations.json": "8fbadc763851074be5198e1a74b378364f068ff40743033e2131f38447543d7d"
+ },
+ "computed_at": "2026-12-19T04:42:17+00:00",
+ "data_label": "HISTORICAL",
+ "disagreements": [],
+ "disclosure": "Development cases, used for tuning: never held-out evidence (EVALUATION-DESIGN.md 3.2).",
+ "inputs": {
+  "key_map": {
+   "file": "evaluation/dev/key_map.json",
+   "sha256": "dd15039d0b4a0dca0264058e62e03bfcc921dcf4b12ea340091a9fe4845a6960"
+  },
+  "labels": {
+   "file": "evaluation/dev/labels.csv",
+   "sha256": "7fa141426584a7bee00cbe1632f04c09dfdfca0cbf1a9806f253a2397607a804"
+  }
+ },
+ "mapping": "keep = propose, drop = skip, needs_advice = escalate (EVALUATION-DESIGN.md 3.5)",
+ "not_included": "The deliberate failure cases D1-D5 (section 4) and the authorization rewording tests (section 5) are not part of this evaluation.",
+ "record": "evaluation_results",
+ "set": "dev",
+ "summary": {
+  "agreements": "10 of 10",
+  "cases": 10,
+  "confusion": {
+   "drop": {
+    "escalate": 0,
+    "propose": 0,
+    "skip": 10
+   },
+   "keep": {
+    "escalate": 0,
+    "propose": 0,
+    "skip": 0
+   },
+   "needs_advice": {
+    "escalate": 0,
+    "propose": 0,
+    "skip": 0
+   }
+  },
+  "misses": {
+   "case_ids": [],
+   "count": 0,
+   "labeled_keep": 0,
+   "of_cases": "0 of 10 (rule of three: consistent with a rate up to about 30%)"
+  },
+  "reasons": {
+   "missing": [],
+   "with_reason_and_evidence": "10 of 10"
+  },
+  "wrong_keeps": {
+   "case_ids": [],
+   "count": 0,
+   "of_cases": "0 of 10 (rule of three: consistent with a rate up to about 30%)",
+   "proposed": 0
+  }
+ }
+}

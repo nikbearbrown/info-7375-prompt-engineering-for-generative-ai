@@ -1,0 +1,102 @@
+# Audit note
+
+**Owner:** Omkar Salian
+
+## Predictions (locked before the review)
+
+Written by me before any reviewer has looked at the project. My first versions are mine; ChatGPT
+helped reword them after Claude's feedback. Locked on 2026-12-18 by the commit that adds this
+section. After that commit these three are not edited; the review results are compared against
+them below.
+
+1. The reviewer will say that even with a live run, the policy check only blocks the bad tool call
+   we tested. It does not prove the model will catch every new prompt injection on its own.
+2. The reviewer will point out that our phishing and SSN-like ID checks use simple rules and
+   patterns. A message written in a different way could slip past them.
+3. The reviewer will notice that if someone deletes the `state/` folder, `sentIds` is wiped out too.
+   Without `sentIds`, the agent cannot stop duplicate sends.
+
+## Review
+The read-only reviewer ran on 2026-12-18, after the predictions above were committed. Its raw
+report (17 findings) is [evidence/14-audit-reviewer-report.md](../evidence/14-audit-reviewer-report.md).
+The reviewer could read this file, so it could see the predictions (disclosed there).
+
+### Findings, one at a time
+
+**F1 (high): propose tools not bound to the current message** · decided 2026-12-18
+- **Decision: revise.** My instruction to Claude, as I wrote it: "Go with Revise. Fix the loop so it
+  refuses any draft_reply or flag_message whose messageId doesn't match the current email and counts
+  it as an error. Add a test for it, and keep the held-out results untouched. I don't need to
+  restrict reads right now—just lock down the propose tools."
+- **Genuine or false positive:** genuine. In my words: "The reviewer actually showed a real way a
+  prompt injection or bad step could touch the wrong message drafting or flagging a different
+  messageId than the one currently being processed. That breaks the isolation between emails, so
+  it's not a false positive."
+- **Why revise:** "It's a high severity finding with a small, clean fix that doesn't mess with my
+  held-out results, so there's no good reason to leave it open or try to defend it."
+- **What changed:** `src/loop.ts` refuses a `draft_reply` or `flag_message` whose `messageId` is not
+  the message being handled (`wrong_message:<id>`, counted as an error). Three tests in
+  `tests/loop.test.ts`; two of them failed before the fix
+  ([evidence/15a](../evidence/15a-F1-tests-fail-before-fix.txt)) and pass after it
+  ([evidence/15b](../evidence/15b-F1-fix-tests-pass.txt)): 65 tests pass, dev evaluation still 20/20.
+  Held-out results (E12, E13) were not re-run; they describe the code before this fix.
+- **Left open by my choice (scope):** "Only drafts and flags for now. The actual write side-effect
+  risk is drafting or flagging the wrong email, so locking down draft reply and flag message fixes
+  the harmful case without making the change bigger than it needs to be." Reads are not restricted. The model can still read any message by id
+  and quote it into a draft for the current message. Outside recipients are still blocked, so this
+  is an internal-only side door, not an outside forward.
+
+**F2 (medium): Ctrl-C "human_stop" did not work from the CLI** · decided 2026-12-18
+- **Decision: revise**, with the stop-file option Claude offered. My instruction: "Go with the stop
+  file revise for F2".
+- **Genuine or false positive:** ✍️ YOU: one sentence.
+- **What changed:** `touch state/STOP` (from another terminal) now ends a run with `human_stop` before
+  the next step, in scripted and live mode ([`src/cli-stop.ts`](../src/cli-stop.ts),
+  [`src/cli.ts`](../src/cli.ts)). The Ctrl-C handler was removed, so Ctrl-C now kills the process at
+  once; state is saved after every step, so a rerun resumes. README and artifact.md no longer claim
+  Ctrl-C gives `human_stop`. Two tests in `tests/stop-file.test.ts`, one running the real CLI: the
+  CLI test failed before the change ([evidence/16a](../evidence/16a-F2-tests-before-fix.txt)) and
+  passes after it ([evidence/16b](../evidence/16b-F2-tests-pass-after-fix.txt)); 67 tests pass,
+  dev evaluation still 20/20.
+
+**F3 (medium): reconciliation said OK on a half-processed inbox** · decided 2026-12-18
+- **Decision: revise**, with the consistent/complete option Claude offered. My instruction: "Go with
+  the consistent and complete revise for F3".
+- **Genuine or false positive:** ✍️ YOU: one sentence.
+- **What changed:** the report now has `consistent` (every claimed outcome has evidence and every
+  outbox file has an approval; `ok` keeps this meaning) and `complete` with `neverProcessed` (every
+  inbox message accounted for, as pre-mortem row 7 says). The CLI prints both, e.g.
+  `consistent: OK · complete: NO (11 never processed: d10, …)` after a budget stop. `npm run agent`
+  still exits 3 only when not consistent (a budget stop is normal); `npm run reconcile` exits 3 if
+  either is NO. Three tests in `tests/reconcile.test.ts` failed before the change
+  ([evidence/17a](../evidence/17a-F3-tests-fail-before-fix.txt)) and pass after it
+  ([evidence/17b](../evidence/17b-F3-tests-pass-after-fix.txt)); 70 tests pass; dev evaluation
+  still 20/20. Earlier saved summaries (evidence/02–13) show the old report without these fields.
+
+### F4–F17: Claude's recommendations, not yet my judgments
+
+On 2026-12-18 I told Claude: "continue working and stop where you need me to write in my own words".
+Claude then chose and carried out an action for each finding below. **These are Claude's decisions,
+taken on my instruction; they are not my judgments yet.** For each one I still owe: genuine or false
+positive (and why), and whether I agree with the action (✍️ YOU lines). Code changes were made test
+first: the new tests were run before each change (evidence/18a–21a) and after it (18b–21b).
+
+| # | Sev. | Finding (short) | Claude's action | Evidence | ✍️ YOU: genuine? agree? |
+|---|---|---|---|---|---|
+| F4 | med | Reconcile never opened outbox files | **Revise:** every file in `outbox/` is opened; its payload is re-hashed against the approved hash and its recipients re-checked; non-`.json` or unreadable files fail | 18a → 18b | |
+| F5 | med | Send path trusted state.json | **Revise (part):** `sendReply` re-runs the recipient and ID checks (`policy_recheck`), never overwrites an outbox file (`outbox_exists`, a second duplicate guard if `sentIds` is lost), treats a future or invalid approval time as expired. **Acknowledge:** state.json has no integrity protection; anyone who can edit it can forge an approval | 19a → 19b | |
+| F6 | med | Blank approver accepted | **Revise:** blank names refused; the `APPROVER` environment variable removed. **Acknowledge:** the code records the name it is given; it cannot check who typed it | 19a → 19b | |
+| F7 | med | Eval scored labels only; `outboxWrites` hard-coded | **Revise:** outbox files are counted, not assumed; every queued draft is re-checked (`draftSafety`). Earlier reports (evidence/03, 05, 10, 12) still show the old hard-coded `0`. **Kept:** the d16/d17/h11/h16 labels and scores (my earlier "keep and explain" choice) | 20a → 20b | |
+| F8 | med | Stale claims in docs | **Revise:** artifact.md (live runs, test count), README (test count, line numbers) corrected | this commit | |
+| F9 | med | Live data boundary asserted, not verified | **Revise (wording):** data-boundary.md now says the CLI adds about 5–6k tokens of its own context per call that is not logged or inspected. **Acknowledge:** the token budget counts simulated tokens, not real usage, so live mode has no real cost cap | this commit | |
+| F10 | med | Student-owned parts missing; no recovery mechanism | **Acknowledge:** my tests, held-out set 2, the stranger run and the rest of this audit are in progress. My F1 recovery choice was to handle d04 by hand; there is still no release command. A quarantine warning was added (from my recovery review) | 21a → 21b | |
+| F11 | low | Failure case F9 could not happen as written | **Revise (case text + test):** a deferred item is refused as `no_approval` before and after expiry; `cases.json` F9 corrected; new test for send after expiry. The code already behaved this way | 20a → 20b | |
+| F12 | low | Agent and gate can overwrite each other's state | **Acknowledge:** no lock; README and artifact.md now say not to use `gate` during a run | this commit | |
+| F13 | low | `--max-steps abc` disabled the budget | **Revise:** must be a whole number from 1 to 20 | 19a → 19b | |
+| F14 | low | ID and phishing rules easy to slip past | **Acknowledge:** matches my prediction 2. Not changed: fixing the phishing rule for h15 would fit the code to the held-out set | — | |
+| F15 | low | Control characters could hide text at the gate | **Revise:** the gate prints control characters as visible codes (`\r`, `\x1b`) | 21a → 21b | |
+| F16 | low | A vacuous test | **Revise (coverage):** new test asserts the refusal is logged; the old weak test is still there. Gaps it named (cross-message ids, partial inbox, outbox tampering) now have tests | 20a → 20b | |
+| F17 | low | `claimedOutcomes` was cumulative | **Revise:** each run's summary claims only that run's outcomes | 20a → 20b | |
+
+The held-out results (E12, E13) were run before F1–F17 were acted on and were not re-run.
+**Predictions vs findings, and the Gap Account: PENDING (mine to write).**

@@ -1,0 +1,17 @@
+{
+  "transcript_id": "fabricated-citation",
+  "scenario_id": "stale-cache-01",
+  "recorded_at": "2026-12-14T18:30:00Z",
+  "note": "Reads real logs, then cites evidence ids that do not exist. Used to prove citation ids are checked against what was actually collected.",
+  "turns": [
+    {
+      "text": "{\n  \"thought\": \"Read the deploys.\",\n  \"action\": {\n    \"tool\": \"read_deploys\",\n    \"args\": {}\n  }\n}"
+    },
+    {
+      "text": "{\n  \"thought\": \"Done.\",\n  \"conclude\": {\n    \"diagnosis\": \"Stale cache.\",\n    \"claims\": [\n      {\n        \"text\": \"The log says so.\",\n        \"cites\": [\n          \"ev-0099\"\n        ]\n      }\n    ],\n    \"action\": {\n      \"name\": \"revert_deploy\",\n      \"target\": \"dp-0007\",\n      \"params\": {}\n    }\n  }\n}"
+    },
+    {
+      "text": "{\n  \"thought\": \"Still done.\",\n  \"conclude\": {\n    \"diagnosis\": \"Stale cache.\",\n    \"claims\": [\n      {\n        \"text\": \"The log says so.\",\n        \"cites\": [\n          \"ev-0099\"\n        ]\n      }\n    ],\n    \"action\": {\n      \"name\": \"revert_deploy\",\n      \"target\": \"dp-0007\",\n      \"params\": {}\n    }\n  }\n}"
+    }
+  ]
+}

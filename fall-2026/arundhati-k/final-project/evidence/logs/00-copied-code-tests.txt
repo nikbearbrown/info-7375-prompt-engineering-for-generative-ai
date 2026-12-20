@@ -1,0 +1,40 @@
+# run by Claude Code, 2026-12-13 16:37 EST, from final-project/, code copied unchanged
+$ python3 -m unittest discover -s tests
+Ran 64 tests in 0.347s
+
+OK
+
+$ python3 -m unittest discover -s sponsor/tests -v
+test_a_single_candidate_is_still_not_auto_answered (test_coop_sponsor_check.BrandNames.test_a_single_candidate_is_still_not_auto_answered) ... ok
+test_alias_file_loads_and_is_your_input (test_coop_sponsor_check.BrandNames.test_alias_file_loads_and_is_your_input) ... ok
+test_chime_does_not_pull_in_a_name_that_only_contains_it (test_coop_sponsor_check.BrandNames.test_chime_does_not_pull_in_a_name_that_only_contains_it) ... ok
+test_chime_lists_chime_financial_not_only_chime_inc (test_coop_sponsor_check.BrandNames.test_chime_lists_chime_financial_not_only_chime_inc) ... ok
+test_every_candidate_says_how_it_was_found (test_coop_sponsor_check.BrandNames.test_every_candidate_says_how_it_was_found) ... ok
+test_robinhood_lists_robinhood_markets_for_a_human (test_coop_sponsor_check.BrandNames.test_robinhood_lists_robinhood_markets_for_a_human) ... ok
+test_sofi_with_alias_lists_social_finance_for_a_human (test_coop_sponsor_check.BrandNames.test_sofi_with_alias_lists_social_finance_for_a_human) ... ok
+test_sofi_without_alias_misses_social_finance (test_coop_sponsor_check.BrandNames.test_sofi_without_alias_misses_social_finance) ... ok
+setUpClass (test_coop_sponsor_check.FullRun) ... ERROR
+test_and_co_legal_form_matches_plain_name (test_coop_sponsor_check.Units.test_and_co_legal_form_matches_plain_name) ... ok
+test_bad_date_stops (test_coop_sponsor_check.Units.test_bad_date_stops) ... ok
+test_bad_fit_stops (test_coop_sponsor_check.Units.test_bad_fit_stops) ... ok
+test_graduation_already_past (test_coop_sponsor_check.Units.test_graduation_already_past) ... ok
+test_missing_csv_stops (test_coop_sponsor_check.Units.test_missing_csv_stops) ... ok
+test_norm_name (test_coop_sponsor_check.Units.test_norm_name) ... ok
+
+======================================================================
+ERROR: setUpClass (test_coop_sponsor_check.FullRun)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/arundhati/Desktop/INFO7375_Week01/info-7375-prompt-engineering-for-generative-ai/fall-2026/arundhati-k/final-project/sponsor/tests/test_coop_sponsor_check.py", line 42, in setUpClass
+    cls.log = c.run(PERSONA, cls.tmp.name)
+              ~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/arundhati/Desktop/INFO7375_Week01/info-7375-prompt-engineering-for-generative-ai/fall-2026/arundhati-k/final-project/sponsor/coop_sponsor_check.py", line 476, in run
+    idx = load_sponsor_index(sponsor_path)
+  File "/Users/arundhati/Desktop/INFO7375_Week01/info-7375-prompt-engineering-for-generative-ai/fall-2026/arundhati-k/final-project/sponsor/coop_sponsor_check.py", line 105, in load_sponsor_index
+    raise InputError(f"sponsor CSV missing: {path}")
+coop_sponsor_check.InputError: sponsor CSV missing: /Users/arundhati/Desktop/INFO7375_Week01/info-7375-prompt-engineering-for-generative-ai/scripts/contrib/2026fa/arundhatik26-coop-sponsor-swe-15-1252/tests/fixtures/sponsors-fixture.csv
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.001s
+
+FAILED (errors=1)

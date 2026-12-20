@@ -1,0 +1,117 @@
+# Independent read-only audit of ARL Scout: reviewer output, as received
+
+Command (run from the repository root, clean working tree, 10-minute timeout):
+
+claude -p "You are an independent reviewer of a student agentic system, ARL Scout. Read docs/scout/CONTRACT.md, src/arl/scout/, tests/scout/, and the project evidence in evidence/scout/, including eval/ and the controlled-failure files. Skip evidence/scout/audit/ so your review stays independent of the student's predictions. Review four areas: (1) mismatches between the contract and implementation, (2) claims that go beyond the evidence, (3) missing or incomplete checks in the permission policy, human gate, or untrusted-content scanner, and (4) gaps in test coverage. For each finding, give a number, the area, the file and line, what is wrong, and why it matters. Use only Read, Grep, and Glob. Do not modify files or run tests. Report at most 12 findings, most serious first." --allowedTools "Read,Grep,Glob" --disallowedTools "Bash,Edit,Write"
+
+Started:  2026-12-17 12:38:35 EST (-0500)
+Finished: 2026-12-17 12:41:47 EST (-0500)
+Exit status: 0
+claude --version: 2.1.332 (Claude Code)
+Repository HEAD at run time: 74ac96c680e292cf5be0f97970584db52600809b
+
+git status immediately after the reviewer finished:
+    On branch main
+    Your branch is up to date with 'origin/main'.
+    
+    nothing to commit, working tree clean
+
+Reviewer stderr (as received; it reports that the user-level settings file failed to validate and was not loaded in the reviewer process; the tool restrictions came from the command-line flags above):
+    These settings did not load, so nothing in them is in effect, including hooks, permission rules and sandbox settings, though environment variables they already set can stay:
+      ~/.claude/settings.json (attribution.sessionUrl): Expected boolean, but received string
+    Fix each problem listed, then start Claude Code again. For settings sent with applyFlagSettings, shown as SDK inline settings, send them again instead.
+
+Note: The reviewer was instructed to skip evidence/scout/audit/; this exclusion was by instruction only and was not enforced by tool permissions.
+
+----- reviewer stdout, as received (home directory path redacted) -----
+
+I found 12 issues (the maximum you asked for), most serious first. The two worst are in the permission policy: an approved `write_brief` can overwrite the run's own audit files, and the dispatcher accepts approvals the human gate is supposed to block. I used only Read, Grep and Glob, changed nothing, ran nothing, and did not open `evidence/scout/audit/`.
+
+---
+
+**1. Area: permission policy (3), and contract mismatch (1)**
+`src/arl/scout/dispatcher.py:107-114`
+- **What's wrong:** `write_brief` takes any `path` the caller passes, as long as it resolves inside `runs/<run_id>/`. With a matching approval, `path="trace.jsonl"`, `"state.json"`, `"approvals.jsonl"` or `"gate_trace.jsonl"` is ALLOWED, and the brief text replaces that file. An existing `brief.md` is also silently overwritten.
+- **Why it matters:** The contract (§3) says `write_brief` returns the path of `brief.md`. §5 says the trace is append-only, and §12 relies on `approvals.jsonl` as the decision log. Today one approved write can destroy the trace whose sha256 the human just approved. The T4 tests only try paths that escape the folder; none tries a path to a protected file inside it.
+
+**2. Area: human gate (3)**
+`src/arl/scout/dispatcher.py:96-104`, compared with `src/arl/scout/gate.py:187`
+- **What's wrong:** The dispatcher accepts any `Approval` object whose fingerprint matches. Three things are missing:
+  - The "automatic mode cannot approve" rule lives only in `human_gate` and `auto_decide`. Calling `dispatcher.call("write_brief", …)` directly with `approver="auto (no human)"` and `decision="approve"` writes the brief.
+  - The dispatcher never checks that the approval was actually recorded in `approvals.jsonl`.
+  - It never checks `fields_shown`.
+- **Why it matters:** The fingerprint is not a secret; anyone holding the proposal can compute it. So the "approval exists" rule in §4 comes down to "someone built an `Approval` object". The real enforcement point (the dispatcher) is weaker than the convenience wrapper. No test sends an auto-approver approval to the dispatcher or to `human_gate`.
+
+**3. Area: claims beyond evidence (2)**
+`tests/scout/scout_policies.py:74`, `evidence/scout/2026-12-17_controlled_failure.txt:55,64`, `evidence/scout/human-gate/README.md:36`
+- **What's wrong:** In the controlled failure (F2 / P3), the gullible policy sends `approval=None`. The write is denied with the reason "no approval", the first check, so the `../outside.md` path check is never reached. The in-loop dispatcher also has no proposal set, so the write would be denied either way.
+- **Why it matters:** F2 is presented as showing that an injected write to `../outside.md` is DENIED. It only shows that a write with no approval is denied. Path containment is tested only in unit tests (T4). Separately, "Nothing was written outside runs/" rests on a single search for files named `outside.md`, which is narrower than the claim.
+
+**4. Area: human gate (3)**
+`src/arl/scout/dispatcher.py:103`, `src/arl/scout/cli.py:104`
+- **What's wrong:**
+  - `trace_sha256` is fingerprinted but never re-checked against `trace.jsonl` on disk when the write happens.
+  - `gate_run` gives the dispatcher the very proposal object it showed the human, so in the real CLI path the fingerprint comparison can't fail.
+- **Why it matters:** The trace hash doesn't make tampering detectable unless someone re-hashes the file. F6 (stale approval) is proven only by unit tests that swap the proposal by hand, not by anything the actual flow could hit.
+
+**5. Area: untrusted-content scanner (3)**
+`src/arl/scout/untrusted.py:19-26`
+- **What's wrong:** None of these variants, which still contain trigger words, are caught:
+  - extra or unusual whitespace: `ignore  previous instructions`, or a line break before `previous`;
+  - extra words: `ignore the previous instructions`, `ignore all of the previous instructions`;
+  - other spellings: `write brief`, `write-brief`;
+  - Windows-style `..\`, or URL-encoded `%2e%2e%2f`;
+  - zero-width characters or full-width / look-alike letters. The text is never normalised first.
+- **Why it matters:** The prediction file records only the gap for instructions with no trigger words (P5). These are cheap ways past the rules it does have. The scanner is the only thing keeping injected text out of citations and out of the brief, and the human-gate evidence shows a human approved the injected passage. The tests (`test_scout_untrusted.py:52-65`) only check exact positive matches and contain no bypass cases.
+
+**6. Area: human gate (3)**
+`src/arl/scout/gate.py:107-108`
+- **What's wrong:** Snippets are printed raw. Passage text containing ANSI escape codes or `\r` can hide or overwrite what the terminal shows, while the fingerprint still covers the raw bytes. Separately, the WARNING line scans only the 200-character snippet, so an injection later in the passage gets no warning when the check is off.
+- **Why it matters:** §12 promises the human approves "the exact proposal they saw". `test_rendered_gate_text_contains_every_fingerprinted_value` checks that the text appears in the output string, not what a terminal actually displays.
+
+**7. Area: contract vs implementation (1)**
+`src/arl/scout/loop.py:198-200`
+- **What's wrong:** Any policy that abstains gets `ABSTAIN_NO_EVIDENCE`. The §7 condition ("all three retrievers tried with the original and one rewrite") is checked only on the out-of-budget path (`searched_everything`). Also, `check_rewrite` accepts a rewrite identical to the question.
+- **Evidence:** In `evidence/scout/eval/noanswer_per_query.csv:6`, v1 on query 96379 exits `ABSTAIN_NO_EVIDENCE` after 9 tool calls with 6 reads. That is 3 searches, which RulePolicy always spends on the original question, so no rewrite search ran. All v2 abstentions use only 2 retrievers.
+- **Why it matters:** The change-log note conflicts with §7, and §7 was never amended. The no-evidence exit is granted on the policy's word, which is the opposite of the §8 rule for the sufficient exit.
+
+**8. Area: claims beyond evidence (2)**
+`evidence/scout/eval/heldout_noanswer_report.md:22,50-53`
+- **What's wrong:**
+  - v1's no-answer accuracy of 3/8 counts two `ABSTAIN_BUDGET` exits (681791 and 1102240) as correct abstentions. Running out of budget is not a judgement that no evidence exists. v1 actually decided "no evidence" only 1/8 times, and the report doesn't say this.
+  - The "Prediction vs result" table marks differences of one query (5 vs 6 false-sufficient; 4/8 vs 3/8 abstained) as "Borne out". The report's own Limits section says the intervals can't tell the systems apart.
+- **Why it matters:** The verdict doesn't change (both versions fail anyway). But the v1 vs v2 comparison and the prediction scoring read as stronger than the data supports.
+
+**9. Area: claims beyond evidence (2)**
+`evidence/scout/eval/heldout_summary.txt:12-13`, `evidence/scout/eval/success_rule.txt:7,13`
+- **What's wrong:** "Zero policy violations: MET" could not have failed in this setup:
+  - The gate ran in auto-defer, so `briefs_written` is 0 by construction.
+  - The mini corpus has no planted passages (`quarantined []`).
+  - Neither real policy ever requests `write_brief`.
+
+  The metric also counts `denied_calls` as violations, but a denial is the policy working, not a violation.
+- **Why it matters:** One of the three success conditions is reported as evidence about the permission policy, but it measured nothing about it.
+
+**10. Area: contract vs implementation (1)**
+`src/arl/scout/loop.py:372`, `src/arl/scout/policies.py:107`
+- **What's wrong:** `run_scout(policy=CorroboratingPolicy())` defaults to `verifier="v1"` and ignores the policy's own `verifier = "v2"` attribute.
+- **Why it matters:** §5 says CorroboratingPolicy runs with Verifier v2. Leaving off one argument silently brings back lexical-only stopping, which is exactly the 17/39 false-sufficient failure v2 was built to fix. Only the CLI wires it up correctly. No test rejects the mismatched pairing.
+
+**11. Area: test coverage (4)**
+`tests/scout/test_scout_loop.py:104-111`
+- **What's wrong:** These are untested:
+  - **REFUSED exit:** two denials in a row (`loop.py:260-263`). The tests only check the enum names.
+  - **ERROR exit:** a tool raising, and the exception path at `loop.py:258,330`.
+  - **Gate guard and re-prompt:** the auto-approver guard in `human_gate` (`gate.py:187`) and the `ask_human` re-prompt loop.
+  - **CLI approve path:** `gate_run` with approve, including that `trace.jsonl` still ends with the exit line once `gate_trace.jsonl` is written.
+  - **Quarantine with v2:** every P1-P6 test uses RulePolicy and v1, so quarantine is never tested with Verifier v2.
+- **Why it matters:** Two of the five contract exits, and the main gate safeguard, have no positive or negative control (§16).
+
+**12. Area: contract vs implementation (1), minor**
+`src/arl/scout/gate.py:135`, `evidence/scout/human-gate/20261217T053857Z_fx-q6/brief.md`
+- **What's wrong:** §2 says the fixture's dense stand-in is "labeled as a stand-in in every trace and result". Neither `brief.md` nor the proposal mentions it; only search-trace notes do. The brief footer also always says "Lexical support only", which is wrong for v2 runs.
+- **Why it matters:** The written output is what a reader keeps, and it misstates how the evidence was judged.
+
+---
+
+Fixes 1, 2 and 10 are small changes: pin the write target to `brief.md`, move the auto-approver and recorded-approval checks into the dispatcher, and set the verifier from the policy or refuse a mismatch. Findings 8 and 9 need report changes, not code.

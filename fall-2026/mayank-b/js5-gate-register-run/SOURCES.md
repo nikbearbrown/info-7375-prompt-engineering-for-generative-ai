@@ -39,6 +39,9 @@
   - decisions: all Mayank's;
   - documents: drafted by Claude Code; the decisions, judgments and quoted words are Mayank's. The 2026-12-10 design answers were `all★` on Claude Code's options (kept as recorded); the 2026-12-13 answers are his own words.
 
+## After submission (2026-12-14)
+Claude Code made the post-submission gap fixes from the review findings and Mayank's 2026-12-13 verdicts (APPROVAL §12 changes 3–5; packet/audit-note.md). It wrote the code, the tests (written first) and the second evaluation set (`eval/EVAL_SET_v2.json`), and its predictions. Mayank has not reviewed these yet.
+
 ## What I did (Mayank)
 - Answered every design question: `all★`, then rule 3, the five fill-ins, the timestamp revision, SF/Boston, and the H-1B and NYC fixes ([notes/answers-chat-2026-12-10.txt](notes/answers-chat-2026-12-10.txt), [notes/f1-chat-2026-12-10.txt](notes/f1-chat-2026-12-10.txt)).
 - Ran both `decide` commands myself in my terminal: the F1 trigger and the recovery approval, after reading the review sheet.

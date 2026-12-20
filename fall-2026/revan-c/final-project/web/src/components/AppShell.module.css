@@ -1,0 +1,51 @@
+.shell {display:grid; grid-template-columns:minmax(0,2fr) minmax(340px,1fr)}
+.bar {grid-column:1/-1; position:sticky; top:0; z-index:5; display:flex; align-items:center; gap:5vw; height:var(--bar); padding:0 var(--space); background:var(--bg); border-bottom:1px solid var(--line-strong)}
+.bar h1 {font-size:1.7rem; letter-spacing:-.04em}
+.bar nav {display:flex; height:100%; gap:3vw}
+.bar a {text-decoration:none; color:var(--muted); display:flex; align-items:center; font-weight:500}
+.bar nav a {border-bottom:3px solid transparent; padding:3px 4px 0}
+.bar a:hover {color:var(--accent)}
+.bar nav a:first-child,
+.shell:has(:global(#markets):target) nav a:nth-child(2), .shell:has(:global(#sources):target) nav a:last-child {color:var(--text); border-color:var(--accent)}
+.shell:is(:has(:global(#markets):target),:has(:global(#sources):target)) nav a:first-child {border-color:transparent; color:var(--muted)}
+.tools {margin-left:auto; display:flex; align-items:center; gap:16px}
+.time {font-size:.87rem; white-space:pre-wrap}
+.tabs {display:none}
+.main {min-width:0; padding:1.3rem var(--space) 3rem}
+.side {position:sticky; top:var(--bar); height:calc(100dvh - var(--bar)); border-left:1px solid var(--line-strong); min-width:0}
+@media(max-width:1000px) {
+  .shell {display:block}
+  .bar nav {display:none}
+  .tabs {display:flex; position:sticky; top:var(--bar); z-index:4; background:var(--bg); border-bottom:1px solid var(--line)}
+  .tabs button {flex:1; height:44px; border-bottom:3px solid transparent}
+  .tabs button[aria-selected=true] {color:var(--accent); border-color:var(--accent)}
+  .side {position:static; height:calc(100dvh - var(--bar) - 45px); border:0}
+  .shell[data-tab=compare] .side, .shell[data-tab=chat] .main {display:none}
+  .main [id] {scroll-margin-top:115px}
+  .time {font-size:.75rem}
+}
+
+@media(max-width:660px) {
+  .bar,.tools {gap:8px}
+  .time span {display:none}
+}
+@media(max-width:360px) {
+  .bar h1 {font-size:1.35rem}
+  .time {font-size:.67rem}
+}
+@media (min-width:1001px) and (max-width:1200px) {
+  .bar {gap:2vw}
+  .bar nav {gap:1.6vw}
+  .tools {gap:10px}
+  .time span {display:none}
+}
+@media(max-width:415px) {
+  .bar,.tools {gap:5px}
+  .time {white-space:normal; text-align:right; line-height:1.25; max-width:7em}
+}
+.main {container-type:inline-size}
+.divider {position:absolute; inset:0 auto 0 -9px; width:17px; cursor:col-resize; touch-action:none; user-select:none; display:grid; place-items:center; z-index:3}
+.divider::before {content:""; width:5px; height:48px; background:var(--line-strong); border-radius:5px}
+.divider:is(:hover,:active,:focus-visible)::before {background:var(--accent)}
+.divider:is(:hover,:active,:focus-visible)::after {content:""; position:absolute; inset:0 auto; width:2px; background:var(--accent)}
+@media(max-width:1000px) {.divider {display:none}}
