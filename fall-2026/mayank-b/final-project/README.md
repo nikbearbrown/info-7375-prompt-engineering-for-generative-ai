@@ -22,13 +22,16 @@ Facts compiled by Claude Code from the commits; my own account of the change is 
 | The date the check ran picked the policy version. | The booking date picks it, and today's version is checked too (D2, D3). |
 | No human gate. A Slack queue through n8n was planned. | A local review queue and CLI gate, bound to what the reviewer saw (D5). n8n and Slack are not used. |
 | pytest, 21 tests | unittest, standard library only; see [Tests](#tests) |
+| Nothing checked what the claim extraction missed. | A coverage check over the raw draft (D8.5) |
 
 ## How it works
 
 ```mermaid
 flowchart LR
   I[inbox: draft + ticket id] --> X[Claude extracts claims<br/>JSON contract, retry once]
-  X --> C[checker: booking-date version<br/>+ today's version, plain code]
+  C[checker: booking-date version<br/>+ today's version, plain code]
+  X --> V[coverage check<br/>quote vs draft vs fields]
+  V --> C
   C -->|PASS| L1[log first] --> O[outbox]
   C -->|HOLD| L2[log first] --> Q[review queue]
   Q --> G{supervisor gate<br/>approve / reject / edit / defer}
@@ -42,7 +45,8 @@ Where each required part lives:
 | Part | Where | What enforces it |
 |---|---|---|
 | Loop: observe, decide, act, record, stop | [source_check/loop.py](source_check/loop.py) `run()` and `process()` | `tests/test_unsure_and_stops.py` |
-| Budget and stop conditions (not "the model said done") | `loop.run(budget=…)`: budget, empty inbox, 3 system failures in a row, more than half of the last 20 answers HOLD, 25 or more open in the queue (D5.6) | Stop tests; a stopped run refuses to process until `restart` |
+| Budget and stop conditions (not "the model said done") | [config/run.json](config/run.json), read once and logged at run start. Caps: 50 answers, 100 Claude calls, a dollar cap, 15 minutes (D8.1). Stops: first 6 answers all HOLD; from 10 answers, more than half HOLD (all so far, then the last 20) (D8.2); 3 system failures in a row; 25 or more open in the queue (D5.6) | `tests/test_d8_loop_rules.py`. A stopped run processes nothing new until an operator restarts it with a five-part note (D8.4). The review queue keeps working unless the stop touches the release path, which freezes everything (D8.3) |
+| Independent check | [source_check/coverage.py](source_check/coverage.py): plain Python over the raw draft (D8.5) | `tests/test_coverage.py`. It catches a claim whose fields contradict its own quote, and promise words no claim covers |
 | Tools and permission policy | Map in [source_check/tools.py](source_check/tools.py), enforced in [source_check/store.py](source_check/store.py) | `write_file()` refuses writes outside `state/`. `send()` refuses without a logged PASS, a consumed human approval, or the fixed fallback |
 | Memory and state | `state/`: inbox, queue, outbox, human_replies, decisions, consumed, `log.jsonl` | The log is written before every action (D5.5 rule 4) |
 | Human gate bound to what the approver saw | [source_check/gate.py](source_check/gate.py) | `tests/test_gate_contract.py` |
@@ -69,7 +73,7 @@ python3 sourcecheck.py show DV2
 python3 sourcecheck.py outbox
 ```
 
-`--replay` uses real Claude replies saved on 2026-12-20, with no network. To call Claude now, use `run --budget 10 --live` instead. Each reply is saved to `fixtures/claude_live/` with its time.
+`--replay` uses real Claude replies saved on 2026-12-20, with no network. To call Claude now, use `run --budget 10 --live` instead. Each reply is saved to `fixtures/claude_live/` with its time and the cost `claude -p` reported. On 2026-12-20 that was 8 calls for $1.424, about $0.18 per call.
 
 Reviewer commands (the reviewer id must be on [config/reviewers.json](config/reviewers.json); `claude`, `claude-code` and `support-bot` are always refused):
 
@@ -78,7 +82,7 @@ python3 sourcecheck.py decide DV2 reject --as sup-ana --code <code from show> --
 python3 sourcecheck.py decide DV7 approve --as sup-ana --code <code from show> --reason "..."
 python3 sourcecheck.py release <decision id printed by decide>
 python3 sourcecheck.py sweep
-python3 sourcecheck.py restart --as sup-ana --reason "..."
+python3 sourcecheck.py restart --as sup-mayank --rule-fired "<the rule in the stop log>" --looked-at "..." --cause "... or unknown" --changed "..." --why-safe "..."
 ```
 
 To start again from an empty state, delete the `state/` folder.

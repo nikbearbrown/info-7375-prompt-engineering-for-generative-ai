@@ -1,15 +1,41 @@
 {
   "image": "python:3.12-slim",
-  "setup": [{"cmd": "python3 --version", "source": "README.md:57"}],
+  "setup": [
+    {
+      "cmd": "python3 --version",
+      "source": "README.md:61"
+    }
+  ],
   "run": [
-    {"cmd": "python3 sourcecheck.py load data/dev_inbox.json", "source": "README.md:65"},
-    {"cmd": "python3 sourcecheck.py run --budget 10 --replay fixtures/claude_live", "source": "README.md:66"},
-    {"cmd": "python3 sourcecheck.py queue", "source": "README.md:67"},
-    {"cmd": "python3 sourcecheck.py show DV2", "source": "README.md:68"},
-    {"cmd": "python3 sourcecheck.py outbox", "source": "README.md:69"}
+    {
+      "cmd": "python3 sourcecheck.py load data/dev_inbox.json",
+      "source": "README.md:69"
+    },
+    {
+      "cmd": "python3 sourcecheck.py run --budget 10 --replay fixtures/claude_live",
+      "source": "README.md:70"
+    },
+    {
+      "cmd": "python3 sourcecheck.py queue",
+      "source": "README.md:71"
+    },
+    {
+      "cmd": "python3 sourcecheck.py show DV2",
+      "source": "README.md:72"
+    },
+    {
+      "cmd": "python3 sourcecheck.py outbox",
+      "source": "README.md:73"
+    }
   ],
   "test": [
-    {"cmd": "python3 -I -m unittest discover -s tests -t . -v", "source": "README.md:107"},
-    {"cmd": "python3 -I scripts/mutations.py", "source": "README.md:108"}
+    {
+      "cmd": "python3 -I -m unittest discover -s tests -t . -v",
+      "source": "README.md:111"
+    },
+    {
+      "cmd": "python3 -I scripts/mutations.py",
+      "source": "README.md:112"
+    }
   ]
 }
