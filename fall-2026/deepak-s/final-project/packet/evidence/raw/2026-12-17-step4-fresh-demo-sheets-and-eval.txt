@@ -1,0 +1,42 @@
+Step 4 (gate binding + option A), final uncommitted working tree of branch final/info7375, Dec 17, 2026.
+Evidence class: fixture or mock output (MOCK_META=1 replays). No live call.
+
+Fresh copy: git ls-files -co --exclude-standard of ~/Downloads/talking-tactile (tracked files and
+new files not ignored), copied to a scratch folder with no data/, no .env and no .venv; then
+uv sync --frozen in services/api.
+
+$ make demo-sheets   (last 3 lines; it exits non-zero unless each published regions.json
+  equals fixtures/qa/<figure>_v4_regions.json)
+The question eval's sheets, published. With MOCK_META=1 make dev running, open:
+  heart: http://localhost:5173/explore?figure=913ba16a635188097dbb235741e05e376d23cca17bdb1789aec79a1497a67ada&version=1
+  brain_lobes: http://localhost:5173/explore?figure=046e94d4f0b53298900ab96754caeb348dbc624b35841512d4e5b1198a36a699&version=1
+exit status: 0
+
+$ make eval
+# Eval results
+
+Written by make eval (eval/run.py). Replays only, no live call.
+
+| Suite | File | Status |
+|---|---|---|
+| Part plan and S2 against graded references | `eval/plan/RESULTS.md` | reproduced for every public figure (the private test figure is not here) |
+| Questions: source and citations | `eval/qa/RESULTS.md` | reproduced (apart from timings) |
+| Voice: transcribe and release to first word | `eval/qa/VOICE.md` | live only; not rerun here |
+| Touch accuracy and device latency | `eval/gate-b/` | measured: eval/gate-b/RESULTS.md |
+| Users: blind students or teachers | `none` | not tested yet |
+
+exit status: 0
+
+Published versions in the fresh data/:
+046e94d4f0b53298900ab96754caeb348dbc624b35841512d4e5b1198a36a699/1
+913ba16a635188097dbb235741e05e376d23cca17bdb1789aec79a1497a67ada/1
+
+cmp of each published regions.json with fixtures/qa/<figure>_v4_regions.json written with indent 1:
+heart: identical bytes
+brain_lobes: identical bytes
+
+approvals.json of each published sheet:
+046e94d4 version 1 edit_version 3 parts ['r1', 'r2', 'r3', 'r4', 'r5']
+  first record: {"part": "r1", "label": "frontal lobe", "fingerprint": "8e7d739eaf3dc2264234867723cd4bde6c961fcb31fc5a049410961013b5680b", "seen": {"edit_version": 2, "regions_sha256": "405bcd7a501d8a5be39c7486e87b22a4d15938c51027a8dfa4f541817998c813", "report_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"}}
+913ba16a version 1 edit_version 7 parts ['r2', 'r3', 'r4', 'r5', 'r6', 'r7', 'r10', 'r11', 'r12', 'r13', 'r14']
+  first record: {"part": "r2", "label": "superior vena cava", "fingerprint": "5462a3fa75579c03709290b9d7db1186697ae1d1513d965ef8c711d6731f18dd", "seen": {"edit_version": 6, "regions_sha256": "12fef6b3f8d49da6707aa87c6f271018627d51126df9d80da1d7c1ae5fb371be", "report_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"}}

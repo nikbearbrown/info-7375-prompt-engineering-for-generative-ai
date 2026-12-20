@@ -1,0 +1,30 @@
+start 15:02:50
+INFO:     Will watch for changes in these directories: ['/private/tmp/tt-record2/services/api']
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     Started reloader process [98656] using StatReload
+
+> talking-tactile-web@0.1.0 dev
+> vite
+
+
+  VITE v8.3.7  ready in 88 ms
+
+  ➜  Local:   http://localhost:5173/
+  ➜  Network: use --host to expose
+INFO:     Started server process [98658]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:60953 - "GET /api/health HTTP/1.1" 200 OK
+{"ts": "2026-12-19T20:02:52.103760+00:00", "level": "info", "logger": "app.middleware", "msg": "GET /api/health 200 in 11 ms", "request_id": "01c74fc42157497d8cae76b0b45e773f", "ms": 10.9, "method": "GET", "path": "/api/health", "status": 200}
+INFO:     ::1:0 - "GET /api/figures/046e94d4f0b53298900ab96754caeb348dbc624b35841512d4e5b1198a36a699/published/1/regions.json HTTP/1.1" 200 OK
+{"ts": "2026-12-19T20:02:52.855169+00:00", "level": "info", "logger": "app.middleware", "msg": "GET /api/figures/046e94d4f0b53298900ab96754caeb348dbc624b35841512d4e5b1198a36a699/published/1/regions.json 200 in 3 ms", "request_id": "bb032ba3a8cb4387b72d114485669ee6", "ms": 3.3, "method": "GET", "path": "/api/figures/046e94d4f0b53298900ab96754caeb348dbc624b35841512d4e5b1198a36a699/published/1/regions.json", "status": 200}
+3:02:53 PM [vite] (client) [console.warn] W1219 20:02:53.007000 2172416 gl_context.cc:1135] OpenGL error checking is disabled
+3:02:56 PM [vite] (client) [console.warn] W1219 20:02:56.960999 2172416 landmark_projection_calculator.cc:81] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+INFO:     ::1:0 - "POST /api/ask HTTP/1.1" 200 OK
+{"ts": "2026-12-19T20:03:00.032871+00:00", "level": "info", "logger": "app.middleware", "msg": "POST /api/ask 200 in 60 ms", "request_id": "bcb430933fda4c63998ee2229f78a2ab", "ms": 59.6, "method": "POST", "path": "/api/ask", "status": 200}
+INFO:     Shutting down
+make: *** [dev] Error 143
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [98658]
+INFO:     Stopping reloader process [98656]

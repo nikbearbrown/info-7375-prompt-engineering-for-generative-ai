@@ -1,0 +1,351 @@
+Raw output; local home path replaced with ~ on 2026-12-18.
+uv run apps/web/e2e/explore_e2e.py, Dec 18, 2026 (ET), on 5b87a38 plus services/api/uv.lock with opentelemetry-api 1.45.2 (uncommitted; the working tree also held uncommitted packet, README, SOURCES and ATTRIBUTION drafts, text only), LIVE unset.
+
+warning: `VIRTUAL_ENV=~/.cache/uv/environments-v2/explore-e2e-6f6a13c54294dfff` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+{"ts": "2026-12-19T04:32:38.856947+00:00", "level": "info", "logger": "app.middleware", "msg": "GET /api/health 200 in 13 ms", "request_id": "82beb83f6d954947808603ebcd0eb1a2", "ms": 12.8, "method": "GET", "path": "/api/health", "status": 200}
+{"ts": "2026-12-19T04:32:44.653676+00:00", "level": "info", "logger": "app.pipeline.runner", "msg": "job 7b6dc501 s0 ran in 70 ms, $0.0000", "request_id": "315d001bdc3e47a3bf5f3b2cd26f0cfc", "job_id": "7b6dc501a86a4de2a8b4831d1b65fa9c", "stage": "s0", "outcome": "ran", "ms": 70.0, "cost_usd": 0.0}
+{"ts": "2026-12-19T04:32:44.654198+00:00", "level": "info", "logger": "app.middleware", "msg": "POST /api/figures 202 in 97 ms", "request_id": "315d001bdc3e47a3bf5f3b2cd26f0cfc", "ms": 97.5, "method": "POST", "path": "/api/figures", "status": 202}
+{"ts": "2026-12-19T04:32:44.660154+00:00", "level": "info", "logger": "app.middleware", "msg": "GET /api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274 200 in 1 ms", "request_id": "da88e7f8c6654b848f3aa7907e8e20fe", "ms": 1.0, "method": "GET", "path": "/api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274", "status": 200}
+{"ts": "2026-12-19T04:32:44.715688+00:00", "level": "info", "logger": "app.pipeline.runner", "msg": "job 7b6dc501 s1 ran in 60 ms, $0.0000", "request_id": "315d001bdc3e47a3bf5f3b2cd26f0cfc", "job_id": "7b6dc501a86a4de2a8b4831d1b65fa9c", "stage": "s1", "outcome": "ran", "ms": 60.1, "cost_usd": 0.0}
+{"ts": "2026-12-19T04:32:44.745387+00:00", "level": "info", "logger": "app.pipeline.runner", "msg": "job 7b6dc501 s2 ran in 29 ms, $0.0000", "request_id": "315d001bdc3e47a3bf5f3b2cd26f0cfc", "job_id": "7b6dc501a86a4de2a8b4831d1b65fa9c", "stage": "s2", "outcome": "ran", "ms": 29.1, "cost_usd": 0.0}
+{"ts": "2026-12-19T04:32:44.853856+00:00", "level": "info", "logger": "app.pipeline.runner", "msg": "job 7b6dc501 s3 ran in 108 ms, $0.0000", "request_id": "315d001bdc3e47a3bf5f3b2cd26f0cfc", "job_id": "7b6dc501a86a4de2a8b4831d1b65fa9c", "stage": "s3", "outcome": "ran", "ms": 107.9, "cost_usd": 0.0}
+{"ts": "2026-12-19T04:32:45.066275+00:00", "level": "info", "logger": "app.middleware", "msg": "GET /api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274 200 in 1 ms", "request_id": "6435e6c39dc5416a9db9afd8978ccb94", "ms": 1.1, "method": "GET", "path": "/api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274", "status": 200}
+{"ts": "2026-12-19T04:32:45.249612+00:00", "level": "info", "logger": "app.pipeline.runner", "msg": "job 7b6dc501 s4 ran in 395 ms, $0.0000", "request_id": "315d001bdc3e47a3bf5f3b2cd26f0cfc", "job_id": "7b6dc501a86a4de2a8b4831d1b65fa9c", "stage": "s4", "outcome": "ran", "ms": 395.0, "cost_usd": 0.0}
+{"ts": "2026-12-19T04:32:45.470670+00:00", "level": "info", "logger": "app.middleware", "msg": "GET /api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274 200 in 1 ms", "request_id": "072c4eacd4324d4caef2056b2d896639", "ms": 0.8, "method": "GET", "path": "/api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274", "status": 200}
+{"ts": "2026-12-19T04:32:45.580966+00:00", "level": "info", "logger": "app.pipeline.runner", "msg": "job 7b6dc501 s5 ran in 331 ms, $0.0000", "request_id": "315d001bdc3e47a3bf5f3b2cd26f0cfc", "job_id": "7b6dc501a86a4de2a8b4831d1b65fa9c", "stage": "s5", "outcome": "ran", "ms": 330.7, "cost_usd": 0.0}
+{"ts": "2026-12-19T04:32:45.885515+00:00", "level": "info", "logger": "app.middleware", "msg": "GET /api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274 200 in 4 ms", "request_id": "85501a66828b4a089089f8128cf6ed00", "ms": 4.3, "method": "GET", "path": "/api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274", "status": 200}
+{"ts": "2026-12-19T04:32:45.898715+00:00", "level": "info", "logger": "app.middleware", "msg": "GET /api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/regions.json 200 in 3 ms", "request_id": "32ae1b5795a94364b22dd54fae92dfa5", "ms": 2.8, "method": "GET", "path": "/api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/regions.json", "status": 200}
+{"ts": "2026-12-19T04:32:45.901067+00:00", "level": "info", "logger": "app.middleware", "msg": "GET /api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/report.json 200 in 2 ms", "request_id": "fa1fd040b3444b038456e9a456c8e8d9", "ms": 1.7, "method": "GET", "path": "/api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/report.json", "status": 200}
+{"ts": "2026-12-19T04:32:45.902582+00:00", "level": "info", "logger": "app.middleware", "msg": "GET /api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/warnings.json 200 in 1 ms", "request_id": "20627e82586d4bb4872262eab7ca857a", "ms": 1.4, "method": "GET", "path": "/api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/warnings.json", "status": 200}
+{"ts": "2026-12-19T04:32:45.904814+00:00", "level": "info", "logger": "app.middleware", "msg": "GET /api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/repairs.json 200 in 2 ms", "request_id": "ebe4c0fd829e477e86b98ef9c4d7ecb6", "ms": 1.6, "method": "GET", "path": "/api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/repairs.json", "status": 200}
+{"ts": "2026-12-19T04:32:45.910349+00:00", "level": "info", "logger": "app.middleware", "msg": "GET /api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/source.png 200 in 1 ms", "request_id": "376ee0aa8c954dce9193d7fc4297845f", "ms": 1.1, "method": "GET", "path": "/api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/source.png", "status": 200}
+{"ts": "2026-12-19T04:32:45.911822+00:00", "level": "info", "logger": "app.middleware", "msg": "GET /api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/tactile.svg 200 in 1 ms", "request_id": "82d277bd376c4e05928c67a879ff3949", "ms": 1.1, "method": "GET", "path": "/api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/tactile.svg", "status": 200}
+{"ts": "2026-12-19T04:32:46.471581+00:00", "level": "info", "logger": "app.middleware", "msg": "PATCH /api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/regions/r9 202 in 20 ms", "request_id": "b8a924b592c54fef90cc04e4fc0e7668", "ms": 20.5, "method": "PATCH", "path": "/api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/regions/r9", "status": 202}
+{"ts": "2026-12-19T04:32:46.472836+00:00", "level": "info", "logger": "app.pipeline.runner", "msg": "job 5a03b339 s0 cached in 0 ms, $0.0000", "request_id": "b8a924b592c54fef90cc04e4fc0e7668", "job_id": "5a03b3391dff4f48b8abd93f6efa074d", "stage": "s0", "outcome": "cached", "ms": 0.4, "cost_usd": 0.0}
+{"ts": "2026-12-19T04:32:46.473675+00:00", "level": "info", "logger": "app.pipeline.runner", "msg": "job 5a03b339 s1 cached in 0 ms, $0.0000", "request_id": "b8a924b592c54fef90cc04e4fc0e7668", "job_id": "5a03b3391dff4f48b8abd93f6efa074d", "stage": "s1", "outcome": "cached", "ms": 0.3, "cost_usd": 0.0}
+{"ts": "2026-12-19T04:32:46.475458+00:00", "level": "info", "logger": "app.middleware", "msg": "GET /api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274 200 in 1 ms", "request_id": "81c0b555f8064b369b4952bae199abd4", "ms": 0.9, "method": "GET", "path": "/api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274", "status": 200}
+{"ts": "2026-12-19T04:32:46.476080+00:00", "level": "info", "logger": "app.pipeline.runner", "msg": "job 5a03b339 s2 cached in 2 ms, $0.0000", "request_id": "b8a924b592c54fef90cc04e4fc0e7668", "job_id": "5a03b3391dff4f48b8abd93f6efa074d", "stage": "s2", "outcome": "cached", "ms": 1.7, "cost_usd": 0.0}
+{"ts": "2026-12-19T04:32:46.477259+00:00", "level": "info", "logger": "app.pipeline.runner", "msg": "job 5a03b339 s3 cached in 1 ms, $0.0000", "request_id": "b8a924b592c54fef90cc04e4fc0e7668", "job_id": "5a03b3391dff4f48b8abd93f6efa074d", "stage": "s3", "outcome": "cached", "ms": 0.6, "cost_usd": 0.0}
+{"ts": "2026-12-19T04:32:46.479134+00:00", "level": "info", "logger": "app.middleware", "msg": "GET /api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/tactile.svg 200 in 1 ms", "request_id": "36c89bc5532f4864a7b1c7235427608c", "ms": 0.8, "method": "GET", "path": "/api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/tactile.svg", "status": 200}
+{"ts": "2026-12-19T04:32:46.880863+00:00", "level": "info", "logger": "app.middleware", "msg": "GET /api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274 200 in 1 ms", "request_id": "e260ac48035643b8914fbbd299c7b5c4", "ms": 0.9, "method": "GET", "path": "/api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274", "status": 200}
+{"ts": "2026-12-19T04:32:46.923907+00:00", "level": "info", "logger": "app.pipeline.runner", "msg": "job 5a03b339 s4 ran in 446 ms, $0.0000", "request_id": "b8a924b592c54fef90cc04e4fc0e7668", "job_id": "5a03b3391dff4f48b8abd93f6efa074d", "stage": "s4", "outcome": "ran", "ms": 445.9, "cost_usd": 0.0}
+{"ts": "2026-12-19T04:32:46.966157+00:00", "level": "info", "logger": "app.pipeline.runner", "msg": "job 5a03b339 s5 ran in 42 ms, $0.0000", "request_id": "b8a924b592c54fef90cc04e4fc0e7668", "job_id": "5a03b3391dff4f48b8abd93f6efa074d", "stage": "s5", "outcome": "ran", "ms": 41.7, "cost_usd": 0.0}
+{"ts": "2026-12-19T04:32:47.292458+00:00", "level": "info", "logger": "app.middleware", "msg": "GET /api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274 200 in 4 ms", "request_id": "75f9e664efd34bdbaf944615a4ee5122", "ms": 3.6, "method": "GET", "path": "/api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274", "status": 200}
+{"ts": "2026-12-19T04:32:47.302182+00:00", "level": "info", "logger": "app.middleware", "msg": "GET /api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/regions.json 200 in 2 ms", "request_id": "a02b293d500741cf8eec13dc4528088f", "ms": 2.1, "method": "GET", "path": "/api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/regions.json", "status": 200}
+{"ts": "2026-12-19T04:32:47.304405+00:00", "level": "info", "logger": "app.middleware", "msg": "GET /api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/report.json 304 in 2 ms", "request_id": "6bf83b77857644afb84dc00467091359", "ms": 1.7, "method": "GET", "path": "/api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/report.json", "status": 304}
+{"ts": "2026-12-19T04:32:47.306185+00:00", "level": "info", "logger": "app.middleware", "msg": "GET /api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/warnings.json 304 in 1 ms", "request_id": "a0b1a75996074630aeb61a14eb493854", "ms": 1.3, "method": "GET", "path": "/api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/warnings.json", "status": 304}
+{"ts": "2026-12-19T04:32:47.307617+00:00", "level": "info", "logger": "app.middleware", "msg": "GET /api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/repairs.json 304 in 1 ms", "request_id": "7865ad50e07c485396e77db68a796e1d", "ms": 1.1, "method": "GET", "path": "/api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/repairs.json", "status": 304}
+{"ts": "2026-12-19T04:32:47.819717+00:00", "level": "info", "logger": "app.middleware", "msg": "PATCH /api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/regions/r7 202 in 30 ms", "request_id": "beec9ee5191048668fb93d481d8fe88f", "ms": 29.8, "method": "PATCH", "path": "/api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/regions/r7", "status": 202}
+{"ts": "2026-12-19T04:32:47.821346+00:00", "level": "info", "logger": "app.pipeline.runner", "msg": "job 8c1f9f5a s0 cached in 0 ms, $0.0000", "request_id": "beec9ee5191048668fb93d481d8fe88f", "job_id": "8c1f9f5a97f241389cf9e352844207df", "stage": "s0", "outcome": "cached", "ms": 0.4, "cost_usd": 0.0}
+{"ts": "2026-12-19T04:32:47.822255+00:00", "level": "info", "logger": "app.pipeline.runner", "msg": "job 8c1f9f5a s1 cached in 0 ms, $0.0000", "request_id": "beec9ee5191048668fb93d481d8fe88f", "job_id": "8c1f9f5a97f241389cf9e352844207df", "stage": "s1", "outcome": "cached", "ms": 0.3, "cost_usd": 0.0}
+{"ts": "2026-12-19T04:32:47.823890+00:00", "level": "info", "logger": "app.middleware", "msg": "GET /api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274 200 in 1 ms", "request_id": "c7337d3b8e324e38a4164814ff0b28ef", "ms": 1.1, "method": "GET", "path": "/api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274", "status": 200}
+{"ts": "2026-12-19T04:32:47.824786+00:00", "level": "info", "logger": "app.pipeline.runner", "msg": "job 8c1f9f5a s2 cached in 2 ms, $0.0000", "request_id": "beec9ee5191048668fb93d481d8fe88f", "job_id": "8c1f9f5a97f241389cf9e352844207df", "stage": "s2", "outcome": "cached", "ms": 1.7, "cost_usd": 0.0}
+{"ts": "2026-12-19T04:32:47.826028+00:00", "level": "info", "logger": "app.pipeline.runner", "msg": "job 8c1f9f5a s3 cached in 1 ms, $0.0000", "request_id": "beec9ee5191048668fb93d481d8fe88f", "job_id": "8c1f9f5a97f241389cf9e352844207df", "stage": "s3", "outcome": "cached", "ms": 0.7, "cost_usd": 0.0}
+{"ts": "2026-12-19T04:32:47.828526+00:00", "level": "info", "logger": "app.middleware", "msg": "GET /api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/tactile.svg 200 in 1 ms", "request_id": "43bec10381c54ecc99d9b08dc168d8f5", "ms": 0.8, "method": "GET", "path": "/api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/tactile.svg", "status": 200}
+{"ts": "2026-12-19T04:32:48.229798+00:00", "level": "info", "logger": "app.middleware", "msg": "GET /api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274 200 in 1 ms", "request_id": "98179e7130ef488a80e24b339a84fb35", "ms": 0.9, "method": "GET", "path": "/api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274", "status": 200}
+{"ts": "2026-12-19T04:32:48.266586+00:00", "level": "info", "logger": "app.pipeline.runner", "msg": "job 8c1f9f5a s4 ran in 440 ms, $0.0000", "request_id": "beec9ee5191048668fb93d481d8fe88f", "job_id": "8c1f9f5a97f241389cf9e352844207df", "stage": "s4", "outcome": "ran", "ms": 439.9, "cost_usd": 0.0}
+{"ts": "2026-12-19T04:32:48.308974+00:00", "level": "info", "logger": "app.pipeline.runner", "msg": "job 8c1f9f5a s5 ran in 42 ms, $0.0000", "request_id": "beec9ee5191048668fb93d481d8fe88f", "job_id": "8c1f9f5a97f241389cf9e352844207df", "stage": "s5", "outcome": "ran", "ms": 41.8, "cost_usd": 0.0}
+{"ts": "2026-12-19T04:32:48.643293+00:00", "level": "info", "logger": "app.middleware", "msg": "GET /api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274 200 in 4 ms", "request_id": "afd51d1c86634651b8ff3ab39d9549c3", "ms": 4.2, "method": "GET", "path": "/api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274", "status": 200}
+{"ts": "2026-12-19T04:32:48.657743+00:00", "level": "info", "logger": "app.middleware", "msg": "GET /api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/regions.json 200 in 2 ms", "request_id": "24c69ad7a1ef4462a6e9b9117f14e321", "ms": 2.0, "method": "GET", "path": "/api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/regions.json", "status": 200}
+{"ts": "2026-12-19T04:32:48.659781+00:00", "level": "info", "logger": "app.middleware", "msg": "GET /api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/report.json 304 in 1 ms", "request_id": "18e7fee67485489c896ecd27b5372075", "ms": 1.4, "method": "GET", "path": "/api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/report.json", "status": 304}
+{"ts": "2026-12-19T04:32:48.661074+00:00", "level": "info", "logger": "app.middleware", "msg": "GET /api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/warnings.json 304 in 1 ms", "request_id": "62d1f6f7d23d4d5a854923a6afb04761", "ms": 1.2, "method": "GET", "path": "/api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/warnings.json", "status": 304}
+{"ts": "2026-12-19T04:32:48.662871+00:00", "level": "info", "logger": "app.middleware", "msg": "GET /api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/repairs.json 304 in 1 ms", "request_id": "06ced5182740495890838966b4638470", "ms": 1.4, "method": "GET", "path": "/api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/repairs.json", "status": 304}
+{"ts": "2026-12-19T04:32:49.194463+00:00", "level": "info", "logger": "app.middleware", "msg": "PATCH /api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/regions/r1 202 in 25 ms", "request_id": "358aebe1cac84f38a59616c8ad6b51e1", "ms": 25.4, "method": "PATCH", "path": "/api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/regions/r1", "status": 202}
+{"ts": "2026-12-19T04:32:49.195991+00:00", "level": "info", "logger": "app.pipeline.runner", "msg": "job 7c761960 s0 cached in 0 ms, $0.0000", "request_id": "358aebe1cac84f38a59616c8ad6b51e1", "job_id": "7c7619609877441386d10516b10cf845", "stage": "s0", "outcome": "cached", "ms": 0.5, "cost_usd": 0.0}
+{"ts": "2026-12-19T04:32:49.197107+00:00", "level": "info", "logger": "app.pipeline.runner", "msg": "job 7c761960 s1 cached in 0 ms, $0.0000", "request_id": "358aebe1cac84f38a59616c8ad6b51e1", "job_id": "7c7619609877441386d10516b10cf845", "stage": "s1", "outcome": "cached", "ms": 0.4, "cost_usd": 0.0}
+{"ts": "2026-12-19T04:32:49.199031+00:00", "level": "info", "logger": "app.middleware", "msg": "GET /api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274 200 in 1 ms", "request_id": "99bee1c392b448d3bba0fee22e3254a0", "ms": 1.2, "method": "GET", "path": "/api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274", "status": 200}
+{"ts": "2026-12-19T04:32:49.200226+00:00", "level": "info", "logger": "app.pipeline.runner", "msg": "job 7c761960 s2 cached in 2 ms, $0.0000", "request_id": "358aebe1cac84f38a59616c8ad6b51e1", "job_id": "7c7619609877441386d10516b10cf845", "stage": "s2", "outcome": "cached", "ms": 2.0, "cost_usd": 0.0}
+{"ts": "2026-12-19T04:32:49.201808+00:00", "level": "info", "logger": "app.pipeline.runner", "msg": "job 7c761960 s3 cached in 1 ms, $0.0000", "request_id": "358aebe1cac84f38a59616c8ad6b51e1", "job_id": "7c7619609877441386d10516b10cf845", "stage": "s3", "outcome": "cached", "ms": 0.9, "cost_usd": 0.0}
+{"ts": "2026-12-19T04:32:49.204445+00:00", "level": "info", "logger": "app.middleware", "msg": "GET /api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/tactile.svg 200 in 1 ms", "request_id": "40939c3d3a6c42c4a54e463d0da40b9c", "ms": 0.9, "method": "GET", "path": "/api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/tactile.svg", "status": 200}
+{"ts": "2026-12-19T04:32:49.614652+00:00", "level": "info", "logger": "app.middleware", "msg": "GET /api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274 200 in 1 ms", "request_id": "792e16cd2fc2439689354d539677c6e8", "ms": 0.9, "method": "GET", "path": "/api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274", "status": 200}
+{"ts": "2026-12-19T04:32:49.644812+00:00", "level": "info", "logger": "app.pipeline.runner", "msg": "job 7c761960 s4 ran in 442 ms, $0.0000", "request_id": "358aebe1cac84f38a59616c8ad6b51e1", "job_id": "7c7619609877441386d10516b10cf845", "stage": "s4", "outcome": "ran", "ms": 442.3, "cost_usd": 0.0}
+{"ts": "2026-12-19T04:32:49.689986+00:00", "level": "info", "logger": "app.pipeline.runner", "msg": "job 7c761960 s5 ran in 45 ms, $0.0000", "request_id": "358aebe1cac84f38a59616c8ad6b51e1", "job_id": "7c7619609877441386d10516b10cf845", "stage": "s5", "outcome": "ran", "ms": 44.6, "cost_usd": 0.0}
+{"ts": "2026-12-19T04:32:50.028084+00:00", "level": "info", "logger": "app.middleware", "msg": "GET /api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274 200 in 5 ms", "request_id": "f060f08b6d90497a81eb6fe94f50c2f3", "ms": 5.1, "method": "GET", "path": "/api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274", "status": 200}
+{"ts": "2026-12-19T04:32:50.038534+00:00", "level": "info", "logger": "app.middleware", "msg": "GET /api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/regions.json 200 in 2 ms", "request_id": "16ca814206fb4e2c9d820e61b0d0ff54", "ms": 2.0, "method": "GET", "path": "/api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/regions.json", "status": 200}
+{"ts": "2026-12-19T04:32:50.040494+00:00", "level": "info", "logger": "app.middleware", "msg": "GET /api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/report.json 304 in 1 ms", "request_id": "23efdbe5d29845d38167dbf0acc1b3d6", "ms": 1.4, "method": "GET", "path": "/api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/report.json", "status": 304}
+{"ts": "2026-12-19T04:32:50.042000+00:00", "level": "info", "logger": "app.middleware", "msg": "GET /api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/warnings.json 304 in 1 ms", "request_id": "1dde4f1789b34307ac5981338ba624ba", "ms": 1.4, "method": "GET", "path": "/api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/warnings.json", "status": 304}
+{"ts": "2026-12-19T04:32:50.043746+00:00", "level": "info", "logger": "app.middleware", "msg": "GET /api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/repairs.json 304 in 1 ms", "request_id": "7891ea07edce404287032c3dee093dc6", "ms": 1.4, "method": "GET", "path": "/api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/repairs.json", "status": 304}
+{"ts": "2026-12-19T04:32:50.514241+00:00", "level": "info", "logger": "app.middleware", "msg": "POST /api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/publish 201 in 9 ms", "request_id": "527c3253db0a4d72a98c5c3801fdc61d", "ms": 8.7, "method": "POST", "path": "/api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/publish", "status": 201}
+{"ts": "2026-12-19T04:32:50.745545+00:00", "level": "info", "logger": "app.middleware", "msg": "GET /api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/published/1/print.pdf 200 in 1 ms", "request_id": "692986db4fb9417f98b413da5e589ee2", "ms": 1.1, "method": "GET", "path": "/api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/published/1/print.pdf", "status": 200}
+{"ts": "2026-12-19T04:32:50.746413+00:00", "level": "info", "logger": "app.middleware", "msg": "GET /api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/published/latest/regions.json 200 in 0 ms", "request_id": "822a21e27f6d497691b3033cfa0d805f", "ms": 0.3, "method": "GET", "path": "/api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/published/latest/regions.json", "status": 200}
+{"ts": "2026-12-19T04:32:50.888819+00:00", "level": "info", "logger": "app.middleware", "msg": "GET /api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/published/latest/regions.json 200 in 1 ms", "request_id": "631b3c5572854691a3af66aaa7c7e622", "ms": 0.7, "method": "GET", "path": "/api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/published/latest/regions.json", "status": 200}
+{"ts": "2026-12-19T04:34:15.751989+00:00", "level": "info", "logger": "app.middleware", "msg": "GET /api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/published/latest/regions.json 200 in 1 ms", "request_id": "c06a4aed6b0d4eb088c45da6dd174958", "ms": 1.2, "method": "GET", "path": "/api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/published/latest/regions.json", "status": 200}
+{"ts": "2026-12-19T04:34:42.130025+00:00", "level": "info", "logger": "app.middleware", "msg": "GET /api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/published/latest/regions.json 200 in 1 ms", "request_id": "5d39af89a7fa47a1a715b5cc76bf9e01", "ms": 0.6, "method": "GET", "path": "/api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/published/latest/regions.json", "status": 200}
+{"ts": "2026-12-19T04:34:46.344022+00:00", "level": "info", "logger": "app.middleware", "msg": "GET /api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/published/latest/regions.json 200 in 1 ms", "request_id": "b7ca5571fead41f69a988b98e545db79", "ms": 0.7, "method": "GET", "path": "/api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/published/latest/regions.json", "status": 200}
+{"ts": "2026-12-19T04:34:46.668296+00:00", "level": "info", "logger": "app.middleware", "msg": "GET /api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/published/latest/regions.json 200 in 1 ms", "request_id": "7df9460d7883497087fb9da4902b0113", "ms": 0.6, "method": "GET", "path": "/api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/published/latest/regions.json", "status": 200}
+{"ts": "2026-12-19T04:34:54.137566+00:00", "level": "info", "logger": "app.middleware", "msg": "GET /api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/published/latest/regions.json 200 in 1 ms", "request_id": "a927fa2f2b8c4880b21cc0e5d83cc13e", "ms": 0.7, "method": "GET", "path": "/api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/published/latest/regions.json", "status": 200}
+{"ts": "2026-12-19T04:35:04.883379+00:00", "level": "info", "logger": "app.middleware", "msg": "POST /api/transcribe 502 in 5 ms", "request_id": "b7955366fe204d5faee9edd343fef5a5", "ms": 4.6, "method": "POST", "path": "/api/transcribe", "status": 502}
+{
+ "author": {
+  "not_checked_at_start": 8,
+  "images_loaded": [
+   [
+    "The figure as uploaded",
+    true
+   ],
+   [
+    "Preview of the tactile sheet",
+    true
+   ]
+  ],
+  "not_checked_after_edits": 7,
+  "rules": true,
+  "warnings_at_confirm": [],
+  "explore_link": "/explore?figure=30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274&version=1",
+  "print_pdf_is_pdf": true
+ },
+ "figure_id": "30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274",
+ "regions": 8,
+ "script": {
+  "no_selection": {
+   "main": "none",
+   "mainWebkit": "none",
+   "body": "none",
+   "field": "text",
+   "selectstartOnText": true,
+   "selectstartInField": false,
+   "menuOnText": true,
+   "menuInField": false,
+   "dragSelected": "",
+   "fieldValue": "what is here"
+  },
+  "online_touches_ok": 24,
+  "keys_w_m_period": [
+   "Left lobe",
+   "Right lobe is to the right. Stem is below.",
+   "Right lobe is to the right. Stem is below."
+  ],
+  "offline": true,
+  "offline_touches_ok": 8,
+  "guidance_sentence": "Stem. Left, 12 centimeters.",
+  "guidance_beeps_far": 3,
+  "guidance_beeps_near": 27,
+  "arrival": [
+   "chime",
+   "Stem"
+  ],
+  "offline_answer": [
+   "Questions need the network. Labels still work."
+  ],
+  "ask_max_length": "500",
+  "escape_to_stop_ms": 0.1,
+  "covered_camera": [
+   "The camera cannot see the sheet.",
+   "The camera can see the sheet again."
+  ],
+  "covered_to_said_ms": 1808,
+  "mirror_live_app": "off",
+  "app_voice": {
+   "utterances": 43,
+   "voices": [
+    "Samantha"
+   ]
+  },
+  "mirror_live_screen_reader": "polite",
+  "app_voice_calls_in_screen_reader_mode": 0,
+  "mirror_last_lines": [
+   "Not on a part.",
+   "Left lobe is above."
+  ],
+  "metrics": {
+   "captureToLandmarksMs": {
+    "count": 500,
+    "p50": 0,
+    "p95": 0
+   },
+   "frameToEarconMs": {
+    "count": 34,
+    "p50": 0.20000000298023224,
+    "p95": 0.5
+   },
+   "enterToEarconMs": {
+    "count": 34,
+    "p50": 139.5,
+    "p95": 141.3999999910593
+   },
+   "touchToEarconMs": {
+    "count": 34,
+    "p50": 139.5,
+    "p95": 141.3999999910593
+   },
+   "dwellToLabelMs": {
+    "count": 33,
+    "p50": 0.3999999910593033,
+    "p95": 0.7999999970197678
+   },
+   "frameToBoundaryMs": {
+    "count": 0,
+    "p50": NaN,
+    "p95": NaN
+   },
+   "askReleaseToSayMs": {
+    "count": 0,
+    "p50": NaN,
+    "p95": NaN
+   },
+   "askReleaseToSpeechMs": {
+    "count": 0,
+    "p50": NaN,
+    "p95": NaN
+   },
+   "askTranscribeMs": {
+    "count": 0,
+    "p50": NaN,
+    "p95": NaN
+   },
+   "askSparkMs": {
+    "count": 0,
+    "p50": NaN,
+    "p95": NaN
+   },
+   "askNetworkMs": {
+    "count": 0,
+    "p50": NaN,
+    "p95": NaN
+   },
+   "askEncodeMs": {
+    "count": 0,
+    "p50": NaN,
+    "p95": NaN
+   },
+   "askLocalMs": {
+    "count": 0,
+    "p50": NaN,
+    "p95": NaN
+   }
+  }
+ },
+ "offline_from_load": {
+  "regions_json": [
+   "api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/published/latest/regions.json"
+  ],
+  "offline": true,
+  "touches_ok": 8,
+  "guidance_sentence": "Stem. Left, 12 centimeters.",
+  "guidance_beeps_far": 3,
+  "guidance_beeps_near": 27,
+  "arrival": [
+   "chime",
+   "Stem"
+  ],
+  "answer": [
+   "Questions need the network. Labels still work."
+  ],
+  "requests_after_offline": [],
+  "utterances_local": true
+ },
+ "no_local_voice": {
+  "voices_listed": 0,
+  "notice_visible": true,
+  "mirror_live": "polite",
+  "mirror_has_label": true,
+  "speak_calls": 0
+ },
+ "failed_loads": {
+  "with_saved_copy": {
+   "failed": 1,
+   "said": "Opened the saved copy; the network is down.",
+   "alert": false
+  },
+  "no_saved_copy": {
+   "failed": 1,
+   "said": "The sheet could not be loaded. Check the network.",
+   "alert": true
+  }
+ },
+ "camera_denied": {
+  "said": [
+   "The camera did not start. Allow the camera and press Start again."
+  ],
+  "start_focused": true
+ },
+ "touch_wording": {
+  "touch_only": true,
+  "said": [
+   "Synthetic test figure. A test figure with eight parts. One part sits inside another. 2 parts are not touchable yet: right side chamber and cross vessel. Touch the sheet to hear a part, or hold the screen to ask."
+  ],
+  "keys_line": false
+ },
+ "device_check": {
+  "order": [
+   "wakeLock",
+   "camera",
+   "microphone"
+  ],
+  "hands": {
+   "name": "Hand tracker",
+   "state": "ok",
+   "detail": "20.0 frames a second, delegate GPU, 13 ms a frame, first result 0.2 s after the first frame."
+  },
+  "rows": [
+   "Secure page: ok",
+   "Camera: warn",
+   "Camera choice: ok",
+   "Zoom and focus: ok",
+   "Camera reports: ok",
+   "Hand tracker: ok",
+   "Local voice: ok",
+   "Screen Wake Lock: ok",
+   "Microphone: ok"
+  ],
+  "camera_rows": {
+   "Camera choice": "fake_device_0, chosen by facingMode environment (no Back Camera listed); 1280 x 720 at 20 fps.",
+   "Zoom and focus": "no zoom control. focus modes manual, continuous, now manual. fixed: focusMode manual."
+  }
+ },
+ "camera": {
+  "backend": "mediapipe GPU",
+  "pump": {
+   "offered": 99,
+   "sent": 96,
+   "dropped": 3,
+   "failed": 0
+  },
+  "captureToLandmarksMs": {
+   "count": 95,
+   "p50": 15.100000005960283,
+   "p95": 21.199999999999818
+  },
+  "delegate": "GPU",
+  "timeToFirstResultMs": 177,
+  "fps": 20.10667118186165,
+  "order": [
+   "wakeLock",
+   "camera"
+  ],
+  "refused_requests": [],
+  "camera_choice": {
+   "how": "facingMode environment (no Back Camera listed)",
+   "label": "fake_device_0"
+  },
+  "camera_changed_said": [
+   "The camera changed. Press Set corners, or R, to set them again."
+  ],
+  "hold_to_ask": {
+   "listen_start": true,
+   "listen_end": true,
+   "transcribe_posts": 1,
+   "said": [
+    "Questions are not working right now. Labels still work."
+   ],
+   "csp_console": []
+  }
+ },
+ "explore_requests": [
+  "document /explore (127.0.0.1)",
+  "fetch /api/figures/<id>/published/latest/regions.json (127.0.0.1)",
+  "fetch /api/transcribe (127.0.0.1)",
+  "fetch /assets/vision_wasm_module_internal-3CmJfNd5.wasm (127.0.0.1)",
+  "fetch /models/hand_landmarker.task (127.0.0.1)",
+  "font /fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2 (127.0.0.1)",
+  "font /fonts/literata-latin-opsz-normal.woff2 (127.0.0.1)",
+  "image /brand/logo-mark.svg (127.0.0.1)",
+  "script /assets/hand.worker-CmUAssKS.js (127.0.0.1)",
+  "script /assets/index-BAmKylGS.js (127.0.0.1)",
+  "script /assets/vision_wasm_module_internal-DpeA7n9s.js (127.0.0.1)",
+  "stylesheet /assets/index-DkD4mhRV.css (127.0.0.1)"
+ ],
+ "page_errors": [],
+ "silent_failures": []
+}
+PASS

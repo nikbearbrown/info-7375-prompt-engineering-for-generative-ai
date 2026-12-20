@@ -1,0 +1,87 @@
+start 2026-12-19 14:43:14 EST
+git clone -q -b final/info7375  tt-record2  0.96s user 0.35s system 64% cpu 2.041 total
+clone exit 0
+4dc30bb final: README in the final-project structure
+install 14:43:17
+cd services/api && uv sync
+Using CPython 3.11.14 interpreter at: /opt/homebrew/opt/python@3.11/bin/python3.11
+Creating virtual environment at: .venv
+Resolved 59 packages in 3ms
+Installed 57 packages in 93ms
+ + annotated-doc==0.0.5
+ + annotated-types==0.8.0
+ + anyio==4.15.1
+ + ast-serialize==0.13.1
+ + attrs==26.1.0
+ + cairocffi==1.7.1
+ + cairosvg==2.9.1
+ + certifi==2026.10.23
+ + cffi==2.1.1
+ + click==8.5.0
+ + cssselect2==0.10.1
+ + defusedxml==0.7.1
+ + fastapi==0.162.0
+ + h11==0.16.0
+ + httpcore==1.0.9
+ + httpcore2==2.16.0
+ + httpx==0.28.1
+ + httpx2==2.16.0
+ + hypothesis==6.170.9
+ + idna==3.20
+ + iniconfig==2.3.1
+ + jsonschema==4.26.0
+ + jsonschema-specifications==2025.9.1
+ + librt==0.16.0
+ + meta-sam-parser==0.1.0
+ + mypy==2.4.0
+ + mypy-extensions==1.1.0
+ + numpy==2.4.6
+ + opencv-python-headless==5.0.0.93
+ + opentelemetry-api==1.45.2
+ + packaging==26.3
+ + pathspec==1.1.1
+ + pillow==13.0.0
+ + pluggy==1.7.0
+ + pycparser==3.12
+ + pydantic==2.14.1
+ + pydantic-core==2.50.1
+ + pygments==2.21.0
+ + pypdf==6.21.4
+ + pypdfium2==5.14.0
+ + pytest==9.1.1
+ + python-multipart==0.0.32
+ + pyyaml==6.0.3
+ + referencing==0.37.0
+ + rpds-py==2026.9.1
+ + ruff==0.17.2
+ + shapely==2.2.0
+ + sortedcontainers==2.4.0
+ + starlette==1.10.0
+ + tinycss2==1.5.1
+ + truststore==0.10.5
+ + types-pyyaml==6.0.12.20260906
+ + types-shapely==2.1.0.20260728
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.4
+ + uvicorn==0.54.0
+ + webencodings==0.6.1
+cd apps/web && npm ci
+
+added 242 packages, and audited 243 packages in 6s
+
+66 packages are looking for funding
+  run `npm fund` for details
+
+11 vulnerabilities (10 moderate, 1 critical)
+
+To address all issues, run:
+  npm audit fix
+
+Run `npm audit` for details.
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   fsevents@2.3.3 (install: (install scripts present))
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+make install  5.84s user 2.04s system 132% cpu 5.931 total
+install exit 0
+end 14:43:22

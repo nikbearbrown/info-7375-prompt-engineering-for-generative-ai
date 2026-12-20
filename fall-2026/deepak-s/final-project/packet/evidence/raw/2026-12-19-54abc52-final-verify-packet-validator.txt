@@ -1,0 +1,8 @@
+Raw output; local home path replaced with ~, host name with <host name> and LAN addresses with <LAN address> on 2026-12-19.
+make final-verify, step: course packet validator. Command: /opt/homebrew/opt/python@3.15/bin/python3.15 -c import json, sys; sys.path.insert(0, 'scripts'); import course_packet_validator as v; r = v.validate_packet('packet'); print(json.dumps(r, indent=2)); sys.exit(0 if r['structurally_complete'] else 1)
+Exit status: 0. Seconds: 0.0.
+{
+  "structurally_complete": true,
+  "issues": [],
+  "human_review": "Evidence, authority, and understanding must still be assessed"
+}

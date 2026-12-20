@@ -1,0 +1,23 @@
+Step 4 (gate binding + option A), final uncommitted working tree of branch final/info7375, Dec 17, 2026.
+Evidence class: fixture or mock output (headless Chrome on the mock API). No live call.
+$ uv run apps/web/e2e/ask_e2e.py
+
+{
+ "published_equals_v4": true,
+ "from_figure": {
+  "question": "What does the left ventricle do?",
+  "said": [
+   "The left ventricle pumps blood out to the whole body through the aortic arch."
+  ]
+ },
+ "off_figure": {
+  "question": "What does the right ventricle do?",
+  "said": [
+   "This figure does not show that. Ask your teacher."
+  ]
+ },
+ "silent_failures": [],
+ "page_errors": []
+}
+PASS
+exit status: 0

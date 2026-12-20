@@ -1,0 +1,34 @@
+Raw output; local home path replaced with ~ on 2026-12-18.
+make check, Dec 18, 2026 (ET), on 1d8ef89 plus apps/web/package-lock.json with vite 8.3.7, rolldown 1.2.19 and postcss 8.5.35 (uncommitted; the working tree also held uncommitted packet, README, SOURCES and ATTRIBUTION drafts, text only), LIVE unset.
+
+cd services/api && uv run pytest
+........................................................................ [  8%]
+........................................................................ [ 16%]
+........................................................................ [ 25%]
+........................................................................ [ 33%]
+........................................................................ [ 42%]
+........................................................................ [ 50%]
+........................................................................ [ 59%]
+........................................................................ [ 67%]
+........................................................................ [ 75%]
+........................................................................ [ 84%]
+........................................................................ [ 92%]
+..............................................................           [100%]
+854 passed in 236.18s (0:03:56)
+cd apps/web && npx vitest run
+
+ RUN  v5.0.5 ~/Downloads/talking-tactile/apps/web
+
+
+ Test Files  29 passed (29)
+      Tests  405 passed (405)
+   Start at  23:48:36
+   Duration  2.01s (tests 43%, import 27%, transform 17%, environment 11%, worker 2%)
+
+cd services/api && uv run ruff check . && uv run ruff format --check .
+All checks passed!
+145 files already formatted
+cd apps/web && npx eslint . --max-warnings 0
+cd services/api && uv run mypy
+Success: no issues found in 88 source files
+cd apps/web && npx tsc -b --noEmit

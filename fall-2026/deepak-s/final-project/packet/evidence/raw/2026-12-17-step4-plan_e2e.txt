@@ -1,0 +1,168 @@
+Step 4 (gate binding + option A), final uncommitted working tree of branch final/info7375, Dec 17, 2026.
+Evidence class: fixture or mock output (headless Chrome on the mock API). No live call.
+$ uv run apps/web/e2e/plan_e2e.py
+
+{
+ "author": {
+  "needs_you": [
+   "septum"
+  ],
+  "for_your_information": [
+   "tricuspid valve A line between right atrium and right ventricle. Not raised; Explore says it when a finger crosses from one to the other, once you check both.",
+   "chordae tendineae A line. Not raised; listed in the key.",
+   "semilunar valves A line between left ventricle and aorta. Not raised; Explore says it when a finger crosses from one to the other, once you check both.",
+   "mitral valve A line between left atrium and left ventricle. Not raised; Explore says it when a finger crosses from one to the other, once you check both.",
+   "left pulmonary veins Smaller than a point symbol, so the sheet shows it as one.",
+   "aorta 1 piece smaller than a 6.4 mm point symbol left out; the part keeps its main piece.",
+   "left pulmonary veins 1 more point symbol of this part left out, closer than 3.2 mm to this one."
+  ],
+  "rules_pass_after_merge": true,
+  "rule_problems": [],
+  "merges_left": 0
+ },
+ "warnings_at_confirm": [
+  "right ventricle: This outline also covers the area where septum is.",
+  "left ventricle: This outline also covers the area where septum is."
+ ],
+ "published": {
+  "schema_version": 3,
+  "aortic_arch": [
+   [
+    "r10",
+    true
+   ]
+  ],
+  "lines": [
+   [
+    "tricuspid valve",
+    [
+     "r5",
+     "r6"
+    ]
+   ],
+   [
+    "chordae tendineae",
+    null
+   ],
+   [
+    "semilunar valves",
+    [
+     "r14",
+     "r10"
+    ]
+   ],
+   [
+    "mitral valve",
+    [
+     "r13",
+     "r14"
+    ]
+   ]
+  ],
+  "subject": "heart",
+  "merge_proposals": []
+ },
+ "explore": {
+  "intro": [
+   "Labeled cross-section of the human heart. The human heart has four chambers with major arteries and veins entering and leaving the top. Valves separate atria from ventricles and fibrous cords anchor the valve flaps. One part is not touchable yet: septum. Press H for help."
+  ],
+  "crossing": {
+   "from": [
+    101.72999999999999,
+    141.5284
+   ],
+   "to": [
+    110.1644,
+    149.86499999999998
+   ],
+   "rest_in_atrium": [
+    "Right atrium"
+   ],
+   "heard": [
+    "exit",
+    "earcon",
+    "Tricuspid valve, right ventricle"
+   ]
+  },
+  "subject": {
+   "at": [
+    117.2,
+    134.69
+   ],
+   "said": [
+    "Heart"
+   ]
+  },
+  "metrics": {
+   "captureToLandmarksMs": {
+    "count": 214,
+    "p50": 0,
+    "p95": 0
+   },
+   "frameToEarconMs": {
+    "count": 2,
+    "p50": 0.30000000074505806,
+    "p95": 1.0999999977648258
+   },
+   "enterToEarconMs": {
+    "count": 2,
+    "p50": 140.69999999925494,
+    "p95": 142.19999999925494
+   },
+   "touchToEarconMs": {
+    "count": 2,
+    "p50": 140.69999999925494,
+    "p95": 142.19999999925494
+   },
+   "dwellToLabelMs": {
+    "count": 1,
+    "p50": 1,
+    "p95": 1
+   },
+   "frameToBoundaryMs": {
+    "count": 1,
+    "p50": 1.5,
+    "p95": 1.5
+   },
+   "askReleaseToSayMs": {
+    "count": 0,
+    "p50": NaN,
+    "p95": NaN
+   },
+   "askReleaseToSpeechMs": {
+    "count": 0,
+    "p50": NaN,
+    "p95": NaN
+   },
+   "askTranscribeMs": {
+    "count": 0,
+    "p50": NaN,
+    "p95": NaN
+   },
+   "askSparkMs": {
+    "count": 0,
+    "p50": NaN,
+    "p95": NaN
+   },
+   "askNetworkMs": {
+    "count": 0,
+    "p50": NaN,
+    "p95": NaN
+   },
+   "askEncodeMs": {
+    "count": 0,
+    "p50": NaN,
+    "p95": NaN
+   },
+   "askLocalMs": {
+    "count": 0,
+    "p50": NaN,
+    "p95": NaN
+   }
+  }
+ },
+ "silent_failures": [],
+ "page_errors": []
+}
+PASS
+exit status: 0

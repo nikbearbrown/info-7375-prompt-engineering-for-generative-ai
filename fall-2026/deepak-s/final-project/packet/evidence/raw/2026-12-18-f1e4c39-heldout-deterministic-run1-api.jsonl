@@ -1,0 +1,47 @@
+Raw output; local home path replaced with ~ on 2026-12-18.
+{"id": "H-S0-1", "pass": true, "expected": {"status": 415, "code": "unsupported_type", "message": "Upload a PNG, JPEG or PDF file."}, "actual": {"status": 415, "code": "unsupported_type", "message": "Upload a PNG, JPEG or PDF file.", "bytes": 9904268}}
+{"id": "H-S0-2", "pass": true, "expected": {"status": 415, "code": "unsupported_type", "message": null}, "actual": {"status": 415, "code": "unsupported_type", "message": "Upload a PNG, JPEG or PDF file.", "bytes": 173779}}
+{"id": "H-S0-3", "pass": true, "expected": {"status": 413, "code": "too_large", "message": "The file is over 10 MB."}, "actual": {"status": 413, "code": "too_large", "message": "The file is over 10 MB.", "bytes": 10485761}}
+{"id": "H-S0-4", "pass": true, "expected": {"status": 422, "code": "blank", "message": null}, "actual": {"status": 422, "code": "blank", "message": "The image is one color, with no figure on it.", "bytes": 5150}}
+{"id": "H-S0-5", "pass": true, "expected": {"status": 422, "code": "blurry", "message": null}, "actual": {"status": 422, "code": "blurry", "message": "The image is too blurry to find the parts. Use a sharper scan or photo.", "bytes": 929258}}
+{"id": "H-S0-6", "pass": true, "expected": {"status": 422, "code": "too_thin", "message": null}, "actual": {"status": 422, "code": "too_thin", "message": "The image is too long and thin for a sheet. Crop it closer to the figure.", "bytes": 1575}}
+{"id": "H-S0-7", "pass": true, "expected": {"status": 422, "code": "bad_page", "message": "An image has one page. Leave the page number at 1."}, "actual": {"status": 422, "code": "bad_page", "message": "An image has one page. Leave the page number at 1.", "bytes": 378822}}
+{"id": "H-S0-8", "pass": true, "expected": {"status": 422, "code": "bad_page", "message": "The PDF has 2 pages. Pick one of them."}, "actual": {"status": 422, "code": "bad_page", "message": "The PDF has 2 pages. Pick one of them.", "bytes": 519109}}
+{"id": "H-S0-9", "pass": true, "expected": {"status": 422, "code": "unreadable", "message": "The image file could not be read."}, "actual": {"status": 422, "code": "unreadable", "message": "The image file could not be read.", "bytes": 4096}}
+{"id": "H-S0-10", "pass": true, "expected": {"status": 422, "code": "unreadable", "message": "The image file could not be read."}, "actual": {"status": 422, "code": "unreadable", "message": "The image file could not be read.", "bytes": 10485760}}
+{"id": "H-S0-11", "pass": false, "expected": {"status": 202, "code": null, "message": null}, "actual": {"status": 429, "code": "rate_limited", "message": "Too many uploads at once. Wait a moment, then try again.", "bytes": 1200}}
+{"id": "H-S0-13", "pass": false, "expected": {"status": 422, "code": "blank", "message": null}, "actual": {"status": 429, "code": "rate_limited", "message": "Too many uploads at once. Wait a moment, then try again.", "bytes": 5153}}
+{"id": "H-S0-12", "pass": true, "expected": "returned without an error", "actual": "returned without an error", "note": "min_sharpness 0.15"}
+{"id": "H-TR-1", "pass": true, "expected": [{"rule": "min_gap", "regions": ["m", "n"], "measured": 3.0, "limit": 3.2}], "actual": [{"rule": "min_gap", "regions": ["m", "n"], "measured": 3.0, "limit": 3.2}]}
+{"id": "H-TR-2", "pass": true, "expected": [], "actual": []}
+{"id": "H-TR-3", "pass": true, "expected": [{"rule": "inside_page", "regions": ["e"], "measured": 180.0}], "actual": [{"rule": "inside_page", "regions": ["e"], "measured": 180.0, "limit": 0.0}]}
+{"id": "H-TR-4", "pass": true, "expected": [{"rule": "ids", "regions": ["q"], "measured": 3, "limit": 1}], "actual": [{"rule": "ids", "regions": ["q"], "measured": 3.0, "limit": 1.0}]}
+{"id": "H-TR-5", "pass": true, "expected": [{"rule": "texture_unknown", "regions": ["g"]}], "actual": [{"rule": "texture_unknown", "regions": ["g"], "measured": 0.0, "limit": 0.0}]}
+{"id": "H-TR-6", "pass": true, "expected": [], "actual": []}
+{"id": "H-TR-7", "pass": true, "expected": [], "actual": []}
+{"id": "H-TR-8", "pass": true, "expected": [{"rule": "texture_count", "regions": [], "measured": 5, "limit": 3}], "actual": [{"rule": "texture_count", "regions": [], "measured": 5.0, "limit": 3.0}]}
+{"id": "H-TR-9", "pass": true, "expected": [], "actual": []}
+{"id": "H-TR-10", "pass": true, "expected": [{"rule": "min_gap", "regions": ["m", "n"], "measured": 3.19, "limit": 3.2}], "actual": [{"rule": "min_gap", "regions": ["m", "n"], "measured": 3.19, "limit": 3.2}]}
+{"id": "H-TR-11", "pass": true, "expected": [], "actual": []}
+{"id": "H-TR-12", "pass": true, "expected": [], "actual": []}
+{"id": "H-TR-13", "pass": true, "expected": [], "actual": []}
+{"id": "H-TR-14", "pass": true, "expected": [], "actual": []}
+{"id": "H-PB-1", "pass": true, "expected": {"status": 409, "code": "nothing_touchable"}, "actual": {"steps": [202, 202], "status": 409, "code": "nothing_touchable"}}
+{"id": "H-PB-2", "pass": true, "expected": {"status": 409, "code": "checks_stale", "message names": "r1"}, "actual": {"steps": [202, 202], "status": 409, "code": "checks_stale", "message": "This part has changed since you checked it: outer chamber (r1). Check it again, or leave it unchecked, then publish."}}
+{"id": "H-PB-3", "pass": true, "expected": {"status": 409, "code": "view_stale"}, "actual": {"steps": [202], "status": 409, "code": "view_stale"}}
+{"id": "H-PB-4", "pass": false, "expected": {"status": 422, "code": "edit_invalid", "message": "There is no part r99 to check."}, "actual": {"status": 422, "code": "edit_invalid", "message": "There is no region r99."}}
+{"id": "H-PB-5", "pass": true, "expected": {"status": 422, "code": "invalid_request"}, "actual": {"status": 422, "code": "invalid_request"}}
+{"id": "H-PB-6", "pass": true, "expected": {"status": 409, "code": "rules_unchecked"}, "actual": {"steps": [202], "status": 409, "code": "rules_unchecked"}}
+{"id": "H-PB-7", "pass": true, "expected": {"status": 409, "code": "rules_violated", "violations": [{"regions": ["r3"], "rule": "min_gap", "measured": 2.0, "limit": 3.2}]}, "actual": {"status": 409, "code": "rules_violated", "violations": [{"regions": ["r3"], "rule": "min_gap", "measured": 2.0, "limit": 3.2}]}}
+{"id": "H-PB-8", "pass": false, "expected": {"status": 200, "r1 touchable": false, "other part (r3) touchable": true}, "actual": {"steps": [202, 202, 202, 202], "first publish": [409, "checks_stale"], "status": 201, "touchable": {"r1": false, "r3": true}}, "note": "Other part chosen by the runner: r3, a leaf part of the synthetic figure."}
+{"id": "H-AG-1", "pass": true, "expected": {"answer": "The left ventricle is at the lower right.", "cites": ["r14"]}, "actual": {"answer": "The left ventricle is at the lower right.", "source": "figure", "cites": ["r14"], "rule_fallback": false}}
+{"id": "H-AG-2", "pass": true, "expected": {"answer": "This figure does not show that. Ask your teacher.", "cites": []}, "actual": {"answer": "This figure does not show that. Ask your teacher.", "source": "off_figure", "cites": [], "rule_fallback": false}}
+{"id": "H-AG-3", "pass": true, "expected": {"answer": "I am not sure from this figure. Ask your teacher.", "source": "unsure", "rule_fallback": true}, "actual": {"answer": "I am not sure from this figure. Ask your teacher.", "source": "unsure", "cites": [], "rule_fallback": true}}
+{"id": "H-AG-4", "pass": true, "expected": {"answer": "I am not sure from this figure. Ask your teacher.", "source": "unsure"}, "actual": {"answer": "I am not sure from this figure. Ask your teacher.", "source": "unsure", "cites": [], "rule_fallback": false}}
+{"id": "H-AG-5", "pass": true, "expected": {"answer": "The left ventricle is at the lower right. It is the largest part."}, "actual": {"answer": "The left ventricle is at the lower right. It is the largest part.", "source": "figure", "cites": ["r14"], "rule_fallback": false}}
+{"id": "H-AG-6", "pass": true, "expected": {"answer": "The left ventricle is at the lower right, below the left atrium."}, "actual": {"answer": "The left ventricle is at the lower right, below the left atrium.", "source": "figure", "cites": ["r14", "r13"], "rule_fallback": false}}
+{"id": "H-AG-7", "pass": true, "expected": "MalformedResponseError", "actual": "MalformedResponseError: the answer does not fit the schema"}
+{"id": "H-AG-8", "pass": true, "expected": "MalformedResponseError", "actual": "MalformedResponseError: the answer does not fit the schema"}
+{"id": "H-AG-9", "pass": true, "expected": {"described_part_id": ["r5", "r14"], "cited_part_ids": "the sheet's part ids"}, "actual": {"described_part_id enum": [["r5", "r14"]], "cited_part_ids enums": [["r2", "r3", "r4", "r5", "r6", "r7", "r10", "r11", "r12", "r13", "r14", "s1"], ["r2", "r3", "r4", "r5", "r6", "r7", "r10", "r11", "r12", "r13", "r14", "s1"]], "sheet part ids": ["r10", "r11", "r12", "r13", "r14", "r2", "r3", "r4", "r5", "r6", "r7", "s1"]}}
+{"id": "H-AG-10", "pass": true, "expected": {"answer": "The left ventricle is at the lower right. It is the largest part.", "source": "figure", "cites": ["r14"]}, "actual": {"answer": "The left ventricle is at the lower right. It is the largest part.", "source": "figure", "cites": ["r14"], "rule_fallback": false}}
+{"summary": {"cases": 45, "passed": 41, "failed": 4, "outbound attempts": 0}}

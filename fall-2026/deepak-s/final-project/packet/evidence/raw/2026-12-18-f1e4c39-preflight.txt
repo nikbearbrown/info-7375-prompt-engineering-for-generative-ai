@@ -1,0 +1,17 @@
+Redacted on 2026-12-19: this Mac's host name replaced with <host name> and its LAN address with <LAN address>; the original remains in commit d338fef.
+Raw output; local home path replaced with ~ on 2026-12-18.
+$ python3 scripts/preflight.py   (at f1e4c39, Dec 18, 2026)
+OK    key file: services/api/.env, key line set, git-ignored
+OK    phone certificate: for <LAN address>, <host name>.local
+OK    port 8000: free
+OK    port 5173: free
+OK    port 8443: free
+OK    heart v4: 12 regions, through a mock API
+OK    Commons brain v4: 5 regions, through a mock API
+FAIL  CI: no run for HEAD f1e4c39 (pushed?)
+OK    git clean: nothing to commit
+FAIL  git pushed:  ahead,  behind
+OK    credits: $144.58 of $150 left (spent $5.42), 1037 live calls in the ledger
+
+PREFLIGHT: 2 FAIL
+exit=1

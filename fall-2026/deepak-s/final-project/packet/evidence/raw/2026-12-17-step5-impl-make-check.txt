@@ -1,0 +1,34 @@
+Raw output; local home path replaced with ~ on 2026-12-17.
+Run on 2026-12-17 on the step 5 implementation (uncommitted, on top of 1bbfef0): make check from the repository root.
+
+cd services/api && uv run pytest
+........................................................................ [  8%]
+........................................................................ [ 17%]
+........................................................................ [ 26%]
+........................................................................ [ 34%]
+........................................................................ [ 43%]
+........................................................................ [ 52%]
+........................................................................ [ 60%]
+........................................................................ [ 69%]
+........................................................................ [ 78%]
+........................................................................ [ 86%]
+........................................................................ [ 95%]
+....................................                                     [100%]
+828 passed in 232.86s (0:03:52)
+cd apps/web && npx vitest run
+
+ RUN  v5.0.5 ~/Downloads/talking-tactile/apps/web
+
+
+ Test Files  29 passed (29)
+      Tests  405 passed (405)
+   Start at  17:56:19
+   Duration  2.10s (tests 45%, import 35%, environment 15%, transform 5%, worker 1%)
+
+cd services/api && uv run ruff check . && uv run ruff format --check .
+All checks passed!
+143 files already formatted
+cd apps/web && npx eslint . --max-warnings 0
+cd services/api && uv run mypy
+Success: no issues found in 87 source files
+cd apps/web && npx tsc -b --noEmit

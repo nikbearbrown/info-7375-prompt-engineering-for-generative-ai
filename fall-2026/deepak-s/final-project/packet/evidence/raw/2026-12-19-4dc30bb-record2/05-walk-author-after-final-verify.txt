@@ -1,0 +1,16 @@
+14:57:44 opened http://localhost:5173/author
+14:57:44 chose fixtures/heart.png
+14:57:44 pressed "Make a tactile sheet"
+14:57:44 "Ready for review." after 0.1 s
+14:57:44 "Needs you" on page: True; septum: True; aortic arch: True
+14:57:44 no "Mark all parts checked" button on the page
+14:57:49 pressed "Publish for students"
+14:57:49 pressed "Open version 1 in Explore"
+14:57:52 url: http://localhost:5173/explore?figure=913ba16a635188097dbb235741e05e376d23cca17bdb1789aec79a1497a67ada&version=1
+14:57:52 pressed Enter
+14:57:57 pressed "Start exploring"
+14:58:02 text boxes on the page: 0
+14:58:32 FAILED: TimeoutError: Locator.fill: Timeout 30000ms exceeded.
+Call log:
+  - waiting for get_by_role("textbox").first
+

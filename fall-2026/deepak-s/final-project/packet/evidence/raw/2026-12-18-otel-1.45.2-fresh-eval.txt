@@ -1,0 +1,18 @@
+Raw output; local home path replaced with ~ on 2026-12-18.
+make eval, Dec 18, 2026 (ET), in a fresh copy of the tracked files (git ls-files, including the changed services/api/uv.lock), uv sync --frozen, no data/ folder, LIVE unset.
+
+uv run --project services/api python eval/run.py
+The question eval's sheets are not in data/: running make demo-sheets first (mock mode, no network).
+# Eval results
+
+Written by make eval (eval/run.py). Replays only, no live call.
+
+| Suite | File | Status |
+|---|---|---|
+| Part plan and S2 against graded references | `eval/plan/RESULTS.md` | reproduced for every public figure (the private test figure is not here) |
+| Questions: source and citations | `eval/qa/RESULTS.md` | reproduced (apart from timings) |
+| Voice: transcribe and release to first word | `eval/qa/VOICE.md` | live only; not rerun here |
+| Touch accuracy and device latency | `eval/gate-b/` | measured: eval/gate-b/RESULTS.md |
+| Users: blind students or teachers | `none` | not tested yet |
+
+eval exit 0

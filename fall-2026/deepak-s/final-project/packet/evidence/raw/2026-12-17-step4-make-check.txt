@@ -1,0 +1,21 @@
+Raw output; local home path replaced with ~ on 2026-12-17.
+Step 4 (gate binding + option A), final uncommitted working tree of branch final/info7375, Dec 17, 2026.
+Evidence class: fixture or mock output. No live call.
+$ make check   (test + lint + typecheck). Lines other than pipeline JSON logs and test progress dots:
+
+cd services/api && uv run pytest
+804 passed in 227.91s (0:03:47)
+cd apps/web && npx vitest run
+ RUN  v5.0.5 ~/Downloads/talking-tactile/apps/web
+ Test Files  29 passed (29)
+      Tests  405 passed (405)
+   Start at  15:20:36
+   Duration  1.95s (tests 49%, import 33%, environment 14%, transform 4%, worker 1%)
+cd services/api && uv run ruff check . && uv run ruff format --check .
+All checks passed!
+141 files already formatted
+cd apps/web && npx eslint . --max-warnings 0
+cd services/api && uv run mypy
+Success: no issues found in 87 source files
+cd apps/web && npx tsc -b --noEmit
+exit status: 0
