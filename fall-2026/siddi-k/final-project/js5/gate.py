@@ -227,7 +227,9 @@ def approval_counts(records: list[dict], proposal: dict, cfg: dict, now: datetim
         a = r.get("approver")
         return a in allowed and str(a).lower() not in AGENT_IDENTITIES
 
-    revokes = [r for r in mine if r.get("decision") == "revoke" and r.get("fingerprint") == fp_now]
+    # A revoke names this proposal by its fingerprint now, or by the 8-field fingerprint it had before 2026-12-20, so
+    # widening the fingerprint (review finding 2) cannot make an earlier permanent revoke stop counting.
+    revokes = [r for r in mine if r.get("decision") == "revoke" and r.get("fingerprint") in (fp_now, fp_legacy)]
     signed_revokes = [r for r in revokes if approver_ok(r) and sig_ok(r)[0]]
     if signed_revokes:
         first = min(signed_revokes, key=lambda r: _when(r) or now)
