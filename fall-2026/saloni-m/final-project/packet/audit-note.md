@@ -18,10 +18,27 @@ Saloni, 2026-12-20, dictated and pasted word for word, committed before the revi
 
 ## 2. The reviewer's findings and my verdicts
 
-_Not run yet._ After the run, each finding goes in this table with my verdict.
+**[model output]** One `claude -p` call, started 2026-12-20T23:33:26Z, model `claude-sonnet-5-5` (the CLI also reported
+`claude-haiku-4-5-20251001` in its usage, presumably for its own internal steps). 12 findings, saved unedited:
+[review/claude-review-20261220T233458Z.json](../review/claude-review-20261220T233458Z.json). Its overall verdict, verbatim:
+"The strongest seams are an \"independent\" check that shares its extractor and thresholds with the rules, and a held-out
+evaluation whose isolation was compromised by label leakage and a deletable once-only ledger, scored against labels that
+look partly wrong."
 
-| # | where | finding (reviewer's words, shortened) | severity | my verdict: genuine / false positive | why, and what I changed |
-|---|---|---|---|---|---|
+| # | severity | finding (reviewer's words, shortened) | changed by Claude after the review (2026-12-20) | my verdict: genuine / false positive, and why |
+|---|---|---|---|---|
+| 1 | high | the "independent" check reads the same extracted facts as the rules and repeats R7's limits, so it cannot catch an extractor miss; I3 was widened after the failure was planned | none in code; already stated in premortem and Gap Account §4.4 | SALONI-WRITES |
+| 2 | high | held-out isolation overstated: v1.2 was built after Claude had seen the held-out labels | CONTRACT disclosure made precise (which results were seen: counts only) | SALONI-WRITES |
+| 3 | high | labels unreliable; dev corrected only where the agent disagreed; held-out PathAI not re-checked; the 3 refuses misses are label-rule artifacts, not JS pages | evidence §4 wording corrected: open misses vs refuses misses separated; numbers unchanged | SALONI-WRITES |
+| 4 | medium | the once-only ledger lives in deletable `out/`; an earlier `--set all` live run was deleted | gates G2 limit stated; CONTRACT says exactly what was seen from that run | SALONI-WRITES |
+| 5 | medium | test and failure-case counts drift across files (61 vs 68; 14 vs 15) | evidence §1/§3 and data-boundary corrected | SALONI-WRITES |
+| 6 | medium | the action map's Never list and CONTRACT C4 still name one host; artifact omits `check_page`, `export_shortlist` | wording fixed in all three | SALONI-WRITES |
+| 7 | medium | export re-checks only the API status, the source shown to be wrong; the plan diagram has no page check | **code fixed**: export now re-runs the page check; diagram updated; the 23:30Z export ran before the fix (evidence §5) | SALONI-WRITES |
+| 8 | medium | the agent failed its own bar, yet the same rules fed a live run and an approval; the approval text doesn't mention the FAIL | none yet | SALONI-WRITES |
+| 9 | medium | ±15 days does not bound a wrong lag guess; the approval does not record which leads were FRAGILE | none yet | SALONI-WRITES |
+| 10 | medium | the controlled-failure record is unfinished (§5 placeholder); the audit-log fix rests only on a unit test | none yet | SALONI-WRITES |
+| 11 | low | the worked example ran under rules 1.0; A6 and E1 have no test | worked example regenerated under 1.2; tests still missing | SALONI-WRITES |
+| 12 | low | cited targets outside the packet (October brief, Formlabs 0.317) cannot be checked by the reviewer | none: the October brief is in the repo at `fall-2026/saloni-m/final-project-film/`, which the reviewer was not given | SALONI-WRITES |
 
 How my predictions compared: SALONI-WRITES (which ones it found, which it missed, what it found that I did not predict).
 
@@ -33,7 +50,7 @@ How my predictions compared: SALONI-WRITES (which ones it found, which it missed
 | F14 "must be U.S. persons" (export control) | agent said **apply** | known gap, not fixed: same reason |
 | dev: ginkgobioworks:5152834007 | v1.0 extractor missed "unable to sponsor or take over sponsorship" | fixed in extractor v1.1 (dev tuning, [CONTRACT changes](../CONTRACT.md#changes-after-the-contract-was-committed)) |
 | controlled failure B6 | with R7 off, a senior role came out network first; refused at A5 by I3. The refused attempt was **not** in the audit trail | caught; the rule restored; refusals now logged, with a regression test ([CONTROLLED-FAILURE.md](../CONTROLLED-FAILURE.md)) |
-| held-out: FAIL (open 16/20, refuses 17/20, 0 unsafe) | 4 of 5 disagreements are JavaScript career pages (PathAI ×2, EverQuote ×2) where API and browser disagree; 1 is a closed posting labelled as refusing | not re-labelled; result of record stands ([evidence §4](evidence.md#4-held-out-evaluation)) |
+| held-out: FAIL (open 16/20, refuses 17/20, 0 unsafe) | the 4 `open` misses are JavaScript career pages (PathAI ×2, EverQuote ×2); the 3 `refuses` misses follow from the labels' "closed → no" rule (2) or break it (1) | not re-labelled; result of record stands ([evidence §4](evidence.md#4-held-out-evaluation)) |
 
 ## 4. Gap Account
 

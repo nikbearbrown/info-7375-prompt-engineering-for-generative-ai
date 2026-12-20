@@ -21,7 +21,7 @@ The policy file is [config/policy.json](../config/policy.json); the enforcement 
 ## Never (no tool exists, and the policy refuses the call)
 
 Submit an application · send email, messages or connection requests · log in or store a credential ·
-any HTTP method but GET · any host but the one above · write outside `out/` · edit `config/` ·
+any HTTP method but GET · any host not listed for that tool in `config/policy.json` (the API host, plus 8 posting-page hosts for `check_page`) · write outside `out/` · edit `config/` ·
 call a model at run time. Deliberate failure cases F10–F12 attempt three of these
 ([evidence §3](evidence.md#3-deliberate-failure-cases)).
 

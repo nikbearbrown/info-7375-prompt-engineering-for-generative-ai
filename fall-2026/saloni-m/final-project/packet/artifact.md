@@ -11,7 +11,7 @@ key. Exact commands, the toolchain and what ran: [README](../README.md).
 |---|---|---|
 | loop: observe → decide → act → record → stop | `optc/loop.py` `run()` | `out/runs/<id>/trace.jsonl`; `TestLoop` |
 | exits and budget | the same function: `runway-halt`, `paused`, `budget-requests` (100), `budget-seconds` (300), `errors` (3 in a row), `done`; `config/budgets.json` | `TestLoop` (5 stop tests); `stop_reason` in every `run.json` |
-| tools | `optc/tools.py`: `fetch_posting`, `list_board`, `lookup_sponsor`, `read_json`, `write_text` | — |
+| tools | `optc/tools.py`: `fetch_posting`, `check_page` (v1.2), `list_board`, `lookup_sponsor`, `read_json`, `write_text`; `optc/gate.py`: `export_shortlist` | — |
 | permission policy, in code | `optc/policy.py` + `config/policy.json` | `TestPolicy` (7 tests); F10–F12 |
 | memory / state | `optc/memory.py` (dated evidence, reused only if ≤ 2 days old); `out/decisions.jsonl` (gate history) | `TestMemory` |
 | stop condition that is not "the model said so" | there is no model at run time; every stop is one of the six above | `TestLoop` |
@@ -31,7 +31,7 @@ Output of `python3 scripts/worked_example.py greenhouse:pathai:8696764002` (offl
 **H-1B record:** PATHAI INC: 78 approvals, 97.5%, p = (97.50/100) x min(1, 78/20) = 0.975 → Proven [record]  
 **Runway:** min(192 days to OPT end, 90 − 28 − 10 = 52) = **52 days** [your-input]  
 **Hiring lag guess:** 45 days (mid band) [your-input] → slack 7 days  
-**Decision:** **network first** (weak-or-tight), rules 1.0  
+**Decision:** **network first** (weak-or-tight), rules 1.2  
 
 | hiring-lag guess | slack | decision |
 |---|---|---|

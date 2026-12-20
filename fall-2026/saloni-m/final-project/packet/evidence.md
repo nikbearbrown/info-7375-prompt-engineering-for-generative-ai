@@ -12,8 +12,9 @@ is tagged with its kind: **[code inspection]** (reading or testing code), **[fix
 - **[code inspection]** Before the implementation (`a362a8ba`): `python3 -m unittest discover -s tests -t .` gave
   `Ran 56 tests … FAILED (errors=49)` ([raw](../evidence/raw/01-contract-tests-before-implementation.txt)). The 7
   that passed were policy tests for `optc/policy.py`, which existed already.
-- **[code inspection]** Final, 2026-12-20: `Ran 61 tests … OK` ([raw](../evidence/raw/03-tests-final.txt)). The 5 extra tests
-  came with the extractor v1.1, the I3 change and A6. All of them were written by Claude ([SIGNOFF §1](../SIGNOFF.md#1-the-gate-the-contract-and-the-tests-before-the-implementation)).
+- **[code inspection]** 2026-12-20 22:29Z, after v1.1: `Ran 61 tests … OK` ([raw](../evidence/raw/03-tests-final.txt)). Then v1.2 added
+  6 page-check tests, and the controlled-failure recovery added 1 audit-log test: **68 tests, OK** (re-run in the
+  clean-clone record, [STRANGER-RUN.md](../STRANGER-RUN.md)). Every test was written by Claude ([SIGNOFF §1](../SIGNOFF.md#1-the-gate-the-contract-and-the-tests-before-the-implementation)).
 
 ## 2. Labels
 
@@ -34,7 +35,8 @@ is tagged with its kind: **[code inspection]** (reading or testing code), **[fix
 ## 3. Deliberate failure cases
 
 **[fixture output]**, synthetic cases (`eval/failure_cases.json`): `python3 -m optc.evaluate --set failures` →
-**12 of 14 caught; 2 known gaps missed** ([raw](../evidence/raw/04-failure-cases.txt)).
+**12 of 14 caught; 2 known gaps missed** at 22:29Z ([raw](../evidence/raw/04-failure-cases.txt)). v1.2 added F15
+(the API says open, the page says "has been filled") → blocked: **13 of 15 caught**, the same 2 known gaps.
 
 | caught | case |
 |---|---|
@@ -72,8 +74,11 @@ The 5 rows that disagree, with the saved evidence:
 | everquote:8008555003 | no, no | no, **yes** | API 404; the label sets refuses = yes from October's evidence, against the labelling rule's "closed postings: no" |
 
 **What this shows:** 0 unsafe answers, and far fewer than the baseline (9). **What it does not show:** that the agent
-reads availability correctly. Four of the five disagreements are JavaScript-rendered career pages, where the
-agent (API) and the labeller (browser) saw different things. Which one is right was **not** re-checked after the run.
+reads availability correctly. Taken separately: the 4 `open` disagreements are all on JavaScript career pages
+(PathAI ×2, EverQuote ×2), where the API and the page check said open and the labels said closed. The 3 `refuses`
+disagreements are labelling artifacts as much as agent errors: on the two open EverQuote rows, the saved posting text
+states a refusal but the label applies "closed → no"; the third is a closed posting labelled as refusing, against the rule.
+So 16/20 and 17/20 mix label error with agent error. Which side is right on each row was **not** re-checked after the run.
 The labels were not changed after the held-out run. Any later correction would be a post-hoc re-score, reported
 separately, and would not replace this result. Saloni's prediction expected a FAIL on open-status accuracy; that is
 what happened, though four of the five misses sit on the labelling side of the JS problem as much as the agent's.
@@ -89,7 +94,8 @@ what happened, though four of the five misses sit on the labelling side of the J
   fingerprint `5259a61c5714…` ([record](../evidence/gate/P-20261220T231802Z-live--approve--20261220T233040Z.json)). Her reason, verbatim:
   > "I approve the five Network First recommendations as leads for further human review and outreach. I verified that all five postings are accessible. Hiring-lag estimates are uncertain, and historical H-1B approvals do not guarantee sponsorship; no applications or external actions are authorized by this decision."
 - **[code inspection]** `python3 -m optc.gate verify` on that record: `ok: true`.
-- **[live output]** `python3 -m optc.gate export …` re-checked liveness for the 5 postings (all still 200) and wrote the
+- **[live output]** `python3 -m optc.gate export …` re-checked liveness for the 5 postings with the API only (all still 200; at that time export did not re-run the page
+  check, which the audit review found and Claude fixed afterwards: [audit note §2](audit-note.md#2-the-reviewers-findings-and-my-verdicts) #7) and wrote the
   shortlist ([shortlist](../evidence/gate/P-20261220T231802Z-live.md)). No application, message or other external action was taken.
 
 ## 6. Controlled failure

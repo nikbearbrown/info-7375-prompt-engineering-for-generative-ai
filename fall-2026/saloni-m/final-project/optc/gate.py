@@ -191,10 +191,15 @@ def export(record_path, *, offline: bool = False) -> Path:
     for i in prop["items"]:
         if i["decision"] not in ("apply", "network first"):
             continue
-        if not offline:                                    # re-check liveness right before export
-            e = tools.fetch_posting(i["evidence"]["board"], i["evidence"]["job_id"])
+        if not offline:                                    # re-check liveness right before export: both sources
+            e, _ = tools.observe(i["evidence"]["board"], i["evidence"]["job_id"],
+                                 page_check=prop.get("rules_version", "1.0") >= "1.2")
             if e["http_status"] != 200:
                 dropped.append(f"{i['uid']} now returns {e['http_status']}")
+                continue
+            why = tools.page_conflict(e.get("page_check"))
+            if why:
+                dropped.append(f"{i['uid']}: {why}")
                 continue
         rows.append(f"| {i['decision']} | {i.get('title')} | {i['company']} | {i.get('url')} |")
     text = (f"# Shortlist from {prop['proposal_id']}\n\nApproved by {rec['by']} at {rec['at']} "

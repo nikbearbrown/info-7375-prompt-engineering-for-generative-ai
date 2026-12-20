@@ -10,9 +10,9 @@ flowchart TD
   RW -- no --> H[stop: runway-halt, 0 requests]
   RW -- yes --> P{PAUSED? time or request budget left?}
   P -- paused / spent --> STOP[stop: paused / budget-*]
-  P -- ok --> O[observe: fresh memory, or GET one posting]
+  P -- ok --> O[observe: fresh memory, or GET the API + the posting's own page]
   O -- 3 tool errors in a row --> E[stop: errors]
-  O --> D[decide: rules R1-R10, flip flag]
+  O --> D[decide: rules R1-R10 + R4b, flip flag]
   D --> A[act: write the decision record to out/]
   A --> R[record: trace line]
   R --> MORE{more postings?}
@@ -20,7 +20,7 @@ flowchart TD
   MORE -- no --> DONE[stop: done → proposal]
   DONE --> G{human gate A1-A7}
   G -- refuse / defer --> LOG[decision logged, nothing exported]
-  G -- approve --> X[export: verify again, re-check liveness, write shortlist]
+  G -- approve --> X[export: verify again, re-check both liveness sources, write shortlist]
 ```
 
 ## Build steps, dependencies, and the evidence on each edge

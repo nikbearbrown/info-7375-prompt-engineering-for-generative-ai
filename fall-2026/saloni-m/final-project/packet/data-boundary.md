@@ -14,7 +14,7 @@ Labels follow the course policy: **public**, **synthetic**, **internal** (mine, 
 | `config/persona.json` | synthetic | Ananya Rao, fictional; OPT dates and experience are invented | repo | — |
 | `config/employers.json` hiring-lag days | internal | **my guesses** by company size; not measured | repo | labelled `your-input` in every report |
 | `eval/labels.csv` | internal | my hand labels of 40 postings | repo | — |
-| `eval/failure_cases.json` | synthetic | 14 invented postings and calls | repo | — |
+| `eval/failure_cases.json` | synthetic | 15 invented postings and calls | repo | — |
 | `out/runs`, `out/proposals`, `out/approvals`, `out/decisions.jsonl` | internal | agent records and my gate decisions | local; copies of the ones cited are under `evidence/` | `rm -rf out/` |
 | `review/claude-review-*.json` | internal (model output) | one Claude critique of the packet, unedited, dated | repo | — |
 | demo recording | personal (my voice and screen) | the demo | my machine and the video host, **not GitHub** | filename and SHA-256 in README |

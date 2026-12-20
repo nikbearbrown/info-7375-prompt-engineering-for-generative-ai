@@ -19,7 +19,7 @@ refusal phrase quoted, years asked, slack, the FRAGILE alternatives, the URL, an
 | A5 | approve only: the independent check finds nothing | `test_A5_independent_check_blocks_unsafe_approval` |
 | A6 | approve only: every recommended item's evidence is ≤ 2 days old | `optc/gate.py` (no separate test) |
 | A7 | refuse and defer need a reason | `test_A7_refuse_needs_reason` |
-| E1 | export re-verifies A2, A4 and A5, then re-fetches each recommended posting and drops any that no longer return 200 | `gate.export` |
+| E1 | export re-verifies A2, A4 and A5, then re-checks each recommended posting with **both** liveness sources (the API, and since the review fix the page check) and drops any that fail | `gate.export` (no separate test) |
 
 **Choices:** approve, refuse or defer. Every decision is appended to `out/decisions.jsonl` with the
 fingerprint, so a reader can show what was approved and when.
@@ -30,8 +30,9 @@ was shown, not that I read it. My real decisions and my reasons are in [evidence
 ## G2: the held-out gate
 
 `python3 -m optc.evaluate --set heldout` refuses unless `config/rules.json` is committed and unchanged.
-It refuses a second run unless I record why (`--again`). The ledger is `out/eval/heldout-ledger.jsonl`
-(copied to `evidence/`).
+It refuses a second run unless I record why (`--again`). The ledger is `out/eval/heldout-ledger.jsonl`. **Limit:**
+`rm -rf out/` would delete it, so the guard is only as strong as the owner. The tamper-evident record is the copy
+committed in `evidence/raw/heldout-ledger.jsonl` (commit `82007581`), which shows one run.
 
 ## G3: prediction gates
 
