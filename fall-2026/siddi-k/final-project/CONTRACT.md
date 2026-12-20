@@ -19,6 +19,9 @@ implementation. Four of its statements are out of date:
   was committed, so this cannot be checked. The inventory at the end of this file is built by
   `tests/contract_inventory.py` and checked by `tests/test_contract_inventory.py`, which fails if a test is missing
   from it.
+- Commit hashes in the text below that were written before 2026-12-19 21:15 ET predate the history cleanup (D12).
+  The freeze commit `b010a97e` named below is now `4f0bd54f`; every old → new hash is in
+  [evidence/HISTORY-SANITIZED.md](evidence/HISTORY-SANITIZED.md).
 - The descriptions in the tables below cover the 83 contract tests only. The tests added since are listed by name and
   commit in the inventory; what each checks is in its file's docstring and in
   [evidence/implementation/ISSUES.md](evidence/implementation/ISSUES.md).

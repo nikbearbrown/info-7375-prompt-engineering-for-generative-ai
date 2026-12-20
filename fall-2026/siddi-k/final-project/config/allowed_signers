@@ -2,4 +2,7 @@
 # Siddi made this key on 2026-12-19 at about 18:50 ET in Siddi's own PowerShell (prompted for a passphrase) and keeps
 # the private half outside this folder; Claude never opened it. Only the public half is here. Whether the key really has
 # a passphrase is checked by `python -m js5 sign` before every signature (it refuses a key without one). Fingerprint: SHA256:LEAWueLT35O697D1ivr3w9gqJOtC1giBH7Z9U565Y2M
+# Added 2026-12-20 (ISSUES 17-19): the key was in fact saved with an EMPTY passphrase; `sign` refused it three times,
+# and Siddi added a passphrase with `ssh-keygen -p` in a standalone PowerShell just before signing at 22:59:31 ET on
+# 2026-12-19. Same key, same public half.
 siddi-kommuri namespaces="info7375-js5-approval" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHSnDnvC4vX3bs5FI+CCK9HsAJfMOI9TpazRa4ARU2Q9
