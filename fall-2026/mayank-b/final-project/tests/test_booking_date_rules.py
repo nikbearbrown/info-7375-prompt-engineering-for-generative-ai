@@ -109,10 +109,14 @@ class MissingBookingDate(unittest.TestCase):
 
     def test_booking_date_inside_a_claim_is_not_used(self):
         """D3.2: 'The booking date should come from the ticket record, not from Claude reading the text.'
-        A claim carrying its own booking date breaks the claim contract."""
-        c = refund(90); c["booking_date"] = "2026-02-01"
-        d = check_answer([c], POLICIES, ticket(None), today="2026-12-20")
+        A claim carrying its own booking date breaks the claim contract.
+        Fixed for review finding #14 (D14): the ticket now has a good booking date and the claim is otherwise right,
+        so only the contract check can HOLD it (before, a missing booking date HOLDed it first)."""
+        c = refund(90); c["booking_date"] = "2024-07-01"
+        self.assertEqual(check_answer([refund(90)], POLICIES, ticket("2026-02-01"), today="2026-12-20").verdict, PASS)
+        d = check_answer([c], POLICIES, ticket("2026-02-01"), today="2026-12-20")
         self.assertEqual(d.verdict, HOLD)
+        self.assertIn("breaks the contract", reasons(d))
 
 
 class AnchorsAndRebooking(unittest.TestCase):

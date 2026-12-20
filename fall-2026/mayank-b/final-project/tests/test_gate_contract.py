@@ -110,8 +110,19 @@ class ReviewerActions(Base):
         r = loop.process(self.store, self.store.next_inbox(), self.extract, NOW)
         self.assertIn(fixed, self.extract.calls)                  # re-extracted
         self.assertEqual(r["verdict"], "PASS")
-        with self.assertRaises(gate.GateError):                   # the old screen's code cannot approve the new text
+
+    def test_old_screen_code_cannot_approve_edited_text(self):
+        """D5.2: 'Their old view doesn't count for the new text.' Fixed for review finding #14 (D14): the edited text
+        HOLDs again, so there is an open entry and the refusal must be the code mismatch, not 'no open queue entry'."""
+        v = self.hold()
+        still_wrong = "You can still claim the bereavement fare after your trip."
+        self.extract.script[still_wrong] = [as_text([claim("bereavement fare", "after", 0, "days", "travel",
+                                                           still_wrong)])]
+        gate.decide(self.store, "T1", "edit", REVIEWER, None, NOW, code=gate.code(v), new_text=still_wrong)
+        self.assertEqual(loop.process(self.store, self.store.next_inbox(), self.extract, NOW)["verdict"], "HOLD")
+        with self.assertRaisesRegex(gate.GateError, "confirm code does not match"):
             gate.decide(self.store, "T1", "approve", REVIEWER, "ok", NOW, code=gate.code(v))
+        self.assertEqual(self.store.queue_entry("T1")["status"], "held")
 
     def test_defer_keeps_it_queued_until_max_wait_then_fallback(self):
         """D5.2: 'Defer: it stays in the queue marked deferred, with a short reason. It can't be deferred past the
@@ -191,12 +202,16 @@ class ApprovalBinding(Base):
         self.assertEqual(len(self.outbox()), 1)
 
     def test_tied_to_one_ticket(self):
-        """D5.3: 'It's tied to one ticket id ... so it can't ... go to a different customer.'"""
+        """D5.3: 'It's tied to one ticket id ... so it can't ... go to a different customer.'
+        Fixed for review finding #14 (D14): the old test passed a ticket_id argument the CLI never passes. Now the
+        approval's file is pointed at T2 and released the way the CLI does it (decision id only)."""
         d = self.approve(self.hold("T1"))
         self.hold("T2")
-        r = gate.release(self.store, d["decision_id"], NOW, ticket_id="T2")
+        p = self.store.decisions / f"{d['decision_id']}.json"
+        f = json.loads(p.read_text()); f["ticket_id"] = "T2"; p.write_text(json.dumps(f))
+        r = gate.release(self.store, d["decision_id"], NOW)
         self.assertEqual(r["outcome"], "refused")
-        self.assertFalse(any(m["ticket_id"] == "T2" for m in self.outbox()))
+        self.assertEqual(self.outbox(), [])
 
     def test_only_allowlisted_humans_can_decide(self):
         """D5.3: 'Only ids on a human reviewer allowlist can approve.'"""
