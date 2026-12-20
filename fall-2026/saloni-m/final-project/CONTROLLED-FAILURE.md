@@ -116,6 +116,19 @@ code, the message, the reason) before it is raised. It added the regression test
 Tests after the change: 68/68 OK. Claude did not replay my approval attempt under my name; the test covers it, and
 re-running the attempt is mine to do (§5).
 
-## 5. My review of the recovery
+## 5. My review and decision
 
-SALONI-WRITES: (1) open the Coherehealth Manager posting (and any of the other five you like): is skip / too-senior right? (2) Read the diff in evidence/controlled-failure/recovery-audit-log.diff: do you accept the audit-log fix, and why? (3) Where was your §1 prediction right, and where was it wrong (the audit trail)? (4) Paste the line from out/decisions.jsonl after you refuse the rule-off proposal (and, if you re-run your approval attempt, the new "REFUSED BY GATE" line).
+**[human observation]** Saloni refused the rule-off proposal at the gate, 2026-12-20T23:28:27Z. Her reason, verbatim from
+the record ([approval record](evidence/gate/P-20261220T232257Z-cf-trigger--refuse--20261220T232827Z.json),
+[decisions.jsonl](evidence/gate/decisions.jsonl)):
+
+> "I refuse this proposal because the experience rule was disabled and the independent checker identified an I3 seniority violation."
+
+The refusal is bound to fingerprint `393df9c2205c…`, the same report she was shown in §3. The recovered proposal
+([P-20261220T232646Z-cf-recover.json](evidence/controlled-failure/P-20261220T232646Z-cf-recover.json)) was not put to the gate.
+The live decision in [evidence §5](packet/evidence.md#5-live-run-and-gate) uses rules 1.2 with the experience rule on.
+
+**My prediction, scored:** two of three right (the senior role marked network first; caught by I3 at A5). Wrong on the
+audit trail: the refused attempt was not recorded until the §4(b) fix.
+
+SALONI-WRITES: one or two sentences, your own words: do you accept the audit-log fix in evidence/controlled-failure/recovery-audit-log.diff, and what did getting that part of the prediction wrong teach you?

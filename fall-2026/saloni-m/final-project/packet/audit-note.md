@@ -28,7 +28,7 @@ How my predictions compared: SALONI-WRITES (which ones it found, which it missed
 | F13 "will not be providing visa sponsorship" | agent said **apply** to a posting that refuses sponsorship | known gap, not fixed: no dev posting used this wording, and adding patterns only for my own invented cases would be tuning to the test |
 | F14 "must be U.S. persons" (export control) | agent said **apply** | known gap, not fixed: same reason |
 | dev: ginkgobioworks:5152834007 | v1.0 extractor missed "unable to sponsor or take over sponsorship" | fixed in extractor v1.1 (dev tuning, [CONTRACT changes](../CONTRACT.md#changes-after-the-contract-was-committed)) |
-| controlled failure B6 | not triggered yet | see [CONTROLLED-FAILURE.md](../CONTROLLED-FAILURE.md) |
+| controlled failure B6 | with R7 off, a senior role came out network first; refused at A5 by I3. The refused attempt was **not** in the audit trail | caught; the rule restored; refusals now logged, with a regression test ([CONTROLLED-FAILURE.md](../CONTROLLED-FAILURE.md)) |
 | held-out: FAIL (open 16/20, refuses 17/20, 0 unsafe) | 4 of 5 disagreements are JavaScript career pages (PathAI ×2, EverQuote ×2) where API and browser disagree; 1 is a closed posting labelled as refusing | not re-labelled; result of record stands ([evidence §4](evidence.md#4-held-out-evaluation)) |
 
 ## 4. Gap Account

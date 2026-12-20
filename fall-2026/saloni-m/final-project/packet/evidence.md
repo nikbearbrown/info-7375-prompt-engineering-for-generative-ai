@@ -80,11 +80,24 @@ what happened, though four of the five misses sit on the labelling side of the J
 
 ## 5. Live run and gate
 
-_Not run yet._
+- **[live output]** 2026-12-20T23:17:45Z: `python3 -m optc.loop --live --set all --label live` (rules 1.2), run after the held-out
+  evaluation. Stop reason `done`; 71 requests (budget 100); 40/40 decided: blocked 7 · network first 5 · skip 28 · apply 0;
+  5 FRAGILE ([raw](../evidence/raw/05-live-run.txt), [proposal](../evidence/live/P-20261220T231802Z-live.json)). Independent check: 0 violations.
+  An earlier v1.0 live run (22:02Z) and its memory re-run (0 requests, all from fresh memory) were deleted with `out/` before v1.2;
+  their only record is the terminal output in this session, so they are not counted here.
+- **[human observation]** Saloni ran `gate show`, opened the five network-first postings, and **approved** at 2026-12-20T23:30:40Z,
+  fingerprint `5259a61c5714…` ([record](../evidence/gate/P-20261220T231802Z-live--approve--20261220T233040Z.json)). Her reason, verbatim:
+  > "I approve the five Network First recommendations as leads for further human review and outreach. I verified that all five postings are accessible. Hiring-lag estimates are uncertain, and historical H-1B approvals do not guarantee sponsorship; no applications or external actions are authorized by this decision."
+- **[code inspection]** `python3 -m optc.gate verify` on that record: `ok: true`.
+- **[live output]** `python3 -m optc.gate export …` re-checked liveness for the 5 postings (all still 200) and wrote the
+  shortlist ([shortlist](../evidence/gate/P-20261220T231802Z-live.md)). No application, message or other external action was taken.
 
 ## 6. Controlled failure
 
-See [CONTROLLED-FAILURE.md](../CONTROLLED-FAILURE.md).
+**[fixture output]** + **[human observation]**: predicted (`9bec433f`), triggered (B6 as network first), caught (I3; Saloni's
+approval attempt refused `[A5]`), recovered (the rule on: 0 violations; refused attempts now logged, with a test), and refused
+at the gate with her reason. Her prediction was right on 2 of 3 points: the audit trail did not record the refusal.
+Full record: [CONTROLLED-FAILURE.md](../CONTROLLED-FAILURE.md).
 
 ## 7. Audit review
 
