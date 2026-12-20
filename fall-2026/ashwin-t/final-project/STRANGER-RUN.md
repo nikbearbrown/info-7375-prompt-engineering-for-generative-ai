@@ -84,7 +84,7 @@ trying to measure.
 > 4. Send me: how long each step took, the exact error text where there was one, every point you
 >    wanted to ask me something, and anything you had to guess.
 >
-> You need Python 3.12 or newer and, for the later steps, Node 20+, Docker and about 6 GB free.
+> You need Python 3.9 or newer and, for the later steps, Node 20+, Docker and about 6 GB free.
 > No API key. No account. The first six steps work with the network off.
 
 **Why a zip and not a clone.** As of 2026-12-19 the work is committed locally and not yet pushed,
@@ -234,7 +234,7 @@ cd /tmp/cleanclone/fall-2026/ashwin-t/final-project
 
 | Command | Result |
 |---|---|
-| `python3 -m unittest` | `Ran 1047 tests` · `OK` |
+| `python3 -m unittest` | `Ran 1051 tests` · `OK` |
 | `python3 scripts/verify_suite.py` | `OK (2 invocations, floor 200)` |
 | `python3 scripts/claimcheck.py` | `0 broken; 13 expected files, 0 missing` — the link total rises with every document, so match "0 broken", not a count |
 | `python3 scripts/verify_freeze.py` | `UNCHANGED`, 19 files |
@@ -253,7 +253,7 @@ archive` of the committed tree — the same archive the stranger receives. Also 
 
 | Command | Result |
 |---|---|
-| `python3 -m unittest` | `Ran 1047 tests` · `OK` |
+| `python3 -m unittest` | `Ran 1051 tests` · `OK` |
 | `python3 scripts/verify_suite.py` | `OK (2 invocations, floor 200)`, 1047 bare + 1047 discover |
 | `python3 scripts/claimcheck.py` | **0 broken**; 13 expected files, 0 missing (the link total rises with every document and is not pinned here) |
 | `python3 scripts/verify_freeze.py` | `UNCHANGED`, 19 files |

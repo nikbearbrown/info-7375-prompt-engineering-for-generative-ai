@@ -51,7 +51,7 @@ npm --prefix web run dev
 git status --porcelain
 ```
 
-Expect `UNCHANGED.`, `Ran 1047 tests … OK`, and **no output at all** from `git status`. If
+Expect `UNCHANGED.`, `Ran 1051 tests … OK`, and **no output at all** from `git status`. If
 `git status` prints anything, a rehearsal left something behind — clear it before you record.
 
 ---
@@ -274,7 +274,7 @@ Then the honest half:
 | command | expect | if it does not |
 |---|---|---|
 | `verify_freeze.py` | `UNCHANGED.` | **Stop.** Find it with `git status` and `git diff`. Do not record |
-| `python3 -m unittest` | `Ran 1047 tests … OK` | **Stop.** Never record over a red suite |
+| `python3 -m unittest` | `Ran 1051 tests … OK` | **Stop.** Never record over a red suite |
 | `agent run … --evidence-root …` | JSON ending `"evidence_count": 8, "proposal_id": "pr-0001", "exit_code": 0`; the draft action is `revert_deploy dp-0007` | If a folder appeared in `evidence/runs/` you forgot the flag. `rm -rf` it and check the count is 61 |
 | `agent tools --call rm_rf` | `REFUSED: tool 'rm_rf' refused: not in the v1 allow-list ('query_traces', 'read_deploys', 'read_logs')`, **exit 2** | Cannot fail; the allow-list is data in `agent/policy.py` |
 | `gate_sandbox.py show demo-integration` | `refused: action target 'dp-0007' was not found in anything this run observed. Searched deploys/deploys.json (deploy_id): dp-0001, dp-0002, dp-0003; …` | — |

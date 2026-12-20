@@ -33,7 +33,7 @@ is what this folder is. Where the two disagree, the assignment governs.
 | **memory or state** | the run folder is the state: `evidence.json`, `claims.json`, `steps.json`, `manifest.json`, and the snapshot of `logs/ traces/ deploys/` | ✅ |
 | a **stop condition that is not "the model said it was done"** | budgets and the checker; `supported` still requires every citation to resolve | ✅ |
 | **runs from a fresh clone** | [`packet/artifact.md`](../packet/artifact.md) §3; and a `git archive` of the committed tree extracted into an empty directory with an empty `HOME` — the whole README block, the console build and `./mvnw package` from cold caches, recorded in [`STRANGER-RUN.md`](../STRANGER-RUN.md) appendix | ⚠️ **still one machine.** Fresh *checkout* and fresh *caches* are proven; a second machine is not — see F4 below and **Gap Account G6** in [`packet/audit-note.md`](../packet/audit-note.md) |
-| **tests** | **1,047**, `python3 -m unittest` (this row read **1,008** until 2026-12-20); floor checked externally by `scripts/verify_suite.py`; clean under `-W error::DeprecationWarning` on Python 3.12 and 3.15 | ✅ |
+| **tests** | **1,051**, `python3 -m unittest` (this row read **1,008** until 2026-12-20); floor checked externally by `scripts/verify_suite.py`; OK under Python **3.9.6 and 3.15.3**, both re-run 2026-12-20, and clean under `-W error::DeprecationWarning` | ✅ |
 
 **Gaps:** the fresh-clone claim has only ever been exercised on this Mac, in a fresh extraction with an empty `HOME`. No second machine, and no second person.
 

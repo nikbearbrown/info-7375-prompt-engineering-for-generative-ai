@@ -235,12 +235,46 @@ class ApproveTests(GateCase):
         self.assertEqual(caught.exception.exit_code, gate.EXIT_REFUSED)
 
     def test_cli_refuses_without_a_tty_with_exit_code_two(self):
+        """The CLI form of the tty rule, with stdin controlled by the test.
+
+        **Corrected 2026-12-20.**  Until that date the body of this test read:
+
+            # main() runs against the real stdin, which under the test runner
+            # is not a terminal; this is the end-to-end form of the rule
+            # above.
+
+        and it asserted the exit code and nothing else.  Both halves were
+        wrong together.  ``main`` takes no stdin seam -- ``agent/gate.py`` is
+        inside ``freeze-1-2026-12-18`` and is not being changed for a test --
+        so ``approve`` fell through to ``sys.stdin``, and whether that is a
+        terminal is a property of **how the suite was launched**, not of the
+        suite.  Under a pipe it is not a tty and the rule fired.  Run from a
+        real terminal, it is, and the gate printed the proposal and stopped at
+        ``Your name:``.
+
+        Pavithra Prasad hit exactly that on 2026-12-20, running the suite from
+        a terminal on her own machine: the run halted, she pressed Enter, and
+        it finished ``OK`` in 76 seconds.  Pressing Enter gives an empty
+        approver, which the gate refuses as ``no_approver`` -- also exit 2.
+        So the assertion passed while the ``not_a_tty`` branch was never
+        reached.  A test that reports success without establishing the
+        condition it names is this project's own thesis, landing on the
+        project.
+
+        Two things changed.  ``sys.stdin`` is replaced with a stream that is
+        honestly not a terminal, so the outcome no longer depends on the
+        launching shell; and the **refusal reason** is asserted, because exit
+        2 is shared by five different refusals and proves nothing on its own.
+        ``test_exit_two_alone_does_not_establish_the_tty_rule`` below pins
+        that second point by exhibiting the other reason.
+        """
         self._show()
-        # main() runs against the real stdin, which under the test runner is
-        # not a terminal; this is the end-to-end form of the rule above.
-        saved = (gate.PROJECT_ROOT, sys.stderr)
+        saved = (gate.PROJECT_ROOT, sys.stderr, sys.stdin)
         gate.PROJECT_ROOT = self.root
         sys.stderr = io.StringIO()
+        # isatty() is False on a StringIO, and the gate refuses before any
+        # read, so nothing is ever taken from this stream.
+        sys.stdin = io.StringIO("")
         try:
             # now= injected even though the tty check runs before any window
             # is consulted: no call in this file reads the real clock, so a
@@ -250,7 +284,33 @@ class ApproveTests(GateCase):
                 gate.EXIT_REFUSED,
             )
         finally:
-            gate.PROJECT_ROOT, sys.stderr = saved
+            gate.PROJECT_ROOT, sys.stderr, sys.stdin = saved
+        self.assertEqual(self._log_events()[-1]["reason"], "not_a_tty")
+
+    def test_exit_two_alone_does_not_establish_the_tty_rule(self):
+        """Why the test above asserts a reason and not only an exit code.
+
+        Here stdin *is* a terminal and answers the first prompt with an empty
+        line -- what pressing Enter does.  The gate gets past the tty check,
+        prompts, and refuses for a different reason.  The exit code is
+        identical.  This is the run the old test was actually performing
+        whenever the suite was launched from a shell.
+        """
+        self._show()
+        saved = (gate.PROJECT_ROOT, sys.stderr, sys.stdin, sys.stdout)
+        gate.PROJECT_ROOT = self.root
+        sys.stderr = io.StringIO()
+        sys.stdout = io.StringIO()
+        sys.stdin = FakeTTY([""], tty=True)  # the Enter key, once
+        try:
+            self.assertEqual(
+                gate.main(["approve", RUN_ID], now=T0 + timedelta(minutes=1)),
+                gate.EXIT_REFUSED,
+            )
+        finally:
+            gate.PROJECT_ROOT, sys.stderr, sys.stdin, sys.stdout = saved
+        self.assertEqual(self._log_events()[-1]["reason"], "no_approver")
+        self.assertNotEqual(self._log_events()[-1]["reason"], "not_a_tty")
 
     def test_happy_path_records_a_contract_shaped_approval(self):
         proposal = self._show()

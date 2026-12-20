@@ -128,7 +128,7 @@ python3 scripts/make_scored_reports.py --check
 python3 scripts/scoring_progress.py
 ```
 
-Expected, as of 2026-12-19: **1,047 tests OK** · `OK (2 invocations, floor 200)` · **UNCHANGED**,
+Expected, as of 2026-12-20: **1,051 tests OK** · `OK (2 invocations, floor 200)` · **UNCHANGED**,
 19 files, `6984cef2b30e…` · **643 links, 0 broken** · sanitiser fresh (exit 0) · **CLEAN** ·
 `4 of 4 scored reports up to date` · `35 of 35 claims` and `30 of 30 runs judged`.
 

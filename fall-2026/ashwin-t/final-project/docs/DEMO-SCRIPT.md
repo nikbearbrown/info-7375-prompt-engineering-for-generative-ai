@@ -25,7 +25,7 @@ five-minute cut and are kept for the reasoning; **take the running order from th
 
 ```bash
 python3 scripts/verify_freeze.py        # UNCHANGED
-python3 -m unittest                     # 1047 tests, OK
+python3 -m unittest                     # 1051 tests, OK
 python3 -m api.server --port 8787 &     # the read-only adapter
 npm --prefix web run dev                # the console on 5173
 ```

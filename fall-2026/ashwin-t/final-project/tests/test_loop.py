@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import hashlib
 import inspect
+import io
 import json
 import os
 import shutil
@@ -1528,8 +1529,16 @@ class TestOllamaFailuresAreData(OllamaTestCase):
     def test_an_http_error_is_classified(self):
         import urllib.error
 
+        # fp is a real empty stream, not None.  With None, HTTPError.close()
+        # raises KeyError('file') on Python 3.9 -- the tempfile closer it
+        # reaches for was never created -- so the addCleanup below, added on
+        # 2026-12-19 for resource hygiene, turned this test red on 3.9 while
+        # leaving it green on 3.15.  Found 2026-12-20 by running the suite
+        # under /usr/bin/python3, which the README claimed passed and no
+        # longer did.  A stream costs nothing and closes the same way on
+        # every version.
         error = urllib.error.HTTPError(
-            "http://localhost:11434/api/generate", 500, "boom", {}, None
+            "http://localhost:11434/api/generate", 500, "boom", {}, io.BytesIO(b"")
         )
         self.addCleanup(error.close)
         self.install(raises=error)

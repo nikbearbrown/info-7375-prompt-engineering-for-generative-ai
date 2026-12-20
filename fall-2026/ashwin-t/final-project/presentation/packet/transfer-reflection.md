@@ -195,7 +195,7 @@ from that.
 stale; the decision in §3 must not be taken against numbers that have moved. The superseded
 versions are kept at the end of this section.
 
-- **1,047 tests**, offline, stdlib only, green under Python 3.12.x and 3.15.3, clean under
+- **1,051 tests**, offline, stdlib only, green under Python 3.9.6 and 3.15.3, clean under
   `-W error::DeprecationWarning`, and verified date-independent at +0, +4, +90 and +1825 days.
 - **28 contract changes** (C-001 to C-028), each recording the design that was rejected and why.
 - **The evaluation has run and both human passes are closed.** All 18 scenarios against
