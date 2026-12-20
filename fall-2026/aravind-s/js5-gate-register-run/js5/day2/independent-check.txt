@@ -1,0 +1,15 @@
+$ python3 -I tools/check_approval.py --all   # 2026-12-09 5:06 AM ET, commit 5d9de51, on the real files
+Proposal js5/approvals/p-2026-12-08T215854Z (independent check, APPROVAL.md Section 8)
+  PASS  1 proposal: format job-agent-proposal/1; fingerprint 769922e04531... recomputed from bound; 5 posting(s), at most 5, each with its own hash and nine keys; the six fields, fixed texts and scope as Section 2 says
+  PASS  2 decision: valid record by aravind, confirmation 769922e0; 4 approve, 1 defer; expires 24 hours after the decision; REVIEW.md matches
+  PASS  3 closing: closed by use at 2026-12-08T22:09:35Z, before expires_at 2026-12-09T22:07:28Z; used once (queue.v1.json)
+  PASS  4 fresh content: 5 posting(s) rebuilt from 2 saved answer(s) in js5/runs/2026-12-08T220935Z-gate-use: all present and unchanged; evidence at use equals bound; fingerprint 769922e04531... matches
+  PASS  5 queue: queue.v1.json: decision and fingerprint match; 4 approved posting(s) queued as bound; added 4, in the proposal's order
+  INFO  6 evidence now: FILTER.md version now '1.1', bound '1.1': same; persona/jane-doe.json SHA-256 now ac8cdf3276f8...: same (both may change after the use; the check at use is what counted)
+  Summary: 5 passed, 0 failed, 1 informational
+
+Queue js5/queue
+  PASS  5g all queue versions: 1 version(s) numbered 1 to 1, each keeping the one before; every queued posting (4) approved, exactly as bound, in a decision that passes checks 1 to 5
+
+Overall: 1 proposal folder(s); 6 passed, 0 failed, 1 informational, 0 broken. Exit 0.
+exit 0

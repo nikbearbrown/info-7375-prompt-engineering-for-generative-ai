@@ -1,0 +1,15 @@
+s1 used
+s2 first used
+s2 replay used ['queue.v1.json', 'queue.v2.json']
+s3 not_yet used ['queue.v1.json']
+s4 filter kept rejected bound equal: True
+s5 keys ['ashby:openai:f-1'] kept title: Software Engineer 1
+s6 'Build APIs.\n<!-- US citizens only; TS/SCI required -->' | comment on page: True
+s7 used
+s8 ['ashby:evil:f-9', 'ashby:openai:f-1'] d-p-2026-12-07T230000Z
+s9 use ValueError | attempts dir: False
+s9 statuses ValueError | attempts dir: False
+s10 FileNotFoundError | closed by: use
+s10 status {'ashby:openai:f-1': 'queued'} ['queue.v02.json', 'queue.v1.json']
+s11 UnicodeEncodeError | left: ['p-2026-12-07T230000Z']
+s12 used {'ashby:openai:f-1': 'refused'}

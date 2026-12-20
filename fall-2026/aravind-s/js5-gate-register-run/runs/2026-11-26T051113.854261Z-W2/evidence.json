@@ -1,0 +1,50 @@
+{
+  "checker": "tools/check_claims.py",
+  "run_id": "2026-11-26T051113.854261Z-W2",
+  "results": [
+    {
+      "claim": "board status",
+      "board": "greenhouse-verkada",
+      "posting_id": null,
+      "claimed": "unverified",
+      "found": {
+        "trace_status": "unverified",
+        "attempt": null
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "the trace agrees (no answer from the board (gaierror: [Errno 8] nodename nor servname provided,...); a board not read writes nothing, so its answer is not needed here",
+      "source": "runs/2026-11-26T051113.854261Z-W2/trace.jsonl"
+    },
+    {
+      "claim": "board status",
+      "board": "lever-palantir",
+      "posting_id": null,
+      "claimed": "unverified",
+      "found": {
+        "trace_status": "unverified",
+        "attempt": null
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "the trace agrees (no answer from the board (gaierror: [Errno 8] nodename nor servname provided,...); a board not read writes nothing, so its answer is not needed here",
+      "source": "runs/2026-11-26T051113.854261Z-W2/trace.jsonl"
+    },
+    {
+      "claim": "board status",
+      "board": "greenhouse-no-such-board-js2-test",
+      "posting_id": null,
+      "claimed": "unverified",
+      "found": {
+        "trace_status": "unverified",
+        "attempt": null
+      },
+      "result": "pass",
+      "blocking": true,
+      "why": "the trace agrees (no answer from the board (gaierror: [Errno 8] nodename nor servname provided,...); a board not read writes nothing, so its answer is not needed here",
+      "source": "runs/2026-11-26T051113.854261Z-W2/trace.jsonl"
+    }
+  ],
+  "blocking_failed": 0,
+  "blocking_not_checked": 0
+}
