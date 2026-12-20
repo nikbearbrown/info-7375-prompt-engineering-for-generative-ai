@@ -55,6 +55,15 @@ def booking_date_of(ticket):
         return None
 
 
+def conflicting_versions(policies, topic, day):
+    """Versions of one topic that share the newest effective date on `day` but say different things (D5.6)."""
+    cur = current_version(policies, topic, day)
+    if cur is None:
+        return []
+    same = [p for p in policies if p["topic"] == topic and p["effective"] == cur["effective"]]
+    return same if len({_condition(p) for p in same}) > 1 else []
+
+
 def _condition(rule):
     return (rule["relation"], rule["amount"], rule["unit"], rule["anchor"])
 
@@ -74,11 +83,15 @@ def check_claim(claim, policies, today):
         return False, (f"claim breaks the contract (missing {sorted(missing)}, extra {sorted(extra)}, "
                        f"relation {claim.get('relation')!r})"), None
 
+    clash = conflicting_versions(policies, claim["topic"], today)
+    if clash:
+        return False, ("two versions conflict: " + " and ".join(
+            f"{p['version']} ('{_say(_condition(p))}')" for p in clash) + f", both effective {clash[0]['effective']}"), None
     policy = current_version(policies, claim["topic"], today)
     if policy is None:
         if any(p["topic"] == claim["topic"] for p in policies):
-            return False, f"no version of the '{claim['topic']}' policy is in effect yet", None
-        return False, f"no policy covers '{claim['topic']}'", None
+            return False, f"no version of the '{claim['topic']}' policy was in effect on {today}", None
+        return False, f"no policy for topic '{claim['topic']}'", None
 
     said = _condition(claim)
     if said == _condition(policy):
@@ -112,8 +125,11 @@ def check_answer(claims, policies, ticket, today=None):
     for claim in claims:
         ok, reason, policy = check_claim(claim, policies, booked)
         if ok:
+            clash = conflicting_versions(policies, claim["topic"], today)
             now = current_version(policies, claim["topic"], today)
-            if now is not None and now is not policy and _condition(now) != _condition(policy):
+            if clash:
+                ok, reason = False, ("two versions conflict today: " + " and ".join(p["version"] for p in clash))
+            elif now is not None and now is not policy and _condition(now) != _condition(policy):
                 ok, reason = False, (f"policy changed since booking: booked under {policy['version']} "
                                      f"('{_say(_condition(policy))}'), today {now['version']} "
                                      f"('{_say(_condition(now))}')")
