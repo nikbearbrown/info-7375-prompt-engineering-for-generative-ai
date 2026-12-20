@@ -53,6 +53,18 @@ type Kind struct {
 	skipEgressWait bool
 }
 
+// ClusterName is the kind cluster apg uses (D39). It is not kind's default
+// name "kind": a cluster called "kind" may already exist on a machine,
+// made without sandbox/kind.yaml (so without podPidsLimit 256), and apg
+// would use it without noticing. sandbox/kind.yaml and demo.sh carry the
+// same name; TestClusterNameInSync checks that all three agree.
+const ClusterName = "apg"
+
+// KubeContext is the kubectl context kind creates for ClusterName: kind
+// always names it "kind-" + the cluster name. The + joins two constant
+// strings at compile time, so KubeContext is a constant too.
+const KubeContext = "kind-" + ClusterName
+
 // This line does not run anything: it makes the compiler check that *Kind
 // has every method of Sandbox. The blank identifier _ discards the value.
 var _ Sandbox = (*Kind)(nil)
@@ -64,7 +76,7 @@ func NewKind() (*Kind, error) {
 		return nil, fmt.Errorf("pod name: %w", err)
 	}
 	return &Kind{
-		Context:   "kind-kind",
+		Context:   KubeContext,
 		Namespace: "apg-sandbox",
 		Image:     "apg-sandbox:dev",
 		CPU:       "500m",

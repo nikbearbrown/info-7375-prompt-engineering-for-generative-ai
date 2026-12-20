@@ -1,0 +1,233 @@
+{
+  "gate": "G1",
+  "title": "send 15 items from hard",
+  "fingerprint": "cc0b154184a0ec5baa2cca30302d8e9e18a86faa8d83181afee5a59ea70630a1",
+  "payload": {
+    "send_to": "https://api.anthropic.com/v1/messages",
+    "model": "claude-sonnet-5-5",
+    "items": [
+      {
+        "id": 0,
+        "kind": "animator_param",
+        "name": "IsOnGround",
+        "line_of_code": "animator.SetBool(\"IsOnGround\", true);",
+        "defined_names": [
+          "Attack",
+          "AttackIndex",
+          "Hit",
+          "Hurt",
+          "IsGrounded",
+          "Jump",
+          "Speed"
+        ]
+      },
+      {
+        "id": 1,
+        "kind": "animator_param",
+        "name": "MoveSpeed",
+        "line_of_code": "animator.SetFloat(\"MoveSpeed\", 2f);",
+        "defined_names": [
+          "Attack",
+          "AttackIndex",
+          "Hit",
+          "Hurt",
+          "IsGrounded",
+          "Jump",
+          "Speed"
+        ]
+      },
+      {
+        "id": 2,
+        "kind": "animator_param",
+        "name": "AtkIndex",
+        "line_of_code": "animator.SetInteger(\"AtkIndex\", 1);",
+        "defined_names": [
+          "Attack",
+          "AttackIndex",
+          "Hit",
+          "Hurt",
+          "IsGrounded",
+          "Jump",
+          "Speed"
+        ]
+      },
+      {
+        "id": 3,
+        "kind": "shader_prop",
+        "name": "_Color",
+        "line_of_code": "mat.SetColor(\"_Color\", Color.red);",
+        "defined_names": [
+          "_BaseColor",
+          "_MainTex",
+          "_OutlineWidth",
+          "_RimPower"
+        ]
+      },
+      {
+        "id": 4,
+        "kind": "shader_prop",
+        "name": "_BaseMap",
+        "line_of_code": "mat.SetTexture(\"_BaseMap\", null);",
+        "defined_names": [
+          "_BaseColor",
+          "_MainTex",
+          "_OutlineWidth",
+          "_RimPower"
+        ]
+      },
+      {
+        "id": 5,
+        "kind": "shader_prop",
+        "name": "_OutlineThickness",
+        "line_of_code": "mat.SetFloat(\"_OutlineThickness\", 0.02f);",
+        "defined_names": [
+          "_BaseColor",
+          "_MainTex",
+          "_OutlineWidth",
+          "_RimPower"
+        ]
+      },
+      {
+        "id": 6,
+        "kind": "tag",
+        "name": "Enemies",
+        "line_of_code": "if (other.CompareTag(\"Enemies\")) { }",
+        "defined_names": [
+          "Checkpoint",
+          "EditorOnly",
+          "Enemy",
+          "Finish",
+          "GameController",
+          "MainCamera",
+          "Pickup",
+          "Player",
+          "Respawn",
+          "Untagged"
+        ]
+      },
+      {
+        "id": 7,
+        "kind": "input_action",
+        "name": "Movement",
+        "line_of_code": "var a = input.actions[\"Movement\"];",
+        "defined_names": [
+          "Fire",
+          "Gameplay/Fire",
+          "Gameplay/Interact",
+          "Gameplay/Jump",
+          "Gameplay/Move",
+          "Interact",
+          "Jump",
+          "Move"
+        ]
+      },
+      {
+        "id": 8,
+        "kind": "input_action",
+        "name": "Use",
+        "line_of_code": "var a = input.actions[\"Use\"];",
+        "defined_names": [
+          "Fire",
+          "Gameplay/Fire",
+          "Gameplay/Interact",
+          "Gameplay/Jump",
+          "Gameplay/Move",
+          "Interact",
+          "Jump",
+          "Move"
+        ]
+      },
+      {
+        "id": 9,
+        "kind": "animator_param",
+        "name": "Roll",
+        "line_of_code": "animator.SetTrigger(\"Roll\");",
+        "defined_names": [
+          "Attack",
+          "AttackIndex",
+          "Hit",
+          "Hurt",
+          "IsGrounded",
+          "Jump",
+          "Speed"
+        ]
+      },
+      {
+        "id": 10,
+        "kind": "animator_param",
+        "name": "Damaged",
+        "line_of_code": "animator.SetTrigger(\"Damaged\");",
+        "defined_names": [
+          "Attack",
+          "AttackIndex",
+          "Hit",
+          "Hurt",
+          "IsGrounded",
+          "Jump",
+          "Speed"
+        ]
+      },
+      {
+        "id": 11,
+        "kind": "shader_prop",
+        "name": "_Metallic",
+        "line_of_code": "mat.SetFloat(\"_Metallic\", 0.5f);",
+        "defined_names": [
+          "_BaseColor",
+          "_MainTex",
+          "_OutlineWidth",
+          "_RimPower"
+        ]
+      },
+      {
+        "id": 12,
+        "kind": "layer",
+        "name": "Enemies",
+        "line_of_code": "int l = LayerMask.NameToLayer(\"Enemies\");",
+        "defined_names": [
+          "Default",
+          "Ground",
+          "Ignore Raycast",
+          "Player",
+          "TransparentFX",
+          "UI",
+          "Water"
+        ]
+      },
+      {
+        "id": 13,
+        "kind": "input_action",
+        "name": "Sprint",
+        "line_of_code": "var a = input.actions[\"Sprint\"];",
+        "defined_names": [
+          "Fire",
+          "Gameplay/Fire",
+          "Gameplay/Interact",
+          "Gameplay/Jump",
+          "Gameplay/Move",
+          "Interact",
+          "Jump",
+          "Move"
+        ]
+      },
+      {
+        "id": 14,
+        "kind": "tag",
+        "name": "Boss",
+        "line_of_code": "if (other.CompareTag(\"Boss\")) { }",
+        "defined_names": [
+          "Checkpoint",
+          "EditorOnly",
+          "Enemy",
+          "Finish",
+          "GameController",
+          "MainCamera",
+          "Pickup",
+          "Player",
+          "Respawn",
+          "Untagged"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+# Human observation: first run on my Mac, 2026-12-19 14:29 ET, before the code commit.
+# Python 3.14 (python.org framework build), pytest 9.2.0. Pasted from my terminal;
+# shell prompt and pip "already satisfied" lines removed, nothing else changed.
+
+$ python3 -m pytest -q
+.........................................................                [100%]
+=============================== warnings summary ===============================
+.../site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+57 passed, 1 warning in 0.24s
+
+$ python3 -m stringwatch check fixtures/demo_project --out out
+exit: done  findings: 5  scripts: 3  used: {'tool_calls': 21, 'scripts': 3, 'model_calls': 0}
+report: out/report.md
+
+$ cat out/report.md
+# Stringwatch report
+
+**Not reviewed** (G2 is pending). Treat every line below as unconfirmed.
+
+Exit: `done`
+Scripts checked: 3, not checked: 0
+
+| file:line | kind | name | verdict | suggested fix |
+|---|---|---|---|---|
+| Assets/Scripts/EnemyHit.cs:11 | tag | `Enemey` | error | Enemy |
+| Assets/Scripts/EnemyHit.cs:13 | animator_param | `Hut` | error | (no single answer) |
+| Assets/Scripts/EnemyHit.cs:14 | animator_param | `"Attack" + combo` | unverifiable |  |
+| Assets/Scripts/EnemyHit.cs:15 | shader_prop | `_RimPowr` | error | _RimPower |
+| Assets/Scripts/SwordGlow.cs:9 | shader_prop | `_GlowColour` | error | _Glow_Color |
+
+## Calls not checked
+
+The object's type could not be worked out, so these were not guessed:
+
+- Assets/Scripts/SwordGlow.cs:10 `_GlowActive`

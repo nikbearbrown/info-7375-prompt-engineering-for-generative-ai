@@ -1,0 +1,26 @@
+{
+  "scenario": "ho-06",
+  "captured_at": "2026-12-18T01:42:57Z",
+  "base_settings": {
+    "GATEWAY_RETRIES": "1"
+  },
+  "fault": {
+    "type": "db_lock",
+    "seconds": 13
+  },
+  "traffic": {
+    "orders": 5,
+    "checkouts": 1,
+    "concurrency": 2
+  },
+  "services_captured": [
+    "api",
+    "gateway"
+  ],
+  "rules": {
+    "decisive": "statement timeout|still waiting for \\w+Lock|slow query",
+    "evidence": "statement timeout|still waiting for \\w+Lock|slow query|Process holding the lock|STATEMENT:|acquired \\w+Lock"
+  },
+  "repo_commit": "02fab82e",
+  "ablated_from": "ho-06"
+}

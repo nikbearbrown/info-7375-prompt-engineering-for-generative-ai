@@ -1,0 +1,40 @@
+# Recovery-rule tests BEFORE the code change — run by Claude Code 2026-12-19 16:17 EST. Expected: the new RelatedRecord tests fail.
+## $ python3 -m unittest tests.test_final
+...............F.FE............
+======================================================================
+ERROR: test_the_matched_row_is_marked_among_the_candidates (tests.test_final.RelatedRecord.test_the_matched_row_is_marked_among_the_candidates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/arundhati/Desktop/INFO7375_Week01/info-7375-prompt-engineering-for-generative-ai/fall-2026/arundhati-k/final-project/tests/test_final.py", line 260, in test_the_matched_row_is_marked_among_the_candidates
+    self.assertEqual(found_by["ORVALE TECHNOLOGIES INC"], "exact name")
+                     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'ORVALE TECHNOLOGIES INC'
+
+======================================================================
+FAIL: test_exact_match_next_to_a_related_looking_record_needs_a_person (tests.test_final.RelatedRecord.test_exact_match_next_to_a_related_looking_record_needs_a_person)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/arundhati/Desktop/INFO7375_Week01/info-7375-prompt-engineering-for-generative-ai/fall-2026/arundhati-k/final-project/tests/test_final.py", line 246, in test_exact_match_next_to_a_related_looking_record_needs_a_person
+    self.assertEqual(r["result"], "needs a person")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'record found' != 'needs a person'
+- record found
++ needs a person
+
+
+======================================================================
+FAIL: test_related_record_check_stays_on_when_the_november_safeguard_is_off (tests.test_final.RelatedRecord.test_related_record_check_stays_on_when_the_november_safeguard_is_off)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/arundhati/Desktop/INFO7375_Week01/info-7375-prompt-engineering-for-generative-ai/fall-2026/arundhati-k/final-project/tests/test_final.py", line 255, in test_related_record_check_stays_on_when_the_november_safeguard_is_off
+    self.assertEqual(tool(safeguard=False).check("Orvale Technologies")["result"], "needs a person")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'record found' != 'needs a person'
+- record found
++ needs a person
+
+
+----------------------------------------------------------------------
+Ran 31 tests in 0.015s
+
+FAILED (failures=2, errors=1)

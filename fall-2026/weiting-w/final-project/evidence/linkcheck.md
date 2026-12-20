@@ -1,0 +1,106 @@
+# Link check
+
+Produced by `python3 -m packet.linkcheck`.
+
+- documents: 16
+- links and citations checked: 99, failed: 0
+
+- ok   `packet/01-brief.md` -> `../../final-project-film/PROJECT-BRIEF.md` exists
+- ok   `packet/01-brief.md` -> `../../final-project-film/PROJECT-BRIEF.md` contains `report only, by choice rather than for lack of time`
+- ok   `packet/01-brief.md` -> `../CONTRACT.md` contains `It never edits the Unity project`
+- ok   `packet/02-data-boundary.md` -> `../stringwatch/claude.py` contains `The exact data that would leave the machine. G1 fingerprints this list.`
+- ok   `packet/02-data-boundary.md` -> `../.gitignore` contains `out/`
+- ok   `packet/03-action-surface.md` -> `../stringwatch/policy.py` exists
+- ok   `packet/03-action-surface.md` -> `../tests/test_policy.py` exists
+- ok   `packet/03-action-surface.md` -> `../stringwatch/policy.py` contains `write inside the Unity project refused`
+- ok   `packet/03-action-surface.md` -> `../tests/test_policy.py` contains `def test_refuses_the_model_call_without_g1`
+- ok   `packet/04-plan.md` -> `../stringwatch/loop.py` exists
+- ok   `packet/04-plan.md` -> `../stringwatch/driver.py` exists
+- ok   `packet/04-plan.md` -> `../config/budget.json` exists
+- ok   `packet/04-plan.md` -> `../stringwatch/loop.py` contains `A model is never asked whether the work is finished.`
+- ok   `packet/04-plan.md` -> `../config/budget.json` contains `"tool_calls": 200`
+- ok   `packet/05-gates.md` -> `../stringwatch/gate.py` exists
+- ok   `packet/05-gates.md` -> `../tests/test_gate.py` exists
+- ok   `packet/05-gates.md` -> `../tests/test_gate.py` contains `def test_g1_approval_does_not_cover_different_snippets`
+- ok   `packet/05-gates.md` -> `../stringwatch/gate.py` contains `That typed prefix is what binds`
+- ok   `packet/07-evidence.md` -> `../FRICTIONAL.md` exists
+- ok   `packet/07-evidence.md` -> `../eval/results/dev-rule.json` exists
+- ok   `packet/07-evidence.md` -> `../eval/results/heldout-rule.json` exists
+- ok   `packet/07-evidence.md` -> `../eval/results/heldout_mine-rule.json` exists
+- ok   `packet/07-evidence.md` -> `../evidence/wrong-versions.txt` exists
+- ok   `packet/07-evidence.md` -> `../evidence/controlled-failure.txt` exists
+- ok   `packet/07-evidence.md` -> `06-premortem.md` exists
+- ok   `packet/07-evidence.md` -> `../eval/build_hard_cases.py` exists
+- ok   `packet/07-evidence.md` -> `../eval/results/hard-rule.json` exists
+- ok   `packet/07-evidence.md` -> `../eval/results/hard-claude.json` exists
+- ok   `packet/07-evidence.md` -> `../eval/results/hard-claude-raw.txt` exists
+- ok   `packet/07-evidence.md` -> `../eval/results/g1-hard/gate-g1.json` exists
+- ok   `packet/07-evidence.md` -> `../eval/results/real-project.json` exists
+- ok   `packet/07-evidence.md` -> `../FRICTIONAL.md` exists
+- ok   `packet/07-evidence.md` -> `../evidence/live-run-1-truncated-answers.trace.jsonl` exists
+- ok   `packet/07-evidence.md` -> `../FRICTIONAL.md` exists
+- ok   `packet/07-evidence.md` -> `../evidence/live-run-2/` exists
+- ok   `packet/07-evidence.md` -> `../eval/results/heldout-claude-raw.txt` exists
+- ok   `packet/07-evidence.md` -> `../eval/results/heldout-claude.json` exists
+- ok   `packet/07-evidence.md` -> `../eval/results/g1-heldout/gate-g1.json` exists
+- ok   `packet/07-evidence.md` -> `../evidence/macos-first-run.txt` exists
+- ok   `packet/07-evidence.md` -> `../evidence/g1-refused.json` exists
+- ok   `packet/07-evidence.md` -> `../evidence/g1-refused-request.json` exists
+- ok   `packet/07-evidence.md` -> `../evidence/live-run-2/gate-g1.json` exists
+- ok   `packet/07-evidence.md` -> `../evidence/live-run-2/gate-g2.json` exists
+- ok   `packet/07-evidence.md` -> `../evidence/wrong-versions.txt` contains `W6 verifier off, suggester invents names when unsure`
+- ok   `packet/07-evidence.md` -> `../evidence/controlled-failure.txt` contains `Rejected: suggested fix`
+- ok   `packet/07-evidence.md` -> `../evidence/macos-first-run.txt` contains `57 passed, 1 warning`
+- ok   `packet/07-evidence.md` -> `../evidence/g1-refused.json` contains `"decision": "refuse"`
+- ok   `packet/07-evidence.md` -> `../evidence/live-run-2/report.md` contains `**Reviewed** by Weiting Wang`
+- ok   `packet/07-evidence.md` -> `../eval/results/heldout-claude.json` contains `"passed": 15`
+- ok   `packet/07-evidence.md` -> `../eval/results/hard-claude.json` contains `"fixes_given_and_right": 9`
+- ok   `packet/07-evidence.md` -> `../eval/results/real-project.json` contains `"project": "boss-room"`
+- ok   `packet/08-artifact.md` -> `../README.md` exists
+- ok   `packet/08-artifact.md` -> `../stringwatch/cli.py` exists
+- ok   `packet/08-artifact.md` -> `../stringwatch/loop.py` exists
+- ok   `packet/08-artifact.md` -> `../stringwatch/driver.py` exists
+- ok   `packet/08-artifact.md` -> `../stringwatch/policy.py` exists
+- ok   `packet/08-artifact.md` -> `../stringwatch/index.py` exists
+- ok   `packet/08-artifact.md` -> `../stringwatch/scan.py` exists
+- ok   `packet/08-artifact.md` -> `../stringwatch/suggest.py` exists
+- ok   `packet/08-artifact.md` -> `../stringwatch/claude.py` exists
+- ok   `packet/08-artifact.md` -> `../stringwatch/gate.py` exists
+- ok   `packet/08-artifact.md` -> `../stringwatch/report.py` exists
+- ok   `packet/08-artifact.md` -> `../tests/` exists
+- ok   `packet/08-artifact.md` -> `../eval/run_eval.py` exists
+- ok   `packet/08-artifact.md` -> `../eval/cases/` exists
+- ok   `packet/08-artifact.md` -> `../fixtures/base_project/` exists
+- ok   `packet/08-artifact.md` -> `../fixtures/demo_project/` exists
+- ok   `packet/08-artifact.md` -> `../README.md` contains `python3 -m stringwatch check fixtures/demo_project --out out`
+- ok   `packet/09-audit-note.md` -> `07-evidence.md` exists
+- ok   `packet/09-audit-note.md` -> `07-evidence.md` exists
+- ok   `README.md` -> `LICENSE` exists
+- ok   `README.md` -> `../final-project-film/` exists
+- ok   `README.md` -> `stringwatch/loop.py` exists
+- ok   `README.md` -> `config/budget.json` exists
+- ok   `README.md` -> `stringwatch/driver.py` exists
+- ok   `README.md` -> `stringwatch/policy.py` exists
+- ok   `README.md` -> `stringwatch/gate.py` exists
+- ok   `README.md` -> `packet/07-evidence.md` exists
+- ok   `README.md` -> `CONTRACT.md` exists
+- ok   `README.md` -> `packet/` exists
+- ok   `README.md` -> `packet/01-brief.md` exists
+- ok   `README.md` -> `packet/02-data-boundary.md` exists
+- ok   `README.md` -> `packet/03-action-surface.md` exists
+- ok   `README.md` -> `packet/04-plan.md` exists
+- ok   `README.md` -> `packet/05-gates.md` exists
+- ok   `README.md` -> `packet/06-premortem.md` exists
+- ok   `README.md` -> `packet/07-evidence.md` exists
+- ok   `README.md` -> `packet/08-artifact.md` exists
+- ok   `README.md` -> `packet/09-audit-note.md` exists
+- ok   `README.md` -> `packet/10-transfer-reflection.md` exists
+- ok   `README.md` -> `stringwatch/` exists
+- ok   `README.md` -> `tests/` exists
+- ok   `README.md` -> `eval/` exists
+- ok   `README.md` -> `fixtures/` exists
+- ok   `README.md` -> `evidence/` exists
+- ok   `README.md` -> `SIGNOFF.md` exists
+- ok   `README.md` -> `STRANGER-RUN.md` exists
+- ok   `README.md` -> `SOURCES.md` exists
+- ok   `README.md` -> `FRICTIONAL.md` exists

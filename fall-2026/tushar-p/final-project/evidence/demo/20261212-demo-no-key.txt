@@ -1,0 +1,43 @@
+# ./demo.sh with ANTHROPIC_API_KEY unset (the --no-agent path)
+# Label: fixture output (no model call: apg run 001 --no-agent runs only the hidden check).
+# Date: 2026-12-12 (Dec 12, 2026), on Tushar's Mac (macOS arm64). Run by Claude Code, right after the with-key run.
+# Code: commit 1aa1380 plus the uncommitted T7.1 changes (demo.sh, D39).
+# Before the run: cluster "apg" and apg-sandbox:dev already existed, so this also shows the reuse paths.
+# Output is stdout and stderr together, verbatim.
+
+$ env -u ANTHROPIC_API_KEY ./demo.sh < /dev/null
+
+==> Checking prerequisites
+go       go version go1.27.3 darwin/arm64
+docker   client 29.7.2, server 29.7.2
+kind     kind v0.33.0 go1.27.0 darwin/arm64
+kubectl  Client Version: v1.37.2
+platform Darwin arm64
+ANTHROPIC_API_KEY is not set
+
+==> Building bin/apg
+built bin/apg
+
+==> Sandbox image apg-sandbox:dev
+found; not rebuilt (pass --rebuild to force)
+image ID sha256:5d65b2950779c3f6b72c280fd72faef6508e3f4ce0ba4ed0b5189ac9ffb14bcf
+
+==> kind cluster apg (context kind-apg)
+cluster apg exists; reused, not recreated
+node/apg-control-plane condition met
+kubelet podPidsLimit: 256
+
+==> Loading apg-sandbox:dev into the cluster
+Image: "apg-sandbox:dev" with ID "sha256:5d65b2950779c3f6b72c280fd72faef6508e3f4ce0ba4ed0b5189ac9ffb14bcf" not yet present on node "apg-control-plane", loading...
+
+==> Running task 001
+ANTHROPIC_API_KEY is not set, so this runs only the hidden check (--no-agent): no model call, no cost.
+The task repo is untouched, so expect FAIL with reason=check_failed.
+$ ./bin/apg run 001 --no-agent
+
+==> Result
+001  FAIL  steps=0  reason=check_failed  gate=skipped  trace=traces/20261212T181233Z-14cd0ff9.json
+trace:  traces/20261212T181233Z-14cd0ff9.json
+show:   ./bin/apg show 20261212T181233Z-14cd0ff9
+apg exit code: 1 (0 PASS, 1 FAIL, 2 harness error)
+[exit 0, 9s]
