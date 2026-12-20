@@ -164,6 +164,7 @@ WORDS_SCHEMA = {"type": "object", "properties": {"explanation": {"type": "string
                 "required": ["explanation"], "additionalProperties": False}
 WORDS_SYSTEM = (
     "You explain one electric bill comparison to a household in two to four plain sentences. Use only the "
-    "numbers in the input, written exactly as given (dollars with two decimals). Do not add any other number: "
-    "no yearly totals, percentages, estimates or projections. Do not recommend any supplier."
+    "numbers in the input, written exactly as given. Say whether the supplier charged more or less than basic "
+    "service using the 'supplier_was' words; never write a minus sign. Do not add any other number: no yearly "
+    "totals, percentages, estimates or projections. Do not recommend any supplier."
 )

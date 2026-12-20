@@ -306,3 +306,19 @@ def test_replay_without_a_saved_answer_needs_live(tmp_path):
     c = model.ClaudeClient(Policy(tmp_path), live=False, model="claude-opus-5-5")
     with pytest.raises(model.NoReplay):
         c.call("form", "system", "a request nobody saved " + str(tmp_path), model.FORM_SCHEMA)
+
+
+def test_no_switch_back_advice_when_the_supplier_was_cheaper(bill, tmp_path):
+    cheap = fields_for(supplier_price={"value": "$0.15000", "quote": "Generation Charge 600 kWh x $0.21000"},
+                       supply_charge={"value": "$90.00", "quote": "x"})
+    # quotes no longer match, so give the rules a person who approves after the flag
+    run, res, _ = run_with(bill, [cheap, cheap, {"explanation": "ok"}], tmp=tmp_path,
+                           gate2=lambda v, fp, b, pol: Decision("approve", "person"))
+    assert res.outcome == "done" and Decimal(res.claims["difference"]) < 0
+    assert "How to switch back" not in res.answer and "would not save money" in res.answer
+
+
+def test_minus_sign_before_a_dollar_amount_is_rejected():
+    claims = {"supplier_cost": "114.63", "basic_cost": "124.22", "difference": "-9.59", "kwh": "772", "days": 33}
+    assert explain.verify_numbers("The difference is -$9.59.", claims) == ["-$9.59"]
+    assert explain.verify_numbers("Your supplier charged $9.59 less than basic service.", claims) == []

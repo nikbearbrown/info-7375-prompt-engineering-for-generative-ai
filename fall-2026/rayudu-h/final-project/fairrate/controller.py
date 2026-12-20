@@ -233,7 +233,7 @@ class Run:
 
         # S6-S7 / C2: wording, verified against the calculator; redraft, then the template
         words, bad = "", ["(not drafted)"]
-        numbers = {k: claims[k] for k in ("start", "end", "days", "kwh", "supplier_cost", "basic_cost", "difference")}
+        numbers = explain.words_input(claims)
         while self.calls < MAX_CALLS:
             extra = f"\nYour last draft used numbers not in the input: {', '.join(bad)}. Use only the given numbers." \
                 if words else ""
@@ -249,9 +249,12 @@ class Run:
         if bad:
             words = explain.template(claims)
             self._step("template", reason="redrafts or model calls used up")
-        steps = explain.switch_back(parsed.zone, fields.get("supplier_name", {}).get("value", ""),
-                                    fields.get("supplier_phone", {}).get("value", ""))
-        answer = words + "\n\nHow to switch back:\n" + "\n".join(f"{i}. {s}" for i, s in enumerate(steps, 1))
+        if supplier > basic:   # switching back only helps when the supplier charged more
+            steps = explain.switch_back(parsed.zone, fields.get("supplier_name", {}).get("value", ""),
+                                        fields.get("supplier_phone", {}).get("value", ""))
+            answer = words + "\n\nHow to switch back:\n" + "\n".join(f"{i}. {s}" for i, s in enumerate(steps, 1))
+        else:
+            answer = words + "\n\n" + explain.no_switch_needed()
         self._write("answer.md", answer + "\n")
         self._step("answer", chars=len(answer))
         return "done", "", claims, answer, flagged
