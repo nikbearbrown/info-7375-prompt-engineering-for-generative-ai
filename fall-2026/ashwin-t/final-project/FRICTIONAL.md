@@ -386,7 +386,7 @@ not written yet.
 | every run, including the failures | `evidence/runs/`, 61 folders; `eval/RUN-MANIFEST.json` names which one counts and why each other is excluded |
 | the gate's whole history | `evidence/approvals/gate-log.jsonl`, 30 entries, append-only, 15 `show` · 1 `approve` · 14 `refused` |
 | the suites | `python3 -m unittest -q` → 1047 OK · `cd service && ./mvnw test` → 3 OK, 0 skipped · `cd web && npx vitest run` → 38 · `npx playwright test` → 70, 0 skipped |
-| that the links mean what they say | `python3 scripts/claimcheck.py` → 634 links, 0 broken |
+| that the links mean what they say | `python3 scripts/claimcheck.py` → 642 links, 0 broken |
 
 ### What is still unresolved, as of 2026-12-19
 
@@ -480,7 +480,7 @@ system most.
 | what he would do differently | state today |
 |---|---|
 | independent verification earlier | **partly done, late.** `scripts/verify_suite.py` exists and runs the suite as a subprocess from outside it — built *after* his reviewer pointed out that the first guard lived inside the suite it protected. Its own docstring records that its floor of 200 against 1,047 tests is a collapse detector, not a ratchet |
-| clean-environment testing of the documented commands | **done, late.** A fresh clone under a different project root and `HOME` passes; `claimcheck.py` resolves **80 command paths** out of 89 fenced blocks. Another machine is **Gap Account G6** and is still open |
+| clean-environment testing of the documented commands | **done, late.** A fresh clone under a different project root and `HOME` passes; `claimcheck.py` resolves **91 command paths** out of 108 fenced blocks. Another machine is **Gap Account G6** and is still open |
 | explicit run manifests, units, timeouts, failure classes from the start | **all four retrofitted, each as a contract change.** Manifest: RM-1, `4382061a`. Units: `1fb6f5e6` *"Say which unit the citation numbers are in."* Timeouts: C-010 and C-011. Failure classes: C-019, C-020, C-021 |
 | adversarial integration tests earlier | **the four he names all exist now.** Approval invalidation: `tests/test_gate.py::ControlledFailureTests`. Evidence changes: C-013 `change-demo` with byte-exact `--restore`. Missing action targets: C-004 and C-008. Citation validity vs claim support: the two are computed by different parties and `eval/harness.py` fails the build if a headline percentage appears |
 | a second evaluator, and thresholds set before the experiment | **neither done.** One rater, no inter-rater agreement — Gap Account **G2**, and the first of the five conditions in his R4 decision |

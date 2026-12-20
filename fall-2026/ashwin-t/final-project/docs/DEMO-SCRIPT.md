@@ -1,5 +1,11 @@
 # The five-minute demonstration
 
+> **This file is the narrative — why each beat is here and what the point of it is.** The
+> operational plan is [RECORDING-PLAN.md](RECORDING-PLAN.md): the exact commands in order, the
+> pages to open, the expected output of each command, the recovery steps, the final checklist and
+> a rehearsal procedure that touches neither the preserved evidence nor the gate log. **If the two
+> files disagree about a command, the plan is the one that was executed.**
+
 **Ashwin records this. Claude cannot and must not.** The narration below is a structure, not a
 script to read out: say it in your own words, because a recording that sounds recited is worth
 less than one that sounds like someone who built the thing.
@@ -169,8 +175,14 @@ Then the three number panels. **Say the result out loud. Do not soften it.**
 ## 4:20 — 4:45 · The failure that was predicted, and the one that was not
 
 ```bash
-python3 -m tracecase change-demo
+python3 -m tracecase change-demo dev-stale-cache-01-live-06 --status
 ```
+
+> **Corrected 2026-12-19.** This line used to read `python3 -m tracecase change-demo` with no
+> argument, which is an argparse usage error — `run_id` is required and nothing is planted. It is
+> `--status` on camera because `--status` reports the two fingerprints and changes nothing;
+> planting for real belongs in a rehearsal on a copy, which
+> [RECORDING-PLAN.md](RECORDING-PLAN.md) §7 sets out.
 
 > I predicted this in `packet/premortem.md` before the system existed: a person approves fix A,
 > the evidence changes, and the release goes out against something nobody looked at. Caught.
@@ -203,5 +215,6 @@ check green. It needs the stack up (`scripts/service-up.sh`), so it does not fit
 ## Afterwards
 
 - Keep the MP4 **out of git**. Put its filename and `shasum -a 256` output in the repository, and
-  the link in the Canvas submission.
+  the link in the Canvas submission. The six fields and the order they must be done in are
+  [RECORDING.md](RECORDING.md) and [RECORDING-PLAN.md](RECORDING-PLAN.md) §6.
 - Say on camera, or in the description, which commit you recorded against.

@@ -99,7 +99,7 @@ held-out totals (108/102 reported against 42/41 actual). The frozen originals ar
 | Requirement | Evidence | Status |
 |---|---|---|
 | **ten linked documents** | all ten in [`packet/`](../packet) | ✅ |
-| **whose links hold** | `python3 scripts/claimcheck.py` — **634 links, 0 broken**; 80 checkable command paths all resolve | ✅ |
+| **whose links hold** | `python3 scripts/claimcheck.py` — **642 links, 0 broken**; 91 checkable command paths all resolve | ✅ |
 | **the sign-off with real "Not checked" entries** | [`SIGNOFF.md`](../SIGNOFF.md) | ✅ **SIGNED — NARROW**, 2026-12-19, with six "not checked" entries and five things not claimed |
 | **the driver's seat** | [`SOURCES.md`](../SOURCES.md), [`MY-WORDS.md`](../MY-WORDS.md) | ✅ 14 errors Ashwin caught, listed; the scoring protocol stated step by step |
 | **ship / narrow / defer / stop, evidence-based** | [`packet/transfer-reflection.md`](../packet/transfer-reflection.md) §3 | ✅ **NARROW**, 2026-12-19, with reasons and five conditions that would change it |
@@ -277,7 +277,7 @@ vaguer than the thing it tracks is the same failure as a packet index that under
 | ~~R5~~ | **The two Frictional reflections** | [`FRICTIONAL.md`](../FRICTIONAL.md) — *What I took from Claude, and what I did not*, and *What I would do differently* | ✅ **Both written 2026-12-19 in his words.** Six accept/modify/reject decisions with commits beside them, and seven things he would do differently each matched to whether it is done, retrofitted or still open. An index maps all four Frictional criteria to where they are answered |
 | ~~R6~~ | **`SIGNOFF.md`** | [`SIGNOFF.md`](../SIGNOFF.md) | ✅ **SIGNED — NARROW, 2026-12-19, Ashwin Sunil Thankachan.** Five checks he personally ran, each mapped to the file or log entry that records it; six things not checked; five things not claimed. Autonomous remediation and production deployment **withheld**. `package_canvas.py` no longer refuses on this file |
 | R7 | **The recording's six values** | [`docs/RECORDING.md`](RECORDING.md) | Stub committed 2026-12-19 with filename, size, SHA-256, duration, link and recorded commit all `pending`. **Commit it before you push**, or the Canvas ZIP will not contain it — see [`PACKAGING.md`](PACKAGING.md) stage 1 |
-| R8 | **The recording itself**, ≤ 5:00 | [`docs/DEMO-SCRIPT.md`](DEMO-SCRIPT.md) | Walkthrough written and timed at 236 s of narration; every command in it has been run |
+| R8 | **The recording itself**, ≤ 5:00 | [`docs/RECORDING-PLAN.md`](RECORDING-PLAN.md), narrative in [`DEMO-SCRIPT.md`](DEMO-SCRIPT.md) | 👤 **the recording does not exist yet.** The plan does: commands in execution order, three pages to open, narration timed at 236 s against the 300 s ceiling, expected output and recovery per command, an audio/duration/privacy/metadata checklist, and a rehearsal that leaves the gate log at 30 entries and `evidence/runs` at 61. Every command in it was executed 2026-12-19 |
 | R9 | **The stranger run** | [`STRANGER-RUN.md`](../STRANGER-RUN.md) §4 and §5 | Protocol and handoff written; §4 *What happened* and §5 *What I changed because of it* are empty. §"If I cannot find a stranger" is the honest fallback |
 | R10 | **Push, and the Canvas submission** | — | Commit hash (40 characters), repository URL and path, run instructions, the recording link + filename + SHA-256, and `Thankachan_Ashwin_INFO7375_FinalProject.zip` |
 
