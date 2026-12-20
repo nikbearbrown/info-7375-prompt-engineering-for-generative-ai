@@ -75,6 +75,13 @@ actually sponsor Jack.*
 *Given what the audit found, what do you conclude about SponsorScout's coverage, and what, if anything, do you
 change or report differently because of it?*
 
+**What I conclude.** SponsorScout's coverage is real but incomplete. 54 of the 123 development companies ended up with an approved board, up from 50 in the film. But the audit estimates that 11 to 42 of the other 69 have a Greenhouse, Lever or Ashby board that SponsorScout doesn't have. So when a company has no approved board, that usually means "not found under the names tried", not "has no board". The misses come from two places:
+
+- Name-based resolution (3 of the 5): the legal name says nothing about the brand.
+- My own G1 refusals (2 of the 5): I refused when the evidence was thin.
+
+Neither is a bug I can fix by tuning, and the rules are fixed now that the held-out set has been drawn and labeled.
+
 ---
 
 ## Facts (Claude Code, from the evaluation report and the run files)
