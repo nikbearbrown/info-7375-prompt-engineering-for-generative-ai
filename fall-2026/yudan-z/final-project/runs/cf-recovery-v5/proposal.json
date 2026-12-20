@@ -1,0 +1,143 @@
+{
+ "created_at": "2026-12-20T00:38:57Z",
+ "expires_at": "2026-12-21T00:38:57Z",
+ "scope": {
+  "run": "cf-recovery-v5",
+  "mode": "fixture (SYNTHETIC)",
+  "rules": "v5",
+  "boards": [
+   "greenhouse/fixture-cf"
+  ],
+  "fetched_at": "2026-12-20T00:38:57Z",
+  "partial": false
+ },
+ "attention_budget": 10,
+ "items": [
+  {
+   "key": "greenhouse/fixture-cf/good-2",
+   "title": "Business Intelligence Analyst",
+   "location": "New York, NY, US",
+   "url": "https://example.test/good-2",
+   "decision": "cannot tell",
+   "score": 8,
+   "text_sha256": "2fb9bd693c238d23eee55b560e04414ec631ce47087907862edc88959cc2e581",
+   "text": "Example Analytics Co. is hiring a Business Intelligence Analyst to join our analytics team. You will build dashboards in Tableau and Looker, write SQL queries, and use Python and pandas for statistics and reporting. This is an entry-level role for recent graduates. You will support the finance team.",
+   "liveness": {
+    "kind": "lookup (fixture)",
+    "status": 200,
+    "at": "2026-12-20T00:38:57Z",
+    "url": null
+   },
+   "claims": [
+    {
+     "claim": "the title names a target role",
+     "label": "supported",
+     "evidence": "title 'Business Intelligence Analyst' contains ['Business Intelligence']"
+    },
+    {
+     "claim": "the job is in the US",
+     "label": "supported",
+     "evidence": "location 'New York, NY, US'"
+    },
+    {
+     "claim": "the posting asks for skills the persona has",
+     "label": "supported",
+     "evidence": "topic words found: ['dashboards', 'Looker', 'Python', 'SQL', 'statistics', 'Tableau']"
+    },
+    {
+     "claim": "the title is not senior",
+     "label": "supported",
+     "evidence": "title 'Business Intelligence Analyst' senior words: none"
+    },
+    {
+     "claim": "the stated experience fits a new graduate",
+     "label": "insufficient",
+     "evidence": "no stated minimum found"
+    },
+    {
+     "claim": "the posting does not rule out sponsorship",
+     "label": "insufficient",
+     "evidence": "no sentence says visa sponsorship is available"
+    }
+   ]
+  },
+  {
+   "key": "greenhouse/fixture-cf/good-1",
+   "title": "Data Analyst",
+   "location": "Boston, MA, US",
+   "url": "https://example.test/good-1",
+   "decision": "cannot tell",
+   "score": 8,
+   "text_sha256": "34ecc07133aa76ecf993a02dbcbaca7a4130cfae2e9a858b9e15b973dadbff34",
+   "text": "Example Analytics Co. is hiring a Data Analyst to join our analytics team. You will build dashboards in Tableau and Looker, write SQL queries, and use Python and pandas for statistics and reporting. This is an entry-level role for recent graduates. You will support the growth team.",
+   "liveness": {
+    "kind": "lookup (fixture)",
+    "status": 200,
+    "at": "2026-12-20T00:38:57Z",
+    "url": null
+   },
+   "claims": [
+    {
+     "claim": "the title names a target role",
+     "label": "supported",
+     "evidence": "title 'Data Analyst' contains ['Data Analyst']"
+    },
+    {
+     "claim": "the job is in the US",
+     "label": "supported",
+     "evidence": "location 'Boston, MA, US'"
+    },
+    {
+     "claim": "the posting asks for skills the persona has",
+     "label": "supported",
+     "evidence": "topic words found: ['dashboards', 'Looker', 'Python', 'SQL', 'statistics', 'Tableau']"
+    },
+    {
+     "claim": "the title is not senior",
+     "label": "supported",
+     "evidence": "title 'Data Analyst' senior words: none"
+    },
+    {
+     "claim": "the stated experience fits a new graduate",
+     "label": "insufficient",
+     "evidence": "no stated minimum found"
+    },
+    {
+     "claim": "the posting does not rule out sponsorship",
+     "label": "insufficient",
+     "evidence": "no sentence says visa sponsorship is available"
+    }
+   ]
+  }
+ ],
+ "escalated": [],
+ "queue": {
+  "count": 0,
+  "keys": []
+ },
+ "evaluated": 3,
+ "skipped_count": 1,
+ "skipped": {
+  "greenhouse/fixture-cf/js5-9-real": [
+   "deadline passed: applications closed 2026-12-11 (run date 2026-12-20): \"The window for submitting American Tech Fellowship applications is now through December 11, 2026.\""
+  ]
+ },
+ "lookups_used": 2,
+ "lookup_trace": [
+  {
+   "key": "greenhouse/fixture-cf/good-2",
+   "kind": "lookup (fixture)",
+   "status": 200,
+   "at": "2026-12-20T00:38:57Z",
+   "url": null
+  },
+  {
+   "key": "greenhouse/fixture-cf/good-1",
+   "kind": "lookup (fixture)",
+   "status": 200,
+   "at": "2026-12-20T00:38:57Z",
+   "url": null
+  }
+ ],
+ "fingerprint": "ec9607a02e572339add3773fefd86a0b835fa5df75600a47d1617ef5153b39a4"
+}

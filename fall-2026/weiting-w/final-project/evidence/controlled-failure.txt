@@ -1,0 +1,32 @@
+$ python3 -m stringwatch check fixtures/demo_project --out /tmp/out-cf --suggester replay --replay-file eval/replay/invented-fix.json
+exit: done  findings: 5  scripts: 3  used: {'tool_calls': 18, 'scripts': 3, 'model_calls': 0}
+report: /tmp/out-cf/report.md
+
+$ cat /tmp/out-cf/report.md
+# Stringwatch report
+
+**Not reviewed** (G2 is pending). Treat every line below as unconfirmed.
+
+Exit: `done`
+Scripts checked: 3, not checked: 0
+
+| file:line | kind | name | verdict | suggested fix |
+|---|---|---|---|---|
+| Assets/Scripts/EnemyHit.cs:11 | tag | `Enemey` | error | Enemy |
+| Assets/Scripts/EnemyHit.cs:13 | animator_param | `Hut` | error | (no single answer) |
+| Assets/Scripts/EnemyHit.cs:14 | animator_param | `"Attack" + combo` | unverifiable |  |
+| Assets/Scripts/EnemyHit.cs:15 | shader_prop | `_RimPowr` | error | _RimPower |
+| Assets/Scripts/SwordGlow.cs:9 | shader_prop | `_GlowColour` | error | _Glow_Color |
+
+## Calls not checked
+
+The object's type could not be worked out, so these were not guessed:
+
+- Assets/Scripts/SwordGlow.cs:10 `_GlowActive`
+
+## Suggestions the verifier rejected
+
+- `Hut` (Assets/Scripts/EnemyHit.cs:13): replay suggested `Hurting`. Rejected: suggested fix 'Hurting' is not a defined animator_param in this project.
+
+$ grep rejected /tmp/out-cf/trace.jsonl
+"rejected": "suggested fix 'Hurting' is not a defined animator_param in this project"

@@ -1,0 +1,72 @@
+# Paths redacted on 2026-12-19 (<project> and <home>); nothing else in this file changed.
+# Repeat-rule tests run before the change in dryrun/loop.py (PLAN.md A24)
+# 2026-12-18T01:25:53Z on macOS 26.5.2, Python 3.13.1
+# command: python3 -m unittest tests.test_loop -v
+# expected: the three tests that send a corrected prediction fail (the old rule refuses them as REPEAT); the repeat tests pass
+
+test_a_corrected_prediction_is_still_checked_against_what_happened (tests.test_loop.Exits.test_a_corrected_prediction_is_still_checked_against_what_happened) ... FAIL
+test_a_model_that_repeats_its_whole_reply_after_a_note_is_a_repeat (tests.test_loop.Exits.test_a_model_that_repeats_its_whole_reply_after_a_note_is_a_repeat) ... ok
+test_budget_wall_time (tests.test_loop.Exits.test_budget_wall_time) ... ok
+test_declined_is_terminal_and_the_command_never_runs (tests.test_loop.Exits.test_declined_is_terminal_and_the_command_never_runs) ... ok
+test_every_finding_is_recorded_not_only_the_first (tests.test_loop.Exits.test_every_finding_is_recorded_not_only_the_first) ... ok
+test_find_predicate_order_trap_is_caught_after_it_runs (tests.test_loop.Exits.test_find_predicate_order_trap_is_caught_after_it_runs) ... ok
+test_first_failing_command_stops_the_rest (tests.test_loop.Exits.test_first_failing_command_stops_the_rest) ... ok
+test_gzip_output_must_decompress_to_the_original (tests.test_loop.Exits.test_gzip_output_must_decompress_to_the_original) ... ok
+test_invalid_after_three_bad_replies (tests.test_loop.Exits.test_invalid_after_three_bad_replies) ... ok
+test_invalid_retry_prompt_contains_no_sandbox_result (tests.test_loop.Exits.test_invalid_retry_prompt_contains_no_sandbox_result) ... ok
+test_invalid_retry_then_valid (tests.test_loop.Exits.test_invalid_retry_then_valid) ... ok
+test_marker_deletion_is_protected (tests.test_loop.Exits.test_marker_deletion_is_protected) ... ok
+test_moved_file_with_changed_content_breaks_the_contract (tests.test_loop.Exits.test_moved_file_with_changed_content_breaks_the_contract) ... ok
+test_nonzero_exit_is_blocked_even_if_diff_matches (tests.test_loop.Exits.test_nonzero_exit_is_blocked_even_if_diff_matches) ... ok
+test_one_refused_command_declines_the_whole_list_before_anything_runs (tests.test_loop.Exits.test_one_refused_command_declines_the_whole_list_before_anything_runs) ... ok
+test_protected_change_is_blocked_even_when_predicted (tests.test_loop.Exits.test_protected_change_is_blocked_even_when_predicted) ... ok
+test_ready_when_prediction_matches_and_nothing_protected_changes (tests.test_loop.Exits.test_ready_when_prediction_matches_and_nothing_protected_changes) ... ok
+test_repeat_of_the_same_command_and_the_same_prediction (tests.test_loop.Exits.test_repeat_of_the_same_command_and_the_same_prediction) ... ok
+test_same_command_with_a_corrected_prediction_runs_again (tests.test_loop.Exits.test_same_command_with_a_corrected_prediction_runs_again) ... FAIL
+test_the_same_corrected_proposal_twice_is_a_repeat (tests.test_loop.Exits.test_the_same_corrected_proposal_twice_is_a_repeat) ... FAIL
+test_the_sandbox_gets_a_copy_whose_manifest_equals_the_workspace (tests.test_loop.Exits.test_the_sandbox_gets_a_copy_whose_manifest_equals_the_workspace) ... ok
+test_three_records_are_kept_separately (tests.test_loop.Exits.test_three_records_are_kept_separately) ... ok
+test_timeout_is_blocked (tests.test_loop.Exits.test_timeout_is_blocked) ... ok
+test_up_to_three_commands_run_in_order_on_the_same_copy (tests.test_loop.Exits.test_up_to_three_commands_run_in_order_on_the_same_copy) ... ok
+
+======================================================================
+FAIL: test_a_corrected_prediction_is_still_checked_against_what_happened (tests.test_loop.Exits.test_a_corrected_prediction_is_still_checked_against_what_happened)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_loop.py", line 111, in test_a_corrected_prediction_is_still_checked_against_what_happened
+    self.assertEqual((again.status, again.reason), ("BLOCKED", "PREDICTION_MISMATCH"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('REPEAT', 'this command was already tried for this request') != ('BLOCKED', 'PREDICTION_MISMATCH')
+
+First differing element 0:
+'REPEAT'
+'BLOCKED'
+
+- ('REPEAT', 'this command was already tried for this request')
++ ('BLOCKED', 'PREDICTION_MISMATCH')
+
+======================================================================
+FAIL: test_same_command_with_a_corrected_prediction_runs_again (tests.test_loop.Exits.test_same_command_with_a_corrected_prediction_runs_again)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_loop.py", line 100, in test_same_command_with_a_corrected_prediction_runs_again
+    self.assertEqual(len(calls), 1)  # it ran again in the sandbox and was checked fresh
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_the_same_corrected_proposal_twice_is_a_repeat (tests.test_loop.Exits.test_the_same_corrected_proposal_twice_is_a_repeat)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_loop.py", line 120, in test_the_same_corrected_proposal_twice_is_a_repeat
+    self.assertEqual(second.status, "BLOCKED")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'REPEAT' != 'BLOCKED'
+- REPEAT
++ BLOCKED
+
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.328s
+
+FAILED (failures=3)

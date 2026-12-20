@@ -1,0 +1,137 @@
+check:        github-clone-check
+command:      env -i HOME=/tmp/fp-github-check/home PATH=/usr/bin:/bin:/usr/sbin:/sbin /bin/sh -x verification/scripts/github-clone-check.sh
+run from:     the final-project folder
+recorder:     Python 3.9.6 (/Library/Developer/CommandLineTools/usr/bin/python3)
+started UTC:  2026-12-19T19:37:32Z
+ended UTC:    2026-12-19T19:38:03Z
+exit code:    0
+git HEAD:     a0ceb5c2b416a36be0b977da07171f411ea5fee6 2026-12-19 11:32:24 -0800
+uncommitted:  ?? fall-2026/yash-s/final-project/verification/scripts/github-clone-check.sh
+------------------------------------------------------------------------
++ set -e
++ mkdir /tmp/fp-github-check /tmp/fp-github-check/home
++ cd /tmp/fp-github-check
++ git --version
+git version 2.50.1 (Apple Git-155)
++ git clone --filter=blob:none --sparse https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai.git
+Cloning into 'info-7375-prompt-engineering-for-generative-ai'...
++ cd info-7375-prompt-engineering-for-generative-ai
++ git sparse-checkout set fall-2026/yash-s/final-project
++ git log -1 '--format=%H %s'
+a0ceb5c2b416a36be0b977da07171f411ea5fee6 Merge remote-tracking branch 'origin/main'
+++ git rev-parse HEAD:fall-2026/yash-s/final-project
++ echo 'tree of the final-project folder: 046789ba26e5cb67e8367f37333295c1fac18aac'
+tree of the final-project folder: 046789ba26e5cb67e8367f37333295c1fac18aac
++ cd fall-2026/yash-s/final-project
++ ls ..
+README.md
+final-project
++ python3 --version
+Python 3.9.6
++ NET='(version 1)(allow default)(deny network-outbound (remote ip "*:*"))'
++ sandbox-exec -p '(version 1)(allow default)(deny network-outbound (remote ip "*:*"))' python3 -B -m unittest discover -s tests
+...s.................................................s...........................................ssssss...................................................................................................................
+----------------------------------------------------------------------
+Ran 218 tests in 8.018s
+
+OK (skipped=8)
++ sandbox-exec -p '(version 1)(allow default)(deny network-outbound (remote ip "*:*"))' python3 -B check_reuse.py
+PASS    step 1  postings.py: SHA-256 7c57f44a5402 equals the source's 7c57f44a5402 (js3-filter-tool-score/postings.py)
+SKIPPED step 5  postings.py: js3-filter-tool-score/postings.py: this is a partial clone: the sources are not on this machine, and nothing is downloaded
+PASS    step 1  job_filter.py: SHA-256 1786c1031fc0 equals the source's 1786c1031fc0 (js3-filter-tool-score/job_filter.py)
+SKIPPED step 5  job_filter.py: js3-filter-tool-score/job_filter.py: this is a partial clone: the sources are not on this machine, and nothing is downloaded
+PASS    step 1  rules/filter_rules.json: SHA-256 50eacdb13bd6 equals the source's 50eacdb13bd6 (js3-filter-tool-score/rules/filter_rules.json)
+SKIPPED step 5  rules/filter_rules.json: js3-filter-tool-score/rules/filter_rules.json: this is a partial clone: the sources are not on this machine, and nothing is downloaded
+PASS    step 1  rules/us_locations.json: SHA-256 8fbadc763851 equals the source's 8fbadc763851 (js3-filter-tool-score/rules/us_locations.json)
+SKIPPED step 5  rules/us_locations.json: js3-filter-tool-score/rules/us_locations.json: this is a partial clone: the sources are not on this machine, and nothing is downloaded
+PASS    step 1  rules/boilerplate.json: SHA-256 8327bfe3e91a equals the source's 8327bfe3e91a (js3-filter-tool-score/rules/boilerplate.json)
+SKIPPED step 5  rules/boilerplate.json: js3-filter-tool-score/rules/boilerplate.json: this is a partial clone: the sources are not on this machine, and nothing is downloaded
+PASS    step 1  claims.py: SHA-256 8e3ff96de19c equals the source's 8e3ff96de19c (js4-plan-evidence-memory/claims.py)
+SKIPPED step 5  claims.py: js4-plan-evidence-memory/claims.py: this is a partial clone: the sources are not on this machine, and nothing is downloaded
+PASS    step 1  persona/priya-nair.resume.example.json: SHA-256 a4fdbc960457 equals the source's a4fdbc960457 (js2-loop-tools-diff/persona/priya-nair.resume.example.json)
+SKIPPED step 5  persona/priya-nair.resume.example.json: js2-loop-tools-diff/persona/priya-nair.resume.example.json: this is a partial clone: the sources are not on this machine, and nothing is downloaded
+PASS    step 1  fingerprint.py: SHA-256 4fb34cbcd916 equals the source's 4fb34cbcd916 (js5-gate-register-run/fingerprint.py)
+SKIPPED step 5  fingerprint.py: js5-gate-register-run/fingerprint.py: this is a partial clone: the sources are not on this machine, and nothing is downloaded
+PASS    step 1  tests/netguard/sitecustomize.py: SHA-256 3947aa1873c7 equals the source's 3947aa1873c7 (js5-gate-register-run/tests/netguard/sitecustomize.py)
+SKIPPED step 5  tests/netguard/sitecustomize.py: js5-gate-register-run/tests/netguard/sitecustomize.py: this is a partial clone: the sources are not on this machine, and nothing is downloaded
+PASS    step 2  policy.py: reuse/diffs/policy.py.diff matches its pinned SHA-256
+PASS    step 3  policy.py: the diff starts from js2-loop-tools-diff/policy.py as pinned
+PASS    step 4  policy.py: the file is the source plus the recorded changes
+SKIPPED step 5  policy.py: js2-loop-tools-diff/policy.py: this is a partial clone: the sources are not on this machine, and nothing is downloaded
+PASS    step 2  pause.py: reuse/diffs/pause.py.diff matches its pinned SHA-256
+PASS    step 3  pause.py: the diff starts from js5-gate-register-run/pause.py as pinned
+PASS    step 4  pause.py: the file is the source plus the recorded changes
+SKIPPED step 5  pause.py: js5-gate-register-run/pause.py: this is a partial clone: the sources are not on this machine, and nothing is downloaded
+PASS    step 2  proposal.py: reuse/diffs/proposal.py.diff matches its pinned SHA-256
+PASS    step 3  proposal.py: the diff starts from js5-gate-register-run/proposal.py as pinned
+PASS    step 4  proposal.py: the file is the source plus the recorded changes
+SKIPPED step 5  proposal.py: js5-gate-register-run/proposal.py: this is a partial clone: the sources are not on this machine, and nothing is downloaded
+PASS    step 2  wrong_versions.py: reuse/diffs/wrong_versions.py.diff matches its pinned SHA-256
+PASS    step 3  wrong_versions.py: the diff starts from js5-gate-register-run/wrong_versions.py as pinned
+PASS    step 4  wrong_versions.py: the file is the source plus the recorded changes
+SKIPPED step 5  wrong_versions.py: js5-gate-register-run/wrong_versions.py: this is a partial clone: the sources are not on this machine, and nothing is downloaded
+PASS    step 2  agent.py: reuse/diffs/agent.py.diff matches its pinned SHA-256
+PASS    step 3  agent.py: the diff starts from js5-gate-register-run/run_js5.py as pinned
+PASS    step 4  agent.py: the file is the source plus the recorded changes
+SKIPPED step 5  agent.py: js5-gate-register-run/run_js5.py: this is a partial clone: the sources are not on this machine, and nothing is downloaded
+SKIPPED step 5  agent.py: js5-gate-register-run/js5_worker.py: this is a partial clone: the sources are not on this machine, and nothing is downloaded
+SKIPPED step 5  agent.py: js4-plan-evidence-memory/watcher.py: this is a partial clone: the sources are not on this machine, and nothing is downloaded
+PASS    step 2  evaluation/evaluate.py: reuse/diffs/evaluation__evaluate.py.diff matches its pinned SHA-256
+PASS    step 3  evaluation/evaluate.py: the diff starts from js5-gate-register-run/evaluation_set.py as pinned
+PASS    step 4  evaluation/evaluate.py: the file is the source plus the recorded changes
+SKIPPED step 5  evaluation/evaluate.py: js5-gate-register-run/evaluation_set.py: this is a partial clone: the sources are not on this machine, and nothing is downloaded
+
+27 passed, 0 failed, 17 skipped (skipped steps are NOT passes)
++ sandbox-exec -p '(version 1)(allow default)(deny network-outbound (remote ip "*:*"))' python3 -B agent.py --offline
+FINISHED  run offline-20261219T193743Z  requests 2 of 14
+proposal: simulated/proposals/prop-offline-20261219T193743Z.json  fingerprint 6475b4865edf
+counts: {"evaluated": 76, "proposed": 36, "proposed_confirmed": 0, "proposed_review": 36, "in_batch_1": 10, "deferred": 26, "skipped": 39, "escalated": 1}
+Nothing was approved. Review the proposal in the review page: python3 -B server.py --offline
++ SERVER=47266
++ trap 'kill $SERVER 2>/dev/null' EXIT
++ sleep 3
++ sandbox-exec -p '(version 1)(allow default)(deny network-outbound (remote ip "*:*"))' python3 -B server.py --offline
++ curl -s -o /tmp/fp-github-check/dashboard.html -w 'GET / -> HTTP %{http_code}\n' http://127.0.0.1:8765/
+GET / -> 200
+GET / -> HTTP 200
++ grep -o 'SIMULATED: offline mode' /tmp/fp-github-check/dashboard.html
++ head -1
+SIMULATED: offline mode
++ grep -o 'href='\''/proposal?id=[^'\'']*'\''' /tmp/fp-github-check/dashboard.html
+href='/proposal?id=prop-offline-20261219T193743Z'
+href='/proposal?id=prop-cf-1'
++ kill 47266
++ trap - EXIT
++ cd ../../..
++ git sparse-checkout add fall-2026/yash-s/js2-loop-tools-diff fall-2026/yash-s/js3-filter-tool-score fall-2026/yash-s/js4-plan-evidence-memory fall-2026/yash-s/js5-gate-register-run
+verification/scripts/github-clone-check.sh: line 35: 47266 Terminated: 15          sandbox-exec -p "$NET" python3 -B server.py --offline  (wd: /tmp/fp-github-check/info-7375-prompt-engineering-for-generative-ai/fall-2026/yash-s/final-project)
++ ls fall-2026/yash-s
+README.md
+final-project
+js2-loop-tools-diff
+js3-filter-tool-score
+js4-plan-evidence-memory
+js5-gate-register-run
++ cd fall-2026/yash-s/final-project
++ sandbox-exec -p '(version 1)(allow default)(deny network-outbound (remote ip "*:*"))' python3 -B -m unittest discover -s tests
+..........................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 218 tests in 11.429s
+
+OK
++ sandbox-exec -p '(version 1)(allow default)(deny network-outbound (remote ip "*:*"))' python3 -B evaluation/failure_cases.py --print-only
++ grep -E '^D[1-5] |^pool check'
+D1 A nonexistent board: met
+D2 A removed posting: met
+D3 A non-US job: met
+D4 Too much experience required: met
+D5 A keyword-only match: NEEDS YASH'S JUDGMENT
+pool check: 26 keys, in the 532-posting pool: none
+++ find . -name __pycache__
+++ wc -l
+++ tr -d ' '
++ echo 'caches left in the folder: 0'
+caches left in the folder: 0
++ git status --short
+?? simulated/proposals/prop-offline-20261219T193743Z.json
+?? simulated/runs/offline-20261219T193743Z/

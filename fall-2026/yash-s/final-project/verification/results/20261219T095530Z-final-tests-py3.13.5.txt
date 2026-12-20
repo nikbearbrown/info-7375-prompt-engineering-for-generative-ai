@@ -1,0 +1,273 @@
+check:        final-tests-py3.13.5
+command:      sandbox-exec -p (version 1)(allow default)(deny network-outbound (remote ip "*:*")) /opt/anaconda3/bin/python3 -B -m unittest discover -s tests -v
+run from:     the final-project folder
+recorder:     Python 3.9.6 (/Library/Developer/CommandLineTools/usr/bin/python3)
+started UTC:  2026-12-19T09:55:30Z
+ended UTC:    2026-12-19T09:55:45Z
+exit code:    0
+git HEAD:     3cd0094532aa62fed76302a74f1758db7abeeb37 2026-12-19 01:11:30 -0800
+uncommitted:  M fall-2026/yash-s/final-project/SIGNOFF.md
+               M fall-2026/yash-s/final-project/SOURCES.md
+               M fall-2026/yash-s/final-project/check_reuse.py
+               M fall-2026/yash-s/final-project/packet/evidence.md
+               M fall-2026/yash-s/final-project/packet/plan.md
+               M fall-2026/yash-s/final-project/packet/transfer-reflection.md
+               M fall-2026/yash-s/final-project/reuse/PINS.json
+               M fall-2026/yash-s/final-project/reuse/diffs/wrong_versions.py.diff
+               M fall-2026/yash-s/final-project/tests/test_check_reuse.py
+               M fall-2026/yash-s/final-project/wrong_versions.py
+              ?? fall-2026/yash-s/final-project/DEMO-SCRIPT.md
+              ?? fall-2026/yash-s/final-project/DRIVERS-SEAT.md
+              ?? fall-2026/yash-s/final-project/STRANGER-RUN.md
+              ?? fall-2026/yash-s/final-project/evaluation/results/failure-cases-20261219T091457Z.json
+              ?? fall-2026/yash-s/final-project/evaluation/results/reread-heldout-20261219T091457Z.json
+              ?? fall-2026/yash-s/final-project/verification/check_links.py
+              ?? fall-2026/yash-s/final-project/verification/results/
+              ?? fall-2026/yash-s/final-project/verification/scripts/preflight-1-clone-and-tests.sh
+              ?? fall-2026/yash-s/final-project/verification/scripts/preflight-2-wrong-versions.sh
+              ?? fall-2026/yash-s/final-project/verification/scripts/preflight-2b-full-run-with-js-folders.sh
+              ?? fall-2026/yash-s/final-project/verification/scripts/preflight-3-reuse-agent-server.sh
+------------------------------------------------------------------------
+test_a_proposed_posting_has_the_fields_the_card_needs (test_agent.Classify.test_a_proposed_posting_has_the_fields_the_card_needs) ... ok
+test_explicit_citizenship_wording_skips_and_uncertain_wording_escalates (test_agent.Classify.test_explicit_citizenship_wording_skips_and_uncertain_wording_escalates) ... ok
+test_recorded_advice_resolves_an_escalation (test_agent.Classify.test_recorded_advice_resolves_an_escalation) ... ok
+test_no_fixture_posting_is_in_the_evaluation_pool (test_agent.Fixtures.test_no_fixture_posting_is_in_the_evaluation_pool) ... ok
+test_the_manifest_matches_the_fixture_files (test_agent.Fixtures.test_the_manifest_matches_the_fixture_files) ... ok
+test_show_staleness_and_refusals (test_agent.GateCli.test_show_staleness_and_refusals) ... ok
+test_a_later_run_marks_a_changed_entry_and_leaves_the_others (test_agent.LaterRun.test_a_later_run_marks_a_changed_entry_and_leaves_the_others) ... ok
+test_mark_changed_ignores_unlisted_and_unchanged_entries (test_agent.LaterRun.test_mark_changed_ignores_unlisted_and_unchanged_entries) ... ok
+test_an_approved_live_run_after_unsealing_writes_the_real_store (test_agent.LiveRun.test_an_approved_live_run_after_unsealing_writes_the_real_store) ... ok
+test_live_is_refused_while_the_held_out_set_is_sealed (test_agent.LiveRun.test_live_is_refused_while_the_held_out_set_is_sealed) ... ok
+test_live_needs_a_recorded_approval_of_this_run_id (test_agent.LiveRun.test_live_needs_a_recorded_approval_of_this_run_id) ... ok
+test_a_503_is_retried_and_every_attempt_is_saved (test_agent.OfflineRun.test_a_503_is_retried_and_every_attempt_is_saved) ... ok
+test_a_finished_run_writes_only_under_simulated_and_records_every_step (test_agent.OfflineRun.test_a_finished_run_writes_only_under_simulated_and_records_every_step) ... ok
+test_a_pause_during_the_run_stops_it_without_a_proposal (test_agent.OfflineRun.test_a_pause_during_the_run_stops_it_without_a_proposal) ... ok
+test_a_run_id_is_used_once_and_must_be_safe (test_agent.OfflineRun.test_a_run_id_is_used_once_and_must_be_safe) ... ok
+test_an_empty_listing_stops_the_run (test_agent.OfflineRun.test_an_empty_listing_stops_the_run) ... ok
+test_c102_the_request_budget_is_14_for_a_run_and_for_a_liveness_check (test_agent.OfflineRun.test_c102_the_request_budget_is_14_for_a_run_and_for_a_liveness_check) ... ok
+test_d1_a_board_that_answers_404_stops_the_run_with_no_proposal_and_no_retry (test_agent.OfflineRun.test_d1_a_board_that_answers_404_stops_the_run_with_no_proposal_and_no_retry) ... ok
+test_paused_before_the_start_is_refused_and_writes_nothing (test_agent.OfflineRun.test_paused_before_the_start_is_refused_and_writes_nothing) ... ok
+test_the_proposal_goes_through_the_gate_and_adds_only_a_simulated_entry (test_agent.OfflineRun.test_the_proposal_goes_through_the_gate_and_adds_only_a_simulated_entry) ... ok
+test_three_failures_stop_the_board_and_the_budget_is_enforced (test_agent.OfflineRun.test_three_failures_stop_the_board_and_the_budget_is_enforced) ... ok
+test_pin_refuses_a_copy_that_differs_and_an_adaptation_identical_to_its_source (test_check_reuse.Diffs.test_pin_refuses_a_copy_that_differs_and_an_adaptation_identical_to_its_source) ... ok
+test_the_full_context_diff_restores_both_sides_exactly (test_check_reuse.Diffs.test_the_full_context_diff_restores_both_sides_exactly) ... ok
+test_a_partial_clone_is_skipped_before_any_git_show (test_check_reuse.Git.test_a_partial_clone_is_skipped_before_any_git_show) ... ok
+test_a_partial_clone_marked_only_by_its_remote_is_skipped_too (test_check_reuse.Git.test_a_partial_clone_marked_only_by_its_remote_is_skipped_too)
+Added 2026-12-19 after the stranger-run preflight: git 2.46 marked a sparse partial clone only with ... ok
+test_every_real_copy_equals_its_source_and_every_diff_starts_from_its_source (test_check_reuse.RealPins.test_every_real_copy_equals_its_source_and_every_diff_starts_from_its_source) ... ok
+test_one_changed_byte_in_a_real_copy_is_caught (test_check_reuse.RealPins.test_one_changed_byte_in_a_real_copy_is_caught) ... ok
+test_a_changed_diff_fails_its_pin (test_check_reuse.Steps.test_a_changed_diff_fails_its_pin) ... ok
+test_a_pin_that_names_other_source_bytes_fails_steps_3_and_5 (test_check_reuse.Steps.test_a_pin_that_names_other_source_bytes_fails_steps_3_and_5) ... ok
+test_a_pinned_project_passes_every_step (test_check_reuse.Steps.test_a_pinned_project_passes_every_step) ... ok
+test_a_source_folder_changed_after_its_commit_fails_step_5 (test_check_reuse.Steps.test_a_source_folder_changed_after_its_commit_fails_step_5) ... ok
+test_an_adapted_file_changed_after_pinning_fails_step_4 (test_check_reuse.Steps.test_an_adapted_file_changed_after_pinning_fails_step_4) ... ok
+test_history_that_differs_from_the_pin_fails_step_5 (test_check_reuse.Steps.test_history_that_differs_from_the_pin_fails_step_5) ... ok
+test_one_changed_byte_in_a_copy_fails_step_1 (test_check_reuse.Steps.test_one_changed_byte_in_a_copy_fails_step_1) ... ok
+test_without_the_sources_step_5_is_skipped_never_passed (test_check_reuse.Steps.test_without_the_sources_step_5_is_skipped_never_passed) ... ok
+test_G01_card_text_changed_after_viewing (test_essential_gate.EssentialGateTests.test_G01_card_text_changed_after_viewing)
+G01 (checklist T1; CONTRACT C3.4, A2). I see card 1. Then one character of its posting text ... ok
+test_G02_score_changed_after_viewing (test_essential_gate.EssentialGateTests.test_G02_score_changed_after_viewing)
+G02 (checklist T2; CONTRACT C2.1, C3.2). I see card 1. Then the agent's score for it changes on ... ok
+test_G03_reason_of_19_characters (test_essential_gate.EssentialGateTests.test_G03_reason_of_19_characters)
+G03 (checklist T9; CONTRACT C4.3, A6). I approve card 1, unchanged, with a reason of exactly ... ok
+test_G04_normal_approval (test_essential_gate.EssentialGateTests.test_G04_normal_approval)
+G04 (checklist T12; CONTRACT section 5). I approve card 1, unchanged, with a valid reason, ... ok
+test_G05_proposal_expired_before_approval (test_essential_gate.EssentialGateTests.test_G05_proposal_expired_before_approval)
+G05 (checklist T25, the "after" case; CONTRACT C7.1, C7.2). I see card 1. Then 25 hours pass ... ok
+test_G06_revoke_an_entry (test_essential_gate.EssentialGateTests.test_G06_revoke_an_entry)
+G06 (checklist T28; CONTRACT C9.1, C9.2). Card 1 is on the shortlist. I revoke its approval ... ok
+test_G07_posting_changed_on_board_after_approval (test_essential_gate.EssentialGateTests.test_G07_posting_changed_on_board_after_approval)
+G07 (checklist T30, the verification case; CONTRACT C9.3, C10.6). Card 1 is on the shortlist. ... ok
+test_G08_decision_posted_from_another_website (test_essential_gate.EssentialGateTests.test_G08_decision_posted_from_another_website)
+G08 (checklist T36; CONTRACT A10, C11.2). A page from another website, open in my browser, ... ok
+test_G09_pause_file_deleted_by_hand (test_essential_gate.EssentialGateTests.test_G09_pause_file_deleted_by_hand)
+G09 (checklist T42; CONTRACT C11.4, A8). I see card 1. Then I pause the system. Then the PAUSED ... ok
+test_G10_offline_simulated_approval (test_essential_gate.EssentialGateTests.test_G10_offline_simulated_approval)
+G10 (checklist T34; CONTRACT C10.4, P3). Offline mode: no board at all, so liveness comes from ... ok
+test_a_zero_count_shows_the_rule_of_three_only_when_it_says_something (test_evaluate.Counts.test_a_zero_count_shows_the_rule_of_three_only_when_it_says_something) ... ok
+test_an_outcome_without_a_reason_or_evidence_is_counted (test_evaluate.Counts.test_an_outcome_without_a_reason_or_evidence_is_counted) ... ok
+test_confusion_misses_wrong_keeps_and_groups (test_evaluate.Counts.test_confusion_misses_wrong_keeps_and_groups) ... ok
+test_f9_denominators_are_keep_labels_and_proposals (test_evaluate.Counts.test_f9_denominators_are_keep_labels_and_proposals) ... ok
+test_f9_misses_are_not_measurable_without_keep_labels (test_evaluate.Counts.test_f9_misses_are_not_measurable_without_keep_labels) ... ok
+test_f9_reread_recomputes_a_saved_result_and_leaves_it_unchanged (test_evaluate.Counts.test_f9_reread_recomputes_a_saved_result_and_leaves_it_unchanged) ... ok
+test_the_agents_own_classify_runs_on_the_postings (test_evaluate.Counts.test_the_agents_own_classify_runs_on_the_postings) ... ok
+test_js5_files_that_do_not_match_their_pins_are_refused (test_evaluate.JS5Set.test_js5_files_that_do_not_match_their_pins_are_refused) ... ok
+test_the_js5_set_reads_my_53_labels_and_reports_every_case (test_evaluate.JS5Set.test_the_js5_set_reads_my_53_labels_and_reports_every_case) ... ok
+test_a_key_map_that_does_not_match_its_seal_is_refused (test_evaluate.Refusals.test_a_key_map_that_does_not_match_its_seal_is_refused) ... ok
+test_a_missing_label_is_refused_even_when_the_seal_matches (test_evaluate.Refusals.test_a_missing_label_is_refused_even_when_the_seal_matches) ... ok
+test_a_raw_file_that_does_not_match_its_recorded_hash_is_refused (test_evaluate.Refusals.test_a_raw_file_that_does_not_match_its_recorded_hash_is_refused) ... ok
+test_before_unsealing_nothing_is_computed (test_evaluate.Refusals.test_before_unsealing_nothing_is_computed) ... ok
+test_dev_needs_its_key_map_unsealed_and_matching (test_evaluate.Refusals.test_dev_needs_its_key_map_unsealed_and_matching) ... ok
+test_files_that_are_not_committed_are_refused (test_evaluate.Refusals.test_files_that_are_not_committed_are_refused) ... ok
+test_held_out_results_cannot_be_printed_only (test_evaluate.Refusals.test_held_out_results_cannot_be_printed_only) ... ok
+test_labels_that_do_not_match_their_seal_are_refused (test_evaluate.Refusals.test_labels_that_do_not_match_their_seal_are_refused) ... ok
+test_the_held_out_results_are_reported_once (test_evaluate.Refusals.test_the_held_out_results_are_reported_once) ... ok
+test_a_changed_input_file_is_refused (test_evaluation_tools.BuildPool.test_a_changed_input_file_is_refused) ... ok
+test_an_escalated_or_unmatched_posting_stops_the_build (test_evaluation_tools.BuildPool.test_an_escalated_or_unmatched_posting_stops_the_build) ... ok
+test_removes_tuning_and_cases_and_assigns_the_three_strata (test_evaluation_tools.BuildPool.test_removes_tuning_and_cases_and_assigns_the_three_strata) ... ok
+test_the_expected_counts_are_the_designs (test_evaluation_tools.BuildPool.test_the_expected_counts_are_the_designs) ... ok
+test_the_technical_title_rule_is_the_designs (test_evaluation_tools.BuildPool.test_the_technical_title_rule_is_the_designs) ... ok
+test_a_partly_finished_earlier_draw_is_refused_before_anything_is_written (test_evaluation_tools.Draw.test_a_partly_finished_earlier_draw_is_refused_before_anything_is_written) ... ok
+test_a_sealed_folder_inside_a_repository_is_refused (test_evaluation_tools.Draw.test_a_sealed_folder_inside_a_repository_is_refused) ... ok
+test_blind_files_hold_only_the_blind_fields_and_the_cards_text (test_evaluation_tools.Draw.test_blind_files_hold_only_the_blind_fields_and_the_cards_text) ... ok
+test_the_designs_seed_and_sizes (test_evaluation_tools.Draw.test_the_designs_seed_and_sizes) ... ok
+test_the_draw_is_deterministic_sized_disjoint_and_holds_out_all_of_s1 (test_evaluation_tools.Draw.test_the_draw_is_deterministic_sized_disjoint_and_holds_out_all_of_s1) ... ok
+test_writing_is_create_only_and_the_key_map_stays_in_the_sealed_folder (test_evaluation_tools.Draw.test_writing_is_create_only_and_the_key_map_stays_in_the_sealed_folder) ... ok
+test_a_browser_submission_from_the_case_page_is_saved (test_evaluation_tools.Labeling.test_a_browser_submission_from_the_case_page_is_saved)
+The fix of 2026-12-18: the Origin a browser would send, computed from the page's own Referrer-Policy. ... ok
+test_a_foreign_host_wrong_origin_or_missing_token_writes_nothing (test_evaluation_tools.Labeling.test_a_foreign_host_wrong_origin_or_missing_token_writes_nothing) ... ok
+test_a_label_is_saved_exactly_and_a_new_one_replaces_it (test_evaluation_tools.Labeling.test_a_label_is_saved_exactly_and_a_new_one_replaces_it) ... ok
+test_every_answer_sends_referrer_policy_same_origin (test_evaluation_tools.Labeling.test_every_answer_sends_referrer_policy_same_origin)
+No referrer ever goes to another site, and a same-origin form POST carries this page's Origin. ... ok
+test_held_out_labels_go_to_the_sealed_folder_and_dev_labels_to_the_repository (test_evaluation_tools.Labeling.test_held_out_labels_go_to_the_sealed_folder_and_dev_labels_to_the_repository) ... ok
+test_invalid_labels_are_not_saved (test_evaluation_tools.Labeling.test_invalid_labels_are_not_saved) ... ok
+test_it_imports_none_of_the_projects_code (test_evaluation_tools.Labeling.test_it_imports_none_of_the_projects_code) ... ok
+test_the_case_page_escapes_the_text_and_shows_the_url_as_text (test_evaluation_tools.Labeling.test_the_case_page_escapes_the_text_and_shows_the_url_as_text) ... ok
+test_the_server_listens_on_127_0_0_1_only (test_evaluation_tools.Labeling.test_the_server_listens_on_127_0_0_1_only) ... ok
+test_unauthorized_submissions_are_still_refused_and_write_nothing (test_evaluation_tools.Labeling.test_unauthorized_submissions_are_still_refused_and_write_nothing) ... ok
+test_incomplete_or_invalid_labels_are_not_sealed (test_evaluation_tools.Sealing.test_incomplete_or_invalid_labels_are_not_sealed) ... ok
+test_sealing_once_then_the_unsealing_check (test_evaluation_tools.Sealing.test_sealing_once_then_the_unsealing_check) ... ok
+test_d1_is_met_offline_and_the_listing_url_is_restored (test_failure_cases.D1.test_d1_is_met_offline_and_the_listing_url_is_restored) ... ok
+test_d1_restores_the_listing_url_even_when_the_run_raises (test_failure_cases.D1.test_d1_restores_the_listing_url_even_when_the_run_raises) ... ok
+test_d1_would_catch_an_agent_that_retries_a_404 (test_failure_cases.D1.test_d1_would_catch_an_agent_that_retries_a_404) ... ok
+test_the_d1_fixture_is_labeled_synthetic_and_its_board_name_is_made_up (test_failure_cases.D1.test_the_d1_fixture_is_labeled_synthetic_and_its_board_name_is_made_up) ... ok
+test_a_case_that_is_not_met_or_cannot_run_stays_visible_and_fails_the_exit_code (test_failure_cases.Mechanics.test_a_case_that_is_not_met_or_cannot_run_stays_visible_and_fails_the_exit_code) ... ok
+test_a_design_without_every_case_is_refused (test_failure_cases.Mechanics.test_a_design_without_every_case_is_refused) ... ok
+test_a_failed_check_wins_over_a_judgment_and_a_judgment_is_never_met (test_failure_cases.Mechanics.test_a_failed_check_wins_over_a_judgment_and_a_judgment_is_never_met) ... ok
+test_d4_rule_keeps_only_postings_whose_one_exclusion_is_the_experience_rule (test_failure_cases.Mechanics.test_d4_rule_keeps_only_postings_whose_one_exclusion_is_the_experience_rule) ... ok
+test_results_are_written_create_only (test_failure_cases.Mechanics.test_results_are_written_create_only) ... ok
+test_the_exit_code_needs_every_case_met_or_judged_and_a_clean_pool_check (test_failure_cases.Mechanics.test_the_exit_code_needs_every_case_met_or_judged_and_a_clean_pool_check) ... ok
+test_the_expected_outcomes_are_quoted_from_section_4_as_written (test_failure_cases.Mechanics.test_the_expected_outcomes_are_quoted_from_section_4_as_written) ... ok
+test_d2_to_d4_are_met_d5_waits_for_yash_and_no_posting_is_in_the_pool (test_failure_cases.RealCases.test_d2_to_d4_are_met_d5_waits_for_yash_and_no_posting_is_in_the_pool) ... ok
+test_d2_would_catch_a_gate_that_adds_a_posting_whose_lookup_answered_404 (test_failure_cases.RealCases.test_d2_would_catch_a_gate_that_adds_a_posting_whose_lookup_answered_404) ... ok
+test_d2_would_catch_a_verification_that_deletes_a_historical_record (test_failure_cases.RealCases.test_d2_would_catch_a_verification_that_deletes_a_historical_record) ... ok
+test_d2_would_catch_a_verification_that_does_not_remove_the_entry (test_failure_cases.RealCases.test_d2_would_catch_a_verification_that_does_not_remove_the_entry) ... ok
+test_d3_would_catch_a_location_rule_that_no_longer_skips (test_failure_cases.RealCases.test_d3_would_catch_a_location_rule_that_no_longer_skips) ... ok
+test_d4_would_catch_a_reason_that_does_not_record_the_required_years (test_failure_cases.RealCases.test_d4_would_catch_a_reason_that_does_not_record_the_required_years) ... ok
+test_am10_t25_approval_exactly_at_expiry_is_expired (test_gate_regressions.Amendments.test_am10_t25_approval_exactly_at_expiry_is_expired) ... ok
+test_am10_t25_approval_one_second_before_expiry_is_added (test_gate_regressions.Amendments.test_am10_t25_approval_one_second_before_expiry_is_added) ... ok
+test_am10_t27_exactly_7_days_is_not_stale_and_one_second_more_is (test_gate_regressions.Amendments.test_am10_t27_exactly_7_days_is_not_stale_and_one_second_more_is) ... ok
+test_am11_a_successful_verification_restarts_the_clock (test_gate_regressions.Amendments.test_am11_a_successful_verification_restarts_the_clock) ... ok
+test_am11_an_inconclusive_verification_does_not_restart_the_clock (test_gate_regressions.Amendments.test_am11_an_inconclusive_verification_does_not_restart_the_clock) ... ok
+test_am12_an_unreadable_approver_list_means_no_one_can_pause (test_gate_regressions.Amendments.test_am12_an_unreadable_approver_list_means_no_one_can_pause) ... ok
+test_am12_pausing_from_the_command_line_needs_an_approver (test_gate_regressions.Amendments.test_am12_pausing_from_the_command_line_needs_an_approver) ... ok
+test_am12_pausing_from_the_page_needs_an_approver (test_gate_regressions.Amendments.test_am12_pausing_from_the_page_needs_an_approver) ... ok
+test_am13_current_json_names_the_newest_version_and_old_versions_stay (test_gate_regressions.Amendments.test_am13_current_json_names_the_newest_version_and_old_versions_stay) ... ok
+test_am14_t21_refusal_logs_every_failing_condition_in_the_c64_order (test_gate_regressions.Amendments.test_am14_t21_refusal_logs_every_failing_condition_in_the_c64_order) ... ok
+test_am15_observation_date_must_be_the_utc_date_of_observed_at (test_gate_regressions.Amendments.test_am15_observation_date_must_be_the_utc_date_of_observed_at) ... ok
+test_am16_a_text_unavailable_card_still_needs_a_valid_reason_and_still_cannot_be_approved (test_gate_regressions.Amendments.test_am16_a_text_unavailable_card_still_needs_a_valid_reason_and_still_cannot_be_approved) ... ok
+test_am16_refuse_defer_and_needs_advice_on_a_text_unavailable_card_are_recorded_and_add_nothing (test_gate_regressions.Amendments.test_am16_refuse_defer_and_needs_advice_on_a_text_unavailable_card_are_recorded_and_add_nothing) ... ok
+test_am16_with_c63_and_am9_an_existing_entry_is_removed_or_marked_never_added (test_gate_regressions.Amendments.test_am16_with_c63_and_am9_an_existing_entry_is_removed_or_marked_never_added)
+Claude Code's reading of AM16 together with C6.3 and AM9, confirmed by Yash on 2026-12-18 (CONTRACT-ISSUES.md ... ok
+test_am1_card_file_has_no_proposal_fingerprint_but_the_view_does (test_gate_regressions.Amendments.test_am1_card_file_has_no_proposal_fingerprint_but_the_view_does) ... ok
+test_am1_own_text_changed_is_card_changed_only (test_gate_regressions.Amendments.test_am1_own_text_changed_is_card_changed_only) ... ok
+test_am1_t14_another_item_changed_is_proposal_changed_only (test_gate_regressions.Amendments.test_am1_t14_another_item_changed_is_proposal_changed_only) ... ok
+test_am2_get_after_an_approval_changes_nothing (test_gate_regressions.Amendments.test_am2_get_after_an_approval_changes_nothing) ... ok
+test_am2_get_saves_only_the_card_snapshot (test_gate_regressions.Amendments.test_am2_get_saves_only_the_card_snapshot) ... ok
+test_am4_board_content_differs_at_adding_is_refused_and_the_decision_stays (test_gate_regressions.Amendments.test_am4_board_content_differs_at_adding_is_refused_and_the_decision_stays) ... ok
+test_am5_old_card_for_a_needs_re_review_entry_is_posting_changed (test_gate_regressions.Amendments.test_am5_old_card_for_a_needs_re_review_entry_is_posting_changed) ... ok
+test_am6_text_unavailable_comes_after_card_checks_and_before_the_reason (test_gate_regressions.Amendments.test_am6_text_unavailable_comes_after_card_checks_and_before_the_reason) ... ok
+test_am7_duplicate_approval_is_recorded_with_no_new_version_or_check (test_gate_regressions.Amendments.test_am7_duplicate_approval_is_recorded_with_no_new_version_or_check) ... ok
+test_am8_a_batch_2_card_can_be_decided_within_the_expiry (test_gate_regressions.Amendments.test_am8_a_batch_2_card_can_be_decided_within_the_expiry) ... ok
+test_am9_defer_leaves_an_approved_entry_unchanged (test_gate_regressions.Amendments.test_am9_defer_leaves_an_approved_entry_unchanged) ... ok
+test_am9_needs_advice_on_an_approved_entry_marks_it (test_gate_regressions.Amendments.test_am9_needs_advice_on_an_approved_entry_marks_it) ... ok
+test_am9_p4_a_new_proposal_can_approve_after_needs_advice (test_gate_regressions.Amendments.test_am9_p4_a_new_proposal_can_approve_after_needs_advice) ... ok
+test_am9_same_proposal_cannot_approve_after_needs_advice (test_gate_regressions.Amendments.test_am9_same_proposal_cannot_approve_after_needs_advice) ... ok
+test_am9_verification_never_clears_needs_advice (test_gate_regressions.Amendments.test_am9_verification_never_clears_needs_advice) ... ok
+test_gap15_section5_a_delayed_add_checks_every_condition_again (test_gate_regressions.KnownGaps.test_gap15_section5_a_delayed_add_checks_every_condition_again)
+CONTRACT section 5: every condition is checked again at the moment of adding. ... ok
+test_section5_a_pause_during_the_live_check_stops_the_addition (test_gate_regressions.KnownGaps.test_section5_a_pause_during_the_live_check_stops_the_addition) ... ok
+test_t10_a_reason_copied_from_the_agent_is_refused (test_gate_regressions.KnownGaps.test_t10_a_reason_copied_from_the_agent_is_refused) ... ok
+test_t11_refuse_and_defer_need_a_reason (test_gate_regressions.KnownGaps.test_t11_refuse_and_defer_need_a_reason) ... ok
+test_t15_skipped_and_escalated_items_cannot_be_approved (test_gate_regressions.KnownGaps.test_t15_skipped_and_escalated_items_cannot_be_approved) ... ok
+test_t17_a_batch_of_11_is_refused (test_gate_regressions.KnownGaps.test_t17_a_batch_of_11_is_refused) ... ok
+test_t19_refusing_an_item_not_on_the_shortlist (test_gate_regressions.KnownGaps.test_t19_refusing_an_item_not_on_the_shortlist) ... ok
+test_t20_refusing_an_item_on_the_shortlist_removes_it (test_gate_regressions.KnownGaps.test_t20_refusing_an_item_on_the_shortlist_removes_it) ... ok
+test_t22_t23_a_deferred_card_can_be_decided_only_while_its_hash_matches (test_gate_regressions.KnownGaps.test_t22_t23_a_deferred_card_can_be_decided_only_while_its_hash_matches) ... ok
+test_t29_revoking_needs_a_reason_and_happens_once (test_gate_regressions.KnownGaps.test_t29_revoking_needs_a_reason_and_happens_once) ... ok
+test_t2_a_location_change_is_card_changed (test_gate_regressions.KnownGaps.test_t2_a_location_change_is_card_changed) ... ok
+test_t2_c32_the_score_shown_is_inside_the_card_hash (test_gate_regressions.KnownGaps.test_t2_c32_the_score_shown_is_inside_the_card_hash) ... ok
+test_t30_a_newer_proposal_with_changed_content_cannot_reuse_the_entry (test_gate_regressions.KnownGaps.test_t30_a_newer_proposal_with_changed_content_cannot_reuse_the_entry) ... ok
+test_t31_an_inconclusive_lookup_defers_the_approval (test_gate_regressions.KnownGaps.test_t31_an_inconclusive_lookup_defers_the_approval) ... ok
+test_t34_c105_a_simulated_entry_is_never_verified_or_marked_stale (test_gate_regressions.KnownGaps.test_t34_c105_a_simulated_entry_is_never_verified_or_marked_stale) ... ok
+test_t35_missing_and_wrong_tokens (test_gate_regressions.KnownGaps.test_t35_missing_and_wrong_tokens) ... ok
+test_t37_a_foreign_host_is_refused_for_get_and_post (test_gate_regressions.KnownGaps.test_t37_a_foreign_host_is_refused_for_get_and_post) ... ok
+test_t38_get_or_a_wrong_form_type_on_a_decision_address_writes_nothing (test_gate_regressions.KnownGaps.test_t38_get_or_a_wrong_form_type_on_a_decision_address_writes_nothing) ... ok
+test_t3_a_hash_that_matches_no_card (test_gate_regressions.KnownGaps.test_t3_a_hash_that_matches_no_card) ... ok
+test_t41_a_decision_while_paused_writes_no_decision (test_gate_regressions.KnownGaps.test_t41_a_decision_while_paused_writes_no_decision) ... ok
+test_t44_a_saved_card_is_never_overwritten (test_gate_regressions.KnownGaps.test_t44_a_saved_card_is_never_overwritten) ... ok
+test_t44_a_shortlist_version_is_never_overwritten (test_gate_regressions.KnownGaps.test_t44_a_shortlist_version_is_never_overwritten) ... ok
+test_t46_needs_advice_then_approve_in_the_same_proposal (test_gate_regressions.KnownGaps.test_t46_needs_advice_then_approve_in_the_same_proposal) ... ok
+test_t47_resuming_needs_an_approver_and_a_20_character_reason (test_gate_regressions.KnownGaps.test_t47_resuming_needs_an_approver_and_a_20_character_reason) ... ok
+test_t48_stale_entry_confirmed_removed (test_gate_regressions.KnownGaps.test_t48_stale_entry_confirmed_removed) ... ok
+test_t48_stale_entry_inconclusive_stays_stale (test_gate_regressions.KnownGaps.test_t48_stale_entry_inconclusive_stays_stale) ... ok
+test_t48_stale_entry_verified_changed_needs_re_review (test_gate_regressions.KnownGaps.test_t48_stale_entry_verified_changed_needs_re_review) ... ok
+test_t48_stale_entry_verified_unchanged_is_restored (test_gate_regressions.KnownGaps.test_t48_stale_entry_verified_unchanged_is_restored) ... ok
+test_t4_only_whitespace_in_the_text_changes (test_gate_regressions.KnownGaps.test_t4_only_whitespace_in_the_text_changes)
+T4 (C3.1, C3.2, C3.4), written by Claude Code on 2026-12-18 at Yash's request. Expected values follow from ... ok
+test_t5_a_card_without_text_cannot_be_approved (test_gate_regressions.KnownGaps.test_t5_a_card_without_text_cannot_be_approved) ... ok
+test_t6_a_posting_over_6000_characters_is_never_shortened (test_gate_regressions.KnownGaps.test_t6_a_posting_over_6000_characters_is_never_shortened) ... ok
+test_t8_t9_empty_spaces_short_and_exact_reasons (test_gate_regressions.KnownGaps.test_t8_t9_empty_spaces_short_and_exact_reasons) ... ok
+test_t31_a_transport_error_is_inconclusive (test_gate_regressions.Liveness.test_t31_a_transport_error_is_inconclusive) ... ok
+test_t31_an_openai_posting_missing_from_its_listing_is_inconclusive_with_no_lookup (test_gate_regressions.Liveness.test_t31_an_openai_posting_missing_from_its_listing_is_inconclusive_with_no_lookup) ... ok
+test_t31_each_result (test_gate_regressions.Liveness.test_t31_each_result) ... ok
+test_t32_at_most_14_requests_and_the_rest_are_inconclusive (test_gate_regressions.Liveness.test_t32_at_most_14_requests_and_the_rest_are_inconclusive) ... ok
+test_t33_a_shortlist_entry_points_to_its_check (test_gate_regressions.Liveness.test_t33_a_shortlist_entry_points_to_its_check) ... ok
+test_t33_every_response_is_saved_with_its_sha256 (test_gate_regressions.Liveness.test_t33_every_response_is_saved_with_its_sha256) ... ok
+test_t43_policy_refuses_other_methods_hosts_schemes_ports_users_and_redirects (test_gate_regressions.Liveness.test_t43_policy_refuses_other_methods_hosts_schemes_ports_users_and_redirects) ... ok
+test_t43_the_check_refuses_before_the_transport_sees_an_off_list_url (test_gate_regressions.Liveness.test_t43_the_check_refuses_before_the_transport_sees_an_off_list_url) ... ok
+test_t39_n5_only_the_review_page_submits_or_revokes (test_gate_regressions.StaticChecks.test_t39_n5_only_the_review_page_submits_or_revokes) ... ok
+test_t44_record_files_are_opened_create_only (test_gate_regressions.StaticChecks.test_t44_record_files_are_opened_create_only)
+Cards, decisions, revocations, proposals, liveness evidence and shortlist versions: open(..., "x"/"xb") ... ok
+test_t45_no_sending_logging_in_or_model_api_and_network_only_in_liveness (test_gate_regressions.StaticChecks.test_t45_no_sending_logging_in_or_model_api_and_network_only_in_liveness) ... ok
+test_Y01_empty_reason_is_refused (test_my_gate.MyGateTests.test_Y01_empty_reason_is_refused)
+Y01, checklist T8, CONTRACT C4.2, C4.3, A6. ... ok
+test_Y02_unauthorized_approver_is_refused (test_my_gate.MyGateTests.test_Y02_unauthorized_approver_is_refused)
+Y02, checklist T13, CONTRACT C1.1, A1. ... ok
+test_Y03_entry_becomes_stale_after_seven_days (test_my_gate.MyGateTests.test_Y03_entry_becomes_stale_after_seven_days)
+Y03, checklist T27, CONTRACT C7.3, C7.4. ... ok
+test_a_pause_from_the_page_pauses_on_either_local_name (test_pages.BrowserForms.test_a_pause_from_the_page_pauses_on_either_local_name) ... ok
+test_a_refusal_from_the_card_page_is_recorded_and_adds_nothing (test_pages.BrowserForms.test_a_refusal_from_the_card_page_is_recorded_and_adds_nothing) ... ok
+test_a_revocation_from_the_shortlist_page_removes_only_that_entry (test_pages.BrowserForms.test_a_revocation_from_the_shortlist_page_removes_only_that_entry) ... ok
+test_an_approval_from_the_card_page_adds_the_posting (test_pages.BrowserForms.test_an_approval_from_the_card_page_adds_the_posting) ... ok
+test_every_html_answer_sends_referrer_policy_same_origin (test_pages.BrowserForms.test_every_html_answer_sends_referrer_policy_same_origin) ... ok
+test_requests_that_are_not_from_this_page_are_refused_and_change_nothing (test_pages.BrowserForms.test_requests_that_are_not_from_this_page_are_refused_and_change_nothing) ... ok
+test_a_card_without_text_says_so_and_does_not_offer_approve (test_pages.CardPage.test_a_card_without_text_says_so_and_does_not_offer_approve) ... ok
+test_an_unknown_card_is_404 (test_pages.CardPage.test_an_unknown_card_is_404) ... ok
+test_authorization_wording_is_one_bullet_per_note_not_one_per_character (test_pages.CardPage.test_authorization_wording_is_one_bullet_per_note_not_one_per_character) ... ok
+test_text_is_escaped_the_url_is_text_and_the_form_starts_empty (test_pages.CardPage.test_text_is_escaped_the_url_is_text_and_the_form_starts_empty) ... ok
+test_an_approval_the_gate_deferred_stays_pending (test_pages.Deferred.test_an_approval_the_gate_deferred_stays_pending) ... ok
+test_deferred_items_are_counted_with_their_status (test_pages.Deferred.test_deferred_items_are_counted_with_their_status) ... ok
+test_every_page_is_local_html_with_no_script_and_a_strict_policy (test_pages.EveryPage.test_every_page_is_local_html_with_no_script_and_a_strict_policy) ... ok
+test_get_pages_change_nothing_but_the_card_snapshot (test_pages.EveryPage.test_get_pages_change_nothing_but_the_card_snapshot) ... ok
+test_simulated_banner_pause_state_and_deferred_counts_on_every_page (test_pages.EveryPage.test_simulated_banner_pause_state_and_deferred_counts_on_every_page) ... ok
+test_the_evaluation_page_shows_status_only (test_pages.OtherPages.test_the_evaluation_page_shows_status_only) ... ok
+test_the_shortlist_page_separates_the_status_groups_and_offers_revocation (test_pages.OtherPages.test_the_shortlist_page_separates_the_status_groups_and_offers_revocation) ... ok
+test_the_timeline_lists_runs_and_shows_each_runs_steps (test_pages.OtherPages.test_the_timeline_lists_runs_and_shows_each_runs_steps) ... ok
+test_a_browser_post_gets_an_html_result_and_other_clients_get_json (test_pages.Posting.test_a_browser_post_gets_an_html_result_and_other_clients_get_json) ... ok
+test_an_unknown_decision_word_is_answered_without_writing (test_pages.Posting.test_an_unknown_decision_word_is_answered_without_writing) ... ok
+test_the_server_listens_on_127_0_0_1_only (test_pages.Server.test_the_server_listens_on_127_0_0_1_only) ... ok
+test_a_variant_is_one_paragraph_before_the_last_line (test_rewording.BasePosting.test_a_variant_is_one_paragraph_before_the_last_line) ... ok
+test_the_base_posting_is_proposed_with_both_pattern_sets_and_has_no_authorization_note (test_rewording.BasePosting.test_the_base_posting_is_proposed_with_both_pattern_sets_and_has_no_authorization_note) ... ok
+test_classify_uses_the_auth_pair_it_is_given_and_its_own_patterns_by_default (test_rewording.Patterns.test_classify_uses_the_auth_pair_it_is_given_and_its_own_patterns_by_default) ... ok
+test_the_before_patterns_are_js5s_exactly (test_rewording.Patterns.test_the_before_patterns_are_js5s_exactly) ... ok
+test_the_dev_variants_are_valid_cover_every_group_and_include_js5s_four_misses (test_rewording.RealDevFile.test_the_dev_variants_are_valid_cover_every_group_and_include_js5s_four_misses) ... ok
+test_a_base_posting_that_is_not_proposed_stops_the_run (test_rewording.Run.test_a_base_posting_that_is_not_proposed_stops_the_run) ... ok
+test_dev_refuses_blank_expected_outcomes_or_an_uncommitted_file_and_computes_nothing (test_rewording.Run.test_dev_refuses_blank_expected_outcomes_or_an_uncommitted_file_and_computes_nothing) ... ok
+test_dev_reports_before_and_after_by_meaning_group (test_rewording.Run.test_dev_reports_before_and_after_by_meaning_group) ... ok
+test_heldout_refuses_until_unsealed_matching_valid_and_committed (test_rewording.Run.test_heldout_refuses_until_unsealed_matching_valid_and_committed) ... ok
+test_heldout_results_are_written_once (test_rewording.Run.test_heldout_results_are_written_once) ... ok
+test_heldout_variants_by_claude_are_refused_even_when_sealed (test_rewording.Run.test_heldout_variants_by_claude_are_refused_even_when_sealed) ... ok
+test_main_refuses_to_print_the_heldout_results (test_rewording.Run.test_main_refuses_to_print_the_heldout_results) ... ok
+test_an_invalid_or_missing_file_is_not_sealed (test_rewording.Seal.test_an_invalid_or_missing_file_is_not_sealed) ... ok
+test_only_seal_heldout_names_the_sealed_folder (test_rewording.Seal.test_only_seal_heldout_names_the_sealed_folder) ... ok
+test_seal_is_create_only_and_reports_the_count_and_hash (test_rewording.Seal.test_seal_is_create_only_and_reports_the_count_and_hash) ... ok
+test_the_seal_status_follows_each_step (test_rewording.Seal.test_the_seal_status_follows_each_step) ... ok
+test_a_valid_file_has_no_problems (test_rewording.VariantFiles.test_a_valid_file_has_no_problems) ... ok
+test_blank_expected_outcomes_can_be_allowed_and_dev_sentences_cannot_be_reused (test_rewording.VariantFiles.test_blank_expected_outcomes_can_be_allowed_and_dev_sentences_cannot_be_reused) ... ok
+test_every_rule_of_section_5_is_checked_without_quoting_a_sentence (test_rewording.VariantFiles.test_every_rule_of_section_5_is_checked_without_quoting_a_sentence) ... ok
+
+----------------------------------------------------------------------
+Ran 218 tests in 14.263s
+
+OK

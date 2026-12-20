@@ -1,0 +1,11 @@
+# demo.sh prerequisite check: Docker daemon not running
+# Label: fixture output (no model call). Docker Desktop was really not running:
+# `docker info` exited 1 (no /Users/tushar/.docker/run/docker.sock) just before this run.
+# Date: 2026-12-12 (Dec 12, 2026), on Tushar's Mac (macOS arm64). Run by Claude Code.
+# Code: commit 1aa1380 plus the uncommitted T7.1 changes (demo.sh, D39). stdin was /dev/null.
+
+$ ./demo.sh
+
+==> Checking prerequisites
+demo.sh: docker is installed but its daemon is not answering. Start Docker Desktop, wait until it is running, then rerun ./demo.sh.
+[exit 1]

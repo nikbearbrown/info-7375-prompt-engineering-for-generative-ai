@@ -1,0 +1,950 @@
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpipj4ie2q\\config/gate.json' mode='w' encoding='utf-8'>
+  json.dump({"attention_budget": 3, "expiry_hours": 24, "max_lookups": 15},
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:39: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpipj4ie2q\\config/approvers.json' mode='w' encoding='utf-8'>
+  json.dump({"approvers": ["yudan"]}, open(os.path.join(self.root, "config/approvers.json"), "w"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:40: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpipj4ie2q\\config/workers.json' mode='w' encoding='utf-8'>
+  json.dump({"A": [["greenhouse", "acme"]], "B": [["ashby", "beta"]]},
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:54: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpipj4ie2q\\runs\\fixture-run\\worker-A.json' mode='w' encoding='utf-8'>
+  json.dump({"mode": "live", "boards": [{"system": sb[0], "board": sb[1], "fetched_at": "2026-12-13T19:00:00Z"}],
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:54: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpipj4ie2q\\runs\\fixture-run\\worker-B.json' mode='w' encoding='utf-8'>
+  json.dump({"mode": "live", "boards": [{"system": sb[0], "board": sb[1], "fetched_at": "2026-12-13T19:00:00Z"}],
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:41: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpipj4ie2q\\config\\gate.json' mode='r' encoding='utf-8'>
+  return json.load(open(os.path.join(ROOT, "config", "gate.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:132: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpipj4ie2q\\config\\allowlist.json' mode='r' encoding='utf-8'>
+  hosts = json.load(open(os.path.join(ROOT, "config", "allowlist.json")))["hosts"]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpipj4ie2q\\runs\\fixture-run\\worker-A.json' mode='r' encoding='utf-8'>
+  d = json.load(open(os.path.join(ROOT, "runs", run, f"worker-{w}.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpipj4ie2q\\runs\\fixture-run\\worker-B.json' mode='r' encoding='utf-8'>
+  d = json.load(open(os.path.join(ROOT, "runs", run, f"worker-{w}.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:209: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpipj4ie2q\\runs\\fixture-run\\proposal.json' mode='w' encoding='utf-8'>
+  json.dump(proposal, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:215: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpipj4ie2q\\runs\\fixture-run\\proposal.json' mode='r' encoding='utf-8'>
+  p = json.load(open(proposal_path, encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:45: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpipj4ie2q\\config\\approvers.json' mode='r' encoding='utf-8'>
+  return set(json.load(open(os.path.join(ROOT, "config", "approvers.json"), encoding="utf-8"))["approvers"])
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp4wcbf1t4\\config/gate.json' mode='w' encoding='utf-8'>
+  json.dump({"attention_budget": 3, "expiry_hours": 24, "max_lookups": 15},
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:39: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp4wcbf1t4\\config/approvers.json' mode='w' encoding='utf-8'>
+  json.dump({"approvers": ["yudan"]}, open(os.path.join(self.root, "config/approvers.json"), "w"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:40: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp4wcbf1t4\\config/workers.json' mode='w' encoding='utf-8'>
+  json.dump({"A": [["greenhouse", "acme"]], "B": [["ashby", "beta"]]},
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:54: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp4wcbf1t4\\runs\\fixture-run\\worker-A.json' mode='w' encoding='utf-8'>
+  json.dump({"mode": "live", "boards": [{"system": sb[0], "board": sb[1], "fetched_at": "2026-12-13T19:00:00Z"}],
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:54: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp4wcbf1t4\\runs\\fixture-run\\worker-B.json' mode='w' encoding='utf-8'>
+  json.dump({"mode": "live", "boards": [{"system": sb[0], "board": sb[1], "fetched_at": "2026-12-13T19:00:00Z"}],
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:41: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp4wcbf1t4\\config\\gate.json' mode='r' encoding='utf-8'>
+  return json.load(open(os.path.join(ROOT, "config", "gate.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:132: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp4wcbf1t4\\config\\allowlist.json' mode='r' encoding='utf-8'>
+  hosts = json.load(open(os.path.join(ROOT, "config", "allowlist.json")))["hosts"]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp4wcbf1t4\\runs\\fixture-run\\worker-A.json' mode='r' encoding='utf-8'>
+  d = json.load(open(os.path.join(ROOT, "runs", run, f"worker-{w}.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp4wcbf1t4\\runs\\fixture-run\\worker-B.json' mode='r' encoding='utf-8'>
+  d = json.load(open(os.path.join(ROOT, "runs", run, f"worker-{w}.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:209: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp4wcbf1t4\\runs\\fixture-run\\proposal.json' mode='w' encoding='utf-8'>
+  json.dump(proposal, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:215: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp4wcbf1t4\\runs\\fixture-run\\proposal.json' mode='r' encoding='utf-8'>
+  p = json.load(open(proposal_path, encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:45: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp4wcbf1t4\\config\\approvers.json' mode='r' encoding='utf-8'>
+  return set(json.load(open(os.path.join(ROOT, "config", "approvers.json"), encoding="utf-8"))["approvers"])
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:231: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp4wcbf1t4\\runs\\approvals\\fixture-run-32cab1f6bc1a-2026-12-13T200000Z.json' mode='w' encoding='utf-8'>
+  json.dump(rec, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:251: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp4wcbf1t4\\runs\\fixture-run\\proposal.json' mode='r' encoding='utf-8'>
+  p = json.load(open(proposal_path, encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:256: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp4wcbf1t4\\config\\workers.json' mode='r' encoding='utf-8'>
+  wk = json.load(open(os.path.join(ROOT, "config", "workers.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:239: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp4wcbf1t4\\runs\\approvals\\fixture-run-32cab1f6bc1a-2026-12-13T200000Z.json' mode='r' encoding='utf-8'>
+  recs = [json.load(open(os.path.join(d, f), encoding="utf-8")) for f in sorted(os.listdir(d))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:272: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp4wcbf1t4\\config\\allowlist.json' mode='r' encoding='utf-8'>
+  hosts = json.load(open(os.path.join(ROOT, "config", "allowlist.json")))["hosts"]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:328: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp4wcbf1t4\\runs\\fixture-run\\gate-check-proposal-2026-12-13T200000Z.json' mode='w' encoding='utf-8'>
+  json.dump(result, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:338: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp4wcbf1t4\\runs\\fixture-run\\approved-shortlist.md' mode='w' encoding='utf-8'>
+  open(os.path.join(d, "approved-shortlist.md"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:74: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp4wcbf1t4\\runs\\fixture-run\\proposal.json' mode='r' encoding='utf-8'>
+  q = json.load(open(path, encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:76: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp4wcbf1t4\\runs\\fixture-run\\proposal.json' mode='w' encoding='utf-8'>
+  json.dump(q, open(path, "w", encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp5asl56ic\\config/gate.json' mode='w' encoding='utf-8'>
+  json.dump({"attention_budget": 3, "expiry_hours": 24, "max_lookups": 15},
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:39: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp5asl56ic\\config/approvers.json' mode='w' encoding='utf-8'>
+  json.dump({"approvers": ["yudan"]}, open(os.path.join(self.root, "config/approvers.json"), "w"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:40: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp5asl56ic\\config/workers.json' mode='w' encoding='utf-8'>
+  json.dump({"A": [["greenhouse", "acme"]], "B": [["ashby", "beta"]]},
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:54: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp5asl56ic\\runs\\fixture-run\\worker-A.json' mode='w' encoding='utf-8'>
+  json.dump({"mode": "live", "boards": [{"system": sb[0], "board": sb[1], "fetched_at": "2026-12-13T19:00:00Z"}],
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:54: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp5asl56ic\\runs\\fixture-run\\worker-B.json' mode='w' encoding='utf-8'>
+  json.dump({"mode": "live", "boards": [{"system": sb[0], "board": sb[1], "fetched_at": "2026-12-13T19:00:00Z"}],
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:41: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp5asl56ic\\config\\gate.json' mode='r' encoding='utf-8'>
+  return json.load(open(os.path.join(ROOT, "config", "gate.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:132: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp5asl56ic\\config\\allowlist.json' mode='r' encoding='utf-8'>
+  hosts = json.load(open(os.path.join(ROOT, "config", "allowlist.json")))["hosts"]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp5asl56ic\\runs\\fixture-run\\worker-A.json' mode='r' encoding='utf-8'>
+  d = json.load(open(os.path.join(ROOT, "runs", run, f"worker-{w}.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp5asl56ic\\runs\\fixture-run\\worker-B.json' mode='r' encoding='utf-8'>
+  d = json.load(open(os.path.join(ROOT, "runs", run, f"worker-{w}.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:209: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp5asl56ic\\runs\\fixture-run\\proposal.json' mode='w' encoding='utf-8'>
+  json.dump(proposal, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpyke530gn\\config/gate.json' mode='w' encoding='utf-8'>
+  json.dump({"attention_budget": 3, "expiry_hours": 24, "max_lookups": 15},
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:39: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpyke530gn\\config/approvers.json' mode='w' encoding='utf-8'>
+  json.dump({"approvers": ["yudan"]}, open(os.path.join(self.root, "config/approvers.json"), "w"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:40: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpyke530gn\\config/workers.json' mode='w' encoding='utf-8'>
+  json.dump({"A": [["greenhouse", "acme"]], "B": [["ashby", "beta"]]},
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:54: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpyke530gn\\runs\\fixture-run\\worker-A.json' mode='w' encoding='utf-8'>
+  json.dump({"mode": "live", "boards": [{"system": sb[0], "board": sb[1], "fetched_at": "2026-12-13T19:00:00Z"}],
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:54: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpyke530gn\\runs\\fixture-run\\worker-B.json' mode='w' encoding='utf-8'>
+  json.dump({"mode": "live", "boards": [{"system": sb[0], "board": sb[1], "fetched_at": "2026-12-13T19:00:00Z"}],
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:41: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpyke530gn\\config\\gate.json' mode='r' encoding='utf-8'>
+  return json.load(open(os.path.join(ROOT, "config", "gate.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:132: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpyke530gn\\config\\allowlist.json' mode='r' encoding='utf-8'>
+  hosts = json.load(open(os.path.join(ROOT, "config", "allowlist.json")))["hosts"]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpyke530gn\\runs\\fixture-run\\worker-A.json' mode='r' encoding='utf-8'>
+  d = json.load(open(os.path.join(ROOT, "runs", run, f"worker-{w}.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpyke530gn\\runs\\fixture-run\\worker-B.json' mode='r' encoding='utf-8'>
+  d = json.load(open(os.path.join(ROOT, "runs", run, f"worker-{w}.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:209: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpyke530gn\\runs\\fixture-run\\proposal.json' mode='w' encoding='utf-8'>
+  json.dump(proposal, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp5hdl7d1l\\config/gate.json' mode='w' encoding='utf-8'>
+  json.dump({"attention_budget": 3, "expiry_hours": 24, "max_lookups": 15},
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:39: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp5hdl7d1l\\config/approvers.json' mode='w' encoding='utf-8'>
+  json.dump({"approvers": ["yudan"]}, open(os.path.join(self.root, "config/approvers.json"), "w"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:40: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp5hdl7d1l\\config/workers.json' mode='w' encoding='utf-8'>
+  json.dump({"A": [["greenhouse", "acme"]], "B": [["ashby", "beta"]]},
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:54: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp5hdl7d1l\\runs\\fixture-run\\worker-A.json' mode='w' encoding='utf-8'>
+  json.dump({"mode": "live", "boards": [{"system": sb[0], "board": sb[1], "fetched_at": "2026-12-13T19:00:00Z"}],
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:54: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp5hdl7d1l\\runs\\fixture-run\\worker-B.json' mode='w' encoding='utf-8'>
+  json.dump({"mode": "live", "boards": [{"system": sb[0], "board": sb[1], "fetched_at": "2026-12-13T19:00:00Z"}],
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:41: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp5hdl7d1l\\config\\gate.json' mode='r' encoding='utf-8'>
+  return json.load(open(os.path.join(ROOT, "config", "gate.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:132: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp5hdl7d1l\\config\\allowlist.json' mode='r' encoding='utf-8'>
+  hosts = json.load(open(os.path.join(ROOT, "config", "allowlist.json")))["hosts"]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp5hdl7d1l\\runs\\fixture-run\\worker-A.json' mode='r' encoding='utf-8'>
+  d = json.load(open(os.path.join(ROOT, "runs", run, f"worker-{w}.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp5hdl7d1l\\runs\\fixture-run\\worker-B.json' mode='r' encoding='utf-8'>
+  d = json.load(open(os.path.join(ROOT, "runs", run, f"worker-{w}.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:209: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp5hdl7d1l\\runs\\fixture-run\\proposal.json' mode='w' encoding='utf-8'>
+  json.dump(proposal, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpj7ravmqh\\config/gate.json' mode='w' encoding='utf-8'>
+  json.dump({"attention_budget": 3, "expiry_hours": 24, "max_lookups": 15},
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:39: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpj7ravmqh\\config/approvers.json' mode='w' encoding='utf-8'>
+  json.dump({"approvers": ["yudan"]}, open(os.path.join(self.root, "config/approvers.json"), "w"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:40: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpj7ravmqh\\config/workers.json' mode='w' encoding='utf-8'>
+  json.dump({"A": [["greenhouse", "acme"]], "B": [["ashby", "beta"]]},
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:54: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpj7ravmqh\\runs\\fixture-run\\worker-A.json' mode='w' encoding='utf-8'>
+  json.dump({"mode": "live", "boards": [{"system": sb[0], "board": sb[1], "fetched_at": "2026-12-13T19:00:00Z"}],
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:54: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpj7ravmqh\\runs\\fixture-run\\worker-B.json' mode='w' encoding='utf-8'>
+  json.dump({"mode": "live", "boards": [{"system": sb[0], "board": sb[1], "fetched_at": "2026-12-13T19:00:00Z"}],
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:41: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpj7ravmqh\\config\\gate.json' mode='r' encoding='utf-8'>
+  return json.load(open(os.path.join(ROOT, "config", "gate.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:132: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpj7ravmqh\\config\\allowlist.json' mode='r' encoding='utf-8'>
+  hosts = json.load(open(os.path.join(ROOT, "config", "allowlist.json")))["hosts"]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpj7ravmqh\\runs\\fixture-run\\worker-A.json' mode='r' encoding='utf-8'>
+  d = json.load(open(os.path.join(ROOT, "runs", run, f"worker-{w}.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpj7ravmqh\\runs\\fixture-run\\worker-B.json' mode='r' encoding='utf-8'>
+  d = json.load(open(os.path.join(ROOT, "runs", run, f"worker-{w}.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:209: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpj7ravmqh\\runs\\fixture-run\\proposal.json' mode='w' encoding='utf-8'>
+  json.dump(proposal, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp0di4ek9n\\config/gate.json' mode='w' encoding='utf-8'>
+  json.dump({"attention_budget": 3, "expiry_hours": 24, "max_lookups": 15},
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:39: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp0di4ek9n\\config/approvers.json' mode='w' encoding='utf-8'>
+  json.dump({"approvers": ["yudan"]}, open(os.path.join(self.root, "config/approvers.json"), "w"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:40: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp0di4ek9n\\config/workers.json' mode='w' encoding='utf-8'>
+  json.dump({"A": [["greenhouse", "acme"]], "B": [["ashby", "beta"]]},
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:54: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp0di4ek9n\\runs\\fixture-run\\worker-A.json' mode='w' encoding='utf-8'>
+  json.dump({"mode": "live", "boards": [{"system": sb[0], "board": sb[1], "fetched_at": "2026-12-13T19:00:00Z"}],
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:54: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp0di4ek9n\\runs\\fixture-run\\worker-B.json' mode='w' encoding='utf-8'>
+  json.dump({"mode": "live", "boards": [{"system": sb[0], "board": sb[1], "fetched_at": "2026-12-13T19:00:00Z"}],
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:41: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp0di4ek9n\\config\\gate.json' mode='r' encoding='utf-8'>
+  return json.load(open(os.path.join(ROOT, "config", "gate.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:132: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp0di4ek9n\\config\\allowlist.json' mode='r' encoding='utf-8'>
+  hosts = json.load(open(os.path.join(ROOT, "config", "allowlist.json")))["hosts"]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp0di4ek9n\\runs\\fixture-run\\worker-A.json' mode='r' encoding='utf-8'>
+  d = json.load(open(os.path.join(ROOT, "runs", run, f"worker-{w}.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp0di4ek9n\\runs\\fixture-run\\worker-B.json' mode='r' encoding='utf-8'>
+  d = json.load(open(os.path.join(ROOT, "runs", run, f"worker-{w}.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:209: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp0di4ek9n\\runs\\fixture-run\\proposal.json' mode='w' encoding='utf-8'>
+  json.dump(proposal, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp_m3j9cc6\\config/gate.json' mode='w' encoding='utf-8'>
+  json.dump({"attention_budget": 3, "expiry_hours": 24, "max_lookups": 15},
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:39: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp_m3j9cc6\\config/approvers.json' mode='w' encoding='utf-8'>
+  json.dump({"approvers": ["yudan"]}, open(os.path.join(self.root, "config/approvers.json"), "w"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:40: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp_m3j9cc6\\config/workers.json' mode='w' encoding='utf-8'>
+  json.dump({"A": [["greenhouse", "acme"]], "B": [["ashby", "beta"]]},
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:54: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp_m3j9cc6\\runs\\fixture-run\\worker-A.json' mode='w' encoding='utf-8'>
+  json.dump({"mode": "live", "boards": [{"system": sb[0], "board": sb[1], "fetched_at": "2026-12-13T19:00:00Z"}],
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:54: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp_m3j9cc6\\runs\\fixture-run\\worker-B.json' mode='w' encoding='utf-8'>
+  json.dump({"mode": "live", "boards": [{"system": sb[0], "board": sb[1], "fetched_at": "2026-12-13T19:00:00Z"}],
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:41: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp_m3j9cc6\\config\\gate.json' mode='r' encoding='utf-8'>
+  return json.load(open(os.path.join(ROOT, "config", "gate.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:132: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp_m3j9cc6\\config\\allowlist.json' mode='r' encoding='utf-8'>
+  hosts = json.load(open(os.path.join(ROOT, "config", "allowlist.json")))["hosts"]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp_m3j9cc6\\runs\\fixture-run\\worker-A.json' mode='r' encoding='utf-8'>
+  d = json.load(open(os.path.join(ROOT, "runs", run, f"worker-{w}.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp_m3j9cc6\\runs\\fixture-run\\worker-B.json' mode='r' encoding='utf-8'>
+  d = json.load(open(os.path.join(ROOT, "runs", run, f"worker-{w}.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:209: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp_m3j9cc6\\runs\\fixture-run\\proposal.json' mode='w' encoding='utf-8'>
+  json.dump(proposal, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:215: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp_m3j9cc6\\runs\\fixture-run\\proposal.json' mode='r' encoding='utf-8'>
+  p = json.load(open(proposal_path, encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:45: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp_m3j9cc6\\config\\approvers.json' mode='r' encoding='utf-8'>
+  return set(json.load(open(os.path.join(ROOT, "config", "approvers.json"), encoding="utf-8"))["approvers"])
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:231: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp_m3j9cc6\\runs\\approvals\\fixture-run-32cab1f6bc1a-2026-12-13T200000Z.json' mode='w' encoding='utf-8'>
+  json.dump(rec, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:251: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp_m3j9cc6\\runs\\fixture-run\\proposal.json' mode='r' encoding='utf-8'>
+  p = json.load(open(proposal_path, encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:256: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp_m3j9cc6\\config\\workers.json' mode='r' encoding='utf-8'>
+  wk = json.load(open(os.path.join(ROOT, "config", "workers.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:239: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp_m3j9cc6\\runs\\approvals\\fixture-run-32cab1f6bc1a-2026-12-13T200000Z.json' mode='r' encoding='utf-8'>
+  recs = [json.load(open(os.path.join(d, f), encoding="utf-8")) for f in sorted(os.listdir(d))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:272: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp_m3j9cc6\\config\\allowlist.json' mode='r' encoding='utf-8'>
+  hosts = json.load(open(os.path.join(ROOT, "config", "allowlist.json")))["hosts"]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:328: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp_m3j9cc6\\runs\\fixture-run\\gate-check-proposal-2026-12-14T200000Z.json' mode='w' encoding='utf-8'>
+  json.dump(result, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpdvf8scgo\\config/gate.json' mode='w' encoding='utf-8'>
+  json.dump({"attention_budget": 3, "expiry_hours": 24, "max_lookups": 15},
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:39: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpdvf8scgo\\config/approvers.json' mode='w' encoding='utf-8'>
+  json.dump({"approvers": ["yudan"]}, open(os.path.join(self.root, "config/approvers.json"), "w"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:40: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpdvf8scgo\\config/workers.json' mode='w' encoding='utf-8'>
+  json.dump({"A": [["greenhouse", "acme"]], "B": [["ashby", "beta"]]},
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:54: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpdvf8scgo\\runs\\fixture-run\\worker-A.json' mode='w' encoding='utf-8'>
+  json.dump({"mode": "live", "boards": [{"system": sb[0], "board": sb[1], "fetched_at": "2026-12-13T19:00:00Z"}],
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:54: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpdvf8scgo\\runs\\fixture-run\\worker-B.json' mode='w' encoding='utf-8'>
+  json.dump({"mode": "live", "boards": [{"system": sb[0], "board": sb[1], "fetched_at": "2026-12-13T19:00:00Z"}],
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:41: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpdvf8scgo\\config\\gate.json' mode='r' encoding='utf-8'>
+  return json.load(open(os.path.join(ROOT, "config", "gate.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:132: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpdvf8scgo\\config\\allowlist.json' mode='r' encoding='utf-8'>
+  hosts = json.load(open(os.path.join(ROOT, "config", "allowlist.json")))["hosts"]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpdvf8scgo\\runs\\fixture-run\\worker-A.json' mode='r' encoding='utf-8'>
+  d = json.load(open(os.path.join(ROOT, "runs", run, f"worker-{w}.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpdvf8scgo\\runs\\fixture-run\\worker-B.json' mode='r' encoding='utf-8'>
+  d = json.load(open(os.path.join(ROOT, "runs", run, f"worker-{w}.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:209: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpdvf8scgo\\runs\\fixture-run\\proposal.json' mode='w' encoding='utf-8'>
+  json.dump(proposal, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:215: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpdvf8scgo\\runs\\fixture-run\\proposal.json' mode='r' encoding='utf-8'>
+  p = json.load(open(proposal_path, encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:45: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpdvf8scgo\\config\\approvers.json' mode='r' encoding='utf-8'>
+  return set(json.load(open(os.path.join(ROOT, "config", "approvers.json"), encoding="utf-8"))["approvers"])
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:231: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpdvf8scgo\\runs\\approvals\\fixture-run-32cab1f6bc1a-2026-12-13T200000Z.json' mode='w' encoding='utf-8'>
+  json.dump(rec, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:178: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpdvf8scgo\\runs/approvals/revoked.json' mode='w' encoding='utf-8'>
+  json.dump([p["fingerprint"][:12]], open(os.path.join(self.root, "runs/approvals/revoked.json"), "w"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:251: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpdvf8scgo\\runs\\fixture-run\\proposal.json' mode='r' encoding='utf-8'>
+  p = json.load(open(proposal_path, encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:256: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpdvf8scgo\\config\\workers.json' mode='r' encoding='utf-8'>
+  wk = json.load(open(os.path.join(ROOT, "config", "workers.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:239: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpdvf8scgo\\runs\\approvals\\fixture-run-32cab1f6bc1a-2026-12-13T200000Z.json' mode='r' encoding='utf-8'>
+  recs = [json.load(open(os.path.join(d, f), encoding="utf-8")) for f in sorted(os.listdir(d))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:272: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpdvf8scgo\\config\\allowlist.json' mode='r' encoding='utf-8'>
+  hosts = json.load(open(os.path.join(ROOT, "config", "allowlist.json")))["hosts"]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:246: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpdvf8scgo\\runs\\approvals\\revoked.json' mode='r' encoding='utf-8'>
+  return set(json.load(open(p, encoding="utf-8"))) if os.path.exists(p) else set()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:328: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpdvf8scgo\\runs\\fixture-run\\gate-check-proposal-2026-12-13T200000Z.json' mode='w' encoding='utf-8'>
+  json.dump(result, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpjpnzmxme\\config/gate.json' mode='w' encoding='utf-8'>
+  json.dump({"attention_budget": 3, "expiry_hours": 24, "max_lookups": 15},
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:39: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpjpnzmxme\\config/approvers.json' mode='w' encoding='utf-8'>
+  json.dump({"approvers": ["yudan"]}, open(os.path.join(self.root, "config/approvers.json"), "w"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:40: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpjpnzmxme\\config/workers.json' mode='w' encoding='utf-8'>
+  json.dump({"A": [["greenhouse", "acme"]], "B": [["ashby", "beta"]]},
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:54: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpjpnzmxme\\runs\\fixture-run\\worker-A.json' mode='w' encoding='utf-8'>
+  json.dump({"mode": "live", "boards": [{"system": sb[0], "board": sb[1], "fetched_at": "2026-12-13T19:00:00Z"}],
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:54: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpjpnzmxme\\runs\\fixture-run\\worker-B.json' mode='w' encoding='utf-8'>
+  json.dump({"mode": "live", "boards": [{"system": sb[0], "board": sb[1], "fetched_at": "2026-12-13T19:00:00Z"}],
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpzb8f2pup\\config/gate.json' mode='w' encoding='utf-8'>
+  json.dump({"attention_budget": 3, "expiry_hours": 24, "max_lookups": 15},
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:39: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpzb8f2pup\\config/approvers.json' mode='w' encoding='utf-8'>
+  json.dump({"approvers": ["yudan"]}, open(os.path.join(self.root, "config/approvers.json"), "w"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:40: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpzb8f2pup\\config/workers.json' mode='w' encoding='utf-8'>
+  json.dump({"A": [["greenhouse", "acme"]], "B": [["ashby", "beta"]]},
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:54: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpzb8f2pup\\runs\\fixture-run\\worker-A.json' mode='w' encoding='utf-8'>
+  json.dump({"mode": "live", "boards": [{"system": sb[0], "board": sb[1], "fetched_at": "2026-12-13T19:00:00Z"}],
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:54: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpzb8f2pup\\runs\\fixture-run\\worker-B.json' mode='w' encoding='utf-8'>
+  json.dump({"mode": "live", "boards": [{"system": sb[0], "board": sb[1], "fetched_at": "2026-12-13T19:00:00Z"}],
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:41: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpzb8f2pup\\config\\gate.json' mode='r' encoding='utf-8'>
+  return json.load(open(os.path.join(ROOT, "config", "gate.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:132: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpzb8f2pup\\config\\allowlist.json' mode='r' encoding='utf-8'>
+  hosts = json.load(open(os.path.join(ROOT, "config", "allowlist.json")))["hosts"]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpzb8f2pup\\runs\\fixture-run\\worker-A.json' mode='r' encoding='utf-8'>
+  d = json.load(open(os.path.join(ROOT, "runs", run, f"worker-{w}.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpzb8f2pup\\runs\\fixture-run\\worker-B.json' mode='r' encoding='utf-8'>
+  d = json.load(open(os.path.join(ROOT, "runs", run, f"worker-{w}.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:209: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpzb8f2pup\\runs\\fixture-run\\proposal.json' mode='w' encoding='utf-8'>
+  json.dump(proposal, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:215: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpzb8f2pup\\runs\\fixture-run\\proposal.json' mode='r' encoding='utf-8'>
+  p = json.load(open(proposal_path, encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:45: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpzb8f2pup\\config\\approvers.json' mode='r' encoding='utf-8'>
+  return set(json.load(open(os.path.join(ROOT, "config", "approvers.json"), encoding="utf-8"))["approvers"])
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:231: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpzb8f2pup\\runs\\approvals\\fixture-run-32cab1f6bc1a-2026-12-13T200000Z.json' mode='w' encoding='utf-8'>
+  json.dump(rec, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:168: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpzb8f2pup\\runs\\fixture-run\\proposal.json' mode='r' encoding='utf-8'>
+  q = json.load(open(path, encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:170: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpzb8f2pup\\runs\\fixture-run\\proposal.json' mode='w' encoding='utf-8'>
+  json.dump(q, open(path, "w", encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:251: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpzb8f2pup\\runs\\fixture-run\\proposal.json' mode='r' encoding='utf-8'>
+  p = json.load(open(proposal_path, encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:256: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpzb8f2pup\\config\\workers.json' mode='r' encoding='utf-8'>
+  wk = json.load(open(os.path.join(ROOT, "config", "workers.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:239: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpzb8f2pup\\runs\\approvals\\fixture-run-32cab1f6bc1a-2026-12-13T200000Z.json' mode='r' encoding='utf-8'>
+  recs = [json.load(open(os.path.join(d, f), encoding="utf-8")) for f in sorted(os.listdir(d))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:272: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpzb8f2pup\\config\\allowlist.json' mode='r' encoding='utf-8'>
+  hosts = json.load(open(os.path.join(ROOT, "config", "allowlist.json")))["hosts"]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:328: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpzb8f2pup\\runs\\fixture-run\\gate-check-proposal-2026-12-13T200000Z.json' mode='w' encoding='utf-8'>
+  json.dump(result, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpjbypm5p_\\config/gate.json' mode='w' encoding='utf-8'>
+  json.dump({"attention_budget": 3, "expiry_hours": 24, "max_lookups": 15},
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:39: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpjbypm5p_\\config/approvers.json' mode='w' encoding='utf-8'>
+  json.dump({"approvers": ["yudan"]}, open(os.path.join(self.root, "config/approvers.json"), "w"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:40: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpjbypm5p_\\config/workers.json' mode='w' encoding='utf-8'>
+  json.dump({"A": [["greenhouse", "acme"]], "B": [["ashby", "beta"]]},
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:54: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpjbypm5p_\\runs\\fixture-run\\worker-A.json' mode='w' encoding='utf-8'>
+  json.dump({"mode": "live", "boards": [{"system": sb[0], "board": sb[1], "fetched_at": "2026-12-13T19:00:00Z"}],
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:54: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpjbypm5p_\\runs\\fixture-run\\worker-B.json' mode='w' encoding='utf-8'>
+  json.dump({"mode": "live", "boards": [{"system": sb[0], "board": sb[1], "fetched_at": "2026-12-13T19:00:00Z"}],
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:41: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpjbypm5p_\\config\\gate.json' mode='r' encoding='utf-8'>
+  return json.load(open(os.path.join(ROOT, "config", "gate.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:132: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpjbypm5p_\\config\\allowlist.json' mode='r' encoding='utf-8'>
+  hosts = json.load(open(os.path.join(ROOT, "config", "allowlist.json")))["hosts"]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpjbypm5p_\\runs\\fixture-run\\worker-A.json' mode='r' encoding='utf-8'>
+  d = json.load(open(os.path.join(ROOT, "runs", run, f"worker-{w}.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpjbypm5p_\\runs\\fixture-run\\worker-B.json' mode='r' encoding='utf-8'>
+  d = json.load(open(os.path.join(ROOT, "runs", run, f"worker-{w}.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:209: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpjbypm5p_\\runs\\fixture-run\\proposal.json' mode='w' encoding='utf-8'>
+  json.dump(proposal, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpis58_cxa\\config/gate.json' mode='w' encoding='utf-8'>
+  json.dump({"attention_budget": 3, "expiry_hours": 24, "max_lookups": 15},
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:39: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpis58_cxa\\config/approvers.json' mode='w' encoding='utf-8'>
+  json.dump({"approvers": ["yudan"]}, open(os.path.join(self.root, "config/approvers.json"), "w"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:40: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpis58_cxa\\config/workers.json' mode='w' encoding='utf-8'>
+  json.dump({"A": [["greenhouse", "acme"]], "B": [["ashby", "beta"]]},
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:54: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpis58_cxa\\runs\\fixture-run\\worker-A.json' mode='w' encoding='utf-8'>
+  json.dump({"mode": "live", "boards": [{"system": sb[0], "board": sb[1], "fetched_at": "2026-12-13T19:00:00Z"}],
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:54: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpis58_cxa\\runs\\fixture-run\\worker-B.json' mode='w' encoding='utf-8'>
+  json.dump({"mode": "live", "boards": [{"system": sb[0], "board": sb[1], "fetched_at": "2026-12-13T19:00:00Z"}],
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:41: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpis58_cxa\\config\\gate.json' mode='r' encoding='utf-8'>
+  return json.load(open(os.path.join(ROOT, "config", "gate.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:132: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpis58_cxa\\config\\allowlist.json' mode='r' encoding='utf-8'>
+  hosts = json.load(open(os.path.join(ROOT, "config", "allowlist.json")))["hosts"]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpis58_cxa\\runs\\fixture-run\\worker-A.json' mode='r' encoding='utf-8'>
+  d = json.load(open(os.path.join(ROOT, "runs", run, f"worker-{w}.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpis58_cxa\\runs\\fixture-run\\worker-B.json' mode='r' encoding='utf-8'>
+  d = json.load(open(os.path.join(ROOT, "runs", run, f"worker-{w}.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:209: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpis58_cxa\\runs\\fixture-run\\proposal.json' mode='w' encoding='utf-8'>
+  json.dump(proposal, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:158: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpis58_cxa\\runs\\fixture-run\\proposal.json' mode='r' encoding='utf-8'>
+  q = json.load(open(path, encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:160: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpis58_cxa\\runs\\fixture-run\\proposal.json' mode='w' encoding='utf-8'>
+  json.dump(q, open(path, "w", encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:251: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpis58_cxa\\runs\\fixture-run\\proposal.json' mode='r' encoding='utf-8'>
+  p = json.load(open(proposal_path, encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:256: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpis58_cxa\\config\\workers.json' mode='r' encoding='utf-8'>
+  wk = json.load(open(os.path.join(ROOT, "config", "workers.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:272: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpis58_cxa\\config\\allowlist.json' mode='r' encoding='utf-8'>
+  hosts = json.load(open(os.path.join(ROOT, "config", "allowlist.json")))["hosts"]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:328: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpis58_cxa\\runs\\fixture-run\\gate-check-proposal-2026-12-13T200000Z.json' mode='w' encoding='utf-8'>
+  json.dump(result, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpsxst0u99\\config/gate.json' mode='w' encoding='utf-8'>
+  json.dump({"attention_budget": 3, "expiry_hours": 24, "max_lookups": 15},
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:39: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpsxst0u99\\config/approvers.json' mode='w' encoding='utf-8'>
+  json.dump({"approvers": ["yudan"]}, open(os.path.join(self.root, "config/approvers.json"), "w"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:40: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpsxst0u99\\config/workers.json' mode='w' encoding='utf-8'>
+  json.dump({"A": [["greenhouse", "acme"]], "B": [["ashby", "beta"]]},
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:54: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpsxst0u99\\runs\\fixture-run\\worker-A.json' mode='w' encoding='utf-8'>
+  json.dump({"mode": "live", "boards": [{"system": sb[0], "board": sb[1], "fetched_at": "2026-12-13T19:00:00Z"}],
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:54: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpsxst0u99\\runs\\fixture-run\\worker-B.json' mode='w' encoding='utf-8'>
+  json.dump({"mode": "live", "boards": [{"system": sb[0], "board": sb[1], "fetched_at": "2026-12-13T19:00:00Z"}],
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:41: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpsxst0u99\\config\\gate.json' mode='r' encoding='utf-8'>
+  return json.load(open(os.path.join(ROOT, "config", "gate.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:132: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpsxst0u99\\config\\allowlist.json' mode='r' encoding='utf-8'>
+  hosts = json.load(open(os.path.join(ROOT, "config", "allowlist.json")))["hosts"]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpsxst0u99\\runs\\fixture-run\\worker-A.json' mode='r' encoding='utf-8'>
+  d = json.load(open(os.path.join(ROOT, "runs", run, f"worker-{w}.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpsxst0u99\\runs\\fixture-run\\worker-B.json' mode='r' encoding='utf-8'>
+  d = json.load(open(os.path.join(ROOT, "runs", run, f"worker-{w}.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:209: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpsxst0u99\\runs\\fixture-run\\proposal.json' mode='w' encoding='utf-8'>
+  json.dump(proposal, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:251: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpsxst0u99\\runs\\fixture-run\\proposal.json' mode='r' encoding='utf-8'>
+  p = json.load(open(proposal_path, encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:256: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpsxst0u99\\config\\workers.json' mode='r' encoding='utf-8'>
+  wk = json.load(open(os.path.join(ROOT, "config", "workers.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:272: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpsxst0u99\\config\\allowlist.json' mode='r' encoding='utf-8'>
+  hosts = json.load(open(os.path.join(ROOT, "config", "allowlist.json")))["hosts"]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:328: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpsxst0u99\\runs\\fixture-run\\gate-check-proposal-2026-12-13T200000Z.json' mode='w' encoding='utf-8'>
+  json.dump(result, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp0ewcvdsz\\config/gate.json' mode='w' encoding='utf-8'>
+  json.dump({"attention_budget": 3, "expiry_hours": 24, "max_lookups": 15},
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:39: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp0ewcvdsz\\config/approvers.json' mode='w' encoding='utf-8'>
+  json.dump({"approvers": ["yudan"]}, open(os.path.join(self.root, "config/approvers.json"), "w"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:40: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp0ewcvdsz\\config/workers.json' mode='w' encoding='utf-8'>
+  json.dump({"A": [["greenhouse", "acme"]], "B": [["ashby", "beta"]]},
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:54: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp0ewcvdsz\\runs\\fixture-run\\worker-A.json' mode='w' encoding='utf-8'>
+  json.dump({"mode": "live", "boards": [{"system": sb[0], "board": sb[1], "fetched_at": "2026-12-13T19:00:00Z"}],
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:54: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp0ewcvdsz\\runs\\fixture-run\\worker-B.json' mode='w' encoding='utf-8'>
+  json.dump({"mode": "live", "boards": [{"system": sb[0], "board": sb[1], "fetched_at": "2026-12-13T19:00:00Z"}],
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:41: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp0ewcvdsz\\config\\gate.json' mode='r' encoding='utf-8'>
+  return json.load(open(os.path.join(ROOT, "config", "gate.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:132: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp0ewcvdsz\\config\\allowlist.json' mode='r' encoding='utf-8'>
+  hosts = json.load(open(os.path.join(ROOT, "config", "allowlist.json")))["hosts"]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp0ewcvdsz\\runs\\fixture-run\\worker-A.json' mode='r' encoding='utf-8'>
+  d = json.load(open(os.path.join(ROOT, "runs", run, f"worker-{w}.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp0ewcvdsz\\runs\\fixture-run\\worker-B.json' mode='r' encoding='utf-8'>
+  d = json.load(open(os.path.join(ROOT, "runs", run, f"worker-{w}.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:209: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp0ewcvdsz\\runs\\fixture-run\\proposal.json' mode='w' encoding='utf-8'>
+  json.dump(proposal, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpf8v7ez81\\config/gate.json' mode='w' encoding='utf-8'>
+  json.dump({"attention_budget": 3, "expiry_hours": 24, "max_lookups": 15},
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:39: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpf8v7ez81\\config/approvers.json' mode='w' encoding='utf-8'>
+  json.dump({"approvers": ["yudan"]}, open(os.path.join(self.root, "config/approvers.json"), "w"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:40: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpf8v7ez81\\config/workers.json' mode='w' encoding='utf-8'>
+  json.dump({"A": [["greenhouse", "acme"]], "B": [["ashby", "beta"]]},
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:54: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpf8v7ez81\\runs\\fixture-run\\worker-A.json' mode='w' encoding='utf-8'>
+  json.dump({"mode": "live", "boards": [{"system": sb[0], "board": sb[1], "fetched_at": "2026-12-13T19:00:00Z"}],
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:54: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpf8v7ez81\\runs\\fixture-run\\worker-B.json' mode='w' encoding='utf-8'>
+  json.dump({"mode": "live", "boards": [{"system": sb[0], "board": sb[1], "fetched_at": "2026-12-13T19:00:00Z"}],
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:41: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpf8v7ez81\\config\\gate.json' mode='r' encoding='utf-8'>
+  return json.load(open(os.path.join(ROOT, "config", "gate.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:132: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpf8v7ez81\\config\\allowlist.json' mode='r' encoding='utf-8'>
+  hosts = json.load(open(os.path.join(ROOT, "config", "allowlist.json")))["hosts"]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpf8v7ez81\\runs\\fixture-run\\worker-A.json' mode='r' encoding='utf-8'>
+  d = json.load(open(os.path.join(ROOT, "runs", run, f"worker-{w}.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpf8v7ez81\\runs\\fixture-run\\worker-B.json' mode='r' encoding='utf-8'>
+  d = json.load(open(os.path.join(ROOT, "runs", run, f"worker-{w}.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:209: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpf8v7ez81\\runs\\fixture-run\\proposal.json' mode='w' encoding='utf-8'>
+  json.dump(proposal, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:215: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpf8v7ez81\\runs\\fixture-run\\proposal.json' mode='r' encoding='utf-8'>
+  p = json.load(open(proposal_path, encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:45: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpf8v7ez81\\config\\approvers.json' mode='r' encoding='utf-8'>
+  return set(json.load(open(os.path.join(ROOT, "config", "approvers.json"), encoding="utf-8"))["approvers"])
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:231: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpf8v7ez81\\runs\\approvals\\fixture-run-32cab1f6bc1a-2026-12-13T200000Z.json' mode='w' encoding='utf-8'>
+  json.dump(rec, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:251: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpf8v7ez81\\runs\\fixture-run\\proposal.json' mode='r' encoding='utf-8'>
+  p = json.load(open(proposal_path, encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:256: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpf8v7ez81\\config\\workers.json' mode='r' encoding='utf-8'>
+  wk = json.load(open(os.path.join(ROOT, "config", "workers.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:239: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpf8v7ez81\\runs\\approvals\\fixture-run-32cab1f6bc1a-2026-12-13T200000Z.json' mode='r' encoding='utf-8'>
+  recs = [json.load(open(os.path.join(d, f), encoding="utf-8")) for f in sorted(os.listdir(d))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:272: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpf8v7ez81\\config\\allowlist.json' mode='r' encoding='utf-8'>
+  hosts = json.load(open(os.path.join(ROOT, "config", "allowlist.json")))["hosts"]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:328: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpf8v7ez81\\runs\\fixture-run\\gate-check-proposal-2026-12-13T200000Z.json' mode='w' encoding='utf-8'>
+  json.dump(result, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp3b1v4yw8\\config/gate.json' mode='w' encoding='utf-8'>
+  json.dump({"attention_budget": 3, "expiry_hours": 24, "max_lookups": 15},
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:39: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp3b1v4yw8\\config/approvers.json' mode='w' encoding='utf-8'>
+  json.dump({"approvers": ["yudan"]}, open(os.path.join(self.root, "config/approvers.json"), "w"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:40: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp3b1v4yw8\\config/workers.json' mode='w' encoding='utf-8'>
+  json.dump({"A": [["greenhouse", "acme"]], "B": [["ashby", "beta"]]},
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:54: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp3b1v4yw8\\runs\\fixture-run\\worker-A.json' mode='w' encoding='utf-8'>
+  json.dump({"mode": "live", "boards": [{"system": sb[0], "board": sb[1], "fetched_at": "2026-12-13T19:00:00Z"}],
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:54: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp3b1v4yw8\\runs\\fixture-run\\worker-B.json' mode='w' encoding='utf-8'>
+  json.dump({"mode": "live", "boards": [{"system": sb[0], "board": sb[1], "fetched_at": "2026-12-13T19:00:00Z"}],
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:41: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp3b1v4yw8\\config\\gate.json' mode='r' encoding='utf-8'>
+  return json.load(open(os.path.join(ROOT, "config", "gate.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:132: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp3b1v4yw8\\config\\allowlist.json' mode='r' encoding='utf-8'>
+  hosts = json.load(open(os.path.join(ROOT, "config", "allowlist.json")))["hosts"]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp3b1v4yw8\\runs\\fixture-run\\worker-A.json' mode='r' encoding='utf-8'>
+  d = json.load(open(os.path.join(ROOT, "runs", run, f"worker-{w}.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp3b1v4yw8\\runs\\fixture-run\\worker-B.json' mode='r' encoding='utf-8'>
+  d = json.load(open(os.path.join(ROOT, "runs", run, f"worker-{w}.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:209: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp3b1v4yw8\\runs\\fixture-run\\proposal.json' mode='w' encoding='utf-8'>
+  json.dump(proposal, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:215: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp3b1v4yw8\\runs\\fixture-run\\proposal.json' mode='r' encoding='utf-8'>
+  p = json.load(open(proposal_path, encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:45: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp3b1v4yw8\\config\\approvers.json' mode='r' encoding='utf-8'>
+  return set(json.load(open(os.path.join(ROOT, "config", "approvers.json"), encoding="utf-8"))["approvers"])
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:231: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp3b1v4yw8\\runs\\approvals\\fixture-run-32cab1f6bc1a-2026-12-13T200000Z.json' mode='w' encoding='utf-8'>
+  json.dump(rec, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:251: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp3b1v4yw8\\runs\\fixture-run\\proposal.json' mode='r' encoding='utf-8'>
+  p = json.load(open(proposal_path, encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:256: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp3b1v4yw8\\config\\workers.json' mode='r' encoding='utf-8'>
+  wk = json.load(open(os.path.join(ROOT, "config", "workers.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:239: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp3b1v4yw8\\runs\\approvals\\fixture-run-32cab1f6bc1a-2026-12-13T200000Z.json' mode='r' encoding='utf-8'>
+  recs = [json.load(open(os.path.join(d, f), encoding="utf-8")) for f in sorted(os.listdir(d))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:272: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp3b1v4yw8\\config\\allowlist.json' mode='r' encoding='utf-8'>
+  hosts = json.load(open(os.path.join(ROOT, "config", "allowlist.json")))["hosts"]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:328: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp3b1v4yw8\\runs\\fixture-run\\gate-check-proposal-2026-12-13T210000Z.json' mode='w' encoding='utf-8'>
+  json.dump(result, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:231: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp3b1v4yw8\\runs\\approvals\\fixture-run-32cab1f6bc1a-2026-12-13T200100Z.json' mode='w' encoding='utf-8'>
+  json.dump(rec, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:239: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp3b1v4yw8\\runs\\approvals\\fixture-run-32cab1f6bc1a-2026-12-13T200100Z.json' mode='r' encoding='utf-8'>
+  recs = [json.load(open(os.path.join(d, f), encoding="utf-8")) for f in sorted(os.listdir(d))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:231: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp3b1v4yw8\\runs\\approvals\\fixture-run-32cab1f6bc1a-2026-12-13T200200Z.json' mode='w' encoding='utf-8'>
+  json.dump(rec, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:239: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp3b1v4yw8\\runs\\approvals\\fixture-run-32cab1f6bc1a-2026-12-13T200200Z.json' mode='r' encoding='utf-8'>
+  recs = [json.load(open(os.path.join(d, f), encoding="utf-8")) for f in sorted(os.listdir(d))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpqx__v8mj\\config/gate.json' mode='w' encoding='utf-8'>
+  json.dump({"attention_budget": 3, "expiry_hours": 24, "max_lookups": 15},
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:39: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpqx__v8mj\\config/approvers.json' mode='w' encoding='utf-8'>
+  json.dump({"approvers": ["yudan"]}, open(os.path.join(self.root, "config/approvers.json"), "w"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:40: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpqx__v8mj\\config/workers.json' mode='w' encoding='utf-8'>
+  json.dump({"A": [["greenhouse", "acme"]], "B": [["ashby", "beta"]]},
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:54: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpqx__v8mj\\runs\\fixture-run\\worker-A.json' mode='w' encoding='utf-8'>
+  json.dump({"mode": "live", "boards": [{"system": sb[0], "board": sb[1], "fetched_at": "2026-12-13T19:00:00Z"}],
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:54: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpqx__v8mj\\runs\\fixture-run\\worker-B.json' mode='w' encoding='utf-8'>
+  json.dump({"mode": "live", "boards": [{"system": sb[0], "board": sb[1], "fetched_at": "2026-12-13T19:00:00Z"}],
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:41: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpqx__v8mj\\config\\gate.json' mode='r' encoding='utf-8'>
+  return json.load(open(os.path.join(ROOT, "config", "gate.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:132: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpqx__v8mj\\config\\allowlist.json' mode='r' encoding='utf-8'>
+  hosts = json.load(open(os.path.join(ROOT, "config", "allowlist.json")))["hosts"]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpqx__v8mj\\runs\\fixture-run\\worker-A.json' mode='r' encoding='utf-8'>
+  d = json.load(open(os.path.join(ROOT, "runs", run, f"worker-{w}.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpqx__v8mj\\runs\\fixture-run\\worker-B.json' mode='r' encoding='utf-8'>
+  d = json.load(open(os.path.join(ROOT, "runs", run, f"worker-{w}.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:209: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpqx__v8mj\\runs\\fixture-run\\proposal.json' mode='w' encoding='utf-8'>
+  json.dump(proposal, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:215: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpqx__v8mj\\runs\\fixture-run\\proposal.json' mode='r' encoding='utf-8'>
+  p = json.load(open(proposal_path, encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:45: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpqx__v8mj\\config\\approvers.json' mode='r' encoding='utf-8'>
+  return set(json.load(open(os.path.join(ROOT, "config", "approvers.json"), encoding="utf-8"))["approvers"])
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:231: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpqx__v8mj\\runs\\approvals\\fixture-run-32cab1f6bc1a-2026-12-13T200000Z.json' mode='w' encoding='utf-8'>
+  json.dump(rec, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:116: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpqx__v8mj\\runs/approvals/revoked.json' mode='w' encoding='utf-8'>
+  json.dump([p["fingerprint"]], open(os.path.join(self.root, "runs/approvals/revoked.json"), "w"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:251: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpqx__v8mj\\runs\\fixture-run\\proposal.json' mode='r' encoding='utf-8'>
+  p = json.load(open(proposal_path, encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:256: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpqx__v8mj\\config\\workers.json' mode='r' encoding='utf-8'>
+  wk = json.load(open(os.path.join(ROOT, "config", "workers.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:239: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpqx__v8mj\\runs\\approvals\\fixture-run-32cab1f6bc1a-2026-12-13T200000Z.json' mode='r' encoding='utf-8'>
+  recs = [json.load(open(os.path.join(d, f), encoding="utf-8")) for f in sorted(os.listdir(d))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:272: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpqx__v8mj\\config\\allowlist.json' mode='r' encoding='utf-8'>
+  hosts = json.load(open(os.path.join(ROOT, "config", "allowlist.json")))["hosts"]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:246: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpqx__v8mj\\runs\\approvals\\revoked.json' mode='r' encoding='utf-8'>
+  return set(json.load(open(p, encoding="utf-8"))) if os.path.exists(p) else set()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:328: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpqx__v8mj\\runs\\fixture-run\\gate-check-proposal-2026-12-13T200000Z.json' mode='w' encoding='utf-8'>
+  json.dump(result, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpzigg4uf4\\config/gate.json' mode='w' encoding='utf-8'>
+  json.dump({"attention_budget": 3, "expiry_hours": 24, "max_lookups": 15},
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:39: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpzigg4uf4\\config/approvers.json' mode='w' encoding='utf-8'>
+  json.dump({"approvers": ["yudan"]}, open(os.path.join(self.root, "config/approvers.json"), "w"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:40: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpzigg4uf4\\config/workers.json' mode='w' encoding='utf-8'>
+  json.dump({"A": [["greenhouse", "acme"]], "B": [["ashby", "beta"]]},
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:54: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpzigg4uf4\\runs\\fixture-run\\worker-A.json' mode='w' encoding='utf-8'>
+  json.dump({"mode": "live", "boards": [{"system": sb[0], "board": sb[1], "fetched_at": "2026-12-13T19:00:00Z"}],
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_approval_gate.py:54: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpzigg4uf4\\runs\\fixture-run\\worker-B.json' mode='w' encoding='utf-8'>
+  json.dump({"mode": "live", "boards": [{"system": sb[0], "board": sb[1], "fetched_at": "2026-12-13T19:00:00Z"}],
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:41: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpzigg4uf4\\config\\gate.json' mode='r' encoding='utf-8'>
+  return json.load(open(os.path.join(ROOT, "config", "gate.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:132: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpzigg4uf4\\config\\allowlist.json' mode='r' encoding='utf-8'>
+  hosts = json.load(open(os.path.join(ROOT, "config", "allowlist.json")))["hosts"]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpzigg4uf4\\runs\\fixture-run\\worker-A.json' mode='r' encoding='utf-8'>
+  d = json.load(open(os.path.join(ROOT, "runs", run, f"worker-{w}.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpzigg4uf4\\runs\\fixture-run\\worker-B.json' mode='r' encoding='utf-8'>
+  d = json.load(open(os.path.join(ROOT, "runs", run, f"worker-{w}.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:209: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpzigg4uf4\\runs\\fixture-run\\proposal.json' mode='w' encoding='utf-8'>
+  json.dump(proposal, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:215: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpzigg4uf4\\runs\\fixture-run\\proposal.json' mode='r' encoding='utf-8'>
+  p = json.load(open(proposal_path, encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\gate.py:45: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpzigg4uf4\\config\\approvers.json' mode='r' encoding='utf-8'>
+  return set(json.load(open(os.path.join(ROOT, "config", "approvers.json"), encoding="utf-8"))["approvers"])
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+..............C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\cli.py:58: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\neu is\\26fall\\INFO7375\\js5-gate-register-run\\config\\allowlist.json' mode='r' encoding='utf-8'>
+  hosts = json.load(open(os.path.join(ROOT, "config", "allowlist.json"), encoding="utf-8"))["hosts"]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+✗ STOP: refused: write C:\neu is\26fall\INFO7375\outside-js2-test\probe is outside runs/
+............................C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_contract.py:66: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpowlf7kut\\state\\seen_ids.json' mode='r' encoding='utf-8'>
+  state = json.load(open(os.path.join(self.tmp, "state", "seen_ids.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\watch.py:51: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp5n3pjhs1\\state\\seen_ids.json' mode='r' encoding='utf-8'>
+  seen = set() if baseline else set(json.load(open(state_path, encoding="utf-8"))["seen_ids"])
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+..C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\watch.py:51: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpqkllc7a5\\state\\seen_ids.json' mode='r' encoding='utf-8'>
+  seen = set() if baseline else set(json.load(open(state_path, encoding="utf-8"))["seen_ids"])
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+..C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\watch.py:51: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpy9ewnbg8\\state\\seen_ids.json' mode='r' encoding='utf-8'>
+  seen = set() if baseline else set(json.load(open(state_path, encoding="utf-8"))["seen_ids"])
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\neu is\26fall\INFO7375\js5-gate-register-run\agent\watch.py:51: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmprpjujt7z\\state\\seen_ids.json' mode='r' encoding='utf-8'>
+  seen = set() if baseline else set(json.load(open(state_path, encoding="utf-8"))["seen_ids"])
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+...........................C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_gate.py:56: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpvlerv90r\\persona\\resume.json' mode='w' encoding='utf-8'>
+  open(os.path.join(self.root, "persona", "resume.json"), "w").write("{}")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_gate.py:56: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpu008c45p\\persona\\resume.json' mode='w' encoding='utf-8'>
+  open(os.path.join(self.root, "persona", "resume.json"), "w").write("{}")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_gate.py:56: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpu2kxxooi\\persona\\resume.json' mode='w' encoding='utf-8'>
+  open(os.path.join(self.root, "persona", "resume.json"), "w").write("{}")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_gate.py:56: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp85qh9yz1\\persona\\resume.json' mode='w' encoding='utf-8'>
+  open(os.path.join(self.root, "persona", "resume.json"), "w").write("{}")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_gate.py:56: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp3h64s0h8\\persona\\resume.json' mode='w' encoding='utf-8'>
+  open(os.path.join(self.root, "persona", "resume.json"), "w").write("{}")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_gate.py:56: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpqzavt8un\\persona\\resume.json' mode='w' encoding='utf-8'>
+  open(os.path.join(self.root, "persona", "resume.json"), "w").write("{}")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_gate.py:56: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp4jg1l6_0\\persona\\resume.json' mode='w' encoding='utf-8'>
+  open(os.path.join(self.root, "persona", "resume.json"), "w").write("{}")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_gate.py:56: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmph_brywwg\\persona\\resume.json' mode='w' encoding='utf-8'>
+  open(os.path.join(self.root, "persona", "resume.json"), "w").write("{}")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_gate.py:56: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpkwadc8jc\\persona\\resume.json' mode='w' encoding='utf-8'>
+  open(os.path.join(self.root, "persona", "resume.json"), "w").write("{}")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_gate.py:56: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpncvra8ri\\persona\\resume.json' mode='w' encoding='utf-8'>
+  open(os.path.join(self.root, "persona", "resume.json"), "w").write("{}")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_gate.py:56: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp76gc6pq5\\persona\\resume.json' mode='w' encoding='utf-8'>
+  open(os.path.join(self.root, "persona", "resume.json"), "w").write("{}")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_gate.py:56: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmphg7a59r8\\persona\\resume.json' mode='w' encoding='utf-8'>
+  open(os.path.join(self.root, "persona", "resume.json"), "w").write("{}")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_gate.py:56: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp165c0ov1\\persona\\resume.json' mode='w' encoding='utf-8'>
+  open(os.path.join(self.root, "persona", "resume.json"), "w").write("{}")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_gate.py:56: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmprsnpnxdc\\persona\\resume.json' mode='w' encoding='utf-8'>
+  open(os.path.join(self.root, "persona", "resume.json"), "w").write("{}")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_gate.py:56: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpris_m3pn\\persona\\resume.json' mode='w' encoding='utf-8'>
+  open(os.path.join(self.root, "persona", "resume.json"), "w").write("{}")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_gate.py:56: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp2ilklf5q\\persona\\resume.json' mode='w' encoding='utf-8'>
+  open(os.path.join(self.root, "persona", "resume.json"), "w").write("{}")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_gate.py:56: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp6b_lrmu9\\persona\\resume.json' mode='w' encoding='utf-8'>
+  open(os.path.join(self.root, "persona", "resume.json"), "w").write("{}")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_gate.py:56: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpajpurwr8\\persona\\resume.json' mode='w' encoding='utf-8'>
+  open(os.path.join(self.root, "persona", "resume.json"), "w").write("{}")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_gate.py:56: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp80l4x9yq\\persona\\resume.json' mode='w' encoding='utf-8'>
+  open(os.path.join(self.root, "persona", "resume.json"), "w").write("{}")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_gate.py:56: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpyidp136z\\persona\\resume.json' mode='w' encoding='utf-8'>
+  open(os.path.join(self.root, "persona", "resume.json"), "w").write("{}")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_gate.py:56: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp40keibj0\\persona\\resume.json' mode='w' encoding='utf-8'>
+  open(os.path.join(self.root, "persona", "resume.json"), "w").write("{}")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_gate.py:56: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp41a_23em\\persona\\resume.json' mode='w' encoding='utf-8'>
+  open(os.path.join(self.root, "persona", "resume.json"), "w").write("{}")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_gate.py:56: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpya7ioiwb\\persona\\resume.json' mode='w' encoding='utf-8'>
+  open(os.path.join(self.root, "persona", "resume.json"), "w").write("{}")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_gate.py:56: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp4f4xagpj\\persona\\resume.json' mode='w' encoding='utf-8'>
+  open(os.path.join(self.root, "persona", "resume.json"), "w").write("{}")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_gate.py:56: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp65w6tv1h\\persona\\resume.json' mode='w' encoding='utf-8'>
+  open(os.path.join(self.root, "persona", "resume.json"), "w").write("{}")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_gate.py:56: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpcoqor310\\persona\\resume.json' mode='w' encoding='utf-8'>
+  open(os.path.join(self.root, "persona", "resume.json"), "w").write("{}")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_gate.py:56: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpls59i2yn\\persona\\resume.json' mode='w' encoding='utf-8'>
+  open(os.path.join(self.root, "persona", "resume.json"), "w").write("{}")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_gate.py:273: ResourceWarning: unclosed file <_io.BufferedReader name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpls59i2yn\\runs\\w\\state\\greenhouse-pinterest.json'>
+  before = open(state, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_gate.py:275: ResourceWarning: unclosed file <_io.BufferedReader name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpls59i2yn\\runs\\w\\state\\greenhouse-pinterest.json'>
+  self.assertEqual(open(state, "rb").read(), before)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_gate.py:56: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpj_ezvd28\\persona\\resume.json' mode='w' encoding='utf-8'>
+  open(os.path.join(self.root, "persona", "resume.json"), "w").write("{}")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_gate.py:56: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpafp68f69\\persona\\resume.json' mode='w' encoding='utf-8'>
+  open(os.path.join(self.root, "persona", "resume.json"), "w").write("{}")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_gate.py:56: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpv8elnl56\\persona\\resume.json' mode='w' encoding='utf-8'>
+  open(os.path.join(self.root, "persona", "resume.json"), "w").write("{}")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_gate.py:56: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpeyyudd3e\\persona\\resume.json' mode='w' encoding='utf-8'>
+  open(os.path.join(self.root, "persona", "resume.json"), "w").write("{}")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_gate.py:56: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpctkql0fu\\persona\\resume.json' mode='w' encoding='utf-8'>
+  open(os.path.join(self.root, "persona", "resume.json"), "w").write("{}")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_gate.py:56: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp2cxv0gyj\\persona\\resume.json' mode='w' encoding='utf-8'>
+  open(os.path.join(self.root, "persona", "resume.json"), "w").write("{}")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_gate.py:56: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpqr287ho6\\persona\\resume.json' mode='w' encoding='utf-8'>
+  open(os.path.join(self.root, "persona", "resume.json"), "w").write("{}")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_gate.py:185: ResourceWarning: unclosed file <_io.BufferedReader name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpqr287ho6\\runs\\w\\evidence\\a.json'>
+  self.assertEqual(open(p, "rb").read(), b"1")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_gate.py:56: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmpo8z2bn1c\\persona\\resume.json' mode='w' encoding='utf-8'>
+  open(os.path.join(self.root, "persona", "resume.json"), "w").write("{}")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.C:\neu is\26fall\INFO7375\js5-gate-register-run\tests\test_gate.py:56: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\<user>\\AppData\\Local\\Temp\\tmp5l6xgwj8\\persona\\resume.json' mode='w' encoding='utf-8'>
+  open(os.path.join(self.root, "persona", "resume.json"), "w").write("{}")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+..................C:\Users\<user>\AppData\Local\Programs\Python\Python314\Lib\tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 302: 'Found'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+C:\Users\<user>\AppData\Local\Programs\Python\Python314\Lib\unittest\case.py:615: ResourceWarning: unclosed <socket.socket fd=540, family=2, type=1, proto=0, laddr=('127.0.0.1', 57283)>
+  result = method()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.........
+----------------------------------------------------------------------
+Ran 155 tests in 2.707s
+
+OK

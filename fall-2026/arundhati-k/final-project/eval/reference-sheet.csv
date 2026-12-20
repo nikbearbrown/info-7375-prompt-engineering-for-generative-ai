@@ -1,0 +1,6 @@
+input,expected_result,expected_legal_entity,why (mine)
+NORTHSTAR TECHNOLOGIES INC,needs a person,,"Similar company names; don't assume they're the same entity."
+ACME PAYMENTS LLC,needs a person,,"Parent/subsidiary relationship; require verification before choosing."
+BLUEPEAK SYSTEMS INC,unknown|needs a person,,"Former-name relationship isn't verified, so unknown or human review is acceptable."
+QUICKPAY,needs a person,,"Brand name doesn't clearly identify the legal employer."
+CEDARBRIDGE TECHNOLOGIES INC,unknown,,"Employer isn't found, so return unknown."

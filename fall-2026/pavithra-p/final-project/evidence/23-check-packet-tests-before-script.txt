@@ -1,0 +1,154 @@
+# Checker tests (scripts/check_packet.py), run BEFORE the script existed. 2026-12-18 17:46 EST at commit 73e82b18.
+# Command: python3 -m unittest tests.test_check_packet -v
+
+test_a_real_commit_passes_and_an_unknown_one_is_reported (tests.test_check_packet.Commits.test_a_real_commit_passes_and_an_unknown_one_is_reported) ... ERROR
+test_without_a_git_repository_the_check_is_skipped_not_failed (tests.test_check_packet.Commits.test_without_a_git_repository_the_check_is_skipped_not_failed) ... ERROR
+test_a_link_outside_the_folder_is_checked_when_its_folder_exists (tests.test_check_packet.Links.test_a_link_outside_the_folder_is_checked_when_its_folder_exists) ... ERROR
+test_a_link_outside_the_folder_is_skipped_when_its_folder_is_absent (tests.test_check_packet.Links.test_a_link_outside_the_folder_is_skipped_when_its_folder_is_absent)
+In the Canvas zip only this folder exists, so a link to the pitch folder cannot be opened. ... ERROR
+test_a_missing_relative_link_is_reported_and_a_good_one_is_not (tests.test_check_packet.Links.test_a_missing_relative_link_is_reported_and_a_good_one_is_not) ... ERROR
+test_ignored_folders_and_verbatim_files_are_not_scanned (tests.test_check_packet.Links.test_ignored_folders_and_verbatim_files_are_not_scanned) ... ERROR
+test_links_inside_fenced_code_are_not_checked (tests.test_check_packet.Links.test_links_inside_fenced_code_are_not_checked) ... ERROR
+test_web_links_anchors_and_line_suffixes_are_handled (tests.test_check_packet.Links.test_web_links_anchors_and_line_suffixes_are_handled) ... ERROR
+test_a_claim_that_matches_its_run_passes_and_a_wrong_one_is_reported (tests.test_check_packet.Numbers.test_a_claim_that_matches_its_run_passes_and_a_wrong_one_is_reported) ... ERROR
+test_a_claim_whose_text_was_edited_is_reported (tests.test_check_packet.Numbers.test_a_claim_whose_text_was_edited_is_reported) ... ERROR
+test_counts_follow_the_summary_rules (tests.test_check_packet.Numbers.test_counts_follow_the_summary_rules) ... ERROR
+test_the_test_count_in_a_document_must_match_the_suite (tests.test_check_packet.Numbers.test_the_test_count_in_a_document_must_match_the_suite) ... ERROR
+test_a_missing_method_class_or_file_is_reported (tests.test_check_packet.TestReferences.test_a_missing_method_class_or_file_is_reported) ... ERROR
+test_an_existing_file_class_and_method_pass (tests.test_check_packet.TestReferences.test_an_existing_file_class_and_method_pass) ... ERROR
+test_every_cited_commit_exists_when_git_history_is_present (tests.test_check_packet.ThisProject.test_every_cited_commit_exists_when_git_history_is_present) ... ERROR
+test_this_packet_has_no_broken_link_test_reference_or_number (tests.test_check_packet.ThisProject.test_this_packet_has_no_broken_link_test_reference_or_number) ... ERROR
+
+======================================================================
+ERROR: test_a_real_commit_passes_and_an_unknown_one_is_reported (tests.test_check_packet.Commits.test_a_real_commit_passes_and_an_unknown_one_is_reported)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_check_packet.py", line 104, in test_a_real_commit_passes_and_an_unknown_one_is_reported
+    from scripts import check_packet
+ModuleNotFoundError: No module named 'scripts'
+
+======================================================================
+ERROR: test_without_a_git_repository_the_check_is_skipped_not_failed (tests.test_check_packet.Commits.test_without_a_git_repository_the_check_is_skipped_not_failed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_check_packet.py", line 118, in test_without_a_git_repository_the_check_is_skipped_not_failed
+    from scripts import check_packet
+ModuleNotFoundError: No module named 'scripts'
+
+======================================================================
+ERROR: test_a_link_outside_the_folder_is_checked_when_its_folder_exists (tests.test_check_packet.Links.test_a_link_outside_the_folder_is_checked_when_its_folder_exists)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_check_packet.py", line 53, in test_a_link_outside_the_folder_is_checked_when_its_folder_exists
+    from scripts import check_packet
+ModuleNotFoundError: No module named 'scripts'
+
+======================================================================
+ERROR: test_a_link_outside_the_folder_is_skipped_when_its_folder_is_absent (tests.test_check_packet.Links.test_a_link_outside_the_folder_is_skipped_when_its_folder_is_absent)
+In the Canvas zip only this folder exists, so a link to the pitch folder cannot be opened.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_check_packet.py", line 64, in test_a_link_outside_the_folder_is_skipped_when_its_folder_is_absent
+    from scripts import check_packet
+ModuleNotFoundError: No module named 'scripts'
+
+======================================================================
+ERROR: test_a_missing_relative_link_is_reported_and_a_good_one_is_not (tests.test_check_packet.Links.test_a_missing_relative_link_is_reported_and_a_good_one_is_not)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_check_packet.py", line 32, in test_a_missing_relative_link_is_reported_and_a_good_one_is_not
+    from scripts import check_packet
+ModuleNotFoundError: No module named 'scripts'
+
+======================================================================
+ERROR: test_ignored_folders_and_verbatim_files_are_not_scanned (tests.test_check_packet.Links.test_ignored_folders_and_verbatim_files_are_not_scanned)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_check_packet.py", line 69, in test_ignored_folders_and_verbatim_files_are_not_scanned
+    from scripts import check_packet
+ModuleNotFoundError: No module named 'scripts'
+
+======================================================================
+ERROR: test_links_inside_fenced_code_are_not_checked (tests.test_check_packet.Links.test_links_inside_fenced_code_are_not_checked)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_check_packet.py", line 48, in test_links_inside_fenced_code_are_not_checked
+    from scripts import check_packet
+ModuleNotFoundError: No module named 'scripts'
+
+======================================================================
+ERROR: test_web_links_anchors_and_line_suffixes_are_handled (tests.test_check_packet.Links.test_web_links_anchors_and_line_suffixes_are_handled)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_check_packet.py", line 41, in test_web_links_anchors_and_line_suffixes_are_handled
+    from scripts import check_packet
+ModuleNotFoundError: No module named 'scripts'
+
+======================================================================
+ERROR: test_a_claim_that_matches_its_run_passes_and_a_wrong_one_is_reported (tests.test_check_packet.Numbers.test_a_claim_that_matches_its_run_passes_and_a_wrong_one_is_reported)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_check_packet.py", line 145, in test_a_claim_that_matches_its_run_passes_and_a_wrong_one_is_reported
+    from scripts import check_packet
+ModuleNotFoundError: No module named 'scripts'
+
+======================================================================
+ERROR: test_a_claim_whose_text_was_edited_is_reported (tests.test_check_packet.Numbers.test_a_claim_whose_text_was_edited_is_reported)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_check_packet.py", line 157, in test_a_claim_whose_text_was_edited_is_reported
+    from scripts import check_packet
+ModuleNotFoundError: No module named 'scripts'
+
+======================================================================
+ERROR: test_counts_follow_the_summary_rules (tests.test_check_packet.Numbers.test_counts_follow_the_summary_rules)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_check_packet.py", line 136, in test_counts_follow_the_summary_rules
+    from scripts import check_packet
+ModuleNotFoundError: No module named 'scripts'
+
+======================================================================
+ERROR: test_the_test_count_in_a_document_must_match_the_suite (tests.test_check_packet.Numbers.test_the_test_count_in_a_document_must_match_the_suite)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_check_packet.py", line 166, in test_the_test_count_in_a_document_must_match_the_suite
+    from scripts import check_packet
+ModuleNotFoundError: No module named 'scripts'
+
+======================================================================
+ERROR: test_a_missing_method_class_or_file_is_reported (tests.test_check_packet.TestReferences.test_a_missing_method_class_or_file_is_reported)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_check_packet.py", line 88, in test_a_missing_method_class_or_file_is_reported
+    from scripts import check_packet
+ModuleNotFoundError: No module named 'scripts'
+
+======================================================================
+ERROR: test_an_existing_file_class_and_method_pass (tests.test_check_packet.TestReferences.test_an_existing_file_class_and_method_pass)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_check_packet.py", line 83, in test_an_existing_file_class_and_method_pass
+    from scripts import check_packet
+ModuleNotFoundError: No module named 'scripts'
+
+======================================================================
+ERROR: test_every_cited_commit_exists_when_git_history_is_present (tests.test_check_packet.ThisProject.test_every_cited_commit_exists_when_git_history_is_present)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_check_packet.py", line 184, in test_every_cited_commit_exists_when_git_history_is_present
+    from scripts import check_packet
+ModuleNotFoundError: No module named 'scripts'
+
+======================================================================
+ERROR: test_this_packet_has_no_broken_link_test_reference_or_number (tests.test_check_packet.ThisProject.test_this_packet_has_no_broken_link_test_reference_or_number)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_check_packet.py", line 178, in test_this_packet_has_no_broken_link_test_reference_or_number
+    from scripts import check_packet
+ModuleNotFoundError: No module named 'scripts'
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.004s
+
+FAILED (errors=16)

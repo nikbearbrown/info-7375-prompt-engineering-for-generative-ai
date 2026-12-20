@@ -1,0 +1,10 @@
+{"t": 0.073, "worker": "A", "step": "S1", "memory_version": 1, "remembered": 1566}
+{"t": 0.556, "worker": "A", "step": "S2", "event": "fetch", "url": "https://boards-api.greenhouse.io/v1/boards/pinterest/jobs?content=true", "status": 200, "bytes": 1736873, "retry": false}
+{"t": 0.585, "worker": "A", "step": "S2", "event": "saved", "url": "https://boards-api.greenhouse.io/v1/boards/pinterest/jobs?content=true", "bytes": 1736873, "sha256": "e82264df316f04d91a312eab0a711a02bbd762ae12cc6d8dbd5f6f92caef82f6", "edge_S2_S3": true}
+{"t": 0.619, "worker": "A", "step": "S3", "board": "greenhouse/pinterest", "parsed": 145, "raw_recount": 145, "meta_total": 145, "ids_unique": true, "count_equals_raw_recount": true, "titles_nonempty": true, "greenhouse_meta_total": true}
+{"t": 0.786, "worker": "A", "step": "S4", "board": "greenhouse/pinterest", "new": 46, "gone": 66, "still": 99, "possibly_reposted": 0}
+{"t": 1.298, "worker": "A", "step": "S2", "event": "fetch", "url": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs?content=true", "status": 200, "bytes": 9258014, "retry": false}
+{"t": 1.359, "worker": "A", "step": "S2", "event": "saved", "url": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs?content=true", "bytes": 9258014, "sha256": "de9239dde51babca58228cdcd6933ce508a557f4278ad0caa14a937619f60c2b", "edge_S2_S3": true}
+{"t": 1.501, "worker": "A", "step": "S3", "board": "greenhouse/databricks", "parsed": 847, "raw_recount": 847, "meta_total": 847, "ids_unique": true, "count_equals_raw_recount": true, "titles_nonempty": true, "greenhouse_meta_total": true}
+{"t": 1.936, "worker": "A", "step": "S4", "board": "greenhouse/databricks", "new": 137, "gone": 210, "still": 710, "possibly_reposted": 6}
+{"t": 1.956, "worker": "A", "step": "S5", "event": "notes-written", "version": 4, "store_log": [{"store": "notes", "writer": "A", "event": "write", "base": 3, "new": 4}]}

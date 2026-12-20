@@ -1,0 +1,117 @@
+check:        preflight-3b-with-fixed-check-reuse
+command:      /bin/sh -c C=/tmp/fp-preflight/info-7375-prompt-engineering-for-generative-ai/fall-2026/yash-s/final-project; cp "$C/check_reuse.py" /tmp/fp-preflight/check_reuse.py.committed && cp check_reuse.py "$C/check_reuse.py" && echo "copied this folder s check_reuse.py (with the partial-clone fix, not yet committed) into the clone" && env -i HOME=/tmp/fp-preflight/home PATH=/usr/bin:/bin:/usr/sbin:/sbin /bin/sh -x verification/scripts/preflight-3-reuse-agent-server.sh; s=$?; cp /tmp/fp-preflight/check_reuse.py.committed "$C/check_reuse.py" && echo "restored the committed check_reuse.py in the clone"; exit $s
+run from:     the final-project folder
+recorder:     Python 3.9.6 (/Library/Developer/CommandLineTools/usr/bin/python3)
+started UTC:  2026-12-19T09:54:36Z
+ended UTC:    2026-12-19T09:54:41Z
+exit code:    0
+git HEAD:     3cd0094532aa62fed76302a74f1758db7abeeb37 2026-12-19 01:11:30 -0800
+uncommitted:  M fall-2026/yash-s/final-project/SIGNOFF.md
+               M fall-2026/yash-s/final-project/SOURCES.md
+               M fall-2026/yash-s/final-project/check_reuse.py
+               M fall-2026/yash-s/final-project/packet/evidence.md
+               M fall-2026/yash-s/final-project/packet/plan.md
+               M fall-2026/yash-s/final-project/packet/transfer-reflection.md
+               M fall-2026/yash-s/final-project/reuse/PINS.json
+               M fall-2026/yash-s/final-project/reuse/diffs/wrong_versions.py.diff
+               M fall-2026/yash-s/final-project/tests/test_check_reuse.py
+               M fall-2026/yash-s/final-project/wrong_versions.py
+              ?? fall-2026/yash-s/final-project/DEMO-SCRIPT.md
+              ?? fall-2026/yash-s/final-project/DRIVERS-SEAT.md
+              ?? fall-2026/yash-s/final-project/STRANGER-RUN.md
+              ?? fall-2026/yash-s/final-project/evaluation/results/failure-cases-20261219T091457Z.json
+              ?? fall-2026/yash-s/final-project/evaluation/results/reread-heldout-20261219T091457Z.json
+              ?? fall-2026/yash-s/final-project/verification/check_links.py
+              ?? fall-2026/yash-s/final-project/verification/results/
+              ?? fall-2026/yash-s/final-project/verification/scripts/preflight-1-clone-and-tests.sh
+              ?? fall-2026/yash-s/final-project/verification/scripts/preflight-2-wrong-versions.sh
+              ?? fall-2026/yash-s/final-project/verification/scripts/preflight-3-reuse-agent-server.sh
+------------------------------------------------------------------------
+copied this folder s check_reuse.py (with the partial-clone fix, not yet committed) into the clone
++ set -e
++ cd /tmp/fp-preflight/info-7375-prompt-engineering-for-generative-ai/fall-2026/yash-s/final-project
++ NET='(version 1)(allow default)(deny network-outbound (remote ip "*:*"))'
++ sandbox-exec -p '(version 1)(allow default)(deny network-outbound (remote ip "*:*"))' python3 -B check_reuse.py
+PASS    step 1  postings.py: SHA-256 7c57f44a5402 equals the source's 7c57f44a5402 (js3-filter-tool-score/postings.py)
+SKIPPED step 5  postings.py: js3-filter-tool-score/postings.py: this is a partial clone: the sources are not on this machine, and nothing is downloaded
+PASS    step 1  job_filter.py: SHA-256 1786c1031fc0 equals the source's 1786c1031fc0 (js3-filter-tool-score/job_filter.py)
+SKIPPED step 5  job_filter.py: js3-filter-tool-score/job_filter.py: this is a partial clone: the sources are not on this machine, and nothing is downloaded
+PASS    step 1  rules/filter_rules.json: SHA-256 50eacdb13bd6 equals the source's 50eacdb13bd6 (js3-filter-tool-score/rules/filter_rules.json)
+SKIPPED step 5  rules/filter_rules.json: js3-filter-tool-score/rules/filter_rules.json: this is a partial clone: the sources are not on this machine, and nothing is downloaded
+PASS    step 1  rules/us_locations.json: SHA-256 8fbadc763851 equals the source's 8fbadc763851 (js3-filter-tool-score/rules/us_locations.json)
+SKIPPED step 5  rules/us_locations.json: js3-filter-tool-score/rules/us_locations.json: this is a partial clone: the sources are not on this machine, and nothing is downloaded
+PASS    step 1  rules/boilerplate.json: SHA-256 8327bfe3e91a equals the source's 8327bfe3e91a (js3-filter-tool-score/rules/boilerplate.json)
+SKIPPED step 5  rules/boilerplate.json: js3-filter-tool-score/rules/boilerplate.json: this is a partial clone: the sources are not on this machine, and nothing is downloaded
+PASS    step 1  claims.py: SHA-256 8e3ff96de19c equals the source's 8e3ff96de19c (js4-plan-evidence-memory/claims.py)
+SKIPPED step 5  claims.py: js4-plan-evidence-memory/claims.py: this is a partial clone: the sources are not on this machine, and nothing is downloaded
+PASS    step 1  persona/priya-nair.resume.example.json: SHA-256 a4fdbc960457 equals the source's a4fdbc960457 (js2-loop-tools-diff/persona/priya-nair.resume.example.json)
+SKIPPED step 5  persona/priya-nair.resume.example.json: js2-loop-tools-diff/persona/priya-nair.resume.example.json: this is a partial clone: the sources are not on this machine, and nothing is downloaded
+PASS    step 1  fingerprint.py: SHA-256 4fb34cbcd916 equals the source's 4fb34cbcd916 (js5-gate-register-run/fingerprint.py)
+SKIPPED step 5  fingerprint.py: js5-gate-register-run/fingerprint.py: this is a partial clone: the sources are not on this machine, and nothing is downloaded
+PASS    step 1  tests/netguard/sitecustomize.py: SHA-256 3947aa1873c7 equals the source's 3947aa1873c7 (js5-gate-register-run/tests/netguard/sitecustomize.py)
+SKIPPED step 5  tests/netguard/sitecustomize.py: js5-gate-register-run/tests/netguard/sitecustomize.py: this is a partial clone: the sources are not on this machine, and nothing is downloaded
+PASS    step 2  policy.py: reuse/diffs/policy.py.diff matches its pinned SHA-256
+PASS    step 3  policy.py: the diff starts from js2-loop-tools-diff/policy.py as pinned
+PASS    step 4  policy.py: the file is the source plus the recorded changes
+SKIPPED step 5  policy.py: js2-loop-tools-diff/policy.py: this is a partial clone: the sources are not on this machine, and nothing is downloaded
+PASS    step 2  pause.py: reuse/diffs/pause.py.diff matches its pinned SHA-256
+PASS    step 3  pause.py: the diff starts from js5-gate-register-run/pause.py as pinned
+PASS    step 4  pause.py: the file is the source plus the recorded changes
+SKIPPED step 5  pause.py: js5-gate-register-run/pause.py: this is a partial clone: the sources are not on this machine, and nothing is downloaded
+PASS    step 2  proposal.py: reuse/diffs/proposal.py.diff matches its pinned SHA-256
+PASS    step 3  proposal.py: the diff starts from js5-gate-register-run/proposal.py as pinned
+PASS    step 4  proposal.py: the file is the source plus the recorded changes
+SKIPPED step 5  proposal.py: js5-gate-register-run/proposal.py: this is a partial clone: the sources are not on this machine, and nothing is downloaded
+PASS    step 2  wrong_versions.py: reuse/diffs/wrong_versions.py.diff matches its pinned SHA-256
+PASS    step 3  wrong_versions.py: the diff starts from js5-gate-register-run/wrong_versions.py as pinned
+PASS    step 4  wrong_versions.py: the file is the source plus the recorded changes
+SKIPPED step 5  wrong_versions.py: js5-gate-register-run/wrong_versions.py: this is a partial clone: the sources are not on this machine, and nothing is downloaded
+PASS    step 2  agent.py: reuse/diffs/agent.py.diff matches its pinned SHA-256
+PASS    step 3  agent.py: the diff starts from js5-gate-register-run/run_js5.py as pinned
+PASS    step 4  agent.py: the file is the source plus the recorded changes
+SKIPPED step 5  agent.py: js5-gate-register-run/run_js5.py: this is a partial clone: the sources are not on this machine, and nothing is downloaded
+SKIPPED step 5  agent.py: js5-gate-register-run/js5_worker.py: this is a partial clone: the sources are not on this machine, and nothing is downloaded
+SKIPPED step 5  agent.py: js4-plan-evidence-memory/watcher.py: this is a partial clone: the sources are not on this machine, and nothing is downloaded
+PASS    step 2  evaluation/evaluate.py: reuse/diffs/evaluation__evaluate.py.diff matches its pinned SHA-256
+PASS    step 3  evaluation/evaluate.py: the diff starts from js5-gate-register-run/evaluation_set.py as pinned
+PASS    step 4  evaluation/evaluate.py: the file is the source plus the recorded changes
+SKIPPED step 5  evaluation/evaluate.py: js5-gate-register-run/evaluation_set.py: this is a partial clone: the sources are not on this machine, and nothing is downloaded
+
+27 passed, 0 failed, 17 skipped (skipped steps are NOT passes)
++ sandbox-exec -p '(version 1)(allow default)(deny network-outbound (remote ip "*:*"))' python3 -B agent.py --offline
+FINISHED  run offline-20261219T095437Z  requests 2 of 14
+proposal: simulated/proposals/prop-offline-20261219T095437Z.json  fingerprint a1a030ea6446
+counts: {"evaluated": 76, "proposed": 36, "proposed_confirmed": 0, "proposed_review": 36, "in_batch_1": 10, "deferred": 26, "skipped": 39, "escalated": 1}
+Nothing was approved. Review the proposal in the review page: python3 -B server.py --offline
++ SERVER=38729
++ trap 'kill $SERVER 2>/dev/null' EXIT
++ sleep 3
++ sandbox-exec -p '(version 1)(allow default)(deny network-outbound (remote ip "*:*"))' python3 -B server.py --offline
++ curl -s -o /tmp/fp-preflight/dashboard.html -w 'GET / -> HTTP %{http_code}\n' http://127.0.0.1:8765/
+GET / -> 200
+GET / -> HTTP 200
++ grep -o 'SIMULATED: offline mode' /tmp/fp-preflight/dashboard.html
++ head -1
+SIMULATED: offline mode
++ grep -o 'href='\''/proposal?id=[^'\'']*'\''' /tmp/fp-preflight/dashboard.html
+href='/proposal?id=prop-offline-20261219T095437Z'
+href='/proposal?id=prop-cf-1'
++ kill 38729
++ trap - EXIT
+++ find . -name __pycache__
+++ wc -l
+++ tr -d ' '
++ echo 'caches left in the folder: 0'
+caches left in the folder: 0
+verification/scripts/preflight-3-reuse-agent-server.sh: line 20: 38729 Terminated: 15          sandbox-exec -p "$NET" python3 -B server.py --offline
++ git status --short
++ head -5
+ M check_reuse.py
+?? simulated/proposals/prop-offline-20261219T095437Z.json
+?? simulated/runs/offline-20261219T095437Z/
+++ git status --short
+++ wc -l
+++ tr -d ' '
++ echo 'git status lines: 3'
+git status lines: 3
+restored the committed check_reuse.py in the clone

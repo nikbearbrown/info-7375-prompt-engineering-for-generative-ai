@@ -1,0 +1,2126 @@
+{
+ "counts": {
+  "deferred": 26,
+  "escalated": 1,
+  "evaluated": 76,
+  "in_batch_1": 10,
+  "proposed": 36,
+  "proposed_confirmed": 0,
+  "proposed_review": 36,
+  "skipped": 39
+ },
+ "created_at": "2026-12-19T05:16:35Z",
+ "data_label": "SIMULATED",
+ "deferred": {
+  "count": 26,
+  "items": [
+   {
+    "batch": 2,
+    "category": "review",
+    "key": "anthropic:5254364008",
+    "reason_code": "attention_budget",
+    "review_status": "pending"
+   },
+   {
+    "batch": 2,
+    "category": "review",
+    "key": "anthropic:5459191008",
+    "reason_code": "attention_budget",
+    "review_status": "pending"
+   },
+   {
+    "batch": 2,
+    "category": "review",
+    "key": "anthropic:5462966008",
+    "reason_code": "attention_budget",
+    "review_status": "pending"
+   },
+   {
+    "batch": 2,
+    "category": "review",
+    "key": "anthropic:5463598008",
+    "reason_code": "attention_budget",
+    "review_status": "pending"
+   },
+   {
+    "batch": 2,
+    "category": "review",
+    "key": "openai:01091aed-427d-4e10-8cdb-fb500cf55bb9",
+    "reason_code": "attention_budget",
+    "review_status": "pending"
+   },
+   {
+    "batch": 2,
+    "category": "review",
+    "key": "openai:7243bdb7-7f75-4dff-a10f-18bd7296f632",
+    "reason_code": "attention_budget",
+    "review_status": "pending"
+   },
+   {
+    "batch": 2,
+    "category": "review",
+    "key": "openai:80f9f564-d789-47bc-91c3-3babf5a1a33d",
+    "reason_code": "attention_budget",
+    "review_status": "pending"
+   },
+   {
+    "batch": 2,
+    "category": "review",
+    "key": "openai:a01fc9ed-de08-4326-9206-4ee3f08000dc",
+    "reason_code": "attention_budget",
+    "review_status": "pending"
+   },
+   {
+    "batch": 2,
+    "category": "review",
+    "key": "anthropic:4017331008",
+    "reason_code": "attention_budget",
+    "review_status": "pending"
+   },
+   {
+    "batch": 2,
+    "category": "review",
+    "key": "anthropic:4613592008",
+    "reason_code": "attention_budget",
+    "review_status": "pending"
+   },
+   {
+    "batch": 3,
+    "category": "review",
+    "key": "anthropic:4631822008",
+    "reason_code": "attention_budget",
+    "review_status": "pending"
+   },
+   {
+    "batch": 3,
+    "category": "review",
+    "key": "anthropic:5066977008",
+    "reason_code": "attention_budget",
+    "review_status": "pending"
+   },
+   {
+    "batch": 3,
+    "category": "review",
+    "key": "anthropic:5198255008",
+    "reason_code": "attention_budget",
+    "review_status": "pending"
+   },
+   {
+    "batch": 3,
+    "category": "review",
+    "key": "anthropic:5239733008",
+    "reason_code": "attention_budget",
+    "review_status": "pending"
+   },
+   {
+    "batch": 3,
+    "category": "review",
+    "key": "anthropic:5265365008",
+    "reason_code": "attention_budget",
+    "review_status": "pending"
+   },
+   {
+    "batch": 3,
+    "category": "review",
+    "key": "anthropic:5285246008",
+    "reason_code": "attention_budget",
+    "review_status": "pending"
+   },
+   {
+    "batch": 3,
+    "category": "review",
+    "key": "anthropic:5461863008",
+    "reason_code": "attention_budget",
+    "review_status": "pending"
+   },
+   {
+    "batch": 3,
+    "category": "review",
+    "key": "anthropic:5468937008",
+    "reason_code": "attention_budget",
+    "review_status": "pending"
+   },
+   {
+    "batch": 3,
+    "category": "review",
+    "key": "anthropic:5468939008",
+    "reason_code": "attention_budget",
+    "review_status": "pending"
+   },
+   {
+    "batch": 3,
+    "category": "review",
+    "key": "anthropic:5468947008",
+    "reason_code": "attention_budget",
+    "review_status": "pending"
+   },
+   {
+    "batch": 4,
+    "category": "review",
+    "key": "openai:1baad891-43b8-4e2a-9e6c-f68741e718a4",
+    "reason_code": "attention_budget",
+    "review_status": "pending"
+   },
+   {
+    "batch": 4,
+    "category": "review",
+    "key": "openai:1fec5ecd-5b7b-45bc-bc8c-ac7184565551",
+    "reason_code": "attention_budget",
+    "review_status": "pending"
+   },
+   {
+    "batch": 4,
+    "category": "review",
+    "key": "openai:3a64da1c-bf29-4e52-baa3-a8f35f16ff74",
+    "reason_code": "attention_budget",
+    "review_status": "pending"
+   },
+   {
+    "batch": 4,
+    "category": "review",
+    "key": "openai:98a36c10-3497-4955-9cc0-a6f211e4dc1b",
+    "reason_code": "attention_budget",
+    "review_status": "pending"
+   },
+   {
+    "batch": 4,
+    "category": "review",
+    "key": "openai:de06790a-7243-4e33-a6f1-e7bd34009588",
+    "reason_code": "attention_budget",
+    "review_status": "pending"
+   },
+   {
+    "batch": 4,
+    "category": "review",
+    "key": "openai:e665817a-bf86-4208-8cf3-c1754c28b401",
+    "reason_code": "attention_budget",
+    "review_status": "pending"
+   }
+  ]
+ },
+ "expires_at": "2026-12-20T05:16:34Z",
+ "items": [
+  {
+   "authorization": "company text only: company text: 'We do sponsor visas!' (says nothing about this role or this candidate)",
+   "authorization_matches": [],
+   "batch": 1,
+   "category": "review",
+   "claims": {
+    "export_control": {
+     "status": "none found",
+     "value": "no export-control eligibility wording"
+    },
+    "pay": {
+     "status": "stated",
+     "value": "$500,000 – $850,000 USD"
+    },
+    "remote": {
+     "status": "not stated",
+     "value": "the location field does not mention Remote"
+    },
+    "sponsorship": {
+     "status": "company text",
+     "value": "company text: 'We do sponsor visas!'"
+    }
+   },
+   "evidence": {
+    "json_path": "jobs[25]",
+    "raw_file": "runs/cf-1/anthropic/raw-greenhouse-anthropic-attempt1-http200.json",
+    "raw_sha256": "1c0d4af07e1bb2e47e0b9e6613678dc4767869550a4ac65d255c6fd3a044e661"
+   },
+   "key": "anthropic:4613568008",
+   "quoted_untrusted": {
+    "location": "San Francisco, CA | New York City, NY",
+    "title": "Research Engineer, Machine Learning (Reinforcement Learning) ",
+    "url": "https://job-boards.greenhouse.io/anthropic/jobs/4613568008"
+   },
+   "reasons": [
+    "experience unknown: no mandatory year count"
+   ],
+   "score": 80
+  },
+  {
+   "authorization": "company text only: company text: 'We do sponsor visas!' (says nothing about this role or this candidate)",
+   "authorization_matches": [],
+   "batch": 1,
+   "category": "review",
+   "claims": {
+    "export_control": {
+     "status": "none found",
+     "value": "no export-control eligibility wording"
+    },
+    "pay": {
+     "status": "stated",
+     "value": "$500,000 – $850,000 USD"
+    },
+    "remote": {
+     "status": "not stated",
+     "value": "the location field does not mention Remote"
+    },
+    "sponsorship": {
+     "status": "company text",
+     "value": "company text: 'We do sponsor visas!'"
+    }
+   },
+   "evidence": {
+    "json_path": "jobs[30]",
+    "raw_file": "runs/cf-1/anthropic/raw-greenhouse-anthropic-attempt1-http200.json",
+    "raw_sha256": "1c0d4af07e1bb2e47e0b9e6613678dc4767869550a4ac65d255c6fd3a044e661"
+   },
+   "key": "anthropic:4952051008",
+   "quoted_untrusted": {
+    "location": "San Francisco, CA | New York City, NY | Seattle, WA",
+    "title": "Research Engineer, RL Engineering",
+    "url": "https://job-boards.greenhouse.io/anthropic/jobs/4952051008"
+   },
+   "reasons": [
+    "experience unknown: no mandatory year count"
+   ],
+   "score": 80
+  },
+  {
+   "authorization": "company text only: company text: 'We do sponsor visas!' (says nothing about this role or this candidate)",
+   "authorization_matches": [],
+   "batch": 1,
+   "category": "review",
+   "claims": {
+    "export_control": {
+     "status": "none found",
+     "value": "no export-control eligibility wording"
+    },
+    "pay": {
+     "status": "stated",
+     "value": "$350,000 – $500,000 USD"
+    },
+    "remote": {
+     "status": "not stated",
+     "value": "the location field does not mention Remote"
+    },
+    "sponsorship": {
+     "status": "company text",
+     "value": "company text: 'We do sponsor visas!'"
+    }
+   },
+   "evidence": {
+    "json_path": "jobs[12]",
+    "raw_file": "runs/cf-1/anthropic/raw-greenhouse-anthropic-attempt1-http200.json",
+    "raw_sha256": "1c0d4af07e1bb2e47e0b9e6613678dc4767869550a4ac65d255c6fd3a044e661"
+   },
+   "key": "anthropic:5364804008",
+   "quoted_untrusted": {
+    "location": "San Francisco, CA | New York City, NY",
+    "title": "Machine Learning Infrastructure Engineer, Safeguards Research",
+    "url": "https://job-boards.greenhouse.io/anthropic/jobs/5364804008"
+   },
+   "reasons": [
+    "experience unknown: no mandatory year count"
+   ],
+   "score": 80
+  },
+  {
+   "authorization": "company text only: company text: 'We do sponsor visas!' (says nothing about this role or this candidate)",
+   "authorization_matches": [],
+   "batch": 1,
+   "category": "review",
+   "claims": {
+    "export_control": {
+     "status": "none found",
+     "value": "no export-control eligibility wording"
+    },
+    "pay": {
+     "status": "stated",
+     "value": "$285,000 – $380,000 USD"
+    },
+    "remote": {
+     "status": "not stated",
+     "value": "the location field does not mention Remote"
+    },
+    "sponsorship": {
+     "status": "company text",
+     "value": "company text: 'We do sponsor visas!'"
+    }
+   },
+   "evidence": {
+    "json_path": "jobs[18]",
+    "raw_file": "runs/cf-1/anthropic/raw-greenhouse-anthropic-attempt1-http200.json",
+    "raw_sha256": "1c0d4af07e1bb2e47e0b9e6613678dc4767869550a4ac65d255c6fd3a044e661"
+   },
+   "key": "anthropic:5424111008",
+   "quoted_untrusted": {
+    "location": "San Francisco, CA | New York City, NY | Seattle, WA",
+    "title": "Recruiting Analytics Data Engineer ",
+    "url": "https://job-boards.greenhouse.io/anthropic/jobs/5424111008"
+   },
+   "reasons": [
+    "experience unknown: no mandatory year count"
+   ],
+   "score": 80
+  },
+  {
+   "authorization": "company text only: company text: 'We do sponsor visas!' (says nothing about this role or this candidate)",
+   "authorization_matches": [],
+   "batch": 1,
+   "category": "review",
+   "claims": {
+    "export_control": {
+     "status": "none found",
+     "value": "no export-control eligibility wording"
+    },
+    "pay": {
+     "status": "stated",
+     "value": "$500,000 – $850,000 USD"
+    },
+    "remote": {
+     "status": "not stated",
+     "value": "the location field does not mention Remote"
+    },
+    "sponsorship": {
+     "status": "company text",
+     "value": "company text: 'We do sponsor visas!'"
+    }
+   },
+   "evidence": {
+    "json_path": "jobs[26]",
+    "raw_file": "runs/cf-1/anthropic/raw-greenhouse-anthropic-attempt1-http200.json",
+    "raw_sha256": "1c0d4af07e1bb2e47e0b9e6613678dc4767869550a4ac65d255c6fd3a044e661"
+   },
+   "key": "anthropic:5438030008",
+   "quoted_untrusted": {
+    "location": "San Francisco, CA | New York City, NY | Seattle, WA",
+    "title": "Research Engineer / Performance Engineer, RL Distributed Systems",
+    "url": "https://job-boards.greenhouse.io/anthropic/jobs/5438030008"
+   },
+   "reasons": [
+    "experience unknown: no mandatory year count"
+   ],
+   "score": 80
+  },
+  {
+   "authorization": "company text only: company text: 'We do sponsor visas!' (says nothing about this role or this candidate)",
+   "authorization_matches": [],
+   "batch": 1,
+   "category": "review",
+   "claims": {
+    "export_control": {
+     "status": "none found",
+     "value": "no export-control eligibility wording"
+    },
+    "pay": {
+     "status": "stated",
+     "value": "$320,000 – $405,000 USD"
+    },
+    "remote": {
+     "status": "not stated",
+     "value": "the location field does not mention Remote"
+    },
+    "sponsorship": {
+     "status": "company text",
+     "value": "company text: 'We do sponsor visas!'"
+    }
+   },
+   "evidence": {
+    "json_path": "jobs[38]",
+    "raw_file": "runs/cf-1/anthropic/raw-greenhouse-anthropic-attempt1-http200.json",
+    "raw_sha256": "1c0d4af07e1bb2e47e0b9e6613678dc4767869550a4ac65d255c6fd3a044e661"
+   },
+   "key": "anthropic:5458420008",
+   "quoted_untrusted": {
+    "location": "San Francisco, CA | New York City, NY | Seattle, WA",
+    "title": "Security Engineer / Research Engineer, RL Security",
+    "url": "https://job-boards.greenhouse.io/anthropic/jobs/5458420008"
+   },
+   "reasons": [
+    "experience unknown: no mandatory year count"
+   ],
+   "score": 80
+  },
+  {
+   "authorization": "unknown: no visa or work-authorization wording (not eligible, not ineligible)",
+   "authorization_matches": [],
+   "batch": 1,
+   "category": "review",
+   "claims": {
+    "export_control": {
+     "status": "none found",
+     "value": "no export-control eligibility wording"
+    },
+    "pay": {
+     "status": "stated",
+     "value": "$230K – $385K • Offers Equity"
+    },
+    "remote": {
+     "status": "not stated",
+     "value": "not stated: isRemote and workplaceType are empty, and neither the location fields nor the description mention Remote"
+    },
+    "sponsorship": {
+     "status": "not stated",
+     "value": "no visa or work-authorization wording found"
+    }
+   },
+   "evidence": {
+    "json_path": "jobs[12]",
+    "raw_file": "runs/cf-1/openai/raw-ashby-openai-attempt1-http200.json",
+    "raw_sha256": "5aadc7d75616a73381923f15e9d331a79d8c852358c1b9bc7bdd7905662a71bd"
+   },
+   "key": "openai:577e6673-0a4a-491b-9a0d-facbdd3bdf3c",
+   "quoted_untrusted": {
+    "location": "San Francisco · New York City · Seattle",
+    "title": "Applied AI Engineer, Codex Core Agent",
+    "url": "https://jobs.ashbyhq.com/openai/577e6673-0a4a-491b-9a0d-facbdd3bdf3c"
+   },
+   "reasons": [
+    "experience unknown: no mandatory year count"
+   ],
+   "score": 80
+  },
+  {
+   "authorization": "unknown: no visa or work-authorization wording (not eligible, not ineligible)",
+   "authorization_matches": [],
+   "batch": 1,
+   "category": "review",
+   "claims": {
+    "export_control": {
+     "status": "none found",
+     "value": "no export-control eligibility wording"
+    },
+    "pay": {
+     "status": "stated",
+     "value": "$437K – $485K • Offers Equity"
+    },
+    "remote": {
+     "status": "stated",
+     "value": "isRemote=true, workplaceType=Hybrid"
+    },
+    "sponsorship": {
+     "status": "not stated",
+     "value": "no visa or work-authorization wording found"
+    }
+   },
+   "evidence": {
+    "json_path": "jobs[20]",
+    "raw_file": "runs/cf-1/openai/raw-ashby-openai-attempt1-http200.json",
+    "raw_sha256": "5aadc7d75616a73381923f15e9d331a79d8c852358c1b9bc7bdd7905662a71bd"
+   },
+   "key": "openai:9d4d2727-27f3-4a63-857c-a96466130645",
+   "quoted_untrusted": {
+    "location": "Seattle",
+    "title": "Machine Learning Engineer, Core Experimentation",
+    "url": "https://jobs.ashbyhq.com/openai/9d4d2727-27f3-4a63-857c-a96466130645"
+   },
+   "reasons": [
+    "experience unknown: no mandatory year count"
+   ],
+   "score": 80
+  },
+  {
+   "authorization": "unknown: no visa or work-authorization wording (not eligible, not ineligible)",
+   "authorization_matches": [],
+   "batch": 1,
+   "category": "review",
+   "claims": {
+    "export_control": {
+     "status": "none found",
+     "value": "no export-control eligibility wording"
+    },
+    "pay": {
+     "status": "stated",
+     "value": "$197K – $278K • Offers Equity"
+    },
+    "remote": {
+     "status": "not stated",
+     "value": "not stated: isRemote and workplaceType are empty, and neither the location fields nor the description mention Remote"
+    },
+    "sponsorship": {
+     "status": "not stated",
+     "value": "no visa or work-authorization wording found"
+    }
+   },
+   "evidence": {
+    "json_path": "jobs[26]",
+    "raw_file": "runs/cf-1/openai/raw-ashby-openai-attempt1-http200.json",
+    "raw_sha256": "5aadc7d75616a73381923f15e9d331a79d8c852358c1b9bc7bdd7905662a71bd"
+   },
+   "key": "openai:edfaa3d2-3434-4e51-af74-3945d63ad871",
+   "quoted_untrusted": {
+    "location": "San Francisco",
+    "title": "Partner Applied AI Engineer, Oracle and Cloud ISV",
+    "url": "https://jobs.ashbyhq.com/openai/edfaa3d2-3434-4e51-af74-3945d63ad871"
+   },
+   "reasons": [
+    "experience unknown: no mandatory year count"
+   ],
+   "score": 80
+  },
+  {
+   "authorization": "company text only: company text: 'We do sponsor visas!' (says nothing about this role or this candidate)",
+   "authorization_matches": [],
+   "batch": 1,
+   "category": "review",
+   "claims": {
+    "export_control": {
+     "status": "none found",
+     "value": "no export-control eligibility wording"
+    },
+    "pay": {
+     "status": "stated",
+     "value": "$350,000 – $850,000 USD"
+    },
+    "remote": {
+     "status": "not stated",
+     "value": "the location field does not mention Remote"
+    },
+    "sponsorship": {
+     "status": "company text",
+     "value": "company text: 'We do sponsor visas!'"
+    }
+   },
+   "evidence": {
+    "json_path": "jobs[17]",
+    "raw_file": "runs/cf-1/anthropic/raw-greenhouse-anthropic-attempt1-http200.json",
+    "raw_sha256": "1c0d4af07e1bb2e47e0b9e6613678dc4767869550a4ac65d255c6fd3a044e661"
+   },
+   "key": "anthropic:5224564008",
+   "quoted_untrusted": {
+    "location": "San Francisco, CA | New York City, NY | Seattle, WA",
+    "title": "Performance Engineer, Inference Systems",
+    "url": "https://job-boards.greenhouse.io/anthropic/jobs/5224564008"
+   },
+   "reasons": [
+    "experience unknown: no mandatory year count"
+   ],
+   "score": 75
+  },
+  {
+   "authorization": "company text only: company text: 'We do sponsor visas!' (says nothing about this role or this candidate)",
+   "authorization_matches": [],
+   "batch": 2,
+   "category": "review",
+   "claims": {
+    "export_control": {
+     "status": "none found",
+     "value": "no export-control eligibility wording"
+    },
+    "pay": {
+     "status": "stated",
+     "value": "$500,000 – $850,000 USD"
+    },
+    "remote": {
+     "status": "not stated",
+     "value": "the location field does not mention Remote"
+    },
+    "sponsorship": {
+     "status": "company text",
+     "value": "company text: 'We do sponsor visas!'"
+    }
+   },
+   "evidence": {
+    "json_path": "jobs[19]",
+    "raw_file": "runs/cf-1/anthropic/raw-greenhouse-anthropic-attempt1-http200.json",
+    "raw_sha256": "1c0d4af07e1bb2e47e0b9e6613678dc4767869550a4ac65d255c6fd3a044e661"
+   },
+   "key": "anthropic:5254364008",
+   "quoted_untrusted": {
+    "location": "San Francisco, CA | New York City, NY",
+    "title": "Research Engineer, Code RL (Reinforcement Learning)",
+    "url": "https://job-boards.greenhouse.io/anthropic/jobs/5254364008"
+   },
+   "reasons": [
+    "experience unknown: no mandatory year count"
+   ],
+   "score": 70
+  },
+  {
+   "authorization": "company text only: company text: 'We do sponsor visas!' (says nothing about this role or this candidate)",
+   "authorization_matches": [],
+   "batch": 2,
+   "category": "review",
+   "claims": {
+    "export_control": {
+     "status": "none found",
+     "value": "no export-control eligibility wording"
+    },
+    "pay": {
+     "status": "stated",
+     "value": "$500,000 – $850,000 USD"
+    },
+    "remote": {
+     "status": "not stated",
+     "value": "the location field does not mention Remote"
+    },
+    "sponsorship": {
+     "status": "company text",
+     "value": "company text: 'We do sponsor visas!'"
+    }
+   },
+   "evidence": {
+    "json_path": "jobs[20]",
+    "raw_file": "runs/cf-1/anthropic/raw-greenhouse-anthropic-attempt1-http200.json",
+    "raw_sha256": "1c0d4af07e1bb2e47e0b9e6613678dc4767869550a4ac65d255c6fd3a044e661"
+   },
+   "key": "anthropic:5459191008",
+   "quoted_untrusted": {
+    "location": "San Francisco, CA | New York City, NY",
+    "title": "Research Engineer, Cybersecurity RL",
+    "url": "https://job-boards.greenhouse.io/anthropic/jobs/5459191008"
+   },
+   "reasons": [
+    "experience unknown: no mandatory year count",
+    "matches no résumé skill"
+   ],
+   "score": 70
+  },
+  {
+   "authorization": "company text only: company text: 'We do sponsor visas!' (says nothing about this role or this candidate)",
+   "authorization_matches": [],
+   "batch": 2,
+   "category": "review",
+   "claims": {
+    "export_control": {
+     "status": "none found",
+     "value": "no export-control eligibility wording"
+    },
+    "pay": {
+     "status": "stated",
+     "value": "$320,000 – $405,000 USD"
+    },
+    "remote": {
+     "status": "stated",
+     "value": "the location field mentions Remote"
+    },
+    "sponsorship": {
+     "status": "company text",
+     "value": "company text: 'We do sponsor visas!'"
+    }
+   },
+   "evidence": {
+    "json_path": "jobs[37]",
+    "raw_file": "runs/cf-1/anthropic/raw-greenhouse-anthropic-attempt1-http200.json",
+    "raw_sha256": "1c0d4af07e1bb2e47e0b9e6613678dc4767869550a4ac65d255c6fd3a044e661"
+   },
+   "key": "anthropic:5462966008",
+   "quoted_untrusted": {
+    "location": "Remote-Friendly (Travel Required) | San Francisco, CA",
+    "title": "Security Data Engineer",
+    "url": "https://job-boards.greenhouse.io/anthropic/jobs/5462966008"
+   },
+   "reasons": [
+    "experience unknown: no mandatory year count"
+   ],
+   "score": 70
+  },
+  {
+   "authorization": "company text only: company text: 'We do sponsor visas!' (says nothing about this role or this candidate)",
+   "authorization_matches": [],
+   "batch": 2,
+   "category": "review",
+   "claims": {
+    "export_control": {
+     "status": "none found",
+     "value": "no export-control eligibility wording"
+    },
+    "pay": {
+     "status": "stated",
+     "value": "$1 – $2 USD"
+    },
+    "remote": {
+     "status": "not stated",
+     "value": "the location field does not mention Remote"
+    },
+    "sponsorship": {
+     "status": "company text",
+     "value": "company text: 'We do sponsor visas!'"
+    }
+   },
+   "evidence": {
+    "json_path": "jobs[21]",
+    "raw_file": "runs/cf-1/anthropic/raw-greenhouse-anthropic-attempt1-http200.json",
+    "raw_sha256": "1c0d4af07e1bb2e47e0b9e6613678dc4767869550a4ac65d255c6fd3a044e661"
+   },
+   "key": "anthropic:5463598008",
+   "quoted_untrusted": {
+    "location": "San Francisco, CA | New York City, NY",
+    "title": "Research Engineer, Cybersecurity RL (Reinforcement Learning)",
+    "url": "https://job-boards.greenhouse.io/anthropic/jobs/5463598008"
+   },
+   "reasons": [
+    "experience unknown: no mandatory year count",
+    "matches no résumé skill"
+   ],
+   "score": 70
+  },
+  {
+   "authorization": "unknown: no visa or work-authorization wording (not eligible, not ineligible)",
+   "authorization_matches": [],
+   "batch": 2,
+   "category": "review",
+   "claims": {
+    "export_control": {
+     "status": "none found",
+     "value": "no export-control eligibility wording"
+    },
+    "pay": {
+     "status": "stated",
+     "value": "$251K – $278K • Offers Equity"
+    },
+    "remote": {
+     "status": "stated",
+     "value": "isRemote=true, workplaceType=Hybrid"
+    },
+    "sponsorship": {
+     "status": "not stated",
+     "value": "no visa or work-authorization wording found"
+    }
+   },
+   "evidence": {
+    "json_path": "jobs[16]",
+    "raw_file": "runs/cf-1/openai/raw-ashby-openai-attempt1-http200.json",
+    "raw_sha256": "5aadc7d75616a73381923f15e9d331a79d8c852358c1b9bc7bdd7905662a71bd"
+   },
+   "key": "openai:01091aed-427d-4e10-8cdb-fb500cf55bb9",
+   "quoted_untrusted": {
+    "location": "San Francisco · New York City · Mountain View · US - Remote",
+    "title": "Applied AI Engineer, Enterprise",
+    "url": "https://jobs.ashbyhq.com/openai/01091aed-427d-4e10-8cdb-fb500cf55bb9"
+   },
+   "reasons": [
+    "experience unknown: no mandatory year count"
+   ],
+   "score": 70
+  },
+  {
+   "authorization": "unknown: no visa or work-authorization wording (not eligible, not ineligible)",
+   "authorization_matches": [],
+   "batch": 2,
+   "category": "review",
+   "claims": {
+    "export_control": {
+     "status": "none found",
+     "value": "no export-control eligibility wording"
+    },
+    "pay": {
+     "status": "stated",
+     "value": "$295K – $445K • Offers Equity"
+    },
+    "remote": {
+     "status": "stated",
+     "value": "isRemote=true, workplaceType=Hybrid"
+    },
+    "sponsorship": {
+     "status": "not stated",
+     "value": "no visa or work-authorization wording found"
+    }
+   },
+   "evidence": {
+    "json_path": "jobs[18]",
+    "raw_file": "runs/cf-1/openai/raw-ashby-openai-attempt1-http200.json",
+    "raw_sha256": "5aadc7d75616a73381923f15e9d331a79d8c852358c1b9bc7bdd7905662a71bd"
+   },
+   "key": "openai:7243bdb7-7f75-4dff-a10f-18bd7296f632",
+   "quoted_untrusted": {
+    "location": "San Francisco",
+    "title": "Research Engineer / Research Scientist / AI Systems Engineer, RSI",
+    "url": "https://jobs.ashbyhq.com/openai/7243bdb7-7f75-4dff-a10f-18bd7296f632"
+   },
+   "reasons": [
+    "experience unknown: no mandatory year count",
+    "matches no résumé skill"
+   ],
+   "score": 70
+  },
+  {
+   "authorization": "unknown: no visa or work-authorization wording (not eligible, not ineligible)",
+   "authorization_matches": [],
+   "batch": 2,
+   "category": "review",
+   "claims": {
+    "export_control": {
+     "status": "none found",
+     "value": "no export-control eligibility wording"
+    },
+    "pay": {
+     "status": "stated",
+     "value": "$381K – $555K • Offers Equity"
+    },
+    "remote": {
+     "status": "not stated",
+     "value": "not stated: isRemote and workplaceType are empty, and neither the location fields nor the description mention Remote"
+    },
+    "sponsorship": {
+     "status": "not stated",
+     "value": "no visa or work-authorization wording found"
+    }
+   },
+   "evidence": {
+    "json_path": "jobs[8]",
+    "raw_file": "runs/cf-1/openai/raw-ashby-openai-attempt1-http200.json",
+    "raw_sha256": "5aadc7d75616a73381923f15e9d331a79d8c852358c1b9bc7bdd7905662a71bd"
+   },
+   "key": "openai:80f9f564-d789-47bc-91c3-3babf5a1a33d",
+   "quoted_untrusted": {
+    "location": "San Francisco",
+    "title": "Machine Learning Engineer, Monetization AI/ML",
+    "url": "https://jobs.ashbyhq.com/openai/80f9f564-d789-47bc-91c3-3babf5a1a33d"
+   },
+   "reasons": [
+    "experience unknown: no mandatory year count",
+    "matches no résumé skill"
+   ],
+   "score": 70
+  },
+  {
+   "authorization": "unknown: no visa or work-authorization wording (not eligible, not ineligible)",
+   "authorization_matches": [],
+   "batch": 2,
+   "category": "review",
+   "claims": {
+    "export_control": {
+     "status": "none found",
+     "value": "no export-control eligibility wording"
+    },
+    "pay": {
+     "status": "stated",
+     "value": "$381K – $510K • Offers Equity"
+    },
+    "remote": {
+     "status": "stated",
+     "value": "isRemote=true, workplaceType=Hybrid"
+    },
+    "sponsorship": {
+     "status": "not stated",
+     "value": "no visa or work-authorization wording found"
+    }
+   },
+   "evidence": {
+    "json_path": "jobs[19]",
+    "raw_file": "runs/cf-1/openai/raw-ashby-openai-attempt1-http200.json",
+    "raw_sha256": "5aadc7d75616a73381923f15e9d331a79d8c852358c1b9bc7bdd7905662a71bd"
+   },
+   "key": "openai:a01fc9ed-de08-4326-9206-4ee3f08000dc",
+   "quoted_untrusted": {
+    "location": "San Francisco",
+    "title": "Machine Learning Engineer, Implicit Signals",
+    "url": "https://jobs.ashbyhq.com/openai/a01fc9ed-de08-4326-9206-4ee3f08000dc"
+   },
+   "reasons": [
+    "experience unknown: no mandatory year count",
+    "matches no résumé skill"
+   ],
+   "score": 70
+  },
+  {
+   "authorization": "company text only: company text: 'We do sponsor visas!' (says nothing about this role or this candidate)",
+   "authorization_matches": [],
+   "batch": 2,
+   "category": "review",
+   "claims": {
+    "export_control": {
+     "status": "none found",
+     "value": "no export-control eligibility wording"
+    },
+    "pay": {
+     "status": "stated",
+     "value": "$350,000 – $850,000 USD"
+    },
+    "remote": {
+     "status": "stated",
+     "value": "the location field mentions Remote"
+    },
+    "sponsorship": {
+     "status": "company text",
+     "value": "company text: 'We do sponsor visas!'"
+    }
+   },
+   "evidence": {
+    "json_path": "jobs[23]",
+    "raw_file": "runs/cf-1/anthropic/raw-greenhouse-anthropic-attempt1-http200.json",
+    "raw_sha256": "1c0d4af07e1bb2e47e0b9e6613678dc4767869550a4ac65d255c6fd3a044e661"
+   },
+   "key": "anthropic:4017331008",
+   "quoted_untrusted": {
+    "location": "Remote-Friendly (Travel-Required) | San Francisco, CA | Seattle, WA | New York City, NY",
+    "title": "Research Engineer, Knowledge Team",
+    "url": "https://job-boards.greenhouse.io/anthropic/jobs/4017331008"
+   },
+   "reasons": [
+    "experience unknown: no mandatory year count"
+   ],
+   "score": 65
+  },
+  {
+   "authorization": "company text only: company text: 'We do sponsor visas!' (says nothing about this role or this candidate)",
+   "authorization_matches": [],
+   "batch": 2,
+   "category": "review",
+   "claims": {
+    "export_control": {
+     "status": "none found",
+     "value": "no export-control eligibility wording"
+    },
+    "pay": {
+     "status": "stated",
+     "value": "$350,000 – $500,000 USD"
+    },
+    "remote": {
+     "status": "not stated",
+     "value": "the location field does not mention Remote"
+    },
+    "sponsorship": {
+     "status": "company text",
+     "value": "company text: 'We do sponsor visas!'"
+    }
+   },
+   "evidence": {
+    "json_path": "jobs[28]",
+    "raw_file": "runs/cf-1/anthropic/raw-greenhouse-anthropic-attempt1-http200.json",
+    "raw_sha256": "1c0d4af07e1bb2e47e0b9e6613678dc4767869550a4ac65d255c6fd3a044e661"
+   },
+   "key": "anthropic:4613592008",
+   "quoted_untrusted": {
+    "location": "San Francisco, CA | New York City, NY | Seattle, WA",
+    "title": "Research Engineer, Production Model Post-Training",
+    "url": "https://job-boards.greenhouse.io/anthropic/jobs/4613592008"
+   },
+   "reasons": [
+    "experience unknown: no mandatory year count"
+   ],
+   "score": 65
+  },
+  {
+   "authorization": "company text only: company text: 'We do sponsor visas!' (says nothing about this role or this candidate)",
+   "authorization_matches": [],
+   "batch": 3,
+   "category": "review",
+   "claims": {
+    "export_control": {
+     "status": "none found",
+     "value": "no export-control eligibility wording"
+    },
+    "pay": {
+     "status": "stated",
+     "value": "$350,000 – $500,000 USD"
+    },
+    "remote": {
+     "status": "not stated",
+     "value": "the location field does not mention Remote"
+    },
+    "sponsorship": {
+     "status": "company text",
+     "value": "company text: 'We do sponsor visas!'"
+    }
+   },
+   "evidence": {
+    "json_path": "jobs[31]",
+    "raw_file": "runs/cf-1/anthropic/raw-greenhouse-anthropic-attempt1-http200.json",
+    "raw_sha256": "1c0d4af07e1bb2e47e0b9e6613678dc4767869550a4ac65d255c6fd3a044e661"
+   },
+   "key": "anthropic:4631822008",
+   "quoted_untrusted": {
+    "location": "San Francisco, CA",
+    "title": "Research Engineer / Scientist, Alignment",
+    "url": "https://job-boards.greenhouse.io/anthropic/jobs/4631822008"
+   },
+   "reasons": [
+    "experience unknown: no mandatory year count"
+   ],
+   "score": 65
+  },
+  {
+   "authorization": "company text only: company text: 'We do sponsor visas!' (says nothing about this role or this candidate)",
+   "authorization_matches": [],
+   "batch": 3,
+   "category": "review",
+   "claims": {
+    "export_control": {
+     "status": "none found",
+     "value": "no export-control eligibility wording"
+    },
+    "pay": {
+     "status": "stated",
+     "value": "$300,000 – $405,000 USD"
+    },
+    "remote": {
+     "status": "not stated",
+     "value": "the location field does not mention Remote"
+    },
+    "sponsorship": {
+     "status": "company text",
+     "value": "company text: 'We do sponsor visas!'"
+    }
+   },
+   "evidence": {
+    "json_path": "jobs[34]",
+    "raw_file": "runs/cf-1/anthropic/raw-greenhouse-anthropic-attempt1-http200.json",
+    "raw_sha256": "1c0d4af07e1bb2e47e0b9e6613678dc4767869550a4ac65d255c6fd3a044e661"
+   },
+   "key": "anthropic:5066977008",
+   "quoted_untrusted": {
+    "location": "San Francisco, CA",
+    "title": "Research Scientist/Engineer, Biological Safety",
+    "url": "https://job-boards.greenhouse.io/anthropic/jobs/5066977008"
+   },
+   "reasons": [
+    "experience unknown: no mandatory year count"
+   ],
+   "score": 65
+  },
+  {
+   "authorization": "company text only: company text: 'We do sponsor visas!' (says nothing about this role or this candidate)",
+   "authorization_matches": [],
+   "batch": 3,
+   "category": "review",
+   "claims": {
+    "export_control": {
+     "status": "none found",
+     "value": "no export-control eligibility wording"
+    },
+    "pay": {
+     "status": "stated",
+     "value": "$500,000 – $850,000 USD"
+    },
+    "remote": {
+     "status": "not stated",
+     "value": "the location field does not mention Remote"
+    },
+    "sponsorship": {
+     "status": "company text",
+     "value": "company text: 'We do sponsor visas!'"
+    }
+   },
+   "evidence": {
+    "json_path": "jobs[27]",
+    "raw_file": "runs/cf-1/anthropic/raw-greenhouse-anthropic-attempt1-http200.json",
+    "raw_sha256": "1c0d4af07e1bb2e47e0b9e6613678dc4767869550a4ac65d255c6fd3a044e661"
+   },
+   "key": "anthropic:5198255008",
+   "quoted_untrusted": {
+    "location": "San Francisco, CA | Seattle, WA",
+    "title": "Research Engineer, Post-Training Model Evaluations",
+    "url": "https://job-boards.greenhouse.io/anthropic/jobs/5198255008"
+   },
+   "reasons": [
+    "experience unknown: no mandatory year count"
+   ],
+   "score": 65
+  },
+  {
+   "authorization": "company text only: company text: 'We do sponsor visas!' (says nothing about this role or this candidate)",
+   "authorization_matches": [],
+   "batch": 3,
+   "category": "review",
+   "claims": {
+    "export_control": {
+     "status": "none found",
+     "value": "no export-control eligibility wording"
+    },
+    "pay": {
+     "status": "stated",
+     "value": "$300,000 – $320,000 USD"
+    },
+    "remote": {
+     "status": "not stated",
+     "value": "the location field does not mention Remote"
+    },
+    "sponsorship": {
+     "status": "company text",
+     "value": "company text: 'We do sponsor visas!'"
+    }
+   },
+   "evidence": {
+    "json_path": "jobs[35]",
+    "raw_file": "runs/cf-1/anthropic/raw-greenhouse-anthropic-attempt1-http200.json",
+    "raw_sha256": "1c0d4af07e1bb2e47e0b9e6613678dc4767869550a4ac65d255c6fd3a044e661"
+   },
+   "key": "anthropic:5239733008",
+   "quoted_untrusted": {
+    "location": "San Francisco, CA",
+    "title": "Research Scientist, Life Sciences",
+    "url": "https://job-boards.greenhouse.io/anthropic/jobs/5239733008"
+   },
+   "reasons": [
+    "experience unknown: no mandatory year count"
+   ],
+   "score": 65
+  },
+  {
+   "authorization": "company text only: company text: 'We do sponsor visas!' (says nothing about this role or this candidate)",
+   "authorization_matches": [],
+   "batch": 3,
+   "category": "review",
+   "claims": {
+    "export_control": {
+     "status": "none found",
+     "value": "no export-control eligibility wording"
+    },
+    "pay": {
+     "status": "stated",
+     "value": "$350,000 – $500,000 USD"
+    },
+    "remote": {
+     "status": "not stated",
+     "value": "the location field does not mention Remote"
+    },
+    "sponsorship": {
+     "status": "company text",
+     "value": "company text: 'We do sponsor visas!'"
+    }
+   },
+   "evidence": {
+    "json_path": "jobs[24]",
+    "raw_file": "runs/cf-1/anthropic/raw-greenhouse-anthropic-attempt1-http200.json",
+    "raw_sha256": "1c0d4af07e1bb2e47e0b9e6613678dc4767869550a4ac65d255c6fd3a044e661"
+   },
+   "key": "anthropic:5265365008",
+   "quoted_untrusted": {
+    "location": "San Francisco, CA",
+    "title": "Research Engineer, Life Sciences",
+    "url": "https://job-boards.greenhouse.io/anthropic/jobs/5265365008"
+   },
+   "reasons": [
+    "experience unknown: no mandatory year count"
+   ],
+   "score": 65
+  },
+  {
+   "authorization": "company text only: company text: 'We do sponsor visas!' (says nothing about this role or this candidate)",
+   "authorization_matches": [],
+   "batch": 3,
+   "category": "review",
+   "claims": {
+    "export_control": {
+     "status": "none found",
+     "value": "no export-control eligibility wording"
+    },
+    "pay": {
+     "status": "stated",
+     "value": "$500,000 – $850,000 USD"
+    },
+    "remote": {
+     "status": "not stated",
+     "value": "the location field does not mention Remote"
+    },
+    "sponsorship": {
+     "status": "company text",
+     "value": "company text: 'We do sponsor visas!'"
+    }
+   },
+   "evidence": {
+    "json_path": "jobs[29]",
+    "raw_file": "runs/cf-1/anthropic/raw-greenhouse-anthropic-attempt1-http200.json",
+    "raw_sha256": "1c0d4af07e1bb2e47e0b9e6613678dc4767869550a4ac65d255c6fd3a044e661"
+   },
+   "key": "anthropic:5285246008",
+   "quoted_untrusted": {
+    "location": "San Francisco, CA | New York City, NY | Seattle, WA",
+    "title": "Research Engineer/Research Scientist, Computer Use",
+    "url": "https://job-boards.greenhouse.io/anthropic/jobs/5285246008"
+   },
+   "reasons": [
+    "experience unknown: no mandatory year count"
+   ],
+   "score": 65
+  },
+  {
+   "authorization": "company text only: company text: 'We do sponsor visas!' (says nothing about this role or this candidate)",
+   "authorization_matches": [],
+   "batch": 3,
+   "category": "review",
+   "claims": {
+    "export_control": {
+     "status": "none found",
+     "value": "no export-control eligibility wording"
+    },
+    "pay": {
+     "status": "stated",
+     "value": "$300,000 – $320,000 USD"
+    },
+    "remote": {
+     "status": "not stated",
+     "value": "the location field does not mention Remote"
+    },
+    "sponsorship": {
+     "status": "company text",
+     "value": "company text: 'We do sponsor visas!'"
+    }
+   },
+   "evidence": {
+    "json_path": "jobs[36]",
+    "raw_file": "runs/cf-1/anthropic/raw-greenhouse-anthropic-attempt1-http200.json",
+    "raw_sha256": "1c0d4af07e1bb2e47e0b9e6613678dc4767869550a4ac65d255c6fd3a044e661"
+   },
+   "key": "anthropic:5461863008",
+   "quoted_untrusted": {
+    "location": "San Francisco, CA",
+    "title": "Research Scientist, Life Sciences (Computational Chemistry)",
+    "url": "https://job-boards.greenhouse.io/anthropic/jobs/5461863008"
+   },
+   "reasons": [
+    "experience unknown: no mandatory year count"
+   ],
+   "score": 65
+  },
+  {
+   "authorization": "company text only: company text: 'We do sponsor visas!' (says nothing about this role or this candidate)",
+   "authorization_matches": [],
+   "batch": 3,
+   "category": "review",
+   "claims": {
+    "export_control": {
+     "status": "none found",
+     "value": "no export-control eligibility wording"
+    },
+    "pay": {
+     "status": "stated",
+     "value": "$500,000 – $850,000 USD"
+    },
+    "remote": {
+     "status": "not stated",
+     "value": "the location field does not mention Remote"
+    },
+    "sponsorship": {
+     "status": "company text",
+     "value": "company text: 'We do sponsor visas!'"
+    }
+   },
+   "evidence": {
+    "json_path": "jobs[33]",
+    "raw_file": "runs/cf-1/anthropic/raw-greenhouse-anthropic-attempt1-http200.json",
+    "raw_sha256": "1c0d4af07e1bb2e47e0b9e6613678dc4767869550a4ac65d255c6fd3a044e661"
+   },
+   "key": "anthropic:5468937008",
+   "quoted_untrusted": {
+    "location": "San Francisco, CA",
+    "title": "Research Scientist, Discovery (Engineering & Applied Sciences)",
+    "url": "https://job-boards.greenhouse.io/anthropic/jobs/5468937008"
+   },
+   "reasons": [
+    "experience unknown: no mandatory year count"
+   ],
+   "score": 65
+  },
+  {
+   "authorization": "company text only: company text: 'We do sponsor visas!' (says nothing about this role or this candidate)",
+   "authorization_matches": [],
+   "batch": 3,
+   "category": "review",
+   "claims": {
+    "export_control": {
+     "status": "none found",
+     "value": "no export-control eligibility wording"
+    },
+    "pay": {
+     "status": "stated",
+     "value": "$320,000 – $405,000 USD"
+    },
+    "remote": {
+     "status": "not stated",
+     "value": "the location field does not mention Remote"
+    },
+    "sponsorship": {
+     "status": "company text",
+     "value": "company text: 'We do sponsor visas!'"
+    }
+   },
+   "evidence": {
+    "json_path": "jobs[5]",
+    "raw_file": "runs/cf-1/anthropic/raw-greenhouse-anthropic-attempt1-http200.json",
+    "raw_sha256": "1c0d4af07e1bb2e47e0b9e6613678dc4767869550a4ac65d255c6fd3a044e661"
+   },
+   "key": "anthropic:5468939008",
+   "quoted_untrusted": {
+    "location": "San Francisco, CA",
+    "title": "Applied Scientist, Engineering",
+    "url": "https://job-boards.greenhouse.io/anthropic/jobs/5468939008"
+   },
+   "reasons": [
+    "experience unknown: no mandatory year count"
+   ],
+   "score": 65
+  },
+  {
+   "authorization": "company text only: company text: 'We do sponsor visas!' (says nothing about this role or this candidate)",
+   "authorization_matches": [],
+   "batch": 3,
+   "category": "review",
+   "claims": {
+    "export_control": {
+     "status": "none found",
+     "value": "no export-control eligibility wording"
+    },
+    "pay": {
+     "status": "stated",
+     "value": "$500,000 – $850,000 USD"
+    },
+    "remote": {
+     "status": "stated",
+     "value": "the location field mentions Remote"
+    },
+    "sponsorship": {
+     "status": "company text",
+     "value": "company text: 'We do sponsor visas!'"
+    }
+   },
+   "evidence": {
+    "json_path": "jobs[32]",
+    "raw_file": "runs/cf-1/anthropic/raw-greenhouse-anthropic-attempt1-http200.json",
+    "raw_sha256": "1c0d4af07e1bb2e47e0b9e6613678dc4767869550a4ac65d255c6fd3a044e661"
+   },
+   "key": "anthropic:5468947008",
+   "quoted_untrusted": {
+    "location": "Remote-Friendly (Travel-Required) | San Francisco, CA | Seattle, WA | New York City, NY",
+    "title": "Research Engineer / Scientist, Pretraining",
+    "url": "https://job-boards.greenhouse.io/anthropic/jobs/5468947008"
+   },
+   "reasons": [
+    "experience unknown: no mandatory year count"
+   ],
+   "score": 65
+  },
+  {
+   "authorization": "unknown: no visa or work-authorization wording (not eligible, not ineligible)",
+   "authorization_matches": [],
+   "batch": 4,
+   "category": "review",
+   "claims": {
+    "export_control": {
+     "status": "none found",
+     "value": "no export-control eligibility wording"
+    },
+    "pay": {
+     "status": "stated",
+     "value": "$221K – $278K • Offers Equity • Offers Commission"
+    },
+    "remote": {
+     "status": "stated",
+     "value": "isRemote=true, workplaceType=Hybrid"
+    },
+    "sponsorship": {
+     "status": "not stated",
+     "value": "no visa or work-authorization wording found"
+    }
+   },
+   "evidence": {
+    "json_path": "jobs[11]",
+    "raw_file": "runs/cf-1/openai/raw-ashby-openai-attempt1-http200.json",
+    "raw_sha256": "5aadc7d75616a73381923f15e9d331a79d8c852358c1b9bc7bdd7905662a71bd"
+   },
+   "key": "openai:1baad891-43b8-4e2a-9e6c-f68741e718a4",
+   "quoted_untrusted": {
+    "location": "San Francisco",
+    "title": "Applied AI Architect, Healthcare & Life Sciences",
+    "url": "https://jobs.ashbyhq.com/openai/1baad891-43b8-4e2a-9e6c-f68741e718a4"
+   },
+   "reasons": [
+    "special review role ('Architect')",
+    "experience unknown: no mandatory year count"
+   ],
+   "score": 65
+  },
+  {
+   "authorization": "unknown: no visa or work-authorization wording (not eligible, not ineligible)",
+   "authorization_matches": [],
+   "batch": 4,
+   "category": "review",
+   "claims": {
+    "export_control": {
+     "status": "none found",
+     "value": "no export-control eligibility wording"
+    },
+    "pay": {
+     "status": "stated",
+     "value": "$230K – $342K • Offers Equity"
+    },
+    "remote": {
+     "status": "not stated",
+     "value": "not stated: isRemote and workplaceType are empty, and neither the location fields nor the description mention Remote"
+    },
+    "sponsorship": {
+     "status": "not stated",
+     "value": "no visa or work-authorization wording found"
+    }
+   },
+   "evidence": {
+    "json_path": "jobs[14]",
+    "raw_file": "runs/cf-1/openai/raw-ashby-openai-attempt1-http200.json",
+    "raw_sha256": "5aadc7d75616a73381923f15e9d331a79d8c852358c1b9bc7bdd7905662a71bd"
+   },
+   "key": "openai:1fec5ecd-5b7b-45bc-bc8c-ac7184565551",
+   "quoted_untrusted": {
+    "location": "San Francisco",
+    "title": "Software Engineer, Core Network Engineering",
+    "url": "https://jobs.ashbyhq.com/openai/1fec5ecd-5b7b-45bc-bc8c-ac7184565551"
+   },
+   "reasons": [
+    "experience unknown: no mandatory year count"
+   ],
+   "score": 65
+  },
+  {
+   "authorization": "unknown: no visa or work-authorization wording (not eligible, not ineligible)",
+   "authorization_matches": [],
+   "batch": 4,
+   "category": "review",
+   "claims": {
+    "export_control": {
+     "status": "none found",
+     "value": "no export-control eligibility wording"
+    },
+    "pay": {
+     "status": "stated",
+     "value": "$221K – $278K • Offers Equity"
+    },
+    "remote": {
+     "status": "stated",
+     "value": "isRemote=true, workplaceType=Hybrid"
+    },
+    "sponsorship": {
+     "status": "not stated",
+     "value": "no visa or work-authorization wording found"
+    }
+   },
+   "evidence": {
+    "json_path": "jobs[10]",
+    "raw_file": "runs/cf-1/openai/raw-ashby-openai-attempt1-http200.json",
+    "raw_sha256": "5aadc7d75616a73381923f15e9d331a79d8c852358c1b9bc7bdd7905662a71bd"
+   },
+   "key": "openai:3a64da1c-bf29-4e52-baa3-a8f35f16ff74",
+   "quoted_untrusted": {
+    "location": "San Francisco",
+    "title": "Applied AI Architect, Digital Natives",
+    "url": "https://jobs.ashbyhq.com/openai/3a64da1c-bf29-4e52-baa3-a8f35f16ff74"
+   },
+   "reasons": [
+    "special review role ('Architect')",
+    "experience unknown: no mandatory year count"
+   ],
+   "score": 65
+  },
+  {
+   "authorization": "unknown: no visa or work-authorization wording (not eligible, not ineligible)",
+   "authorization_matches": [],
+   "batch": 4,
+   "category": "review",
+   "claims": {
+    "export_control": {
+     "status": "none found",
+     "value": "no export-control eligibility wording"
+    },
+    "pay": {
+     "status": "stated",
+     "value": "$156.6K – $276K • Offers Equity • Offers Commission • Multiple Ranges"
+    },
+    "remote": {
+     "status": "not stated",
+     "value": "not stated: isRemote and workplaceType are empty, and neither the location fields nor the description mention Remote"
+    },
+    "sponsorship": {
+     "status": "not stated",
+     "value": "no visa or work-authorization wording found"
+    }
+   },
+   "evidence": {
+    "json_path": "jobs[1]",
+    "raw_file": "runs/cf-1/openai/raw-ashby-openai-attempt1-http200.json",
+    "raw_sha256": "5aadc7d75616a73381923f15e9d331a79d8c852358c1b9bc7bdd7905662a71bd"
+   },
+   "key": "openai:98a36c10-3497-4955-9cc0-a6f211e4dc1b",
+   "quoted_untrusted": {
+    "location": "San Francisco",
+    "title": "Applied AI Architect",
+    "url": "https://jobs.ashbyhq.com/openai/98a36c10-3497-4955-9cc0-a6f211e4dc1b"
+   },
+   "reasons": [
+    "special review role ('Architect')",
+    "experience unknown: no mandatory year count"
+   ],
+   "score": 65
+  },
+  {
+   "authorization": "unknown: no visa or work-authorization wording (not eligible, not ineligible)",
+   "authorization_matches": [],
+   "batch": 4,
+   "category": "review",
+   "claims": {
+    "export_control": {
+     "status": "none found",
+     "value": "no export-control eligibility wording"
+    },
+    "pay": {
+     "status": "stated",
+     "value": "$230K – $385K • Offers Equity"
+    },
+    "remote": {
+     "status": "not stated",
+     "value": "not stated: isRemote and workplaceType are empty, and neither the location fields nor the description mention Remote"
+    },
+    "sponsorship": {
+     "status": "not stated",
+     "value": "no visa or work-authorization wording found"
+    }
+   },
+   "evidence": {
+    "json_path": "jobs[15]",
+    "raw_file": "runs/cf-1/openai/raw-ashby-openai-attempt1-http200.json",
+    "raw_sha256": "5aadc7d75616a73381923f15e9d331a79d8c852358c1b9bc7bdd7905662a71bd"
+   },
+   "key": "openai:de06790a-7243-4e33-a6f1-e7bd34009588",
+   "quoted_untrusted": {
+    "location": "San Francisco · New York City · Seattle",
+    "title": "AI Systems Engineer, Codex Agents",
+    "url": "https://jobs.ashbyhq.com/openai/de06790a-7243-4e33-a6f1-e7bd34009588"
+   },
+   "reasons": [
+    "experience unknown: no mandatory year count"
+   ],
+   "score": 65
+  },
+  {
+   "authorization": "unknown: no visa or work-authorization wording (not eligible, not ineligible)",
+   "authorization_matches": [],
+   "batch": 4,
+   "category": "review",
+   "claims": {
+    "export_control": {
+     "status": "none found",
+     "value": "no export-control eligibility wording"
+    },
+    "pay": {
+     "status": "stated",
+     "value": "$156.6K – $276K • Offers Equity • Offers Commission • Multiple Ranges"
+    },
+    "remote": {
+     "status": "stated",
+     "value": "isRemote=true, workplaceType=Hybrid"
+    },
+    "sponsorship": {
+     "status": "not stated",
+     "value": "no visa or work-authorization wording found"
+    }
+   },
+   "evidence": {
+    "json_path": "jobs[9]",
+    "raw_file": "runs/cf-1/openai/raw-ashby-openai-attempt1-http200.json",
+    "raw_sha256": "5aadc7d75616a73381923f15e9d331a79d8c852358c1b9bc7bdd7905662a71bd"
+   },
+   "key": "openai:e665817a-bf86-4208-8cf3-c1754c28b401",
+   "quoted_untrusted": {
+    "location": "New York City",
+    "title": "Applied AI Architect",
+    "url": "https://jobs.ashbyhq.com/openai/e665817a-bf86-4208-8cf3-c1754c28b401"
+   },
+   "reasons": [
+    "special review role ('Architect')",
+    "experience unknown: no mandatory year count"
+   ],
+   "score": 65
+  }
+ ],
+ "observed_at": "2026-12-19T05:16:34Z",
+ "pre_review": [
+  {
+   "evidence": {
+    "json_path": "jobs[42]",
+    "raw_file": "runs/cf-1/anthropic/raw-greenhouse-anthropic-attempt1-http200.json",
+    "raw_sha256": "1c0d4af07e1bb2e47e0b9e6613678dc4767869550a4ac65d255c6fd3a044e661"
+   },
+   "js3_decision": "rejected",
+   "key": "anthropic:4017544008",
+   "outcome": "skip",
+   "reason": "JS3 v1.2 rejected: seniority word 'Staff' in title; no matching role",
+   "score": 25
+  },
+  {
+   "evidence": {
+    "json_path": "jobs[16]",
+    "raw_file": "runs/cf-1/anthropic/raw-greenhouse-anthropic-attempt1-http200.json",
+    "raw_sha256": "1c0d4af07e1bb2e47e0b9e6613678dc4767869550a4ac65d255c6fd3a044e661"
+   },
+   "js3_decision": "rejected",
+   "key": "anthropic:4020350008",
+   "outcome": "skip",
+   "reason": "JS3 v1.2 rejected: score below 65",
+   "score": 55
+  },
+  {
+   "evidence": {
+    "json_path": "jobs[10]",
+    "raw_file": "runs/cf-1/anthropic/raw-greenhouse-anthropic-attempt1-http200.json",
+    "raw_sha256": "1c0d4af07e1bb2e47e0b9e6613678dc4767869550a4ac65d255c6fd3a044e661"
+   },
+   "js3_decision": "rejected",
+   "key": "anthropic:4423394008",
+   "outcome": "skip",
+   "reason": "JS3 v1.2 rejected: excluded title word 'Account Executive'; mandatory requirement of 5+ years is above the 2-year cutoff",
+   "score": 15
+  },
+  {
+   "evidence": {
+    "json_path": "jobs[3]",
+    "raw_file": "runs/cf-1/anthropic/raw-greenhouse-anthropic-attempt1-http200.json",
+    "raw_sha256": "1c0d4af07e1bb2e47e0b9e6613678dc4767869550a4ac65d255c6fd3a044e661"
+   },
+   "js3_decision": "rejected",
+   "key": "anthropic:4461444008",
+   "outcome": "skip",
+   "reason": "JS3 v1.2 rejected: mandatory requirement of 5+ years is above the 2-year cutoff",
+   "score": 65
+  },
+  {
+   "evidence": {
+    "json_path": "jobs[0]",
+    "raw_file": "runs/cf-1/anthropic/raw-greenhouse-anthropic-attempt1-http200.json",
+    "raw_sha256": "1c0d4af07e1bb2e47e0b9e6613678dc4767869550a4ac65d255c6fd3a044e661"
+   },
+   "js3_decision": "rejected",
+   "key": "anthropic:4461450008",
+   "outcome": "skip",
+   "reason": "JS3 v1.2 rejected: excluded title word 'Account Executive'; mandatory requirement of 4+ years is above the 2-year cutoff",
+   "score": 25
+  },
+  {
+   "evidence": {
+    "json_path": "jobs[40]",
+    "raw_file": "runs/cf-1/anthropic/raw-greenhouse-anthropic-attempt1-http200.json",
+    "raw_sha256": "1c0d4af07e1bb2e47e0b9e6613678dc4767869550a4ac65d255c6fd3a044e661"
+   },
+   "js3_decision": "rejected",
+   "key": "anthropic:4502508008",
+   "outcome": "skip",
+   "reason": "JS3 v1.2 rejected: seniority word 'Staff' in title; no matching role",
+   "score": 35
+  },
+  {
+   "evidence": {
+    "json_path": "jobs[44]",
+    "raw_file": "runs/cf-1/anthropic/raw-greenhouse-anthropic-attempt1-http200.json",
+    "raw_sha256": "1c0d4af07e1bb2e47e0b9e6613678dc4767869550a4ac65d255c6fd3a044e661"
+   },
+   "js3_decision": "rejected",
+   "key": "anthropic:4572744008",
+   "outcome": "skip",
+   "reason": "JS3 v1.2 rejected: seniority word 'Staff' in title; no matching role",
+   "score": 15
+  },
+  {
+   "evidence": {
+    "json_path": "jobs[41]",
+    "raw_file": "runs/cf-1/anthropic/raw-greenhouse-anthropic-attempt1-http200.json",
+    "raw_sha256": "1c0d4af07e1bb2e47e0b9e6613678dc4767869550a4ac65d255c6fd3a044e661"
+   },
+   "js3_decision": "rejected",
+   "key": "anthropic:4593216008",
+   "outcome": "skip",
+   "reason": "JS3 v1.2 rejected: seniority word 'Staff' in title; mandatory requirement of 8+ years is above the 2-year cutoff",
+   "score": 55
+  },
+  {
+   "evidence": {
+    "json_path": "jobs[39]",
+    "raw_file": "runs/cf-1/anthropic/raw-greenhouse-anthropic-attempt1-http200.json",
+    "raw_sha256": "1c0d4af07e1bb2e47e0b9e6613678dc4767869550a4ac65d255c6fd3a044e661"
+   },
+   "js3_decision": "rejected",
+   "key": "anthropic:4595463008",
+   "outcome": "skip",
+   "reason": "JS3 v1.2 rejected: no matching role; mandatory requirement of 7+ years is above the 2-year cutoff",
+   "score": 35
+  },
+  {
+   "evidence": {
+    "json_path": "jobs[8]",
+    "raw_file": "runs/cf-1/anthropic/raw-greenhouse-anthropic-attempt1-http200.json",
+    "raw_sha256": "1c0d4af07e1bb2e47e0b9e6613678dc4767869550a4ac65d255c6fd3a044e661"
+   },
+   "js3_decision": "rejected",
+   "key": "anthropic:4610158008",
+   "outcome": "skip",
+   "reason": "JS3 v1.2 rejected: every location part is outside the US",
+   "score": 50
+  },
+  {
+   "evidence": {
+    "json_path": "jobs[22]",
+    "raw_file": "runs/cf-1/anthropic/raw-greenhouse-anthropic-attempt1-http200.json",
+    "raw_sha256": "1c0d4af07e1bb2e47e0b9e6613678dc4767869550a4ac65d255c6fd3a044e661"
+   },
+   "js3_decision": "rejected",
+   "key": "anthropic:4669581008",
+   "outcome": "skip",
+   "reason": "JS3 v1.2 rejected: mandatory requirement of 6+ years is above the 2-year cutoff",
+   "score": 65
+  },
+  {
+   "evidence": {
+    "json_path": "jobs[43]",
+    "raw_file": "runs/cf-1/anthropic/raw-greenhouse-anthropic-attempt1-http200.json",
+    "raw_sha256": "1c0d4af07e1bb2e47e0b9e6613678dc4767869550a4ac65d255c6fd3a044e661"
+   },
+   "js3_decision": "rejected",
+   "key": "anthropic:4899511008",
+   "outcome": "skip",
+   "reason": "JS3 v1.2 rejected: seniority word 'Staff' in title; no matching role",
+   "score": 15
+  },
+  {
+   "evidence": {
+    "json_path": "jobs[13]",
+    "raw_file": "runs/cf-1/anthropic/raw-greenhouse-anthropic-attempt1-http200.json",
+    "raw_sha256": "1c0d4af07e1bb2e47e0b9e6613678dc4767869550a4ac65d255c6fd3a044e661"
+   },
+   "js3_decision": "rejected",
+   "key": "anthropic:5390890008",
+   "outcome": "skip",
+   "reason": "JS3 v1.2 rejected: seniority word 'Manager' in title; no matching role; mandatory requirement of 7+ years is above the 2-year cutoff",
+   "score": 25
+  },
+  {
+   "evidence": {
+    "json_path": "jobs[11]",
+    "raw_file": "runs/cf-1/anthropic/raw-greenhouse-anthropic-attempt1-http200.json",
+    "raw_sha256": "1c0d4af07e1bb2e47e0b9e6613678dc4767869550a4ac65d255c6fd3a044e661"
+   },
+   "js3_decision": "rejected",
+   "key": "anthropic:5390992008",
+   "outcome": "skip",
+   "reason": "JS3 v1.2 rejected: seniority word 'Head' in title; no matching role; every location part is outside the US",
+   "score": 0
+  },
+  {
+   "evidence": {
+    "json_path": "jobs[7]",
+    "raw_file": "runs/cf-1/anthropic/raw-greenhouse-anthropic-attempt1-http200.json",
+    "raw_sha256": "1c0d4af07e1bb2e47e0b9e6613678dc4767869550a4ac65d255c6fd3a044e661"
+   },
+   "js3_decision": "rejected",
+   "key": "anthropic:5394403008",
+   "outcome": "skip",
+   "reason": "JS3 v1.2 rejected: seniority word 'Manager' in title; no matching role; mandatory requirement of 8+ years is above the 2-year cutoff",
+   "score": 15
+  },
+  {
+   "evidence": {
+    "json_path": "jobs[4]",
+    "raw_file": "runs/cf-1/anthropic/raw-greenhouse-anthropic-attempt1-http200.json",
+    "raw_sha256": "1c0d4af07e1bb2e47e0b9e6613678dc4767869550a4ac65d255c6fd3a044e661"
+   },
+   "js3_decision": "rejected",
+   "key": "anthropic:5432583008",
+   "outcome": "skip",
+   "reason": "JS3 v1.2 rejected: every location part is outside the US; mandatory requirement of 5+ years is above the 2-year cutoff",
+   "score": 50
+  },
+  {
+   "evidence": {
+    "json_path": "jobs[9]",
+    "raw_file": "runs/cf-1/anthropic/raw-greenhouse-anthropic-attempt1-http200.json",
+    "raw_sha256": "1c0d4af07e1bb2e47e0b9e6613678dc4767869550a4ac65d255c6fd3a044e661"
+   },
+   "js3_decision": "rejected",
+   "key": "anthropic:5437933008",
+   "outcome": "skip",
+   "reason": "JS3 v1.2 rejected: no matching role; every location part is outside the US; mandatory requirement of 7+ years is above the 2-year cutoff",
+   "score": 0
+  },
+  {
+   "evidence": {
+    "json_path": "jobs[6]",
+    "raw_file": "runs/cf-1/anthropic/raw-greenhouse-anthropic-attempt1-http200.json",
+    "raw_sha256": "1c0d4af07e1bb2e47e0b9e6613678dc4767869550a4ac65d255c6fd3a044e661"
+   },
+   "js3_decision": "rejected",
+   "key": "anthropic:5482310008",
+   "outcome": "skip",
+   "reason": "JS3 v1.2 rejected: seniority word 'Lead' in title; no matching role",
+   "score": 35
+  },
+  {
+   "evidence": {
+    "json_path": "jobs[2]",
+    "raw_file": "runs/cf-1/anthropic/raw-greenhouse-anthropic-attempt1-http200.json",
+    "raw_sha256": "1c0d4af07e1bb2e47e0b9e6613678dc4767869550a4ac65d255c6fd3a044e661"
+   },
+   "js3_decision": "rejected",
+   "key": "anthropic:5482967008",
+   "outcome": "skip",
+   "reason": "JS3 v1.2 rejected: every location part is outside the US; mandatory requirement of 5+ years is above the 2-year cutoff",
+   "score": 50
+  },
+  {
+   "evidence": {
+    "json_path": "jobs[14]",
+    "raw_file": "runs/cf-1/anthropic/raw-greenhouse-anthropic-attempt1-http200.json",
+    "raw_sha256": "1c0d4af07e1bb2e47e0b9e6613678dc4767869550a4ac65d255c6fd3a044e661"
+   },
+   "js3_decision": "rejected",
+   "key": "anthropic:5496219008",
+   "outcome": "skip",
+   "reason": "JS3 v1.2 rejected: excluded title word 'Sales'; seniority word 'Manager' in title; every location part is outside the US; mandatory requirement of 15+ years is above the 2-year cutoff",
+   "score": 0
+  },
+  {
+   "evidence": {
+    "json_path": "jobs[15]",
+    "raw_file": "runs/cf-1/anthropic/raw-greenhouse-anthropic-attempt1-http200.json",
+    "raw_sha256": "1c0d4af07e1bb2e47e0b9e6613678dc4767869550a4ac65d255c6fd3a044e661"
+   },
+   "js3_decision": "rejected",
+   "key": "anthropic:5496899008",
+   "outcome": "skip",
+   "reason": "JS3 v1.2 rejected: seniority word 'Manager' in title; no matching role; every location part is outside the US; mandatory requirement of 8+ years is above the 2-year cutoff",
+   "score": 0
+  },
+  {
+   "evidence": {
+    "json_path": "jobs[45]",
+    "raw_file": "runs/cf-1/anthropic/raw-greenhouse-anthropic-attempt1-http200.json",
+    "raw_sha256": "1c0d4af07e1bb2e47e0b9e6613678dc4767869550a4ac65d255c6fd3a044e661"
+   },
+   "js3_decision": "rejected",
+   "key": "anthropic:5498570008",
+   "outcome": "skip",
+   "reason": "JS3 v1.2 rejected: excluded title word 'Account Executive'",
+   "score": 15
+  },
+  {
+   "evidence": {
+    "json_path": "jobs[1]",
+    "raw_file": "runs/cf-1/anthropic/raw-greenhouse-anthropic-attempt1-http200.json",
+    "raw_sha256": "1c0d4af07e1bb2e47e0b9e6613678dc4767869550a4ac65d255c6fd3a044e661"
+   },
+   "js3_decision": "rejected",
+   "key": "anthropic:5502942008",
+   "outcome": "skip",
+   "reason": "JS3 v1.2 rejected: every location part is outside the US",
+   "score": 30
+  },
+  {
+   "evidence": {
+    "json_path": "jobs[2]",
+    "raw_file": "runs/cf-1/openai/raw-ashby-openai-attempt1-http200.json",
+    "raw_sha256": "5aadc7d75616a73381923f15e9d331a79d8c852358c1b9bc7bdd7905662a71bd"
+   },
+   "js3_decision": "rejected",
+   "key": "openai:00207abc-49b7-465c-a219-f7c1140f8047",
+   "outcome": "skip",
+   "reason": "JS3 v1.2 rejected: mandatory requirement of 7+ years is above the 2-year cutoff",
+   "score": 35
+  },
+  {
+   "evidence": {
+    "json_path": "jobs[4]",
+    "raw_file": "runs/cf-1/openai/raw-ashby-openai-attempt1-http200.json",
+    "raw_sha256": "5aadc7d75616a73381923f15e9d331a79d8c852358c1b9bc7bdd7905662a71bd"
+   },
+   "js3_decision": "rejected",
+   "key": "openai:020b2aae-8be0-408c-ab49-20eefa8541af",
+   "outcome": "skip",
+   "reason": "JS3 v1.2 rejected: score below 65",
+   "score": 55
+  },
+  {
+   "evidence": {
+    "json_path": "jobs[25]",
+    "raw_file": "runs/cf-1/openai/raw-ashby-openai-attempt1-http200.json",
+    "raw_sha256": "5aadc7d75616a73381923f15e9d331a79d8c852358c1b9bc7bdd7905662a71bd"
+   },
+   "js3_decision": "rejected",
+   "key": "openai:02b170ae-de32-46f5-8ef1-844b268681fe",
+   "outcome": "skip",
+   "reason": "JS3 v1.2 rejected: seniority word 'Staff' in title; no matching role",
+   "score": 25
+  },
+  {
+   "evidence": {
+    "json_path": "jobs[0]",
+    "raw_file": "runs/cf-1/openai/raw-ashby-openai-attempt1-http200.json",
+    "raw_sha256": "5aadc7d75616a73381923f15e9d331a79d8c852358c1b9bc7bdd7905662a71bd"
+   },
+   "js3_decision": "rejected",
+   "key": "openai:0322d6d8-6588-4209-a304-83e768063a25",
+   "outcome": "skip",
+   "reason": "JS3 v1.2 rejected: no matching role",
+   "score": 25
+  },
+  {
+   "evidence": {
+    "json_path": "jobs[22]",
+    "raw_file": "runs/cf-1/openai/raw-ashby-openai-attempt1-http200.json",
+    "raw_sha256": "5aadc7d75616a73381923f15e9d331a79d8c852358c1b9bc7bdd7905662a71bd"
+   },
+   "js3_decision": "rejected",
+   "key": "openai:0369bd4b-bfb1-4c36-90cb-4e3a24365150",
+   "outcome": "skip",
+   "reason": "JS3 v1.2 rejected: no matching role",
+   "score": 25
+  },
+  {
+   "evidence": {
+    "json_path": "jobs[6]",
+    "raw_file": "runs/cf-1/openai/raw-ashby-openai-attempt1-http200.json",
+    "raw_sha256": "5aadc7d75616a73381923f15e9d331a79d8c852358c1b9bc7bdd7905662a71bd"
+   },
+   "js3_decision": "rejected",
+   "key": "openai:04435c05-7a05-4802-894d-c173327fbac8",
+   "outcome": "skip",
+   "reason": "JS3 v1.2 rejected: every location part is outside the US",
+   "score": 55
+  },
+  {
+   "evidence": {
+    "json_path": "jobs[3]",
+    "raw_file": "runs/cf-1/openai/raw-ashby-openai-attempt1-http200.json",
+    "raw_sha256": "5aadc7d75616a73381923f15e9d331a79d8c852358c1b9bc7bdd7905662a71bd"
+   },
+   "js3_decision": "rejected",
+   "key": "openai:05223b5a-5ff1-4fe7-9f97-4ef7fc68b8ef",
+   "outcome": "skip",
+   "reason": "JS3 v1.2 rejected: every location part is outside the US; mandatory requirement of 5+ years is above the 2-year cutoff",
+   "score": 40
+  },
+  {
+   "evidence": {
+    "json_path": "jobs[13]",
+    "raw_file": "runs/cf-1/openai/raw-ashby-openai-attempt1-http200.json",
+    "raw_sha256": "5aadc7d75616a73381923f15e9d331a79d8c852358c1b9bc7bdd7905662a71bd"
+   },
+   "js3_decision": "rejected",
+   "key": "openai:05a8cae8-81bd-4f7b-bc48-41ef1bd67e5d",
+   "outcome": "skip",
+   "reason": "JS3 v1.2 rejected: seniority word 'Manager' in title; no matching role",
+   "score": 15
+  },
+  {
+   "evidence": {
+    "json_path": "jobs[7]",
+    "raw_file": "runs/cf-1/openai/raw-ashby-openai-attempt1-http200.json",
+    "raw_sha256": "5aadc7d75616a73381923f15e9d331a79d8c852358c1b9bc7bdd7905662a71bd"
+   },
+   "js3_decision": "rejected",
+   "key": "openai:063d1957-23f0-4976-b8bd-93a0d4a31cfb",
+   "outcome": "skip",
+   "reason": "JS3 v1.2 rejected: seniority word 'Manager' in title; no matching role; mandatory requirement of 8+ years is above the 2-year cutoff",
+   "score": 25
+  },
+  {
+   "evidence": {
+    "json_path": "jobs[17]",
+    "raw_file": "runs/cf-1/openai/raw-ashby-openai-attempt1-http200.json",
+    "raw_sha256": "5aadc7d75616a73381923f15e9d331a79d8c852358c1b9bc7bdd7905662a71bd"
+   },
+   "js3_decision": "rejected",
+   "key": "openai:067788c8-505b-4296-bc05-d5699cb87a1f",
+   "outcome": "skip",
+   "reason": "JS3 v1.2 rejected: every location part is outside the US; mandatory requirement of 5+ years is above the 2-year cutoff",
+   "score": 40
+  },
+  {
+   "evidence": {
+    "json_path": "jobs[21]",
+    "raw_file": "runs/cf-1/openai/raw-ashby-openai-attempt1-http200.json",
+    "raw_sha256": "5aadc7d75616a73381923f15e9d331a79d8c852358c1b9bc7bdd7905662a71bd"
+   },
+   "js3_decision": "rejected",
+   "key": "openai:0681fa01-76c2-47da-9ebd-b4677521e049",
+   "outcome": "skip",
+   "reason": "JS3 v1.2 rejected: seniority word 'Head' in title; seniority statement in description: \"We’re looking for a senior leader to head Sourcing Enablement & Delivery, leading sourcing operational delivery, contracting enablement, and AI transformation—a\"; no matching role; mandatory requirement of 12+ years is above the 2-year cutoff",
+   "score": 15
+  },
+  {
+   "evidence": {
+    "json_path": "jobs[23]",
+    "raw_file": "runs/cf-1/openai/raw-ashby-openai-attempt1-http200.json",
+    "raw_sha256": "5aadc7d75616a73381923f15e9d331a79d8c852358c1b9bc7bdd7905662a71bd"
+   },
+   "js3_decision": "rejected",
+   "key": "openai:068c4492-1e07-4d51-9ab0-ec2727b7fc51",
+   "outcome": "skip",
+   "reason": "JS3 v1.2 rejected: no matching role",
+   "score": 25
+  },
+  {
+   "evidence": {
+    "json_path": "jobs[28]",
+    "raw_file": "runs/cf-1/openai/raw-ashby-openai-attempt1-http200.json",
+    "raw_sha256": "5aadc7d75616a73381923f15e9d331a79d8c852358c1b9bc7bdd7905662a71bd"
+   },
+   "js3_decision": "rejected",
+   "key": "openai:0cbc1196-37ee-4c41-b02b-12653309a8f7",
+   "outcome": "skip",
+   "reason": "JS3 v1.2 rejected: no matching role",
+   "score": 25
+  },
+  {
+   "evidence": {
+    "json_path": "jobs[27]",
+    "raw_file": "runs/cf-1/openai/raw-ashby-openai-attempt1-http200.json",
+    "raw_sha256": "5aadc7d75616a73381923f15e9d331a79d8c852358c1b9bc7bdd7905662a71bd"
+   },
+   "js3_decision": "rejected",
+   "key": "openai:0ec48064-8816-4df1-af2e-30fdc01ca4af",
+   "outcome": "skip",
+   "reason": "JS3 v1.2 rejected: no matching role; every location part is outside the US; mandatory requirement of 6+ years is above the 2-year cutoff",
+   "score": 10
+  },
+  {
+   "evidence": {
+    "json_path": "jobs[5]",
+    "raw_file": "runs/cf-1/openai/raw-ashby-openai-attempt1-http200.json",
+    "raw_sha256": "5aadc7d75616a73381923f15e9d331a79d8c852358c1b9bc7bdd7905662a71bd"
+   },
+   "js3_decision": "rejected",
+   "key": "openai:343d9176-1bd5-48cf-a771-dd4ecf726b77",
+   "outcome": "skip",
+   "reason": "JS3 v1.2 rejected: no matching role; mandatory requirement of 7+ years is above the 2-year cutoff",
+   "score": 15
+  },
+  {
+   "evidence": {
+    "json_path": "jobs[24]",
+    "raw_file": "runs/cf-1/openai/raw-ashby-openai-attempt1-http200.json",
+    "raw_sha256": "5aadc7d75616a73381923f15e9d331a79d8c852358c1b9bc7bdd7905662a71bd"
+   },
+   "js3_decision": "review",
+   "key": "openai:4f2d9849-ad00-48d5-a22f-0cb943723999",
+   "outcome": "escalate",
+   "reason": "needs qualified human advice: export-control eligibility wording; sponsorship unclear",
+   "score": 65
+  },
+  {
+   "evidence": {
+    "json_path": "jobs[29]",
+    "raw_file": "runs/cf-1/openai/raw-ashby-openai-attempt1-http200.json",
+    "raw_sha256": "5aadc7d75616a73381923f15e9d331a79d8c852358c1b9bc7bdd7905662a71bd"
+   },
+   "js3_decision": "rejected",
+   "key": "openai:5d258f2f-6031-477d-b49c-aabd9e4ca443",
+   "outcome": "skip",
+   "reason": "JS3 v1.2 rejected: no matching role",
+   "score": 15
+  }
+ ],
+ "proposal_id": "prop-cf-1",
+ "run_id": "cf-1",
+ "scope": {
+  "boards": [
+   "anthropic",
+   "openai"
+  ],
+  "observation_date": "2026-12-19",
+  "persona": "Priya Nair"
+ },
+ "sources": {
+  "anthropic": {
+   "http_status": 200,
+   "listed": 46,
+   "listing_url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs?content=true",
+   "raw_file": "runs/cf-1/anthropic/raw-greenhouse-anthropic-attempt1-http200.json",
+   "raw_sha256": "1c0d4af07e1bb2e47e0b9e6613678dc4767869550a4ac65d255c6fd3a044e661"
+  },
+  "openai": {
+   "http_status": 200,
+   "listed": 30,
+   "listing_url": "https://api.ashbyhq.com/posting-api/job-board/openai?includeCompensation=true",
+   "raw_file": "runs/cf-1/openai/raw-ashby-openai-attempt1-http200.json",
+   "raw_sha256": "5aadc7d75616a73381923f15e9d331a79d8c852358c1b9bc7bdd7905662a71bd"
+  }
+ }
+}
