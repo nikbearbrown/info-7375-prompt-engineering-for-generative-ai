@@ -64,3 +64,21 @@ known and not fixed.
 This memo was written by the same model family that built, tested and reviewed this system, so it may
 share their blind spots — F1 was missed by the builder and found only by a separate review — and it
 should count as one input to Omkar's decision, not as a check on it.
+
+## Addendum (Claude, 2026-12-20, after the human gate session)
+Memo A above was committed at 01:34 (commit `9dd2c734`), before Omkar's first gate session at about
+01:36–01:40 ET ([evidence/22](../evidence/22-human-gate-session.txt)). Its text is left as written;
+these facts have changed since:
+
+- **C1:** a human has now used the gate. Omkar approved three drafts and refused two; the three
+  approved replies were written to `outbox/` with `approvedBy "Omkar Salian"`, and the two sends
+  without a valid approval were refused (`no_approval`, `refused`). Reconcile: consistent OK,
+  complete 20/20 (evidence/22).
+- **Sensitivity, "a human gate session fails":** the session exposed G1: typing `approve` instead
+  of `a` was treated as a silent skip. The outcome was safe (p-d01 stayed pending and its send was
+  refused), and the prompt was fixed test first
+  ([evidence/23a](../evidence/23a-gate-review-tests-fail-before-fix.txt) →
+  [23b](../evidence/23b-gate-review-tests-pass-after-fix.txt)). Claude's reading: this is a
+  usability failure that was found and fixed, not an unapproved action, so it does not move the
+  recommendation from narrow to defer. Whether it should is Omkar's call.
+- **Unchanged:** the stranger run and held-out set 2 have still not happened as of this addendum.
