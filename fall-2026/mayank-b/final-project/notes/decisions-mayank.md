@@ -5,7 +5,7 @@ Each answer is copied exactly from Mayank's chat message, with the UTC time Clau
 ## D1. Which project (recorded before 2026-12-19T07:52:26Z)
 Context: Claude Code compared idea 6 (Source Check, the October pitch) and idea 8 (the job-search agent) with facts on what existed, what was missing and the time each needed; it said its own lean had earlier been 8 for time reasons.
 
-> "6, it's my own October pitch and I have reviewed the TA's feedback which i couldnt implement properly in the JS assignment, so I want to work in accordance with the feedback I received, deciding not choosing and working on my own"
+> "Source Check for Support AI, it's my own October pitch and I have reviewed the TA's feedback which i couldnt implement properly in the JS assignment, so I want to work in accordance with the feedback I received, deciding not choosing and working on my own"
 
 ## Q-open-1. A question Mayank raised (recorded 2026-12-20T05:20:44Z; answered in D2)
 Context: Claude Code explained the dropped-condition-word risk from PROJECT-BRIEF.md §6. It then reported, from reading slice/source_check/checker.py and slice/data/cases.json, that the October checker picks the policy version by the date the check runs (`today`), and that the cases carry no booking, travel or answer date.
