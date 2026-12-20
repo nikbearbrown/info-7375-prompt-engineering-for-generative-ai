@@ -1,0 +1,245 @@
+[
+  {
+    "id": "C1",
+    "claim": "the offline test suite passes",
+    "recomputed_from": "tests/ (run now)",
+    "stated": {
+      "tests": 156,
+      "ok": true
+    },
+    "found": {
+      "tests": 156,
+      "ok": true
+    },
+    "pass": true
+  },
+  {
+    "id": "C2",
+    "claim": "today's live fetch read 725 + 315 + 32 postings with 4 GET requests; the deliberately missing board was not found",
+    "recomputed_from": "jobs/runs/2026-12-20T200432Z.json",
+    "stated": {
+      "boards": {
+        "greenhouse/anthropic": 725,
+        "lever/palantir": 315,
+        "ashby/linear": 32
+      },
+      "requests": 4,
+      "missing": "not_found"
+    },
+    "found": {
+      "boards": {
+        "greenhouse/anthropic": 725,
+        "lever/palantir": 315,
+        "ashby/linear": 32
+      },
+      "requests": 4,
+      "missing": "not_found"
+    },
+    "pass": true
+  },
+  {
+    "id": "C3",
+    "claim": "JS2's independent check supports today's run record",
+    "recomputed_from": "check_run.py (run now)",
+    "stated": "SUPPORTED",
+    "found": "SUPPORTED",
+    "pass": true
+  },
+  {
+    "id": "C4",
+    "claim": "proposal b34b48a4…: 10 in the batch (7 flagged), 35 queued; 1,015 of 1,072 skipped (94.7%)",
+    "recomputed_from": "runs/2026-12-20T200432Z/proposal.json, numbers.json; fingerprint recomputed",
+    "stated": {
+      "fp": "b34b48a4f40fe933",
+      "batch": 10,
+      "queue": 35,
+      "flagged": 7,
+      "evaluated": 1072,
+      "skipped": 1015
+    },
+    "found": {
+      "fp": "b34b48a4f40fe933",
+      "batch": 10,
+      "queue": 35,
+      "flagged": 7,
+      "evaluated": 1072,
+      "skipped": 1015
+    },
+    "pass": true
+  },
+  {
+    "id": "C5",
+    "claim": "held-out set: 11 items, the system agrees with the Claude judge on all 11 (10 SKIP, 1 FIT)",
+    "recomputed_from": "eval/heldout/ (labels) + final.evaluate (run now)",
+    "stated": {
+      "items": 11,
+      "right": 11,
+      "fit": 1
+    },
+    "found": {
+      "items": 11,
+      "right": 11,
+      "fit": 1
+    },
+    "pass": true
+  },
+  {
+    "id": "C6",
+    "claim": "supplementary set (not held out): 6 items, 5 agree; the miss is DevOps Engineer, over-flagged",
+    "recomputed_from": "eval/heldout/labels-supplement + final.evaluate",
+    "stated": {
+      "items": 6,
+      "right": 5,
+      "miss": [
+        "DevOps Engineer"
+      ]
+    },
+    "found": {
+      "items": 6,
+      "right": 5,
+      "miss": [
+        "DevOps Engineer"
+      ]
+    },
+    "pass": true
+  },
+  {
+    "id": "C7",
+    "claim": "all 25 JS5 must-skip items are still skipped with flag v4",
+    "recomputed_from": "eval/dev/must-skip.json + final.evaluate",
+    "stated": 25,
+    "found": 25,
+    "pass": true
+  },
+  {
+    "id": "C8",
+    "claim": "7 deliberate posting cases and 3 deliberate gate cases behave as written before they ran",
+    "recomputed_from": "eval/deliberate.json + final.evaluate + tests",
+    "stated": {
+      "posting": 7,
+      "gate": 3
+    },
+    "found": {
+      "posting": 7,
+      "gate": 3
+    },
+    "pass": true
+  },
+  {
+    "id": "C9",
+    "claim": "flag v4 and v3 differ on 2 of 1,057 development postings and 2 of 1,072 today",
+    "recomputed_from": "jobs/raw (both fetches) + final.evaluate",
+    "stated": {
+      "dev": 2,
+      "today": 2
+    },
+    "found": {
+      "dev": 2,
+      "today": 2
+    },
+    "pass": true
+  },
+  {
+    "id": "C10",
+    "claim": "the controlled failure happened as predicted",
+    "recomputed_from": "controlled-failure/evidence/outcome.json",
+    "stated": {
+      "1_js5_wrote": true,
+      "2_trail_failed": [
+        "T3"
+      ],
+      "3a_failed": [
+        "A1b",
+        "A1a"
+      ],
+      "3a_written": null,
+      "3b_failed": [
+        "A1a"
+      ],
+      "3b_written": null,
+      "4_written": true,
+      "4_trail_passed": true
+    },
+    "found": {
+      "1_js5_wrote": true,
+      "2_trail_failed": [
+        "T3"
+      ],
+      "3a_failed": [
+        "A1b",
+        "A1a"
+      ],
+      "3a_written": null,
+      "3b_failed": [
+        "A1a"
+      ],
+      "3b_written": null,
+      "4_written": true,
+      "4_trail_passed": true
+    },
+    "pass": true
+  },
+  {
+    "id": "C11",
+    "claim": "17 judge calls, all accepted, USD 0.80 in total",
+    "recomputed_from": "eval/heldout/labels*/",
+    "stated": {
+      "calls": 17,
+      "accepted": 17,
+      "usd": 0.8
+    },
+    "found": {
+      "calls": 17,
+      "accepted": 17,
+      "usd": 0.8
+    },
+    "pass": true
+  },
+  {
+    "id": "C12",
+    "claim": "no real apply-later list has been written in this folder",
+    "recomputed_from": "approved/ (listed now)",
+    "stated": 0,
+    "found": 0,
+    "pass": true
+  },
+  {
+    "id": "C13",
+    "claim": "every file copied from JS2–JS5 is unchanged since the copy, except jobs/state/ (the agent's memory, which today's fetch updated by design)",
+    "recomputed_from": "COPIED.json (hashes recomputed now)",
+    "stated": {
+      "files": 99,
+      "changed": [
+        "jobs/state/ashby-linear.json",
+        "jobs/state/greenhouse-anthropic.json",
+        "jobs/state/lever-palantir.json"
+      ]
+    },
+    "found": {
+      "files": 99,
+      "changed": [
+        "jobs/state/ashby-linear.json",
+        "jobs/state/greenhouse-anthropic.json",
+        "jobs/state/lever-palantir.json"
+      ]
+    },
+    "pass": true
+  },
+  {
+    "id": "C14",
+    "claim": "every relative link in this folder points to a file that exists",
+    "recomputed_from": "js5.links (run now)",
+    "stated": {
+      "broken": 0
+    },
+    "found": {
+      "broken": 11,
+      "first": [
+        "BROKEN README.md -> STRANGER-RUN.md",
+        "BROKEN README.md -> packet/09-audit-note.md",
+        "BROKEN README.md -> packet/10-transfer-reflection.md"
+      ]
+    },
+    "pass": false
+  }
+]

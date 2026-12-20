@@ -1,6 +1,6 @@
 # The controlled failure: a decision nobody typed (SEEDED)
 
-Run by Claude Code on 2026-12-20 at about 15:05 Eastern, offline, in throwaway sandboxes. Reproduce with
+Run by Claude Code on 2026-12-20 at about 15:03 Eastern, offline, in throwaway sandboxes. Reproduce with
 `python3 -m final.controlled_failure` (same output every time: the times are fixed). The real `approved/` folder and the
 real gate log were never touched. Chapter 15's casebook form, eight parts:
 

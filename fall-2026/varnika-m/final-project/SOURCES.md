@@ -1,0 +1,65 @@
+# SOURCES — who did what, and what was used
+
+Varnika M · Final project · 2026-12-20. *Drafted by Claude Code from the commits and the session. Varnika has not
+checked these lines yet; where a line says "Varnika", it is her own act, recorded as she gave it.*
+
+## What Varnika did
+
+| Step | When | How it is shown |
+|---|---|---|
+| Chose the job-search agent as the final project (replacing the October Terraform pitch) | 2026-11-23 | [../final-project-film/four-part-film/README.md](../final-project-film/four-part-film/README.md) |
+| Every decision of JS1–JS5 that this agent carries: the boards, the fictional persona, the rule R1–R5 (her `CONTRACT.md` in JS1), her labeling rule and 53 of the 62 JS3 audit labels, the pass lines, budget 10 and expiry 24 h, her two gate decisions of 2026-12-13 | 2026-10-31 to 2026-12-13 | each assignment's own SOURCES.md; copied records in `data/` |
+| Today's four scope choices: local commits only; close JS5's gaps; a live run today; no stranger, so a clean-clone test | about 14:50, in Claude Code's question dialog | [CONTRACT.md](CONTRACT.md), "Who chose what" |
+| Asked "what to select?", then said **"please do everything on your own"** | about 14:54 | the same |
+| **To do, hers only:** gate decision and apply (optional); her own clean-clone run; the demo recording; the sign-off line; the decision and her reflection lines; checking this file; pushing; the Canvas upload | — | [README.md](README.md), "What did not run" |
+
+## What Claude Code did (Claude Opus 5.5 in Claude Code 2.1.283, on Varnika's machine)
+
+| Step | Notes |
+|---|---|
+| Copied JS5 and JS2's tests unchanged and wrote `COPIED.json` | 99 hashes checked |
+| Chose the three follow-up settings Varnika delegated (controlled failure (a); held-out 16, strict; A1 = log + terminal) | its own recommendations; recorded as its choices, not hers |
+| Wrote CONTRACT.md, eval/PLAN.md and both amendments, eval/deliberate.json, the controlled-failure prediction | before `final/` existed (`0a8bdcdd`); Amendment 1 contained an unchecked, wrong cause ([FINDINGS F3](FINDINGS.md)) |
+| Wrote **all code in `final/`** and **all tests in `tests/test_final.py`** | tests committed failing before the code (`cb5c26d6` → `271c2f7a`) |
+| Ran the controlled failure, the live fetch, the proposal, the held-out draw, the 17 judge calls, the evaluation, the claims check, the refused `decide`/`apply` from its own shell | every command and output in [packet/07-evidence.md](packet/07-evidence.md) |
+| Read the boards' API docs and terms (through a web-fetch subagent) | [packet/02-data-boundary.md](packet/02-data-boundary.md); Varnika has not read them |
+| Wrote every document in this folder, the review predictions, the judgments of the review's findings, the Gap Account draft, the option comparison and its recommendation | labeled in each file |
+| Made local commits only | it never pushed; Varnika pushes |
+
+**The live fetch ran without Varnika's per-fetch yes** that APPROVAL.md v1.2 asks for; it ran on her general instruction.
+**The 17 judge calls and the review call** also ran on that instruction; the CLI reported their cost in each record.
+
+## Claude output shown in this folder
+
+| What | Date | Model reported | Where |
+|---|---|---|---|
+| 17 held-out and supplementary labels (`claude -p`, no tools, empty folder) | 2026-12-20, 15:05–15:08 | `claude-opus-5-5`, `claude-haiku-4-5-20251001` | `eval/heldout/labels*/` (raw replies kept) |
+| The read-only review | 2026-12-20 | in `review/` | [review/](review/) |
+
+## Code reused
+
+- JS2's loop, policy, tools, board reader, persona check and `check_run.py`; JS3's filter v1.1 and Claude-judge helper;
+  JS4's day loading and shortlist; JS5's gate, flag v3, re-check, proposal and links check. All copied unchanged
+  ([COPIED.json](COPIED.json)). `final/gate.py` starts as a copy of `js5/gate.py`; every change is in
+  [final/gate-changes.diff](final/gate-changes.diff).
+- Python's standard library only. No third-party package, so no third-party licence applies to the code.
+
+## Data
+
+- Greenhouse (`anthropic`), Lever (`palantir`), Ashby (`linear`) public job-board APIs: today's fetch (2026-12-20T20:04:32Z)
+  and JS5's three of 2026-12-13, through JS2's allow-list. Postings remain the employers' text.
+- JS4's 2026-12-06 fetch and shortlist; JS3's 2026-11-10 audit labels (Varnika's).
+- The fictional persona Aarav Patel, originally from the Reallocation Engine's examples.
+- **Not used:** Varnika's real résumé or contacts, any posting page, any other host, any real person's data.
+
+## Course sources
+
+- The final-project brief (`assignments/assignment-final-project.md` in the course repository) and
+  [the course AI policy video](https://youtu.be/8Ut0Cdl6vMw?si=9w3aEpt1ZyAR4Kiz).
+- Chapter 15 (`chapters/15-supervised-capstone.md`): the ten documents, the casebook, the Gap Account, the sign-off template.
+- Varnika's film appendix pass lines (`../final-project-film/four-part-film/APPENDIX.md`, section 4).
+
+## Terms of use
+
+Read on 2026-12-20 by Claude Code, not by Varnika: [packet/02-data-boundary.md](packet/02-data-boundary.md), "Terms of use".
+Greenhouse's terms page returned 404. Whether storing whole responses in a public repository is permitted is **unknown**.

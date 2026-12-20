@@ -231,7 +231,11 @@ def apply(path, recheck_record, root=ROOT, now=now_utc, seeded=False, out=print,
           "used before: %s; revoked: %s; list already written: %s" % (used.exists(), revoked_path(path, fp).exists(),
                                                                       target.exists()))
     passed = all(c["passed"] for c in checks)
-    result = {"at": iso(at), "proposal": str(path), "fingerprint": fp, "recheck_record": str(recheck_record),
+    def rel(value):  # FINDINGS.md F8: records name paths inside this folder, not the machine's absolute path
+        value = Path(value)
+        return str(value.relative_to(root)) if value.is_absolute() and value.is_relative_to(root) else str(value)
+
+    result = {"at": iso(at), "proposal": rel(path), "fingerprint": fp, "recheck_record": rel(recheck_record),
               "seeded": seeded, "gate": GATE, "checks": checks, "approved": len(approved), "passed": passed, "written": None,
               "recheck": rechecked}
     if passed and approved:
@@ -245,7 +249,7 @@ def apply(path, recheck_record, root=ROOT, now=now_utc, seeded=False, out=print,
                           "id": i["id"], "raw_job_sha256": i["raw_job_sha256"]} for i in approved]})
         used.parent.mkdir(parents=True, exist_ok=True)
         used.write_text(iso(at) + "\n", encoding="utf-8")
-        result["written"] = str(target)
+        result["written"] = rel(target)
     elif passed:
         result["written"] = None
         result["note"] = "nothing approved, so nothing to write"

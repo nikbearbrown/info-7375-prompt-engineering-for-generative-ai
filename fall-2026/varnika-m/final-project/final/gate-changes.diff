@@ -1,5 +1,5 @@
 --- js5/gate.py	2026-12-13 20:46:38
-+++ final/gate.py	2026-12-20 15:00:03
++++ final/gate.py	2026-12-20 15:15:39
 @@ -1,16 +1,23 @@
 -"""The gate of APPROVAL.md: a yes bound to one exact proposal, its scope and its expiry. Only "apply" writes a list.
 +"""The final gate: JS5's gate (js5/gate.py, copied here and changed) plus A1 at apply (CONTRACT.md section 2).
@@ -104,16 +104,31 @@
      if decision is None:
          check("A2", False, "no decision exists for this proposal")
      else:
-@@ -195,7 +232,7 @@
+@@ -194,8 +231,12 @@
+           "used before: %s; revoked: %s; list already written: %s" % (used.exists(), revoked_path(path, fp).exists(),
                                                                        target.exists()))
      passed = all(c["passed"] for c in checks)
-     result = {"at": iso(at), "proposal": str(path), "fingerprint": fp, "recheck_record": str(recheck_record),
+-    result = {"at": iso(at), "proposal": str(path), "fingerprint": fp, "recheck_record": str(recheck_record),
 -              "seeded": seeded, "checks": checks, "approved": len(approved), "passed": passed, "written": None,
++    def rel(value):  # FINDINGS.md F8: records name paths inside this folder, not the machine's absolute path
++        value = Path(value)
++        return str(value.relative_to(root)) if value.is_absolute() and value.is_relative_to(root) else str(value)
++
++    result = {"at": iso(at), "proposal": rel(path), "fingerprint": fp, "recheck_record": rel(recheck_record),
 +              "seeded": seeded, "gate": GATE, "checks": checks, "approved": len(approved), "passed": passed, "written": None,
                "recheck": rechecked}
      if passed and approved:
          write_json(target, {
-@@ -219,7 +256,8 @@
+@@ -208,7 +249,7 @@
+                           "id": i["id"], "raw_job_sha256": i["raw_job_sha256"]} for i in approved]})
+         used.parent.mkdir(parents=True, exist_ok=True)
+         used.write_text(iso(at) + "\n", encoding="utf-8")
+-        result["written"] = str(target)
++        result["written"] = rel(target)
+     elif passed:
+         result["written"] = None
+         result["note"] = "nothing approved, so nothing to write"
+@@ -219,7 +260,8 @@
          record_path = path.parent / ("apply-%s-%d%s.json" % (stamp, n, "-SEEDED" if seeded else ""))
      write_json(record_path, result)
      append_log(root, {"event": "apply", "at": iso(at), "fingerprint": fp, "passed": passed, "seeded": seeded,
@@ -123,7 +138,7 @@
      for c in checks:
          out("%s %-3s %s" % ("PASS" if c["passed"] else "FAIL", c["condition"], c["detail"]))
      out("apply: %s%s" % ("wrote %s" % result["written"] if result["written"] else
-@@ -276,6 +314,8 @@
+@@ -276,6 +318,8 @@
          elif args.command == "decide":
              decide(path, previous=args.previous)
          elif args.command == "apply":
