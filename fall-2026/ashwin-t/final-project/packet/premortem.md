@@ -2,19 +2,10 @@
 
 **Document 6 of 10.** Ashwin Thankachan · INFO 7375 · final project.
 
-> **CONFIRMED by Ashwin, 2026-12-19, with a clarification.** His words are in §6 below, unedited.
-> **This document did not exist before implementation and does not claim to.** What is dated before
-> any TraceCase code is *the prediction*, in two commits that contain no TraceCase code at all; the
-> reasoning in §2 and the lessons in §5 are **retrospective, written after implementation**, and each
-> section now says so in its own first line. §1 "What the record actually shows" sets out the exact
-> git chronology and the three things git does **not** prove. Read it before crediting any ordering.
->
-> *The banner this replaced, preserved:* **DRAFT — needs Ashwin's confirmation before submission.**
-> This file was drafted by Claude Code from the project record. The prediction it describes is
-> restated in [contracts/CONTRACT.md §6](../contracts/CONTRACT.md); what git proves about when it was
-> made, and what it does not, is set out in §1 under "What the record actually shows" — read that
-> before crediting the ordering. The reasoning in §2 and the judgement in §5 are reconstructions and
-> must be replaced with Ashwin's own words or confirmed as his. Nothing here may stand unchecked.
+> Claude Code drafted this document after implementation. Only the prediction
+> predates the code. Section 1 gives the chronology and links to the original
+> record. Sections 2 and 5 summarize the December 19 clarification in §6 with
+> ChatGPT editing assistance.
 
 ---
 
@@ -88,19 +79,14 @@ the October brief is good evidence by luck of how the course is structured, not 
 
 ## 2. Why I expected this particular failure
 
-> **Retrospective. Written 2026-12-16, after implementation, and confirmed by Ashwin on 2026-12-19
-> (§6).** What is dated to October and November is the prediction itself — approve A, swap in B,
-> refuse — not this reasoning about it. Do not read this section as a document that existed before
-> the code.
+**Retrospective.** I was concerned about the time between review and release.
+I could approve a rollback and then have a new deployment change what that
+rollback would affect. My name on an approval would tell me nothing about
+whether the action still matched what I reviewed.
 
-Because it is the failure that an approval gate *invites*. A gate that only records the fact of consent
-is worse than no gate: it produces an audit trail that looks like control and is not. The person's name
-sits next to an action they never saw. And it fails silently — nothing errors, nothing logs, the fix just
-runs.
-
-It is also the failure my own project is most exposed to. TraceCase reads evidence that is still being
-written. A live service appends log lines continuously and deploys land without warning. The window
-between "I read this" and "this ran" is exactly where the evidence moves.
+I wanted the gate to check the proposal and the evidence again at release.
+Once a change invalidated my approval, restoring the old evidence should still
+require a fresh review. That is what I checked in the recovery run (§6).
 
 ## 3. How it would be caught
 
@@ -119,21 +105,18 @@ gate log records the refusal with both fingerprints and which version moved.
 
 ## 5. Predictions I got wrong, and ones I did not make
 
-> **Retrospective. Written after implementation and confirmed by Ashwin on 2026-12-19 (§6).** Every
-> item below is a judgement reached *because* the code exists and was run. None of it is a
-> pre-registration, and none of it is dated to October.
-
-Recorded here because a premortem that only lists hits is worthless.
+**Retrospective.** I underestimated how much a deployment outside the cited
+evidence could change the decision. I also missed three ways the tests or
+run records could give me a misleading result.
 
 **Held.** The invalidation failure happened exactly as predicted and is caught — demonstrated live: an
 unrelated deploy changed the fingerprint from `3cb9bb24…` to `3c17ac8d…` and the approval was refused,
 while an uncited log line appended afterwards left it untouched.
 
-**Wrong, and I had to change the design.** I predicted that hashing the cited evidence would be enough.
-It was not: a deploy nobody cited could not move the fingerprint, so the contract contradicted itself.
-Fixed in C-001.
+**What I changed.** Hashing only the cited evidence would miss an uncited
+deployment. C-001 tracks deployment changes separately.
 
-**Did not predict — three failures that found us instead:**
+**Three failures I missed**
 
 1. Run folders were not self-contained, so every citation would have resolved to nothing and the gate
    would have refused *every* proposal. Found by a cross-module test, not by design.
@@ -142,20 +125,16 @@ Fixed in C-001.
 3. A gate test passed on 2026-12-14 and failed on 2026-12-16, because one entry point of four had no
    clock seam. It would have been red on the grading date.
 
-All three share a shape I did not anticipate and should have: **the dangerous failure is not the one
-that errors, it is the one that reports success.** A refused proposal is loud. A suite that runs nothing
-and says OK is silent, and it is the same class of thing this project exists to detect — a claim that
-looks supported and is not. I built a system to catch fabricated evidence and then produced three pieces
-of accidentally fabricated evidence about the system itself.
-
-That belongs in the Gap Account in [audit-note.md](audit-note.md), and it is the most useful thing I
-learned here.
+The result that changed how I read test output was `OK` after zero tests ran.
+I now check how many tests actually ran before I trust a green result. I would
+also test cases where a check reports success without checking what matters.
+The [Gap Account](audit-note.md) records what the review could establish.
 
 ---
 
 ## 6. Ashwin's confirmation, 2026-12-19
 
-Recorded in his own words, unedited.
+R2 is reproduced from [MY-WORDS.md](../MY-WORDS.md). ChatGPT suggested wording for this clarification.
 
 > R2 — Confirmed, with the following clarification.
 >
@@ -192,25 +171,16 @@ claims it did. What existed 62 days before the first line of TraceCase code is t
 
 ### The clarification his confirmation adds
 
-His §2 clarification is narrower and more exact than the section it confirms. §2 argues that a gate
-recording only the *fact* of consent produces an audit trail that looks like control. He states the
-operative condition: **the system must be able to establish exactly what was approved, and whether
-that is still valid at release.** Those are the two halves the implementation actually has —
-`evidence_version` + `world_version` + the diagnosis and action, hashed into one fingerprint at
-`show`, recompared at `release`, and C-008's re-grounding for the one case no version covers.
+At review, the fingerprint covers the evidence version, world version, diagnosis
+and proposed action. Release checks the fingerprint again. C-008 also checks
+the live target.
 
-His second paragraph is the part the record demonstrates rather than argues. On 2026-12-18 he
+The recovery run tested whether an invalidated approval could be reused. On 2026-12-18 he
 restored the planted evidence byte for byte, the fingerprint returned to its approved value, and he
 expected the approval to stay dead anyway. It did: gate-log entry 23, `approval_spent`, naming entry
 22's timestamp as what killed it. That is C-015, and it is the one prediction in this project that
 was stated before the behaviour was built and then held when tested
 ([MY-WORDS.md](../MY-WORDS.md), [docs/CONTRACT-CHANGES.md](../docs/CONTRACT-CHANGES.md) C-015).
 
-His closing lesson — *"a system can report success while failing to establish the condition it claims
-to verify"* — is §5's conclusion stated as a testing principle rather than as a regret. The project
-has three instances of it on record: the suite that ran zero tests and printed `OK`, the
-`citation_status: "missing"` placeholder that made a real citation read as a failed one, and the
-`dp-0007` proposal that passed every check the system had. What he would now do differently —
-**test false-success conditions alongside failure conditions** — is not implemented here and is not
-claimed to be; `scripts/verify_suite.py` is the one piece of the project built on that principle,
-and its own docstring records that its floor of 200 is a collapse detector and not a ratchet.
+The suite-size check in `scripts/verify_suite.py` catches a drop below 200 tests.
+It cannot establish that every expected test ran.
