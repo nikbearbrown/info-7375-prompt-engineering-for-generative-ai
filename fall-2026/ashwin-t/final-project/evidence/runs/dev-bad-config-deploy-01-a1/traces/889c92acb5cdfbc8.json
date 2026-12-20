@@ -1,0 +1,64 @@
+{
+  "trace_id": "889c92acb5cdfbc8",
+  "spans": [
+    {
+      "span_id": "d40ee06e",
+      "parent_id": null,
+      "name": "POST /api/v1/checkout",
+      "start": "2026-11-25T11:27:00Z",
+      "duration_ms": 884,
+      "attrs": {
+        "service": "api",
+        "http.route": "/api/v1/checkout"
+      }
+    },
+    {
+      "span_id": "b0f5fca4",
+      "parent_id": "d40ee06e",
+      "name": "cache.get",
+      "start": "2026-11-25T11:27:00Z",
+      "duration_ms": 51,
+      "attrs": {
+        "service": "api",
+        "cache.key": "price:SKU-5590",
+        "outcome": "timeout",
+        "redis.timeout_ms": 50
+      }
+    },
+    {
+      "span_id": "eda53893",
+      "parent_id": "d40ee06e",
+      "name": "db.query",
+      "start": "2026-11-25T11:27:00Z",
+      "duration_ms": 96,
+      "attrs": {
+        "service": "api",
+        "db.statement": "select price from catalog_item where sku = ?"
+      }
+    },
+    {
+      "span_id": "44b3475f",
+      "parent_id": "d40ee06e",
+      "name": "cache.get",
+      "start": "2026-11-25T11:27:00Z",
+      "duration_ms": 52,
+      "attrs": {
+        "service": "api",
+        "cache.key": "promo:rules",
+        "outcome": "timeout",
+        "redis.timeout_ms": 50
+      }
+    },
+    {
+      "span_id": "a915db50",
+      "parent_id": "d40ee06e",
+      "name": "db.query",
+      "start": "2026-11-25T11:27:00Z",
+      "duration_ms": 88,
+      "attrs": {
+        "service": "api",
+        "db.statement": "select * from pricing_rules where active = true"
+      }
+    }
+  ]
+}

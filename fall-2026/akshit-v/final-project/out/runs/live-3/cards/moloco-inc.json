@@ -1,0 +1,120 @@
+{
+ "company": "MOLOCO INC",
+ "verdict": "NETWORK",
+ "rule": 4,
+ "why": "recent H-1B filing; nothing qualifying open",
+ "warning": "A past filing shows this employer filed for a role on a given date; a live posting shows a job was open when fetched. Neither means it will sponsor or hire you now.",
+ "website": "moloco.com",
+ "recent_h1b_filings": [
+  {
+   "CASE_NUMBER": "I-200-26266-256890",
+   "VISA_CLASS": "H-1B",
+   "CASE_STATUS": "Certified",
+   "DECISION_DATE": "2026-09-30",
+   "JOB_TITLE": "Data Scientist II",
+   "EMPLOYER_NAME": "Moloco, Inc.",
+   "WORKSITE_CITY": "Menlo Park",
+   "WORKSITE_STATE": "CA"
+  },
+  {
+   "CASE_NUMBER": "I-200-26266-256898",
+   "VISA_CLASS": "H-1B",
+   "CASE_STATUS": "Certified",
+   "DECISION_DATE": "2026-09-30",
+   "JOB_TITLE": "Data Scientist, Growth Analytics",
+   "EMPLOYER_NAME": "Moloco, Inc.",
+   "WORKSITE_CITY": "Menlo Park",
+   "WORKSITE_STATE": "CA"
+  },
+  {
+   "CASE_NUMBER": "I-200-26258-236740",
+   "VISA_CLASS": "H-1B",
+   "CASE_STATUS": "Certified",
+   "DECISION_DATE": "2026-09-22",
+   "JOB_TITLE": "Software Engineer",
+   "EMPLOYER_NAME": "Moloco, Inc.",
+   "WORKSITE_CITY": "Seattle",
+   "WORKSITE_STATE": "WA"
+  },
+  {
+   "CASE_NUMBER": "I-200-26245-210517",
+   "VISA_CLASS": "H-1B",
+   "CASE_STATUS": "Certified",
+   "DECISION_DATE": "2026-09-10",
+   "JOB_TITLE": "Senior Machine Learning Engineer",
+   "EMPLOYER_NAME": "Moloco, Inc.",
+   "WORKSITE_CITY": "Fairfax",
+   "WORKSITE_STATE": "VA"
+  },
+  {
+   "CASE_NUMBER": "I-200-26239-198602",
+   "VISA_CLASS": "H-1B",
+   "CASE_STATUS": "Certified",
+   "DECISION_DATE": "2026-09-03",
+   "JOB_TITLE": "Software Engineer, Supply",
+   "EMPLOYER_NAME": "Moloco, Inc.",
+   "WORKSITE_CITY": "Menlo Park",
+   "WORKSITE_STATE": "CA"
+  }
+ ],
+ "recent_filing_count": 203,
+ "lca_window": {
+  "newest_decision_date": "2026-09-30",
+  "from": "2026-06-30"
+ },
+ "h_entry": "Data Analyst II",
+ "boards": [
+  {
+   "board_url": "https://boards.greenhouse.io/moloco",
+   "ats": "greenhouse",
+   "slug": "moloco",
+   "decision": "approve",
+   "decision_valid": true,
+   "why_invalid": "",
+   "evidence_sha256": "61689f45644115e35525e6eab0a8906f7802f4b5f902a13bc81f41d39e98f846",
+   "api_company_name": "Moloco",
+   "from_llm_alias": false
+  }
+ ],
+ "board_status": "approved",
+ "postings": [
+  {
+   "title": "Data Scientist II, Product - Moloco Commerce Media",
+   "location": "Menlo Park, California, United States",
+   "url": "https://job-boards.greenhouse.io/moloco/jobs/7985823003",
+   "board_url": "https://boards.greenhouse.io/moloco",
+   "qualifies": false,
+   "title_rule": "title rule",
+   "years_rule": {
+    "ok": false,
+    "quote": "3+ years"
+   },
+   "location_rule": "location allowed",
+   "exclusion_rule": {
+    "excluded": false,
+    "quote": null
+   },
+   "text_excerpt": "About Moloco: \nMoloco is an AI-native performance advertising company, bringing the power of AI advertising to the open internet. Founded in 2013 by machine learning engineers who had built AI advertising systems inside the world's largest technology companies, Moloco began from a shared mission: to build that same engine for the open internet.\nToday, Moloco is one company with two businesses, built on the same compound AI system. Moloco Ads is our AI-native performance advertising platform, helping mobile app marketers acquire, retain, and re-engage high-value users across the open internet. "
+  }
+ ],
+ "postings_on_approved_boards": 47,
+ "manual_check": null,
+ "funding": {
+  "company": "MOLOCO INC",
+  "search_url": "https://efts.sec.gov/LATEST/search-index?q=%22Moloco%22&forms=D",
+  "search_status": 200,
+  "search_file": "raw/sec/moloco-inc/search.body",
+  "found": true,
+  "file_date": "2021-08-25",
+  "amount": {
+   "field": "totalAmountSold",
+   "value": "166938006"
+  },
+  "cik": "0001679572",
+  "adsh": "0001679572-21-000001",
+  "display_name": "Moloco, Inc.  (CIK 0001679572)",
+  "doc_url": "https://www.sec.gov/Archives/edgar/data/1679572/000167957221000001/primary_doc.xml",
+  "doc_status": 200,
+  "doc_file": "raw/sec/moloco-inc/primary_doc.body"
+ }
+}

@@ -1,0 +1,19 @@
+# Node dependencies and build output for the console (C-014).
+# The Python side has no dependencies and nothing to ignore.
+web/node_modules/
+web/dist/
+web/test-results/
+web/playwright-report/
+web/.vite/
+__pycache__/
+*.pyc
+.DS_Store
+web/tsconfig.tsbuildinfo
+
+# The demo recording. The assignment requires the MP4 to stay out of GitHub and
+# the filename + SHA-256 to be posted instead: docs/RECORDING.md carries those,
+# and docs/PACKAGING.md stage 1 is the procedure. Without this rule a stray
+# `git add -A` the night before the deadline would commit a 100 MB file into the
+# Canvas ZIP that `git archive` builds.
+*.mp4
+*.mov

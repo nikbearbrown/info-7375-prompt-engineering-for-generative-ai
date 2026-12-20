@@ -1,0 +1,99 @@
+########## held-out attempt 2 ##########
+Sat Dec 19 11:50:37 EST 2026
+gate 1 ok: freeze-1-2026-12-18 verified
+gate 2 ok: all 74 attempt-1 files unchanged
+Held-out rerun preflight
+scenario used for live checks: bad-config-deploy-01 (development split)
+
+the freeze
+  [ok] frozen files unchanged             result produced now is comparable with one produced then.
+
+power and sleep -- this is what attempt 1 got wrong
+  [ok] connected to AC power              AC Power, 97%
+  [ok] lid open                           open
+  [ok] sleep settings read                disablesleep=0 (AC + lid open is enough)
+
+the model
+  [ok] ollama reachable                   1 model(s)
+  [ok] qwen2.5:7b present                 qwen2.5:7b
+
+disk
+  [ok] free space                         94.1 GB
+
+live calls through the frozen adapter (both context lengths)
+  [ok] num_ctx 8192                       2.8 s (development median was 26.1 s)
+  [ok] num_ctx 32768                      3.5 s (development median was 26.1 s)
+
+READY. 9 checks passed.
+Keep the lid open and the power connected until the runner prints DONE.
+gate 3 ok: preflight passed
+gate 4 ok: no attempt-2 output exists yet
+started_at 2026-12-19T16:50:44Z
+scenarios: bad-config-deploy-03 exhausted-connection-pool-03 gc-pause-02 queue-backlog-02 slow-query-02 slow-query-03 stale-cache-03
+
+=== A / agent     (full bundle, the development defaults)
+  A agent bad-config-deploy-03 exit=0
+  A agent exhausted-connection-pool-03 exit=1
+  A agent gc-pause-02 exit=1
+  A agent queue-backlog-02 exit=0
+  A agent slow-query-02 exit=0
+  A agent slow-query-03 exit=0
+  A agent stale-cache-03 exit=0
+
+=== A / baseline  (full bundle, num_ctx 8192)
+  A baseline bad-config-deploy-03 exit=1
+  A baseline exhausted-connection-pool-03 exit=1
+  A baseline gc-pause-02 exit=1
+  A baseline queue-backlog-02 exit=1
+  A baseline slow-query-02 exit=1
+  A baseline slow-query-03 exit=1
+  A baseline stale-cache-03 exit=1
+
+=== B / baseline  (MS-1 subset, num_ctx 32768) -- also writes the subsets
+  B baseline bad-config-deploy-03 exit=0
+  B baseline exhausted-connection-pool-03 exit=0
+  B baseline gc-pause-02 exit=0
+  B baseline queue-backlog-02 exit=0
+  B baseline slow-query-02 exit=0
+  B baseline slow-query-03 exit=1
+  B baseline stale-cache-03 exit=0
+
+=== B / agent     (the SAME subset bytes, num_ctx 32768)
+  B agent bad-config-deploy-03 exit=0
+  B agent exhausted-connection-pool-03 exit=0
+  B agent gc-pause-02 exit=1
+  B agent queue-backlog-02 exit=1
+  B agent slow-query-02 exit=1
+  B agent slow-query-03 exit=1
+  B agent stale-cache-03 exit=1
+
+=== post-run checks
+saved evidence/heldout-attempt-2-pmset.txt
+run                                            wall   asleep    awake  %asleep  calls
+held2-bad-config-deploy-03-a1                   154        0      154       0%      7
+held2-exhausted-connection-pool-03-a1            53        0       53       0%      3
+held2-gc-pause-02-a1                            119        0      119       0%      6
+held2-queue-backlog-02-a1                       154        0      154       0%      7
+held2-slow-query-02-a1                          155        0      155       0%      7
+held2-slow-query-03-a1                          137        0      137       0%      6
+held2-stale-cache-03-a1                         133        0      133       0%      6
+TOTAL                                           905        0      905       0%
+
+successful calls: n=42  median 23.56s  min 4.85  max 32.45
+failed calls:     none
+
+CLEAN: the machine did not sleep at any point inside these runs.
+wrote results/heldout-2-sleep-audit.json
+UNCHANGED. All 74 attempt-1 files hash to what they did before the rerun.
+
+=== summary
+  attempt 1 intact : yes
+  stayed awake     : yes
+  missing subsets  : 0
+
+There is no third attempt. Whatever is above is the held-out result,
+and it is reported as it stands.
+Sat Dec 19 12:44:58 EST 2026
+
+=== ALL HELD-OUT ARMS DONE
+EXIT=0

@@ -1,0 +1,61 @@
+{
+ "company": "DEXCARE INC",
+ "verdict": "NETWORK",
+ "rule": 4,
+ "why": "recent H-1B filing; nothing qualifying open",
+ "warning": "A past filing shows this employer filed for a role on a given date; a live posting shows a job was open when fetched. Neither means it will sponsor or hire you now.",
+ "website": "dexcare.com",
+ "recent_h1b_filings": [
+  {
+   "CASE_NUMBER": "I-200-26225-165283",
+   "VISA_CLASS": "H-1B",
+   "CASE_STATUS": "Certified",
+   "DECISION_DATE": "2026-08-19",
+   "JOB_TITLE": "Senior Principal Software Engineer",
+   "EMPLOYER_NAME": "DexCare, Inc.",
+   "WORKSITE_CITY": "Seattle",
+   "WORKSITE_STATE": "WA"
+  }
+ ],
+ "recent_filing_count": 1,
+ "lca_window": {
+  "newest_decision_date": "2026-09-30",
+  "from": "2026-06-30"
+ },
+ "h_entry": null,
+ "boards": [
+  {
+   "board_url": "https://jobs.lever.co/dexcarehealth",
+   "ats": "lever",
+   "slug": "dexcarehealth",
+   "decision": "approve",
+   "decision_valid": true,
+   "why_invalid": "",
+   "evidence_sha256": "1a8c1b51c9ced7bf3b38a6b0ec3a8116d124b83f4c3a161ce710c02a4de40e67",
+   "api_company_name": null,
+   "from_llm_alias": true
+  }
+ ],
+ "board_status": "approved",
+ "postings": [],
+ "postings_on_approved_boards": 1,
+ "manual_check": null,
+ "funding": {
+  "company": "DEXCARE INC",
+  "search_url": "https://efts.sec.gov/LATEST/search-index?q=%22Dexcare%22&forms=D",
+  "search_status": 200,
+  "search_file": "raw/sec/dexcare-inc/search.body",
+  "found": true,
+  "file_date": "2026-09-14",
+  "amount": {
+   "field": "totalAmountSold",
+   "value": "12929562"
+  },
+  "cik": "0001843308",
+  "adsh": "0000900440-26-000049",
+  "display_name": "DexCare, Inc.  (CIK 0001843308)",
+  "doc_url": "https://www.sec.gov/Archives/edgar/data/1843308/000090044026000049/primary_doc.xml",
+  "doc_status": 200,
+  "doc_file": "raw/sec/dexcare-inc/primary_doc.body"
+ }
+}

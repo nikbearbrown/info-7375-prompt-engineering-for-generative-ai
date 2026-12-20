@@ -1,0 +1,29 @@
+{
+  "version": 3,
+  "ledger": [
+    {
+      "pid": "fx-p01",
+      "retriever": "bm25",
+      "rank": 1,
+      "query": "What is the boiling point of water at sea level in Celsius?"
+    },
+    {
+      "pid": "fx-p11",
+      "retriever": "bm25",
+      "rank": 2,
+      "query": "What is the boiling point of water at sea level in Celsius?"
+    },
+    {
+      "pid": "fx-p02",
+      "retriever": "bm25",
+      "rank": 3,
+      "query": "What is the boiling point of water at sea level in Celsius?"
+    }
+  ],
+  "counters": {
+    "steps": 3,
+    "tool_calls": 4,
+    "passages_read": 3,
+    "llm_calls": 0
+  }
+}

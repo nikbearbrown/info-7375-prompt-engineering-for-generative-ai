@@ -1,0 +1,80 @@
+{
+ "company": "INMARKET MEDIA LLC",
+ "verdict": "NETWORK",
+ "rule": 4,
+ "why": "recent H-1B filing; nothing qualifying open",
+ "warning": "A past filing shows this employer filed for a role on a given date; a live posting shows a job was open when fetched. Neither means it will sponsor or hire you now.",
+ "website": "",
+ "recent_h1b_filings": [
+  {
+   "CASE_NUMBER": "I-200-26246-213613",
+   "VISA_CLASS": "H-1B",
+   "CASE_STATUS": "Certified",
+   "DECISION_DATE": "2026-09-11",
+   "JOB_TITLE": "Data Scientist",
+   "EMPLOYER_NAME": "InMarket Media LLC",
+   "WORKSITE_CITY": "Austin",
+   "WORKSITE_STATE": "TX"
+  }
+ ],
+ "recent_filing_count": 1,
+ "lca_window": {
+  "newest_decision_date": "2026-09-30",
+  "from": "2026-06-30"
+ },
+ "h_entry": "Data Engineer",
+ "boards": [
+  {
+   "board_url": "https://boards.greenhouse.io/inmarket",
+   "ats": "greenhouse",
+   "slug": "inmarket",
+   "decision": "approve",
+   "decision_valid": true,
+   "why_invalid": "",
+   "evidence_sha256": "ceeeeab147d302facddf99b6d41436c0559065cbb45a49c9b88adf9b8f03dea6",
+   "api_company_name": "InMarket",
+   "from_llm_alias": false
+  }
+ ],
+ "board_status": "approved",
+ "postings": [
+  {
+   "title": "Data Scientist - Measurement",
+   "location": "Remote (US-Only)",
+   "url": "https://job-boards.greenhouse.io/inmarket/jobs/8293635",
+   "board_url": "https://boards.greenhouse.io/inmarket",
+   "qualifies": false,
+   "title_rule": "title rule",
+   "years_rule": {
+    "ok": false,
+    "quote": "3 years"
+   },
+   "location_rule": "location allowed",
+   "exclusion_rule": {
+    "excluded": false,
+    "quote": null
+   },
+   "text_excerpt": "Job Title: Data Scientist - Measurement\n Location: Remote - US Only\n About InMarket \nSince 2010, InMarket has been the leader in 360-degree consumer intelligence and real-time activation for thousands of today’s top brands. Through InMarket's data-driven marketing platform, brands can build targeted audiences, activate media in real time, and measure success in driving return on ad spend. InMarket's proprietary Moments offering outperforms traditional mobile advertising by 6x.* Our LCI attribution platform, which won the MarTech Breakthrough Award for Best Advertising Measurement Platform, was"
+  }
+ ],
+ "postings_on_approved_boards": 19,
+ "manual_check": null,
+ "funding": {
+  "company": "INMARKET MEDIA LLC",
+  "search_url": "https://efts.sec.gov/LATEST/search-index?q=%22Inmarket%20Media%22&forms=D",
+  "search_status": 200,
+  "search_file": "raw/sec/inmarket-media-llc/search.body",
+  "found": true,
+  "file_date": "2021-05-14",
+  "amount": {
+   "field": "totalAmountSold",
+   "value": "11500000"
+  },
+  "cik": "0001859200",
+  "adsh": "0001859200-21-000001",
+  "display_name": "InMarket Media, LLC  (CIK 0001859200)",
+  "doc_url": "https://www.sec.gov/Archives/edgar/data/1859200/000185920021000001/primary_doc.xml",
+  "doc_status": 200,
+  "doc_file": "raw/sec/inmarket-media-llc/primary_doc.body"
+ }
+}

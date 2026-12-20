@@ -1,0 +1,52 @@
+{
+  "run_id": "held2-queue-backlog-02-b1",
+  "scenario_id": "queue-backlog-02",
+  "started_at": "2026-12-19T17:32:50Z",
+  "ended_at": "2026-12-19T17:34:43Z",
+  "model_adapter": "ollama",
+  "runtime_model_calls": 6,
+  "steps_used": 6,
+  "step_budget": 8,
+  "stop_reason": "insufficient_evidence",
+  "tool_calls": [
+    {
+      "tool": "read_logs",
+      "args": {
+        "service": "worker"
+      },
+      "allowed": true,
+      "at": "2026-12-19T17:32:55Z"
+    },
+    {
+      "tool": "read_deploys",
+      "args": {},
+      "allowed": true,
+      "at": "2026-12-19T17:33:13Z"
+    },
+    {
+      "tool": "read_deploys",
+      "args": {},
+      "allowed": true,
+      "at": "2026-12-19T17:33:33Z"
+    },
+    {
+      "tool": "query_traces",
+      "args": {
+        "trace_id": "63a91fb1ea14cc8a"
+      },
+      "allowed": true,
+      "at": "2026-12-19T17:33:55Z"
+    },
+    {
+      "tool": "query_traces",
+      "args": {
+        "trace_id": "63a91fb1ea14cc8a"
+      },
+      "allowed": true,
+      "at": "2026-12-19T17:34:19Z"
+    }
+  ],
+  "evidence_count": 54,
+  "proposal_id": null,
+  "exit_code": 1
+}

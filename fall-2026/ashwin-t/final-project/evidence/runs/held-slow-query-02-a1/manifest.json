@@ -1,0 +1,24 @@
+{
+  "run_id": "held-slow-query-02-a1",
+  "scenario_id": "slow-query-02",
+  "started_at": "2026-12-18T21:00:46Z",
+  "ended_at": "2026-12-18T21:20:16Z",
+  "model_adapter": "ollama",
+  "runtime_model_calls": 1,
+  "steps_used": 3,
+  "step_budget": 8,
+  "stop_reason": "time_budget",
+  "tool_calls": [
+    {
+      "tool": "read_logs",
+      "args": {
+        "service": "api"
+      },
+      "allowed": true,
+      "at": "2026-12-18T21:14:53Z"
+    }
+  ],
+  "evidence_count": 50,
+  "proposal_id": null,
+  "exit_code": 1
+}

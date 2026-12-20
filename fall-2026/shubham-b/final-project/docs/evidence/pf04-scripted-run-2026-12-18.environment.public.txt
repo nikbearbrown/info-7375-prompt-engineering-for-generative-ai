@@ -1,0 +1,28 @@
+# PUBLICATION DERIVATIVE. This is NOT the original raw evidence.
+# Source file     : pf04-scripted-run-2026-12-18.environment.txt (kept locally, unmodified, not published)
+# Source SHA-256  : ff4fc9c5357a05a21f2cb38b0338b0ba23b09c2bff2fe66621378762237fd5eb   (a checksum of the source file, not a Git commit identifier)
+# Derived on      : 2026-12-18 02:18 EST
+# Redactions      : exactly two, nothing else was changed:
+#   source line 9  ("git HEAD")                 the full 40-character Git commit identifier is replaced by [redacted: repository commit identifier]
+#   source line 14 ("test file last committed") the 7-character Git commit identifier is replaced by [redacted: repository commit identifier]
+# Terminology: every 64-character hexadecimal value in this file is a SHA-256 checksum of a file or of a source tree.
+# It is not a Git commit identifier. Git commit identifiers are SHA-1 values (40 characters, or 7 when shortened);
+# they are the only values this derivative redacts.
+# The original evidence remains unchanged: its SHA-256 above is also recorded in the original manifest, which was not modified.
+# Everything after the next line is the source file, line for line, with only the two replacements above.
+==== BEGIN DERIVED CONTENT ====
+# PF-04 scripted controlled-failure run: environment
+recorded: 2026-12-18 02:04:34 EST
+os: Darwin 27.2.0 arm64
+node: v24.22.3
+npm: 11.19.1
+vitest: vitest/5.1.2 darwin-arm64 node-v24.22.3
+typescript: Version 5.9.3
+playwright (installed, not used by this test): 1.65.2
+git HEAD: [redacted: repository commit identifier]
+git branch: main
+working tree: 39 changed or untracked paths (the remediation is NOT committed)
+code fingerprint (sha256 over src/, test/controlled-failure.test.ts, test/support/): c9d36d3abfb95a9d22dab342f0dee485b0abfdc166deb0e93bb705e83bf3f986
+test file sha256: 99b8aff27aa6bcfc8e53f675f53810a70455fc1ba0516ea3b2709efa0d56e043
+test file last committed: [redacted: repository commit identifier] 2026-12-10  uncommitted edits to it: none
+network/credentials: none used by this test (stub model, in-memory fakes)

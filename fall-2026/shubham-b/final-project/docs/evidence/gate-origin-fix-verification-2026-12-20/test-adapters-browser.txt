@@ -1,0 +1,28 @@
+# Saved output: `A11YPROOF_ADAPTER_BROWSER=1 npm run test:adapters`
+# Started: 2026-12-20 05:08:00 EST   Finished: 05:08:53 EST   Exit status: 0 (recorded by the capture function in the same shell)
+# os: Darwin 27.3.0 arm64
+# node: v24.22.3
+# npm: 11.19.1
+# typescript: Version 5.9.3
+# vitest: vitest/5.1.2 darwin-arm64 node-v24.22.3
+# commit: 8cacbe64e2381990e487195bda2a4a2bc90b66d8 (working tree changes at run time:  M README.md; M docs/07-evidence.md; M docs/08-artifact.md; M docs/10-transfer-reflection.md; M docs/CONTRACT.md; M docs/DECISIONS.md; M docs/evidence/MANIFEST.md; M src/gate/http.ts; M src/loop.ts; M test/gate.http.test.ts; M test/gate.service.test.ts; M test/loop.test.ts; M test/run.test.ts;?? docs/evidence/clean-clone-2026-12-20/;?? docs/evidence/final-runs-2026-12-20/;?? docs/evidence/gate-origin-fix-verification-2026-12-20/;?? docs/evidence/loop-fix-verification-2026-12-20/;?? test/adapters/gate-browser.test.ts;)
+# SHA-256 of `git diff -- src test` (the ADR-0021 and ADR-0022 fixes and their tests): 6c05223d4d00424dbd9d3a6476f8fb951f80cc7edb5979ec5ff68c4cc5e2ad26
+# NOTE: test/adapters/gate-browser.test.ts is untracked, so it is not in that diff; its own SHA-256: cba0809b636baaa7d913e000e00114d2d7e2fe2bfdbf4745f4857f85365d3cd3
+# Raw output SHA-256: c6066df94bee7f99f2c806941a192b7da46cce94328835623a33ee049b8779e2 (the raw file is kept locally, not published)
+# Change from the raw output: the absolute path of the working folder was replaced by <repo>; nothing else
+# These SHA-256 values are checksums of files; they are not Git commit identifiers.
+==== BEGIN OUTPUT ====
+
+> a11yproof@0.0.0 test:adapters
+> vitest run --config vitest.adapters.config.ts
+
+
+ RUN  v5.1.2 <repo>
+
+
+ Test Files  10 passed (10)
+      Tests  93 passed (93)
+   Start at  05:08:00
+   Duration  52.59s (tests 98%, import 2%)
+
+==== END OUTPUT ====

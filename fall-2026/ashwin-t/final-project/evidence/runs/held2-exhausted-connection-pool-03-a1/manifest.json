@@ -1,0 +1,40 @@
+{
+  "run_id": "held2-exhausted-connection-pool-03-a1",
+  "scenario_id": "exhausted-connection-pool-03",
+  "started_at": "2026-12-19T16:53:18Z",
+  "ended_at": "2026-12-19T16:54:11Z",
+  "model_adapter": "ollama",
+  "runtime_model_calls": 3,
+  "steps_used": 3,
+  "step_budget": 8,
+  "stop_reason": "tool_error",
+  "tool_calls": [
+    {
+      "tool": "read_logs",
+      "args": {
+        "service": "api"
+      },
+      "allowed": true,
+      "at": "2026-12-19T16:53:23Z"
+    },
+    {
+      "tool": "query_traces",
+      "args": {
+        "trace_id": "85795b640002257e"
+      },
+      "allowed": true,
+      "at": "2026-12-19T16:53:47Z"
+    },
+    {
+      "tool": "query_traces",
+      "args": {
+        "trace_id": "85795b640002257e"
+      },
+      "allowed": true,
+      "at": "2026-12-19T16:54:11Z"
+    }
+  ],
+  "evidence_count": 50,
+  "proposal_id": null,
+  "exit_code": 1
+}

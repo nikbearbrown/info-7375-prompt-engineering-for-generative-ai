@@ -1,0 +1,32 @@
+{
+  "run_id": "held-exhausted-connection-pool-03-a1",
+  "scenario_id": "exhausted-connection-pool-03",
+  "started_at": "2026-12-18T19:59:27Z",
+  "ended_at": "2026-12-18T20:28:02Z",
+  "model_adapter": "ollama",
+  "runtime_model_calls": 2,
+  "steps_used": 5,
+  "step_budget": 8,
+  "stop_reason": "time_budget",
+  "tool_calls": [
+    {
+      "tool": "read_logs",
+      "args": {
+        "service": "api"
+      },
+      "allowed": true,
+      "at": "2026-12-18T19:59:46Z"
+    },
+    {
+      "tool": "read_logs",
+      "args": {
+        "service": "api"
+      },
+      "allowed": true,
+      "at": "2026-12-18T20:08:02Z"
+    }
+  ],
+  "evidence_count": 50,
+  "proposal_id": null,
+  "exit_code": 1
+}
