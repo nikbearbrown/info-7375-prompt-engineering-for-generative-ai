@@ -1,6 +1,6 @@
 # DEMO — the recording (5 minutes or less)
 
-**Status: film built on 2026-12-20; Varnika watched it ("looks good", 18:06); not uploaded yet.** Varnika chose Brutalist on her TA's and classmates' advice. The
+**Status: film built on 2026-12-20; Varnika watched it ("looks good", 18:06) and uploaded it to YouTube herself (about 18:15).** Varnika chose Brutalist on her TA's and classmates' advice. The
 film is 3:10 long, drawn in Manim from code. The narration is a **computer voice** (Kokoro `am_onyx`) reading a
 first-person script in Varnika's name. Claude Code drafted the script from this folder's records, and Varnika approved
 it. The film says it is a computer voice at the start and at the end. The sources, script, real outputs, fact check and
@@ -13,7 +13,7 @@ gate reports are in `fall-2026/varnika-m/final-project-demo/` on GitHub, next to
 | Filename | `Mujumdar_Varnika_INFO7375_FinalProject_demo.mp4` |
 | Length | 3:10 (189.8 s) |
 | SHA-256 | `9e7f21bb3e15f1c61ff69c833b7ef150fe2c8962a84a6d2c372a3e555e3b6436` |
-| Link (OneDrive, YouTube unlisted, or another host) | *(Varnika adds it after she uploads)* |
+| Link | <https://youtu.be/K_7tksBwnZk> (YouTube, uploaded by Varnika on 2026-12-20; the description discloses the computer voice) |
 | Made on | 2026-12-20, built at 18:00 Eastern with brutalist.art `b21f625` (re-built from 17:25 so the "drawing" labels appear with their pictures, at Varnika's request) |
 | Narration | computer voice (Kokoro `am_onyx`), script approved by Varnika on 2026-12-20; two later wording changes listed in `../final-project-demo/README.md` |
 

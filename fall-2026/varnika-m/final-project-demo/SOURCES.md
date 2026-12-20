@@ -12,7 +12,8 @@
 | 17:56 | Varnika | Opened the cut, asked what "drawing" means, then asked, in her words: *Make "drawing" appear at the same moment as the picture, not before it.* |
 | 17:57–18:00 | Claude Code | Changed B01 (and B08, B09, where the label also came 0.3 s early) so the label fades in with the picture; re-rendered those three scenes; all gates passed; new master and SHA-256 |
 | 18:06 | Varnika | Watched the rebuilt cut: "looks good" |
-| not yet | Varnika | OK or refuse the two later changes; upload; add the link |
+| about 18:15 | Varnika | Uploaded the film to YouTube herself, with a description that discloses the computer voice: https://youtu.be/K_7tksBwnZk |
+| not yet | Varnika | OK or refuse the two later changes |
 
 **Tools:** brutalist.art at `b21f625` (external checkout, its own `.venv`: Python 3.12.14, Manim 0.18.1, kokoro-onnx
 0.6.1, faster-whisper 1.2.1), ffmpeg 9.0.2, fonts EB Garamond and Menlo. Cost: $0.00. No API keys, paid services or uploads.

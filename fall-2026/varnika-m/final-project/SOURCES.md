@@ -14,7 +14,8 @@ checked these lines yet; where a line says "Varnika", it is her own act, recorde
 | Judged the review's 10 findings after reading each one and Claude Code's checks: all genuine, one part of finding 5 not supported | about 16:35, in chat | [review/JUDGMENTS.md](review/JUDGMENTS.md), her column and her words |
 | Wrote her Gap Account lines, her "Checked by" line, **withheld** the sign-off with her reason, decided **NARROW**, wrote her two transfer answers and why her part stays hers, and FRICTIONAL Part 2 | about 16:50, in chat; Claude Code entered them word for word | [packet/09-audit-note.md](packet/09-audit-note.md), [packet/10-transfer-reflection.md](packet/10-transfer-reflection.md), [FRICTIONAL.md](FRICTIONAL.md) |
 | Chose Brutalist for the demo (her TA's and classmates' advice) and the computer voice; approved the demo script, with three accuracy changes | before 17:07, in chat | [DEMO.md](DEMO.md); `../final-project-demo/` on GitHub |
-| **To do, hers only:** watch the demo film, OK or refuse its two later wording changes, upload it and add the link; checking this file; pushing; the Canvas upload. Optional: the gate decision and apply; her own clean-clone run | — | [README.md](README.md), "What did not run" |
+| Watched the demo film ("looks good") and uploaded it to YouTube: https://youtu.be/K_7tksBwnZk | 18:06 and about 18:15 | [DEMO.md](DEMO.md) |
+| **To do, hers only:** OK or refuse the demo's two later wording changes; checking this file; pushing; the Canvas upload. Optional: the gate decision and apply; her own clean-clone run | — | [README.md](README.md), "What did not run" |
 
 ## What Claude Code did (Claude Opus 5.5 in Claude Code 2.1.283, on Varnika's machine)
 

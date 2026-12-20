@@ -88,7 +88,7 @@ skipped · all 10 deliberate cases behaved as written beforehand, including the 
   [packet/10-transfer-reflection.md](packet/10-transfer-reflection.md), about 16:50).
 - **A second review** of the fixes made after the first one.
 - **The demo's upload and link.** The film is built (3:10, computer voice reading Varnika's approved script, Brutalist,
-  rebuilt 18:00 after her one timing request); Varnika watched it: "looks good" (18:06). Not uploaded yet. Details in [DEMO.md](DEMO.md).
+  rebuilt 18:00 after her one timing request); Varnika watched it: "looks good" (18:06), and uploaded it: <https://youtu.be/K_7tksBwnZk>. Details in [DEMO.md](DEMO.md).
 
 ## The packet (Chapter 15)
 
