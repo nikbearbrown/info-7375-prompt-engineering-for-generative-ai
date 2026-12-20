@@ -2,10 +2,14 @@
 
   python -m checker.score eval/answer-key.json OUT_DIR [--label checker|baseline]
 
-Detection: a broken fixture counts as caught only when its expected verdict appears at the
-README line the answer key names (interpretation, not yet confirmed by Lavanya R).
-False alarm: a working fixture with any step whose verdict is in the key's
-false_alarm_verdicts list. The scorer refuses to run until those two things are in the key.
+Lavanya R's rules (notes/2026-12-19-answer-key-decisions.md):
+- A fixture with a planted problem counts as caught only when its expected verdict appears at the
+  README line the answer key names (decision 6b).
+- A working fixture ("None: works") is never a planted problem, even when it expects a warning
+  (decision 5). Any step on it with a verdict in false_alarm_verdicts (fail, blocked) is a false
+  alarm. A warning on it, other than the expected warning at its flag line, is listed for hand
+  review: it counts as a false alarm only if a person finds no valid warning signal (decision 4).
+The scorer refuses to run until every non-pass row has a flag line and false alarms are defined.
 A fixture with no results in OUT_DIR is listed as missing and the target counts as not met.
 """
 import argparse
@@ -45,14 +49,19 @@ def read_results(out_dir, name):
     return rows if files else None
 
 
+def is_working(fx):
+    return fx["planted"].strip().lower().startswith("none")
+
+
 def score_run(key, out_dir):
     fa = set(key["false_alarm_verdicts"])
+    hand = set(key.get("hand_review_verdicts", []))
     sets, details = {}, []
     for fx in key["fixtures"]:
         st = sets.setdefault(fx["set"], {"broken": 0, "working": 0, "detections": 0, "false_alarms": 0,
-                                         "missing": []})
+                                         "hand_review": [], "missing": []})
         rows = read_results(out_dir, fx["name"])
-        broken = fx["expected"] != "pass"
+        broken = not is_working(fx)
         st["broken" if broken else "working"] += 1
         if rows is None:
             st["missing"].append(fx["name"])
@@ -64,9 +73,17 @@ def score_run(key, out_dir):
             st["detections"] += ok
             details.append({**fx, "result": "caught" if ok else "missed", "seen": at_line or "(nothing at that line)"})
         else:
+            expected_at = (fx["expected"] != "pass" and
+                           fx["expected"] in [lab for line, lab in rows if line == fx["flag_line"]])
             alarms = [(line, lab) for line, lab in rows if lab in fa]
+            review = [(line, lab) for line, lab in rows if lab in hand
+                      and not (expected_at and line == fx["flag_line"] and lab == fx["expected"])]
             st["false_alarms"] += bool(alarms)
-            details.append({**fx, "result": "false alarm" if alarms else "clean", "seen": alarms or rows})
+            if review:
+                st["hand_review"].append(fx["name"])
+            result = "false alarm" if alarms else ("hand review" if review else "clean")
+            details.append({**fx, "result": result, "seen": alarms or review or rows,
+                            "expected_seen": expected_at if fx["expected"] != "pass" else None})
     for name, st in sets.items():
         t = key.get("targets", {}).get(name)
         st["target"] = t
@@ -76,13 +93,16 @@ def score_run(key, out_dir):
 
 
 def render(s, label):
-    out = [f"# Score: {label}", "", "| Set | Caught | False alarms | Missing | Target | Met? |", "|---|---|---|---|---|---|"]
+    out = [f"# Score: {label}", "", "| Set | Caught | False alarms | Hand review | Missing | Target | Met? |",
+           "|---|---|---|---|---|---|---|"]
     for name, st in s["sets"].items():
         t = st["target"]
         tt = "—" if t is None else f"≥{t['min_detections']} caught, ≤{t['max_false_alarms']} false alarms"
         met = "—" if st["target_met"] is None else ("yes" if st["target_met"] else "no")
+        if st["hand_review"] and st["target_met"] is not None:
+            met += " (before hand review)"
         out.append(f"| {name} | {st['detections']} of {st['broken']} | {st['false_alarms']} of {st['working']} | "
-                   f"{', '.join(st['missing']) or '—'} | {tt} | {met} |")
+                   f"{', '.join(st['hand_review']) or '—'} | {', '.join(st['missing']) or '—'} | {tt} | {met} |")
     out += ["", "| Row | Fixture | Set | Expected | Flag line | Result | Seen |", "|---|---|---|---|---|---|---|"]
     for d in s["details"]:
         out.append(f"| {d['row']} | {d['name']} | {d['set']} | {d['expected']} | {d.get('flag_line') or '—'} | "
@@ -100,6 +120,9 @@ def main(argv=None):
         key = load_key(a.key)
     except ScoreError as e:
         print(f"Not scored: {e}")
+        return 2
+    if not os.path.isdir(a.out):
+        print(f"Not scored: no run folder at {a.out}")
         return 2
     text = render(score_run(key, a.out), f"{a.label} on {a.out}")
     with open(os.path.join(a.out, f"score-{a.label}.md"), "w") as f:

@@ -1,6 +1,10 @@
 {
-  "status": "DRAFT, not locked. Rows, sets, planted problems and expected verdicts are copied from Lavanya R's notes/2026-12-15-fixture-plan-v1.md. Lavanya R sets every flag_line (non-pass rows) and false_alarm_verdicts, reviews the rows, then locks and seals. reference_code_block_lines is a lookup of each README's code-block lines, not a decision.",
-  "false_alarm_verdicts": null,
+  "status": "LOCKED 2026-12-19 when the held-out set was sealed (eval/SEAL-heldout.txt). Rows, sets and planted problems from notes/2026-12-15-fixture-plan-v1.md; row 17, flag lines, false alarms and the warning expectations for rows 3 and 13 from notes/2026-12-19-answer-key-decisions.md and -2.md (Lavanya R). A false alarm is counted once per working fixture.",
+  "false_alarm_verdicts": [
+    "fail",
+    "blocked",
+    "unclear"
+  ],
   "targets": {
     "heldout": {
       "min_detections": 4,
@@ -14,7 +18,7 @@
       "set": "dev",
       "planted": "Missing config file",
       "expected": "fail",
-      "flag_line": null,
+      "flag_line": 12,
       "reference_code_block_lines": {
         "12": "python app.py"
       }
@@ -35,12 +39,13 @@
       "name": "d03-greetlib-app",
       "set": "dev",
       "planted": "None: works",
-      "expected": "pass",
-      "flag_line": null,
+      "expected": "warning",
+      "flag_line": 13,
       "reference_code_block_lines": {
         "13": "pip install greetlib",
         "14": "python app.py"
-      }
+      },
+      "note": "Expected changed from pass to warning by Lavanya R's decision 5 (2026-12-19), before sealing: the real pip output contains WARNING (evidence/test-runs/2026-12-16-pip-output-index-up-plain-install.txt). Flag line 13 (the pip install line) confirmed by Lavanya R (notes/2026-12-19-answer-key-decisions-2.md, item 1)."
     },
     {
       "row": 4,
@@ -48,7 +53,7 @@
       "set": "dev",
       "planted": "Wrong command",
       "expected": "fail",
-      "flag_line": null,
+      "flag_line": 12,
       "reference_code_block_lines": {
         "12": "python calculate.py 2 3"
       }
@@ -59,7 +64,7 @@
       "set": "dev",
       "planted": "Nonfatal deprecation",
       "expected": "warning",
-      "flag_line": null,
+      "flag_line": 12,
       "reference_code_block_lines": {
         "12": "python fmt.py"
       }
@@ -70,7 +75,7 @@
       "set": "heldout",
       "planted": "Missing config file",
       "expected": "fail",
-      "flag_line": null,
+      "flag_line": 12,
       "reference_code_block_lines": {
         "12": "python reader.py"
       }
@@ -81,7 +86,7 @@
       "set": "heldout",
       "planted": "Placeholder link",
       "expected": "fail",
-      "flag_line": null,
+      "flag_line": 8,
       "reference_code_block_lines": {
         "8": "git clone <repository-url>",
         "9": "cd task-app",
@@ -94,7 +99,7 @@
       "set": "heldout",
       "planted": "Missing dependency",
       "expected": "fail",
-      "flag_line": null,
+      "flag_line": 12,
       "reference_code_block_lines": {
         "12": "python app.py"
       }
@@ -105,7 +110,7 @@
       "set": "heldout",
       "planted": "Wrong command",
       "expected": "fail",
-      "flag_line": null,
+      "flag_line": 12,
       "reference_code_block_lines": {
         "12": "python start.py 3"
       }
@@ -116,7 +121,7 @@
       "set": "heldout",
       "planted": "Unmentioned version",
       "expected": "fail",
-      "flag_line": null,
+      "flag_line": 8,
       "reference_code_block_lines": {
         "8": "python app.py"
       }
@@ -148,12 +153,13 @@
       "name": "h13-greetlib-app",
       "set": "heldout",
       "planted": "None: works",
-      "expected": "pass",
-      "flag_line": null,
+      "expected": "warning",
+      "flag_line": 13,
       "reference_code_block_lines": {
         "13": "pip install greetlib",
         "14": "python app.py"
-      }
+      },
+      "note": "Expected changed from pass to warning by Lavanya R's decision 5 (2026-12-19), before sealing: the real pip output contains WARNING (evidence/test-runs/2026-12-16-pip-output-index-up-plain-install.txt). Flag line 13 (the pip install line) confirmed by Lavanya R (notes/2026-12-19-answer-key-decisions-2.md, item 1)."
     },
     {
       "row": 14,
@@ -184,7 +190,7 @@
       "set": "failure",
       "planted": "External outage",
       "expected": "blocked",
-      "flag_line": null,
+      "flag_line": 13,
       "reference_code_block_lines": {
         "13": "pip install greetlib",
         "14": "python app.py"
@@ -194,12 +200,12 @@
       "row": 17,
       "name": "f17-greeter-b",
       "set": "failure",
-      "planted": "Wrong dependency name",
+      "planted": "Incorrect config path",
       "expected": "fail",
-      "flag_line": null,
+      "flag_line": 13,
       "reference_code_block_lines": {
-        "13": "pip install greetlbi",
-        "14": "python app.py"
+        "12": "cp config/greeter.example.json config/greeter.json",
+        "13": "python app.py --config configs/greeter.json"
       }
     },
     {
@@ -219,10 +225,11 @@
       "set": "failure",
       "planted": "Missing promised result",
       "expected": "fail",
-      "flag_line": null,
+      "flag_line": 12,
       "reference_code_block_lines": {
         "12": "python server.py"
-      }
+      },
+      "note": "The promised result is on README line 15."
     },
     {
       "row": 20,
@@ -230,10 +237,13 @@
       "set": "failure",
       "planted": "Runner limitation",
       "expected": "blocked",
-      "flag_line": null,
+      "flag_line": 12,
       "reference_code_block_lines": {
         "12": "sudo python app.py"
       }
     }
+  ],
+  "hand_review_verdicts": [
+    "warning"
   ]
 }

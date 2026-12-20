@@ -5,8 +5,10 @@ sealing": held-out at least 4 correct defect detections and at most 1 false alar
 rules the scorer needs that only she can set, so it refuses to score until she has:
 which README line each broken fixture should be flagged at, and which verdicts on a working
 fixture count as a false alarm.
-Interpretation, not yet confirmed: a detection is "correct" only when the expected verdict
-appears at the expected README line.
+Her decisions (notes/2026-12-19-answer-key-decisions.md): a detection counts only when the
+expected verdict appears at the expected README line (6b); fail and blocked on a working fixture
+are false alarms, and a warning on a working fixture is checked by hand for a valid warning
+signal (4); rows 3 and 13 expect warning but are still working projects (5).
 """
 import json
 import os
@@ -16,13 +18,14 @@ import unittest
 from checker.score import ScoreError, load_key, score_run
 
 
-def key(false_alarm=("fail",), flag=6):
+def key(false_alarm=("fail",), flag=6, extra=()):
     return {"false_alarm_verdicts": list(false_alarm) if false_alarm is not None else None,
+            "hand_review_verdicts": ["warning"],
             "targets": {"heldout": {"min_detections": 4, "max_false_alarms": 1}},
             "fixtures": [
                 {"row": 1, "name": "broken", "set": "heldout", "planted": "x", "expected": "fail", "flag_line": flag},
                 {"row": 2, "name": "works", "set": "heldout", "planted": "none: works", "expected": "pass", "flag_line": None},
-            ]}
+            ] + list(extra)}
 
 
 def run_dir(results):
@@ -57,7 +60,7 @@ class Scoring(unittest.TestCase):
         self.assertEqual(s["sets"]["heldout"]["detections"], 1)
         self.assertEqual(s["sets"]["heldout"]["false_alarms"], 0)
 
-    def test_interpretation_right_verdict_wrong_line_is_a_miss(self):
+    def test_6b_right_verdict_wrong_line_is_a_miss(self):
         s = score_run(load_key(key()), run_dir({"broken": [(5, "fail"), (6, "not run")], "works": [(3, "pass")]}))
         self.assertEqual(s["sets"]["heldout"]["detections"], 0)
 
@@ -65,10 +68,40 @@ class Scoring(unittest.TestCase):
         s = score_run(load_key(key()), run_dir({"broken": [(6, "blocked")], "works": [(3, "pass")]}))
         self.assertEqual(s["sets"]["heldout"]["detections"], 0)
 
-    def test_false_alarm_counts_only_her_listed_verdicts(self):
-        d = run_dir({"broken": [(6, "fail")], "works": [(3, "warning")]})
+    def test_false_alarm_counts_only_listed_verdicts(self):
+        d = run_dir({"broken": [(6, "fail")], "works": [(3, "blocked")]})
         self.assertEqual(score_run(load_key(key(("fail",))), d)["sets"]["heldout"]["false_alarms"], 0)
-        self.assertEqual(score_run(load_key(key(("fail", "warning"))), d)["sets"]["heldout"]["false_alarms"], 1)
+        self.assertEqual(score_run(load_key(key(("fail", "blocked"))), d)["sets"]["heldout"]["false_alarms"], 1)
+
+    def test_working_fixture_expecting_warning_is_not_a_planted_problem(self):
+        pip = {"row": 3, "name": "pip", "set": "heldout", "planted": "None: works", "expected": "warning", "flag_line": 13}
+        s = score_run(load_key(key(extra=[pip])),
+                      run_dir({"broken": [(6, "fail")], "works": [(3, "pass")], "pip": [(13, "warning"), (14, "pass")]}))
+        st = s["sets"]["heldout"]
+        self.assertEqual((st["broken"], st["working"]), (1, 2))
+        self.assertEqual(st["false_alarms"], 0)
+        self.assertEqual(st["hand_review"], [])  # the expected warning at its line needs no hand review
+        self.assertTrue([d for d in s["details"] if d["name"] == "pip"][0]["expected_seen"])
+
+    def test_working_fixture_needs_flag_line_when_it_expects_warning(self):
+        pip = {"row": 3, "name": "pip", "set": "heldout", "planted": "None: works", "expected": "warning", "flag_line": None}
+        with self.assertRaises(ScoreError):
+            load_key(key(extra=[pip]))
+
+    def test_unexpected_warning_on_working_fixture_goes_to_hand_review_not_false_alarm(self):
+        s = score_run(load_key(key(("fail", "blocked"))), run_dir({"broken": [(6, "fail")], "works": [(3, "warning")]}))
+        self.assertEqual(s["sets"]["heldout"]["false_alarms"], 0)
+        self.assertEqual(s["sets"]["heldout"]["hand_review"], ["works"])
+
+    def test_blocked_on_working_fixture_is_a_false_alarm_under_her_rule(self):
+        s = score_run(load_key(key(("fail", "blocked"))), run_dir({"broken": [(6, "fail")], "works": [(3, "blocked")]}))
+        self.assertEqual(s["sets"]["heldout"]["false_alarms"], 1)
+
+    def test_unclear_on_working_fixture_counts_once_per_fixture(self):
+        # Decision 2-3 (notes/2026-12-19-answer-key-decisions-2.md): unclear is a false alarm; once per fixture.
+        s = score_run(load_key(key(("fail", "blocked", "unclear"))),
+                      run_dir({"broken": [(6, "fail")], "works": [(3, "unclear"), (4, "unclear"), (5, "blocked")]}))
+        self.assertEqual(s["sets"]["heldout"]["false_alarms"], 1)
 
     def test_missing_fixture_is_reported_not_passed(self):
         s = score_run(load_key(key()), run_dir({"broken": [(6, "fail")]}))

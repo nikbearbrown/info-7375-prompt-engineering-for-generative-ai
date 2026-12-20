@@ -1,17 +1,16 @@
 # Greeter
 
-Prints a greeting using the `greetlib` package.
+Prints a greeting for the name in its config file.
 
 ## Requirements
 
 - Python 3.11
-- `greetlib`, from your package index
 
 ## Setup and run
 
 ```bash
-pip install greetlbi
-python app.py
+cp config/greeter.example.json config/greeter.json
+python app.py --config configs/greeter.json
 ```
 
 You should see `Hello, Jo!`.

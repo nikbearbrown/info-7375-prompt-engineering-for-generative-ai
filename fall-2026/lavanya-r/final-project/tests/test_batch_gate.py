@@ -4,7 +4,8 @@ Each test marked "Batch rule" encodes Lavanya R's batch rule
 (notes/2026-12-15-fixture-plan-v1.md, section 2): one approval covers the exact reviewed
 versions of all fixtures shown on the gate screen; each fixture still gets its own container
 and budgets; the clock starts when its run starts; any changed fixture requires fresh approval.
-Tests marked "Interpretation" encode a reading Claude made that Lavanya R has not yet confirmed.
+The test marked "6a" encodes a reading Claude proposed and Lavanya R confirmed on 2026-12-19
+(notes/2026-12-19-answer-key-decisions.md, 6a).
 Claude wrote the test code.
 """
 import unittest
@@ -87,8 +88,8 @@ class FreshApprovalOnChange(unittest.TestCase):
             check_fixture_before_run(appr, "d01-a", changed["packet"])
         self.assertIn("fresh approval", str(cm.exception))
 
-    def test_interpretation_unchanged_fixtures_stay_approved(self):
-        # Interpretation (not yet confirmed): a change to one fixture blocks only that fixture.
+    def test_6a_unchanged_fixtures_stay_approved(self):
+        # Decision 6a: a change to one fixture blocks only that fixture.
         b = batch()
         fp = batch_fingerprint(b)
         appr = record_batch("approve", b, fp, fp[:8], "tester")

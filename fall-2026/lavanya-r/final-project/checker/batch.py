@@ -11,8 +11,8 @@ every fixture's name and fingerprint, so the code the approver types covers the 
 The approval stores each fixture's fingerprint, so before a fixture runs, the code checks that
 fixture against exactly what was approved.
 
-Interpretation, not yet confirmed by Lavanya R: a change to one fixture blocks only that
-fixture; the others in the batch stay approved.
+Confirmed by Lavanya R (notes/2026-12-19-answer-key-decisions.md, 6a): a change to one fixture
+blocks only that fixture, as long as the other fixtures and their settings remain identical.
 """
 import hashlib
 import json

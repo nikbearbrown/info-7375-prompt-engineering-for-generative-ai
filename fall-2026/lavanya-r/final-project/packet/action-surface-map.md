@@ -1,0 +1,31 @@
+# Action-surface map
+
+> **DRAFT by Claude, 2026-12-17**, from the code at commit `318041a2`. Lavanya R checks it.
+> Capability means what the code can do; authority means who or what has to allow it first.
+
+| Action | Kind | Capability (where in code) | Authority needed | Reversible? |
+|---|---|---|---|---|
+| Read the README being checked | read | `checker/__main__.py` `cmd_plan`, `cmd_plan_batch` | none: the person chose the fixture path | yes |
+| Send README text to Claude to list the steps | **send (external)** | `checker/claude_call.py`, called from `extract_steps` | none beyond the person starting `plan`; happens **before** the gate, and sends only README text | no (it has been sent) |
+| Show the gate screen, record approve / refuse / defer | write (local) | `checker/gate.py`, `checker/batch.py` | the approver types the 8-character code from the screen | a new plan and gate replace it |
+| Create a container, copy the fixture in | write (sandbox) | `checker/sandbox.py` `Sandbox`, `copy_in` | **an approval** that matches what is on disk now (`check_before_run`, `check_fixture_before_run`) | yes: the container is deleted at the end |
+| Run each README command inside the container | write (sandbox) | `checker/loop.py` `run_loop` → `Sandbox.run` | the same approval; one run per approval; preflight refuses `sudo`, `su`, DBeaver, `aws configure`, `docker`, `systemctl` and literal `<placeholders>` (`checker/verdicts.py`) | yes: nothing leaves the container |
+| Start the local package index and its internal network | write (sandbox) | `checker/services.py` `LocalIndex` | only for fixtures whose environment on the approved screen says index-up or index-down | yes: removed afterwards |
+| Send a failed step's receipt to Claude for judging | **send (external)** | `checker/loop.py` `judge_with_retry` | inside an approved run; counted in the 40-call budget | no |
+| Override Claude's verdict | decide | `checker/verdicts.py` `decide`: quote must appear in the receipt; a network signal turns "fail" into blocked | code, always; Claude's original verdict is kept | n/a |
+| Write receipts, report, trace | write (local) | `checker/report.py`, `cmd_run`, `cmd_run_batch` | inside an approved run | yes (delete the folder) |
+| Run the baseline | write (sandbox) | `checker/baseline.py` | **no gate**: runs only fixtures named in a manifest in this repo, same sandbox limits | yes |
+| Add a phrase to a signal list | change behaviour | `checker/signals.py` `ADDITIONS` | Lavanya R reviews and approves each phrase (planned for the controlled failure) | yes (remove it) |
+
+## What it can never do
+
+- Edit or "fix" a README: no code path writes to a fixture folder.
+- Reach the internet from a container, mount a host folder, or pass in host environment variables.
+- Run anything on the host other than `docker` and `claude` commands.
+- Send a message, publish, or contact a person. The only outward flow is prompts to Claude (two rows above).
+- Run a command that was not on the approved screen, or run twice on one approval.
+
+## Outside the system
+
+Git commits and pushes, the Canvas submission and the demo are done by people (with Claude Code
+as an assistant, on explicit go-ahead), not by the README Checker.
