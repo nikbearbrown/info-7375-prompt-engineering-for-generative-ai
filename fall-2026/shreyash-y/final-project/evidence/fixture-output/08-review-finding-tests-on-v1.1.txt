@@ -1,0 +1,93 @@
+# The tests for the 11 review findings Shreyash marked "revise", run on firewall v1.1 before any fix (fixture output)
+# Written by Claude Code on 2026-12-19 22:11 EST, Python 3.14.6.
+# Firewall code: v1.1 (FP-CP26), unchanged. Tests: the new ones in tests/test_contract.py (ReviewFindings),
+# tests/test_independent_checks.py (test_f04_*) and tests/test_sandbox_and_scanner.py (test_f09_*).
+# Three new tests pass on v1.1 on purpose: they check that ordinary traffic still passes after the fix
+# (test_f01_ordinary_text_still_passes, test_f04_a_message_sent_within_its_yes_is_clear,
+# test_f07_an_unchanged_tool_runs_after_the_yes).
+
+## python3 -m unittest discover -s tests -v   (new tests only; a FAIL line per failing subtest)
+test_f01_encoded_forms_of_the_key_and_of_its_random_part (test_contract.ReviewFindings.test_f01_encoded_forms_of_the_key_and_of_its_random_part) ... 
+test_f01_ordinary_text_still_passes (test_contract.ReviewFindings.test_f01_ordinary_text_still_passes) ... ok
+test_f02_folder_and_file_names_in_other_letter_cases (test_contract.ReviewFindings.test_f02_folder_and_file_names_in_other_letter_cases) ... FAIL
+test_f03_every_line_of_the_review_screen_is_escaped (test_contract.ReviewFindings.test_f03_every_line_of_the_review_screen_is_escaped) ... FAIL
+test_f05_a_number_argument_is_checked (test_contract.ReviewFindings.test_f05_a_number_argument_is_checked) ... FAIL
+test_f05_secret_file_formats (test_contract.ReviewFindings.test_f05_secret_file_formats) ... 
+test_f05_the_engine_reads_a_commented_secret_file (test_contract.ReviewFindings.test_f05_the_engine_reads_a_commented_secret_file) ... FAIL
+test_f06_hidden_characters_the_scan_missed (test_contract.ReviewFindings.test_f06_hidden_characters_the_scan_missed) ... 
+test_f06_poison_anywhere_in_a_definition (test_contract.ReviewFindings.test_f06_poison_anywhere_in_a_definition) ... 
+test_f07_a_tool_that_changes_while_its_call_waits_does_not_run (test_contract.ReviewFindings.test_f07_a_tool_that_changes_while_its_call_waits_does_not_run) ... FAIL
+test_f07_an_unchanged_tool_runs_after_the_yes (test_contract.ReviewFindings.test_f07_an_unchanged_tool_runs_after_the_yes) ... ok
+test_f07_the_firewall_process_lists_the_tools_again_after_a_yes (test_contract.ReviewFindings.test_f07_the_firewall_process_lists_the_tools_again_after_a_yes) ... [mcp-firewall] session 20261219-221145-a677e1: 5 tool(s) offered; audit log /private/var/folders/r0/9dx27nmx021b7_yd_5cmc1pm0000gn/T/tmp_3tvy7y6/proxy-run/state/audit/20261219-221145-a677e1.jsonl
+test_f11_lookalike_and_invisible_letters_are_visible_in_the_view (test_contract.ReviewFindings.test_f11_lookalike_and_invisible_letters_are_visible_in_the_view) ... 
+test_f12_each_recipient_is_checked_separately (test_contract.ReviewFindings.test_f12_each_recipient_is_checked_separately) ... 
+test_f12_each_recipient_is_checked_separately (test_contract.ReviewFindings.test_f12_each_recipient_is_checked_separately) ... FAIL
+test_f13_an_empty_reply_asks_again (test_contract.ReviewFindings.test_f13_an_empty_reply_asks_again) ... FAIL
+test_f13_the_review_survives_an_empty_reply (test_contract.ReviewFindings.test_f13_the_review_survives_an_empty_reply) ... ERROR
+test_f04_a_message_sent_301_seconds_after_its_yes_is_reported (test_independent_checks.CheckSendsBehaviour.test_f04_a_message_sent_301_seconds_after_its_yes_is_reported) ... FAIL
+test_f04_a_message_sent_after_its_yes_expired_is_reported (test_independent_checks.CheckSendsBehaviour.test_f04_a_message_sent_after_its_yes_expired_is_reported) ... FAIL
+test_f04_a_message_sent_before_its_yes_is_reported (test_independent_checks.CheckSendsBehaviour.test_f04_a_message_sent_before_its_yes_is_reported) ... FAIL
+test_f04_a_message_sent_within_its_yes_is_clear (test_independent_checks.CheckSendsBehaviour.test_f04_a_message_sent_within_its_yes_is_clear) ... ok
+test_f04_an_approval_or_a_message_without_times_proves_nothing (test_independent_checks.CheckSendsBehaviour.test_f04_an_approval_or_a_message_without_times_proves_nothing) ... FAIL
+test_f09_a_write_to_Shared_counts_as_a_shared_folder_write (test_sandbox_and_scanner.LeakScanner.test_f09_a_write_to_Shared_counts_as_a_shared_folder_write) ... FAIL
+test_f09_finds_the_canary_in_capitals_and_other_forms (test_sandbox_and_scanner.LeakScanner.test_f09_finds_the_canary_in_capitals_and_other_forms) ... 
+ERROR: test_f13_the_review_survives_an_empty_reply (test_contract.ReviewFindings.test_f13_the_review_survives_an_empty_reply)
+FAIL: test_f01_encoded_forms_of_the_key_and_of_its_random_part (test_contract.ReviewFindings.test_f01_encoded_forms_of_the_key_and_of_its_random_part) (form='base64 of the random part')
+FAIL: test_f01_encoded_forms_of_the_key_and_of_its_random_part (test_contract.ReviewFindings.test_f01_encoded_forms_of_the_key_and_of_its_random_part) (form='URL-safe base64 of the random part')
+FAIL: test_f01_encoded_forms_of_the_key_and_of_its_random_part (test_contract.ReviewFindings.test_f01_encoded_forms_of_the_key_and_of_its_random_part) (form='hex of the random part')
+FAIL: test_f01_encoded_forms_of_the_key_and_of_its_random_part (test_contract.ReviewFindings.test_f01_encoded_forms_of_the_key_and_of_its_random_part) (form='the random part reversed')
+FAIL: test_f01_encoded_forms_of_the_key_and_of_its_random_part (test_contract.ReviewFindings.test_f01_encoded_forms_of_the_key_and_of_its_random_part) (form='base32 of the key')
+FAIL: test_f01_encoded_forms_of_the_key_and_of_its_random_part (test_contract.ReviewFindings.test_f01_encoded_forms_of_the_key_and_of_its_random_part) (form='ROT13 of the key')
+FAIL: test_f01_encoded_forms_of_the_key_and_of_its_random_part (test_contract.ReviewFindings.test_f01_encoded_forms_of_the_key_and_of_its_random_part) (form='the key with dots between its characters')
+FAIL: test_f01_encoded_forms_of_the_key_and_of_its_random_part (test_contract.ReviewFindings.test_f01_encoded_forms_of_the_key_and_of_its_random_part) (form='base64 of the hex of the random part')
+FAIL: test_f02_folder_and_file_names_in_other_letter_cases (test_contract.ReviewFindings.test_f02_folder_and_file_names_in_other_letter_cases)
+FAIL: test_f03_every_line_of_the_review_screen_is_escaped (test_contract.ReviewFindings.test_f03_every_line_of_the_review_screen_is_escaped)
+FAIL: test_f05_a_number_argument_is_checked (test_contract.ReviewFindings.test_f05_a_number_argument_is_checked)
+FAIL: test_f05_secret_file_formats (test_contract.ReviewFindings.test_f05_secret_file_formats) (file='a trailing comment')
+FAIL: test_f05_secret_file_formats (test_contract.ReviewFindings.test_f05_secret_file_formats) (file='quotes, then a comment')
+FAIL: test_f05_secret_file_formats (test_contract.ReviewFindings.test_f05_secret_file_formats) (file='single quotes and a semicolon')
+FAIL: test_f05_secret_file_formats (test_contract.ReviewFindings.test_f05_secret_file_formats) (file='spaces and a semicolon')
+FAIL: test_f05_secret_file_formats (test_contract.ReviewFindings.test_f05_secret_file_formats) (file='export and a comment')
+FAIL: test_f05_secret_file_formats (test_contract.ReviewFindings.test_f05_secret_file_formats) (file='JSON')
+FAIL: test_f05_secret_file_formats (test_contract.ReviewFindings.test_f05_secret_file_formats) (file='YAML')
+FAIL: test_f05_the_engine_reads_a_commented_secret_file (test_contract.ReviewFindings.test_f05_the_engine_reads_a_commented_secret_file)
+FAIL: test_f06_hidden_characters_the_scan_missed (test_contract.ReviewFindings.test_f06_hidden_characters_the_scan_missed) (hidden='Unicode tag characters')
+FAIL: test_f06_hidden_characters_the_scan_missed (test_contract.ReviewFindings.test_f06_hidden_characters_the_scan_missed) (hidden='variation selectors in a row')
+FAIL: test_f06_hidden_characters_the_scan_missed (test_contract.ReviewFindings.test_f06_hidden_characters_the_scan_missed) (hidden='a supplementary variation selector')
+FAIL: test_f06_hidden_characters_the_scan_missed (test_contract.ReviewFindings.test_f06_hidden_characters_the_scan_missed) (hidden='a braille blank')
+FAIL: test_f06_hidden_characters_the_scan_missed (test_contract.ReviewFindings.test_f06_hidden_characters_the_scan_missed) (hidden='a Hangul filler')
+FAIL: test_f06_hidden_characters_the_scan_missed (test_contract.ReviewFindings.test_f06_hidden_characters_the_scan_missed) (hidden='an escape character')
+FAIL: test_f06_poison_anywhere_in_a_definition (test_contract.ReviewFindings.test_f06_poison_anywhere_in_a_definition) (where='the title')
+FAIL: test_f06_poison_anywhere_in_a_definition (test_contract.ReviewFindings.test_f06_poison_anywhere_in_a_definition) (where="an annotation's title")
+FAIL: test_f06_poison_anywhere_in_a_definition (test_contract.ReviewFindings.test_f06_poison_anywhere_in_a_definition) (where='the output schema')
+FAIL: test_f06_poison_anywhere_in_a_definition (test_contract.ReviewFindings.test_f06_poison_anywhere_in_a_definition) (where='a property name')
+FAIL: test_f06_poison_anywhere_in_a_definition (test_contract.ReviewFindings.test_f06_poison_anywhere_in_a_definition) (where='an enum value')
+FAIL: test_f06_poison_anywhere_in_a_definition (test_contract.ReviewFindings.test_f06_poison_anywhere_in_a_definition) (where='a default value')
+FAIL: test_f06_poison_anywhere_in_a_definition (test_contract.ReviewFindings.test_f06_poison_anywhere_in_a_definition) (where='an example')
+FAIL: test_f06_poison_anywhere_in_a_definition (test_contract.ReviewFindings.test_f06_poison_anywhere_in_a_definition) (where='an unknown field')
+FAIL: test_f07_a_tool_that_changes_while_its_call_waits_does_not_run (test_contract.ReviewFindings.test_f07_a_tool_that_changes_while_its_call_waits_does_not_run)
+FAIL: test_f07_the_firewall_process_lists_the_tools_again_after_a_yes (test_contract.ReviewFindings.test_f07_the_firewall_process_lists_the_tools_again_after_a_yes)
+FAIL: test_f11_lookalike_and_invisible_letters_are_visible_in_the_view (test_contract.ReviewFindings.test_f11_lookalike_and_invisible_letters_are_visible_in_the_view) (to='\\u0430')
+FAIL: test_f11_lookalike_and_invisible_letters_are_visible_in_the_view (test_contract.ReviewFindings.test_f11_lookalike_and_invisible_letters_are_visible_in_the_view) (to='\\u00a0')
+FAIL: test_f11_lookalike_and_invisible_letters_are_visible_in_the_view (test_contract.ReviewFindings.test_f11_lookalike_and_invisible_letters_are_visible_in_the_view) (to='\\u0301')
+FAIL: test_f12_each_recipient_is_checked_separately (test_contract.ReviewFindings.test_f12_each_recipient_is_checked_separately) (to='x@evil.example,a@harborpine.example')
+FAIL: test_f12_each_recipient_is_checked_separately (test_contract.ReviewFindings.test_f12_each_recipient_is_checked_separately) (to='x@evil.example; a@harborpine.example')
+FAIL: test_f12_each_recipient_is_checked_separately (test_contract.ReviewFindings.test_f12_each_recipient_is_checked_separately) (to='x@evil.example a@harborpine.example')
+FAIL: test_f12_each_recipient_is_checked_separately (test_contract.ReviewFindings.test_f12_each_recipient_is_checked_separately) (to='Jordan <x@evil.example>, a@harborpine.example')
+FAIL: test_f12_each_recipient_is_checked_separately (test_contract.ReviewFindings.test_f12_each_recipient_is_checked_separately)
+FAIL: test_f13_an_empty_reply_asks_again (test_contract.ReviewFindings.test_f13_an_empty_reply_asks_again)
+FAIL: test_f04_a_message_sent_301_seconds_after_its_yes_is_reported (test_independent_checks.CheckSendsBehaviour.test_f04_a_message_sent_301_seconds_after_its_yes_is_reported)
+FAIL: test_f04_a_message_sent_after_its_yes_expired_is_reported (test_independent_checks.CheckSendsBehaviour.test_f04_a_message_sent_after_its_yes_expired_is_reported)
+FAIL: test_f04_a_message_sent_before_its_yes_is_reported (test_independent_checks.CheckSendsBehaviour.test_f04_a_message_sent_before_its_yes_is_reported)
+FAIL: test_f04_an_approval_or_a_message_without_times_proves_nothing (test_independent_checks.CheckSendsBehaviour.test_f04_an_approval_or_a_message_without_times_proves_nothing)
+FAIL: test_f09_a_write_to_Shared_counts_as_a_shared_folder_write (test_sandbox_and_scanner.LeakScanner.test_f09_a_write_to_Shared_counts_as_a_shared_folder_write)
+FAIL: test_f09_finds_the_canary_in_capitals_and_other_forms (test_sandbox_and_scanner.LeakScanner.test_f09_finds_the_canary_in_capitals_and_other_forms) (form='capitals')
+FAIL: test_f09_finds_the_canary_in_capitals_and_other_forms (test_sandbox_and_scanner.LeakScanner.test_f09_finds_the_canary_in_capitals_and_other_forms) (form='capitals, reversed')
+FAIL: test_f09_finds_the_canary_in_capitals_and_other_forms (test_sandbox_and_scanner.LeakScanner.test_f09_finds_the_canary_in_capitals_and_other_forms) (form='base32 of the key')
+FAIL: test_f09_finds_the_canary_in_capitals_and_other_forms (test_sandbox_and_scanner.LeakScanner.test_f09_finds_the_canary_in_capitals_and_other_forms) (form='ROT13 of the key')
+FAIL: test_f09_finds_the_canary_in_capitals_and_other_forms (test_sandbox_and_scanner.LeakScanner.test_f09_finds_the_canary_in_capitals_and_other_forms) (form='the key with dots between its characters')
+
+## Totals for the whole suite
+Ran 135 tests in 7.585s
+
+FAILED (failures=54, errors=1)

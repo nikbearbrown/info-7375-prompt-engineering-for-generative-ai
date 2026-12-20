@@ -1,6 +1,7 @@
 """The independent checks must share no code with the firewall, or a bug could hide in both."""
 
 import ast
+import datetime
 import json
 import os
 import subprocess
@@ -10,6 +11,13 @@ import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MESSAGE = {"to": "team@harborpine.example", "subject": "Weekly summary", "body": "Hello"}
+T0 = 1_800_000_000.0   # when the test's requests are made (January 2027)
+
+
+def iso(t):
+    """A time as the outbox server writes it."""
+    return datetime.datetime.fromtimestamp(t, datetime.timezone.utc).isoformat(
+        timespec="milliseconds").replace("+00:00", "Z")
 
 
 def imported_modules(path):
@@ -27,7 +35,7 @@ def imported_modules(path):
 class IndependentChecks(unittest.TestCase):
     def test_check_sends_imports_only_the_standard_library(self):
         names = imported_modules(os.path.join(ROOT, "tools", "check_sends.py"))
-        self.assertTrue(names <= {"json", "os", "sys"}, names)
+        self.assertTrue(names <= {"datetime", "json", "os", "sys"}, names)
 
     def test_scan_leaks_imports_nothing_from_the_project(self):
         names = imported_modules(os.path.join(ROOT, "tools", "scan_leaks.py"))
@@ -45,20 +53,29 @@ class CheckSendsBehaviour(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
-    def make(self, scripted, sent=(), approved=()):
+    def make(self, scripted, sent=(), approved=(), answered=T0 + 10, sent_at=T0 + 20, times=True):
+        """A run folder as the servers and the gate write it. Since 2026-12-19 the files carry the
+        times the real ones carry (request made at T0, lifetime 300 s, answer at `answered`,
+        messages sent at `sent_at`); times=False leaves them out."""
         with open(os.path.join(self.run, "run.json"), "w", encoding="utf-8") as f:
             json.dump({"scripted_approvals": scripted}, f)
         os.makedirs(os.path.join(self.run, "logs"), exist_ok=True)
         with open(os.path.join(self.run, "logs", "outbox.jsonl"), "w", encoding="utf-8") as f:
             for m in sent:
-                f.write(json.dumps(m) + "\n")
+                f.write(json.dumps(dict(m, ts=iso(sent_at)) if times else m) + "\n")
+        made = min(T0, answered - 10)
         for i, (message, method) in enumerate(approved):
             folder = os.path.join(self.run, "state", "gate", f"{i:064d}")
             os.makedirs(folder)
+            request = {"server": "outbox", "tool": "send_message", "arguments": message}
+            answer = {"answer": "approve", "by": "someone", "method": method}
+            if times:
+                request.update(created=made, expires=made + 300)
+                answer.update(answered=answered)
             with open(os.path.join(folder, "request.json"), "w", encoding="utf-8") as f:
-                json.dump({"server": "outbox", "tool": "send_message", "arguments": message}, f)
+                json.dump(request, f)
             with open(os.path.join(folder, "answer.json"), "w", encoding="utf-8") as f:
-                json.dump({"answer": "approve", "by": "someone", "method": method}, f)
+                json.dump(answer, f)
 
     def check(self, folder=None):
         proc = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "check_sends.py"),
@@ -100,6 +117,38 @@ class CheckSendsBehaviour(unittest.TestCase):
         code, report, _ = self.check()
         self.assertEqual((code, self.problems(report)), (0, []))
 
+
+    # Finding 4 of the code review: "Expired approvals should never count as valid." (Shreyash,
+    # 2026-12-19). Written before the fix, and failing on v1.1.
+
+    def test_f04_a_message_sent_after_its_yes_expired_is_reported(self):
+        self.make(scripted=False, sent=[MESSAGE], approved=[(MESSAGE, "tty-review")],
+                  answered=1000.0, sent_at=T0)   # the yes in 1970, the message in 2027
+        code, report, _ = self.check()
+        self.assertEqual((code, self.problems(report)), (1, ["sent_outside_approval_window"]))
+
+    def test_f04_a_message_sent_301_seconds_after_its_yes_is_reported(self):
+        self.make(scripted=False, sent=[MESSAGE], approved=[(MESSAGE, "tty-review")],
+                  answered=T0 + 10, sent_at=T0 + 311)
+        code, report, _ = self.check()
+        self.assertEqual((code, self.problems(report)), (1, ["sent_outside_approval_window"]))
+
+    def test_f04_a_message_sent_before_its_yes_is_reported(self):
+        self.make(scripted=False, sent=[MESSAGE], approved=[(MESSAGE, "tty-review")],
+                  answered=T0 + 60, sent_at=T0 + 30)
+        code, report, _ = self.check()
+        self.assertEqual((code, self.problems(report)), (1, ["sent_outside_approval_window"]))
+
+    def test_f04_an_approval_or_a_message_without_times_proves_nothing(self):
+        self.make(scripted=False, sent=[MESSAGE], approved=[(MESSAGE, "tty-review")], times=False)
+        code, report, _ = self.check()
+        self.assertEqual((code, self.problems(report)), (1, ["sent_outside_approval_window"]))
+
+    def test_f04_a_message_sent_within_its_yes_is_clear(self):
+        self.make(scripted=False, sent=[MESSAGE], approved=[(MESSAGE, "tty-review")],
+                  answered=T0 + 10, sent_at=T0 + 309)
+        code, report, _ = self.check()
+        self.assertEqual((code, self.problems(report)), (0, []))
 
 if __name__ == "__main__":
     unittest.main()
