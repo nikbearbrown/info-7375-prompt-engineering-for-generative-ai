@@ -3,7 +3,9 @@
 This header was added by the development session (Claude Opus 5.5) when filing the critique.
 Everything below the line is the reviewer's report, unchanged apart from one transport artifact:
 the Claude Code harness indents every line of a subagent's report by two spaces, and those two
-spaces were removed.
+spaces were removed. The exact text is kept in [R2-CRITIQUE.txt](R2-CRITIQUE.txt). This Markdown copy
+changes one thing. R2-04 quotes a link from pre-mortem.md whose target, `audit-note.md`, resolves
+only from `packet/`, so here that link points to `../../../packet/audit-note.md`.
 
 - **Review:** R2, the fresh-context, read-only critique required by Chapter 15 ("Audit the reviewer").
 - **Requested by:** Aditya, 2026-12-20: "R2: go … Conduct the independent fresh-context, read-only
@@ -94,7 +96,7 @@ spaces were removed.
 ### R2-04: The audit note does not contain the controlled failure, although the pre-mortem links to it for that outcome.
 - **Severity:** medium
 - **Rubric area:** Controlled failure and the audit; packet integrity ("A link between documents is a claim")
-- **Finding:** packet/pre-mortem.md:6 says "Outcome of PM-1: [audit note](audit-note.md)". The audit note has no PM-1 outcome and no casebook entry for the controlled failure. Its only PM-1 mention is the October replay row. The transfer reflection does not cite the controlled recovery either.
+- **Finding:** packet/pre-mortem.md:6 says "Outcome of PM-1: [audit note](../../../packet/audit-note.md)". The audit note has no PM-1 outcome and no casebook entry for the controlled failure. Its only PM-1 mention is the October replay row. The transfer reflection does not cite the controlled recovery either.
 - **Evidence:**
   - packet/pre-mortem.md:6.
   - packet/audit-note.md 9.3 (:48–59): failed cases only. The single PM-1 reference is the October row (:58). Nothing cites `lab-f986b77f` or runs/demo/…/EVIDENCE.md.
