@@ -4,7 +4,7 @@
 - **What it was given:** the code, the README and the decision notes. It was not given Mayank's audit predictions (D12) or Claude Code's own conclusions.
 - **How it worked:** on a copy, offline, with fake extractors; it did not modify the project.
 - **Who checked it:** Claude Code re-ran the reproductions for findings 1, 2 and 3 on 2026-12-20, and all three reproduced.
-- **Verdicts on each finding:** Mayank's, in [../packet/audit-note.md](../packet/audit-note.md).
+- **Verdicts on each finding:** Mayank's, in `packet/audit-note.md` (link added once that file is written).
 
 Severity is the reviewer's. R = reproduced by the reviewer; read = found by reading the code.
 
