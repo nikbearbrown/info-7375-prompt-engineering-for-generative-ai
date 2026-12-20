@@ -111,8 +111,9 @@ held-out totals (108/102 reported against 42/41 actual). The frozen originals ar
 | **recording, ≤ 5 minutes**, narrated as yourself | none exists | ❌ 👤 |
 | recording **shows what it claims** | — | ❌ 👤 |
 | filename + SHA-256 in the repo, MP4 kept out of git | — | ❌ 👤 |
-| **`STRANGER-RUN.md`** | exists, says `NOT YET PERFORMED` | ❌ 👤 |
-| a README that survives a stranger | untested | ⚠️ |
+| **`STRANGER-RUN.md`** | **performed 2026-12-20** — [`STRANGER-RUN.md`](../STRANGER-RUN.md) §4: Pavithra Prasad, her own Mac (macOS 26.5.2, Python 3.13.1, Node 22.23.5), commit `f6673363` from a zip. Who, what she ran, what happened, what confused her, where she used help, what she did not attempt. §5 is the seven changes with commits, §3b keeps the earlier automated review separate, and the appendix keeps the clean-clone self-check separate from both | ✅ |
+| a README that **survives** a stranger | **tested, and it did not — then it was fixed.** She needed help at four points: which folder, what order, what to do at an unexpected `Your name:` prompt, and `./scripts/dev-ui.sh`. The README gained a Quick start; the prompt was a real defect (`162f529e`) | ✅ tested, honestly reported |
+| the prediction, scored against the run | **P-R3 was wrong on the half it covered.** It predicted the offline parts would be straightforward and Docker would be the problem; the offline parts are where she got stuck, and she never reached Docker. [`STRANGER-RUN.md`](../STRANGER-RUN.md) §2 | ✅ compared, not quietly dropped |
 
 ---
 
@@ -278,7 +279,7 @@ vaguer than the thing it tracks is the same failure as a packet index that under
 | ~~R6~~ | **`SIGNOFF.md`** | [`SIGNOFF.md`](../SIGNOFF.md) | ✅ **SIGNED — NARROW, 2026-12-19, Ashwin Sunil Thankachan.** Five checks he personally ran, each mapped to the file or log entry that records it; six things not checked; five things not claimed. Autonomous remediation and production deployment **withheld**. `package_canvas.py` no longer refuses on this file |
 | R7 | **The recording's six values** | [`docs/RECORDING.md`](RECORDING.md) | Stub committed 2026-12-19 with filename, size, SHA-256, duration, link and recorded commit all `pending`. **Commit it before you push**, or the Canvas ZIP will not contain it — see [`PACKAGING.md`](PACKAGING.md) stage 1 |
 | R8 | **The recording itself**, ≤ 5:00 | [`docs/RECORDING-PLAN.md`](RECORDING-PLAN.md), narrative in [`DEMO-SCRIPT.md`](DEMO-SCRIPT.md) | 👤 **the recording does not exist yet.** The plan does: commands in execution order, three pages to open, narration timed at 236 s against the 300 s ceiling, expected output and recovery per command, an audio/duration/privacy/metadata checklist, and a rehearsal that leaves the gate log at 30 entries and `evidence/runs` at 61. Every command in it was executed 2026-12-19 |
-| R9 | **The stranger run** | [`STRANGER-RUN.md`](../STRANGER-RUN.md) §4 and §5 | Protocol and handoff written; §4 *What happened* and §5 *What I changed because of it* are empty. §"If I cannot find a stranger" is the honest fallback |
+| ~~R9~~ | **The stranger run** | [`STRANGER-RUN.md`](../STRANGER-RUN.md) §4 and §5 | ✅ **Performed 2026-12-20 by Pavithra Prasad**, on her own Mac, from a zip of commit `f6673363`. §4 is her account — environment, what she ran, what happened, what confused her in her own words, where she used help, and what she did not attempt. §5 is the seven changes with commits. One real defect: the suite stopped and waited for input. The fallback section was not needed |
 | R10 | **Push, and the Canvas submission** | — | Commit hash (40 characters), repository URL and path, run instructions, the recording link + filename + SHA-256, and `Thankachan_Ashwin_INFO7375_FinalProject.zip` |
 
 Ten rows, not nine: R8 and R10 are acts rather than documents, and they are listed because the
@@ -295,7 +296,7 @@ Frictional and GitHub-posting rubrics score them separately from the code.
 | A3 control | 30 | low | gate exercised live by you, logged, fingerprint-bound |
 | A4 failure + audit | 20 | low | all six findings ruled and the Gap Account signed off 2026-12-19 (**R3**), with a seventh gap added. Nothing left |
 | A5 packet + decision | 15 | low | **complete.** Ten documents, 0 broken links, the decision made (**NARROW**, R4) and the sign-off signed with a restricted scope (**R6**). `brief.md` (**R1**), `premortem.md` (**R2**) and the Gap Account (**R3**) all confirmed 2026-12-19 |
-| A6 demo + stranger run | 15 | **high** | the walkthrough and the handoff are written and verified; **neither the recording nor the stranger run has happened** |
+| A6 demo + stranger run | 15 | **medium** | the stranger run is **done and reported with its failures** (2026-12-20, Pavithra Prasad); the walkthrough and handoff are written and verified; **the recording still does not exist** |
 | B Frictional | 25 | low | all four criteria answered; **R5 written 2026-12-19 in your voice**, and the 2026-12-17 unresolved list is preserved with a dated reconciliation beside it |
 | C GitHub posting | 25 | **high** | nothing is pushed |
 | D Relative quartile | 50 | n/a | instructor's judgment |
@@ -305,7 +306,14 @@ Frictional and GitHub-posting rubrics score them separately from the code.
 held-out deliberate-failure cases, `eval/FINAL-RESULTS.md`, and the console and documents
 reconciled to the final numbers.
 
-**Everything remaining is 👤** — R7 through R10; R1 to R6 all closed 2026-12-19. What is left is the recording, its six values, the stranger run and the push. Of those, the three that cost the most for the
-least effort are **the recording** (R8), **its six values in `docs/RECORDING.md`** (R7), and
-**the push** (R10). R7 takes two minutes and it has to happen *before* R10, or the Canvas ZIP and
-the GitHub folder disagree about the recording — which the GitHub-posting rubric scores directly.
+**Everything remaining is 👤** — R7, R8 and R10. R1 to R6 closed 2026-12-19; **R9, the stranger
+run, closed 2026-12-20**. What is left is the recording, its six values and the push. R7 takes two
+minutes and it has to happen *before* R10, or the Canvas ZIP and the GitHub folder disagree about
+the recording — which the GitHub-posting rubric scores directly.
+
+**The push also has to cross 351 upstream commits.** `origin/main` has moved on with other
+students' folders since the merge base `5a2d1cb1`. Upstream touches **0 files** under
+`fall-2026/ashwin-t/`, our commits touch **nothing outside it**, and a dry-run merge in a
+throwaway worktree was clean with **0 conflicts**. Merge, do not rebase: a rebase rewrites every
+local hash and **35 real commit hashes are cited in these documents**, which the Frictional
+traceability criterion scores.

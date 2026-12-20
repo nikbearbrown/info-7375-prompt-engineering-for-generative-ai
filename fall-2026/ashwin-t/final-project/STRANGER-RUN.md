@@ -2,13 +2,27 @@
 
 Ashwin Thankachan · INFO 7375 · TraceCase.
 
-## Status: NOT YET PERFORMED, as of 2026-12-19
+## Status: PERFORMED — Pavithra Prasad, 2026-12-20, on commit `f6673363`
 
-No stranger has run this project. This file exists because three documents already link to it and
-because the protocol below is what I will hand to whoever does it — not to stand in for a run that has
-not happened. Nothing in it may be read as a result.
+She ran it from the README on her own Mac, found four things, and **four of her findings changed
+the repository** — including one real defect: the test suite stopped and waited for a human.
+The account is §4 and what changed is §5.
 
-When it happens, the findings go in §4 and this status line is replaced with who ran it and when.
+> **Until 2026-12-20 this line read:** *"Status: NOT YET PERFORMED, as of 2026-12-19. No stranger
+> has run this project. This file exists because three documents already link to it and because
+> the protocol below is what I will hand to whoever does it — not to stand in for a run that has
+> not happened. Nothing in it may be read as a result."* It was true when written and is kept
+> because a status line that quietly flips has no history.
+
+**Three different things are recorded in this file and they are not interchangeable:**
+
+| | what it was | where |
+|---|---|---|
+| the **stranger run** | a person who did not build it, running it from the README on her machine | **§4 and §5** |
+| an **external automated review** | an AI-assisted reviewer, from its own clone, with cached dependencies | §3b |
+| a **clean-clone self-check** | Claude Code, on the build machine, by something that already knows the repository | the appendix |
+
+Only the first is what the assignment asks for.
 
 ---
 
@@ -29,6 +43,22 @@ prediction **P-R3**:
 
 The point of writing this down first is that a stranger run whose findings are compared against nothing
 tells you only that someone pressed some keys.
+
+### P-R3 against what happened — the factual comparison
+
+*Compiled by Claude Code from her report on 2026-12-20. It is a comparison of two written records,
+not a reflection; the reflection, if Ashwin writes one, is his.*
+
+| the prediction said | what happened |
+|---|---|
+| *"the offline parts [will] be straightforward for another person to run — standard library, no key, one command"* | **Wrong, and wrong in the interesting direction.** The offline parts are where she got stuck. `python3 -m unittest` **stopped and waited for her input**, the README told her to start in a folder whose name did not match hers, and `./scripts/dev-ui.sh` was refused by her shell. Three of her four confusions and the one genuine defect are all in the "straightforward" half |
+| *"Docker and the local model configuration [will be] where a stranger gets stuck"* | **Untested.** She did not attempt steps 6 to 11. The prediction may still be right; this run says nothing either way |
+
+What the prediction got right is narrower than it looks and what it got wrong is the part that
+mattered: a suite that blocks on `input()` is exactly the class of defect — *a check that reports
+success without establishing the condition it names* — that this project exists to argue about,
+and it had been sitting in `tests/test_gate.py` since the day the test was written, invisible to
+every run on this machine because every run on this machine was piped.
 
 ## 3. The protocol
 
@@ -194,15 +224,97 @@ screenshots and the recording plan's click order. `docs/DEMO-SCRIPT.md` and
 
 ---
 
-## 4. What happened
+## 4. What happened — Pavithra Prasad, 2026-12-20
 
-*Pending. To be written after the run, including the parts that go badly.* The external
-verification in §3b does **not** fill this section and must not be read as filling it.
+**This is the stranger run.** A person who did not help build TraceCase ran it from the README on
+her own machine. It is a different kind of evidence from §3b, which was a machine reading the
+repository, and it found things §3b could not.
+
+### Who, what, where
+
+| | |
+|---|---|
+| Tester | **Pavithra Prasad.** She did not write, review or run any part of this project before 2026-12-20 |
+| Date | **2026-12-20** |
+| Machine | her own Mac, Apple silicon, **macOS 26.5.2** · **Python 3.13.1** · **Node 22.23.5** · **npm 10.9.9** |
+| What she received | `TraceCase-Friend-Kit.zip` over WhatsApp — a `START-HERE.md` and, inside it, `TraceCase-stranger-run-f6673363.zip` |
+| **Commit tested** | **`f6673363`**, built with `git archive` from the committed tree. Two of her numbers pin it independently: `Ran 1047 tests` and `649 links checked` are what that commit produces |
+| How she opened it | unzipped in Terminal into a new folder on her Desktop, then opened it in VS Code |
+| Time spent | **not recorded.** The field in her report was left blank and nothing here guesses at it |
+| Her report | `TraceCase-my-own-run-Pavithra.md`, in her words |
+
+### What she attempted, and what happened
+
+| # | What she ran | Result |
+|---|---|---|
+| 1 | `python3 -m unittest` | **1047 tests, OK, in 76 seconds** — but **it stopped mid-run at `Your name:`** for proposal `pr-0001` and waited. She pressed Enter and it carried on. It also printed `STRICT MODE: refusing to report this evaluation`, which she read as an error |
+| 2 | `python3 scripts/claimcheck.py` | **649 links checked, 0 broken.** She found the output "very long, with a table of 23 different test counts" |
+| 3 | `npm --prefix web ci` | worked, **212 packages in 2 seconds** — and reported **3 vulnerabilities, 1 moderate and 2 critical.** She did not run `npm audit fix`, which was the right call |
+| 4 | `./scripts/dev-ui.sh` | **`zsh: operation not permitted`.** `bash scripts/dev-ui.sh` worked |
+| 5 | the console at `localhost:5173` | opened on **Overview**. She clicked **Investigations**, opened **`held2-stale-cache-03-b1`**, and read off **6 steps**, stop reason **`insufficient_evidence`**, and that **nothing was proposed** |
+
+**Her step 5 is independently checkable and checks out.** `evidence/runs/held2-stale-cache-03-b1`
+holds `steps.json` with 6 entries, `evidence.json` with 55 records, `claims.json` empty,
+`stop_reason: insufficient_evidence`, no `proposal_id`, exit 1, and no `proposal.json`. She read
+the console correctly and the console reported the run correctly.
+
+### What confused her — her words
+
+1. *"The 'Running it' section. I needed help to understand what to run first. It says 'Start in `final-project/`', but my folder was called tracecase. Before the first command there is a long paragraph about /tmp/tracecase-demo and a '62nd folder' that I did not follow. A short 'run these in order' list at the top would have helped me."*
+2. *"The 'Your name:' prompt during the tests. I needed help to know what to do there."*
+3. *"Some characters in README lines 82 and 83 showed as boxes in my editor."*
+
+### Where she used help
+
+Her own account: *"I used Claude Code for the unzip commands, to explain 'Running it', for what to
+do at 'Your name:', and for the dev-ui.sh workaround. I ran every command myself."*
+
+**This is recorded, not minimised.** Three of those four are documentation failures by this
+project: if the README had said which folder, what order, and that nothing would ask her a
+question, she would not have needed to ask. The fourth, the `Your name:` prompt, was a defect.
+The protocol in §3 says a question she had to ask is itself the finding, and four of them are.
+
+### What she did not do
+
+Steps 6 to 11 of the protocol in §3 — building the service, Docker, the live stack, a fault
+recipe, Ollama, and driving the gate — were **not attempted**. Nothing here claims otherwise.
+
+### The screenshots
+
+She sent **three**: the terminal during the test run, showing the `Your name:` prompt and the
+final `OK`; the Investigations list; and one opened investigation. Ashwin has them.
+
+**They are not in this repository and are not published.** Consent to publish has not been
+confirmed, and the rule in this project is that a person's material stays private until they say
+otherwise. They are corroboration held privately, not evidence a reader of this repository can
+open, and nothing above rests on them alone: every number in the table is either in her written
+report or re-derivable from the run folders.
 
 ## 5. What I changed because of it
 
-*Pending. If nothing changed, this section says so and explains why, rather than inventing improvements
-to look responsive.*
+Everything below was reproduced here before it was changed. Commits are local, on `main`.
+
+| # | Her finding | Before | After | Test | Commit |
+|---|---|---|---|---|---|
+| 1 | the suite stopped at `Your name:` | `ApproveTests.test_cli_refuses_without_a_tty_with_exit_code_two` drove `gate.main(["approve", ...])` against the **real** `sys.stdin`, on a comment's assumption that the runner's stdin is never a terminal. Under a pipe the `not_a_tty` rule fired; from a shell the gate prompted. Pressing Enter gives an empty approver, refused as `no_approver`, **also exit 2** — so the only assertion passed while the branch the test is named after was never reached | the test replaces `sys.stdin` with a stream that is honestly not a terminal, and **asserts the logged refusal reason**. `agent/gate.py` is inside `freeze-1-2026-12-18` and was not touched: the gate was right both times, the test was wrong | `tests/test_gate.py::ApproveTests::test_exit_two_alone_does_not_establish_the_tty_rule` (new) and **`tests/test_suite_never_reads_the_real_stdin.py`** (new, 3 tests) — a source ratchet: no test may drive the approve CLI without controlling stdin, the tty test must assert a reason, and `agent/gate.py` must never call `input()`. Negative-controlled against the pre-fix file, where it fails on two counts. Whole suite verified under a **real pty**: 1051 tests, OK, 10.8 s, no prompt | `162f529e` |
+| 2 | 3 npm vulnerabilities, 2 critical | `vitest ^3.2.4` pulled `tinypool <=2.1.1` (prototype pollution to RCE, **critical** ×2) and `@vitest/mocker <=4.1.11` (path traversal, code injection, **moderate**) | `vitest ^4.1.12` — the lowest version clearing all three, resolved in a scratch copy first, **not** `npm audit fix --force`. `npm audit` now reports **0**. Vitest 4 dropped its augmentation of Vite's config type, so `web/vite.config.ts` imports `defineConfig` from `vitest/config`; the emitted bundle is byte-identical | `tsc` 0 · `vite build` OK · **vitest 38 passed** · **playwright 70 passed, 0 skipped** · `npm audit` 0 | `162f529e` |
+| 3 | `./scripts/dev-ui.sh` → `operation not permitted` | the README told her to use `./` | the README uses **`bash scripts/dev-ui.sh`** and explains why, in the Quick start | — | `162f529e` |
+| 4 | *"what to run first"*, the wrong folder name, the long paragraph before the first command | the *Running it* section opened with prose, then a 9-line caveat about `/tmp/tracecase-demo` and a "62nd folder", and only then the commands | a **Quick start** at the top of the README: which folder for clone users and for zip users, the commands in execution order, what each prints, and a line saying **nothing will ask you a question**. The 62nd-folder caveat moved below the command block | fresh-extraction walkthrough | `162f529e` |
+| 5 | `STRICT MODE` read as an error | unexplained | a table in the Quick start of the three outputs that look like failures and are not: `STRICT MODE`, and the two deliberate `exit 2`s | — | `162f529e` |
+| 6 | claimcheck's output *"very long"* | no guidance | the Quick start explains the three blocks and says **the last line is the answer — read "0 broken", not the total** | — | `162f529e` |
+| 7 | boxes on README lines 82-83 | those lines held **em dashes (U+2014)** | every em dash, en dash, arrow and ellipsis in `README.md` replaced with `--`, `-`, `->`, `...`. The file is now ASCII and Latin-1 only, and an honesty note says the replacement also touched quoted historical text | — | `162f529e` |
+
+### Found because of her run, though she did not see it
+
+| Her finding | What it led to |
+|---|---|
+| she ran Python **3.13.1**, while the README claimed 3.9.6 and 3.15.3 | the suite was re-run under both. **3.9.6 was red**: `tests/test_loop.py` built a `urllib.error.HTTPError` with `fp=None` and then `addCleanup(error.close)`, added on 2026-12-19 for resource hygiene; on 3.9 that `close()` raises `KeyError('file')`. Built with `io.BytesIO(b"")` instead. **3.9.6 OK and 3.15.3 OK, 1051 each**, and OK under `-W error::DeprecationWarning`. Every Python claim in the documents now reads *3.9 or newer* and names what it was run under |
+
+### What her run did not establish
+
+- `./scripts/dev-ui.sh` was **not** diagnosed to a root cause. The executable bit is correct in git (`100755`) and survives both zips (`-rwxr-xr-x` verified in the extracted copy), and quarantining a script on this machine did not reproduce `operation not permitted`. The likeliest remaining cause is macOS access control on her Desktop folder, which cannot be confirmed from here. **No macOS protection was disabled and none should be**; the `bash` form is documented instead, and this is recorded as unexplained rather than closed.
+- Docker, the live service, Redis, the worker, the five fault hooks, Ollama and a real gate approval — all unattempted by her, and still run only on the build machine.
+- One person, one macOS version, one afternoon. A second stranger would find different things.
 
 ---
 

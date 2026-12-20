@@ -11,8 +11,11 @@ is refused and a fresh approval is required.
 The packet is in **[packet/](packet/README.md)** -- **all ten documents written and complete.**
 The four judgements that were Ashwin's to make were made on 2026-12-19: the brief's framing, the
 premortem's reasoning, the Gap Account sign-off and the transfer decision (**NARROW**). What is
-still open is the recording's six values, the stranger run's findings and the push --
-[docs/SUBMISSION-CHECKLIST.md](docs/SUBMISSION-CHECKLIST.md) tracks them as R7, R9 and R10.
+**The stranger run happened on 2026-12-20** -- Pavithra Prasad ran this project from this README
+on her own Mac, and four of her findings changed the repository, including a test that stopped and
+waited for a human. [STRANGER-RUN.md](STRANGER-RUN.md) section 4 is her account and section 5 is
+what changed. What is still open is the recording, its six values and the push --
+[docs/SUBMISSION-CHECKLIST.md](docs/SUBMISSION-CHECKLIST.md) tracks them as R7, R8 and R10.
 
 ---
 
@@ -473,7 +476,8 @@ directory.
   quietly. `§` and `·` are kept: they are Latin-1 and they did not box.
 - What is still open is listed in [docs/SUBMISSION-CHECKLIST.md](docs/SUBMISSION-CHECKLIST.md):
   the recording's six values in [docs/RECORDING.md](docs/RECORDING.md) (R7), the recording itself
-  (R8), §4 and §5 of [STRANGER-RUN.md](STRANGER-RUN.md) (R9) and the push and Canvas upload (R10).
+  (R8) and the push and Canvas upload (R10). The stranger run (R9) was performed on 2026-12-20 and
+  is written up in [STRANGER-RUN.md](STRANGER-RUN.md) §4 and §5.
 
 > **Preserved, because an honesty section that quietly rewrites itself is worth less than one that
 > does not.** Until 2026-12-19 the three bullets above read:

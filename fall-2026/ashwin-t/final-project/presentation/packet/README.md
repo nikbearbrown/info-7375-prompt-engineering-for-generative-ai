@@ -74,8 +74,9 @@ recurring defect this packet keeps recording about itself.
 
 Outside the packet, what was his and is now done: `FRICTIONAL.md`'s two reflection sections
 (R5, written 2026-12-19) and `SIGNOFF.md` (R6, **SIGNED — NARROW**, 2026-12-19). What is still
-open is `docs/RECORDING.md`'s six values (R7), the recording itself (R8), §4 and §5 of
-`STRANGER-RUN.md` (R9) and the push with the Canvas upload (R10). The full list with its current
+open is `docs/RECORDING.md`'s six values (R7), the recording itself (R8) and the push with the
+Canvas upload (R10). The stranger run (R9) was performed on **2026-12-20** by Pavithra Prasad and
+is written up in [../STRANGER-RUN.md](../STRANGER-RUN.md) §4 and §5. The full list with its current
 state is in [docs/SUBMISSION-CHECKLIST.md](../docs/SUBMISSION-CHECKLIST.md) under *Still open*.
 
 No document that exists should be read as standing in for a judgement that has not been made.

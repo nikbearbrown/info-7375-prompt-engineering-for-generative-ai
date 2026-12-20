@@ -261,6 +261,30 @@ Homebrew Python and a Homebrew Postgres. The stranger run in
 [../STRANGER-RUN.md](../STRANGER-RUN.md) is the only thing that can speak to this, and at the time of
 writing it has not happened.
 
+> **G6 updated 2026-12-20 — the stranger run happened, and the gap was real.**
+> The paragraph above stands as written; this is what is known now.
+>
+> Pavithra Prasad ran the project from the README on **her own Mac** (macOS 26.5.2, Apple silicon,
+> Python 3.13.1, Node 22.23.5) on 2026-12-20, from a zip of commit `f6673363` — the first
+> execution of this project on hardware that is not the build machine.
+>
+> **The gap was not theoretical.** Three things that work on the build machine did not work for
+> her, and one of them was a defect, not a difference:
+>
+> | | |
+> |---|---|
+> | `python3 -m unittest` | **stopped and waited for her input.** Every run on the build machine had been piped, so `sys.stdin` was never a terminal and the defect was invisible here. Fixed, with a source ratchet, in `162f529e` |
+> | `./scripts/dev-ui.sh` | `zsh: operation not permitted` on her machine. The executable bit is correct in git and survives the archive; the cause is environmental and **remains undiagnosed**, which is itself a G6 finding |
+> | the README | told her to start in `final-project/`; her folder was `tracecase` |
+>
+> **What G6 still covers.** One stranger, one macOS version, one afternoon, and only the offline
+> half: she did not attempt Docker, the live service, Ollama or the gate. Those parts have still
+> run on exactly one machine. A second stranger would find different things, and the honest
+> reading of this run is that it *narrowed* G6 rather than closing it.
+>
+> *Written by Claude Code from her report on 2026-12-20. Ashwin's own ruling on G6 is below and
+> was written on 2026-12-19, before this run; it has not been edited.*
+
 ---
 
 ## 5. Ashwin's sign-off on the Gap Account, 2026-12-19
@@ -294,6 +318,12 @@ sits beside each, in the same shape as his F1–F6 rulings in §2.
 > **G6 — Accepted with qualification.** Testing a fresh clone under a different project root and HOME
 > directory establishes some portability, but independent execution on another person's machine
 > remains unverified.
+>
+*Not his words — a dated note, 2026-12-20.* The last clause of his G6 ruling was **correct and is
+now out of date**: independent execution on another person's machine happened the next day and
+found a blocking defect. What he wrote is left exactly as he wrote it; the update is in the G6
+entry above and in [../STRANGER-RUN.md](../STRANGER-RUN.md) §4. Whether this changes his
+qualification is his to say.
 >
 > **G7 — Human identity and approval provenance.**
 >
