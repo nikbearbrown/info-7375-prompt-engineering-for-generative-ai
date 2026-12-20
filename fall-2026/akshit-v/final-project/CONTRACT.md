@@ -483,7 +483,7 @@ SponsorScout v1 won't do any of these, even if asked:
 
 ## Signature
 
-*Write "I wrote the rules above and SponsorScout must meet them," your name and the date.*
+Signed by : Akshit Verma on 12/19/2026
 
 >
 
