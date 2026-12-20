@@ -322,3 +322,49 @@ def test_minus_sign_before_a_dollar_amount_is_rejected():
     claims = {"supplier_cost": "114.63", "basic_cost": "124.22", "difference": "-9.59", "kwh": "772", "days": 33}
     assert explain.verify_numbers("The difference is -$9.59.", claims) == ["-$9.59"]
     assert explain.verify_numbers("Your supplier charged $9.59 less than basic service.", claims) == []
+
+
+# ---------- practice-run fixes, Dec 19: "yes fix the dates and blank utility ... for C I do not recommend it
+# and for D fair rate say cant read the utility, please check it" (Hemanth) ----------
+
+def test_ocr_space_inside_a_date_is_read_as_one_date():
+    assert checks.parse_date("12/1 4/2026") == date(2026, 12, 14)
+    assert checks.parse_date("09/1 8/26") == date(2026, 9, 18)
+    assert checks.parse_date("Jul 17 2026") == date(2026, 7, 17)   # a normal space before the year still reads
+
+
+@pytest.mark.parametrize("value", ["07/17/2026", "07/1 7/2026"])   # Haiku fixed the date / Haiku copied it
+def test_split_date_on_a_photo_passes_the_quote_and_date_checks(bill, value):
+    text, _ = reader.extract_text(bill)
+    text += "\nService period 07/1 7/2026 - 08/15/2026"
+    f = fields_for(billing_start={"value": value, "quote": "07/1 7/2026"},
+                   billing_end={"value": "08/15/2026", "quote": "Service period 07/1 7/2026 - 08/15/2026"})
+    parsed, failed = checks.run_checks(f, text)
+    assert failed == [] and parsed.start == date(2026, 7, 17)
+
+
+def test_split_digits_outside_dates_still_fail_the_quote_check(bill):
+    # C was not taken: a value broken across a line break still needs the person at Gate 2
+    text, _ = reader.extract_text(bill)
+    f = fields_for(supplier_phone={"value": "1-800-555-0100", "quote": "-800-555-0100"})
+    _, failed = checks.run_checks(f, text)
+    assert "1_quote_not_in_text" in failed
+
+
+def test_blank_utility_is_a_missing_field_not_another_state(bill, tmp_path):
+    f = fields_for(utility={"value": "", "quote": ""})
+    run, res, _ = run_with(bill, [f], tmp=tmp_path)
+    assert res.outcome == "cant_verify" and res.detail == "missing field(s): utility"
+
+
+def test_garbled_utility_name_asks_the_person_to_check_it(bill, tmp_path):
+    f = fields_for(utility={"value": "Matora Grd (Messactunets Sucre Company)", "quote": "x"})
+    run, res, _ = run_with(bill, [f], tmp=tmp_path)
+    assert res.outcome == "cant_verify" and res.detail == "can't read the utility, please check it"
+
+
+@pytest.mark.parametrize("name", ["Consolidated Edison Company of New York (Con Edison)",
+                                  "Narragansett Electric Company (Rhode Island Energy)",
+                                  "Central Hudson Gas & Electric", "Connecticut Light and Power (Eversource)"])
+def test_real_utilities_in_other_states_stay_out_of_scope(name):
+    assert checks.decide(checks.run_checks(fields_for(utility={"value": name, "quote": name}), "")[1], 0)[0] == "out_of_scope"

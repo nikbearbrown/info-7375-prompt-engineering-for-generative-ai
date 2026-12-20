@@ -4,6 +4,7 @@ The checks are code; the rules decide the next step. The model never decides wha
 """
 from __future__ import annotations
 
+import difflib
 import re
 from dataclasses import dataclass, field
 from datetime import date, datetime
@@ -14,6 +15,16 @@ from .reader import normalize
 
 COVER_FROM, COVER_TO = date(2026, 2, 1), date(2027, 1, 31)
 DATE_FORMATS = ("%b %d, %Y", "%B %d, %Y", "%m/%d/%Y", "%m/%d/%y", "%Y-%m-%d", "%b %d %Y")
+DATE_FIELDS = ("billing_start", "billing_end")
+# Practice run, Dec 19: on photos, tesseract often puts a space after a "1" inside a date ("12/1 4/2026").
+SPLIT_DIGITS = re.compile(r"(?<=\d)\s+(?=\d)")
+# A name this close to one of the four Massachusetts utility lines is a bad read, not another state (P140:
+# "Matora Grd (Messactunets Sucre Company)" scores 0.71; real out-of-state utilities tested score 0.56 or less).
+GARBLED_AT = 0.65
+MA_UTILITY_LINES = ("national grid (massachusetts electric company)", "eversource (nstar electric company)",
+                    "eversource (western massachusetts electric company)",
+                    "unitil (fitchburg gas and electric light company)")
+CANT_READ_UTILITY = "can't read the utility, please check it"   # Hemanth's words, Dec 19
 
 
 @dataclass
@@ -28,13 +39,24 @@ class Parsed:
     problems: dict = field(default_factory=dict)
 
 
+def join_digits(s: str) -> str:
+    """Only for dates: '12/1 4/2026' -> '12/14/2026'."""
+    return SPLIT_DIGITS.sub("", s)
+
+
+def looks_like_ma_utility(name: str) -> bool:
+    n = name.lower().strip()
+    return any(difflib.SequenceMatcher(None, n, line).ratio() >= GARBLED_AT for line in MA_UTILITY_LINES)
+
+
 def parse_date(s: str) -> date | None:
     s = s.strip().rstrip(".")
-    for fmt in DATE_FORMATS:
-        try:
-            return datetime.strptime(s, fmt).date()
-        except ValueError:
-            pass
+    for text in dict.fromkeys((s, join_digits(s))):   # as printed first, so "Jul 17 2026" still reads
+        for fmt in DATE_FORMATS:
+            try:
+                return datetime.strptime(text, fmt).date()
+            except ValueError:
+                pass
     return None
 
 
@@ -67,9 +89,17 @@ def run_checks(fields: dict, ocr_text: str) -> tuple[Parsed, list[str]]:
     p = Parsed()
     failed: list[str] = []
     util = fields.get("utility", {}).get("value", "")
+    if not util.strip():                                                 # check 5: "the field is missing"
+        p.problems["missing"] = ["utility"]
+        failed.append("5_required_field_missing")
+        return p, failed
     p.zone = rates.zone_of(util)
     if p.zone is None:                                                   # check 4
-        failed.append("4_utility_not_massachusetts")
+        if looks_like_ma_utility(util):
+            p.problems["utility"] = CANT_READ_UTILITY
+            failed.append("4_utility_unreadable")
+        else:
+            failed.append("4_utility_not_massachusetts")
         return p, failed
     p.on_basic = fields.get("on_basic_service", {}).get("value", "").strip().lower() == "yes" or (
         is_blank(fields, "supplier_name") and is_blank(fields, "supplier_price"))
@@ -84,12 +114,17 @@ def run_checks(fields: dict, ocr_text: str) -> tuple[Parsed, list[str]]:
         return p, failed
 
     text = normalize(ocr_text)
+    text_dates = join_digits(text)
     bad_quotes = []
     for name, f in fields.items():                                       # check 1
         v, q = f.get("value", "").strip(), f.get("quote", "").strip()
         if not v or name == "on_basic_service":   # a yes/no judgment, not printed text
             continue
-        if not q or normalize(q) not in text or normalize(v) not in normalize(q):
+        if name in DATE_FIELDS:   # a split date counts as the same date; other fields stay exact (C declined)
+            v, q, hay = join_digits(normalize(v)), join_digits(normalize(q)), text_dates
+        else:
+            v, q, hay = normalize(v), normalize(q), text
+        if not q or q not in hay or v not in q:
             bad_quotes.append(name)
     if bad_quotes:
         p.problems["quotes"] = bad_quotes
@@ -122,6 +157,7 @@ def decide(failed: list[str], rereads_used: int, reread_cap: int = 1) -> tuple[s
     2 kWh x price != charge -> "flag it for me"
     3 date problem -> "re-read once and flag it" (confirmed outside the table -> can't verify, at Gate 2)
     4 not Massachusetts -> "out of scope" (mover estimate cut on Dec 19)
+    4 garbled Massachusetts name -> "fair rate say cant read the utility, please check it" (Dec 19)
     5 required field missing -> "tell the user the field is missing and cannot do it"
     6 no supplier -> "already on basic service"
     """
@@ -129,6 +165,8 @@ def decide(failed: list[str], rereads_used: int, reread_cap: int = 1) -> tuple[s
         return "gate2", []
     if "4_utility_not_massachusetts" in failed:
         return "out_of_scope", []
+    if "4_utility_unreadable" in failed:
+        return "cant_verify", []
     if "5_required_field_missing" in failed:
         return "cant_verify", []
     if "6_no_supplier" in failed:

@@ -64,6 +64,9 @@ There are **two model calls**: reading the bill, and the wording. Everything els
 | D10 · Stranger run | **Nobody is available**, so it is a **clean-clone self-test**, as the assignment allows: clone into an empty folder, follow the README word for word (replay mode, no key), and write `STRANGER-RUN.md` saying honestly that no stranger ran it | Hemanth, Dec 17 ("Nobody can, we'll do a clean-clone test") | (in the quote) |
 | Narrowing (Dec 19) | cut: cheaper offers, mover estimate and 4-zone comparison, web page (commands only), Docker. Also confirmed: owner, rule 3, template on cap, the 5 gate tests, the premortem table | Hemanth, Dec 19 ("yes accept the cuts, yes to all five") | time: about 27 hours left and no code |
 | D2 · Which Claude model | **Claude Haiku 5.5** for the first run; maybe Claude Sonnet 5.5 later, depending on how Haiku does | Hemanth, Dec 19 ("Fair rate should use claude Haiku 5.5 for the first time run") | "so that we detect problems before we spend more money and later we can switch to sonnet 5.5 based on the performance" |
+| Practice fixes (Dec 19) | after the first practice run (137/150): fix (A) dates OCR split with a space and (B) a blank utility, then rerun practice | Hemanth, Dec 19 ("yes fix the dates and blank utility, then rerun practice") | not given |
+| Practice fix C (Dec 19) | **not taken**: a value split across a line break (P071, P126) still goes to Gate 2; the quote check stays strict | Hemanth, Dec 19 ("for C I do not recommend it") | not given |
+| Practice fix D (Dec 19) | a garbled Massachusetts utility name (P140) stops with "can't read the utility, please check it", not "out of scope" | Hemanth, Dec 19 ("for D fair rate say cant read the utility, please check it") | not given |
 
 ## Decisions: Hemanth decides, one at a time, in your words
 

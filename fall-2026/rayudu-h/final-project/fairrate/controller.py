@@ -185,7 +185,8 @@ class Run:
         if action == "out_of_scope":
             return "out_of_scope", "not a Massachusetts utility covered by Fair Rate (National Grid, Eversource, Unitil)", {}, "", []
         if action == "cant_verify":
-            return "cant_verify", f"missing field(s): {', '.join(parsed.problems.get('missing', []))}", {}, "", []
+            why = parsed.problems.get("utility") or f"missing field(s): {', '.join(parsed.problems.get('missing', []))}"
+            return "cant_verify", why, {}, "", []
         if action == "already_basic":
             return "already_basic", "you're already on basic service, so there is no supplier markup on this bill", {}, \
                 "You're already on basic service: this bill has no competitive supplier charge to compare.", []
