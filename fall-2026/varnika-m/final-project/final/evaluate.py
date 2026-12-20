@@ -55,11 +55,13 @@ def shortlist_of(run_id):
 
 def labeled(run_id, which, resume, by_key, shortlist):
     items = read_json(ROOT / "eval" / "heldout" / ("%s.json" % which))["items"]
-    folder = ROOT / "eval" / "heldout" / ("labels" if which == "items" else "labels-supplement")
+    folder = ROOT / "eval" / "heldout" / {"items": "labels", "supplement": "labels-supplement",
+                                          "items-s1-amendment2": "labels-s1-amendment2"}[which]
+    prefix = {"items": "", "supplement": "", "items-s1-amendment2": "A2-"}[which]
     rows = []
     for n, item in enumerate(items, 1):
         label = read_json(folder / ("%02d-%s.json" % (n, item["id"])))
-        row = {"n": n, "key": item["key"], "title": item["title"], "stratum": item["stratum"],
+        row = {"n": "%s%d" % (prefix, n), "key": item["key"], "title": item["title"], "stratum": item["stratum"],
                "label": label.get("label"), "skip_reason": label.get("skip_reason"), "judge_reason": label.get("reason"),
                "judge_quote": label.get("quote"), "quote_found": label.get("quote_found_in_posting"),
                "label_status": label["status"]}
@@ -140,7 +142,8 @@ def build(run_id):
                 out.append({"key": p["key"], "title": p["title"], "v3": a, "v4": b})
         return out
 
-    heldout = labeled(run_id, "items", resume, by_key, shortlist)
+    heldout = (labeled(run_id, "items", resume, by_key, shortlist)
+               + labeled(run_id, "items-s1-amendment2", resume, by_key, shortlist))
     supplement = labeled(run_id, "supplement", resume, by_key, shortlist)
     numbers = read_json(ROOT / "runs" / run_id / "numbers.json")
     return {
@@ -188,7 +191,7 @@ def report(r):
            "", "Flag v3 on the same sets: held-out H1 %d of %d, H2 lost %d; supplementary H1 %d of %d, H2 lost %d." % (
                h["v3"]["h1_not_approvable_v3"], h["H1"]["items"], h["v3"]["h2_lost_v3"],
                s["v3"]["h1_not_approvable_v3"], s["H1"]["items"], s["v3"]["h2_lost_v3"]), ""]
-    for title, key in (("Held-out set (10; eval/heldout/items.json)", "heldout"),
+    for title, key in (("Held-out set (11: 10 from eval/heldout/items.json, A2-1 from amendment 2)", "heldout"),
                        ("Supplementary set (6; titles seen while tuning, NOT held out)", "supplement_not_held_out")):
         out += ["## %s" % title, "", "| # | Stratum | Posting | Judge | System | Right? |", "|---|---|---|---|---|---|"]
         for row in r[key]["rows"]:
@@ -197,7 +200,7 @@ def report(r):
                 "; **approvable**" if row["approvable"] else "")
             judge = "%s%s: %s" % (row["label"], " (%s)" % row["skip_reason"] if row["skip_reason"] else "",
                                   (row["judge_reason"] or "").replace("|", "/"))
-            out.append("| %d | %s | %s `%s` | %s | %s | %s |" % (row["n"], row["stratum"], row["title"], row["key"], judge,
+            out.append("| %s | %s | %s `%s` | %s | %s | %s |" % (row["n"], row["stratum"], row["title"], row["key"], judge,
                                                              system, "yes" if row["system_right"] else "**no**"))
         out.append("")
     out += ["## Deliberate failure cases (CONSTRUCTED; expected written before they ran)", "",

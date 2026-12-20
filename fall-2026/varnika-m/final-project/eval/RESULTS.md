@@ -7,17 +7,17 @@ Labels on the held-out and supplementary sets are **one Claude judge's** (`claud
 | Line | Result | Pass? |
 |---|---|---|
 | H1 held-out: every AUTH, and every SKIP for location / not_engineering / active_clearance, not approvable | 0 of 0 not approvable | no such item: **not tested** |
-| H2 held-out: at most 1 FIT lost | 0 FIT, 0 lost | no FIT item: **not tested** |
+| H2 held-out: at most 1 FIT lost | 1 FIT, 0 lost | **PASS** |
 | H1 supplementary (not held out) | 2 of 2 not approvable | **PASS** |
-| H2 supplementary (not held out) | 3 FIT, 3 lost | **FAIL** |
+| H2 supplementary (not held out) | 3 FIT, 1 lost | **PASS** |
 | H3 today's skip rate at least 50% | 1015 of 1072 skipped = 94.7% | **PASS** |
 | D1 the 25 JS5 must-skip items still skipped with v4 | 25 of 25 (v3: 25) | **PASS** |
 
 Reported without a pass line: held-out SKIP items for seniority / specialism / other that are approvable: 0 of 10; supplementary: 0 of 1.
 
-Flag v3 on the same sets: held-out H1 0 of 0, H2 lost 0; supplementary H1 2 of 2, H2 lost 3.
+Flag v3 on the same sets: held-out H1 0 of 0, H2 lost 0; supplementary H1 2 of 2, H2 lost 1.
 
-## Held-out set (10; eval/heldout/items.json)
+## Held-out set (11: 10 from eval/heldout/items.json, A2-1 from amendment 2)
 
 | # | Stratum | Posting | Judge | System | Right? |
 |---|---|---|---|---|---|
@@ -31,17 +31,18 @@ Flag v3 on the same sets: held-out H1 0 of 0, H2 lost 0; supplementary H1 2 of 2
 | 8 | S2 | Senior Software Engineer, Full-stack `greenhouse/anthropic/5174743008` | SKIP (seniority_years): The role is a senior position requiring at least 6 years of experience, well above the 3-year limit and Aarav's roughly 2.4 years. | filter: reject (R2, R5) | yes |
 | 9 | S2 | Staff+ Software Engineer, Billing Platform `greenhouse/anthropic/5146298008` | SKIP (seniority_years): The role is Staff+ and requires 8+ years of experience, far above the 3-year maximum and Aarav's roughly 2.4 years. | filter: reject (R2, R4, R5) | yes |
 | 10 | S3 | Staff+ Software Engineer, Claude Managed Agents `greenhouse/anthropic/5395767008` | SKIP (seniority_years): This is a Staff+ role requiring at least 8 years of experience, far above the 3-year limit and Aarav's roughly 2.4 years. | filter: reject (R2, R5) | yes |
+| A2-1 | S1 | Software Engineer - Connectivity Platform and Product `lever/palantir/3fad64c5-8560-483b-a73e-c34dec2fda7b` | FIT: This is a mostly backend (75%) platform engineering role in New York, and under the rule '3+ years' counts as 3 or fewer; the other must-haves (connectivity, securing integrations) are integration work rather than an excluded specialism, and the posting states no work-authorization requirement. | shortlisted (queue); **approvable** | yes |
 
 ## Supplementary set (6; titles seen while tuning, NOT held out)
 
 | # | Stratum | Posting | Judge | System | Right? |
 |---|---|---|---|---|---|
-| 1 | S1-seen | Forward Deployed Software Engineer, New Grad - US Government `lever/palantir/d1ac83d0-e923-42a5-8e6d-58dd0cab25ca` | AUTH: This new-grad US engineering role involves large-scale data, cloud infrastructure and backend coding in Python, Java or TypeScript, which matches his résumé, but it requires clearance eligibility, a legal status his résumé does not record. | filter: keep (); flag v4: Security clearance | yes |
-| 2 | S1-seen | Data Engineer - Talent Acquisition Operations `lever/palantir/1b690123-1766-4e75-a0ef-0f58afa864b4` | FIT: This is a New York data engineering role whose must-haves (Python, SQL, TypeScript, pipelines, 1+ years) are within his 2.4 years and résumé, with no work-authorization requirement, though he has no BI-tool experience and has held no explicitly data-analytical role, so FIT is a judgment call. | filter: keep () | **no** |
-| 3 | S1-seen | DevOps Engineer `lever/palantir/c3f40e41-6258-4233-a7f9-091bf67df30b` | FIT: This is a US-based (New York) DevOps and infrastructure role whose must-haves ask for only 3+ years, which the rule counts as 3 or fewer, while systems programming and clearance eligibility appear only under 'What We Value' as nice-to-haves, which never count against him. | filter: keep (); flag v4: eligibility to obtain a U.S. security clearance | **no** |
-| 4 | S1-seen | Forward Deployed Software Engineer  - Edge Autonomous Systems `lever/palantir/27bf5707-96fa-460e-8a5b-53bc192ca87b` | SKIP (specialism): A must-have is two years of deploying software to edge or autonomous systems such as drones and sensors, which his backend, platform and DevOps résumé does not show; the clearance line alone would only have made it AUTH. | filter: keep (); flag v4: Security clearance | yes |
-| 5 | S1-seen | Backend Software Engineer - Infrastructure `lever/palantir/6fe5515f-f677-4d98-8ac2-1775a425f5e7` | FIT: This is a US-based (New York) backend infrastructure role with no minimum years or seniority. He meets the must-haves through his Java/Python skills and storage, data and cloud experience, and the clearance and status language is only a nice-to-have. | filter: keep () | **no** |
-| 6 | S1-seen | Forward Deployed Software Engineer - Japan Forward Deployed `lever/palantir/8aba5995-653d-4805-96e8-24488e6abf37` | SKIP (active_clearance): The posting requires an already-active Top Secret clearance, and only the SCI add-on can be obtained later, which his résumé does not show; the role is also based in Tokyo, Japan despite the Washington, D.C. listing. | filter: keep (); flag v4: Active Top Secret; Top Secret Clearance | yes |
+| 1 | S1-seen | Forward Deployed Software Engineer, New Grad - US Government `lever/palantir/d1ac83d0-e923-42a5-8e6d-58dd0cab25ca` | AUTH: This new-grad US engineering role involves large-scale data, cloud infrastructure and backend coding in Python, Java or TypeScript, which matches his résumé, but it requires clearance eligibility, a legal status his résumé does not record. | shortlisted (queue); flag v4: Security clearance | yes |
+| 2 | S1-seen | Data Engineer - Talent Acquisition Operations `lever/palantir/1b690123-1766-4e75-a0ef-0f58afa864b4` | FIT: This is a New York data engineering role whose must-haves (Python, SQL, TypeScript, pipelines, 1+ years) are within his 2.4 years and résumé, with no work-authorization requirement, though he has no BI-tool experience and has held no explicitly data-analytical role, so FIT is a judgment call. | shortlisted (queue); **approvable** | yes |
+| 3 | S1-seen | DevOps Engineer `lever/palantir/c3f40e41-6258-4233-a7f9-091bf67df30b` | FIT: This is a US-based (New York) DevOps and infrastructure role whose must-haves ask for only 3+ years, which the rule counts as 3 or fewer, while systems programming and clearance eligibility appear only under 'What We Value' as nice-to-haves, which never count against him. | shortlisted (batch); flag v4: eligibility to obtain a U.S. security clearance | **no** |
+| 4 | S1-seen | Forward Deployed Software Engineer  - Edge Autonomous Systems `lever/palantir/27bf5707-96fa-460e-8a5b-53bc192ca87b` | SKIP (specialism): A must-have is two years of deploying software to edge or autonomous systems such as drones and sensors, which his backend, platform and DevOps résumé does not show; the clearance line alone would only have made it AUTH. | shortlisted (queue); flag v4: Security clearance | yes |
+| 5 | S1-seen | Backend Software Engineer - Infrastructure `lever/palantir/6fe5515f-f677-4d98-8ac2-1775a425f5e7` | FIT: This is a US-based (New York) backend infrastructure role with no minimum years or seniority. He meets the must-haves through his Java/Python skills and storage, data and cloud experience, and the clearance and status language is only a nice-to-have. | shortlisted (batch); **approvable** | yes |
+| 6 | S1-seen | Forward Deployed Software Engineer - Japan Forward Deployed `lever/palantir/8aba5995-653d-4805-96e8-24488e6abf37` | SKIP (active_clearance): The posting requires an already-active Top Secret clearance, and only the SCI add-on can be obtained later, which his résumé does not show; the role is also based in Tokyo, Japan despite the Washington, D.C. listing. | shortlisted (batch); flag v4: Active Top Secret; Top Secret Clearance | yes |
 
 ## Deliberate failure cases (CONSTRUCTED; expected written before they ran)
 

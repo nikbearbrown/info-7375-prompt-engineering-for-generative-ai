@@ -82,7 +82,7 @@ held-out set cannot say anything about what the system actually puts in front of
 20261220, labeled by the same Claude judge in the same way, and reported **separately** under the heading "seen titles,
 not held out". H2 (at most 1 FIT lost) is reported on both sets. Nothing in sections 1–5 above is changed.
 
-## Amendment 2 — 2026-12-20, about 15:13 Eastern, after the other labels and before this item's label (Claude Code)
+## Amendment 2 — 2026-12-20, about 15:08 Eastern, after the other labels and before this item's label (Claude Code)
 
 **Amendment 1 gave the wrong reason.** S1 was empty because of a bug in `final/heldout.py`, not because every shortlist
 title had been seen. A shortlist item's `ids` already hold full keys (`lever/palantir/<id>`); the code put the board in
