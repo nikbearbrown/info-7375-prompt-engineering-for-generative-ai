@@ -525,8 +525,8 @@ At my Twin AI co-op, I build RAG pipelines and LLM evaluation tooling on Azure O
 {
  "schema": 1,
  "project": "Talking Tactile",
- "rev": 687,
- "updated_at": "2026-12-20T01:45:19.564Z",
+ "rev": 688,
+ "updated_at": "2026-12-20T07:23:22.285Z",
  "file_saved_at": "2026-10-24T00:00:00.000Z",
  "budget_usd": 150,
  "tasks": [
@@ -5536,6 +5536,14 @@ At my Twin AI co-op, I build RAG pipelines and LLM evaluation tooling on Azure O
    "decision": "Yes",
    "why": "Deepak, Dec 19, 2026, verbatim, answer to: The tracker holds 'Ship' at rev 655 (rev 656 is your 'Skip' on its reasons). Does 'Narrow' (rev 675) replace that Ship decision of rev 655?",
    "changed_at": "2026-12-20T01:45:19.518Z"
+  },
+  {
+   "id": "dec-mxvirns623wb",
+   "date": "2026-12-20",
+   "title": "INFO 7375: CI failure after the tag (test_site, credits row)",
+   "decision": "Fix and re-point (Recommended)",
+   "why": "Deepak, Dec 20, 2026, verbatim, answer to: GitHub CI failed on main at the tagged commit bde5fc1 (scripts/test_site.py: site/index.html's \"Meta credits spent\" cell no longer matches the README row changed in 4dc30bb). Fix the cell, run checks, move tag info7375-final to the new commit (force-pushing the tag), add a commit to PR #88 updating the folder, and rebuild the zip.",
+   "changed_at": "2026-12-20T07:23:22.285Z"
   }
  ],
  "risks": [
@@ -5653,6 +5661,11 @@ At my Twin AI co-op, I build RAG pipelines and LLM evaluation tooling on Azure O
   }
  ],
  "log": [
+  {
+   "ts": "2026-12-20T07:23:22.285Z",
+   "kind": "claude",
+   "text": "Decision: INFO 7375: CI failure after the tag (test_site, credits row)."
+  },
   {
    "ts": "2026-12-20T01:45:19.564Z",
    "kind": "claude",
@@ -8147,11 +8160,6 @@ At my Twin AI co-op, I build RAG pipelines and LLM evaluation tooling on Azure O
    "ts": "2026-10-30T18:23:29.009Z",
    "kind": "claude",
    "text": "Task d5-14 \"Touch requires the teacher's check: touchable only once checked; unchecked parts listed at publish and named in Explore's intro\" is now done. Note: regions.json: touchable = checked by the teacher (check edit naming any number of regions, rename, describe, merge into, add, or an accepted Fix outline: mask source teacher) and not a spill suggestion; thin and under_point_symbol stay informative. Neighbors and line separates name touchable regions only; merge proposals name drawn regions, checked or not; svg_ids compares every drawn region. Author: Parts lists every drawn part; Needs you only suggestions and parts with no shape; Not touchable when published adds 'Not checked yet.' per part; a draft line says Explore will say it once both are checked. Explore: unchanged code; unchecked parts are dropped and named in the intro. Synthetic fixture regenerated as published with every part checked; heart draft fixtures regenerated (nothing touchable). e2e: explore, plan and fix check every part through the API before publishing; all pass. Publish never waits."
-  },
-  {
-   "ts": "2026-10-30T18:20:53.773Z",
-   "kind": "claude",
-   "text": "Task d5-14 \"Touch requires the teacher's check: touchable only once checked; unchecked parts listed at publish and named in Explore's intro\" added to day 5."
   }
  ],
  "notes": "",
