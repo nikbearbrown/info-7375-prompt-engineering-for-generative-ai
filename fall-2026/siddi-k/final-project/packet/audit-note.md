@@ -2,7 +2,7 @@
 
 Status, 2026-12-20 00:45 ET:
 - Siddi's predictions are written (§1).
-- The independent review is running (§2).
+- The independent review is done (§2): 14 findings.
 - Siddi's judgment of each finding (§3) and the Gap Account follow.
 - The failed-cases section below was written earlier.
 
@@ -27,7 +27,19 @@ Siddi's instructions for the review (same message, verbatim):
 
 ## 2. The review
 
-*Not yet run.*
+- **Who and when:** a separate Claude Code process (model `claude-opus-5-5`, read-only tools Glob, Grep and Read, no
+  project or user settings, no MCP servers) reviewed an export of commit `c62ff99a` between 00:44:45 and 00:51:44 ET on
+  2026-12-20.
+- **Independence:** `c62ff99a` is the commit before Siddi's predictions were saved (`00f9db1d`), and
+  `packet/audit-note.md` was removed from the export. The export contained no prediction text; Claude searched it before
+  starting.
+- **Its instructions:** [evidence/audit/reviewer-brief.txt](../evidence/audit/reviewer-brief.txt). They name no specific
+  weakness and ask for evidence, file locations, reproduction steps and consequences, and no fixes.
+- **Tool log:** 72 calls, all inside the export. One search pattern failed to parse
+  ([evidence/audit/reviewer-tool-log.txt](../evidence/audit/reviewer-tool-log.txt)).
+- **Findings:** 14 problems, ranked by severity:
+  [evidence/audit/reviewer-findings.md](../evidence/audit/reviewer-findings.md "expects: the reviewer's final answer, verbatim, with 14 numbered findings").
+- **Not yet done:** nothing has been fixed. Siddi judges each finding first (D20).
 
 ## 3. Siddi's judgment of each finding
 

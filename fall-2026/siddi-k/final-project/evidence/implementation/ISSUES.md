@@ -797,3 +797,22 @@ Siddi signed `approve` for the seeded R3b at 23:44:10 ET (D19) and reported
 
 Evidence: `evidence/controlled-failure/5-recovery-console.txt`,
 `CONTROLLED-FAILURE.md` §4–5.
+
+## 25 · 00:44–00:55 ET · independent review (D20)
+
+Siddi saved the predictions first (D20, `00f9db1d`). The review then ran in a
+separate Claude Code process (`claude-opus-5-5`; Glob, Grep and Read only; no
+settings or MCP) on an export of `c62ff99a`, the commit before the
+predictions, with `packet/audit-note.md` removed. It ran 00:44:45–00:51:44
+ET: 72 tool calls, all inside the export.
+
+**Result:** 14 findings, in `evidence/audit/reviewer-findings.md` (verbatim),
+with the brief and the tool log beside it.
+
+**Privacy, while saving:** the reviewer's own search patterns contained this
+computer's account name (calls 34 and 40), most likely read from its
+working-folder path. These are redacted to `<USER>` in the saved tool log. The
+findings and the brief contain no occurrence.
+
+**Not done:** no fixes. Siddi judges each finding as genuine or a false
+positive first.
