@@ -66,12 +66,20 @@ opened before it was scored.
   ready-made install for both kinds of Mac from macOS 12 on; on macOS 11 or older, `pip install` fails (pyarrow 26.0.0).
   Check with `python3.11 --version`. If it's missing: on macOS, `brew install python@3.11` (or from python.org); on
   Ubuntu, `sudo add-apt-repository ppa:deadsnakes/ppa && sudo apt update && sudo apt install python3.11 python3.11-venv`.
-- **Windows: use WSL** (Windows Subsystem for Linux). In PowerShell run `wsl --install`, restart, open Ubuntu, and
-  follow the Linux steps below inside it, including installing git, Python 3.11 and, for live runs, Claude Code there.
+  Newer Ubuntu releases don't include 3.11 (26.04 ships 3.14), so this step is needed there; it works on 26.04.
+- **Windows: use WSL** (Windows Subsystem for Linux). In PowerShell run `wsl --install` (or `wsl --install -d Ubuntu`
+  if WSL is on but has no Linux yet), restart if asked, and open Ubuntu. The first time it opens, it asks you to create
+  a Linux username and password; you have to do that step yourself. Then follow the Linux steps below inside Ubuntu,
+  including installing git and Python 3.11 there.
+  - **For live runs, install Claude Code inside Ubuntu too,** and log in there. WSL also sees your Windows programs, so
+    `claude` inside Ubuntu may start the Windows Claude Code, which the live run can't use. Check with
+    `command -v claude`: it should show a Linux path such as `~/.local/bin/claude`, not one starting `/mnt/c/`. If it
+    shows `/mnt/c/...`, install Claude Code in Ubuntu (see its documentation) and open a new Ubuntu window.
   Native Windows isn't supported: the commands below are for macOS and Linux, `run_tests.sh` and `run_demo.sh` are
   bash scripts, and the live run's stop-point pause reads the keyboard in a way only macOS and Linux allow.
-- **Tested on:** macOS on Apple Silicon (three fresh clones). Linux and WSL are expected to work the same way but
-  haven't been tested.
+- **Tested on:** macOS on Apple Silicon (three fresh clones), and Windows 11 with WSL 2 and Ubuntu 26.04 (by a stranger,
+  2026-12-20: setup, tests, demo, a live run and the gate; see [STRANGER-RUN.md](STRANGER-RUN.md)). Linux without WSL is
+  expected to work the same way but hasn't been tested; native Windows isn't supported.
 - The packages pinned in [requirements.txt](requirements.txt): pandas 2.3.3, numpy 2.4.6, pyarrow 26.0.0, pandera
   0.29.0, mcp 2.3.0, rank_bm25 0.2.2, snowballstemmer 3.0.1 and pypdf 7.4.1. duckdb, dbt-core, dbt-duckdb and
   great_expectations are there only for the October comparison.
@@ -100,14 +108,17 @@ python3.11 -m venv .venv
 **Without a Claude Code login** (no model calls):
 
 ```bash
-./run_tests.sh        # about a minute: the contract's rules, tools, loop, gate, scorer and must-never list;
-                      # in a fresh clone it ends "OK (skipped=1)": one October-era comparison needs data/planted/,
-                      # which only plant_five.py makes
+./run_tests.sh        # 1 to 5 minutes (about 1 on an Apple Silicon Mac, about 4.5 under WSL): the contract's rules,
+                      # tools, loop, gate, scorer and must-never list. The test fixtures print many "stop point ...",
+                      # "stopped: ..." and "record: ..." lines; that is normal. The last lines should read
+                      # "Ran 353 tests" and "OK (skipped=1)": one October-era comparison needs data/planted/, which
+                      # only plant_five.py makes
 ./run_demo.sh         # replays the approved version 2 run from its records, checks the approval still counts,
                       # and prints June's recorded result
 ```
 
-**With a Claude Code login**, in your own terminal:
+**With a Claude Code login**, in your own terminal. Type these yourself rather than through Claude Code: the live run's
+pause waits for your keyboard (Enter continues, `STOP` stops), and the gate refuses to open inside Claude Code.
 
 ```bash
 .venv/bin/python -m datasentry.run --label my-run          # one live run: planner, plan check, stop point, writer rounds
