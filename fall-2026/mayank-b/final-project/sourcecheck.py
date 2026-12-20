@@ -10,7 +10,7 @@
                                      (actions: approve | reject | defer | edit --text "new draft")
   python3 sourcecheck.py release D-...                      send an approved answer (rechecks everything)
   python3 sourcecheck.py sweep                              fallback for anything held 24 hours
-  python3 sourcecheck.py restart --as sup-ana --reason "..."  clear a stop
+  python3 sourcecheck.py restart --as sup-mayank --rule-fired "..." --looked-at "..." --cause "..." --changed "..." --why-safe "..."
   python3 sourcecheck.py outbox | log
 """
 from __future__ import annotations
@@ -37,7 +37,7 @@ def main(argv=None):
     ap.add_argument("--root", default=str(ROOT), help="project root holding data/, config/ and state/")
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("load"); p.add_argument("file")
-    p = sub.add_parser("run"); p.add_argument("--budget", type=int, required=True)
+    p = sub.add_parser("run"); p.add_argument("--budget", type=int, help="answers this run (default: config/run.json)")
     g = p.add_mutually_exclusive_group(required=True)
     g.add_argument("--replay", help="folder of saved LIVE Claude replies (offline, labelled REPLAYED)")
     g.add_argument("--live", action="store_true", help="call claude -p now and save each reply")
@@ -48,7 +48,9 @@ def main(argv=None):
     p.add_argument("--reason"); p.add_argument("--text")
     p = sub.add_parser("release"); p.add_argument("decision_id")
     sub.add_parser("sweep")
-    p = sub.add_parser("restart"); p.add_argument("--as", dest="person", required=True); p.add_argument("--reason", required=True)
+    p = sub.add_parser("restart"); p.add_argument("--as", dest="person", required=True)
+    for f in ("rule-fired", "looked-at", "cause", "changed", "why-safe"):
+        p.add_argument(f"--{f}", required=True)
     sub.add_parser("outbox"); sub.add_parser("log")
     a = ap.parse_args(argv)
     store = Store(a.root)
@@ -61,12 +63,13 @@ def main(argv=None):
     elif a.cmd == "run":
         if a.live:
             save = store.root / "fixtures" / "claude_live"
-            extract = lambda d: extract_claude.extract(d, save_dir=save)  # noqa: E731
+            extract = extract_claude.Extractor(save_dir=save)
             print(f"LIVE: calling claude -p; replies saved to {save}")
         else:
             extract = extract_claude.replay(Path(a.replay))
             print(f"REPLAYED: saved Claude replies from {a.replay} (no network)")
         r = loop.run(store, extract, now(), budget=a.budget)
+        print(f"claude calls: {r.get('claude_calls', 0)}, reported cost: ${r.get('usd', 0.0):.4f}")
         for x in r["results"]:
             print(f"  {x['ticket_id']:>6}  {x['verdict']:<4}  " + ("; ".join(x["reasons"]) if x["reasons"] else ""))
         print(f"processed {r['processed']}, stopped by: {r['stopped_by']}")
@@ -87,7 +90,8 @@ def main(argv=None):
     elif a.cmd == "sweep":
         print("swept:", gate.sweep(store, now()))
     elif a.cmd == "restart":
-        loop.restart(store, a.person, a.reason, now()); print("restarted")
+        note = {k: getattr(a, k) for k in loop.NOTE_FIELDS}
+        loop.restart(store, a.person, note, now()); print("restarted")
     elif a.cmd == "outbox":
         for f in sorted(store.outbox.glob("*.json")):
             m = json.loads(f.read_text())
@@ -100,5 +104,5 @@ def main(argv=None):
 if __name__ == "__main__":
     try:
         main()
-    except gate.GateError as e:
+    except (gate.GateError, PermissionError, ValueError) as e:
         sys.exit(f"refused: {e}")

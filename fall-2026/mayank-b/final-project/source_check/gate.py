@@ -95,7 +95,14 @@ def _check_reviewer(store: Store, reviewer):
         raise GateError(f"'{reviewer}' is not on the human reviewer allowlist")
 
 
+def _not_frozen(store: Store):
+    f = store.frozen()
+    if f:
+        raise GateError(f"everything is frozen by '{f['rule']}' until a person restarts (D8.3)")
+
+
 def decide(store: Store, ticket_id, action, reviewer, reason, now: datetime, *, code: str, new_text=None) -> dict:
+    _not_frozen(store)
     _check_reviewer(store, reviewer)
     if action not in ACTIONS:
         raise GateError(f"unknown action {action!r}")
@@ -143,6 +150,9 @@ def release(store: Store, decision_id: str, now: datetime, ticket_id=None) -> di
         raise GateError(f"no such decision {decision_id}")
     import json
     d = json.loads(p.read_text())
+    f = store.frozen()
+    if f:
+        return {"outcome": "refused", "reasons": [f"frozen by '{f['rule']}' (D8.3): no send can be recorded or checked"]}
     tid = d["ticket_id"]
     reasons = []
     if d["action"] != "approve":
@@ -183,6 +193,8 @@ def release(store: Store, decision_id: str, now: datetime, ticket_id=None) -> di
 def sweep(store: Store, now: datetime):
     """D5.4: nothing waits more than 24 hours; past that the customer gets the fallback line."""
     swept = []
+    if store.frozen():
+        return swept
     for e in store.queue_entries():
         if e.get("status") in Store.OPEN and now >= parse_utc(e["held_at"]) + MAX_WAIT:
             _fallback(store, e["ticket_id"], "held longer than 24 hours", now)

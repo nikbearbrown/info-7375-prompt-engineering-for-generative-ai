@@ -165,8 +165,30 @@ class Store:
     def stopped(self):
         return json.loads(self.stop_path.read_text()) if self.stop_path.exists() else None
 
-    def set_stopped(self, rule, now):
-        self.write_file(self.stop_path, canon({"rule": rule, "at": utc(now)}))
+    def set_stopped(self, rule, now, freeze=False):
+        """freeze=True when the stop touches the release path itself (D8.3): then approvals and fallbacks stop too."""
+        self.write_file(self.stop_path, canon({"rule": rule, "freeze": bool(freeze), "at": utc(now)}))
+
+    def frozen(self):
+        s = self.stopped()
+        return s if s and s.get("freeze") else None
+
+    def operators(self):
+        p = self.root / "config/operators.json"
+        return set(json.loads(p.read_text())["operators"]) if p.exists() else set()
+
+    # --- the smaller budget after an 'unknown cause' restart (D8.4), for one run -------------------------
+    def restart_limit(self):
+        p = self.state / "RESTART_LIMIT.json"
+        return json.loads(p.read_text())["max_answers"] if p.exists() else None
+
+    def set_restart_limit(self, n):
+        self.write_file(self.state / "RESTART_LIMIT.json", canon({"max_answers": n}))
+
+    def clear_restart_limit(self):
+        p = self.state / "RESTART_LIMIT.json"
+        if p.exists():
+            self.remove(p)
 
     def clear_stopped(self):
         if self.stop_path.exists():
