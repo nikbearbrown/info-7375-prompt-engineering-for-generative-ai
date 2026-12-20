@@ -1,6 +1,6 @@
 # Stranger run
 
-*Drafted by Claude Code from the stranger's report (kept in full at the end), for Ethan to check. Checked by Ethan on 2026-12-20; Akshit's name kept with Ethan's agreement.*
+*Drafted by Claude Code from the stranger's report (kept in full at the end), for Ethan to check. Checked by Ethan on 2026-12-20; Akshit's name kept with his agreement.*
 
 **Outcome:** a classmate who didn't help build DataSentry ran it from the README on Windows, a platform it had never been run on, and every step worked: setup, the data, the tests, the demo, his own live run, which met the pass line, and his own decision at the gate. Where he got stuck was setting up Windows and WSL, not DataSentry itself. The README was changed because of it (`f88ba212`).
 
