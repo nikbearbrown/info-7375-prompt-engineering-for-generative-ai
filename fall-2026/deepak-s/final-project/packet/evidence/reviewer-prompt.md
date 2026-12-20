@@ -1,6 +1,9 @@
-DRAFT, not final. Prepared by Claude Code on Dec 19, 2026. Not launched. Phase 7 runs this
-prompt only after Deepak's three predictions are committed; the reviewer gets this text and
-nothing else from the session (no predictions, no earlier conclusions, no hints where to look).
+The prompt of the fresh-context review of Dec 19, 2026 ([audit-note.md](../audit-note.md)),
+written by Claude Code that day and kept below as written, placeholders included (until Dec 20,
+2026 this file was `packet/drafts/reviewer-prompt.md`, the path the report names). The review ran
+after Deepak's three predictions were committed, with `<COMMIT>` = `f6a5a65` and `<REPO>` a clean
+clone; the reviewer got this text and nothing else from the session. Its report, verbatim:
+[`raw/2026-12-19-f6a5a65-fresh-context-review.md`](raw/2026-12-19-f6a5a65-fresh-context-review.md).
 
 # Phase 7 reviewer prompt (fresh context, read-only)
 

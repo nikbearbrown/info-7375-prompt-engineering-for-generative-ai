@@ -1,6 +1,8 @@
-DRAFT, not final. Prepared by Claude Code on Dec 17, 2026 for Deepak's Phase 9 decision; E9, E10, E15 and E16 updated and E17 to E19 added on Dec 19, 2026. No
-recommendation: the decision, its reasons, who can revisit it and what would change it are
-Deepak's. Every row cites a file; a number is quoted only from the file named.
+The evidence Deepak was shown before his ship, narrow, defer or stop decision
+([transfer-reflection.md](../transfer-reflection.md)). Prepared by Claude Code on Dec 17, 2026;
+E9, E10, E15 and E16 updated and E17 to E19 added on Dec 19, 2026. It makes no recommendation:
+the decision, its reasons, who can revisit it and what would change it are Deepak's. Every row
+cites a file; a number is quoted only from the file named.
 
 # The decision: evidence for each option
 

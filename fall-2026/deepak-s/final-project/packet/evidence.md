@@ -325,7 +325,8 @@ Fixture or mock output; no live call.
 - **The validator's failure is expected and real.** It reports `brief`, `data-boundary`,
   `pre-mortem`, `audit-note` and `transfer-reflection` missing. Those documents are not
   written yet, and no placeholder was made. `artifact.md` passes its length check with the
-  final-verify spec only; the rest of it comes in Phase 6.
+  final-verify spec only; the rest of it was added on Dec 18 and 19, 2026
+  (`git log -- packet/artifact.md`).
 ### Defect found and fixed in step 7
 
 `make eval` exited 0 when a replay suite did not run. At `0cef1f3`, `eval/run.py` failed only on

@@ -123,6 +123,15 @@ What Claude contributed:
   held-out questions, the decisions and every "Deepak's words" section are his. The three
   contracts and their tests were written by Claude Code from Deepak's decisions (his answer,
   "Claude typed, I decided", tracker rev 648).
+- **Dec 20, 2026, after the last review:** `REPORT.md`, the README's "Start here" block and
+  "Repository files" section, the layout of `packet/transfer-reflection.md` around Deepak's
+  Dec 20 answers, and the move of the decision evidence and the reviewer prompt from
+  `packet/drafts/` to `packet/evidence/`, under Deepak's instruction that day to apply the
+  review's fixes and republish (decision "INFO 7375: Dec 20 presentation fixes and republish").
+  The quotes kept are unchanged; the README's recording answers (tracker revs 669 to 671) are
+  now summarized under its table instead of quoted in it.
+- **`CLAUDE.md` and `SKILLS.md`**, in the repository since its first commit (`8cf10c9`, Oct 24,
+  2026): the instructions and task guides the Claude Code sessions worked under.
 
 Contribution estimate, in Deepak's words (item 14, Dec 18, 2026, tracker rev 574; one em dash
 replaced with a comma at his choice, rev 583):

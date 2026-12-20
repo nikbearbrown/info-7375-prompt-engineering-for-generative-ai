@@ -74,7 +74,7 @@ Phase 7 prediction 1" to "3"):
 
 The review ran on Dec 19, 2026, after the predictions were committed (`f6a5a65`): a Claude Code
 subagent with fresh context and only the prompt in
-[`drafts/reviewer-prompt.md`](drafts/reviewer-prompt.md), read-only, on a clean clone of
+[`evidence/reviewer-prompt.md`](evidence/reviewer-prompt.md), read-only, on a clean clone of
 `f6a5a65`. Its report, verbatim:
 [`evidence/raw/2026-12-19-f6a5a65-fresh-context-review.md`](evidence/raw/2026-12-19-f6a5a65-fresh-context-review.md).
 By its own account it also used `cat`, `sed`, `wc`, `awk` and one `python3 -c "print(1)"`,
