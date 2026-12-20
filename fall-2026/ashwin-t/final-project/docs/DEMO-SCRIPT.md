@@ -14,11 +14,10 @@ Every command here was run on 2026-12-19 and the output quoted is what came back
 behaves differently on the day, say so on camera rather than cutting — that is the whole posture
 of this project.
 
-**It fits, with 64 seconds of slack.** The narration below is **236 seconds** at 150 words a
-minute; the rest of the five minutes is typing, command output and pauses. Per beat:
-24s / 12s / 76s / 80s / 28s / 16s. The gate beat and the console beat are the two that will run
-long if you ad-lib — the others have room. If you overrun, cut the second half of the
-`change-demo` beat, not the result.
+**Revised 2026-12-19 after Ashwin found five errors in the first operational plan.** The target
+is now **4:30 against a 5:00 ceiling**, the beats and their contents have changed, and
+[RECORDING-PLAN.md](RECORDING-PLAN.md) §8 lists each correction. The timings below are the old
+five-minute cut and are kept for the reasoning; **take the running order from the plan.**
 
 ---
 
@@ -49,7 +48,11 @@ your terminal is not interactive.
 > whether those bytes actually support what it said is a separate number that a machine never
 > computes.**
 
-Show `contracts/CONTRACT.md` §5 on screen for two seconds. Say it was written before the code.
+Show `contracts/CONTRACT.md` §5 on screen for two seconds. **Do not say it was written before the
+code** — git cannot show that: the contract, the first implementation and the tests landed together
+in `59f58b24`. What is independently dated earlier is the *prediction*, in `814c7d20` (2026-10-13)
+and `c997c6ec` (2026-11-23), neither of which contains any TraceCase code. Say that instead, and
+`packet/premortem.md` §1 says the same.
 
 ---
 
@@ -59,7 +62,17 @@ Show `contracts/CONTRACT.md` §5 on screen for two seconds. Say it was written b
 python3 -m agent run --run-dir tests/fixtures/run-stale-cache-01 --scenario-id stale-cache-01
 ```
 
-Point at `evidence_count: 8`, `proposal_id: pr-0001`, `exit_code: 0`. Then:
+Point at `evidence_count: 8`, `proposal_id: pr-0001`, `exit_code: 0`.
+
+**Say what this run is, and what it is not.** It is a *replay* against a test fixture — no model
+call, deterministic — and its draft action is `revert_deploy dp-0007`, which in
+`tests/fixtures/run-stale-cache-01` is a **real** deploy (`dp-0005`, `dp-0006`, `dp-0007`). That is
+a different thing from the preserved `demo-integration` run, where the agent proposed `dp-0007`
+against a scenario holding only `dp-0001`–`dp-0003` and the gate refused it, and a different thing
+again from the live investigation, which proposes `dp-0002`, the real cause. **Narrate the
+transition** rather than letting a viewer assume one run.
+
+Then:
 
 ```bash
 python3 -m agent tools --call rm_rf --args '{}'
@@ -105,10 +118,19 @@ This is the centre of the demonstration. Do not rush it.
 > `evidence/approvals/gate-log-provenance.json` afterwards.
 
 ```bash
+python3 scripts/gate_sandbox.py show demo-integration
+```
+
+> The ungrounded proposal, preserved. Every citation in it verified and the thing it wanted to act
+> on did not exist: the refusal names `dp-0007`, every source searched, and what each one does
+> contain — `dp-0001`, `dp-0002`, `dp-0003`. This is why there is an existence check (C-004).
+
+```bash
 python3 scripts/gate_sandbox.py show dev-stale-cache-01-live-06
 ```
 
-> A diagnosis, the claims behind it, one action — `revert_deploy dp-0002` — and a fingerprint,
+> Now the live investigation — a real model, a real run, proposing `dp-0002`, which is the actual
+> cause. A diagnosis, the claims behind it, one action — `revert_deploy dp-0002` — and a fingerprint,
 > `1840cf23…`. That fingerprint is a hash of the diagnosis, the action, the evidence the agent
 > cited, and the deploy history it saw.
 
@@ -144,15 +166,22 @@ python3 scripts/gate_sandbox.py approve dev-stale-cache-01-live-06 < /dev/null
 *Rewritten 2026-12-19 once both scoring passes closed. It previously described eleven unscored
 claims, five outstanding verdicts and eight reports; all three are now wrong.*
 
-Browser. **Overview** first — scroll to **Not measured** and leave it on screen:
+Browser, three tabs: `/`, `/evaluation` and **`/audit`** — the audit route is `/audit`, not
+`/audit-history`. **Overview** first — scroll to **Not measured** and leave it on screen:
 
 > What this project doesn't know gets the same space as what it does. Both human passes closed
 > today — 35 of 35 claims, 30 of 30 verdicts. Held-out still reads `partial`, and that's not an
 > oversight: experiment A's baseline truncated on all seven runs, so there's no comparison to
 > make.
 
-**Evaluation** next. Split → **Held-out**. Then **Version**: **Corrected · C-023** (point at the
-model-call count going 108 → 42), then **Scored**, then back to **Frozen original**.
+**Evaluation** next. Split → **Held-out**, Experiment → **A**. Then **Version** in this order:
+**Frozen original** → **Corrected · C-023** (point at the model-call count going 108 → 42) →
+**Scored · human passes**, and **stay on Scored**. Then switch Experiment → **B**, still on Scored.
+
+Both held-out experiments, because A's baseline truncated on all seven runs and B's is the only one
+that survived — that is what makes "held-out reads partial" visible rather than asserted. End on
+Scored: it is the report the submission's numbers come from, and the frozen original still shows
+claims as unjudged.
 
 > Twelve reports: two splits, two experiments, three versions each. The harness is frozen, so
 > two reporting defects I found in it were fixed in a companion file, never in place. The frozen
@@ -165,27 +194,50 @@ Then the three number panels. **Say the result out loud. Do not soften it.**
 > bytes it names. Claim support, judged by me: 2 of 11 on held-out. Diagnosis accuracy, judged by
 > me: **zero of fourteen.**
 >
-> Five of those were real answers I marked wrong. Four were wrong by rule, two produced nothing,
-> and two were correct abstentions. And on two scenarios the plain single-prompt baseline named a
-> cause the agent didn't, while the reverse never happened. One scenario each — it proves nothing
-> statistically, and the tools still bought no visible advantage.
+> Seven were wrong. Five abstained — two of those correctly, on scenarios the evidence cannot
+> answer. Two produced no answer at all. And on one scenario per split the plain single-prompt
+> baseline named a cause the agent didn't, while the reverse never happened. One scenario each
+> proves nothing statistically, and the tools still bought no visible advantage.
+
+*(Corrected 2026-12-19. The previous wording mixed two different breakdowns. The counts above are
+the ones in `results/held-out-{A,B}-scored.json`: **0 correct, 7 incorrect, 5 abstentions — 2
+correct and 3 incorrect — and 2 no-answer**, fourteen runs in total.)*
 
 ---
 
 ## 4:20 — 4:45 · The failure that was predicted, and the one that was not
 
 ```bash
+python3 -c "import json; [print(i, e['at'], e['event'], e.get('reason','')) for i, e in ((i, json.loads(l)) for i, l in enumerate(open('evidence/approvals/gate-log.jsonl'), 1)) if i in (21, 22, 23)]"
+```
+
+> Entry 21, my approval. Entry 22, a minute later, refused — `fingerprint_changed`. Entry 23, eight
+> hours later after I restored the evidence, refused again — `approval_spent`. **That is the whole
+> arc: mismatch, restoration, and an authorization that stays dead.** It is read out of the
+> append-only log, not re-staged for the camera — it happened on 2026-12-17 and 2026-12-18.
+
+```bash
 python3 -m tracecase change-demo dev-stale-cache-01-live-06 --status
 ```
 
-> **Corrected 2026-12-19.** This line used to read `python3 -m tracecase change-demo` with no
+> Today both fingerprints match and both cited records verify — and the approval is still spent.
+> That is what makes entry 23 the interesting one.
+
+> **Corrected 2026-12-19.** `--status` on its own shows only the restored state, which is why the
+> three log entries are shown first; Ashwin raised that on the day.
+> This line used to read `python3 -m tracecase change-demo` with no
 > argument, which is an argparse usage error — `run_id` is required and nothing is planted. It is
 > `--status` on camera because `--status` reports the two fingerprints and changes nothing;
 > planting for real belongs in a rehearsal on a copy, which
 > [RECORDING-PLAN.md](RECORDING-PLAN.md) §7 sets out.
 
-> I predicted this in `packet/premortem.md` before the system existed: a person approves fix A,
-> the evidence changes, and the release goes out against something nobody looked at. Caught.
+> I predicted this failure before the system existed: a person approves fix A, the evidence
+> changes, and the release goes out against something nobody looked at. **The prediction is in a
+> commit from October, 62 days before the first line of TraceCase code** — `814c7d20`, restated on
+> camera in November in `c997c6ec`. What git does *not* show is that the contract preceded the
+> implementation; those landed in the same December commit, and `packet/premortem.md` §1 says so.
+> `packet/premortem.md` itself was written on 2026-12-16, after the code, and does not claim
+> otherwise.
 
 Then the honest half:
 
@@ -197,9 +249,10 @@ Then the honest half:
 
 ## 4:45 — 5:00 · Close
 
-> The agent didn't work. Every number saying so is in the repo, the console and the README —
-> because a system built to stop you shipping an unverified claim is worthless if I exempt my
-> own results from it.
+> I signed this off as **narrow**: supervised investigation, evidence verification and proposal
+> review — not autonomous remediation, and not production. The agent didn't diagnose well. Every
+> number saying so is in the repo, the console and the README, because a system built to stop you
+> shipping an unverified claim is worthless if I exempt my own results from it.
 
 ---
 
