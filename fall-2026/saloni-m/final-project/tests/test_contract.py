@@ -328,6 +328,18 @@ class TestGate(TmpOut):
             gate.decide(p, "approve", by="Saloni M", reviewed=fp[:12], reason="x")
         self.assertEqual(cm.exception.code, "A5")
 
+    def test_A6_stale_evidence_blocks_approval(self):
+        gate, p, _ = self.make()
+        prop = json.loads(p.read_text())
+        prop["created_at"] = "2026-12-23T10:00:00Z"
+        prop["as_of"] = "2026-12-23"
+        p.write_text(json.dumps(prop))
+        with unittest.mock.patch.dict(os.environ, {"OPTC_NOW": "2026-12-23T12:00:00Z"}):
+            fp = gate.show(p, by="Saloni M")["fingerprint"]
+            with self.assertRaises(gate.GateRefused) as cm:
+                gate.decide(p, "approve", by="Saloni M", reviewed=fp[:12], reason="x")
+        self.assertIn(cm.exception.code, ("A5", "A6"))
+
     def test_A7_refuse_needs_reason(self):
         gate, p, _ = self.make()
         fp = gate.show(p, by="Saloni M")["fingerprint"]

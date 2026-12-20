@@ -1,0 +1,53 @@
+# 9. Audit note
+
+prev: [artifact](artifact.md) · next: [transfer reflection](transfer-reflection.md)
+
+The reviewer was one Claude call (`scripts/review_packet.py`, prompt `prompts/review_packet_v1.md`).
+It was read-only: no tools, no MCP, an empty temp folder, and the packet pasted in as data. It could
+not run anything. The script refuses to run until §1 below is committed.
+
+## 1. My predictions before the critique
+
+<!-- PREDICTIONS START -->
+SALONI-WRITES: three or more predictions, in your own words, of what a careful reviewer will find wrong with this packet (which file, what problem). Commit this section before running `python3 scripts/review_packet.py`.
+<!-- PREDICTIONS END -->
+
+## 2. The reviewer's findings and my verdicts
+
+_Not run yet._ After the run, each finding goes in this table with my verdict.
+
+| # | where | finding (reviewer's words, shortened) | severity | my verdict: genuine / false positive | why, and what I changed |
+|---|---|---|---|---|---|
+
+How my predictions compared: SALONI-WRITES (which ones it found, which it missed, what it found that I did not predict).
+
+## 3. Failed cases
+
+| case | what happened | status |
+|---|---|---|
+| F13 "will not be providing visa sponsorship" | agent said **apply** to a posting that refuses sponsorship | known gap, not fixed: no dev posting used this wording, and adding patterns only for my own invented cases would be tuning to the test |
+| F14 "must be U.S. persons" (export control) | agent said **apply** | known gap, not fixed: same reason |
+| dev: ginkgobioworks:5152834007 | v1.0 extractor missed "unable to sponsor or take over sponsorship" | fixed in extractor v1.1 (dev tuning, [CONTRACT changes](../CONTRACT.md#changes-after-the-contract-was-committed)) |
+| controlled failure B6 | with R7 off, a senior role was recommended (network first) | caught by I3 at gate A5 ([CONTROLLED-FAILURE.md](../CONTROLLED-FAILURE.md)) |
+| held-out misses | filled from [evidence §4](evidence.md#4-held-out-evaluation) | — |
+
+## 4. Gap Account
+
+What a reviewer **of this kind** (one model reading the packet's text, once, without running anything)
+could never reach, and so did not check:
+
+1. **Whether the postings say what the snapshot says.** It saw my summaries of the evidence, not the
+   pages. Only re-fetching or opening the URLs on 2026-12-20 can check that, and the pages change.
+2. **Whether my labels are right.** It cannot open the 40 pages, and there is no second labeller. My
+   agreement numbers measure the agent against one person's judgment on one day.
+3. **Whether the code does what the packet says.** It was given Markdown, not `optc/`. "The check does not import
+   the rules" is checked by a test, not by the reviewer.
+4. **The shared blind spot.** The independent check re-reads the same extracted facts as the rules. A refusal the extractor
+   misses (F13, F14) is invisible to the rules, the check **and** the reviewer. Only a person reading the posting
+   catches it, which is why the gate stays.
+5. **Whether the hiring-lag guesses are anywhere near reality.** Nobody in this loop has time-to-hire data, me included.
+6. **Whether I actually read each URL before approving.** The fingerprint proves which text was shown, not attention.
+7. **What happens over time**: stale H-1B data, boards that move off Greenhouse, wording that changes. It
+   saw one day.
+
+SALONI-WRITES: one sentence on which of these gaps worries you most and why.
