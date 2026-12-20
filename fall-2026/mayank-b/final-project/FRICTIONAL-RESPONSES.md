@@ -1,7 +1,7 @@
 # Frictional self-audit responses
 
 - Earlier audit: 2026-12-20 06:27 UTC, `frictional audit --mode instructor --run` (Frictional ad1df6f, 2026-12-04) on the working tree after FP-CP9. Report kept locally, not committed.
-- Final submitted revision: *(filled at submission)*
+- Final submitted revision: the commit hash given in the Canvas submission text (a file can't hold its own commit's hash). It is the commit that records the demo (FP-CP50), or a later one only if the Canvas text says so.
 - Final self-audit: 2026-12-20 12:28 UTC, `frictional audit --mode instructor --run` (Frictional ad1df6f) on the working tree at e7366f62. Report kept locally, not committed. FRICTIONAL.md: 2 entries, 1 marked retrospective, every template row filled, log dates within one day of commits 2/2.
 
 | Question and locator | Response | Decision or change and why | Evidence / recheck at final revision |

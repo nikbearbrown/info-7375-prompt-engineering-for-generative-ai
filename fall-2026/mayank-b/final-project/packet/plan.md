@@ -37,8 +37,8 @@ Compiled by Claude Code from `git log -- fall-2026/mayank-b/final-project` on 20
 - **A review round and fixes were added** after the held-out run (D14). The held-out set was not re-run.
 - **The dollar cap** went from "set after measuring" (D8.1) to $10 (D14), then $15 (D15).
 
-## Still to do (as of this file)
+## Done at the end
 
 Mayank's sign-off is done: [SIGNOFF.md](../SIGNOFF.md), signed 2026-12-20 with conditions.
 
-- The demo video (5 minutes or less, narrated by Mayank). Its file name and SHA-256 are recorded; the file itself is not committed.
+The demo video is done: `SourceCheck.mp4`, 4:59.8, its SHA-256 in [artifact.md](artifact.md). The file is not committed.

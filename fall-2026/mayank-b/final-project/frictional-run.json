@@ -3,39 +3,39 @@
   "setup": [
     {
       "cmd": "python3 --version",
-      "source": "README.md:65"
+      "source": "README.md:69"
     }
   ],
   "run": [
     {
       "cmd": "python3 sourcecheck.py load data/dev_inbox.json",
-      "source": "README.md:82"
+      "source": "README.md:86"
     },
     {
       "cmd": "python3 sourcecheck.py run --budget 10 --replay fixtures/claude_live",
-      "source": "README.md:83"
+      "source": "README.md:87"
     },
     {
       "cmd": "python3 sourcecheck.py queue",
-      "source": "README.md:84"
+      "source": "README.md:88"
     },
     {
       "cmd": "python3 sourcecheck.py show DV2",
-      "source": "README.md:85"
+      "source": "README.md:89"
     },
     {
       "cmd": "python3 sourcecheck.py outbox",
-      "source": "README.md:86"
+      "source": "README.md:90"
     }
   ],
   "test": [
     {
       "cmd": "python3 -I -m unittest discover -s tests -t . -v",
-      "source": "README.md:139"
+      "source": "README.md:143"
     },
     {
       "cmd": "python3 -I scripts/mutations.py",
-      "source": "README.md:140"
+      "source": "README.md:144"
     }
   ]
 }

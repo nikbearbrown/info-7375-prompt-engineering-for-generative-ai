@@ -55,6 +55,10 @@ Where each required part lives:
 
 The ten Chapter 15 documents are in [packet/](packet/README.md): brief, data boundary, action-surface map, plan, gates, premortem, evidence, artifact, audit note, and transfer reflection. The brief and the transfer reflection (the driver's seat and the decision: **narrow**) are in my own words.
 
+## Demo
+
+A demo of 5 minutes or less, narrated by me, is submitted on Canvas: `SourceCheck.mp4` (4:59.8), SHA-256 `a9db07648d2d1cd1054825e53ab0aadda69c6522a3f57a601681f72ca78c11d3`. It is not on GitHub. How it was made is in [packet/artifact.md](packet/artifact.md).
+
 ## Install
 
 Needs Python 3.9 or newer. The full test suite passes on 3.9.6 (the macOS system Python) and 3.13.12, and the offline container run uses 3.12. There are no packages to install.
