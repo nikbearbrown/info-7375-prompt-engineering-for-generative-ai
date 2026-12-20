@@ -372,6 +372,27 @@ fingerprint every report in this packet shares. The annotation lives in data bes
 reader can dispute it. What he names as the remedy — stronger authentication and independently
 attributable audit records — is future work and is not claimed here.
 
+**G8 — A demonstration can write into preserved evidence, and one did.** *Added 2026-12-20 by
+Claude Code, from an independent review of the repository. Not his words, and not part of the
+six findings he ruled on in R3; the Gap Account is the right home for it because it is a gap of
+exactly the kind the other seven describe.*
+
+On 2026-12-20 an independent review found that
+[../evidence/controlled-failure/dev-stale-cache-01-live-06/history.jsonl](../evidence/controlled-failure/dev-stale-cache-01-live-06/history.jsonl)
+had grown from two entries to four: a `planted` at 20:16:12Z and a `restored` at 20:16:15Z,
+written by `change-demo` during the recording session. The evidence itself is byte-identical to
+the approved state, the gate log is untouched at 30 entries, and no evaluation number moved --
+the full account is in
+[../docs/EVIDENCE-APPEND-2026-12-20.md](../docs/EVIDENCE-APPEND-2026-12-20.md).
+
+The gap is not the two entries, which are truthful and have been kept. It is that
+`scripts/gate_sandbox.py` exists to stop a demonstration writing into submitted evidence and
+covers only the **gate**; `change-demo` has no equivalent, and the demonstration protocol relies
+on the operator typing `--status`. Both the recording checklist and the rehearsal step verify the
+gate log and the run count, and both pass -- nothing was watching this file. **Not fixed**, for
+the same reason as G7 and G5: the remedy is a code change on the demonstration path with no time
+left to test it.
+
 ### The scope of this sign-off
 
 His closing sentence is the operative one and it is consistent with his R1 confirmation: **this
