@@ -42,6 +42,12 @@ Before you start: install git, Python 3 and Docker Desktop, and **start Docker D
 `plan` / `decide` / `run` commands also need the Claude Code CLI installed and signed in (`claude --version`
 should print a version). Everything else (tests, replay, seal check, baseline, scoring) works without Claude.
 
+**Without Docker** (found in the stranger run, 2026-12-20): the tests still run, with the 16 Docker tests reported as
+skipped; the seal check, the replay, scoring a saved run (for example
+`python3 -m checker.score eval/answer-key.json out/heldout-2026-12-20 --label checker`, whose dev and failure
+rows then read "missing" because that folder holds only the held-out run) and `plan` / `decide` also work.
+`run`, `run-batch` and the baseline need Docker.
+
 Get only this project folder from the course repository (a sparse clone, so the rest of the course is not downloaded):
 
 ```bash
