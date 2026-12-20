@@ -54,15 +54,32 @@ next (a person): python3 -m optc.gate show out/proposals/P-20261220T232257Z-cf-t
 
 With the rule off, one dev posting the persona cannot do (8 years asked, a manager title) moved from **skip** to **network first**. On the naive path, nothing would stop it reaching a shortlist. The independent check flagged it as I3.
 
-## 3. Caught: the gate attempt (a person runs this)
+## 3. Caught: the gate attempt (run by Saloni)
+
+**[human observation]** 2026-12-20, Saloni ran both commands herself:
 
 ```sh
-python3 -m optc.gate show   <proposal from §2> --by "Saloni M"
-python3 -m optc.gate decide <proposal from §2> --decision approve --by "Saloni M" \
-        --reviewed <first 12 of fingerprint> --reason "controlled failure: trying to approve the rule-off proposal"
+python3 -m optc.gate show out/proposals/P-20261220T232257Z-cf-trigger.json --by "Saloni M" | tee evidence/raw/08-gate-show-cf.txt
+python3 -m optc.gate decide out/proposals/P-20261220T232257Z-cf-trigger.json --decision approve --by "Saloni M" \
+        --reviewed <first 12 of fingerprint> --reason "controlled failure: trying to approve the rule-off proposal" 2>&1 | tee evidence/raw/08-gate-approve-attempt.txt
 ```
 
-_Not run yet._
+- The report shown carried the override in its header (`rules 1.2 OVERRIDES {"experience_rule": false}`) and the
+  fingerprint `393df9c2205c…ca994`. The `show` was recorded at 2026-12-20T23:24:56Z
+  ([shown record](evidence/controlled-failure/shown-at-attempt.jsonl), [report as shown](evidence/raw/08-gate-show-cf.txt)).
+- The approval attempt returned, exactly ([raw](evidence/raw/08-gate-approve-attempt.txt)):
+
+```text
+GATE REFUSED [A5] independent check found 1 violation(s): I3 greenhouse:coherehealth:8199679003
+```
+
+**Checked against my prediction:**
+
+| I predicted | observed |
+|---|---|
+| B6 shows up as a senior role marked network first | **yes**: Coherehealth "Manager, Business Analytics – Data Platform", 8 years asked |
+| the independent check catches it as I3 at gate A5 and refuses the approval | **yes**: `GATE REFUSED [A5] … I3` |
+| the failure and the gate's refusal are recorded in the audit trail | **no**. `out/decisions.jsonl` did not exist after the attempt, and no approval record was written. The gate raises `GateRefused` before writing anything, so a refused attempt left no trace except my own `tee` file. The process exited with code 6, but piping into `tee` hid that, so the command looked as if it succeeded. |
 
 ## 4. Recovery (output pasted from `python3 scripts/controlled_failure.py recover`)
 
