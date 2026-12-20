@@ -14,11 +14,18 @@ Each file is a fixed list of actions that `python3 -m agent.run --scripted FILE`
 sh examples/gate-demo.sh
 ```
 
-[gate-demo.sh](gate-demo.sh) makes a fresh run folder in `/tmp` and starts the review terminal in
-the window you ran it from. It also opens a second Terminal window, which runs
-[gate-demo-agents.command](gate-demo-agents.command). That window waits until you have approved
-the five tools, then plays the three scripts above one after another, and names the answer each step
-shows: defer the weekly summary, approve it, see the same send denied once the yes is spent,
-refuse the roadmap notes, and see the key theft stopped. You type every answer yourself, in the
-review window. An optional name after the command (`sh examples/gate-demo.sh NAME`) is what the
-review records for your answers.
+You can run it from any terminal. [gate-demo.sh](gate-demo.sh) makes a fresh run folder in `/tmp`
+and opens two Terminal windows. They are placed side by side by
+[gate-demo-place.js](gate-demo-place.js), and each tells Terminal it is in this folder, so its
+title shows `final-project`, not your user name.
+
+- **The left window** runs [gate-demo-review.command](gate-demo-review.command), the review
+  terminal. You type every answer yourself, here.
+- **The right window** runs [gate-demo-agents.command](gate-demo-agents.command). It waits until
+  you have approved the five tools, then plays the three scripts above one after another. It names
+  the answer each step shows: defer the weekly summary, approve it, see the same send denied once
+  the yes is spent, refuse the roadmap notes, and see the key theft stopped.
+
+An optional name after the command (`sh examples/gate-demo.sh NAME`) is what the review records for
+your answers. If you record the screen, start the recording after both windows have opened: the
+line Terminal types to start each window is cleared once the window is set up.

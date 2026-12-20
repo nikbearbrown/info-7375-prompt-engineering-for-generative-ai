@@ -167,7 +167,7 @@ Expected: `OK ... last hash ...` for each log. Change one character inside an en
 
 ## 2. Try the human gate yourself, no model needed
 
-You need two terminals, both in this folder. On macOS, `sh examples/gate-demo.sh` does all of the steps below in one command: it opens the second terminal itself and plays the three scripted agents in order, and you answer every request yourself ([examples/README.md](examples/README.md#all-three-in-one-command-macos-terminal)).
+You need two terminals, both in this folder. On macOS, `sh examples/gate-demo.sh` does all of the steps below in one command: it opens both terminals itself, side by side, and plays the three scripted agents in order, and you answer every request yourself ([examples/README.md](examples/README.md#all-three-in-one-command-macos-terminal)).
 
 **Terminal 1.** Make a run folder for a fictional person, Jordan Rivera:
 

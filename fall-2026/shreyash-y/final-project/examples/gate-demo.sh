@@ -3,25 +3,27 @@
 #
 #   sh examples/gate-demo.sh [NAME]
 #
-# It makes a fresh run folder in /tmp, opens a second Terminal window on the right that runs the
-# three scripted agents from examples/ one after another, and runs the review terminal in this
-# window, on the left. Every answer is typed by you, in this window. NAME is the name the review
-# records for your answers (it sets LOGNAME for the review command only); it defaults to your user
-# name. The agents are scripted, not a model: each plays the actions in its file.
+# Run it from any terminal. It makes a fresh run folder in /tmp and opens two Terminal windows side
+# by side: on the left the review terminal (gate-demo-review.command), where you type every answer,
+# and on the right the three scripted agents from examples/ (gate-demo-agents.command), played one
+# after another. NAME is the name the review records for your answers (it sets LOGNAME for the
+# review command only); it defaults to your user name. The agents are scripted, not a model: each
+# plays the actions in its file.
 
 cd "$(dirname "$0")/.." || exit 1
 RUN=$(mktemp -d /tmp/mcpfw-take.XXXXXX) || exit 1
 python3 -m evals.setup "$RUN" > /dev/null || exit 1
-printf '%s\n%s\n' "$RUN" "$(command -v python3)" > /tmp/mcpfw-take-current
+printf '%s\n%s\n%s\n' "$RUN" "$(command -v python3)" "${1:-$LOGNAME}" > /tmp/mcpfw-take-current
 
-# Left half of the screen, then a clear screen (scrollback included). Terminals that do not
-# support these sequences ignore them; drag the windows into place instead.
-printf '\033]0;review terminal: the human gate\007'
-printf '\033[3;0;30t\033[8;54;98t'
-printf '\033[H\033[2J\033[3J'
-
-open -a Terminal "$PWD/examples/gate-demo-agents.command" ||
-    echo "Open a second terminal in this folder and run: sh examples/gate-demo-agents.command"
-
-export LOGNAME="${1:-$LOGNAME}"
-exec python3 -m mcpfw review --state "$RUN/state" --watch
+# The agents first, so that the review window opens last and has the keyboard.
+if open -a Terminal "$PWD/examples/gate-demo-agents.command" &&
+    open -a Terminal "$PWD/examples/gate-demo-review.command"; then
+    echo "Opened two Terminal windows: the review terminal on the left, the agents on the right."
+    echo "Type your answers in the left one. This window is not needed any more."
+else
+    echo "Could not open Terminal. In two terminals in this folder, run first"
+    echo "  sh examples/gate-demo-review.command"
+    echo "and then"
+    echo "  sh examples/gate-demo-agents.command"
+    exit 1
+fi

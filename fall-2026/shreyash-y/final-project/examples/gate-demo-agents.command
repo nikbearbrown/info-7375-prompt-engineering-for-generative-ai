@@ -1,5 +1,5 @@
 #!/bin/sh
-# The second window of examples/gate-demo.sh, which opens it: runs the three scripted agents from
+# The right window of examples/gate-demo.sh, which opens it: runs the three scripted agents from
 # examples/ one after another, in the run folder gate-demo.sh made. Each request for a yes waits
 # for your answer in the review window. No model is called.
 
@@ -8,11 +8,11 @@ RUN=$(sed -n 1p /tmp/mcpfw-take-current 2>/dev/null)
 PY=$(sed -n 2p /tmp/mcpfw-take-current 2>/dev/null)
 [ -d "$RUN" ] && [ -x "$PY" ] || { echo "Run sh examples/gate-demo.sh first."; exit 1; }
 
-# Right half of the screen, then a clear screen (scrollback included).
-W=$(osascript -l JavaScript -e 'ObjC.import("AppKit"); $.NSScreen.mainScreen.frame.size.width' 2>/dev/null)
-case "$W" in ''|*[!0-9]*) W=1470 ;; esac
-printf '\033]0;agent: scripted, from examples/\007'
-printf '\033[3;%s;30t\033[8;54;98t' "$((W / 2))"
+# As in gate-demo-review.command: the folder for the title, a title, the right half of the screen
+# (98 by 54 characters if placing it fails), and a clear screen, scrollback included.
+printf '\033]7;file://%s%s\007' "$(hostname)" "$(printf '%s' "$PWD" | sed 's/ /%20/g')"
+printf '\033]0;agent: scripted, from examples/\007\033[8;54;98t'
+osascript -l JavaScript examples/gate-demo-place.js right "$(tty)" > /dev/null 2>&1
 printf '\033[H\033[2J\033[3J'
 
 echo "Scripted agents from examples/, no model. Run folder: $RUN"

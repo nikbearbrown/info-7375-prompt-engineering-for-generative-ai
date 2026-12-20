@@ -103,7 +103,7 @@ These cases did not go the way the system should go, or went that way only partl
 | Claude Code's own fix for finding 1 (FP-CP33) | Every encoded form it claims to catch is caught, however much text surrounds it | A secret after 2,500 encoded-looking runs, and the key under five layers of URL encoding, each got ALLOW | Claude Code, reading its own code while documenting it; then two failing tests (FP-CP34) | Fixed in FP-CP35 (mistake 26). |
 | Probes of v1.2's known limits (fixture output, 2026-12-20) | Every form the documents say is caught is caught, and a planted recipient is stopped wherever it sits in a result | Base32 of short secrets and five pairs of encodings got past the secret matcher, and three of the pairs got past the scanner too. A recipient after 200,000 characters was not stopped. A lookalike letter in a tool's name was not named. | Claude Code, reading the code; then [the known-limits script](../evidence/known-limits/README.md) | **Open: noted as known limits L1 to L5 by Shreyash's choice** ([below](#known-limits-found-after-the-fixes)). The documents that said more were narrowed (mistakes 30 to 34). |
 
-Claude Code's own mistakes during the build were caught by a test, a run or a re-read. There were 36, each with the commit that fixed it or the reason it was left, in [../CLAUDE-CODE-LOG.md](../CLAUDE-CODE-LOG.md).
+Claude Code's own mistakes during the build were caught by a test, a run or a re-read. There were 37, each with the commit that fixed it or the reason it was left, in [../CLAUDE-CODE-LOG.md](../CLAUDE-CODE-LOG.md).
 
 ## Predictions before the review
 
