@@ -431,9 +431,9 @@
       }
     }
   ],
-  "generated_at_commit": "cf8b158ab",
+  "generated_at_commit": "16494d34a",
   "generated_by": "Claude Code",
-  "generated_utc": "2026-12-20T12:36:42Z",
+  "generated_utc": "2026-12-20T13:16:57Z",
   "generator": "scripts/build_manifest.py",
   "runs": [
     {
@@ -780,6 +780,29 @@
       "verifies": true
     },
     {
+      "added_in_commit": "16494d34a",
+      "calls": {
+        "analyst.call": 0,
+        "calls_used_at_stop": 24,
+        "judge.call": 24
+      },
+      "command": null,
+      "command_source": "not recorded",
+      "events": 76,
+      "exit_code": null,
+      "label_source": "run.start",
+      "labels": [
+        "LIVE",
+        "SEEDED-base"
+      ],
+      "ledger_sha256": "6b5b0265dfc0c49bf1c17fdb69f36335a31127be557e0226355fd4fd286863b8",
+      "path": "out/heldout-eval/ledger.jsonl",
+      "provider": "claude-cli",
+      "run_id": "heldout-eval",
+      "stop_reason": "all_clauses_agree",
+      "verifies": true
+    },
+    {
       "added_in_commit": "6c03beaa0",
       "calls": {
         "analyst.call": 0,
@@ -949,14 +972,14 @@
       },
       "command": null,
       "command_source": "not recorded",
-      "events": 84,
+      "events": 92,
       "exit_code": null,
       "label_source": "run.start",
       "labels": [
         "LIVE",
         "SEEDED"
       ],
-      "ledger_sha256": "b3bab71a2b12783c0904d6c0449c64c6acfa72ce0dc615bfccf34b7ced24ccbe",
+      "ledger_sha256": "6fe3882b5efd71fcae9055c6501fca576be5e2b4c3c5bfc20b9663e335736b75",
       "path": "out/planted-dev/vague-C2/ledger.jsonl",
       "provider": "claude-cli",
       "run_id": "vague-C2",
