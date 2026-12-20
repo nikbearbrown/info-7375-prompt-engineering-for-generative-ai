@@ -42,3 +42,17 @@ Keep the original held-out results unchanged and report the v1.2 results separat
 - **The Gap Account** is kept as drafted, subject to his final review.
 - **The held-out results** stay those of v1 (`1a179567`). Results on v1.2 stay reported separately.
 - **Nothing is pushed** until he gives his final approval.
+
+## Follow-up: the code comments (known limit L6)
+
+Asked in the Claude Code chat on 2026-12-20 at about 00:50 EST: "Should I correct the two code
+comments in gate.py and dlp.py that claim more than the code does?" He answered at about 00:53 EST.
+Quoted exactly:
+
+```text
+Correct the comments
+```
+
+**What Claude Code does with it:** corrects the comments named in L6, in `mcpfw/gate.py` and
+`mcpfw/dlp.py`, so they say what the code does, and changes no code. A script checks that every file
+in `mcpfw/` has the same code as v1.2 (`91fb5531`) apart from comments and docstrings.
