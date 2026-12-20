@@ -1,0 +1,85 @@
+# Review finding 7 tests, run BEFORE the fix (D22, D23)
+# at: 2026-12-20 06:38:45 EST ; commit 14369280 plus this test ; command: python -m unittest discover -s tests -p "test_review_f7_refusals_logged.py" -v
+test_a_release_blocked_by_the_recheck_is_logged (test_review_f7_refusals_logged.BlockedActionsAreLogged.test_a_release_blocked_by_the_recheck_is_logged) ... FAIL
+test_a_release_without_a_counting_approval_is_logged (test_review_f7_refusals_logged.BlockedActionsAreLogged.test_a_release_without_a_counting_approval_is_logged) ... FAIL
+test_a_seeded_proposal_is_logged_with_the_seeded_evidence (test_review_f7_refusals_logged.BlockedActionsAreLogged.test_a_seeded_proposal_is_logged_with_the_seeded_evidence) ... FAIL
+test_a_signature_that_does_not_verify_is_logged (test_review_f7_refusals_logged.BlockedActionsAreLogged.test_a_signature_that_does_not_verify_is_logged) ... FAIL
+test_signing_an_expired_proposal_is_logged (test_review_f7_refusals_logged.BlockedActionsAreLogged.test_signing_an_expired_proposal_is_logged) ... FAIL
+test_signing_with_a_key_without_a_passphrase_is_logged_by_file_name_only (test_review_f7_refusals_logged.BlockedActionsAreLogged.test_signing_with_a_key_without_a_passphrase_is_logged_by_file_name_only) ... FAIL
+
+======================================================================
+FAIL: test_a_release_blocked_by_the_recheck_is_logged (test_review_f7_refusals_logged.BlockedActionsAreLogged.test_a_release_blocked_by_the_recheck_is_logged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f7_refusals_logged.py", line 101, in test_a_release_blocked_by_the_recheck_is_logged
+    self.assert_one("release", ["text changed since approval"])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f7_refusals_logged.py", line 79, in assert_one
+    self.assertEqual(len(got), 1, got)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : []
+
+======================================================================
+FAIL: test_a_release_without_a_counting_approval_is_logged (test_review_f7_refusals_logged.BlockedActionsAreLogged.test_a_release_without_a_counting_approval_is_logged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f7_refusals_logged.py", line 91, in test_a_release_without_a_counting_approval_is_logged
+    self.assert_one("release", ["counting approval"])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f7_refusals_logged.py", line 79, in assert_one
+    self.assertEqual(len(got), 1, got)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : []
+
+======================================================================
+FAIL: test_a_seeded_proposal_is_logged_with_the_seeded_evidence (test_review_f7_refusals_logged.BlockedActionsAreLogged.test_a_seeded_proposal_is_logged_with_the_seeded_evidence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f7_refusals_logged.py", line 135, in test_a_seeded_proposal_is_logged_with_the_seeded_evidence
+    self.assert_one("release", ["counting approval"], log=self.seeded_log)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f7_refusals_logged.py", line 79, in assert_one
+    self.assertEqual(len(got), 1, got)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : []
+
+======================================================================
+FAIL: test_a_signature_that_does_not_verify_is_logged (test_review_f7_refusals_logged.BlockedActionsAreLogged.test_a_signature_that_does_not_verify_is_logged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f7_refusals_logged.py", line 128, in test_a_signature_that_does_not_verify_is_logged
+    self.assert_one("sign", ["does not verify"])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f7_refusals_logged.py", line 79, in assert_one
+    self.assertEqual(len(got), 1, got)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : []
+
+======================================================================
+FAIL: test_signing_an_expired_proposal_is_logged (test_review_f7_refusals_logged.BlockedActionsAreLogged.test_signing_an_expired_proposal_is_logged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f7_refusals_logged.py", line 107, in test_signing_an_expired_proposal_is_logged
+    self.assert_one("sign", ["expired"])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f7_refusals_logged.py", line 79, in assert_one
+    self.assertEqual(len(got), 1, got)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : []
+
+======================================================================
+FAIL: test_signing_with_a_key_without_a_passphrase_is_logged_by_file_name_only (test_review_f7_refusals_logged.BlockedActionsAreLogged.test_signing_with_a_key_without_a_passphrase_is_logged_by_file_name_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f7_refusals_logged.py", line 114, in test_signing_with_a_key_without_a_passphrase_is_logged_by_file_name_only
+    rec = self.assert_one("sign", ["no passphrase"])
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f7_refusals_logged.py", line 79, in assert_one
+    self.assertEqual(len(got), 1, got)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : []
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.164s
+
+FAILED (failures=6)
+exit: 1
