@@ -3,8 +3,8 @@
 *Written by Mayank from watching the run. The run itself was done by someone who had not seen the project.*
 
 - **Who:** Vipul Patil, MSIS graduate (Northeastern). He had not seen this project before.
-- **When (date, time):** Dec 20, 2026, 5:45AM and 6:18AM
-- **Machine and Python version:** e.g. MacBook Air M4, macOS Tahoe 26.2, Python 3.9.6
+- **When (date, time):** Dec 20, 2026, 5:45AM ET and 6:18AM ET
+- **Machine and Python version:** MacBook Air M4, macOS Tahoe 26.2, Python 3.9.6
 - **What he had:** only the GitHub folder link and the README. No help from me unless he got stuck. Every hint I gave is noted below.
 
 ## Steps, as he ran them
@@ -19,7 +19,7 @@ cd fall-2026/mayank-b/final-project
 python3 --version
 ```
 
-**What happened:** The clone pulled the whole course repo, every student's folder, and took 15s. Python was 3.9.6, which is above 3.9, and nothing else needed installing.
+**What happened:** The clone pulled the whole course repo, every student's folder, and took 15s. Python was 3.9.6, which meets the 3.9 minimum, and nothing else needed installing.
 
 **Where he hesitated or got stuck:** He paused at the clone because it was the whole class repo, not just my project, and asked himself if he'd cloned the wrong thing. Before that, he clicked the brief link in the Purpose line and it went to final-project-film/, not final-project/, which confused him for a minute.
 
@@ -112,17 +112,16 @@ python3 -I scripts/mutations.py
 
 **Hint I gave:** "FP-CP2 is a checkpoint name in the commit message, try git log --grep FP-CP2."
 
-## What should change because of it
-
-- **Clone size:** Install should say the clone is the whole course repo, and give a sparse checkout option for just this folder.
-- **Brief link:** the Purpose link points to final-project-film/ and should point to final-project/.
-- **--budget:** Usage should say what the number counts, and how it relates to the caps in config/run.json.
-- **Reviewer ids:** the reviewer section should name which ids are on config/reviewers.json for the demo.
-- **When to use release:** the README should say release is only for approvals, and that a reject sends the fallback straight away.
-- **Approve example:** either change it to a ticket where approving makes sense, or say plainly that approving DV7 would send a wrong promise and is only there to show the command.
-- **sweep and restart:** each needs one line saying what it does and when you'd use it.
-- **Mutation script:** Tests should say how long it takes and what the last line looks like when everything is caught.
-- **FP-CP labels:** replace them with the real commit hashes, and keep the labels in brackets.
+## What I changed afterwards because of it
+- **Clone size:** Install now says the clone is the whole course repo, and gives a sparse checkout option for just this folder.
+- **Brief link:** fixed the Purpose link so it points to final-project/, not final-project-film/.
+- **--budget:** Usage now says what the number counts, and how it relates to the caps in config/run.json.
+- **Reviewer ids:** the reviewer section now names which ids are on config/reviewers.json for the demo.
+- **When to use release:** the README now says release is only for approvals, and that a reject sends the fallback straight away.
+- **Approve example:** changed to a ticket where approving makes sense, or it now says plainly that approving DV7 would send a wrong promise and is only there to show the command.
+- **sweep and restart:** each now has one line saying what it does and when you'd use it.
+- **Mutation script:** Tests now says how long it takes and what the last line looks like when everything is caught.
+- **FP-CP labels:** replaced with the real commit hashes, with the labels kept in brackets.
 
 ## What he said, in his words (if he agreed to be quoted)
 
