@@ -124,7 +124,7 @@ SponsorScout is for international students looking for entry-level data jobs, wh
 
 Rules 1–7 above stand as written. (2026-12-19: "keep rules 1–7". My earlier draft of this column described a different rule set, so it was not used.)
 
-Rule 6 kept knowingly (2026-12-19: "keep rule 6 as is"): with rule 6, the 80 Days data history (H) no longer changes any verdict. A qualifying posting always gives APPLY-TAILOR, and with no posting only R decides. H is still shown on the evidence card.
+Rule 6 kept knowingly (2026-12-19: "keep rule 6 as is"): with rule 6, the 80 Days data history (H) no longer changes any verdict. A qualifying posting always gives APPLY-TAILOR, and with no posting only R decides.
 
 | Verdict | What it means for Jack (in my words) |
 |---|---|
