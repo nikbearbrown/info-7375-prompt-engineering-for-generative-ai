@@ -10,7 +10,26 @@ D14, item 4 (2026-12-19 21:50 ET, verbatim):
 
 ## 2. Siddi's prediction for this reproduction
 
-*Not yet written. It is added here verbatim before anything is triggered.*
+Siddi, pasted at 23:04:50 ET on 2026-12-19 (D17), recorded before anything was seeded or triggered. Verbatim:
+
+> 1. My prediction
+> I predict that the agent will correctly reject the original approval when the posting reappears with changed requirements, even though its posting ID remains the same.
+>
+> * R1: My signed approval should be valid only for the original seeded proposal.
+> * R2: The posting should remain deferred because the disagreement between the two judges is unresolved.
+> * R3: The changed requirements should produce a different fingerprint and require fresh approval.
+> * Trigger: Both the gate and independent checker should reject the reused approval. The independent checker should also identify the changed content and reject the relabelled approval because its signature is invalid.
+> * Recovery: A fresh signature should authorize the updated seeded proposal, provided all other gate conditions are satisfied.
+
+Siddi's choice of posting and change, and conditions (same message, verbatim):
+
+> 2. Posting and requirement change
+> I choose the Stripe AI Engineer posting. I want to change the minimum experience requirement from 4+ years to 2+ years in the seeded R3 proposal.
+> I chose this because it represents a realistic change that could make a previously unsuitable opportunity relevant to Jordan while retaining the same posting ID.
+> 3. Approval for the second run
+> I approve the second supervised run using the three authorized job boards and the necessary Claude calls.
+> Keep all seeded evidence separate from the real proposals and approval records. I want to review the R1 proposal before signing it and the R3 changes before making my recovery decision. No seeded approval should authorize a real release.
+> Please record my prediction before triggering the controlled failure and preserve all outputs, including any unexpected results.
 
 ## 3. Procedure (Claude's plan, written 2026-12-19 at about 23:05 ET, before any trigger; Siddi confirms or changes it)
 
