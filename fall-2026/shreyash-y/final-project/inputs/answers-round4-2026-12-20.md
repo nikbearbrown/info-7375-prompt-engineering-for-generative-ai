@@ -56,3 +56,37 @@ Correct the comments
 **What Claude Code does with it:** corrects the comments named in L6, in `mcpfw/gate.py` and
 `mcpfw/dlp.py`, so they say what the code does, and changes no code. A script checks that every file
 in `mcpfw/` has the same code as v1.2 (`91fb5531`) apart from comments and docstrings.
+
+## Correction: he ran the tests (2026-12-20)
+
+Asked in the Claude Code chat on 2026-12-20 at about 15:43 EST, with the template for his sign-off:
+"Did you run the tests? On December 20 you wrote that you hadn't run the tests yourself. But this
+chat shows you ran the test suite and the code diff from the app's terminal during that review.
+Write whatever is true. If you did run them, you can say so." He answered at about 15:45 EST.
+Quoted exactly:
+
+```text
+i ran the test but i didnt record them
+```
+
+**What the chat's own record shows.** The app keeps each command he ran from its terminal, with the
+time it logged the command (converted here from UTC to EST) and the output. They ran on commit
+`fe56ce00` (FP-CP36): `mcpfw/` is the same as v1.2's (`91fb5531`), and its two test files differ
+from v1.2's only in writing three hidden characters as escapes (`\u202e`, `\u200b`), the same
+strings.
+
+| Time (EST) | Command | Result in the record |
+|---|---|---|
+| 12-19 23:39:58 | `python3 -m unittest discover -s tests` | Ran 139 tests in 7.613s, OK |
+| 12-19 23:46:14 | `git diff 8c41b2eb 91fb5531 -- mcpfw/gate.py` | the diff, in a pager |
+| 12-20 00:21:38 | `git --no-pager diff 8c41b2eb 91fb5531 -- mcpfw/gate.py` | the diff |
+| 12-20 00:22:57 | `git --no-pager diff 8c41b2eb 91fb5531 -- mcpfw/engine.py` | the diff |
+| 12-20 00:24:19 | `python3 -m unittest -k test_f02 -k test_f07 -k test_f12 tests.test_contract -v` | Ran 5 tests in 0.355s, OK |
+| 12-20 00:24:31 and 00:25:11 | `git --no-pager diff 8c41b2eb 91fb5531 -- mcpfw/cli.py` | the diff |
+| 12-20 00:25:22 | `python3 -m unittest -k test_f03 -k test_f13 -k test_review_screen tests.test_contract -v` | Ran 4 tests in 0.049s, OK |
+| 12-20 00:25:31 | `git --no-pager diff 8c41b2eb 91fb5531 -- mcpfw/dlp.py` | the diff |
+
+**What Claude Code does with it:** his item 3 above stays as he wrote it, and this correction stands
+next to it. The facts for his sign-off now say that he ran the full test suite and the tests for
+findings 2, 3, 7, 12 and 13, and printed the diffs of four files. Whether he read those diffs is his
+to say: the record shows they were printed, not that they were read.
