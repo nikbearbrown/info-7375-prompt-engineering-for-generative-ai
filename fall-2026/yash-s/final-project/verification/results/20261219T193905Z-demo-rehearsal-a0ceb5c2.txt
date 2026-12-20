@@ -1,0 +1,58 @@
+check:        demo-rehearsal-a0ceb5c2
+command:      /usr/bin/python3 -B verification/scripts/demo_rehearsal.py
+run from:     the final-project folder
+recorder:     Python 3.9.6 (/Library/Developer/CommandLineTools/usr/bin/python3)
+started UTC:  2026-12-19T19:39:05Z
+ended UTC:    2026-12-19T19:39:09Z
+exit code:    0
+git HEAD:     a0ceb5c2b416a36be0b977da07171f411ea5fee6 2026-12-19 11:32:24 -0800
+uncommitted:  ?? fall-2026/yash-s/final-project/verification/results/20261219T193732Z-github-clone-check.txt
+              ?? fall-2026/yash-s/final-project/verification/scripts/github-clone-check.sh
+------------------------------------------------------------------------
+OK      DEMO-SCRIPT.md has the three bash blocks (copy, change, restore): 3 found
+OK      the agent command appears in DEMO-SCRIPT.md as written: python3 -B agent.py --offline --run-id demo-1
+OK      the server command appears in DEMO-SCRIPT.md as written: python3 -B server.py --offline
+OK      the reread command appears in DEMO-SCRIPT.md as written: python3 -B evaluation/evaluate.py --reread evaluation/results/heldout.json --print-only
+$ (in ~/Desktop/Prompt Engineering Course/info-7375-prompt-engineering-for-generative-ai)
+mkdir /tmp/fp-demo
+git archive --format=tar HEAD:fall-2026/yash-s/final-project | tar -x -C /tmp/fp-demo
+
+OK      block 1 (the fresh copy) ran
+$ python3 -B agent.py --offline --run-id demo-1
+FINISHED  run demo-1  requests 2 of 14
+proposal: simulated/proposals/prop-demo-1.json  fingerprint 77a816f3ce10
+counts: {"evaluated": 76, "proposed": 36, "proposed_confirmed": 0, "proposed_review": 36, "in_batch_1": 10, "deferred": 26, "skipped": 39, "escalated": 1}
+Nothing was approved. Review the proposal in the review page: python3 -B server.py --offline
+OK      the agent finished with 2 of 14 requests
+OK      its counts
+browser: Chrome/159.0.8154.108 (headless, throwaway profile)
+OK      the dashboard says SIMULATED and lists prop-demo-1 and prop-cf-1
+OK      the proposal lists both demo postings
+OK      the first card shows its hash, the full text and the evidence: 880c4638a00c
+OK      approve with a reason: added to the SIMULATED shortlist: Result: added Reason code: none added to the SIMULATED shortlist (shortlist/shortlist.v1.json) Back · Shortlist · Dashbo
+OK      the shortlist shows the entry with its card hash
+OK      the second card shows its hash: 5f48000a91f8
+$ (in /tmp/fp-demo)
+cp simulated/runs/demo-1/anthropic/raw-greenhouse-anthropic-attempt1-http200.json /tmp/fp-demo-raw.bak
+sed -i '' 's/Machine Learning Infrastructure Engineer, Safeguards Research/Xachine Learning Infrastructure Engineer, Safeguards Research/' simulated/runs/demo-1/anthropic/raw-greenhouse-anthropic-attempt1-http200.json
+cmp -l /tmp/fp-demo-raw.bak simulated/runs/demo-1/anthropic/raw-greenhouse-anthropic-attempt1-http200.json | wc -l
+
+1
+OK      block 2 (the one-byte change) ran, and cmp counts 1 changed byte
+OK      approve on the same page: refused, card_changed: Result: refused Reason code: card_changed the card rebuilt from the files on disk now differs from the card shown Every failing condition (C6.4 order): card_cha
+$ (in /tmp/fp-demo)
+cp /tmp/fp-demo-raw.bak simulated/runs/demo-1/anthropic/raw-greenhouse-anthropic-attempt1-http200.json
+
+OK      block 3 (the restore) ran
+OK      the card shows the same hash again: 5f48000a91f8
+$ python3 -B evaluation/evaluate.py --reread evaluation/results/heldout.json --print-only
+REREAD of evaluation/results/heldout.json (sha256 485d8e6e75e9, computed 2026-12-19T04:52:30+00:00). The counts of the source file again, from its saved case rows, with the denominators corrected on 2026-12-19 after the independent audit (finding F9): misses of the cases labeled keep, wrong keeps of the proposed cases, no rule-of-three bound on the pooled summary. No agent outcome was computed, no label file was read, and the source file is unchanged.
+set heldout: 30 cases. ENRICHED SAMPLE (EVALUATION-DESIGN.md 3.2): the held-out set holds all 8 postings the JS5 agent proposed, 16 of 187 skipped technical postings and 6 of 337 other skipped postings. Its overall rates describe this sample only, not either board. The per-stratum counts are the main result.
+agreements: 21 of 30
+misses (keep -> skip), of the cases labeled keep: not measurable: no case is labeled keep [] (22 cases skipped)
+wrong keeps (propose -> drop), of the proposed cases: 2 of 8 ['B-19', 'B-29']
+reasons with evidence: 30 of 30
+OK      the re-read: 21 of 30, misses not measurable, wrong keeps 2 of 8
+deleted /tmp/fp-demo and /tmp/fp-demo-raw.bak
+
+18 of 18 expected results seen

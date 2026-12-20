@@ -10,7 +10,7 @@
 | The tests | 205 of the 218 tests, the test harness and the network guard, and the 109 planted wrong versions | [SOURCES.md](SOURCES.md); [wrong_versions.py](wrong_versions.py) |
 | The drafts | README.md (drafts and proposals, which I apply myself), the ten packet documents, SIGNOFF.md, this file, STRANGER-RUN.md (instructions and template, no results), DEMO-SCRIPT.md, CONTRACT-ISSUES.md, EVALUATION-DESIGN.md, REUSE-MAP.md, SOURCES.md, and the prompts in FRICTIONAL.md. It also wrote the 10 development rewording sentences (author `claude`) | Each document's header |
 | Interpretations | It raised 16 questions about the contract while building and proposed a reading for each ([CONTRACT-ISSUES.md](CONTRACT-ISSUES.md)). Where the code follows its reading, I confirmed it (for example, issue 16, on 2026-12-18) | CONTRACT-ISSUES.md; my amendments AM1–AM16 in [CONTRACT.md §15](CONTRACT.md) |
-| Running things | The tests, the checks, the wrong versions, the development evaluations before and after the tuning, the one-time held-out evaluations (each once, after I unsealed them), the controlled failure (at my instruction), the independent review (once, with my authorization, 2026-12-19), the saved re-runs, the stranger-run preflight and the demo rehearsal | [packet/evidence.md](packet/evidence.md), §6 and §7 for the saved runs |
+| Running things | The tests, the checks, the wrong versions, the development evaluations before and after the tuning, the one-time held-out evaluations (each once, after I unsealed them), the controlled failure (at my instruction), the independent review (once, with my authorization, 2026-12-19), the saved re-runs, the stranger-run preflight, the demo rehearsal, and the checks of the pushed commit from GitHub | [packet/evidence.md](packet/evidence.md), §6, §7 and §8 for the saved runs |
 | Fixes | The corrections after the audit that follow my verdicts on the 11 findings (`3cd00945`), and the fix to `check_reuse.py` that its preflight found (2026-12-19) | [packet/audit-note.md](packet/audit-note.md); [evidence.md §7](packet/evidence.md#7-the-stranger-run-preflight-the-fix-it-led-to-and-the-final-saved-runs) |
 | What it did not do | Write any evaluation label, any expected value, my predictions, my contract decisions or any held-out rewording variant. Run any git command that changes the repository. Make a real (LIVE) decision at the gate. Write my verdicts, my D5 judgment, my decision or my reflections | [SOURCES.md](SOURCES.md), "What Claude did not write" |
 
@@ -25,8 +25,9 @@
 | The rewording tests | The expected outcomes of RD01–RD10; my 10 held-out variants, written and sealed by me | `23729089`, `1f582733` |
 | The order | Committing the development key map, then the tuning, then the unsealing, so the tuning could not see the held-out labels | `7f35e895`, `04610dd0`, `113243cf` |
 | Judgments | My D5 judgment (not fully met); my recovery decision in the controlled failure (`needs_advice`); my verdict on each of the 11 review findings and the Gap Account | `a38cb4d5`; [decisions/prop-cf-1/1.json](simulated/decisions/prop-cf-1/1.json); `fb2105a2` |
-| Git | Every commit in this folder | `git log -- .`, run in this folder |
-| Still mine, not done yet | The sign-off and my decision (ship, narrow, defer or stop); the stranger run; the demo recording and its narration | [SIGNOFF.md](SIGNOFF.md), [STRANGER-RUN.md](STRANGER-RUN.md), [DEMO-SCRIPT.md](DEMO-SCRIPT.md) |
+| Git | Every commit in this folder, and the push | `git log -- .`, run in this folder |
+| My clean-clone test | The tests and the reuse check from a fresh GitHub clone of the pushed commit (2026-12-19); not a stranger run | [STRANGER-RUN.md](STRANGER-RUN.md) |
+| Still mine, not done yet | The sign-off and my decision (ship, narrow, defer or stop); a stranger run, if someone runs it; the demo recording and its narration | [SIGNOFF.md](SIGNOFF.md), [STRANGER-RUN.md](STRANGER-RUN.md), [DEMO-SCRIPT.md](DEMO-SCRIPT.md) |
 
 ## What the project's own rules make mine
 
@@ -56,4 +57,14 @@ These come from documents, not from this file:
 My plan for this split, before the work began, is my answer to 8a in [FRICTIONAL.md](FRICTIONAL.md).
 
 ## Why this part stays mine
+
+I believe the final responsibility for this project should stay with me because an AI agent can help automate tasks, but it cannot take responsibility for the consequences of its decisions. Claude Code implemented most of the system and helped me test it, but I was responsible for defining the rules, reviewing the results and deciding what was acceptable.
+
+The human approval gate is the most important example. The agent can identify a job posting and recommend it, but I must examine the complete evidence before approving it. During the controlled-failure test, a posting changed after the review card was displayed. The gate detected that change and refused the approval. This showed me why a recommendation should not automatically become an action.
+
+The evaluation also showed the limits of automation. Although the system passed its technical tests, the held-out evaluation agreed with my finalized labels on only 21 of 30 cases. Some postings were proposed despite concerns about experience requirements. This means that passing tests does not necessarily make the recommendations reliable.
+
+I also recognize that Claude Code wrote most of the tests and that AI suggestions contributed to the initial labeling. I cannot treat those results as completely independent evidence. My responsibility is to acknowledge those limitations rather than present the project as more reliable than it is.
+
+For these reasons, I would keep human judgment over job suitability, approvals, interpretation of evaluation results and the final decision about how the system may be used. I am comfortable delegating implementation and repeatable checks to an agent, but I would not delegate accountability for the outcome.
 
