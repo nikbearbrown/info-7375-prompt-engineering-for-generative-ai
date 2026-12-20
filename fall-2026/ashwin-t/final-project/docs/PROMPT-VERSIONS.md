@@ -338,11 +338,13 @@ action alone.
 ## Reproducing either version
 
 ```bash
-python3 -m agent run --run-dir faults/scenarios/stale-cache-01 --run-id demo-p1 --prompt-version P-1
+python3 -m agent run --run-dir faults/scenarios/stale-cache-01 --run-id demo-p1 --prompt-version P-1 \
+  --evidence-root /tmp/tracecase-demo
 ```
 
 ```bash
-python3 -m agent run --run-dir faults/scenarios/stale-cache-01 --run-id demo-p2 --prompt-version P-2
+python3 -m agent run --run-dir faults/scenarios/stale-cache-01 --run-id demo-p2 --prompt-version P-2 \
+  --evidence-root /tmp/tracecase-demo
 ```
 
 `tests/test_prompt_versions.py` pins that the two differ, that `P-1` has not

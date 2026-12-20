@@ -74,7 +74,16 @@ servers with `./scripts/dev-ui.sh`, then open http://localhost:5173. Stop with C
 The console reads saved evidence without Docker or a running model.
 
 The following checks are independent. The refusal examples deliberately exit 2.
-Run the replay in a disposable checkout because it adds a run folder.
+
+**The replay writes a run folder.** Every `agent run` below sends it to `/tmp/tracecase-demo` with
+`--evidence-root`, so the block is safe to run top to bottom in a checkout you intend to keep.
+Without that flag the replay writes a 62nd folder into `evidence/runs/`, and two later checks then
+report a problem that is really this one: `python3 -m unittest` fails
+`test_the_shipped_manifest_accounts_for_every_run_on_disk` — the manifest in `eval/runs.json`
+declares which runs ship, and the new folder is not in it — and
+`python3 scripts/make_scored_reports.py --check` calls all four scored reports stale, because the
+new folder is newer than they are. Both are the guards working. Delete the stray folder and both
+go green.
 
 ```bash
 # the whole test suite
@@ -84,7 +93,8 @@ python3 -m unittest
 python3 scripts/claimcheck.py
 
 # the agent, on a checked-in fixture run folder
-python3 -m agent run --run-dir tests/fixtures/run-stale-cache-01 --scenario-id stale-cache-01
+python3 -m agent run --run-dir tests/fixtures/run-stale-cache-01 --scenario-id stale-cache-01 \
+  --evidence-root /tmp/tracecase-demo
 
 # the tool allow-list, and the refusal (a name not on the list exits 2)
 python3 -m agent tools

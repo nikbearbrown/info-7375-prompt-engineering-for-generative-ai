@@ -45,7 +45,7 @@ the stuck time is the data.
 
 | # | Step | What it should take |
 |---|---|---|
-| 1 | Clone the repo, open `README.md`, read nothing else first | — |
+| 1 | Unzip the archive, open `README.md`, read nothing else first | — |
 | 2 | Run the test suite | one command, no setup |
 | 3 | Run `python3 scripts/verify_suite.py` | one command |
 | 4 | Run the agent on one fault scenario | one command |
@@ -76,7 +76,8 @@ trying to measure.
 > wrong. It should take about 45 minutes. Please do not ask me anything while you are doing it;
 > if you have to ask, that is the finding.
 >
-> 1. Clone the repository and open `fall-2026/ashwin-t/final-project/README.md`.
+> 1. Unzip the file I sent you. Everything is in the `tracecase/` folder it makes. Open
+>    `tracecase/README.md`.
 > 2. Work down the "Running it" section in order. Stop when you are stuck for more than two
 >    minutes, write down what you expected and what happened, and move to the next command.
 > 3. Then try `docs/DEMO-SCRIPT.md`, which is the five-minute tour.
@@ -86,6 +87,13 @@ trying to measure.
 > You need Python 3.12 or newer and, for the later steps, Node 20+, Docker and about 6 GB free.
 > No API key. No account. The first six steps work with the network off.
 
+**Why a zip and not a clone.** As of 2026-12-19 the work is committed locally and not yet pushed,
+so there is no URL a stranger could clone. The archive is built with `git archive` from the
+committed tree, which means it contains exactly what the commit contains and nothing from the
+working directory — no stray files, no `node_modules`, no `service/target`, no video. The commit it
+was built from is written on the archive's filename. When the repository is pushed, the handoff
+reverts to a clone and this paragraph is what changed.
+
 **Three things I already know will bite, which I am deliberately NOT telling them in advance** —
 whether they find these from the README alone is the test:
 
@@ -93,6 +101,7 @@ whether they find these from the README alone is the test:
 |---|---|---|
 | 1 | `curl 127.0.0.1:5173` returns nothing while `localhost:5173` works. Vite binds IPv6 only. | README § Running it, the `localhost` note |
 | 2 | The adapter on 8787 does not reload. Edit `api/` and the console silently serves the old code. | same note |
+| 4 | ~~Working down the README's "Running it" block in order leaves the checkout red.~~ **Closed 2026-12-19 — this trap no longer exists.** `python3 -m agent run` writes a run folder, so running it in a checkout you keep put a 62nd folder in `evidence/runs/`; two *later* commands in the same block then failed for that reason and said nothing about it — `python3 -m unittest` failed `test_the_shipped_manifest_accounts_for_every_run_on_disk`, and `python3 scripts/make_scored_reports.py --check` called all four scored reports stale. The README said "run the replay in a disposable checkout" but printed it in the same sequential block. Now every `agent run` in the README carries `--evidence-root /tmp/tracecase-demo` and the warning names both downstream symptoms | README § Running it, the replay note |
 | 3 | ~~`docker compose up` publishes Postgres on **5432**, and the service defaults to `localhost:5432`. On a machine that already runs its own Postgres, taking the defaults connects the demo service to somebody's real database and runs `ddl-auto: update` against it.~~ **Closed 2026-12-19 — this trap no longer exists.** `docker-compose.yml` now publishes `127.0.0.1:55432` and `127.0.0.1:56379`, and `scripts/service-up.sh` **derives** `POSTGRES_URL` from `POSTGRES_PORT` and refuses a URL that disagrees with it. What remains to watch for is whether a stranger can tell *why* those ports are unusual | `service/README.md`; `docs/LIVE-SERVICE-VERIFICATION.md` |
 
 **Trap 3 was the serious one and it is now fixed in code rather than in prose.** It was found by an
@@ -156,6 +165,28 @@ cd /tmp/cleanclone/fall-2026/ashwin-t/final-project
 
 No network, no API key, no daemon, no model. Steps 7 onward in §3 were not attempted from the
 clone.
+
+### The same check against the handoff archive, 2026-12-19
+
+Run by Claude Code, in a new empty directory with `HOME` pointed at an empty one, on a `git
+archive` of the committed tree — the same archive the stranger receives. Also not a stranger run.
+
+| Command | Result |
+|---|---|
+| `python3 -m unittest` | `Ran 1047 tests` · `OK` |
+| `python3 scripts/verify_suite.py` | `OK (2 invocations, floor 200)`, 1047 bare + 1047 discover |
+| `python3 scripts/claimcheck.py` | `648 checked, 0 broken`; 13 expected files, 0 missing |
+| `python3 scripts/verify_freeze.py` | `UNCHANGED`, 19 files |
+| `python3 -m agent run --run-dir tests/fixtures/run-stale-cache-01 …` | `evidence_count: 8`, `proposal_id: pr-0001`, `exit_code: 0` |
+| `python3 -m agent tools --call rm_rf --args '{}'` | exit `2`, refused, allow-list named |
+| `python3 scripts/gate_sandbox.py show dev-stale-cache-01-live-06` | `"target": "dp-0002"`, fingerprint `1840cf23…` |
+| `python3 scripts/gate_sandbox.py release dev-stale-cache-01-live-06` | refused, `approval_spent`; `31 entries in the sandbox, 30 in the real tree` |
+| `python3 faults/generate.py --all --check` | `deterministic: 18 scenario(s) byte-identical across rebuilds` |
+| `python3 scripts/make_scored_reports.py --check` | `4 of 4 scored reports up to date` |
+
+**This pass is the only reason trap 4 above is closed.** Running the README's block in order, in
+one extraction, is what produced the two red results; a check that runs the commands in a
+convenient order would not have found it.
 
 **The gate row went through `scripts/gate_sandbox.py`, and that is now the rule.** `agent.gate
 show` appends to `evidence/approvals/gate-log.jsonl`, which is submitted evidence; a verification
