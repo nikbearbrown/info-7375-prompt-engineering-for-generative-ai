@@ -18,6 +18,13 @@ CREATE TABLE IF NOT EXISTS applies (id INTEGER PRIMARY KEY AUTOINCREMENT, attemp
 
 
 
+class NoAttempt(KeyError):
+    """An attempt id that is not in the store (A37: `show 7` printed a traceback)."""
+
+    def __str__(self):
+        return self.args[0]
+
+
 def prediction_key(predicted):
     """A prediction in a fixed order, so two equal predictions compare equal."""
     predicted = predicted or {}
@@ -36,6 +43,17 @@ class Store:
         if "protected" not in cols:  # A33: the protected list is kept here, not only in the marker
             self.db.execute("ALTER TABLE workspaces ADD COLUMN protected TEXT")
         self.db.commit()
+
+    def close(self):
+        """Close the database (A37: unclosed connections printed ResourceWarnings)."""
+        self.db.close()
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        self.close()
+        return False
 
     # workspaces
     def register_workspace(self, wid, path, fixture, spec_sha256, built_at, protected=None):
@@ -71,7 +89,7 @@ class Store:
     def attempt(self, attempt_id):
         row = self.db.execute("SELECT data FROM attempts WHERE id=?", (attempt_id,)).fetchone()
         if not row:
-            raise KeyError(f"no attempt {attempt_id}")
+            raise NoAttempt(f"no attempt {attempt_id}")
         data = json.loads(row["data"])
         data["id"] = attempt_id
         return data

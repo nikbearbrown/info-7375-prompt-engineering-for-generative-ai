@@ -40,14 +40,16 @@ Checked:      1. The loop stops by itself: INVALID after 3 unusable replies, BUD
                  every command run in a registered workspace, and (since A34) also when its marker was
                  removed (tests/test_review3_fixes.py::HookNeverPassesACommandToTheHost,
                  tests/test_review4_fixes.py::HookBlocksWhenTheMarkerIsRemoved).
-              9. 184 tests pass with Docker running (evidence/36-tests-after-readme-walk-fix.txt).
+              9. 203 tests pass with Docker running (evidence/38-tests-after-stranger-run-fixes.txt).
+             10. A stranger run: Ashwin ran it from a fresh clone on 2026-12-20, AI-assisted from setup;
+                 his six findings were checked, and A37 changed what they showed (STRANGER-RUN.md).
 
 How:          By hand: I typed approve or refuse at my own terminal for attempts 71 and 72. I re-ran the
                  October -mtime preview on my Mac on 2026-10-13 (evidence/background). I reviewed all 31
                  labels (two "no" answers changed X10 and X12) and wrote my reasons for H01 to H10. I judged
                  all 20 findings of the strict review (packet/audit-note.md section 2).
               By tests written before the code: for most changes, saved failing and then passing
-                 (evidence/00, 03, 06, 11, 15, 20, 23, 26, 28, 30, 33, 35). The exceptions are listed in packet/evidence.md
+                 (evidence/00, 03, 06, 11, 15, 20, 23, 26, 28, 30, 33, 35, 37). The exceptions are listed in packet/evidence.md
                  section 1.
               By recomputation: scripts/check_packet.py recomputes the listed counts from results.json.
               With Claude's help: Claude Code wrote all the code and tests, ran every run and drafted the
@@ -55,7 +57,9 @@ How:          By hand: I typed approve or refuse at my own terminal for attempts
 
 Not checked:  1. Any real folder. Every workspace was built by DryRun from a synthetic spec.
               2. macOS or GNU find inside DryRun: every command ran in BusyBox.
-              3. Another person at the gate, or a stranger running it. Only I approved, and only once.
+              3. Another person approving a READY attempt. Only I approved, and only once. Ashwin's
+                 stranger run typed approve only on a BLOCKED attempt, which was refused. His run was
+                 AI-assisted and not timed (STRANGER-RUN.md).
               4. Whether I read each screen with care: the record shows the decision, not my attention.
               5. The hook live after A30, A32 and A34: the changes are tested offline only.
               6. Claude Code's Edit and Write tools: the hook covers Bash only. An edited protected list in

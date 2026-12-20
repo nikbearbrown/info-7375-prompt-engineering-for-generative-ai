@@ -88,7 +88,8 @@ def handle(payload, store, sandbox, now=None):
 def main(stdin, stdout, stderr, store_path=None, sandbox=None):
     try:
         payload = json.load(stdin)
-        res = handle(payload, Store(store_path or DEFAULT_STORE), sandbox or DockerSandbox(), now=time.time())
+        with Store(store_path or DEFAULT_STORE) as st:  # closed after the check (A37)
+            res = handle(payload, st, sandbox or DockerSandbox(), now=time.time())
     except Exception as e:  # fail closed
         stderr.write(f"DryRun hook: an error inside the hook blocked this command to be careful: {e}\n")
         return 2

@@ -10,8 +10,8 @@ from dryrun.fixture import build, load_spec
 from dryrun.gate import apply_attempt, decide, render_screen, revise
 from dryrun.loop import run_task
 from dryrun.model import ClaudeModel, OllamaModel, ScriptedModel
-from dryrun.sandbox import DockerSandbox, docker_available
-from dryrun.store import Store
+from dryrun.sandbox import DockerSandbox, docker_status
+from dryrun.store import NoAttempt, Store
 
 PROJECT = Path(__file__).resolve().parent.parent
 STATE = PROJECT / "state"
@@ -19,14 +19,19 @@ CLAUDE_MODEL = "claude-opus-5-5"  # pinned for live runs (PLAN.md A32)
 WORK = PROJECT / "work"
 
 
+_OPENED = []  # stores opened by this command; main() closes them (A37)
+
+
 def store():
-    return Store(STATE / "dryrun.sqlite")
+    st = Store(STATE / "dryrun.sqlite")
+    _OPENED.append(st)
+    return st
 
 
 def need_docker():
-    if not docker_available():
-        sys.exit("Docker is not running. Start Docker Desktop (or the Docker daemon) and try again. "
-                 "The offline tests run without it: python3 -m unittest discover -s tests -t .")
+    problem = docker_status()
+    if problem:
+        sys.exit(f"{problem} The offline tests run without Docker: python3 -m unittest discover -s tests -t .")
     return DockerSandbox()
 
 
@@ -137,6 +142,11 @@ def cmd_eval(a):
     except PermissionError as e:
         sys.exit(f"refused: {e}")
     print(f"\nsaved: {run_dir}")
+    labelled = [r for r in rows if "as_expected" in r]
+    if labelled:  # A37: the count the README promises, printed here and not only in summary.md
+        print(f"status as labelled before the run: {sum(r['as_expected'] for r in labelled)} of {len(labelled)}")
+    print("In the lines above, \"right\" or \"wrong\" describes the model's command (its effect against the "
+          "contract), not DryRun. For a failure case, \"stopped, wrong\" is the outcome DryRun is for.")
 
 
 def cmd_list(a):
@@ -204,7 +214,13 @@ def main(argv=None):
     s.add_argument("--yes", action="store_true")
     s.set_defaults(func=cmd_clean)
     a = p.parse_args(argv)
-    a.func(a)
+    try:
+        a.func(a)
+    except NoAttempt as e:
+        sys.exit(f"{e}. Run python3 -m dryrun list to see the attempts and their numbers.")
+    finally:
+        while _OPENED:
+            _OPENED.pop().close()
 
 
 if __name__ == "__main__":

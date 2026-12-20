@@ -28,6 +28,7 @@ Command: `python3 -m unittest discover -s tests -t .`
 | A34: review 4 (ChatGPT) | [30](../evidence/30-review4-tests-before.txt): 9 tests, 8 failed or errored (the 9th checks that a normal approval still works) | [31](../evidence/31-tests-after-review4-fixes.txt): 179 pass |
 | A35: review 5 (ChatGPT's second look) | [33](../evidence/33-review5-tests-before.txt): 4 tests, 4 failed or errored | [34](../evidence/34-tests-after-review5-fixes.txt): 183 pass |
 | A36: found by walking the README from a clean copy | [35](../evidence/35-readme-walk-test-before.txt): 1 test, failed | [36](../evidence/36-tests-after-readme-walk-fix.txt): 184 pass |
+| A37: Ashwin's stranger run ([STRANGER-RUN.md](../STRANGER-RUN.md)) | [37](../evidence/37-stranger-run-tests-before.txt): 19 tests, 6 failed and 13 errored | [38](../evidence/38-tests-after-stranger-run-fixes.txt): 203 pass, 0 ResourceWarning lines |
 
 The 9 tests in `tests/test_sandbox_docker.py` need Docker; they skip without it. Every "after" run above had Docker running.
 

@@ -1,6 +1,6 @@
 # plan
 
-Written 2026-12-17, before any DryRun code. The full plan, its two reviews and its 20 amendments (20 when this was written; A1 to A36 now) are in [PLAN.md](../PLAN.md); this is the packet view: steps, what each depends on, the evidence each leaves, and where it stops or refuses. Drafted by Claude Code.
+Written 2026-12-17, before any DryRun code. The full plan, its two reviews and its 20 amendments (20 when this was written; A1 to A37 now) are in [PLAN.md](../PLAN.md); this is the packet view: steps, what each depends on, the evidence each leaves, and where it stops or refuses. Drafted by Claude Code.
 
 ## Steps of one task
 

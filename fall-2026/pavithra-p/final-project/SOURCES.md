@@ -10,6 +10,7 @@ What I used, what I wrote, what Claude contributed, and third-party licenses. Dr
 | A fresh Claude Code subagent | review 1 of the plan, before any code ([review/review-1-claude.md](review/review-1-claude.md)) | the same |
 | ChatGPT | review 2 of the plan, before any code ([review/review-2-chatgpt.md](review/review-2-chatgpt.md)); reviews 4 and 5 of the whole project on 2026-12-19 ([review/review-4-chatgpt.md](review/review-4-chatgpt.md), [review/review-5-chatgpt.md](review/review-5-chatgpt.md)); earlier, suggested answers to the gate questions (see below) | my own account |
 | Ollama 0.40.13, `qwen2.5:3b` | the local model in the dev and held-out runs | local, no account |
+| Ashwin Sunil Thankachan, a classmate | the stranger run on 2026-12-20 and its report ([evidence/stranger-run/](evidence/stranger-run/ashwin-report-2026-12-20.md)); his report says AI assistance was used from setup | his own Mac |
 
 ChatGPT and the gate: review 2 says the `GATE.md` it read had the answers it suggested earlier, in the same wording. I had changed my answers before pasting them into `GATE.md`; [review/responses.md](review/responses.md) records the point as disputed. The six answers in `GATE.md` are the ones I chose.
 
@@ -32,7 +33,7 @@ ChatGPT and the gate: review 2 says the `GATE.md` it read had the answers it sug
 ## What Claude Code contributed
 
 - All code in `dryrun/` and `scripts/`, and all tests in `tests/`. The tests for most changes were written and run before the code, and saved failing and passing in `evidence/`; the exceptions are listed in [packet/evidence.md](packet/evidence.md) section 1.
-- [PLAN.md](PLAN.md) v0.1 from my gate answers, and amendments A1 to A36.
+- [PLAN.md](PLAN.md) v0.1 from my gate answers, and amendments A1 to A37.
 - Drafts of the ten packet documents, apart from the lines marked as mine.
 - The fixtures, the cases and their first labels, and [cases/SCORING.md](cases/SCORING.md). I reviewed every label.
 - Pre-mortem entries P2 to P12.
@@ -40,8 +41,9 @@ ChatGPT and the gate: review 2 says the `GATE.md` it read had the answers it sug
 - Judging each point of the two plan reviews, at my request ([review/responses.md](review/responses.md)).
 - Removing my Mac's project path and username from saved evidence (replaced with `<project>`).
 - This file, the README and the link checks.
-- Claude Code organized my Frictional notes into dated entries and added the Refs lines (commit and file pointers); the experiences and wording are mine.
-- On 2026-12-18 Claude Code read the posted final-project folders of four classmates on the course repository, to compare scope. Nothing was copied from them, and their code was not run.
+- [STRANGER-RUN.md](STRANGER-RUN.md), from Ashwin's report and its own check of each of his six findings, and the A37 changes and tests that followed (2026-12-20). In return, Claude Code ran the offline checks of Ashwin's project for him, at my request, and wrote that report; it is not part of this project.
+- In FRICTIONAL.md every entry is in my own words, pasted as I sent them (spelling fixed only). Claude Code added the date headings where I had not written a date, the Refs lines (commit and file pointers), and the two lists "What I expected before each run" and "Where to find it": in those, my Expected lines and my prompts are copied word for word from the commits and my chat, and the results and pointers come from the saved files.
+- On 2026-12-18 Claude Code read the posted final-project folders of four classmates on the course repository, to compare scope. Nothing was copied from them, and their code was not run. On 2026-12-19 it read the six posted folders again, and two README ideas came from them: the sparse clone (pavan-m's stranger run found the full clone slow; yash-s's README uses a sparse clone) and a "where each required part lives" table like the one in tushar-p's README. The text and the table's contents are ours.
 
 ## Course and background material
 

@@ -58,7 +58,8 @@ class ExporterNeverDestroysTheSavedExport(unittest.TestCase):
 
     def test_a_new_export_that_fails_the_check_does_not_replace_the_saved_one(self):
         from dryrun.store import Store
-        Store(self.tmp / "state" / "dryrun.sqlite").add_attempt({"status": "READY", "request": "x"})
+        with Store(self.tmp / "state" / "dryrun.sqlite") as st:  # closed (A37)
+            st.add_attempt({"status": "READY", "request": "x"})
         run = self.tmp / "evidence" / "eval" / "dev-test-1"
         run.mkdir(parents=True)
         (run / "results.json").write_text(json.dumps({"meta": {}, "rows": [
