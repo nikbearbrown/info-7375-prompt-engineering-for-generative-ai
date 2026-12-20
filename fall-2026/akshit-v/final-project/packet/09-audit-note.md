@@ -82,6 +82,17 @@ change or report differently because of it?*
 
 Neither is a bug I can fix by tuning, and the rules are fixed now that the held-out set has been drawn and labeled.
 
+**What I report differently:**
+
+- I never report coverage on its own. Wherever coverage appears, in 07, the README and the demo, it reads: "54 of 123 with an approved board; an estimated 11 to 42 more boards missed among the other 69 (95% Wilson, 14 companies checked, 6 unknown)." Coverage still isn't correctness, and it's reported apart from APPLY precision.
+- I say plainly what MANUAL-CHECK and NETWORK mean for a company with no approved board: Jack should look for its careers page himself. The audit shows that check often finds a board, so for these companies MANUAL-CHECK is a real instruction, not a formality.
+- I record the Watershed and Coursera refusals as my errors in judgment at G1, not as SponsorScout errors.
+
+**What I don't change:**
+
+- I don't re-decide any live-3 board. Changing an approval now would change the evaluation run after the labels were committed and break replay.
+- I don't widen the name rule or add new aliases for this submission.
+
 ---
 
 ## Facts (Claude Code, from the evaluation report and the run files)
