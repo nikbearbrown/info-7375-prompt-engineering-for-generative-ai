@@ -1,6 +1,6 @@
 # 06 — Premortem
 
-> **Who wrote what.** Every answer is written by Akshit Verma, before implementation. Claude Code added the questions in *italics* on 2026-12-16.
+> **Who wrote what.** Every answer is written by Akshit Verma, before the live run. Claude Code added the questions in *italics* on 2026-12-16.
 
 *It is 21 December 2026. SponsorScout failed. The demo broke, the TA found a verdict it could not trace, or Jack was told to apply somewhere that does not sponsor. What went wrong? Write at least five failures you can actually imagine. For each one: how likely is it, how would you notice, and what will you do now to prevent it or catch it?*
 
