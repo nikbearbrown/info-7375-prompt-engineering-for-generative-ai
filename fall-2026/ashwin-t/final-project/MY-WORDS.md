@@ -411,7 +411,7 @@ the project."*
 These are the parts of the rubric that require my own participation, and that nobody may write for me.
 Tracked here so they do not get quietly absorbed.
 
-*Status column updated by Claude Code on 2026-12-19 from what is on disk. The rows' wording is
+*Status column updated by Claude Code on 2026-12-19 and again on 2026-12-20 from what is on disk. The rows' wording is
 Ashwin's and is unchanged; only the right-hand column moved, and every "done" below names the file
 that proves it.*
 
@@ -426,7 +426,7 @@ that proves it.*
 | 7 | The sign-off: what I checked, how, what I did **not** check, what I am not claiming | `SIGNOFF.md` | **done** — **SIGNED — NARROW**, 2026-12-19, with a restricted scope |
 | 8 | My own reflections in [FRICTIONAL.md](FRICTIONAL.md) | FRICTIONAL.md | **done** — both sections written 2026-12-19 in my words |
 | 9 | Confirm the premortem reads as mine | [packet/premortem.md](packet/premortem.md) | **done** — confirmed 2026-12-19, recorded above and in §6 of that file |
-| 10 | The stranger run: find a person, watch them, write what happened | [STRANGER-RUN.md](STRANGER-RUN.md) | pending (R9) |
+| 10 | The stranger run: find a person, watch them, write what happened | [STRANGER-RUN.md](STRANGER-RUN.md) | **done** -- performed 2026-12-20 by Pavithra Prasad on her own Mac, from a zip of commit `f6673363`. §4 is her account, §5 the seven changes it forced. It found a blocking defect: the suite stopped and waited for her input |
 
 **The brief (R1) was confirmed on 2026-12-19 and is recorded above.** It was not on this list when the
 list was written. R2 (row 9), R3 (row 2), R4 (row 6), R5 (row 8) and R6 (row 7) were decided the same day. Rows 3, 4 and 5 were already done.
