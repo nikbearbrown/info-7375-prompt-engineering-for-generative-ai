@@ -20,6 +20,9 @@ wrote it.)
 - Every approve / refuse / skip decision in my gate session (`evidence/22`).
 - `packet/transfer-reflection.md`.
 - The lines starting with `Me:` in `FRICTIONAL.md`.
+- My two tests in `tests/omkar.test.ts` (no AI tool wrote them; Claude ran each draft and explained
+  the type errors and the real function signatures, and checked that each test fails when the code
+  it guards is broken, `evidence/30`).
 
 ## What Claude contributed
 - 2026-12-18 — Claude Code (model: Claude Opus 5.5): summarized the assignment and course
@@ -71,6 +74,8 @@ wrote it.)
 - 2026-12-20 — On my "do end to end testing", Claude probed cases no earlier pass had tried and fixed
   four small bugs (U1–U4) test first (`tests/e2e-final-findings.test.ts`, changes in `src/cli.ts`,
   `src/reconcile.ts`, `src/contract.ts`, `eval/run-eval.ts`; `evidence/29a`–`29c`).
+- 2026-12-20 — Claude ran my two tests, explained the errors between my drafts, ran the mutation
+  check in `evidence/30`, and added `vitest.config.ts` (a 30 s test time limit for the whole suite).
 - Throughout — Claude asked me questions, pointed out gaps in my wording, and saved my answers into
   the files; I chose which suggestions to take.
 
@@ -83,9 +88,9 @@ wrote it.)
   Memo B and the sign-off are mine.
 
 ## Code contribution estimate (2026-12-20)
-About 3,300 lines of TypeScript in `src/`, `tests/`, `eval/`, `scripts/` (`wc -l`): written by Claude
-from my gate, my test list and my audit decisions. Lines typed by me: none (my two tests in
-`tests/omkar.test.ts` are still `todo`). My contribution is the design decisions in `gate/`, which the
+About 4,400 lines of TypeScript in `src/`, `tests/`, `eval/`, `scripts/` (`wc -l`): written by Claude
+from my gate, my test list and my audit decisions. Lines typed by me: the 85 lines of
+`tests/omkar.test.ts` (my two tests; Claude set up the file header and imports). My contribution is the design decisions in `gate/`, which the
 code and tests implement. No external code was copied; only the npm packages below are used.
 
 ## Third-party code and licenses

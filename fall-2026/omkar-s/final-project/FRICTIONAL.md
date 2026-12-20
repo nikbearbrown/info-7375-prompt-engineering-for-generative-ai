@@ -306,6 +306,10 @@ three audit predictions before any review; run the held-out evaluation once.
   earlier pass had tried. It found four more small bugs (U1–U4; the worst: reconcile did not notice
   a sent draft's missing outbox file) and fixed them test first (`evidence/29a`–`29c`): 149 tests pass.
 - I corrected two lines in `packet/brief.md` that were no longer true once live mode existed.
+- I wrote my two tests (`tests/omkar.test.ts`) without any AI tool. Claude ran each of my three
+  drafts and explained what failed (wrong function signatures, then type errors); the third passed.
+  Claude checked that each test fails when the code it guards is broken (`evidence/30`), and set a
+  30 s time limit for the whole suite after two of its own CLI tests timed out once each.
 
 **Claude contributed / I accepted, changed, rejected:**
 - Me: Accepted as it was: I left the bug fixes, the review rounds, the Driver's seat section, the pointer in my reflection, and the end-to-end testing alone. Everything looked solid and matched what we actually did.

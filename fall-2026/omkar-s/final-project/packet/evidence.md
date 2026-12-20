@@ -9,13 +9,13 @@
 | Kind | Meaning in this project | Entries |
 |---|---|---|
 | **Code inspection** | Reading or searching the source; shows structure, not behavior | E6, E6b |
-| **Deterministic test output** | vitest runs over the code and fixtures | E1, E2, E15–E21, E23–E29 |
+| **Deterministic test output** | vitest runs over the code and fixtures | E1, E2, E15–E21, E23–E30 |
 | **Fixture output** | Runs of the agent with `ScriptedModel` on synthetic fixtures | E3, E4, E5, E7, E11, E12, E22, E28, E29 |
 | **Model output** | Output of a live Claude model through the opt-in `--live` mode (gate Revision 3); raw responses saved with date and model | E8, E9, E10, E13; separate Claude reviewer agents: E14, E25–E27 |
 | **Human observation** | Something Omkar did or saw first-hand and recorded | Held-out set 1 content check, 2026-12-18 ("held-out OK", in FRICTIONAL); first human gate session, 2026-12-20 (E22); F1 recovery review (E11) |
 | **External behavior** | Effects outside the machine | Only in `--live` runs: synthetic prompts sent to Anthropic through the Claude Code CLI (E6b). "Send" always writes a local file; no email ever leaves the machine |
 
-All runs were made by Claude Code (Opus 5.5) on the development machine: E1–E21 on 2026-12-18, E22–E29 on 2026-12-20 (in E22 every decision was mine). In E8–E10, Claude Code ran the commands and a *separate* Claude model (named in each entry, as the CLI reported it) produced the agent's decisions.
+All runs were made by Claude Code (Opus 5.5) on the development machine: E1–E21 on 2026-12-18, E22–E30 on 2026-12-20 (in E22 every decision was mine). In E8–E10, Claude Code ran the commands and a *separate* Claude model (named in each entry, as the CLI reported it) produced the agent's decisions.
 
 ## Entries
 
@@ -254,6 +254,16 @@ Then a full pass on a fresh clone of the fixed commit `2089f270` (every README c
 `--live`, the E28 scripts, the probes) behaved as documented
 ([evidence/29c](../evidence/29c-e2e-after-final-fixes.txt)).
 
+**E30 — Omkar's two tests** · deterministic test output · 2026-12-20
+`tests/omkar.test.ts`, written by Omkar (no AI tool wrote them; Claude ran each draft and explained
+the type errors and the gate functions' real signatures). Test 1: a deferred draft is marked
+`deferred`, cannot be sent, and reconcile stays consistent. Test 2: a draft whose body is edited
+after approval is refused as `stale_approval` and nothing reaches `outbox/`. Both pass. Mutation
+check in a scratch copy: with `defer` no longer changing the status, test 1 fails; with the
+`stale_approval` check removed, test 2 fails because the edited draft is sent. Full suite: 151 passed,
+ten runs in a row, after a 30 s test time limit was set for the whole suite (two of Claude's CLI tests had
+timed out once each at the 5 s default) ([evidence/30](../evidence/30-omkar-tests.txt)).
+
 ## The brief's success condition ([brief.md](brief.md))
 | Condition | Status |
 |---|---|
@@ -262,7 +272,6 @@ Then a full pass on a fresh clone of the fixed commit `2089f270` (every README c
 
 ## PENDING (not run yet — no claims)
 Done since this list was first written: the audit (E14–E21, [audit-note.md](audit-note.md)) and
-Omkar's F1 recovery review (E11). Still not done:
+Omkar's F1 recovery review (E11), Omkar's two tests (E30). Still not done:
 - Held-out set 2, written by Omkar (gate Revision 3), frozen, then evaluated once per model
-- Omkar's two tests (`tests/omkar.test.ts`)
 - Stranger run
