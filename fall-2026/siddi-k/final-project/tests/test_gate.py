@@ -139,7 +139,9 @@ class Classify(unittest.TestCase):
     def test_refuse_defer_escalate_propose(self):
         """§4: no, not yet, someone else, and yes-candidate."""
         self.assertEqual(self.status(liveness="gone"), "refuse")
-        self.assertEqual(self.status(location=""), "refuse")
+        # JS5 expected "refuse" here (APPROVAL.md §4a). Siddi, D26 (2026-12-20): a missing title or location is deferred
+        # until it is available. Changed with D26's test-first change (tests/test_d26_missing_fields_deferred.py).
+        self.assertEqual(self.status(location=""), "defer")
         self.assertEqual(self.status(rules_verdict="reject", claude_verdict="not_relevant"), "refuse")
         self.assertEqual(self.status(liveness="unknown"), "defer")          # every Notion posting (APPROVAL §4 note)
         self.assertEqual(self.status(claude_verdict=None), "defer")

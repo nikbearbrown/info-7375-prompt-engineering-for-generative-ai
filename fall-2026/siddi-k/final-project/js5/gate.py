@@ -48,12 +48,18 @@ def _iso(t: datetime) -> str:
 
 
 def classify(item: dict, cfg: dict) -> tuple[str, str]:
-    """One candidate -> (status, reason). Order: missing fields, dead, both judges no, authorization, unknown
-    liveness, a missing verdict, then agreement or Siddi's rule for a split verdict."""
-    if not item.get("title") or not item.get("location"):
-        return "refuse", "missing required field (title or location)"                       # §4a
+    """One candidate -> (status, reason). Order: dead, missing fields, both judges no, authorization, unknown
+    liveness, a missing verdict, then agreement or Siddi's rule for a split verdict.
+
+    Siddi, D26: "Missing title or location: I prefer deferral because incomplete information doesn't necessarily make
+    a posting unsuitable. It should be reconsidered when the missing information becomes available." (JS5 refused it,
+    APPROVAL.md §4a.) A posting confirmed gone is still refused first."""
     if item.get("liveness") == "gone":
         return "refuse", "confirmed dead: no longer an available opportunity"                 # §4a, §5 dead
+    missing = [f for f in ("title", "location") if not item.get(f)]
+    if missing:                                                                                # D26 item 1
+        return "defer", (f"missing required field ({' and '.join(missing)}): deferred until it is available, then "
+                         "reconsidered (D26)")
     rules, claude = item.get("rules_verdict"), item.get("claude_verdict")
     if rules is not None and claude is not None and rules != "keep" and claude != "relevant":
         return "refuse", "both judges say it does not fit Jordan"                             # §4a

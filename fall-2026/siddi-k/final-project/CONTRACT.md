@@ -22,6 +22,9 @@ implementation. Four of its statements are out of date:
 - Commit hashes in the text below that were written before 2026-12-19 21:15 ET predate the history cleanup (D12).
   The freeze commit `b010a97e` named below is now `4f0bd54f`; every old → new hash is in
   [evidence/HISTORY-SANITIZED.md](evidence/HISTORY-SANITIZED.md).
+- One JS5 baseline assertion changed by Siddi's decision: in `tests/test_gate.py`
+  `Classify.test_refuse_defer_escalate_propose`, an empty location now expects "defer", not "refuse" (D26,
+  2026-12-20; the comment beside it keeps JS5's expectation).
 - The descriptions in the tables below cover the 83 contract tests only. The tests added since are listed by name and
   commit in the inventory; what each checks is in its file's docstring and in
   [evidence/implementation/ISSUES.md](evidence/implementation/ISSUES.md).
@@ -383,6 +386,7 @@ Built by `python tests/contract_inventory.py` from the test files and git; check
 | `tests/test_contract_d6_premortem.py` | 8 | 0 | 8 | 0 |
 | `tests/test_contract_d7_evalset.py` | 21 | 0 | 21 | 0 |
 | `tests/test_contract_inventory.py` | 2 | 0 | 0 | 2 |
+| `tests/test_d26_missing_fields_deferred.py` | 7 | 0 | 0 | 7 |
 | `tests/test_fingerprint_check.py` | 6 | 6 | 0 | 0 |
 | `tests/test_gate.py` | 18 | 18 | 0 | 0 |
 | `tests/test_location_gate.py` | 5 | 0 | 0 | 5 |
@@ -404,7 +408,7 @@ Built by `python tests/contract_inventory.py` from the test files and git; check
 | `tests/test_review_f8_not_recorded.py` | 7 | 0 | 0 | 7 |
 | `tests/test_seeded_separation.py` | 4 | 0 | 0 | 4 |
 | `tests/test_years_gate.py` | 9 | 9 | 0 | 0 |
-| **Total** | **211** | **37** | **83** | **91** |
+| **Total** | **218** | **37** | **83** | **98** |
 
 Tests added after implementation began, with the commit that first added each (date, ET):
 
@@ -414,6 +418,13 @@ Tests added after implementation began, with the commit that first added each (d
 | `test_contract_d5_permissions.py` | `TestD5NoWayToSendOrContact.test_the_independent_check_starts_only_ssh_keygen_verify` | `c18e3138 12-19 19:18` |
 | `test_contract_inventory.py` | `TheContractInventoryMatchesTheTestFiles.test_every_test_file_and_every_added_test_is_in_the_inventory` | `a5e7fe1f 12-20 06:56` |
 | `test_contract_inventory.py` | `TheContractInventoryMatchesTheTestFiles.test_the_83_contract_tests_from_before_implementation_are_counted_apart` | `a5e7fe1f 12-20 06:56` |
+| `test_d26_missing_fields_deferred.py` | `MissingTitleOrLocationIsDeferred.test_a_missing_title_is_deferred_not_refused` | `e26a1824 12-20 08:53` |
+| `test_d26_missing_fields_deferred.py` | `MissingTitleOrLocationIsDeferred.test_a_missing_location_is_deferred_not_refused` | `e26a1824 12-20 08:53` |
+| `test_d26_missing_fields_deferred.py` | `MissingTitleOrLocationIsDeferred.test_a_posting_confirmed_gone_is_still_refused` | `e26a1824 12-20 08:53` |
+| `test_d26_missing_fields_deferred.py` | `MissingTitleOrLocationIsDeferred.test_once_the_location_arrives_it_can_be_proposed_under_a_new_fingerprint` | `e26a1824 12-20 08:53` |
+| `test_d26_missing_fields_deferred.py` | `TheOtherThreeD26DecisionsKeepTheCode.test_unknown_liveness_with_both_judges_rejecting_is_refused` | `e26a1824 12-20 08:53` |
+| `test_d26_missing_fields_deferred.py` | `TheOtherThreeD26DecisionsKeepTheCode.test_work_authorization_wording_is_escalated` | `e26a1824 12-20 08:53` |
+| `test_d26_missing_fields_deferred.py` | `TheOtherThreeD26DecisionsKeepTheCode.test_missing_history_reads_not_recorded` | `e26a1824 12-20 08:53` |
 | `test_location_gate.py` | `StateCodeFollowedByANote.test_each_passes_the_location_gate_in_the_agents_filter` | `4ed99010 12-19 21:19` |
 | `test_location_gate.py` | `StateCodeFollowedByANote.test_v1_2_rejected_all_of_them` | `4ed99010 12-19 21:19` |
 | `test_location_gate.py` | `NotesDoNotMakeAPlaceUS.test_each_keeps_its_result` | `4ed99010 12-19 21:19` |
