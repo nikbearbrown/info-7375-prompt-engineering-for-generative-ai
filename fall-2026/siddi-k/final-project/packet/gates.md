@@ -36,6 +36,32 @@ invalidate it." ([D4](../DECISIONS.md "expects: ### D4 · Approval check"))
 
 No real proposal has been approved, so no real shortlist has been released.
 
+## Deferral in the code, against Siddi's D25 §5
+
+How `js5/gate.py` `classify` decides, in order ([js5/gate.py](../js5/gate.py "expects: def classify")):
+1. missing title or location: refuse;
+2. confirmed gone: refuse;
+3. both judges say no: refuse;
+4. work-authorization or legal wording: escalate;
+5. liveness not confirmed: defer;
+6. a verdict missing: defer;
+7. both judges yes: propose;
+8. judges disagree: Siddi's rule, defer.
+
+Matches D25 §5:
+- unknown liveness, a split verdict or a missing verdict defers;
+- a new check time alone is not new evidence;
+- a field an earlier run never recorded is shown as "not recorded";
+- a posting deferred only for the review budget comes back next run;
+- confirmed gone is refused;
+- an eligible posting needs a fresh approval under the new fingerprint.
+
+Differs, noted by Claude on 2026-12-20 for Siddi to decide, and not changed:
+- a posting missing its title or location is refused, not deferred (JS5 APPROVAL.md §4a);
+- a posting with unknown liveness that both judges reject is refused, not deferred;
+- work-authorization or legal wording is escalated, a JS5 rule (REGISTER.md §5) that D25 §5 does not mention;
+- the display says "not recorded" where D25 says "unavailable".
+
 ## Other gates Siddi held
 
 - **The labels:** Siddi labelled all 20 evaluation postings before implementation (D9, D10)

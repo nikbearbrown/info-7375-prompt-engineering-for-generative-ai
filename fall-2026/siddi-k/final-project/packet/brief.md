@@ -13,24 +13,34 @@ The system watches three public job boards for a fictional job-seeker, Jordan Le
 approves, refuses, defers, escalates or revokes it with a signature from Siddi's own key. It never applies, emails,
 messages or logs in.
 
-**Who owns it.** Siddi: "I am the project owner, and I decide what the agent is allowed to do. I am the only person
-authorized to approve a shortlist" ([REGISTER.md §2, JS5](../inherited/REGISTER.md "expects: ## 2. Owners")). For the
-final project the approval is a signature only Siddi can make
-([D4](../DECISIONS.md "expects: ### D4 · Approval check")).
+**Who owns it.** Siddi, for the final project ([DECISIONS.md D25](../DECISIONS.md "expects: ## D25 · 2026-12-20, 08:10 ET"), §2, pasted, verbatim):
 
-**Who is affected.** Jordan is fictional; recruiters or hiring managers named in public postings are not contacted, and
-anyone included incorrectly can ask Siddi for a correction
-([REGISTER.md §4](../inherited/REGISTER.md "expects: ## 4. People")). Posting text and the synthetic persona go to
-Anthropic with every Claude judgment
-([REGISTER.md §1, correction 1](../inherited/REGISTER.md "expects: I will include Anthropic as an external data recipient")).
+> I remain the owner and final decision-maker for this system. I am responsible for defining Jordan's requirements, reviewing proposals, approving or refusing releases and deciding which risks are acceptable. I retain exclusive control of my private signing key.
+
+The approval is a signature only Siddi can make ([D4](../DECISIONS.md "expects: ### D4 · Approval check")). JS5's
+wording stays as it was in [REGISTER.md §2](../inherited/REGISTER.md "expects: ## 2. Owners").
+
+**Who is affected.** Siddi ([DECISIONS.md D25](../DECISIONS.md "expects: ## D25 · 2026-12-20, 08:10 ET"), §4, verbatim):
+
+> Jordan remains a fictional persona. The system uses public job postings and synthetic evaluation data. I acknowledge that public postings may contain information about recruiters or other individuals, and that posting information is sent to Anthropic for evaluation.
+>
+> I remain responsible for protecting personal information, reviewing incorrect classifications and providing a way to report and correct inaccurate results.
+
+JS5's wording: [REGISTER.md §4](../inherited/REGISTER.md "expects: ## 4. People"); the data sent to Anthropic:
+[REGISTER.md §1, correction 1](../inherited/REGISTER.md "expects: I will include Anthropic as an external data recipient").
 
 **What success looks like.** Siddi, D7: "This time, I want to measure how well the agent identifies suitable
 opportunities and how often it incorrectly rejects them"
 ([D7](../DECISIONS.md "expects: how often it incorrectly rejects them")). What was measured, and what the sample can
 and cannot show: [evidence.md](evidence.md "expects: # evidence") and [eval/README.md](../eval/README.md "expects: Evaluation sets").
 
-**What it is not for.** Siddi, D5: "It should never submit applications or contact anyone"
-([D5](../DECISIONS.md "expects: ### D5 · Permissions")); and
+**What it is not for.** Siddi ([DECISIONS.md D25](../DECISIONS.md "expects: ## D25 · 2026-12-20, 08:10 ET"), §3, verbatim):
+
+> I confirm the original restrictions from JS5. The agent must never submit applications, contact recruiters, access unauthorized websites or personal credentials, modify historical evidence, expand its own permissions or bypass my approval.
+>
+> It must also never reuse an approval for a different proposal or release a posting whose current content cannot be verified against what I approved.
+
+Also D5 ([D5](../DECISIONS.md "expects: ### D5 · Permissions")) and JS5's
 [REGISTER.md §3](../inherited/REGISTER.md "expects: ## 3. Never").
 
 **What would make it inappropriate.** Siddi, 2026-12-20 07:23 ET ([DECISIONS.md D24](../DECISIONS.md "expects: ## D24 · 2026-12-20, 07:23 ET"), item 1, pasted, verbatim):
@@ -38,9 +48,17 @@ and cannot show: [evidence.md](evidence.md "expects: # evidence") and [eval/READ
 > I would consider this system inappropriate if it started submitting applications, contacting recruiters, accessing private information or making final career decisions without my approval.
 > I also wouldn't use it to determine someone's employability, visa eligibility or qualifications. My evaluation showed that suitable opportunities can be overlooked and irrelevant postings can pass both judges. I would only use it as a supervised job-search assistant.
 
-*Open for Siddi:* REGISTER.md is JS5's (2026-12-13). Siddi, D24 item 2: "I want to retain the original principles
-regarding ownership, prohibited actions, affected people and human accountability. However, the deferral policy
-should reflect the new reconsideration mechanism." Siddi asked to see §2–§5 beside the current policies before
-recording a final confirmation, so it is not confirmed yet.
+**When a posting is deferred.** Siddi's final deferral policy ([DECISIONS.md D25](../DECISIONS.md "expects: ## D25 · 2026-12-20, 08:10 ET"), §5, verbatim):
+
+> I want a posting deferred whenever its liveness is unknown, the two judges disagree or the available evidence is insufficient.
+>
+> A deferred posting should be reconsidered during a fresh run when meaningful new evidence becomes available. I want to see the original reason for deferral, what changed and the updated verdicts before making a decision.
+>
+> A new timestamp alone doesn't qualify as new evidence. Missing historical information should be identified as unavailable. Postings deferred solely because the review budget was exhausted can return during the next run.
+>
+> If uncertainty remains, the posting stays deferred. If it is confirmed gone, it is refused. If it becomes eligible for the shortlist, it requires fresh approval.
+
+How the gate applies it, and where it differs (noted by Claude for Siddi on 2026-12-20, not changed):
+[gates.md](gates.md "expects: Deferral in the code").
 
 Next: [data-boundary.md](data-boundary.md "expects: # data-boundary").

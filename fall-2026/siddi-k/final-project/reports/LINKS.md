@@ -49,16 +49,21 @@ Documents: 17 (packet/action-surface-map.md, packet/artifact.md, packet/audit-no
 | packet/audit-note.md | evidence/implementation/ISSUES.md | `../evidence/implementation/ISSUES.md` | OK | target contains the expected text |
 | packet/brief.md | DECISIONS.md D1 | `../DECISIONS.md` | OK | target contains the expected text |
 | packet/brief.md | persona | `../data/persona_resume.json` | OK | target contains the expected text |
-| packet/brief.md | REGISTER.md §2, JS5 | `../inherited/REGISTER.md` | OK | target contains the expected text |
+| packet/brief.md | DECISIONS.md D25 | `../DECISIONS.md` | OK | target contains the expected text |
 | packet/brief.md | D4 | `../DECISIONS.md` | OK | target contains the expected text |
+| packet/brief.md | REGISTER.md §2 | `../inherited/REGISTER.md` | OK | target contains the expected text |
+| packet/brief.md | DECISIONS.md D25 | `../DECISIONS.md` | OK | target contains the expected text |
 | packet/brief.md | REGISTER.md §4 | `../inherited/REGISTER.md` | OK | target contains the expected text |
 | packet/brief.md | REGISTER.md §1, correction 1 | `../inherited/REGISTER.md` | OK | target contains the expected text |
 | packet/brief.md | D7 | `../DECISIONS.md` | OK | target contains the expected text |
 | packet/brief.md | evidence.md | `evidence.md` | OK | target contains the expected text |
 | packet/brief.md | eval/README.md | `../eval/README.md` | OK | target contains the expected text |
+| packet/brief.md | DECISIONS.md D25 | `../DECISIONS.md` | OK | target contains the expected text |
 | packet/brief.md | D5 | `../DECISIONS.md` | OK | target contains the expected text |
 | packet/brief.md | REGISTER.md §3 | `../inherited/REGISTER.md` | OK | target contains the expected text |
 | packet/brief.md | DECISIONS.md D24 | `../DECISIONS.md` | OK | target contains the expected text |
+| packet/brief.md | DECISIONS.md D25 | `../DECISIONS.md` | OK | target contains the expected text |
+| packet/brief.md | gates.md | `gates.md` | OK | target contains the expected text |
 | packet/brief.md | data-boundary.md | `data-boundary.md` | OK | target contains the expected text |
 | packet/data-boundary.md | REGISTER.md §1 and its corrections | `../inherited/REGISTER.md` | OK | target contains the expected text |
 | packet/data-boundary.md | PROVENANCE | `../data/js3-day1/PROVENANCE.md` | OK | target contains the expected text |
@@ -85,6 +90,7 @@ Documents: 17 (packet/action-surface-map.md, packet/artifact.md, packet/audit-no
 | packet/gates.md | approvals.jsonl | `../evidence/approvals/approvals.jsonl` | OK | target contains the expected text |
 | packet/gates.md | D18 | `../DECISIONS.md` | OK | target contains the expected text |
 | packet/gates.md | D19 | `../DECISIONS.md` | OK | target contains the expected text |
+| packet/gates.md | js5/gate.py | `../js5/gate.py` | OK | target contains the expected text |
 | packet/gates.md | eval/README.md | `../eval/README.md` | OK | target contains the expected text |
 | packet/gates.md | premortem.md | `premortem.md` | OK | target contains the expected text |
 | packet/plan.md | inherited/PLAN.md | `../inherited/PLAN.md` | OK | target contains the expected text |
@@ -140,4 +146,4 @@ Documents: 17 (packet/action-surface-map.md, packet/artifact.md, packet/audit-no
 | eval/README.md | DECISIONS.md | `../DECISIONS.md` | EXISTS | target exists |
 | evidence/controlled-failure/README.md | CONTROLLED-FAILURE.md | `../../CONTROLLED-FAILURE.md` | EXISTS | target exists |
 
-Totals: EXISTS 12, OK 121
+Totals: EXISTS 12, OK 127
