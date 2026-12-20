@@ -9,33 +9,33 @@
   "run": [
     {
       "cmd": "python3 sourcecheck.py load data/dev_inbox.json",
-      "source": "README.md:73"
+      "source": "README.md:82"
     },
     {
       "cmd": "python3 sourcecheck.py run --budget 10 --replay fixtures/claude_live",
-      "source": "README.md:74"
+      "source": "README.md:83"
     },
     {
       "cmd": "python3 sourcecheck.py queue",
-      "source": "README.md:75"
+      "source": "README.md:84"
     },
     {
       "cmd": "python3 sourcecheck.py show DV2",
-      "source": "README.md:76"
+      "source": "README.md:85"
     },
     {
       "cmd": "python3 sourcecheck.py outbox",
-      "source": "README.md:77"
+      "source": "README.md:86"
     }
   ],
   "test": [
     {
       "cmd": "python3 -I -m unittest discover -s tests -t . -v",
-      "source": "README.md:115"
+      "source": "README.md:139"
     },
     {
       "cmd": "python3 -I scripts/mutations.py",
-      "source": "README.md:116"
+      "source": "README.md:140"
     }
   ]
 }

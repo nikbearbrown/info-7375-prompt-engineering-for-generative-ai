@@ -1,6 +1,6 @@
 # Source Check for Support AI
 
-**Purpose.** Source Check checks a support chatbot's policy answer against the company's current policy documents before the answer reaches the customer, and holds it for a human when it can't find support. (From my October brief, [PROJECT-BRIEF.md](../final-project-film/PROJECT-BRIEF.md), 2026-10-14.)
+**Purpose.** Source Check checks a support chatbot's policy answer against the company's current policy documents before the answer reaches the customer, and holds it for a human when it can't find support. The current brief is [packet/brief.md](packet/brief.md). (This purpose line is from my October brief, 2026-10-14, kept in my earlier folder `final-project-film/`.)
 
 Mayank Bhadrasen · INFO 7375 Final Project · Python 3.9+, standard library only · Claude (through `claude -p`) is the only model.
 
@@ -65,6 +65,15 @@ cd info-7375-prompt-engineering-for-generative-ai/fall-2026/mayank-b/final-proje
 python3 --version
 ```
 
+This clones the whole course repository, with every student's folder, not just this project. To download only this folder, use a sparse checkout instead:
+
+```sh
+git clone --filter=blob:none --sparse https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai.git
+cd info-7375-prompt-engineering-for-generative-ai
+git sparse-checkout set fall-2026/mayank-b/final-project
+cd fall-2026/mayank-b/final-project
+```
+
 Live extraction also needs a signed-in [Claude Code](https://claude.com/claude-code) (`claude -p`). Everything else runs offline.
 
 ## Usage
@@ -77,17 +86,32 @@ python3 sourcecheck.py show DV2
 python3 sourcecheck.py outbox
 ```
 
+`--budget 10` is the most answers this run will process. It replaces the 50-answer cap for this one run. The other caps in [config/run.json](config/run.json) still apply: 100 Claude calls, $15 and 15 minutes. The run ends at whichever comes first, or when the inbox is empty, as it does here with 8 drafts.
+
 `--replay` uses real Claude replies saved on 2026-12-20, with no network. To call Claude now, use `run --budget 10 --live` instead. Each reply is saved to `fixtures/claude_live/` with its time and the cost `claude -p` reported. On 2026-12-20 that was 8 calls for $1.424, about $0.18 per call.
 
-Reviewer commands (the reviewer id must be on [config/reviewers.json](config/reviewers.json); `claude`, `claude-code` and `support-bot` are always refused):
+Reviewer commands. The reviewer id must be on [config/reviewers.json](config/reviewers.json). For this demo that means `sup-ana` (a synthetic supervisor) or `sup-mayank` (me). `claude`, `claude-code` and `support-bot` are always refused. Run `show` first and copy the confirm code from the screen.
 
 ```sh
-python3 sourcecheck.py decide DV2 reject --as sup-ana --code <code from show> --reason "after-travel claim is wrong"
-python3 sourcecheck.py decide DV7 approve --as sup-ana --code <code from show> --reason "..."
-python3 sourcecheck.py release <decision id printed by decide>
+python3 sourcecheck.py decide DV2 reject --as sup-ana --code <code from show DV2> --reason "after-travel claim is wrong"
+python3 sourcecheck.py decide DV8 approve --as sup-ana --code <code from show DV8> --reason "booking date checked in the booking system"
+python3 sourcecheck.py release <decision id printed by the approve>
+```
+
+- **reject** sends the fallback line ("A member of our team will follow up with you.") straight away and opens a human reply case. There is nothing to release afterwards; run `outbox` to see it.
+- **approve** sends nothing by itself. `release` sends it, and `release` is only for approvals. It rebuilds the screen and sends only if nothing changed, within one hour, once.
+- **Why DV8 is the approve example:** its text is correct ("within 90 days of purchase"). It was held only because the ticket record has no booking date. A supervisor who checks the booking date in the airline's own booking system can approve it. Approving DV2 or DV7 would send a wrong promise.
+- **edit** (`--text "new draft"`) puts the new text back in the inbox for the next run. **defer** keeps it in the queue with a reason.
+
+Two more commands:
+
+```sh
 python3 sourcecheck.py sweep
 python3 sourcecheck.py restart --as sup-mayank --rule-fired "<the rule in the stop log>" --looked-at "..." --cause "... or unknown" --changed "..." --why-safe "..."
 ```
+
+- **sweep** sends the fallback line for anything held longer than 24 hours, including an edited draft still waiting in the inbox. Run it on a schedule, for example hourly.
+- **restart** is only needed after a stop rule fired (for example "first 6 answers all HOLD"). Only an operator on [config/operators.json](config/operators.json) can restart, which in this demo is `sup-mayank`. They must write the five-part note. Hitting a cap is not a stop and needs no restart.
 
 To start again from an empty state, delete the `state/` folder.
 
@@ -116,10 +140,10 @@ python3 -I -m unittest discover -s tests -t . -v
 python3 -I scripts/mutations.py
 ```
 
-- The tests were written from my decisions before the code they test. Commits FP-CP2 and FP-CP6 show them failing first; those runs are saved in `evidence/`.
-- `scripts/mutations.py` breaks the code 53 ways on purpose and expects the tests to catch every break. Where a rule has two layers, one mutation breaks both and its name says so.
+- The tests were written from my decisions before the code they test. Commits 76726a46 (FP-CP2) and 7f0155df (FP-CP6) show them failing first; those runs are saved in `evidence/`. Every commit message carries a checkpoint label like FP-CP2; `git log --grep FP-CP2` finds it.
+- `scripts/mutations.py` breaks the code 53 ways on purpose and expects the tests to catch every break. It runs the whole suite once per break, so it takes a minute or two, with a line printed per break (73 seconds on my Mac). When every break is caught, the last line is `53/53 mutations caught`. Where a rule has two layers, one mutation breaks both and its name says so.
 - `tests/test_after_mutation.py` was written after the code, because two of those breaks first went unnoticed. The file says so.
-- `tests/test_review_fixes.py` holds the tests for my verdicts on the independent review (D14), written before the fixes (FP-CP31). One test in it was added after the fix, because mutation M38 survived; the test says so. `scripts/test_targets.py` shows that the three tests the review flagged (#14) now fail on code that breaks their rule, and that the old versions did not.
+- `tests/test_review_fixes.py` holds the tests for my verdicts on the independent review (D14), written before the fixes (d9dbe71c, FP-CP31). One test in it was added after the fix, because mutation M38 survived; the test says so. `scripts/test_targets.py` shows that the three tests the review flagged (#14) now fail on code that breaks their rule, and that the old versions did not.
 
 ## Known limits
 
