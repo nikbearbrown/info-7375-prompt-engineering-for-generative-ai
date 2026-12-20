@@ -26,6 +26,20 @@ from js4 import policy
 from . import gate, proposal, signing
 
 APPROVALS = "evidence/approvals/approvals.jsonl"
+# Siddi, D17: "Keep all seeded evidence separate from the real proposals and approval records." A seeded proposal
+# (one with a `_seeded_change` label) has its own register and release folder; the gate reads only the register of
+# the proposal's kind, so a seeded record is never even read for a real proposal.
+SEEDED_REGISTER = "evidence/controlled-failure/approvals"
+
+
+def _register(prop: dict) -> Path:
+    """The folder holding approval records and decided snapshots for this kind of proposal."""
+    return Path(SEEDED_REGISTER) if gate.is_seeded(prop) else Path(APPROVALS).parent
+
+
+def _release_base(prop: dict, run_id: str) -> Path:
+    """Where release writes its recheck and released files: never the real run folder for a seeded proposal."""
+    return Path("evidence") / "controlled-failure" / run_id if gate.is_seeded(prop) else Path("runs") / run_id / "js5"
 
 
 def _cfg() -> dict:
@@ -40,8 +54,9 @@ def _gate_cfg(cfg: dict) -> dict:
 def _record(rec: dict, prop: dict, proposal_file: str) -> None:
     """Append a decision to the approval log (append-only) and keep the decided evidence beside it, once."""
     rec["proposal_file"] = proposal_file
-    policy.append_line(APPROVALS, json.dumps(rec, ensure_ascii=False))
-    snap = policy.ROOT / "evidence" / "approvals" / f"{rec['fingerprint']}.json"
+    reg = _register(prop)
+    policy.append_line(reg / "approvals.jsonl", json.dumps(rec, ensure_ascii=False))
+    snap = policy.ROOT / reg / f"{rec['fingerprint']}.json"
     if not snap.exists():
         policy.write_new(snap, (json.dumps(prop, indent=1, ensure_ascii=False) + "\n").encode("utf-8"))
 
@@ -51,14 +66,15 @@ def _load(run_id: str, path: str | None) -> dict:
     return json.loads(policy.check_read(p).read_text(encoding="utf-8"))
 
 
-def _records() -> list[dict]:
+def _records(prop: dict) -> list[dict]:
     """The approval log as written. Records from before the `seeded` field existed (12:48Z and 13:54Z on 2026-12-13)
     are not rewritten; their kind is read from the `_seeded_change` label inside the snapshot of what was approved."""
-    p = policy.ROOT / APPROVALS
+    reg = policy.ROOT / _register(prop)
+    p = reg / "approvals.jsonl"
     recs = [json.loads(x) for x in p.read_text(encoding="utf-8").splitlines() if x.strip()] if p.exists() else []
     for r in recs:
         if "seeded" not in r:
-            snap = policy.ROOT / "evidence" / "approvals" / f"{r['fingerprint']}.json"
+            snap = reg / f"{r['fingerprint']}.json"
             r["seeded"] = gate.is_seeded(json.loads(snap.read_text(encoding="utf-8"))) if snap.exists() else None
     return recs
 
@@ -235,7 +251,7 @@ def main(argv=None) -> int:
     # existed only in a unit test (reviewer finding 4, evidence/audit/reviewer-findings.md).
     sources = json.loads(policy.check_read("config/sources.json").read_text(encoding="utf-8"))
     in_scope = [f"{b['board']}:{b['system']}" for b in sources["boards"]]
-    counts, why = gate.approval_counts(_records(), prop, _gate_cfg(cfg), boards_in_scope=in_scope)
+    counts, why = gate.approval_counts(_records(prop), prop, _gate_cfg(cfg), boards_in_scope=in_scope)
     print(("APPROVAL COUNTS: " if counts else "NO VALID APPROVAL: ") + " | ".join(why))
     if a.cmd == "check":
         return 0 if counts else 1
@@ -246,7 +262,7 @@ def main(argv=None) -> int:
     now = gate._now()
     # Reviewer finding 1 (Siddi, ~21:35 ET): look at the boards again immediately before releasing.
     from . import recheck as rc
-    rdir = Path("runs") / a.run_id / "js5" / f"release-recheck-{now.strftime('%Y%m%dT%H%M%SZ')}"
+    rdir = _release_base(prop, a.run_id) / f"release-recheck-{now.strftime('%Y%m%dT%H%M%SZ')}"
     recs, list_errors = rc.recheck(prop, policy.check_write(rdir))
     blockers = gate.release_blockers(recs)
     policy.write_bytes(rdir / "recheck.json", (json.dumps({"at": gate._iso(now), "fingerprint": fp, "records": recs,
@@ -262,7 +278,7 @@ def main(argv=None) -> int:
            "approved": why[0], "liveness_rechecked": rdir.as_posix() + "/recheck.json",
            "shortlist": [x for x in prop["items"] if x["key"] in prop["shortlist"]]}
     # Siddi's recovery decision 1 (CONTROLLED-FAILURE.md): every release is its own file and none is ever overwritten.
-    rel = Path("runs") / a.run_id / "js5" / f"released-{fp[:12]}-{now.strftime('%Y%m%dT%H%M%SZ')}.json"
+    rel = _release_base(prop, a.run_id) / f"released-{fp[:12]}-{now.strftime('%Y%m%dT%H%M%SZ')}.json"
     real = policy.check_write(rel)
     if not write_new(real, (json.dumps(out, indent=1, ensure_ascii=False) + "\n").encode("utf-8")):
         print(f"release refused: {rel.as_posix()} already exists, and an earlier release is never overwritten")

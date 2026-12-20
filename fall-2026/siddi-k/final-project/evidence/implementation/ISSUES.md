@@ -670,3 +670,37 @@ screenshot):
   They are redacted in the saved copy.
 - The terminal output printed by ssh-keygen shows the Windows short path. It
   appears only on Siddi's screen and is redacted in the transcription.
+
+## 20 · 23:05–23:15 ET · seeded evidence kept separate (D17), test first
+
+Siddi, D17: "Keep all seeded evidence separate from the real proposals and
+approval records. ... No seeded approval should authorize a real release."
+
+**The conflict:** the code didn't do that. `sign` and `hold` appended every
+record, seeded or real, to `evidence/approvals/approvals.jsonl`, and
+`release` wrote into `runs/<run>/js5/`. Seeded records were only *marked*
+(`seeded: true`). The gate already refused to let a seeded approval
+authorize a real proposal (D4 tests), but the records shared one log.
+
+**Test first:** `tests/test_seeded_separation.py` (4 tests). On the code as it
+was, 3 failed, including "a seeded record reached the real approval log", and
+the real-register test passed. Saved as
+`17-seeded-separation-test-before-change.txt`; commit `794c9764`.
+
+**Change** (`js5/__main__.py`):
+- A proposal with a `_seeded_change` label records into
+  `evidence/controlled-failure/approvals/` (log and snapshots).
+- Its release recheck and released files go to
+  `evidence/controlled-failure/<run>/`.
+- The gate reads only the register of the proposal's kind.
+- The independent checker is unchanged; it is pointed at a register with
+  `--approvals` and `--snapshots`.
+
+**After** (`18-seeded-separation-after.txt`): 4 of 4 pass; full suite 130
+tests OK (126 + 4). `python -m js5 check 2026-12-20T02-52-00Z` still reads the
+real log: "no approve decision for this run", exit 1.
+
+**Effect on the held-out record:** `js5/__main__.py` now differs from the hash
+in `heldout-implementation-record-20261219T214004.json`. The held-out run
+happened before this change and used `evalset.py`, not this file's gate
+commands.

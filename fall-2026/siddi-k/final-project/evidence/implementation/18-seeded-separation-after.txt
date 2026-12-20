@@ -1,0 +1,23 @@
+# Seeded-separation change (D17): after
+# when: 2026-12-19 23:08:54 EST   commit before: 794c9764
+
+## python -m unittest discover -s tests -p test_seeded_separation.py -v
+test_a_real_record_stays_in_the_real_register (test_seeded_separation.SeededEvidenceIsSeparate.test_a_real_record_stays_in_the_real_register) ... ok
+test_a_seeded_record_goes_to_the_controlled_failure_register_only (test_seeded_separation.SeededEvidenceIsSeparate.test_a_seeded_record_goes_to_the_controlled_failure_register_only) ... ok
+test_a_seeded_release_is_written_outside_the_real_run_folder (test_seeded_separation.SeededEvidenceIsSeparate.test_a_seeded_release_is_written_outside_the_real_run_folder) ... ok
+test_the_gate_reads_only_the_register_of_the_proposals_kind (test_seeded_separation.SeededEvidenceIsSeparate.test_the_gate_reads_only_the_register_of_the_proposals_kind) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.102s
+
+OK
+
+## python -m unittest discover -s tests
+----------------------------------------------------------------------
+Ran 130 tests in 62.359s
+
+OK
+
+## python -m js5 check 2026-12-20T02-52-00Z   (the real proposal still reads the real register)
+NO VALID APPROVAL: no approve decision for this run
+exit 1
