@@ -308,6 +308,8 @@ three audit predictions before any review; run the held-out evaluation once.
 - I corrected two lines in `packet/brief.md` that were no longer true once live mode existed.
 
 **Claude contributed / I accepted, changed, rejected:**
-- ✍️ YOU
+- Me: Accepted as it was: I left the bug fixes, the review rounds, the Driver's seat section, the pointer in my reflection, and the end-to-end testing alone. Everything looked solid and matched what we actually did.
+- Me: Asked to change: I rewrote the two outdated lines in packet/brief.md (lines 25 and 32) in my own words so they actually match the live runs and where the project landed. I left "Nothing else leaves my machine" and the decision pointer in my reflection just as they were.
+- Me: Rejected or unsure about: Still feels a bit weird having those 20 accidental live calls and a few fixes go in after I'd already signed. It all checks out on paper, I just wish I'd caught it before signing off.
 
 **Next step:** stranger run, demo recording, then the final push and the Canvas zip.
