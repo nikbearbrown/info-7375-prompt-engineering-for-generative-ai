@@ -385,8 +385,9 @@ Built by `python tests/contract_inventory.py` from the test files and git; check
 | `tests/test_location_gate.py` | 5 | 0 | 0 | 5 |
 | `tests/test_release_recheck.py` | 4 | 4 | 0 | 0 |
 | `tests/test_review_f10a_key_check.py` | 5 | 0 | 0 | 5 |
+| `tests/test_review_f10b_no_agent_signing.py` | 3 | 0 | 0 | 3 |
 | `tests/test_review_f11_naive_times.py` | 5 | 0 | 0 | 5 |
-| `tests/test_review_f12_store_recovery.py` | 5 | 0 | 0 | 5 |
+| `tests/test_review_f12_store_recovery.py` | 6 | 0 | 0 | 6 |
 | `tests/test_review_f13_code_hashes.py` | 5 | 0 | 0 | 5 |
 | `tests/test_review_f1_release_text.py` | 5 | 0 | 0 | 5 |
 | `tests/test_review_f2_legacy_revoke.py` | 4 | 0 | 0 | 4 |
@@ -400,7 +401,7 @@ Built by `python tests/contract_inventory.py` from the test files and git; check
 | `tests/test_review_f8_not_recorded.py` | 7 | 0 | 0 | 7 |
 | `tests/test_seeded_separation.py` | 4 | 0 | 0 | 4 |
 | `tests/test_years_gate.py` | 9 | 9 | 0 | 0 |
-| **Total** | **207** | **37** | **83** | **87** |
+| **Total** | **211** | **37** | **83** | **91** |
 
 Tests added after implementation began, with the commit that first added each (date, ET):
 
@@ -420,6 +421,9 @@ Tests added after implementation began, with the commit that first added each (d
 | `test_review_f10a_key_check.py` | `OnlyARealPassphraseAnswerCounts.test_a_file_that_is_not_a_key_is_refused` | `ab21f956 12-20 04:21` |
 | `test_review_f10a_key_check.py` | `OnlyARealPassphraseAnswerCounts.test_a_public_key_file_is_refused` | `ab21f956 12-20 04:21` |
 | `test_review_f10a_key_check.py` | `SignRefusesWithAClearReason.test_sign_with_a_key_it_cannot_judge_refuses_and_never_signs` | `ab21f956 12-20 04:21` |
+| `test_review_f10b_no_agent_signing.py` | `TheSigningCallReachesNoAgent.test_ssh_keygen_sign_is_given_a_socket_that_does_not_exist` | `7fe38f90 12-20 07:26` |
+| `test_review_f10b_no_agent_signing.py` | `AKeyHeldByAnAgentStillNeedsItsPassphrase.test_without_the_passphrase_nothing_is_signed` | `7fe38f90 12-20 07:26` |
+| `test_review_f10b_no_agent_signing.py` | `AKeyHeldByAnAgentStillNeedsItsPassphrase.test_with_the_passphrase_it_signs` | `7fe38f90 12-20 07:26` |
 | `test_review_f11_naive_times.py` | `ATimeWithoutATimezoneIsRefusedWithAReason.test_an_unsigned_hold_without_a_timezone_holds_with_a_reason` | `5988ddfc 12-20 06:48` |
 | `test_review_f11_naive_times.py` | `ATimeWithoutATimezoneIsRefusedWithAReason.test_a_signed_approval_without_a_timezone_does_not_count_and_says_why` | `5988ddfc 12-20 06:48` |
 | `test_review_f11_naive_times.py` | `ATimeWithoutATimezoneIsRefusedWithAReason.test_a_proposal_created_without_a_timezone_says_so` | `5988ddfc 12-20 06:48` |
@@ -429,6 +433,7 @@ Tests added after implementation began, with the commit that first added each (d
 | `test_review_f12_store_recovery.py` | `AnInterruptedWriteIsRecoveredOnlyWhenIdentical.test_the_same_write_again_completes_it_with_the_existing_snapshot` | `2111a556 12-20 07:06` |
 | `test_review_f12_store_recovery.py` | `AnInterruptedWriteIsRecoveredOnlyWhenIdentical.test_a_recovery_is_logged` | `2111a556 12-20 07:06` |
 | `test_review_f12_store_recovery.py` | `AnInterruptedWriteIsRecoveredOnlyWhenIdentical.test_a_different_write_stops_safely_with_a_reason` | `2111a556 12-20 07:06` |
+| `test_review_f12_store_recovery.py` | `AnInterruptedWriteIsRecoveredOnlyWhenIdentical.test_a_different_writer_is_a_difference_so_recovery_stops` | `5e4f18a1 12-20 07:27` |
 | `test_review_f12_store_recovery.py` | `AnInterruptedWriteIsRecoveredOnlyWhenIdentical.test_an_ordinary_write_is_unchanged` | `2111a556 12-20 07:06` |
 | `test_review_f13_code_hashes.py` | `FinalRunsRecordTheAgentsCode.test_a_final_run_records_every_python_source_file_of_the_agent` | `cafc85cf 12-20 07:01` |
 | `test_review_f13_code_hashes.py` | `FinalRunsRecordTheAgentsCode.test_a_run_after_a_code_change_is_flagged_and_names_the_file` | `cafc85cf 12-20 07:01` |
