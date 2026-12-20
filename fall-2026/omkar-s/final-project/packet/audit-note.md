@@ -174,7 +174,22 @@ before ([evidence/27a](../evidence/27a-review3-tests-fail-before-fix.txt)) and p
 
 Three review rounds each found new problems, fewer and smaller each time. **This does not show the
 code is free of bugs**; it shows what these checks found and what was done about each. After the third round, an end-to-end
-rerun on a fresh copy of the final code behaved as documented ([evidence/28](../evidence/28-e2e-after-review3.txt)).
+rerun on a fresh copy of the code behaved as documented ([evidence/28](../evidence/28-e2e-after-review3.txt)).
+
+**Final probe (Claude, 2026-12-20, on my instruction "do end to end testing"):** cases no earlier
+pass had tried. Fixed test first ([evidence/29a](../evidence/29a-final-probe-tests-fail-before-fix.txt) →
+[29b](../evidence/29b-final-probe-tests-pass-after-fix.txt)); then a full pass on a fresh clone of the
+fixed code behaved as documented ([evidence/29c](../evidence/29c-e2e-after-final-fixes.txt)).
+
+| # | Severity (Claude's) | Problem | Claude's action |
+|---|---|---|---|
+| U1 | med | Reconcile said "consistent" when a sent draft's `outbox/` file had been deleted | **Fixed:** new `sentWithoutOutbox` list; any entry makes the run not consistent (exit 3) |
+| U2 | low | `npm run eval -- --set bogus` crashed with a stack trace | **Fixed:** one-line error |
+| U3 | low | Unknown or misspelled options were ignored, e.g. `--max-step 3` ran the full 20 steps | **Fixed:** `run`, `gate`, `reconcile` and `eval` refuse an unknown option before touching anything |
+| U4 | low | An approver name could contain a line break or invisible characters, so a record could read as someone else's approval | **Fixed:** such a name is refused, on the command line and at the review prompt |
+
+Seen and left as they are (safe, not bugs): an upper-case or space-padded hash is refused as a
+mismatch; approving then deferring cancels the approval; a refused draft cannot be approved.
 
 **Incident while testing:** before the test for E2 had a guard, its first run reached live mode
 through that very bug and made **20 real calls to `claude-sonnet-5-5`** (2026-12-20, 07:51–07:53

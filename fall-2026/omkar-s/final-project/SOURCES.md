@@ -68,6 +68,9 @@ wrote it.)
   Claude corrected the mismatches in its own text (the ones in my text are left for me), reran the
   end-to-end check on the final code (`evidence/28`), and compiled the README "Driver's seat" section
   and the labelled pointer at the end of `packet/transfer-reflection.md`.
+- 2026-12-20 — On my "do end to end testing", Claude probed cases no earlier pass had tried and fixed
+  four small bugs (U1–U4) test first (`tests/e2e-final-findings.test.ts`, changes in `src/cli.ts`,
+  `src/reconcile.ts`, `src/contract.ts`, `eval/run-eval.ts`; `evidence/29a`–`29c`).
 - Throughout — Claude asked me questions, pointed out gaps in my wording, and saved my answers into
   the files; I chose which suggestions to take.
 

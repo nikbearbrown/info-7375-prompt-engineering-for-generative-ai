@@ -9,13 +9,13 @@
 | Kind | Meaning in this project | Entries |
 |---|---|---|
 | **Code inspection** | Reading or searching the source; shows structure, not behavior | E6, E6b |
-| **Deterministic test output** | vitest runs over the code and fixtures | E1, E2, E15–E21, E23–E28 |
-| **Fixture output** | Runs of the agent with `ScriptedModel` on synthetic fixtures | E3, E4, E5, E7, E11, E12, E22, E28 |
+| **Deterministic test output** | vitest runs over the code and fixtures | E1, E2, E15–E21, E23–E29 |
+| **Fixture output** | Runs of the agent with `ScriptedModel` on synthetic fixtures | E3, E4, E5, E7, E11, E12, E22, E28, E29 |
 | **Model output** | Output of a live Claude model through the opt-in `--live` mode (gate Revision 3); raw responses saved with date and model | E8, E9, E10, E13; separate Claude reviewer agents: E14, E25–E27 |
 | **Human observation** | Something Omkar did or saw first-hand and recorded | Held-out set 1 content check, 2026-12-18 ("held-out OK", in FRICTIONAL); first human gate session, 2026-12-20 (E22); F1 recovery review (E11) |
 | **External behavior** | Effects outside the machine | Only in `--live` runs: synthetic prompts sent to Anthropic through the Claude Code CLI (E6b). "Send" always writes a local file; no email ever leaves the machine |
 
-All runs were made by Claude Code (Opus 5.5) on the development machine: E1–E21 on 2026-12-18, E22–E28 on 2026-12-20 (in E22 every decision was mine). In E8–E10, Claude Code ran the commands and a *separate* Claude model (named in each entry, as the CLI reported it) produced the agent's decisions.
+All runs were made by Claude Code (Opus 5.5) on the development machine: E1–E21 on 2026-12-18, E22–E29 on 2026-12-20 (in E22 every decision was mine). In E8–E10, Claude Code ran the commands and a *separate* Claude model (named in each entry, as the CLI reported it) produced the agent's decisions.
 
 ## Entries
 
@@ -240,6 +240,19 @@ refused with no file written outside `outbox/`; the oversized email was quaranti
 without blocking the next run; a second gate command was refused while a review was open; a lock
 left by a dead process was reported; F1 and F2 were quarantined with no `outbox/`; dev 20/20;
 `Tests 138 passed | 2 todo (140)`.
+
+**E29 — Final probe of untried cases, fixes, and a full pass on a fresh clone** · fixture output + deterministic test output · 2026-12-20
+Claude ran new probes on a fresh `git clone` of `e5cc516f` (no state, odd mailboxes, step-limit
+edges, a deleted outbox file, odd approver names and hashes, approve-then-defer, refuse-then-approve,
+unknown options). Four were wrong (U1–U4 in [audit-note.md](audit-note.md)): reconcile said
+consistent when a sent draft's outbox file was missing; `eval --set bogus` crashed with a stack trace;
+misspelled options were ignored (`--max-step 3` ran 20 steps); an approver name could hold a line
+break or invisible characters. Their tests failed before the fix
+([evidence/29a](../evidence/29a-final-probe-tests-fail-before-fix.txt)) and pass after it
+([evidence/29b](../evidence/29b-final-probe-tests-pass-after-fix.txt)): `Tests 149 passed | 2 todo (151)`.
+Then a full pass on a fresh clone of the fixed commit `2089f270` (every README command except
+`--live`, the E28 scripts, the probes) behaved as documented
+([evidence/29c](../evidence/29c-e2e-after-final-fixes.txt)).
 
 ## The brief's success condition ([brief.md](brief.md))
 | Condition | Status |
