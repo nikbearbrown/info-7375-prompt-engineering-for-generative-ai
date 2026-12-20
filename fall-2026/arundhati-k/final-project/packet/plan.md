@@ -105,13 +105,13 @@ An ambiguous employer does not stop the entire run. The agent marks that posting
 * Approval fingerprint: If the sponsor result changes after approval, the previous approval should no longer be valid.
 
 > **Which draft counts:** draft 2 (my choice, "I'd use draft 2 as the base", 2026-12-19 15:26 EST). A later rewording I sent the same afternoon is not used.
-> **Built vs to build** (added by Claude Code; code inspection in [evidence/logs/01-plan-claims-vs-code-2026-12-19.md](../evidence/logs/01-plan-claims-vs-code-2026-12-19.md "NOT BUILT")): the 3-request limit, allow-listed hosts, 10 per sitting, 24 h expiry and the live/text checks at act already exist (JS5 code). The sponsor-check step, the 25-lookup budget, the `no employer` skip, the `record found` validation and the sponsor part of the fingerprint check are the build.
+> **Built vs to build** (added by Claude Code; code inspection in [evidence/logs/01-plan-claims-vs-code-2026-12-19.md](../evidence/logs/01-plan-claims-vs-code-2026-12-19.md)): the 3-request limit, allow-listed hosts, 10 per sitting, 24 h expiry and the live/text checks at act already exist (JS5 code). The sponsor-check step, the 25-lookup budget, the `no employer` skip, the `record found` validation and the sponsor part of the fingerprint check are the build.
 
 ## Revisions
 
 ### 2026-12-19 15:26 EST — draft 2 revised after the code check (my text, pasted verbatim by Claude Code)
 
-This revision replaces draft 2's points 1–6 where they differ; it matches [the code inspection](../evidence/logs/01-plan-claims-vs-code-2026-12-19.md "NOT BUILT").
+This revision replaces draft 2's points 1–6 where they differ; it matches [the code inspection](../evidence/logs/01-plan-claims-vs-code-2026-12-19.md).
 
 ### 1. Sponsor check
 The sponsor matcher is in the `sponsor/` folder, but it is not yet connected to the agent. The planned integration will check each distinct employer after filtering. It should return one of three results: `record found`, `unknown`, or `needs a person`. An ambiguous match should never be selected automatically.

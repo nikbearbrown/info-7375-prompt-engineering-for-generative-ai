@@ -91,6 +91,8 @@ def measure(name, repo, commit, subdir, license_) -> dict:
             target = copy / path.relative_to(project)
             lines = target.read_text(encoding="utf-8", errors="replace").split("\n")
             # change it on the line the scanner found it, not the first match in the file
+            if f'"{r.name}"' not in lines[r.line - 1]:
+                continue   # read through a constant declared on another line
             lines[r.line - 1] = lines[r.line - 1].replace(f'"{r.name}"', f'"{wrong}"', 1)
             target.write_text("\n".join(lines), encoding="utf-8")
             state = Agent(copy, Path(tmp) / "out-p").run()

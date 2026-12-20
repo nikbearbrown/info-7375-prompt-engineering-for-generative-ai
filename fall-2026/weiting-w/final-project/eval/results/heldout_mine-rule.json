@@ -10,7 +10,10 @@
     "unexpected_findings": 0,
     "clean_cases_with_a_false_positive": 0,
     "clean_cases": 2,
-    "failed_ids": []
+    "failed_ids": [],
+    "fixes_given_and_right": 5,
+    "fixes_given_and_wrong": 0,
+    "suggestions_rejected_by_verifier": 0
   },
   "results": [
     {
@@ -22,6 +25,7 @@
       "missed": [],
       "unexpected": [],
       "findings_outside_case_file": [],
+      "got": [],
       "rejected_suggestions": []
     },
     {
@@ -33,6 +37,7 @@
       "missed": [],
       "unexpected": [],
       "findings_outside_case_file": [],
+      "got": [],
       "rejected_suggestions": []
     },
     {
@@ -44,6 +49,14 @@
       "missed": [],
       "unexpected": [],
       "findings_outside_case_file": [],
+      "got": [
+        [
+          "animator_param",
+          "Speeed",
+          "error",
+          "Speed"
+        ]
+      ],
       "rejected_suggestions": []
     },
     {
@@ -55,6 +68,14 @@
       "missed": [],
       "unexpected": [],
       "findings_outside_case_file": [],
+      "got": [
+        [
+          "shader_prop",
+          "_OutlineWidht",
+          "error",
+          "_OutlineWidth"
+        ]
+      ],
       "rejected_suggestions": []
     },
     {
@@ -66,6 +87,14 @@
       "missed": [],
       "unexpected": [],
       "findings_outside_case_file": [],
+      "got": [
+        [
+          "tag",
+          "Pickpu",
+          "error",
+          "Pickup"
+        ]
+      ],
       "rejected_suggestions": []
     },
     {
@@ -77,6 +106,14 @@
       "missed": [],
       "unexpected": [],
       "findings_outside_case_file": [],
+      "got": [
+        [
+          "input_action",
+          "Firre",
+          "error",
+          "Fire"
+        ]
+      ],
       "rejected_suggestions": []
     },
     {
@@ -88,6 +125,20 @@
       "missed": [],
       "unexpected": [],
       "findings_outside_case_file": [],
+      "got": [
+        [
+          "layer",
+          "Checkpoint",
+          "error",
+          null
+        ],
+        [
+          "animator_param",
+          "IsGroundedd",
+          "error",
+          "IsGrounded"
+        ]
+      ],
       "rejected_suggestions": []
     },
     {
@@ -99,6 +150,14 @@
       "missed": [],
       "unexpected": [],
       "findings_outside_case_file": [],
+      "got": [
+        [
+          "animator_param",
+          "\"Hit\" + n",
+          "unverifiable",
+          null
+        ]
+      ],
       "rejected_suggestions": []
     }
   ]

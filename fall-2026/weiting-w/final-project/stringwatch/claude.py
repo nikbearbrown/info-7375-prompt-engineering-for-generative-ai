@@ -13,11 +13,29 @@ from __future__ import annotations
 
 import json
 import os
+import urllib.error
 import urllib.request
 
 from .policy import Policy
 
 API_URL = "https://api.anthropic.com/v1/messages"
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    """Review finding 9: urllib follows redirects and copies the headers, key included,
+    to the new host, which the Policy never checked. A redirect is now an error."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise urllib.error.HTTPError(req.full_url, code,
+                                     f"redirect to {newurl} refused", headers, fp)
+
+
+_OPENER = urllib.request.build_opener(_NoRedirect)
+
+
+def urlopen(req, timeout: float):
+    """Every model request goes through here: the URL the Policy checked is the only one."""
+    return _OPENER.open(req, timeout=timeout)
 MODEL = os.environ.get("STRINGWATCH_MODEL", "claude-sonnet-5-5")
 
 SYSTEM = (
@@ -51,7 +69,7 @@ def ask(policy: Policy, items: list[dict], g1_approved: bool, timeout: float = 6
     req = urllib.request.Request(url, data=body, method="POST", headers={
         "x-api-key": key, "anthropic-version": "2023-06-01",
         "content-type": "application/json"})
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
+    with urlopen(req, timeout=timeout) as resp:
         data = json.loads(resp.read().decode("utf-8"))
     text = "".join(b.get("text", "") for b in data.get("content", []))
     return parse_answer(text), f"[stop_reason={data.get('stop_reason')}] {text}"

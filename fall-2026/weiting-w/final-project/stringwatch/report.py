@@ -11,9 +11,24 @@ from .policy import POLICY_VERSION, Policy
 PUBLIC_FIELDS = ("file", "line", "kind", "name", "verdict", "fix")
 
 
-def g2_payload(findings: list[dict]) -> list[dict]:
-    """What the reviewer decides on: each finding as the report states it."""
-    return [{k: f[k] for k in PUBLIC_FIELDS} for f in findings]
+def g2_payload(report: dict) -> dict:
+    """What the reviewer decides on: the findings, and what the run covered.
+
+    Review finding 1: the fingerprint used to cover only the findings, so an empty list
+    had the same fingerprint for every project, and an approval of one clean run could
+    mark a different, partial run as reviewed. Now the project, the exit, and the lists
+    of what was and was not checked are part of what is approved.
+    """
+    return {
+        "project": report["project"],
+        "exit": report["exit"],
+        "partial": report["partial"],
+        "scripts_checked": report["scripts_checked"],
+        "scripts_not_checked": report["scripts_not_checked"],
+        "calls_not_checked": report["skipped"],
+        "index_unreadable": report["index_unreadable"],
+        "findings": [{k: f[k] for k in PUBLIC_FIELDS} for f in report["findings"]],
+    }
 
 
 def write_report(agent) -> dict:
@@ -22,6 +37,7 @@ def write_report(agent) -> dict:
     report = {
         "stringwatch_version": VERSION,
         "policy_version": POLICY_VERSION,
+        "project": agent.project.name,
         "suggester": agent.suggester,
         "exit": s.exit or "done",
         "exit_detail": s.exit_detail,
@@ -38,7 +54,8 @@ def write_report(agent) -> dict:
     agent.policy.write_text(agent.out / "report.json",
                             json.dumps(report, indent=2, ensure_ascii=False) + "\n")
     fp = gate.write_request(agent.policy, agent.out, "G2",
-                            "mark these findings as reviewed", g2_payload(s.findings))
+                            "mark this run's findings and coverage as reviewed",
+                            g2_payload(report))
     agent.policy.write_text(agent.out / "report.md", render_md(report, None, "pending"))
     return {"findings": len(s.findings), "g2_fingerprint": fp}
 
@@ -67,13 +84,17 @@ def render_md(report: dict, record: dict | None, review_state: str) -> str:
                   "|---|---|---|---|---|"]
         for f in report["findings"]:
             fix = f["fix"] if f["fix"] else "(no single answer)" if f["verdict"] == "error" else ""
+            if f["fix"] and f.get("suggested_by") not in (None, "rule"):
+                # review finding 11: a model's pick has no distance limit; say whose it is
+                fix += f" (from {f['suggested_by']}; check it)"
             lines.append(f"| {f['file']}:{f['line']} | {f['kind']} | `{f['name']}` | "
                          f"{f['verdict']} | {fix} |")
     if report.get("skipped"):
         lines += ["", "## Calls not checked", "",
-                  "The object's type could not be worked out, so these were not guessed:", ""]
+                  "These calls were found but their names could not be read, so they were "
+                  "not checked:", ""]
         for k in report["skipped"]:
-            lines.append(f"- {k['file']}:{k['line']} `{k['name']}`")
+            lines.append(f"- {k['file']}:{k['line']} `{k['name']}`: {k['why']}")
     rejected = [f for f in report["findings"] if "rejected_suggestion" in f]
     if rejected:
         lines += ["", "## Suggestions the verifier rejected", ""]
@@ -88,6 +109,6 @@ def review(project: Path, out: Path) -> str:
     """Re-render report.md with the G2 state checked against the report as it is now."""
     policy = Policy(Path(project).resolve(), Path(out).resolve())
     report = json.loads((Path(out) / "report.json").read_text(encoding="utf-8"))
-    state, record = gate.status(Path(out), "G2", g2_payload(report["findings"]))
+    state, record = gate.status(Path(out), "G2", g2_payload(report))
     policy.write_text(Path(out) / "report.md", render_md(report, record, state))
     return state
