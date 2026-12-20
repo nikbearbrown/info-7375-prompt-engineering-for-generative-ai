@@ -27,6 +27,47 @@ for Jack but that the signed title rule rejects; the development APPLY-TAILOR fo
 If yes: what did you predict they would find, what did they find (their words, saved unchanged, with the date), and
 which findings do you judge genuine? If no: say so, and say what that leaves unchecked.*
 
+### My prediction (written before the review)
+
+#### What I expect the reviewer to find
+
+- **The labels and the code share an author.** In 07-evidence and CONTRACT §9, it will say I wrote both the rules and the held-out labels, so APPLY precision measures agreement with my own reading, not correctness.
+- **The APPLY sample is too small.** In 07-evidence, it will say the APPLY count behind the pass line is too small to support "works": either "cannot judge", or a pass whose Wilson interval is too wide to mean much.
+- **The controlled failure changed company.** In CONTROLLED_FAILURE.md §2, it will flag the switch from the development set to Extend, a held-out company, as a change to the plan. It will ask whether the held-out evaluation was affected, even though I explain why it wasn't.
+- **Rule 7 never fires.** In CONTRACT §3.1, it will say rule 4 already gives NETWORK whenever there's no approved board, so rule 7 can never decide anything.
+- **The gates rest on my word.** In 05-gates and the sign-off, it will say nothing shows that the 84 G1 decisions were made by me. The TTY check proves only that the terminal was interactive.
+
+#### Which finding I expect to be the most serious
+
+Finding 1. The pass line is the one place the evaluation can say no. If the same person writes the rules and the labels, a "no" becomes less likely. Every other finding is about wording, scope or process. This one goes to whether my main result means anything.
+
+#### What I expect it won't find, or can't check
+
+The reviewer sees only the documents: no code, run files, git history or web. So it can't check:
+
+- whether the code enforces what the contract says (the allow-lists, the TTY check, the masking);
+- whether the SHA-256s, commit hashes and counts I cite are real;
+- whether the labels were really committed before stage 3;
+- whether replay actually gives done.
+
+Weak spots it can't see from the documents:
+
+- In pass 1 of labeling, I marked rows "no" in bulk with title filters (Senior, Manager, Sales…). That mirrors the code's title rule almost exactly, which makes finding 1 worse than the documents show.
+- I made most G1 decisions in long sittings, which raises the chance of a wrong board approval (premortem row 7).
+
+#### How I'll judge whether my prediction held
+
+- **Hit:** the same issue in the same document or section.
+- **Half-hit:** the same kind of issue in a different place.
+- **Miss:** anything I predicted that it doesn't raise.
+
+I'll count hits, half-hits and misses, and list every finding I didn't predict.
+
+What would surprise me:
+
+- It says nothing about the labels or the sample size.
+- It finds a contradiction between two documents that I didn't foresee, such as counts that don't add up across the packet (the 153 verdicts against 123 + 30), or a link that doesn't say what the linking text claims.
+
 ## 5. The gap account: what this audit could never reach
 
 *What could neither the audit nor the evaluation detect? Think about boards on ATSs other than Greenhouse, Lever and
