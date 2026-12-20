@@ -8,11 +8,11 @@ The October pitch described the concept. This implementation adds a production-g
 
 ## Demo recording
 
-- File name: Demo.mov
-- Link: https://drive.google.com/file/d/14Owkeav_I4Pd6HbyS-OPtH1fx_beMiQX/view?usp=sharing
-- SHA-256: c03d9668d3088e5d64ef7bd6f28eb5af5bbe5950356fd720974b2final_projectd45e3ab37e7
+- File name: Final_Project_Demo_Edited.mp4
+- Link: https://drive.google.com/file/d/1uaE5qyRkOAwJTOxVnC1m7P20X30KBp4q/view?usp=sharing
+- SHA-256: f4195910f12c27c7ac4af2f372deb615e7f76fd33dfe3610ab8aab70674e3244
 
-The recording is kept out of GitHub. The script is [`DEMO_SCRIPT.md`](DEMO_SCRIPT.md).
+This is an edit of my original narrated screen recording: pauses removed, terminal output zoomed and outlined, explanatory slides added, captions added. The narration is my own voice, unchanged in wording and order. The recording is kept out of GitHub. The script is [`DEMO_SCRIPT.md`](DEMO_SCRIPT.md).
 
 ## Stranger run
 
