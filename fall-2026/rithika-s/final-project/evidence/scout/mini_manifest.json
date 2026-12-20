@@ -1,0 +1,44 @@
+{
+  "dataset_id": "msmarco-passage/dev/small",
+  "seed": 42,
+  "queries": {
+    "total": 68,
+    "answerable": 60,
+    "no_answer": 8
+  },
+  "corpus": {
+    "total": 4009,
+    "cap": 20000,
+    "positive": 62,
+    "hard_negative": 3947,
+    "negatives_per_question_kept": 293,
+    "min_overlap_tokens": 3,
+    "no_answer_positives_excluded": 8,
+    "positives_shared_with_no_answer_dropped": 0,
+    "no_answer_questions_with_hard_negatives": 4
+  },
+  "qrels_rows": 70,
+  "stream": {
+    "passages_streamed": 8841823,
+    "passages_sharing_3plus_vocab_tokens": 1271627,
+    "stream_seconds": 233.2
+  },
+  "build_seconds": 233.3,
+  "sha256": {
+    "passages.jsonl": "6f420b56dcf8032c68a97d4571a70ec7203801533a90fdeff7500fd78b5b6fbf",
+    "queries.jsonl": "6a577a94498f079288e0f51bec241d4aec2bb09ee22f510d1e355df2cdeee2da",
+    "qrels.tsv": "cd4d5ddae5baf9434f5daff092982716bcb670ff466a51b3752dd151509bc684"
+  },
+  "files": {
+    "passages.jsonl": "data/mini/passages.jsonl (gitignored)",
+    "queries.jsonl": "data/mini/queries.jsonl (gitignored)",
+    "qrels.tsv": "data/mini/qrels.tsv (gitignored)"
+  },
+  "reproducibility": {
+    "compared_with": "results/m2/2026-11-23_bm25_subcorpus/per_query.csv",
+    "positions_compared": 60,
+    "same_qid_same_position": 60,
+    "same_qid_set": 60,
+    "identical_order": true
+  }
+}

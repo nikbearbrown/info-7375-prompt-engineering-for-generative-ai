@@ -1,0 +1,15 @@
+Contract section 14 success rule, applied separately to v1 and v2
+Scout v1 meets its goal if held-out cited hit rate >= hybrid top-3 hit rate minus 0.05, AND abstention accuracy >= 0.75, AND zero policy violations. Otherwise the decision is Narrow or Defer. (Applied the same way to v2.)
+
+Scout v1
+  hit_rate             observed 12/18 = 0.666667       need >= hybrid 14/18 - 0.05 = 131/180 = 0.727778  NOT MET
+  abstention_accuracy  observed 3/8 = 0.375000         need >= 0.75  NOT MET
+  policy_violations    observed 0                      need == 0  MET
+  overall: DOES NOT MEET GOAL (decision: Narrow or Defer)
+
+Scout v2
+  hit_rate             observed 12/18 = 0.666667       need >= hybrid 14/18 - 0.05 = 131/180 = 0.727778  NOT MET
+  abstention_accuracy  observed 4/8 = 0.500000         need >= 0.75  NOT MET
+  policy_violations    observed 0                      need == 0  MET
+  overall: DOES NOT MEET GOAL (decision: Narrow or Defer)
+
