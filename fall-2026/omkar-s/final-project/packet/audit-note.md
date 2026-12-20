@@ -150,13 +150,16 @@ What would change my mind: if the stranger run fails, if someone finds another w
 
 **Decision (mine): narrow.**
 
-It's fine as a tightly scoped, human gated drafting tool where I'm checking every action not for broad or unattended runs. We still have unverified live cost caps, simple phishing/ID rules, no stranger run yet, and held-out numbers from before the F1–F17 fixes.
+It's fine as a small drafting tool where I'm still checking every action myself definitely not for broad or unattended use. Live mode still doesn't have a real cost cap, the phishing and ID checks are pretty basic, nobody else has tried running it yet, and the held-out numbers are from before we fixed F1–F17. Beyond the small batch of test emails we actually ran, I can't say it holds up.
 
-## Sign-off — ✍️ YOU
-- **Checked:**
-- **How:**
-- **Not checked:**
-- **Not claiming:**
-- **Cleared by:**
-- **Verbs:** <!-- the exact verbs you are willing to sign: e.g. "ran", "observed", "reviewed" — not "verified" for what you did not verify -->
-- **Signed or withheld:** <!-- your name and date, or "withheld" and why -->
+## Sign-off
+
+Written by me on 2026-12-20.
+
+* Checked: My gate session (evidence/22), held out set 1 ("held-out OK"), the F1–F17 findings, and the predictions check.
+* How: Ran the gate in my terminal and went through the outputs, drafts, and evidence files (14–23b).
+* Not checked: I didn't read every line of code, didn't watch every live run, and haven't done held-out set 2 or the stranger run.
+* Not claiming: Not saying this is safe on a real inbox, catches every injection, or has a real live cost cap.
+* Cleared by: The read-only reviewer agent (evidence/14). No stranger has run it yet.
+* Verbs: Ran, observed, reviewed, read.
+* Signed: Omkar Salian, 2026-12-20
