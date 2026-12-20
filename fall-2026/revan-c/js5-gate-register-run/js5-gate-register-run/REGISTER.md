@@ -1,0 +1,19 @@
+# 02 · Data boundary and AI-use register
+
+I control the policy, access, review and deletion. Anyone spotting a problem can call a pause. The operator quits immediately and only I can restart after checking the source and rebuilding the proposal. The [replay](ACTIONS.md) stays local. AI review and publication are separate disclosures.
+
+|Data and provenance|Class|Where and lifecycle|
+|---|---|---|
+|JS4 state/js4/postings.json, derived from Greenhouse Klaviyo and Duolingo and Lever Patch My PC|Public posting fields and derived judgments|Read from the existing checkout for projection and independent checking. Keep original evidence separate through appeals, then review for deletion.|
+|JS4 Klaviyo response body named in [inputs.sha256](inputs.sha256)|Public job text, raw body restricted to local source checks|project.py reads this to verify A07. Retain only the short requirement excerpt in JS5. Review the original for deletion after appeals.|
+|snapshot.jsonl, public proposal fields, input hashes and count reports|Public job metadata and derived judgments|Local packet and sanitized course copies. Remove after appeals close.|
+|Fictional candidate, seeded cases, altered copies, simulated decisions and test times|Synthetic|Label and store separately from real decisions. Delete local and course copies after appeals.|
+|decisions.jsonl and owner review notes|Personal|Local only through appeals. Publish only necessary sanitized evidence with owner clearance. Delete local records after appeals.|
+|JS3 MCP capture at runs/js3/transcripts/claude_code_session.jsonl|Treat as personal until reviewed|Claude Code can start the JS3 server automatically. The old .mcp.json routed raw messages through tools/mcp_tap.py into tracked evidence. Eight added lines were left uncommitted on December 12. The revised configuration launches the server directly without the tap on a fresh start. Already running sessions may still append. Check the diff after restart. Exclude this file from JS5, preserve original evidence and review unintended entries privately for deletion.|
+|Python source, policy documents, research links, test results and review summaries|Public coursework approved for preparation, publication pending owner|Same packet and deletion date. Use sanitized excerpts for external critique. No conversation logs in packet.|
+|Owner’s abbreviated attribution in documents, account and commit metadata|Personal|Class attribution only under owner control. Confirm before posting. Same retention target. Provider account history follows provider controls.|
+|Real résumé, contacts, tracker, private conversations and credentials|Personal, excluded|Outside the packet on owner machine. No agent reads or copies. Owner manages deletion separately.|
+
+Delete local folder, archive and temporary review copies, remove tracked files by deletion commit and request Canvas or repository administrator removal where necessary. Earlier Git objects, forks, provider logs and backups may persist. Do not promise erasure. Apply the same cleanup review to earlier local inputs after appeals. For exposure, stop immediately, restrict access and request takedown.
+
+No applying, emailing, messaging, signing in, sending drafts, collecting another person's data or scraping outside the JS2 allow-list. JS5 permits zero requests. Employers are organizations. No worker, recruiter or classmate data is needed. Fictional Aarav cannot consent. I authorized local work only. Affected people can contest by posting ID by contacting me or the instructor privately. Freeze the batch, check the original, correct or delete and require fresh review. If a posting contains a person's details, stop before copying. Unknown sponsorship stays visible during historical review. I need qualified advice before relying on an eligibility determination. I defer if I cannot review privately.

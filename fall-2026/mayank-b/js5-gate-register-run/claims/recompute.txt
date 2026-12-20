@@ -1,0 +1,30 @@
+R1 live run evaluated: 909
+R1 outcomes: {'escalate': 1, 'keep': 71, 'skip': 837}
+R1 skip rate all: 837/909 = 92.1%
+R2 JS4-filter keeps: 89
+R2 of those skipped by JS5 rules: 17/89
+R2 by JS5 rule: {'3-topic-only': 16, '6-work-authorization': 1, '4-not-engineering': 1}
+R3 proposal items/queued/held: 10/61/1
+R4 F1 outcome: refused
+R4 F1 requests: 63
+R4 F1 postings with any change: 63
+R4 F1 dead (status changed): 9
+R4 F1 updated-only: 50
+R4 F1 approved items changed only in 'updated': 10
+R5 recovery outcome: written
+R5 recovery requests / non-200: 62 / 0
+R5 recovery changes: 0
+R5 approved fp == fresh fp: True
+R5 shortlist approved/queued/held: 10/61/1
+R5 shortlist ids == proposal item ids: True
+R6 second use: refused: ['already used: an approval authorizes one write']
+R7 eval-locked: outcome 9/10, skipped 8, held 1, kept 1, gate 11/11
+R7 eval-locked mismatches: ['K2']
+R7 eval-locked E8: [('defer', '5-sponsorship-unverified')]
+R7 eval-post-fix: outcome 9/10, skipped 8, held 1, kept 1, gate 11/11
+R7 eval-post-fix mismatches: ['K2']
+R7 eval-post-fix E8: [('defer', '5-sponsorship-unverified')]
+R8 decision: D-20261210T093938Z-8216816a approve approved=True by 'Mayank Bhadrasen' recorded_by 'Mayank Bhadrasen (terminal)' simulated=False
+R8 decision: D-20261210T100333Z-cfcc24f7 approve approved=True by 'Mayank Bhadrasen' recorded_by 'Mayank Bhadrasen (terminal)' simulated=False
+R9 JS5 raw postings scanned for email addresses: 1818
+R9 distinct email addresses found: []

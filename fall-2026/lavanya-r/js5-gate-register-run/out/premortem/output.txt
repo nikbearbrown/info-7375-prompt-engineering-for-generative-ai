@@ -1,0 +1,16 @@
+== 1-wrong-version-plain-overwrite
+   B read version 0
+   A read version 0
+   A wrote from base v0 -> v1
+   B wrote from base v0 -> v2
+   final v2; workers per key: {'ashby/notion/939da8ac-3f55-4e23-8b13-ed4867a8f4e0': ['B'], 'ashby/openai/1fcff8ac-eb85-47f9-9206-62937dcb1f3b': ['B'], 'ashby/openai/35a63caa-1dc7-4c27-adad-2a9f2ea44142': ['B']}
+   A's notes lost for: ['ashby/notion/939da8ac-3f55-4e23-8b13-ed4867a8f4e0', 'ashby/openai/1fcff8ac-eb85-47f9-9206-62937dcb1f3b', 'ashby/openai/35a63caa-1dc7-4c27-adad-2a9f2ea44142']
+== 2-my-design-compare-and-swap
+   B read version 0
+   A read version 0
+   A wrote from base v0 -> v1
+   B REJECTED: StaleWrite: notes.json: write computed from base version 0, but the file is at version 1
+   B re-read v1, re-applied only its own 3 notes -> v2
+   B: S5->S6 check: A's notes changed after B sampled (v0 -> v1) -> S6 would HALT
+   final v2; workers per key: {'ashby/notion/939da8ac-3f55-4e23-8b13-ed4867a8f4e0': ['A', 'B'], 'ashby/openai/1fcff8ac-eb85-47f9-9206-62937dcb1f3b': ['A', 'B'], 'ashby/openai/35a63caa-1dc7-4c27-adad-2a9f2ea44142': ['A', 'B']}
+   A's notes lost for: none

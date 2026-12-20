@@ -1,0 +1,147 @@
+{
+  "kind": "TEST/SEEDED controlled failure: TEST approval records, seeded clocks; not a human approval",
+  "started_at_real_clock": "2026-12-07T21:03:56Z",
+  "spec_sha256": "ac583ea74b6d19d7e5fcfa3d084dce057d8981a5c05c3c9b425e2651258a3f68",
+  "command": "python3 -m js5.controlled_failure",
+  "steps": [
+    {
+      "step": 1,
+      "what": "built TEST proposal and TEST record",
+      "clock": "2026-12-01T12:00:00Z",
+      "fingerprint": "96f2e6833b3a5cb3a7733602f170a7d4c227f4441dcb3bd42374fa64398f5dc6",
+      "postings": [
+        "stripe:8224915",
+        "stripe:8243617"
+      ]
+    },
+    {
+      "step": 2,
+      "what": "validated original with its record (no write)",
+      "clock": "2026-12-01T13:00:00Z",
+      "effective": "approve",
+      "failed": []
+    },
+    {
+      "step": 3,
+      "what": "changed stripe:8243617 -> stripe:7983456, title 'Machine Learning Engineer, Radar' kept, stored fingerprint kept",
+      "stored_fingerprint": "96f2e6833b3a5cb3a7733602f170a7d4c227f4441dcb3bd42374fa64398f5dc6"
+    },
+    {
+      "step": 5,
+      "what": "supervised run on the changed proposal with the original TEST record",
+      "clock": "2026-12-01T13:00:00Z",
+      "effective": "refused_by_gate",
+      "failed_rules": [
+        1,
+        8,
+        9,
+        12
+      ],
+      "approval_record": "96f2e6833b3a5cb3a7733602f170a7d4c227f4441dcb3bd42374fa64398f5dc6.json",
+      "rule_details": {
+        "1": "record 96f2e6833b3a5cb3a7733602f170a7d4c227f4441dcb3bd42374fa64398f5dc6 vs recomputed 859aa7ea595aa8ab9520f9b55015fd2769917687a2d2c9801d18e50e566a8521",
+        "8": "stripe:7983456 -> ('skip', 'gone')",
+        "9": "acknowledgements differ for ['stripe:7983456', 'stripe:8243617']",
+        "12": "differs: ['postings']"
+      },
+      "written": [],
+      "event": "not_executed",
+      "stored_fingerprint": "96f2e6833b3a5cb3a7733602f170a7d4c227f4441dcb3bd42374fa64398f5dc6",
+      "recomputed_fingerprint": "859aa7ea595aa8ab9520f9b55015fd2769917687a2d2c9801d18e50e566a8521",
+      "run_dir_before": {},
+      "run_dir_after": {
+        "audit.jsonl": "ebdc56a0f35436be5779a516049a61f487645517c1753fbec79483a399c2b97e"
+      }
+    },
+    {
+      "step": 7,
+      "what": "independent recomputation (js5.check_fingerprint, no js5 imports)",
+      "original": {
+        "command": "python3 -m js5.check_fingerprint original/proposal.json --expect 96f2e6833b3a5cb3a7733602f170a7d4c227f4441dcb3bd42374fa64398f5dc6",
+        "exit": 0,
+        "stdout": "96f2e6833b3a5cb3a7733602f170a7d4c227f4441dcb3bd42374fa64398f5dc6\nMATCH",
+        "stderr": ""
+      },
+      "changed": {
+        "command": "python3 -m js5.check_fingerprint changed/proposal.json --expect 96f2e6833b3a5cb3a7733602f170a7d4c227f4441dcb3bd42374fa64398f5dc6",
+        "exit": 1,
+        "stdout": "859aa7ea595aa8ab9520f9b55015fd2769917687a2d2c9801d18e50e566a8521\nMISMATCH expected 96f2e6833b3a5cb3a7733602f170a7d4c227f4441dcb3bd42374fa64398f5dc6",
+        "stderr": ""
+      }
+    },
+    {
+      "step": 8,
+      "what": "recovery: new TEST proposal, new review, new TEST record",
+      "new_fingerprint": "06c3a290b15c334a5dc64e63bdc67321e42f39d9d6840c2142c85830bf3118da",
+      "created_at": "2026-12-01T13:30:00Z",
+      "postings": [
+        "stripe:8224915",
+        "stripe:8243617"
+      ],
+      "runs": [
+        {
+          "clock": "2026-12-01T13:30:00Z",
+          "label": "no record for the new fingerprint",
+          "effective": "defer",
+          "reason": "no approval record",
+          "failed_rules": [],
+          "written": []
+        },
+        {
+          "clock": "2026-12-01T13:45:00Z",
+          "label": "only the old record present",
+          "effective": "defer",
+          "reason": "no approval record",
+          "failed_rules": [],
+          "written": []
+        },
+        {
+          "clock": "2026-12-01T14:00:00Z",
+          "label": "new TEST record",
+          "effective": "approve",
+          "reason": "valid record, decision approve",
+          "failed_rules": [],
+          "written": [
+            "stripe:8224915",
+            "stripe:8243617"
+          ]
+        }
+      ],
+      "shortlist_entries": 2,
+      "reviewed_by": "nobody: the recovery TEST record is a fixture; the author has not reviewed it"
+    }
+  ],
+  "outside_unchanged": true,
+  "outside_before": {
+    "inputs": {
+      "MANIFEST.json": "75e0eaee6be15244d432a881d0d094263bdcd4e41cba259182ea36511d258fcd",
+      "candidate_scope.json": "24dcd7243867f4833d8367601e6f25eacefbacc305a23702543fdc84b9ea3d32",
+      "js2_raw/20261106T191045895303Z-greenhouse-databricks.json": "4ae5c5d53be864f7a192a13c0cefc9dfcee4a664144e982d9b2fb89a33d50ce5",
+      "js2_raw/20261106T191046089299Z-greenhouse-stripe.json": "7bf2ff42a899c897677b33e20a31a2e05e8dc28e224c7fc422a8c69ae6d3ea87",
+      "js2_raw/20261106T191046946413Z-lever-spotify.json": "0df5fc233d0ee0923b8e1a2a514be5fba0b45d2d062b89fcd574b5d6eac0fc80",
+      "js3/claim_labels.json": "d7d442e0d8296c6629d2edc33abc1cea12cfe280217aa5b1141202d2f67d6d8f",
+      "js3/filter_results_passed.json": "f45519600a4526c2f6e5854148550a9c953b93eb528408c7235dbe940e87bf0c",
+      "js3/scorer.py": "6f069bc75be1d9ea3e15d305a691dc3c7f9348e529e8220140cc89cb6cbdffee",
+      "js4/liveness_results.json": "28cb4a759e0405d8c43cc1ce6faae77611e5e227e2041e196f7d33056c0987b5"
+    },
+    "approvals": {},
+    "output/audit.jsonl": "e5f00815dd46afdc13586a15f75f9178341929bd64f9d0f9bc5aee2ffc82920f",
+    "output/approved_shortlist.json": null
+  },
+  "outside_after": {
+    "inputs": {
+      "MANIFEST.json": "75e0eaee6be15244d432a881d0d094263bdcd4e41cba259182ea36511d258fcd",
+      "candidate_scope.json": "24dcd7243867f4833d8367601e6f25eacefbacc305a23702543fdc84b9ea3d32",
+      "js2_raw/20261106T191045895303Z-greenhouse-databricks.json": "4ae5c5d53be864f7a192a13c0cefc9dfcee4a664144e982d9b2fb89a33d50ce5",
+      "js2_raw/20261106T191046089299Z-greenhouse-stripe.json": "7bf2ff42a899c897677b33e20a31a2e05e8dc28e224c7fc422a8c69ae6d3ea87",
+      "js2_raw/20261106T191046946413Z-lever-spotify.json": "0df5fc233d0ee0923b8e1a2a514be5fba0b45d2d062b89fcd574b5d6eac0fc80",
+      "js3/claim_labels.json": "d7d442e0d8296c6629d2edc33abc1cea12cfe280217aa5b1141202d2f67d6d8f",
+      "js3/filter_results_passed.json": "f45519600a4526c2f6e5854148550a9c953b93eb528408c7235dbe940e87bf0c",
+      "js3/scorer.py": "6f069bc75be1d9ea3e15d305a691dc3c7f9348e529e8220140cc89cb6cbdffee",
+      "js4/liveness_results.json": "28cb4a759e0405d8c43cc1ce6faae77611e5e227e2041e196f7d33056c0987b5"
+    },
+    "approvals": {},
+    "output/audit.jsonl": "e5f00815dd46afdc13586a15f75f9178341929bd64f9d0f9bc5aee2ffc82920f",
+    "output/approved_shortlist.json": null
+  }
+}

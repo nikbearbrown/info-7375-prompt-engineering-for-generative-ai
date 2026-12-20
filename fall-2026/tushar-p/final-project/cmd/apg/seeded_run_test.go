@@ -77,8 +77,8 @@ func TestSeededRunOnKind(t *testing.T) {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Minute)
 	defer cancel()
-	if err := exec.CommandContext(ctx, "kubectl", "--context", "kind-kind", "get", "--raw", "/readyz").Run(); err != nil {
-		t.Skipf("no kind cluster (context kind-kind): %v", err)
+	if err := exec.CommandContext(ctx, "kubectl", "--context", sandbox.KubeContext, "get", "--raw", "/readyz").Run(); err != nil {
+		t.Skipf("no kind cluster (context %s): %v", sandbox.KubeContext, err)
 	}
 
 	tk, err := findTask("../../tasks", "001")

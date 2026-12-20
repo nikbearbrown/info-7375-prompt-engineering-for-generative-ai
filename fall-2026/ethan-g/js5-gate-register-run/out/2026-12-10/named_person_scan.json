@@ -1,0 +1,30 @@
+{
+ "what": "JS5 (REGISTER.md section 4): find postings whose text names a person as the one the role reports to. Stores posting IDs and counts",
+ "pattern": "\\breport(s|ing)?\\s+(directly\\s+)?(in)?to\\s+[A-Z][a-z]+ [A-Z][a-z]+\\b",
+ "note": "posting IDs only; names are never stored; a lower bound (other phrasings are not searched)",
+ "snapshots": {
+  "2026-11-25": {
+   "count": 4,
+   "postings": [
+    "greenhouse:databricks:8194916002",
+    "greenhouse:databricks:8758263002",
+    "greenhouse:databricks:8943772002",
+    "greenhouse:klaviyo:8196940003"
+   ]
+  },
+  "2026-12-06": {
+   "count": 2,
+   "postings": [
+    "greenhouse:databricks:8943772002",
+    "greenhouse:klaviyo:8196940003"
+   ]
+  },
+  "2026-12-10": {
+   "count": 2,
+   "postings": [
+    "greenhouse:databricks:8943772002",
+    "greenhouse:klaviyo:8196940003"
+   ]
+  }
+ }
+}

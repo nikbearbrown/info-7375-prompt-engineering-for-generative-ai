@@ -1,0 +1,299 @@
+{
+  "meta": {
+    "run_utc": "2026-11-18T16:01:35Z",
+    "python": "3.13.2",
+    "platform": "win32",
+    "server_sha256": "948337afc71b67b659aac44b4a8f3efec5dc699b9bb7c2e683dd6888068b1769",
+    "tests_sha256": "28a2e585d61d7eabcf5711fc0bc1e99a88b3b5167ed8aa8ad072ab189b2adabb",
+    "server_source": "nikbearbrown/info-7375-prompt-engineering-for-generative-ai @ 1fe748fa66bb7a384c80eeb57e17a8df3484fe07, lessons/08-mcp-from-scratch/code/main.py"
+  },
+  "table": [
+    {
+      "row": 1,
+      "before": "F, F",
+      "message": "{}",
+      "predicted": "error -32600, id null",
+      "observed": "error -32600, id null",
+      "predicted_after": "F, F",
+      "observed_after": "F, F",
+      "match": true,
+      "chapter_source": "table row 1",
+      "raw_response": {
+        "jsonrpc": "2.0",
+        "id": null,
+        "error": {
+          "code": -32600,
+          "message": "Invalid request"
+        }
+      }
+    },
+    {
+      "row": 2,
+      "before": "F, F",
+      "message": "tools/list, id 1",
+      "predicted": "error -32000",
+      "observed": "error -32000",
+      "predicted_after": "F, F",
+      "observed_after": "F, F",
+      "match": true,
+      "chapter_source": "table row 2 (R)",
+      "raw_response": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "error": {
+          "code": -32000,
+          "message": "Initialize and notify before using tools"
+        }
+      }
+    },
+    {
+      "row": 3,
+      "before": "F, F",
+      "message": "notifications/initialized",
+      "predicted": "none",
+      "observed": "none",
+      "predicted_after": "F, F",
+      "observed_after": "F, F",
+      "match": true,
+      "chapter_source": "table row 3",
+      "raw_response": null
+    },
+    {
+      "row": 4,
+      "before": "F, F",
+      "message": "initialize",
+      "predicted": "result, version 2025-11-25",
+      "observed": "result, version 2025-11-25",
+      "predicted_after": "T, F",
+      "observed_after": "T, F",
+      "match": true,
+      "chapter_source": "table row 4 (R)",
+      "raw_response": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "protocolVersion": "2025-11-25",
+          "capabilities": {
+            "tools": {}
+          },
+          "serverInfo": {
+            "name": "info7375-readonly",
+            "version": "1.0.0"
+          }
+        }
+      }
+    },
+    {
+      "row": 5,
+      "before": "T, F",
+      "message": "tools/list",
+      "predicted": "error -32000",
+      "observed": "error -32000",
+      "predicted_after": "T, F",
+      "observed_after": "T, F",
+      "match": true,
+      "chapter_source": "table row 5",
+      "raw_response": {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "error": {
+          "code": -32000,
+          "message": "Initialize and notify before using tools"
+        }
+      }
+    },
+    {
+      "row": 6,
+      "before": "T, F",
+      "message": "notifications/initialized",
+      "predicted": "none",
+      "observed": "none",
+      "predicted_after": "T, T",
+      "observed_after": "T, T",
+      "match": true,
+      "chapter_source": "table row 6 (R)",
+      "raw_response": null
+    },
+    {
+      "row": 7,
+      "before": "T, T",
+      "message": "tools/list",
+      "predicted": "result: tools lookup",
+      "observed": "result: tools lookup",
+      "predicted_after": "T, T",
+      "observed_after": "T, T",
+      "match": true,
+      "chapter_source": "table row 7",
+      "raw_response": {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "result": {
+          "tools": [
+            {
+              "name": "lookup",
+              "description": "Read a public course fixture",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "key"
+                ],
+                "additionalProperties": false
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "row": 8,
+      "before": "T, T",
+      "message": "tools/call, arguments a list",
+      "predicted": "error -32602",
+      "observed": "error -32602",
+      "predicted_after": "T, T",
+      "observed_after": "T, T",
+      "match": true,
+      "chapter_source": "table row 8",
+      "raw_response": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "error": {
+          "code": -32602,
+          "message": "Expected a string key"
+        }
+      }
+    },
+    {
+      "row": 9,
+      "before": "T, T",
+      "message": "tools/call, key missing",
+      "predicted": "result, isError true, text 'Record not found'",
+      "observed": "result, isError true, text 'Record not found'",
+      "predicted_after": "T, T",
+      "observed_after": "T, T",
+      "match": true,
+      "chapter_source": "table row 9 (R)",
+      "raw_response": {
+        "jsonrpc": "2.0",
+        "id": 4,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Record not found"
+            }
+          ],
+          "isError": true
+        }
+      }
+    },
+    {
+      "row": 10,
+      "before": "T, T",
+      "message": "method bad",
+      "predicted": "error -32601",
+      "observed": "error -32601",
+      "predicted_after": "T, T",
+      "observed_after": "T, T",
+      "match": true,
+      "chapter_source": "table row 10",
+      "raw_response": {
+        "jsonrpc": "2.0",
+        "id": 5,
+        "error": {
+          "code": -32601,
+          "message": "Method not found"
+        }
+      }
+    },
+    {
+      "row": 11,
+      "before": "F, F",
+      "message": "method bad",
+      "predicted": "error -32000",
+      "observed": "error -32000",
+      "predicted_after": "F, F",
+      "observed_after": "F, F",
+      "match": true,
+      "chapter_source": "prose: 'the same bad method sent in row 2's state would have received -32000'",
+      "raw_response": {
+        "jsonrpc": "2.0",
+        "id": 5,
+        "error": {
+          "code": -32000,
+          "message": "Initialize and notify before using tools"
+        }
+      }
+    },
+    {
+      "row": 12,
+      "before": "T, T",
+      "message": "second initialize",
+      "predicted": "result, version 2025-11-25",
+      "observed": "result, version 2025-11-25",
+      "predicted_after": "T, T",
+      "observed_after": "T, T",
+      "match": true,
+      "chapter_source": "prose: 'A second initialize sent to a ready server leaves ready true'",
+      "raw_response": {
+        "jsonrpc": "2.0",
+        "id": 6,
+        "result": {
+          "protocolVersion": "2025-11-25",
+          "capabilities": {
+            "tools": {}
+          },
+          "serverInfo": {
+            "name": "info7375-readonly",
+            "version": "1.0.0"
+          }
+        }
+      }
+    },
+    {
+      "row": 13,
+      "before": "T, T",
+      "message": "tools/call with no id",
+      "predicted": "none",
+      "observed": "none",
+      "predicted_after": "T, T",
+      "observed_after": "T, T",
+      "match": true,
+      "chapter_source": "prose: 'a tools/call sent without an id is dropped without a response'",
+      "raw_response": null
+    }
+  ],
+  "table_matches": "13/13",
+  "session_A_exit": 0,
+  "session_B_exit": 0,
+  "session_B_probe_verdict": "legacy (error -32000 is not a recognized modern error) -> fall back to initialize",
+  "session_C_exit": 0,
+  "mutant": {
+    "original": {
+      "lesson_tests": {
+        "exit": 0,
+        "summary": "Ran 6 tests in 0.000s / OK"
+      },
+      "added_test": {
+        "exit": 0,
+        "summary": "Ran 1 test in 0.000s / OK"
+      }
+    },
+    "mutant": {
+      "lesson_tests": {
+        "exit": 0,
+        "summary": "Ran 6 tests in 0.000s / OK"
+      },
+      "added_test": {
+        "exit": 1,
+        "summary": "Ran 1 test in 0.001s / FAILED (errors=1)"
+      }
+    },
+    "mutant_diff_line": "+            self.ready = True  # MUTANT: skips the notification"
+  }
+}

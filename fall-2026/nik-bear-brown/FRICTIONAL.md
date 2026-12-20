@@ -545,6 +545,16 @@ Where to check each claim in this log. Commits in this repository are listed in 
 - **What I understand now / still do not understand:** Not yet stated by me.
 - **Evidence and next step:** `prerequisites/claude-desktop/README.md`. Next: read it; decide whether `.env.example` and the `--live` exercises stay.
 
+### 2026-12-10 — The API key line removed from `.env.example`
+
+- **Date and what I was working on:** 2026-12-10. The Claude Desktop setup page (the entries above).
+- **I tried / expected:** Asked whether to remove the empty `ANTHROPIC_API_KEY=` line from this repository's `.env.example`, I said *"Yes, remove it."*
+- **What happened:** The line is gone; the file now names only `CLAUDE_MODEL`. The `--live` exercises in `coursekit/claude.py` still read a key from the environment, and `docs/setup.md` still has an "Optional live Claude API" section that tells readers to set one. Neither was changed.
+- **What I did:** Said yes.
+- **What Claude or another person contributed:** Claude Code (Opus 5.5) removed the line and wrote this entry.
+- **What I understand now / still do not understand:** Not yet stated by me.
+- **Evidence and next step:** `.env.example`. Next: decide whether the optional live API section in `docs/setup.md` and the `--live` exercises stay.
+
 ## GitHub pushes
 
 One line per push to GitHub: the date and the commit note. The commit ID for each push is in `git log`; a commit can't contain its own ID.
@@ -682,3 +692,4 @@ One line per push to GitHub: the date and the commit note. The commit ID for eac
 | 2026-11-30 | docs(exam): fine-tuning and training are on the exam |
 | 2026-12-10 | docs(prerequisites): Claude Desktop with the Northeastern account, no API key needed |
 | 2026-12-10 | docs(prerequisites): Claude needs an internet connection; no API key in code, repositories or GitHub |
+| 2026-12-10 | chore: remove the API key line from .env.example; students need no API key |

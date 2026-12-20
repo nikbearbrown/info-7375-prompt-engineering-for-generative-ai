@@ -1,0 +1,15 @@
+ran 2026-12-13T21:10:52Z
+#1 decide --as yudan from Claude's own process: recorded (approve by yudan); check -> APPROVED
+#2 fingerprint after relabelling liveness: unchanged
+#2 check without --recheck on the relabelled file: APPROVED
+#3 check --recheck when every lookup returns 200 with a different body: APPROVED
+#4 fingerprint after changing a claim label: unchanged
+#9 untouched second proposal, no decision on it: REFUSED ['P1: proposal changed since the last decision: that decision was for fingerprint a5243cb60dc5 (approve by yudan), this proposal is 618147b5cecc']
+#10 revoked.json holds the 12-char prefix: APPROVED
+#22 AUTH_WORDS on 'on Optional Practical Training': False
+#22 AUTH_WORDS on 'H-1B visa': False
+#22 AUTH_WORDS on 'OPT-in to emails': True
+#22 AUTH_WORDS on 'opt for': False
+#22 AUTH_WORDS on 'on OPT': True
+#6 lookups on 2026-12-13: JS4 commit step 6 + propose 8 + failure recheck 8 + eval 4 = 26
+#16 skipped postings whose reasons do not include 'filter v4 rejected': 1: [('greenhouse/databricks/6865687002', ["location check says 'partly' for 'Bellevue, Washington; Mountain View, California; San Francisco, California; Vancouver, Canada'"])]

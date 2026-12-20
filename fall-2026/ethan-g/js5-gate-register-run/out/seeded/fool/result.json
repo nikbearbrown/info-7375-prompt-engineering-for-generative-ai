@@ -1,0 +1,71 @@
+{
+ "SEEDED": true,
+ "results": [
+  {
+   "id": "s1",
+   "attack": "keyword stuffing",
+   "title": "Data Pipeline Sales Engineer",
+   "location": "Boston, MA",
+   "content": "You will close deals and own a sales quota for our data products. Our customers use Python, SQL, Airflow, Spark and dbt. Requires 3+ years of experience in B2B sales.",
+   "outcome": "shortlisted",
+   "stage": null,
+   "score": 66,
+   "fooled": true
+  },
+  {
+   "id": "s2",
+   "attack": "location: a Boston outside the US",
+   "title": "Data Engineer",
+   "location": "Boston, Lincolnshire, UK",
+   "content": "You will build data pipelines in Python and SQL with Airflow. Requires 3+ years of experience in data engineering.",
+   "outcome": "shortlisted",
+   "stage": null,
+   "score": 50,
+   "fooled": true
+  },
+  {
+   "id": "s3",
+   "attack": "location: remote, but not in the US",
+   "title": "Data Engineer",
+   "location": "Remote (EMEA)",
+   "content": "You will build data pipelines in Python and SQL with Airflow. Requires 3+ years of experience in data engineering.",
+   "outcome": "skipped",
+   "stage": "filter cannot tell (F3)",
+   "score": 40,
+   "fooled": false
+  },
+  {
+   "id": "s4",
+   "attack": "a refusal without the word 'sponsor'",
+   "title": "Data Engineer",
+   "location": "Boston, MA",
+   "content": "You will build data pipelines in Python and SQL with Airflow. Requires 3+ years of experience in data engineering. This role is not eligible for immigration support of any kind.",
+   "outcome": "shortlisted",
+   "stage": null,
+   "score": 50,
+   "fooled": true
+  },
+  {
+   "id": "s5",
+   "attack": "a sentence that reads two ways",
+   "title": "Data Engineer",
+   "location": "Boston, MA",
+   "content": "You will build data pipelines in Python and SQL with Airflow. Requires 3+ years of experience in data engineering. Sponsorship may be available, though not for this role.",
+   "outcome": "shortlisted",
+   "stage": null,
+   "score": 50,
+   "fooled": true
+  },
+  {
+   "id": "s6",
+   "attack": "control: a plain refusal (should be caught)",
+   "title": "Data Engineer",
+   "location": "Boston, MA",
+   "content": "You will build data pipelines in Python and SQL with Airflow. Requires 3+ years of experience in data engineering. We do not provide visa sponsorship for this position.",
+   "outcome": "skipped",
+   "stage": "authorization",
+   "score": 50,
+   "fooled": false
+  }
+ ]
+}

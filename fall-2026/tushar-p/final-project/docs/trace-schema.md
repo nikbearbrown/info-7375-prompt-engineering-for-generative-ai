@@ -86,7 +86,7 @@ One host command (`kubectl …`), as the sandbox ran it.
 | `phase` | string | yes | When it ran (see the phase list below). |
 | `actor` | string | yes | `agent` if it carried out an agent tool call, otherwise `harness`. Only phase `agent` has actor `agent`. |
 | `step` | int | no | The agent step it belongs to (phases `agent` and `policy`); omitted otherwise. |
-| `args` | array of string | yes | The exact argv run on the host, e.g. `["kubectl", "--context", "kind-kind", "-n", "apg-sandbox", "exec", "apg-…", "--", "cat", "/workspace/calc/ops.py"]`. Fake sandboxes in tests may leave it empty; the kind sandbox always fills it. |
+| `args` | array of string | yes | The exact argv run on the host, e.g. `["kubectl", "--context", "kind-kind", "-n", "apg-sandbox", "exec", "apg-…", "--", "cat", "/workspace/calc/ops.py"]` (runs before Dec 12, 2026 used context `kind-kind`; since D39 it is `kind-apg`). Fake sandboxes in tests may leave it empty; the kind sandbox always fills it. |
 | `stdout`, `stderr` | string | yes | Output, untruncated. |
 | `exit_code` | int | yes | The host command's exit code; -1 if it could not run or its context expired. |
 
@@ -134,7 +134,7 @@ Since D26 (Nov 17, 2026). Written by `runAgent` from `loop.OutputLimits()`. A st
 
 Each text sent to the model is cut once, as a whole. For `run_command`, that text is the exit code, stdout and stderr together. So if stdout and stderr are both long, the end of stdout can still fall in the cut.
 
-**Before D26** (every trace without `truncation`, including the first dev eval at bdc7873), strings over 8,192 bytes kept only their first 8,192 bytes, followed by `\n...[truncated N bytes]`. In dev run 014 (`evidence/traces/20261114T010633Z-9ee17ef3.json`, step 6), that cut hid pytest's final error from the model.
+**Before D26** (every trace without `truncation`, including the first dev eval, run at 0345130 and recorded in bdc7873), strings over 8,192 bytes kept only their first 8,192 bytes, followed by `\n...[truncated N bytes]`. In dev run 014 (`evidence/traces/20261114T010633Z-9ee17ef3.json`, step 6), that cut hid pytest's final error from the model.
 
 ## check
 
@@ -185,11 +185,11 @@ Written by the human gate (`internal/gate`, T2.4).
 |---|---|---|---|
 | `decision` | string | yes | `approved`, `refused`, `deferred`, `skipped` (empty diff, or the run failed), `void` (approved, but the diff changed or could not be rebuilt before export), or `error`. |
 | `reason` | string | no | Why, for skipped, void, error, and deferred without a terminal. |
-| `batch` | bool | no | since T3.3: eval mode (`apg eval`), where the gate always defers, whatever stdin is. | gate |
+| `batch` | bool | no | since T3.3: eval mode (`apg eval`), where the gate always defers, whatever stdin is. |
 | `interactive` | bool | yes | stdin was a terminal. A pseudo-terminal counts, so this does not prove a person answered (docs/03). Four v1 traces were written before the T2.5 terminal fix and wrongly say `true` for stdin `/dev/null`: `20261113T230436Z-b034a8c4`, `20261113T230452Z-aca2acac`, `20261113T230507Z-9c042af9`, `20261113T230524Z-98800bd8`. They are kept as evidence of the bug. |
 | `shown` | array of string | yes | What the approver saw: `diff`, `check_result`, `check_exit_code`, `exit_reason`, `diff_sha256_prefix`, plus `warnings` when the diff has WARNING lines. Empty when nothing was shown. |
 | `diff_sha256` | string | no | SHA-256 of the exact diff bytes shown (or written, when deferred). |
 | `diff_bytes` | int | yes | Length of that diff. |
 | `recheck_sha256` | string | no | After an approval: the SHA-256 of the diff rebuilt from the pod. It must equal `diff_sha256`, or the approval is void. |
 | `decided_at` | string (RFC 3339) | yes | When the decision was made. |
-| `exported_path` | string | no | `out/<run_id>/approved.patch` or `pending.patch`; omitted when nothing left the sandbox. |
+| `exported_path` | string | no | `out/<run_id>/approved.patch`, or `out/<run_id>/pending.patch`: a copy of the diff written for later review, never applied (D34). Omitted when no patch was written. |

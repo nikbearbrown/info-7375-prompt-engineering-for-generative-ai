@@ -1,0 +1,1060 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chapter 14: Governance and ethics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<style>
+:root{
+  --nu-red:#C8102E;--nu-black:#000000;--nu-white:#FFFFFF;--nu-gold:#A4804A;
+  --nu-red-hover:#A50C25;--nu-red-press:#870A1F;--nu-red-tint:#FBE7EA;
+  --nu-neutral-1:#E3E3E3;--nu-neutral-2:#C4C4C4;--nu-neutral-3:#909090;--nu-neutral-4:#787878;
+  --nu-neutral-5:#545454;--nu-neutral-6:#404040;--nu-neutral-7:#2D2926;--nu-neutral-8:#1A1A1A;
+  --diagram-ink:#2A1A0E;--panel-subtle:#F6F6F6;
+  --font-sans:"Lato",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  --font-mono:ui-monospace,"JetBrains Mono","SF Mono",Menlo,monospace;
+  --pad-x:120px;
+  /* page chrome tokens (slides themselves keep the fixed deck palette) */
+  --surround:#E3E3E3;--chrome-bg:rgba(26,26,26,.92);--chrome-fg:#FFFFFF;--chrome-muted:#C4C4C4;
+  --notes-bg:#F6F6F6;--notes-fg:#2D2926;--notes-muted:#545454;--notes-rule:#E3E3E3;
+  --ov-bg:rgba(227,227,227,.97);--ov-fg:#000000;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --surround:#000000;--notes-bg:#1A1A1A;--notes-fg:#E3E3E3;--notes-muted:#C4C4C4;--notes-rule:#404040;
+    --ov-bg:rgba(10,10,10,.97);--ov-fg:#FFFFFF;
+  }
+}
+:root[data-theme="dark"]{
+  --surround:#000000;--notes-bg:#1A1A1A;--notes-fg:#E3E3E3;--notes-muted:#C4C4C4;--notes-rule:#404040;
+  --ov-bg:rgba(10,10,10,.97);--ov-fg:#FFFFFF;
+}
+html{height:100%;background:var(--surround);scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;height:100%;background:var(--surround);font-family:var(--font-sans);display:flex;flex-direction:column;overflow:hidden;-webkit-font-smoothing:antialiased}
+*,*::before,*::after{box-sizing:border-box}
+#viewport{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;touch-action:pan-y}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+
+/* ---------- slides ---------- */
+.slide{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;display:none;flex-direction:column;font-family:var(--font-sans);background:var(--nu-white)}
+.slide.active{display:flex}
+.slide .notes{display:none}
+.rule{position:absolute;top:0;left:0;right:0;height:8px;background:var(--nu-red)}
+.k-open{background:var(--nu-black);padding:120px var(--pad-x);justify-content:flex-end}
+.k-open .rule{height:10px}
+.k-intro{background:var(--nu-black);padding:120px var(--pad-x);justify-content:center}
+.k-close{background:var(--nu-black);padding:120px var(--pad-x);justify-content:center}
+.k-section{background:var(--nu-red);padding:110px var(--pad-x);justify-content:center}
+.k-text{padding:96px var(--pad-x)}
+.k-chart{padding:64px var(--pad-x) 56px}
+.k-diagram{padding:72px var(--pad-x) 56px}
+
+.eyebrow{color:var(--nu-red);font-size:22px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;line-height:1.2;margin:24px 0 28px}
+.k-chart .eyebrow{margin:24px 0 20px}
+.k-diagram .eyebrow{margin:16px 0 20px}
+.k-open .eyebrow,.k-intro .eyebrow{font-size:24px;letter-spacing:.18em;margin:0 0 36px}
+.k-section .eyebrow{color:var(--nu-white);opacity:.78;font-size:26px;letter-spacing:.2em;margin:0 0 40px}
+
+.t-open{color:var(--nu-white);font-size:104px;font-weight:400;line-height:1;letter-spacing:-.02em;margin:0;max-width:1560px}
+.bar-open{width:120px;height:8px;background:var(--nu-red);margin:48px 0 40px}
+.sub-open{color:var(--nu-neutral-2);font-size:38px;line-height:1.3;margin:0;max-width:1480px}
+
+.t-intro{color:var(--nu-white);font-size:72px;font-weight:400;line-height:1.1;letter-spacing:-.01em;margin:0;max-width:1560px}
+.p-intro{color:var(--nu-neutral-2);font-size:30px;line-height:1.4;margin:56px 0 0;max-width:1300px}
+
+.t-section{color:var(--nu-white);font-size:108px;font-weight:400;line-height:1;letter-spacing:-.02em;margin:0;max-width:1560px}
+.sub-section{color:var(--nu-white);opacity:.92;font-size:34px;line-height:1.3;margin:48px 0 0;max-width:1480px}
+
+.t-close{color:var(--nu-white);font-size:84px;font-weight:400;line-height:1.04;letter-spacing:-.02em;margin:0;max-width:1560px}
+.p-close{color:var(--nu-neutral-2);font-size:30px;line-height:1.4;margin:64px 0 0;max-width:1300px}
+
+.t-text{color:var(--nu-black);font-size:66px;font-weight:400;line-height:1.04;letter-spacing:-.01em;margin:0;max-width:1560px}
+.bar{width:88px;height:6px;background:var(--nu-red);margin:40px 0 72px}
+.bullets{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:26px;max-width:1480px}
+.bullets li{position:relative;padding-left:36px;color:var(--nu-neutral-7);font-size:31px;line-height:1.42}
+.bullets li::before{content:"";position:absolute;left:0;top:15px;width:14px;height:14px;background:var(--nu-red)}
+.bullets strong,.p-text strong{font-weight:700;color:var(--nu-black)}
+
+.t-fig{color:var(--nu-black);font-size:50px;font-weight:400;line-height:1.04;letter-spacing:-.01em;margin:0 0 48px;max-width:1560px}
+.k-diagram .t-fig{margin:0 0 40px}
+.caption{color:var(--nu-neutral-5);font-size:24px;line-height:1.36;margin:20px 0 0;max-width:1480px}
+.k-diagram .caption{margin:24px 0 0}
+.chart{display:block;width:1480px;height:600px;overflow:visible}
+.dg{display:block;width:1400px;height:auto;max-height:720px;overflow:visible}
+
+/* ---------- svg type ---------- */
+.slide svg text{font-family:var(--font-sans);fill:var(--diagram-ink)}
+.tick text{font-family:var(--font-mono)!important;font-size:17px;fill:var(--nu-neutral-5)!important}
+.tick line{stroke:var(--nu-neutral-1)}
+.domain{display:none}
+.axis-label{font-size:19px;fill:var(--nu-neutral-5)!important}
+.ann{font-size:21px}
+.cat{font-size:24px;font-weight:700}
+.val{font-family:var(--font-mono)!important;font-size:30px;font-weight:700}
+.mono{font-family:var(--font-mono)!important}
+.pre{white-space:pre}
+.fn{font-family:var(--font-mono)!important;font-size:24px;font-weight:700}
+.lbl{font-size:20px;font-weight:700;letter-spacing:1.5px}
+.lbl-s{font-size:18px;font-weight:700;letter-spacing:1.5px}
+.col{font-size:32px}
+.cardt{font-size:32px}
+.body{font-size:24px}
+.body-s{font-size:22px}
+.cap27{font-size:27px;font-weight:700}
+.panel{fill:var(--nu-white);stroke:var(--diagram-ink);stroke-width:1.5}
+.panel-q{fill:var(--panel-subtle);stroke:var(--diagram-ink);stroke-width:1.5}
+.hot{fill:var(--nu-red-tint);stroke:var(--nu-red);stroke-width:2}
+.ink-line{stroke:var(--diagram-ink);stroke-width:2;fill:none}
+.hair{stroke:var(--nu-neutral-1);stroke-width:1.5}
+.arrow{stroke:var(--nu-red);stroke-width:3;fill:none}
+.arrow-ink{stroke:var(--diagram-ink);stroke-width:2.5;fill:none}
+.head{fill:var(--nu-red)}
+.head-ink{fill:var(--diagram-ink)}
+.slide svg .redtext{fill:var(--nu-red)}
+.slide svg .grey{fill:var(--nu-neutral-5)}
+
+/* ---------- entrance (rise-and-fade, three groups) ---------- */
+.slide.play .e1,.slide.play .e2,.slide.play .e3{animation:rise 550ms cubic-bezier(.4,0,.2,1) both}
+.slide.play .e2{animation-delay:120ms}
+.slide.play .e3{animation-delay:240ms}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){
+  .slide.play .e1,.slide.play .e2,.slide.play .e3{animation:none}
+}
+
+/* ---------- presentation chrome (subordinate) ---------- */
+#chrome{position:absolute;right:16px;bottom:16px;display:flex;align-items:center;gap:2px;background:var(--chrome-bg);color:var(--chrome-fg);padding:4px;opacity:.38;transition:opacity 200ms ease;z-index:5}
+#chrome:hover,#chrome:focus-within,body.awake #chrome{opacity:1}
+body.presenting #chrome{opacity:0}
+body.presenting.awake #chrome,body.presenting #chrome:focus-within{opacity:1}
+#chrome button{appearance:none;border:0;border-radius:0;background:transparent;color:var(--chrome-fg);font:700 14px/1 var(--font-sans);letter-spacing:.02em;padding:10px 12px;cursor:pointer;min-height:36px}
+#chrome button:hover{background:var(--nu-neutral-6)}
+#chrome button[aria-pressed="true"]{box-shadow:inset 0 -3px 0 var(--nu-red)}
+#chrome .nav{font-size:20px;padding:6px 14px}
+#counter{font:400 14px/1 var(--font-mono);color:var(--chrome-muted);padding:0 10px;min-width:74px;text-align:center}
+#chrome .sep{width:1px;height:20px;background:var(--nu-neutral-6);margin:0 4px}
+button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--nu-red);outline-offset:2px}
+#d3warn{position:absolute;left:16px;bottom:16px;background:var(--nu-red);color:#fff;font:700 14px/1.3 var(--font-sans);padding:10px 14px;z-index:6}
+
+#notes{flex:0 0 auto;height:30vh;min-height:150px;max-height:340px;overflow:auto;background:var(--notes-bg);color:var(--notes-fg);border-top:4px solid var(--nu-red);padding:16px 28px 22px;font:400 17px/1.55 var(--font-sans)}
+#notes[hidden]{display:none}
+#notes .nh{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;border-bottom:1px solid var(--notes-rule);padding-bottom:10px;margin-bottom:12px}
+#n-num{font:700 13px/1 var(--font-mono);color:var(--nu-red)}
+#n-title{font-weight:700;font-size:17px}
+#n-next{margin-left:auto;color:var(--notes-muted);font-size:14px}
+#n-body p{margin:0 0 10px;max-width:1100px}
+#n-body .why{border-left:3px solid var(--nu-red);padding-left:12px}
+#n-body .flag{color:var(--notes-muted);font-size:15px}
+
+#overview{position:fixed;inset:0;z-index:10;background:var(--ov-bg);color:var(--ov-fg);overflow:auto;padding:calc(24px + env(safe-area-inset-top,0px)) 28px calc(32px + env(safe-area-inset-bottom,0px))}
+#overview[hidden]{display:none}
+#overview .ovh{display:flex;align-items:center;justify-content:space-between;margin:0 0 18px}
+#overview h2{font:400 26px/1.1 var(--font-sans);margin:0}
+#ov-close{appearance:none;border:1px solid currentColor;border-radius:0;background:transparent;color:inherit;font:700 14px/1 var(--font-sans);padding:10px 14px;cursor:pointer}
+#ov-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+#ov-grid button{appearance:none;border:1px solid var(--nu-neutral-2);border-radius:0;width:100%;aspect-ratio:16/9;padding:12px 14px;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;font-family:var(--font-sans);position:relative;overflow:hidden}
+#ov-grid button .n{font:400 12px/1 var(--font-mono);opacity:.8}
+#ov-grid button .t{font-size:14px;line-height:1.25}
+#ov-grid button.kw{background:#fff;color:#000}
+#ov-grid button.kw::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--nu-red)}
+#ov-grid button.kb{background:#000;color:#fff;border-color:#000}
+#ov-grid button.kr{background:var(--nu-red);color:#fff;border-color:var(--nu-red)}
+#ov-grid button[aria-current="true"]{outline:3px solid var(--nu-red);outline-offset:3px}
+#ov-grid button.kr[aria-current="true"]{outline-color:var(--ov-fg)}
+
+/* ---------- print: every slide, final state ---------- */
+@media print{
+  @page{size:1920px 1080px;margin:0}
+  :root{padding:0}
+  html,body{height:auto;overflow:visible;background:#fff;display:block}
+  #viewport{overflow:visible;height:auto}
+  #stage{position:static;transform:none!important;width:1920px;height:auto}
+  .slide{display:flex!important;position:relative;break-after:page;page-break-after:always}
+  #chrome,#notes,#overview,#d3warn{display:none!important}
+  .slide .e1,.slide .e2,.slide .e3{animation:none!important;opacity:1!important;transform:none!important}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div id="viewport">
+<main id="stage" aria-roledescription="slide deck" aria-label="Chapter 14: Governance and ethics">
+<!-- 1 · Opening -->
+<section class="slide k-open" data-title="Governance and ethics" aria-label="Opening">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 14 · What “complete” is standing in for</p>
+  <h1 class="t-open e1">Governance and ethics</h1>
+  <div class="bar-open e2"></div>
+  <p class="sub-open e3">Every field is filled. Nobody is responsible.</p>
+  <aside class="notes"><p>Governance isn't prose wrapped around a technical system. It's the assignment of decisions, evidence, authority, relationships, monitoring, recourse and response. Applied ethics begins when those abstractions are attached to people who can be affected and people who must act.</p><p>The Python example is an offline teaching mechanism, not legal advice or a compliance determination.</p></aside>
+</section>
+
+<!-- 2 · Intro -->
+<section class="slide k-intro" data-title="Structurally complete, operationally hollow" aria-label="Introduction">
+  <p class="eyebrow e1">A governance record</p>
+  <p class="t-intro e1">Owner: “project team.” Incident contact: “project owner.” Evaluation: “citation audit.” Python truthfully reports ready-for-human-review.</p>
+  <p class="p-intro e2">No named person may have accepted responsibility, no affected person been consulted, no threshold trigger a response, and no one know what happens when the system causes harm.</p>
+  <aside class="notes"><p>The question isn't whether the register is complete. It's what “complete” is standing in for. When the status turns green, what has been decided, who decided it, and who will answer for it?</p><p>Before the implementation, have students predict: what an empty record reports; whether retention_days=True passes as one day; what happens if data_classes is the string "public"; whether ready-for-human-review means a human has reviewed it.</p></aside>
+</section>
+
+<!-- 3 · Demo vs weak -->
+<section class="slide k-chart" data-title="The demo and a weak record get the same status" aria-label="Animated chart: two records assessed">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 14 · Complete, reviewable, and still weak</p>
+  <h2 class="t-fig e1">“Project team” and “everyone” both pass. The validator can't ask who confirmed each line.</h2>
+  <svg class="chart" data-viz="weak" viewBox="0 0 1480 600" role="img" aria-labelledby="v3t v3d">
+    <title id="v3t">The demo register record and a weak record assessed side by side</title>
+    <desc id="v3d">The demo record: owner project team, purpose summarize public course notes, data classes public, retention 30, approver instructor, evaluation citation audit, incident contact project owner. The weak record: owner everyone, purpose help, data classes public, retention 99999, approver manager, evaluation looks fine, incident contact team. assess returns ready-for-human-review with no issues for both. For each line of both records, the verb the evidence has earned is listed: a name appears, and nobody has confirmed, exercised or verified anything.</desc>
+  </svg>
+  <p class="caption e3">Run in the browser on a port of assess, reconstructed from the chapter; both results match Python 3.12.3 and the research fixture's demo result.</p>
+  <aside class="notes"><p>The result is accurate about the function and weak as governance evidence. “Project team” may name no accountable individual. “Instructor” may describe a role without proving a particular instructor accepted this approval responsibility. “Citation audit” leaves sampling, checker, criteria and failure response unstated. “Project owner” may be unreachable to affected people. Thirty days says nothing about caches, backups, exports or deletion verification.</p><p class="why"><strong>Why this moves:</strong> both records are assessed in parallel, field by field, and land on the same green status. Then every line in both columns is stamped “listed,” which is the only verb either has earned.</p></aside>
+</section>
+
+<!-- 4 · Three jobs -->
+<section class="slide k-text" data-title="The three jobs at the scale of a team" aria-label="Three jobs">
+  <div class="rule"></div>
+  <div class="e1"><p class="eyebrow">Chapter 14 · Three jobs, one team</p><h2 class="t-text">Claude will fill the register in seconds. It can't make anyone the owner it names.</h2><div class="bar"></div></div>
+  <ul class="bullets">
+    <li class="e2"><strong>Conduct:</strong> owners, thresholds, retention, consultation, and recourse are designed in before the system ships. The register with its validator is the gate.</li>
+    <li class="e2"><strong>Check:</strong> a register can be complete, reviewable, and still weak.</li>
+    <li class="e3"><strong>Drive:</strong> relationships, consent, and recourse are people's work.</li>
+  </ul>
+  <aside class="notes"><p>Claude wasn't in the room with the people the workflow touches, and nothing in its draft makes it answerable for the workflow after the conversation ends. The course fixture is deliberately modest: it checks seven required fields, validates a nonnegative retention count and a list of data-class strings, and routes unknown or sensitive classes and external writes to review. It's useful because we can see where it stops.</p></aside>
+</section>
+
+<!-- 5 · Section -->
+<section class="slide k-section" data-title="Who decided? Five choices that exist before the form does" aria-label="Section: five decisions">
+  <p class="eyebrow e1">Before the form</p>
+  <h2 class="t-section e1">Who decided? Five choices that exist before the form does</h2>
+  <p class="sub-section e2">An assignment exists only when someone accepts it. A team that fills the form first has produced the shape of a decision, not a decision.</p>
+  <aside class="notes"><p>Claude can draft all five in a minute. It can't accept any of them for you, and it can't tell you which of its drafts describe something real. So the order of work matters: people make these decisions first, and the form records them.</p></aside>
+</section>
+
+<!-- 6 · Five decisions, two gates -->
+<section class="slide k-diagram" data-title="Five decisions, two gates" aria-label="Diagram: five decisions and two gates">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 14 · The gate: write the governance before the form is filled</p>
+  <h2 class="t-fig e1">Each decision is an assignment of authority. Each needs the name of the person who accepted it.</h2>
+  <svg class="dg e2" viewBox="0 0 1400 590" role="img" aria-labelledby="c6t c6d">
+    <title id="c6t">The five governance decisions and the two gates that check different things</title>
+    <desc id="c6d">Owner: who accepts responsibility for the workflow as a continuing system, and what may they stop? Threshold: which observable signal triggers a response, and what response? Retention: which copies exist, for how long, how is deletion checked? Consultation: who was asked, what could their answer have changed, what's pending? Recourse: how does an affected person reach a human who can change the outcome? Each has a column for who accepted it; where nobody has, write unresolved and constrain the workflow. Two gates: the machine gate, the validator, passes when its tests pass; the human gate, highlighted, passes when a named person accepted each role and the routes work when used.</desc>
+    <text class="lbl-s" x="0" y="24">DECISION</text><text class="lbl-s" x="230" y="24">THE QUESTION</text><text class="lbl-s" x="1060" y="24">ACCEPTED BY</text>
+    <line class="ink-line" x1="0" y1="40" x2="1400" y2="40" style="stroke-width:1.5"/>
+    <g class="body-s">
+      <text class="cap27" x="0" y="80">Owner</text><text x="230" y="80">Who answers for it as a continuing system, and what may they stop?</text><text class="mono" style="font-size:17px" x="1060" y="80">name, date</text>
+      <text class="cap27" x="0" y="134">Threshold</text><text x="230" y="134">Which observable signal triggers a response, and what is the response?</text><text class="mono" style="font-size:17px" x="1060" y="134">name, date</text>
+      <text class="cap27" x="0" y="188">Retention</text><text x="230" y="188">Which copies exist, for how long, and how is deletion checked?</text><text class="mono" style="font-size:17px" x="1060" y="188">name, date</text>
+      <text class="cap27" x="0" y="242">Consultation</text><text x="230" y="242">Who was asked, what could their answer have changed, what is still pending?</text><text class="mono" style="font-size:17px" x="1060" y="242">name, date</text>
+      <text class="cap27" x="0" y="296">Recourse</text><text x="230" y="296">How does an affected person reach a human who can change the outcome?</text><text class="mono redtext" style="font-size:17px;font-weight:700" x="1060" y="296">unresolved</text>
+    </g>
+    <g><line class="hair" x1="0" y1="104" x2="1400" y2="104"/><line class="hair" x1="0" y1="158" x2="1400" y2="158"/><line class="hair" x1="0" y1="212" x2="1400" y2="212"/><line class="hair" x1="0" y1="266" x2="1400" y2="266"/><line class="hair" x1="0" y1="320" x2="1400" y2="320"/></g>
+    <text class="body-s grey" x="0" y="352">Where nobody has accepted a decision, write “unresolved” and say what the workflow is constrained to until someone does: a private draft, synthetic data, no external write.</text>
+    <g transform="translate(0,384)"><rect class="panel" width="680" height="190"/><text class="lbl" x="28" y="40">THE MACHINE GATE</text><text class="cardt" style="font-size:26px" x="28" y="84">The validator</text>
+      <text class="body-s"><tspan x="28" y="126">Pass condition: a list of tests you can run.</tspan><tspan x="28" y="154">Evidence for this gate only.</tspan></text></g>
+    <g transform="translate(720,384)"><rect class="hot" width="680" height="190"/><text class="lbl redtext" x="28" y="40">THE HUMAN GATE</text><text class="cardt" style="font-size:26px" x="28" y="84">The register's content</text>
+      <text class="body-s"><tspan x="28" y="126">Pass condition: a named person accepted each role,</tspan><tspan x="28" y="154">and the routes work when someone uses them.</tspan></text></g>
+  </svg>
+  <p class="caption e3">Treating the validator as evidence for the human gate is the failure the opening sentence describes. The “unresolved” row is illustrative.</p>
+  <aside class="notes"><p>The gate, in plain sentences in the learner workspace, before asking Claude for anything: one sentence per decision with the name of the person who made it. Contract for the validator: an empty record reports all seven fields and incomplete; the demo returns ready-for-human-review; with every field present, negative retention and a string for data classes raise; a class outside public, synthetic, internal returns review-required; a truthy external_write adds the approval issue. May claim: a minimum shape, and that named people accepted named roles on named dates. Not ethical, consented to, or compliant.</p></aside>
+</section>
+
+<!-- 7 · Section -->
+<section class="slide k-section" data-title="A register makes questions inspectable" aria-label="Section: the validator">
+  <p class="eyebrow e1">The validator</p>
+  <h2 class="t-section e1">A register makes questions inspectable</h2>
+  <p class="sub-section e2">Seven fields are seven prompts, not seven answers. A register can force omissions into view; it can't infer adequacy from truthy strings.</p>
+  <aside class="notes"><p>owner: accountable for the workflow as a continuing system. purpose: bounds why it exists. data_classes: what information crosses the boundary. retention_days: makes storage lifetime discussable. approver: the decision route. evaluation: the evidence used to judge performance and failure. incident_contact: somewhere to report. owner: "someone" occupies the field without assigning work.</p></aside>
+</section>
+<!-- 8 · Assess gauntlet -->
+<section class="slide k-chart" data-title="The validator, check by check" aria-label="Animated chart: assess on eight records">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 14 · assess(record)</p>
+  <h2 class="t-fig e1">It refuses only what it can refuse exactly, and routes the rest to a person</h2>
+  <svg class="chart" data-viz="assess" viewBox="0 0 1480 600" role="img" aria-labelledby="v8t v8d">
+    <title id="v8t">Eight records traced through the validator's checks</title>
+    <desc id="v8d">An empty record fails the presence check: incomplete, seven issues. The demo passes every check: ready-for-human-review. Retention minus one and retention True each raise at the retention check: True is a bool, not an int. Data classes as the string public raises at the shape check. Data classes personal, and capitalized Public, pass shape and trip the allowlist: review-required. A public record with external_write True passes everything and adds external action approval: review-required. Every status leads to people.</desc>
+  </svg>
+  <p class="caption e3">Run in the browser on a port of assess, reconstructed from the chapter's description; every result matches Python 3.12.3.</p>
+  <aside class="notes"><p>Exact int typing rejects Booleans, even though bool subclasses int. Zero is allowed and can represent a design intent, but the implementation doesn't enforce immediate deletion. The allowlist is case-sensitive, so “Public” goes to review: the conservative routing choice, with noise as its cost. The external-write check doesn't identify the target, authenticate approval, or run Chapter 13's fingerprint gate; it marks a condition that needs another control.</p><p class="flag">The chapter describes assess but doesn't print it whole; the port follows the description (presence, then retention, then class shape, then allowlist, then external write). Check against the real main.py.</p><p class="why"><strong>Why this moves:</strong> each record travels the checks in the order the function runs them and stops where it raises or flags. The audience watches True stop at retention and “Public” pass shape and stop at the allowlist.</p></aside>
+</section>
+
+<!-- 9 · Code -->
+<section class="slide k-diagram" data-title="Exact checks, honest about their limits" aria-label="Diagram: the retention and class checks annotated">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 14 · Tear down the validator</p>
+  <h2 class="t-fig e1">A validator that tried to judge “project team” would need a list, and lazy entries step around lists</h2>
+  <svg class="dg e2" viewBox="0 0 1400 540" role="img" aria-labelledby="c9t c9d">
+    <title id="c9t">The retention, data-class and allowlist checks with what each refuses</title>
+    <desc id="c9d">Retention: type of days is not int, or days below zero, raises; exact typing rejects Booleans; zero is allowed and enforces nothing. Data classes: must be a list and every element a string; a single string fails because iterability isn't the declared shape; any string inside the list passes. The allowlist: anything outside public, synthetic and internal adds a review issue; it doesn't decide whether an unknown class is legally sensitive, or whether all internal data is safe. Highlighted: the exactness is honest; the hard part, deciding whether a line is true, is left to people.</desc>
+    <rect class="panel-q" x="0" y="0" width="760" height="380"/>
+    <g>
+      <text class="mono pre" style="font-size:18px" x="24" y="40">days = record["retention_days"]</text>
+      <text class="mono pre" style="font-size:18px;font-weight:700" x="24" y="70">if type(days) is not int or days &lt; 0:</text>
+      <text class="mono pre" style="font-size:18px" x="24" y="100">    raise ValueError("Retention must be ...")</text>
+      <text class="mono pre" style="font-size:18px" x="24" y="152">classes = record["data_classes"]</text>
+      <text class="mono pre" style="font-size:18px;font-weight:700" x="24" y="182">if not isinstance(classes, list) or not all(</text>
+      <text class="mono pre" style="font-size:18px;font-weight:700" x="24" y="212">        isinstance(item, str) for item in classes):</text>
+      <text class="mono pre" style="font-size:18px" x="24" y="242">    raise ValueError("Data classes must be ...")</text>
+      <text class="mono pre" style="font-size:18px;font-weight:700" x="24" y="294">if set(classes) - {"public", "synthetic", "internal"}:</text>
+      <text class="mono pre" style="font-size:18px" x="24" y="324">    issues.append("sensitive or unknown data review")</text>
+    </g>
+    <g class="body-s">
+      <line x1="790" y1="22" x2="790" y2="108" stroke="#2A1A0E" stroke-width="2.5"/><text class="lbl-s" x="810" y="40">REFUSES</text><text><tspan x="810" y="66">True, -1, "30". Allows 0, which</tspan><tspan x="810" y="92">enforces no deletion at all.</tspan></text>
+      <line x1="790" y1="134" x2="790" y2="250" stroke="#2A1A0E" stroke-width="2.5"/><text class="lbl-s" x="810" y="152">REFUSES</text><text><tspan x="810" y="178">"public" (a string, not a list).</tspan><tspan x="810" y="204">Passes any string inside a list,</tspan><tspan x="810" y="230">including unknown labels.</tspan></text>
+      <line x1="790" y1="276" x2="790" y2="332" stroke="#2A1A0E" stroke-width="2.5"/><text class="lbl-s" x="810" y="294">ROUTES TO A PERSON</text><text><tspan x="810" y="320">Anything outside the allowlist,</tspan><tspan x="810" y="346">including "Public" (case-sensitive).</tspan></text>
+    </g>
+    <rect class="hot" x="0" y="410" width="1400" height="120"/>
+    <text class="lbl redtext" x="32" y="450">THE EXACTNESS IS HONEST</text>
+    <text class="body"><tspan x="32" y="490">The cost: the hard part, deciding whether a line is true, is left to people. Whitespace, an empty</tspan><tspan x="32" y="522">dictionary, or a vague string can still pass. A register shouldn't advertise more than its validator contains.</tspan></text>
+  </svg>
+  <p class="caption e3">The three checks exactly as the chapter prints them (error messages shortened). A whitespace-only owner passes in the reconstruction, as the chapter says it can.</p>
+  <aside class="notes"><p>Ready means the teaching record cleared these structural checks and contains no flagged class or external-write condition. It doesn't mean approved. Both statuses, review-required and ready-for-human-review, lead to people.</p></aside>
+</section>
+
+<!-- 10 · Mutants -->
+<section class="slide k-chart" data-title="Two wrong validators" aria-label="Chart: wrong validators against the tests">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 14 · A wrong version your tests must catch</p>
+  <h2 class="t-fig e1">The isinstance version passes all six. True becomes one day.</h2>
+  <svg class="chart" data-viz="mutants" viewBox="0 0 1480 600" role="img" aria-labelledby="v10t v10d">
+    <title id="v10t">Six lesson tests and two targeted tests against the reference and two wrong validators</title>
+    <desc id="v10d">Columns: the reference, an isinstance check on retention, and a falsiness check for omissions. The isinstance version passes all six lesson tests and fails the targeted test that retention True must raise. The falsiness version reports retention zero as missing; it fails the lesson's external-write test, whose fixture has zero retention, and the targeted test that zero retention is ready for review.</desc>
+  </svg>
+  <p class="caption e3">JavaScript ports tested live in the browser; the same results in Python 3.12.3. The lesson tests are reconstructed from the chapter; the zero retention in the external-write fixture is my reconstruction, chosen so that, as the chapter says, one lesson test catches the falsiness version.</p>
+  <aside class="notes"><p>The chapter's claims: replacing the exact-type retention test with isinstance(days, int) lets retention_days=True pass as one day while the six lesson tests still pass; replacing the omission check with a falsiness test reports a legitimate zero retention as missing, and one of the six catches it. The second claim depends on which test uses zero retention, which the chapter doesn't say; the reconstruction puts it in the external-write fixture. Check against the real test file.</p><p class="why"><strong>Why this moves:</strong> the six lesson rows fill first, and only the isinstance column stays green under the outline. The targeted rows then land, and the True row turns it red.</p></aside>
+</section>
+
+<!-- 11 · Section -->
+<section class="slide k-section" data-title="Complete, reviewable, and still weak" aria-label="Section: weak records">
+  <p class="eyebrow e1">The weak line</p>
+  <h2 class="t-section e1">Complete, reviewable, and still weak</h2>
+  <p class="sub-section e2">Use the verb the evidence earned. The function reported. It didn't confirm, accept, or verify anything.</p>
+  <aside class="notes"><p>The weak record (owner everyone, purpose help, retention 99999, evaluation looks fine) returns ready-for-human-review. That's not a defect relative to the narrow contract; it's a counterexample to broad claims about the status. Claude can list the vague lines; you must confirm each against the world.</p></aside>
+</section>
+
+<!-- 12 · Evidence and verbs -->
+<section class="slide k-diagram" data-title="What each observation earns" aria-label="Diagram: evidence and the verb ladder">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 14 · The verb ladder</p>
+  <h2 class="t-fig e1">Most of a first-draft register sits at “listed”</h2>
+  <svg class="dg e2" viewBox="0 0 1400 580" role="img" aria-labelledby="c12t c12d">
+    <title id="c12t">The verb ladder and the evidence table</title>
+    <desc id="c12d">The ladder, weakest to strongest: listed, a name appears; confirmed, that person told you they accept the role; exercised, you ran the route and watched it work; verified, you inspected the store yourself. Evidence table: seven fields present supports minimum record shape and leaves adequacy and acceptance open. Retention a nonnegative integer supports a valid declared day count and leaves the deletion lifecycle open. Classes known labels supports no unknown label under the allowlist and leaves classification accuracy open. External-write issue supports a routing trigger detected and leaves target, authority and outcome open. Ready for human review, highlighted, supports a structural preflight completed and leaves consent, ethics and compliance open.</desc>
+    <g transform="translate(0,0)">
+      <g transform="translate(0,0)"><rect class="hot" width="320" height="120"/><text class="mono" style="font-size:24px;font-weight:700;fill:#C8102E" x="24" y="46">listed</text><text class="body-s" x="24" y="88">a name appears</text></g>
+      <path class="arrow-ink" d="M320 60 H350"/><path class="head-ink" d="M360 60 L348 53 L348 67 Z"/>
+      <g transform="translate(360,0)"><rect class="panel" width="320" height="120"/><text class="mono" style="font-size:24px;font-weight:700" x="24" y="46">confirmed</text><text class="body-s"><tspan x="24" y="82">that person told you</tspan><tspan x="24" y="106">they accept the role</tspan></text></g>
+      <path class="arrow-ink" d="M680 60 H710"/><path class="head-ink" d="M720 60 L708 53 L708 67 Z"/>
+      <g transform="translate(720,0)"><rect class="panel" width="320" height="120"/><text class="mono" style="font-size:24px;font-weight:700" x="24" y="46">exercised</text><text class="body-s"><tspan x="24" y="82">you ran the route and</tspan><tspan x="24" y="106">watched it work</tspan></text></g>
+      <path class="arrow-ink" d="M1040 60 H1070"/><path class="head-ink" d="M1080 60 L1068 53 L1068 67 Z"/>
+      <g transform="translate(1080,0)"><rect class="panel" width="320" height="120"/><text class="mono" style="font-size:24px;font-weight:700" x="24" y="46">verified</text><text class="body-s"><tspan x="24" y="82">you inspected the</tspan><tspan x="24" y="106">store yourself</tspan></text></g>
+    </g>
+    <text class="lbl-s" x="0" y="172">REGISTER OBSERVATION</text><text class="lbl-s" x="440" y="172">WHAT IT SUPPORTS</text><text class="lbl-s" x="900" y="172">WHAT REMAINS OPEN</text>
+    <line class="ink-line" x1="0" y1="188" x2="1400" y2="188" style="stroke-width:1.5"/>
+    <g class="body-s">
+      <text x="0" y="228">Seven fields present</text><text x="440" y="228">Minimum record shape</text><text x="900" y="228">Adequacy and acceptance</text>
+      <text x="0" y="282">Retention is a nonnegative integer</text><text x="440" y="282">The declared day count has valid shape</text><text x="900" y="282">The actual deletion lifecycle</text>
+      <text x="0" y="336">Classes are known labels</text><text x="440" y="336">No unknown label under the allowlist</text><text x="900" y="336">Classification accuracy</text>
+      <text x="0" y="390">External-write issue raised</text><text x="440" y="390">A routing trigger was detected</text><text x="900" y="390">Target, authority, outcome</text>
+    </g>
+    <g><line class="hair" x1="0" y1="250" x2="1400" y2="250"/><line class="hair" x1="0" y1="304" x2="1400" y2="304"/><line class="hair" x1="0" y1="358" x2="1400" y2="358"/><line class="hair" x1="0" y1="412" x2="1400" y2="412"/></g>
+    <rect class="hot" x="0" y="420" width="1400" height="64"/>
+    <g class="body-s"><text style="font-weight:700" x="20" y="460">Ready for human review</text><text x="440" y="460">A structural preflight completed</text><text class="redtext" style="font-weight:700" x="900" y="460">Consent, ethics, compliance</text></g>
+    <text class="body-s grey" x="0" y="530">The ladder is a teaching device for this chapter, not an industry standard. Lines still at “listed” go in the sign-off's “Not checked” line.</text>
+  </svg>
+  <p class="caption e3">The evidence table is the chapter's; the ladder is the chapter's too.</p>
+  <aside class="notes"><p>When you describe a register line, use the weakest verb your evidence supports. The ladder makes hollow lines hard to hide.</p></aside>
+</section>
+
+<!-- 13 · Section -->
+<section class="slide k-section" data-title="Who bears the error" aria-label="Section: distribution">
+  <p class="eyebrow e1">Applied ethics</p>
+  <h2 class="t-section e1">Who bears the error</h2>
+  <p class="sub-section e2">“There may be bias or privacy concerns” can be pasted into any register and tells no one what to do.</p>
+  <aside class="notes"><p>Ask who can be affected, through which mechanism, with what consequence, and whether they can contest it. For a public-course-note summarizer: students whose work is quoted, instructors whose policies are paraphrased, maintainers who correct errors, readers who rely on the summary. Concrete harms: misrepresenting a deadline, exposing a student's attributed work, omitting an accommodation route, publishing an unsupported instruction.</p></aside>
+</section>
+
+<!-- 14 · A vs B -->
+<section class="slide k-diagram" data-title="Equal accuracy does not produce equal risk" aria-label="Diagram: two agents with equal accuracy">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 14 · Accuracy describes outputs. Governance describes power and consequence.</p>
+  <h2 class="t-fig e1">Same score on the same set. Different harm surface, decided before the first score.</h2>
+  <svg class="dg e2" viewBox="0 0 1400 520" role="img" aria-labelledby="c14t c14d">
+    <title id="c14t">Agent A and agent B with equal measured accuracy and different risk</title>
+    <desc id="c14d">Both agents have the same measured accuracy on the same bounded evaluation set. Agent A reads public notes, creates a local draft, retains inputs for one day, and requires human publication. Agent B, highlighted, reads internal records, publishes externally, and retains complete traces for a year: a broader action surface, more sensitive context, longer privacy exposure, external effects, and different rollback and incident needs.</desc>
+    <text class="lbl-s" x="0" y="26">DIMENSION</text><text class="lbl-s" x="300" y="26">AGENT A</text><text class="lbl-s" x="860" y="26">AGENT B</text>
+    <line class="ink-line" x1="0" y1="42" x2="1400" y2="42" style="stroke-width:1.5"/>
+    <g class="body-s">
+      <text style="font-weight:700" x="0" y="86">Measured accuracy</text><text x="300" y="86">the same, on the same bounded set</text><text x="860" y="86">the same, on the same bounded set</text>
+      <text style="font-weight:700" x="0" y="146">Data it reads</text><text x="300" y="146">public notes</text><text class="redtext" x="860" y="146">internal records</text>
+      <text style="font-weight:700" x="0" y="206">What it does</text><text x="300" y="206">creates a local draft</text><text class="redtext" x="860" y="206">publishes externally</text>
+      <text style="font-weight:700" x="0" y="266">Retention</text><text x="300" y="266">inputs, one day</text><text class="redtext" x="860" y="266">complete traces, one year</text>
+      <text style="font-weight:700" x="0" y="326">Who decides to publish</text><text x="300" y="326">a person, every time</text><text class="redtext" x="860" y="326">nobody, by design</text>
+    </g>
+    <g><line class="hair" x1="0" y1="112" x2="1400" y2="112"/><line class="hair" x1="0" y1="172" x2="1400" y2="172"/><line class="hair" x1="0" y1="232" x2="1400" y2="232"/><line class="hair" x1="0" y1="292" x2="1400" y2="292"/><line class="hair" x1="0" y1="352" x2="1400" y2="352"/></g>
+    <text class="body" x="0" y="420">Data minimization, authority, retention, reversibility, review routing: architecture shapes the harm</text>
+    <text class="body" x="0" y="454">surface before the first score is calculated. That's why ethics can't be appended after model selection.</text>
+    <text class="body-s grey" x="0" y="500">B needs different rollback and incident capacity, whatever its accuracy.</text>
+  </svg>
+  <p class="caption e3">The chapter's constructed comparison.</p>
+  <aside class="notes"><p>Ask the distribution questions: Who receives the benefit? Who bears false positives and false negatives? Who spends time correcting the system? Who is absent from the development examples? Who can opt out? Who is exposed when data is retained? Who can reach a human when the output is wrong?</p></aside>
+</section>
+
+<!-- 15 · Errors -->
+<section class="slide k-chart" data-title="The same accuracy, different people paying" aria-label="Animated chart: two kinds of error">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 14 · Which error will we risk, and who pays?</p>
+  <h2 class="t-fig e1">Six errors each, on the same hundred claims. Different errors, different people bearing them.</h2>
+  <svg class="chart" data-viz="errors" viewBox="0 0 1480 600" role="img" aria-labelledby="v15t v15d">
+    <title id="v15t">Two summarizers with equal error counts and different kinds of error</title>
+    <desc id="v15d">Each summarizer handles the same hundred deadline claims and makes six errors, so both are 94 percent accurate. Summarizer X's six errors state a deadline its sources don't support; students who plan around the wrong date bear them. Summarizer Y's six errors leave the deadline out when sources conflict; students who must ask, and the maintainers who field their questions, bear them. The accuracy figure says nothing about which error the team should prefer.</desc>
+  </svg>
+  <p class="caption e3">A constructed case: the chapter states equal error counts without numbers, and the hundred claims and six errors are mine. Counts drawn in the browser.</p>
+  <aside class="notes"><p>Nothing in the accuracy number says which error to prefer. That's a choice about whose cost counts, and someone makes it whether or not they notice. If the workflow doesn't rank people, don't invent demographic columns to look rigorous: name the harm mechanism the workflow actually has and ask the same question in that form.</p><p class="why"><strong>Why this moves:</strong> both grids fill to the same 94 correct, then the six error cells light up in each with different labels, and only then do the arrows to the people who pay appear. The equal number comes first so the different burdens land against it.</p></aside>
+</section>
+
+<!-- 16 · Fairness -->
+<section class="slide k-chart" data-title="Three fairness definitions can't all hold" aria-label="Animated chart: equal error rates, unequal base rates">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 14 · Computational Skepticism, following Chouldechova and Kleinberg et al.</p>
+  <h2 class="t-fig e1">Make the error rates equal across groups, and a score stops meaning the same thing</h2>
+  <svg class="chart" data-viz="fairness" viewBox="0 0 1480 600" role="img" aria-labelledby="v16t v16d">
+    <title id="v16t">One classifier with equal error rates applied to two groups with different base rates</title>
+    <desc id="v16d">A classifier has a true-positive rate of 0.8 and a false-positive rate of 0.1 for both groups, so error rates are equal. Group 1 has a base rate of 0.5 and group 2 of 0.2. The favorable-prediction rate is 0.45 for group 1 and 0.24 for group 2, so parity fails. The precision of a favorable prediction is 0.889 for group 1 and 0.667 for group 2, so the score doesn't mean the same thing for both. With different base rates and imperfect prediction, the three definitions can't all hold; choosing one is a values claim with an owner.</desc>
+  </svg>
+  <p class="caption e3">A constructed numerical illustration of the impossibility result the companion book works; rates computed in the browser from the stated TPR, FPR and base rates.</p>
+  <aside class="notes"><p>The three definitions: equal rates of favorable prediction across groups; equal error rates across groups; scores that mean the same thing for every group. They can't all hold when base rates differ, short of perfect prediction. The book's worked case is a criminal-sentencing risk score where two parties reported accurate numbers and disagreed about which should count: a values disagreement, not a data one. “Someone always decides. The only question is whether they did it on the record.”</p><p>Apply this only where the workflow ranks or allocates among people.</p><p class="why"><strong>Why this moves:</strong> the error-rate bars land first and are equal, which looks like fairness. Then the parity and precision bars arrive and split apart, from the same classifier.</p></aside>
+</section>
+<!-- 17 · Section -->
+<section class="slide k-section" data-title="Owners, thresholds, and bounded responses" aria-label="Section: owners and thresholds">
+  <p class="eyebrow e1">Response</p>
+  <h2 class="t-section e1">Owners, thresholds, and bounded responses</h2>
+  <p class="sub-section e2">A mitigation without an owner is a wish. An owner without authority is a label. A threshold without a signal is prose.</p>
+  <aside class="notes"><p>The standard for a threshold: a stranger can tell, from the record, whether it fired. Thresholds should connect to harm, not only aggregate performance: a 99 percent pass rate can conceal one severe disclosure. Some events require an immediate stop on a single occurrence.</p></aside>
+</section>
+
+<!-- 18 · Incident flow -->
+<section class="slide k-chart" data-title="Governance turns a signal into an accountable response" aria-label="Animated chart: the incident flow">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 14 · Figure 14.2</p>
+  <h2 class="t-fig e1">When authority is unresolved, the flow stops. The agent doesn't nominate itself.</h2>
+  <svg class="chart" data-viz="flow" viewBox="0 0 1480 600" role="img" aria-labelledby="v18t v18d">
+    <title id="v18t">An incident signal moving through threshold, owner, pause, response and recovery, twice</title>
+    <desc id="v18d">Run one: a published deadline claim without an approved source identifier crosses the threshold; the named content owner is reachable and has pause authority; publication pauses; affected drafts are examined and corrected; recovery requires a repeated citation audit. Run two: the same signal and threshold, but the owner is unavailable. A named backup with delegated authority pauses and records why. If no backup exists, the flow stops at an unresolved dependency, highlighted; the system may stop work safely, but responsibility stays with an authorized person.</desc>
+  </svg>
+  <p class="caption e3">A labeled rehearsal, not a recorded incident. The signal and response are the chapter's rewritten mitigation.</p>
+  <aside class="notes"><p>Give the owner explicit authority to pause: if incentives punish delay and only reward shipping, a nominal incident contact can't govern. Define escalation when the owner is unavailable, implicated, or lacks expertise, and avoid assigning every role to one person merely to complete the form.</p><p class="why"><strong>Why this moves:</strong> the signal travels the same path twice. The first run reaches recovery; the second reaches the owner node and stops, and the stop is what the exercise is designed to find.</p></aside>
+</section>
+
+<!-- 19 · Rewrite -->
+<section class="slide k-diagram" data-title="From “monitor quality” to a testable response" aria-label="Diagram: a mitigation rewritten">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 14 · An operational record</p>
+  <h2 class="t-fig e1">Another person can now test whether the process ran</h2>
+  <svg class="dg e2" viewBox="0 0 1400 540" role="img" aria-labelledby="c19t c19d">
+    <title id="c19t">A vague mitigation rewritten with signal, threshold, owner, response, scope and recovery</title>
+    <desc id="c19d">Before: monitor quality and intervene if needed. After: the content owner reviews every unsupported-source flag before publication; if any public draft contains a deadline claim without an approved source identifier, publication pauses, the incident contact examines affected drafts, and work resumes only after correction and a repeated citation audit. Annotated parts: signal, threshold, owner, response, scope, recovery. Still to improve: what counts as approved, how quickly review occurs, who handles disagreement.</desc>
+    <rect class="panel" x="0" y="0" width="1400" height="80"/>
+    <text class="lbl-s" x="28" y="32">BEFORE</text><text class="body" x="28" y="62">“Monitor quality and intervene if needed.”</text>
+    <rect class="panel-q" x="0" y="110" width="1400" height="200"/>
+    <text class="lbl-s" x="28" y="142">AFTER</text>
+    <text class="body"><tspan x="28" y="182">The <tspan style="font-weight:700">content owner</tspan> reviews every unsupported-source flag before publication. If <tspan style="font-weight:700">any public draft</tspan></tspan><tspan x="28" y="216">contains <tspan style="font-weight:700">a deadline claim without an approved source identifier</tspan>, <tspan style="font-weight:700">publication pauses</tspan>, the incident</tspan><tspan x="28" y="250">contact examines affected drafts, and work resumes only <tspan style="font-weight:700">after correction and a repeated citation audit</tspan>.</tspan></text>
+    <g class="body-s">
+      <text class="lbl-s" x="0" y="360">OWNER</text><text x="0" y="388">content owner</text>
+      <text class="lbl-s" x="240" y="360">SCOPE</text><text x="240" y="388">any public draft</text>
+      <text class="lbl-s" x="480" y="360">SIGNAL + THRESHOLD</text><text x="480" y="388">one deadline claim, unsourced</text>
+      <text class="lbl-s" x="800" y="360">RESPONSE</text><text x="800" y="388">pause; examine drafts</text>
+      <text class="lbl-s" x="1080" y="360">RECOVERY</text><text x="1080" y="388">correction + repeated audit</text>
+    </g>
+    <line class="hair" x1="0" y1="420" x2="1400" y2="420"/>
+    <text class="body-s grey" x="0" y="460">Still improvable: what counts as approved, how quickly review occurs, who handles disagreement.</text>
+    <text class="body-s grey" x="0" y="492">The rehearsal later finds a flaw in this exact mitigation: the citation audit checked that a citation existed, not that it supported the date.</text>
+  </svg>
+  <p class="caption e3">The chapter's rewrite, as given.</p>
+  <aside class="notes"><p>The standard: another person can test whether the process ran. Escalation when the owner is unavailable is the next thing to add.</p></aside>
+</section>
+
+<!-- 20 · Retention -->
+<section class="slide k-diagram" data-title="Retention is a lifecycle, not a number" aria-label="Diagram: tracing copies">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 14 · retention_days: 30 is a policy input, not a deletion mechanism</p>
+  <h2 class="t-fig e1">Trace every copy, and mark which ones you actually inspected</h2>
+  <svg class="dg e2" viewBox="0 0 1400 540" role="img" aria-labelledby="c20t c20d">
+    <title id="c20t">Nine places a copy can live, marked verified, listed or unknown</title>
+    <desc id="c20d">Incoming prompt, local fixture, application log and exported report: stores you control, which you can verify by inserting a labeled fixture, running the lifecycle and inspecting. Cache and repository history: inspectable with effort. Model-provider handling, backups, and the incident record's sensitive payloads: at best listed, from a statement you rely on, or unknown. Highlighted: removed from this dictionary is not erased everywhere.</desc>
+    <text class="lbl-s" x="0" y="26">COPY</text><text class="lbl-s" x="420" y="26">WHO CONTROLS IT</text><text class="lbl-s" x="900" y="26">BEST VERB AVAILABLE</text>
+    <line class="ink-line" x1="0" y1="42" x2="1400" y2="42" style="stroke-width:1.5"/>
+    <g class="body-s">
+      <text x="0" y="80">Incoming prompt, local fixture</text><text x="420" y="80">you</text><text class="mono" style="font-size:18px;font-weight:700" x="900" y="80">verified</text>
+      <text x="0" y="122">Application log</text><text x="420" y="122">you</text><text class="mono" style="font-size:18px;font-weight:700" x="900" y="122">verified</text>
+      <text x="0" y="164">Exported report</text><text x="420" y="164">you, until it's shared</text><text class="mono" style="font-size:18px;font-weight:700" x="900" y="164">verified, then listed</text>
+      <text x="0" y="206">Cache</text><text x="420" y="206">you, if you know where it is</text><text class="mono" style="font-size:18px" x="900" y="206">verified or unknown</text>
+      <text x="0" y="248">Repository history</text><text x="420" y="248">you, but rewriting it is its own change</text><text class="mono" style="font-size:18px" x="900" y="248">verified</text>
+      <text x="0" y="290">Model-provider handling</text><text x="420" y="290">the provider, under its service terms</text><text class="mono redtext" style="font-size:18px" x="900" y="290">listed</text>
+      <text x="0" y="332">Backups</text><text x="420" y="332">often someone else</text><text class="mono redtext" style="font-size:18px" x="900" y="332">listed or unknown</text>
+      <text x="0" y="374">Incident record</text><text x="420" y="374">you; keep it minimal and separated</text><text class="mono" style="font-size:18px" x="900" y="374">verified</text>
+    </g>
+    <g><line class="hair" x1="0" y1="96" x2="1400" y2="96"/><line class="hair" x1="0" y1="138" x2="1400" y2="138"/><line class="hair" x1="0" y1="180" x2="1400" y2="180"/><line class="hair" x1="0" y1="222" x2="1400" y2="222"/><line class="hair" x1="0" y1="264" x2="1400" y2="264"/><line class="hair" x1="0" y1="306" x2="1400" y2="306"/><line class="hair" x1="0" y1="348" x2="1400" y2="348"/><line class="hair" x1="0" y1="390" x2="1400" y2="390"/></g>
+    <rect class="hot" x="0" y="410" width="1400" height="110"/>
+    <text class="lbl redtext" x="32" y="448">“REMOVED FROM THIS DICTIONARY” IS NOT “ERASED EVERYWHERE”</text>
+    <text class="body-s"><tspan x="32" y="482">Test deletion like any behavior: insert a labeled fixture, run the lifecycle, inspect the stores you control,</tspan><tspan x="32" y="508">and state what remains unverified. Derived summaries, and hashes of small known sets, can still reveal sources.</tspan></text>
+  </svg>
+  <p class="caption e3">The copies are the chapter's list; the control and verb columns are an illustrative mapping for a course-scale workflow. Include only systems actually in scope, and mark unknowns.</p>
+  <aside class="notes"><p>For each data class: why it's collected, the minimum needed, who can access it, when the clock starts, how deletion is performed, how it's checked. Zero-day retention needs clarification (delete after the task, persist no application data, or keep only de-identified evidence); temporary memory and provider processing still exist. Retention competes with incident replay: design a minimal, separated audit record (operation identity, policy decision, safe evidence references, error category, responsible roles).</p></aside>
+</section>
+
+<!-- 21 · Recourse -->
+<section class="slide k-diagram" data-title="Recourse is a system path, not an email address" aria-label="Diagram: the recourse path">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 14 · Consultation and recourse are people's work</p>
+  <h2 class="t-fig e1">The path has to end at a human who can change the outcome</h2>
+  <svg class="dg" viewBox="0 0 1400 560" role="img" aria-labelledby="c21t c21d" data-reveal>
+    <title id="c21t">The recourse path from a report to an appeal beyond the owner, and five tests for it</title>
+    <desc id="c21d">A discoverable channel takes the report; an acknowledgment rule and a triage owner respond; an urgent-stop trigger can pause; investigation has the access it needs; a person with correction authority corrects the result and the downstream copies; an appeal reaches beyond the original owner, highlighted. Five tests: can a person challenge a result, obtain an explanation appropriate to the decision, reach a human who can correct the record, see downstream copies updated, and appeal beyond the original owner?</desc>
+    <g data-at="0"><rect class="panel" x="0" y="40" width="200" height="110"/><text class="lbl-s" x="16" y="70">1 REPORT</text><text class="body-s"><tspan x="16" y="102">a discoverable</tspan><tspan x="16" y="126">channel</tspan></text></g>
+    <g data-at="300"><path class="arrow-ink" d="M200 95 H222"/><path class="head-ink" d="M232 95 L220 88 L220 102 Z"/><rect class="panel" x="232" y="40" width="200" height="110"/><text class="lbl-s" x="248" y="70">2 ACKNOWLEDGE</text><text class="body-s"><tspan x="248" y="102">a rule the team</tspan><tspan x="248" y="126">can actually meet</tspan></text></g>
+    <g data-at="600"><path class="arrow-ink" d="M432 95 H454"/><path class="head-ink" d="M464 95 L452 88 L452 102 Z"/><rect class="panel" x="464" y="40" width="200" height="110"/><text class="lbl-s" x="480" y="70">3 TRIAGE</text><text class="body-s"><tspan x="480" y="102">a named owner;</tspan><tspan x="480" y="126">an urgent stop</tspan></text></g>
+    <g data-at="900"><path class="arrow-ink" d="M664 95 H686"/><path class="head-ink" d="M696 95 L684 88 L684 102 Z"/><rect class="panel" x="696" y="40" width="200" height="110"/><text class="lbl-s" x="712" y="70">4 INVESTIGATE</text><text class="body-s"><tspan x="712" y="102">contested output,</tspan><tspan x="712" y="126">sources, policy</tspan></text></g>
+    <g data-at="1200"><path class="arrow-ink" d="M896 95 H918"/><path class="head-ink" d="M928 95 L916 88 L916 102 Z"/><rect class="panel" x="928" y="40" width="210" height="110"/><text class="lbl-s" x="944" y="70">5 CORRECT</text><text class="body-s"><tspan x="944" y="102">the record, and the</tspan><tspan x="944" y="126">downstream copies</tspan></text></g>
+    <g data-at="1500"><path class="arrow-ink" d="M1138 95 H1160"/><path class="head-ink" d="M1170 95 L1158 88 L1158 102 Z"/><rect class="hot" x="1170" y="40" width="230" height="110"/><text class="lbl-s redtext" x="1186" y="70">6 APPEAL</text><text class="body-s"><tspan x="1186" y="102">beyond the original</tspan><tspan x="1186" y="126">owner, if conflicted</tspan></text></g>
+    <g data-at="2100"><text class="lbl-s" x="0" y="206">FIVE TESTS FOR THE ROUTE</text>
+      <text class="body-s"><tspan x="0" y="240">Can a person challenge a result?</tspan><tspan x="0" y="270">Obtain an explanation appropriate to the decision?</tspan><tspan x="0" y="300">Reach a human who can correct the record?</tspan><tspan x="0" y="330">See downstream copies updated?</tspan><tspan x="0" y="360">Appeal beyond the original owner?</tspan></text></g>
+    <g data-at="2700"><rect class="panel-q" x="720" y="196" width="680" height="190"/><text class="lbl" x="748" y="236">WHERE CLAUDE STOPS</text>
+      <text class="body-s"><tspan x="748" y="272">Claude can assemble the contested output and the two</tspan><tspan x="748" y="300">passages in dispute. It can't accept institutional</tspan><tspan x="748" y="328">responsibility or repair a relationship. Don't make</tspan><tspan x="748" y="356">the affected person debate a model.</tspan></text></g>
+    <g data-at="3200"><text class="body" x="0" y="440">Different harms need different remedies. Correcting a summary doesn't repair a decision already made from it.</text>
+      <text class="body-s grey" x="0" y="478">If the same class of report recurs while only the explanation template changes, the process is absorbing complaints, not controlling the system.</text>
+      <text class="body-s grey" x="0" y="510">Consultation counts only if the answer could have changed the purpose, the boundaries, retention, or the decision to automate.</text></g>
+  </svg>
+  <p class="caption e3">From the chapter's recourse section. A reply Claude generates in an affected student's voice is not a statement by that student.</p>
+  <aside class="notes"><p>Consultation: decide who is affected directly, who maintains the surrounding work, who has relevant domain knowledge, and who is routinely missing. Questions should invite disagreement: what outcome would be unacceptable, what information should never enter the workflow, what correction process would be usable, what would make the person withdraw support. Separate actual statements from AI summaries. A classroom role-play is useful rehearsal; label every response simulated, because invented agreement isn't consent.</p><p>Irreducibly Human's argument is that relationship is built between people with something at stake with each other. The operational version needs no position on machine minds: consent is something a person gives.</p></aside>
+</section>
+
+<!-- 22 · Rehearsal -->
+<section class="slide k-diagram" data-title="The incident rehearsal reopens the register" aria-label="Diagram: before and after the rehearsal">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 14 · A labeled rehearsal: a wrong deadline is published</p>
+  <h2 class="t-fig e1">The citation audit checked that a citation existed, not that it supported the date</h2>
+  <svg class="dg e2" viewBox="0 0 1400 560" role="img" aria-labelledby="c22t c22d">
+    <title id="c22t">Five register lines before and after the rehearsed incident</title>
+    <desc id="c22d">Citation audit, highlighted: the incident showed a citation existed but didn't support the claim; after, a support check for consequential claims. Generic project owner: pause authority was uncertain; after, a named content owner and a backup. External write implicit: the public effect was under-described; after, explicit publication approval. Correction means edit: downstream copies were unknown; after, a bounded copy inventory and a stated limitation. Contact receives report: no response sequence; after, acknowledgment, triage, escalation and recovery.</desc>
+    <text class="lbl-s" x="0" y="26">BEFORE</text><text class="lbl-s" x="360" y="26">INCIDENT EVIDENCE</text><text class="lbl-s" x="900" y="26">AFTER</text>
+    <line class="ink-line" x1="0" y1="42" x2="1400" y2="42" style="stroke-width:1.5"/>
+    <rect class="hot" x="0" y="50" width="1400" height="62"/>
+    <g class="body-s">
+      <text style="font-weight:700" x="20" y="88">“citation audit”</text><text x="360" y="88">a citation existed and didn't support the claim</text><text x="900" y="88">a support check for consequential claims</text>
+      <text style="font-weight:700" x="0" y="152">generic project owner</text><text x="360" y="152">uncertain pause authority</text><text x="900" y="152">a named content owner and a backup</text>
+      <text style="font-weight:700" x="0" y="214">external write implicit</text><text x="360" y="214">the public effect was under-described</text><text x="900" y="214">explicit publication approval</text>
+      <text style="font-weight:700" x="0" y="276">correction means edit</text><text x="360" y="276">downstream copies unknown</text><text x="900" y="276">a bounded copy inventory, and its limit</text>
+      <text style="font-weight:700" x="0" y="338">contact receives report</text><text x="360" y="338">no response sequence existed</text><text x="900" y="338">acknowledge, triage, escalate, recover</text>
+    </g>
+    <g><line class="hair" x1="0" y1="174" x2="1400" y2="174"/><line class="hair" x1="0" y1="236" x2="1400" y2="236"/><line class="hair" x1="0" y1="298" x2="1400" y2="298"/><line class="hair" x1="0" y1="360" x2="1400" y2="360"/></g>
+    <text class="lbl-s" x="0" y="408">THREE VARIANTS THAT TEST THE ROUTE FURTHER</text>
+    <g class="body-s">
+      <text style="font-weight:700" x="0" y="444">The report is wrong.</text><text x="300" y="444">Acknowledge, investigate, explain the evidence, keep the challenge, check for ambiguous wording.</text>
+      <text style="font-weight:700" x="0" y="480">The contact is away.</text><text x="300" y="480">The backup pauses under delegated authority. No backup: an unresolved dependency, found.</text>
+      <text style="font-weight:700" x="0" y="516">The remedy is too costly.</text><text x="300" y="516">Narrow the feature: extract dates with visible source passages. Unmaintainable isn't a control.</text>
+    </g>
+  </svg>
+  <p class="caption e3">The chapter's rehearsal and replay table. Simulated: no stakeholder testimony, distress, permission, or repair is invented.</p>
+  <aside class="notes"><p>Notice what the finding does to the design-first rule. The register was written before the system shipped, and the incident reopens one of its decisions, the evaluation line. Design before implementation isn't a freeze; the governance record should say that it reopened.</p><p>Contestability means a person can trigger genuine reconsideration, not that every challenge decides the outcome. An automated system can stop work safely, but responsibility stays with an authorized person or organization.</p></aside>
+</section>
+
+<!-- 23 · Defer -->
+<section class="slide k-diagram" data-title="When deferral is the responsible output" aria-label="Diagram: deferral and failure patterns">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 14 · A register that can only say “go” is a rubber stamp with a form attached</p>
+  <h2 class="t-fig e1">Defer, narrow, or stop is a design result</h2>
+  <svg class="dg e2" viewBox="0 0 1400 560" role="img" aria-labelledby="c23t c23d">
+    <title id="c23t">When to defer or narrow, and six governance failure patterns</title>
+    <desc id="c23d">Defer when the purpose is contested, affected people haven't been consulted, the data boundary is unknown, evaluation can't observe the consequential outcome, the team lacks incident capacity, or no authorized owner will accept the decision. Narrow: a draft for review instead of an external write, synthetic instead of personal data, documents instead of people, shorter retention. Six failure patterns: complete form, absent responsibility; mitigation mismatch; unobservable threshold; consent by simulation, highlighted; compliance theater; permanent pilot.</desc>
+    <rect class="panel" x="0" y="0" width="660" height="300"/>
+    <text class="lbl" x="28" y="44">DEFER WHEN</text>
+    <text class="body-s"><tspan x="28" y="82">the purpose is contested</tspan><tspan x="28" y="112">affected people haven't been consulted</tspan><tspan x="28" y="142">the data boundary is unknown</tspan><tspan x="28" y="172">evaluation can't observe the consequential outcome</tspan><tspan x="28" y="202">the team lacks incident capacity</tspan><tspan x="28" y="232">no authorized owner will accept the decision</tspan></text>
+    <rect class="panel" x="740" y="0" width="660" height="300"/>
+    <text class="lbl" x="768" y="44">OR NARROW</text>
+    <text class="body-s"><tspan x="768" y="82">a draft for review, not an autonomous external write</tspan><tspan x="768" y="112">synthetic data, not personal data</tspan><tspan x="768" y="142">organize documents, not rank people</tspan><tspan x="768" y="172">shorter retention</tspan><tspan x="768" y="202">remove the high-impact action until outcome checks exist</tspan><tspan x="768" y="252" style="font-weight:700">Record why, and what would justify reconsidering.</tspan></text>
+    <text class="lbl-s" x="0" y="350">SIX WAYS A COMPLETE REGISTER FAILS</text>
+    <g class="body-s">
+      <text x="0" y="388"><tspan style="font-weight:700">Complete form, absent owner:</tspan> generic roles, nobody accepted.</text>
+      <text x="0" y="420"><tspan style="font-weight:700">Mitigation mismatch:</tspan> a citation audit offered for a retention harm.</text>
+      <text x="0" y="452"><tspan style="font-weight:700">Unobservable threshold:</tspan> “when quality falls.”</text>
+      <text class="redtext" x="740" y="388"><tspan style="font-weight:700">Consent by simulation:</tspan> model reactions presented as people's.</text>
+      <text x="740" y="420"><tspan style="font-weight:700">Compliance theater:</tspan> the register read as legal clearance.</text>
+      <text x="740" y="452"><tspan style="font-weight:700">Permanent pilot:</tspan> no end condition, no review date.</text>
+    </g>
+    <text class="body-s grey" x="0" y="510">“Human in the loop” isn't a magic phrase: name the human task, evidence, authority, time budget, and stop rule. Limit throughput to review capacity.</text>
+  </svg>
+  <p class="caption e3">If the benefit is marginal and the cost falls on people who can't contest it, technical feasibility isn't a reason to proceed.</p>
+  <aside class="notes"><p>The register is also a control plane. If it can pause execution, revoke approval, shorten retention, change evaluation, assign repair, or end the project, it's governance. If updating it changes nothing the system does, it's only documentation.</p></aside>
+</section>
+
+<!-- 24 · Sign-off -->
+<section class="slide k-diagram" data-title="The sign-off for a team AI-use register" aria-label="Diagram: the sign-off">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 14 · Ship it</p>
+  <h2 class="t-fig e1">The approver field names who may approve. The sign-off says what the register earned.</h2>
+  <svg class="dg e2" viewBox="0 0 1400 600" role="img" aria-labelledby="c24t c24d">
+    <title id="c24t">The team AI-use register sign-off</title>
+    <desc id="c24d">Checked: which register lines were confirmed against the running workflow, and which named owners confirmed they accept the role. How: your own tests on the validator, exercising the incident route, inspecting the stores you control, conversation with the named owner, Claude's help on named parts. Not checked, highlighted: deletion in systems you don't control, whether the threshold fires under real load, consultation with affected people, done or pending, and any legal or institutional compliance. Not claiming: that the workflow is ethical, consented to or compliant, or that ready-for-human-review means anyone reviewed it. If the evidence doesn't support signing, withhold, and narrow or defer.</desc>
+    <g class="body-s">
+      <text class="fn" x="0" y="44">Checked</text><text><tspan x="290" y="34">Which register lines I confirmed against the running workflow (name them),</tspan><tspan x="290" y="62">and which named owners confirmed they accept the role</tspan></text>
+      <text class="fn" x="0" y="128">How</text><text><tspan x="290" y="118">My own tests on the validator; exercising the incident route; inspecting the stores</tspan><tspan x="290" y="146">I control; conversation with the named owner; Claude's help (which parts)</tspan></text>
+    </g>
+    <line class="hair" x1="0" y1="84" x2="1400" y2="84"/>
+    <rect class="hot" x="0" y="170" width="1400" height="112"/>
+    <text class="fn" x="24" y="232">Not checked</text>
+    <text class="body-s"><tspan x="290" y="212">Deletion in systems I don't control (provider, backups); whether the threshold fires under</tspan><tspan x="290" y="240">real load; consultation with affected people (done / pending); legal or institutional compliance</tspan></text>
+    <g class="body-s">
+      <text class="fn" x="0" y="336">Not claiming</text><text><tspan x="290" y="326">That the workflow is ethical, consented to, or compliant; that ready-for-human-review</tspan><tspan x="290" y="354">means anyone has reviewed it</tspan></text>
+      <text class="fn" x="0" y="420">Signed or withheld</text><text x="290" y="420">Name and date.</text>
+    </g>
+    <line class="hair" x1="0" y1="378" x2="1400" y2="378"/>
+    <rect class="panel-q" x="0" y="466" width="1400" height="110"/>
+    <text class="lbl" x="28" y="504">A SIGN-OFF MEANS SOMETHING ONLY IF WITHHOLDING IS A REAL OPTION</text>
+    <text class="body"><tspan x="28" y="538">If the evidence doesn't support signing, the right action is to narrow or defer the</tspan><tspan x="28" y="566">workflow, not to find words that make the form pass.</tspan></text>
+  </svg>
+  <p class="caption e3">The “Not checked” line is the one an AI-written sign-off never includes.</p>
+  <aside class="notes"><p>Ship it: the actual capstone workflow, its bounded purpose and non-purpose, input sources and data classes, tools and action targets, links to the Week 11 evidence matrix and Week 13 approval gate, one concrete harm scenario with who bears it, a mitigation owner with pause authority, an observable threshold and response, the retention lifecycle and deletion evidence, an incident route and appeal path. Record unresolved authority rather than assigning it fictionally. Include a decision note: what Claude proposed, what context a person added, what evidence supports the recommendation, whose interests it serves or disadvantages, and the named human recommendation.</p></aside>
+</section>
+
+<!-- 25 · Driver's seat -->
+<section class="slide k-diagram" data-title="The driver's seat for governance" aria-label="Diagram: the driver's seat">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 14 · The driver's seat</p>
+  <h2 class="t-fig e1">Claude can write the name. It can't make the acceptance.</h2>
+  <svg class="dg e2" viewBox="0 0 1400 640" role="img" aria-labelledby="c25t c25d">
+    <title id="c25t">Seven governance tasks split between Claude and you</title>
+    <desc id="c25d">Drafting entries: Claude drafts and flags missing fields; you replace every group or role with a named person who accepted it. Implementing the validator: Claude implements and proposes a wrong version; you build your baseline and run your tests. Listing harms: Claude generates candidates; you decide which are real and talk to the people. Thresholds and responses: Claude computes and proposes signals; you choose the threshold and who may pause. Consultation, highlighted: Claude drafts questions and organizes authorized feedback; you hold the conversation and stay reachable. Recourse: Claude assembles the dispute; you hear, decide and correct. Ship, narrow, defer or stop: Claude lays out the options; you choose and sign or withhold.</desc>
+    <text class="lbl-s" x="0" y="26">TASK</text><text class="lbl-s" x="340" y="26">CLAUDE SHOULD</text><text class="lbl-s" x="700" y="26">YOU SHOULD</text><text class="lbl-s" x="1060" y="26">WHY IT STAYS WITH YOU</text>
+    <line class="ink-line" x1="0" y1="42" x2="1400" y2="42" style="stroke-width:1.5"/>
+    <g class="body-s" style="font-size:17px">
+      <text style="font-size:17px"><tspan x="0" y="74">Drafting register entries</tspan></text><text style="font-size:17px"><tspan x="340" y="74">Draft fast; flag missing fields</tspan></text><text style="font-size:17px"><tspan x="700" y="74">Replace every role with a named</tspan><tspan x="700" y="96">person who accepted it</tspan></text><text style="font-size:17px"><tspan x="1060" y="74">An owner exists only</tspan><tspan x="1060" y="96">when someone accepts</tspan></text>
+      <text style="font-size:17px"><tspan x="0" y="148">Implementing the validator</tspan></text><text style="font-size:17px"><tspan x="340" y="148">Implement; propose a</tspan><tspan x="340" y="170">plausible wrong version</tspan></text><text style="font-size:17px"><tspan x="700" y="148">Baseline first; run your</tspan><tspan x="700" y="170">tests on its version</tspan></text><text style="font-size:17px"><tspan x="1060" y="148">You can't audit a validator</tspan><tspan x="1060" y="170">you've never broken</tspan></text>
+      <text style="font-size:17px"><tspan x="0" y="222">Harms and affected people</tspan></text><text style="font-size:17px"><tspan x="340" y="222">Generate candidates; ask</tspan><tspan x="340" y="244">who might be missing</tspan></text><text style="font-size:17px"><tspan x="700" y="222">Decide which are real;</tspan><tspan x="700" y="244">talk to the people</tspan></text><text style="font-size:17px"><tspan x="1060" y="222">Claude wasn't there; people absent</tspan><tspan x="1060" y="244">from examples are absent from it</tspan></text>
+      <text style="font-size:17px"><tspan x="0" y="296">Thresholds and responses</tspan></text><text style="font-size:17px"><tspan x="340" y="296">Compute rates; propose signals;</tspan><tspan x="340" y="318">simulate a breach</tspan></text><text style="font-size:17px"><tspan x="700" y="296">Choose the threshold, who may</tspan><tspan x="700" y="318">pause, who absorbs the cost</tspan></text><text style="font-size:17px"><tspan x="1060" y="296">Which error to risk is a</tspan><tspan x="1060" y="318">values claim with an owner</tspan></text>
+    </g>
+    <g><line class="hair" x1="0" y1="118" x2="1400" y2="118"/><line class="hair" x1="0" y1="192" x2="1400" y2="192"/><line class="hair" x1="0" y1="266" x2="1400" y2="266"/><line class="hair" x1="0" y1="340" x2="1400" y2="340"/></g>
+    <rect class="hot" x="0" y="346" width="1400" height="72"/>
+    <g class="body-s" style="font-size:17px">
+      <text style="font-size:17px"><tspan x="20" y="376">Consultation</tspan></text><text style="font-size:17px"><tspan x="340" y="376">Draft questions; organize</tspan><tspan x="340" y="398">authorized, sanitized feedback</tspan></text><text style="font-size:17px"><tspan x="700" y="376">Hold the conversation; obtain or</tspan><tspan x="700" y="398">withhold permission; stay reachable</tspan></text><text style="font-size:17px"><tspan x="1060" y="376">Consent and relationship are</tspan><tspan x="1060" y="398">acts between people</tspan></text>
+      <text style="font-size:17px"><tspan x="0" y="450">Recourse and appeal</tspan></text><text style="font-size:17px"><tspan x="340" y="450">Assemble the contested output</tspan><tspan x="340" y="472">and passages in dispute</tspan></text><text style="font-size:17px"><tspan x="700" y="450">Hear, decide, correct; a second</tspan><tspan x="700" y="472">route if you're conflicted</tspan></text><text style="font-size:17px"><tspan x="1060" y="450">The person needs an answerable</tspan><tspan x="1060" y="472">human, not a better explanation</tspan></text>
+      <text style="font-size:17px"><tspan x="0" y="524">Ship, narrow, defer, or stop</tspan></text><text style="font-size:17px"><tspan x="340" y="524">Lay out the options and</tspan><tspan x="340" y="546">what each costs</tspan></text><text style="font-size:17px"><tspan x="700" y="524">Make the choice;</tspan><tspan x="700" y="546">sign or withhold</tspan></text><text style="font-size:17px"><tspan x="1060" y="524">Your name</tspan><tspan x="1060" y="546">goes on it</tspan></text>
+    </g>
+    <g><line class="hair" x1="0" y1="492" x2="1400" y2="492"/><line class="hair" x1="0" y1="566" x2="1400" y2="566"/></g>
+    <text class="body-s grey" x="0" y="606">Use Claude as a challenger, not an author: “Don't rewrite the entry. List every field naming a group or role, every threshold with no signal, every mitigation that misses its harm.”</text>
+  </svg>
+  <p class="caption e3">Mark which register lines Claude drafted and which you changed, and keep the transcript and the diff.</p>
+  <aside class="notes"><p>Withholding the rewrite is deliberate: you want the weak lines found, not smoothed. Verify each finding yourself against the entry; a finding you can't locate in the text is a fluent guess. Role-play with Claude as an affected student tests whether the explanation is clear; it says nothing about what any real student thinks or has agreed to.</p></aside>
+</section>
+
+<!-- 26 · Synthesis -->
+<section class="slide k-text" data-title="What you can now do" aria-label="Synthesis">
+  <div class="rule"></div>
+  <div class="e1"><p class="eyebrow">Chapter 14 · What you can now do</p><h2 class="t-text">Read a register as operational claims, not a certificate</h2><div class="bar"></div></div>
+  <ul class="bullets">
+    <li class="e2">You can reproduce the validator's missing-field, retention, data-class and external-write behavior, and say where it stops.</li>
+    <li class="e2">You can connect harms to people, mitigations to owners, thresholds to responses, data to a lifecycle, and incidents to recourse.</li>
+    <li class="e3">You can <strong>defend deferral</strong> when the team lacks evidence, authority, consent, or response capacity.</li>
+  </ul>
+  <aside class="notes"><p>Three companion diagnostics. Computational Skepticism: responsibility for a failure distributes across parties whose choices were each necessary and none sufficient; list them for the rehearsal incident, and ask what change to the register would have prevented it, and whether that's an action or a sentence. Conducting AI: run Suchman's three legitimacies on one sentence of Claude's draft: pragmatic, moral, cognitive (an adaptation by the book's author). Irreducibly Human: an institution teaches what it actually rewards; is the person with pause authority rewarded or penalized for using it?</p><p>Practice: Assessments 1–11, then the Lesson 14 knowledge check.</p></aside>
+</section>
+
+<!-- 27 · Closing -->
+<section class="slide k-close" data-title="Someone always decides" aria-label="Closing">
+  <p class="t-close e1">Someone always decides. The only question is whether they did it on the record.</p>
+  <p class="p-close e2">Next, Chapter 15: whether these parts form one defensible system that another person can reproduce, break, and recover.</p>
+  <aside class="notes"><p>The capstone succeeds only when another person can reproduce its central result, observe a controlled failure, inspect recovery, and understand why the accountable owner chose to ship, narrow, defer, or stop. Carry the register forward with its sign-off, or with the reason for withholding it.</p></aside>
+</section>
+</main>
+<div id="chrome" role="toolbar" aria-label="Presentation controls">
+  <button class="nav" id="b-prev" type="button" aria-label="Previous slide">‹</button>
+  <span id="counter" aria-live="polite">01 / 27</span>
+  <button class="nav" id="b-next" type="button" aria-label="Next slide">›</button>
+  <span class="sep" aria-hidden="true"></span>
+  <button id="b-replay" type="button" title="Replay this slide's animation (R)">Replay</button>
+  <button id="b-grid" type="button" aria-pressed="false" title="All slides (G)">Slides</button>
+  <button id="b-notes" type="button" aria-pressed="false" title="Speaker notes (N)">Notes</button>
+  <button id="b-full" type="button" aria-pressed="false" title="Fullscreen (F)">Fullscreen</button>
+</div>
+<div id="d3warn" hidden>Charts need D3, which didn't load. Check the connection and reload.</div>
+</div>
+<aside id="notes" hidden aria-label="Speaker notes">
+  <div class="nh"><span id="n-num"></span><span id="n-title"></span><span id="n-next"></span></div>
+  <div id="n-body"></div>
+</aside>
+<div id="overview" hidden role="dialog" aria-modal="true" aria-labelledby="ov-h">
+  <div class="ovh"><h2 id="ov-h">All slides</h2><button id="ov-close" type="button">Close</button></div>
+  <ol id="ov-grid"></ol>
+</div>
+<script>
+(function(){
+'use strict';
+var C={red:'#C8102E',ink:'#2A1A0E',n1:'#E3E3E3',n2:'#C4C4C4',n3:'#909090',n4:'#787878',n5:'#545454',tint:'#FBE7EA',sub:'#F6F6F6',white:'#FFFFFF'};
+var VIZ={};window.DECK_VIZ=VIZ;
+function T(sel,ctx,delay,dur,ease){return ctx.anim?sel.transition().delay(delay||0).duration(dur==null?500:dur).ease(ease||d3.easeCubicOut):sel;}
+function fadeIn(sel,ctx,delay,dur){if(ctx.anim){sel.style('opacity',0);}T(sel,ctx,delay,dur==null?500:dur).style('opacity',1);return sel;}
+function drawPath(path,ctx,delay,dur){if(!ctx.anim)return;var len=path.node().getTotalLength();path.attr('stroke-dasharray',len+' '+len).attr('stroke-dashoffset',len).transition().delay(delay||0).duration(dur||1400).ease(d3.easeCubicOut).attr('stroke-dashoffset',0).on('end',function(){d3.select(this).attr('stroke-dasharray',null).attr('stroke-dashoffset',null);});}
+function txt(g,x,y,lines,o){o=o||{};var t=g.append('text').attr('class',o.cls||'ann').attr('x',x).attr('y',y);if(o.anchor)t.attr('text-anchor',o.anchor);if(o.size)t.style('font-size',o.size+'px');if(o.fill)t.style('fill',o.fill);
+  lines.forEach(function(ln,i){var segs=typeof ln==='string'?[[ln]]:(typeof ln[0]==='string'?[ln]:ln);segs.forEach(function(s,j){var sp=t.append('tspan').text(s[0]);if(j===0)sp.attr('x',x).attr('dy',i===0?0:(o.lh||30));if(s[1])sp.style('font-weight',700);if(s[2])sp.style('fill',s[2]);});});return t;}
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function seg(ms,a,b){return Math.max(0,Math.min(1,(ms-a)/(b-a)));}
+function clock(g,ctx,total,frame){if(!ctx.anim){frame(total);return;}frame(0);g.append('rect').attr('width',0).attr('height',0).attr('fill','none').transition().duration(total).ease(d3.easeLinear).tween('clock',function(){return function(t){frame(t*total);};});}
+function softmax(z,Tm){Tm=Tm==null?1:Tm;var m=Math.max.apply(null,z);var w=z.map(function(x){return Math.exp((x-m)/Tm);});var s=w.reduce(function(a,b){return a+b;},0);return w.map(function(x){return x/s;});}
+function headR(x,y){return 'M'+x+' '+y+' L'+(x-12)+' '+(y-7)+' L'+(x-12)+' '+(y+7)+' Z';}
+function arrowR(g,x1,x2,y){g.append('path').attr('class','arrow-ink').attr('d','M'+x1+' '+y+' H'+(x2-10));g.append('path').attr('class','head-ink').attr('d',headR(x2,y));}
+function minus(s){return String(s).replace(/-/g,'\u2212');}
+
+function tick(g,x,y,color,s){s=s||1;return g.append('path').attr('d','M'+(x-12*s)+' '+(y-2*s)+' l'+(8*s)+' '+(9*s)+' l'+(17*s)+' '+(-20*s)).attr('stroke',color||C.ink).attr('stroke-width',3.5).attr('fill','none');}
+function cross(g,x,y,color){return g.append('path').attr('d','M'+(x-10)+' '+(y-10)+' l20 20 M'+(x-10)+' '+(y+10)+' l20 -20').attr('stroke',color||C.ink).attr('stroke-width',3.5);}
+function VErr(m){var e=new Error(m);e.name='ValueError';return e;}
+function pyTruthy(v){if(v===null||v===undefined||v===false||v===0||v==='')return false;if(Array.isArray(v))return v.length>0;if(typeof v==='object')return Object.keys(v).length>0;return true;}
+var FIELDS=['owner','purpose','data_classes','retention_days','approver','evaluation','incident_contact'];
+function makeAssess(kind){return function(rec){
+  var missing=FIELDS.filter(function(f){var v=rec[f];if(kind==='falsy')return !pyTruthy(v);return v===undefined||v===null||v===''||(Array.isArray(v)&&v.length===0);});
+  if(missing.length)return {status:'incomplete',issues:missing};
+  var d=rec.retention_days,bad=kind==='isinst'?(!((typeof d==='number'&&Number.isInteger(d))||typeof d==='boolean')||Number(d)<0):(!(typeof d==='number'&&Number.isInteger(d))||d<0);
+  if(bad)throw VErr('Retention must be a nonnegative day count');
+  var cl=rec.data_classes;if(!Array.isArray(cl)||!cl.every(function(i){return typeof i==='string';}))throw VErr('Data classes must be a list of strings');
+  var issues=[];if(cl.some(function(c){return ['public','synthetic','internal'].indexOf(c)<0;}))issues.push('sensitive or unknown data review');
+  if(pyTruthy(rec.external_write))issues.push('external action approval');
+  return {status:issues.length?'review-required':'ready-for-human-review',issues:issues};};}
+var assess=makeAssess(null);
+function w(o,k,v){var r={};Object.keys(o).forEach(function(x){r[x]=o[x];});r[k]=v;return r;}
+var DEMO={owner:'project team',purpose:'summarize public course notes',data_classes:['public'],retention_days:30,approver:'instructor',evaluation:'citation audit',incident_contact:'project owner'};
+var WEAK={owner:'everyone',purpose:'help',data_classes:['public'],retention_days:99999,approver:'manager',evaluation:'looks fine',incident_contact:'team'};
+function fmt(v){return Array.isArray(v)?'['+v.map(function(x){return '"'+x+'"';}).join(', ')+']':(typeof v==='string'?'"'+v+'"':String(v));}
+
+/* ---------- 3 · weak ---------- */
+VIZ.weak=function(svg,ctx){
+  var g=svg.append('g').attr('class','root');
+  [[0,'THE DEMO RECORD',DEMO],[760,'A WEAK RECORD',WEAK]].forEach(function(c,ci){var x0=c[0],r=assess(c[2]);
+    g.append('text').attr('class','lbl').attr('x',x0).attr('y',26).text(c[1]);
+    FIELDS.forEach(function(f,i){var y=74+i*50,rg=g.append('g');rg.append('text').attr('class','mono').style('font-size','17px').style('fill',C.n5).attr('x',x0).attr('y',y).text(f);
+      rg.append('text').attr('class','mono').style('font-size','18px').style('font-weight',700).attr('x',x0+200).attr('y',y).text(fmt(c[2][f]));
+      rg.append('line').attr('x1',x0).attr('x2',x0+700).attr('y1',y+16).attr('y2',y+16).attr('stroke',C.n1);fadeIn(rg,ctx,300+i*150,250);
+      var st=g.append('text').attr('class','mono').style('font-size','15px').style('font-weight',700).style('fill',C.red).attr('x',x0+700).attr('y',y).attr('text-anchor','end').text('listed');fadeIn(st,ctx,2400+i*120,200);});
+    var s=g.append('g');s.append('rect').attr('class','panel-q').attr('x',x0).attr('y',430).attr('width',700).attr('height',60);
+    s.append('text').attr('class','mono').style('font-size','19px').style('font-weight',700).attr('x',x0+20).attr('y',467).text('assess \u2192 '+r.status+', issues '+JSON.stringify(r.issues));fadeIn(s,ctx,1600,300);});
+  var n=txt(g,0,546,[[['Same status for both.',1],[' Every line in both has earned one verb: ',0],['listed',1,C.red],['.',0]]],{size:22});
+  var n2=txt(g,0,580,['Nobody confirmed a role, exercised a route, or verified a store. The validator can\u2019t ask who did.'],{size:19,fill:C.n5});
+  fadeIn(n,ctx,3400,400);fadeIn(n2,ctx,3700,400);
+};
+
+/* ---------- 8 · assess gauntlet ---------- */
+VIZ.assess=function(svg,ctx){
+  var g=svg.append('g').attr('class','root');
+  var CS=[['{}',{}],['the demo',DEMO],['retention_days=-1',w(DEMO,'retention_days',-1)],['retention_days=True',w(DEMO,'retention_days',true)],['data_classes="public"',w(DEMO,'data_classes','public')],
+    ['data_classes=["personal"]',w(DEMO,'data_classes',['personal'])],['data_classes=["Public"]',w(DEMO,'data_classes',['Public'])],['external_write=True',w(DEMO,'external_write',true)]];
+  var rows=CS.map(function(c){var r=c[1],res,out;
+    var present=FIELDS.every(function(f){var v=r[f];return !(v===undefined||v===null||v===''||(Array.isArray(v)&&v.length===0));});
+    try{out=assess(r);}catch(e){out={err:e.message};}
+    if(!present)res=[0];else{var d=r.retention_days;if(!(typeof d==='number'&&Number.isInteger(d))||d<0)res=[1,0];else{var cl=r.data_classes;if(!Array.isArray(cl)||!cl.every(function(i){return typeof i==='string';}))res=[1,1,0];
+      else res=[1,1,1,cl.some(function(x){return ['public','synthetic','internal'].indexOf(x)<0;})?'f':1,pyTruthy(r.external_write)?'f':1];}}
+    return {n:c[0],res:res,out:out};});
+  var heads=[['ALL SEVEN','PRESENT'],['RETENTION','int, \u2265 0'],['CLASSES','list of str'],['IN THE','ALLOWLIST'],['NO EXTERNAL','WRITE']],cx=[500,640,780,920,1060],X0=420;
+  heads.forEach(function(h,k){g.append('text').attr('class','lbl-s').style('font-size','14px').attr('text-anchor','middle').attr('x',cx[k]).attr('y',22).text(h[0]);g.append('text').attr('class','lbl-s').style('font-size','14px').attr('text-anchor','middle').attr('x',cx[k]).attr('y',42).text(h[1]);});
+  g.append('text').attr('class','lbl-s').style('font-size','14px').attr('x',1150).attr('y',22).text('RETURNS OR RAISES');
+  g.append('line').attr('x1',0).attr('x2',1480).attr('y1',56).attr('y2',56).attr('stroke',C.ink).attr('stroke-width',1.5);
+  var STEP=200,t=300;
+  rows.forEach(function(r,i){var y=94+i*58;r.y=y;r.start=t;var L=r.res.length;t+=L*STEP+300;
+    g.append('text').attr('class','mono').style('font-size','16px').style('font-weight',700).attr('x',0).attr('y',y+6).text(r.n);
+    if(i<7)g.append('line').attr('x1',0).attr('x2',1480).attr('y1',y+28).attr('y2',y+28).attr('stroke',C.n1).attr('stroke-width',1.2);
+    r.marks=cx.map(function(x,k){var m=g.append('g');if(k<L){var v=r.res[k];if(v==='f'){m.append('text').attr('class','mono').style('font-size','15px').style('font-weight',700).style('fill',C.red).attr('x',x).attr('y',y+6).attr('text-anchor','middle').text('flag');}else if(v)tick(m,x,y,C.ink,0.85);else cross(m,x,y,C.ink);}
+      else m.append('text').attr('class','mono').style('font-size','20px').style('fill',C.n2).attr('x',x).attr('y',y+8).attr('text-anchor','middle').text('\u2014');return m;});
+    var o=r.out,txt0=o.err?'ValueError':(o.status+(o.status==='incomplete'?' ('+o.issues.length+' issues)':''));
+    r.o=g.append('text').attr('class','mono').style('font-size','16px').style('font-weight',700).style('fill',o.status==='ready-for-human-review'?C.ink:(o.err?C.n5:C.red)).attr('x',1150).attr('y',y+6).text(txt0);
+    r.tok=g.append('rect').attr('width',12).attr('height',12).attr('y',y-6).attr('fill',C.ink);});
+  function frame(ms){rows.forEach(function(r){var L=r.res.length,P=[X0].concat(cx.slice(0,L)),u=(ms-r.start)/STEP,x;var stopAt=r.start+L*STEP+200;
+    r.tok.style('opacity',ms<r.start?0:(ms<stopAt?1:1-seg(ms,stopAt,stopAt+200)));
+    if(ms<r.start)x=X0;else{var j=Math.min(L-1,Math.floor(u)),f=Math.min(1,u-j);x=u>=L?P[L]:P[j]+(P[j+1]-P[j])*d3.easeCubicInOut(f);}r.tok.attr('x',x-6);
+    r.marks.forEach(function(m,k){m.style('opacity',ms>=(k<L?r.start+(k+1)*STEP:r.start+L*STEP+120)?1:0);});r.o.style('opacity',ms>=r.start+L*STEP+150?1:0);});}
+  clock(g,ctx,t+300,frame);
+};
+
+/* ---------- 10 · mutants ---------- */
+VIZ.mutants=function(svg,ctx){
+  var g=svg.append('g').attr('class','root');
+  function raises(f){try{f();return false;}catch(e){return e.name==='ValueError';}}
+  var cols=[['Reference','',null],['isinstance','retention','isinst'],['Falsiness','omission check','falsy']];
+  var T=[['An empty record: incomplete, all seven',function(a){var r=a({});return r.status==='incomplete'&&r.issues.join()===FIELDS.join();}],
+    ['The demo: ready-for-human-review, no issues',function(a){var r=a(DEMO);return r.status==='ready-for-human-review'&&r.issues.length===0;}],
+    ['Negative retention raises',function(a){return raises(function(){a(w(DEMO,'retention_days',-1));});}],
+    ['A string for data classes raises',function(a){return raises(function(){a(w(DEMO,'data_classes','public'));});}],
+    ['An unknown class: review-required',function(a){return a(w(DEMO,'data_classes',['personal'])).status==='review-required';}],
+    ['external_write (retention 0): the approval issue',function(a){return a(w(w(DEMO,'retention_days',0),'external_write',true)).issues.indexOf('external action approval')>=0;}],
+    ['retention_days=True raises',function(a){return raises(function(){a(w(DEMO,'retention_days',true));});}],
+    ['Retention 0 is ready for review',function(a){return a(w(DEMO,'retention_days',0)).status==='ready-for-human-review';}]];
+  var R=T.map(function(t){return cols.map(function(c){try{return !!t[1](makeAssess(c[2]));}catch(e){return false;}});});
+  var cx=[820,1040,1260];
+  cols.forEach(function(c,j){g.append('text').attr('class','cat').style('font-size','20px').attr('x',cx[j]).attr('y',30).attr('text-anchor','middle').text(c[0]);g.append('text').attr('class','cat').style('font-size','20px').attr('x',cx[j]).attr('y',54).attr('text-anchor','middle').text(c[1]);});
+  g.append('line').attr('x1',0).attr('x2',1480).attr('y1',68).attr('y2',68).attr('stroke',C.ink).attr('stroke-width',1.5);
+  g.append('text').attr('class','lbl-s').attr('x',0).attr('y',96).text('THE SIX LESSON TESTS (RECONSTRUCTED)');
+  function rowY(i){return i<6?128+i*38:426+(i-6)*42;}
+  T.forEach(function(t,i){var y=rowY(i),base=i<6?300+i*330:3600+(i-6)*500,rg=g.append('g');
+    rg.append('text').attr('class','body-s').attr('x',0).attr('y',y+7).text(t[0]);fadeIn(rg,ctx,base,250);
+    R[i].forEach(function(ok,j){var c=g.append('g');if(ok)tick(c,cx[j],y,C.ink,0.9);else cross(c,cx[j],y,C.red);fadeIn(c,ctx,base+120+j*60,200);});});
+  var idx=cols.map(function(c,j){return j>0&&R.slice(0,6).every(function(r){return r[j];})?j:-1;}).filter(function(j){return j>=0;});
+  var out=g.append('g');idx.forEach(function(j){out.append('rect').attr('x',cx[j]-90).attr('y',108).attr('width',180).attr('height',226).attr('fill','none').attr('stroke',C.red).attr('stroke-width',2.5).attr('stroke-dasharray','8 6');});
+  if(idx.length)out.append('text').attr('class','lbl-s').style('fill',C.red).attr('x',cx[idx[0]]).attr('y',358).attr('text-anchor','middle').text('ALL SIX GREEN');
+  fadeIn(out,ctx,300+6*330+200,500);
+  var grp=g.append('g');grp.append('line').attr('x1',0).attr('x2',1480).attr('y1',378).attr('y2',378).attr('stroke',C.n1).attr('stroke-width',1.5);
+  grp.append('text').attr('class','lbl-s').style('fill',C.red).attr('x',0).attr('y',400).text('TARGETED TESTS FROM THE GATE');fadeIn(grp,ctx,3400,400);
+  var tv;try{tv=makeAssess('isinst')(w(DEMO,'retention_days',true)).status;}catch(e){tv='raises';}
+  var fin=txt(g,0,560,[[['With isinstance, retention_days=True returns ',0],[tv,1,C.red],[': one day, by accident.',0]]],{size:20});fadeIn(fin,ctx,3600+2*500+300,500);
+};
+
+/* ---------- 15 · errors ---------- */
+VIZ.errors=function(svg,ctx){
+  var g=svg.append('g').attr('class','root');
+  var ERR=[7,23,41,58,72,90],S=[{x:0,n:'SUMMARIZER X',kind:'states a deadline its sources don\u2019t support',who:['students who plan around','the wrong date'],mark:'wrong'},{x:760,n:'SUMMARIZER Y',kind:'leaves the deadline out when sources conflict',who:['students who must ask, and the','maintainers who field the questions'],mark:'omit'}];
+  S.forEach(function(s){g.append('text').attr('class','lbl').attr('x',s.x).attr('y',26).text(s.n+' \u00b7 100 DEADLINE CLAIMS');
+    var cells=[];for(var i=0;i<100;i++){var cx=s.x+(i%10)*28,cy=50+Math.floor(i/10)*28,err=ERR.indexOf(i)>=0;
+      var r=g.append('rect').attr('x',cx).attr('y',cy).attr('width',24).attr('height',24).attr('fill',C.n2).attr('stroke','none');cells.push({r:r,err:err});
+      if(ctx.anim)r.style('opacity',0).transition().delay(100+i*10).duration(150).style('opacity',1);}
+    cells.forEach(function(c){if(!c.err)return;if(ctx.anim)c.r.transition().delay(1500).duration(400).attr('fill',s.mark==='wrong'?C.red:C.white).attr('stroke',C.red).attr('stroke-width',2.5);else c.r.attr('fill',s.mark==='wrong'?C.red:C.white).attr('stroke',C.red).attr('stroke-width',2.5);});
+    var correct=100-ERR.length,info=g.append('g');
+    info.append('text').attr('class','val').style('font-size','44px').attr('x',s.x+300).attr('y',96).text(correct+'%');
+    info.append('text').attr('class','body-s').attr('x',s.x+300).attr('y',126).text(correct+' correct \u00b7 '+ERR.length+' errors');
+    info.append('text').attr('class','lbl-s').style('fill',C.red).attr('x',s.x+300).attr('y',176).text(s.mark==='wrong'?'EACH ERROR (FILLED)':'EACH ERROR (HOLLOW)');
+    txt(info,s.x+300,204,s.kind.length>30?[s.kind.slice(0,s.kind.lastIndexOf(' ',30)),s.kind.slice(s.kind.lastIndexOf(' ',30)+1)]:[s.kind],{cls:'body-s',size:18,lh:24});
+    fadeIn(info,ctx,2200,400);
+    var wp=g.append('g');wp.append('text').attr('class','lbl-s').attr('x',s.x).attr('y',360).text('WHO PAYS');txt(wp,s.x,392,s.who,{cls:'body',lh:30});fadeIn(wp,ctx,3000,400);});
+  g.append('line').attr('x1',730).attr('x2',730).attr('y1',10).attr('y2',440).attr('stroke',C.n1).attr('stroke-width',1.5);
+  var fin=g.append('g');fin.append('rect').attr('class','hot').attr('x',0).attr('y',470).attr('width',1480).attr('height',100);
+  fin.append('text').attr('class','lbl-s').style('fill',C.red).attr('x',28).attr('y',506).text('THE ACCURACY NUMBER IS IDENTICAL');
+  fin.append('text').attr('class','body').attr('x',28).attr('y',546).text('Which error to prefer is a choice about whose cost counts. Someone makes it whether or not they notice.');
+  fadeIn(fin,ctx,3800,400);
+};
+
+/* ---------- 16 · fairness ---------- */
+VIZ.fairness=function(svg,ctx){
+  var g=svg.append('g').attr('class','root');
+  var TPR=0.8,FPR=0.1,G=[{n:'Group 1',p:0.5},{n:'Group 2',p:0.2}];
+  G.forEach(function(gr){gr.tpr=TPR;gr.fpr=FPR;gr.fav=TPR*gr.p+FPR*(1-gr.p);gr.ppv=TPR*gr.p/gr.fav;});
+  var M=[['TRUE-POSITIVE RATE','tpr','error rates'],['FALSE-POSITIVE RATE','fpr','error rates'],['FAVORABLE PREDICTIONS','fav','parity'],['PRECISION OF A FAVORABLE','ppv','same meaning']];
+  var y=d3.scaleLinear().domain([0,1]).range([440,90]),cx=[220,560,900,1240];
+  g.append('text').attr('class','body-s').attr('x',0).attr('y',30).text('One classifier: TPR '+TPR+', FPR '+FPR+' for both groups. Base rates: group 1 '+G[0].p+', group 2 '+G[1].p+'.');
+  g.append('line').attr('x1',60).attr('x2',1420).attr('y1',440).attr('y2',440).attr('stroke',C.ink).attr('stroke-width',1.5);
+  M.forEach(function(m,k){var grp=g.append('g'),eq=Math.abs(G[0][m[1]]-G[1][m[1]])<1e-9;
+    G.forEach(function(gr,j){var x=cx[k]-80+j*90,v=gr[m[1]];var b=grp.append('rect').attr('x',x).attr('width',70).attr('fill',j?C.n3:C.ink);
+      if(ctx.anim)b.attr('y',440).attr('height',0).transition().delay([600,600,1600,2400][k]).duration(600).attr('y',y(v)).attr('height',440-y(v));else b.attr('y',y(v)).attr('height',440-y(v));
+      var tv=grp.append('text').attr('class','mono').style('font-size','16px').style('font-weight',700).attr('x',x+35).attr('y',y(v)-10).attr('text-anchor','middle').text(v.toFixed(3));fadeIn(tv,ctx,[600,600,1600,2400][k]+600,200);
+      grp.append('text').attr('class','body-s').style('font-size','14px').style('fill',C.n5).attr('x',x+35).attr('y',462).attr('text-anchor','middle').text('G'+(j+1));});
+    grp.append('text').attr('class','lbl-s').attr('x',cx[k]-35).attr('y',500).attr('text-anchor','middle').text(m[0]);
+    var vd=grp.append('text').attr('class','lbl-s').style('fill',eq?C.ink:C.red).attr('x',cx[k]-35).attr('y',526).attr('text-anchor','middle').text((eq?'EQUAL':'UNEQUAL')+' \u00b7 '+m[2]);fadeIn(vd,ctx,[1300,1300,2300,3100][k],300);});
+  var lg=g.append('g');lg.append('rect').attr('x',1260).attr('y',46).attr('width',18).attr('height',18).attr('fill',C.ink);lg.append('text').attr('class','body-s').style('font-size','15px').attr('x',1286).attr('y',61).text('group 1');
+  lg.append('rect').attr('x',1360).attr('y',46).attr('width',18).attr('height',18).attr('fill',C.n3);lg.append('text').attr('class','body-s').style('font-size','15px').attr('x',1386).attr('y',61).text('group 2');
+  var fin=txt(g,0,576,[[['Equal error rates, unequal parity, unequal meaning.',1],[' Choosing which to equalize is a values claim with an owner.',0]]],{size:20});fadeIn(fin,ctx,3600,400);
+};
+
+/* ---------- 18 · flow ---------- */
+VIZ.flow=function(svg,ctx){
+  var g=svg.append('g').attr('class','root');
+  var N=[['SIGNAL','an unsourced deadline','claim'],['THRESHOLD','any one, in a','public draft'],['NAMED OWNER','the content owner','(and a backup?)'],['PAUSE AUTHORITY','publication','pauses'],['BOUNDED RESPONSE','examine and correct','affected drafts'],['RECOVERY CHECK','correction + a','repeated audit']];
+  var W=212,gap=31;function nx(i){return i*(W+gap);}
+  function run(y0,title,stopAt,delay){g.append('text').attr('class','lbl').style('fill',stopAt>=0?C.red:C.ink).attr('x',0).attr('y',y0-14).text(title);
+    var nodes=N.map(function(n,i){var c=g.append('g');var r=c.append('rect').attr('x',nx(i)).attr('y',y0).attr('width',W).attr('height',110).attr('fill',C.white).attr('stroke',C.n2).attr('stroke-width',2);
+      c.append('text').attr('class','lbl-s').style('font-size','13px').attr('x',nx(i)+14).attr('y',y0+28).text(n[0]);txt(c,nx(i)+14,y0+60,[n[1],n[2]],{cls:'body-s',size:16,lh:22});
+      if(i<5){c.append('path').attr('class','arrow-ink').attr('d','M'+(nx(i)+W)+' '+(y0+55)+' H'+(nx(i+1)-8));c.append('path').attr('class','head-ink').attr('d',headR(nx(i+1),y0+55));}return r;});
+    nodes.forEach(function(r,i){if(stopAt>=0&&i>stopAt){if(ctx.anim)r.transition().delay(delay+i*500).duration(300).attr('stroke',C.n1).style('opacity',0.5);else r.attr('stroke',C.n1).style('opacity',0.5);return;}
+      var hit=stopAt===i,col=hit?C.red:C.ink;if(ctx.anim)r.transition().delay(delay+i*500).duration(300).attr('stroke',col).attr('fill',hit?'#FCE8EA':C.sub);else r.attr('stroke',col).attr('fill',hit?'#FCE8EA':C.sub);});
+    return nodes;}
+  run(40,'RUN 1 \u00b7 THE OWNER IS REACHABLE',-1,300);
+  run(290,'RUN 2 \u00b7 THE OWNER IS UNAVAILABLE, AND NO BACKUP IS NAMED',2,3600);
+  var st=g.append('g');cross(st,nx(2)+W/2,290+142,C.red);st.append('text').attr('class','lbl-s').style('fill',C.red).attr('x',nx(2)+W/2+20).attr('y',290+148).text('STOPS: AN UNRESOLVED DEPENDENCY');fadeIn(st,ctx,4800,300);
+  var ok=g.append('g');tick(ok,nx(5)+W/2,40+142,C.ink);ok.append('text').attr('class','lbl-s').attr('x',nx(5)+W/2-16).attr('y',40+148).attr('text-anchor','end').text('RECOVERED');fadeIn(ok,ctx,300+6*500,300);
+  var n=txt(g,0,500,[[['The system may stop work safely.',1],[' It doesn\u2019t nominate itself as owner. Responsibility stays with an authorized person.',0]]],{size:20});
+  var n2=txt(g,0,540,['With a named backup holding delegated authority, run 2 continues like run 1, and the record says why the backup acted.'],{size:18,fill:C.n5});
+  fadeIn(n,ctx,5300,400);fadeIn(n2,ctx,5600,400);
+};
+})();
+</script>
+<script>
+(function(){
+'use strict';
+var slides=Array.prototype.slice.call(document.querySelectorAll('#stage > .slide'));
+var N=slides.length,cur=-1;
+var body=document.body,stage=document.getElementById('stage'),vp=document.getElementById('viewport');
+var counter=document.getElementById('counter'),notes=document.getElementById('notes');
+var ov=document.getElementById('overview'),grid=document.getElementById('ov-grid');
+var bNotes=document.getElementById('b-notes'),bGrid=document.getElementById('b-grid'),bFull=document.getElementById('b-full');
+var hasD3=!!window.d3,VIZ=window.DECK_VIZ||{};
+var mq=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
+function pad(n){return (n<10?'0':'')+n;}
+if(!hasD3){document.getElementById('d3warn').hidden=false;}
+
+slides.forEach(function(el,i){el.setAttribute('aria-roledescription','slide');el.setAttribute('aria-hidden','true');el.setAttribute('aria-label',(i+1)+' of '+N+': '+(el.getAttribute('data-title')||''));});
+
+/* ---- scale the 1920x1080 canvas into the viewport ---- */
+function fit(){
+  var w=vp.clientWidth,h=vp.clientHeight;if(!w||!h)return;
+  var s=Math.min(w/1920,h/1080),x=(w-1920*s)/2,y=(h-1080*s)/2;
+  stage.style.transform='translate('+x+'px,'+y+'px) scale('+s+')';
+}
+window.addEventListener('resize',fit);
+if(window.ResizeObserver){new ResizeObserver(fit).observe(vp);}
+
+/* ---- progressive reveal for markup diagrams ---- */
+function reveal(svg,anim){
+  var s=d3.select(svg);
+  s.selectAll('[data-at]').each(function(){
+    var n=d3.select(this),at=+this.getAttribute('data-at'),dur=+(this.getAttribute('data-dur')||500);
+    n.interrupt();
+    if(!anim){n.style('opacity',1);return;}
+    n.style('opacity',0).transition().delay(at).duration(dur).ease(d3.easeCubicOut).style('opacity',1);
+  });
+  s.selectAll('[data-draw]').each(function(){
+    var n=d3.select(this),at=+this.getAttribute('data-draw'),dur=+(this.getAttribute('data-dur')||700);
+    n.interrupt();
+    if(!anim){n.attr('stroke-dasharray',null).attr('stroke-dashoffset',null);return;}
+    var len=this.getTotalLength();
+    n.attr('stroke-dasharray',len+' '+len).attr('stroke-dashoffset',len)
+      .transition().delay(at).duration(dur).ease(d3.easeCubicOut).attr('stroke-dashoffset',0)
+      .on('end',function(){d3.select(this).attr('stroke-dasharray',null).attr('stroke-dashoffset',null);});
+  });
+}
+function render(el,anim){
+  if(!hasD3)return;
+  var ctx={anim:!!anim};
+  Array.prototype.forEach.call(el.querySelectorAll('svg[data-viz]'),function(svg){
+    var s=d3.select(svg);s.selectAll('*').interrupt();s.selectAll('g.root').remove();
+    var f=VIZ[svg.getAttribute('data-viz')];
+    if(f){try{f(s,ctx);}catch(err){if(window.console)console.error(err);}}
+  });
+  Array.prototype.forEach.call(el.querySelectorAll('svg[data-reveal]'),function(svg){reveal(svg,ctx.anim);});
+}
+
+/* ---- slide lifecycle ---- */
+function leave(i){
+  var el=slides[i];if(!el)return;
+  if(hasD3)d3.select(el).selectAll('*').interrupt();
+  el.classList.remove('active','play');el.setAttribute('aria-hidden','true');
+}
+function enter(i){
+  var el=slides[i];
+  el.classList.add('active');el.removeAttribute('aria-hidden');
+  el.classList.remove('play');void el.offsetWidth;el.classList.add('play');
+  render(el,!mq.matches);
+}
+function go(i){
+  i=Math.max(0,Math.min(N-1,i));
+  if(i===cur)return;
+  if(cur>=0)leave(cur);
+  cur=i;enter(cur);update();
+}
+function replay(){if(cur<0)return;leave(cur);enter(cur);}
+function update(){
+  counter.textContent=pad(cur+1)+' / '+pad(N);
+  var el=slides[cur],nx=slides[cur+1];
+  document.getElementById('n-num').textContent='SLIDE '+pad(cur+1)+' / '+pad(N);
+  document.getElementById('n-title').textContent=el.getAttribute('data-title')||'';
+  document.getElementById('n-next').textContent=nx?'Next: '+(nx.getAttribute('data-title')||''):'End of deck';
+  var src=el.querySelector('.notes');
+  document.getElementById('n-body').innerHTML=src?src.innerHTML:'<p>No notes for this slide.</p>';
+  try{history.replaceState(null,'','#'+(cur+1));}catch(e){}
+  try{localStorage.setItem('gov-ch14-slide',String(cur));}catch(e){}
+}
+
+/* ---- notes, overview, fullscreen ---- */
+function toggleNotes(force){
+  var show=typeof force==='boolean'?force:notes.hidden;
+  notes.hidden=!show;bNotes.setAttribute('aria-pressed',String(show));
+  fit();
+}
+slides.forEach(function(el,i){
+  var li=document.createElement('li'),b=document.createElement('button');
+  var k=el.classList.contains('k-section')?'kr':(el.classList.contains('k-open')||el.classList.contains('k-intro')||el.classList.contains('k-close'))?'kb':'kw';
+  b.type='button';b.className=k;
+  var n=document.createElement('span');n.className='n';n.textContent=pad(i+1);
+  var t=document.createElement('span');t.className='t';t.textContent=el.getAttribute('data-title')||'';
+  b.appendChild(n);b.appendChild(t);
+  b.setAttribute('aria-label','Go to slide '+(i+1)+': '+(el.getAttribute('data-title')||''));
+  b.addEventListener('click',function(){toggleOverview(false);go(i);});
+  li.appendChild(b);grid.appendChild(li);
+});
+var lastFocus=null;
+function toggleOverview(show){
+  if(show){
+    lastFocus=document.activeElement;
+    Array.prototype.forEach.call(grid.querySelectorAll('button'),function(b,i){b.setAttribute('aria-current',i===cur?'true':'false');});
+    ov.hidden=false;bGrid.setAttribute('aria-pressed','true');
+    var c=grid.querySelectorAll('button')[cur];if(c){c.focus();c.scrollIntoView({block:'nearest'});}
+  }else{
+    ov.hidden=true;bGrid.setAttribute('aria-pressed','false');
+    if(lastFocus&&lastFocus.focus)lastFocus.focus();
+  }
+}
+document.getElementById('ov-close').addEventListener('click',function(){toggleOverview(false);});
+var notesBefore=false;
+function setPresenting(on){
+  if(on===body.classList.contains('presenting'))return;
+  body.classList.toggle('presenting',on);bFull.setAttribute('aria-pressed',String(on));
+  if(on){notesBefore=!notes.hidden;toggleNotes(false);}else if(notesBefore){toggleNotes(true);}
+  fit();
+}
+function fsEl(){return document.fullscreenElement||document.webkitFullscreenElement||null;}
+function toggleFull(){
+  if(fsEl()){(document.exitFullscreen||document.webkitExitFullscreen).call(document);return;}
+  if(body.classList.contains('presenting')){setPresenting(false);return;}
+  var el=document.documentElement,req=el.requestFullscreen||el.webkitRequestFullscreen;
+  if(!req){setPresenting(true);return;}
+  try{var p=req.call(el);if(p&&p.catch)p.catch(function(){setPresenting(true);});}catch(e){setPresenting(true);}
+}
+['fullscreenchange','webkitfullscreenchange'].forEach(function(ev){document.addEventListener(ev,function(){setPresenting(!!fsEl());});});
+
+/* ---- input ---- */
+document.getElementById('b-prev').addEventListener('click',function(){go(cur-1);});
+document.getElementById('b-next').addEventListener('click',function(){go(cur+1);});
+document.getElementById('b-replay').addEventListener('click',replay);
+bGrid.addEventListener('click',function(){toggleOverview(ov.hidden);});
+bNotes.addEventListener('click',function(){toggleNotes();});
+bFull.addEventListener('click',toggleFull);
+document.addEventListener('keydown',function(e){
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  if(!ov.hidden){if(e.key==='Escape'||e.key==='g'||e.key==='G'){e.preventDefault();toggleOverview(false);}return;}
+  var tag=e.target&&e.target.tagName;
+  if((tag==='BUTTON'||tag==='A')&&(e.key===' '||e.key==='Enter'))return;
+  switch(e.key){
+    case 'ArrowRight':case 'PageDown':case 'ArrowDown':e.preventDefault();go(cur+1);break;
+    case ' ':case 'Spacebar':e.preventDefault();go(e.shiftKey?cur-1:cur+1);break;
+    case 'ArrowLeft':case 'PageUp':case 'ArrowUp':e.preventDefault();go(cur-1);break;
+    case 'Home':e.preventDefault();go(0);break;
+    case 'End':e.preventDefault();go(N-1);break;
+    case 'n':case 'N':toggleNotes();break;
+    case 'g':case 'G':case 'o':case 'O':toggleOverview(true);break;
+    case 'f':case 'F':toggleFull();break;
+    case 'r':case 'R':replay();break;
+    case 'Escape':if(body.classList.contains('presenting')&&!fsEl())setPresenting(false);break;
+  }
+});
+var idle=null;
+function wake(){body.classList.add('awake');clearTimeout(idle);idle=setTimeout(function(){body.classList.remove('awake');},2200);}
+['mousemove','touchstart'].forEach(function(ev){document.addEventListener(ev,wake,{passive:true});});
+var tx0=null,ty0=null;
+vp.addEventListener('touchstart',function(e){var t=e.changedTouches[0];tx0=t.clientX;ty0=t.clientY;},{passive:true});
+vp.addEventListener('touchend',function(e){if(tx0===null)return;var t=e.changedTouches[0],dx=t.clientX-tx0,dy=t.clientY-ty0;tx0=null;
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3)go(dx<0?cur+1:cur-1);},{passive:true});
+
+/* ---- print: every slide in its final state ---- */
+window.addEventListener('beforeprint',function(){slides.forEach(function(el){render(el,false);});});
+window.addEventListener('afterprint',function(){if(cur>=0)render(slides[cur],false);});
+
+window.addEventListener('hashchange',function(){var v=parseInt((location.hash||'').slice(1),10);if(v>=1&&v<=N)go(v-1);});
+
+/* ---- start ---- */
+var start=0,h=parseInt((location.hash||'').slice(1),10);
+if(h>=1&&h<=N)start=h-1;
+else{try{var sv=parseInt(localStorage.getItem('gov-ch14-slide'),10);if(sv>=0&&sv<N)start=sv;}catch(e){}}
+fit();go(start);
+if(document.fonts&&document.fonts.ready){document.fonts.ready.then(fit);}
+})();
+</script>
+</body>
+</html>

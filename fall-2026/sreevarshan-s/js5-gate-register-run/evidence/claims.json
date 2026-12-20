@@ -1,0 +1,478 @@
+{
+ "_comment": "Claim-to-evidence graph source (Phase F). Claude wrote these claims; js5.evidence_graph checks every link and computes each status. expected_status must equal the computed status.",
+ "claims": [
+  {
+   "id": "C01",
+   "claim": "The actual offline run on the bundled Nov-30 data at the real clock evaluated 47 postings: 0 propose, 40 skip, 6 defer, 1 escalate; strict skip rate 85.1%.",
+   "expected_status": "supported",
+   "evidence": [
+    {
+     "file": "output/runs/20261207T210137Z/summary.json",
+     "record": "/counts",
+     "type": "observed_output",
+     "observed_at": "2026-12-07T21:01:37Z",
+     "expect": {
+      "propose": 0,
+      "skip": 40,
+      "defer": 6,
+      "escalate": 1
+     },
+     "verification": "values compared by js5.evidence_graph; also recounted by js5.check_skip_report on output/eval"
+    },
+    {
+     "file": "output/runs/20261207T210137Z/summary.json",
+     "record": "/skip_rate_percent",
+     "type": "observed_output",
+     "observed_at": "2026-12-07T21:01:37Z",
+     "expect": 85.1,
+     "verification": "value compared"
+    },
+    {
+     "file": "output/eval/eval_summary.json",
+     "record": "/real_snapshot_real_clock/skip_rate_percent",
+     "type": "observed_output",
+     "observed_at": "2026-12-08T00:30:53Z",
+     "expect": 85.1,
+     "verification": "second run at a different real clock gives the same count"
+    }
+   ]
+  },
+  {
+   "id": "C02",
+   "claim": "The real supervised run deferred: no proposal was written and nothing was added to the shortlist.",
+   "expected_status": "supported",
+   "evidence": [
+    {
+     "file": "output/runs/20261207T210137Z/trace.json",
+     "record": "/audit_line/effective_outcome",
+     "type": "observed_output",
+     "observed_at": "2026-12-07T21:01:37Z",
+     "expect": "defer",
+     "verification": "value compared"
+    },
+    {
+     "file": "output/runs/20261207T210137Z/trace.json",
+     "record": "/audit_line/written",
+     "type": "observed_output",
+     "observed_at": "2026-12-07T21:01:37Z",
+     "expect": [],
+     "verification": "value compared"
+    },
+    {
+     "file": "output/approved_shortlist.json",
+     "type": "path_absent",
+     "observed_at": "checked when the graph is built",
+     "verification": "file system check"
+    }
+   ]
+  },
+  {
+   "id": "C03",
+   "claim": "No real approval record exists in approvals/.",
+   "expected_status": "supported",
+   "evidence": [
+    {
+     "file": "approvals",
+     "type": "no_json_in_dir",
+     "observed_at": "checked when the graph is built",
+     "verification": "file system check"
+    },
+    {
+     "file": "tests/test_register.py",
+     "record": "test_no_real_approval_record_exists_yet",
+     "type": "test",
+     "observed_at": "each pytest run",
+     "verification": "pytest"
+    }
+   ]
+  },
+  {
+   "id": "C04",
+   "claim": "On the 22-case evaluation set the gate matched every predicted outcome: 17 skip of 22, strict skip rate 77.3%.",
+   "expected_status": "supported",
+   "evidence": [
+    {
+     "file": "output/eval/eval_summary.json",
+     "record": "/evaluation_set/matched",
+     "type": "observed_output",
+     "observed_at": "2026-12-08T00:30:53Z",
+     "expect": 22,
+     "verification": "value compared"
+    },
+    {
+     "file": "output/eval/eval_summary.json",
+     "record": "/evaluation_set/skip_rate_percent",
+     "type": "observed_output",
+     "observed_at": "2026-12-08T00:30:53Z",
+     "expect": 77.3,
+     "verification": "value compared"
+    },
+    {
+     "file": "tests/test_evaluate.py",
+     "record": "test_independent_check_agrees",
+     "type": "test",
+     "observed_at": "each pytest run",
+     "verification": "js5.check_skip_report recounts from the raw records without importing js5"
+    }
+   ]
+  },
+  {
+   "id": "C05",
+   "claim": "All 10 mechanism cases matched their expectation: tampered, expired, replayed, mislabelled, overflow and unacknowledged-flag cases were refused or deferred, and N22e, a realistic forged production record, is refused by rule 16 alone (fail closed).",
+   "expected_status": "supported",
+   "evidence": [
+    {
+     "file": "output/eval/eval_summary.json",
+     "record": "/mechanism_cases/matched",
+     "type": "observed_output",
+     "observed_at": "2026-12-08T00:30:53Z",
+     "expect": 10,
+     "verification": "value compared"
+    }
+   ]
+  },
+  {
+   "id": "C06",
+   "claim": "Two independent fingerprint implementations agree on the golden vector cca6567f….",
+   "expected_status": "supported",
+   "evidence": [
+    {
+     "file": "tests/fixtures/golden_proposal.sha256",
+     "record": "cca6567f6639c4252e8121619dc83967cd289e77440da9dda35a00e44208eafa",
+     "type": "text_contains",
+     "observed_at": "2026-12-07",
+     "verification": "text found"
+    },
+    {
+     "file": "tests/test_canonical.py",
+     "record": "test_independent_checker_agrees_on_golden_vector",
+     "type": "test",
+     "observed_at": "each pytest run",
+     "verification": "pytest"
+    },
+    {
+     "file": "tests/test_canonical.py",
+     "record": "test_checker_does_not_import_the_generator",
+     "type": "test",
+     "observed_at": "each pytest run",
+     "verification": "pytest (AST import check)"
+    }
+   ]
+  },
+  {
+   "id": "C07",
+   "claim": "Controlled failure: reusing a TEST approval after one posting id was changed (same title) was refused by rules 1, 8, 9 and 12, and nothing but one audit line was written.",
+   "expected_status": "supported",
+   "evidence": [
+    {
+     "file": "output/controlled_failure/trace.json",
+     "record": "/steps/3/failed_rules",
+     "type": "observed_output",
+     "observed_at": "2026-12-07T21:03:56Z",
+     "expect": [
+      1,
+      8,
+      9,
+      12
+     ],
+     "verification": "value compared; P1-P7 in CONTROLLED_FAILURE.md"
+    },
+    {
+     "file": "output/controlled_failure/trace.json",
+     "record": "/steps/3/written",
+     "type": "observed_output",
+     "observed_at": "2026-12-07T21:03:56Z",
+     "expect": [],
+     "verification": "value compared"
+    },
+    {
+     "file": "output/controlled_failure/trace.json",
+     "record": "/steps/4/changed/exit",
+     "type": "observed_output",
+     "observed_at": "2026-12-07T21:03:56Z",
+     "expect": 1,
+     "verification": "independent checker exit code"
+    },
+    {
+     "file": "tests/test_controlled_failure.py",
+     "record": "test_controlled_failure_replay",
+     "type": "test",
+     "observed_at": "each pytest run",
+     "verification": "pytest reruns the trigger in a temp folder"
+    }
+   ]
+  },
+  {
+   "id": "C08",
+   "claim": "The controlled-failure prediction was committed before the trigger existed or ran.",
+   "expected_status": "supported",
+   "evidence": [
+    {
+     "file": "CONTROLLED_FAILURE.md",
+     "record": "## Part 1. Prediction (written and committed before the trigger; never edited afterwards)",
+     "type": "heading",
+     "observed_at": "2026-12-07",
+     "verification": "heading present"
+    },
+    {
+     "file": ".git",
+     "record": "aa6a603",
+     "type": "git_commit",
+     "observed_at": "2026-12-07",
+     "expect": {
+      "present": [
+       "CONTROLLED_FAILURE.md"
+      ],
+      "absent": [
+       "js5/controlled_failure.py",
+       "output/controlled_failure/trace.json"
+      ]
+     },
+     "verification": "git: aa6a603 adds CONTROLLED_FAILURE.md and not js5/controlled_failure.py; checked only where .git exists"
+    }
+   ]
+  },
+  {
+   "id": "C09",
+   "claim": "With SEEDED fresh evidence and a TEST approval record, the supervised run writes the TEST shortlist once and refuses the replay (rule 14).",
+   "expected_status": "supported",
+   "evidence": [
+    {
+     "file": "output/demo/seeded_valid_test_approval/trace.json",
+     "record": "/steps/0/effective",
+     "type": "observed_output",
+     "observed_at": "run with seeded clock 2026-12-01T13:00:00Z",
+     "expect": "approve",
+     "verification": "value compared"
+    },
+    {
+     "file": "output/demo/seeded_valid_test_approval/trace.json",
+     "record": "/steps/1/failed_rules",
+     "type": "observed_output",
+     "observed_at": "run with seeded clock 2026-12-01T13:00:00Z",
+     "expect": [
+      14
+     ],
+     "verification": "value compared"
+    }
+   ]
+  },
+  {
+   "id": "C10",
+   "claim": "A TEST approval for a proposal built on the Nov-30 evidence is refused at the real clock (rules 3, 8, 13).",
+   "expected_status": "supported",
+   "evidence": [
+    {
+     "file": "output/demo/stale_test_approval_refused/trace.json",
+     "record": "/steps/0/failed_rules",
+     "type": "observed_output",
+     "observed_at": "2026-12-07 (real clock recorded in the trace)",
+     "expect": [
+      3,
+      8,
+      13
+     ],
+     "verification": "value compared"
+    }
+   ]
+  },
+  {
+   "id": "C11",
+   "claim": "Only js5/refresh_liveness.py may import a network library, and it has never been run live.",
+   "expected_status": "supported",
+   "evidence": [
+    {
+     "file": "tests/test_register.py",
+     "record": "test_network_and_messaging_imports",
+     "type": "test",
+     "observed_at": "each pytest run",
+     "verification": "pytest (AST)"
+    },
+    {
+     "file": "output/refresh",
+     "type": "path_absent",
+     "observed_at": "checked when the graph is built",
+     "verification": "file system check"
+    }
+   ]
+  },
+  {
+   "id": "C12",
+   "claim": "The bundled inputs contain no contact details, résumé or transcript, and match their manifest.",
+   "expected_status": "supported",
+   "evidence": [
+    {
+     "file": "tests/test_bundle_privacy.py",
+     "record": "test_real_bundle_has_no_privacy_problems",
+     "type": "test",
+     "observed_at": "each pytest run",
+     "verification": "pytest"
+    },
+    {
+     "file": "tests/test_bundle_privacy.py",
+     "record": "test_no_resume_or_transcript_files",
+     "type": "test",
+     "observed_at": "each pytest run",
+     "verification": "pytest"
+    }
+   ]
+  },
+  {
+   "id": "C13",
+   "claim": "Decisions Q1-Q6, CF and D1-D3 are recorded as decisions the author supplied in chat, not as evidence that the author inspected the source files.",
+   "expected_status": "supported",
+   "evidence": [
+    {
+     "file": "APPROVAL.md",
+     "record": "| D3 |",
+     "type": "text_contains",
+     "observed_at": "2026-12-07",
+     "verification": "text found in section 13"
+    },
+    {
+     "file": "APPROVAL.md",
+     "record": "| CF |",
+     "type": "text_contains",
+     "observed_at": "2026-12-07",
+     "verification": "text found in section 13"
+    }
+   ]
+  },
+  {
+   "id": "C14",
+   "claim": "JS4's Nov-30 liveness observations (35 live, 12 gone) were accurate when made.",
+   "expected_status": "inconclusive",
+   "evidence": [
+    {
+     "file": "inputs/js4/liveness_results.json",
+     "record": "/run/counts",
+     "type": "upstream_record",
+     "observed_at": "2026-11-30T16:59:42Z",
+     "expect": {
+      "live": 35,
+      "gone": 12,
+      "error": 0,
+      "unchecked": 0
+     },
+     "verification": "none possible offline: the record is JS4's, copied unchanged; JS5 cannot re-observe 2026-11-30"
+    }
+   ]
+  },
+  {
+   "id": "C15",
+   "claim": "Fail closed (R1, C22): a fabricated production record with every string right cannot authorize even the local shortlist; it is refused by rule 16 alone and nothing is written. This is a refusal, not human authentication.",
+   "expected_status": "supported",
+   "evidence": [
+    {
+     "file": "output/demo/fabricated_production_record_refused/trace.json",
+     "record": "/failed_rules",
+     "type": "observed_output",
+     "observed_at": "run with seeded clock 2026-12-01T13:00:00Z",
+     "expect": [
+      16
+     ],
+     "verification": "value compared"
+    },
+    {
+     "file": "output/demo/fabricated_production_record_refused/trace.json",
+     "record": "/written",
+     "type": "observed_output",
+     "observed_at": "run with seeded clock 2026-12-01T13:00:00Z",
+     "expect": [],
+     "verification": "value compared"
+    },
+    {
+     "file": "output/demo/fabricated_production_record_refused/approved_shortlist.json",
+     "type": "path_absent",
+     "observed_at": "checked when the graph is built",
+     "verification": "file system check"
+    },
+    {
+     "file": "tests/test_narrow_r1_r9_r10.py",
+     "record": "test_even_a_cli_recorded_production_record_does_not_authorize",
+     "type": "test",
+     "observed_at": "each pytest run",
+     "verification": "pytest"
+    }
+   ]
+  },
+  {
+   "id": "C16",
+   "claim": "After the review fixes, a proposal built from a refreshed liveness file can pass rule 8, and a crash between the shortlist write and the audit line cannot lead to a replay.",
+   "expected_status": "supported",
+   "evidence": [
+    {
+     "file": "tests/test_review_fixes.py",
+     "record": "test_rule8_rechecks_against_the_proposals_liveness_file",
+     "type": "test",
+     "observed_at": "each pytest run",
+     "verification": "pytest, synthetic refreshed file in a temp folder"
+    },
+    {
+     "file": "tests/test_review_fixes.py",
+     "record": "test_crash_after_shortlist_write_does_not_allow_replay",
+     "type": "test",
+     "observed_at": "each pytest run",
+     "verification": "pytest"
+    }
+   ]
+  },
+  {
+   "id": "C17",
+   "claim": "Explicitly negated clearance and sponsorship requirements are not skips, and ambiguous wording stays unverified (flagged), never treated as eligibility (R9, C23).",
+   "expected_status": "supported",
+   "evidence": [
+    {
+     "file": "tests/test_narrow_r1_r9_r10.py",
+     "record": "test_clearance_classification",
+     "type": "test",
+     "observed_at": "each pytest run",
+     "verification": "pytest, 13 boundary cases"
+    },
+    {
+     "file": "tests/test_narrow_r1_r9_r10.py",
+     "record": "test_sponsorship_classification",
+     "type": "test",
+     "observed_at": "each pytest run",
+     "verification": "pytest, 12 boundary cases"
+    },
+    {
+     "file": "tests/test_narrow_r1_r9_r10.py",
+     "record": "test_ambiguous_wording_flags_even_when_the_label_says_supported",
+     "type": "test",
+     "observed_at": "each pytest run",
+     "verification": "pytest"
+    }
+   ]
+  },
+  {
+   "id": "C18",
+   "claim": "The 33 Greenhouse postings have no description text; they are recorded as not screened and always carry sponsorship_unverified and clearance_unverified (R10, C24).",
+   "expected_status": "supported",
+   "evidence": [
+    {
+     "file": "tests/test_narrow_r1_r9_r10.py",
+     "record": "test_real_greenhouse_records_have_no_text_and_say_so",
+     "type": "test",
+     "observed_at": "each pytest run",
+     "verification": "pytest on the bundled data"
+    },
+    {
+     "file": "tests/test_narrow_r1_r9_r10.py",
+     "record": "test_greenhouse_without_text_is_never_treated_as_eligible",
+     "type": "test",
+     "observed_at": "each pytest run",
+     "verification": "pytest"
+    }
+   ]
+  },
+  {
+   "id": "U1",
+   "claim": "Stripe 8224915 and 8243617 are open today and the candidate is eligible for them.",
+   "expected_status": "unsupported",
+   "intentional_unsupported_example": true,
+   "note": "Deliberately unsupported example (Phase F). No evidence exists: liveness is from 2026-11-30, the SEEDED clock is not an observation, and eligibility and sponsorship are never claimed. It is removed from the final report.",
+   "evidence": []
+  }
+ ]
+}

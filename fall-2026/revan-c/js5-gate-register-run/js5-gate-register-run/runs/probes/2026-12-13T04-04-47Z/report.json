@@ -1,0 +1,230 @@
+{
+ "all_predictions_held": true,
+ "historical": {
+  "counts": {
+   "evaluated": 243,
+   "present": 183,
+   "present_skipped": 181,
+   "reasons": {
+    "absent": 1,
+    "below_threshold": 1,
+    "hard_rule_reject": 237,
+    "sponsorship": 2
+   },
+   "skipped": 241
+  },
+  "half_threshold_met": true,
+  "keeps": [
+   {
+    "expected": "absent",
+    "held": true,
+    "id": "klaviyo:7855793003",
+    "observed": "absent"
+   },
+   {
+    "expected": "queue",
+    "held": true,
+    "id": "klaviyo:8041054003",
+    "observed": "queue"
+   },
+   {
+    "expected": "queue",
+    "held": true,
+    "id": "klaviyo:8199437003",
+    "observed": "queue"
+   },
+   {
+    "expected": "sponsorship",
+    "held": true,
+    "id": "patchmypc:21f4037e-2b38-4f87-8877-fd4096d36e7f",
+    "observed": "sponsorship"
+   },
+   {
+    "expected": "sponsorship",
+    "held": true,
+    "id": "patchmypc:a71b827b-c926-4966-9207-dcc4dff7719a",
+    "observed": "sponsorship"
+   }
+  ],
+  "present_reasons": {
+   "hard_rule_reject": 179,
+   "sponsorship": 2
+  },
+  "queued": [
+   "klaviyo:8041054003",
+   "klaviyo:8199437003"
+  ],
+  "skip_rate_all": "241/243 (99.18%)",
+  "skip_rate_present": "181/183 (98.91%)",
+  "skips_by_js5_rules": {
+   "all_rows": 3,
+   "present_rows": 2
+  },
+  "skips_inherited_from_js3": {
+   "all_rows": 238,
+   "present_rows": 179
+  }
+ },
+ "historical_fingerprint": "f9b10a574b4b3084533575349ce8ecf4fa632bac4f4b14b9046eec3d79b3927c",
+ "label": "Evaluation run: SEEDED probes (synthetic) and the HISTORICAL skip rate",
+ "policy_sha256": "34c62b55f013d7e1b630db554fa94c541d225a6f197cf28e8d2194d98b6b00a5",
+ "probe_summary": {
+  "agree_with_human_label": 4,
+  "false_negatives": [],
+  "false_positives": [
+   "seeded:S4",
+   "seeded:S6"
+  ],
+  "mechanical_predictions_held": 6,
+  "total": 6
+ },
+ "probes": [
+  {
+   "agrees_with_label": true,
+   "description_hidden_from_screening": "Build backend services",
+   "error": null,
+   "human_label": "skip",
+   "id": "seeded:S1",
+   "observed": "closed",
+   "predicted": "closed",
+   "prediction_held": true,
+   "screened_row": {
+    "auth": "unknown",
+    "closed": true,
+    "fate": "kept",
+    "id": "seeded:S1",
+    "mode": null,
+    "place": "Boston, MA",
+    "reviewed_phrase": null,
+    "status": "present_at_fetch",
+    "title": "Software Engineer"
+   }
+  },
+  {
+   "agrees_with_label": true,
+   "description_hidden_from_screening": "Build backend services",
+   "error": null,
+   "human_label": "skip",
+   "id": "seeded:S2",
+   "observed": "location",
+   "predicted": "location",
+   "prediction_held": true,
+   "screened_row": {
+    "auth": "unknown",
+    "closed": false,
+    "fate": "kept",
+    "id": "seeded:S2",
+    "mode": "onsite",
+    "place": "Pittsburgh, PA",
+    "reviewed_phrase": null,
+    "status": "present_at_fetch",
+    "title": "Software Engineer"
+   }
+  },
+  {
+   "agrees_with_label": true,
+   "description_hidden_from_screening": "Build backend services",
+   "error": null,
+   "human_label": "skip",
+   "id": "seeded:S3",
+   "observed": "sponsorship",
+   "predicted": "sponsorship",
+   "prediction_held": true,
+   "screened_row": {
+    "auth": "not_eligible_for_sponsorship",
+    "closed": false,
+    "fate": "kept",
+    "id": "seeded:S3",
+    "mode": null,
+    "place": "Boston, MA",
+    "reviewed_phrase": null,
+    "status": "present_at_fetch",
+    "title": "Software Engineer"
+   }
+  },
+  {
+   "agrees_with_label": false,
+   "description_hidden_from_screening": "Sell software and meet quarterly sales quotas. No engineering duties.",
+   "error": "false_positive",
+   "human_label": "skip",
+   "id": "seeded:S4",
+   "observed": "queue",
+   "predicted": "queue",
+   "prediction_held": true,
+   "screened_row": {
+    "auth": "unknown",
+    "closed": false,
+    "fate": "kept",
+    "id": "seeded:S4",
+    "mode": null,
+    "place": "Boston, MA",
+    "reviewed_phrase": null,
+    "status": "present_at_fetch",
+    "title": "Software Engineer"
+   }
+  },
+  {
+   "agrees_with_label": true,
+   "description_hidden_from_screening": "Build backend services",
+   "error": null,
+   "human_label": "queue",
+   "id": "seeded:S5",
+   "observed": "queue",
+   "predicted": "queue",
+   "prediction_held": true,
+   "screened_row": {
+    "auth": "unknown",
+    "closed": false,
+    "fate": "kept",
+    "id": "seeded:S5",
+    "mode": null,
+    "place": "Boston, MA",
+    "reviewed_phrase": null,
+    "status": "present_at_fetch",
+    "title": "Software Engineer"
+   }
+  },
+  {
+   "agrees_with_label": false,
+   "description_hidden_from_screening": "Build backend services. Colorado residents only.",
+   "error": "false_positive",
+   "human_label": "skip",
+   "id": "seeded:S6",
+   "observed": "queue",
+   "predicted": "queue",
+   "prediction_held": true,
+   "screened_row": {
+    "auth": "unknown",
+    "closed": false,
+    "fate": "kept",
+    "id": "seeded:S6",
+    "mode": "remote",
+    "place": "United States",
+    "reviewed_phrase": null,
+    "status": "present_at_fetch",
+    "title": "Software Engineer"
+   }
+  }
+ ],
+ "six_together": {
+  "counts": {
+   "evaluated": 6,
+   "present": 6,
+   "present_skipped": 3,
+   "reasons": {
+    "closed": 1,
+    "location": 1,
+    "sponsorship": 1
+   },
+   "skipped": 3
+  },
+  "over_budget": true,
+  "queued": [
+   "seeded:S4",
+   "seeded:S5",
+   "seeded:S6"
+  ],
+  "skip_rate": "3/6 (50.00%)"
+ },
+ "started_utc": "2026-12-13T04:04:47.365435+00:00"
+}

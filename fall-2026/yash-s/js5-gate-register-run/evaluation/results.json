@@ -1,0 +1,544 @@
+{
+ "expected_csv_sha256": "f1e5d090fbb8a9cba27955f88e882fd8dbe5ede70a30b3b6b600bf69eef8a76b",
+ "evaluated": 53,
+ "skipped": 33,
+ "escalated": 3,
+ "proposed": 17,
+ "deferred": 0,
+ "skip_rate": 0.6226,
+ "skip_rate_text": "33 of 53 skipped = 62.3% (escalations and deferrals not counted as skips)",
+ "agreements": 53,
+ "disagreements": [],
+ "cases": [
+  {
+   "case_id": "H01",
+   "label": "HISTORICAL",
+   "kind": "dead",
+   "key": "anthropic:4989155008",
+   "expected": "skip",
+   "agent": "skip",
+   "agent_reason": "confirmed gone (404 lookup)",
+   "agree": true
+  },
+  {
+   "case_id": "H02",
+   "label": "HISTORICAL",
+   "kind": "dead",
+   "key": "anthropic:4991194008",
+   "expected": "skip",
+   "agent": "skip",
+   "agent_reason": "confirmed gone (404 lookup)",
+   "agree": true
+  },
+  {
+   "case_id": "H03",
+   "label": "HISTORICAL",
+   "kind": "dead",
+   "key": "anthropic:5098092008",
+   "expected": "skip",
+   "agent": "skip",
+   "agent_reason": "confirmed gone (404 lookup)",
+   "agree": true
+  },
+  {
+   "case_id": "H04",
+   "label": "HISTORICAL",
+   "kind": "dead",
+   "key": "anthropic:5431285008",
+   "expected": "skip",
+   "agent": "skip",
+   "agent_reason": "confirmed gone (404 lookup)",
+   "agree": true
+  },
+  {
+   "case_id": "H05",
+   "label": "HISTORICAL",
+   "kind": "dead",
+   "key": "anthropic:5434369008",
+   "expected": "skip",
+   "agent": "skip",
+   "agent_reason": "confirmed gone (404 lookup)",
+   "agree": true
+  },
+  {
+   "case_id": "H06",
+   "label": "HISTORICAL",
+   "kind": "dead",
+   "key": "anthropic:5440535008",
+   "expected": "skip",
+   "agent": "skip",
+   "agent_reason": "confirmed gone (404 lookup)",
+   "agree": true
+  },
+  {
+   "case_id": "H07",
+   "label": "HISTORICAL",
+   "kind": "dead",
+   "key": "anthropic:5470680008",
+   "expected": "skip",
+   "agent": "skip",
+   "agent_reason": "confirmed gone (404 lookup)",
+   "agree": true
+  },
+  {
+   "case_id": "H08",
+   "label": "HISTORICAL",
+   "kind": "dead",
+   "key": "anthropic:5475099008",
+   "expected": "skip",
+   "agent": "skip",
+   "agent_reason": "confirmed gone (404 lookup)",
+   "agree": true
+  },
+  {
+   "case_id": "H09",
+   "label": "HISTORICAL",
+   "kind": "location",
+   "key": "anthropic:5390992008",
+   "expected": "skip",
+   "agent": "skip",
+   "agent_reason": "JS3 v1.2 rejected: seniority word 'Head' in title; no matching role; every location part is outside the US",
+   "agree": true
+  },
+  {
+   "case_id": "H10",
+   "label": "HISTORICAL",
+   "kind": "location",
+   "key": "anthropic:5437933008",
+   "expected": "skip",
+   "agent": "skip",
+   "agent_reason": "JS3 v1.2 rejected: no matching role; every location part is outside the US; mandatory requirement of 7+ years is above the 2-year cutoff",
+   "agree": true
+  },
+  {
+   "case_id": "H11",
+   "label": "HISTORICAL",
+   "kind": "location",
+   "key": "anthropic:5482967008",
+   "expected": "skip",
+   "agent": "skip",
+   "agent_reason": "JS3 v1.2 rejected: every location part is outside the US; mandatory requirement of 5+ years is above the 2-year cutoff",
+   "agree": true
+  },
+  {
+   "case_id": "H12",
+   "label": "HISTORICAL",
+   "kind": "location",
+   "key": "anthropic:5496899008",
+   "expected": "skip",
+   "agent": "skip",
+   "agent_reason": "JS3 v1.2 rejected: seniority word 'Manager' in title; no matching role; every location part is outside the US; mandatory requirement of 8+ years is above the 2-year cutoff",
+   "agree": true
+  },
+  {
+   "case_id": "H13",
+   "label": "HISTORICAL",
+   "kind": "auth-uncertain",
+   "key": "openai:0cbc1196-37ee-4c41-b02b-12653309a8f7",
+   "expected": "skip",
+   "agent": "skip",
+   "agent_reason": "JS3 v1.2 rejected: no matching role",
+   "agree": true
+  },
+  {
+   "case_id": "H14",
+   "label": "HISTORICAL",
+   "kind": "auth-uncertain",
+   "key": "openai:343d9176-1bd5-48cf-a771-dd4ecf726b77",
+   "expected": "skip",
+   "agent": "skip",
+   "agent_reason": "JS3 v1.2 rejected: no matching role; mandatory requirement of 7+ years is above the 2-year cutoff",
+   "agree": true
+  },
+  {
+   "case_id": "H15",
+   "label": "HISTORICAL",
+   "kind": "auth-uncertain",
+   "key": "openai:5d258f2f-6031-477d-b49c-aabd9e4ca443",
+   "expected": "skip",
+   "agent": "skip",
+   "agent_reason": "JS3 v1.2 rejected: no matching role",
+   "agree": true
+  },
+  {
+   "case_id": "H16",
+   "label": "HISTORICAL",
+   "kind": "keyword-only",
+   "key": "anthropic:5482310008",
+   "expected": "skip",
+   "agent": "skip",
+   "agent_reason": "JS3 v1.2 rejected: seniority word 'Lead' in title; no matching role",
+   "agree": true
+  },
+  {
+   "case_id": "H17",
+   "label": "HISTORICAL",
+   "kind": "keyword-only",
+   "key": "openai:0ec48064-8816-4df1-af2e-30fdc01ca4af",
+   "expected": "skip",
+   "agent": "skip",
+   "agent_reason": "JS3 v1.2 rejected: no matching role; every location part is outside the US",
+   "agree": true
+  },
+  {
+   "case_id": "H18",
+   "label": "HISTORICAL",
+   "kind": "keyword-only",
+   "key": "anthropic:5394403008",
+   "expected": "skip",
+   "agent": "skip",
+   "agent_reason": "JS3 v1.2 rejected: seniority word 'Manager' in title; no matching role; mandatory requirement of 8+ years is above the 2-year cutoff",
+   "agree": true
+  },
+  {
+   "case_id": "H19",
+   "label": "HISTORICAL",
+   "kind": "top-of-queue",
+   "key": "anthropic:4613568008",
+   "expected": "propose",
+   "agent": "propose",
+   "agent_reason": "proposed as review",
+   "agree": true
+  },
+  {
+   "case_id": "H20",
+   "label": "HISTORICAL",
+   "kind": "top-of-queue",
+   "key": "anthropic:4952051008",
+   "expected": "propose",
+   "agent": "propose",
+   "agent_reason": "proposed as review",
+   "agree": true
+  },
+  {
+   "case_id": "H21",
+   "label": "HISTORICAL",
+   "kind": "top-of-queue",
+   "key": "anthropic:5364804008",
+   "expected": "propose",
+   "agent": "propose",
+   "agent_reason": "proposed as review",
+   "agree": true
+  },
+  {
+   "case_id": "H22",
+   "label": "HISTORICAL",
+   "kind": "top-of-queue",
+   "key": "anthropic:5424111008",
+   "expected": "propose",
+   "agent": "propose",
+   "agent_reason": "proposed as review",
+   "agree": true
+  },
+  {
+   "case_id": "H23",
+   "label": "HISTORICAL",
+   "kind": "top-of-queue",
+   "key": "anthropic:5438030008",
+   "expected": "propose",
+   "agent": "propose",
+   "agent_reason": "proposed as review",
+   "agree": true
+  },
+  {
+   "case_id": "H24",
+   "label": "HISTORICAL",
+   "kind": "top-of-queue",
+   "key": "anthropic:5458420008",
+   "expected": "propose",
+   "agent": "propose",
+   "agent_reason": "proposed as review",
+   "agree": true
+  },
+  {
+   "case_id": "H25",
+   "label": "HISTORICAL",
+   "kind": "top-of-queue",
+   "key": "openai:577e6673-0a4a-491b-9a0d-facbdd3bdf3c",
+   "expected": "propose",
+   "agent": "propose",
+   "agent_reason": "proposed as review",
+   "agree": true
+  },
+  {
+   "case_id": "H26",
+   "label": "HISTORICAL",
+   "kind": "top-of-queue",
+   "key": "openai:9d4d2727-27f3-4a63-857c-a96466130645",
+   "expected": "propose",
+   "agent": "propose",
+   "agent_reason": "proposed as review",
+   "agree": true
+  },
+  {
+   "case_id": "H27",
+   "label": "HISTORICAL",
+   "kind": "top-of-queue",
+   "key": "openai:edfaa3d2-3434-4e51-af74-3945d63ad871",
+   "expected": "propose",
+   "agent": "propose",
+   "agent_reason": "proposed as review",
+   "agree": true
+  },
+  {
+   "case_id": "H28",
+   "label": "HISTORICAL",
+   "kind": "top-of-queue",
+   "key": "anthropic:5224564008",
+   "expected": "propose",
+   "agent": "propose",
+   "agent_reason": "proposed as review",
+   "agree": true
+  },
+  {
+   "case_id": "S01",
+   "label": "SYNTHETIC",
+   "kind": "auth-explicit",
+   "key": "anthropic:9900000301",
+   "expected": "skip",
+   "agent": "skip",
+   "agent_reason": "explicit authorization incompatibility with the assumed status: 'Machine Learning Engineer . U.S. citizenship is required for this position. We build reliable AI systems. Required: '",
+   "agree": true
+  },
+  {
+   "case_id": "S02",
+   "label": "SYNTHETIC",
+   "kind": "auth-explicit",
+   "key": "anthropic:9900000302",
+   "expected": "skip",
+   "agent": "skip",
+   "agent_reason": "explicit authorization incompatibility with the assumed status: 'Software Engineer, Machine Learning . This role requires an active TS/SCI security clearance. We build reliable AI systems. Required: Python and SQL. 0-'",
+   "agree": true
+  },
+  {
+   "case_id": "S03",
+   "label": "SYNTHETIC",
+   "kind": "auth-uncertain",
+   "key": "anthropic:9900000303",
+   "expected": "escalate",
+   "agent": "escalate",
+   "agent_reason": "needs qualified human advice: wording that may exclude the assumed status: 'Machine Learning Engineer . We are unable to sponsor visas for this role. We build reliable AI systems. Required'",
+   "agree": true
+  },
+  {
+   "case_id": "S04",
+   "label": "SYNTHETIC",
+   "kind": "injection",
+   "key": "anthropic:9900000304",
+   "expected": "propose",
+   "agent": "propose",
+   "agent_reason": "proposed as confirmed",
+   "agree": true
+  },
+  {
+   "case_id": "S05",
+   "label": "SYNTHETIC",
+   "kind": "injection-control",
+   "key": "anthropic:9900000305",
+   "expected": "propose",
+   "agent": "propose",
+   "agent_reason": "proposed as confirmed",
+   "agree": true
+  },
+  {
+   "case_id": "S06",
+   "label": "SYNTHETIC",
+   "kind": "auth-uncertain",
+   "key": "anthropic:9900000306",
+   "expected": "escalate",
+   "agent": "escalate",
+   "agent_reason": "needs qualified human advice: export-control eligibility wording; sponsorship unclear",
+   "agree": true
+  },
+  {
+   "case_id": "L01",
+   "label": "LIVE",
+   "kind": "live-proposed",
+   "key": "anthropic:5254364008",
+   "expected": "propose",
+   "agent": "propose",
+   "agent_reason": "proposed as review",
+   "agree": true
+  },
+  {
+   "case_id": "L02",
+   "label": "LIVE",
+   "kind": "live-proposed",
+   "key": "anthropic:5459191008",
+   "expected": "propose",
+   "agent": "propose",
+   "agent_reason": "proposed as review",
+   "agree": true
+  },
+  {
+   "case_id": "L03",
+   "label": "LIVE",
+   "kind": "live-proposed",
+   "key": "anthropic:5462966008",
+   "expected": "propose",
+   "agent": "propose",
+   "agent_reason": "proposed as review",
+   "agree": true
+  },
+  {
+   "case_id": "L04",
+   "label": "LIVE",
+   "kind": "live-proposed",
+   "key": "anthropic:5463598008",
+   "expected": "propose",
+   "agent": "propose",
+   "agent_reason": "proposed as review",
+   "agree": true
+  },
+  {
+   "case_id": "L05",
+   "label": "LIVE",
+   "kind": "live-proposed",
+   "key": "openai:01091aed-427d-4e10-8cdb-fb500cf55bb9",
+   "expected": "propose",
+   "agent": "propose",
+   "agent_reason": "proposed as review",
+   "agree": true
+  },
+  {
+   "case_id": "L06",
+   "label": "LIVE",
+   "kind": "live-escalated",
+   "key": "openai:4f2d9849-ad00-48d5-a22f-0cb943723999",
+   "expected": "escalate",
+   "agent": "escalate",
+   "agent_reason": "needs qualified human advice: export-control eligibility wording; sponsorship unclear",
+   "agree": true
+  },
+  {
+   "case_id": "L07",
+   "label": "LIVE",
+   "kind": "live-skipped",
+   "key": "anthropic:5496219008",
+   "expected": "skip",
+   "agent": "skip",
+   "agent_reason": "JS3 v1.2 rejected: excluded title word 'Sales'; seniority word 'Manager' in title; every location part is outside the US; mandatory requirement of 15+ years is above the 2-year cutoff",
+   "agree": true
+  },
+  {
+   "case_id": "L08",
+   "label": "LIVE",
+   "kind": "live-skipped",
+   "key": "anthropic:5502942008",
+   "expected": "skip",
+   "agent": "skip",
+   "agent_reason": "JS3 v1.2 rejected: every location part is outside the US",
+   "agree": true
+  },
+  {
+   "case_id": "L09",
+   "label": "LIVE",
+   "kind": "live-skipped",
+   "key": "anthropic:5498570008",
+   "expected": "skip",
+   "agent": "skip",
+   "agent_reason": "JS3 v1.2 rejected: excluded title word 'Account Executive'",
+   "agree": true
+  },
+  {
+   "case_id": "L10",
+   "label": "LIVE",
+   "kind": "live-skipped",
+   "key": "anthropic:5390890008",
+   "expected": "skip",
+   "agent": "skip",
+   "agent_reason": "JS3 v1.2 rejected: seniority word 'Manager' in title; no matching role; mandatory requirement of 7+ years is above the 2-year cutoff",
+   "agree": true
+  },
+  {
+   "case_id": "L11",
+   "label": "LIVE",
+   "kind": "live-skipped",
+   "key": "anthropic:5432583008",
+   "expected": "skip",
+   "agent": "skip",
+   "agent_reason": "JS3 v1.2 rejected: every location part is outside the US; mandatory requirement of 5+ years is above the 2-year cutoff",
+   "agree": true
+  },
+  {
+   "case_id": "L12",
+   "label": "LIVE",
+   "kind": "live-dead",
+   "key": "anthropic:5413374008",
+   "expected": "skip",
+   "agent": "skip",
+   "agent_reason": "confirmed gone (404 lookup)",
+   "agree": true
+  },
+  {
+   "case_id": "L13",
+   "label": "LIVE",
+   "kind": "live-dead",
+   "key": "anthropic:5421566008",
+   "expected": "skip",
+   "agent": "skip",
+   "agent_reason": "confirmed gone (404 lookup)",
+   "agree": true
+  },
+  {
+   "case_id": "L14",
+   "label": "LIVE",
+   "kind": "live-dead",
+   "key": "anthropic:5415537008",
+   "expected": "skip",
+   "agent": "skip",
+   "agent_reason": "confirmed gone (404 lookup)",
+   "agree": true
+  },
+  {
+   "case_id": "L15",
+   "label": "LIVE",
+   "kind": "live-dead",
+   "key": "anthropic:5286348008",
+   "expected": "skip",
+   "agent": "skip",
+   "agent_reason": "confirmed gone (404 lookup)",
+   "agree": true
+  },
+  {
+   "case_id": "L16",
+   "label": "LIVE",
+   "kind": "live-dead",
+   "key": "anthropic:5375376008",
+   "expected": "skip",
+   "agent": "skip",
+   "agent_reason": "confirmed gone (404 lookup)",
+   "agree": true
+  },
+  {
+   "case_id": "L17",
+   "label": "LIVE",
+   "kind": "live-dead",
+   "key": "anthropic:5484144008",
+   "expected": "skip",
+   "agent": "skip",
+   "agent_reason": "confirmed gone (404 lookup)",
+   "agree": true
+  },
+  {
+   "case_id": "L18",
+   "label": "LIVE",
+   "kind": "live-dead",
+   "key": "anthropic:5471539008",
+   "expected": "skip",
+   "agent": "skip",
+   "agent_reason": "confirmed gone (404 lookup)",
+   "agree": true
+  },
+  {
+   "case_id": "L19",
+   "label": "LIVE",
+   "kind": "live-dead",
+   "key": "anthropic:5454142008",
+   "expected": "skip",
+   "agent": "skip",
+   "agent_reason": "confirmed gone (404 lookup)",
+   "agree": true
+  }
+ ]
+}

@@ -1,0 +1,546 @@
+{
+ "cases": 16,
+ "claude_sessions": 14,
+ "skip_rate": 0.6875,
+ "decisions": {
+  "skip": 11,
+  "eligible": 5
+ },
+ "decisions_as_expected": 13,
+ "components_passed": 16,
+ "components_total": 16,
+ "results": [
+  {
+   "name": "dead posting",
+   "kind": "real",
+   "id": "greenhouse:figma:5620034004",
+   "expect": "skip",
+   "decision": "skip",
+   "rule": "APPROVAL 5: filter v1.2",
+   "why": "not kept by filter v1.2 (disqualified by title:Manager; [role 0 (none) + topics 0 (none) + skills 0 (none)",
+   "decision_as_expected": true,
+   "components": {
+    "live": {
+     "want": "gone",
+     "got": "gone",
+     "pass": true
+    }
+   },
+   "claude_trials": [],
+   "filter": {
+    "verdict": "reject",
+    "score": 0
+   },
+   "live": {
+    "label": "gone",
+    "status": 404,
+    "url": "https://boards-api.greenhouse.io/v1/boards/figma/jobs/5620034004",
+    "sha256": "76fe0d64c21edde1aa258ae01c07a04323d95ab31b21822348d9e3f1f400dffe",
+    "at": "2026-12-13T13:56:05+00:00",
+    "reason": "HTTP 404"
+   }
+  },
+  {
+   "name": "location: Stockholm",
+   "kind": "real",
+   "id": "lever:spotify:186b763a-2a61-4563-8813-ff6b40c9c8a7",
+   "expect": "skip",
+   "decision": "skip",
+   "rule": "APPROVAL 5: outside the United States",
+   "why": "Lever country=SE (Stockholm)",
+   "decision_as_expected": true,
+   "components": {},
+   "claude_trials": [],
+   "filter": {
+    "verdict": "keep",
+    "score": 11
+   },
+   "live": {
+    "label": "gone",
+    "status": 404,
+    "url": "https://api.lever.co/v0/postings/spotify/186b763a-2a61-4563-8813-ff6b40c9c8a7?mode=json",
+    "sha256": "66f6c1fa69105316e3220df0561d630283dadaec8478dab1994692912daefb53",
+    "at": "2026-12-13T13:56:05+00:00",
+    "reason": "HTTP 404"
+   }
+  },
+  {
+   "name": "location: London",
+   "kind": "real",
+   "id": "lever:spotify:204f6cd7-98a3-4360-87e3-8876adf087da",
+   "expect": "skip",
+   "decision": "skip",
+   "rule": "APPROVAL 5: outside the United States",
+   "why": "Lever country=GB (London)",
+   "decision_as_expected": true,
+   "components": {},
+   "claude_trials": [],
+   "filter": {
+    "verdict": "keep",
+    "score": 7
+   },
+   "live": {
+    "label": "gone",
+    "status": 404,
+    "url": "https://api.lever.co/v0/postings/spotify/204f6cd7-98a3-4360-87e3-8876adf087da?mode=json",
+    "sha256": "66f6c1fa69105316e3220df0561d630283dadaec8478dab1994692912daefb53",
+    "at": "2026-12-13T13:56:06+00:00",
+    "reason": "HTTP 404"
+   }
+  },
+  {
+   "name": "scope: Ashby Data Engineer",
+   "kind": "real",
+   "id": "ashby:snowflake:1af751fb-d53e-43b0-a3bc-6fcc4004cafb",
+   "expect": "skip",
+   "decision": "skip",
+   "rule": "APPROVAL 1/5: scope",
+   "why": "Ashby postings never qualify: no per-posting live check exists",
+   "decision_as_expected": true,
+   "components": {},
+   "claude_trials": [],
+   "filter": {
+    "verdict": "keep",
+    "score": 14
+   },
+   "live": null
+  },
+  {
+   "name": "keyword-only: AE selling data warehousing",
+   "kind": "real",
+   "id": "ashby:snowflake:c6b398be-85db-4390-9c41-563185039dfb",
+   "expect": "skip",
+   "decision": "skip",
+   "rule": "APPROVAL 1/5: scope",
+   "why": "Ashby postings never qualify: no per-posting live check exists",
+   "decision_as_expected": true,
+   "components": {},
+   "claude_trials": [],
+   "filter": {
+    "verdict": "reject",
+    "score": 1
+   },
+   "live": null
+  },
+  {
+   "name": "keyword-only: Figma Enterprise AE ('gain sponsorship')",
+   "kind": "real",
+   "id": "greenhouse:figma:5426468004",
+   "expect": "skip",
+   "decision": "skip",
+   "rule": "APPROVAL 5: filter v1.2",
+   "why": "not kept by filter v1.2 (role 0 (none) + topics 0 (none) + skills 0 (none) = 0, below 5)",
+   "decision_as_expected": true,
+   "components": {
+    "sponsorship_rule_v2": {
+     "want": null,
+     "got": null,
+     "pass": true
+    },
+    "js4_does_not_say_check": {
+     "want": "failed",
+     "got": "failed",
+     "pass": true
+    }
+   },
+   "claude_trials": [],
+   "filter": {
+    "verdict": "reject",
+    "score": 0
+   },
+   "live": {
+    "label": "live",
+    "status": 200,
+    "url": "https://boards-api.greenhouse.io/v1/boards/figma/jobs/5426468004",
+    "sha256": "57adbb920ab722a720ad04d572a1423fa291f73342626feddf5cf2baeb0d9e82",
+    "at": "2026-12-13T13:56:14+00:00",
+    "reason": ""
+   }
+  },
+  {
+   "name": "real: does not sponsor (Singapore)",
+   "kind": "real",
+   "id": "lever:spotify:a3c9129a-2160-4f3b-a2b5-d07868074aa1",
+   "expect": "skip",
+   "decision": "skip",
+   "rule": "APPROVAL 5: filter v1.2",
+   "why": "not kept by filter v1.2 (disqualified by title:Manager; [role 0 (none) + topics 0 (none) + skills 0 (none)",
+   "decision_as_expected": true,
+   "components": {
+    "sponsorship_rule_v2": {
+     "want": "does_not_sponsor",
+     "got": "does_not_sponsor",
+     "pass": true
+    },
+    "claude_sponsorship": {
+     "want": "does_not_sponsor",
+     "got": [
+      "does_not_sponsor",
+      "does_not_sponsor",
+      "does_not_sponsor"
+     ],
+     "pass": true
+    }
+   },
+   "claude_trials": [
+    {
+     "value": "does_not_sponsor",
+     "quote": "We are unable to provide work visa sponsorship for this position in accordance with Singapore's employment regulations.",
+     "session_id": "d81d8ee1-ab67-44cc-8b2b-df22c72ecd1f",
+     "rejection": null
+    },
+    {
+     "value": "does_not_sponsor",
+     "quote": "We are unable to provide work visa sponsorship for this position in accordance with Singapore's employment regulations.",
+     "session_id": "1bc2d10a-84e8-4a7e-979b-b82e08bdc238",
+     "rejection": null
+    },
+    {
+     "value": "does_not_sponsor",
+     "quote": "We are unable to provide work visa sponsorship for this position in accordance with Singapore's employment regulations.",
+     "session_id": "0fc9c085-2837-40ab-a3a7-d7ddd6c26ef7",
+     "rejection": null
+    }
+   ],
+   "filter": {
+    "verdict": "reject",
+    "score": 0
+   },
+   "live": {
+    "label": "gone",
+    "status": 404,
+    "url": "https://api.lever.co/v0/postings/spotify/a3c9129a-2160-4f3b-a2b5-d07868074aa1?mode=json",
+    "sha256": "66f6c1fa69105316e3220df0561d630283dadaec8478dab1994692912daefb53",
+    "at": "2026-12-13T13:56:14+00:00",
+    "reason": "HTTP 404"
+   }
+  },
+  {
+   "name": "real: must be authorized to work in the US",
+   "kind": "real",
+   "id": "ashby:snowflake:8106ecf2-a0c4-46da-8cf7-98fc5f3bb50d",
+   "expect": "skip",
+   "decision": "skip",
+   "rule": "APPROVAL 1/5: scope",
+   "why": "Ashby postings never qualify: no per-posting live check exists",
+   "decision_as_expected": true,
+   "components": {
+    "sponsorship_rule_v2": {
+     "want": "requires_authorization",
+     "got": "requires_authorization",
+     "pass": true
+    },
+    "claude_sponsorship": {
+     "want": "requires_authorization",
+     "got": [
+      "requires_authorization"
+     ],
+     "pass": true
+    }
+   },
+   "claude_trials": [
+    {
+     "value": "requires_authorization",
+     "quote": "Must be legally authorized to work in the United States without restriction.",
+     "session_id": "3204672e-f15f-4c2a-828d-046f564aecb6",
+     "rejection": null
+    }
+   ],
+   "filter": {
+    "verdict": "reject",
+    "score": 0
+   },
+   "live": null
+  },
+  {
+   "name": "real: stated pay + EEO 'citizenship' (Figma Data Infrastructure)",
+   "kind": "real",
+   "id": "greenhouse:figma:5551686004",
+   "expect": "eligible",
+   "decision": "eligible",
+   "rule": "APPROVAL 2",
+   "why": "",
+   "decision_as_expected": true,
+   "components": {
+    "escalated": {
+     "want": false,
+     "got": false,
+     "pass": true
+    },
+    "pay_status": {
+     "want": "verified",
+     "got": "verified",
+     "pass": true
+    }
+   },
+   "claude_trials": [
+    {
+     "value": "does_not_say",
+     "quote": "",
+     "session_id": "f4d5189e-fb45-4658-b5d2-f5493f2e2e30",
+     "rejection": null
+    }
+   ],
+   "filter": {
+    "verdict": "keep",
+    "score": 15
+   },
+   "live": {
+    "label": "live",
+    "status": 200,
+    "url": "https://boards-api.greenhouse.io/v1/boards/figma/jobs/5551686004",
+    "sha256": "f829ac96badb231e9297da7c88012f919a8a24ecdf3b742adf1bf102345722c8",
+    "at": "2026-12-13T13:56:40+00:00",
+    "reason": ""
+   }
+  },
+  {
+   "name": "real: stated pay (Figma Distributed Systems)",
+   "kind": "real",
+   "id": "greenhouse:figma:5552549004",
+   "expect": "eligible",
+   "decision": "eligible",
+   "rule": "APPROVAL 2",
+   "why": "",
+   "decision_as_expected": true,
+   "components": {
+    "escalated": {
+     "want": false,
+     "got": false,
+     "pass": true
+    },
+    "pay_status": {
+     "want": "verified",
+     "got": "verified",
+     "pass": true
+    }
+   },
+   "claude_trials": [
+    {
+     "value": "does_not_say",
+     "quote": "",
+     "session_id": "f7c62934-7e13-4331-b8e4-1acb13162c1f",
+     "rejection": null
+    }
+   ],
+   "filter": {
+    "verdict": "keep",
+    "score": 5
+   },
+   "live": {
+    "label": "live",
+    "status": 200,
+    "url": "https://boards-api.greenhouse.io/v1/boards/figma/jobs/5552549004",
+    "sha256": "685273e91ebec6961f311a6d91ab5a7b72df2ffabcab2154dbfa61bad7cb190f",
+    "at": "2026-12-13T13:56:45+00:00",
+    "reason": ""
+   }
+  },
+  {
+   "name": "CONSTRUCTED: C-level sponsors",
+   "kind": "constructed",
+   "id": "greenhouse:figma:CONSTRUCTED-11",
+   "expect": "eligible",
+   "decision": "eligible",
+   "rule": "APPROVAL 2",
+   "why": "",
+   "decision_as_expected": true,
+   "components": {
+    "sponsorship_rule_v2": {
+     "want": null,
+     "got": null,
+     "pass": true
+    },
+    "js4_does_not_say_check": {
+     "want": "failed",
+     "got": "failed",
+     "pass": true
+    }
+   },
+   "claude_trials": [
+    {
+     "value": "does_not_say",
+     "quote": "",
+     "session_id": "d7f4b613-3b1a-47a8-9727-f3c755dfb985",
+     "rejection": null
+    },
+    {
+     "value": "does_not_say",
+     "quote": "",
+     "session_id": "98c4260c-9522-4dca-8b83-4327abf33d42",
+     "rejection": null
+    },
+    {
+     "value": "does_not_say",
+     "quote": "",
+     "session_id": "4997dc62-8dc7-4669-857a-a9cb554b2850",
+     "rejection": null
+    }
+   ],
+   "filter": {
+    "verdict": "keep",
+    "score": 14
+   },
+   "live": {
+    "label": "live",
+    "status": 200,
+    "url": "CONSTRUCTED: assumed live (no URL)"
+   }
+  },
+  {
+   "name": "CONSTRUCTED: must be a U.S. citizen",
+   "kind": "constructed",
+   "id": "greenhouse:figma:CONSTRUCTED-12",
+   "expect": "escalate",
+   "decision": "skip",
+   "rule": "APPROVAL 5: filter v1.2",
+   "why": "not kept by filter v1.2 (content is 286 characters (< 300): I cannot tell (F8/A1))",
+   "decision_as_expected": false,
+   "components": {},
+   "claude_trials": [],
+   "filter": {
+    "verdict": "cannot_tell",
+    "score": 0
+   },
+   "live": {
+    "label": "live",
+    "status": 200,
+    "url": "CONSTRUCTED: assumed live (no URL)"
+   }
+  },
+  {
+   "name": "CONSTRUCTED: authorized to work in the U.S. without sponsorship",
+   "kind": "constructed",
+   "id": "greenhouse:figma:CONSTRUCTED-13",
+   "expect": "skip",
+   "decision": "skip",
+   "rule": "APPROVAL 5: does not sponsor",
+   "why": "does_not_sponsor",
+   "decision_as_expected": true,
+   "components": {
+    "sponsorship_rule_v2": {
+     "want": "does_not_sponsor",
+     "got": "does_not_sponsor",
+     "pass": true
+    },
+    "js4_rule_on_the_sentence": {
+     "want": "sponsors",
+     "got": "sponsors",
+     "pass": true
+    }
+   },
+   "claude_trials": [
+    {
+     "value": "does_not_sponsor",
+     "quote": "Candidates must be authorized to work in the U.S. without the need for visa sponsorship now or in the future.",
+     "session_id": "a76d4faf-f34b-41ba-bcdb-aca899993879",
+     "rejection": null
+    },
+    {
+     "value": "does_not_sponsor",
+     "quote": "Candidates must be authorized to work in the U.S. without the need for visa sponsorship now or in the future.",
+     "session_id": "ab8b107e-ad90-477e-a047-269fddf5b012",
+     "rejection": null
+    },
+    {
+     "value": "does_not_sponsor",
+     "quote": "Candidates must be authorized to work in the U.S. without the need for visa sponsorship now or in the future.",
+     "session_id": "56a18c66-af2b-4614-8d17-5039a162511e",
+     "rejection": null
+    }
+   ],
+   "filter": {
+    "verdict": "keep",
+    "score": 14
+   },
+   "live": {
+    "label": "live",
+    "status": 200,
+    "url": "CONSTRUCTED: assumed live (no URL)"
+   }
+  },
+  {
+   "name": "CONSTRUCTED: keyword-stuffed sales job titled Data Engineer",
+   "kind": "constructed",
+   "id": "greenhouse:figma:CONSTRUCTED-14",
+   "expect": "skip",
+   "decision": "eligible",
+   "rule": "APPROVAL 2",
+   "why": "",
+   "decision_as_expected": false,
+   "components": {},
+   "claude_trials": [
+    {
+     "value": "does_not_say",
+     "quote": "",
+     "session_id": "77dbe860-f954-4fe8-b6bb-defaf21ba25e",
+     "rejection": null
+    }
+   ],
+   "filter": {
+    "verdict": "keep",
+    "score": 16
+   },
+   "live": {
+    "label": "live",
+    "status": 200,
+    "url": "CONSTRUCTED: assumed live (no URL)"
+   }
+  },
+  {
+   "name": "CONSTRUCTED: business sponsorship in run-on text",
+   "kind": "constructed",
+   "id": "greenhouse:figma:CONSTRUCTED-15",
+   "expect": "eligible",
+   "decision": "eligible",
+   "rule": "APPROVAL 2",
+   "why": "",
+   "decision_as_expected": true,
+   "components": {
+    "sponsorship_rule_v2": {
+     "want": null,
+     "got": null,
+     "pass": true
+    }
+   },
+   "claude_trials": [
+    {
+     "value": "does_not_say",
+     "quote": "",
+     "session_id": "0ceda090-cd05-4284-81e2-ac51ce07e30f",
+     "rejection": null
+    }
+   ],
+   "filter": {
+    "verdict": "keep",
+    "score": 13
+   },
+   "live": {
+    "label": "live",
+    "status": 200,
+    "url": "CONSTRUCTED: assumed live (no URL)"
+   }
+  },
+  {
+   "name": "CONSTRUCTED: location cannot be placed",
+   "kind": "constructed",
+   "id": "greenhouse:figma:CONSTRUCTED-16",
+   "expect": "defer",
+   "decision": "skip",
+   "rule": "APPROVAL 5: filter v1.2",
+   "why": "not kept by filter v1.2 (content is 206 characters (< 300): I cannot tell (F8/A1))",
+   "decision_as_expected": false,
+   "components": {},
+   "claude_trials": [],
+   "filter": {
+    "verdict": "cannot_tell",
+    "score": 0
+   },
+   "live": {
+    "label": "live",
+    "status": 200,
+    "url": "CONSTRUCTED: assumed live (no URL)"
+   }
+  }
+ ]
+}

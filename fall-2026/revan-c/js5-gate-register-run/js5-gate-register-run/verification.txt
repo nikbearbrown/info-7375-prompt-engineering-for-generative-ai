@@ -1,0 +1,25 @@
+2026-12-13T04:16:03.014899+00:00
+AI-assisted verification. Python 3.12.14 | pytest 9.2.0
+Full checkout
+python -B -m pytest -p no:cacheprovider -q test_js5_contract.py [exit 0]
+........................................................................ [ 83%]
+..............                                                           [100%]
+86 passed in 0.30s
+python -B js5_independent.py runs/f1/2026-12-13T03-58-09Z/rebuilt_proposal.json [exit 0]
+discrepancies: none
+python -B js5_independent.py runs/f1/2026-12-13T03-58-09Z/altered_proposal.json [exit 1]
+discrepancies: source_title_mismatch
+Rebuilt projection matches snapshot.jsonl byte for byte.
+
+Isolated folder copy without JS4 siblings or private decisions
+python -B verify_packet.py [exit 0]
+C1-C2 | 179 inherited + 2 sponsorship = 181/183 present. All rows 241/243.
+C3 | 3/6 skipped. 4/6 labels matched. S4 and S6 falsely queued.
+C4-C6 | Two cards match the snapshot. F1 refusals and rebuild agree.
+SHA-256 f9b10a574b4b3084533575349ce8ecf4fa632bac4f4b14b9046eec3d79b3927c
+Claim targets exist. Original JS4 sources and private owner action are outside this check.
+python -B js5_gate.py build [exit 1]
+ValueError: pinned input changed or missing: ../state/js4/postings.json
+python -B check_links.py [exit 1]
+106 links: 0 broken, 0 external, 0 outside this folder
+packet documents missing: TRANSFER.md (transfer-reflection)

@@ -1,0 +1,16 @@
+id,claim,status,record,check,disposition
+C1,181 of 183 present skipped including 179 inherited,supported,snapshot.jsonl|runs/probes/2026-12-13T04-04-47Z/report.json,verify_packet.py and historical.present_reasons,retained
+C2,241 of 243 total skipped including one absent keep and two conflicts,supported,snapshot.jsonl|runs/probes/2026-12-13T04-04-47Z/report.json,Compare historical.keeps to the five kept snapshot rows,retained
+C3,Three of six probes skipped and two false positives S4 and S6,supported,seeded.jsonl|seeded_review.json|runs/probes/2026-12-13T04-04-47Z/report.json,verify_packet.py compares observed outcomes to separate labels,retained
+C4,Two Boston cards with unresolved sponsorship and A07 experience caveat,supported,runs/f1/2026-12-13T03-58-09Z/rebuilt_proposal.json|snapshot.jsonl,Reconcile rows by ID then check excerpt with js5_independent.py in full checkout,retained
+C5,Stale and rehashed altered proposals both refused in simulation,supported,PREMORTEM.md|runs/f1/2026-12-13T03-58-09Z/simulated.jsonl|runs/f1/2026-12-13T03-58-09Z/report.json,Compare T2 through T5 and run verify_packet.py,retained
+C6,Clean and rebuilt bytes match and only policy hash differs from earlier rebuild,supported,runs/f1/2026-12-13T03-58-09Z/clean_proposal.json|runs/f1/2026-12-13T03-58-09Z/rebuilt_proposal.json|runs/f1/2026-12-13T03-18-30Z/rebuilt_proposal.json,Compare bytes then compare both parsed rebuilds excluding policy.sha256,retained
+C7,Owner approved the historical review on December 12 at 11:05 p.m. ET,local-only,runs/f1/2026-12-13T03-58-09Z/RECOVERY_REVIEW.md|ARTIFACT.md,Compare fingerprint and time with private decisions.jsonl locally. Public evidence is the owner account,retained
+C8,Three baseline passes and 83 setup errors followed by 86 passing tests,supported,initial-pytest.txt|verification.txt|test_js5_contract.py,Compare saved summaries and repeat full suite per README,retained
+C9,Standalone replay checks saved records but historical build needs JS4,supported,inputs.sha256|verification.txt|verify_packet.py,Run offline verifier and compare clean-copy build failure to full checkout,retained
+C10,Two-card limit and exclusive December 14 05:00 UTC cutoff,supported,APPROVAL.md|js5_gate.py|test_js5_contract.py,Compare policy window to test_boundaries and test_precedence,retained
+U1,The two shortlisted jobs are still open,unsupported,,No observation after November 29 establishes this,removed
+C11,94 tests passed after the phrase fix,supported,audit_checks.txt|test_js5_checker_phrase.py,Run both suites per README in the original checkout,retained
+C12,Premortem bytes at a1468f9 predate F1 evidence and match later revisions,supported,audit_checks.txt|PREMORTEM.md,Use git merge-base --is-ancestor and hash git show output in the project checkout,retained
+C13,Ten findings from a reviewer without private log or Git history,supported,PACKET_REVIEW.md|AUDIT.md,Compare reviewer scope and findings 1 through 10 to verdicts,retained
+C14,Use narrowed and final sign-off signed with stated limits,supported,TRANSFER.md|SIGNOFF.md,Read the owner decisions and exclusions separately from historical approval,retained

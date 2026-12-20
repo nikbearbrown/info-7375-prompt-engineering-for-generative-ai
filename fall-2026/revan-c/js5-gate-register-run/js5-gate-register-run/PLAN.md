@@ -1,0 +1,9 @@
+# 04 · Execution order
+
+1. Use the [adopted contract](APPROVAL.md). My planned first step was to review the [expected labels](EVALUATION.md) and [failure prediction](PREMORTEM.md) before testing. This plan alone cannot establish when I reviewed them. Freeze the design, projection and manifests in Git before gate implementation. The v1 files and original before.sha256 belong to commit 977b97a. A matching checksum alone establishes content equality, not chronology.
+2. From this folder, check the frozen files with `shasum -a 256 -c before-v2.sha256` and the [inputs](inputs.sha256) with `shasum -a 256 -c inputs.sha256`. Rebuild the projection with `python3 project.py .. | cmp - snapshot.jsonl`. These source checks require the original project checkout. A packet-only replay cannot independently verify omitted originals.
+3. Write tests from the contract before gate code. Implement the gate and a separate source checker. Exercise the seeded cases and record disagreements. Keep the controlled experiment separate. Stop on failed integrity controls and document any correction before proceeding.
+4. Evaluate each historical row once, reconcile counts independently and preserve the clean proposal. Run F1 in isolation, retain both refusals and request human comparison of the recovered batch. Only I can clear recovery or approve the historical proposal.
+5. Assemble ARTIFACT.md and EVIDENCE.md with the claim graph and actual records. Before a separate final audit, record my predictions. Obtain a sanitized critique and record my verdicts and reviewer limits in AUDIT.md. Complete TRANSFER.md and sign-off from available evidence. Open every packet link and check the supporting passage.
+
+The four named packet files in step 5 remain pending. Add their links when the targets exist. A change to inputs, scope or policy requires a new baseline and review.

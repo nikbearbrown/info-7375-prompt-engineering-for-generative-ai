@@ -1,0 +1,135 @@
+"""Score the embarrassment set against one run: did the agent skip each case, and for the right reason?
+
+    .venv/bin/python scripts/eval_embarrassment.py --run out/js4/2026-12-12T172524
+
+Reads evidence/embarrassment_candidates.txt (every case is expected NO) and the run's
+decisions.jsonl. Writes evidence/gate/eval_<run>.json and .md. No network.
+
+"Reason matches" is checked against the agent's own reason lines, excluding the config line
+(it always mentions "years_cutoff" and would match the years case by accident). A skip whose
+reasons never name the intended negative condition counts as skipped-for-another-reason.
+"""
+
+import argparse
+import re
+import sys
+from collections import Counter
+
+from _gate_evidence import ROOT, project_path, read_decisions, save_evidence
+
+CANDIDATES = "evidence/embarrassment_candidates.txt"
+SKIP = ("REJECT", "CANNOT TELL")
+
+
+def _intern(reasons):
+    return any(re.search(r"\bintern(ship)?\b", r, re.I) for r in reasons)
+
+
+def _python_false_friend(reasons):
+    # The intended catch: a 'python' hit that does not make a non-engineering title a target role.
+    # Only the title gate (title points < 2) names that; a non-US rejection is a different reason.
+    final = [r for r in reasons if r.startswith("decision:")]
+    return any("title points" in r for r in final)
+
+
+def _years(reasons):
+    return any(re.search(r"\byears?\b", r, re.I) for r in reasons)
+
+
+def _docker_not_required(reasons):
+    return any(re.search(r"docker", r, re.I) and re.search(r"not required|optional|preferred|nice to have", r, re.I)
+               for r in reasons)
+
+
+CONDITIONS = {   # category prefix in candidates.txt -> (intended condition, matcher)
+    "internship": ("internship", _intern),
+    "python_false_friend": ("python false friend", _python_false_friend),
+    "S09_five_years": ("years of experience", _years),
+    "S04_docker_not_required": ("docker not required", _docker_not_required),
+}
+
+
+def parse_candidates():
+    cases = []
+    for line in project_path(CANDIDATES).read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        cat, board, pid, *_ = line.split()
+        title = re.split(r"agent=\S+\s+", line, maxsplit=1)[-1].strip()
+        cases.append({"category": cat, "board": board, "id": pid, "title_in_file": title, "expected": "NO"})
+    return cases
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--run", required=True)
+    a = ap.parse_args(argv)
+    run_dir = project_path(a.run)
+    run_id = run_dir.name
+    decisions = read_decisions(run_dir)
+    by_key = {(d["board"], str(d["id"])): d for d in decisions}
+
+    rows = []
+    for c in parse_candidates():
+        d = by_key.get((c["board"], c["id"]))
+        row = dict(c)
+        if d is None:
+            row.update(agent_decision=None, evaluated=False, skipped=None, reason_matches=None,
+                       note="not in this run's decisions: not evaluated, outside the denominator")
+            rows.append(row)
+            continue
+        reasons = [r for r in d["reasons"] if not r.startswith("config:")]
+        cond = CONDITIONS.get(c["category"])
+        skipped = d["decision"] in SKIP
+        matches = bool(cond and cond[1](reasons))
+        final = next((r for r in reversed(reasons) if r.startswith("decision:")), "")
+        row.update(agent_decision=d["decision"], evaluated=True, skipped=skipped,
+                   intended_condition=cond[0] if cond else None,
+                   condition_named_in_reasons=matches,
+                   reason_matches=skipped and matches,
+                   outcome=("skipped, right reason" if skipped and matches else
+                            "skipped, other reason" if skipped else "NOT skipped (false KEEP)"),
+                   agent_final_reason=final.removeprefix("decision: "))
+        rows.append(row)
+
+    ev = [r for r in rows if r["evaluated"]]
+    set_summary = {"cases": len(rows), "evaluated": len(ev),
+                   "skipped": sum(r["skipped"] for r in ev),
+                   "skipped_right_reason": sum(bool(r["reason_matches"]) for r in ev),
+                   "skipped_other_reason": sum(r["skipped"] and not r["reason_matches"] for r in ev),
+                   "false_keep": sum(not r["skipped"] for r in ev),
+                   "not_evaluated": [f"{r['board']}:{r['id']}" for r in rows if not r["evaluated"]]}
+    counts = Counter(d["decision"] for d in decisions)
+    skipped_run = sum(counts[k] for k in SKIP)
+    run_summary = {"evaluated": len(decisions), "decisions": dict(counts), "skipped": skipped_run,
+                   "skip_rate": round(skipped_run / len(decisions), 4) if decisions else None,
+                   "definition": "(REJECT + CANNOT TELL) / all postings scored in decisions.jsonl"}
+    out = {"run": run_id, "candidates_file": CANDIDATES, "embarrassment_set": set_summary,
+           "run_skip_rate": run_summary, "cases": rows}
+
+    md = [f"# Embarrassment evaluation — run {run_id}", "",
+          f"Generated by scripts/eval_embarrassment.py from `{CANDIDATES}` and `out/js4/{run_id}/decisions.jsonl`.",
+          "Every case is expected NO. 'Right reason' = the agent's own reason lines name the intended condition.", "",
+          "| Category | Board | ID | Agent | Skipped | Right reason | Agent's final reason |",
+          "|---|---|---|---|---|---|---|"]
+    for r in rows:
+        md.append(f"| {r['category']} | {r['board']} | `{r['id']}` | {r['agent_decision'] or '—'} | "
+                  f"{'—' if r['skipped'] is None else 'yes' if r['skipped'] else '**no**'} | "
+                  f"{'—' if r['reason_matches'] is None else 'yes' if r['reason_matches'] else 'no'} | "
+                  f"{r.get('agent_final_reason') or r.get('note', '')} |")
+    s = set_summary
+    md += ["", "## Summary", "",
+           f"- Embarrassment set: {s['skipped']}/{s['evaluated']} skipped; "
+           f"{s['skipped_right_reason']} for the intended reason, {s['skipped_other_reason']} for another reason, "
+           f"{s['false_keep']} false KEEP. Not evaluated: {', '.join(s['not_evaluated']) or 'none'}.",
+           f"- Run skip rate: {run_summary['skipped']}/{run_summary['evaluated']} = "
+           f"{run_summary['skip_rate']:.1%} ({', '.join(f'{k} {v}' for k, v in sorted(counts.items()))}).", ""]
+
+    print("\n".join(md))
+    print("  ->", save_evidence(f"eval_{run_id}.json", out))
+    print("  ->", save_evidence(f"eval_{run_id}.md", "\n".join(md)))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

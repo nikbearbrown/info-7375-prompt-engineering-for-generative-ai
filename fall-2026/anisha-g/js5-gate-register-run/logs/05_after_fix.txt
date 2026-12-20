@@ -1,0 +1,21 @@
+# 2026-12-14 03:07 IST: after the #12 fix
+$ python3 -m unittest discover -s tests -t .
+Ran 14 tests in 0.005s
+
+OK
+$ shasum -a 256 -c tests.frozen.sha256
+tests/test_gate.py: OK
+tests/test_gate_regression.py: OK
+$ python3 tools/run_wrong_versions.py
+anyone may approve               1 of 14 tests fail -> CAUGHT  test_2_approved_by_claude_REFUSE
+no expiry                        1 of 14 tests fail -> CAUGHT  test_3_approved_25h_ago_REFUSE
+fingerprint ignores location     2 of 14 tests fail -> CAUGHT  test_4_location_changed_REFUSE test_each_field_in_my_list_changes_the_fingerprint
+whitespace not normalised        2 of 14 tests fail -> CAUGHT  test_5_only_whitespace_changed_APPROVE test_whitespace_does_not
+stale live check accepted        1 of 14 tests fail -> CAUGHT  test_8_live_check_3h_old_DEFER
+unknown counts as live           1 of 14 tests fail -> CAUGHT  test_7_network_error_DEFER
+no work-authorization check      1 of 14 tests fail -> CAUGHT  test_10_work_authorization_ESCALATE
+equal-opportunity not ignored    1 of 14 tests fail -> CAUGHT  test_12_eeo_citizenship_APPROVE
+must-skip list ignored           1 of 14 tests fail -> CAUGHT  test_9_must_skip_on_shortlist_REFUSE
+queue beyond 5 auto-approved     1 of 14 tests fail -> CAUGHT  test_11_eight_postings_6_to_8_DEFER
+
+10 of 10 wrong versions caught

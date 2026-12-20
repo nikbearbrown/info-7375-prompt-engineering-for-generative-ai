@@ -1,0 +1,1422 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chapter 1: Next-token prediction and sampling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<style>
+:root{
+  --nu-red:#C8102E;--nu-black:#000000;--nu-white:#FFFFFF;--nu-gold:#A4804A;
+  --nu-red-hover:#A50C25;--nu-red-press:#870A1F;--nu-red-tint:#FBE7EA;
+  --nu-neutral-1:#E3E3E3;--nu-neutral-2:#C4C4C4;--nu-neutral-3:#909090;--nu-neutral-4:#787878;
+  --nu-neutral-5:#545454;--nu-neutral-6:#404040;--nu-neutral-7:#2D2926;--nu-neutral-8:#1A1A1A;
+  --diagram-ink:#2A1A0E;--panel-subtle:#F6F6F6;
+  --font-sans:"Lato",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  --font-mono:ui-monospace,"JetBrains Mono","SF Mono",Menlo,monospace;
+  --pad-x:120px;
+  /* page chrome tokens (slides themselves keep the fixed deck palette) */
+  --surround:#E3E3E3;--chrome-bg:rgba(26,26,26,.92);--chrome-fg:#FFFFFF;--chrome-muted:#C4C4C4;
+  --notes-bg:#F6F6F6;--notes-fg:#2D2926;--notes-muted:#545454;--notes-rule:#E3E3E3;
+  --ov-bg:rgba(227,227,227,.97);--ov-fg:#000000;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --surround:#000000;--notes-bg:#1A1A1A;--notes-fg:#E3E3E3;--notes-muted:#C4C4C4;--notes-rule:#404040;
+    --ov-bg:rgba(10,10,10,.97);--ov-fg:#FFFFFF;
+  }
+}
+:root[data-theme="dark"]{
+  --surround:#000000;--notes-bg:#1A1A1A;--notes-fg:#E3E3E3;--notes-muted:#C4C4C4;--notes-rule:#404040;
+  --ov-bg:rgba(10,10,10,.97);--ov-fg:#FFFFFF;
+}
+html{height:100%;background:var(--surround);scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;height:100%;background:var(--surround);font-family:var(--font-sans);display:flex;flex-direction:column;overflow:hidden;-webkit-font-smoothing:antialiased}
+*,*::before,*::after{box-sizing:border-box}
+#viewport{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;touch-action:pan-y}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+
+/* ---------- slides ---------- */
+.slide{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;display:none;flex-direction:column;font-family:var(--font-sans);background:var(--nu-white)}
+.slide.active{display:flex}
+.slide .notes{display:none}
+.rule{position:absolute;top:0;left:0;right:0;height:8px;background:var(--nu-red)}
+.k-open{background:var(--nu-black);padding:120px var(--pad-x);justify-content:flex-end}
+.k-open .rule{height:10px}
+.k-intro{background:var(--nu-black);padding:120px var(--pad-x);justify-content:center}
+.k-close{background:var(--nu-black);padding:120px var(--pad-x);justify-content:center}
+.k-section{background:var(--nu-red);padding:110px var(--pad-x);justify-content:center}
+.k-text{padding:96px var(--pad-x)}
+.k-chart{padding:64px var(--pad-x) 56px}
+.k-diagram{padding:72px var(--pad-x) 56px}
+
+.eyebrow{color:var(--nu-red);font-size:22px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;line-height:1.2;margin:24px 0 28px}
+.k-chart .eyebrow{margin:24px 0 20px}
+.k-diagram .eyebrow{margin:16px 0 20px}
+.k-open .eyebrow,.k-intro .eyebrow{font-size:24px;letter-spacing:.18em;margin:0 0 36px}
+.k-section .eyebrow{color:var(--nu-white);opacity:.78;font-size:26px;letter-spacing:.2em;margin:0 0 40px}
+
+.t-open{color:var(--nu-white);font-size:104px;font-weight:400;line-height:1;letter-spacing:-.02em;margin:0;max-width:1560px}
+.bar-open{width:120px;height:8px;background:var(--nu-red);margin:48px 0 40px}
+.sub-open{color:var(--nu-neutral-2);font-size:38px;line-height:1.3;margin:0;max-width:1480px}
+
+.t-intro{color:var(--nu-white);font-size:72px;font-weight:400;line-height:1.1;letter-spacing:-.01em;margin:0;max-width:1560px}
+.p-intro{color:var(--nu-neutral-2);font-size:30px;line-height:1.4;margin:56px 0 0;max-width:1300px}
+
+.t-section{color:var(--nu-white);font-size:108px;font-weight:400;line-height:1;letter-spacing:-.02em;margin:0;max-width:1560px}
+.sub-section{color:var(--nu-white);opacity:.92;font-size:34px;line-height:1.3;margin:48px 0 0;max-width:1480px}
+
+.t-close{color:var(--nu-white);font-size:84px;font-weight:400;line-height:1.04;letter-spacing:-.02em;margin:0;max-width:1560px}
+.p-close{color:var(--nu-neutral-2);font-size:30px;line-height:1.4;margin:64px 0 0;max-width:1300px}
+
+.t-text{color:var(--nu-black);font-size:66px;font-weight:400;line-height:1.04;letter-spacing:-.01em;margin:0;max-width:1560px}
+.bar{width:88px;height:6px;background:var(--nu-red);margin:40px 0 72px}
+.bullets{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:26px;max-width:1480px}
+.bullets li{position:relative;padding-left:36px;color:var(--nu-neutral-7);font-size:31px;line-height:1.42}
+.bullets li::before{content:"";position:absolute;left:0;top:15px;width:14px;height:14px;background:var(--nu-red)}
+.bullets strong,.p-text strong{font-weight:700;color:var(--nu-black)}
+
+.t-fig{color:var(--nu-black);font-size:50px;font-weight:400;line-height:1.04;letter-spacing:-.01em;margin:0 0 48px;max-width:1560px}
+.k-diagram .t-fig{margin:0 0 40px}
+.caption{color:var(--nu-neutral-5);font-size:24px;line-height:1.36;margin:20px 0 0;max-width:1480px}
+.k-diagram .caption{margin:24px 0 0}
+.chart{display:block;width:1480px;height:600px;overflow:visible}
+.dg{display:block;width:1400px;height:auto;max-height:720px;overflow:visible}
+
+/* ---------- svg type ---------- */
+.slide svg text{font-family:var(--font-sans);fill:var(--diagram-ink)}
+.tick text{font-family:var(--font-mono)!important;font-size:17px;fill:var(--nu-neutral-5)!important}
+.tick line{stroke:var(--nu-neutral-1)}
+.domain{display:none}
+.axis-label{font-size:19px;fill:var(--nu-neutral-5)!important}
+.ann{font-size:21px}
+.cat{font-size:24px;font-weight:700}
+.val{font-family:var(--font-mono)!important;font-size:30px;font-weight:700}
+.mono{font-family:var(--font-mono)!important}
+.pre{white-space:pre}
+.fn{font-family:var(--font-mono)!important;font-size:24px;font-weight:700}
+.lbl{font-size:20px;font-weight:700;letter-spacing:1.5px}
+.lbl-s{font-size:18px;font-weight:700;letter-spacing:1.5px}
+.col{font-size:32px}
+.cardt{font-size:32px}
+.body{font-size:24px}
+.body-s{font-size:22px}
+.cap27{font-size:27px;font-weight:700}
+.panel{fill:var(--nu-white);stroke:var(--diagram-ink);stroke-width:1.5}
+.panel-q{fill:var(--panel-subtle);stroke:var(--diagram-ink);stroke-width:1.5}
+.hot{fill:var(--nu-red-tint);stroke:var(--nu-red);stroke-width:2}
+.ink-line{stroke:var(--diagram-ink);stroke-width:2;fill:none}
+.hair{stroke:var(--nu-neutral-1);stroke-width:1.5}
+.arrow{stroke:var(--nu-red);stroke-width:3;fill:none}
+.arrow-ink{stroke:var(--diagram-ink);stroke-width:2.5;fill:none}
+.head{fill:var(--nu-red)}
+.head-ink{fill:var(--diagram-ink)}
+.slide svg .redtext{fill:var(--nu-red)}
+.slide svg .grey{fill:var(--nu-neutral-5)}
+
+/* ---------- entrance (rise-and-fade, three groups) ---------- */
+.slide.play .e1,.slide.play .e2,.slide.play .e3{animation:rise 550ms cubic-bezier(.4,0,.2,1) both}
+.slide.play .e2{animation-delay:120ms}
+.slide.play .e3{animation-delay:240ms}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){
+  .slide.play .e1,.slide.play .e2,.slide.play .e3{animation:none}
+}
+
+/* ---------- presentation chrome (subordinate) ---------- */
+#chrome{position:absolute;right:16px;bottom:16px;display:flex;align-items:center;gap:2px;background:var(--chrome-bg);color:var(--chrome-fg);padding:4px;opacity:.38;transition:opacity 200ms ease;z-index:5}
+#chrome:hover,#chrome:focus-within,body.awake #chrome{opacity:1}
+body.presenting #chrome{opacity:0}
+body.presenting.awake #chrome,body.presenting #chrome:focus-within{opacity:1}
+#chrome button{appearance:none;border:0;border-radius:0;background:transparent;color:var(--chrome-fg);font:700 14px/1 var(--font-sans);letter-spacing:.02em;padding:10px 12px;cursor:pointer;min-height:36px}
+#chrome button:hover{background:var(--nu-neutral-6)}
+#chrome button[aria-pressed="true"]{box-shadow:inset 0 -3px 0 var(--nu-red)}
+#chrome .nav{font-size:20px;padding:6px 14px}
+#counter{font:400 14px/1 var(--font-mono);color:var(--chrome-muted);padding:0 10px;min-width:74px;text-align:center}
+#chrome .sep{width:1px;height:20px;background:var(--nu-neutral-6);margin:0 4px}
+button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--nu-red);outline-offset:2px}
+#d3warn{position:absolute;left:16px;bottom:16px;background:var(--nu-red);color:#fff;font:700 14px/1.3 var(--font-sans);padding:10px 14px;z-index:6}
+
+#notes{flex:0 0 auto;height:30vh;min-height:150px;max-height:340px;overflow:auto;background:var(--notes-bg);color:var(--notes-fg);border-top:4px solid var(--nu-red);padding:16px 28px 22px;font:400 17px/1.55 var(--font-sans)}
+#notes[hidden]{display:none}
+#notes .nh{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;border-bottom:1px solid var(--notes-rule);padding-bottom:10px;margin-bottom:12px}
+#n-num{font:700 13px/1 var(--font-mono);color:var(--nu-red)}
+#n-title{font-weight:700;font-size:17px}
+#n-next{margin-left:auto;color:var(--notes-muted);font-size:14px}
+#n-body p{margin:0 0 10px;max-width:1100px}
+#n-body .why{border-left:3px solid var(--nu-red);padding-left:12px}
+#n-body .flag{color:var(--notes-muted);font-size:15px}
+
+#overview{position:fixed;inset:0;z-index:10;background:var(--ov-bg);color:var(--ov-fg);overflow:auto;padding:calc(24px + env(safe-area-inset-top,0px)) 28px calc(32px + env(safe-area-inset-bottom,0px))}
+#overview[hidden]{display:none}
+#overview .ovh{display:flex;align-items:center;justify-content:space-between;margin:0 0 18px}
+#overview h2{font:400 26px/1.1 var(--font-sans);margin:0}
+#ov-close{appearance:none;border:1px solid currentColor;border-radius:0;background:transparent;color:inherit;font:700 14px/1 var(--font-sans);padding:10px 14px;cursor:pointer}
+#ov-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+#ov-grid button{appearance:none;border:1px solid var(--nu-neutral-2);border-radius:0;width:100%;aspect-ratio:16/9;padding:12px 14px;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;font-family:var(--font-sans);position:relative;overflow:hidden}
+#ov-grid button .n{font:400 12px/1 var(--font-mono);opacity:.8}
+#ov-grid button .t{font-size:14px;line-height:1.25}
+#ov-grid button.kw{background:#fff;color:#000}
+#ov-grid button.kw::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--nu-red)}
+#ov-grid button.kb{background:#000;color:#fff;border-color:#000}
+#ov-grid button.kr{background:var(--nu-red);color:#fff;border-color:var(--nu-red)}
+#ov-grid button[aria-current="true"]{outline:3px solid var(--nu-red);outline-offset:3px}
+#ov-grid button.kr[aria-current="true"]{outline-color:var(--ov-fg)}
+
+/* ---------- print: every slide, final state ---------- */
+@media print{
+  @page{size:1920px 1080px;margin:0}
+  :root{padding:0}
+  html,body{height:auto;overflow:visible;background:#fff;display:block}
+  #viewport{overflow:visible;height:auto}
+  #stage{position:static;transform:none!important;width:1920px;height:auto}
+  .slide{display:flex!important;position:relative;break-after:page;page-break-after:always}
+  #chrome,#notes,#overview,#d3warn{display:none!important}
+  .slide .e1,.slide .e2,.slide .e3{animation:none!important;opacity:1!important;transform:none!important}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div id="viewport">
+<main id="stage" aria-roledescription="slide deck" aria-label="Chapter 1: Next-token prediction and sampling">
+<!-- 1 · Opening -->
+<section class="slide k-open" data-title="Next-token prediction and sampling" aria-label="Opening">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 1 · Randomness and first prompts</p>
+  <h1 class="t-open e1">Next-token prediction and sampling</h1>
+  <div class="bar-open e2"></div>
+  <p class="sub-open e3">The answer changed. First, find out what you actually measured.</p>
+  <aside class="notes"><p>Two parts today. Part 1 describes what a language model actually computes: one prediction, run in a loop. Part 2 shrinks that machine to three outcomes and three numbers, small enough to inspect every intermediate value, and uses it to design an honest experiment.</p><p>The toy will not reproduce Claude, and that is its advantage: there is nowhere for an unexplained operation to hide.</p></aside>
+</section>
+
+<!-- 2 · Intro -->
+<section class="slide k-intro" data-title="Ask the same question twice" aria-label="Introduction">
+  <p class="eyebrow e1">Ask Claude the same question twice</p>
+  <p class="t-intro e1">The first answer is short. The second has a different example, a different qualification, perhaps a different conclusion.</p>
+  <p class="p-intro e2">You have observed a difference. You have not yet isolated its cause.</p>
+  <aside class="notes"><p>The temptation is to pick the explanation that sounds most familiar: the prompt was vague, the model was creative, the system was unreliable. None of those descriptions identifies the moving part.</p><p>Claude will gladly write a fluent account of why the answers differed, and it may even be right. What it can't do is know which moving part you needed to isolate, check its account against the machinery, or put its name on the result.</p></aside>
+</section>
+
+<!-- 3 · Spine -->
+<section class="slide k-diagram" data-title="Four quantities, three gaps" aria-label="Diagram: score, probability, frequency, correctness">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 1 · The distinction</p>
+  <h2 class="t-fig e1">A score is not a probability. A probability is not a frequency. A frequency is not correctness.</h2>
+  <svg class="dg" viewBox="0 0 1400 350" role="img" aria-labelledby="c3t c3d" data-reveal>
+    <title id="c3t">Four quantities in a chain, with no path to correctness</title>
+    <desc id="c3d">Score, an ordering such as one, two, three, is normalized into a probability that is nonnegative and sums to one. Sampling turns the probability into an observed frequency, such as 630 of 1,000 draws in one seeded run. No mechanism connects the observed frequency to correctness, which needs an answer key the program never receives.</desc>
+    <g data-at="0"><rect class="panel" x="0" y="40" width="250" height="250"/><text class="col" x="24" y="96">Score</text>
+      <text class="body-s"><tspan x="24" y="172">[1, 2, 3]:</tspan><tspan x="24" y="200">an ordering,</tspan><tspan x="24" y="228">not chances</tspan></text></g>
+    <g data-at="400"><path class="arrow-ink" d="M258 165 H371"/><path class="head-ink" d="M381 165 L369 158 L369 172 Z"/><text class="lbl-s" x="316" y="148" text-anchor="middle">NORMALIZE</text></g>
+    <g data-at="600"><rect class="panel" x="383" y="40" width="250" height="250"/><text class="col" x="407" y="96">Probability</text>
+      <text class="body-s"><tspan x="407" y="172">nonnegative,</tspan><tspan x="407" y="200">sums to one:</tspan><tspan x="407" y="228">a recipe</tspan></text></g>
+    <g data-at="1000"><path class="arrow-ink" d="M641 165 H754"/><path class="head-ink" d="M764 165 L752 158 L752 172 Z"/><text class="lbl-s" x="699" y="148" text-anchor="middle">SAMPLE</text></g>
+    <g data-at="1200"><rect class="panel" x="766" y="40" width="250" height="250"/><text class="col"><tspan x="790" y="96">Observed</tspan><tspan x="790" y="132">frequency</tspan></text>
+      <text class="body-s"><tspan x="790" y="172">630 of 1,000</tspan><tspan x="790" y="200">draws in one</tspan><tspan x="790" y="228">seeded run</tspan></text></g>
+    <g data-at="1800"><line class="arrow" x1="1024" y1="165" x2="1062" y2="165"/><path d="M1072 155 L1092 175 M1072 175 L1092 155" stroke="#C8102E" stroke-width="3"/><line class="arrow" x1="1102" y1="165" x2="1137" y2="165"/><path class="head" d="M1147 165 L1135 158 L1135 172 Z"/><text class="lbl-s redtext" x="1082" y="140" text-anchor="middle">NO PATH</text></g>
+    <g data-at="2200"><rect class="hot" x="1149" y="40" width="250" height="250"/><text class="col" x="1173" y="96">Correctness</text>
+      <text class="body-s"><tspan x="1173" y="172">needs an</tspan><tspan x="1173" y="200">answer key the</tspan><tspan x="1173" y="228">program lacks</tspan></text></g>
+    <g data-at="2700"><text class="body-s grey"><tspan x="0" y="330">What gets ranked</tspan><tspan x="383" y="330">What chance was assigned</tspan><tspan x="766" y="330">What appeared</tspan><tspan x="1149" y="330">Whether it's true</tspan></text></g>
+  </svg>
+  <p class="caption e3">We can make an outcome more likely without adding any evidence that it is correct, and make a run repeatable without making its answer true.</p>
+  <aside class="notes"><p>Both parts of the chapter serve this one distinction. The first two arrows are mechanisms you will build by hand in Part 2. The third has no mechanism at all: nothing in the program receives a source or an answer key.</p><p class="why"><strong>Why this moves:</strong> the chain builds left to right, so the audience expects a fourth arrow; the break arrives where the pattern says one should be. A static frame shows four boxes; the sequence shows that the last link is missing, not merely unlabeled.</p></aside>
+</section>
+
+<!-- 4 · Three jobs -->
+<section class="slide k-diagram" data-title="Three jobs that stay yours" aria-label="Diagram: conduct, check, drive">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 1 · Three jobs that stay yours</p>
+  <h2 class="t-fig e1">Conduct, check, drive: the three jobs Claude can't do for you</h2>
+  <svg class="dg e2" viewBox="0 0 1400 500" role="img" aria-labelledby="c4t c4d">
+    <title id="c4t">The three jobs, their questions, devices and companion books</title>
+    <desc id="c4d">Conduct asks what you decided before Claude started and what must be true before output goes downstream; its device is the gate, from Conducting AI. Check asks what would show the output is wrong, who checked it and how, and what nobody checked; its device is the sign-off, from Computational Skepticism for AI. Drive asks which part is Claude's, which is yours, and what would show the split was honest; its device is the driver's seat, from Irreducibly Human.</desc>
+    <text class="lbl-s" x="0" y="30">JOB</text><text class="lbl-s" x="240" y="30">THE QUESTION IT ADDS</text><text class="lbl-s" x="920" y="30">THE DEVICE</text><text class="lbl-s" x="1140" y="30">COMPANION BOOK</text>
+    <line class="ink-line" x1="0" y1="48" x2="1400" y2="48" style="stroke-width:1.5"/>
+    <text class="cardt" x="0" y="132">Conduct</text>
+    <text class="body"><tspan x="240" y="116">What did I decide before Claude started, and what</tspan><tspan x="240" y="150">must be true before this output goes downstream?</tspan></text>
+    <text class="body" x="920" y="132">The gate</text><text class="body-s" x="1140" y="132" style="font-style:italic">Conducting AI</text>
+    <line class="hair" x1="0" y1="200" x2="1400" y2="200"/>
+    <text class="cardt" x="0" y="272">Check</text>
+    <text class="body"><tspan x="240" y="256">What would tell me this is wrong, who checked it</tspan><tspan x="240" y="290">and how, and what did nobody check?</tspan></text>
+    <text class="body" x="920" y="272">The sign-off</text><text class="body-s" style="font-style:italic"><tspan x="1140" y="258">Computational</tspan><tspan x="1140" y="286">Skepticism for AI</tspan></text>
+    <line class="hair" x1="0" y1="340" x2="1400" y2="340"/>
+    <text class="cardt" x="0" y="412">Drive</text>
+    <text class="body"><tspan x="240" y="396">Which part is Claude's to do, which is mine, and</tspan><tspan x="240" y="430">what would show the split was honest?</tspan></text>
+    <text class="body" x="920" y="412">The driver's seat</text><text class="body-s" x="1140" y="412" style="font-style:italic">Irreducibly Human</text>
+    <line class="hair" x1="0" y1="480" x2="1400" y2="480"/>
+  </svg>
+  <p class="caption e3">Every chapter runs the same sequence: build the small mechanism, write the gate, conduct Claude against it, check what comes back, sign only what the record supports.</p>
+  <aside class="notes"><p>Conduct: Claude implements well from a complete specification and badly from an incomplete one, and won't tell you which you gave it. A gate is a few lines you write before asking for anything: what the thing must do, what it must refuse, and the test that would fail a plausible but wrong version.</p><p>Check: write down what a wrong answer would look like before you read the output, and keep the check independent. “An AI checking an AI is not a second opinion, it is the first opinion run twice.”</p><p>Drive: the split is by task. You choose the question, justify the assumptions, own the decision, and keep enough of the skill to notice when the machine is wrong.</p></aside>
+</section>
+
+<!-- 5 · Stop competing -->
+<section class="slide k-text" data-title="Stop competing where the machine wins" aria-label="Stop competing where the machine wins">
+  <div class="rule"></div>
+  <div class="e1"><p class="eyebrow">Chapter 1 · The division of labor</p><h2 class="t-text">Stop competing where the machine wins. Keep the jobs it can't do.</h2><div class="bar"></div></div>
+  <ul class="bullets">
+    <li class="e2">Claude produces, retrieves, and recombines text and code at a speed and volume no person matches. Nobody races a car.</li>
+    <li class="e2">It has nothing riding on being right, it wasn't there for what you meant, and nothing in its machinery asks whether the output is what you needed.</li>
+    <li class="e3">Its failures are quiet. Confidence and correctness come from different places, so <strong>a wrong answer can read exactly as confident</strong> as a right one.</li>
+  </ul>
+  <aside class="notes"><p>The car picture is good and incomplete. A car's failures are loud: the engine knocks, the dashboard lights up. Claude's failures are quiet. The driver needs to understand the engine well enough to hear a knock that makes no sound.</p><p>That's why you'll build small things by hand in a course about a tool that writes code faster than you do. You are not trying to out-type Claude; you are acquiring the baseline that makes conducting possible. You cannot audit what you do not know.</p><p class="flag">Draft note: the chapter says confidence “reads highest exactly when the answer is wrong.” The slide states the weaker claim the chapter supports elsewhere: confidence doesn't track correctness.</p></aside>
+</section>
+
+<!-- 6 · Section: Part 1 -->
+<section class="slide k-section" data-title="Part one: what a language model does" aria-label="Section: part one">
+  <p class="eyebrow e1">Part one</p>
+  <h2 class="t-section e1">What a language model does</h2>
+  <p class="sub-section e2">Read it for two things: what the machine does very well, and what no step of it contains.</p>
+  <aside class="notes"><p>You cannot conduct a machine you have not looked inside.</p></aside>
+</section>
+
+<!-- 7 · The loop -->
+<section class="slide k-chart" data-title="A chatbot is one prediction, run in a loop" aria-label="Animated diagram: the prediction loop">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 1 · The unfinished script</p>
+  <h2 class="t-fig e1">A chatbot is one prediction, run in a loop</h2>
+  <svg class="chart" data-viz="loop" viewBox="0 0 1480 600" role="img" aria-labelledby="v7t v7d">
+    <title id="v7t">The next-token loop building a reply one sampled token at a time</title>
+    <desc id="v7d">The whole transcript goes into the model, which returns a probability for every token. One token is sampled and appended, and the longer transcript goes back in. Over five steps the reply grows: The, answer, is, Paris, period. At step two the sampled token, answer, is not the most probable one, capital. No step consults a source or an answer key.</desc>
+  </svg>
+  <p class="caption e3">Illustrative probabilities. The loop shape is the mechanism: predict, sample, append, repeat.</p>
+  <aside class="notes"><p>Imagine a page of dialogue with the assistant's half torn away, and a machine that returns a ranked field of plausible continuations. Feed in what survives, take a candidate, append it, feed the longer text back in. That isn't an analogy for a chatbot; it's a description of one. No component is answering your question. One component keeps answering a different question, what plausibly comes next in this text, and a loop turns those answers into a reply.</p><p>Point out step two: the sampled token is the second choice. That's where the variation you saw on slide 2 enters.</p><p class="why"><strong>Why this moves:</strong> the reply only exists as a sequence of append steps. Watching it grow token by token, including one non-top pick, shows both the strength (fluent continuation) and the boundary (nothing in the cycle checks a source). A static frame shows a finished sentence and hides that it was assembled one draw at a time.</p><p class="flag">Framing from Grant Sanderson, “Large Language Models explained briefly” (3Blue1Brown).</p></aside>
+</section>
+
+<!-- 8 · Tokens -->
+<section class="slide k-text" data-title="One question, asked over and over" aria-label="One question, asked over and over">
+  <div class="rule"></div>
+  <div class="e1"><p class="eyebrow">Chapter 1 · The unit</p><h2 class="t-text">One question, asked over and over: what token comes next?</h2><div class="bar"></div></div>
+  <ul class="bullets">
+    <li class="e2">The unit is the <strong>token</strong>, a fragment from a fixed vocabulary. “unbelievable” might arrive in three pieces, which is why exact character counts are hard.</li>
+    <li class="e2">Each step returns a number for every token in the vocabulary, tens of thousands of them, nonnegative and summing to one.</li>
+    <li class="e3">Nothing is excluded; things are merely ranked. The ordering describes how text tends to continue in the training corpus, not the world.</li>
+  </ul>
+  <aside class="notes"><p>If “Paris” gets high probability after “The capital of France is,” the number reports how that phrase tends to continue in the corpus the model was fit to. It is not a lookup against an atlas. The two agree here, and their agreement is a fact about the corpus, not a mechanism that guarantees agreement in the next case. That is the chapter's load-bearing distinction.</p></aside>
+</section>
+
+<!-- 9 · Tokens vs words -->
+<section class="slide k-diagram" data-title="A token is a fragment, not a word" aria-label="Diagram: tokens compared with words">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 1 · The unit</p>
+  <h2 class="t-fig e1">A token is a fragment, not a word, and it is what gets predicted</h2>
+  <svg class="dg" viewBox="0 0 1400 520" role="img" aria-labelledby="ctokt ctokd" data-reveal>
+    <title id="ctokt">One sentence cut into five words and into eleven tokens</title>
+    <desc id="ctokd">The sentence Unbelievably, Paris costs 1,200 euros. has five words but, in this illustrative split, eleven tokens. Unbelievably and its comma become four tokens: Un, believ, ably and a comma. Paris and costs are one token each, with the leading space inside the token. The number 1,200 becomes three tokens, and euros plus the final period become two. A highlighted band states that the model predicts the next token, one score for every entry in a vocabulary of tens of thousands, not the next word, sentence or fact.</desc>
+    <g data-at="0"><rect class="panel-q" x="0.0" y="36" width="346.1" height="50"/><text class="body" style="font-size:26px" x="173.0" y="70" text-anchor="middle">Unbelievably,</text><rect class="panel-q" x="370.1" y="36" width="122.2" height="50"/><text class="body" style="font-size:26px" x="431.2" y="70" text-anchor="middle">Paris</text><rect class="panel-q" x="516.3" y="36" width="122.2" height="50"/><text class="body" style="font-size:26px" x="577.4" y="70" text-anchor="middle">costs</text><rect class="panel-q" x="662.5" y="36" width="198.2" height="50"/><text class="body" style="font-size:26px" x="761.6" y="70" text-anchor="middle">1,200</text><rect class="panel-q" x="884.7" y="36" width="175.9" height="50"/><text class="body" style="font-size:26px" x="972.7" y="70" text-anchor="middle">euros.</text><text class="lbl-s" x="1400" y="40" text-anchor="end">WHAT A READER SEES</text><text class="col" x="1400" y="76" text-anchor="end">5 words</text></g>
+    <g data-at="600"><path d="M173.0 86 V130 M29.7 130 H324.2 M29.7 130 V178 M130.5 130 V178 M247.0 130 V178 M324.2 130 V178 M431.2 86 V178 M577.4 86 V178 M761.6 86 V130 M692.2 130 H823.1 M692.2 130 V178 M753.8 130 V178 M823.1 130 V178 M972.7 86 V130 M945.8 130 H1038.8 M945.8 130 V178 M1038.8 130 V178" fill="none" stroke="#909090" stroke-width="1.5"/><rect class="panel" x="0.0" y="178" width="59.4" height="60"/><text class="mono" style="font-size:26px" x="29.7" y="218" text-anchor="middle">Un</text><rect class="panel" x="69.4" y="178" width="122.2" height="60"/><text class="mono" style="font-size:26px" x="130.5" y="218" text-anchor="middle">believ</text><rect class="panel" x="201.6" y="178" width="90.8" height="60"/><text class="mono" style="font-size:26px" x="247.0" y="218" text-anchor="middle">ably</text><rect class="panel" x="302.4" y="178" width="43.7" height="60"/><text class="mono" style="font-size:26px" x="324.2" y="218" text-anchor="middle">,</text><rect class="panel" x="370.1" y="178" width="122.2" height="60"/><text class="mono" style="font-size:26px" x="431.2" y="218" text-anchor="middle">·Paris</text><rect class="panel" x="516.3" y="178" width="122.2" height="60"/><text class="mono" style="font-size:26px" x="577.4" y="218" text-anchor="middle">·costs</text><rect class="panel" x="662.5" y="178" width="59.4" height="60"/><text class="mono" style="font-size:26px" x="692.2" y="218" text-anchor="middle">·1</text><rect class="panel" x="731.9" y="178" width="43.7" height="60"/><text class="mono" style="font-size:26px" x="753.8" y="218" text-anchor="middle">,</text><rect class="panel" x="785.6" y="178" width="75.1" height="60"/><text class="mono" style="font-size:26px" x="823.1" y="218" text-anchor="middle">200</text><rect class="panel" x="884.7" y="178" width="122.2" height="60"/><text class="mono" style="font-size:26px" x="945.8" y="218" text-anchor="middle">·euros</text><rect class="panel" x="1016.9" y="178" width="43.7" height="60"/><text class="mono" style="font-size:26px" x="1038.8" y="218" text-anchor="middle">.</text><text class="lbl-s" x="1400" y="186" text-anchor="end">WHAT THE MODEL SEES</text><text class="col" x="1400" y="222" text-anchor="end">11 tokens</text></g>
+    <g data-at="1300"><text class="lbl-s" x="0.0" y="284">PIECES</text><text class="body-s"><tspan x="0.0" y="314">A long or rare word</tspan><tspan x="0.0" y="340">splits into fragments.</tspan></text></g>
+    <g data-at="1700"><text class="lbl-s" x="370.1" y="284">SPACES</text><text class="body-s"><tspan x="370.1" y="314">A leading space belongs</tspan><tspan x="370.1" y="340">to the token (shown ·).</tspan></text></g>
+    <g data-at="2100"><text class="lbl-s" x="662.5" y="284">DIGITS</text><text class="body-s"><tspan x="662.5" y="314">Numbers and punctuation</tspan><tspan x="662.5" y="340">split too.</tspan></text></g>
+    <g data-at="2800"><rect class="hot" x="0" y="384" width="1400" height="136"/>
+      <text class="lbl redtext" x="32" y="424">WHAT THE MODEL PREDICTS</text>
+      <text class="cardt" x="32" y="470">The next token: one score for every entry in a vocabulary of tens of thousands.</text>
+      <text class="body-s" x="32" y="502">Not the next word, sentence, or fact. A single word can take several steps to finish.</text></g>
+  </svg>
+  <p class="caption e3">Illustrative split, not the output of any particular model's tokenizer; real tokenizers differ in where they cut. In the transformer paper, a learned embedding turns each input token into a vector and a final softmax produces next-token probabilities (Vaswani et al., 2017, §3.4).</p>
+  <aside class="notes"><p>Tokens first, because everything after this slide is about them. A tokenizer cuts text into fragments drawn from a fixed vocabulary. Common words often survive whole, usually with their leading space attached. Long or rare words, names, numbers and punctuation split into pieces. The model never receives the word “Unbelievably”; it receives a short run of vocabulary entries.</p><p>That is also what is being predicted. At each step the model returns one score for every entry in the vocabulary, the scores are normalized, and one token is sampled. A word that spans three tokens takes three steps to finish, and the model does not know in advance which word it is building. Token boundaries help explain why exact character counts and digit-by-digit arithmetic are awkward: neither characters nor numbers are the unit the model works in.</p><p>How it gets from token to prediction is the architecture section after the training slides: each token becomes a vector (a learned lookup, §3.4 of the paper), attention mixes in context, a feed-forward network pushes the result toward next-token scores.</p><p class="why"><strong>Why this moves:</strong> the words appear first and the tokens arrive under them, so the audience sees one piece of text cut twice, then the three ways the cuts disagree. A static frame shows two rows and hides which tokens belong to which word.</p><p class="flag">Draft note: the split is illustrative. It follows common subword-tokenizer behavior, but it is not the output of any particular tokenizer, and the slide does not claim Claude cuts this sentence this way.</p></aside>
+</section>
+
+<!-- 10 · Transcript -->
+<section class="slide k-chart" data-title="A chat is one string, resent every turn" aria-label="Animated diagram: the transcript">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 1 · The transcript is the whole trick</p>
+  <h2 class="t-fig e1">A chat is one string the model keeps completing, and every turn sends all of it</h2>
+  <svg class="chart" data-viz="transcript" viewBox="0 0 1480 600" role="img" aria-labelledby="v9t v9d">
+    <title id="v9t">A conversation as a single growing document</title>
+    <desc id="v9d">A transcript with System, User and Assistant lines grows over three turns. Each turn the entire document, from the system prompt down, is sent to the model, so the characters sent rise from turn to turn. The system prompt is outlined as a request, not a gate: one paragraph in the document among others.</desc>
+  </svg>
+  <p class="caption e3">Illustrative replies. Character counts are computed in the browser from the strings shown.</p>
+  <aside class="notes"><p>Roles are not modes the software switches into. They are text in a document the machine is completing, and the most plausible continuation of a string ending in “Assistant:” is an assistant-sounding reply.</p><p>Two consequences. A system prompt is a request, not a gate: a paragraph competing for influence with every other paragraph, including ones a user pastes in later; enforcement belongs in the runtime (Chapter 5). And the model doesn't remember your last conversation: the entire transcript is resupplied every turn. Memory is a growing string (Chapter 7).</p><p>Assign the support-call continuation prompt here, with a dated prediction written first.</p><p class="why"><strong>Why this moves:</strong> the bracket resets to the top of the document every turn and stretches further each time. That repetition is the point; a static frame of the final document looks like one long message, not three full resends.</p></aside>
+</section>
+
+<!-- 11 · Training -->
+<section class="slide k-diagram" data-title="Training moves parameters toward observed text, not truth" aria-label="Diagram: pretraining and preference tuning">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 1 · Where the numbers come from</p>
+  <h2 class="t-fig e1">Training moves parameters toward observed text and approval, not toward truth</h2>
+  <svg class="dg e2" viewBox="0 0 1400 600" role="img" aria-labelledby="c10t c10d">
+    <title id="c10t">Pretraining and preference tuning, and what each targets</title>
+    <desc id="c10d">Pretraining hides the next token in a passage, compares the model's distribution with it, nudges every parameter by backpropagation, and repeats; its target is the token that actually followed. Preference tuning shows people candidate replies, records which they prefer, and shifts parameters toward approved replies; its target is the reply raters preferred. A highlighted band states that neither target is a correctness check.</desc>
+    <rect class="panel" x="0" y="0" width="660" height="460"/><rect class="panel" x="740" y="0" width="660" height="460"/>
+    <text class="lbl" x="40" y="60">PRETRAINING</text><text class="col" x="40" y="112">Fit to what the corpus did next</text>
+    <text class="body-s"><tspan x="40" y="180">1  Hide the next token in a passage</tspan><tspan x="40" y="224">2  Compare the model's distribution with it</tspan><tspan x="40" y="268">3  Nudge every parameter by backpropagation</tspan><tspan x="40" y="312">4  Repeat across an enormous corpus</tspan></text>
+    <text class="lbl-s" x="40" y="384">TARGET</text><text class="body" x="40" y="420">The token that actually followed</text>
+    <path class="arrow-ink" d="M660 230 H730"/><path class="head-ink" d="M740 230 L728 223 L728 237 Z"/><text class="lbl-s" x="700" y="214" text-anchor="middle">THEN</text>
+    <text class="lbl" x="780" y="60">PREFERENCE TUNING</text><text class="col" x="780" y="112">Shift toward what raters approved</text>
+    <text class="body-s"><tspan x="780" y="180">1  Show people candidate replies</tspan><tspan x="780" y="224">2  Record which reply they prefer</tspan><tspan x="780" y="268">3  Shift parameters toward approved replies</tspan><tspan x="780" y="312">4  Repeat across many judgments</tspan></text>
+    <text class="lbl-s" x="780" y="384">TARGET</text><text class="body" x="780" y="420">The reply raters preferred</text>
+    <rect class="hot" x="0" y="490" width="1400" height="110"/>
+    <text class="lbl redtext" x="32" y="532">NEITHER TARGET IS A CORRECTNESS CHECK</text>
+    <text class="body" x="32" y="572">A confident, well-organized wrong answer is exactly what a rater who doesn't know the answer can prefer.</text>
+  </svg>
+  <p class="caption e3">Sources: Christiano et al. (2017), arXiv:1706.03741; Ouyang et al. (2022), arXiv:2203.02155.</p>
+  <aside class="notes"><p>Parameters start random, so the model starts by producing noise. Pretraining produces something that completes internet text, not something that behaves like an assistant; the second stage adjusts for that.</p><p>Approval and correctness overlap heavily, since raters generally prefer accurate answers, but they are different targets, and where they diverge the training signal follows approval. That isn't a scandal about any company's process; it follows from the objective. It's also the first reason the checking stays with you: the machine was shaped to produce what looks right to a reader, and you are the reader.</p></aside>
+</section>
+<!-- 12 · Nudge -->
+<section class="slide k-chart" data-title="The update reads only what the corpus did next" aria-label="Chart: a training update toward a myth">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 1 · Where the numbers come from</p>
+  <h2 class="t-fig e1">Each training step moves probability toward what followed, true or not</h2>
+  <svg class="chart" data-viz="nudge" viewBox="0 0 1480 600" role="img" aria-labelledby="v11t v11d">
+    <title id="v11t">Six gradient steps on a four-token toy, toward a continuation that completes a myth</title>
+    <desc id="v11d">Context: Humans use only 10% of their. Four candidate next tokens: brain, potential, time, income. The corpus continued with brain, completing a well-known myth. Six steps of the update z minus learning rate times p minus y raise the probability of brain from 0.25 to 0.87. The update's only target is the token that followed; whether the finished sentence is true never enters.</desc>
+  </svg>
+  <p class="caption e3">Constructed example: four candidates, six steps of z ← z − η(p − y) with η = 1, computed in the browser. The sentence it completes is a well-known myth.</p>
+  <aside class="notes"><p>Take a passage, hide the next token, ask the model for its distribution, compare it with the token that actually followed, then nudge every parameter so that next time the true token gets a little more probability and everything else a little less. Here the “model” is four numbers, and the nudge is the exact cross-entropy gradient for those numbers.</p><p>Nothing in this loop is told what is true. The target is what the corpus did next.</p><p class="why"><strong>Why this moves:</strong> each step visibly shifts probability toward one bar, and the formula beside it has no slot for truth. Watching six identical updates push a myth upward makes the objective concrete; a final frame would show a confident distribution and hide where the confidence came from.</p></aside>
+</section>
+
+<!-- 13 · Scale -->
+<section class="slide k-chart" data-title="Training-scale slogans are divisions with hidden parameters" aria-label="Chart: reading time and compute derivations">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 1 · Scale, in units you can check</p>
+  <h2 class="t-fig e1">A training-scale slogan is a division with a parameter nobody stated</h2>
+  <svg class="chart" data-viz="scale" viewBox="0 0 1480 600" role="img" aria-labelledby="v12t v12d">
+    <title id="v12t">Years to read GPT-3's training tokens, and years to do its compute by hand</title>
+    <desc id="v12d">Left: 300 billion tokens at 0.75 words per token is 225 billion words; read nonstop, that takes 2,852 years at 150 words per minute, 2,139 at 200, and 1,711 at 250, a spread of 1,141 years from one unstated reading rate. Right, on a log scale: GPT-3's reported 3.14 times ten to the 23 operations at a billion per second by hand takes 9.95 million years; the slogan of over 100 million years needs about 3.16 times ten to the 24 operations, about ten times more.</desc>
+  </svg>
+  <p class="caption e3">Inputs: Brown et al. (2020), arXiv:2005.14165: 175B parameters, ~300B tokens, 3.14 × 10²³ FLOP. Divisions computed in the browser.</p>
+  <aside class="notes"><p>Claude will do these divisions instantly and should. The part it won't do unprompted is ask what the number assumed.</p><p>Every reading-time version says “more text than a person could read in many lifetimes,” which is the actual point. That makes the comparison an illustration with a hidden parameter, not a measurement. The compute figure behaves the same way: “over 100 million years” is plausible for later systems, but it's a different claim about a different model. A reader who can't tell the two sentences apart can't audit either.</p><p class="why"><strong>Why this moves:</strong> the three bars grow from one division, so the spread visibly comes from the parameter alone. On the right, the second marker lands an order of magnitude away from the first, which makes “the same slogan” two different claims.</p></aside>
+</section>
+
+<!-- 14 · Transformer overview -->
+<section class="slide k-diagram" data-title="Two learned networks on one stream" aria-label="Diagram: the transformer, at a glance">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 1 · The transformer, at a glance</p>
+  <h2 class="t-fig e1">A transformer is two learned networks on one stream: one learns context, one predicts</h2>
+  <svg class="dg" viewBox="0 0 1400 616" role="img" aria-labelledby="covt covd" data-reveal>
+    <title id="covt">The transformer as a context-learning network and a predicting network sharing one stream</title>
+    <desc id="covd">Tokens become vectors on a shared stream. Inside a layer that repeats, two learned parts attach to the stream. Attention learns context: learned weights choose which other tokens each token reads from. A feed-forward neural network predicts: an ordinary neural network applied to each token's vector, whose stored patterns steer the stream toward next-token scores. Each part reads from the stream and adds its result back. After the repeated layers the final vector becomes one score per vocabulary token, normalized into a distribution. A highlighted band states that both parts are fitted by one objective, guessing the next token, and that no one wrote down what attention should look for.</desc>
+    <g data-at="0"><rect class="panel" x="0" y="150" width="210" height="180"/>
+      <text class="col" style="font-size:30px"><tspan x="22" y="190">Tokens to</tspan><tspan x="22" y="224">vectors</tspan></text>
+      <text class="body-s"><tspan x="22" y="258">Each token is</tspan><tspan x="22" y="284">looked up as a</tspan><tspan x="22" y="310">list of numbers</tspan></text></g>
+    <g data-at="350"><rect x="260" y="0" width="750" height="470" fill="none" stroke="#2A1A0E" stroke-width="1.5" stroke-dasharray="8 6"/>
+      <text class="lbl-s" x="282" y="26">REPEATED ACROSS LAYERS</text>
+      <path class="arrow-ink" d="M210 240 H1050"/>
+      <circle cx="860" cy="240" r="11" fill="#FFFFFF" stroke="#2A1A0E" stroke-width="2"/><path class="arrow-ink" d="M853 240 H867 M860 233 V247" style="stroke-width:2"/>
+      <text class="lbl-s" x="640" y="230" text-anchor="middle">SHARED STREAM OF VECTORS</text></g>
+    <g data-at="900"><circle cx="420" cy="240" r="4" fill="#2A1A0E"/>
+      <rect class="panel" x="330" y="280" width="600" height="160"/>
+      <text class="lbl-s redtext" x="354" y="310">PREDICTS</text>
+      <text class="col" x="354" y="346">Feed-forward neural network</text>
+      <text class="body-s"><tspan x="354" y="378">An ordinary neural network, applied to each</tspan><tspan x="354" y="403">token’s vector. Patterns stored in training</tspan><tspan x="354" y="428">steer the stream toward next-token scores.</tspan></text>
+      <path class="arrow-ink" d="M420 240 V266"/><path class="head-ink" d="M420 278 L413 266 L427 266 Z"/>
+      <path class="arrow-ink" d="M860 280 V262"/><path class="head-ink" d="M860 251 L853 263 L867 263 Z"/></g>
+    <g data-at="1700"><circle cx="420" cy="240" r="4" fill="#2A1A0E"/>
+      <rect class="panel" x="330" y="40" width="600" height="160"/>
+      <text class="lbl-s redtext" x="354" y="70">LEARNS CONTEXT</text>
+      <text class="col" x="354" y="106">Attention</text>
+      <text class="body-s"><tspan x="354" y="138">Learned weights choose which other tokens</tspan><tspan x="354" y="163">each token reads from. “bank” after “river”</tspan><tspan x="354" y="188">ends up unlike “bank” after “savings.”</tspan></text>
+      <path class="arrow-ink" d="M420 240 V214"/><path class="head-ink" d="M420 202 L413 214 L427 214 Z"/>
+      <path class="arrow-ink" d="M860 200 V218"/><path class="head-ink" d="M860 229 L853 217 L867 217 Z"/></g>
+    <g data-at="2500"><path class="head-ink" d="M1060 240 L1048 233 L1048 247 Z"/>
+      <rect class="panel" x="1060" y="150" width="340" height="180"/>
+      <text class="col" style="font-size:30px"><tspan x="1082" y="190">Next-token</tspan><tspan x="1082" y="224">scores</tspan></text>
+      <text class="body-s"><tspan x="1082" y="258">One score per vocabulary</tspan><tspan x="1082" y="284">token, normalized into a</tspan><tspan x="1082" y="310">distribution.</tspan></text></g>
+    <g data-at="3100"><rect class="hot" x="0" y="490" width="1400" height="126"/>
+      <text class="lbl redtext" x="32" y="528">TRAINED TOGETHER ON ONE TASK</text>
+      <text class="cardt" x="32" y="570">Both are fitted by one objective: guess the next token.</text>
+      <text class="body-s" x="32" y="600">No one wrote down what attention should look for. Those weights were fitted like every other parameter.</text></g>
+  </svg>
+  <p class="caption e3">Simplified: in the original design attention runs first and the feed-forward network second inside each layer, both adding to one stream. Conceptual, not Claude’s internals.<br>Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez, Kaiser &amp; Polosukhin (2017), <em>Attention Is All You Need</em>, arXiv:1706.03762.</p>
+  <aside class="notes"><p>Read the diagram as two jobs sharing one workspace. The workspace is the stream: one vector per token, passed from layer to layer. The first job is context. Before a token can help predict anything it has to know what surrounds it, and attention is the learned part that decides, for each token, which other tokens to read from. The second job is prediction. A feed-forward network is an ordinary neural network. It takes each token’s context-informed vector and moves it toward scores for the next token. Each part reads from the stream and adds its result back, layer after layer, until the final vector becomes one score per vocabulary token.</p><p>Both parts are fitted together by one objective, the token that actually followed in the training text. Nobody wrote the rule for what attention should look at; the weights came out of the fit. That is the same point as “researchers designed the operations, not the behavior,” a few slides ahead.</p><p>Cite the paper by name when you show this: <em>Attention Is All You Need</em> (Vaswani et al., 2017) introduced the transformer, and every box here comes from sections 3.1 to 3.4 of it.</p><p class="why"><strong>Why this moves:</strong> the predictor appears first, then the context learner joins it on the same stream, so the audience sees two components attached to one line rather than a single pipeline. A static frame shows a box diagram; the sequence shows what each side adds.</p><p class="flag">Draft note: the diagram draws the two parts as side-by-side lanes on one shared stream. In the paper’s design they run in sequence inside each layer, attention then feed-forward, each wrapped in a residual connection (§3.1). “In parallel” here means two learned components sharing one stream, not simultaneous computation. Some later published models do compute the two side by side (PaLM is one); this deck does not say which arrangement any deployed model uses, and Claude’s architecture is not public.</p></aside>
+</section>
+
+<!-- 15 · Self-attention -->
+<section class="slide k-diagram" data-title="Self-attention: each token chooses what to read" aria-label="Diagram: self-attention weights for the word bank">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 1 · The part that learns context</p>
+  <h2 class="t-fig e1">Self-attention lets each token decide which other tokens to read from</h2>
+  <svg class="dg" viewBox="0 0 1400 560" role="img" aria-labelledby="catt catd" data-reveal>
+    <title id="catt">Illustrative attention weights for the token bank in two sentences</title>
+    <desc id="catd">In She sat by the river bank, the token bank puts weight 0.60 on river and small weights on the rest: 0.02 on She, 0.05 on sat, 0.04 on by, 0.06 on the, and 0.23 on itself. In She paid at the savings bank, bank puts 0.55 on savings, 0.20 on paid, and small weights elsewhere. Each token reads only itself and earlier tokens. Three steps on the right: compare a query with every key, turn the scores into weights that sum to one, and blend the values by those weights. A highlighted box says the projections that make queries, keys and values are learned in training.</desc>
+    <g data-at="0"><text class="lbl-s" x="0" y="22">HOW MUCH “bank” READS FROM EACH TOKEN (ILLUSTRATIVE WEIGHTS)</text></g>
+    <g data-at="300"><line class="hair" x1="0" y1="204" x2="768" y2="204"/><rect x="31.0" y="200.0" width="56" height="4.0" fill="#909090"/><text class="mono" style="font-size:20px;font-weight:400" x="59.0" y="192.0" text-anchor="middle">0.02</text><rect class="panel" x="0" y="210" width="118" height="50"/><text class="mono" style="font-size:24px;font-weight:400" x="59.0" y="243" text-anchor="middle">She</text><rect x="161.0" y="194.0" width="56" height="10.0" fill="#909090"/><text class="mono" style="font-size:20px;font-weight:400" x="189.0" y="186.0" text-anchor="middle">0.05</text><rect class="panel" x="130" y="210" width="118" height="50"/><text class="mono" style="font-size:24px;font-weight:400" x="189.0" y="243" text-anchor="middle">sat</text><rect x="291.0" y="196.0" width="56" height="8.0" fill="#909090"/><text class="mono" style="font-size:20px;font-weight:400" x="319.0" y="188.0" text-anchor="middle">0.04</text><rect class="panel" x="260" y="210" width="118" height="50"/><text class="mono" style="font-size:24px;font-weight:400" x="319.0" y="243" text-anchor="middle">by</text><rect x="421.0" y="192.0" width="56" height="12.0" fill="#909090"/><text class="mono" style="font-size:20px;font-weight:400" x="449.0" y="184.0" text-anchor="middle">0.06</text><rect class="panel" x="390" y="210" width="118" height="50"/><text class="mono" style="font-size:24px;font-weight:400" x="449.0" y="243" text-anchor="middle">the</text><rect x="551.0" y="84.0" width="56" height="120.0" fill="#2A1A0E"/><text class="mono" style="font-size:20px;font-weight:700" x="579.0" y="76.0" text-anchor="middle">0.60</text><rect class="panel" x="520" y="210" width="118" height="50"/><text class="mono" style="font-size:24px;font-weight:400" x="579.0" y="243" text-anchor="middle">river</text><rect x="681.0" y="158.0" width="56" height="46.0" fill="#909090"/><text class="mono" style="font-size:20px;font-weight:400" x="709.0" y="150.0" text-anchor="middle">0.23</text><rect class="hot" x="650" y="210" width="118" height="50"/><text class="mono" style="font-size:24px;font-weight:700" x="709.0" y="243" text-anchor="middle">bank</text></g>
+    <g data-at="1500"><line class="hair" x1="0" y1="444" x2="768" y2="444"/><rect x="31.0" y="440.0" width="56" height="4.0" fill="#909090"/><text class="mono" style="font-size:20px;font-weight:400" x="59.0" y="432.0" text-anchor="middle">0.02</text><rect class="panel" x="0" y="450" width="118" height="50"/><text class="mono" style="font-size:24px;font-weight:400" x="59.0" y="483" text-anchor="middle">She</text><rect x="161.0" y="404.0" width="56" height="40.0" fill="#909090"/><text class="mono" style="font-size:20px;font-weight:400" x="189.0" y="396.0" text-anchor="middle">0.20</text><rect class="panel" x="130" y="450" width="118" height="50"/><text class="mono" style="font-size:24px;font-weight:400" x="189.0" y="483" text-anchor="middle">paid</text><rect x="291.0" y="438.0" width="56" height="6.0" fill="#909090"/><text class="mono" style="font-size:20px;font-weight:400" x="319.0" y="430.0" text-anchor="middle">0.03</text><rect class="panel" x="260" y="450" width="118" height="50"/><text class="mono" style="font-size:24px;font-weight:400" x="319.0" y="483" text-anchor="middle">at</text><rect x="421.0" y="434.0" width="56" height="10.0" fill="#909090"/><text class="mono" style="font-size:20px;font-weight:400" x="449.0" y="426.0" text-anchor="middle">0.05</text><rect class="panel" x="390" y="450" width="118" height="50"/><text class="mono" style="font-size:24px;font-weight:400" x="449.0" y="483" text-anchor="middle">the</text><rect x="551.0" y="334.0" width="56" height="110.0" fill="#2A1A0E"/><text class="mono" style="font-size:20px;font-weight:700" x="579.0" y="326.0" text-anchor="middle">0.55</text><rect class="panel" x="520" y="450" width="118" height="50"/><text class="mono" style="font-size:24px;font-weight:400" x="579.0" y="483" text-anchor="middle">savings</text><rect x="681.0" y="414.0" width="56" height="30.0" fill="#909090"/><text class="mono" style="font-size:20px;font-weight:400" x="709.0" y="406.0" text-anchor="middle">0.15</text><rect class="hot" x="650" y="450" width="118" height="50"/><text class="mono" style="font-size:24px;font-weight:700" x="709.0" y="483" text-anchor="middle">bank</text></g>
+    <g data-at="2400"><text class="body-s grey" x="0" y="544">Each token reads only itself and the tokens before it, however far back.</text></g>
+    <g data-at="2800"><line class="hair" x1="900" y1="0" x2="900" y2="520"/>
+      <text class="lbl-s" x="930" y="22">WHAT ONE TOKEN DOES</text>
+      <text class="col" style="font-size:30px" x="930" y="68">1  Compare</text>
+      <text class="body-s"><tspan x="930" y="102">“bank” sends a query; every token</tspan><tspan x="930" y="128">offers a key. A close match scores high.</tspan></text>
+      <text class="col" style="font-size:30px" x="930" y="182">2  Weigh</text>
+      <text class="body-s"><tspan x="930" y="216">Scores go through a softmax and become</tspan><tspan x="930" y="242">weights that sum to one.</tspan></text>
+      <text class="col" style="font-size:30px" x="930" y="296">3  Blend</text>
+      <text class="body-s"><tspan x="930" y="330">“bank” takes the weighted mix of the</tspan><tspan x="930" y="356">tokens’ values as its new vector.</tspan></text></g>
+    <g data-at="3400"><rect class="hot" x="930" y="392" width="470" height="128"/>
+      <text class="lbl-s redtext" x="952" y="426">LEARNED, NOT WRITTEN</text>
+      <text class="body-s"><tspan x="952" y="456">The projections that make queries, keys</tspan><tspan x="952" y="482">and values are fitted in training. The</tspan><tspan x="952" y="508">weights are recomputed for each input.</tspan></text></g>
+  </svg>
+  <p class="caption e3">Illustrative weights for one attention head, not measured from any model; the original paper runs eight heads in parallel. Vaswani et al. (2017), §3.2: Attention(Q, K, V) = softmax(QK<sup>T</sup>/√d<sub>k</sub>)V.</p>
+  <aside class="notes"><p>Self-attention is how a token gets context. Each token produces three vectors: a query, a key and a value. Its query is compared against every key it is allowed to see; a close match scores high. A softmax turns the scores into weights that sum to one, and the token’s new vector is the weighted mix of the values. Because every token is compared directly with every other visible one, the first token and the hundredth are one step apart: distance does not weaken the link the way it does in a model that reads one position at a time.</p><p>The two sentences share the token “bank.” Same token, different neighbors, different weights, so the vector that leaves attention differs. This is the “bank” after “river” versus “savings” example from the next slide but one, made quantitative.</p><p>Two precise points. First, in the paper’s encoder every token can read every other token; for text generation the decoder masks the future, so a token reads only itself and earlier tokens (§3.1, §3.2.3). The diagram shows the generation case. Second, what is learned is the set of projection matrices that produce queries, keys and values. The weights shown are not stored; they are recomputed for each new input.</p><p class="why"><strong>Why this moves:</strong> the first sentence builds, then the second appears under it, so the audience watches the same word draw on different neighbors. A static frame shows two bar charts; the sequence shows that the weights belong to the context, not to the word.</p><p class="flag">Draft note: the weights are constructed to illustrate the idea (each row sums to 1.00); they are not measured from a model. Do not present an attention heat map as an explanation of why a model answered as it did: it shows where one head read, not why. Treat it as a hypothesis, the same standard as slide “Researchers designed the operations, not the behavior.”</p></aside>
+</section>
+
+<!-- 16 · Feed-forward network -->
+<section class="slide k-diagram" data-title="The feed-forward network: an ordinary neural network" aria-label="Diagram: a feed-forward network on one token's vector">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 1 · The part that predicts</p>
+  <h2 class="t-fig e1">The prediction side is an ordinary neural network, run on each token’s vector on its own</h2>
+  <svg class="dg" viewBox="0 0 1400 566" role="img" aria-labelledby="cfft cffd" data-reveal>
+    <title id="cfft">A small feed-forward network applied to one token's vector</title>
+    <desc id="cffd">A four-number input vector, 2, minus 1, 1, 3, is multiplied by a weight matrix to give eight hidden values: 3, 5, 0, minus 1, 6, 3, minus 3, minus 2. A ReLU sets the negative values to zero, leaving 3, 5, 0, 0, 6, 3, 0, 0. A second weight matrix maps the hidden values back to four numbers: 8, 7, 5, minus 1. The same weights are applied to every token separately. In the original paper the vector has 512 numbers and the hidden layer 2,048.</desc>
+    <g data-at="0"><text class="lbl-s" x="110" y="22" text-anchor="middle">INPUT VECTOR</text><text class="lbl-s" x="440" y="22" text-anchor="middle">HIDDEN LAYER, AFTER RELU</text><text class="lbl-s" x="770" y="22" text-anchor="middle">OUTPUT VECTOR</text><circle cx="110" cy="150" r="23" fill="#FFFFFF" stroke="#2A1A0E" stroke-width="1.5"/><text class="mono" style="font-size:20px;font-weight:700" x="110" y="157" text-anchor="middle">2</text><circle cx="110" cy="230" r="23" fill="#FFFFFF" stroke="#2A1A0E" stroke-width="1.5"/><text class="mono" style="font-size:20px;font-weight:700" x="110" y="237" text-anchor="middle">−1</text><circle cx="110" cy="310" r="23" fill="#FFFFFF" stroke="#2A1A0E" stroke-width="1.5"/><text class="mono" style="font-size:20px;font-weight:700" x="110" y="317" text-anchor="middle">1</text><circle cx="110" cy="390" r="23" fill="#FFFFFF" stroke="#2A1A0E" stroke-width="1.5"/><text class="mono" style="font-size:20px;font-weight:700" x="110" y="397" text-anchor="middle">3</text></g>
+    <g data-at="600"><path d="M110 150 L440 67 M110 150 L440 125 M110 150 L440 183 M110 150 L440 241 M110 150 L440 299 M110 150 L440 357 M110 150 L440 415 M110 150 L440 473 M110 230 L440 67 M110 230 L440 125 M110 230 L440 183 M110 230 L440 241 M110 230 L440 299 M110 230 L440 357 M110 230 L440 415 M110 230 L440 473 M110 310 L440 67 M110 310 L440 125 M110 310 L440 183 M110 310 L440 241 M110 310 L440 299 M110 310 L440 357 M110 310 L440 415 M110 310 L440 473 M110 390 L440 67 M110 390 L440 125 M110 390 L440 183 M110 390 L440 241 M110 390 L440 299 M110 390 L440 357 M110 390 L440 415 M110 390 L440 473 M440 67 L770 150 M440 67 L770 230 M440 67 L770 310 M440 67 L770 390 M440 125 L770 150 M440 125 L770 230 M440 125 L770 310 M440 125 L770 390 M440 183 L770 150 M440 183 L770 230 M440 183 L770 310 M440 183 L770 390 M440 241 L770 150 M440 241 L770 230 M440 241 L770 310 M440 241 L770 390 M440 299 L770 150 M440 299 L770 230 M440 299 L770 310 M440 299 L770 390 M440 357 L770 150 M440 357 L770 230 M440 357 L770 310 M440 357 L770 390 M440 415 L770 150 M440 415 L770 230 M440 415 L770 310 M440 415 L770 390 M440 473 L770 150 M440 473 L770 230 M440 473 L770 310 M440 473 L770 390" fill="none" stroke="#C4C4C4" stroke-width="1"/><circle cx="110" cy="150" r="23" fill="#FFFFFF" stroke="#2A1A0E" stroke-width="1.5"/><text class="mono" style="font-size:20px;font-weight:700" x="110" y="157" text-anchor="middle">2</text><circle cx="110" cy="230" r="23" fill="#FFFFFF" stroke="#2A1A0E" stroke-width="1.5"/><text class="mono" style="font-size:20px;font-weight:700" x="110" y="237" text-anchor="middle">−1</text><circle cx="110" cy="310" r="23" fill="#FFFFFF" stroke="#2A1A0E" stroke-width="1.5"/><text class="mono" style="font-size:20px;font-weight:700" x="110" y="317" text-anchor="middle">1</text><circle cx="110" cy="390" r="23" fill="#FFFFFF" stroke="#2A1A0E" stroke-width="1.5"/><text class="mono" style="font-size:20px;font-weight:700" x="110" y="397" text-anchor="middle">3</text><text class="lbl-s" x="275" y="528" text-anchor="middle">× W₁</text></g>
+    <g data-at="1200"><circle cx="440" cy="67" r="23" fill="#2A1A0E" stroke="#2A1A0E" stroke-width="1.5"/><text class="mono" style="font-size:20px;font-weight:700;fill:#FFFFFF" x="440" y="74" text-anchor="middle">3</text><circle cx="440" cy="125" r="23" fill="#2A1A0E" stroke="#2A1A0E" stroke-width="1.5"/><text class="mono" style="font-size:20px;font-weight:700;fill:#FFFFFF" x="440" y="132" text-anchor="middle">5</text><circle cx="440" cy="183" r="23" fill="#F6F6F6" stroke="#2A1A0E" stroke-width="1.5"/><text class="mono" style="font-size:20px;font-weight:700" x="440" y="190" text-anchor="middle">0</text><circle cx="440" cy="241" r="23" fill="#F6F6F6" stroke="#2A1A0E" stroke-width="1.5"/><text class="mono" style="font-size:20px;font-weight:700" x="440" y="248" text-anchor="middle">0</text><circle cx="440" cy="299" r="23" fill="#2A1A0E" stroke="#2A1A0E" stroke-width="1.5"/><text class="mono" style="font-size:20px;font-weight:700;fill:#FFFFFF" x="440" y="306" text-anchor="middle">6</text><circle cx="440" cy="357" r="23" fill="#2A1A0E" stroke="#2A1A0E" stroke-width="1.5"/><text class="mono" style="font-size:20px;font-weight:700;fill:#FFFFFF" x="440" y="364" text-anchor="middle">3</text><circle cx="440" cy="415" r="23" fill="#F6F6F6" stroke="#2A1A0E" stroke-width="1.5"/><text class="mono" style="font-size:20px;font-weight:700" x="440" y="422" text-anchor="middle">0</text><circle cx="440" cy="473" r="23" fill="#F6F6F6" stroke="#2A1A0E" stroke-width="1.5"/><text class="mono" style="font-size:20px;font-weight:700" x="440" y="480" text-anchor="middle">0</text><text class="lbl-s" x="440" y="528" text-anchor="middle">ReLU</text><text class="body-s grey" x="440" y="554" text-anchor="middle">dark: positive, kept. light: not positive, set to 0.</text></g>
+    <g data-at="1900"><circle cx="770" cy="150" r="23" fill="#FFFFFF" stroke="#2A1A0E" stroke-width="1.5"/><text class="mono" style="font-size:20px;font-weight:700" x="770" y="157" text-anchor="middle">8</text><circle cx="770" cy="230" r="23" fill="#FFFFFF" stroke="#2A1A0E" stroke-width="1.5"/><text class="mono" style="font-size:20px;font-weight:700" x="770" y="237" text-anchor="middle">7</text><circle cx="770" cy="310" r="23" fill="#FFFFFF" stroke="#2A1A0E" stroke-width="1.5"/><text class="mono" style="font-size:20px;font-weight:700" x="770" y="317" text-anchor="middle">5</text><circle cx="770" cy="390" r="23" fill="#FFFFFF" stroke="#2A1A0E" stroke-width="1.5"/><text class="mono" style="font-size:20px;font-weight:700" x="770" y="397" text-anchor="middle">−1</text><text class="lbl-s" x="605" y="528" text-anchor="middle">× W₂</text></g>
+    <g data-at="2500"><line class="hair" x1="900" y1="0" x2="900" y2="520"/>
+      <text class="lbl-s" x="930" y="22">THE WHOLE STEP</text>
+      <text class="mono" style="font-size:24px;font-weight:700" x="930" y="64">FFN(x) = max(0, xW₁ + b₁)W₂ + b₂</text>
+      <text class="col" style="font-size:30px" x="930" y="128">Each token alone</text>
+      <text class="body-s"><tspan x="930" y="162">The same weights run on every position</tspan><tspan x="930" y="188">separately. Tokens exchange nothing here;</tspan><tspan x="930" y="214">attention already did that.</tspan></text>
+      <text class="col" style="font-size:30px" x="930" y="272">Wider in the middle</text>
+      <text class="body-s"><tspan x="930" y="306">The hidden layer is larger than the vector:</tspan><tspan x="930" y="332">2,048 numbers inside a 512-number vector in</tspan><tspan x="930" y="358">the original paper.</tspan></text></g>
+    <g data-at="3100"><rect class="hot" x="930" y="382" width="470" height="166"/>
+      <text class="lbl-s redtext" x="952" y="416">WHERE THE PATTERNS LIVE</text>
+      <text class="body-s"><tspan x="952" y="446">W₁ and W₂ are fitted in training. They hold</tspan><tspan x="952" y="472">the patterns that steer each vector toward</tspan><tspan x="952" y="498">next-token scores. Nothing in this step is</tspan><tspan x="952" y="524">specific to language.</tspan></text></g>
+  </svg>
+  <p class="caption e3">Constructed example: a 4-number vector, an 8-number hidden layer, small whole-number weights, biases set to 0; arithmetic checked by hand. The original paper uses 512 and 2,048; later models often swap the ReLU for another activation. Vaswani et al. (2017), §3.3.</p>
+  <aside class="notes"><p>This is the “predictive” side, and it is nothing exotic: two linear steps with a ReLU between. Multiply the token’s vector by a weight matrix to get a wider hidden layer, zero out the negative values, multiply by a second matrix to get back to the original size. Follow one number: the first hidden value is 2×0 + (−1)(−1) + 1×(−1) + 3×1 = 3, and the fourth is 2×1 + (−1)(−1) + 1×(−1) + 3×(−1) = −1, which the ReLU turns into 0.</p><p>Two things to say out loud. The same weights are applied to every token separately, so this layer never lets tokens talk; attention does that. And the weights are what training adjusts. They are where the patterns from the corpus end up, which is why the chapter says this layer adds patterns stored during training. Stacked over many layers, the final vector at the last position is turned into one score per vocabulary token, and those scores are normalized into the distribution that Part 2 builds by hand.</p><p class="why"><strong>Why this moves:</strong> the input vector appears, the edges fan out to a wider hidden layer, then four of the eight hidden nodes go dark where the ReLU zeroed them, and the output narrows back. A static frame shows a network; the sequence shows what each step does to the numbers.</p><p class="flag">Draft note: the weights are constructed, not fitted, and the biases are zero to keep the arithmetic visible. The ReLU and the 512 and 2,048 sizes are the original paper’s (§3.3); many later models use other activations and sizes, and the slide does not claim which a deployed model uses.</p></aside>
+</section>
+
+<!-- 17 · Inside one step -->
+<section class="slide k-diagram" data-title="Inside one prediction step" aria-label="Diagram: inside one prediction step">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 1 · Inside one prediction step</p>
+  <h2 class="t-fig e1">Context mixing ends in one score per token, then a normalization you can build</h2>
+  <svg class="dg" viewBox="0 0 1400 470" role="img" aria-labelledby="c13t c13d" data-reveal>
+    <title id="c13t">The stages of one transformer prediction step</title>
+    <desc id="c13d">Tokens become vectors. Attention lets vectors revise each other by context. A feed-forward layer adds patterns stored in training. Attention and feed-forward repeat across layers. The final position's vector becomes one score per vocabulary token. A highlighted last step normalizes the scores into a distribution, the step Part 2 builds by hand.</desc>
+    <g data-at="0"><rect class="panel" x="0" y="110" width="240" height="220"/><text class="col" style="font-size:30px"><tspan x="22" y="166">Tokens to</tspan><tspan x="22" y="202">vectors</tspan></text>
+      <text class="body-s"><tspan x="22" y="250">Each token</tspan><tspan x="22" y="278">becomes a list</tspan><tspan x="22" y="306">of numbers</tspan></text></g>
+    <g data-at="250"><path class="arrow-ink" d="M240 220 H280"/><path class="head-ink" d="M290 220 L278 213 L278 227 Z"/></g>
+    <g data-at="400"><rect class="panel" x="290" y="110" width="240" height="220"/><text class="col" style="font-size:30px" x="312" y="166">Attention</text>
+      <text class="body-s"><tspan x="312" y="250">Vectors revise</tspan><tspan x="312" y="278">each other by</tspan><tspan x="312" y="306">context</tspan></text></g>
+    <g data-at="650"><path class="arrow-ink" d="M530 220 H570"/><path class="head-ink" d="M580 220 L568 213 L568 227 Z"/></g>
+    <g data-at="800"><rect class="panel" x="580" y="110" width="240" height="220"/><text class="col" style="font-size:30px" x="602" y="166">Feed-forward</text>
+      <text class="body-s"><tspan x="602" y="250">Adds patterns</tspan><tspan x="602" y="278">stored during</tspan><tspan x="602" y="306">training</tspan></text></g>
+    <g data-at="1100"><path class="arrow-ink" d="M700 110 V72 H410 V98"/><path class="head-ink" d="M410 108 L403 96 L417 96 Z"/><text class="lbl-s" x="555" y="60" text-anchor="middle">REPEAT ACROSS LAYERS</text></g>
+    <g data-at="1400"><path class="arrow-ink" d="M820 220 H860"/><path class="head-ink" d="M870 220 L858 213 L858 227 Z"/></g>
+    <g data-at="1550"><rect class="panel" x="870" y="110" width="240" height="220"/><text class="col" style="font-size:30px"><tspan x="892" y="166">Final</tspan><tspan x="892" y="202">position</tspan></text>
+      <text class="body-s"><tspan x="892" y="250">One score per</tspan><tspan x="892" y="278">vocabulary</tspan><tspan x="892" y="306">token</tspan></text></g>
+    <g data-at="1800"><path class="arrow-ink" d="M1110 220 H1150"/><path class="head-ink" d="M1160 220 L1148 213 L1148 227 Z"/></g>
+    <g data-at="1950"><rect class="hot" x="1160" y="110" width="240" height="220"/><text class="col" style="font-size:30px" x="1182" y="166">Normalize</text>
+      <text class="body-s"><tspan x="1182" y="250">Scores become</tspan><tspan x="1182" y="278">a distribution</tspan></text></g>
+    <g data-at="2500"><text class="body-s grey" x="0" y="384">Out of reach at this scale: hundreds of billions of fitted parameters</text>
+      <text class="lbl-s redtext"><tspan x="1160" y="376">PART 2 BUILDS</tspan><tspan x="1160" y="400">THIS BY HAND</tspan></text></g>
+    <g data-at="2800"><text class="body-s" x="0" y="452">Attention is why “bank” after “river” ends up somewhere different from “bank” after “savings.”</text></g>
+  </svg>
+  <p class="caption e3">Conceptual illustration. Architecture: Vaswani et al. (2017), Attention Is All You Need, arXiv:1706.03762.</p>
+  <aside class="notes"><p>The transformer's relevant property here is parallelism: earlier models walked through text one position at a time, while a transformer takes the whole context at once. Everything left of the last box is out of reach at this scale. The last arrow is not.</p><p class="why"><strong>Why this moves:</strong> the stages arrive in processing order, and the repeat loop appears only after the pair it repeats. The highlighted last box lands last, which is where Part 2 picks up.</p></aside>
+</section>
+
+<!-- 18 · Operations, not behavior -->
+<section class="slide k-text" data-title="Researchers designed the operations, not the behavior" aria-label="Operations, not behavior">
+  <div class="rule"></div>
+  <div class="e1"><p class="eyebrow">Chapter 1 · What nobody can read off</p><h2 class="t-text">Researchers designed the operations, not the behavior</h2><div class="bar"></div></div>
+  <ul class="bullets">
+    <li class="e2">What the model does emerges from fitted parameters, so nobody, including its builders, can read off why a particular prediction was made.</li>
+    <li class="e2">“The model decided X because Y” is, without interpretability evidence, a story about a system rather than a measurement of one.</li>
+    <li class="e3">Ask Claude to explain its own answer and you'll get a fluent story. <strong>Treat it as a hypothesis to test</strong>, never as a trace of what happened.</li>
+  </ul>
+  <aside class="notes"><p>This constrains every honest claim you'll make in the course. Explanations from the system under test go in the “propose hypotheses” column of the driver's seat, not the “evidence” column.</p></aside>
+</section>
+
+<!-- 19 · Stochastic parrots -->
+<section class="slide k-diagram" data-title="Stochastic parrots: two halves, one claim this chapter keeps" aria-label="Diagram: the stochastic parrots argument">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 1 · Stochastic parrots</p>
+  <h2 class="t-fig e1">The argument has two halves. Keep them apart.</h2>
+  <svg class="dg e2" viewBox="0 0 1400 560" role="img" aria-labelledby="c15t c15d">
+    <title id="c15t">The conceptual and empirical halves of the stochastic parrots argument</title>
+    <desc id="c15d">Left, the conceptual half from Bender and Koller: meaning relates form to something outside language, which a system trained on form alone cannot reach; critics say this settles by stipulation what should be investigated. Right, the empirical half from Bender, Gebru, McMillan-Major and Shmitchell: training costs, unauditable corpora, and fluency that invites unearned trust; defenders say it stands however the philosophy resolves. A highlighted band states the chapter's claim: ranking a continuation highly is not evidence that it is true.</desc>
+    <rect class="panel" x="0" y="0" width="680" height="370"/><rect class="panel" x="720" y="0" width="680" height="370"/>
+    <text class="lbl" x="36" y="56">THE CONCEPTUAL HALF</text><text class="body-s grey" x="36" y="90">Bender &amp; Koller, ACL 2020</text>
+    <text class="body"><tspan x="36" y="150">Meaning is a relation between form and</tspan><tspan x="36" y="184">something outside language. A system</tspan><tspan x="36" y="218">trained on form alone cannot reach it.</tspan></text>
+    <text class="lbl-s" x="36" y="278">THE CRITICS</text>
+    <text class="body-s"><tspan x="36" y="310">It settles by stipulation what should be</tspan><tspan x="36" y="338">investigated; probing finds internal structure.</tspan></text>
+    <text class="lbl" x="756" y="56">THE EMPIRICAL HALF</text><text class="body-s grey" x="756" y="90">Bender, Gebru, McMillan-Major &amp; Shmitchell, FAccT '21</text>
+    <text class="body"><tspan x="756" y="150">The costs of training at scale, corpora</tspan><tspan x="756" y="184">too large to audit, and fluency that</tspan><tspan x="756" y="218">invites trust it hasn't earned.</tspan></text>
+    <text class="lbl-s" x="756" y="278">THE DEFENDERS</text>
+    <text class="body-s"><tspan x="756" y="310">Internal structure isn't grounded reference;</tspan><tspan x="756" y="338">this half stands however the philosophy resolves.</tspan></text>
+    <rect class="hot" x="0" y="400" width="1400" height="160"/>
+    <text class="lbl redtext" x="32" y="446">THE CLAIM THIS CHAPTER STANDS BEHIND</text>
+    <text class="cardt" x="32" y="500">Ranking a continuation highly is not evidence that it is true.</text>
+    <text class="body-s" x="32" y="540">Not “just autocomplete”: a system that replayed observed sequences wouldn't generalize to unseen strings, and these do.</text>
+  </svg>
+  <p class="caption e3">The course doesn't settle the debate. It needs only the observation that an answer key is not among the transformation's inputs.</p>
+  <aside class="notes"><p>Bender and colleagues' claim, in outline: a language model stitches together sequences of linguistic form according to probabilistic information about how those forms combine, with no access to meaning. Fluency is not comprehension, and the coherence you perceive is supplied largely by you.</p><p>Be wary of the phrase as a conversation-ender meaning “it's just autocomplete”; that is weaker than the paper's claim. You don't need to believe Claude is hollow to check its work, or that it understands to use it. You need a gate before it runs and a check after.</p></aside>
+</section>
+
+<!-- 20 · Section: Part 2 -->
+<section class="slide k-section" data-title="Part two: randomness you can inspect" aria-label="Section: part two">
+  <p class="eyebrow e1">Part two</p>
+  <h2 class="t-section e1">Randomness you can inspect</h2>
+  <p class="sub-section e2">Three outcomes and three numbers: small enough that nothing unexplained can hide.</p>
+  <aside class="notes"><p>Ask the same question twice and the answers differ, but the parameters and architecture didn't change between runs. Something else moved. Part 2 shrinks the system until that moving part is the only thing left in the room.</p></aside>
+</section>
+
+<!-- 21 · The gate -->
+<section class="slide k-diagram" data-title="The gate: write the experiment before you run it" aria-label="Diagram: the gate">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 1 · The gate</p>
+  <h2 class="t-fig e1">Write the experiment down before anything runs</h2>
+  <svg class="dg e2" viewBox="0 0 1400 600" role="img" aria-labelledby="c17t c17d">
+    <title id="c17t">The five parts of the chapter's first gate</title>
+    <desc id="c17d">Design: scores one, two, three; temperatures 0.5, 1 and 2; 1,000 draws with seed 7. Contract: probabilities nonnegative and summing to one, order preserved, equal scores equal, invalid inputs refused, same seed repeats. A wrong version, highlighted: mislabeled probabilities still sum to one, and a generator reseeded every draw can still pass a repeatability test. What failure looks like: one dated sentence written before running. What it may claim: a distribution over three indices and counts of draws, nothing about correctness.</desc>
+    <text class="lbl-s" x="0" y="30">PART OF THE GATE</text><text class="lbl-s" x="320" y="30">WHAT YOU WRITE, BEFORE CLAUDE TOUCHES ANYTHING</text>
+    <line class="ink-line" x1="0" y1="48" x2="1400" y2="48" style="stroke-width:1.5"/>
+    <text class="cap27" x="0" y="110">Design</text>
+    <text class="body-s"><tspan x="320" y="96">Scores [1, 2, 3]; temperatures 0.5, 1 and 2; 1,000 draws with seed 7.</tspan><tspan x="320" y="126">Your choices. No model produced them, and nothing about them is special.</tspan></text>
+    <line class="hair" x1="0" y1="152" x2="1400" y2="152"/>
+    <text class="cap27" x="0" y="210">Contract</text>
+    <text class="body-s"><tspan x="320" y="196">Probabilities nonnegative and summing to one; a larger score never gets a smaller probability;</tspan><tspan x="320" y="226">equal scores, equal probabilities; refuse empty lists, nonfinite scores and T ≤ 0; same seed repeats.</tspan></text>
+    <rect class="hot" x="0" y="254" width="1400" height="100"/>
+    <text class="cap27" x="24" y="312">A wrong version</text>
+    <text class="body-s"><tspan x="320" y="296">Pair the probabilities with the wrong labels and the sum is still one. Reinitialize the generator on</tspan><tspan x="320" y="326">every draw and a repeatability test can still pass. If your tests can't tell, the gate isn't finished.</tspan></text>
+    <text class="cap27"><tspan x="0" y="400">What failure</tspan><tspan x="0" y="432">looks like</tspan></text>
+    <text class="body-s"><tspan x="320" y="400">One sentence describing what you'd see if the program were wrong, dated before you run it.</tspan><tspan x="320" y="430">Written after the output, it describes the output instead of testing your understanding.</tspan></text>
+    <line class="hair" x1="0" y1="458" x2="1400" y2="458"/>
+    <text class="cap27"><tspan x="0" y="512">What it may</tspan><tspan x="0" y="544">claim</tspan></text>
+    <text class="body-s"><tspan x="320" y="512">A distribution over three indices, and counts of draws.</tspan><tspan x="320" y="542">Nothing about whether any outcome is correct.</tspan></text>
+    <line class="hair" x1="0" y1="570" x2="1400" y2="570"/>
+  </svg>
+  <p class="caption e3">Claude can sharpen the gate. It can't write it for you without defeating its purpose: this is your understanding on the record.</p>
+  <aside class="notes"><p>The gate is what you will test Claude's implementation against, so it has to exist before Claude runs. The highlighted row is the one people skip: name a plausible wrong program, and make sure your tests would fail it. Slide 25 runs exactly that check.</p></aside>
+</section>
+
+<!-- 22 · Softmax -->
+<section class="slide k-chart" data-title="Scores become probabilities in four visible steps" aria-label="Chart: the softmax transformation">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 1 · Three scores are not yet three chances</p>
+  <h2 class="t-fig e1">Scores become probabilities in four visible steps, and the order never changes</h2>
+  <svg class="chart" data-viz="softmax" viewBox="0 0 1480 600" role="img" aria-labelledby="v18t v18d">
+    <title id="v18t">Softmax on scores one, two, three at temperature one, step by step</title>
+    <desc id="v18d">Three bars move through four stages. Scores one, two, three. Subtract the maximum, three, to get minus two, minus one, zero. Exponentiate to get 0.135, 0.368 and 1.000, summing to 1.503. Divide by the total to get probabilities 0.090, 0.245 and 0.665, summing to one. The ordering of the three outcomes is the same at every stage.</desc>
+  </svg>
+  <p class="caption e3">Computed in the browser at T = 1; values match the chapter's recorded run (research/worked-examples.json, chapters.01).</p>
+  <aside class="notes"><p>Dividing [1, 2, 3] by its sum would also give numbers that sum to one, but it's a different rule, and it fails on negative scores. We are explaining a particular mechanism: exponentiate score differences, divide by total weight. The exponential turns any finite input into a positive weight; ratios survive normalization.</p><p>Predict the ordering before calculating. Dividing by positive T preserves it, the exponential preserves it, and dividing every weight by the same positive total preserves it. If your implementation ever gives the smallest score the largest probability, you have a reason to suspect an error, without a screenshot to compare against.</p><p class="why"><strong>Why this moves:</strong> the bars change value at every stage but never change rank, and the negative stage makes the point vivid. A static frame of the final probabilities shows the answer, not the invariant.</p></aside>
+</section>
+
+<!-- 23 · Overflow -->
+<section class="slide k-chart" data-title="Subtracting the max changes the weights, not the distribution" aria-label="Chart: overflow and the max subtraction">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 1 · The subtraction that changes nothing important</p>
+  <h2 class="t-fig e1">Subtracting the maximum changes the weights, not the distribution</h2>
+  <svg class="chart" data-viz="overflow" viewBox="0 0 1480 600" role="img" aria-labelledby="v19t v19d">
+    <title id="v19t">Direct and shifted softmax on two equal large scores</title>
+    <desc id="v19d">For scores 1000 and 1000, the direct calculation computes exp of 1000, which this page's JavaScript returns as Infinity; the total is Infinity, and Infinity divided by Infinity is NaN, so the probabilities are not a number. The shifted calculation subtracts the maximum, giving zero and zero, exponentials of one, a total of two, and probabilities of one half each. The common factor exp of minus m over T cancels.</desc>
+  </svg>
+  <p class="caption e3">Evaluated live by this page's JavaScript, which returns Infinity; Python's math.exp(1000) raises OverflowError instead.</p>
+  <aside class="notes"><p>The common factor exp(−m/T) cancels, so we change the intermediate weights, not the intended distribution. After subtracting the maximum, the largest exponent is zero and its exponential is one; the others are no larger than one. The shared offset of 1000 carries no information about relative preference, so it never needed to survive into the weights.</p><p>The lesson's test with [1000, 1000] is evidence for this concrete case, not a proof that every numeric input is handled. Keep the tested claim narrower than the slogan “numerically stable.”</p><p class="why"><strong>Why this moves:</strong> both columns advance line by line, so the audience watches the direct route break at a specific step (the first exponential) while the shifted route carries the same intent through. The failure has a location, and the sequence shows it.</p></aside>
+</section>
+
+<!-- 24 · Temperature -->
+<section class="slide k-chart" data-title="Temperature changes concentration, never order" aria-label="Chart: temperature sweep">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 1 · Temperature</p>
+  <h2 class="t-fig e1">Temperature is a concentration control. It never changes the order.</h2>
+  <svg class="chart" data-viz="temperature" viewBox="0 0 1480 600" role="img" aria-labelledby="v20t v20d">
+    <title id="v20t">Probabilities for scores one, two, three as temperature falls from 2 to 0.5</title>
+    <desc id="v20d">Three bars reshape as temperature falls from 2 through 1 to 0.5. Outcome two, the largest score, rises from 0.506 to 0.665 to 0.867, while outcome zero falls from 0.186 to 0.090 to 0.016. The ratio of outcome two to outcome zero is exp of two over T: 2.72, 7.39, then 54.6. The order of the outcomes never changes.</desc>
+  </svg>
+  <p class="caption e3">Computed in the browser; the three rows match the chapter's recorded table to ten decimal places.</p>
+  <aside class="notes"><p>Normalization cancels out of the ratio between two outcomes: p_i / p_k = exp((z_i − z_k)/T). A smaller positive T makes the exponent larger; a larger T brings the ratio toward one. That explains the temperature effect without a slogan about creativity.</p><p>Before the sweep, ask for two predictions: which temperature gives more probability to outcome one, and which gives more to outcome zero. Predicting only the winner misses most of the experiment, because the winner never changes.</p><p class="why"><strong>Why this moves:</strong> the sweep is continuous, so the audience sees concentration change smoothly while the ranking holds at every intermediate temperature, not just the three in the table.</p></aside>
+</section>
+<!-- 25 · Answer key -->
+<section class="slide k-chart" data-title="Lower temperature, more concentrated, still wrong" aria-label="Chart: a hypothetical answer key">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 1 · Temperature is not a fact checker</p>
+  <h2 class="t-fig e1">Lowering temperature concentrates the choice. It can concentrate it on the wrong answer.</h2>
+  <svg class="chart" data-viz="answerkey" viewBox="0 0 1480 600" role="img" aria-labelledby="v21t v21d">
+    <title id="v21t">Probability of a stipulated correct and wrong outcome as temperature falls</title>
+    <desc id="v21d">Constructed hypothetical in which outcome zero is stipulated correct. As temperature falls from 4 to 0.25, the probability of outcome two, the highest score and a wrong answer, rises toward one, while the probability of the correct outcome falls from 18.6 percent at temperature 2 to 1.6 percent at temperature 0.5.</desc>
+  </svg>
+  <p class="caption e3">Constructed hypothetical: outcome 0 is stipulated correct. Computed in the browser. This is not an observed Claude error.</p>
+  <aside class="notes"><p>The transformation works as designed; the failure is in treating its preference as a truth guarantee. No change in concentration can supply information the program never receives.</p><p>Low temperature is also not the same as choosing the largest score directly: this interface rejects zero rather than switching to a deterministic mode, and it's not a promise about any Claude setting.</p><p class="why"><strong>Why this moves:</strong> the lines draw as temperature falls, so “more concentrated” and “less likely to be right” arrive together as one motion. The red marks land after, naming the cost at the two temperatures the chapter uses.</p></aside>
+</section>
+
+<!-- 26 · Draws -->
+<section class="slide k-chart" data-title="A distribution is a recipe; a sample is what happened" aria-label="Chart: 1,000 recorded draws">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 1 · A distribution is not the sample you saw</p>
+  <h2 class="t-fig e1">A distribution is a recipe. A sample is what happened in one run.</h2>
+  <svg class="chart" data-viz="draws" viewBox="0 0 1480 600" role="img" aria-labelledby="v22t v22d">
+    <title id="v22t">The 1,000 seed-7 draws at temperature one, replayed</title>
+    <desc id="v22d">Recorded draws accumulate into counts for outcomes zero, one and two, ending at 102, 268 and 630 against expected counts of 90.0, 244.7 and 665.2. Beside them, the running share of outcome two wanders and settles at 0.630, below the assigned probability of 0.665.</desc>
+  </svg>
+  <p class="caption e3">Recorded data: the actual 1,000 draws of random.Random(7).choices at T = 1, regenerated on Python 3.12.3. Counts match the chapter's run on 3.14.6.</p>
+  <aside class="notes"><p>The probability function returns a recipe for selection, not a thousand outcomes. An expected count of 665.24 can't be an observed count, because a count is an integer; the program samples rather than rounding.</p><p>Keep both numbers in the report. They answer different questions: what chance was assigned, and what fraction appeared in this sample? Don't look at one gap and pronounce the sampler broken; you first need an acceptance criterion appropriate to the experiment. The returned dictionary also has no key for an outcome never selected, so read missing counts as zero.</p><p>For reference, the other recorded runs: T = 0.5 gives 18 / 133 / 849; T = 2 gives 202 / 329 / 469. I reran all three and they reproduce exactly.</p><p class="why"><strong>Why this moves:</strong> the running share swings widely early and settles late, which a final number can't show. The audience sees that 0.630 is where this seed stopped, not a property of the distribution.</p></aside>
+</section>
+
+<!-- 27 · Repeatable is not true -->
+<section class="slide k-text" data-title="Repeatable is not true" aria-label="Repeatable is not true">
+  <div class="rule"></div>
+  <div class="e1"><p class="eyebrow">Chapter 1 · The seed</p><h2 class="t-text">A result you can reproduce on demand is still only as true as what produced it</h2><div class="bar"></div></div>
+  <ul class="bullets">
+    <li class="e2">The seed lets you return to a particular experiment while debugging. It gives the sample no factual status.</li>
+    <li class="e2">If a fixed sequence keeps selecting a wrong label, <strong>repeatability preserves the mistake</strong>.</li>
+    <li class="e3">Report both numbers: the chance assigned (0.665) and the share that appeared (0.630). Neither is a correctness judgment.</li>
+  </ul>
+  <aside class="notes"><p>This is the fluent wrong answer in miniature. Repeatable, concentrated, and neatly formatted are all properties of the process. True is a property of the claim, and needs an answer key or a source check tied to a meaningful claim.</p></aside>
+</section>
+
+<!-- 28 · First prompts -->
+<section class="slide k-diagram" data-title="First prompts: the same experiment, one floor up" aria-label="Diagram: four first prompts">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 1 · First prompts</p>
+  <h2 class="t-fig e1">Four boring prompts, each isolating one variable</h2>
+  <svg class="dg e2" viewBox="0 0 1400 470" role="img" aria-labelledby="c24t c24d">
+    <title id="c24t">Four first-prompt experiments and what each isolates</title>
+    <desc id="c24d">Prompt 1, same input same output: four fresh conversations, one send each; watch what stays stable and what moves. Prompt 2, shrink the distribution: a one-word answer leaves fewer likely continuations; variation falls but the answer gets no more true. Prompt 3, highlighted, fluency without support: a specific citation and a self-rated confidence; check it yourself, because its maker can't vouch for it. Prompt 4, a reviewer after you reason: give your prediction and ask for its weakest assumption, withholding the verdict.</desc>
+    <g transform="translate(0,0)"><rect class="panel" width="320" height="470"/><text class="lbl-s" x="24" y="48">PROMPT 1</text>
+      <text class="col" style="font-size:28px"><tspan x="24" y="96">Same input,</tspan><tspan x="24" y="132">same output?</tspan></text>
+      <text class="lbl-s" x="24" y="196">ISOLATES</text><text class="body-s"><tspan x="24" y="228">Sampling variation:</tspan><tspan x="24" y="256">four fresh chats,</tspan><tspan x="24" y="284">one send each</tspan></text>
+      <text class="lbl-s" x="24" y="350">WATCH FOR</text><text class="body-s"><tspan x="24" y="382">What stays stable,</tspan><tspan x="24" y="410">what moves: examples,</tspan><tspan x="24" y="438">hedges, clause order</tspan></text></g>
+    <g transform="translate(360,0)"><rect class="panel" width="320" height="470"/><text class="lbl-s" x="24" y="48">PROMPT 2</text>
+      <text class="col" style="font-size:28px"><tspan x="24" y="96">Shrink the</tspan><tspan x="24" y="132">distribution</tspan></text>
+      <text class="lbl-s" x="24" y="196">ISOLATES</text><text class="body-s"><tspan x="24" y="228">A one-word answer</tspan><tspan x="24" y="256">leaves fewer likely</tspan><tspan x="24" y="284">continuations</tspan></text>
+      <text class="lbl-s" x="24" y="350">WATCH FOR</text><text class="body-s"><tspan x="24" y="382">Variation falls.</tspan><tspan x="24" y="410">The answer gets no</tspan><tspan x="24" y="438">more true.</tspan></text></g>
+    <g transform="translate(720,0)"><rect class="hot" width="320" height="470"/><text class="lbl-s redtext" x="24" y="48">PROMPT 3</text>
+      <text class="col" style="font-size:28px"><tspan x="24" y="96">Fluency without</tspan><tspan x="24" y="132">support</tspan></text>
+      <text class="lbl-s" x="24" y="196">ISOLATES</text><text class="body-s"><tspan x="24" y="228">A specific citation,</tspan><tspan x="24" y="256">then a self-rated</tspan><tspan x="24" y="284">confidence</tspan></text>
+      <text class="lbl-s" x="24" y="350">WATCH FOR</text><text class="body-s"><tspan x="24" y="382">Check it yourself:</tspan><tspan x="24" y="410">the process that made</tspan><tspan x="24" y="438">it can't vouch for it</tspan></text></g>
+    <g transform="translate(1080,0)"><rect class="panel" width="320" height="470"/><text class="lbl-s" x="24" y="48">PROMPT 4</text>
+      <text class="col" style="font-size:28px"><tspan x="24" y="96">A reviewer, after</tspan><tspan x="24" y="132">you reason</tspan></text>
+      <text class="lbl-s" x="24" y="196">ISOLATES</text><text class="body-s"><tspan x="24" y="228">Your prediction, then</tspan><tspan x="24" y="256">its weakest</tspan><tspan x="24" y="284">assumption</tspan></text>
+      <text class="lbl-s" x="24" y="350">WATCH FOR</text><text class="body-s"><tspan x="24" y="382">Withhold the verdict.</tspan><tspan x="24" y="410">Ask for the input</tspan><tspan x="24" y="438">that breaks it.</tspan></text></g>
+  </svg>
+  <p class="caption e3">Write the prediction first. Save the transcript with the date and the displayed model label; never substitute a remembered summary.</p>
+  <aside class="notes"><p>The toy has a seed argument; Claude doesn't expose one, so run the comparison you can actually run. For prompt 1, open four separate conversations; sending it four times in one conversation grows the transcript and changes the input.</p><p>Prompt 2 is the closest thing to lowering temperature without a temperature control, and it makes the answer more repeatable and no more true. Prompt 3 is the check the course asks for most often: Claude can't be the independent check on its own citation. Prompt 4 keeps Claude inside your thinking: it challenges; you decide.</p></aside>
+</section>
+
+<!-- 29 · Test grid -->
+<section class="slide k-chart" data-title="Your tests must catch a plausible wrong version" aria-label="Chart: tests against wrong versions">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 1 · Use it: conduct Claude against your gate</p>
+  <h2 class="t-fig e1">A green test suite means nothing until it fails a plausible wrong version</h2>
+  <svg class="chart" data-viz="testgrid" viewBox="0 0 1480 600" role="img" aria-labelledby="v25t v25d">
+    <title id="v25t">Six tests run against a correct implementation and two plausible wrong ones</title>
+    <desc id="v25d">Rows are tests and columns are implementations, run live in the browser. The correct version passes all six tests. The version that pairs probabilities with reversed labels fails only the temperature test. The version that reseeds its generator on every draw passes all six tests, so the gate is not finished. A seventh test, that 1,000 draws use more than one outcome, fails the reseeded version and passes the other two.</desc>
+  </svg>
+  <p class="caption e3">JavaScript ports of each version, tested live in the browser. Tests paraphrase the lesson's six; the seventh is the one the gate was missing.</p>
+  <aside class="notes"><p>This is the third thing to do with Claude Code's implementation: ask it for a deliberately wrong version that still passes your tests, then check by hand whether it does. If it does, your test list was too weak, and you found out cheaply.</p><p>Test definitions used here: (1) |Σp − 1| &lt; 1e-9 for [1, 2, 3]; (2) [1000, 1000] → [0.5, 0.5]; (3) p₂ at T = 0.5 exceeds p₂ at T = 2; (4) two seeded calls return equal counts; (5) T = 0 throws; (6) an infinite score throws; (7) 1,000 draws produce more than one distinct outcome.</p><p class="why"><strong>Why this moves:</strong> the cells evaluate row by row, so the reseeded column fills with passes in front of the audience before the red outline names what that means. The seventh row arrives last as the fix, which is the order you'd discover it in.</p><p class="flag">The lesson's exact test code wasn't in the chapter text; these are paraphrases. Swap in the real assertions if they differ.</p></aside>
+</section>
+
+<!-- 30 · Sign-off -->
+<section class="slide k-diagram" data-title="The sign-off: claim no more than your evidence supports" aria-label="Diagram: the sign-off">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 1 · Ship it</p>
+  <h2 class="t-fig e1">The sign-off claims no more than the record supports</h2>
+  <svg class="dg e2" viewBox="0 0 1400 560" role="img" aria-labelledby="c26t c26d">
+    <title id="c26t">The five fields of the sampling-report sign-off</title>
+    <desc id="c26d">Checked: which properties, by which of your own tests. How: by hand, by a test written before reading the reference, by recomputation, or with Claude's help, saying which parts. Not checked, highlighted as the line an AI-written sign-off never includes: inputs outside your tests, other Python versions, any claim about the correctness of an outcome. Not claiming: that any outcome is true, or that this models a Claude setting. Signed or withheld: name and date, or withheld.</desc>
+    <text class="fn" x="0" y="80">Checked</text>
+    <text class="body-s" x="300" y="80">Which properties, by which of my own tests (name them)</text>
+    <line class="hair" x1="0" y1="116" x2="1400" y2="116"/>
+    <text class="fn" x="0" y="172">How</text>
+    <text class="body-s"><tspan x="300" y="160">By hand, by a test written before reading the reference, by recomputation,</tspan><tspan x="300" y="190">or with Claude's help (say which parts)</tspan></text>
+    <rect class="hot" x="0" y="216" width="1400" height="110"/>
+    <text class="fn" x="24" y="280">Not checked</text>
+    <text class="body-s"><tspan x="300" y="264">Inputs outside my tests; other Python versions;</tspan><tspan x="300" y="294">any claim about the correctness of an outcome</tspan></text>
+    <text class="lbl-s redtext"><tspan x="960" y="264">THE LINE AN AI-WRITTEN</tspan><tspan x="960" y="290">SIGN-OFF NEVER INCLUDES</tspan></text>
+    <text class="fn" x="0" y="384">Not claiming</text>
+    <text class="body-s" x="300" y="384">That any outcome is true, or that this models a Claude setting</text>
+    <line class="hair" x1="0" y1="420" x2="1400" y2="420"/>
+    <text class="fn"><tspan x="0" y="474">Signed or</tspan><tspan x="0" y="504">withheld</tspan></text>
+    <text class="body-s"><tspan x="300" y="474">Name and date, or withheld. If the evidence doesn't support signing,</tspan><tspan x="300" y="504">withholding is an honest result.</tspan></text>
+    <line class="hair" x1="0" y1="540" x2="1400" y2="540"/>
+  </svg>
+  <p class="caption e3">Claude can draft these words in seconds, and the draft will be fluent. Write them from your record.</p>
+  <aside class="notes"><p>The “Not checked” line does the work. The system that wrote an AI-drafted sign-off has no record of what you didn't do, so it can't produce that line honestly.</p><p>Pair this with the reviewer test from the chapter: someone sees the outcome-two count of 849 and asks whether that proves the answer correct. Your report should make the reply easy: 849 is a count of an index selected in a constructed experiment.</p></aside>
+</section>
+
+<!-- 31 · Driver's seat -->
+<section class="slide k-diagram" data-title="The driver's seat: how the work divided" aria-label="Diagram: the driver's seat">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 1 · The driver's seat</p>
+  <h2 class="t-fig e1">The split is by task, and the record has to show it</h2>
+  <svg class="dg e2" viewBox="0 0 1400 600" role="img" aria-labelledby="c27t c27d">
+    <title id="c27t">Five tasks split between Claude and you</title>
+    <desc id="c27d">Arithmetic of a derivation: Claude computes it; you name the assumption the number hides. Writing the contract and test list: Claude challenges it; you write it first. A first implementation: Claude implements it fast; you build your own baseline first and run your tests on its version. Explaining a surprising output: Claude proposes hypotheses; you test each against the code and input. Saying what the result supports: Claude flags an overclaim; you choose the verb and sign.</desc>
+    <text class="lbl-s" x="0" y="30">TASK</text><text class="lbl-s" x="400" y="30">CLAUDE SHOULD</text><text class="lbl-s" x="740" y="30">YOU SHOULD</text><text class="lbl-s" x="1080" y="30">WHY IT STAYS WITH YOU</text>
+    <line class="ink-line" x1="0" y1="48" x2="1400" y2="48" style="stroke-width:1.5"/>
+    <g class="body-s">
+      <text><tspan x="0" y="92">The arithmetic of a derivation</tspan></text>
+      <text><tspan x="400" y="92">Compute it, instantly</tspan><tspan x="400" y="120">and correctly</tspan></text>
+      <text><tspan x="740" y="92">Name the assumption</tspan><tspan x="740" y="120">the number hides</tspan></text>
+      <text><tspan x="1080" y="92">A number doesn't say</tspan><tspan x="1080" y="120">what it assumed</tspan></text>
+      <text><tspan x="0" y="196">Writing the contract</tspan><tspan x="0" y="224">and the test list</tspan></text>
+      <text><tspan x="400" y="196">Challenge it: find the</tspan><tspan x="400" y="224">case you missed</tspan></text>
+      <text><tspan x="740" y="196">Write it, first</tspan></text>
+      <text><tspan x="1080" y="196">The contract is your</tspan><tspan x="1080" y="224">understanding on record</tspan></text>
+      <text><tspan x="0" y="300">A first implementation</tspan><tspan x="0" y="328">from a contract</tspan></text>
+      <text><tspan x="400" y="300">Implement it, fast</tspan></text>
+      <text><tspan x="740" y="300">Build your own baseline,</tspan><tspan x="740" y="328">then test its version</tspan></text>
+      <text><tspan x="1080" y="300">You can't audit what</tspan><tspan x="1080" y="328">you haven't built</tspan></text>
+      <text><tspan x="0" y="404">Explaining a surprising</tspan><tspan x="0" y="432">output</tspan></text>
+      <text><tspan x="400" y="404">Propose hypotheses</tspan></text>
+      <text><tspan x="740" y="404">Test each against the</tspan><tspan x="740" y="432">code and the input</tspan></text>
+      <text><tspan x="1080" y="404">From the system under</tspan><tspan x="1080" y="432">test, it's a story</tspan></text>
+      <text><tspan x="0" y="508">Saying what the result</tspan><tspan x="0" y="536">supports</tspan></text>
+      <text><tspan x="400" y="508">Flag an overclaim</tspan></text>
+      <text><tspan x="740" y="508">Choose the verb, and sign</tspan></text>
+      <text><tspan x="1080" y="508">Your name is on</tspan><tspan x="1080" y="536">the claim</tspan></text>
+    </g>
+    <g><line class="hair" x1="0" y1="152" x2="1400" y2="152"/><line class="hair" x1="0" y1="256" x2="1400" y2="256"/><line class="hair" x1="0" y1="360" x2="1400" y2="360"/><line class="hair" x1="0" y1="464" x2="1400" y2="464"/><line class="hair" x1="0" y1="568" x2="1400" y2="568"/></g>
+  </svg>
+  <p class="caption e3">Record one task you delegated and one judgment you kept. If you can't point to the transcript line or edit that shows each, the split happened only in your head.</p>
+  <aside class="notes"><p><em>Irreducibly Human</em> distinguishes useful offloading from surrendering the foundational capability needed to evaluate the result. That's why the chapter makes you build the small version before you conduct Claude.</p><p>AI should help diagnose errors after your first attempt, suggest boundary cases, run authorized checks, and organize actual results. It should not invent your initial prediction or write a claim that you understood something you haven't explained.</p></aside>
+</section>
+
+<!-- 32 · Synthesis -->
+<section class="slide k-text" data-title="What you can now explain" aria-label="Synthesis">
+  <div class="rule"></div>
+  <div class="e1"><p class="eyebrow">Chapter 1 · What you can now explain</p><h2 class="t-text">The toy isn't a metaphor for the last step of a real model. It is that step, at a scale you can print.</h2><div class="bar"></div></div>
+  <ul class="bullets">
+    <li class="e2">A chatbot is one prediction inside a loop, trained toward observed text and rater approval, ending in the normalization you built by hand.</li>
+    <li class="e2">Temperature changes concentration through a ratio, and a seed makes a run repeatable. Neither supplies any evidence that an outcome is true.</li>
+    <li class="e3">You conducted, checked, and drove: wrote the gate first, refused to let a concentrated result stand in for a true one, and <strong>signed only what the record supports</strong>.</li>
+  </ul>
+  <aside class="notes"><p>The most useful reflection is local: which distinction did you originally collapse? Scores and probabilities? Probabilities and frequencies? Repeatability and truth? Name the input or calculation that separated them again. That's a concrete habit, in place of a generic resolution to be more careful with AI.</p><p>Ungraded practice: the paired lesson's knowledge check, then Assessments 1–11 (warm-up through the misleading green test).</p></aside>
+</section>
+
+<!-- 33 · Closing -->
+<section class="slide k-close" data-title="Stable, repeatable, and still wrong" aria-label="Closing">
+  <p class="t-close e1">Stable, repeatable, and neatly formatted can still say the source says red when it says blue.</p>
+  <p class="p-close e2">Next, Chapter 2: a contract around an answer, and a false statement that satisfies every structural rule in it.</p>
+  <aside class="notes"><p>The sampler can't reject that mismatch because it never receives the source's meaning as a condition to check. Chapter 2 builds required fields, types, source identifiers and an evaluation set, then sends the contract a false statement that passes them. Carry the sampling report forward as the first piece of an evidence trail. The new question: when the program says an answer passed, exactly which obligation did it pass?</p></aside>
+</section>
+</main>
+<div id="chrome" role="toolbar" aria-label="Presentation controls">
+  <button class="nav" id="b-prev" type="button" aria-label="Previous slide">‹</button>
+  <span id="counter" aria-live="polite">01 / 33</span>
+  <button class="nav" id="b-next" type="button" aria-label="Next slide">›</button>
+  <span class="sep" aria-hidden="true"></span>
+  <button id="b-replay" type="button" title="Replay this slide's animation (R)">Replay</button>
+  <button id="b-grid" type="button" aria-pressed="false" title="All slides (G)">Slides</button>
+  <button id="b-notes" type="button" aria-pressed="false" title="Speaker notes (N)">Notes</button>
+  <button id="b-full" type="button" aria-pressed="false" title="Fullscreen (F)">Fullscreen</button>
+</div>
+<div id="d3warn" hidden>Charts need D3, which didn't load. Check the connection and reload.</div>
+</div>
+<aside id="notes" hidden aria-label="Speaker notes">
+  <div class="nh"><span id="n-num"></span><span id="n-title"></span><span id="n-next"></span></div>
+  <div id="n-body"></div>
+</aside>
+<div id="overview" hidden role="dialog" aria-modal="true" aria-labelledby="ov-h">
+  <div class="ovh"><h2 id="ov-h">All slides</h2><button id="ov-close" type="button">Close</button></div>
+  <ol id="ov-grid"></ol>
+</div>
+<script>
+(function(){
+'use strict';
+var SEQ='1120220202012211222220211112122220012212212212222121221202222122222222022221220211021122022222122221111221022222222022222212001120011202211221222201212102212022221212221122222212200112222222111122222202222212122222211122122222102222222111121212222222222021021222122212112222222222222222212221120102221221221222221222112022012202221102112221122200220222020222221121110111212120102212212222222222222201021102221112121222121202221201020011222222212122022222122222222210121222222022222021012122222222201121200122212221212202222112121221222212200221121202212221222222101212112122222222202222102122122121221112212221112111222222220121222111222220022220222221112222222202122111221022212012222211221022212210222122212121121221122212121002222221122022211012212122220222122022200021222122121102222012222122212222211220121002122210122212222221212221111221222122212222011122222212212212111221012111220122211221121222222121022222210222022211221222112220222221212221122211220220212221222222022122212112122020222022';
+var C={red:'#C8102E',ink:'#2A1A0E',n1:'#E3E3E3',n2:'#C4C4C4',n3:'#909090',n4:'#787878',n5:'#545454',tint:'#FBE7EA',sub:'#F6F6F6',white:'#FFFFFF'};
+var VIZ={};window.DECK_VIZ=VIZ;
+function T(sel,ctx,delay,dur,ease){return ctx.anim?sel.transition().delay(delay||0).duration(dur==null?500:dur).ease(ease||d3.easeCubicOut):sel;}
+function fadeIn(sel,ctx,delay,dur){if(ctx.anim){sel.style('opacity',0);}T(sel,ctx,delay,dur==null?500:dur).style('opacity',1);return sel;}
+function drawPath(path,ctx,delay,dur){if(!ctx.anim)return;var len=path.node().getTotalLength();path.attr('stroke-dasharray',len+' '+len).attr('stroke-dashoffset',len).transition().delay(delay||0).duration(dur||1400).ease(d3.easeCubicOut).attr('stroke-dashoffset',0).on('end',function(){d3.select(this).attr('stroke-dasharray',null).attr('stroke-dashoffset',null);});}
+function txt(g,x,y,lines,o){o=o||{};var t=g.append('text').attr('class',o.cls||'ann').attr('x',x).attr('y',y);if(o.anchor)t.attr('text-anchor',o.anchor);if(o.size)t.style('font-size',o.size+'px');if(o.fill)t.style('fill',o.fill);
+  lines.forEach(function(ln,i){var segs=typeof ln==='string'?[[ln]]:(typeof ln[0]==='string'?[ln]:ln);segs.forEach(function(s,j){var sp=t.append('tspan').text(s[0]);if(j===0)sp.attr('x',x).attr('dy',i===0?0:(o.lh||30));if(s[1])sp.style('font-weight',700);if(s[2])sp.style('fill',s[2]);});});return t;}
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function seg(ms,a,b){return Math.max(0,Math.min(1,(ms-a)/(b-a)));}
+function clock(g,ctx,total,frame){if(!ctx.anim){frame(total);return;}frame(0);g.append('rect').attr('width',0).attr('height',0).attr('fill','none').transition().duration(total).ease(d3.easeLinear).tween('clock',function(){return function(t){frame(t*total);};});}
+function softmax(z,Tm){Tm=Tm==null?1:Tm;var m=Math.max.apply(null,z);var w=z.map(function(x){return Math.exp((x-m)/Tm);});var s=w.reduce(function(a,b){return a+b;},0);return w.map(function(x){return x/s;});}
+function headR(x,y){return 'M'+x+' '+y+' L'+(x-12)+' '+(y-7)+' L'+(x-12)+' '+(y+7)+' Z';}
+function arrowR(g,x1,x2,y){g.append('path').attr('class','arrow-ink').attr('d','M'+x1+' '+y+' H'+(x2-10));g.append('path').attr('class','head-ink').attr('d',headR(x2,y));}
+function minus(s){return String(s).replace(/-/g,'\u2212');}
+
+/* ---------- 7 · the loop ---------- */
+VIZ.loop=function(svg,ctx){
+  var g=svg.append('g').attr('class','root');
+  var steps=[
+    {tok:'The',c:[['The',.62],['Paris',.21],['It',.09],['France',.04]]},
+    {tok:' answer',c:[[' capital',.71],[' answer',.18],[' city',.05],[' French',.03]]},
+    {tok:' is',c:[[' is',.86],[' to',.07],[':',.04],[' would',.01]]},
+    {tok:' Paris',c:[[' Paris',.90],[' simple',.03],[' that',.02],[' Lyon',.01]]},
+    {tok:'.',c:[['.',.81],[',',.10],[' (',.03],['!',.01]]}
+  ];
+  var N=steps.length;
+  g.append('text').attr('class','lbl-s').attr('x',0).attr('y',44).text('THE TRANSCRIPT SO FAR');
+  var counter=g.append('text').attr('class','lbl-s').attr('x',600).attr('y',44).attr('text-anchor','end');
+  g.append('rect').attr('class','panel').attr('x',0).attr('y',60).attr('width',600).attr('height',220);
+  g.append('text').attr('class','mono pre').style('font-size','24px').attr('x',24).attr('y',128).text('User: What is the capital of France?');
+  var line=g.append('text').attr('class','mono pre').style('font-size','24px').attr('x',24).attr('y',184);
+  line.append('tspan').text('Assistant:');
+  var toks=steps.map(function(s,i){return line.append('tspan').text(i===0?' '+s.tok:s.tok);});
+  arrowR(g,600,700,170);
+  g.append('text').attr('class','lbl-s').attr('x',650).attr('y',154).attr('text-anchor','middle').text('ALL OF IT');
+  g.append('rect').attr('class','panel-q').attr('x',700).attr('y',100).attr('width',220).attr('height',140);
+  g.append('text').attr('class','col').attr('x',810).attr('y',166).attr('text-anchor','middle').text('Model');
+  g.append('text').attr('class','body-s').attr('x',810).attr('y',204).attr('text-anchor','middle').text('fixed parameters');
+  arrowR(g,920,1000,170);
+  g.append('text').attr('class','lbl-s').attr('x',1000).attr('y',44).text('A PROBABILITY FOR EVERY TOKEN');
+  var rows=[0,1,2,3].map(function(i){var y=78+i*54;
+    return {lab:g.append('text').attr('class','mono pre').style('font-size','22px').attr('x',1000).attr('y',y+22),
+            bar:g.append('rect').attr('x',1140).attr('y',y).attr('height',30).attr('fill',C.n3),
+            val:g.append('text').attr('class','mono').style('font-size','20px').attr('y',y+22)};});
+  g.append('text').attr('class','axis-label').attr('x',1000).attr('y',318).text('\u2026and every other token, each a small share');
+  g.append('path').attr('class','arrow-ink').attr('d','M1240 336 V392 H300 V294');
+  g.append('path').attr('class','head-ink').attr('d','M300 284 L293 296 L307 296 Z');
+  g.append('text').attr('class','lbl-s').attr('x',770).attr('y',380).attr('text-anchor','middle').text('SAMPLE ONE, APPEND, REPEAT');
+  var note=txt(g,1000,438,[[['Sampled the second choice,',1]],'not the top one. That is where','two runs start to differ.'],{size:20,lh:27});
+  var fin=g.append('g');
+  fin.append('text').attr('class','lbl').style('fill',C.red).attr('x',0).attr('y',500).text('NO STEP CONSULTS A SOURCE OR AN ANSWER KEY');
+  fin.append('text').attr('class','body-s').attr('x',0).attr('y',536).text('Nothing in the loop reads a document or checks whether the growing text is true.');
+  var T0=600,D=1150,END=T0+N*D,TOTAL=END+900;
+  function frame(ms){
+    var k,u;
+    if(ms<T0){k=0;u=-1;}else if(ms>=END){k=N-1;u=D;}else{k=Math.floor((ms-T0)/D);u=ms-T0-k*D;}
+    var cur=steps[k].c,prev=k>0?steps[k-1].c:null,e=u<0?0:d3.easeCubicOut(Math.min(1,u/350));
+    rows.forEach(function(r,i){var p=cur[i][1],p0=prev?prev[i][1]:0,v=p0+(p-p0)*e;
+      var sel=u>=500&&cur[i][0]===steps[k].tok;
+      r.lab.text('\u201c'+cur[i][0]+'\u201d').style('font-weight',sel?700:400);
+      r.bar.attr('width',Math.max(0,v*280)).attr('fill',sel?C.ink:C.n3);
+      r.val.attr('x',1140+v*280+10).text(v.toFixed(2));});
+    toks.forEach(function(t,j){var op=ms<T0?0:(j<k?1:(j===k?seg(u,720,920):0));t.attr('fill-opacity',op).style('font-weight',(j===k&&u>=720&&ms<END)?700:400);});
+    counter.text('STEP '+(k+1)+' OF '+N);
+    note.style('opacity',(k===1&&u>=500&&ms<END)?1:0);
+    fin.style('opacity',ctx.anim?seg(ms,END+150,END+650):1);
+  }
+  clock(g,ctx,TOTAL,frame);
+};
+
+/* ---------- 9 · the transcript ---------- */
+VIZ.transcript=function(svg,ctx){
+  var g=svg.append('g').attr('class','root');
+  var L=[
+    {t:'System: You are a careful assistant. Cite the',turn:0},
+    {t:'        provided source or say you do not know.',turn:0},
+    {t:'User: What does the attached policy say about',turn:0},
+    {t:'      late submissions?',turn:0},
+    {t:'Assistant:',turn:0,reply:' The policy allows two late days.',rturn:1},
+    {t:'User: And after the second day?',turn:1},
+    {t:'Assistant:',turn:1,reply:' It is not accepted.',rturn:2},
+    {t:'User: Do weekends count?',turn:2},
+    {t:'Assistant:',turn:2}
+  ];
+  var s0='System: You are a careful assistant. Cite the provided source or say you do not know.\nUser: What does the attached policy say about late submissions?\nAssistant:';
+  var s1=s0+' The policy allows two late days.\nUser: And after the second day?\nAssistant:';
+  var s2=s1+' It is not accepted.\nUser: Do weekends count?\nAssistant:';
+  var lens=[s0.length,s1.length,s2.length];
+  function ly(i){return 100+i*46;}
+  g.append('text').attr('class','lbl-s').attr('x',0).attr('y',36).text('THE DOCUMENT');
+  var bl=g.append('text').attr('class','lbl-s').attr('x',780).attr('y',36).attr('text-anchor','end');
+  g.append('rect').attr('class','panel').attr('x',0).attr('y',50).attr('width',780).attr('height',500);
+  var lines=L.map(function(l,i){var t=g.append('text').attr('class','mono pre').style('font-size','20px').attr('x',24).attr('y',ly(i));
+    var a=t.append('tspan').text(l.t);var r=l.reply?t.append('tspan').text(l.reply):null;return {t:t,a:a,r:r};});
+  var bracket=g.append('rect').attr('x',8).attr('y',64).attr('width',764).attr('fill','none').attr('stroke',C.ink).attr('stroke-width',1.5).attr('stroke-dasharray','6 6');
+  var sys=g.append('g');
+  sys.append('rect').attr('x',14).attr('y',76).attr('width',600).attr('height',86).attr('fill','none').attr('stroke',C.red).attr('stroke-width',2.5);
+  sys.append('text').attr('class','lbl-s').style('fill',C.red).attr('x',632).attr('y',104).text('A REQUEST,');
+  sys.append('text').attr('class','lbl-s').style('fill',C.red).attr('x',632).attr('y',128).text('NOT A GATE');
+  var bottoms=[ly(4)+18,ly(6)+18,ly(8)+18];
+  g.append('text').attr('class','axis-label').attr('x',880).attr('y',36).text('Characters sent to the model');
+  var y=d3.scaleLinear().domain([0,320]).range([520,90]);
+  g.append('g').attr('transform','translate(880,0)').call(d3.axisLeft(y).tickValues([0,100,200,300]).tickSize(-560).tickPadding(12));
+  var bx=[930,1110,1290],bars=[],vals=[];
+  for(var b=0;b<3;b++){
+    bars.push(g.append('rect').attr('x',bx[b]).attr('width',120).attr('fill',C.n3));
+    vals.push(g.append('text').attr('class','val').attr('x',bx[b]+60).attr('text-anchor','middle').text(lens[b]));
+    g.append('text').attr('class','cat').attr('x',bx[b]+60).attr('y',556).attr('text-anchor','middle').text('Turn '+(b+1));
+  }
+  var memo=txt(g,880,592,[[['Memory',1],[' is the string getting longer.']]]);
+  var TOTAL=6300,bt=[900,2600,4300];
+  function frame(ms){
+    lines.forEach(function(l,i){var st=L[i].turn===0?i*120:(L[i].turn===1?2200+(i-5)*120:3900+(i-7)*120);l.t.style('opacity',seg(ms,st,st+200));
+      if(l.r){var rs=L[i].rturn===1?1900:3600;l.r.attr('fill-opacity',seg(ms,rs,rs+250));}});
+    var k=ms<bt[1]?0:(ms<bt[2]?1:2);
+    var h0=k===0?bottoms[0]:d3.interpolateNumber(bottoms[k-1],bottoms[k])(d3.easeCubicInOut(seg(ms,bt[k],bt[k]+400)));
+    bracket.attr('height',h0-64).style('opacity',seg(ms,bt[0],bt[0]+200));
+    bl.text('SENT TO THE MODEL: TURN '+(k+1)).style('opacity',seg(ms,bt[0],bt[0]+200));
+    for(var b=0;b<3;b++){var e=d3.easeCubicOut(seg(ms,bt[b]+100,bt[b]+700));var v=lens[b]*e;bars[b].attr('y',y(v)).attr('height',y(0)-y(v));vals[b].attr('y',y(v)-14).style('opacity',seg(ms,bt[b]+700,bt[b]+900));}
+    sys.style('opacity',seg(ms,5300,5700));memo.style('opacity',seg(ms,5600,6000));
+  }
+  clock(g,ctx,TOTAL,frame);
+};
+
+/* ---------- 11 · training nudge ---------- */
+VIZ.nudge=function(svg,ctx){
+  var g=svg.append('g').attr('class','root');
+  var toks=[' brain',' potential',' time',' income'],z=[0.1,0.5,0.0,-0.4],eta=1,S=6,P=[softmax(z)],s,i;
+  for(s=0;s<S;s++){var p=softmax(z);z=z.map(function(v,j){return v-eta*(p[j]-(j===0?1:0));});P.push(softmax(z));}
+  g.append('text').attr('class','mono pre').style('font-size','26px').attr('x',0).attr('y',44).text('Context: \u201cHumans use only 10% of their\u201d');
+  var rows=toks.map(function(t,j){var y=96+j*84;
+    var lab=g.append('text').attr('class','mono pre').style('font-size','24px').attr('x',0).attr('y',y+27).text('\u201c'+t+'\u201d');
+    var bar=g.append('rect').attr('x',220).attr('y',y).attr('height',38).attr('fill',j===0?C.red:C.n3);
+    var val=g.append('text').attr('class','mono').style('font-size','24px').style('font-weight',700).attr('y',y+28);
+    if(j===0)g.append('text').attr('class','ann').style('font-size','19px').style('fill',C.red).attr('x',220).attr('y',y+66).text('what the corpus did next');
+    return {bar:bar,val:val};});
+  var rx=980;
+  g.append('text').attr('class','lbl-s').attr('x',rx).attr('y',120).text('ONE TRAINING STEP');
+  g.append('text').attr('class','body-s').attr('x',rx).attr('y',164).text('y = the token that actually followed');
+  g.append('text').attr('class','mono').style('font-size','30px').style('font-weight',700).attr('x',rx).attr('y',218).text('z \u2190 z \u2212 \u03b7 (p \u2212 y)');
+  g.append('text').attr('class','body-s grey').attr('x',rx).attr('y',254).text('\u03b7 = 1, the learning rate');
+  var stepT=g.append('text').attr('class','val').attr('x',rx).attr('y',330);
+  var pT=g.append('text').attr('class','mono').style('font-size','24px').attr('x',rx).attr('y',372);
+  var fin=txt(g,0,480,[[['The update reads one thing: the token that followed.',1]],'Whether the finished sentence is true never enters the calculation.']);
+  var T0=700,D=700,TOTAL=T0+S*D+900;
+  function frame(ms){
+    var k=ms<T0?0:Math.min(S,Math.floor((ms-T0)/D)+1),u=ms-T0-(k-1)*D;
+    var a=k===0?P[0]:P[k-1],b=P[k],e=k===0?1:d3.easeCubicOut(Math.min(1,u/400));
+    if(ms>=T0+S*D){a=P[S];b=P[S];e=1;}
+    rows.forEach(function(r,j){var v=a[j]+(b[j]-a[j])*e;r.bar.attr('width',v*640);r.val.attr('x',220+v*640+12).text(v.toFixed(2));});
+    stepT.text('step '+k+' of '+S);pT.text('P(\u201c brain\u201d) = '+(a[0]+(b[0]-a[0])*e).toFixed(2));
+    fin.style('opacity',ctx.anim?seg(ms,T0+S*D+100,T0+S*D+600):1);
+  }
+  clock(g,ctx,TOTAL,frame);
+};
+
+/* ---------- 12 · scale ---------- */
+VIZ.scale=function(svg,ctx){
+  var g=svg.append('g').attr('class','root');
+  var YEAR=365.25*24*3600,words=300e9*0.75;
+  var rates=[150,200,250],yrs=rates.map(function(w){return Math.round(words/w/60/(365.25*24));});
+  var y=d3.scaleLinear().domain([0,3000]).range([470,90]);
+  g.append('text').attr('class','axis-label').attr('x',0).attr('y',40).text('Years to read ~300B tokens, nonstop');
+  g.append('g').attr('transform','translate(76,0)').call(d3.axisLeft(y).tickValues([0,1000,2000,3000]).tickFormat(d3.format(',')).tickSize(-464).tickPadding(12));
+  var cx=[146,312,478];
+  rates.forEach(function(r,i){
+    var b=g.append('rect').attr('x',cx[i]-55).attr('width',110).attr('fill',C.n3);
+    if(ctx.anim){b.attr('y',y(0)).attr('height',0).transition().delay(i*250).duration(700).ease(d3.easeCubicOut).attr('y',y(yrs[i])).attr('height',y(0)-y(yrs[i]));}else b.attr('y',y(yrs[i])).attr('height',y(0)-y(yrs[i]));
+    var v=g.append('text').attr('class','val').attr('x',cx[i]).attr('y',y(yrs[i])-14).attr('text-anchor','middle').text(d3.format(',')(yrs[i]));
+    fadeIn(v,ctx,i*250+700,400);
+    g.append('text').attr('class','cat').attr('x',cx[i]).attr('y',504).attr('text-anchor','middle').text(r+' wpm');
+  });
+  var sp=g.append('g');
+  sp.append('path').attr('d','M548 '+y(yrs[0])+' H562 V'+y(yrs[2])+' H548').attr('fill','none').attr('stroke',C.red).attr('stroke-width',2.5);
+  sp.append('text').attr('class','val').style('fill',C.red).attr('x',574).attr('y',y((yrs[0]+yrs[2])/2)).text(d3.format(',')(yrs[0]-yrs[2])+' yrs');
+  txt(sp,574,y((yrs[0]+yrs[2])/2)+30,['from one unstated','reading rate'],{size:20,lh:26});
+  fadeIn(sp,ctx,1400,500);
+  txt(g,0,560,['300B tokens \u00d7 0.75 words per token = 225 billion words'],{size:20});
+  // right: compute
+  var ops=3.14e23,rate=1e9,yr1=ops/rate/YEAR,ops100=100e6*YEAR*rate;
+  var x=d3.scaleLog().domain([1e6,1e9]).range([850,1440]);
+  g.append('text').attr('class','axis-label').attr('x',820).attr('y',40).text('Years to do the compute by hand at 10\u2079 operations per second (log scale)');
+  [1e6,1e7,1e8,1e9].forEach(function(t,i){g.append('line').attr('x1',x(t)).attr('x2',x(t)).attr('y1',90).attr('y2',480).attr('stroke',C.n1);
+    g.append('text').attr('class','mono').style('font-size','17px').style('fill',C.n5).attr('x',x(t)).attr('y',508).attr('text-anchor','middle').text(['1M','10M','100M','1B'][i]);});
+  g.append('line').attr('x1',850).attr('x2',1440).attr('y1',480).attr('y2',480).attr('stroke',C.n4).attr('stroke-width',1.5);
+  var x1=x(yr1),x2=x(100e6);
+  var d1=g.append('g');
+  d1.append('circle').attr('cx',x1).attr('cy',330).attr('r',10).attr('fill',C.ink);
+  d1.append('line').attr('x1',x1).attr('x2',x1).attr('y1',292).attr('y2',318).attr('stroke',C.n4);
+  txt(d1,x1-110,214,[[['GPT-3, reported',1]],'3.14 \u00d7 10\u00b2\u00b3 operations'],{size:20,lh:26});
+  d1.append('text').attr('class','val').attr('x',x1-110).attr('y',282).text((yr1/1e6).toFixed(2)+'M yrs');
+  var d2=g.append('g');
+  d2.append('circle').attr('cx',x2).attr('cy',330).attr('r',10).attr('fill',C.white).attr('stroke',C.ink).attr('stroke-width',3);
+  d2.append('line').attr('x1',x2).attr('x2',x2).attr('y1',176).attr('y2',318).attr('stroke',C.n4);
+  txt(d2,x2-60,118,[[['\u201cOver 100 million years\u201d',1]],'needs \u2248 '+(ops100/1e24).toFixed(2)+' \u00d7 10\u00b2\u2074 operations'],{size:20,lh:26});
+  var br=g.append('g');
+  br.append('path').attr('d','M'+x1+' 352 V368 H'+x2+' V352').attr('fill','none').attr('stroke',C.red).attr('stroke-width',2.5);
+  txt(br,(x1+x2)/2,398,[[['\u2248'+Math.round(ops100/ops)+'\u00d7: a different claim',1,C.red]],'about a different model'],{anchor:'middle',size:20,lh:26});
+  fadeIn(d1,ctx,2000,500);fadeIn(d2,ctx,2500,500);fadeIn(br,ctx,3000,500);
+};
+
+/* ---------- 18 · softmax steps ---------- */
+VIZ.softmax=function(svg,ctx){
+  var g=svg.append('g').attr('class','root');
+  var z=[1,2,3],m=3,w=z.map(function(v){return Math.exp(v-m);}),tot=w.reduce(function(a,b){return a+b;},0),p=w.map(function(v){return v/tot;});
+  var st=[{n:'Scores',v:z,f:function(v){return minus(Math.round(v));},s:'[1, 2, 3]'},
+          {n:'Subtract the max, 3',v:z.map(function(v){return v-m;}),f:function(v){return minus(Math.round(v));},s:'[\u22122, \u22121, 0]'},
+          {n:'Exponentiate',v:w,f:function(v){return v.toFixed(3);},s:'['+w.map(function(v){return v.toFixed(3);}).join(', ')+']  sum '+tot.toFixed(3)},
+          {n:'Divide by the total',v:p,f:function(v){return v.toFixed(3);},s:'['+p.map(function(v){return v.toFixed(3);}).join(', ')+']  sum '+p.reduce(function(a,b){return a+b;},0).toFixed(3)}];
+  var y=d3.scaleLinear().domain([-2.4,3.4]).range([520,70]);
+  g.append('g').attr('transform','translate(80,0)').call(d3.axisLeft(y).tickValues([-2,-1,0,1,2,3]).tickFormat(function(v){return minus(v);}).tickSize(-680).tickPadding(12));
+  g.append('line').attr('x1',80).attr('x2',760).attr('y1',y(0)).attr('y2',y(0)).attr('stroke',C.ink).attr('stroke-width',1.5);
+  var xs=[220,420,620];
+  var bars=xs.map(function(x){return g.append('rect').attr('x',x-60).attr('width',120).attr('fill',C.ink);});
+  var vals=xs.map(function(x){return g.append('text').attr('class','mono').style('font-size','24px').style('font-weight',700).attr('x',x).attr('text-anchor','middle');});
+  xs.forEach(function(x,i){g.append('text').attr('class','cat').style('font-size','22px').attr('x',x).attr('y',572).attr('text-anchor','middle').text('Outcome '+i);});
+  var rows=st.map(function(s,k){var yy=110+k*112,r=g.append('g');
+    r.append('text').attr('class','lbl-s').attr('x',860).attr('y',yy).text('STEP '+(k+1));
+    var n=r.append('text').attr('class','cardt').style('font-size','28px').attr('x',860).attr('y',yy+36).text(s.n);
+    var v=r.append('text').attr('class','mono').style('font-size','21px').attr('x',860).attr('y',yy+70).text(s.s);
+    return {n:n,v:v};});
+  var fin=g.append('text').attr('class','ann').style('font-weight',700).attr('x',100).attr('y',44).text('Same order at every step: outcome 0 < outcome 1 < outcome 2.');
+  var T0=500,D=1400,TOTAL=T0+3*D+700+700;
+  function frame(ms){
+    var k=ms<T0+D?0:Math.min(3,Math.floor((ms-T0)/D));var a=k===0?st[0].v:st[k-1].v,b=st[k].v;
+    var e=k===0?1:d3.easeCubicInOut(seg(ms,T0+k*D,T0+k*D+700));
+    xs.forEach(function(x,i){var v=a[i]+(b[i]-a[i])*e,y0=y(0),yv=y(v);
+      bars[i].attr('y',Math.min(y0,yv)).attr('height',Math.max(1,Math.abs(yv-y0)));
+      vals[i].attr('y',v>=0?yv-12:yv+30).text(st[k].f(v));});
+    rows.forEach(function(r,j){var state=j<k?'past':(j===k?'cur':'next');
+      r.n.style('fill',state==='next'?C.n2:C.ink).style('font-weight',state==='cur'?700:400);r.v.style('fill',state==='next'?C.n2:(state==='cur'?C.ink:C.n5));});
+    fin.style('opacity',ctx.anim?seg(ms,T0+3*D+800,T0+3*D+1200):1);
+  }
+  clock(g,ctx,TOTAL,frame);
+};
+
+/* ---------- 19 · overflow ---------- */
+VIZ.overflow=function(svg,ctx){
+  var g=svg.append('g').attr('class','root');
+  var big=Math.exp(1000),tot=big+big,q=big/tot;
+  var sh=softmax([1000,1000]);
+  g.append('rect').attr('class','panel').attr('x',0).attr('y',0).attr('width',700).attr('height',470);
+  g.append('rect').attr('class','panel').attr('x',780).attr('y',0).attr('width',700).attr('height',470);
+  g.append('text').attr('class','lbl').attr('x',32).attr('y',52).text('DIRECT');
+  g.append('text').attr('class','mono').style('font-size','22px').attr('x',32).attr('y',92).text('exp(z) / \u03a3 exp(z)');
+  g.append('text').attr('class','lbl').attr('x',812).attr('y',52).text('SHIFTED');
+  g.append('text').attr('class','mono').style('font-size','22px').attr('x',812).attr('y',92).text('exp(z \u2212 max) / \u03a3 exp(z \u2212 max)');
+  var L=['z = [1000, 1000]','exp(1000) = '+big,'total = '+tot,big+' / '+tot+' = '+q,'p = ['+q+', '+q+']'];
+  var R=['z \u2212 max = [0, 0]','exp(0) = '+Math.exp(0),'total = 1 + 1 = '+(1+1),'1 / 2 = '+(1/2),'p = ['+sh[0]+', '+sh[1]+']'];
+  for(var i=0;i<5;i++){
+    var yy=170+i*62,last=i===4;
+    var a=g.append('text').attr('class','mono').style('font-size','24px').attr('x',32).attr('y',yy).text(L[i]);
+    var b=g.append('text').attr('class','mono').style('font-size','24px').attr('x',812).attr('y',yy).text(R[i]);
+    if(last){a.style('fill',C.red).style('font-weight',700);b.style('font-weight',700);}
+    fadeIn(a,ctx,300+i*700,300);fadeIn(b,ctx,300+i*700,300);
+  }
+  var f=g.append('g');
+  f.append('text').attr('class','mono').style('font-size','22px').attr('x',0).attr('y',530).text('exp((z\u1d62 \u2212 m)/T) / \u03a3\u2c7c exp((z\u2c7c \u2212 m)/T)  =  exp(z\u1d62/T) / \u03a3\u2c7c exp(z\u2c7c/T)');
+  f.append('text').attr('class','body-s').attr('x',0).attr('y',572).text('The factor exp(\u2212m/T) appears above and below the line, so it cancels. The large shared offset never carried any preference.');
+  fadeIn(f,ctx,3900,500);
+};
+
+/* ---------- 20 · temperature sweep ---------- */
+VIZ.temperature=function(svg,ctx){
+  var g=svg.append('g').attr('class','root');
+  var z=[1,2,3];
+  var y=d3.scaleLinear().domain([0,1]).range([500,70]);
+  g.append('g').attr('transform','translate(70,0)').call(d3.axisLeft(y).tickValues([0,.25,.5,.75,1]).tickFormat(d3.format('.2f')).tickSize(-630).tickPadding(12));
+  g.append('text').attr('class','axis-label').attr('x',0).attr('y',36).text('Probability');
+  var xs=[190,390,590];
+  var bars=xs.map(function(x){return g.append('rect').attr('x',x-65).attr('width',130).attr('fill',C.ink);});
+  var vals=xs.map(function(x){return g.append('text').attr('class','mono').style('font-size','26px').style('font-weight',700).attr('x',x).attr('text-anchor','middle');});
+  xs.forEach(function(x,i){g.append('text').attr('class','cat').style('font-size','22px').attr('x',x).attr('y',536).attr('text-anchor','middle').text('Outcome '+i);
+    g.append('text').attr('class','axis-label').attr('x',x).attr('y',562).attr('text-anchor','middle').text('score '+z[i]);});
+  var rx=800;
+  var tT=g.append('text').attr('class','val').attr('x',rx).attr('y',100);
+  g.append('text').attr('class','mono').style('font-size','22px').attr('x',rx).attr('y',160).text('p\u2082 / p\u2080 = exp((3 \u2212 1) / T)');
+  var rT=g.append('text').attr('class','mono').style('font-size','26px').style('font-weight',700).attr('x',rx).attr('y',204);
+  var cols=[rx,rx+150,rx+320,rx+490];
+  ['T','OUTCOME 0','OUTCOME 1','OUTCOME 2'].forEach(function(h,i){g.append('text').attr('class','lbl-s').attr('x',cols[i]).attr('y',284).text(h);});
+  g.append('line').attr('x1',rx).attr('x2',1480).attr('y1',298).attr('y2',298).attr('stroke',C.ink).attr('stroke-width',1.5);
+  var Ts=[2,1,0.5],rowG=Ts.map(function(t,k){var r=g.append('g'),pp=softmax(z,t);
+    r.append('text').attr('class','mono').style('font-size','22px').attr('x',cols[0]).attr('y',338+k*44).text(t.toFixed(1));
+    pp.forEach(function(v,i){r.append('text').attr('class','mono').style('font-size','22px').attr('x',cols[i+1]).attr('y',338+k*44).text(v.toFixed(4));});return r;});
+  var fin=txt(g,rx,500,[[['Same order at every temperature.',1]],'Only the concentration moved.']);
+  var e=d3.easeCubicInOut,TOTAL=5000;
+  function Tat(ms){if(ms<900)return 2;if(ms<2100)return 2*Math.pow(0.5,e(seg(ms,900,2100)));if(ms<2900)return 1;if(ms<4100)return Math.pow(0.5,e(seg(ms,2900,4100)));return 0.5;}
+  function frame(ms){
+    var t=Tat(ms),pp=softmax(z,t);
+    xs.forEach(function(x,i){bars[i].attr('y',y(pp[i])).attr('height',y(0)-y(pp[i]));vals[i].attr('y',y(pp[i])-14).text(pp[i].toFixed(3));});
+    tT.text('T = '+t.toFixed(2));rT.text('= '+Math.exp(2/t).toFixed(2));
+    rowG[0].style('opacity',ctx.anim?seg(ms,200,500):1);rowG[1].style('opacity',ctx.anim?seg(ms,2100,2400):1);rowG[2].style('opacity',ctx.anim?seg(ms,4100,4400):1);
+    fin.style('opacity',ctx.anim?seg(ms,4400,4800):1);
+  }
+  clock(g,ctx,TOTAL,frame);
+};
+
+/* ---------- 21 · hypothetical answer key ---------- */
+VIZ.answerkey=function(svg,ctx){
+  var g=svg.append('g').attr('class','root');
+  var W=1480,H=600,m={t:56,r:330,b:70,l:100},z=[1,2,3];
+  var x=d3.scaleLog().domain([4,0.25]).range([m.l,W-m.r]),y=d3.scaleLinear().domain([0,1]).range([H-m.b,m.t]);
+  g.append('g').attr('transform','translate('+m.l+',0)').call(d3.axisLeft(y).tickValues([0,.25,.5,.75,1]).tickFormat(d3.format('.0%')).tickSize(-(W-m.l-m.r)).tickPadding(14));
+  g.append('g').attr('transform','translate(0,'+(H-m.b)+')').call(d3.axisBottom(x).tickValues([4,2,1,0.5,0.25]).tickFormat(function(v){return v;}).tickSize(0).tickPadding(16));
+  g.append('text').attr('class','axis-label').attr('x',10).attr('y',22).text('Share of selections');
+  g.append('text').attr('class','axis-label').attr('x',W-m.r).attr('y',H-8).attr('text-anchor','end').text('Temperature (log scale), lowered left to right');
+  var Ts=d3.range(0,121).map(function(i){return 4*Math.pow(0.25/4,i/120);});
+  var ln=function(k){return d3.line().x(function(t){return x(t);}).y(function(t){return y(softmax(z,t)[k]);});};
+  var pw=g.append('path').datum(Ts).attr('fill','none').attr('stroke',C.ink).attr('stroke-width',3.5).attr('d',ln(2));
+  var pc=g.append('path').datum(Ts).attr('fill','none').attr('stroke',C.n4).attr('stroke-width',3.5).attr('d',ln(0));
+  var lab=g.append('g');
+  txt(lab,m.l+12,y(softmax(z,4)[2])-18,[[['Outcome 2',1],[': highest score, a wrong answer']]],{size:20});
+  txt(lab,m.l+12,y(softmax(z,4)[0])-16,[[['Outcome 0',1,C.n5],[': stipulated correct',0,C.n5]]],{size:20});
+  fadeIn(lab,ctx,0,400);
+  drawPath(pw,ctx,0,1400);drawPath(pc,ctx,0,1400);
+  var a=softmax(z,2)[0],b=softmax(z,0.5)[0],w5=softmax(z,0.5)[2];
+  var fail=g.append('g');
+  fail.append('line').attr('x1',x(0.5)).attr('x2',x(0.5)).attr('y1',y(w5)).attr('y2',y(b)).attr('stroke',C.red).attr('stroke-width',3).attr('stroke-dasharray','2 7').attr('stroke-linecap','round');
+  [[2,a],[0.5,b]].forEach(function(d){fail.append('circle').attr('cx',x(d[0])).attr('cy',y(d[1])).attr('r',8).attr('fill',C.red);});
+  fadeIn(fail,ctx,1500,500);
+  var ann=g.append('g');
+  txt(ann,x(2)+14,y(a)-18,[[[(a*100).toFixed(1)+'% ',1,C.red],['correct at T = 2']]],{size:20});
+  txt(ann,x(0.5)+16,y(b)-16,[[[(b*100).toFixed(1)+'% ',1,C.red],['correct at T = 0.5']]],{size:20});
+  txt(ann,W-m.r+28,y(0.62),[[[(w5*100).toFixed(1)+'% of selections',1]],'go to a wrong answer','at T = 0.5. Nothing','in the transformation','could have known.']);
+  fadeIn(ann,ctx,1900,500);
+};
+
+/* ---------- 22 · recorded draws ---------- */
+VIZ.draws=function(svg,ctx){
+  var g=svg.append('g').attr('class','root');
+  var n=SEQ.length,cum=[[0,0,0]],i;
+  for(i=0;i<n;i++){var c=cum[i].slice();c[+SEQ[i]]++;cum.push(c);}
+  var prob=softmax([1,2,3]),expd=prob.map(function(v){return v*n;});
+  var y=d3.scaleLinear().domain([0,700]).range([490,80]);
+  g.append('text').attr('class','axis-label').attr('x',0).attr('y',30).text('Count so far');
+  g.append('g').attr('transform','translate(50,0)').call(d3.axisLeft(y).tickValues([0,200,400,600]).tickSize(-500).tickPadding(10));
+  var counter=g.append('text').attr('class','lbl-s').attr('x',550).attr('y',30).attr('text-anchor','end');
+  var cx=[130,300,470];
+  var bars=cx.map(function(x){return g.append('rect').attr('x',x-55).attr('width',110).attr('fill',C.n3);});
+  var vals=cx.map(function(x){return g.append('text').attr('class','mono').style('font-size','26px').style('font-weight',700).attr('x',x).attr('text-anchor','middle');});
+  cx.forEach(function(x,k){
+    g.append('line').attr('x1',x-66).attr('x2',x+66).attr('y1',y(expd[k])).attr('y2',y(expd[k])).attr('stroke',C.ink).attr('stroke-width',2).attr('stroke-dasharray','5 4');
+    g.append('text').attr('class','cat').style('font-size','22px').attr('x',x).attr('y',524).attr('text-anchor','middle').text('Outcome '+k);
+    g.append('text').attr('class','axis-label').attr('x',x).attr('y',550).attr('text-anchor','middle').text('expected '+expd[k].toFixed(1));
+  });
+  var xs=d3.scaleLinear().domain([0,n]).range([660,1440]),ys=d3.scaleLinear().domain([0.4,0.9]).range([490,80]).clamp(true);
+  g.append('text').attr('class','axis-label').attr('x',620).attr('y',30).text('Running share of outcome 2');
+  g.append('g').attr('transform','translate(660,0)').call(d3.axisLeft(ys).tickValues([0.4,0.5,0.6,0.7,0.8,0.9]).tickFormat(d3.format('.1f')).tickSize(-780).tickPadding(10));
+  g.append('g').attr('transform','translate(0,490)').call(d3.axisBottom(xs).tickValues([0,250,500,750,1000]).tickFormat(d3.format(',')).tickSize(0).tickPadding(14));
+  g.append('text').attr('class','axis-label').attr('x',1440).attr('y',562).attr('text-anchor','end').text('Draws');
+  g.append('line').attr('x1',660).attr('x2',1440).attr('y1',ys(prob[2])).attr('y2',ys(prob[2])).attr('stroke',C.n4).attr('stroke-width',2).attr('stroke-dasharray','6 6');
+  g.append('text').attr('class','axis-label').attr('x',1440).attr('y',ys(prob[2])-12).attr('text-anchor','end').text('assigned probability '+prob[2].toFixed(3));
+  var path=g.append('path').attr('fill','none').attr('stroke',C.ink).attr('stroke-width',2.5);
+  var endT=g.append('text').attr('class','ann').style('font-weight',700).attr('x',1440).attr('text-anchor','end');
+  var fin=txt(g,660,596,['The gap between 0.665 and 0.630 is not, by itself, a bug. It is where this seed stopped.'],{size:20});
+  var line=d3.line().x(function(k){return xs(k);}).y(function(k){return ys(cum[k][2]/k);});
+  var TOTAL=5200;
+  function frame(ms){
+    var k=Math.round(n*seg(ms,400,4400));
+    cx.forEach(function(x,j){var v=cum[k][j],inside=y(0)-y(v)>46;bars[j].attr('y',y(v)).attr('height',y(0)-y(v));vals[j].attr('y',inside?y(v)+34:y(v)-12).style('fill',inside?C.white:C.ink).text(v);});
+    counter.text('DRAW '+d3.format(',')(k)+' OF '+d3.format(',')(n));
+    path.attr('d',k>=2?line(d3.range(1,k+1)):null);
+    var share=k?cum[k][2]/k:0;endT.attr('y',ys(share)+30).text(k===n?'observed share '+share.toFixed(3):'').style('opacity',k===n?1:0);
+    fin.style('opacity',ctx.anim?seg(ms,4600,5000):1);
+  }
+  clock(g,ctx,TOTAL,frame);
+};
+
+/* ---------- 25 · tests against wrong versions ---------- */
+VIZ.testgrid=function(svg,ctx){
+  var g=svg.append('g').attr('class','root');
+  function check(z,Tm){if(!z||!z.length||typeof Tm!=='number'||!isFinite(Tm)||Tm<=0)throw new Error('Need logits and a positive finite temperature');if(!z.every(function(v){return isFinite(v);}))throw new Error('Logits must be finite');}
+  function pCorrect(z,Tm){Tm=Tm==null?1:Tm;check(z,Tm);return softmax(z,Tm);}
+  function pReversed(z,Tm){return pCorrect(z,Tm).slice().reverse();}
+  function choose(r,p){var u=r(),c=0;for(var i=0;i<p.length;i++){c+=p[i];if(u<c)return i;}return p.length-1;}
+  function sampler(pf,reseed){return function(z,count,seed,Tm){var p=pf(z,Tm),r=rng(seed),out={};for(var k=0;k<count;k++){if(reseed)r=rng(seed);var i=choose(r,p);out[i]=(out[i]||0)+1;}return out;};}
+  function throws(f){try{f();return false;}catch(e){return true;}}
+  var impls=[{n:'Correct',p:pCorrect,s:sampler(pCorrect,false)},{n:'Labels reversed',p:pReversed,s:sampler(pReversed,false)},{n:'Reseeded every draw',p:pCorrect,s:sampler(pCorrect,true)}];
+  var tests=[
+    ['Probabilities sum to one',function(I){return Math.abs(I.p([1,2,3]).reduce(function(a,b){return a+b;},0)-1)<1e-9;}],
+    ['Equal large scores give [0.5, 0.5]',function(I){var q=I.p([1000,1000]);return Math.abs(q[0]-.5)<1e-12&&Math.abs(q[1]-.5)<1e-12;}],
+    ['Lower T raises the top score\u2019s share',function(I){return I.p([1,2,3],0.5)[2]>I.p([1,2,3],2)[2];}],
+    ['Same seed, same counts',function(I){return JSON.stringify(I.s([1,2,3],1000,7,1))===JSON.stringify(I.s([1,2,3],1000,7,1));}],
+    ['Rejects temperature 0',function(I){return throws(function(){I.p([1,2,3],0);});}],
+    ['Rejects an infinite score',function(I){return throws(function(){I.p([1,Infinity],1);});}],
+    ['1,000 draws use more than one outcome',function(I){return Object.keys(I.s([1,2,3],1000,7,1)).length>1;}]
+  ];
+  var R=tests.map(function(t){return impls.map(function(I){var ok;try{ok=!!t[1](I);}catch(e){ok=false;}return ok;});});
+  var cx=[730,990,1250];
+  g.append('text').attr('class','lbl-s').attr('x',0).attr('y',44).text('TEST');
+  impls.forEach(function(I,j){g.append('text').attr('class','cat').style('font-size','22px').attr('x',cx[j]).attr('y',44).attr('text-anchor','middle').text(I.n);});
+  g.append('line').attr('x1',0).attr('x2',1400).attr('y1',60).attr('y2',60).attr('stroke',C.ink).attr('stroke-width',1.5);
+  function rowY(i){return i<6?100+i*60:524;}
+  function cell(gr,x,yy,ok){var c=gr.append('g').attr('transform','translate('+x+','+yy+')');
+    if(ok){c.append('path').attr('d','M-14 -6 l9 10 l19 -22').attr('stroke',C.ink).attr('stroke-width',3.5).attr('fill','none');}
+    else{c.append('path').attr('d','M-24 -18 l20 20 M-24 2 l20 -20').attr('stroke',C.red).attr('stroke-width',3.5);c.append('text').attr('class','lbl-s').style('fill',C.red).attr('x',6).attr('y',0).text('FAIL');}
+    return c;}
+  var outl=g.append('g');
+  tests.forEach(function(t,i){
+    var yy=rowY(i),rg=g.append('g');
+    rg.append('text').attr('class','body-s').attr('x',0).attr('y',yy).text(t[0]);
+    if(i<6&&i<5)rg.append('line').attr('x1',0).attr('x2',1400).attr('y1',yy+24).attr('y2',yy+24).attr('stroke',C.n1).attr('stroke-width',1.5);
+    var base=i<6?300+i*420:4000;
+    fadeIn(rg.select('text'),ctx,base,250);
+    impls.forEach(function(I,j){fadeIn(cell(g,cx[j],yy-6,R[i][j]),ctx,base+150+j*110,250);});
+  });
+  var allSix=R.slice(0,6).map(function(r){return r[2];}).every(Boolean);
+  if(allSix){
+    outl.append('rect').attr('x',cx[2]-140).attr('y',68).attr('width',280).attr('height',392).attr('fill','none').attr('stroke',C.red).attr('stroke-width',2.5).attr('stroke-dasharray','8 6');
+    outl.append('text').attr('class','lbl-s').style('fill',C.red).attr('x',cx[2]).attr('y',484).attr('text-anchor','middle').text('PASSES ALL SIX');
+  }
+  fadeIn(outl,ctx,300+6*420,500);
+  var add=g.append('g');
+  add.append('line').attr('x1',0).attr('x2',1400).attr('y1',492).attr('y2',492).attr('stroke',C.ink).attr('stroke-width',1.5);
+  add.append('text').attr('class','lbl-s').style('fill',C.red).attr('x',0).attr('y',486).text('ADDED TO THE GATE');
+  fadeIn(add,ctx,3800,400);
+  var fin=txt(g,0,590,[[['A suite proves only what it is able to fail.',1]],],{size:22});
+  fadeIn(fin,ctx,4700,500);
+  g.node().__results=R;
+};
+})();
+</script>
+<script>
+(function(){
+'use strict';
+var slides=Array.prototype.slice.call(document.querySelectorAll('#stage > .slide'));
+var N=slides.length,cur=-1;
+var body=document.body,stage=document.getElementById('stage'),vp=document.getElementById('viewport');
+var counter=document.getElementById('counter'),notes=document.getElementById('notes');
+var ov=document.getElementById('overview'),grid=document.getElementById('ov-grid');
+var bNotes=document.getElementById('b-notes'),bGrid=document.getElementById('b-grid'),bFull=document.getElementById('b-full');
+var hasD3=!!window.d3,VIZ=window.DECK_VIZ||{};
+var mq=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
+function pad(n){return (n<10?'0':'')+n;}
+if(!hasD3){document.getElementById('d3warn').hidden=false;}
+
+slides.forEach(function(el,i){el.setAttribute('aria-roledescription','slide');el.setAttribute('aria-hidden','true');el.setAttribute('aria-label',(i+1)+' of '+N+': '+(el.getAttribute('data-title')||''));});
+
+/* ---- scale the 1920x1080 canvas into the viewport ---- */
+function fit(){
+  var w=vp.clientWidth,h=vp.clientHeight;if(!w||!h)return;
+  var s=Math.min(w/1920,h/1080),x=(w-1920*s)/2,y=(h-1080*s)/2;
+  stage.style.transform='translate('+x+'px,'+y+'px) scale('+s+')';
+}
+window.addEventListener('resize',fit);
+if(window.ResizeObserver){new ResizeObserver(fit).observe(vp);}
+
+/* ---- progressive reveal for markup diagrams ---- */
+function reveal(svg,anim){
+  var s=d3.select(svg);
+  s.selectAll('[data-at]').each(function(){
+    var n=d3.select(this),at=+this.getAttribute('data-at'),dur=+(this.getAttribute('data-dur')||500);
+    n.interrupt();
+    if(!anim){n.style('opacity',1);return;}
+    n.style('opacity',0).transition().delay(at).duration(dur).ease(d3.easeCubicOut).style('opacity',1);
+  });
+  s.selectAll('[data-draw]').each(function(){
+    var n=d3.select(this),at=+this.getAttribute('data-draw'),dur=+(this.getAttribute('data-dur')||700);
+    n.interrupt();
+    if(!anim){n.attr('stroke-dasharray',null).attr('stroke-dashoffset',null);return;}
+    var len=this.getTotalLength();
+    n.attr('stroke-dasharray',len+' '+len).attr('stroke-dashoffset',len)
+      .transition().delay(at).duration(dur).ease(d3.easeCubicOut).attr('stroke-dashoffset',0)
+      .on('end',function(){d3.select(this).attr('stroke-dasharray',null).attr('stroke-dashoffset',null);});
+  });
+}
+function render(el,anim){
+  if(!hasD3)return;
+  var ctx={anim:!!anim};
+  Array.prototype.forEach.call(el.querySelectorAll('svg[data-viz]'),function(svg){
+    var s=d3.select(svg);s.selectAll('*').interrupt();s.selectAll('g.root').remove();
+    var f=VIZ[svg.getAttribute('data-viz')];
+    if(f){try{f(s,ctx);}catch(err){if(window.console)console.error(err);}}
+  });
+  Array.prototype.forEach.call(el.querySelectorAll('svg[data-reveal]'),function(svg){reveal(svg,ctx.anim);});
+}
+
+/* ---- slide lifecycle ---- */
+function leave(i){
+  var el=slides[i];if(!el)return;
+  if(hasD3)d3.select(el).selectAll('*').interrupt();
+  el.classList.remove('active','play');el.setAttribute('aria-hidden','true');
+}
+function enter(i){
+  var el=slides[i];
+  el.classList.add('active');el.removeAttribute('aria-hidden');
+  el.classList.remove('play');void el.offsetWidth;el.classList.add('play');
+  render(el,!mq.matches);
+}
+function go(i){
+  i=Math.max(0,Math.min(N-1,i));
+  if(i===cur)return;
+  if(cur>=0)leave(cur);
+  cur=i;enter(cur);update();
+}
+function replay(){if(cur<0)return;leave(cur);enter(cur);}
+function update(){
+  counter.textContent=pad(cur+1)+' / '+pad(N);
+  var el=slides[cur],nx=slides[cur+1];
+  document.getElementById('n-num').textContent='SLIDE '+pad(cur+1)+' / '+pad(N);
+  document.getElementById('n-title').textContent=el.getAttribute('data-title')||'';
+  document.getElementById('n-next').textContent=nx?'Next: '+(nx.getAttribute('data-title')||''):'End of deck';
+  var src=el.querySelector('.notes');
+  document.getElementById('n-body').innerHTML=src?src.innerHTML:'<p>No notes for this slide.</p>';
+  try{history.replaceState(null,'','#'+(cur+1));}catch(e){}
+  try{localStorage.setItem('ntp-ch1-slide',String(cur));}catch(e){}
+}
+
+/* ---- notes, overview, fullscreen ---- */
+function toggleNotes(force){
+  var show=typeof force==='boolean'?force:notes.hidden;
+  notes.hidden=!show;bNotes.setAttribute('aria-pressed',String(show));
+  fit();
+}
+slides.forEach(function(el,i){
+  var li=document.createElement('li'),b=document.createElement('button');
+  var k=el.classList.contains('k-section')?'kr':(el.classList.contains('k-open')||el.classList.contains('k-intro')||el.classList.contains('k-close'))?'kb':'kw';
+  b.type='button';b.className=k;
+  var n=document.createElement('span');n.className='n';n.textContent=pad(i+1);
+  var t=document.createElement('span');t.className='t';t.textContent=el.getAttribute('data-title')||'';
+  b.appendChild(n);b.appendChild(t);
+  b.setAttribute('aria-label','Go to slide '+(i+1)+': '+(el.getAttribute('data-title')||''));
+  b.addEventListener('click',function(){toggleOverview(false);go(i);});
+  li.appendChild(b);grid.appendChild(li);
+});
+var lastFocus=null;
+function toggleOverview(show){
+  if(show){
+    lastFocus=document.activeElement;
+    Array.prototype.forEach.call(grid.querySelectorAll('button'),function(b,i){b.setAttribute('aria-current',i===cur?'true':'false');});
+    ov.hidden=false;bGrid.setAttribute('aria-pressed','true');
+    var c=grid.querySelectorAll('button')[cur];if(c){c.focus();c.scrollIntoView({block:'nearest'});}
+  }else{
+    ov.hidden=true;bGrid.setAttribute('aria-pressed','false');
+    if(lastFocus&&lastFocus.focus)lastFocus.focus();
+  }
+}
+document.getElementById('ov-close').addEventListener('click',function(){toggleOverview(false);});
+var notesBefore=false;
+function setPresenting(on){
+  if(on===body.classList.contains('presenting'))return;
+  body.classList.toggle('presenting',on);bFull.setAttribute('aria-pressed',String(on));
+  if(on){notesBefore=!notes.hidden;toggleNotes(false);}else if(notesBefore){toggleNotes(true);}
+  fit();
+}
+function fsEl(){return document.fullscreenElement||document.webkitFullscreenElement||null;}
+function toggleFull(){
+  if(fsEl()){(document.exitFullscreen||document.webkitExitFullscreen).call(document);return;}
+  if(body.classList.contains('presenting')){setPresenting(false);return;}
+  var el=document.documentElement,req=el.requestFullscreen||el.webkitRequestFullscreen;
+  if(!req){setPresenting(true);return;}
+  try{var p=req.call(el);if(p&&p.catch)p.catch(function(){setPresenting(true);});}catch(e){setPresenting(true);}
+}
+['fullscreenchange','webkitfullscreenchange'].forEach(function(ev){document.addEventListener(ev,function(){setPresenting(!!fsEl());});});
+
+/* ---- input ---- */
+document.getElementById('b-prev').addEventListener('click',function(){go(cur-1);});
+document.getElementById('b-next').addEventListener('click',function(){go(cur+1);});
+document.getElementById('b-replay').addEventListener('click',replay);
+bGrid.addEventListener('click',function(){toggleOverview(ov.hidden);});
+bNotes.addEventListener('click',function(){toggleNotes();});
+bFull.addEventListener('click',toggleFull);
+document.addEventListener('keydown',function(e){
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  if(!ov.hidden){if(e.key==='Escape'||e.key==='g'||e.key==='G'){e.preventDefault();toggleOverview(false);}return;}
+  var tag=e.target&&e.target.tagName;
+  if((tag==='BUTTON'||tag==='A')&&(e.key===' '||e.key==='Enter'))return;
+  switch(e.key){
+    case 'ArrowRight':case 'PageDown':case 'ArrowDown':e.preventDefault();go(cur+1);break;
+    case ' ':case 'Spacebar':e.preventDefault();go(e.shiftKey?cur-1:cur+1);break;
+    case 'ArrowLeft':case 'PageUp':case 'ArrowUp':e.preventDefault();go(cur-1);break;
+    case 'Home':e.preventDefault();go(0);break;
+    case 'End':e.preventDefault();go(N-1);break;
+    case 'n':case 'N':toggleNotes();break;
+    case 'g':case 'G':case 'o':case 'O':toggleOverview(true);break;
+    case 'f':case 'F':toggleFull();break;
+    case 'r':case 'R':replay();break;
+    case 'Escape':if(body.classList.contains('presenting')&&!fsEl())setPresenting(false);break;
+  }
+});
+var idle=null;
+function wake(){body.classList.add('awake');clearTimeout(idle);idle=setTimeout(function(){body.classList.remove('awake');},2200);}
+['mousemove','touchstart'].forEach(function(ev){document.addEventListener(ev,wake,{passive:true});});
+var tx0=null,ty0=null;
+vp.addEventListener('touchstart',function(e){var t=e.changedTouches[0];tx0=t.clientX;ty0=t.clientY;},{passive:true});
+vp.addEventListener('touchend',function(e){if(tx0===null)return;var t=e.changedTouches[0],dx=t.clientX-tx0,dy=t.clientY-ty0;tx0=null;
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3)go(dx<0?cur+1:cur-1);},{passive:true});
+
+/* ---- print: every slide in its final state ---- */
+window.addEventListener('beforeprint',function(){slides.forEach(function(el){render(el,false);});});
+window.addEventListener('afterprint',function(){if(cur>=0)render(slides[cur],false);});
+
+window.addEventListener('hashchange',function(){var v=parseInt((location.hash||'').slice(1),10);if(v>=1&&v<=N)go(v-1);});
+
+/* ---- start ---- */
+var start=0,h=parseInt((location.hash||'').slice(1),10);
+if(h>=1&&h<=N)start=h-1;
+else{try{var sv=parseInt(localStorage.getItem('ntp-ch1-slide'),10);if(sv>=0&&sv<N)start=sv;}catch(e){}}
+fit();go(start);
+if(document.fonts&&document.fonts.ready){document.fonts.ready.then(fit);}
+})();
+</script>
+</body>
+</html>

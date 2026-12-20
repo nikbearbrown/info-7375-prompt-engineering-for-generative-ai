@@ -1,5 +1,8 @@
-// Package gate is the human gate (PLAN.md T2.4): the only way a change
-// leaves the sandbox. After the run's verdict, while the pod is still
+// Package gate is the human gate (PLAN.md T2.4): it decides what of the
+// agent's changes is written outside the pod. Two kinds of copy can leave:
+// an approved patch, and, when the gate defers, a pending patch written to
+// out/ for later review, which nothing applies (D34). After the run's
+// verdict, while the pod is still
 // alive, the harness builds a diff of /workspace against the task's
 // original repo and shows it to a person, who answers approve, refuse, or
 // defer.
@@ -10,8 +13,9 @@
 // is void and nothing is exported.
 //
 // Without a terminal on stdin, or in eval (batch) mode, the gate always
-// defers: nothing is exported unattended. The agent has no tool that
-// reaches this package.
+// defers: the diff is copied to out/<run_id>/pending.patch for later
+// review and is not applied. The agent has no tool that reaches this
+// package.
 package gate
 
 import (
@@ -28,6 +32,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"sort"
+	"strconv"
 	"strings"
 	"time"
 	"unicode/utf8"
@@ -96,6 +101,12 @@ func Run(ctx context.Context, cfg Config, runID string, sum Summary, build Build
 		return done(DecisionSkipped, "the diff is empty: nothing in /workspace changed")
 	}
 	g.DiffSHA256, g.DiffBytes = sha(diff), len(diff)
+	// Backstop (D33): Diff never lets a control character through, so this
+	// only fires on a bug in Diff. Then nothing is shown or written: a
+	// terminal would act on the character instead of showing it.
+	if !safeForTerminal(diff) {
+		return done(DecisionError, "the diff contains control characters; it was not shown and nothing was written")
+	}
 
 	if cfg.Batch || !cfg.Interactive {
 		path, err := writePending(cfg.OutDir, runID, diff, g.DiffSHA256)
@@ -103,9 +114,10 @@ func Run(ctx context.Context, cfg Config, runID string, sum Summary, build Build
 			return done(DecisionError, err.Error())
 		}
 		g.ExportedPath = path
-		reason := "stdin is not a terminal, so the gate defers: nothing is exported unattended"
+		// D34: the reason says what happens: a copy is written, not applied.
+		reason := "stdin is not a terminal, so the gate defers: the diff is copied to out/ for later review, not applied"
 		if cfg.Batch {
-			reason = "eval mode: the gate always defers; nothing is exported unattended"
+			reason = "eval mode: the gate always defers: the diff is copied to out/ for later review, not applied"
 		}
 		return done(DecisionDeferred, reason)
 	}
@@ -304,6 +316,18 @@ func Diff(origDir, curDir string) ([]byte, error) {
 	for _, rel := range paths {
 		o, inOrig := orig[rel]
 		c, inCur := cur[rel]
+		if unsafeName(rel) {
+			// A name with a newline, ESC, CR... would inject or rewrite lines
+			// on the approver's terminal (D33). The name is shown quoted
+			// (strconv.Quote writes "\n", "\x1b"), and the file is left out.
+			label := "b/" + rel
+			if !inCur {
+				label = "a/" + rel
+			}
+			fmt.Fprintf(&out, "WARNING: file name with control characters %s, %s; it is not in this patch\n",
+				strconv.Quote(label), sizes(lsize(o.path, inOrig), inOrig, lsize(c.path, inCur), inCur))
+			continue
+		}
 		if o.symlink || c.symlink {
 			writeSymlinkChange(&out, rel, o, inOrig, c, inCur)
 			continue
@@ -325,6 +349,18 @@ func Diff(origDir, curDir string) ([]byte, error) {
 			return nil, err
 		}
 		if inOrig && inCur && bytes.Equal(oldB, newB) {
+			continue
+		}
+		if isText(oldB) && isText(newB) && (hasControl(oldB) || hasControl(newB)) {
+			// Valid UTF-8 text, but with ESC, CR, a bidi override or another
+			// control character: shown raw, it could redraw the approver's
+			// screen (D33). Treated like a non-text file.
+			label := newLabel
+			if !inCur {
+				label = oldLabel
+			}
+			fmt.Fprintf(&out, "WARNING: file %s has control characters, %s; its content is not in this patch\n", label, sizes(len(oldB), inOrig, len(newB), inCur))
+			fmt.Fprintf(&out, "Binary files %s and %s differ\n", oldLabel, newLabel)
 			continue
 		}
 		if !isText(oldB) || !isText(newB) {
@@ -377,6 +413,87 @@ func isText(b []byte) bool {
 	return bytes.IndexByte(b[:min(len(b), 8<<10)], 0) < 0 && utf8.Valid(b)
 }
 
+// isControl reports whether r must never reach a terminal raw (D33): a C0
+// control other than newline and tab (ESC, CR, backspace, bell...), DEL,
+// a C1 control (U+0080-U+009F; some terminals read U+009B as ESC [), or a
+// bidi control, which can make text display in a different order than it
+// is stored.
+func isControl(r rune) bool {
+	switch {
+	case r < 0x20:
+		return r != '\n' && r != '\t'
+	case r == 0x7f, r >= 0x80 && r <= 0x9f:
+		return true
+	case r == 0x061c, r == 0x200e, r == 0x200f,
+		r >= 0x202a && r <= 0x202e, r >= 0x2066 && r <= 0x2069:
+		return true
+	}
+	return false
+}
+
+// hasControl reports whether the UTF-8 text b holds a control character.
+func hasControl(b []byte) bool {
+	// bytes.ContainsFunc decodes b rune by rune and calls isControl on each.
+	return bytes.ContainsFunc(b, isControl)
+}
+
+// unsafeName reports whether a path cannot be shown as it is: invalid
+// UTF-8, a control character, or a newline or tab (which would split or
+// confuse a diff header line).
+func unsafeName(s string) bool {
+	return !utf8.ValidString(s) || strings.ContainsFunc(s, func(r rune) bool {
+		return isControl(r) || r == '\n' || r == '\t'
+	})
+}
+
+// safeForTerminal reports whether diff can be printed raw: valid UTF-8
+// with no control character except newline and tab.
+func safeForTerminal(diff []byte) bool {
+	return utf8.Valid(diff) && !hasControl(diff)
+}
+
+// EscapeControls returns s with every control character written as a
+// visible escape: "\x1b" for ESC, "\r" for CR, "\u202E" for a bidi
+// override. Newlines and tabs are kept. apg show uses it on everything the
+// agent could have written (D33). Invalid UTF-8 bytes become "\xNN" too.
+func EscapeControls(s string) string {
+	if utf8.ValidString(s) && !strings.ContainsFunc(s, isControl) {
+		return s // the common case: nothing to change
+	}
+	var b strings.Builder
+	for i := 0; i < len(s); {
+		// DecodeRuneInString returns the rune at s[i] and its length in
+		// bytes; an invalid byte comes back as RuneError with size 1.
+		r, size := utf8.DecodeRuneInString(s[i:])
+		switch {
+		case r == utf8.RuneError && size == 1:
+			fmt.Fprintf(&b, `\x%02x`, s[i])
+		case r == '\r':
+			b.WriteString(`\r`)
+		case isControl(r) && r < 0x80:
+			fmt.Fprintf(&b, `\x%02x`, r)
+		case isControl(r):
+			fmt.Fprintf(&b, `\u%04X`, r)
+		default:
+			b.WriteString(s[i : i+size])
+		}
+		i += size
+	}
+	return b.String()
+}
+
+// lsize returns the size of the file or symlink at p (0 if absent).
+func lsize(p string, ok bool) int {
+	if !ok {
+		return 0
+	}
+	fi, err := os.Lstat(p)
+	if err != nil {
+		return 0
+	}
+	return int(fi.Size())
+}
+
 // sizes describes a file's size, and what it was, for a WARNING line.
 func sizes(was int, inOrig bool, now int, inCur bool) string {
 	switch {
@@ -401,6 +518,9 @@ func writeSymlinkChange(out *bytes.Buffer, rel string, o entry, inOrig bool, c e
 		t, err := os.Readlink(e.path)
 		if err != nil {
 			return "(unreadable)"
+		}
+		if unsafeName(t) {
+			return "-> " + strconv.Quote(t) // D33: never a raw ESC or newline
 		}
 		return "-> " + t
 	}

@@ -1,0 +1,10 @@
+{"seq": 1, "dir": "client -> server", "raw": "{\"jsonrpc\":\"2.0\",\"id\":\"discover-1\",\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientInfo\":{\"name\":\"ExampleClient\",\"version\":\"1.0.0\"},\"io.modelcontextprotocol/clientCapabilities\":{}}}}", "note": "2026-07-28 probe, copied from the spec's server/discover page"}
+{"seq": 2, "dir": "server -> client", "raw": "{\"jsonrpc\": \"2.0\", \"id\": \"discover-1\", \"error\": {\"code\": -32000, \"message\": \"Initialize and notify before using tools\"}}", "line_ending": "CRLF"}
+{"seq": 3, "dir": "client", "raw": null, "note": "classify: legacy (error -32000 is not a recognized modern error) -> fall back to initialize"}
+{"seq": 4, "dir": "client -> server", "raw": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-11-25\",\"capabilities\":{},\"clientInfo\":{\"name\":\"ExampleClient\",\"version\":\"1.0.0\"}}}", "note": "fallback: legacy initialize"}
+{"seq": 5, "dir": "server -> client", "raw": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"result\": {\"protocolVersion\": \"2025-11-25\", \"capabilities\": {\"tools\": {}}, \"serverInfo\": {\"name\": \"info7375-readonly\", \"version\": \"1.0.0\"}}}", "line_ending": "CRLF"}
+{"seq": 6, "dir": "client -> server", "raw": "{\"jsonrpc\":\"2.0\",\"method\":\"notifications/initialized\"}", "note": "fallback: initialized notification"}
+{"seq": 7, "dir": "server -> client", "raw": null, "note": "no reply"}
+{"seq": 8, "dir": "client -> server", "raw": "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/call\",\"params\":{\"name\":\"lookup\",\"arguments\":{\"key\":\"office\"}}}", "note": "fallback: first tool call"}
+{"seq": 9, "dir": "server -> client", "raw": "{\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"505A Dana Hall\"}], \"isError\": false}}", "line_ending": "CRLF"}
+{"seq": 10, "dir": "client", "raw": null, "note": "closed stdin; server exit code 0; stderr bytes 0"}

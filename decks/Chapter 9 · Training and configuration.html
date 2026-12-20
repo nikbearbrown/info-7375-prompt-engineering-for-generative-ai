@@ -1,0 +1,1051 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chapter 9: Training and configuration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<style>
+:root{
+  --nu-red:#C8102E;--nu-black:#000000;--nu-white:#FFFFFF;--nu-gold:#A4804A;
+  --nu-red-hover:#A50C25;--nu-red-press:#870A1F;--nu-red-tint:#FBE7EA;
+  --nu-neutral-1:#E3E3E3;--nu-neutral-2:#C4C4C4;--nu-neutral-3:#909090;--nu-neutral-4:#787878;
+  --nu-neutral-5:#545454;--nu-neutral-6:#404040;--nu-neutral-7:#2D2926;--nu-neutral-8:#1A1A1A;
+  --diagram-ink:#2A1A0E;--panel-subtle:#F6F6F6;
+  --font-sans:"Lato",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  --font-mono:ui-monospace,"JetBrains Mono","SF Mono",Menlo,monospace;
+  --pad-x:120px;
+  /* page chrome tokens (slides themselves keep the fixed deck palette) */
+  --surround:#E3E3E3;--chrome-bg:rgba(26,26,26,.92);--chrome-fg:#FFFFFF;--chrome-muted:#C4C4C4;
+  --notes-bg:#F6F6F6;--notes-fg:#2D2926;--notes-muted:#545454;--notes-rule:#E3E3E3;
+  --ov-bg:rgba(227,227,227,.97);--ov-fg:#000000;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --surround:#000000;--notes-bg:#1A1A1A;--notes-fg:#E3E3E3;--notes-muted:#C4C4C4;--notes-rule:#404040;
+    --ov-bg:rgba(10,10,10,.97);--ov-fg:#FFFFFF;
+  }
+}
+:root[data-theme="dark"]{
+  --surround:#000000;--notes-bg:#1A1A1A;--notes-fg:#E3E3E3;--notes-muted:#C4C4C4;--notes-rule:#404040;
+  --ov-bg:rgba(10,10,10,.97);--ov-fg:#FFFFFF;
+}
+html{height:100%;background:var(--surround);scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;height:100%;background:var(--surround);font-family:var(--font-sans);display:flex;flex-direction:column;overflow:hidden;-webkit-font-smoothing:antialiased}
+*,*::before,*::after{box-sizing:border-box}
+#viewport{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;touch-action:pan-y}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+
+/* ---------- slides ---------- */
+.slide{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;display:none;flex-direction:column;font-family:var(--font-sans);background:var(--nu-white)}
+.slide.active{display:flex}
+.slide .notes{display:none}
+.rule{position:absolute;top:0;left:0;right:0;height:8px;background:var(--nu-red)}
+.k-open{background:var(--nu-black);padding:120px var(--pad-x);justify-content:flex-end}
+.k-open .rule{height:10px}
+.k-intro{background:var(--nu-black);padding:120px var(--pad-x);justify-content:center}
+.k-close{background:var(--nu-black);padding:120px var(--pad-x);justify-content:center}
+.k-section{background:var(--nu-red);padding:110px var(--pad-x);justify-content:center}
+.k-text{padding:96px var(--pad-x)}
+.k-chart{padding:64px var(--pad-x) 56px}
+.k-diagram{padding:72px var(--pad-x) 56px}
+
+.eyebrow{color:var(--nu-red);font-size:22px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;line-height:1.2;margin:24px 0 28px}
+.k-chart .eyebrow{margin:24px 0 20px}
+.k-diagram .eyebrow{margin:16px 0 20px}
+.k-open .eyebrow,.k-intro .eyebrow{font-size:24px;letter-spacing:.18em;margin:0 0 36px}
+.k-section .eyebrow{color:var(--nu-white);opacity:.78;font-size:26px;letter-spacing:.2em;margin:0 0 40px}
+
+.t-open{color:var(--nu-white);font-size:104px;font-weight:400;line-height:1;letter-spacing:-.02em;margin:0;max-width:1560px}
+.bar-open{width:120px;height:8px;background:var(--nu-red);margin:48px 0 40px}
+.sub-open{color:var(--nu-neutral-2);font-size:38px;line-height:1.3;margin:0;max-width:1480px}
+
+.t-intro{color:var(--nu-white);font-size:72px;font-weight:400;line-height:1.1;letter-spacing:-.01em;margin:0;max-width:1560px}
+.p-intro{color:var(--nu-neutral-2);font-size:30px;line-height:1.4;margin:56px 0 0;max-width:1300px}
+
+.t-section{color:var(--nu-white);font-size:108px;font-weight:400;line-height:1;letter-spacing:-.02em;margin:0;max-width:1560px}
+.sub-section{color:var(--nu-white);opacity:.92;font-size:34px;line-height:1.3;margin:48px 0 0;max-width:1480px}
+
+.t-close{color:var(--nu-white);font-size:84px;font-weight:400;line-height:1.04;letter-spacing:-.02em;margin:0;max-width:1560px}
+.p-close{color:var(--nu-neutral-2);font-size:30px;line-height:1.4;margin:64px 0 0;max-width:1300px}
+
+.t-text{color:var(--nu-black);font-size:66px;font-weight:400;line-height:1.04;letter-spacing:-.01em;margin:0;max-width:1560px}
+.bar{width:88px;height:6px;background:var(--nu-red);margin:40px 0 72px}
+.bullets{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:26px;max-width:1480px}
+.bullets li{position:relative;padding-left:36px;color:var(--nu-neutral-7);font-size:31px;line-height:1.42}
+.bullets li::before{content:"";position:absolute;left:0;top:15px;width:14px;height:14px;background:var(--nu-red)}
+.bullets strong,.p-text strong{font-weight:700;color:var(--nu-black)}
+
+.t-fig{color:var(--nu-black);font-size:50px;font-weight:400;line-height:1.04;letter-spacing:-.01em;margin:0 0 48px;max-width:1560px}
+.k-diagram .t-fig{margin:0 0 40px}
+.caption{color:var(--nu-neutral-5);font-size:24px;line-height:1.36;margin:20px 0 0;max-width:1480px}
+.k-diagram .caption{margin:24px 0 0}
+.chart{display:block;width:1480px;height:600px;overflow:visible}
+.dg{display:block;width:1400px;height:auto;max-height:720px;overflow:visible}
+
+/* ---------- svg type ---------- */
+.slide svg text{font-family:var(--font-sans);fill:var(--diagram-ink)}
+.tick text{font-family:var(--font-mono)!important;font-size:17px;fill:var(--nu-neutral-5)!important}
+.tick line{stroke:var(--nu-neutral-1)}
+.domain{display:none}
+.axis-label{font-size:19px;fill:var(--nu-neutral-5)!important}
+.ann{font-size:21px}
+.cat{font-size:24px;font-weight:700}
+.val{font-family:var(--font-mono)!important;font-size:30px;font-weight:700}
+.mono{font-family:var(--font-mono)!important}
+.pre{white-space:pre}
+.fn{font-family:var(--font-mono)!important;font-size:24px;font-weight:700}
+.lbl{font-size:20px;font-weight:700;letter-spacing:1.5px}
+.lbl-s{font-size:18px;font-weight:700;letter-spacing:1.5px}
+.col{font-size:32px}
+.cardt{font-size:32px}
+.body{font-size:24px}
+.body-s{font-size:22px}
+.cap27{font-size:27px;font-weight:700}
+.panel{fill:var(--nu-white);stroke:var(--diagram-ink);stroke-width:1.5}
+.panel-q{fill:var(--panel-subtle);stroke:var(--diagram-ink);stroke-width:1.5}
+.hot{fill:var(--nu-red-tint);stroke:var(--nu-red);stroke-width:2}
+.ink-line{stroke:var(--diagram-ink);stroke-width:2;fill:none}
+.hair{stroke:var(--nu-neutral-1);stroke-width:1.5}
+.arrow{stroke:var(--nu-red);stroke-width:3;fill:none}
+.arrow-ink{stroke:var(--diagram-ink);stroke-width:2.5;fill:none}
+.head{fill:var(--nu-red)}
+.head-ink{fill:var(--diagram-ink)}
+.slide svg .redtext{fill:var(--nu-red)}
+.slide svg .grey{fill:var(--nu-neutral-5)}
+
+/* ---------- entrance (rise-and-fade, three groups) ---------- */
+.slide.play .e1,.slide.play .e2,.slide.play .e3{animation:rise 550ms cubic-bezier(.4,0,.2,1) both}
+.slide.play .e2{animation-delay:120ms}
+.slide.play .e3{animation-delay:240ms}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){
+  .slide.play .e1,.slide.play .e2,.slide.play .e3{animation:none}
+}
+
+/* ---------- presentation chrome (subordinate) ---------- */
+#chrome{position:absolute;right:16px;bottom:16px;display:flex;align-items:center;gap:2px;background:var(--chrome-bg);color:var(--chrome-fg);padding:4px;opacity:.38;transition:opacity 200ms ease;z-index:5}
+#chrome:hover,#chrome:focus-within,body.awake #chrome{opacity:1}
+body.presenting #chrome{opacity:0}
+body.presenting.awake #chrome,body.presenting #chrome:focus-within{opacity:1}
+#chrome button{appearance:none;border:0;border-radius:0;background:transparent;color:var(--chrome-fg);font:700 14px/1 var(--font-sans);letter-spacing:.02em;padding:10px 12px;cursor:pointer;min-height:36px}
+#chrome button:hover{background:var(--nu-neutral-6)}
+#chrome button[aria-pressed="true"]{box-shadow:inset 0 -3px 0 var(--nu-red)}
+#chrome .nav{font-size:20px;padding:6px 14px}
+#counter{font:400 14px/1 var(--font-mono);color:var(--chrome-muted);padding:0 10px;min-width:74px;text-align:center}
+#chrome .sep{width:1px;height:20px;background:var(--nu-neutral-6);margin:0 4px}
+button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--nu-red);outline-offset:2px}
+#d3warn{position:absolute;left:16px;bottom:16px;background:var(--nu-red);color:#fff;font:700 14px/1.3 var(--font-sans);padding:10px 14px;z-index:6}
+
+#notes{flex:0 0 auto;height:30vh;min-height:150px;max-height:340px;overflow:auto;background:var(--notes-bg);color:var(--notes-fg);border-top:4px solid var(--nu-red);padding:16px 28px 22px;font:400 17px/1.55 var(--font-sans)}
+#notes[hidden]{display:none}
+#notes .nh{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;border-bottom:1px solid var(--notes-rule);padding-bottom:10px;margin-bottom:12px}
+#n-num{font:700 13px/1 var(--font-mono);color:var(--nu-red)}
+#n-title{font-weight:700;font-size:17px}
+#n-next{margin-left:auto;color:var(--notes-muted);font-size:14px}
+#n-body p{margin:0 0 10px;max-width:1100px}
+#n-body .why{border-left:3px solid var(--nu-red);padding-left:12px}
+#n-body .flag{color:var(--notes-muted);font-size:15px}
+
+#overview{position:fixed;inset:0;z-index:10;background:var(--ov-bg);color:var(--ov-fg);overflow:auto;padding:calc(24px + env(safe-area-inset-top,0px)) 28px calc(32px + env(safe-area-inset-bottom,0px))}
+#overview[hidden]{display:none}
+#overview .ovh{display:flex;align-items:center;justify-content:space-between;margin:0 0 18px}
+#overview h2{font:400 26px/1.1 var(--font-sans);margin:0}
+#ov-close{appearance:none;border:1px solid currentColor;border-radius:0;background:transparent;color:inherit;font:700 14px/1 var(--font-sans);padding:10px 14px;cursor:pointer}
+#ov-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+#ov-grid button{appearance:none;border:1px solid var(--nu-neutral-2);border-radius:0;width:100%;aspect-ratio:16/9;padding:12px 14px;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;font-family:var(--font-sans);position:relative;overflow:hidden}
+#ov-grid button .n{font:400 12px/1 var(--font-mono);opacity:.8}
+#ov-grid button .t{font-size:14px;line-height:1.25}
+#ov-grid button.kw{background:#fff;color:#000}
+#ov-grid button.kw::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--nu-red)}
+#ov-grid button.kb{background:#000;color:#fff;border-color:#000}
+#ov-grid button.kr{background:var(--nu-red);color:#fff;border-color:var(--nu-red)}
+#ov-grid button[aria-current="true"]{outline:3px solid var(--nu-red);outline-offset:3px}
+#ov-grid button.kr[aria-current="true"]{outline-color:var(--ov-fg)}
+
+/* ---------- print: every slide, final state ---------- */
+@media print{
+  @page{size:1920px 1080px;margin:0}
+  :root{padding:0}
+  html,body{height:auto;overflow:visible;background:#fff;display:block}
+  #viewport{overflow:visible;height:auto}
+  #stage{position:static;transform:none!important;width:1920px;height:auto}
+  .slide{display:flex!important;position:relative;break-after:page;page-break-after:always}
+  #chrome,#notes,#overview,#d3warn{display:none!important}
+  .slide .e1,.slide .e2,.slide .e3{animation:none!important;opacity:1!important;transform:none!important}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div id="viewport">
+<main id="stage" aria-roledescription="slide deck" aria-label="Chapter 9: Training and configuration">
+<!-- 1 · Opening -->
+<section class="slide k-open" data-title="Training and configuration" aria-label="Opening">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 9 · Which object changed?</p>
+  <h1 class="t-open e1">Training and configuration</h1>
+  <div class="bar-open e2"></div>
+  <p class="sub-open e3">Changing what the model sees is not changing what the model is.</p>
+  <aside class="notes"><p>Nothing in this exercise modifies Claude's weights or exposes its logits, optimizer or training data. The classifier isn't a miniature language model in every relevant sense, and it isn't a fine-tune of anything. It's a transparent case of one row in a table of five things a system can change, built so you can tell that row from the other four without leaning on metaphor.</p></aside>
+</section>
+
+<!-- 2 · Intro -->
+<section class="slide k-intro" data-title="“We trained Claude on our policies”" aria-label="Introduction">
+  <p class="eyebrow e1">A report line</p>
+  <p class="t-intro e1">You upload documents, revise a system prompt, and get a better answer. A teammate writes: “we trained Claude on our policies.”</p>
+  <p class="p-intro e2">Something did change: the input. But the verb claims what changed, and that claim decides what you maintain, audit, and pay for.</p>
+  <aside class="notes"><p>If the change was training, the improvement lives in parameters, costs a training run to reproduce, and sits in whatever artifact holds those parameters. If it was a prompt, it lives in a text file you can diff and copy. If it was retrieval, it lives in a corpus and a selection step, and it disappears when the corpus does. One word is hiding three different things.</p></aside>
+</section>
+
+<!-- 3 · Five objects -->
+<section class="slide k-diagram" data-title="Five things a system can change" aria-label="Diagram: five mutable objects">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 9 · Name the mutable object before you change it</p>
+  <h2 class="t-fig e1">Five objects you might change. Only one involves an optimizer.</h2>
+  <svg class="dg e2" viewBox="0 0 1400 560" role="img" aria-labelledby="c3t c3d">
+    <title id="c3t">Weights, prompt, context, tools and settings: what you edit, where it lives, what shows it changed</title>
+    <desc id="c3d">Weights, highlighted: parameters changed through an objective and update rule; the change lives in saved parameter values; shown by the values plus the data, objective, rate and budget that produced them. Prompt: instruction text and examples, living in a file you can diff; shown by both texts. Context: which documents or records are supplied this turn, living in a corpus and selection step; shown by the passages that entered the input. Tools: which actions and sources the host exposes and permits, living in server code, configuration and permission rules; shown by the configuration diff and the authorizing decision. Settings: how outputs are drawn at run time, such as temperature; shown by the recorded setting per run.</desc>
+    <text class="lbl-s" x="0" y="26">OBJECT</text><text class="lbl-s" x="210" y="26">WHAT YOU EDIT</text><text class="lbl-s" x="640" y="26">WHERE THE CHANGE LIVES</text><text class="lbl-s" x="1010" y="26">WHAT SHOWS IT CHANGED</text>
+    <line class="ink-line" x1="0" y1="42" x2="1400" y2="42" style="stroke-width:1.5"/>
+    <rect class="hot" x="0" y="50" width="1400" height="96"/>
+    <g class="body-s">
+      <text class="cap27" x="20" y="106">Weights</text><text><tspan x="210" y="90">Parameters, through an objective</tspan><tspan x="210" y="118">and an update rule</tspan></text><text x="640" y="104">The saved parameter values</text><text><tspan x="1010" y="90">The values, plus the data, objective,</tspan><tspan x="1010" y="118">rate and budget that produced them</tspan></text>
+      <text class="cap27" x="0" y="196">Prompt</text><text x="210" y="196">Instruction text and examples</text><text x="640" y="196">A file or message you can diff</text><text x="1010" y="196">Both texts, side by side</text>
+      <text class="cap27" x="0" y="284">Context</text><text><tspan x="210" y="270">Which documents or records</tspan><tspan x="210" y="298">are supplied this turn</tspan></text><text><tspan x="640" y="270">The corpus or store, and the</tspan><tspan x="640" y="298">selection step</tspan></text><text><tspan x="1010" y="270">The passages that actually</tspan><tspan x="1010" y="298">entered the input</tspan></text>
+      <text class="cap27" x="0" y="384">Tools</text><text><tspan x="210" y="370">Which actions and sources the</tspan><tspan x="210" y="398">host exposes, and which are permitted</tspan></text><text><tspan x="640" y="370">Server code, configuration,</tspan><tspan x="640" y="398">permission rules</tspan></text><text><tspan x="1010" y="370">The configuration diff and the</tspan><tspan x="1010" y="398">decision that authorized it</tspan></text>
+      <text class="cap27" x="0" y="484">Settings</text><text><tspan x="210" y="470">How outputs are drawn at run time,</tspan><tspan x="210" y="498">such as temperature (Chapter 1)</tspan></text><text x="640" y="484">Run-time configuration</text><text x="1010" y="484">The recorded setting for each run</text>
+    </g>
+    <g><line class="hair" x1="0" y1="226" x2="1400" y2="226"/><line class="hair" x1="0" y1="326" x2="1400" y2="326"/><line class="hair" x1="0" y1="426" x2="1400" y2="426"/><line class="hair" x1="0" y1="526" x2="1400" y2="526"/></g>
+    <text class="body-s grey" x="0" y="556">For Claude, nobody outside the people who train it can watch the first row change, and this course claims nothing otherwise.</text>
+  </svg>
+  <p class="caption e3">Order the rows by reversibility and inspectability, not prestige: text you can diff and revert in a second at one end, parameters you can only refit at the other.</p>
+  <aside class="notes"><p>Few-shot examples are input too: change an example, the answer changes, and the evidence supports prompt-context sensitivity, not retraining. Adding a document in Chapter 7's retriever changes what inference can see and nothing about the model. An MCP server changes what the host exposes; a permission rule changes which operations the runtime allows. Calling a permission change “learning” turns a human governance decision into something that sounds like a property of the machine. A setting changes how an output is drawn from scores; it doesn't fit anything.</p><p>None of this ranks the rows. Prompting and retrieval are often the right tool; training can be expensive, unnecessary, or out of reach. A configuration file can hold several kinds of setting at once, so trace the object, not the filename.</p></aside>
+</section>
+
+<!-- 4 · Two mistakes -->
+<section class="slide k-text" data-title="The recipe, followed correctly" aria-label="Two mistakes">
+  <div class="rule"></div>
+  <div class="e1"><p class="eyebrow">Chapter 9 · The opposite mistake</p><h2 class="t-text">Loss falls from 0.693 to 0.0215. Four held-out points, four correct. “It learned, and it generalizes.”</h2><div class="bar"></div></div>
+  <ul class="bullets">
+    <li class="e2">The first half is fine: the parameters changed by a rule you can print.</li>
+    <li class="e2">The second half is unsupported, and no line of code is at fault. <strong>The loss is the number the optimizer was told to lower</strong>, on the data it was shown.</li>
+    <li class="e3">The four held-out points were chosen by one person around the same sign boundary as the training data. Neither number says what the sentence says.</li>
+  </ul>
+  <aside class="notes"><p>Both numbers are real: average loss 0.6931471806 → 0.0215209850, and four of four held-out points. They are re-run in Python 3.12.3 for this deck and reproduce exactly.</p></aside>
+</section>
+
+<!-- 5 · Three jobs -->
+<section class="slide k-text" data-title="The three jobs, applied to a change request" aria-label="Three jobs">
+  <div class="rule"></div>
+  <div class="e1"><p class="eyebrow">Chapter 9 · Three jobs, one change request</p><h2 class="t-text">Claude will do the mechanical half faster than you. It won't decide what the update was for.</h2><div class="bar"></div></div>
+  <ul class="bullets">
+    <li class="e2"><strong>Conduct:</strong> state what should change, and how you'll tell, before you change it. That is the gate.</li>
+    <li class="e2"><strong>Check:</strong> claim only what the record supports, and sign or withhold. That is the sign-off.</li>
+    <li class="e3"><strong>Drive:</strong> decide what kind of question you're answering. The causal question and its justification are yours.</li>
+  </ul>
+  <aside class="notes"><p>Before reading the reference, have students write two dated predictions: the initial probability for every point when both parameters are zero, and the direction the weight should move on the first update, reasoned from the labels and the signs of the features. Plus what a wrong answer would look like.</p></aside>
+</section>
+
+<!-- 6 · Section -->
+<section class="slide k-section" data-title="Part one: which object changed?" aria-label="Section: part one">
+  <p class="eyebrow e1">Part one</p>
+  <h2 class="t-section e1">Which object changed?</h2>
+  <p class="sub-section e2">“It stuck” can't be the test for learning. Several non-training changes persist.</p>
+  <aside class="notes"><p>A saved system prompt remains in a project. A retrieved document remains in a workspace. A permission rule remains in configuration. A memory record remains available in later sessions.</p></aside>
+</section>
+
+<!-- 7 · Persistence -->
+<section class="slide k-diagram" data-title="Persistence is not proof of training" aria-label="Diagram: four persistent changes that aren't training">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 9 · Identify training by mechanism, not by later influence</p>
+  <h2 class="t-fig e1">Four changes that persist. None of them is training.</h2>
+  <svg class="dg e2" viewBox="0 0 1400 520" role="img" aria-labelledby="c7t c7d">
+    <title id="c7t">Four persistent changes and the route by which each influences later behavior</title>
+    <desc id="c7d">A saved system prompt influences later requests by being included again as input. A retrieved document by being selected into context again. A permission rule by changing which operations the runtime allows. A memory record by being retrieved or prepended to context. Training, highlighted, is identified by its mechanism: labels and a loss-derived gradient changing parameters. The test that separates them is an intervention on your own system: change one object, hold the rest fixed.</desc>
+    <g class="body-s">
+      <g transform="translate(0,0)"><rect class="panel" width="320" height="250"/><text class="lbl-s" x="24" y="44">PERSISTS</text><text class="cardt" style="font-size:28px" x="24" y="92">Saved prompt</text><text><tspan x="24" y="150">Influences later requests</tspan><tspan x="24" y="178">by being included again</tspan><tspan x="24" y="206">as input</tspan></text></g>
+      <g transform="translate(360,0)"><rect class="panel" width="320" height="250"/><text class="lbl-s" x="24" y="44">PERSISTS</text><text class="cardt" style="font-size:28px" x="24" y="92">Stored document</text><text><tspan x="24" y="150">By being selected into</tspan><tspan x="24" y="178">context again</tspan></text></g>
+      <g transform="translate(720,0)"><rect class="panel" width="320" height="250"/><text class="lbl-s" x="24" y="44">PERSISTS</text><text class="cardt" style="font-size:28px" x="24" y="92">Permission rule</text><text><tspan x="24" y="150">By changing which</tspan><tspan x="24" y="178">operations the runtime</tspan><tspan x="24" y="206">allows</tspan></text></g>
+      <g transform="translate(1080,0)"><rect class="panel" width="320" height="250"/><text class="lbl-s" x="24" y="44">PERSISTS</text><text class="cardt" style="font-size:28px" x="24" y="92">Memory record</text><text><tspan x="24" y="150">By being retrieved or</tspan><tspan x="24" y="178">prepended to context</tspan></text></g>
+    </g>
+    <rect class="hot" x="0" y="290" width="1400" height="110"/>
+    <text class="lbl redtext" x="32" y="332">TRAINING IS IDENTIFIED BY ITS MECHANISM</text>
+    <text class="body" x="32" y="372">Labels and a loss-derived gradient changing parameters. In the toy, train returns w and b: direct implementation evidence.</text>
+    <text class="cardt" style="font-size:28px" x="0" y="460">The separating test: change one object, hold the rest fixed.</text>
+    <text class="body-s grey" x="0" y="498">Remove the saved text and rerun the same input. With sampling in play, one run per condition shows little: repeat, as in Chapter 1.</text>
+  </svg>
+  <p class="caption e3">Without evidence of parameter updates, describe the memory or context behavior you observed, not a model that “learned the user.”</p>
+  <aside class="notes"><p>Notice what the separating test is. You're not asking what correlates with the improvement; you're doing something to the system and watching what follows. Part 3 returns to that distinction, because it decides whether a fitted model can answer your question.</p><p>Keep a before and an after for each row you change. Don't invent a before state you can't see: if a service exposes only the current model label and a response, say which internal details remain unknown.</p></aside>
+</section>
+
+<!-- 8 · Intervene -->
+<section class="slide k-chart" data-title="Intervene on one object and watch what follows" aria-label="Animated chart: resetting the parameters">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 9 · The one-object test, on the toy</p>
+  <h2 class="t-fig e1">Set w and b back to zero, and the learned boundary is gone, whatever else you did</h2>
+  <svg class="chart" data-viz="intervene" viewBox="0 0 1480 600" role="img" aria-labelledby="v8t v8d">
+    <title id="v8t">Held-out probabilities with trained parameters, then with the parameters reset to zero</title>
+    <desc id="v8d">With the trained parameters, w about 3.167 and b near zero, the four held-out points get probabilities 0.00007, 0.170, 0.830 and 0.99993. Reset both parameters to zero, changing nothing else, and every probability becomes exactly 0.5. The behavior went with the parameters, which is the evidence that they held it.</desc>
+  </svg>
+  <p class="caption e3">Computed in the browser by a port of the reference training loop; Python 3.12.3 gives the same values.</p>
+  <aside class="notes"><p>For a Claude interaction, the analogous test removes the saved text (or the document, or the tool) and reruns the same input; if the behavior goes with it, that object was holding it. You can only do this for objects you can change, which for Claude excludes the weights.</p><p class="why"><strong>Why this moves:</strong> the bars sit at the trained values, then all four collapse to 0.5 the instant the parameters reset. The intervention is visible as a single change with a single consequence.</p></aside>
+</section>
+
+<!-- 9 · Section -->
+<section class="slide k-section" data-title="Part two: a parameter update you can inspect" aria-label="Section: part two">
+  <p class="eyebrow e1">Part two</p>
+  <h2 class="t-section e1">A parameter update you can inspect</h2>
+  <p class="sub-section e2">Two learned numbers, four training pairs, a loss, and a loop. Every intermediate value can be printed.</p>
+  <aside class="notes"><p>Score a = wx + b; probability σ(a) = 1 / (1 + e^−a); decision: label one when the probability is at least one-half. At w = b = 0, every score is zero and every probability is one-half: the model encodes no relationship yet. The two-branch sigmoid avoids a large positive exponential for very negative inputs; the lesson test checks sigmoid(−1000) without overflow.</p></aside>
+</section>
+<!-- 10 · Sigmoid sweep -->
+<section class="slide k-chart" data-title="Training, watched: the curve steepens" aria-label="Animated chart: the fitted curve during training">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 9 · Two numbers and a squashing function</p>
+  <h2 class="t-fig e1">Training moves two numbers. The curve steepens around the boundary the data imply.</h2>
+  <svg class="chart" data-viz="sweep" viewBox="0 0 1480 600" role="img" aria-labelledby="v10t v10d">
+    <title id="v10t">The fitted probability curve from step zero to step 200</title>
+    <desc id="v10d">At step zero, w and b are zero and the probability is one-half for every x, so all four training points sit at 0.5. As gradient descent runs at rate 0.2, the weight grows and the sigmoid curve steepens around x equals zero; the two negative training points fall toward zero and the two positive ones rise toward one. At step 200, w is about 3.167, b is effectively zero, and training loss is 0.0215.</desc>
+  </svg>
+  <p class="caption e3">Computed in the browser by the reference loop, replayed step by step. The parameter fits the sign pattern in four supplied pairs; it learns no word meaning and no cause.</p>
+  <aside class="notes"><p>A positive weight makes positive x produce positive scores and probabilities above one-half; with the bias near zero, negative x falls below one-half. That geometry matches the constructed labels. Jurafsky and Martin's logistic-regression chapter supports the mechanism; the numbers come from the local implementation and an independent calculation. Keep conceptual source and execution evidence distinguishable.</p><p class="why"><strong>Why this moves:</strong> the curve starts flat, which is the prediction students wrote down, then steepens step by step. Watching the four points slide toward their labels shows what “the parameters changed” means in the picture, before any loss number appears.</p></aside>
+</section>
+
+<!-- 11 · The gate -->
+<section class="slide k-diagram" data-title="The gate: say what should change before you change it" aria-label="Diagram: the gate">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 9 · The gate</p>
+  <h2 class="t-fig e1">The objective, the held-out set, and the stop rule are the lines most often left implicit</h2>
+  <svg class="dg e2" viewBox="0 0 1400 610" role="img" aria-labelledby="c11t c11d">
+    <title id="c11t">The chapter's gate for a weights-only change</title>
+    <desc id="c11d">Change: weights only, w and b from zero; prompt, context, tools and settings not in play; Claude's weights not in play at all. Objective, highlighted with held-out and stop rule: average binary logistic loss on the four training pairs; better means lower on this objective on these pairs. Held-out: four pairs fixed now and never passed to train. Stop rule: exactly 200 updates at rate 0.2 from zero; changing the budget reopens the gate. Wrong versions: summing the gradient, an x factor in the bias update, a held-out point in training. Failure sentence: w moves positive and b stays zero, or something's wrong. May claim: parameters updated, training loss fell, four fixtures classified correctly; not generalization, calibration, a change to Claude, or a cause.</desc>
+    <g class="body-s">
+      <text class="fn" style="font-size:21px" x="0" y="40">Change</text><text x="270" y="40">Weights only: w and b, from zero. Prompt, context, tools, settings, and Claude's weights are not in play.</text>
+    </g>
+    <line class="hair" x1="0" y1="64" x2="1400" y2="64"/>
+    <rect class="hot" x="0" y="72" width="1400" height="226"/>
+    <g class="body-s">
+      <text class="fn redtext" style="font-size:21px" x="20" y="112">Objective</text><text><tspan x="270" y="106">Average binary logistic loss on the four training pairs, and nothing else.</tspan><tspan x="270" y="132">“Better” means lower on this objective, on these pairs.</tspan></text>
+      <text class="fn redtext" style="font-size:21px" x="20" y="186">Held-out</text><text><tspan x="270" y="180">(−3, 0), (−0.5, 0), (0.5, 1), (3, 1): fixed now, never passed to train. They share</tspan><tspan x="270" y="206">the training sign pattern by construction, so they support one claim.</tspan></text>
+      <text class="fn redtext" style="font-size:21px" x="20" y="260">Stop rule</text><text><tspan x="270" y="254">Exactly 200 updates at rate 0.2 from zero. No early stop when the loss looks flat, no</tspan><tspan x="270" y="280">extra steps when the held-out result looks bad. Changing it reopens the gate, logged.</tspan></text>
+    </g>
+    <g class="body-s">
+      <text class="fn" style="font-size:21px" x="0" y="350">Wrong versions</text><text><tspan x="270" y="342">Sum the gradient instead of averaging; copy the x factor into the bias update;</tspan><tspan x="270" y="368">let a held-out point into training. If tests can't tell them apart, the gate isn't done.</tspan></text>
+      <text class="fn" style="font-size:21px" x="0" y="434">Failure looks like</text><text><tspan x="270" y="426">Dated, before the run: if the first update is right, w moves positive and b stays at</tspan><tspan x="270" y="452">zero. If w moves negative, or b moves, a sign or an x factor is wrong.</tspan></text>
+      <text class="fn" style="font-size:21px" x="0" y="518">May claim</text><text><tspan x="270" y="510">Parameters updated by this rule; training loss on four pairs fell; four constructed</tspan><tspan x="270" y="536">points classified correctly. Not generalization, calibration, a change to Claude, or a cause.</tspan></text>
+      <text class="fn" style="font-size:21px" x="0" y="594">Pass condition</text><text x="270" y="594">Every test written from the gate passes, and every report sentence fits inside “may claim.”</text>
+    </g>
+    <g><line class="hair" x1="0" y1="390" x2="1400" y2="390"/><line class="hair" x1="0" y1="474" x2="1400" y2="474"/><line class="hair" x1="0" y1="558" x2="1400" y2="558"/></g>
+  </svg>
+  <p class="caption e3">None of it can be derived from the data, because the data have no opinion about what “better” should mean.</p>
+  <aside class="notes"><p>For the toy these are the author's choices; no model produced them. For a real change request they're yours. Claude can sharpen the gate: it can propose the wrong version and the test that catches it. It can't choose the objective without making your report a statement about someone else's objective.</p><p>The gate isn't frozen. Reopening it is a logged act, and evaluation points you've already seen become development data.</p></aside>
+</section>
+
+<!-- 12 · Loss -->
+<section class="slide k-diagram" data-title="Loss makes the objective explicit" aria-label="Diagram: the loss">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 9 · The optimizer lowers whatever you give it</p>
+  <h2 class="t-fig e1">The objective is a choice. The stable form computes the same one, safely.</h2>
+  <svg class="dg e2" viewBox="0 0 1400 520" role="img" aria-labelledby="c12t c12d">
+    <title id="c12t">Binary cross-entropy, its stable form, the origin value, and what the history records</title>
+    <desc id="c12d">Binary cross-entropy for probability p and label y is minus y log p minus one minus y times log of one minus p. The reference evaluates the equivalent stable form from the score a: max of a and zero, minus y a, plus log of one plus e to the minus absolute a, averaged over the data. At the origin every prediction is one-half and the loss is minus log one-half, 0.6931471806, for either label. The history list holds two values only, initial and final, which is not a learning curve. Called directly on an empty list, the loss would divide by zero; train validates before calling it.</desc>
+    <rect class="panel-q" x="0" y="0" width="660" height="230"/><rect class="panel-q" x="740" y="0" width="660" height="230"/>
+    <text class="lbl-s" x="28" y="40">BINARY CROSS-ENTROPY, FROM p</text>
+    <text class="mono" style="font-size:26px" x="28" y="120">−y log(p) − (1 − y) log(1 − p)</text>
+    <text class="body-s grey" x="28" y="190">Logarithms of probabilities rounded near 0 or 1 misbehave.</text>
+    <text class="lbl-s" x="768" y="40">THE STABLE FORM THE REFERENCE USES, FROM a</text>
+    <text class="mono" style="font-size:26px" x="768" y="120">max(a, 0) − y·a + log(1 + e^−|a|)</text>
+    <text class="body-s grey" x="768" y="190">The same objective for finite inputs, computed safely.</text>
+    <text class="lbl-s" x="0" y="290">AT THE ORIGIN</text>
+    <text class="mono" style="font-size:24px" x="0" y="336">−log(0.5) = 0.6931471806</text><text class="body-s" x="480" y="336">for either label, so the four-pair average is the same</text>
+    <rect class="hot" x="0" y="372" width="1400" height="140"/>
+    <text class="lbl redtext" x="28" y="412">TWO INTERFACE FACTS THAT KEEP LATER CLAIMS HONEST</text>
+    <text class="body"><tspan x="28" y="452">The list called history holds two values, initial and final. Two values are not a learning curve.</tspan><tspan x="28" y="488">Called directly on an empty list, the loss divides by zero. train validates first: say where the guarantee lives.</tspan></text>
+  </svg>
+  <p class="caption e3">The origin value matches the research run and a recomputation in Python 3.12.3.</p>
+  <aside class="notes"><p>Describe guarantees at the call boundary that actually exists: the loss function assumes nonempty data because train checks that before calling it.</p></aside>
+</section>
+
+<!-- 13 · First step -->
+<section class="slide k-chart" data-title="Derive the first update by two routes" aria-label="Animated chart: the first gradient step">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 9 · Derive the first update</p>
+  <h2 class="t-fig e1">The sign makes sense before the decimal does: w moves to 0.15, b stays at zero</h2>
+  <svg class="chart" data-viz="firststep" viewBox="0 0 1480 600" role="img" aria-labelledby="v13t v13d">
+    <title id="v13t">The four-row error table for the first update, and a finite-difference check</title>
+    <desc id="v13d">At the origin every prediction is 0.5. Errors, prediction minus label, are 0.5, 0.5, minus 0.5 and minus 0.5. Weight contributions, error times x, are minus 1, minus 0.5, minus 0.5 and minus 1, summing to minus 3; averaged over four, the weight gradient is minus 0.75. The errors sum to zero, so the bias gradient is zero. At rate 0.2, w becomes 0.15 and b stays 0, and the loss after the step is 0.5876561461. A central finite difference, which never uses the derivative formula, gives about minus 0.7499999999.</desc>
+  </svg>
+  <p class="caption e3">Every value computed in the browser; the research run records the same results.</p>
+  <aside class="notes"><p>Claude will write this derivation in seconds and it'll probably be right. Doing it by hand once makes the number it must reproduce your independent check. The finite difference fails differently from the derivation because it never uses the derivative formula. But know what that independence covers: it checks the gradient against the loss function. If logistic loss is the wrong objective for your task, the two will still agree. Whether it's the objective you meant is the gate's question.</p><p class="why"><strong>Why this moves:</strong> the table fills column by column in the order of the derivation, so the −0.75 and the zero bias gradient arrive as consequences. The finite difference lands last, beside it, as a second route to the same number.</p></aside>
+</section>
+
+<!-- 14 · Train loop -->
+<section class="slide k-chart" data-title="The loop, and what its history records" aria-label="Animated chart: training loss over 200 steps">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 9 · The loop</p>
+  <h2 class="t-fig e1">Two hundred steps of batch gradient descent. The lesson records two of them.</h2>
+  <svg class="chart" data-viz="trainloop" viewBox="0 0 1480 600" role="img" aria-labelledby="v14t v14d">
+    <title id="v14t">Training loss at every step, with the two values the reference history records</title>
+    <desc id="v14d">Training loss falls from 0.6931 at step zero to 0.0215 at step 200, steeply at first and then slowly, while w rises to about 3.167. The reference's history records only the first and the last of these values, marked, so the curve shown is an extension that recomputes every step.</desc>
+  </svg>
+  <p class="caption e3">Full curve: an extension computed in the browser, not the lesson's output. No shuffling, minibatches, or adaptive rate; no convergence test.</p>
+  <aside class="notes"><p>After 200 steps, w ≈ 3.1669517461, b is effectively zero, training loss 0.0215209850. The existing tests check that the loss fell and the weight is positive. Passing them doesn't show the optimizer would behave under every dataset or rate. If students add a full history, they should say their version changed the implementation.</p><p class="why"><strong>Why this moves:</strong> the curve draws across all 200 steps, then the two recorded points land at its ends. The audience sees how much the two-value list leaves out, which is why it mustn't be described as a learning curve.</p></aside>
+</section>
+
+<!-- 15 · Rates -->
+<section class="slide k-chart" data-title="The rate and the budget are settings you chose" aria-label="Chart: loss for three learning rates">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 9 · The stop rule is a design decision</p>
+  <h2 class="t-fig e1">A different rate gives a different number. Summing the gradient looks like progress.</h2>
+  <svg class="chart" data-viz="rates" viewBox="0 0 1480 600" role="img" aria-labelledby="v15t v15d">
+    <title id="v15t">Training loss over 200 steps at rates 0.05, 0.2 and 0.8, and the summed-gradient bug</title>
+    <desc id="v15d">At rate 0.05 the loss after 200 steps is 0.0719; at the gate's rate of 0.2 it is 0.0215; at 0.8 it is 0.0059. A version that sums the gradient over the four examples instead of averaging takes steps four times as large and traces exactly the rate-0.8 curve: the lowest loss of the three, from wrong code.</desc>
+  </svg>
+  <p class="caption e3">Computed in the browser; Python 3.12.3 gives the same final losses. No safe universal range is established here.</p>
+  <aside class="notes"><p>The rate is supplied to train, which uses it to scale gradients but never updates it: a setting of the experiment, not a learned parameter. The step count is a budget the same way. If you compare rates or step counts, hold the data and initial parameters fixed, keep every result including the bad ones, and choose the evaluation criterion before looking for the most attractive run. Otherwise a comparison becomes a search.</p><p>The Build It exercise asks students to predict, before running the summed version, whether its final loss will be higher or lower than 0.0215. It's lower. Ask what a lower number can tell you about whether the code is right.</p><p class="why"><strong>Why this moves:</strong> the three rate curves draw first, then the summed-gradient line traces exactly on top of the 0.8 curve. The overlap is the point: the bug is indistinguishable from a choice of rate, and it produces the best-looking number.</p></aside>
+</section>
+
+<!-- 16 · Wrong training loops -->
+<section class="slide k-chart" data-title="Three wrong training loops pass all six lesson tests" aria-label="Chart: wrong training loops against the tests">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 9 · The wrong versions your tests must catch</p>
+  <h2 class="t-fig e1">All three wrong versions pass all six lesson tests</h2>
+  <svg class="chart" data-viz="wrongtrain" viewBox="0 0 1480 600" role="img" aria-labelledby="v16t v16d">
+    <title id="v16t">Six lesson tests and three targeted tests against the reference and three wrong training loops</title>
+    <desc id="v16d">Columns: the reference, a loop that sums the gradient, a loop that multiplies the bias error by x, and a loop that trains on the held-out points too. All four pass the six lesson tests: sigmoid at zero, sigmoid of minus 1000, loss decreased, positive weight, a bad label refused, zero steps refused. Three targeted tests catch them: the first step gives w equal 0.15, catching the summed and leaking loops; the first step leaves b at zero, catching the x-factor loop; and the recorded final loss is the loss on the four training pairs, catching the leak.</desc>
+  </svg>
+  <p class="caption e3">JavaScript ports tested live in the browser; the same results in Python 3.12.3. The six lesson tests are reconstructed from the chapter's description.</p>
+  <aside class="notes"><p>Tests 03 and 04 check only that the loss fell and that the weight is positive, so none of the three wrong versions trips them. The targeted tests come straight from the gate's failure sentence: w moves to 0.15 and b stays at zero after one step.</p><p class="why"><strong>Why this moves:</strong> the six lesson rows fill green across every column first, then the outline names three survivors, then the three gate tests land and each column picks up its red mark.</p></aside>
+</section>
+
+<!-- 17 · Three layers -->
+<section class="slide k-chart" data-title="Score, probability, and decision are three layers" aria-label="Animated chart: a threshold sweep on the held-out points">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 9 · A probability is not a decision</p>
+  <h2 class="t-fig e1">Move the threshold and the decisions move, with the parameters untouched</h2>
+  <svg class="chart" data-viz="layers" viewBox="0 0 1480 600" role="img" aria-labelledby="v17t v17d">
+    <title id="v17t">Held-out probabilities with a moving decision threshold</title>
+    <desc id="v17d">The four held-out points have probabilities 0.00007, 0.170, 0.830 and 0.99993 under the trained parameters. At the threshold of one-half, all four decisions match their labels. As the threshold rises past 0.83, the point at x = 0.5 flips to label zero; as it falls below 0.17, the point at x = −0.5 flips to label one; the parameters never change. Four of four correct is a result for these four constructed points at threshold one-half, and the probabilities are not shown to be calibrated.</desc>
+  </svg>
+  <p class="caption e3">Held-out points from the gate, never passed to train. Probabilities computed in the browser from the trained parameters.</p>
+  <aside class="notes"><p>The score wx + b comes from the parameters. The probability comes from the sigmoid. The decision comes from a threshold you chose and training never saw. Record all three layers, and know which one a claim is about.</p><p>A responsible report: “The trained parameters classified four separately specified sign-pattern fixtures correctly,” not “the model generalized.” The more extreme probabilities farther from zero are an observed property of this curve on selected points, not evidence of calibration.</p><p class="why"><strong>Why this moves:</strong> nothing about the model changes while the threshold line rises, yet a decision flips. The sweep separates the decision layer from the parameters in a way a single frame at 0.5 can't.</p></aside>
+</section>
+
+<!-- 18 · Roles -->
+<section class="slide k-diagram" data-title="Held-out means separately specified" aria-label="Diagram: evaluation roles">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 9 · Held-out is a statement about handling</p>
+  <h2 class="t-fig e1">The moment you tune anything, you need three roles, not two</h2>
+  <svg class="dg e2" viewBox="0 0 1400 520" role="img" aria-labelledby="c18t c18d">
+    <title id="c18t">Training, development and held-out roles</title>
+    <desc id="c18d">Training data is used by train to update the parameters. Development data guides choices such as a rate, a step count or a decision to keep going. Held-out data, highlighted, is touched once, after every choice is fixed. A held-out set that guides a choice has become development data, and its next use isn't independent. Held out describes how points were handled, not that they represent a population: these four were designed around the same sign boundary.</desc>
+    <g transform="translate(0,0)"><rect class="panel" width="440" height="300"/><text class="lbl-s" x="28" y="46">ROLE 1</text><text class="cardt" x="28" y="98">Training</text><text class="body-s"><tspan x="28" y="156">Passed to train. Used to</tspan><tspan x="28" y="184">update w and b.</tspan></text></g>
+    <path class="arrow-ink" d="M440 150 H470"/><path class="head-ink" d="M480 150 L468 143 L468 157 Z"/>
+    <g transform="translate(480,0)"><rect class="panel" width="440" height="300"/><text class="lbl-s" x="28" y="46">ROLE 2</text><text class="cardt" x="28" y="98">Development</text><text class="body-s"><tspan x="28" y="156">Guides a choice: a rate, a</tspan><tspan x="28" y="184">step count, a decision to</tspan><tspan x="28" y="212">keep going.</tspan></text></g>
+    <path class="arrow-ink" d="M920 150 H950"/><path class="head-ink" d="M960 150 L948 143 L948 157 Z"/>
+    <g transform="translate(960,0)"><rect class="hot" width="440" height="300"/><text class="lbl-s redtext" x="28" y="46">ROLE 3</text><text class="cardt" x="28" y="98">Held-out</text><text class="body-s"><tspan x="28" y="156">Touched once, after every</tspan><tspan x="28" y="184">choice is fixed.</tspan></text>
+      <text class="body-s redtext"><tspan x="28" y="244">Once it guides a choice, it</tspan><tspan x="28" y="272">has become development data.</tspan></text></g>
+    <text class="body" x="0" y="380">The toy has two roles. Tune a rate against the held-out points and you have silently made it three.</text>
+    <text class="body-s grey" x="0" y="420">Record the change of role when it happens, and build an independent evaluation if the claim needs one.</text>
+    <text class="cardt" style="font-size:26px" x="0" y="490">“Held out” is not “representative.” These four were designed around the training boundary.</text>
+  </svg>
+  <p class="caption e3">A broader performance claim needs a justified sampling process, a task definition, and a larger evaluation.</p>
+  <aside class="notes"><p>Two practice cases: reverse the labels and the learned weight sign should reverse (it does: −3.1669517461); duplicate the evaluation points into training and their later improvement becomes hard to interpret, because the optimizer already used them.</p></aside>
+</section>
+<!-- 19 · What lower loss claims -->
+<section class="slide k-diagram" data-title="What a lower loss claims" aria-label="Diagram: three claims and which a lower loss supports">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 9 · Write “training loss decreased” when that's what you measured</p>
+  <h2 class="t-fig e1">Lower training loss supports one claim out of three</h2>
+  <svg class="dg e2" viewBox="0 0 1400 540" role="img" aria-labelledby="c19t c19d">
+    <title id="c19t">Three claims about a lower loss and what each needs</title>
+    <desc id="c19d">Claim one, supported: the update rule reduced the objective on the pairs it was shown. Claim two, not supported by the loss: fit to pairs it wasn't shown; that's the held-out set's job. Claim three, highlighted, not supported by any dataset: that the objective was the right one. In a constructed hypothetical where label one means escalate this message to a person, the logistic loss penalizes a missed escalation and a false alarm by confidence, not by what each error costs, so a lower loss can sit beside the wrong behavior. The missing measure is the cost of the two errors, which the gate should have named.</desc>
+    <g transform="translate(0,0)"><rect class="panel" width="440" height="300"/><text class="lbl-s" x="28" y="46">CLAIM 1</text>
+      <path d="M28 98 l8 9 l17 -20" stroke="#2A1A0E" stroke-width="3.5" fill="none"/><text class="lbl-s" x="62" y="100">SUPPORTED</text>
+      <text class="body"><tspan x="28" y="158">The update rule reduced</tspan><tspan x="28" y="192">the objective on the pairs</tspan><tspan x="28" y="226">it was shown.</tspan></text></g>
+    <g transform="translate(480,0)"><rect class="panel" width="440" height="300"/><text class="lbl-s" x="28" y="46">CLAIM 2</text>
+      <text class="lbl-s grey" x="28" y="100">NOT FROM THE LOSS</text>
+      <text class="body"><tspan x="28" y="158">Fit to pairs it wasn't</tspan><tspan x="28" y="192">shown.</tspan></text><text class="body-s grey" x="28" y="256">That's the held-out set's job.</text></g>
+    <g transform="translate(960,0)"><rect class="hot" width="440" height="300"/><text class="lbl-s redtext" x="28" y="46">CLAIM 3</text>
+      <text class="lbl-s redtext" x="28" y="100">NO DATASET CAN SAY</text>
+      <text class="body"><tspan x="28" y="158">The objective was the</tspan><tspan x="28" y="192">right one.</tspan></text><text class="body-s grey" x="28" y="256">That's the gate's question.</text></g>
+    <text class="lbl-s" x="0" y="356">A CONSTRUCTED HYPOTHETICAL</text>
+    <text class="body"><tspan x="0" y="396">Label one means “escalate this message to a person.” Logistic loss penalizes a missed escalation and a</tspan><tspan x="0" y="430">false alarm by how confident the model was, not by what each error costs you.</tspan></text>
+    <text class="cardt" style="font-size:26px" x="0" y="494">If a missed escalation is far worse, a lower loss can sit beside the wrong behavior.</text>
+    <text class="body-s grey" x="0" y="530">The missing measure, the cost of each error, belongs in the gate as a second objective (Assessment 10).</text>
+  </svg>
+  <p class="caption e3">“Better” is a claim about the task, and the task is not in the loss.</p>
+  <aside class="notes"><p>Choose the verbs to match. “Lowered the objective on four pairs” describes what the optimizer did. “Learned” describes a parameter change, and that's accurate here. “Generalizes” needs a criterion you haven't run.</p></aside>
+</section>
+
+<!-- 20 · Section -->
+<section class="slide k-section" data-title="Part three: prediction is not intervention" aria-label="Section: part three">
+  <p class="eyebrow e1">Part three</p>
+  <h2 class="t-section e1">Prediction is not intervention</h2>
+  <p class="sub-section e2">“Which label will the model assign?” asks about the model. “What happens if we change this?” asks about the world.</p>
+  <aside class="notes"><p>A fitted model arrives with a question attached. The decision that comes before any arithmetic is what kind of question it is.</p></aside>
+</section>
+
+<!-- 21 · The ladder -->
+<section class="slide k-diagram" data-title="Four worlds, one positive weight" aria-label="Diagram: four causal structures consistent with the fit">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 9 · A labeled hypothetical, not a study</p>
+  <h2 class="t-fig e1">A positive weight is consistent with four different worlds. It can't tell you which one you're in.</h2>
+  <svg class="dg" viewBox="0 0 1400 560" role="img" aria-labelledby="c21t c21d" data-reveal>
+    <title id="c21t">Four causal structures that each produce a positive fitted weight between emails opened and passing</title>
+    <desc id="c21d">Hypothetical: x counts reminder emails a student opened, y records passing, and the fitted weight is positive. Prediction, what label will the model assign for four emails, is answered by evaluating the function. Intervention, will requiring every student to open the emails raise passing, is not. Four structures fit the same weight: opening helps; students already on track open more, so the arrow runs the other way; a third factor such as motivation raises both; or the sample contains only students who stayed enrolled. Pearl's ladder: association, intervention, counterfactual.</desc>
+    <g data-at="0"><rect class="panel-q" x="0" y="0" width="1400" height="96"/><text class="lbl-s" x="28" y="34">HYPOTHETICAL FIT</text><text class="body" x="28" y="72">x = reminder emails opened in month one · y = passed · fitted weight: positive</text></g>
+    <g data-at="500"><text class="lbl-s" x="0" y="140">PREDICTION · ANSWERED BY THE FUNCTION</text><text class="body-s" x="0" y="170">“For a student who opened four emails, what label will the model assign?” Evaluate it. Done.</text></g>
+    <g data-at="900"><text class="lbl-s redtext" x="0" y="214">INTERVENTION · NOT ANSWERED BY THE FUNCTION</text><text class="body-s" x="0" y="244">“If we require every student to open them, will more pass?” A larger x gives a larger p: the model's response, not the course's.</text></g>
+    <g data-at="1500"><rect class="panel" x="0" y="276" width="320" height="200"/><text class="lbl-s" x="20" y="306">1  OPENING HELPS</text>
+      <text class="mono" style="font-size:22px" x="40" y="366">emails</text><path class="arrow-ink" d="M126 360 H186"/><path class="head-ink" d="M196 360 L184 353 L184 367 Z"/><text class="mono" style="font-size:22px" x="204" y="366">pass</text>
+      <text class="body-s grey" x="20" y="440">The intervention might work.</text></g>
+    <g data-at="2100"><rect class="panel" x="360" y="276" width="320" height="200"/><text class="lbl-s" x="380" y="306">2  REVERSE ARROW</text>
+      <text class="mono" style="font-size:22px" x="390" y="366">on track</text><path class="arrow-ink" d="M500 360 H546"/><path class="head-ink" d="M556 360 L544 353 L544 367 Z"/><text class="mono" style="font-size:22px" x="562" y="366">emails</text>
+      <text class="body-s grey"><tspan x="380" y="420">Students already passing</tspan><tspan x="380" y="446">open more email.</tspan></text></g>
+    <g data-at="2700"><rect class="panel" x="720" y="276" width="320" height="200"/><text class="lbl-s" x="740" y="306">3  A THIRD FACTOR</text>
+      <text class="mono" style="font-size:20px" x="820" y="338">motivation</text><path class="arrow-ink" d="M840 346 L790 380"/><path class="arrow-ink" d="M930 346 L980 380"/>
+      <text class="mono" style="font-size:20px" x="740" y="402">emails</text><text class="mono" style="font-size:20px" x="960" y="402">pass</text>
+      <text class="body-s grey"><tspan x="740" y="436">Raises both. Forcing x</tspan><tspan x="740" y="462">changes nothing.</tspan></text></g>
+    <g data-at="3300"><rect class="panel" x="1080" y="276" width="320" height="200"/><text class="lbl-s" x="1100" y="306">4  SELECTION</text>
+      <text class="body-s"><tspan x="1100" y="356">Only students who stayed</tspan><tspan x="1100" y="384">enrolled are in the sample.</tspan></text>
+      <text class="body-s grey"><tspan x="1100" y="440">The association is</tspan><tspan x="1100" y="466">manufactured.</tspan></text></g>
+    <g data-at="4000"><text class="body" x="0" y="520">Pearl's ladder: <tspan style="font-weight:700">association</tspan> → <tspan style="font-weight:700">intervention</tspan> → <tspan style="font-weight:700">counterfactual</tspan>. Prediction is not identification.</text>
+      <text class="body-s grey" x="0" y="552">Someone must supply and defend the causal assumptions. More data doesn't supply them; neither does confident intuition or a fluent explanation.</text></g>
+  </svg>
+  <p class="caption e3">The limit is about information, not a proof no machine could reason causally. Observational data can support a causal claim, under assumptions you state and defend.</p>
+  <aside class="notes"><p>Irreducibly Human builds its Tier 5 chapter on Pearl's ladder; its one-line version is that interventional and counterfactual answers generally can't be recovered from purely observational data without structural assumptions that didn't come from the data. Acting on a prediction can also change the process that generated the data. Our four constructed pairs aren't a study at all; a causal sentence about them is a story attached to a fixture.</p><p class="why"><strong>Why this moves:</strong> the prediction question is answered first, then the intervention question is posed, and only then do the four worlds appear one at a time. Each fits the same positive weight, so by the fourth the audience can see why the weight can't choose among them.</p></aside>
+</section>
+
+<!-- 22 · Claude's and yours -->
+<section class="slide k-text" data-title="What is Claude's here, and what is yours" aria-label="Who owns the causal judgment">
+  <div class="rule"></div>
+  <div class="e1"><p class="eyebrow">Chapter 9 · The division of labor, at its sharpest</p><h2 class="t-text">Fluency about causation is not identification of it</h2><div class="bar"></div></div>
+  <ul class="bullets">
+    <li class="e2">Claude can draw the diagram, list confounders, compute what follows under a stated structure, and run the code. It lacks your study design, how the data were collected, and the domain facts.</li>
+    <li class="e2">Before handing over any algebra, write one sentence: is the question “what will the model say” or “what happens if we act,” and who decided?</li>
+    <li class="e3">State an intervention claim with its provisos: <strong>“changing x by doing D changes the outcome by about this much, provided P, Q, and R.”</strong> If you can't fill in P, Q, R, you have a prediction.</li>
+  </ul>
+  <aside class="notes"><p>Claude writes fluent paragraphs about confounding because text about confounding is abundant in what such systems learn from. It also has nothing riding on the decision. The identification judgment, choosing the variables and asserting a structure you're prepared to defend, stays with the person who'll act. The book's observation: deciding whether a question is causal is itself a causal judgment.</p><p>The report ends with one predictive claim the fixture supports and one intervention claim it doesn't establish. The pair is the evidence that you drew the line.</p></aside>
+</section>
+
+<!-- 23 · Use it -->
+<section class="slide k-diagram" data-title="Change one object between conditions" aria-label="Diagram: a one-object-at-a-time comparison">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 9 · Use it: conduct, then compare</p>
+  <h2 class="t-fig e1">Three conditions, one object changed between each, none of them touching Claude's weights</h2>
+  <svg class="dg e2" viewBox="0 0 1400 500" role="img" aria-labelledby="c23t c23d">
+    <title id="c23t">A baseline prompt, a few-shot prompt and a retrieved-context condition on one bounded task</title>
+    <desc id="c23d">Condition A, the baseline prompt. Condition B changes only the prompt by adding examples. Condition C changes only the context by adding retrieved passages. Every other object, the task, settings and tools, is held fixed. For each, write the prediction first, then record actual responses, interface, date and model label, or label the design proposed. A highlighted band states that these conditions change inputs, not Claude's weights.</desc>
+    <g transform="translate(0,0)"><rect class="panel" width="420" height="300"/><text class="lbl-s" x="28" y="46">CONDITION A</text><text class="cardt" x="28" y="96">Baseline prompt</text><text class="body-s"><tspan x="28" y="160">The bounded task, the</tspan><tspan x="28" y="188">instruction, nothing else</tspan></text></g>
+    <path class="arrow-ink" d="M420 150 H480"/><path class="head-ink" d="M490 150 L478 143 L478 157 Z"/>
+    <g transform="translate(490,0)"><rect class="panel" width="420" height="300"/><text class="lbl-s" x="28" y="46">CONDITION B</text><text class="cardt" x="28" y="96">Few-shot prompt</text><text class="body-s"><tspan x="28" y="160">Adds examples. Changes</tspan><tspan x="28" y="188">only the prompt object.</tspan></text></g>
+    <path class="arrow-ink" d="M910 150 H970"/><path class="head-ink" d="M980 150 L968 143 L968 157 Z"/>
+    <g transform="translate(980,0)"><rect class="panel" width="420" height="300"/><text class="lbl-s" x="28" y="46">CONDITION C</text><text class="cardt" x="28" y="96">Retrieved context</text><text class="body-s"><tspan x="28" y="160">Adds passages. Changes</tspan><tspan x="28" y="188">only the context object.</tspan></text></g>
+    <rect class="hot" x="0" y="340" width="1400" height="80"/>
+    <text class="lbl redtext" x="32" y="374">HELD FIXED: TASK, SETTINGS, TOOLS. NOT IN PLAY AT ALL: CLAUDE'S WEIGHTS.</text>
+    <text class="body-s" x="32" y="404">Write the prediction for each condition first. With sampling in play, run each more than once.</text>
+    <text class="body-s grey" x="0" y="466">Record actual responses, interface, date and model label. If you don't run them, label the design proposed.</text>
+  </svg>
+  <p class="caption e3">The first task, as always: give Claude Code the gate, not your implementation, and run your tests on what it returns.</p>
+  <aside class="notes"><p>Use it, part one: hand Claude Code the change, objective, held-out list, stop rule and test list. Ask for a train function and a held-out evaluation; run your tests yourself. Note which failed; if it adds early stopping you never asked for, your stop rule had a hole. Compare with your baseline: does it keep the held-out points out of training, how does it average, does it record more than two losses? Ask for a deliberately wrong version that passes your tests.</p></aside>
+</section>
+
+<!-- 24 · Sign-off -->
+<section class="slide k-diagram" data-title="The sign-off for a training-versus-context report" aria-label="Diagram: the sign-off">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 9 · Ship it</p>
+  <h2 class="t-fig e1">“Learned” is accurate here. “Generalizes” and “causes” are not.</h2>
+  <svg class="dg e2" viewBox="0 0 1400 640" role="img" aria-labelledby="c24t c24d">
+    <title id="c24t">The training-versus-context report sign-off and its verbs</title>
+    <desc id="c24d">Checked: claims by named checks, the first update by hand, finite difference, held-out evaluation, the one-object comparison. How: by hand, tests written first, recomputation, Claude's help on named parts. Not checked, highlighted: data beyond the eight fixtures, other rates, step counts or starts, calibration, any change to Claude, any real-world effect of changing x. Not claiming: generalization, that lower loss means better, that any input causes any outcome. Verbs: lowered the objective, accurate; learned, a parameter change, accurate; generalizes, needs an unrun criterion; causes, needs assumptions the fixture can't supply.</desc>
+    <g class="body-s">
+      <text class="fn" x="0" y="44">Checked</text><text><tspan x="290" y="34">Which claims, by which checks: first update by hand, finite difference,</tspan><tspan x="290" y="62">held-out evaluation, one-object-at-a-time comparison</tspan></text>
+      <text class="fn" x="0" y="128">How</text><text><tspan x="290" y="118">By hand; tests I wrote before reading the reference; recomputation;</tspan><tspan x="290" y="146">Claude's help (say which parts)</tspan></text>
+    </g>
+    <line class="hair" x1="0" y1="84" x2="1400" y2="84"/>
+    <rect class="hot" x="0" y="170" width="1400" height="112"/>
+    <text class="fn" x="24" y="232">Not checked</text>
+    <text class="body-s"><tspan x="290" y="212">Data beyond the eight fixtures; other rates, step counts, or starts; calibration;</tspan><tspan x="290" y="240">any change to Claude itself; any real-world effect of changing x</tspan></text>
+    <g class="body-s">
+      <text class="fn" x="0" y="336">Not claiming</text><text x="290" y="336">That the model generalizes, that lower training loss means better, that any input causes any outcome</text>
+      <text class="fn" x="0" y="404">Signed or withheld</text><text x="290" y="404">Name and date. Withholding is an honest result.</text>
+    </g>
+    <line class="hair" x1="0" y1="370" x2="1400" y2="370"/>
+    <line class="ink-line" x1="0" y1="450" x2="1400" y2="450" style="stroke-width:1.5"/>
+    <text class="lbl-s" x="0" y="484">THE VERBS THIS RECORD EARNS</text>
+    <g transform="translate(0,504)"><text class="fn" x="0" y="34">lowered</text><text class="body-s grey" x="0" y="70">the objective, on four pairs</text></g>
+    <g transform="translate(350,504)"><text class="fn" x="0" y="34">learned</text><text class="body-s grey" x="0" y="70">a parameter change: accurate</text></g>
+    <g transform="translate(700,504)"><text class="fn" x="0" y="34" style="fill:#C8102E">generalizes</text><text class="body-s grey" x="0" y="70">needs a criterion not run</text></g>
+    <g transform="translate(1050,504)"><text class="fn" x="0" y="34" style="fill:#C8102E">causes</text><text class="body-s grey" x="0" y="70">needs assumptions not in data</text></g>
+  </svg>
+  <p class="caption e3">The report ends with one predictive claim the toy supports and one intervention claim it doesn't establish.</p>
+  <aside class="notes"><p>The artifact preserves the training data and evaluation points; the interpreter, step count, rate, initial and final values, and threshold; which results came from the lesson and which from your extension; and a table of mutable object, mechanism, persistence, evidence and remaining limits, keeping permissions and tools separate from model parameters.</p></aside>
+</section>
+
+<!-- 25 · Driver's seat -->
+<section class="slide k-diagram" data-title="The driver's seat for a change request" aria-label="Diagram: the driver's seat">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 9 · The driver's seat</p>
+  <h2 class="t-fig e1">Hand over the algebra and the loop. Keep the kind of question.</h2>
+  <svg class="dg e2" viewBox="0 0 1400 560" role="img" aria-labelledby="c25t c25d">
+    <title id="c25t">Five tasks split between Claude and you</title>
+    <desc id="c25d">Derivation, notation and the loop: Claude derives, writes and runs; you reproduce the first step by hand and by finite difference. Objective, held-out set and stop rule: Claude challenges them and proposes the wrong version that slips through; you write them first. Which object changed: Claude lists candidates, diffs files, replays conditions; you choose the object and run the one-at-a-time test. Prediction or intervention, highlighted: Claude drafts a diagram, lists confounders, computes under a stated model; you decide which kind of question it is and justify the assumptions. What the result supports: Claude flags overclaims; you choose the verb and sign.</desc>
+    <text class="lbl-s" x="0" y="30">TASK</text><text class="lbl-s" x="380" y="30">CLAUDE SHOULD</text><text class="lbl-s" x="720" y="30">YOU SHOULD</text><text class="lbl-s" x="1060" y="30">WHY IT STAYS WITH YOU</text>
+    <line class="ink-line" x1="0" y1="48" x2="1400" y2="48" style="stroke-width:1.5"/>
+    <g class="body-s">
+      <text><tspan x="0" y="90">Derivation, notation,</tspan><tspan x="0" y="118">and the loop</tspan></text><text><tspan x="380" y="90">Derive, write the update,</tspan><tspan x="380" y="118">run it, tabulate</tspan></text><text><tspan x="720" y="90">Reproduce step one by hand</tspan><tspan x="720" y="118">and by finite difference</tspan></text><text><tspan x="1060" y="90">You can't audit an update</tspan><tspan x="1060" y="118">you never computed</tspan></text>
+      <text><tspan x="0" y="190">Objective, held-out</tspan><tspan x="0" y="218">set, stop rule</tspan></text><text><tspan x="380" y="190">Challenge them; propose</tspan><tspan x="380" y="218">the wrong version</tspan></text><text><tspan x="720" y="190">Write them, first</tspan></text><text><tspan x="1060" y="190">“Better” is a judgment;</tspan><tspan x="1060" y="218">the data hold no opinion</tspan></text>
+      <text><tspan x="0" y="290">Which object changed</tspan></text><text><tspan x="380" y="290">List candidates, diff files,</tspan><tspan x="380" y="318">replay the conditions</tspan></text><text><tspan x="720" y="290">Choose the object; run the</tspan><tspan x="720" y="318">one-at-a-time test</tspan></text><text><tspan x="1060" y="290">The change is yours to</tspan><tspan x="1060" y="318">own and to reverse</tspan></text>
+    </g>
+    <g><line class="hair" x1="0" y1="152" x2="1400" y2="152"/><line class="hair" x1="0" y1="252" x2="1400" y2="252"/><line class="hair" x1="0" y1="352" x2="1400" y2="352"/></g>
+    <rect class="hot" x="0" y="358" width="1400" height="96"/>
+    <g class="body-s">
+      <text><tspan x="20" y="396">Prediction or</tspan><tspan x="20" y="424">intervention</tspan></text><text><tspan x="380" y="396">Draft a diagram; list</tspan><tspan x="380" y="424">confounders; compute</tspan></text><text><tspan x="720" y="396">Decide which question it is;</tspan><tspan x="720" y="424">justify the assumptions</tspan></text><text><tspan x="1060" y="396">The assumptions aren't in the</tspan><tspan x="1060" y="424">data, and you're the one who acts</tspan></text>
+      <text><tspan x="0" y="496">What the result</tspan><tspan x="0" y="524">supports</tspan></text><text><tspan x="380" y="496">Flag an overclaim</tspan></text><text><tspan x="720" y="496">Choose the verb; sign</tspan><tspan x="720" y="524">or withhold</tspan></text><text><tspan x="1060" y="496">Your name is on</tspan><tspan x="1060" y="524">the claim</tspan></text>
+    </g>
+  </svg>
+  <p class="caption e3">Point to the transcript line or edit that shows one task delegated and one judgment kept, including the sentence that names the assumptions.</p>
+  <aside class="notes"><p>Irreducibly Human, Prediction and intervention: AI should inspect calculations, run bounded experiments, propose confounders, and label assumptions as assumptions. The human decides whether the task asks for prediction or intervention, justifies the causal assumptions, gets domain evidence, and owns the decision to act. Human intuition isn't sufficient causal proof either.</p></aside>
+</section>
+
+<!-- 26 · Synthesis -->
+<section class="slide k-text" data-title="What you can now explain" aria-label="Synthesis">
+  <div class="rule"></div>
+  <div class="e1"><p class="eyebrow">Chapter 9 · What you can now explain</p><h2 class="t-text">Behavioral change alone doesn't identify the mechanism</h2><div class="bar"></div></div>
+  <ul class="bullets">
+    <li class="e2">You can compute a sigmoid prediction, a stable logistic loss, a gradient, and an update, and reproduce the first step two ways.</li>
+    <li class="e2">You can tell initial and final training loss from a held-out result, and notice when evaluation data stopped being held out.</li>
+    <li class="e3">Training updates parameters. <strong>Prompts, context, tools, permissions, and settings change other parts of a system</strong>, and a different output doesn't tell you which.</li>
+  </ul>
+  <aside class="notes"><p>Reflection: which distinction did you collapse? Training and context? Lower loss and better? Held-out and representative? Prediction and intervention? Name the calculation or the one-object test that separated them. Then classify four proposed changes (a rewritten system prompt, a new workspace document, a newly enabled tool, a lowered temperature) by the object each modifies.</p><p>Practice: the lesson's knowledge check, then Assessments 1–11.</p></aside>
+</section>
+
+<!-- 27 · Closing -->
+<section class="slide k-close" data-title="Now specify what should change" aria-label="Closing">
+  <p class="t-close e1">Mechanism labels should make evidence easier to inspect. When they hide the mutable object, they've become branding.</p>
+  <p class="p-close e2">Next, Chapter 10: a plan with objectives, exclusions, dependencies, evidence and stop conditions, and meaningless strings that pass its structural validator.</p>
+  <aside class="notes"><p>Ask of any change which component changed, who changed it, and what evidence records the transformation. If those stay unanswered, use a narrower description until the mechanism is known.</p></aside>
+</section>
+</main>
+<div id="chrome" role="toolbar" aria-label="Presentation controls">
+  <button class="nav" id="b-prev" type="button" aria-label="Previous slide">‹</button>
+  <span id="counter" aria-live="polite">01 / 27</span>
+  <button class="nav" id="b-next" type="button" aria-label="Next slide">›</button>
+  <span class="sep" aria-hidden="true"></span>
+  <button id="b-replay" type="button" title="Replay this slide's animation (R)">Replay</button>
+  <button id="b-grid" type="button" aria-pressed="false" title="All slides (G)">Slides</button>
+  <button id="b-notes" type="button" aria-pressed="false" title="Speaker notes (N)">Notes</button>
+  <button id="b-full" type="button" aria-pressed="false" title="Fullscreen (F)">Fullscreen</button>
+</div>
+<div id="d3warn" hidden>Charts need D3, which didn't load. Check the connection and reload.</div>
+</div>
+<aside id="notes" hidden aria-label="Speaker notes">
+  <div class="nh"><span id="n-num"></span><span id="n-title"></span><span id="n-next"></span></div>
+  <div id="n-body"></div>
+</aside>
+<div id="overview" hidden role="dialog" aria-modal="true" aria-labelledby="ov-h">
+  <div class="ovh"><h2 id="ov-h">All slides</h2><button id="ov-close" type="button">Close</button></div>
+  <ol id="ov-grid"></ol>
+</div>
+<script>
+(function(){
+'use strict';
+var C={red:'#C8102E',ink:'#2A1A0E',n1:'#E3E3E3',n2:'#C4C4C4',n3:'#909090',n4:'#787878',n5:'#545454',tint:'#FBE7EA',sub:'#F6F6F6',white:'#FFFFFF'};
+var VIZ={};window.DECK_VIZ=VIZ;
+function T(sel,ctx,delay,dur,ease){return ctx.anim?sel.transition().delay(delay||0).duration(dur==null?500:dur).ease(ease||d3.easeCubicOut):sel;}
+function fadeIn(sel,ctx,delay,dur){if(ctx.anim){sel.style('opacity',0);}T(sel,ctx,delay,dur==null?500:dur).style('opacity',1);return sel;}
+function drawPath(path,ctx,delay,dur){if(!ctx.anim)return;var len=path.node().getTotalLength();path.attr('stroke-dasharray',len+' '+len).attr('stroke-dashoffset',len).transition().delay(delay||0).duration(dur||1400).ease(d3.easeCubicOut).attr('stroke-dashoffset',0).on('end',function(){d3.select(this).attr('stroke-dasharray',null).attr('stroke-dashoffset',null);});}
+function txt(g,x,y,lines,o){o=o||{};var t=g.append('text').attr('class',o.cls||'ann').attr('x',x).attr('y',y);if(o.anchor)t.attr('text-anchor',o.anchor);if(o.size)t.style('font-size',o.size+'px');if(o.fill)t.style('fill',o.fill);
+  lines.forEach(function(ln,i){var segs=typeof ln==='string'?[[ln]]:(typeof ln[0]==='string'?[ln]:ln);segs.forEach(function(s,j){var sp=t.append('tspan').text(s[0]);if(j===0)sp.attr('x',x).attr('dy',i===0?0:(o.lh||30));if(s[1])sp.style('font-weight',700);if(s[2])sp.style('fill',s[2]);});});return t;}
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function seg(ms,a,b){return Math.max(0,Math.min(1,(ms-a)/(b-a)));}
+function clock(g,ctx,total,frame){if(!ctx.anim){frame(total);return;}frame(0);g.append('rect').attr('width',0).attr('height',0).attr('fill','none').transition().duration(total).ease(d3.easeLinear).tween('clock',function(){return function(t){frame(t*total);};});}
+function softmax(z,Tm){Tm=Tm==null?1:Tm;var m=Math.max.apply(null,z);var w=z.map(function(x){return Math.exp((x-m)/Tm);});var s=w.reduce(function(a,b){return a+b;},0);return w.map(function(x){return x/s;});}
+function headR(x,y){return 'M'+x+' '+y+' L'+(x-12)+' '+(y-7)+' L'+(x-12)+' '+(y+7)+' Z';}
+function arrowR(g,x1,x2,y){g.append('path').attr('class','arrow-ink').attr('d','M'+x1+' '+y+' H'+(x2-10));g.append('path').attr('class','head-ink').attr('d',headR(x2,y));}
+function minus(s){return String(s).replace(/-/g,'\u2212');}
+
+function tick(g,x,y,color,s){s=s||1;return g.append('path').attr('d','M'+(x-12*s)+' '+(y-2*s)+' l'+(8*s)+' '+(9*s)+' l'+(17*s)+' '+(-20*s)).attr('stroke',color||C.ink).attr('stroke-width',3.5).attr('fill','none');}
+function cross(g,x,y,color){return g.append('path').attr('d','M'+(x-10)+' '+(y-10)+' l20 20 M'+(x-10)+' '+(y+10)+' l20 -20').attr('stroke',color||C.ink).attr('stroke-width',3.5);}
+var DATA=[[-2,0],[-1,0],[1,1],[2,1]],HO=[[-3,0],[-0.5,0],[0.5,1],[3,1]];
+function sig(x){if(x>=0)return 1/(1+Math.exp(-x));var e=Math.exp(x);return e/(1+e);}
+function loss(d,w,b){var s=0;d.forEach(function(p){var a=w*p[0]+b,y=p[1];s+=Math.max(a,0)-y*a+Math.log(1+Math.exp(-Math.abs(a)));});return s/d.length;}
+function makeTrain(kind){return function(data,steps,rate,trace){
+  if(steps===undefined)steps=200;if(rate===undefined)rate=0.2;
+  if(!data.length||data.some(function(p){return !(p[1]===0||p[1]===1)||!isFinite(p[0]);}))throw new RangeError('data');
+  if(typeof steps!=='number'||!Number.isInteger(steps)||steps<1||!(isFinite(rate)&&rate>0))throw new RangeError('steps/rate');
+  var d=data.slice();if(kind==='leak')d=d.concat(HO);
+  var w=0,b=0,hist=[loss(d,w,b)],path=trace?[[0,0,loss(d,0,0)]]:null;
+  for(var s=0;s<steps;s++){var errs=d.map(function(p){return [sig(w*p[0]+b)-p[1],p[0]];});var n=kind==='sum'?1:d.length,gw=0,gb=0;
+    errs.forEach(function(e){gw+=e[0]*e[1];gb+=kind==='bx'?e[0]*e[1]:e[0];});w-=rate*gw/n;b-=rate*gb/n;if(trace)path.push([w,b,loss(d,w,b)]);}
+  hist.push(loss(d,w,b));return {w:w,b:b,hist:hist,path:path};};}
+var train=makeTrain(null);
+function pfmt(p){return (p<0.01||p>0.99)?p.toFixed(5):p.toFixed(3);}
+var TRAINED=train(DATA,200,0.2,true);
+
+/* ---------- 8 · intervene ---------- */
+VIZ.intervene=function(svg,ctx){
+  var g=svg.append('g').attr('class','root');
+  var w=TRAINED.w,b=TRAINED.b;
+  var y=d3.scaleLinear().domain([0,1]).range([480,80]);
+  g.append('g').attr('transform','translate(90,0)').call(d3.axisLeft(y).tickValues([0,0.25,0.5,0.75,1]).tickFormat(d3.format('.2f')).tickSize(-830).tickPadding(12));
+  g.append('text').attr('class','axis-label').attr('x',10).attr('y',40).text('Predicted probability of label one');
+  g.append('line').attr('x1',90).attr('x2',920).attr('y1',y(0.5)).attr('y2',y(0.5)).attr('stroke',C.ink).attr('stroke-width',1.5).attr('stroke-dasharray','5 5');
+  var cx=[210,410,610,810],bars=[],vals=[];
+  HO.forEach(function(p,i){var pr=sig(w*p[0]+b);
+    bars.push(g.append('rect').attr('x',cx[i]-55).attr('width',110).attr('y',y(pr)).attr('height',y(0)-y(pr)).attr('fill',C.ink));
+    vals.push(g.append('text').attr('class','mono').style('font-size','20px').style('font-weight',700).attr('x',cx[i]).attr('y',y(pr)-12).attr('text-anchor','middle').text(pfmt(pr)));
+    g.append('text').attr('class','cat').style('font-size','20px').attr('x',cx[i]).attr('y',514).attr('text-anchor','middle').text('x = '+String(p[0]).replace('-','\u2212'));
+    g.append('text').attr('class','axis-label').attr('x',cx[i]).attr('y',540).attr('text-anchor','middle').text('label '+p[1]);});
+  var px=990;g.append('text').attr('class','lbl-s').attr('x',px).attr('y',96).text('PARAMETERS');
+  var wt=g.append('text').attr('class','mono').style('font-size','30px').style('font-weight',700).attr('x',px).attr('y',150).text('w = '+w.toFixed(4));
+  var bt=g.append('text').attr('class','mono').style('font-size','30px').style('font-weight',700).attr('x',px).attr('y',198).text('b = '+Math.abs(b).toFixed(4));
+  var st=g.append('text').attr('class','body').attr('x',px).attr('y',254).text('Trained: 200 steps at rate 0.2');
+  var red=txt(g,px,330,[[['Reset w and b to zero.',1,C.red]],'Nothing else changes. Every','probability becomes 0.5: the','boundary went with the','parameters.'],{size:21,lh:30});
+  function reset(sel){if(ctx.anim)return sel.transition().delay(2200).duration(900).ease(d3.easeCubicInOut);return sel;}
+  bars.forEach(function(r){reset(r).attr('y',y(0.5)).attr('height',y(0)-y(0.5)).attr('fill',C.n3);});
+  vals.forEach(function(v){reset(v).attr('y',y(0.5)-12);});
+  if(ctx.anim){red.style('opacity',0).transition().delay(3200).duration(400).style('opacity',1);
+    [wt,bt,st].forEach(function(t,i){t.transition().delay(2200).duration(10).on('end',function(){d3.select(this).text(['w = 0.0000','b = 0.0000','Reset: nothing else changed'][i]);});});
+    vals.forEach(function(v){v.transition().delay(2200).duration(900).on('end',function(){d3.select(this).text('0.500');});});}
+  else{wt.text('w = 0.0000');bt.text('b = 0.0000');st.text('Reset: nothing else changed');vals.forEach(function(v){v.text('0.500');});}
+};
+
+/* ---------- 10 · sweep ---------- */
+VIZ.sweep=function(svg,ctx){
+  var g=svg.append('g').attr('class','root');
+  var P=TRAINED.path,x=d3.scaleLinear().domain([-3.5,3.5]).range([90,1080]),y=d3.scaleLinear().domain([0,1]).range([520,60]);
+  g.append('g').attr('transform','translate(90,0)').call(d3.axisLeft(y).tickValues([0,0.5,1]).tickFormat(d3.format('.1f')).tickSize(-990).tickPadding(12));
+  g.append('g').attr('transform','translate(0,520)').call(d3.axisBottom(x).tickValues([-3,-2,-1,0,1,2,3]).tickFormat(function(v){return String(v).replace('-','\u2212');}).tickSize(0).tickPadding(14));
+  g.append('text').attr('class','axis-label').attr('x',10).attr('y',30).text('\u03c3(wx + b)');g.append('text').attr('class','axis-label').attr('x',1080).attr('y',590).attr('text-anchor','end').text('feature x');
+  var xs=d3.range(-3.5,3.501,0.05);
+  var curve=g.append('path').attr('fill','none').attr('stroke',C.ink).attr('stroke-width',3.5);
+  var tr=DATA.map(function(p){return g.append('circle').attr('r',11).attr('fill',C.ink);});
+  var ho=HO.map(function(p){return g.append('circle').attr('r',8).attr('fill',C.white).attr('stroke',C.n4).attr('stroke-width',2.5);});
+  DATA.forEach(function(p){g.append('line').attr('x1',x(p[0])-10).attr('x2',x(p[0])+10).attr('y1',y(p[1])).attr('y2',y(p[1])).attr('stroke',C.n4).attr('stroke-width',3);});
+  var lg=g.append('g');lg.append('circle').attr('cx',120).attr('cy',90).attr('r',9).attr('fill',C.ink);lg.append('text').attr('class','axis-label').attr('x',138).attr('y',96).text('training pair (dash: its label)');
+  lg.append('circle').attr('cx',120).attr('cy',122).attr('r',7).attr('fill',C.white).attr('stroke',C.n4).attr('stroke-width',2.5);lg.append('text').attr('class','axis-label').attr('x',138).attr('y',128).text('held-out pair, never passed to train');
+  var rx=1130;g.append('text').attr('class','lbl-s').attr('x',rx).attr('y',90).text('STEP');
+  var sT=g.append('text').attr('class','val').attr('x',rx).attr('y',134),wT=g.append('text').attr('class','mono').style('font-size','22px').attr('x',rx).attr('y',200),bT=g.append('text').attr('class','mono').style('font-size','22px').attr('x',rx).attr('y',236),lT=g.append('text').attr('class','mono').style('font-size','22px').attr('x',rx).attr('y',272);
+  var note=txt(g,rx,340,['Rate 0.2, exactly 200','steps, batch gradient','descent on the four','training pairs.'],{size:19,lh:26,fill:C.n5});
+  function frame(ms){var u=seg(ms,400,5400),k=Math.round(200*u*u),p=P[k],w=p[0],b=p[1];
+    curve.attr('d',d3.line().x(function(v){return x(v);}).y(function(v){return y(sig(w*v+b));})(xs));
+    DATA.forEach(function(q,i){tr[i].attr('cx',x(q[0])).attr('cy',y(sig(w*q[0]+b)));});HO.forEach(function(q,i){ho[i].attr('cx',x(q[0])).attr('cy',y(sig(w*q[0]+b)));});
+    sT.text(k);wT.text('w = '+w.toFixed(4));bT.text('b = '+(Math.abs(b)<1e-9?'0.0000':b.toFixed(4)));lT.text('loss = '+p[2].toFixed(4));}
+  clock(g,ctx,5600,frame);
+};
+
+/* ---------- 13 · first step ---------- */
+VIZ.firststep=function(svg,ctx){
+  var g=svg.append('g').attr('class','root');
+  var rows=DATA.map(function(p){var pr=sig(0),e=pr-p[1];return [p[0],p[1],pr,e,e*p[0]];});
+  var sumC=rows.reduce(function(a,r){return a+r[4];},0),sumE=rows.reduce(function(a,r){return a+r[3];},0),gw=sumC/4,gb=sumE/4,rate=0.2,w1=-rate*gw,b1=-rate*gb;
+  var one=train(DATA,1),eps=1e-6,fd=(loss(DATA,eps,0)-loss(DATA,-eps,0))/(2*eps);
+  var heads=['x','y','prediction','error p \u2212 y','(p \u2212 y) \u00b7 x'],cx=[70,190,330,500,680];
+  heads.forEach(function(h,j){g.append('text').attr('class','lbl-s').attr('x',cx[j]).attr('y',30).attr('text-anchor','middle').text(h.toUpperCase());});
+  g.append('line').attr('x1',0).attr('x2',800).attr('y1',46).attr('y2',46).attr('stroke',C.ink).attr('stroke-width',1.5);
+  function f(v){return (v<0?'\u2212':'')+Math.abs(v).toFixed(Number.isInteger(v)?0:Math.abs(v)===0.5?1:2);}
+  rows.forEach(function(r,i){var y=96+i*56;if(i<3)g.append('line').attr('x1',0).attr('x2',800).attr('y1',y+22).attr('y2',y+22).attr('stroke',C.n1);
+    r.forEach(function(v,j){var t=g.append('text').attr('class','mono').style('font-size','24px').style('font-weight',j===4?700:400).attr('x',cx[j]).attr('y',y).attr('text-anchor','middle').text(f(v));fadeIn(t,ctx,300+j*500+i*90,250);});});
+  g.append('line').attr('x1',0).attr('x2',800).attr('y1',318).attr('y2',318).attr('stroke',C.ink).attr('stroke-width',1.5);
+  var s1=txt(g,0,360,[[['sum of contributions = ',0],[f(sumC),1],['   average weight gradient = ',0],[f(gw),1]]],{cls:'mono',size:20});fadeIn(s1,ctx,2900,300);
+  var s2=txt(g,0,396,[[['sum of errors = ',0],[f(sumE),1],['   average bias gradient = ',0],[f(gb),1]]],{cls:'mono',size:20});fadeIn(s2,ctx,3300,300);
+  var u=g.append('g');u.append('text').attr('class','lbl-s').attr('x',880).attr('y',40).text('UPDATE AT RATE 0.2');
+  txt(u,880,90,['w \u2190 0 \u2212 0.2 \u00d7 ('+f(gw)+')','  = '+one.w.toFixed(2),'','b \u2190 0 \u2212 0.2 \u00d7 '+f(gb),'  = '+(Math.abs(one.b)<1e-12?'0':one.b)],{cls:'mono',size:22,lh:34});
+  u.append('text').attr('class','mono').style('font-size','20px').attr('x',880).attr('y',290).text('loss after one step = '+one.hist[1].toFixed(10));
+  fadeIn(u,ctx,3800,400);
+  var fdg=g.append('g');fdg.append('rect').attr('class','hot').attr('x',0).attr('y',440).attr('width',1480).attr('height',130);
+  fdg.append('text').attr('class','lbl-s').style('fill',C.red).attr('x',28).attr('y',476).text('A SECOND ROUTE: CENTRAL FINITE DIFFERENCE, NO DERIVATIVE FORMULA USED');
+  fdg.append('text').attr('class','mono').style('font-size','22px').attr('x',28).attr('y',516).text('(L(w = 10\u207b\u2076) \u2212 L(w = \u221210\u207b\u2076)) / (2 \u00d7 10\u207b\u2076) = '+fd.toFixed(11));
+  fdg.append('text').attr('class','body-s').attr('x',28).attr('y',552).text('Agrees with \u22120.75. It checks the gradient against the loss you wrote, not whether that loss was the right objective.');
+  fadeIn(fdg,ctx,4600,500);
+};
+
+/* ---------- 14 · training loop ---------- */
+VIZ.trainloop=function(svg,ctx){
+  var g=svg.append('g').attr('class','root');
+  var P=TRAINED.path,H=TRAINED.hist,W=1480,Hh=600,m={t:56,r:360,b:70,l:100};
+  var x=d3.scaleLinear().domain([0,200]).range([m.l,W-m.r]),y=d3.scaleLinear().domain([0,0.75]).range([Hh-m.b,m.t]);
+  g.append('g').attr('transform','translate('+m.l+',0)').call(d3.axisLeft(y).tickValues([0,0.25,0.5,0.75]).tickFormat(d3.format('.2f')).tickSize(-(W-m.l-m.r)).tickPadding(14));
+  g.append('g').attr('transform','translate(0,'+(Hh-m.b)+')').call(d3.axisBottom(x).tickValues([0,50,100,150,200]).tickSize(0).tickPadding(16));
+  g.append('text').attr('class','axis-label').attr('x',10).attr('y',22).text('Average training loss on the four pairs');
+  g.append('text').attr('class','axis-label').attr('x',W-m.r).attr('y',Hh-10).attr('text-anchor','end').text('Update step');
+  var path=g.append('path').datum(P).attr('fill','none').attr('stroke',C.ink).attr('stroke-width',3.5).attr('d',d3.line().x(function(d,i){return x(i);}).y(function(d){return y(d[2]);}));
+  drawPath(path,ctx,0,1400);
+  var lb=txt(g,x(70),y(0.42),['Every step, recomputed (an extension)'],{size:19,fill:C.n5});fadeIn(lb,ctx,900,400);
+  var hp=g.append('g');[[0,H[0]],[200,H[1]]].forEach(function(p){hp.append('circle').attr('cx',x(p[0])).attr('cy',y(p[1])).attr('r',9).attr('fill',C.red);});
+  fadeIn(hp,ctx,1500,500);
+  var ann=g.append('g');
+  txt(ann,x(0)+20,y(H[0])-16,[[['history[0] = '+H[0].toFixed(10),1,C.red]]],{cls:'mono',size:18});
+  txt(ann,x(140),y(0.12),[[['history[1] = '+H[1].toFixed(10),1,C.red]]],{cls:'mono',size:18});
+  txt(ann,W-m.r+24,y(0.62),[[['The lesson\u2019s history',1]],'holds these two values.','Two values are not','a learning curve.'],{size:20,lh:28});
+  txt(ann,W-m.r+24,y(0.3),['w = '+TRAINED.w.toFixed(10),'b \u2248 0'],{cls:'mono',size:18,lh:26});
+  fadeIn(ann,ctx,1900,500);
+};
+
+/* ---------- 15 · rates ---------- */
+VIZ.rates=function(svg,ctx){
+  var g=svg.append('g').attr('class','root');
+  var W=1480,Hh=600,m={t:56,r:360,b:70,l:100};
+  var x=d3.scaleLinear().domain([0,200]).range([m.l,W-m.r]),y=d3.scaleLinear().domain([0,0.75]).range([Hh-m.b,m.t]);
+  g.append('g').attr('transform','translate('+m.l+',0)').call(d3.axisLeft(y).tickValues([0,0.25,0.5,0.75]).tickFormat(d3.format('.2f')).tickSize(-(W-m.l-m.r)).tickPadding(14));
+  g.append('g').attr('transform','translate(0,'+(Hh-m.b)+')').call(d3.axisBottom(x).tickValues([0,50,100,150,200]).tickSize(0).tickPadding(16));
+  g.append('text').attr('class','axis-label').attr('x',10).attr('y',22).text('Average training loss');g.append('text').attr('class','axis-label').attr('x',W-m.r).attr('y',Hh-10).attr('text-anchor','end').text('Update step');
+  var R=[[0.05,C.n3,'rate 0.05'],[0.2,C.ink,'rate 0.2 (the gate)'],[0.8,C.n4,'rate 0.8']].map(function(r){r.push(train(DATA,200,r[0],true));return r;});
+  var S=makeTrain('sum')(DATA,200,0.2,true),maxd=0;S.path.forEach(function(p,i){maxd=Math.max(maxd,Math.abs(p[2]-R[2][3].path[i][2]));});
+  function ln(P){return d3.line().x(function(d,i){return x(i);}).y(function(d){return y(d[2]);})(P);}
+  R.forEach(function(r,i){var p=g.append('path').attr('d',ln(r[3].path)).attr('fill','none').attr('stroke',r[1]).attr('stroke-width',i===1?3.5:3);drawPath(p,ctx,i*300,1200);
+    var t=txt(g,W-m.r+20,y(r[3].hist[1])+[ -10, 6, 22][i],[[[r[2]+': ',0],[r[3].hist[1].toFixed(4),1]]],{size:19});fadeIn(t,ctx,1800,400);});
+  var s=g.append('path').attr('d',ln(S.path)).attr('fill','none').attr('stroke',C.red).attr('stroke-width',3).attr('stroke-dasharray','8 7');
+  if(ctx.anim){s.style('opacity',0).transition().delay(2600).duration(600).style('opacity',1);}
+  var ann=txt(g,x(40),y(0.5),[[['Summed gradient at rate 0.2',1,C.red]],'traces the rate-0.8 curve exactly',(maxd===0?'(identical to the last bit): the lowest':'(largest gap '+maxd.toExponential(0)+'): the lowest'),'loss of the three, from wrong code.'],{size:20,lh:28});
+  fadeIn(ann,ctx,3100,500);
+};
+
+/* ---------- 16 · wrong training loops ---------- */
+VIZ.wrongtrain=function(svg,ctx){
+  var g=svg.append('g').attr('class','root');
+  function raises(f){try{f();return false;}catch(e){return e instanceof RangeError;}}
+  var cols=[['Reference','',null],['Summed','gradient','sum'],['x in the','bias update','bx'],['Held-out','leaked','leak']];
+  var T=[['sigmoid(0) = 0.5',function(t){return sig(0)===0.5;}],['sigmoid(\u22121000) \u2248 0, no overflow',function(t){return Math.abs(sig(-1000))<1e-12;}],
+    ['Training loss decreased',function(t){var r=t(DATA);return r.hist[1]<r.hist[0];}],['The learned weight is positive',function(t){return t(DATA).w>0;}],
+    ['A label of 2 is refused',function(t){return raises(function(){t([[1,2]]);});}],['steps = 0 is refused',function(t){return raises(function(){t(DATA,0);});}],
+    ['One step: w = 0.15',function(t){return Math.abs(t(DATA,1).w-0.15)<1e-12;}],['One step: b stays at 0',function(t){return Math.abs(t(DATA,1).b)<1e-12;}],
+    ['Recorded loss is the loss on the four pairs',function(t){var r=t(DATA);return Math.abs(r.hist[1]-loss(DATA,r.w,r.b))<1e-12;}]];
+  var R=T.map(function(t){return cols.map(function(c){try{return !!t[1](makeTrain(c[2]));}catch(e){return false;}});});
+  var cx=cols.map(function(c,j){return 760+j*200;});
+  cols.forEach(function(c,j){g.append('text').attr('class','cat').style('font-size','20px').attr('x',cx[j]).attr('y',30).attr('text-anchor','middle').text(c[0]);g.append('text').attr('class','cat').style('font-size','20px').attr('x',cx[j]).attr('y',54).attr('text-anchor','middle').text(c[1]);});
+  g.append('line').attr('x1',0).attr('x2',1480).attr('y1',68).attr('y2',68).attr('stroke',C.ink).attr('stroke-width',1.5);
+  g.append('text').attr('class','lbl-s').attr('x',0).attr('y',96).text('THE SIX LESSON TESTS');
+  function rowY(i){return i<6?128+i*38:426+(i-6)*42;}
+  T.forEach(function(t,i){var y=rowY(i),base=i<6?300+i*330:3600+(i-6)*500,rg=g.append('g');
+    rg.append('text').attr('class','body-s').attr('x',0).attr('y',y+7).text(t[0]);fadeIn(rg,ctx,base,250);
+    R[i].forEach(function(ok,j){var c=g.append('g');if(ok)tick(c,cx[j],y,C.ink,0.9);else cross(c,cx[j],y,C.red);fadeIn(c,ctx,base+120+j*60,200);});});
+  var idx=cols.map(function(c,j){return j>0&&R.slice(0,6).every(function(r){return r[j];})?j:-1;}).filter(function(j){return j>=0;});
+  var out=g.append('g');idx.forEach(function(j){out.append('rect').attr('x',cx[j]-85).attr('y',108).attr('width',170).attr('height',226).attr('fill','none').attr('stroke',C.red).attr('stroke-width',2.5).attr('stroke-dasharray','8 6');});
+  if(idx.length)out.append('text').attr('class','lbl-s').style('fill',C.red).attr('x',(cx[idx[0]]+cx[idx[idx.length-1]])/2).attr('y',358).attr('text-anchor','middle').text((['NO','ONE','TWO','THREE'][idx.length])+' WRONG LOOPS, ALL GREEN');
+  fadeIn(out,ctx,300+6*330+200,500);
+  var grp=g.append('g');grp.append('line').attr('x1',0).attr('x2',1480).attr('y1',378).attr('y2',378).attr('stroke',C.n1).attr('stroke-width',1.5);
+  grp.append('text').attr('class','lbl-s').style('fill',C.red).attr('x',0).attr('y',400).text('TARGETED TESTS, FROM THE GATE\u2019S FAILURE SENTENCE');fadeIn(grp,ctx,3400,400);
+  var fin=txt(g,0,580,[[['\u201cLoss fell\u201d and \u201cweight is positive\u201d can\u2019t tell these apart.',1],[' The first step can.']]],{size:21});fadeIn(fin,ctx,3600+3*500+300,500);
+};
+
+/* ---------- 17 · three layers ---------- */
+VIZ.layers=function(svg,ctx){
+  var g=svg.append('g').attr('class','root');
+  var w=TRAINED.w,b=TRAINED.b,y=d3.scaleLinear().domain([0,1]).range([440,80]);
+  g.append('g').attr('transform','translate(250,0)').call(d3.axisLeft(y).tickValues([0,0.25,0.5,0.75,1]).tickFormat(d3.format('.2f')).tickSize(-800).tickPadding(12));
+  var cx=[370,570,770,970],items=HO.map(function(p,i){var a=w*p[0]+b,pr=sig(a);
+    var bar=g.append('rect').attr('x',cx[i]-55).attr('width',110).attr('y',y(pr)).attr('height',y(0)-y(pr));
+    g.append('text').attr('class','mono').style('font-size','18px').attr('x',cx[i]).attr('y',y(pr)-10).attr('text-anchor','middle').text(pfmt(pr));
+    g.append('text').attr('class','mono').style('font-size','18px').style('fill',C.n5).attr('x',cx[i]).attr('y',476).attr('text-anchor','middle').text(a.toFixed(2).replace('-','\u2212'));
+    var dec=g.append('text').attr('class','mono').style('font-size','20px').style('font-weight',700).attr('x',cx[i]).attr('y',514).attr('text-anchor','middle');
+    var mk=g.append('g');g.append('text').attr('class','axis-label').attr('x',cx[i]).attr('y',580).attr('text-anchor','middle').text('x = '+String(p[0]).replace('-','\u2212')+', label '+p[1]);
+    return {p:p,pr:pr,bar:bar,dec:dec,mk:mk};});
+  [['SCORE wx + b',476],['DECISION',514]].forEach(function(l){g.append('text').attr('class','lbl-s').attr('x',0).attr('y',l[1]).text(l[0]);});
+  g.append('text').attr('class','lbl-s').attr('x',0).attr('y',260).text('PROBABILITY');
+  var th=g.append('line').attr('x1',250).attr('x2',1050).attr('stroke',C.red).attr('stroke-width',3).attr('stroke-dasharray','8 6');
+  var thT=g.append('text').attr('class','mono').style('font-size','18px').style('font-weight',700).style('fill',C.red).attr('x',1060);
+  var rx=1110;g.append('text').attr('class','lbl-s').attr('x',rx).attr('y',100).text('PARAMETERS, FIXED');
+  g.append('text').attr('class','mono').style('font-size','20px').attr('x',rx).attr('y',136).text('w = '+w.toFixed(4)+', b \u2248 0');
+  var corr=g.append('text').attr('class','val').attr('x',rx).attr('y',220);
+  g.append('text').attr('class','axis-label').attr('x',rx).attr('y',248).text('decisions matching the label');
+  var note=txt(g,rx,320,['Training never saw','the threshold. Move it','and the decisions move.'],{size:20,lh:28,fill:C.n5});
+  function T(ms){if(ms<800)return 0.5;if(ms<2400)return 0.5+0.45*d3.easeCubicInOut(seg(ms,800,2400));if(ms<4400)return 0.95-0.9*d3.easeCubicInOut(seg(ms,2400,4400));return 0.05+0.45*d3.easeCubicInOut(seg(ms,4400,5600));}
+  function frame(ms){var t=T(ms),c=0;th.attr('y1',y(t)).attr('y2',y(t));thT.attr('y',y(t)+6).text('t = '+t.toFixed(2));
+    items.forEach(function(it){var d=it.pr>=t?1:0,ok=d===it.p[1];if(ok)c++;it.bar.attr('fill',d?C.ink:C.n2);it.dec.text(d).style('fill',ok?C.ink:C.red);it.mk.selectAll('*').remove();if(ok)tick(it.mk,it.dec.attr('x')*1+0,546,C.ink,0.8);else cross(it.mk,+it.dec.attr('x'),544,C.red);});
+    corr.text(c+' of 4').style('fill',c===4?C.ink:C.red);}
+  clock(g,ctx,5800,frame);
+};
+})();
+</script>
+<script>
+(function(){
+'use strict';
+var slides=Array.prototype.slice.call(document.querySelectorAll('#stage > .slide'));
+var N=slides.length,cur=-1;
+var body=document.body,stage=document.getElementById('stage'),vp=document.getElementById('viewport');
+var counter=document.getElementById('counter'),notes=document.getElementById('notes');
+var ov=document.getElementById('overview'),grid=document.getElementById('ov-grid');
+var bNotes=document.getElementById('b-notes'),bGrid=document.getElementById('b-grid'),bFull=document.getElementById('b-full');
+var hasD3=!!window.d3,VIZ=window.DECK_VIZ||{};
+var mq=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
+function pad(n){return (n<10?'0':'')+n;}
+if(!hasD3){document.getElementById('d3warn').hidden=false;}
+
+slides.forEach(function(el,i){el.setAttribute('aria-roledescription','slide');el.setAttribute('aria-hidden','true');el.setAttribute('aria-label',(i+1)+' of '+N+': '+(el.getAttribute('data-title')||''));});
+
+/* ---- scale the 1920x1080 canvas into the viewport ---- */
+function fit(){
+  var w=vp.clientWidth,h=vp.clientHeight;if(!w||!h)return;
+  var s=Math.min(w/1920,h/1080),x=(w-1920*s)/2,y=(h-1080*s)/2;
+  stage.style.transform='translate('+x+'px,'+y+'px) scale('+s+')';
+}
+window.addEventListener('resize',fit);
+if(window.ResizeObserver){new ResizeObserver(fit).observe(vp);}
+
+/* ---- progressive reveal for markup diagrams ---- */
+function reveal(svg,anim){
+  var s=d3.select(svg);
+  s.selectAll('[data-at]').each(function(){
+    var n=d3.select(this),at=+this.getAttribute('data-at'),dur=+(this.getAttribute('data-dur')||500);
+    n.interrupt();
+    if(!anim){n.style('opacity',1);return;}
+    n.style('opacity',0).transition().delay(at).duration(dur).ease(d3.easeCubicOut).style('opacity',1);
+  });
+  s.selectAll('[data-draw]').each(function(){
+    var n=d3.select(this),at=+this.getAttribute('data-draw'),dur=+(this.getAttribute('data-dur')||700);
+    n.interrupt();
+    if(!anim){n.attr('stroke-dasharray',null).attr('stroke-dashoffset',null);return;}
+    var len=this.getTotalLength();
+    n.attr('stroke-dasharray',len+' '+len).attr('stroke-dashoffset',len)
+      .transition().delay(at).duration(dur).ease(d3.easeCubicOut).attr('stroke-dashoffset',0)
+      .on('end',function(){d3.select(this).attr('stroke-dasharray',null).attr('stroke-dashoffset',null);});
+  });
+}
+function render(el,anim){
+  if(!hasD3)return;
+  var ctx={anim:!!anim};
+  Array.prototype.forEach.call(el.querySelectorAll('svg[data-viz]'),function(svg){
+    var s=d3.select(svg);s.selectAll('*').interrupt();s.selectAll('g.root').remove();
+    var f=VIZ[svg.getAttribute('data-viz')];
+    if(f){try{f(s,ctx);}catch(err){if(window.console)console.error(err);}}
+  });
+  Array.prototype.forEach.call(el.querySelectorAll('svg[data-reveal]'),function(svg){reveal(svg,ctx.anim);});
+}
+
+/* ---- slide lifecycle ---- */
+function leave(i){
+  var el=slides[i];if(!el)return;
+  if(hasD3)d3.select(el).selectAll('*').interrupt();
+  el.classList.remove('active','play');el.setAttribute('aria-hidden','true');
+}
+function enter(i){
+  var el=slides[i];
+  el.classList.add('active');el.removeAttribute('aria-hidden');
+  el.classList.remove('play');void el.offsetWidth;el.classList.add('play');
+  render(el,!mq.matches);
+}
+function go(i){
+  i=Math.max(0,Math.min(N-1,i));
+  if(i===cur)return;
+  if(cur>=0)leave(cur);
+  cur=i;enter(cur);update();
+}
+function replay(){if(cur<0)return;leave(cur);enter(cur);}
+function update(){
+  counter.textContent=pad(cur+1)+' / '+pad(N);
+  var el=slides[cur],nx=slides[cur+1];
+  document.getElementById('n-num').textContent='SLIDE '+pad(cur+1)+' / '+pad(N);
+  document.getElementById('n-title').textContent=el.getAttribute('data-title')||'';
+  document.getElementById('n-next').textContent=nx?'Next: '+(nx.getAttribute('data-title')||''):'End of deck';
+  var src=el.querySelector('.notes');
+  document.getElementById('n-body').innerHTML=src?src.innerHTML:'<p>No notes for this slide.</p>';
+  try{history.replaceState(null,'','#'+(cur+1));}catch(e){}
+  try{localStorage.setItem('trn-ch9-slide',String(cur));}catch(e){}
+}
+
+/* ---- notes, overview, fullscreen ---- */
+function toggleNotes(force){
+  var show=typeof force==='boolean'?force:notes.hidden;
+  notes.hidden=!show;bNotes.setAttribute('aria-pressed',String(show));
+  fit();
+}
+slides.forEach(function(el,i){
+  var li=document.createElement('li'),b=document.createElement('button');
+  var k=el.classList.contains('k-section')?'kr':(el.classList.contains('k-open')||el.classList.contains('k-intro')||el.classList.contains('k-close'))?'kb':'kw';
+  b.type='button';b.className=k;
+  var n=document.createElement('span');n.className='n';n.textContent=pad(i+1);
+  var t=document.createElement('span');t.className='t';t.textContent=el.getAttribute('data-title')||'';
+  b.appendChild(n);b.appendChild(t);
+  b.setAttribute('aria-label','Go to slide '+(i+1)+': '+(el.getAttribute('data-title')||''));
+  b.addEventListener('click',function(){toggleOverview(false);go(i);});
+  li.appendChild(b);grid.appendChild(li);
+});
+var lastFocus=null;
+function toggleOverview(show){
+  if(show){
+    lastFocus=document.activeElement;
+    Array.prototype.forEach.call(grid.querySelectorAll('button'),function(b,i){b.setAttribute('aria-current',i===cur?'true':'false');});
+    ov.hidden=false;bGrid.setAttribute('aria-pressed','true');
+    var c=grid.querySelectorAll('button')[cur];if(c){c.focus();c.scrollIntoView({block:'nearest'});}
+  }else{
+    ov.hidden=true;bGrid.setAttribute('aria-pressed','false');
+    if(lastFocus&&lastFocus.focus)lastFocus.focus();
+  }
+}
+document.getElementById('ov-close').addEventListener('click',function(){toggleOverview(false);});
+var notesBefore=false;
+function setPresenting(on){
+  if(on===body.classList.contains('presenting'))return;
+  body.classList.toggle('presenting',on);bFull.setAttribute('aria-pressed',String(on));
+  if(on){notesBefore=!notes.hidden;toggleNotes(false);}else if(notesBefore){toggleNotes(true);}
+  fit();
+}
+function fsEl(){return document.fullscreenElement||document.webkitFullscreenElement||null;}
+function toggleFull(){
+  if(fsEl()){(document.exitFullscreen||document.webkitExitFullscreen).call(document);return;}
+  if(body.classList.contains('presenting')){setPresenting(false);return;}
+  var el=document.documentElement,req=el.requestFullscreen||el.webkitRequestFullscreen;
+  if(!req){setPresenting(true);return;}
+  try{var p=req.call(el);if(p&&p.catch)p.catch(function(){setPresenting(true);});}catch(e){setPresenting(true);}
+}
+['fullscreenchange','webkitfullscreenchange'].forEach(function(ev){document.addEventListener(ev,function(){setPresenting(!!fsEl());});});
+
+/* ---- input ---- */
+document.getElementById('b-prev').addEventListener('click',function(){go(cur-1);});
+document.getElementById('b-next').addEventListener('click',function(){go(cur+1);});
+document.getElementById('b-replay').addEventListener('click',replay);
+bGrid.addEventListener('click',function(){toggleOverview(ov.hidden);});
+bNotes.addEventListener('click',function(){toggleNotes();});
+bFull.addEventListener('click',toggleFull);
+document.addEventListener('keydown',function(e){
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  if(!ov.hidden){if(e.key==='Escape'||e.key==='g'||e.key==='G'){e.preventDefault();toggleOverview(false);}return;}
+  var tag=e.target&&e.target.tagName;
+  if((tag==='BUTTON'||tag==='A')&&(e.key===' '||e.key==='Enter'))return;
+  switch(e.key){
+    case 'ArrowRight':case 'PageDown':case 'ArrowDown':e.preventDefault();go(cur+1);break;
+    case ' ':case 'Spacebar':e.preventDefault();go(e.shiftKey?cur-1:cur+1);break;
+    case 'ArrowLeft':case 'PageUp':case 'ArrowUp':e.preventDefault();go(cur-1);break;
+    case 'Home':e.preventDefault();go(0);break;
+    case 'End':e.preventDefault();go(N-1);break;
+    case 'n':case 'N':toggleNotes();break;
+    case 'g':case 'G':case 'o':case 'O':toggleOverview(true);break;
+    case 'f':case 'F':toggleFull();break;
+    case 'r':case 'R':replay();break;
+    case 'Escape':if(body.classList.contains('presenting')&&!fsEl())setPresenting(false);break;
+  }
+});
+var idle=null;
+function wake(){body.classList.add('awake');clearTimeout(idle);idle=setTimeout(function(){body.classList.remove('awake');},2200);}
+['mousemove','touchstart'].forEach(function(ev){document.addEventListener(ev,wake,{passive:true});});
+var tx0=null,ty0=null;
+vp.addEventListener('touchstart',function(e){var t=e.changedTouches[0];tx0=t.clientX;ty0=t.clientY;},{passive:true});
+vp.addEventListener('touchend',function(e){if(tx0===null)return;var t=e.changedTouches[0],dx=t.clientX-tx0,dy=t.clientY-ty0;tx0=null;
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3)go(dx<0?cur+1:cur-1);},{passive:true});
+
+/* ---- print: every slide in its final state ---- */
+window.addEventListener('beforeprint',function(){slides.forEach(function(el){render(el,false);});});
+window.addEventListener('afterprint',function(){if(cur>=0)render(slides[cur],false);});
+
+window.addEventListener('hashchange',function(){var v=parseInt((location.hash||'').slice(1),10);if(v>=1&&v<=N)go(v-1);});
+
+/* ---- start ---- */
+var start=0,h=parseInt((location.hash||'').slice(1),10);
+if(h>=1&&h<=N)start=h-1;
+else{try{var sv=parseInt(localStorage.getItem('trn-ch9-slide'),10);if(sv>=0&&sv<N)start=sv;}catch(e){}}
+fit();go(start);
+if(document.fonts&&document.fonts.ready){document.fonts.ready.then(fit);}
+})();
+</script>
+</body>
+</html>

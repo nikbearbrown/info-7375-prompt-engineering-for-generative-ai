@@ -1,0 +1,11 @@
+# 2026-12-14 03:41 IST: after the fix for review findings #3 and #4
+$ python3 -m unittest discover -s tests -t .
+Ran 18 tests in 0.009s
+
+OK
+$ shasum -a 256 -c tests.frozen.sha256
+tests/test_gate.py: OK
+tests/test_gate_regression.py: OK
+tests/test_claimcheck.py: OK
+$ python3 tools/run_wrong_versions.py
+10 of 10 wrong versions caught

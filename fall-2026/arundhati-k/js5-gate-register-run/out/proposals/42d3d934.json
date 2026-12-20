@@ -1,0 +1,215 @@
+{
+  "kind": "js5-proposal",
+  "owner": "arundhati-k",
+  "scope": {
+    "boards": [
+      "figma",
+      "notion",
+      "stripe"
+    ],
+    "board_status": {
+      "stripe": "ok",
+      "figma": "ok",
+      "notion": "ok"
+    },
+    "snapshot_date": "2026-12-11",
+    "seeded": false,
+    "filter_version": "v1.1",
+    "persona": "persona/rohan-desai.resume.example.json"
+  },
+  "created_at": "2026-12-11T19:34:20+00:00",
+  "expires_at": "2026-12-12T19:34:20+00:00",
+  "attention_budget": 10,
+  "items": [
+    {
+      "id": "notion:0fb1f7e2-ffe4-433c-a27d-62fa7f1d880f",
+      "title": "Software Engineer, Collections Infra",
+      "location": "San Francisco, California (United States)",
+      "url": "https://jobs.ashbyhq.com/notion/0fb1f7e2-ffe4-433c-a27d-62fa7f1d880f",
+      "filter_reason": "role R3 + topic score 2 >= 2",
+      "rank": 3,
+      "topics": [
+        "T4",
+        "T8"
+      ],
+      "evidence": [
+        {
+          "posting": "notion:0fb1f7e2-ffe4-433c-a27d-62fa7f1d880f",
+          "kind": "remote",
+          "claim": false,
+          "check": "C-REMOTE",
+          "verdict": "fail",
+          "detail": "workplaceType='Hybrid' isRemote=True"
+        },
+        {
+          "posting": "notion:0fb1f7e2-ffe4-433c-a27d-62fa7f1d880f",
+          "kind": "work_auth",
+          "claim": "silent",
+          "check": "C-SILENT",
+          "verdict": "pass",
+          "detail": "no work-authorization language in raw text or other fields"
+        },
+        {
+          "posting": "notion:0fb1f7e2-ffe4-433c-a27d-62fa7f1d880f",
+          "kind": "pay",
+          "claim": {
+            "min": 150000,
+            "max": 168000
+          },
+          "check": "C-PAY",
+          "verdict": "pass",
+          "detail": "min 150000 and max 168000 both in source"
+        }
+      ],
+      "text_sha256": "615b9220a880417c7a661694e58db75aa441d19752b3db592c0b9412e4efa697",
+      "gate_reason": "no refuse/escalate/defer rule matched"
+    },
+    {
+      "id": "notion:85947779-6b87-466a-98bc-30a640448c28",
+      "title": "Software Engineer, Early Career (AI)",
+      "location": "San Francisco, California (United States)",
+      "url": "https://jobs.ashbyhq.com/notion/85947779-6b87-466a-98bc-30a640448c28",
+      "filter_reason": "role R3 + topic score 2 >= 2",
+      "rank": 3,
+      "topics": [
+        "T7",
+        "T8"
+      ],
+      "evidence": [
+        {
+          "posting": "notion:85947779-6b87-466a-98bc-30a640448c28",
+          "kind": "remote",
+          "claim": false,
+          "check": "C-REMOTE",
+          "verdict": "fail",
+          "detail": "workplaceType='Hybrid' isRemote=True"
+        },
+        {
+          "posting": "notion:85947779-6b87-466a-98bc-30a640448c28",
+          "kind": "work_auth",
+          "claim": "silent",
+          "check": "C-SILENT",
+          "verdict": "pass",
+          "detail": "no work-authorization language in raw text or other fields"
+        },
+        {
+          "posting": "notion:85947779-6b87-466a-98bc-30a640448c28",
+          "kind": "pay",
+          "claim": {
+            "min": 130000,
+            "max": 150000
+          },
+          "check": "C-PAY",
+          "verdict": "pass",
+          "detail": "min 130000 and max 150000 both in source"
+        }
+      ],
+      "text_sha256": "8de8ac195266d992574c771df1417bd1f1844520fbc10c183528174882d79e27",
+      "gate_reason": "no refuse/escalate/defer rule matched"
+    }
+  ],
+  "next_batch": [],
+  "refused": [],
+  "escalated": [],
+  "deferred": [
+    {
+      "id": "stripe:6042172",
+      "title": "Backend Engineer, Core Technology",
+      "location": "US-Remote, Chicago, Seattle, San Francisco",
+      "url": "https://stripe.com/jobs/search?gh_jid=6042172",
+      "filter_reason": "role R1 + topic score 2 >= 2",
+      "rank": 3,
+      "topics": [
+        "T1",
+        "T8"
+      ],
+      "evidence": [
+        {
+          "posting": "stripe:6042172",
+          "kind": "remote",
+          "claim": true,
+          "check": "C-REMOTE",
+          "verdict": "fail",
+          "detail": "offices='US'"
+        },
+        {
+          "posting": "stripe:6042172",
+          "kind": "work_auth",
+          "claim": "silent",
+          "check": "C-SILENT",
+          "verdict": "pass",
+          "detail": "no work-authorization language in raw text or other fields"
+        },
+        {
+          "posting": "stripe:6042172",
+          "kind": "pay",
+          "claim": null,
+          "check": "C-PAY",
+          "verdict": "pass",
+          "detail": "no $ amount in source"
+        }
+      ],
+      "text_sha256": "cb789fe54006ea93b9d2c78c16cf66531ea0e551ac0b89b1b62be75ebc5c26d5",
+      "gate_reason": "no pay range in the posting: hold until I review whether it is worth pursuing"
+    },
+    {
+      "id": "stripe:8231439",
+      "title": "Software Engineer, Metronome Infrastructure",
+      "location": "Toronto, Vancouver, Canada-Remote",
+      "url": "https://stripe.com/jobs/search?gh_jid=8231439",
+      "filter_reason": "role R3 + topic score 2 >= 2",
+      "rank": 2,
+      "topics": [
+        "T1",
+        "T8"
+      ],
+      "evidence": [
+        {
+          "posting": "stripe:8231439",
+          "kind": "remote",
+          "claim": true,
+          "check": "C-REMOTE",
+          "verdict": "fail",
+          "detail": "offices='Canada Locations'"
+        },
+        {
+          "posting": "stripe:8231439",
+          "kind": "work_auth",
+          "claim": "silent",
+          "check": "C-SILENT",
+          "verdict": "pass",
+          "detail": "no work-authorization language in raw text or other fields"
+        },
+        {
+          "posting": "stripe:8231439",
+          "kind": "pay",
+          "claim": null,
+          "check": "C-PAY",
+          "verdict": "pass",
+          "detail": "no $ amount in source"
+        }
+      ],
+      "text_sha256": "9ade207bfd4d687ce6b01ec7fef0bfcc8c521f8f163eae42d811b5f70006a090",
+      "gate_reason": "no pay range in the posting: hold until I review whether it is worth pursuing"
+    }
+  ],
+  "filter_counts": {
+    "evaluated": 1050,
+    "kept": 4,
+    "skipped": 1046,
+    "skip_reasons": {
+      "no role word in title": 949,
+      "topic score 0": 27,
+      "topic score 1": 20,
+      "requires 6+ years > 2": 3,
+      "requires 3+ years > 2": 4,
+      "requires 5+ years > 2": 15,
+      "requires 7+ years > 2": 2,
+      "requires 8+ years > 2": 4,
+      "requires 4+ years > 2": 3,
+      "level excluded": 16,
+      "requires 10+ years > 2": 3
+    }
+  },
+  "fingerprint": "42d3d9344ea9ff99bdccbcf9a4a9a3f62d02ab927acbc2ef523870c5d2baf2f3"
+}

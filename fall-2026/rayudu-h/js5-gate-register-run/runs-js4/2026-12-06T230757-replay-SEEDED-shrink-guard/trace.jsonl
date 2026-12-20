@@ -1,0 +1,11 @@
+{"t": "2026-12-06T23:07:57-05:00", "event": "run-start", "mode": "replay", "snapshot": "evals/seeded-shrink/2026-12-06T230756-live", "plan_sha256": "6f40ddeb881dc4f5908a4eac881e04b64bb695d1cd9196ffdc69202d378b6be6", "filter_version": "1.2", "filter_sha256": "29524bf5cd11f7556f12cdb530348f5028ebec5c325989c9e42aac5cf7e39653", "budgets": {"requests_per_worker": 15, "liveness_per_worker": 8, "claude_per_run": 10, "seconds": 300}, "version_check": true}
+{"t": "2026-12-06T23:07:57-05:00", "event": "S0-read", "version": 4, "entries": 1087}
+{"t": "2026-12-06T23:07:57-05:00", "event": "S1-read-saved", "worker": "A", "board": "greenhouse:anthropic", "file": "evals/seeded-shrink/2026-12-06T230756-live/raw/greenhouse-anthropic.json.gz"}
+{"t": "2026-12-06T23:07:57-05:00", "event": "S1-shrink-guard", "worker": "A", "board": "greenhouse:anthropic", "today": 3, "notes": 666}
+{"t": "2026-12-06T23:07:57-05:00", "event": "S1-board-failed", "worker": "B", "board": "ashby:notion", "reason": "no saved response in evals/seeded-shrink/2026-12-06T230756-live"}
+{"t": "2026-12-06T23:07:57-05:00", "event": "S1-board-failed", "worker": "B", "board": "ashby:perplexity", "reason": "no saved response in evals/seeded-shrink/2026-12-06T230756-live"}
+{"t": "2026-12-06T23:07:57-05:00", "event": "S8-write", "worker": "A", "status": "written", "version_after": 5}
+{"t": "2026-12-06T23:07:57-05:00", "event": "stale-write-rejected", "writer": "worker B (2026-12-06T230757-replay-SEEDED-shrink-guard)", "base": 4, "current": 5}
+{"t": "2026-12-06T23:07:57-05:00", "event": "S8-write", "worker": "B", "status": "written after merge", "rejected": {"base": 4, "current": 5}, "version_after": 6}
+{"t": "2026-12-06T23:07:57-05:00", "event": "S10-reconcile", "ok": true, "mismatches": 0}
+{"t": "2026-12-06T23:07:57-05:00", "event": "exit", "status": "published"}

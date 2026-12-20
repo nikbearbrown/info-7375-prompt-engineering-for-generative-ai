@@ -1,4 +1,4 @@
-> DRAFT by Claude Code, for Tushar's review
+> Drafted by Claude Code on 2026-12-09; reviewed and accepted by Tushar Patel on 2026-12-10.
 
 # 01 Brief
 
@@ -18,4 +18,4 @@
 
 **What would make it inappropriate.** Treating a dated December 4 listing as proof that a job is open today. Treating sponsorship silence as availability. Using the agent for a real person without their consent.
 
-**Status (2026-12-09).** Live approval not completed; the gate refused APPROVE with a mismatched value (`f724adeb…`, the Stripe source-file hash), recorded LATER. No second attempt. No file has been written ([07 Evidence](07-evidence.md)).
+**Status (2026-12-09).** Live approval not completed; the gate did not accept APPROVE with a mismatched value (`f724adeb…`, the Stripe source-file hash), recorded LATER. No second attempt. No file has been written ([07 Evidence](07-evidence.md)).

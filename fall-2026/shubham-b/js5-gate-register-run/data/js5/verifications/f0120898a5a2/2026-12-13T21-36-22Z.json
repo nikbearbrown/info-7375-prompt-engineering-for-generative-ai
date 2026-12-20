@@ -1,0 +1,48 @@
+{
+  "schema": "js5.verification/1",
+  "proposal_id": "P-20261213T213622Z",
+  "proposal_fingerprint": "f0120898a5a23e2d0960acb0ab93435cd2c2b8252d952d72d1a562d19baf1d82",
+  "fingerprint_recomputed": "f0120898a5a23e2d0960acb0ab93435cd2c2b8252d952d72d1a562d19baf1d82",
+  "verified_at_utc": "2026-12-13T21:36:22+00:00",
+  "checker": "scripts/js3_liveness.py",
+  "checker_sha256": "c1ce1e5c2003b695eabf33f7507e934bf659e0dd81e9054ede5afccb6af2ef91",
+  "boards": {
+    "ashby/linear": {
+      "url": "https://api.ashbyhq.com/posting-api/job-board/linear",
+      "status": 200,
+      "sha256": "75af12fd5352e72dbd10dfb2275f1dfe0993223083a9f695a49becca6d67fc66",
+      "complete": true,
+      "jobs": 30
+    },
+    "ashby/ramp": {
+      "url": "https://api.ashbyhq.com/posting-api/job-board/ramp",
+      "status": 200,
+      "sha256": "fc46a7f40cca436f3025a880bec39c7ad4c6466a42e9f119661e421ad0654cc1",
+      "complete": true,
+      "jobs": 185
+    },
+    "greenhouse/figma": {
+      "url": "https://boards-api.greenhouse.io/v1/boards/figma/jobs",
+      "status": 200,
+      "sha256": "3a1e11f05513020d1036cfa0a2e4bcf4f0779754de30caaaff6402180f2d96ef",
+      "complete": true,
+      "jobs": 147
+    },
+    "greenhouse/stripe": {
+      "url": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs",
+      "status": 200,
+      "sha256": "550ecef464604d3c3bb92dc11a009926e68ccf8a2307d8118feccac6242ff4ac",
+      "complete": true,
+      "jobs": 730
+    }
+  },
+  "boards_complete": true,
+  "postings": [
+    {
+      "key": "ashby/ramp/42527ca9-03b9-499e-a5c4-18e4245af138",
+      "liveness": "missing",
+      "changed_fields": []
+    }
+  ],
+  "outcome": "contradicted"
+}

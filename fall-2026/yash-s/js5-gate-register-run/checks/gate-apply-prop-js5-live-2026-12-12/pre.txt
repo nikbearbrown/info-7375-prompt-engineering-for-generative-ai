@@ -1,0 +1,48 @@
+# Pre-checks before the supervised gate apply. Commands: verify.py pre; pause.py status; gate.py status. Read-only except pre-snapshot.json.
+## verify.py pre
+INFO  checked at 2026-12-13T00:50:34Z = 2026-12-12 19:50:34 ET (EST, UTC-5)
+PASS  proposals/prop-js5-live-2026-12-12.json is byte-identical to HEAD (2e7a29c9fbf1)
+PASS  approvals/prop-js5-live-2026-12-12.1.json is byte-identical to HEAD (8bbbbf589008)
+PASS  config/gate.json is byte-identical to HEAD (e575078d3387)
+PASS  P1: approver 'Yash Saraf'; allowed approvers ['Yash Saraf']
+PASS  P2: proposal fingerprint recomputed independently = f39a3a95d419c9ec9d6bc44db3f1275242d6cd8640e738c1faf7f48af6650736
+PASS  P2: the approval's proposal_fingerprint equals the recomputed one
+PASS  P2: --confirm prefix f39a3a95d419 equals the fingerprint's first 12
+PASS  P2: all 10 item fingerprints match the items recomputed now 
+PASS  P3: scope ['anthropic', 'openai'] and observation date 2026-12-12 match
+PASS  P4: approved at 2026-12-12 19:45:31 ET (EST, UTC-5), before the proposal expires (2026-12-13 19:24:54 ET (EST, UTC-5))
+PASS  P4: valid until 2026-12-13 19:24:54 ET (EST, UTC-5); 23.6 h left
+PASS  P5: exactly one approval record for this proposal (['prop-js5-live-2026-12-12.1.json'])
+PASS  P5: approval 1 decides exactly the 10 batch-1 items (at most 10)
+PASS  P5: every decision is a valid outcome
+INFO  decisions: 2 approve, 8 refuse, 0 defer, 0 escalate; approved: ['anthropic:5364804008', 'openai:577e6673-0a4a-491b-9a0d-facbdd3bdf3c']
+PASS  P6: approved items are proposed items, not skipped or escalated
+PASS  P6: no revocation exists
+PASS  approved items keep the category 'review'
+PASS  pause: config/PAUSED does not exist
+PASS  pause: no pause-log entries (never paused)
+PASS  no shortlist version exists yet
+INFO  snapshot written: pre-snapshot.json; JS1-JS4 files: 444; __pycache__ dirs under yash-s: 8
+
+20 PASS, 0 FAIL
+verify exit=0
+
+## pause.py status
+running 
+pause exit=0
+
+## gate.py status (batch-1 rows and the first 3 of batch 2)
+anthropic:4613568008                             batch 1  refused   my decision in approval 1: refuse
+anthropic:4952051008                             batch 1  refused   my decision in approval 1: refuse
+anthropic:5364804008                             batch 1  approved  approval 1
+anthropic:5424111008                             batch 1  refused   my decision in approval 1: refuse
+anthropic:5438030008                             batch 1  refused   my decision in approval 1: refuse
+anthropic:5458420008                             batch 1  refused   my decision in approval 1: refuse
+openai:577e6673-0a4a-491b-9a0d-facbdd3bdf3c      batch 1  approved  approval 1
+openai:9d4d2727-27f3-4a63-857c-a96466130645      batch 1  refused   my decision in approval 1: refuse
+openai:edfaa3d2-3434-4e51-af74-3945d63ad871      batch 1  refused   my decision in approval 1: refuse
+anthropic:5224564008                             batch 1  refused   my decision in approval 1: refuse
+anthropic:5254364008                             batch 2  pending   no approval record covers it yet
+anthropic:5459191008                             batch 2  pending   no approval record covers it yet
+anthropic:5462966008                             batch 2  pending   no approval record covers it yet
+gate status exit=

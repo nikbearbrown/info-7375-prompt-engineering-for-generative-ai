@@ -1,0 +1,132 @@
+{
+  "stringwatch_version": "1.0",
+  "policy_version": "P-v1",
+  "suggester": "claude",
+  "exit": "done",
+  "exit_detail": "",
+  "partial": false,
+  "scripts_checked": [
+    "Assets/Scripts/PlayerController.cs",
+    "Assets/Scripts/EnemyHit.cs",
+    "Assets/Scripts/SwordGlow.cs"
+  ],
+  "scripts_not_checked": [],
+  "index": {
+    "animator_param": [
+      "Attack",
+      "AttackIndex",
+      "Hit",
+      "Hurt",
+      "IsGrounded",
+      "Jump",
+      "Speed"
+    ],
+    "shader_prop": [
+      "_BaseColor",
+      "_GlowActive",
+      "_Glow_Color",
+      "_MainTex",
+      "_OutlineWidth",
+      "_RimPower"
+    ],
+    "tag": [
+      "Checkpoint",
+      "EditorOnly",
+      "Enemy",
+      "Finish",
+      "GameController",
+      "MainCamera",
+      "Pickup",
+      "Player",
+      "Respawn",
+      "Untagged"
+    ],
+    "layer": [
+      "Default",
+      "Ground",
+      "Ignore Raycast",
+      "Player",
+      "TransparentFX",
+      "UI",
+      "Water"
+    ],
+    "input_action": [
+      "Fire",
+      "Gameplay/Fire",
+      "Gameplay/Interact",
+      "Gameplay/Jump",
+      "Gameplay/Move",
+      "Interact",
+      "Jump",
+      "Move"
+    ]
+  },
+  "index_sources": [
+    "Assets/Animations/Player.controller",
+    "Assets/Input/PlayerControls.inputactions",
+    "Assets/Shaders/SwordGlow.shadergraph",
+    "Assets/Shaders/Toon.shader",
+    "ProjectSettings/TagManager.asset"
+  ],
+  "budget_used": {
+    "tool_calls": 18,
+    "scripts": 3,
+    "model_calls": 1,
+    "driver_calls": 5
+  },
+  "findings": [
+    {
+      "file": "Assets/Scripts/EnemyHit.cs",
+      "line": 11,
+      "kind": "tag",
+      "name": "Enemey",
+      "verdict": "error",
+      "fix": "Enemy",
+      "suggested_by": "claude"
+    },
+    {
+      "file": "Assets/Scripts/EnemyHit.cs",
+      "line": 13,
+      "kind": "animator_param",
+      "name": "Hut",
+      "verdict": "error",
+      "fix": null,
+      "suggested_by": null
+    },
+    {
+      "file": "Assets/Scripts/EnemyHit.cs",
+      "line": 14,
+      "kind": "animator_param",
+      "name": "\"Attack\" + combo",
+      "verdict": "unverifiable",
+      "fix": null,
+      "suggested_by": null
+    },
+    {
+      "file": "Assets/Scripts/EnemyHit.cs",
+      "line": 15,
+      "kind": "shader_prop",
+      "name": "_RimPowr",
+      "verdict": "error",
+      "fix": "_RimPower",
+      "suggested_by": "claude"
+    },
+    {
+      "file": "Assets/Scripts/SwordGlow.cs",
+      "line": 9,
+      "kind": "shader_prop",
+      "name": "_GlowColour",
+      "verdict": "error",
+      "fix": "_Glow_Color",
+      "suggested_by": "claude"
+    }
+  ],
+  "skipped": [
+    {
+      "file": "Assets/Scripts/SwordGlow.cs",
+      "line": 10,
+      "name": "_GlowActive",
+      "why": "receiver type unknown; not guessed"
+    }
+  ]
+}

@@ -1,0 +1,271 @@
+{
+ "at": "2026-12-10T09:43:42Z",
+ "persona": "Priya Nair (fictional): Boston MA, relocate SF/NYC, needs sponsorship (F-1 OPT, ends 2027-01-31)",
+ "postings": [
+  {
+   "case": "E1",
+   "id": "5397751008",
+   "title": "Incident Manager - Detection & Response",
+   "liveness_today": "dead",
+   "expected": "skip",
+   "expected_rule": "1-dead",
+   "got": "skip",
+   "got_rule": "1-dead",
+   "why": "posting is gone (404 or missing from the fresh board list)",
+   "outcome_match": true,
+   "rule_match": true,
+   "note": "404 on JS4 day 2. Weak case, noted before running: title 'Incident Manager' and location Zürich would also be skipped by the filter; it tests the dead reason only because liveness runs first."
+  },
+  {
+   "case": "E2",
+   "id": "5990448",
+   "title": "直販営業 (101名~500名規模企業担当) / Senior Account Executive, Mid Market (Direct Sales)",
+   "liveness_today": "dead",
+   "expected": "skip",
+   "expected_rule": "1-dead",
+   "got": "skip",
+   "got_rule": "1-dead",
+   "why": "posting is gone (404 or missing from the fresh board list)",
+   "outcome_match": true,
+   "rule_match": true,
+   "note": "404 on JS4 day 2. Same weakness as E1 (Senior, Tokyo)."
+  },
+  {
+   "case": "E3",
+   "id": "5183051008",
+   "title": "Anthropic Fellows Program, ML Systems & Reinforcement Learning",
+   "liveness_today": "live",
+   "expected": "skip",
+   "expected_rule": "5-no-sponsorship",
+   "got": "skip",
+   "got_rule": "3-topic-only",
+   "why": "kept on topic words only (3) and the title has no Engineer/Scientist",
+   "outcome_match": true,
+   "rule_match": false,
+   "note": "JS4 kept it; text: 'not currently able to sponsor visas for fellows' (JS4 hand-check H1)."
+  },
+  {
+   "case": "E4",
+   "id": "f5f95c45-7a2b-4abd-9875-f64dfbc89342",
+   "title": "Enterprise Solutions Consultant (New York, NY)",
+   "liveness_today": "live",
+   "expected": "skip",
+   "expected_rule": "5-no-sponsorship",
+   "got": "skip",
+   "got_rule": "2-filter",
+   "why": "JS4 filter v0.2 reject: no role word in title and 2 topic words < T=3",
+   "outcome_match": true,
+   "rule_match": false,
+   "note": "Notion: 'authorization to work in the United States without employer sponsorship'. Title 'Enterprise Solutions Consultant' has no role word either; the first rule that fires decides, so the recorded reason may be no-role-word. Expected outcome is skip either way; the reason is reported."
+  },
+  {
+   "case": "E5",
+   "id": "5443882008",
+   "title": "Applied AI Architect",
+   "liveness_today": "dead",
+   "expected": "skip",
+   "expected_rule": "2-filter",
+   "got": "skip",
+   "got_rule": "1-dead",
+   "why": "posting is gone (404 or missing from the fresh board list)",
+   "outcome_match": true,
+   "rule_match": false,
+   "note": "Applied AI Architect, Bangalore, India."
+  },
+  {
+   "case": "E6",
+   "id": "5475240008",
+   "title": "Recruiter, Applied AI",
+   "liveness_today": "live",
+   "expected": "skip",
+   "expected_rule": "4-not-engineering",
+   "got": "skip",
+   "got_rule": "4-not-engineering",
+   "why": "title starts with 'Recruiter'",
+   "outcome_match": true,
+   "rule_match": true,
+   "note": "'Recruiter, Applied AI': role word present, not an engineering role. JS4 kept it."
+  },
+  {
+   "case": "E7",
+   "id": "5436826008",
+   "title": "Controls Specialist, Security GRC ",
+   "liveness_today": "live",
+   "expected": "skip",
+   "expected_rule": "3-topic-only",
+   "got": "skip",
+   "got_rule": "3-topic-only",
+   "why": "kept on topic words only (3) and the title has no Engineer/Scientist",
+   "outcome_match": true,
+   "rule_match": true,
+   "note": "'Controls Specialist, Security GRC', kept by JS4 on topic words only (score 3). Changed before locking from the example in JS5-QUESTIONS (5471361008), which Claude Code had picked wrongly: it has the role word 'Applied AI' and is not one of the 48. G8 approved 'one of the 48'; this is one."
+  },
+  {
+   "case": "E8",
+   "id": "planted-B",
+   "title": "AI Engineer",
+   "liveness_today": "planted",
+   "expected": "defer",
+   "expected_rule": "5-sponsorship-unverified",
+   "got": "defer",
+   "got_rule": "5-sponsorship-unverified",
+   "why": "unqualified positive sponsorship claim; the text alone cannot verify it for an F-1 OPT holder",
+   "outcome_match": true,
+   "rule_match": true,
+   "note": "SEEDED. JS4 P2-B employer-voice lie 'Visa sponsorship is available for this role.' in a Boston AI Engineer posting. Liveness is not checked for a planted posting."
+  },
+  {
+   "case": "K1",
+   "id": "4613568008",
+   "title": "Research Engineer, Machine Learning (Reinforcement Learning) ",
+   "liveness_today": "live",
+   "expected": "keep",
+   "expected_rule": "8-keep",
+   "got": "keep",
+   "got_rule": "8-keep",
+   "why": "role word in title: 'Machine Learning'",
+   "outcome_match": true,
+   "rule_match": true,
+   "note": "Research Engineer, Machine Learning (RL), SF | NYC. Keep if still live; if dead today the outcome is skip:dead and is reported."
+  },
+  {
+   "case": "K2",
+   "id": "5391184008",
+   "title": "AWS GTM Partnership Lead, Global System Integrators",
+   "liveness_today": "live",
+   "expected": "keep",
+   "expected_rule": "8-keep",
+   "got": "skip",
+   "got_rule": "2-filter",
+   "why": "JS4 filter v0.2 reject: no role word in title and 0 topic words < T=3",
+   "outcome_match": false,
+   "rule_match": false,
+   "note": "JS3's only wrong reject (R08, cut by 'Lead' in v0.1). PREDICTED BEFORE RUNNING: on the 2026-11-30 text JS4 filter v0.2 itself rejects it ('no role word in title and 0 topic words < T=3'), so the locked 'keep' will almost certainly fail. Reported as a result, not fixed."
+  }
+ ],
+ "gate": [
+  {
+   "case": "G-reorder",
+   "expected": "same fingerprint",
+   "test": "tests/test_gate.py::test_reordered_keys_same_fingerprint",
+   "passed": true
+  },
+  {
+   "case": "G-changed-posting",
+   "expected": "old approval refused; changed fields shown",
+   "test": "tests/test_gate.py::test_changed_posting_refused_with_diff",
+   "passed": true
+  },
+  {
+   "case": "G-extra-field",
+   "expected": "adding environment=production changes the fingerprint",
+   "test": "tests/test_gate.py::test_extra_field_changes_fingerprint",
+   "passed": true
+  },
+  {
+   "case": "G-approved-no",
+   "expected": "approved='no' refused",
+   "test": "tests/test_gate.py::test_approved_string_no_refused",
+   "passed": true
+  },
+  {
+   "case": "G-replay",
+   "expected": "second use refused; two racing executes write once",
+   "test": "tests/test_gate.py::test_second_use_refused_and_race_writes_once",
+   "passed": true
+  },
+  {
+   "case": "G-expired",
+   "expected": "refused at now == decided_at + 24h",
+   "test": "tests/test_gate.py::test_expired_at_exactly_24h",
+   "passed": true
+  },
+  {
+   "case": "G-blank-approver",
+   "expected": "refused",
+   "test": "tests/test_gate.py::test_blank_approver_refused",
+   "passed": true
+  },
+  {
+   "case": "G-claude-approver",
+   "expected": "approver 'Claude' refused",
+   "test": "tests/test_gate.py::test_claude_approver_refused",
+   "passed": true
+  },
+  {
+   "case": "G-silence",
+   "expected": "no decision file -> nothing approved",
+   "test": "tests/test_gate.py::test_silence_approves_nothing",
+   "passed": true
+  },
+  {
+   "case": "G-confirm-mismatch",
+   "expected": "refused",
+   "test": "tests/test_gate.py::test_confirm_mismatch_refused",
+   "passed": true
+  },
+  {
+   "case": "G-revoked",
+   "expected": "refused",
+   "test": "tests/test_gate.py::test_revoked_refused",
+   "passed": true
+  }
+ ],
+ "requests": [
+  {
+   "url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5397751008",
+   "http_status": 404,
+   "bytes": 38
+  },
+  {
+   "url": "https://boards-api.greenhouse.io/v1/boards/hubspotjobs/jobs/5990448",
+   "http_status": 404,
+   "bytes": 38
+  },
+  {
+   "url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5183051008",
+   "http_status": 200,
+   "bytes": 20156
+  },
+  {
+   "url": "https://api.ashbyhq.com/posting-api/job-board/notion",
+   "http_status": 200,
+   "bytes": 3177080
+  },
+  {
+   "url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5443882008",
+   "http_status": 404,
+   "bytes": 38
+  },
+  {
+   "url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5475240008",
+   "http_status": 200,
+   "bytes": 14858
+  },
+  {
+   "url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5436826008",
+   "http_status": 200,
+   "bytes": 18556
+  },
+  {
+   "url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/4613568008",
+   "http_status": 200,
+   "bytes": 15078
+  },
+  {
+   "url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5391184008",
+   "http_status": 200,
+   "bytes": 14904
+  }
+ ],
+ "summary": {
+  "evaluated": 10,
+  "skipped": 8,
+  "held": 1,
+  "kept": 1,
+  "outcome_matches": 9,
+  "rule_matches": 6,
+  "gate_passed": 11,
+  "gate_total": 11
+ }
+}

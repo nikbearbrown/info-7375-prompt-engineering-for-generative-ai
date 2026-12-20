@@ -1,0 +1,123 @@
+{
+ "agent_skips": 10,
+ "agree": 9,
+ "ashwin_skips": 9,
+ "disagreements": [
+  45
+ ],
+ "items": [
+  {
+   "agent": "SKIP",
+   "agent_reasons": "title has no qualifying role phrase",
+   "agree": true,
+   "ashwin": "SKIP",
+   "ashwin_reason": "Corporate development is unrelated to Supriya's software engineering interests.",
+   "key": "greenhouse/hubspotjobs/8044961",
+   "mechanism": "filter",
+   "n": 5,
+   "title": "Associate, Corporate Development"
+  },
+  {
+   "agent": "SKIP",
+   "agent_reasons": "title has no qualifying role phrase; title contains excluded seniority term \"principal\"",
+   "agree": true,
+   "ashwin": "SKIP",
+   "ashwin_reason": "Principal-level role with a seniority mismatch.",
+   "key": "greenhouse/hubspotjobs/8175193",
+   "mechanism": "filter",
+   "n": 18,
+   "title": "Principal Machine Learning Engineer"
+  },
+  {
+   "agent": "SKIP",
+   "agent_reasons": "title has no qualifying role phrase; title contains excluded seniority term \"architect\"",
+   "agree": false,
+   "ashwin": "KEEP",
+   "ashwin_reason": "Relevant technical role in Cambridge, worth further manual review.",
+   "key": "greenhouse/hubspotjobs/7388510",
+   "mechanism": "filter",
+   "n": 45,
+   "title": "Solutions Architect "
+  },
+  {
+   "agent": "SKIP",
+   "agent_reasons": "title has no qualifying role phrase",
+   "agree": true,
+   "ashwin": "SKIP",
+   "ashwin_reason": "Sales role despite matching the preferred location.",
+   "key": "greenhouse/klaviyo/8004340003",
+   "mechanism": "filter",
+   "n": 56,
+   "title": "Account Executive, Large Enterprise"
+  },
+  {
+   "agent": "SKIP",
+   "agent_reasons": "title has no qualifying role phrase",
+   "agree": true,
+   "ashwin": "SKIP",
+   "ashwin_reason": "More focused on customer operations than software development.",
+   "key": "greenhouse/klaviyo/8182739003",
+   "mechanism": "filter",
+   "n": 82,
+   "title": "Customer Success Operations Analyst"
+  },
+  {
+   "agent": "SKIP",
+   "agent_reasons": "title has no qualifying role phrase; title contains excluded seniority term \"manager\"",
+   "agree": true,
+   "ashwin": "SKIP",
+   "ashwin_reason": "Management position rather than an individual engineering role.",
+   "key": "greenhouse/klaviyo/8215592003",
+   "mechanism": "filter",
+   "n": 88,
+   "title": "Engineering Manager - Applied AI"
+  },
+  {
+   "agent": "SKIP",
+   "agent_reasons": "title has no qualifying role phrase; title contains excluded seniority term \"lead\"",
+   "agree": true,
+   "ashwin": "SKIP",
+   "ashwin_reason": "Relevant technical domain but requires lead-level experience.",
+   "key": "greenhouse/klaviyo/8210535003",
+   "mechanism": "filter",
+   "n": 110,
+   "title": "Lead Security Engineer, Cloud Infrastructure"
+  },
+  {
+   "agent": "SKIP",
+   "agent_reasons": "title has no qualifying role phrase; title contains excluded seniority term \"senior\"",
+   "agree": true,
+   "ashwin": "SKIP",
+   "ashwin_reason": "Seniority and location mismatch.",
+   "key": "greenhouse/klaviyo/7855802003",
+   "mechanism": "filter",
+   "n": 143,
+   "title": "Senior Machine Learning Engineer"
+  },
+  {
+   "agent": "SKIP",
+   "agent_reasons": "title contains excluded seniority term \"senior\"",
+   "agree": true,
+   "ashwin": "SKIP",
+   "ashwin_reason": "Relevant technical work but above the target experience level.",
+   "key": "greenhouse/klaviyo/8012938003",
+   "mechanism": "filter",
+   "n": 154,
+   "title": "Senior Software Engineer - Data Automation"
+  },
+  {
+   "agent": "SKIP",
+   "agent_reasons": "title contains excluded seniority term \"senior\"",
+   "agree": true,
+   "ashwin": "SKIP",
+   "ashwin_reason": "Applied AI matches the domain, but the seniority does not.",
+   "key": "greenhouse/klaviyo/8215593003",
+   "mechanism": "filter",
+   "n": 159,
+   "title": "Senior Software Engineer, Applied AI"
+  }
+ ],
+ "n": 10,
+ "run_id": "2026-12-13T23-01-39Z-live",
+ "version": 4
+}

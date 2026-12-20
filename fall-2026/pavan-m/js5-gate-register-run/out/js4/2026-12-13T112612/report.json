@@ -1,0 +1,236 @@
+{
+  "run": "2026-12-13T112612",
+  "seeded": false,
+  "label": "live run",
+  "s2_run": "out/runs/2026-12-13T112612",
+  "s2_status": "incomplete",
+  "filter": "FILTER v1.1 (FILTER.md v1.0 code + config/filter_v1_1.json overrides)",
+  "memory_loaded": {
+    "greenhouse:gleanwork": {
+      "origin": "out/memory/greenhouse_gleanwork.json",
+      "sha256": "41512e8e2ff21b540d2ffe904eb28719d6f04e9c1e9d38ff03ad138f4f462cdf",
+      "state_version": 6,
+      "expected_disk_version": 6,
+      "live_before": 108
+    },
+    "lever:palantir": {
+      "origin": "out/memory/lever_palantir.json",
+      "sha256": "b03f7535518c35d1daa5a15b09871c299f91f627ec05332c0455d5bc99db1daa",
+      "state_version": 6,
+      "expected_disk_version": 6,
+      "live_before": 309
+    },
+    "ashby:openai": {
+      "origin": "out/memory/ashby_openai.json",
+      "sha256": "59c1490ac6ddd272371d5b12d800953d8325170813fa30b8f56ef16ff1400bfe",
+      "state_version": 6,
+      "expected_disk_version": 6,
+      "live_before": 904
+    },
+    "greenhouse:pavan-js2-no-such-board": {
+      "origin": "none (no JS4 memory, no JS3 state): baseline",
+      "sha256": null,
+      "state_version": 0,
+      "expected_disk_version": 0,
+      "live_before": 0
+    }
+  },
+  "boards": {
+    "greenhouse:gleanwork": {
+      "system": "greenhouse",
+      "fetch": "ok",
+      "raw_file": "out/runs/2026-12-13T112612/raw/greenhouse_gleanwork.json",
+      "http_status": 200,
+      "postings": 108,
+      "memory": {
+        "outcome": "written",
+        "version_before": 6,
+        "version_after": 7,
+        "file": "out/memory/greenhouse_gleanwork.json"
+      }
+    },
+    "lever:palantir": {
+      "system": "lever",
+      "fetch": "ok",
+      "raw_file": "out/runs/2026-12-13T112612/raw/lever_palantir.json",
+      "http_status": 200,
+      "postings": 309,
+      "memory": {
+        "outcome": "written",
+        "version_before": 6,
+        "version_after": 7,
+        "file": "out/memory/lever_palantir.json"
+      }
+    },
+    "ashby:openai": {
+      "system": "ashby",
+      "fetch": "ok",
+      "raw_file": "out/runs/2026-12-13T112612/raw/ashby_openai.json",
+      "http_status": 200,
+      "postings": 904,
+      "memory": {
+        "outcome": "written",
+        "version_before": 6,
+        "version_after": 7,
+        "file": "out/memory/ashby_openai.json"
+      }
+    },
+    "greenhouse:pavan-js2-no-such-board": {
+      "system": "greenhouse",
+      "fetch": "failed",
+      "reason": "bad_board",
+      "detail": "HTTP 404",
+      "memory": {
+        "outcome": "skipped",
+        "reason": "fetch failed; memory untouched"
+      }
+    }
+  },
+  "counts": {
+    "requests.s2": 4,
+    "requests.liveness": 2,
+    "requests.total": 6,
+    "postings.greenhouse:gleanwork": 108,
+    "diff.greenhouse:gleanwork.new": 0,
+    "diff.greenhouse:gleanwork.gone": 0,
+    "diff.greenhouse:gleanwork.still": 108,
+    "postings.lever:palantir": 309,
+    "diff.lever:palantir.new": 0,
+    "diff.lever:palantir.gone": 0,
+    "diff.lever:palantir.still": 309,
+    "postings.ashby:openai": 904,
+    "diff.ashby:openai.new": 0,
+    "diff.ashby:openai.gone": 0,
+    "diff.ashby:openai.still": 904,
+    "filter.greenhouse:gleanwork.REJECT": 103,
+    "filter.greenhouse:gleanwork.KEEP": 5,
+    "filter.lever:palantir.REJECT": 302,
+    "filter.lever:palantir.CANNOT TELL": 7,
+    "filter.ashby:openai.REJECT": 887,
+    "filter.ashby:openai.KEEP": 17,
+    "filter.total.KEEP": 22,
+    "filter.total.REJECT": 1292,
+    "filter.total.CANNOT TELL": 7
+  },
+  "watchers": {
+    "W1": {
+      "worker": "W1",
+      "ok": true,
+      "read_version": 12,
+      "written_version": 13,
+      "attempts": 1,
+      "boards": [
+        "greenhouse:gleanwork",
+        "lever:palantir",
+        "greenhouse:pavan-js2-no-such-board"
+      ],
+      "exitcode": 0
+    },
+    "W2": {
+      "worker": "W2",
+      "ok": true,
+      "read_version": 13,
+      "written_version": 14,
+      "attempts": 1,
+      "boards": [
+        "ashby:openai"
+      ],
+      "exitcode": 0
+    }
+  },
+  "notes": {
+    "file": "out/notes.md",
+    "version_before": 12,
+    "version_after": 14,
+    "entries_this_run": [
+      "W1",
+      "W2"
+    ]
+  },
+  "checks": {
+    "recompute_diff": {
+      "greenhouse:gleanwork": {
+        "passed": true,
+        "new": 0,
+        "gone": 0,
+        "still": 108
+      },
+      "lever:palantir": {
+        "passed": true,
+        "new": 0,
+        "gone": 0,
+        "still": 309
+      },
+      "ashby:openai": {
+        "passed": true,
+        "new": 0,
+        "gone": 0,
+        "still": 904
+      }
+    },
+    "rescore_same_code": {
+      "mismatches": 0,
+      "note": "same code path; determinism only"
+    },
+    "location_verbatim": {
+      "checked": 22,
+      "supported": 22,
+      "unsupported": []
+    },
+    "liveness": {
+      "targets": [
+        {
+          "board": "greenhouse:gleanwork",
+          "id": "4006734005",
+          "claim": "live (KEEP)"
+        },
+        {
+          "board": "greenhouse:gleanwork",
+          "id": "4428090005",
+          "claim": "live (KEEP)"
+        }
+      ],
+      "results": [
+        {
+          "board": "greenhouse:gleanwork",
+          "id": "4006734005",
+          "claim": "live (KEEP)",
+          "url": "https://boards-api.greenhouse.io/v1/boards/gleanwork/jobs/4006734005",
+          "sent": true,
+          "status": 200,
+          "raw_file": "liveness/greenhouse_gleanwork_4006734005.json",
+          "verdict": "supported"
+        },
+        {
+          "board": "greenhouse:gleanwork",
+          "id": "4428090005",
+          "claim": "live (KEEP)",
+          "url": "https://boards-api.greenhouse.io/v1/boards/gleanwork/jobs/4428090005",
+          "sent": true,
+          "status": 200,
+          "raw_file": "liveness/greenhouse_gleanwork_4428090005.json",
+          "verdict": "supported"
+        }
+      ],
+      "same_source_only": [
+        "ashby:openai"
+      ],
+      "endpoints_validated": [
+        "greenhouse:gleanwork",
+        "lever:palantir"
+      ],
+      "endpoints_not_validated": [],
+      "gone_target": "none available: no gone posting on a validated board",
+      "plan": "run",
+      "remaining_before": 6
+    }
+  },
+  "exit_code": 1,
+  "exit_reasons": [
+    {
+      "code": 1,
+      "reason": "greenhouse:pavan-js2-no-such-board: fetch failed (bad_board)"
+    }
+  ],
+  "elapsed_seconds": 3.543
+}

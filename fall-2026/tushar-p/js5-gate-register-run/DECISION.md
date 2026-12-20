@@ -1,4 +1,4 @@
-> DRAFT by Claude Code, for Tushar's approval. The choice (Narrow) is Tushar's, given on 2026-12-09 after the review; the wording and the reasons drawn from the record are Claude Code's.
+> Drafted by Claude Code on 2026-12-09; reviewed and accepted by Tushar Patel on 2026-12-10. Claude chat proposed Narrow on 2026-12-09; I reviewed and confirmed it. The wording and the reasons drawn from the record are Claude Code's.
 
 # DECISION.md: would I rely on this agent for my own search tomorrow?
 
@@ -18,7 +18,7 @@ Claude Code drafted this comparison from the record on 2026-12-09 and updated it
 - The evidence is five days old (2026-12-04), and no JS5 step refreshes it.
 - **The gate was fooled by a keyword-only posting.** 8243617 is allowed, and it is one of the 8 "correct allows" (C02) ([post-review §1](evidence/post-review/RESULTS.md#1-f01-keyword-only-postings-through-the-gate)).
 - The sponsorship fix is scored only on the development rows. The live picks overlap the fixtures (AUDIT-NOTE P8).
-- The register gaps were written into REGISTER.md on 2026-12-09 and corrected after the review (F08, F09, F12). No sign-off has cleared them.
+- The register gaps were written into REGISTER.md on 2026-12-09 and corrected after the review (F08, F09, F12). My sign-off cleared them on 2026-12-10.
 
 ## Narrow (keep the gate; reduce what it is trusted for)
 
@@ -71,7 +71,7 @@ Example: use it only as a read-only proposal and checklist. The output is the pa
 - **The independent check disagrees once more on live text:** defer.
 - **Nobody else can run it offline from the README:** narrow, or defer until someone can.
 
-## Draft: one task to hand to an agent more readily
+## One task to hand to an agent more readily
 
 Rechecking saved evidence against a frozen rule set and reporting every mismatch with its file and offset. This is the work `checks/sponsorship_check.py`, the evaluation harness and the recovery runner did, and the record shows it working:
 
@@ -82,7 +82,7 @@ Rechecking saved evidence against a frozen rule set and reporting every mismatch
 
 The limit: the check's 7/7 catch came after the miss was already visible (REVIEW F03). The rule set and the labels have to come from me.
 
-## Draft: one task to keep practicing
+## One task to keep practicing
 
 Writing the expected labels and the approval rules myself before any code exists, and judging each disagreement and each posting's fit:
 
@@ -92,9 +92,9 @@ Writing the expected labels and the approval rules myself before any code exists
 
 ## Decision
 
-**Tushar's decision: Narrow** *(draft, for Tushar's approval)*.
+**My decision: Narrow** (Tushar Patel, 2026-12-10).
 
-**Proposed narrowed use (Tushar to confirm):** the first Narrow option above. The agent's output is a read-only proposal and checklist: the packet screen, the dated evidence, the quotes and "Sponsorship unknown—verify manually". I verify each posting on the employer's site and judge its fit myself before acting. The 24-hour option is not available, because JS5 cannot fetch.
+**Narrowed use:** the first Narrow option above. The agent's output is a read-only proposal and checklist: the packet screen, the dated evidence, the quotes and "Sponsorship unknown—verify manually". I verify each posting on the employer's site and judge its fit myself before acting. The 24-hour option is not available, because JS5 cannot fetch.
 
 **Reasons, from the record:**
 
@@ -108,6 +108,8 @@ Writing the expected labels and the approval rules myself before any code exists
 
 **Why not the other options (from the record):** Ship would rely on fit and sponsorship judgments the gate does not make (reasons 1–2). Defer's first condition, a completed live write, will not be met in JS5. Stop would discard the dated, quoted packet, which is where the value seen so far lies (Narrow, "For").
 
-Review date and what would reopen it (Tushar's): ____ *(Claude Code's suggestion, from the record: a fit check that refuses 8243617; a sponsorship check on held-out text; a fresh, dated fetch)*
+**Review date:** before any real application, and again after a fresh live run.
+
+**What would reopen it (from the record):** a fit check that refuses 8243617 ([post-review §1](evidence/post-review/RESULTS.md#1-f01-keyword-only-postings-through-the-gate)); a sponsorship check scored on posting text not used in the fix (SIGNOFF "Not checked" 1); a fresh, dated fetch, since all evidence is dated 2026-12-04; and one live review that ends in a yes, an execute and a read-back of the file, or an explicit `NO` (Defer condition 1).
 
 What this record does not establish: that any of the five jobs is open today, or that any of them sponsors.

@@ -1,0 +1,15 @@
+test_07_list_after_initialize_before_notification (__main__.GapTest.test_07_list_after_initialize_before_notification) ... ERROR
+
+======================================================================
+ERROR: test_07_list_after_initialize_before_notification (__main__.GapTest.test_07_list_after_initialize_before_notification)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\SUHASK~1\AppData\Local\Temp\tmpb6nhhfek\mutant\tests\test_gap.py", line 14, in test_07_list_after_initialize_before_notification
+    self.assertEqual(s.handle({"jsonrpc": "2.0", "id": 2, "method": "tools/list"})["error"]["code"], -32000)
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+KeyError: 'error'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (errors=1)

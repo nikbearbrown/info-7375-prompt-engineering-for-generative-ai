@@ -1,0 +1,114 @@
+{
+  "_comment": "TEST proposal: approvers is the test fixture; never valid in production",
+  "schema_version": 1,
+  "spec_version": "0.4",
+  "spec_sha256": "ac583ea74b6d19d7e5fcfa3d084dce057d8981a5c05c3c9b425e2651258a3f68",
+  "candidate_ref": "priya-nair-fictional",
+  "approvers": [
+    "TEST-FIXTURE-NOT-A-HUMAN"
+  ],
+  "created_at": "2026-12-01T12:00:00Z",
+  "expires_at": "2026-12-02T12:00:00Z",
+  "source_snapshot": {
+    "files": {
+      "inputs/js3/claim_labels.json": "d7d442e0d8296c6629d2edc33abc1cea12cfe280217aa5b1141202d2f67d6d8f",
+      "inputs/js3/filter_results_passed.json": "f45519600a4526c2f6e5854148550a9c953b93eb528408c7235dbe940e87bf0c",
+      "inputs/js3/scorer.py": "6f069bc75be1d9ea3e15d305a691dc3c7f9348e529e8220140cc89cb6cbdffee",
+      "inputs/js4/liveness_results.json": "28cb4a759e0405d8c43cc1ce6faae77611e5e227e2041e196f7d33056c0987b5",
+      "inputs/candidate_scope.json": "24dcd7243867f4833d8367601e6f25eacefbacc305a23702543fdc84b9ea3d32",
+      "inputs/js2_raw/20261106T191045895303Z-greenhouse-databricks.json": "4ae5c5d53be864f7a192a13c0cefc9dfcee4a664144e982d9b2fb89a33d50ce5",
+      "inputs/js2_raw/20261106T191046089299Z-greenhouse-stripe.json": "7bf2ff42a899c897677b33e20a31a2e05e8dc28e224c7fc422a8c69ae6d3ea87",
+      "inputs/js2_raw/20261106T191046946413Z-lever-spotify.json": "0df5fc233d0ee0923b8e1a2a514be5fba0b45d2d062b89fcd574b5d6eac0fc80"
+    },
+    "liveness_started_at": "2026-11-30T16:59:42Z"
+  },
+  "attention_budget": 10,
+  "postings": [
+    {
+      "board": "stripe",
+      "ats": "greenhouse",
+      "id": "8224915",
+      "title": "Machine Learning Engineer, Growth Platform",
+      "url": "https://stripe.com/jobs/search?gh_jid=8224915",
+      "action": "shortlist_for_manual_review",
+      "flags": [
+        "clearance_unverified",
+        "sponsorship_unverified"
+      ],
+      "queue_position": 1,
+      "evidence": {
+        "labels": {
+          "role_type": "supported",
+          "us_location": "supported",
+          "early_career_level": "insufficient",
+          "regular_role": "insufficient",
+          "offers_sponsorship": "insufficient",
+          "no_clearance": "insufficient"
+        },
+        "checks": {
+          "E3": "pass",
+          "E4": "pass",
+          "E9": "pass",
+          "E5": "pass",
+          "E6": "pass",
+          "E6b": "pass",
+          "E7": "pass",
+          "E8": "pass",
+          "E4b": "pass",
+          "E2": "pass",
+          "E1": "pass",
+          "E10": "pass"
+        },
+        "liveness_status": "live",
+        "liveness_checked_at": "2026-11-30T16:59:45Z",
+        "location": "San Francisco",
+        "synthetic": false
+      },
+      "recommendation": "agent recommendation, not an approval: review this posting; flags are unverified, not confirmed"
+    },
+    {
+      "board": "stripe",
+      "ats": "greenhouse",
+      "id": "7983456",
+      "title": "Machine Learning Engineer, Radar",
+      "url": "https://stripe.com/jobs/search?gh_jid=8243617",
+      "action": "shortlist_for_manual_review",
+      "flags": [
+        "clearance_unverified",
+        "gone_twin",
+        "sponsorship_unverified"
+      ],
+      "queue_position": 2,
+      "evidence": {
+        "labels": {
+          "role_type": "supported",
+          "us_location": "supported",
+          "early_career_level": "insufficient",
+          "regular_role": "insufficient",
+          "offers_sponsorship": "insufficient",
+          "no_clearance": "insufficient"
+        },
+        "checks": {
+          "E3": "pass",
+          "E4": "pass",
+          "E9": "pass",
+          "E5": "pass",
+          "E6": "pass",
+          "E6b": "pass",
+          "E7": "pass",
+          "E8": "pass",
+          "E4b": "pass",
+          "E2": "pass",
+          "E1": "pass",
+          "E10": "warning: gone_twin"
+        },
+        "liveness_status": "live",
+        "liveness_checked_at": "2026-11-30T16:59:45Z",
+        "location": "Seattle",
+        "synthetic": false
+      },
+      "recommendation": "agent recommendation, not an approval: review this posting; flags are unverified, not confirmed"
+    }
+  ],
+  "fingerprint": "96f2e6833b3a5cb3a7733602f170a7d4c227f4441dcb3bd42374fa64398f5dc6"
+}

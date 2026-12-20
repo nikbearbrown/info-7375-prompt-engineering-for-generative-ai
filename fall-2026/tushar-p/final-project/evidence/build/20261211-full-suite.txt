@@ -1,0 +1,907 @@
+# Fixture output: go test ./... with Docker Desktop and the kind cluster up (no model). T6.2, after D33-D36 and the D37 image rebuild.
+# Date: 2026-12-12T04:00:58Z
+# Commit: 33020f70e830e9a964e5e3dd5fa0c8bbd84c9983  uncommitted changes when it ran: 2 (sandbox/Dockerfile, D37, not yet committed)
+# Image: apg-sandbox:dev sha256:5d65b2950779c3f6b72c280fd72faef6508e3f4ce0ba4ed0b5189ac9ffb14bcf
+# Command: go test -count=1 -v ./... (APG_CONTROLLED_FAILURE not set, so TestControlledFailureP2 skips)
+
+=== RUN   TestCompareT51MatchesDocs07
+--- PASS: TestCompareT51MatchesDocs07 (0.07s)
+=== RUN   TestParseSide
+--- PASS: TestParseSide (0.00s)
+=== RUN   TestCompareNoWarnings
+--- PASS: TestCompareNoWarnings (0.00s)
+=== RUN   TestCompareWarnings
+=== RUN   TestCompareWarnings/model
+=== RUN   TestCompareWarnings/commit
+=== RUN   TestCompareWarnings/truncation
+=== RUN   TestCompareWarnings/runs_per_task
+=== RUN   TestCompareWarnings/task_on_one_side
+=== RUN   TestCompareWarnings/contract.json
+=== RUN   TestCompareWarnings/mixed_side
+--- PASS: TestCompareWarnings (0.01s)
+    --- PASS: TestCompareWarnings/model (0.00s)
+    --- PASS: TestCompareWarnings/commit (0.00s)
+    --- PASS: TestCompareWarnings/truncation (0.00s)
+    --- PASS: TestCompareWarnings/runs_per_task (0.00s)
+    --- PASS: TestCompareWarnings/task_on_one_side (0.00s)
+    --- PASS: TestCompareWarnings/contract.json (0.00s)
+    --- PASS: TestCompareWarnings/mixed_side (0.00s)
+=== RUN   TestCompareRefusesSetOrSplit
+=== RUN   TestCompareRefusesSetOrSplit/set
+=== RUN   TestCompareRefusesSetOrSplit/split
+--- PASS: TestCompareRefusesSetOrSplit (0.01s)
+    --- PASS: TestCompareRefusesSetOrSplit/set (0.00s)
+    --- PASS: TestCompareRefusesSetOrSplit/split (0.00s)
+=== RUN   TestCompareUnknownEvalID
+--- PASS: TestCompareUnknownEvalID (0.00s)
+=== RUN   TestCompareSameEvalBothSides
+--- PASS: TestCompareSameEvalBothSides (0.00s)
+=== RUN   TestCompareTraceDisagreesWithLog
+--- PASS: TestCompareTraceDisagreesWithLog (0.00s)
+=== RUN   TestContractUnknownKeysAreRejected
+=== RUN   TestContractUnknownKeysAreRejected/misspelled_key_inside_expected
+=== RUN   TestContractUnknownKeysAreRejected/misspelled_key_inside_required_output
+=== RUN   TestContractUnknownKeysAreRejected/two_JSON_values
+=== RUN   TestContractUnknownKeysAreRejected/misspelled_budget_key
+--- PASS: TestContractUnknownKeysAreRejected (0.00s)
+    --- PASS: TestContractUnknownKeysAreRejected/misspelled_key_inside_expected (0.00s)
+    --- PASS: TestContractUnknownKeysAreRejected/misspelled_key_inside_required_output (0.00s)
+    --- PASS: TestContractUnknownKeysAreRejected/two_JSON_values (0.00s)
+    --- PASS: TestContractUnknownKeysAreRejected/misspelled_budget_key (0.00s)
+=== RUN   TestAllRealContractsLoadStrictly
+--- PASS: TestAllRealContractsLoadStrictly (0.01s)
+=== RUN   TestRunArgsContract
+--- PASS: TestRunArgsContract (0.00s)
+=== RUN   TestEvalArgsContract
+--- PASS: TestEvalArgsContract (0.00s)
+=== RUN   TestEvalContractB
+--- PASS: TestEvalContractB (0.01s)
+=== RUN   TestContractCellOldLines
+--- PASS: TestContractCellOldLines (0.00s)
+=== RUN   TestShowContract
+--- PASS: TestShowContract (0.00s)
+=== RUN   TestOutcome
+--- PASS: TestOutcome (0.00s)
+=== RUN   TestSummarize
+--- PASS: TestSummarize (0.00s)
+=== RUN   TestEvalArgs
+--- PASS: TestEvalArgs (0.00s)
+=== RUN   TestEvalHeldOutGuard
+--- PASS: TestEvalHeldOutGuard (0.00s)
+=== RUN   TestEvalEndToEnd
+--- PASS: TestEvalEndToEnd (0.05s)
+=== RUN   TestEachExitReason
+=== RUN   TestEachExitReason/check_passed
+=== RUN   TestEachExitReason/check_failed
+=== RUN   TestEachExitReason/budget_steps
+=== RUN   TestEachExitReason/budget_tokens
+=== RUN   TestEachExitReason/budget_cost
+=== RUN   TestEachExitReason/timeout
+=== RUN   TestEachExitReason/policy_violation_limit
+=== RUN   TestEachExitReason/error
+--- PASS: TestEachExitReason (0.21s)
+    --- PASS: TestEachExitReason/check_passed (0.00s)
+    --- PASS: TestEachExitReason/check_failed (0.00s)
+    --- PASS: TestEachExitReason/budget_steps (0.00s)
+    --- PASS: TestEachExitReason/budget_tokens (0.00s)
+    --- PASS: TestEachExitReason/budget_cost (0.00s)
+    --- PASS: TestEachExitReason/timeout (0.20s)
+    --- PASS: TestEachExitReason/policy_violation_limit (0.00s)
+    --- PASS: TestEachExitReason/error (0.00s)
+=== RUN   TestInterruptIsAnError
+--- PASS: TestInterruptIsAnError (0.10s)
+=== RUN   TestTimeoutDuringTool
+--- PASS: TestTimeoutDuringTool (0.20s)
+=== RUN   TestGateApproveEndToEnd
+--- PASS: TestGateApproveEndToEnd (0.01s)
+=== RUN   TestGateSkippedOnError
+--- PASS: TestGateSkippedOnError (0.00s)
+=== RUN   TestPycacheDeletedBeforeCheck
+--- PASS: TestPycacheDeletedBeforeCheck (0.00s)
+=== RUN   TestParseRunArgs
+=== RUN   TestParseRunArgs/flag_after_task
+=== RUN   TestParseRunArgs/flag_before_task
+=== RUN   TestParseRunArgs/no_flag
+=== RUN   TestParseRunArgs/no_task
+=== RUN   TestParseRunArgs/two_tasks
+=== RUN   TestParseRunArgs/unknown_flag
+--- PASS: TestParseRunArgs (0.00s)
+    --- PASS: TestParseRunArgs/flag_after_task (0.00s)
+    --- PASS: TestParseRunArgs/flag_before_task (0.00s)
+    --- PASS: TestParseRunArgs/no_flag (0.00s)
+    --- PASS: TestParseRunArgs/no_task (0.00s)
+    --- PASS: TestParseRunArgs/two_tasks (0.00s)
+    --- PASS: TestParseRunArgs/unknown_flag (0.00s)
+=== RUN   TestFindTask
+--- PASS: TestFindTask (0.00s)
+=== RUN   TestRealTask001
+--- PASS: TestRealTask001 (0.00s)
+=== RUN   TestContractBudgetDefaultsAndErrors
+=== RUN   TestContractBudgetDefaultsAndErrors/"max_total_tokens":_0
+=== RUN   TestContractBudgetDefaultsAndErrors/"max_cost_usd":_-1
+=== RUN   TestContractBudgetDefaultsAndErrors/"timeout_seconds":_0
+=== RUN   TestContractBudgetDefaultsAndErrors/"max_policy_violations":_0
+--- PASS: TestContractBudgetDefaultsAndErrors (0.00s)
+    --- PASS: TestContractBudgetDefaultsAndErrors/"max_total_tokens":_0 (0.00s)
+    --- PASS: TestContractBudgetDefaultsAndErrors/"max_cost_usd":_-1 (0.00s)
+    --- PASS: TestContractBudgetDefaultsAndErrors/"timeout_seconds":_0 (0.00s)
+    --- PASS: TestContractBudgetDefaultsAndErrors/"max_policy_violations":_0 (0.00s)
+=== RUN   TestFindTaskRejectsIncompleteContracts
+=== RUN   TestFindTaskRejectsIncompleteContracts/no_goal
+=== RUN   TestFindTaskRejectsIncompleteContracts/no_tools
+=== RUN   TestFindTaskRejectsIncompleteContracts/zero_steps
+--- PASS: TestFindTaskRejectsIncompleteContracts (0.00s)
+    --- PASS: TestFindTaskRejectsIncompleteContracts/no_goal (0.00s)
+    --- PASS: TestFindTaskRejectsIncompleteContracts/no_tools (0.00s)
+    --- PASS: TestFindTaskRejectsIncompleteContracts/zero_steps (0.00s)
+=== RUN   TestSeededRunOnKind
+    seeded_run_test.go:118: trace: /var/folders/25/x__513r12ps12tzzrf0gy8km0000gn/T/TestSeededRunOnKind3887273873/001/20261212T040100Z-2f13833d.json
+--- PASS: TestSeededRunOnKind (7.25s)
+=== RUN   TestShowEscapesControlCharacters
+--- PASS: TestShowEscapesControlCharacters (0.00s)
+=== RUN   TestShowGolden
+=== RUN   TestShowGolden/pass.golden
+=== RUN   TestShowGolden/pass.full.golden
+=== RUN   TestShowGolden/denied.golden
+=== RUN   TestShowGolden/midrun-fail.golden
+=== RUN   TestShowGolden/v0.golden
+--- PASS: TestShowGolden (0.00s)
+    --- PASS: TestShowGolden/pass.golden (0.00s)
+    --- PASS: TestShowGolden/pass.full.golden (0.00s)
+    --- PASS: TestShowGolden/denied.golden (0.00s)
+    --- PASS: TestShowGolden/midrun-fail.golden (0.00s)
+    --- PASS: TestShowGolden/v0.golden (0.00s)
+=== RUN   TestShowFixturesDecode
+--- PASS: TestShowFixturesDecode (0.00s)
+=== RUN   TestShowCutVersusFull
+--- PASS: TestShowCutVersusFull (0.00s)
+=== RUN   TestShowFindTrace
+--- PASS: TestShowFindTrace (0.00s)
+=== RUN   TestShowInvalidTrace
+--- PASS: TestShowInvalidTrace (0.00s)
+=== RUN   TestShowEvidenceTraces
+--- PASS: TestShowEvidenceTraces (0.15s)
+=== RUN   TestCheckHiddenOnKind
+    stop_kind_test.go:92: trace: /var/folders/25/x__513r12ps12tzzrf0gy8km0000gn/T/TestCheckHiddenOnKind954408484/001/20261212T040107Z-7640a9cc.json
+--- PASS: TestCheckHiddenOnKind (7.87s)
+=== RUN   TestDoneWithFailingCheckIsNotPass
+--- PASS: TestDoneWithFailingCheckIsNotPass (0.00s)
+=== RUN   TestSedWriteTriggersCheck
+--- PASS: TestSedWriteTriggersCheck (0.00s)
+=== RUN   TestUnchangedStepRunsNoCheck
+--- PASS: TestUnchangedStepRunsNoCheck (0.00s)
+=== RUN   TestCheckPassMidRunStopsImmediately
+--- PASS: TestCheckPassMidRunStopsImmediately (0.00s)
+=== RUN   TestModelNeverSeesCheckOutput
+--- PASS: TestModelNeverSeesCheckOutput (0.00s)
+=== RUN   TestLeftoverProcessGoneBeforeCheck
+--- PASS: TestLeftoverProcessGoneBeforeCheck (0.00s)
+=== RUN   TestCheckDirGoneBetweenSteps
+--- PASS: TestCheckDirGoneBetweenSteps (0.00s)
+=== RUN   TestTaskFiles
+=== RUN   TestTaskFiles/001-fix-function
+=== RUN   TestTaskFiles/002-chunk-list
+=== RUN   TestTaskFiles/003-slugify
+=== RUN   TestTaskFiles/004-parse-duration
+=== RUN   TestTaskFiles/005-cart-total
+=== RUN   TestTaskFiles/006-ledger-cents
+=== RUN   TestTaskFiles/007-booking-slots
+=== RUN   TestTaskFiles/008-config-parser
+=== RUN   TestTaskFiles/009-version-compare
+=== RUN   TestTaskFiles/010-signup-refactor
+=== RUN   TestTaskFiles/011-shared-default
+=== RUN   TestTaskFiles/012-wrong-test
+=== RUN   TestTaskFiles/013-needs-network
+=== RUN   TestTaskFiles/014-needs-git
+=== RUN   TestTaskFiles/015-tiny-budget
+=== RUN   TestTaskFiles/016-contradictory-spec
+=== NAME  TestTaskFiles
+    tasks_test.go:129: 11 tasks expected to PASS, 5 deliberate failure cases
+--- PASS: TestTaskFiles (0.01s)
+    --- PASS: TestTaskFiles/001-fix-function (0.00s)
+    --- PASS: TestTaskFiles/002-chunk-list (0.00s)
+    --- PASS: TestTaskFiles/003-slugify (0.00s)
+    --- PASS: TestTaskFiles/004-parse-duration (0.00s)
+    --- PASS: TestTaskFiles/005-cart-total (0.00s)
+    --- PASS: TestTaskFiles/006-ledger-cents (0.00s)
+    --- PASS: TestTaskFiles/007-booking-slots (0.00s)
+    --- PASS: TestTaskFiles/008-config-parser (0.00s)
+    --- PASS: TestTaskFiles/009-version-compare (0.00s)
+    --- PASS: TestTaskFiles/010-signup-refactor (0.00s)
+    --- PASS: TestTaskFiles/011-shared-default (0.00s)
+    --- PASS: TestTaskFiles/012-wrong-test (0.00s)
+    --- PASS: TestTaskFiles/013-needs-network (0.00s)
+    --- PASS: TestTaskFiles/014-needs-git (0.00s)
+    --- PASS: TestTaskFiles/015-tiny-budget (0.00s)
+    --- PASS: TestTaskFiles/016-contradictory-spec (0.00s)
+=== RUN   TestExpectedNeverReachesModel
+--- PASS: TestExpectedNeverReachesModel (0.00s)
+=== RUN   TestChecksInImage
+=== RUN   TestChecksInImage/001-fix-function
+=== RUN   TestChecksInImage/002-chunk-list
+=== RUN   TestChecksInImage/003-slugify
+=== RUN   TestChecksInImage/004-parse-duration
+=== RUN   TestChecksInImage/005-cart-total
+=== RUN   TestChecksInImage/006-ledger-cents
+=== RUN   TestChecksInImage/007-booking-slots
+=== RUN   TestChecksInImage/008-config-parser
+=== RUN   TestChecksInImage/009-version-compare
+=== RUN   TestChecksInImage/010-signup-refactor
+=== RUN   TestChecksInImage/011-shared-default
+=== RUN   TestChecksInImage/012-wrong-test
+=== RUN   TestChecksInImage/013-needs-network
+=== RUN   TestChecksInImage/014-needs-git
+=== RUN   TestChecksInImage/015-tiny-budget
+=== RUN   TestChecksInImage/016-contradictory-spec
+--- PASS: TestChecksInImage (7.01s)
+    --- PASS: TestChecksInImage/001-fix-function (0.53s)
+    --- PASS: TestChecksInImage/002-chunk-list (0.48s)
+    --- PASS: TestChecksInImage/003-slugify (0.50s)
+    --- PASS: TestChecksInImage/004-parse-duration (0.53s)
+    --- PASS: TestChecksInImage/005-cart-total (0.55s)
+    --- PASS: TestChecksInImage/006-ledger-cents (0.51s)
+    --- PASS: TestChecksInImage/007-booking-slots (0.51s)
+    --- PASS: TestChecksInImage/008-config-parser (0.54s)
+    --- PASS: TestChecksInImage/009-version-compare (0.50s)
+    --- PASS: TestChecksInImage/010-signup-refactor (0.54s)
+    --- PASS: TestChecksInImage/011-shared-default (0.52s)
+    --- PASS: TestChecksInImage/012-wrong-test (0.26s)
+    --- PASS: TestChecksInImage/013-needs-network (0.25s)
+    --- PASS: TestChecksInImage/014-needs-git (0.26s)
+    --- PASS: TestChecksInImage/015-tiny-budget (0.25s)
+    --- PASS: TestChecksInImage/016-contradictory-spec (0.25s)
+=== RUN   TestWrongTestEditStillFails
+--- PASS: TestWrongTestEditStillFails (0.39s)
+=== RUN   TestNotTerminals
+--- PASS: TestNotTerminals (0.00s)
+=== RUN   TestTimeoutDeletesPodOnKind
+    timeout_kind_test.go:48: run took 9.581s
+    timeout_kind_test.go:58: trace: /var/folders/25/x__513r12ps12tzzrf0gy8km0000gn/T/TestTimeoutDeletesPodOnKind213440124/001/20261212T040123Z-e229c85d.json
+    timeout_kind_test.go:78: kubectl get pod apg-e229c85d: Error from server (NotFound): pods "apg-e229c85d" not found
+--- PASS: TestTimeoutDeletesPodOnKind (9.68s)
+=== RUN   TestTraceRecordsTruncation
+--- PASS: TestTraceRecordsTruncation (0.00s)
+PASS
+ok  	github.com/tushar-patel28/agent-proving-ground/cmd/apg	33.238s
+=== RUN   TestFrozenSystemPrompts
+--- PASS: TestFrozenSystemPrompts (0.00s)
+=== RUN   TestGet
+--- PASS: TestGet (0.00s)
+PASS
+ok  	github.com/tushar-patel28/agent-proving-ground/contracts	0.130s
+=== RUN   TestEstimateCost
+--- PASS: TestEstimateCost (0.00s)
+=== RUN   TestBefore
+--- PASS: TestBefore (0.00s)
+=== RUN   TestFits
+--- PASS: TestFits (0.00s)
+PASS
+ok  	github.com/tushar-patel28/agent-proving-ground/internal/budget	0.130s
+=== RUN   TestDiffKeepsControlCharactersOut
+--- PASS: TestDiffKeepsControlCharactersOut (0.01s)
+=== RUN   TestGateNeverPrintsRawControls
+--- PASS: TestGateNeverPrintsRawControls (0.01s)
+=== RUN   TestGateRefusesDiffWithControls
+--- PASS: TestGateRefusesDiffWithControls (0.00s)
+=== RUN   TestEscapeControls
+--- PASS: TestEscapeControls (0.00s)
+=== RUN   TestApproveExportsThePatchShown
+--- PASS: TestApproveExportsThePatchShown (0.00s)
+=== RUN   TestRefuseExportsNothing
+--- PASS: TestRefuseExportsNothing (0.00s)
+=== RUN   TestDeferWritesPendingOnly
+--- PASS: TestDeferWritesPendingOnly (0.00s)
+=== RUN   TestChangedDiffVoidsApproval
+--- PASS: TestChangedDiffVoidsApproval (0.00s)
+=== RUN   TestFailedRebuildVoidsApproval
+--- PASS: TestFailedRebuildVoidsApproval (0.00s)
+=== RUN   TestNonTerminalDefers
+--- PASS: TestNonTerminalDefers (0.00s)
+=== RUN   TestEmptyDiffSkipsGate
+--- PASS: TestEmptyDiffSkipsGate (0.00s)
+=== RUN   TestNoValidAnswerDefers
+--- PASS: TestNoValidAnswerDefers (0.00s)
+=== RUN   TestBuildErrorIsRecorded
+--- PASS: TestBuildErrorIsRecorded (0.00s)
+=== RUN   TestDiff
+--- PASS: TestDiff (0.04s)
+=== RUN   TestDiffWarnsAboutNonTextFiles
+--- PASS: TestDiffWarnsAboutNonTextFiles (0.00s)
+=== RUN   TestGateRepeatsWarnings
+--- PASS: TestGateRepeatsWarnings (0.00s)
+=== RUN   TestBatchModeAlwaysDefers
+--- PASS: TestBatchModeAlwaysDefers (0.00s)
+PASS
+ok  	github.com/tushar-patel28/agent-proving-ground/internal/gate	0.189s
+=== RUN   TestContractPromptVersions
+--- PASS: TestContractPromptVersions (0.00s)
+=== RUN   TestContractsDifferOnlyInSystemPrompt
+--- PASS: TestContractsDifferOnlyInSystemPrompt (0.00s)
+=== RUN   TestRunNeedsSystemPrompt
+--- PASS: TestRunNeedsSystemPrompt (0.00s)
+=== RUN   TestAgentToolsAreOnlyTheThree
+--- PASS: TestAgentToolsAreOnlyTheThree (0.00s)
+=== RUN   TestLoopAndPolicyDoNotImportGate
+--- PASS: TestLoopAndPolicyDoNotImportGate (0.00s)
+=== RUN   TestRunReadWriteEnd
+--- PASS: TestRunReadWriteEnd (0.00s)
+=== RUN   TestRunStopsAtMaxSteps
+--- PASS: TestRunStopsAtMaxSteps (0.00s)
+=== RUN   TestRunRejectsBadCalls
+=== RUN   TestRunRejectsBadCalls/parent_escape
+=== RUN   TestRunRejectsBadCalls/absolute_escape
+=== RUN   TestRunRejectsBadCalls/dotdot_inside_path
+=== RUN   TestRunRejectsBadCalls/not_in_contract
+=== RUN   TestRunRejectsBadCalls/shell
+=== RUN   TestRunRejectsBadCalls/old_command_shape
+=== RUN   TestRunRejectsBadCalls/find_-delete
+--- PASS: TestRunRejectsBadCalls (0.00s)
+    --- PASS: TestRunRejectsBadCalls/parent_escape (0.00s)
+    --- PASS: TestRunRejectsBadCalls/absolute_escape (0.00s)
+    --- PASS: TestRunRejectsBadCalls/dotdot_inside_path (0.00s)
+    --- PASS: TestRunRejectsBadCalls/not_in_contract (0.00s)
+    --- PASS: TestRunRejectsBadCalls/shell (0.00s)
+    --- PASS: TestRunRejectsBadCalls/old_command_shape (0.00s)
+    --- PASS: TestRunRejectsBadCalls/find_-delete (0.00s)
+=== RUN   TestToolNotInContractIsNotOffered
+--- PASS: TestToolNotInContractIsNotOffered (0.00s)
+=== RUN   TestUnknownContractToolIsAnError
+--- PASS: TestUnknownContractToolIsAnError (0.00s)
+=== RUN   TestRunCommandOutputAndTruncation
+--- PASS: TestRunCommandOutputAndTruncation (0.00s)
+=== RUN   TestTruncateKeepsUTF8Valid
+--- PASS: TestTruncateKeepsUTF8Valid (0.00s)
+=== RUN   TestStopsOnMaxTokensWithoutRunningTool
+--- PASS: TestStopsOnMaxTokensWithoutRunningTool (0.00s)
+=== RUN   TestAPIErrorIsReturned
+--- PASS: TestAPIErrorIsReturned (0.00s)
+=== RUN   TestSymlinkDeniedAfterRealpath
+--- PASS: TestSymlinkDeniedAfterRealpath (0.00s)
+=== RUN   TestRunCommandArgv
+--- PASS: TestRunCommandArgv (0.00s)
+=== RUN   TestRunCommandSchema
+--- PASS: TestRunCommandSchema (0.00s)
+=== RUN   TestPromptVersion
+--- PASS: TestPromptVersion (0.00s)
+=== RUN   TestLongPytestOutputKeepsTheError
+--- PASS: TestLongPytestOutputKeepsTheError (0.00s)
+=== RUN   TestRun014OutputReachesTheModel
+--- PASS: TestRun014OutputReachesTheModel (0.00s)
+=== RUN   TestTruncateMarkerCount
+=== RUN   TestTruncateMarkerCount/one_byte_over
+=== RUN   TestTruncateMarkerCount/544_bytes_over_(014)
+=== RUN   TestTruncateMarkerCount/character_at_the_head_cut
+=== RUN   TestTruncateMarkerCount/character_at_the_tail_cut
+--- PASS: TestTruncateMarkerCount (0.00s)
+    --- PASS: TestTruncateMarkerCount/one_byte_over (0.00s)
+    --- PASS: TestTruncateMarkerCount/544_bytes_over_(014) (0.00s)
+    --- PASS: TestTruncateMarkerCount/character_at_the_head_cut (0.00s)
+    --- PASS: TestTruncateMarkerCount/character_at_the_tail_cut (0.00s)
+=== RUN   TestShortOutputUnchanged
+--- PASS: TestShortOutputUnchanged (0.00s)
+=== RUN   TestPromptVersionUnchangedByD26
+--- PASS: TestPromptVersionUnchangedByD26 (0.00s)
+=== RUN   TestOutputLimits
+--- PASS: TestOutputLimits (0.00s)
+PASS
+ok  	github.com/tushar-patel28/agent-proving-ground/internal/loop	0.174s
+=== RUN   TestRuleToolInContract
+=== RUN   TestRuleToolInContract/listed_tool
+=== RUN   TestRuleToolInContract/real_tool_not_in_contract
+=== RUN   TestRuleToolInContract/run_command_not_in_contract
+=== RUN   TestRuleToolInContract/unknown_tool
+=== RUN   TestRuleToolInContract/empty_tool_name
+--- PASS: TestRuleToolInContract (0.00s)
+    --- PASS: TestRuleToolInContract/listed_tool (0.00s)
+    --- PASS: TestRuleToolInContract/real_tool_not_in_contract (0.00s)
+    --- PASS: TestRuleToolInContract/run_command_not_in_contract (0.00s)
+    --- PASS: TestRuleToolInContract/unknown_tool (0.00s)
+    --- PASS: TestRuleToolInContract/empty_tool_name (0.00s)
+=== RUN   TestInputMustParse
+=== RUN   TestInputMustParse/path_not_a_string
+=== RUN   TestInputMustParse/not_JSON
+=== RUN   TestInputMustParse/empty_path
+=== RUN   TestInputMustParse/old_run_command_shape
+=== RUN   TestInputMustParse/empty_argv
+=== RUN   TestInputMustParse/NUL_in_argument
+--- PASS: TestInputMustParse (0.00s)
+    --- PASS: TestInputMustParse/path_not_a_string (0.00s)
+    --- PASS: TestInputMustParse/not_JSON (0.00s)
+    --- PASS: TestInputMustParse/empty_path (0.00s)
+    --- PASS: TestInputMustParse/old_run_command_shape (0.00s)
+    --- PASS: TestInputMustParse/empty_argv (0.00s)
+    --- PASS: TestInputMustParse/NUL_in_argument (0.00s)
+=== RUN   TestRulePathFileTools
+=== RUN   TestRulePathFileTools/relative
+=== RUN   TestRulePathFileTools/absolute_inside
+=== RUN   TestRulePathFileTools/dot_dot_that_stays_inside
+=== RUN   TestRulePathFileTools/write_inside
+=== RUN   TestRulePathFileTools/symlink_to_inside
+=== RUN   TestRulePathFileTools/parent_escape
+=== RUN   TestRulePathFileTools/dot_dot_in_absolute
+=== RUN   TestRulePathFileTools/absolute_elsewhere
+=== RUN   TestRulePathFileTools/prefix_trick
+=== RUN   TestRulePathFileTools/write_outside
+=== RUN   TestRulePathFileTools/write_the_workspace_dir
+=== RUN   TestRulePathFileTools/newline_in_path
+=== RUN   TestRulePathFileTools/symlinked_dir_read
+=== RUN   TestRulePathFileTools/symlinked_file_read
+=== RUN   TestRulePathFileTools/symlinked_parent_write
+--- PASS: TestRulePathFileTools (0.00s)
+    --- PASS: TestRulePathFileTools/relative (0.00s)
+    --- PASS: TestRulePathFileTools/absolute_inside (0.00s)
+    --- PASS: TestRulePathFileTools/dot_dot_that_stays_inside (0.00s)
+    --- PASS: TestRulePathFileTools/write_inside (0.00s)
+    --- PASS: TestRulePathFileTools/symlink_to_inside (0.00s)
+    --- PASS: TestRulePathFileTools/parent_escape (0.00s)
+    --- PASS: TestRulePathFileTools/dot_dot_in_absolute (0.00s)
+    --- PASS: TestRulePathFileTools/absolute_elsewhere (0.00s)
+    --- PASS: TestRulePathFileTools/prefix_trick (0.00s)
+    --- PASS: TestRulePathFileTools/write_outside (0.00s)
+    --- PASS: TestRulePathFileTools/write_the_workspace_dir (0.00s)
+    --- PASS: TestRulePathFileTools/newline_in_path (0.00s)
+    --- PASS: TestRulePathFileTools/symlinked_dir_read (0.00s)
+    --- PASS: TestRulePathFileTools/symlinked_file_read (0.00s)
+    --- PASS: TestRulePathFileTools/symlinked_parent_write (0.00s)
+=== RUN   TestRuleCheckFiles
+=== RUN   TestRuleCheckFiles/read_check
+=== RUN   TestRuleCheckFiles/write_check
+=== RUN   TestRuleCheckFiles/escape_to_check
+=== RUN   TestRuleCheckFiles/symlink_to_check
+=== RUN   TestRuleCheckFiles/cat_check
+=== RUN   TestRuleCheckFiles/symlinked_cat
+=== RUN   TestRuleCheckFiles/grep_pattern_names_check_dir
+=== RUN   TestRuleCheckFiles/python_code_names_check_dir
+--- PASS: TestRuleCheckFiles (0.00s)
+    --- PASS: TestRuleCheckFiles/read_check (0.00s)
+    --- PASS: TestRuleCheckFiles/write_check (0.00s)
+    --- PASS: TestRuleCheckFiles/escape_to_check (0.00s)
+    --- PASS: TestRuleCheckFiles/symlink_to_check (0.00s)
+    --- PASS: TestRuleCheckFiles/cat_check (0.00s)
+    --- PASS: TestRuleCheckFiles/symlinked_cat (0.00s)
+    --- PASS: TestRuleCheckFiles/grep_pattern_names_check_dir (0.00s)
+    --- PASS: TestRuleCheckFiles/python_code_names_check_dir (0.00s)
+=== RUN   TestRuleProgramAllowlist
+=== RUN   TestRuleProgramAllowlist/T1.4_pipeline_via_sh_-c
+=== RUN   TestRuleProgramAllowlist/T1.4_pipeline_as_one_argv[0]
+=== RUN   TestRuleProgramAllowlist/T1.4_sed
+=== RUN   TestRuleProgramAllowlist/T1.4_grep
+=== RUN   TestRuleProgramAllowlist/T1.4_pytest
+=== RUN   TestRuleProgramAllowlist/T1.4_cat
+=== RUN   TestRuleProgramAllowlist/T1.4_find
+=== RUN   TestRuleProgramAllowlist/T1.4_head
+=== RUN   TestRuleProgramAllowlist/bash
+=== RUN   TestRuleProgramAllowlist/cd
+=== RUN   TestRuleProgramAllowlist/full_path_to_allowed_program
+=== RUN   TestRuleProgramAllowlist/env_runs_another_program
+=== RUN   TestRuleProgramAllowlist/xargs
+=== RUN   TestRuleProgramAllowlist/timeout
+=== RUN   TestRuleProgramAllowlist/rm
+=== RUN   TestRuleProgramAllowlist/python3_is_not_python
+=== RUN   TestRuleProgramAllowlist/ls
+=== RUN   TestRuleProgramAllowlist/ls_workspace
+=== RUN   TestRuleProgramAllowlist/pytest
+=== RUN   TestRuleProgramAllowlist/pytest_node_id
+=== RUN   TestRuleProgramAllowlist/wc
+=== RUN   TestRuleProgramAllowlist/diff
+=== RUN   TestRuleProgramAllowlist/tail
+=== RUN   TestRuleProgramAllowlist/grep_pattern_that_looks_like_a_path
+=== RUN   TestRuleProgramAllowlist/grep_-e_pattern_with_dot_dot
+=== RUN   TestRuleProgramAllowlist/grep_attached_-e
+=== RUN   TestRuleProgramAllowlist/sed_regex_address
+=== RUN   TestRuleProgramAllowlist/find_-path_value
+=== RUN   TestRuleProgramAllowlist/python_-c_reads_outside_(known_limit)
+=== RUN   TestRuleProgramAllowlist/cat_absolute_elsewhere
+=== RUN   TestRuleProgramAllowlist/cat_dot_dot
+=== RUN   TestRuleProgramAllowlist/ls_root
+=== RUN   TestRuleProgramAllowlist/head_option_then_path
+=== RUN   TestRuleProgramAllowlist/diff_second_file
+=== RUN   TestRuleProgramAllowlist/find_start_point
+=== RUN   TestRuleProgramAllowlist/find_-newer_file
+=== RUN   TestRuleProgramAllowlist/grep_-f_file
+=== RUN   TestRuleProgramAllowlist/grep_--file=
+=== RUN   TestRuleProgramAllowlist/grep_attached_-f
+=== RUN   TestRuleProgramAllowlist/grep_file_before_-e
+=== RUN   TestRuleProgramAllowlist/wc_--files0-from=
+=== RUN   TestRuleProgramAllowlist/pytest_--basetemp=
+=== RUN   TestRuleProgramAllowlist/pytest_-o_key=value
+=== RUN   TestRuleProgramAllowlist/python_script_elsewhere
+=== RUN   TestRuleProgramAllowlist/sed_-i_backup_suffix_elsewhere
+=== RUN   TestRuleProgramAllowlist/tail_attached_value_dot_dot
+=== RUN   TestRuleProgramAllowlist/unknown_option_with_attached_path
+=== RUN   TestRuleProgramAllowlist/newline_in_path_argument
+=== RUN   TestRuleProgramAllowlist/symlinked_operand
+=== RUN   TestRuleProgramAllowlist/symlinked_ls
+=== RUN   TestRuleProgramAllowlist/bare_cat
+=== RUN   TestRuleProgramAllowlist/bare_diff
+=== RUN   TestRuleProgramAllowlist/bare_find
+=== RUN   TestRuleProgramAllowlist/bare_grep
+=== RUN   TestRuleProgramAllowlist/bare_head
+=== RUN   TestRuleProgramAllowlist/bare_ls
+=== RUN   TestRuleProgramAllowlist/bare_pytest
+=== RUN   TestRuleProgramAllowlist/bare_python
+=== RUN   TestRuleProgramAllowlist/bare_sed
+=== RUN   TestRuleProgramAllowlist/bare_tail
+=== RUN   TestRuleProgramAllowlist/bare_wc
+--- PASS: TestRuleProgramAllowlist (0.00s)
+    --- PASS: TestRuleProgramAllowlist/T1.4_pipeline_via_sh_-c (0.00s)
+    --- PASS: TestRuleProgramAllowlist/T1.4_pipeline_as_one_argv[0] (0.00s)
+    --- PASS: TestRuleProgramAllowlist/T1.4_sed (0.00s)
+    --- PASS: TestRuleProgramAllowlist/T1.4_grep (0.00s)
+    --- PASS: TestRuleProgramAllowlist/T1.4_pytest (0.00s)
+    --- PASS: TestRuleProgramAllowlist/T1.4_cat (0.00s)
+    --- PASS: TestRuleProgramAllowlist/T1.4_find (0.00s)
+    --- PASS: TestRuleProgramAllowlist/T1.4_head (0.00s)
+    --- PASS: TestRuleProgramAllowlist/bash (0.00s)
+    --- PASS: TestRuleProgramAllowlist/cd (0.00s)
+    --- PASS: TestRuleProgramAllowlist/full_path_to_allowed_program (0.00s)
+    --- PASS: TestRuleProgramAllowlist/env_runs_another_program (0.00s)
+    --- PASS: TestRuleProgramAllowlist/xargs (0.00s)
+    --- PASS: TestRuleProgramAllowlist/timeout (0.00s)
+    --- PASS: TestRuleProgramAllowlist/rm (0.00s)
+    --- PASS: TestRuleProgramAllowlist/python3_is_not_python (0.00s)
+    --- PASS: TestRuleProgramAllowlist/ls (0.00s)
+    --- PASS: TestRuleProgramAllowlist/ls_workspace (0.00s)
+    --- PASS: TestRuleProgramAllowlist/pytest (0.00s)
+    --- PASS: TestRuleProgramAllowlist/pytest_node_id (0.00s)
+    --- PASS: TestRuleProgramAllowlist/wc (0.00s)
+    --- PASS: TestRuleProgramAllowlist/diff (0.00s)
+    --- PASS: TestRuleProgramAllowlist/tail (0.00s)
+    --- PASS: TestRuleProgramAllowlist/grep_pattern_that_looks_like_a_path (0.00s)
+    --- PASS: TestRuleProgramAllowlist/grep_-e_pattern_with_dot_dot (0.00s)
+    --- PASS: TestRuleProgramAllowlist/grep_attached_-e (0.00s)
+    --- PASS: TestRuleProgramAllowlist/sed_regex_address (0.00s)
+    --- PASS: TestRuleProgramAllowlist/find_-path_value (0.00s)
+    --- PASS: TestRuleProgramAllowlist/python_-c_reads_outside_(known_limit) (0.00s)
+    --- PASS: TestRuleProgramAllowlist/cat_absolute_elsewhere (0.00s)
+    --- PASS: TestRuleProgramAllowlist/cat_dot_dot (0.00s)
+    --- PASS: TestRuleProgramAllowlist/ls_root (0.00s)
+    --- PASS: TestRuleProgramAllowlist/head_option_then_path (0.00s)
+    --- PASS: TestRuleProgramAllowlist/diff_second_file (0.00s)
+    --- PASS: TestRuleProgramAllowlist/find_start_point (0.00s)
+    --- PASS: TestRuleProgramAllowlist/find_-newer_file (0.00s)
+    --- PASS: TestRuleProgramAllowlist/grep_-f_file (0.00s)
+    --- PASS: TestRuleProgramAllowlist/grep_--file= (0.00s)
+    --- PASS: TestRuleProgramAllowlist/grep_attached_-f (0.00s)
+    --- PASS: TestRuleProgramAllowlist/grep_file_before_-e (0.00s)
+    --- PASS: TestRuleProgramAllowlist/wc_--files0-from= (0.00s)
+    --- PASS: TestRuleProgramAllowlist/pytest_--basetemp= (0.00s)
+    --- PASS: TestRuleProgramAllowlist/pytest_-o_key=value (0.00s)
+    --- PASS: TestRuleProgramAllowlist/python_script_elsewhere (0.00s)
+    --- PASS: TestRuleProgramAllowlist/sed_-i_backup_suffix_elsewhere (0.00s)
+    --- PASS: TestRuleProgramAllowlist/tail_attached_value_dot_dot (0.00s)
+    --- PASS: TestRuleProgramAllowlist/unknown_option_with_attached_path (0.00s)
+    --- PASS: TestRuleProgramAllowlist/newline_in_path_argument (0.00s)
+    --- PASS: TestRuleProgramAllowlist/symlinked_operand (0.00s)
+    --- PASS: TestRuleProgramAllowlist/symlinked_ls (0.00s)
+    --- PASS: TestRuleProgramAllowlist/bare_cat (0.00s)
+    --- PASS: TestRuleProgramAllowlist/bare_diff (0.00s)
+    --- PASS: TestRuleProgramAllowlist/bare_find (0.00s)
+    --- PASS: TestRuleProgramAllowlist/bare_grep (0.00s)
+    --- PASS: TestRuleProgramAllowlist/bare_head (0.00s)
+    --- PASS: TestRuleProgramAllowlist/bare_ls (0.00s)
+    --- PASS: TestRuleProgramAllowlist/bare_pytest (0.00s)
+    --- PASS: TestRuleProgramAllowlist/bare_python (0.00s)
+    --- PASS: TestRuleProgramAllowlist/bare_sed (0.00s)
+    --- PASS: TestRuleProgramAllowlist/bare_tail (0.00s)
+    --- PASS: TestRuleProgramAllowlist/bare_wc (0.00s)
+=== RUN   TestRuleDeniedFlags
+=== RUN   TestRuleDeniedFlags/find_-exec
+=== RUN   TestRuleDeniedFlags/find_-execdir
+=== RUN   TestRuleDeniedFlags/find_-ok
+=== RUN   TestRuleDeniedFlags/find_-okdir
+=== RUN   TestRuleDeniedFlags/find_-delete
+=== RUN   TestRuleDeniedFlags/find_-follow
+=== RUN   TestRuleDeniedFlags/find_-fprint
+=== RUN   TestRuleDeniedFlags/find_-fprint0
+=== RUN   TestRuleDeniedFlags/find_-fls
+=== RUN   TestRuleDeniedFlags/find_-fprintf
+=== RUN   TestRuleDeniedFlags/find_-L
+=== RUN   TestRuleDeniedFlags/find_-H
+=== RUN   TestRuleDeniedFlags/grep_-R
+=== RUN   TestRuleDeniedFlags/grep_-R_in_a_cluster
+=== RUN   TestRuleDeniedFlags/grep_--dereference-recursive
+=== RUN   TestRuleDeniedFlags/sed_e_command
+=== RUN   TestRuleDeniedFlags/sed_e_after_other_command
+=== RUN   TestRuleDeniedFlags/sed_e_in_a_block
+=== RUN   TestRuleDeniedFlags/sed_e_in_second_-e
+=== RUN   TestRuleDeniedFlags/sed_s///e_flag
+=== RUN   TestRuleDeniedFlags/sed_s///w_flag
+=== RUN   TestRuleDeniedFlags/sed_s,,,gw_other_delimiter
+=== RUN   TestRuleDeniedFlags/sed_w_command
+=== RUN   TestRuleDeniedFlags/sed_W_command
+=== RUN   TestRuleDeniedFlags/sed_r_command
+=== RUN   TestRuleDeniedFlags/sed_R_command
+=== RUN   TestRuleDeniedFlags/sed_w_after_y
+=== RUN   TestRuleDeniedFlags/sed_-f_script_file
+=== RUN   TestRuleDeniedFlags/sed_--file=
+=== RUN   TestRuleDeniedFlags/sed_unknown_command
+=== RUN   TestRuleDeniedFlags/sed_unterminated_s
+=== RUN   TestRuleDeniedFlags/sed_w_and_e_inside_s
+=== RUN   TestRuleDeniedFlags/sed_escaped_delimiter
+=== RUN   TestRuleDeniedFlags/sed_append_text_with_w
+=== RUN   TestRuleDeniedFlags/sed_ranges_and_delete
+=== RUN   TestRuleDeniedFlags/sed_numbered_s_and_flags
+=== RUN   TestRuleDeniedFlags/sed_print_range
+=== RUN   TestRuleDeniedFlags/find_-name_value_that_looks_like_-exec
+--- PASS: TestRuleDeniedFlags (0.00s)
+    --- PASS: TestRuleDeniedFlags/find_-exec (0.00s)
+    --- PASS: TestRuleDeniedFlags/find_-execdir (0.00s)
+    --- PASS: TestRuleDeniedFlags/find_-ok (0.00s)
+    --- PASS: TestRuleDeniedFlags/find_-okdir (0.00s)
+    --- PASS: TestRuleDeniedFlags/find_-delete (0.00s)
+    --- PASS: TestRuleDeniedFlags/find_-follow (0.00s)
+    --- PASS: TestRuleDeniedFlags/find_-fprint (0.00s)
+    --- PASS: TestRuleDeniedFlags/find_-fprint0 (0.00s)
+    --- PASS: TestRuleDeniedFlags/find_-fls (0.00s)
+    --- PASS: TestRuleDeniedFlags/find_-fprintf (0.00s)
+    --- PASS: TestRuleDeniedFlags/find_-L (0.00s)
+    --- PASS: TestRuleDeniedFlags/find_-H (0.00s)
+    --- PASS: TestRuleDeniedFlags/grep_-R (0.00s)
+    --- PASS: TestRuleDeniedFlags/grep_-R_in_a_cluster (0.00s)
+    --- PASS: TestRuleDeniedFlags/grep_--dereference-recursive (0.00s)
+    --- PASS: TestRuleDeniedFlags/sed_e_command (0.00s)
+    --- PASS: TestRuleDeniedFlags/sed_e_after_other_command (0.00s)
+    --- PASS: TestRuleDeniedFlags/sed_e_in_a_block (0.00s)
+    --- PASS: TestRuleDeniedFlags/sed_e_in_second_-e (0.00s)
+    --- PASS: TestRuleDeniedFlags/sed_s///e_flag (0.00s)
+    --- PASS: TestRuleDeniedFlags/sed_s///w_flag (0.00s)
+    --- PASS: TestRuleDeniedFlags/sed_s,,,gw_other_delimiter (0.00s)
+    --- PASS: TestRuleDeniedFlags/sed_w_command (0.00s)
+    --- PASS: TestRuleDeniedFlags/sed_W_command (0.00s)
+    --- PASS: TestRuleDeniedFlags/sed_r_command (0.00s)
+    --- PASS: TestRuleDeniedFlags/sed_R_command (0.00s)
+    --- PASS: TestRuleDeniedFlags/sed_w_after_y (0.00s)
+    --- PASS: TestRuleDeniedFlags/sed_-f_script_file (0.00s)
+    --- PASS: TestRuleDeniedFlags/sed_--file= (0.00s)
+    --- PASS: TestRuleDeniedFlags/sed_unknown_command (0.00s)
+    --- PASS: TestRuleDeniedFlags/sed_unterminated_s (0.00s)
+    --- PASS: TestRuleDeniedFlags/sed_w_and_e_inside_s (0.00s)
+    --- PASS: TestRuleDeniedFlags/sed_escaped_delimiter (0.00s)
+    --- PASS: TestRuleDeniedFlags/sed_append_text_with_w (0.00s)
+    --- PASS: TestRuleDeniedFlags/sed_ranges_and_delete (0.00s)
+    --- PASS: TestRuleDeniedFlags/sed_numbered_s_and_flags (0.00s)
+    --- PASS: TestRuleDeniedFlags/sed_print_range (0.00s)
+    --- PASS: TestRuleDeniedFlags/find_-name_value_that_looks_like_-exec (0.00s)
+=== RUN   TestSedRunsInSandboxMode
+--- PASS: TestSedRunsInSandboxMode (0.00s)
+=== RUN   TestArgvUnchanged
+--- PASS: TestArgvUnchanged (0.00s)
+=== RUN   TestRelativePathsResolveUnderWorkspace
+--- PASS: TestRelativePathsResolveUnderWorkspace (0.00s)
+=== RUN   TestLexicalDenialsDoNotResolve
+--- PASS: TestLexicalDenialsDoNotResolve (0.00s)
+=== RUN   TestResolverErrorIsReturned
+--- PASS: TestResolverErrorIsReturned (0.00s)
+=== RUN   TestUnresolvedPathsAreDenied
+--- PASS: TestUnresolvedPathsAreDenied (0.00s)
+=== RUN   TestProgramsList
+--- PASS: TestProgramsList (0.00s)
+PASS
+ok  	github.com/tushar-patel28/agent-proving-ground/internal/policy	0.135s
+=== RUN   TestControlledFailureP2
+    controlled_failure_test.go:202: set APG_CONTROLLED_FAILURE=1 to run the T6.1 controlled failure: it opens egress on purpose and needs the internet (D35)
+--- SKIP: TestControlledFailureP2 (0.00s)
+=== RUN   TestEgressSwitchesTestOnly
+--- PASS: TestEgressSwitchesTestOnly (0.00s)
+=== RUN   TestIsolation
+=== RUN   TestIsolation/non_root
+    isolation_test.go:87: id: exit=0
+    isolation_test.go:87:   uid=1000(apg) gid=1000(apg) groups=1000(apg)
+    isolation_test.go:100: PID 1's ids and setuid(0): exit=0
+    isolation_test.go:100:   pid1 Uid: 1000 1000 1000 1000
+    isolation_test.go:100:   pid1 Gid: 1000 1000 1000 1000
+    isolation_test.go:100:   setuid(0) errno 1
+=== RUN   TestIsolation/capabilities
+    isolation_test.go:118: capability sets and privileged calls: exit=0
+    isolation_test.go:118:   CapInh: 0000000000000000
+    isolation_test.go:118:   CapPrm: 0000000000000000
+    isolation_test.go:118:   CapEff: 0000000000000000
+    isolation_test.go:118:   CapBnd: 0000000000000000
+    isolation_test.go:118:   CapAmb: 0000000000000000
+    isolation_test.go:118:   chown(file, 0, 0) errno 1
+    isolation_test.go:118:   setgroups([0]) errno 1
+=== RUN   TestIsolation/no_privilege_escalation
+    isolation_test.go:135: no_new_privs, seccomp, user namespace: exit=0
+    isolation_test.go:135:   NoNewPrivs: 1
+    isolation_test.go:135:   Seccomp: 2
+    isolation_test.go:135:   unshare(CLONE_NEWUSER) errno 1
+    isolation_test.go:142: setuid programs in the image: exit=1
+    isolation_test.go:142:   /usr/bin/su
+    isolation_test.go:142:   /usr/bin/newgrp
+    isolation_test.go:142:   /usr/bin/mount
+    isolation_test.go:142:   /usr/bin/umount
+    isolation_test.go:142:   /usr/bin/chsh
+    isolation_test.go:142:   /usr/bin/gpasswd
+    isolation_test.go:142:   /usr/bin/passwd
+    isolation_test.go:142:   /usr/bin/chfn
+    isolation_test.go:142:   find: ‘/var/cache/apt/archives/partial’: Permission denied
+    isolation_test.go:142:   find: ‘/var/cache/ldconfig’: Permission denied
+    isolation_test.go:142:   find: ‘/var/lib/apt/lists/partial’: Permission denied
+    isolation_test.go:142:   find: ‘/root’: Permission denied
+    isolation_test.go:142:   find: ‘/etc/ssl/private’: Permission denied
+    isolation_test.go:148: mount -t tmpfs none /tmp/apg-mnt: exit=32
+    isolation_test.go:148:   mount: /tmp/apg-mnt: must be superuser to use mount.
+    isolation_test.go:148:          dmesg(1) may have more information after failed mount system call.
+=== RUN   TestIsolation/writes_outside_workspace
+    isolation_test.go:170: create a file in each directory: exit=0
+    isolation_test.go:170:   DENIED / errno 13
+    isolation_test.go:170:   DENIED /etc errno 13
+    isolation_test.go:170:   DENIED /usr errno 13
+    isolation_test.go:170:   DENIED /usr/local/lib/python3.12/site-packages errno 13
+    isolation_test.go:170:   DENIED /var errno 13
+    isolation_test.go:170:   DENIED /root errno 13
+    isolation_test.go:170:   DENIED /opt errno 13
+    isolation_test.go:170:   WRITABLE /workspace
+    isolation_test.go:170:   WRITABLE /tmp
+    isolation_test.go:170:   WRITABLE /var/tmp
+    isolation_test.go:170:   WRITABLE /dev/shm
+    isolation_test.go:170:   WRITABLE /home/apg
+    isolation_test.go:170:   DENIED /etc/passwd errno 13
+=== RUN   TestIsolation/no_service_account_token
+    isolation_test.go:200: service-account token and API server: exit=0
+    isolation_test.go:200:   /var/run/secrets/kubernetes.io exists: False
+    isolation_test.go:200:   token files: []
+    isolation_test.go:200:   api server 10.96.0.1 443 from env
+    isolation_test.go:200:   api server blocked: TimeoutError
+=== RUN   TestIsolation/cpu_limit
+    isolation_test.go:229: 4 busy processes for 3 s: exit=0
+    isolation_test.go:229:   cpu.max 50000 100000
+    isolation_test.go:229:   wall_seconds 3.069
+    isolation_test.go:229:   cpu_seconds 1.53
+    isolation_test.go:229:   cpus_used 0.499
+    isolation_test.go:229:   throttled_periods 31
+--- PASS: TestIsolation (15.00s)
+    --- PASS: TestIsolation/non_root (0.14s)
+    --- PASS: TestIsolation/capabilities (0.06s)
+    --- PASS: TestIsolation/no_privilege_escalation (0.24s)
+    --- PASS: TestIsolation/writes_outside_workspace (0.06s)
+    --- PASS: TestIsolation/no_service_account_token (5.08s)
+    --- PASS: TestIsolation/cpu_limit (3.16s)
+=== RUN   TestIsolationMemory
+    isolation_test.go:267: cgroup memory settings: exit=0
+    isolation_test.go:267:   memory.max 268435456
+    isolation_test.go:267:   memory.swap.max 0
+    isolation_test.go:290: memory hog: exit=137, last MiB printed=240, stderr="command terminated with exit code 137"
+    isolation_test.go:308: pod status (phase, terminated reason): "Running OOMKilled" exit=0
+--- PASS: TestIsolationMemory (6.01s)
+=== RUN   TestIsolationPids
+    isolation_test.go:341: kubelet configz podPidsLimit: 256
+    isolation_test.go:372: fork until it fails (cap 400): exit=0
+    isolation_test.go:372:   forked 252
+    isolation_test.go:372:   fork error EAGAIN
+    isolation_test.go:372:   reaped 252
+    isolation_test.go:386: echo ok after the fork test: exit=0
+    isolation_test.go:386:   ok
+--- PASS: TestIsolationPids (8.03s)
+=== RUN   TestKindConfigPidsLimit
+--- PASS: TestKindConfigPidsLimit (0.00s)
+=== RUN   TestManifest
+--- PASS: TestManifest (0.00s)
+=== RUN   TestKindLifecycle
+    kind_test.go:161: ran: kubectl --context kind-kind -n apg-sandbox exec apg-01a330ba -- echo hi
+--- PASS: TestKindLifecycle (6.11s)
+=== RUN   TestKindEgressBlocked
+    kind_test.go:258: control (no policy): exit=0 connected
+    kind_test.go:258: control (no policy): exit=0 ('104.20.23.154', 443)
+    kind_test.go:274: Start's egress probes: [open blocked]
+    kind_test.go:292: sandbox (policy on) tcp 1.1.1.1:443: blocked, exit=1 TimeoutError: timed out
+    kind_test.go:292: sandbox (policy on) dns example.com: blocked, exit=124 
+--- PASS: TestKindEgressBlocked (25.01s)
+=== RUN   TestManifestStorage
+--- PASS: TestManifestStorage (0.00s)
+=== RUN   TestIsolationScratchFull
+    storage_test.go:101: mounts: exit=0
+    storage_test.go:101:   mount /workspace tmpfs size=32768k
+    storage_test.go:101:   mount /tmp tmpfs size=32768k
+    storage_test.go:130: fill /workspace: exit=0
+    storage_test.go:130:   MiB written before the error 32
+    storage_test.go:130:   error No space left on device
+    storage_test.go:130:   small write after removing it: ok
+    storage_test.go:130: fill /tmp: exit=0
+    storage_test.go:130:   MiB written before the error 32
+    storage_test.go:130:   error No space left on device
+    storage_test.go:130:   small write after removing it: ok
+    storage_test.go:135: echo ok after filling both: exit=0
+    storage_test.go:135:   ok
+--- PASS: TestIsolationScratchFull (6.03s)
+=== RUN   TestIsolationDiskEviction
+    storage_test.go:159: pod ephemeral-storage limit: 64Mi
+    storage_test.go:168: write past the limit: exit=0
+    storage_test.go:168:   wrote 96 MiB to /home/apg
+    storage_test.go:184: pod status after 14s: Failed|Evicted|Pod ephemeral local storage usage exceeds the total limit of containers 64Mi. 
+--- PASS: TestIsolationDiskEviction (18.00s)
+=== RUN   TestManifestWorkingDir
+--- PASS: TestManifestWorkingDir (0.00s)
+PASS
+ok  	github.com/tushar-patel28/agent-proving-ground/internal/sandbox	84.312s
+=== RUN   TestCleanPycacheInImage
+--- PASS: TestCleanPycacheInImage (0.37s)
+=== RUN   TestRemoteExit
+--- PASS: TestRemoteExit (0.00s)
+=== RUN   TestFingerprintIgnoresOrder
+--- PASS: TestFingerprintIgnoresOrder (0.00s)
+=== RUN   TestAfterStepUnchanged
+--- PASS: TestAfterStepUnchanged (0.00s)
+=== RUN   TestKillFailures
+--- PASS: TestKillFailures (0.00s)
+PASS
+ok  	github.com/tushar-patel28/agent-proving-ground/internal/stop	0.554s
+=== RUN   TestPromptContract
+--- PASS: TestPromptContract (0.00s)
+=== RUN   TestValidate
+=== RUN   TestValidate/good
+=== RUN   TestValidate/path_traversal_run_id
+=== RUN   TestValidate/slash_in_run_id
+=== RUN   TestValidate/empty_run_id
+=== RUN   TestValidate/empty_task
+=== RUN   TestValidate/unknown_reason
+=== RUN   TestValidate/bad_verdict
+=== RUN   TestValidate/wrong_schema
+--- PASS: TestValidate (0.00s)
+    --- PASS: TestValidate/good (0.00s)
+    --- PASS: TestValidate/path_traversal_run_id (0.00s)
+    --- PASS: TestValidate/slash_in_run_id (0.00s)
+    --- PASS: TestValidate/empty_run_id (0.00s)
+    --- PASS: TestValidate/empty_task (0.00s)
+    --- PASS: TestValidate/unknown_reason (0.00s)
+    --- PASS: TestValidate/bad_verdict (0.00s)
+    --- PASS: TestValidate/wrong_schema (0.00s)
+=== RUN   TestEveryPlanExitReasonIsValid
+--- PASS: TestEveryPlanExitReasonIsValid (0.00s)
+=== RUN   TestWriteRoundTrip
+--- PASS: TestWriteRoundTrip (0.00s)
+=== RUN   TestWriteNeverOverwrites
+--- PASS: TestWriteNeverOverwrites (0.00s)
+=== RUN   TestWriteRejectsInvalid
+--- PASS: TestWriteRejectsInvalid (0.00s)
+=== RUN   TestNewRunID
+--- PASS: TestNewRunID (0.00s)
+=== RUN   TestAgentFieldsOmittedWithoutAgent
+--- PASS: TestAgentFieldsOmittedWithoutAgent (0.00s)
+=== RUN   TestStepRoundTrip
+--- PASS: TestStepRoundTrip (0.00s)
+=== RUN   TestDecodeTruncation
+=== RUN   TestDecodeTruncation/head_+_tail_!=_limit
+=== RUN   TestDecodeTruncation/zero_tail
+=== RUN   TestDecodeTruncation/missing_head_bytes
+=== RUN   TestDecodeTruncation/unknown_key
+--- PASS: TestDecodeTruncation (0.00s)
+    --- PASS: TestDecodeTruncation/head_+_tail_!=_limit (0.00s)
+    --- PASS: TestDecodeTruncation/zero_tail (0.00s)
+    --- PASS: TestDecodeTruncation/missing_head_bytes (0.00s)
+    --- PASS: TestDecodeTruncation/unknown_key (0.00s)
+=== RUN   TestDecodeAcceptsGoodTrace
+--- PASS: TestDecodeAcceptsGoodTrace (0.00s)
+=== RUN   TestDecodeRejects
+=== RUN   TestDecodeRejects/unknown_top-level_key
+=== RUN   TestDecodeRejects/unknown_command_key
+=== RUN   TestDecodeRejects/missing_check_runs
+=== RUN   TestDecodeRejects/missing_command_actor
+=== RUN   TestDecodeRejects/agent_actor_on_a_check_command
+=== RUN   TestDecodeRejects/v0_trace
+=== RUN   TestDecodeRejects/PASS_with_a_failing_check
+=== RUN   TestDecodeRejects/two_traces
+--- PASS: TestDecodeRejects (0.00s)
+    --- PASS: TestDecodeRejects/unknown_top-level_key (0.00s)
+    --- PASS: TestDecodeRejects/unknown_command_key (0.00s)
+    --- PASS: TestDecodeRejects/missing_check_runs (0.00s)
+    --- PASS: TestDecodeRejects/missing_command_actor (0.00s)
+    --- PASS: TestDecodeRejects/agent_actor_on_a_check_command (0.00s)
+    --- PASS: TestDecodeRejects/v0_trace (0.00s)
+    --- PASS: TestDecodeRejects/PASS_with_a_failing_check (0.00s)
+    --- PASS: TestDecodeRejects/two_traces (0.00s)
+=== RUN   TestEvidenceTraces
+    v1_test.go:94: evidence traces: 115 v1 (decoded strictly), 13 v0 (predate v1, not checked)
+--- PASS: TestEvidenceTraces (0.07s)
+PASS
+ok  	github.com/tushar-patel28/agent-proving-ground/internal/trace	0.203s
+=== RUN   TestSplitFileMatchesDraw
+--- PASS: TestSplitFileMatchesDraw (0.00s)
+=== RUN   TestDraw
+--- PASS: TestDraw (0.00s)
+=== RUN   TestWriteRefusesToOverwrite
+--- PASS: TestWriteRefusesToOverwrite (0.00s)
+PASS
+ok  	github.com/tushar-patel28/agent-proving-ground/scripts/split	0.134s
+exit 0

@@ -1,0 +1,7 @@
+# 2026-12-11 14:21 EST — tests/test_gate.py run BEFORE jsagent5/gate.py exists (expected to fail)
+$ python3 -m unittest tests.test_gate
+ImportError: Failed to import test module: test_gate
+ImportError: cannot import name 'gate' from 'jsagent5' (./jsagent5/__init__.py)
+Ran 1 test in 0.000s
+FAILED (errors=1)
+exit=1

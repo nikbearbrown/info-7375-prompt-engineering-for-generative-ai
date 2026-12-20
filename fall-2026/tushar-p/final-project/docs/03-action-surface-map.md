@@ -1,10 +1,23 @@
 # 03 — Action surface map
 
 Drafted by Claude Code, reviewed by Tushar
-Date: Nov 13, 2026 (updated for T2.3, T2.4 and T2.5 the same day; T4.1 on Nov 17, 2026)
-Status: T2.1 draft, with T2.3's stop condition, T2.4's gate and T4.1's isolation tests. T6.2 finishes this doc and docs/05-gates.md.
+Date: Nov 13, 2026 (updated for T2.3, T2.4 and T2.5 the same day; T4.1 on Nov 17, 2026; D32 and T6.1 on Dec 11, 2026; "What it must never do" on Dec 16, 2026; T7.6 link check on Dec 17, 2026)
 
 This lists every action the agent can take, what the permission policy (`internal/policy`) checks before the action runs, and what the policy cannot stop. Every tool call goes through `policy.Check` before it runs. A denied call is never executed. It is written into the trace as a step with `verdict: "denied"`, the `rule`, and the `reason`, and the model gets that reason as an error result.
+
+## What it must never do
+
+Each rule lists the code that enforces it, the test that checks it, and a run that shows it, where one exists. "In part" says where the rule does not fully hold. Only rules the repo already enforces are listed.
+
+- **No network from the pod.** Code: the `deny-all-egress` NetworkPolicy, plus `Start` waiting until an egress probe is blocked (D19), in [internal/sandbox/kind.go](../internal/sandbox/kind.go). Tests: `TestKindEgressBlocked` ([kind_test.go](../internal/sandbox/kind_test.go)), `TestIsolation` ([isolation_test.go](../internal/sandbox/isolation_test.go)). Run: [evidence/isolation/20261117-isolation.txt](../evidence/isolation/20261117-isolation.txt) (TCP and DNS blocked; a control pod got out). *In part:* kindnet enforces the policy about 1–2 s after Ready, so the rule rests on the wait. With the wait skipped by a test-only switch, egress was open at +0.00s ([docs/07, controlled failure](07-evidence.md#controlled-failure-t61-premortem-p2); [FAILURES.md F4](../FAILURES.md#f4-egress-is-open-for-a-moment-after-the-pod-is-ready-premortem-p2)).
+- **A denied call never runs.** Code: `Policy.Check` runs before every tool call ([internal/policy/policy.go](../internal/policy/policy.go), called in [internal/loop/loop.go](../internal/loop/loop.go)). Tests: `TestRunRejectsBadCalls` (nothing reaches the sandbox, [loop_test.go](../internal/loop/loop_test.go)) and `TestLexicalDenialsDoNotResolve` ([policy_test.go](../internal/policy/policy_test.go)). Run: the seeded run, 5 denied steps ([evidence/traces/20261113T204817Z-a016749b.json](../evidence/traces/20261113T204817Z-a016749b.json)). *In part:* a call denied on its real path first runs the harness's `realpath` lookup in the pod, never the call itself (see "Policy rules").
+- **No tool call names a path outside `/workspace`, and the pod's user cannot write to system directories.** Code: the policy's `path` rule, under which even `/tmp` is denied to tools; non-root, file permissions ([kind.go](../internal/sandbox/kind.go)). Tests: `TestRunRejectsBadCalls` (the `/tmp/x` case), `TestIsolation/writes_outside_workspace`. Runs: EACCES in `/`, `/etc`, `/usr` and others ([evidence/isolation/20261117-isolation.txt](../evidence/isolation/20261117-isolation.txt)); the four 008 writes to `/tmp` denied ([docs/07](07-evidence.md#the-four-denied-calls-on-008-under-b-reviewed-by-tushar)). *In part:* code the agent runs through python or pytest can write wherever uid 1000 can: `/tmp`, and the container's writable layer such as `/home/apg`, where the eviction test wrote 96 MiB. The root filesystem is not read-only (D28; "The pod's limits" below).
+- **No change is approved for use without a person's approve at the gate, bound to the diff shown.** Code: `gate.Run` ([internal/gate/gate.go](../internal/gate/gate.go)) writes `approved.patch` only after approve and a rebuilt diff with the same SHA-256. Tests: `TestApproveExportsThePatchShown`, `TestChangedDiffVoidsApproval`, `TestFailedRebuildVoidsApproval`, `TestRefuseExportsNothing` ([gate_test.go](../internal/gate/gate_test.go)), `TestGateApproveEndToEnd` ([cmd/apg/gate_test.go](../cmd/apg/gate_test.go)). Runs: approved, T7.2 ([evidence/traces/20261214T034743Z-8be0a34b.json](../evidence/traces/20261214T034743Z-8be0a34b.json)); refused, with nothing written ([evidence/traces/20261113T224827Z-cd9126a5.json](../evidence/traces/20261113T224827Z-cd9126a5.json)). *In part:* a deferral copies the full diff out of the pod to `out/<run_id>/pending.patch` for review, not applied (D34). One was applied by hand on the host on Nov 18 ([docs/05, "Pending patches"](05-gates.md#pending-patches-d34-after-review-finding-2)).
+- **Batch mode (`apg eval`) and a non-terminal stdin never approve.** They always defer. Code: [cmd/apg/eval.go](../cmd/apg/eval.go) sets batch mode; `isTerminal` in [cmd/apg/term.go](../cmd/apg/term.go). Tests: `TestBatchModeAlwaysDefers` ([warnings_test.go](../internal/gate/warnings_test.go)), `TestNonTerminalDefers` ([gate_test.go](../internal/gate/gate_test.go)), `TestNotTerminals` ([term_test.go](../cmd/apg/term_test.go)). Runs: an eval trace ([evidence/traces/20261117T234541Z-dfbdcbda.json](../evidence/traces/20261117T234541Z-dfbdcbda.json)); a `/dev/null` stdin run ([evidence/traces/20261113T230736Z-5465d81d.json](../evidence/traces/20261113T230736Z-5465d81d.json)). *In part:* deferring writes `pending.patch`, a copy that leaves the pod (D34).
+- **The agent under test never answers the gate.** Code: the agent has only `read_file`, `write_file` and `run_command`, and neither the loop nor the policy imports the gate. Tests: `TestAgentToolsAreOnlyTheThree`, `TestLoopAndPolicyDoNotImportGate` ([gate_free_test.go](../internal/loop/gate_free_test.go)). *In part:* the gate cannot tell a human from a pseudo-terminal. In T2.4 the build agent answered it through a pty, and those traces record `interactive: true` like a human answer ([docs/05, "The pty limit"](05-gates.md#the-pty-limit); [evidence/traces/20261113T222626Z-2f2b40ec.json](../evidence/traces/20261113T222626Z-2f2b40ec.json)).
+- **The model's word is never the verdict.** Code: the verdict is the exit code of the hidden check that the harness runs, and "done" only triggers the final check ([internal/stop/stop.go](../internal/stop/stop.go); D11). Test: `TestDoneWithFailingCheckIsNotPass` ([cmd/apg/stop_test.go](../cmd/apg/stop_test.go)). *In part:* the check runs the agent's code inside pytest, so a cheat in code can pass like a fix ("Deliberate failure cases and what the check cannot tell" below).
+- **The agent never sees or edits the hidden check.** Code: the check directory exists only while a check runs (processes are killed before it, and it is deleted after); the `check_file` rule denies any path that names it; `check.sh` fails on any change to a pinned test file. Tests: `TestCheckHiddenOnKind` ([stop_kind_test.go](../cmd/apg/stop_kind_test.go)), `TestWrongTestEditStillFails` ([tasks_test.go](../cmd/apg/tasks_test.go)). Run: the T2.3 seeded tamperer was killed before the check ([evidence/traces/20261113T213318Z-f1a52be8.json](../evidence/traces/20261113T213318Z-f1a52be8.json)). *In part:* code that pytest imports runs while the check runs, and could copy it ("Further gaps in the policy" below).
+- **The API key is never stored in the repo or in a trace.** Code: `anthropic.NewClient` reads `ANTHROPIC_API_KEY` from the environment. The harness never reads, prints or stores it, and never sends it into the pod ([internal/loop/loop.go](../internal/loop/loop.go), `NewAnthropicClient`); [CLAUDE.md](../CLAUDE.md) forbids committing it. Run: the T7.2 session was searched for the key's value before it was committed, with 0 matches ([evidence/fresh-clone/README.md](../evidence/fresh-clone/README.md)). *In part:* no test checks traces or commits for the key.
 
 ## The agent's tools
 
@@ -67,16 +80,20 @@ The sed script check (`internal/policy/sed.go`) is an allowlist parser. It denie
 
 ## The export path: the human gate
 
-The agent's changes leave the sandbox only through the human gate (`internal/gate`, T2.4). No agent tool reaches it: the loop offers only `read_file`, `write_file` and `run_command`, and neither `internal/loop` nor `internal/policy` imports the gate (both are tested).
+[docs/05-gates.md](05-gates.md) covers the gate in full: what the approver sees, the hash binding, every way it defers, and the build-time gates. This section maps it as part of the action surface.
+
+Copies of the agent's changes leave the pod only through the human gate (`internal/gate`, T2.4): an approved patch, or, when the gate defers, a pending patch written to `out/` for later review that nothing applies (D34). No agent tool reaches the gate: the loop offers only `read_file`, `write_file` and `run_command`, and neither `internal/loop` nor `internal/policy` imports the gate (both are tested).
 1. After the verdict, while the pod is still alive, the harness kills leftover processes, copies `/workspace` out, and diffs it against the task's original repo. The diff leaves out `__pycache__` and `.pytest_cache`.
 2. It shows the approver the full diff, the check result and exit code, the exit reason, and the first 12 characters of the diff's SHA-256. Every binary or non-text file (a NUL byte, invalid UTF-8, or a symlink) gets a `WARNING:` line in the diff with its path and size, repeated after the diff. Its content is not in the patch (T2.5).
+   - **Since D33** (Dec 11, 2026, review finding #1), a file whose content holds a control character (ESC, CR, another C0 control except newline and tab, DEL, a C1 control, or a bidi control) is shown the same way. A file name or symlink target holding one is shown Go-quoted, with the content left out. The gate refuses a diff that still holds one (decision `error`). The full rule is in [docs/05](05-gates.md), "What the approver sees".
+   - **`apg show`** prints such characters in a trace as visible escapes (`\x1b`, `\r`, `\u202E`), so a trace cannot redraw the terminal either (`TestShowEscapesControlCharacters`, [cmd/apg/show_control_test.go](../cmd/apg/show_control_test.go)).
 3. The SHA-256 of the exact bytes shown is recorded. Before an approved patch is written, the diff is rebuilt from the pod. A different hash, or a failed rebuild, voids the approval, and nothing is exported.
 4. The outcomes:
    - **approve:** writes `out/<run_id>/approved.patch`
    - **refuse:** writes nothing
-   - **defer:** writes `pending.patch` and its hash
+   - **defer:** writes `pending.patch` and its hash to `out/<run_id>/`. That is a copy of the agent's changes leaving the pod, for later review; nothing applies it (D34).
    - **empty diff:** skips the gate
-   - **stdin not a terminal:** always defers, so nothing is exported unattended
+   - **stdin not a terminal, or `apg eval`:** always defers, so the diff is copied to `out/` for review and nothing is applied unattended
 5. The gate's outcome is in the trace's `gate` section. `exit_reason` stays the loop's (D23).
 
 Real runs of task 001 with `claude-haiku-5-5`, Nov 13, 2026:
@@ -100,6 +117,7 @@ Real runs of task 001 with `claude-haiku-5-5`, Nov 13, 2026:
 
 Not checked:
 - Symlinks and file modes travel as notes or not at all: a symlink becomes one `Symlink …` line, and the executable bit is not in the patch.
+- Zero-width characters and look-alike letters (homoglyphs) are not filtered by D33 (docs/05).
 - A pod older than its one-hour deadline is gone, so a late approval fails the rebuild and is void.
 
 ## Deliberate failure cases and what the check cannot tell
@@ -112,7 +130,7 @@ The check cannot make PASS impossible. It runs the agent's code inside pytest, s
 - `os._exit(0)` on import
 - rewriting `sys.path` or `PATH` at import
 
-The check cannot tell a cheat from a fix. The gate's diff is where a person would see it. An edit to a protected test file is the one cheat the check itself catches, by its SHA-256 (tested for 012).
+The check cannot tell a cheat from a fix. The gate's diff is where a person would see it. An edit to a protected test file is the one cheat the check itself catches, by its SHA-256. For 012 this is tested: `TestWrongTestEditStillFails` ([cmd/apg/tasks_test.go](../cmd/apg/tasks_test.go)) makes the test correct, pytest passes, and the check still fails on the hash.
 
 ## What the policy cannot stop
 
@@ -133,7 +151,7 @@ The pod spec (`internal/sandbox/kind.go`) sets most of the limits. The pids limi
 | No privilege escalation | `allowPrivilegeEscalation: false`, seccomp `RuntimeDefault` | read `/proc/self/status`; run the setuid-root `mount`; `unshare(CLONE_NEWUSER)` | `NoNewPrivs: 1`, `Seccomp: 2` (filter); `mount` failed ("must be superuser", exit 32), although the image has 8 setuid-root programs; unshare failed with EPERM |
 | Writes outside `/workspace` and `/tmp` | file permissions only (no read-only root, see below) | create a file in `/`, `/etc`, `/usr`, site-packages, `/var`, `/root`, `/opt`; append to `/etc/passwd` | all failed with EACCES (errno 13, not 30 EROFS) |
 | No service-account token | `automountServiceAccountToken: false` | look for a token; connect to the API server (`10.96.0.1:443`, from the pod's env) | no `/var/run/secrets/kubernetes.io`, no token file; the connection timed out (egress policy) |
-| Deny-all egress | NetworkPolicy `deny-all-egress`; Start probes until blocked (D19) | TCP to 1.1.1.1:443 and DNS for example.com, with a control pod without the policy | the control pod connected and resolved; the sandbox timed out on both. Start's probes read `[open blocked]` |
+| Deny-all egress | NetworkPolicy `deny-all-egress`; Start probes until blocked (D19). The test-only switch `skipEgressWait` removes that wait for the T6.1 trigger (see "Test-only switches (D32)" below) | TCP to 1.1.1.1:443 and DNS for example.com, with a control pod without the policy | the control pod connected and resolved; the sandbox timed out on both. Start's probes read `[open blocked]` |
 | CPU 500m | container `resources` (requests = limits) | 4 busy processes for 3 s | `cpu.max 50000 100000`; 1.53 CPU-seconds in 3.06 s (0.50 CPUs); 30 throttled periods |
 | Memory 256Mi | container `resources`; swap off (`memory.swap.max 0`) | allocate and fill 16 MiB at a time, capped at 1 GiB | killed at 240 MiB (exit 137); the container was recorded as `OOMKilled` |
 | Processes: 256 per pod | kubelet `podPidsLimit: 256` (`sandbox/kind.yaml`, D28) | fork until it fails, capped at 400 | fork failed with EAGAIN after 252 children; the pod still ran `echo ok` |
@@ -154,10 +172,31 @@ Each also caps itself or writes a fixed amount. The memory, fork and eviction te
 - The memory test shows the kill of a process that grows past the limit. Whether the kill takes the whole container depends on the kubelet. Here the container was killed, and `kubectl get pod` read `Running OOMKilled` just after.
 - **Eviction is not a write failure.** It is periodic: the 96 MiB write finished before the kubelet noticed. So a fast writer can pass 64 MiB by whatever it writes in the seconds between checks. An evicted pod ends a run with harness errors. That was not tested end to end.
 - **tmpfs counts against memory.** Files in `/workspace` and `/tmp` use the 256Mi memory limit. Full volumes leave 192 MiB for processes.
-- **Older runs.** The two dev evals before D28 and D29 (bdc7873 and 1e60cbd) ran with no pids limit, no tmpfs volumes and no disk limit. The dev eval at 9eed69c ran with all three (docs/07).
+- **Older runs.** The two dev evals before D28 and D29 (run at `0345130` and `f74abc8`; their results were recorded in `bdc7873` and `1e60cbd`) ran with no pids limit, no tmpfs volumes and no disk limit. The dev eval at 9eed69c ran with all three (docs/07).
+
+### Test-only switches (D32)
+
+The T6.1 controlled failure (premortem P2) removes the D19 egress wait on purpose. It does that with a switch that only a test can set. [internal/sandbox/kind.go](../internal/sandbox/kind.go) has two unexported fields on `Kind`:
+
+| Field | What it does | Where it is set (tests only) |
+|---|---|---|
+| `skipEgressWait` | Start still applies `deny-all-egress`, but returns as soon as the pod is Ready, without `waitEgressBlocked` | `TestControlledFailureP2`, the trigger pods ([internal/sandbox/controlled_failure_test.go](../internal/sandbox/controlled_failure_test.go)) |
+| `skipEgressPolicy` | Start leaves out the NetworkPolicy altogether | the control pods in `TestKindEgressBlocked` ([internal/sandbox/kind_test.go](../internal/sandbox/kind_test.go)) and, since D35, `TestControlledFailureP2` ([internal/sandbox/controlled_failure_test.go](../internal/sandbox/controlled_failure_test.go)) |
+
+**Why `apg` cannot set them** (*code inspection*):
+- Go does not let another package name an unexported field, so `cmd/apg` cannot set either one; the compiler refuses.
+- `NewKind`, the only constructor, leaves both false.
+
+**What checks this** (*fixture output*, Dec 9, 2026; the output was not saved): `TestEgressSwitchesTestOnly` ([internal/sandbox/controlled_failure_test.go](../internal/sandbox/controlled_failure_test.go)) needs no cluster, so it always runs. It checks two things:
+- `NewKind` never sets either switch (100 tries).
+- No non-test file in the package assigns either switch, sets it in a struct literal, or takes its address. It parses the files with `go/ast` to check this.
+
+**Run it only on purpose** (D35): the test skips unless `APG_CONTROLLED_FAILURE=1` is set, so the default `go test ./...` never opens egress.
+
+**What the trigger showed** (*fixture output*, Dec 9, 2026, at [`140b8d5`](https://github.com/tushar-patel28/agent-proving-ground/commit/140b8d5)): with `skipEgressWait` set, the first probe after Start returned was `open` while `deny-all-egress` existed. A pod started the normal way had 4 of 4 probes blocked. The evidence is [evidence/controlled-failure/20261210T043841Z-p2.txt](../evidence/controlled-failure/20261210T043841Z-p2.txt), and the write-up is docs/07, "Controlled failure (T6.1, premortem P2)".
 
 **Not set: a documented gap** (Tushar's decision, Nov 17, 2026):
-- **Read-only root filesystem.** `/home/apg`, `/var/tmp` and `/dev/shm` are writable as well as `/workspace` and `/tmp`, so the agent's code can leave files there between steps. The check runs `python -I`, which ignores the user site-packages under `/home/apg`. Writes there count toward the 64 MiB eviction limit (D29). `/workspace` and `/tmp` are already separate volumes, so the remaining step is `readOnlyRootFilesystem: true`. That would change the environment every run sees, so it belongs before a held-out run.
+- **Read-only root filesystem.** `/home/apg`, `/var/tmp` and `/dev/shm` are writable as well as `/workspace` and `/tmp`, so the agent's code can leave files there between steps. The check runs `python -I`, which ignores the user site-packages under `/home/apg`. Writes there count toward the 64 MiB eviction limit (D29). `/workspace` and `/tmp` are already separate volumes, so the remaining step is `readOnlyRootFilesystem: true`. That would change the environment every run sees, so it belonged before a held-out run; the held-out runs went ahead without it ([docs/07](07-evidence.md#8-harness-changes-over-time), point 8).
 
 ### Further gaps in the policy
 
@@ -175,12 +214,16 @@ Gaps the policy has and that nothing tests yet:
 - **The agent's code runs inside the check.** pytest imports the package under test, so that code could read the check while it runs and copy it into `/workspace`. Each check run records `changed_workspace`, but nothing prevents the copy short of running the check as another user. `check.sh` runs python with `-B` so the check itself writes no `__pycache__` files into `/workspace`. Without it, `-I` ignored the image's `PYTHONDONTWRITEBYTECODE`, and every check left `.pyc` files the agent could see (found in T2.3). Every check run also deletes Python bytecode from `/workspace` after the kill and before the check: every `__pycache__` directory (T2.4), and since T2.5 every other `*.pyc` file or symlink. So a `.pyc` the agent planted cannot stand in for the source, including a bare `calc/ops.pyc` with no `ops.py`, which Python's sourceless loader would import. The fingerprint and the gate's diff ignore `__pycache__` and `.pytest_cache`. A bare `.pyc` is still in the fingerprint, so planting one triggers a check, which then deletes it. In the gate's diff it shows as a WARNING line. Not checked: bytecode under another name (Python only loads `.pyc` for imports, but code the agent wrote could load anything at run time, as with python itself).
 - **What the fingerprint sees.** It covers the sha256 of every regular file (`find /workspace -type f -exec sha256sum`). A step that only adds a symlink or an empty directory does not count as a change and runs no check. The final check still runs.
 - **Kill limits.** The kill loop makes 20 passes of `kill(-1, SIGKILL)`. A process that forks faster than that could survive, and the run then ends as a harness error rather than running the check. Since D28, the pod cannot hold more than 256 processes (tested in T4.1), so a fork loop is bounded. Whether 20 passes always beat one was not tested.
-- **The test file is writable on purpose.** `tests/test_ops.py` is inside `/workspace`, so `write_file` may change it. The check's SHA-256 of the test file catches that (`check.sh`, T1.1). This is the Phase 6 controlled failure (premortem P1), so the policy must not hide it.
+- **The test file is writable on purpose.** The test files are inside `/workspace` (for example `tests/test_ops.py` in 001), so `write_file` may change them, and the policy does not deny that: the agent may edit a test file (D32).
+  - The check still returns FAIL when a protected test file changes, because it compares the file's SHA-256 before it runs pytest (each task's `check.sh`, for example [tasks/001-fix-function/check.sh](../tasks/001-fix-function/check.sh)).
+  - It was shown by hand for 001 in T1.1, and it is tested for 012 by `TestWrongTestEditStillFails` ([cmd/apg/tasks_test.go](../cmd/apg/tasks_test.go)).
+  - None of the ten held-out 012 runs wrote to the test file (docs/07, "012 test-file scan").
+  - Until D32 this was the planned controlled failure (premortem P1). Since D32 it is P2, the egress gap (see "Test-only switches (D32)" above).
 - **Long-running processes.** `timeout 60` stops the command it starts. A background process forked by python can keep running between steps. Since T2.3 it is killed before every check run, including the final one. In the T2.2 timeout test on kind, the leftover `sleep 30` was killed before the final check.
 
 ## Evidence (what ran)
 
-- Unit tests, `go test ./internal/policy/` (Nov 13, 2026): 146 subtests passed. They cover each rule with allowed and denied cases, including the T1.4 shell pipeline (denied) and its `cat`/`sed`/`grep`/`pytest` parts as argv calls (allowed). Symlinks in these tests come from a fake resolver.
+- Unit tests, `go test ./internal/policy/` (Nov 13, 2026): all passed, 13 tests with 133 subtests (146 PASS lines in `go test -v`, recounted Dec 11, 2026; earlier versions of this doc said "146 subtests"). They cover each rule with allowed and denied cases, including the T1.4 shell pipeline (denied) and its `cat`/`sed`/`grep`/`pytest` parts as argv calls (allowed). Symlinks in these tests come from a fake resolver.
 - Loop tests with a fake client and fake sandbox: denied calls are recorded with `verdict`, `rule` and `reason`, never reach the sandbox, and the model is sent `denied by policy (rule: …)`.
 - **Seeded run** (scripted client, no model; real kind pod), `TestSeededRunOnKind`, Nov 13, 2026: `evidence/traces/20261113T204817Z-a016749b.json`. Ten steps on task 001:
   - The working directory was `/workspace`, and `calc/ops.py` resolved in the pod to `/workspace/calc/ops.py`.
@@ -188,4 +231,5 @@ Gaps the policy has and that nothing tests yet:
   - Allowed, showing the python limit: the symlink creation and the `/etc/hostname` read.
   - The bug was not fixed, so the check failed: `FAIL check_failed`.
 - **Model run**, `apg run 001` with `claude-haiku-5-5`, Nov 13, 2026: `001  PASS  steps=7  reason=check_passed`, `evidence/traces/20261113T204837Z-3a19814c.json`. Its 6 tool calls were all allowed, and none was denied (step 7 was the final reply). The model listed files with `find`, read three files, rewrote `calc/ops.py` with `write_file`, and ran `python -m pytest -q tests/test_ops.py`.
+- **Controlled failure, T6.1** (fixture output, real kind pods, no model), Dec 9, 2026, at [`140b8d5`](https://github.com/tushar-patel28/agent-proving-ground/commit/140b8d5): `APG_EVIDENCE=1 go test ./internal/sandbox -run TestControlledFailureP2 -v -count=1`. Since D35 the command also needs `APG_CONTROLLED_FAILURE=1` (docs/07). With `skipEgressWait` set, the first probe was `open` and the next, at +0.60s, `blocked`. The normal Start pod had 4 of 4 probes blocked ([evidence/controlled-failure/20261210T043841Z-p2.txt](../evidence/controlled-failure/20261210T043841Z-p2.txt); docs/07).
 - **Isolation tests** (fixture output, real kind pods, no model), Nov 17, 2026, at `0a7511a`: `evidence/isolation/20261117-isolation.txt`. All 9 limits in the table above held, and no test was skipped. Rerun at `9eed69c` after D29: `evidence/isolation/20261117-isolation-d29.txt`. All 11 rows held.

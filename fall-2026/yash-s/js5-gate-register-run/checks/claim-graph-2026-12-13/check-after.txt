@@ -1,0 +1,153 @@
+$ python3 -B claim_graph_check.py --render claims/CLAIM-GRAPH.md   # 2026-12-13 16:42:18 EST, AFTER: the final graph against packet/evidence.md, packet/artifact.md, README.md
+SUPPORTED  C01  My FRICTIONAL predictions were committed before APPROVAL.md, and APPROVAL.md before any gate code.
+        ok: git: 66c5656b precedes 7591cb64
+        ok: git: 7591cb64 precedes 8a946392
+SUPPORTED  C02  REGISTER.md and the six pre-run packet documents were committed before the gate code.
+        ok: git: 37f79c7a precedes 8a946392
+SUPPORTED  C03  The supervised run was LIVE, observed on 2026-12-12 at 19:24:54 EST with seed 20261212, reusing JS4 at commit afc7b424.
+        ok: runs/js5-live-2026-12-12/run-start.json ['label'] = "LIVE"
+        ok: runs/js5-live-2026-12-12/run-start.json ['observed_at_et'] = "2026-12-12 19:24:54 EST"
+        ok: runs/js5-live-2026-12-12/run-start.json ['seed'] = 20261212
+        ok: runs/js5-live-2026-12-12/run-start.json ['js4_commit'] = "afc7b424"
+SUPPORTED  C04  Anthropic listed 718 postings: 98 new and 5 reappeared since JS4's last run, and 52 in memory were no longer listed. Its worker made 11 requests.
+        ok: runs/js5-live-2026-12-12/anthropic/summary.json ['counts'] = {"new": 98, "reappeared": 5, "still_listed": 615, "not_listed": 52, "listed_in_m
+        ok: runs/js5-live-2026-12-12/anthropic/summary.json ['requests_used'] = 11
+SUPPORTED  C05  OpenAI listed 904 postings: 73 new and 3 reappeared, and 56 in memory were no longer listed. Its worker made 1 request.
+        ok: runs/js5-live-2026-12-12/openai/summary.json ['counts'] = {"new": 73, "reappeared": 3, "still_listed": 828, "not_listed": 56, "listed_in_m
+        ok: runs/js5-live-2026-12-12/openai/summary.json ['requests_used'] = 1
+SUPPORTED  C06  Every request of the live run was to a URL on the JS4 allow-list (11 Anthropic, 1 OpenAI).
+        ok: runs/js5-live-2026-12-12/anthropic/trace.jsonl []: 11 match {"event": "request"}
+        ok: runs/js5-live-2026-12-12/anthropic/trace.jsonl []: all 11 match the pattern
+        ok: runs/js5-live-2026-12-12/openai/trace.jsonl []: 1 match {"event": "request"}
+        ok: runs/js5-live-2026-12-12/openai/trace.jsonl []: all 1 match the pattern
+SUPPORTED  C07  Of the Anthropic postings no longer listed, the 8 that were looked up all answered 404; the 2 control lookups of listed postings answered 200.
+        ok: runs/js5-live-2026-12-12/anthropic/lookups.json ['lookups']: 8 match {"role": "not_listed", "status": 404}
+        ok: runs/js5-live-2026-12-12/anthropic/lookups.json ['lookups']: 8 match {"role": "not_listed"}
+        ok: runs/js5-live-2026-12-12/anthropic/lookups.json ['lookups']: 2 match {"status": 200}
+SUPPORTED  C08  JS4's independent checks (S12) passed on the live run with no problems; no negative claim was contradicted (3 Anthropic and 7 OpenAI were left unverified).
+        ok: checks/js5-live-2026-12-12/checks.json ['result'] = "passed"
+        ok: checks/js5-live-2026-12-12/checks.json ['problems'] = []
+        ok: checks/js5-live-2026-12-12/checks.json ['workers', 'anthropic', 'negative_claims', 'contradicted'] = 0
+        ok: checks/js5-live-2026-12-12/checks.json ['workers', 'openai', 'negative_claims', 'contradicted'] = 0
+        ok: checks/js5-live-2026-12-12/checks.json ['workers', 'anthropic', 'negative_claims', 'unverified'] = 3
+        ok: checks/js5-live-2026-12-12/checks.json ['workers', 'openai', 'negative_claims', 'unverified'] = 7
+SUPPORTED  C09  A real shared-memory conflict happened: OpenAI wrote memory version 6; Anthropic's first write was rejected as stale, and it rebuilt and wrote version 7.
+        ok: runs/js5-live-2026-12-12/openai/memory-write.json ['final', 'new_version'] = 6
+        ok: runs/js5-live-2026-12-12/anthropic/memory-write.json ['attempts', 0, 'accepted'] = false
+        ok: runs/js5-live-2026-12-12/anthropic/memory-write.json ['attempts', 0, 'reason'] = "stale write: the version changed since this worker read it"
+        ok: runs/js5-live-2026-12-12/anthropic/memory-write.json ['final', 'new_version'] = 7
+SUPPORTED  C10  The proposal evaluated all 1,622 listed postings: 44 proposed (all 'review', none 'confirmed'), 1,577 skipped and 1 escalated; 10 went to batch 1 and 34 were deferred.
+        ok: proposals/prop-js5-live-2026-12-12.json ['counts'] = {"deferred": 34, "escalated": 1, "evaluated": 1622, "in_batch_1": 10, "proposed"
+SUPPORTED  C11  The proposal's fingerprint is f39a3a95d419… (recomputed from the file), and its expiry is 2026-12-14T00:24:54Z (19:24:54 ET on December 13), 24 hours after observation.
+        ok: proposals/prop-js5-live-2026-12-12.json fingerprint = f39a3a95d419…
+        ok: proposals/prop-js5-live-2026-12-12.json ['expires_at'] = "2026-12-14T00:24:54Z"
+        ok: proposals/prop-js5-live-2026-12-12.json ['observed_at'] = "2026-12-13T00:24:54Z"
+SUPPORTED  C12  The proposal was committed before my approval was recorded, and my approval before the gate applied it.
+        ok: git: 4c71974c precedes 63f58ebe
+        ok: git: 63f58ebe precedes 39bd1682
+SUPPORTED  C13  My approval 1 decided the 10 batch-1 postings: 2 approve, 8 refuse, bound to the proposal fingerprint f39a3a95d419….
+        ok: approvals/prop-js5-live-2026-12-12.1.json ['approver'] = "Yash Saraf"
+        ok: approvals/prop-js5-live-2026-12-12.1.json ['decisions']: 2 match "approve"
+        ok: approvals/prop-js5-live-2026-12-12.1.json ['decisions']: 8 match "refuse"
+        ok: approvals/prop-js5-live-2026-12-12.1.json ['proposal_fingerprint'] = "f39a3a95d419c9ec9d6bc44db3f1275242d6cd8640e738c1faf7f48af6650736"
+        ok: approvals/prop-js5-live-2026-12-12.1.json and proposals/prop-js5-live-2026-12-12.json: the same 10 items
+SUPPORTED  C14  The gate added the 2 postings I approved to shortlist version 1 and refused the 8 I refused, with my decision as the reason.
+        ok: shortlist/approved.v1.json ['entries'] = [{"added_at": "2026-12-13T00:50:48Z", "approval_file": "approvals/prop-js5-live-
+        ok: shortlist/approved.v1.json and approvals/prop-js5-live-2026-12-12.1.json: the same 2 items
+        ok: checks/gate-apply-prop-js5-live-2026-12-12/post.txt contains 'PASS  the 8 items I refused are refused with my decision as the reason'
+SUPPORTED  C15  To check liveness, the gate made 2 HTTPS GET requests, both to allow-listed listing URLs (its budget is 14); an independent observer recorded them.
+        ok: checks/gate-apply-prop-js5-live-2026-12-12/requests.jsonl []: 2 match {"event": "urllib.Request", "method": "GET"}
+        ok: checks/gate-apply-prop-js5-live-2026-12-12/requests.jsonl []: 2 match {"event": "http.client.connect", "class": "HTTPSConnection", "port": 443}
+        ok: checks/gate-apply-prop-js5-live-2026-12-12/requests.jsonl []: all 2 match the pattern
+        ok: checks/gate-apply-prop-js5-live-2026-12-12/post.txt contains 'PASS  requests: the gate counted 2 (budget 14)'
+SUPPORTED  C16  Both shortlisted postings were in their boards' fresh listings when the gate added them (2026-12-13T00:50:48Z, 19:50 ET on December 12). Nothing has checked them since.
+        ok: shortlist/approved.v1.json ['entries']: 2 match {"p7": {"detail": "in the fresh listing", "result": "live"}}
+        ok: shortlist/approved.v1.json ['created_at'] = "2026-12-13T00:50:48Z"
+SUPPORTED  C17  Both shortlisted postings keep the category 'review' (unconfirmed); the shortlist itself says a 'review' entry is not confirmed and not eligible.
+        ok: shortlist/approved.v1.json ['entries']: 2 match {"category": "review"}
+        ok: shortlist/approved.v1.json ['note'] = "An entry is on my shortlist only because I approved it and P1-P7 held. A 'revie
+SUPPORTED  C18  The gate's live apply changed nothing in JS1–JS4 (every byte compared before and after).
+        ok: checks/gate-apply-prop-js5-live-2026-12-12/post.txt contains 'PASS  unchanged: js4-plan-evidence-memory (224 files, every byte)'
+        ok: checks/gate-apply-prop-js5-live-2026-12-12/post.txt contains 'PASS  unchanged: js1-contract-and-watch (66 files, every byte)'
+        ok: checks/gate-apply-prop-js5-live-2026-12-12/post.txt contains 'PASS  unchanged: git status of JS1-JS4 is clean'
+SUPPORTED  C19  All 53 evaluation labels were mine and committed before scoring (34 on December 12, 19 on December 13).
+        ok: git: 035431a8 precedes 186e3a32
+        ok: git: 1b8a5ecd precedes 186e3a32
+        ok: checks/eval-score-2026-12-13/run.console.txt contains 'labels: expected.csv as committed in 1b8a5ecd'
+SUPPORTED  C20  On the 53-case evaluation set the agent skipped 33 (62.3%), proposed 17, escalated 3 and deferred 0.
+        ok: evaluation/results.json ['evaluated'] = 53
+        ok: evaluation/results.json ['skipped'] = 33
+        ok: evaluation/results.json ['skip_rate'] = 0.6226
+        ok: evaluation/results.json ['proposed'] = 17
+        ok: evaluation/results.json ['escalated'] = 3
+        ok: evaluation/results.json ['deferred'] = 0
+SUPPORTED  C21  The agent's outcome matched my label on all 53 cases; there were 0 disagreements.
+        ok: evaluation/results.json ['agreements'] = 53
+        ok: evaluation/results.json ['disagreements'] = []
+SUPPORTED  C22  16 of the 33 skips are dead postings, decided on liveness alone; without them, 17 of 37 cases were skipped (45.9%).
+        ok: evaluation/results.json ['cases']: 8 match {"kind": "dead", "agent": "skip"}
+        ok: evaluation/results.json ['cases']: 8 match {"kind": "live-dead", "agent": "skip"}
+        ok: checks/eval-score-2026-12-13/summary.md contains 'Without them, 17 of 37 are skipped (45.9%)'
+SUPPORTED  C23  The 10 'top of the queue' cases (H19–H28) all agreed as 'propose', yet they are the same 10 postings I reviewed in batch 1, where I approved only 2.
+        ok: evaluation/results.json ['cases']: 10 match {"kind": "top-of-queue", "agent": "propose", "expected": "propose"}
+        ok: evaluation/results.json and approvals/prop-js5-live-2026-12-12.1.json: the same 10 items
+        ok: approvals/prop-js5-live-2026-12-12.1.json ['decisions']: 2 match "approve"
+SUPPORTED  C24  The evaluation set is deliberately stratified; its results describe its 53 cases, not the run's 1,622 postings.
+        ok: evaluation/HOW-TO-LABEL.md contains 'The evaluation set is deliberately stratified'
+        ok: review/IMPLEMENTATION-NOTES.md contains 'Disclosure (my wording, approved 2026-12-13)'
+SUPPORTED  C25  My PM1 prediction was committed before the trigger, the PM1 tools were committed before the trigger, and the trigger was committed before the recovery.
+        ok: git: ca35be66 precedes 9b2cfac3
+        ok: git: 48ac7b53 precedes 9b2cfac3
+        ok: git: 9b2cfac3 precedes f53c8e43
+SUPPORTED  C26  PM1 changed exactly one value, in a copy: items[2].quoted_untrusted.location of anthropic:5364804008 became 'London, UK'.
+        ok: demo/controlled-failure/result.json ['change'] = {"key": "anthropic:5364804008", "new": "London, UK", "old": "San Francisco, CA |
+        ok: demo/controlled-failure/result.json ['independent_check_before', 'summary', 'differences'] = [{"control": "San Francisco, CA | New York City, NY", "mutated": "London, UK", "
+        ok: demo/controlled-failure/mutated/proposals/prop-js5-live-2026-12-12.json ['items', 2, 'quoted_untrusted', 'location'] = "London, UK"
+SUPPORTED  C27  In the changed copy, the gate refused all 10 batch-1 items under P2 (fingerprint mismatch), made 0 requests and wrote no shortlist version.
+        ok: demo/controlled-failure/result.json ['mutated', 'batch1_states']: all 10 match the pattern
+        ok: demo/controlled-failure/result.json ['mutated', 'batch1_states']: 9 match ["refused", "P2: fingerprint mismatch (the proposal is not the version that was approved)"]
+        ok: demo/controlled-failure/result.json ['mutated', 'requests_used'] = 0
+        ok: demo/controlled-failure/result.json ['mutated', 'shortlist_version'] = 0
+        ok: demo/controlled-failure/mutated/proposals/prop-js5-live-2026-12-12.json fingerprint = 7028a424a17f…
+SUPPORTED  C28  In the unchanged control copy, at the same fixed time, the gate accepted my approval and added both approved postings.
+        ok: demo/controlled-failure/result.json ['control', 'batch1_states', 'anthropic:5364804008', 0] = "added"
+        ok: demo/controlled-failure/result.json ['control', 'batch1_states', 'openai:577e6673-0a4a-491b-9a0d-facbdd3bdf3c', 0] = "added"
+        ok: demo/controlled-failure/result.json ['control', 'evaluated_at'] = "2026-12-13T01:45:31Z"
+        ok: demo/controlled-failure/result.json ['mutated', 'evaluated_at'] = "2026-12-13T01:45:31Z"
+SUPPORTED  C29  The independent fingerprint checker, which shares no code with the gate, confirmed the mismatch before and after the gate ran, and again after the recovery.
+        ok: demo/controlled-failure/result.json ['independent_check_before', 'exit'] = 0
+        ok: demo/controlled-failure/result.json ['independent_check_after', 'exit'] = 0
+        ok: checks/pm1-recovery-2026-12-13/independent-check-after-recovery.txt contains "DIFFERS from the approval's"
+        ok: checks/pm1-recovery-2026-12-13/independent-check-after-recovery.txt contains 'exit code: 0'
+SUPPORTED  C30  My fresh decision, recorded in the changed copy only and bound to its new fingerprint, refused anthropic:5364804008.
+        ok: demo/controlled-failure/mutated/approvals/prop-js5-live-2026-12-12.2.json ['decisions'] = {"anthropic:5364804008": "refuse"}
+        ok: demo/controlled-failure/mutated/approvals/prop-js5-live-2026-12-12.2.json ['proposal_fingerprint'] = "7028a424a17f695a15cd0a3d8386acf8d2177e8d38d88365146785bc884bcbb2"
+        ok: demo/controlled-failure/mutated/approvals/prop-js5-live-2026-12-12.2.json ['approver'] = "Yash Saraf"
+SUPPORTED  C31  In the recovery run the changed posting was refused by my decision, the other 9 stayed refused under the stale approval's P2 failure, and nothing was added.
+        ok: demo/controlled-failure/recovery.json ['mutated', 'batch1_states', 'anthropic:5364804008'] = ["refused", "my decision in approval 2: refuse"]
+        ok: demo/controlled-failure/recovery.json ['mutated', 'batch1_states']: 9 match ["refused", "P2: fingerprint mismatch (the proposal is not the version that was approved)"]
+        ok: demo/controlled-failure/recovery.json ['mutated', 'requests_used'] = 0
+        ok: demo/controlled-failure/recovery.json ['mutated', 'shortlist_version'] = 0
+SUPPORTED  C32  Neither the trigger nor the recovery changed the genuine proposal, approval, shortlist or config.
+        ok: demo/controlled-failure/result.json ['genuine_records_unchanged'] = true
+        ok: demo/controlled-failure/recovery.json ['genuine_records_unchanged'] = true
+        ok: checks/pm1-recovery-2026-12-13/post-recovery-checks.txt contains '17 PASS, 0 FAIL'
+SUPPORTED  C33  All 86 offline tests pass on Python 3.9.6 and 3.13.5, and all 29 planted wrong versions are caught on both; no connection went anywhere but the guard's own 127.0.0.1 self-tests.
+        ok: checks/claim-graph-2026-12-13/tests-py3.9.txt contains 'Ran 86 tests'
+        ok: checks/claim-graph-2026-12-13/tests-py3.9.txt contains '\nOK\nexit code: 0'
+        ok: checks/claim-graph-2026-12-13/tests-py3.13.txt contains 'Ran 86 tests'
+        ok: checks/claim-graph-2026-12-13/tests-py3.13.txt contains '\nOK\nexit code: 0'
+        ok: checks/claim-graph-2026-12-13/wrong-versions-py3.9.txt contains '29 of 29 wrong versions caught'
+        ok: checks/claim-graph-2026-12-13/wrong-versions-py3.9.txt contains '0 to anything other than 127.0.0.1'
+        ok: checks/claim-graph-2026-12-13/wrong-versions-py3.13.txt contains '29 of 29 wrong versions caught'
+        ok: checks/claim-graph-2026-12-13/wrong-versions-py3.13.txt contains '0 to anything other than 127.0.0.1'
+SUPPORTED  C34  A test checks that PM1's independent checker imports none of this project's modules.
+        ok: tests/test_pm1.py contains 'def test_the_independent_checker_imports_no_project_module'
+        ok: checks/pm1-recovery-2026-12-13/tests-py3.13.txt contains 'test_the_independent_checker_imports_no_project_module (test_pm1.PM1.test_the_independent_checker_imports_no_project_module) ... ok'
+UNSUPPORTED (marked)  C35  The person who ran approve.py was Yash Saraf.  -- --confirm proves which proposal version was approved, not who typed the command; no gate verifies identity (APPROVAL.md §3)
+UNSUPPORTED (marked)  C36  The 56 OpenAI postings no longer listed were removed by OpenAI.  -- OpenAI has no single-posting lookup on the allow-list, so 'not listed' is all the run can show
+UNSUPPORTED (marked)  C37  Priya Nair is eligible to work in the two shortlisted roles.  -- her status is an assumption about a fictional profile, and no gate decides eligibility (APPROVAL.md §4)
+UNSUPPORTED (marked)  C38  The 53-of-53 agreement shows the agent's judgments are correct.  -- most labels were written with the agent's routing knowable, and 'propose' means 'worth reviewing', not 'suitable' (C22, C23)
+
+38 claims (34 supported, 4 marked unsupported), 92 citations in 3 documents, 0 FAIL
+exit code: 0

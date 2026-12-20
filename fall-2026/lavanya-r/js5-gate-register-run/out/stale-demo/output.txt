@@ -1,0 +1,5 @@
+1. replay via the CLI -> exit 1: REFUSING TO RUN (S0 gate): replay refused: memory already exists, and a replay of older data would be a stale write
+2. day-1 data (observed 2026-11-24T22:04:32Z) applied to memory v2 -> REJECTED: ashby/notion: observation at 2026-11-24T22:04:32Z is not newer than memory's last observation 2026-12-06T21:31:54Z
+3. writer 1 read v2, wrote -> v3
+3. writer 2 read v2 -> REJECTED: seen.json: write computed from base version 2, but the file is at version 3
+memory/seen.json sha256 before 8a9bbe71cd79aa5b, after 8a9bbe71cd79aa5b: unchanged

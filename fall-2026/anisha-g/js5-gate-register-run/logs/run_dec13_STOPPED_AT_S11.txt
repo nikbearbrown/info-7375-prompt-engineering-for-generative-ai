@@ -1,0 +1,27 @@
+# The 2026-12-13 live run (python3 -m js4.run --run dec13 --no-claude, started 2026-12-14 02:24 IST = 2026-12-13 15:54 ET)
+# STOPPED at S11, before its report and its run log were written. Written by Claude Code, 2026-12-14.
+
+What is certain, from the files the run left:
+- S1-S9 completed: data/dec13/ (5 boards, corpus and summaries), out/dec13/diff.json, live_checks.json (40 direct GETs),
+  shortlist.json, verification.json, state/versions/seen.v0004.json (memory v3 -> v4), and out/dec13/digest.json.
+- out/dec13/digest_check.json, out/dec13/report.md and logs/run_dec13.txt do NOT exist.
+- In js4/run.py, the line right after writing digest.json reads fixtures/digest_planted.json. This JS5 folder had no fixtures/
+  folder: Claude Code did not copy it from JS4 when setting up the folder. So the run almost certainly stopped there with a
+  missing-file error. The error text itself was not seen: Claude Code had filtered the run's console output to lines starting
+  with "[S", which hid the error, and did not notice it was missing until the packet's link check on 2026-12-14 at about 03:28 IST, just before commit 9e3a4ce.
+
+The console lines Claude Code did see (filtered, as printed at the time; S1, S2 and the workers' lines were filtered out):
+[S3] greenhouse:klaviyo     ok     http=200 n=126 raw_items=126 remembered_live=124 -> ok
+[S3] greenhouse:datadog     ok     http=200 n=405 raw_items=405 remembered_live=392 -> ok
+[S3] greenhouse:stripe      ok     http=200 n=730 raw_items=730 remembered_live=765 -> ok
+[S3] greenhouse:lyft        ok     http=200 n=147 raw_items=147 remembered_live=141 -> ok
+[S3] lever:palantir         ok     http=200 n=309 raw_items=309 remembered_live=299 -> ok
+[S4] edge check (PLAN §3): holds
+[S4] new 233, still_listed 1484, missing_from_list 289, not_compared 0
+[S5] checked 40 (missing 35, control 5): {('missing_from_list', 'gone'): 35, ('control: still listed', 'live'): 5}; ...
+[S6] filter v1.2 on 233 new postings: kept 0
+[S9] memory written: version 3 -> 4 (attempt 1)
+
+The fix: fixtures/ copied from JS4; memory v3 (the version this run read) copied into state/versions/ so the recount can read it;
+then the S11 recount was run on the saved files: logs/06_recount_dec13_after_stop.txt (0 mismatches; the planted 99 caught vs 233).
+The run itself was not repeated (that would be a new run and a new memory version). No missing file was recreated.

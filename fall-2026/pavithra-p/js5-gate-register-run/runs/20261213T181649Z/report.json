@@ -1,0 +1,244 @@
+{
+ "c6": {
+  "problems": [],
+  "result": "accepted",
+  "table": [
+   [
+    "boards_checked",
+    4,
+    4,
+    "yes"
+   ],
+   [
+    "boards_failed",
+    1,
+    1,
+    "yes"
+   ],
+   [
+    "lookups_made",
+    40,
+    40,
+    "yes"
+   ],
+   [
+    "new",
+    41,
+    41,
+    "yes"
+   ],
+   [
+    "listed",
+    462,
+    462,
+    "yes"
+   ],
+   [
+    "gone",
+    36,
+    36,
+    "yes"
+   ],
+   [
+    "not_listed",
+    21,
+    21,
+    "yes"
+   ],
+   [
+    "cannot_tell",
+    126,
+    126,
+    "yes"
+   ],
+   [
+    "shortlisted",
+    8,
+    8,
+    "yes"
+   ],
+   [
+    "claims_supported",
+    25,
+    25,
+    "yes"
+   ],
+   [
+    "claims_unsupported",
+    3,
+    3,
+    "yes"
+   ],
+   [
+    "claims_cannot_tell",
+    7,
+    7,
+    "yes"
+   ]
+  ]
+ },
+ "counts_recomputed": {
+  "boards_checked": 4,
+  "boards_failed": 1,
+  "cannot_tell": 126,
+  "claims_cannot_tell": 7,
+  "claims_supported": 25,
+  "claims_unsupported": 3,
+  "gone": 36,
+  "listed": 462,
+  "lookups_made": 40,
+  "new": 41,
+  "not_listed": 21,
+  "shortlisted": 8
+ },
+ "counts_reported_by_watchers": {
+  "boards_checked": 4,
+  "boards_failed": 1,
+  "cannot_tell": 126,
+  "claims_cannot_tell": 7,
+  "claims_supported": 25,
+  "claims_unsupported": 3,
+  "gone": 36,
+  "listed": 462,
+  "lookups_made": 40,
+  "new": 41,
+  "not_listed": 21,
+  "shortlisted": 8
+ },
+ "finished_at": "2026-12-13T18:17:12Z",
+ "memory_dir": "memory",
+ "memory_version_after": 7,
+ "memory_version_before": 5,
+ "no_claude": false,
+ "plan_check": "pass",
+ "planted": {
+  "c6": "rejected",
+  "count": "listed",
+  "label": "PLANTED: listed changed from 462 to 99 by agent4/summary.py; not a Claude answer",
+  "planted": 99,
+  "problems": [
+   "listed: the summary says 99, recomputed from the trace and memory 462",
+   "the paragraph says 99 listed, recomputed 462"
+  ],
+  "real": 462
+ },
+ "replay": null,
+ "run": "20261213T181649Z",
+ "started_at": "2026-12-13T18:16:49Z",
+ "status": "finished, 1 expected failure",
+ "summary": {
+  "asked_at": "2026-12-13T18:17:09Z",
+  "counts": {
+   "boards_checked": 4,
+   "boards_failed": 1,
+   "cannot_tell": 126,
+   "claims_cannot_tell": 7,
+   "claims_supported": 25,
+   "claims_unsupported": 3,
+   "gone": 36,
+   "listed": 462,
+   "lookups_made": 40,
+   "new": 41,
+   "not_listed": 21,
+   "shortlisted": 8
+  },
+  "paragraph": "This run had 4 boards checked with 1 boards failed, finding 462 listed, 41 new, 36 gone, 21 not listed, and 126 cannot tell, from which 8 shortlisted were picked. Across 40 lookups made, the claims came out as 25 claims supported, 3 claims unsupported, and 7 claims cannot tell.",
+  "source": "claude -p, real call"
+ },
+ "summary_problem": "",
+ "watcher_counts_match_recomputed": true,
+ "watchers": {
+  "A": {
+   "boards": [
+    "greenhouse:pinterest",
+    "greenhouse:figma"
+   ],
+   "budgets_reached": [
+    "lookups"
+   ],
+   "claude_calls": 1,
+   "counts": {
+    "boards_checked": 2,
+    "boards_failed": 0,
+    "cannot_tell": 36,
+    "claims_cannot_tell": 4,
+    "claims_supported": 16,
+    "claims_unsupported": 0,
+    "expected_failures": 0,
+    "gone": 16,
+    "listed": 277,
+    "missing": 52,
+    "new": 33,
+    "new_proven": 33,
+    "not_listed": 0,
+    "shortlisted": 4,
+    "still_listed": 244
+   },
+   "lookups": 20,
+   "replay": false,
+   "requests": 22,
+   "run": "20261213T181649Z",
+   "seconds": 9.697,
+   "shortlist": [
+    "greenhouse:figma:5691911004",
+    "greenhouse:figma:5552530004",
+    "greenhouse:figma:5802956004",
+    "greenhouse:figma:6280180004"
+   ],
+   "stale_rejections": [],
+   "status": "committed",
+   "version_read": 5,
+   "version_sha256": "a6024cabef106800c68d5b63f435bdcb64784c50215de4f20d9f2aaf96cea2ff",
+   "version_written": 6,
+   "watcher": "A"
+  },
+  "B": {
+   "boards": [
+    "lever:spotify",
+    "ashby:ramp",
+    "lever:no-such-board"
+   ],
+   "budgets_reached": [
+    "lookups"
+   ],
+   "claude_calls": 1,
+   "counts": {
+    "boards_checked": 2,
+    "boards_failed": 1,
+    "cannot_tell": 90,
+    "claims_cannot_tell": 3,
+    "claims_supported": 9,
+    "claims_unsupported": 3,
+    "expected_failures": 1,
+    "gone": 20,
+    "listed": 185,
+    "missing": 131,
+    "new": 8,
+    "new_proven": 8,
+    "not_listed": 21,
+    "shortlisted": 4,
+    "still_listed": 177
+   },
+   "lookups": 20,
+   "recovered_from_stale_write": true,
+   "replay": false,
+   "requests": 23,
+   "run": "20261213T181649Z",
+   "seconds": 19.209,
+   "shortlist": [
+    "ashby:ramp:b614563f-3ce6-4dca-b5ba-0e5a6c8bda27",
+    "ashby:ramp:4859cd5e-f2a9-44d7-81f7-8bfc0e62369f",
+    "ashby:ramp:f564dcf9-9390-4a3f-896f-8047a5086040",
+    "ashby:ramp:95f450a1-0d38-4d58-9aac-9d7e655adc36"
+   ],
+   "stale_rejections": [
+    "write rejected: version 6 exists (state.v6.json)"
+   ],
+   "status": "committed",
+   "version_read": 5,
+   "version_sha256": "1bf981f60f35eb2c85e21804c253256dbee33e89bc6df50bf9876d6a0055aa68",
+   "version_written": 7,
+   "watcher": "B"
+  }
+ }
+}

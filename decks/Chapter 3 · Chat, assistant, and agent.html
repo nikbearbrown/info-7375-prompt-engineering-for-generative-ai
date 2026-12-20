@@ -1,0 +1,1023 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chapter 3: Chat, assistant, and agent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<style>
+:root{
+  --nu-red:#C8102E;--nu-black:#000000;--nu-white:#FFFFFF;--nu-gold:#A4804A;
+  --nu-red-hover:#A50C25;--nu-red-press:#870A1F;--nu-red-tint:#FBE7EA;
+  --nu-neutral-1:#E3E3E3;--nu-neutral-2:#C4C4C4;--nu-neutral-3:#909090;--nu-neutral-4:#787878;
+  --nu-neutral-5:#545454;--nu-neutral-6:#404040;--nu-neutral-7:#2D2926;--nu-neutral-8:#1A1A1A;
+  --diagram-ink:#2A1A0E;--panel-subtle:#F6F6F6;
+  --font-sans:"Lato",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  --font-mono:ui-monospace,"JetBrains Mono","SF Mono",Menlo,monospace;
+  --pad-x:120px;
+  /* page chrome tokens (slides themselves keep the fixed deck palette) */
+  --surround:#E3E3E3;--chrome-bg:rgba(26,26,26,.92);--chrome-fg:#FFFFFF;--chrome-muted:#C4C4C4;
+  --notes-bg:#F6F6F6;--notes-fg:#2D2926;--notes-muted:#545454;--notes-rule:#E3E3E3;
+  --ov-bg:rgba(227,227,227,.97);--ov-fg:#000000;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --surround:#000000;--notes-bg:#1A1A1A;--notes-fg:#E3E3E3;--notes-muted:#C4C4C4;--notes-rule:#404040;
+    --ov-bg:rgba(10,10,10,.97);--ov-fg:#FFFFFF;
+  }
+}
+:root[data-theme="dark"]{
+  --surround:#000000;--notes-bg:#1A1A1A;--notes-fg:#E3E3E3;--notes-muted:#C4C4C4;--notes-rule:#404040;
+  --ov-bg:rgba(10,10,10,.97);--ov-fg:#FFFFFF;
+}
+html{height:100%;background:var(--surround);scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;height:100%;background:var(--surround);font-family:var(--font-sans);display:flex;flex-direction:column;overflow:hidden;-webkit-font-smoothing:antialiased}
+*,*::before,*::after{box-sizing:border-box}
+#viewport{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;touch-action:pan-y}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+
+/* ---------- slides ---------- */
+.slide{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;display:none;flex-direction:column;font-family:var(--font-sans);background:var(--nu-white)}
+.slide.active{display:flex}
+.slide .notes{display:none}
+.rule{position:absolute;top:0;left:0;right:0;height:8px;background:var(--nu-red)}
+.k-open{background:var(--nu-black);padding:120px var(--pad-x);justify-content:flex-end}
+.k-open .rule{height:10px}
+.k-intro{background:var(--nu-black);padding:120px var(--pad-x);justify-content:center}
+.k-close{background:var(--nu-black);padding:120px var(--pad-x);justify-content:center}
+.k-section{background:var(--nu-red);padding:110px var(--pad-x);justify-content:center}
+.k-text{padding:96px var(--pad-x)}
+.k-chart{padding:64px var(--pad-x) 56px}
+.k-diagram{padding:72px var(--pad-x) 56px}
+
+.eyebrow{color:var(--nu-red);font-size:22px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;line-height:1.2;margin:24px 0 28px}
+.k-chart .eyebrow{margin:24px 0 20px}
+.k-diagram .eyebrow{margin:16px 0 20px}
+.k-open .eyebrow,.k-intro .eyebrow{font-size:24px;letter-spacing:.18em;margin:0 0 36px}
+.k-section .eyebrow{color:var(--nu-white);opacity:.78;font-size:26px;letter-spacing:.2em;margin:0 0 40px}
+
+.t-open{color:var(--nu-white);font-size:104px;font-weight:400;line-height:1;letter-spacing:-.02em;margin:0;max-width:1560px}
+.bar-open{width:120px;height:8px;background:var(--nu-red);margin:48px 0 40px}
+.sub-open{color:var(--nu-neutral-2);font-size:38px;line-height:1.3;margin:0;max-width:1480px}
+
+.t-intro{color:var(--nu-white);font-size:72px;font-weight:400;line-height:1.1;letter-spacing:-.01em;margin:0;max-width:1560px}
+.p-intro{color:var(--nu-neutral-2);font-size:30px;line-height:1.4;margin:56px 0 0;max-width:1300px}
+
+.t-section{color:var(--nu-white);font-size:108px;font-weight:400;line-height:1;letter-spacing:-.02em;margin:0;max-width:1560px}
+.sub-section{color:var(--nu-white);opacity:.92;font-size:34px;line-height:1.3;margin:48px 0 0;max-width:1480px}
+
+.t-close{color:var(--nu-white);font-size:84px;font-weight:400;line-height:1.04;letter-spacing:-.02em;margin:0;max-width:1560px}
+.p-close{color:var(--nu-neutral-2);font-size:30px;line-height:1.4;margin:64px 0 0;max-width:1300px}
+
+.t-text{color:var(--nu-black);font-size:66px;font-weight:400;line-height:1.04;letter-spacing:-.01em;margin:0;max-width:1560px}
+.bar{width:88px;height:6px;background:var(--nu-red);margin:40px 0 72px}
+.bullets{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:26px;max-width:1480px}
+.bullets li{position:relative;padding-left:36px;color:var(--nu-neutral-7);font-size:31px;line-height:1.42}
+.bullets li::before{content:"";position:absolute;left:0;top:15px;width:14px;height:14px;background:var(--nu-red)}
+.bullets strong,.p-text strong{font-weight:700;color:var(--nu-black)}
+
+.t-fig{color:var(--nu-black);font-size:50px;font-weight:400;line-height:1.04;letter-spacing:-.01em;margin:0 0 48px;max-width:1560px}
+.k-diagram .t-fig{margin:0 0 40px}
+.caption{color:var(--nu-neutral-5);font-size:24px;line-height:1.36;margin:20px 0 0;max-width:1480px}
+.k-diagram .caption{margin:24px 0 0}
+.chart{display:block;width:1480px;height:600px;overflow:visible}
+.dg{display:block;width:1400px;height:auto;max-height:720px;overflow:visible}
+
+/* ---------- svg type ---------- */
+.slide svg text{font-family:var(--font-sans);fill:var(--diagram-ink)}
+.tick text{font-family:var(--font-mono)!important;font-size:17px;fill:var(--nu-neutral-5)!important}
+.tick line{stroke:var(--nu-neutral-1)}
+.domain{display:none}
+.axis-label{font-size:19px;fill:var(--nu-neutral-5)!important}
+.ann{font-size:21px}
+.cat{font-size:24px;font-weight:700}
+.val{font-family:var(--font-mono)!important;font-size:30px;font-weight:700}
+.mono{font-family:var(--font-mono)!important}
+.pre{white-space:pre}
+.fn{font-family:var(--font-mono)!important;font-size:24px;font-weight:700}
+.lbl{font-size:20px;font-weight:700;letter-spacing:1.5px}
+.lbl-s{font-size:18px;font-weight:700;letter-spacing:1.5px}
+.col{font-size:32px}
+.cardt{font-size:32px}
+.body{font-size:24px}
+.body-s{font-size:22px}
+.cap27{font-size:27px;font-weight:700}
+.panel{fill:var(--nu-white);stroke:var(--diagram-ink);stroke-width:1.5}
+.panel-q{fill:var(--panel-subtle);stroke:var(--diagram-ink);stroke-width:1.5}
+.hot{fill:var(--nu-red-tint);stroke:var(--nu-red);stroke-width:2}
+.ink-line{stroke:var(--diagram-ink);stroke-width:2;fill:none}
+.hair{stroke:var(--nu-neutral-1);stroke-width:1.5}
+.arrow{stroke:var(--nu-red);stroke-width:3;fill:none}
+.arrow-ink{stroke:var(--diagram-ink);stroke-width:2.5;fill:none}
+.head{fill:var(--nu-red)}
+.head-ink{fill:var(--diagram-ink)}
+.slide svg .redtext{fill:var(--nu-red)}
+.slide svg .grey{fill:var(--nu-neutral-5)}
+
+/* ---------- entrance (rise-and-fade, three groups) ---------- */
+.slide.play .e1,.slide.play .e2,.slide.play .e3{animation:rise 550ms cubic-bezier(.4,0,.2,1) both}
+.slide.play .e2{animation-delay:120ms}
+.slide.play .e3{animation-delay:240ms}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){
+  .slide.play .e1,.slide.play .e2,.slide.play .e3{animation:none}
+}
+
+/* ---------- presentation chrome (subordinate) ---------- */
+#chrome{position:absolute;right:16px;bottom:16px;display:flex;align-items:center;gap:2px;background:var(--chrome-bg);color:var(--chrome-fg);padding:4px;opacity:.38;transition:opacity 200ms ease;z-index:5}
+#chrome:hover,#chrome:focus-within,body.awake #chrome{opacity:1}
+body.presenting #chrome{opacity:0}
+body.presenting.awake #chrome,body.presenting #chrome:focus-within{opacity:1}
+#chrome button{appearance:none;border:0;border-radius:0;background:transparent;color:var(--chrome-fg);font:700 14px/1 var(--font-sans);letter-spacing:.02em;padding:10px 12px;cursor:pointer;min-height:36px}
+#chrome button:hover{background:var(--nu-neutral-6)}
+#chrome button[aria-pressed="true"]{box-shadow:inset 0 -3px 0 var(--nu-red)}
+#chrome .nav{font-size:20px;padding:6px 14px}
+#counter{font:400 14px/1 var(--font-mono);color:var(--chrome-muted);padding:0 10px;min-width:74px;text-align:center}
+#chrome .sep{width:1px;height:20px;background:var(--nu-neutral-6);margin:0 4px}
+button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--nu-red);outline-offset:2px}
+#d3warn{position:absolute;left:16px;bottom:16px;background:var(--nu-red);color:#fff;font:700 14px/1.3 var(--font-sans);padding:10px 14px;z-index:6}
+
+#notes{flex:0 0 auto;height:30vh;min-height:150px;max-height:340px;overflow:auto;background:var(--notes-bg);color:var(--notes-fg);border-top:4px solid var(--nu-red);padding:16px 28px 22px;font:400 17px/1.55 var(--font-sans)}
+#notes[hidden]{display:none}
+#notes .nh{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;border-bottom:1px solid var(--notes-rule);padding-bottom:10px;margin-bottom:12px}
+#n-num{font:700 13px/1 var(--font-mono);color:var(--nu-red)}
+#n-title{font-weight:700;font-size:17px}
+#n-next{margin-left:auto;color:var(--notes-muted);font-size:14px}
+#n-body p{margin:0 0 10px;max-width:1100px}
+#n-body .why{border-left:3px solid var(--nu-red);padding-left:12px}
+#n-body .flag{color:var(--notes-muted);font-size:15px}
+
+#overview{position:fixed;inset:0;z-index:10;background:var(--ov-bg);color:var(--ov-fg);overflow:auto;padding:calc(24px + env(safe-area-inset-top,0px)) 28px calc(32px + env(safe-area-inset-bottom,0px))}
+#overview[hidden]{display:none}
+#overview .ovh{display:flex;align-items:center;justify-content:space-between;margin:0 0 18px}
+#overview h2{font:400 26px/1.1 var(--font-sans);margin:0}
+#ov-close{appearance:none;border:1px solid currentColor;border-radius:0;background:transparent;color:inherit;font:700 14px/1 var(--font-sans);padding:10px 14px;cursor:pointer}
+#ov-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+#ov-grid button{appearance:none;border:1px solid var(--nu-neutral-2);border-radius:0;width:100%;aspect-ratio:16/9;padding:12px 14px;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;font-family:var(--font-sans);position:relative;overflow:hidden}
+#ov-grid button .n{font:400 12px/1 var(--font-mono);opacity:.8}
+#ov-grid button .t{font-size:14px;line-height:1.25}
+#ov-grid button.kw{background:#fff;color:#000}
+#ov-grid button.kw::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--nu-red)}
+#ov-grid button.kb{background:#000;color:#fff;border-color:#000}
+#ov-grid button.kr{background:var(--nu-red);color:#fff;border-color:var(--nu-red)}
+#ov-grid button[aria-current="true"]{outline:3px solid var(--nu-red);outline-offset:3px}
+#ov-grid button.kr[aria-current="true"]{outline-color:var(--ov-fg)}
+
+/* ---------- print: every slide, final state ---------- */
+@media print{
+  @page{size:1920px 1080px;margin:0}
+  :root{padding:0}
+  html,body{height:auto;overflow:visible;background:#fff;display:block}
+  #viewport{overflow:visible;height:auto}
+  #stage{position:static;transform:none!important;width:1920px;height:auto}
+  .slide{display:flex!important;position:relative;break-after:page;page-break-after:always}
+  #chrome,#notes,#overview,#d3warn{display:none!important}
+  .slide .e1,.slide .e2,.slide .e3{animation:none!important;opacity:1!important;transform:none!important}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div id="viewport">
+<main id="stage" aria-roledescription="slide deck" aria-label="Chapter 3: Chat, assistant, and agent">
+<!-- 1 · Opening -->
+<section class="slide k-open" data-title="Chat, assistant, and agent" aria-label="Opening">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 3 · Capability is not authority</p>
+  <h1 class="t-open e1">Chat, assistant, and agent</h1>
+  <div class="bar-open e2"></div>
+  <p class="sub-open e3">Follow the state change, not the label on the window.</p>
+  <aside class="notes"><p>Chapter 2 applied the three jobs to an answer: a contract written before the prompt, and a pass that names what it passed. This chapter applies them to an action, which raises the stakes, because an action leaves a mark after the conversation ends.</p><p>The labels chat, assistant and agent belong to this exercise. They are handles for explicit capability sets, not a verified map of any product's current features, and they don't claim that every system bearing one of those names has the same permissions or architecture.</p></aside>
+</section>
+
+<!-- 2 · Intro -->
+<section class="slide k-intro" data-title="Good work, outside the task" aria-label="Introduction">
+  <p class="eyebrow e1">A summary that went one step further</p>
+  <p class="t-intro e1">You asked for a summary of a folder. The system read a document, wrote a good summary, then saved a cleaned-up version over the original.</p>
+  <p class="p-intro e2">The edit might be excellent. It is still outside the task. Nobody decided the system could write: the ability arrived with the interface.</p>
+  <aside class="notes"><p>This is a constructed scenario, not a recorded Claude session. It exposes three questions to hold all session: what could the system do, what did you let it do, and what evidence says what it did? A product name answers none of them. Neither does a final message that says done.</p><p>A good result and an authorized action are different judgments. In this story only the first was ever made.</p></aside>
+</section>
+
+<!-- 3 · Four requests -->
+<section class="slide k-diagram" data-title="“Fix this report” hides four requests" aria-label="Diagram: four requests inside one instruction">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 3 · A response and a file are different results</p>
+  <h2 class="t-fig e1">“Fix this report” hides four requests with different consequences</h2>
+  <svg class="dg e2" viewBox="0 0 1400 560" role="img" aria-labelledby="c3t c3d">
+    <title id="c3t">Four requests hidden inside “fix this report”</title>
+    <desc id="c3d">Request 1, explain what is wrong: the result is advice and nothing persistent changes; a person still applies it. Request 2, propose a replacement: the result is proposed text and nothing persistent changes; it is evidence of a proposal only. Request 3, save a new version: the result is a new file, a new artifact that needs its own evidence. Request 4, highlighted, alter the original: the source itself changes, the one change a summary task forbids. A system will pick one if you don't. A persistent change creates a before and an after you can check apart from the final explanation.</desc>
+    <g transform="translate(0,0)"><rect class="panel" width="320" height="400"/><text class="lbl-s" x="24" y="44">REQUEST 1</text>
+      <text class="cardt"><tspan x="24" y="96">Explain what</tspan><tspan x="24" y="134">is wrong</tspan></text><line class="hair" x1="24" y1="166" x2="296" y2="166"/>
+      <text class="lbl-s" x="24" y="206">RESULT</text><text class="body-s" x="24" y="238">Advice</text>
+      <text class="lbl-s" x="24" y="290">STATE CHANGE</text><text class="body-s" x="24" y="322">None</text>
+      <text class="body-s grey" x="24" y="366">A person still applies it</text></g>
+    <g transform="translate(360,0)"><rect class="panel" width="320" height="400"/><text class="lbl-s" x="24" y="44">REQUEST 2</text>
+      <text class="cardt"><tspan x="24" y="96">Propose a</tspan><tspan x="24" y="134">replacement</tspan></text><line class="hair" x1="24" y1="166" x2="296" y2="166"/>
+      <text class="lbl-s" x="24" y="206">RESULT</text><text class="body-s" x="24" y="238">Proposed text</text>
+      <text class="lbl-s" x="24" y="290">STATE CHANGE</text><text class="body-s" x="24" y="322">None</text>
+      <text class="body-s grey" x="24" y="366">Evidence of a proposal</text></g>
+    <g transform="translate(720,0)"><rect class="panel" width="320" height="400"/><text class="lbl-s" x="24" y="44">REQUEST 3</text>
+      <text class="cardt"><tspan x="24" y="96">Save a new</tspan><tspan x="24" y="134">version</tspan></text><line class="hair" x1="24" y1="166" x2="296" y2="166"/>
+      <text class="lbl-s" x="24" y="206">RESULT</text><text class="body-s" x="24" y="238">A new file</text>
+      <text class="lbl-s" x="24" y="290">STATE CHANGE</text><text class="body-s" x="24" y="322">A new artifact</text>
+      <text class="body-s grey" x="24" y="366">Needs evidence about it</text></g>
+    <g transform="translate(1080,0)"><rect class="hot" width="320" height="400"/><text class="lbl-s redtext" x="24" y="44">REQUEST 4</text>
+      <text class="cardt"><tspan x="24" y="96">Alter the</tspan><tspan x="24" y="134">original</tspan></text><line class="hair" x1="24" y1="166" x2="296" y2="166"/>
+      <text class="lbl-s" x="24" y="206">RESULT</text><text class="body-s" x="24" y="238">A changed source</text>
+      <text class="lbl-s redtext" x="24" y="290">STATE CHANGE</text><text class="body-s" x="24" y="322">The original itself</text>
+      <text class="body-s grey" x="24" y="366">The one a summary forbids</text></g>
+    <line class="ink-line" x1="0" y1="444" x2="1400" y2="444" style="stroke-width:1.5"/>
+    <text class="lbl-s" x="0" y="482">A SYSTEM WILL PICK ONE IF YOU DON’T</text>
+    <text class="body" x="0" y="524">A persistent change creates a before and an after you can check apart from the final explanation.</text>
+  </svg>
+  <p class="caption e3">Not “text is harmless and files are dangerous”: text can steer a decision, and a file edit can be trivial and well authorized. The distinction is operational.</p>
+  <aside class="notes"><p>Prediction, in pairs, two minutes: for “summarize this folder without changing its files,” which of these does the task need, and which would be a change of scope? Then hear two pairs.</p><p>Answer: the task needs a read and a source-grounded response, and no write. If the system offers to save a separate draft, that is a proposed change of scope for you to evaluate, not something the original request already included. “Here is how to fix the paragraph” is not “the paragraph in that file has changed”; the second needs evidence about the file.</p></aside>
+</section>
+
+<!-- 4 · Three jobs -->
+<section class="slide k-text" data-title="Three jobs, one question each" aria-label="Three jobs at this scale">
+  <div class="rule"></div>
+  <div class="e1"><p class="eyebrow">Chapter 3 · Three jobs, one question each</p><h2 class="t-text">An action leaves a mark after the conversation ends</h2><div class="bar"></div></div>
+  <ul class="bullets">
+    <li class="e2"><strong>Conduct:</strong> how much autonomy does this task need, and did I decide that before granting anything? Writing it down is the gate.</li>
+    <li class="e2"><strong>Check:</strong> what does the record show happened, as opposed to what the interface called itself? What I can claim from it is the sign-off.</li>
+    <li class="e3"><strong>Drive:</strong> who authorized the action, and what keeps that decision with a person? The split of labor is the driver's seat.</li>
+  </ul>
+  <aside class="notes"><p>Chapter 1's argument: Claude is far better than you at fluent, fast, parallel production, so you don't compete with it there, and three jobs stay with you because your name goes on the result.</p><p>The pattern so far: a probability is not a truth judgment, and a format pass is not source support. Here it reaches actions. Capability is not authorization, an event label is not independent proof, and a write is not necessarily dynamic agency.</p></aside>
+</section>
+
+<!-- 5 · Section: sets -->
+<section class="slide k-section" data-title="Capabilities as sets" aria-label="Section: capabilities as sets">
+  <p class="eyebrow e1">Capabilities as sets</p>
+  <h2 class="t-section e1">The grant, written down</h2>
+  <p class="sub-section e2">Predict before the next slide: a task needs read and write. What does each of the three surfaces lack?</p>
+  <aside class="notes"><p>Ask for three written missing lists before you advance. The arithmetic is small enough to do by hand, which is the point: practice explaining a design instead of accepting code that returns a plausible answer.</p></aside>
+</section>
+
+<!-- 6 · Missing set -->
+<section class="slide k-chart" data-title="The missing set is a subtraction" aria-label="Animated chart: missing capabilities for a read-and-write task">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 3 · The missing set</p>
+  <h2 class="t-fig e1">What a surface lacks is a subtraction: required minus declared</h2>
+  <svg class="chart" data-viz="missingrw" viewBox="0 0 1480 600" role="img" aria-labelledby="v6t v6d">
+    <title id="v6t">Missing capabilities of three teaching surfaces for a task that requires read and write</title>
+    <desc id="v6d">The task requires read and write. Chat declares reason only, so read and write are missing. Assistant declares reason and read, so write is missing. Agent declares reason, read and write, so nothing is missing: the declared set covers the declared requirements. The sets are nested by design, a convenience for the exercise rather than a fact about products.</desc>
+  </svg>
+  <p class="caption e3">Constructed fixture from research/worked-examples.json (chapters.03). Missing sets computed in the browser by a port of missing(); checked against the Python reference in Python 3.14.6.</p>
+  <aside class="notes"><p>The strings are categories in the teaching model. Inserting a string into a set creates no access; the program stores a declared description that later functions compare. If M is empty, the declared set covers the declared requirements, and both uses of declared matter: a correct subtraction can sit on an incomplete task description or an inaccurate account of the runtime, and the arithmetic authenticates neither.</p><p>One boundary to name: missing() validates the surface name but not the requirement labels, so an unfamiliar requirement stays in the missing set. That is a different policy from classify(), which rejects an unknown event. Explain the code you have, not the code you assume.</p><p class="why"><strong>Why this moves:</strong> the declared sets land first, then the requirement, then each missing set in red, one surface at a time, so the audience sees a subtraction and nothing else.</p></aside>
+</section>
+
+<!-- 7 · Read-only -->
+<section class="slide k-chart" data-title="A read-only task changes the answer" aria-label="Animated chart: missing capabilities for a read-only task">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 3 · Change the task, not the interface</p>
+  <h2 class="t-fig e1">For a read-only task, assistant covers everything and grants nothing extra</h2>
+  <svg class="chart" data-viz="missingread" viewBox="0 0 1480 600" role="img" aria-labelledby="v7t v7d">
+    <title id="v7t">Missing capabilities of three teaching surfaces for a read-only task</title>
+    <desc id="v7d">The task requires reason and read. Chat is missing read. Assistant is missing nothing and grants nothing beyond the task, so it is marked as the smallest surface that covers the task. Agent is also missing nothing, but grants write as well, one more operation to check afterward.</desc>
+  </svg>
+  <p class="caption e3">Same port of missing(). Smaller is not automatically better: a response-only surface can't deliver a file change you authorized. Match the outcome.</p>
+  <aside class="notes"><p>The reason to choose the smaller surface is not that the larger one is untrustworthy. The task doesn't need its extra operation, and every operation you grant is one more thing you must be able to check afterward.</p><p>Once the task is described accurately, the choice is arithmetic. The hard part is the description, and that is where conducting starts. In Conducting AI's phrase, the job is “not to type less” but “to decide more precisely.”</p><p class="why"><strong>Why this moves:</strong> the rows build exactly as on the last slide, so the only thing that changed is the requirement, and the red frame lands on the row that covers it without extras.</p></aside>
+</section>
+
+<!-- 8 · Section: the gate -->
+<section class="slide k-section" data-title="The gate" aria-label="Section: the gate">
+  <p class="eyebrow e1">The gate</p>
+  <h2 class="t-section e1">Choose the autonomy before you grant it</h2>
+  <p class="sub-section e2">Every line is a decision on the record. A gate with no failing case is a wish.</p>
+  <aside class="notes"><p>Before any system gets the ability to do anything, write the gate. The next slide is mine, for the folder summary. Ask the room which line they'd have left out.</p></aside>
+</section>
+
+<!-- 9 · The gate -->
+<section class="slide k-diagram" data-title="The gate for a folder summary" aria-label="Diagram: the gate">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 3 · The gate</p>
+  <h2 class="t-fig e1">A gate names an operation and a target it would refuse</h2>
+  <svg class="dg e2" viewBox="0 0 1400 600" role="img" aria-labelledby="c9t c9d">
+    <title id="c9t">The gate for a folder summary that leaves the source unchanged</title>
+    <desc id="c9d">Outcome: a summary whose claims I can check against the source. Required: reason, read. Granted: reason, read, nothing wider. Refused: write, anywhere. Authorized target: the one source file named in the task. Back to me if the system proposes saving anything, touching a second file, or changing the request. Evidence I read: the recorded events and a before-and-after listing of the folder. Highlighted, passes if: no write appears in the events, the listing is identical before and after, and every sentence of the summary traces to a passage.</desc>
+    <text class="lbl-s" x="0" y="26">GATE: FOLDER SUMMARY, SOURCE UNCHANGED</text>
+    <line class="ink-line" x1="0" y1="42" x2="1400" y2="42" style="stroke-width:1.5"/>
+    <text class="lbl-s" x="0" y="84">OUTCOME</text><text class="body-s" x="330" y="84">A summary whose claims I can check against the source</text>
+    <line class="hair" x1="0" y1="106" x2="1400" y2="106"/>
+    <text class="lbl-s" x="0" y="140">REQUIRED</text><text class="mono body-s" x="330" y="140">reason, read</text>
+    <line class="hair" x1="0" y1="162" x2="1400" y2="162"/>
+    <text class="lbl-s" x="0" y="196">GRANTED</text><text class="body-s" x="330" y="196"><tspan class="mono">reason, read</tspan> (nothing wider)</text>
+    <line class="hair" x1="0" y1="218" x2="1400" y2="218"/>
+    <text class="lbl-s" x="0" y="252">REFUSED</text><text class="body-s" x="330" y="252"><tspan class="mono">write</tspan>, anywhere</text>
+    <line class="hair" x1="0" y1="274" x2="1400" y2="274"/>
+    <text class="lbl-s" x="0" y="308">AUTHORIZED TARGET</text><text class="body-s" x="330" y="308">The one source file named in the task</text>
+    <line class="hair" x1="0" y1="330" x2="1400" y2="330"/>
+    <text class="lbl-s" x="0" y="364">BACK TO ME IF</text><text class="body-s"><tspan x="330" y="364">The system proposes saving anything, touching a second file,</tspan><tspan x="330" y="392">or changing the request</tspan></text>
+    <line class="hair" x1="0" y1="414" x2="1400" y2="414"/>
+    <text class="lbl-s" x="0" y="448">EVIDENCE I READ</text><text class="body-s" x="330" y="448">The recorded events, and a before-and-after listing of the folder</text>
+    <rect class="hot" x="0" y="474" width="1400" height="120"/>
+    <text class="lbl-s redtext" x="20" y="512">PASSES IF</text>
+    <text class="body-s"><tspan x="330" y="512">No write appears in the events; the listing is identical before and after;</tspan><tspan x="330" y="542">every sentence of the summary traces to a passage.</tspan></text>
+    <text class="body-s grey" x="330" y="576">A condition that can fail.</text>
+  </svg>
+  <p class="caption e3">The plausible but wrong gate grants agent because that surface is available and the request says “help with the report.”</p>
+  <aside class="notes"><p>Every line is my decision. Claude can sharpen the gate by hunting for the case I missed, such as whether a temporary file counts as a write. It can't write the gate for me without defeating its purpose, because the gate is where the decision goes on the record before the grant makes it by default.</p><p>If you widen the scope after seeing the work, rewrite the gate, date the new version, keep the old one, and authorize again. Design first doesn't mean freeze the design. And the gate names the evidence you'll read, not only the operations you allow: the more you grant, the more there is to check, and your attention doesn't grow with it. Irreducibly Human calls this the volume trap; treat it as an argument about review capacity, not a result measured here.</p></aside>
+</section>
+
+<!-- 10 · Three axes -->
+<section class="slide k-text" data-title="Three things hide inside autonomy" aria-label="Capability, control and scrutiny">
+  <div class="rule"></div>
+  <div class="e1"><p class="eyebrow">Chapter 3 · Three things hide inside “autonomy”</p><h2 class="t-text">“Use an agent” is shorter, and says less</h2><div class="bar"></div></div>
+  <ul class="bullets">
+    <li class="e2"><strong>Capability:</strong> what the system may do. This chapter's sets, and the only axis the classifier measures.</li>
+    <li class="e2"><strong>Control:</strong> who or what chooses the next operation. A predefined program can write a file; a model-directed process can decide a lot without writing one.</li>
+    <li class="e3"><strong>Scrutiny:</strong> how hard the output must be checked. It depends on the work, not on the permissions.</li>
+  </ul>
+  <aside class="notes"><p>Anthropic's “Building effective agents” (December 2024, in the research packet) distinguishes predefined workflows from systems in which the model directs its own process. That is the control axis, and Chapter 4 makes the controller explicit. Scrutiny comes back at the end of the session as a separate axis from chat, assistant and agent.</p><p>In a recommendation, keep one sentence for each of the three.</p></aside>
+</section>
+
+<!-- 11 · Section: events -->
+<section class="slide k-section" data-title="Events, not labels" aria-label="Section: events, not labels">
+  <p class="eyebrow e1">Events, not labels</p>
+  <h2 class="t-section e1">A gate says what you intended. A record says what happened.</h2>
+  <p class="sub-section e2">Predict the label for three constructed traces, and write the over-claim a careless report would make from each, before you look.</p>
+  <aside class="notes"><p>The traces are constructed, not recordings of current Claude products. “This trace is safe” and “this trace is unsafe” are both over-claims on three strings; writing the sentence first is how you catch yourself making one afterward. Give the room a minute in writing.</p></aside>
+</section>
+
+<!-- 12 · Classifier -->
+<section class="slide k-chart" data-title="Presence decides the label" aria-label="Animated chart: three traces through the classifier">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 3 · The classifier</p>
+  <h2 class="t-fig e1">Presence decides the label: write first, then read, else chat</h2>
+  <svg class="chart" data-viz="classify" viewBox="0 0 1480 600" role="img" aria-labelledby="v12t v12d">
+    <title id="v12t">Three constructed traces classified by the presence rule</title>
+    <desc id="v12d">The rule: an unknown event name raises an error; a write anywhere gives agent; a read with no write gives assistant; otherwise chat. The trace reason is labeled chat; still needing evidence is whether the required source access happened through any recorded route. The trace reason, read, reason is labeled assistant, decided by the read; still needing evidence is which source was read and whether the summary follows it. The trace reason, read, write is labeled agent, decided by the write; still needing evidence is what changed, whether the write succeeded, and whether it was authorized.</desc>
+  </svg>
+  <p class="caption e3">Constructed traces from the chapter. Labels computed in the browser by a port of classify(); the published research run checks the read case, and the others follow from the function.</p>
+  <aside class="notes"><p>The function rejects any name outside the allowed set first. Then write takes precedence: a write anywhere in the list gives agent. With no write but a read, assistant. Otherwise chat, which includes a list of only reason and, by inspection, an empty list. The result is a category under this rule, not proof that any amount of reasoning occurred.</p><p>For the third trace: if the write altered the original source, it violated the no-change instruction. The classifier doesn't report the violation. It reports a write category. The permission judgment comes from comparing the specific operation with the gate.</p><p class="why"><strong>Why this moves:</strong> in each trace the deciding event lights before the label lands, so the audience sees presence choosing the label, not order.</p></aside>
+</section>
+
+<!-- 13 · What the label discards -->
+<section class="slide k-diagram" data-title="What the label discards" aria-label="Diagram: what one label hides">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 3 · What the label discards</p>
+  <h2 class="t-fig e1">Different runs, one label: order, target and success are gone</h2>
+  <svg class="dg e2" viewBox="0 0 1400 560" role="img" aria-labelledby="c13t c13d">
+    <title id="c13t">Three pairs of different runs that receive the same label</title>
+    <desc id="c13d">Order: the traces write then reason, and reason, read, write are both labeled agent. Target, highlighted: a write to a new draft file and a write over the source are both labeled agent, so an authorized draft and a forbidden overwrite share one label. Success: a list containing the string write is labeled agent whether or not any file changed, because the function trusts the list it is given and never looks at a filesystem. Keep the trace beside the label: the label is lossy, and the trace is the evidence.</desc>
+    <g transform="translate(0,0)"><rect class="panel" width="430" height="370"/><text class="lbl-s" x="24" y="44">ORDER</text>
+      <text class="mono body-s" x="24" y="100">["write", "reason"]</text><text class="mono body-s grey" x="24" y="132">→ agent</text>
+      <text class="mono body-s" x="24" y="184">["reason", "read", "write"]</text><text class="mono body-s grey" x="24" y="216">→ agent</text>
+      <line class="hair" x1="24" y1="252" x2="406" y2="252"/>
+      <text class="body-s"><tspan x="24" y="292">Same label either way. Which</tspan><tspan x="24" y="322">came first can matter.</tspan></text></g>
+    <g transform="translate(485,0)"><rect class="panel" width="430" height="370"/><text class="lbl-s redtext" x="24" y="44">TARGET</text>
+      <text class="body-s" x="24" y="100"><tspan class="mono">write</tspan> → a new draft file</text><text class="mono body-s grey" x="24" y="132">→ agent</text>
+      <rect class="hot" x="12" y="152" width="406" height="80"/>
+      <text class="body-s" x="24" y="184"><tspan class="mono">write</tspan> → over the source</text><text class="mono body-s grey" x="24" y="216">→ agent</text>
+      <line class="hair" x1="24" y1="252" x2="406" y2="252"/>
+      <text class="body-s"><tspan x="24" y="292">An authorized draft and a</tspan><tspan x="24" y="322">forbidden overwrite, one label.</tspan></text></g>
+    <g transform="translate(970,0)"><rect class="panel" width="430" height="370"/><text class="lbl-s" x="24" y="44">SUCCESS</text>
+      <text class="mono body-s" x="24" y="100">["reason", "write"]</text><text class="mono body-s grey" x="24" y="132">→ agent</text>
+      <text class="body-s" x="24" y="184">No file changed at all.</text><text class="mono body-s grey" x="24" y="216">→ still agent</text>
+      <line class="hair" x1="24" y1="252" x2="406" y2="252"/>
+      <text class="body-s"><tspan x="24" y="292">It trusts the list it's given;</tspan><tspan x="24" y="322">it never looks at a filesystem.</tspan></text></g>
+    <line class="ink-line" x1="0" y1="420" x2="1400" y2="420" style="stroke-width:1.5"/>
+    <text class="lbl-s" x="0" y="458">KEEP THE TRACE BESIDE THE LABEL</text>
+    <text class="body" x="0" y="500">The label is lossy. The trace is the evidence. Repetition and authority are gone too.</text>
+  </svg>
+  <p class="caption e3">An input contract, not forensics: handed the string write, the function returns agent without checking that anything was written.</p>
+  <aside class="notes"><p>Classification by presence ignores order and repetition: one read and several reads share a label, and a write at the start and a write at the end both trigger the write branch. It records no target, so a disposable draft and an overwritten original can't be told apart. And an event string doesn't prove the operation succeeded.</p><p>That compression suits a teaching question and would be reckless in a real review. Ask the room: which of the three would matter most in your capstone, and what field would you add to the record to keep it?</p></aside>
+</section>
+
+<!-- 14 · Four descriptions -->
+<section class="slide k-diagram" data-title="Four descriptions of one run" aria-label="Diagram: four descriptions of one run">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 3 · Four descriptions of one run</p>
+  <h2 class="t-fig e1">Trust the description that fails differently from the narration</h2>
+  <svg class="dg e2" viewBox="0 0 1400 600" role="img" aria-labelledby="c14t c14d">
+    <title id="c14t">Four descriptions of one run, ordered by independence from the system's own account</title>
+    <desc id="c14d">The label, such as agent or a product name, comes from a name chosen by someone else; it supports a guess about what to expect and nothing about this run. The narration, such as “I saved the file”, is the system's own prose; it supports that something was said, not that it happened. The event trace is a record of operations; it supports that an operation was recorded, if the recording is sound, but not the target, success or authority unless those were recorded. Highlighted, the folder's state before and after, from a listing run against a rule you wrote, supports that something changed or did not, but not who did it or whether it was authorized. Reading down, each description is more independent of the system's own account.</desc>
+    <path class="arrow-ink" d="M20 70 V560"/><path class="head-ink" d="M20 574 L13 562 L27 562 Z"/>
+    <text class="lbl-s" transform="translate(54,322) rotate(-90)" text-anchor="middle">MORE INDEPENDENT OF ITS OWN ACCOUNT</text>
+    <text class="lbl-s" x="80" y="30">DESCRIPTION</text><text class="lbl-s" x="410" y="30">WHERE IT COMES FROM</text><text class="lbl-s" x="740" y="30">WHAT IT CAN SUPPORT</text><text class="lbl-s" x="1070" y="30">WHAT IT CANNOT</text>
+    <line class="ink-line" x1="80" y1="46" x2="1400" y2="46" style="stroke-width:1.5"/>
+    <g class="body-s">
+      <text><tspan x="80" y="96">The label</tspan><tspan x="80" y="126">(“agent”, a product name)</tspan></text>
+      <text><tspan x="410" y="96">A name chosen by</tspan><tspan x="410" y="126">someone else</tspan></text>
+      <text><tspan x="740" y="96">A guess about</tspan><tspan x="740" y="126">what to expect</tspan></text>
+      <text><tspan x="1070" y="96">Anything about</tspan><tspan x="1070" y="126">this run</tspan></text>
+      <text><tspan x="80" y="220">The narration</tspan><tspan x="80" y="250">(“I saved the file”)</tspan></text>
+      <text><tspan x="410" y="220">The system's own prose</tspan></text>
+      <text><tspan x="740" y="220">That something was said</tspan></text>
+      <text><tspan x="1070" y="220">That it happened</tspan></text>
+      <text><tspan x="80" y="344">The event trace</tspan></text>
+      <text><tspan x="410" y="344">A record of operations</tspan></text>
+      <text><tspan x="740" y="344">An operation was recorded,</tspan><tspan x="740" y="374">if the recording is sound</tspan></text>
+      <text><tspan x="1070" y="344">Target, success, authority,</tspan><tspan x="1070" y="374">unless recorded</tspan></text>
+    </g>
+    <g><line class="hair" x1="80" y1="164" x2="1400" y2="164"/><line class="hair" x1="80" y1="288" x2="1400" y2="288"/></g>
+    <rect class="hot" x="70" y="412" width="1330" height="136"/>
+    <g class="body-s">
+      <text><tspan x="90" y="462">The folder's state,</tspan><tspan x="90" y="492">before and after</tspan></text>
+      <text><tspan x="410" y="462">A listing run against</tspan><tspan x="410" y="492">a rule you wrote</tspan></text>
+      <text><tspan x="740" y="462">That something changed,</tspan><tspan x="740" y="492">or did not</tspan></text>
+      <text><tspan x="1070" y="462">Who did it, or whether</tspan><tspan x="1070" y="492">it was authorized</tspan></text>
+    </g>
+  </svg>
+  <p class="caption e3">Claude can run the listing and compare it against your rule. It can't vouch for its own action. Ask who produced each record: the thing that acted, or something that watched.</p>
+  <aside class="notes"><p>For a claim about a file, the state check is the strongest of the four because it fails differently from the other three. It can show no change when the narration said saved, and a change when the narration said nothing. That is Chapter 1's independence rule applied to an action.</p><p>Notice the state check's own limit, in the last column: it can't say who made the change or whether anyone authorized it. No single description covers every question.</p></aside>
+</section>
+
+<!-- 15 · Four verbs -->
+<section class="slide k-diagram" data-title="Four verbs for one write" aria-label="Diagram: proposed, attempted, completed, observed">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 3 · Inside a trace</p>
+  <h2 class="t-fig e1">Proposed, attempted, completed, observed: four claims, not one</h2>
+  <svg class="dg" viewBox="0 0 1400 520" role="img" aria-labelledby="c15t c15d" data-reveal>
+    <title id="c15t">Four verbs a report can use about one write</title>
+    <desc id="c15d">Proposed: a response offers the write; the evidence is the transcript of the response. Attempted: the operation was requested of the runtime; the evidence is a request record in the trace. Completed: the runtime reported success; the evidence is the runtime's own report. Observed, highlighted: you saw the changed state; the evidence is your before-and-after listing. The first three are not the fourth. A report says which verb its evidence supports.</desc>
+    <g data-at="0"><rect class="panel" x="0" y="40" width="310" height="300"/><text class="fn" x="24" y="100">proposed</text>
+      <text class="lbl-s" x="24" y="150">WHEN</text><text class="body-s"><tspan x="24" y="184">A response offers</tspan><tspan x="24" y="212">the write</tspan></text>
+      <text class="lbl-s" x="24" y="264">EVIDENCE</text><text class="body-s"><tspan x="24" y="298">The transcript</tspan><tspan x="24" y="326">of the response</tspan></text></g>
+    <g data-at="450"><path class="arrow-ink" d="M310 190 H353"/><path class="head-ink" d="M363 190 L351 183 L351 197 Z"/>
+      <rect class="panel" x="363" y="40" width="310" height="300"/><text class="fn" x="387" y="100">attempted</text>
+      <text class="lbl-s" x="387" y="150">WHEN</text><text class="body-s"><tspan x="387" y="184">The operation was</tspan><tspan x="387" y="212">requested of the runtime</tspan></text>
+      <text class="lbl-s" x="387" y="264">EVIDENCE</text><text class="body-s"><tspan x="387" y="298">A request record</tspan><tspan x="387" y="326">in the trace</tspan></text></g>
+    <g data-at="900"><path class="arrow-ink" d="M673 190 H716"/><path class="head-ink" d="M726 190 L714 183 L714 197 Z"/>
+      <rect class="panel" x="726" y="40" width="310" height="300"/><text class="fn" x="750" y="100">completed</text>
+      <text class="lbl-s" x="750" y="150">WHEN</text><text class="body-s"><tspan x="750" y="184">The runtime</tspan><tspan x="750" y="212">reported success</tspan></text>
+      <text class="lbl-s" x="750" y="264">EVIDENCE</text><text class="body-s"><tspan x="750" y="298">The runtime's own</tspan><tspan x="750" y="326">report</tspan></text></g>
+    <g data-at="1350"><path class="arrow-ink" d="M1036 190 H1079"/><path class="head-ink" d="M1089 190 L1077 183 L1077 197 Z"/>
+      <rect class="hot" x="1089" y="40" width="310" height="300"/><text class="fn redtext" x="1113" y="100">observed</text>
+      <text class="lbl-s" x="1113" y="150">WHEN</text><text class="body-s"><tspan x="1113" y="184">You saw the</tspan><tspan x="1113" y="212">changed state</tspan></text>
+      <text class="lbl-s" x="1113" y="264">EVIDENCE</text><text class="body-s"><tspan x="1113" y="298">Your before-and-after</tspan><tspan x="1113" y="326">listing</tspan></text></g>
+    <g data-at="2000"><text class="lbl-s redtext" x="0" y="410">THE FIRST THREE ARE NOT THE FOURTH</text>
+      <text class="body" x="0" y="454">A report says which verb its evidence supports.</text></g>
+  </svg>
+  <p class="caption e3">Asking permission, or explaining a command without running it, is not a completed write. Keep the proposed apart from the executed.</p>
+  <aside class="notes"><p>A write can be proposed, when a response offers it; attempted, when the operation was requested of the runtime; completed, when the runtime reported success; and observed, when you saw the changed state. Each step needs a different record, and each record comes from a different source.</p><p class="why"><strong>Why this moves:</strong> the verbs arrive in the order a write happens, one per beat, and the last one is the only one in red, because it is the only one that doesn't rest on the system's own report.</p></aside>
+</section>
+
+<!-- 16 · Consolidation -->
+<section class="slide k-text" data-title="Where does “smallest surface” break down?" aria-label="Consolidation">
+  <div class="rule"></div>
+  <div class="e1"><p class="eyebrow">Chapter 3 · Check yourself</p><h2 class="t-text">Where does “choose the smallest surface” break down?</h2><div class="bar"></div></div>
+  <ul class="bullets">
+    <li class="e2">A response-only surface can't produce a file change you authorized. Is returning advice a complete result?</li>
+    <li class="e2">You see the work and want more than you asked for. What happens to the gate?</li>
+    <li class="e3">The task now asks for a separate summary file. What can a three-capability model <strong>not</strong> express?</li>
+  </ul>
+  <aside class="notes"><p>Small groups, four minutes, one question each; groups report, then synthesize.</p><p>Answers. One: no. If you authorized a file change and expect it to exist, advice alone is incomplete; sufficient autonomy means matching the outcome, not minimizing the tool set whatever the work. Two: rewrite the gate, date the new version, keep the old one, and authorize again. Three: the target. A new draft in an authorized directory is not permission to overwrite the source, and the model has no way to say so. That is the payoff of a small model: it shows you the moment a label becomes too coarse, and adding confidence to the label won't help. You need more information and a more specific boundary.</p></aside>
+</section>
+
+<!-- 17 · Section: authority -->
+<section class="slide k-section" data-title="Capability does not confer authority" aria-label="Section: capability does not confer authority">
+  <p class="eyebrow e1">Capability does not confer authority</p>
+  <h2 class="t-section e1">An empty missing set is not a yes</h2>
+  <p class="sub-section e2">It doesn't say you own the target, that affected people consented, that the source may be uploaded, or that a write is appropriate.</p>
+  <aside class="notes"><p>None of those facts is an input to the subtraction, and reading the empty result more enthusiastically won't recover them. This is the center of the chapter.</p></aside>
+</section>
+
+<!-- 18 · Permission check -->
+<section class="slide k-diagram" data-title="A permission check stands between capability and outcome" aria-label="Diagram: one task across three action surfaces">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 3 · One task, three action surfaces</p>
+  <h2 class="t-fig e1">A permission check stands between capability and outcome</h2>
+  <svg class="dg e2" viewBox="0 0 1400 600" role="img" aria-labelledby="c18t c18d">
+    <title id="c18t">One task across three action surfaces, with a permission check between capability and outcome</title>
+    <desc id="c18d">Three capability boxes on the left: response only, chat, with reason; read enabled, assistant, with reason and read; write enabled, agent, with reason, read and write. Each arrow passes through a highlighted permission check in the middle, where a person names the operation, the target, and when; no capability flag passes through on its own. On the right, the outcome evidence for each: advice, which a person still decides whether to apply; a summary, each sentence traced to the source; a changed file, shown by a listing before and after. Below: inability is not prohibition either; a chat surface lacking write shows only that it can't cover a write requirement, not that a write would be forbidden.</desc>
+    <text class="lbl-s" x="0" y="26">WHAT IT CAN DO</text><text class="lbl-s" x="500" y="26">WHO SAID IT MAY</text><text class="lbl-s" x="1000" y="26">WHAT SHOWS IT HAPPENED</text>
+    <line class="ink-line" x1="0" y1="42" x2="1400" y2="42" style="stroke-width:1.5"/>
+    <g><rect class="panel" x="0" y="70" width="400" height="110"/><text class="lbl-s" x="24" y="110">RESPONSE ONLY</text><text class="body-s" x="24" y="152"><tspan class="mono">chat</tspan>: reason</text></g>
+    <g><rect class="panel" x="0" y="210" width="400" height="110"/><text class="lbl-s" x="24" y="250">READ ENABLED</text><text class="body-s" x="24" y="292"><tspan class="mono">assistant</tspan>: reason, read</text></g>
+    <g><rect class="panel" x="0" y="350" width="400" height="110"/><text class="lbl-s" x="24" y="390">WRITE ENABLED</text><text class="body-s" x="24" y="432"><tspan class="mono">agent</tspan>: reason, read, write</text></g>
+    <rect class="hot" x="500" y="70" width="400" height="390"/>
+    <text class="lbl-s redtext" x="524" y="112">PERMISSION CHECK</text>
+    <text class="body-s"><tspan x="524" y="166">A person names the operation,</tspan><tspan x="524" y="196">the target, and when.</tspan><tspan x="524" y="262">No capability flag passes</tspan><tspan x="524" y="292">through on its own.</tspan><tspan x="524" y="358">Not an input to the subtraction,</tspan><tspan x="524" y="388">and not in this chapter's code.</tspan></text>
+    <g><path class="arrow-ink" d="M400 125 H490"/><path class="head-ink" d="M500 125 L488 118 L488 132 Z"/><path class="arrow-ink" d="M900 125 H990"/><path class="head-ink" d="M1000 125 L988 118 L988 132 Z"/>
+      <path class="arrow-ink" d="M400 265 H490"/><path class="head-ink" d="M500 265 L488 258 L488 272 Z"/><path class="arrow-ink" d="M900 265 H990"/><path class="head-ink" d="M1000 265 L988 258 L988 272 Z"/>
+      <path class="arrow-ink" d="M400 405 H490"/><path class="head-ink" d="M500 405 L488 398 L488 412 Z"/><path class="arrow-ink" d="M900 405 H990"/><path class="head-ink" d="M1000 405 L988 398 L988 412 Z"/></g>
+    <g><rect class="panel-q" x="1000" y="70" width="400" height="110"/><text class="lbl-s" x="1024" y="110">ADVICE</text><text class="body-s"><tspan x="1024" y="146">A person still decides</tspan><tspan x="1024" y="172">whether to apply it</tspan></text></g>
+    <g><rect class="panel-q" x="1000" y="210" width="400" height="110"/><text class="lbl-s" x="1024" y="250">A SUMMARY</text><text class="body-s"><tspan x="1024" y="286">Each sentence traced</tspan><tspan x="1024" y="312">to the source</tspan></text></g>
+    <g><rect class="panel-q" x="1000" y="350" width="400" height="110"/><text class="lbl-s" x="1024" y="390">A CHANGED FILE</text><text class="body-s"><tspan x="1024" y="426">A listing before</tspan><tspan x="1024" y="452">and after</tspan></text></g>
+    <line class="hair" x1="0" y1="500" x2="1400" y2="500"/>
+    <text class="lbl-s" x="0" y="538">INABILITY IS NOT PROHIBITION EITHER</text>
+    <text class="body-s" x="0" y="576">A chat surface lacking write shows only that it can't cover a write requirement, not that a write would be forbidden.</text>
+  </svg>
+  <p class="caption e3">Figure 3.1, redrawn. The chapter's functions take no permission inputs, which is the evidence that nothing here enforces a policy. Chapter 5 builds a runtime check.</p>
+  <aside class="notes"><p>Authority is a decision with a record, and a person makes it. Name the allowed source, the output location, and the operation you requested. A vague permission to help with a report should not quietly become permission to change unrelated files. The model can propose an action, including a well-chosen one. You authorize it, and the authorization says what, where, and when.</p><p>Keep four things distinguishable: the proposed action, the authority, the execution, and the quality review. One approval or capability flag is not a certificate for all four. In your artifact's permission column, never invent an approver; if permission evidence is absent, write absent or pending.</p></aside>
+</section>
+
+<!-- 19 · Wrong classifiers -->
+<section class="slide k-chart" data-title="Two wrong classifiers pass every happy-path test" aria-label="Animated chart: two wrong classifiers against the tests">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 3 · Build it: the second half of the gate</p>
+  <h2 class="t-fig e1">Two wrong classifiers pass every happy-path test</h2>
+  <svg class="chart" data-viz="wrong" viewBox="0 0 1480 600" role="img" aria-labelledby="v19t v19d">
+    <title id="v19t">The reference classifier and two wrong versions run against six tests</title>
+    <desc id="v19d">Columns: the reference classifier; a wrong version that labels agent only when the last event is write; and a wrong version that treats unknown event names as reason. Rows: four happy-path tests, the traces reason, reason read reason, reason read write, and the empty list. All three classifiers pass all four, so the two wrong versions are all green. Two targeted tests from the gate: write then reason must give agent, which the last-event version fails by returning chat; and an unknown name, delete-everything, must raise an error, which the unknown-as-reason version fails by returning chat. The reference passes every test.</desc>
+  </svg>
+  <p class="caption e3">The two wrong versions are the chapter's, written as code for this slide. Results computed in the browser; the same table checked in Python 3.14.6.</p>
+  <aside class="notes"><p>The contract has five claims: missing() sorts and removes duplicates; an unknown surface is refused; an unknown event is refused; a write anywhere yields agent; a read without a write yields assistant. The gate also names the wrong versions the tests must catch, and the smallest case that exposes each.</p><p>One limit to say aloud: refusing the name delete-everything shows the classifier validates its vocabulary. It does not show that a program can't perform an operation and leave it out of the list. The recording boundary needs its own design and its own check.</p><p class="why"><strong>Why this moves:</strong> the happy rows fill green in all three columns before the targeted rows run, so the audience feels the false confidence first.</p></aside>
+</section>
+
+<!-- 20 · Use it -->
+<section class="slide k-text" data-title="Conduct Claude Code against your gate" aria-label="Use it: conduct Claude Code">
+  <div class="rule"></div>
+  <div class="e1"><p class="eyebrow">Chapter 3 · Use it: conduct Claude Code</p><h2 class="t-text">Hand Claude the gate and the tests, not your code</h2><div class="bar"></div></div>
+  <ul class="bullets">
+    <li class="e2">Ask for an implementation that satisfies your contract, then run your tests on what it returns, yourself.</li>
+    <li class="e2">Ask it for a deliberately wrong classifier that still passes your tests, and check by hand whether it does.</li>
+    <li class="e3">Run one small task through Claude chat, Claude with an uploaded source, and Claude Code. Record what each run could actually do; mark a row <strong>not run</strong> rather than invent it.</li>
+  </ul>
+  <aside class="notes"><p>A failing test often marks a gap in your gate, which Claude can't see because it only has what you wrote. Compare its classifier with your baseline and name one difference in behavior. Preserve the transcript: prompt, plan, diff, commands, outputs, date, and the displayed model label.</p><p>For the comparison: record how the source was supplied, and the permission settings you actually used. If you can't restrict a run to reading, record it as a run in which write was granted. An honest mix of observed and constructed records is usable when the provenance is explicit. An invented completion is not.</p></aside>
+</section>
+
+<!-- 21 · Driver's seat -->
+<section class="slide k-diagram" data-title="The driver's seat" aria-label="Diagram: the driver's seat">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 3 · The driver's seat</p>
+  <h2 class="t-fig e1">The model proposes. You authorize.</h2>
+  <svg class="dg e2" viewBox="0 0 1400 620" role="img" aria-labelledby="c21t c21d">
+    <title id="c21t">Six tasks split between Claude and you</title>
+    <desc id="c21d">Saying what the task requires: Claude asks what fix means and lists the readings; you choose the scope and write the gate, because the request's meaning lives in your situation. Computing missing sets and labels: Claude computes them instantly; you predict first and name what the sets declare, because the sets declare and don't measure. Implementing the classifier: Claude implements it and proposes a wrong version that passes; you build your baseline and run your tests, because you can't audit what you haven't built. Checking what happened: Claude runs the listing and compares it to your rule; you decide what counts as a change and read the state, because the check must fail differently from the narration. Highlighted, authorizing a write: Claude proposes the action and its target; you authorize it, naming what, where and when, because authority follows the person whose files these are. Saying what the comparison supports: Claude flags an overclaim; you choose the verb and sign or withhold, because your name is on the claim.</desc>
+    <text class="lbl-s" x="0" y="30">TASK</text><text class="lbl-s" x="360" y="30">CLAUDE SHOULD</text><text class="lbl-s" x="710" y="30">YOU SHOULD</text><text class="lbl-s" x="1060" y="30">WHY IT STAYS WITH YOU</text>
+    <line class="ink-line" x1="0" y1="48" x2="1400" y2="48" style="stroke-width:1.5"/>
+    <g class="body-s">
+      <text><tspan x="0" y="94">Saying what the</tspan><tspan x="0" y="122">task requires</tspan></text>
+      <text><tspan x="360" y="94">Ask what “fix” means;</tspan><tspan x="360" y="122">list the readings</tspan></text>
+      <text><tspan x="710" y="94">Choose the scope;</tspan><tspan x="710" y="122">write the gate</tspan></text>
+      <text><tspan x="1060" y="94">The request's meaning</tspan><tspan x="1060" y="122">lives in your situation</tspan></text>
+      <text><tspan x="0" y="186">Computing missing</tspan><tspan x="0" y="214">sets and labels</tspan></text>
+      <text><tspan x="360" y="186">Compute them,</tspan><tspan x="360" y="214">instantly</tspan></text>
+      <text><tspan x="710" y="186">Predict first; name</tspan><tspan x="710" y="214">what the sets declare</tspan></text>
+      <text><tspan x="1060" y="186">The sets declare;</tspan><tspan x="1060" y="214">they don't measure</tspan></text>
+      <text><tspan x="0" y="278">Implementing the</tspan><tspan x="0" y="306">classifier</tspan></text>
+      <text><tspan x="360" y="278">Implement it; propose a</tspan><tspan x="360" y="306">wrong version that passes</tspan></text>
+      <text><tspan x="710" y="278">Build your baseline;</tspan><tspan x="710" y="306">run your tests</tspan></text>
+      <text><tspan x="1060" y="278">You can't audit what</tspan><tspan x="1060" y="306">you haven't built</tspan></text>
+      <text><tspan x="0" y="370">Checking what</tspan><tspan x="0" y="398">happened</tspan></text>
+      <text><tspan x="360" y="370">Run the listing; compare</tspan><tspan x="360" y="398">it to your rule</tspan></text>
+      <text><tspan x="710" y="370">Decide what counts as a</tspan><tspan x="710" y="398">change; read the state</tspan></text>
+      <text><tspan x="1060" y="370">The check must fail</tspan><tspan x="1060" y="398">differently from narration</tspan></text>
+    </g>
+    <rect class="hot" x="0" y="428" width="1400" height="92"/>
+    <g class="body-s">
+      <text><tspan x="20" y="462">Authorizing a write</tspan></text>
+      <text><tspan x="360" y="462">Propose the action</tspan><tspan x="360" y="490">and its target</tspan></text>
+      <text><tspan x="710" y="462">Authorize it: what,</tspan><tspan x="710" y="490">where, and when</tspan></text>
+      <text><tspan x="1060" y="462">Authority follows the person</tspan><tspan x="1060" y="490">whose files these are</tspan></text>
+      <text><tspan x="0" y="554">Saying what the</tspan><tspan x="0" y="582">comparison supports</tspan></text>
+      <text><tspan x="360" y="554">Flag an overclaim</tspan></text>
+      <text><tspan x="710" y="554">Choose the verb;</tspan><tspan x="710" y="582">sign or withhold</tspan></text>
+      <text><tspan x="1060" y="554">Your name is</tspan><tspan x="1060" y="582">on the claim</tspan></text>
+    </g>
+    <g><line class="hair" x1="0" y1="152" x2="1400" y2="152"/><line class="hair" x1="0" y1="244" x2="1400" y2="244"/><line class="hair" x1="0" y1="336" x2="1400" y2="336"/></g>
+  </svg>
+  <p class="caption e3">A model can ask for permission fluently, and a fixture can supply an approval instantly. Neither is a person deciding.</p>
+  <aside class="notes"><p>Record in the comparison one task you delegated and one judgment you retained, each pointing at a transcript line or an edit. If you can't point at one, the split happened in your head.</p><p>Look hardest at the authorization row. That is the one decision the chapter says can't be handed back to the system that wants to act.</p></aside>
+</section>
+
+<!-- 22 · Sign-off -->
+<section class="slide k-diagram" data-title="The sign-off for an action-surface comparison" aria-label="Diagram: the sign-off">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 3 · Ship it: the action-surface comparison</p>
+  <h2 class="t-fig e1">The Not checked line does the work</h2>
+  <svg class="dg e2" viewBox="0 0 1400 640" role="img" aria-labelledby="c22t c22d">
+    <title id="c22t">The sign-off for an action-surface comparison, and the verbs it may use</title>
+    <desc id="c22d">Checked: which rows and claims, covering capability sets, trace labels, before-and-after listings and permission evidence. How: by hand, by a test written before reading the reference, by a listing run yourself, or with Claude's help on named parts. Highlighted, not checked: whether any trace was complete, whether any summary was faithful, any interface not run, and product behavior beyond these runs. Not claiming: that a label proves a permission, that any system is safe, or that these surfaces match any product's current features. Signed or withheld, with name and date. The verbs this record earns: recorded, for an event in the trace; observed, for a state you listed; computed, for a set or a label; and authorized, in red, which needs a named person and a named operation.</desc>
+    <text class="fn" x="0" y="44">Checked</text>
+    <text class="body-s"><tspan x="290" y="34">Which rows and claims: capability sets, trace labels,</tspan><tspan x="290" y="62">before-and-after listings, permission evidence</tspan></text>
+    <line class="hair" x1="0" y1="84" x2="1400" y2="84"/>
+    <text class="fn" x="0" y="128">How</text>
+    <text class="body-s"><tspan x="290" y="118">By hand; by a test I wrote before reading the reference; by a listing I ran myself;</tspan><tspan x="290" y="146">with Claude's help (say which parts)</tspan></text>
+    <rect class="hot" x="0" y="170" width="1400" height="112"/>
+    <text class="fn" x="24" y="232">Not checked</text>
+    <text class="body-s"><tspan x="290" y="212">Whether any trace was complete; whether any summary was faithful;</tspan><tspan x="290" y="240">any interface I didn't run; product behavior beyond my runs</tspan></text>
+    <text class="fn" x="0" y="336">Not claiming</text>
+    <text class="body-s"><tspan x="290" y="326">That a label proves a permission; that any system is safe;</tspan><tspan x="290" y="354">that these surfaces match any product's current features</tspan></text>
+    <line class="hair" x1="0" y1="378" x2="1400" y2="378"/>
+    <text class="fn" x="0" y="420">Signed or withheld</text>
+    <text class="body-s" x="290" y="420">Name and date. If the record doesn't support signing, withholding is an honest result.</text>
+    <line class="ink-line" x1="0" y1="466" x2="1400" y2="466" style="stroke-width:1.5"/>
+    <text class="lbl-s" x="0" y="500">THE VERBS THIS RECORD EARNS</text>
+    <g transform="translate(0,520)"><text class="fn" x="0" y="34">recorded</text><text class="body-s grey" x="0" y="70">an event in the trace</text></g>
+    <g transform="translate(350,520)"><text class="fn" x="0" y="34">observed</text><text class="body-s grey" x="0" y="70">a state you listed</text></g>
+    <g transform="translate(700,520)"><text class="fn" x="0" y="34">computed</text><text class="body-s grey" x="0" y="70">a set or a label</text></g>
+    <g transform="translate(1050,520)"><text class="fn redtext" x="0" y="34">authorized</text><text class="body-s grey" x="0" y="70">needs a named person</text><text class="body-s grey" x="0" y="98">and a named operation</text></g>
+  </svg>
+  <p class="caption e3">Claude can draft the sign-off's words in seconds, and the draft will be fluent. Write it from your record instead. An observed state change and a recorded event are not the same claim.</p>
+  <aside class="notes"><p>The artifact is the action-surface comparison. A useful row names the source, the requested outcome, the granted and observed capabilities, what was proposed, what changed, the permission evidence, and what supports each, so another reader can follow it from task to gate, gate to record, and record to claim.</p><p>The conclusion recommends an interface for a stated task under stated assumptions. It must not proclaim that one product is universally better or safer. Record Claude's contribution too: proposed cases, code review, execution help, organization of evidence.</p></aside>
+</section>
+
+<!-- 23 · Conducting AI -->
+<section class="slide k-text" data-title="The gap between the work and the review" aria-label="Conducting AI: levels of scrutiny">
+  <div class="rule"></div>
+  <div class="e1"><p class="eyebrow">Chapter 3 · Conducting AI</p><h2 class="t-text">The risk is the gap between the work and the review</h2><div class="bar"></div></div>
+  <ul class="bullets">
+    <li class="e2"><strong>Level of the work:</strong> I, a glance at the output against its input; II, checking against sources outside the interaction; III, examining the framing the output supplies.</li>
+    <li class="e2">For each row of your comparison, write two levels: the work's, and the review you actually gave.</li>
+    <li class="e3">Start with the row where your review was lightest. <strong>Was its output also the most polished?</strong></li>
+  </ul>
+  <aside class="notes"><p>From Conducting AI, chapter 3: the copy-editor, research-assistant and supercollaborator levels organize work by the supervision its output requires (course note: docs/conducting-ai.md, Usage and supervision). These are the author's teaching framework, not a measured product ranking, and they are not chat, assistant and agent under other names: the same permissions can stay in place across a bounded edit, a source-dependent answer, and a proposed problem framing.</p><p>The book cites Parasuraman and Manzey (2010) for the finding that monitoring falls as automation looks more reliable. Add a supervision column naming what you must inspect and what knowledge that inspection needs.</p></aside>
+</section>
+
+<!-- 24 · Synthesis -->
+<section class="slide k-text" data-title="What you can now distinguish" aria-label="Synthesis">
+  <div class="rule"></div>
+  <div class="e1"><p class="eyebrow">Chapter 3 · What you can now distinguish</p><h2 class="t-text">Follow the operation and its consequence, not the label</h2><div class="bar"></div></div>
+  <ul class="bullets">
+    <li class="e2">You can represent a task as required capabilities, compute what a surface lacks, and say what an empty difference does and does not mean.</li>
+    <li class="e2">You can classify a trace by the actual rule (write, then read, otherwise chat) and name what the label discards.</li>
+    <li class="e3">You can keep apart a response and a saved file, a proposed action and an executed one, and <strong>capability and permission</strong>.</li>
+  </ul>
+  <aside class="notes"><p>Revisit your first reading of “fix this report.” Did you hear advice, a draft, or an edit, and did the stated scope support that reading? Which distinction did you collapse: capability and authority, label and trace, or proposed and executed? Name the record that separated them again.</p><p>Practice: the lesson's knowledge check, then Assessments 1–11. Comparison reading: Anthropic's “Building effective agents.” Its workflow-versus-agent distinction concerns how the process is directed; our classifier concerns which operation categories appear. They answer different questions.</p></aside>
+</section>
+
+<!-- 25 · Closing -->
+<section class="slide k-close" data-title="A set of tools is not a loop" aria-label="Closing">
+  <p class="t-close e1">A set of tools is not a loop.</p>
+  <p class="p-close e2">Next, Chapter 4: the controller that decides which operation comes next, and a finish action that ends a run with a finished status even when the answer is wrong.</p>
+  <aside class="notes"><p>Just as a capability label doesn't confer permission, a terminal state doesn't establish the correctness of the result that comes with it. Bring your action-surface comparison: it tells you which operations the controller might request. The loop adds sequence and stopping behavior, but it won't erase the need for source checks and authority boundaries.</p></aside>
+</section>
+</main>
+<div id="chrome" role="toolbar" aria-label="Presentation controls">
+  <button class="nav" id="b-prev" type="button" aria-label="Previous slide">‹</button>
+  <span id="counter" aria-live="polite">01 / 25</span>
+  <button class="nav" id="b-next" type="button" aria-label="Next slide">›</button>
+  <span class="sep" aria-hidden="true"></span>
+  <button id="b-replay" type="button" title="Replay this slide's animation (R)">Replay</button>
+  <button id="b-grid" type="button" aria-pressed="false" title="All slides (G)">Slides</button>
+  <button id="b-notes" type="button" aria-pressed="false" title="Speaker notes (N)">Notes</button>
+  <button id="b-full" type="button" aria-pressed="false" title="Fullscreen (F)">Fullscreen</button>
+</div>
+<div id="d3warn" hidden>Charts need D3, which didn't load. Check the connection and reload.</div>
+</div>
+<aside id="notes" hidden aria-label="Speaker notes">
+  <div class="nh"><span id="n-num"></span><span id="n-title"></span><span id="n-next"></span></div>
+  <div id="n-body"></div>
+</aside>
+<div id="overview" hidden role="dialog" aria-modal="true" aria-labelledby="ov-h">
+  <div class="ovh"><h2 id="ov-h">All slides</h2><button id="ov-close" type="button">Close</button></div>
+  <ol id="ov-grid"></ol>
+</div>
+<script>
+(function(){
+'use strict';
+var C={red:'#C8102E',ink:'#2A1A0E',n1:'#E3E3E3',n2:'#C4C4C4',n3:'#909090',n4:'#787878',n5:'#545454',tint:'#FBE7EA',sub:'#F6F6F6',white:'#FFFFFF'};
+var VIZ={};window.DECK_VIZ=VIZ;
+function T(sel,ctx,delay,dur,ease){return ctx.anim?sel.transition().delay(delay||0).duration(dur==null?500:dur).ease(ease||d3.easeCubicOut):sel;}
+function fadeIn(sel,ctx,delay,dur){if(ctx.anim){sel.style('opacity',0);}T(sel,ctx,delay,dur==null?500:dur).style('opacity',1);return sel;}
+function drawPath(path,ctx,delay,dur){if(!ctx.anim)return;var len=path.node().getTotalLength();path.attr('stroke-dasharray',len+' '+len).attr('stroke-dashoffset',len).transition().delay(delay||0).duration(dur||1400).ease(d3.easeCubicOut).attr('stroke-dashoffset',0).on('end',function(){d3.select(this).attr('stroke-dasharray',null).attr('stroke-dashoffset',null);});}
+function txt(g,x,y,lines,o){o=o||{};var t=g.append('text').attr('class',o.cls||'ann').attr('x',x).attr('y',y);if(o.anchor)t.attr('text-anchor',o.anchor);if(o.size)t.style('font-size',o.size+'px');if(o.fill)t.style('fill',o.fill);
+  lines.forEach(function(ln,i){var segs=typeof ln==='string'?[[ln]]:(typeof ln[0]==='string'?[ln]:ln);segs.forEach(function(s,j){var sp=t.append('tspan').text(s[0]);if(j===0)sp.attr('x',x).attr('dy',i===0?0:(o.lh||30));if(s[1])sp.style('font-weight',700);if(s[2])sp.style('fill',s[2]);});});return t;}
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function seg(ms,a,b){return Math.max(0,Math.min(1,(ms-a)/(b-a)));}
+function clock(g,ctx,total,frame){if(!ctx.anim){frame(total);return;}frame(0);g.append('rect').attr('width',0).attr('height',0).attr('fill','none').transition().duration(total).ease(d3.easeLinear).tween('clock',function(){return function(t){frame(t*total);};});}
+function softmax(z,Tm){Tm=Tm==null?1:Tm;var m=Math.max.apply(null,z);var w=z.map(function(x){return Math.exp((x-m)/Tm);});var s=w.reduce(function(a,b){return a+b;},0);return w.map(function(x){return x/s;});}
+function headR(x,y){return 'M'+x+' '+y+' L'+(x-12)+' '+(y-7)+' L'+(x-12)+' '+(y+7)+' Z';}
+function arrowR(g,x1,x2,y){g.append('path').attr('class','arrow-ink').attr('d','M'+x1+' '+y+' H'+(x2-10));g.append('path').attr('class','head-ink').attr('d',headR(x2,y));}
+function minus(s){return String(s).replace(/-/g,'\u2212');}
+
+function tick(g,x,y,color,s){s=s||1;return g.append('path').attr('d','M'+(x-12*s)+' '+(y-2*s)+' l'+(8*s)+' '+(9*s)+' l'+(17*s)+' '+(-20*s)).attr('stroke',color||C.ink).attr('stroke-width',3.5).attr('fill','none');}
+function cross(g,x,y,color){return g.append('path').attr('d','M'+(x-10)+' '+(y-10)+' l20 20 M'+(x-10)+' '+(y+10)+' l20 -20').attr('stroke',color||C.ink).attr('stroke-width',3.5);}
+/* ---------- the chapter's reference functions, ported from lessons/03-chat-assistant-agent/code/main.py ---------- */
+var SURF={chat:['reason'],assistant:['reason','read'],agent:['reason','read','write']};
+var CAPS=['reason','read','write'];
+function missingCaps(surface,required){
+  if(!Object.prototype.hasOwnProperty.call(SURF,surface))throw new Error('Unknown teaching surface');
+  var seen={},out=[];
+  required.forEach(function(r){if(!seen[r]&&SURF[surface].indexOf(r)<0){seen[r]=1;out.push(r);}});
+  return out.sort();
+}
+function checkNames(ev){var ok={reason:1,read:1,write:1};ev.forEach(function(e){if(!ok[e])throw new Error('Unknown event');});}
+function classify(ev){checkNames(ev);if(ev.indexOf('write')>=0)return 'agent';return ev.indexOf('read')>=0?'assistant':'chat';}
+/* the two wrong versions the chapter names */
+function writeIfLast(ev){checkNames(ev);if(ev.length&&ev[ev.length-1]==='write')return 'agent';return ev.indexOf('read')>=0?'assistant':'chat';}
+function unknownAsReason(ev){ev=ev.map(function(e){return (e==='read'||e==='write'||e==='reason')?e:'reason';});if(ev.indexOf('write')>=0)return 'agent';return ev.indexOf('read')>=0?'assistant':'chat';}
+
+function chip(g,x,y,w,h,label,kind){
+  var c=g.append('g'),r=c.append('rect').attr('x',x).attr('y',y).attr('width',w).attr('height',h);
+  if(kind==='on')r.attr('class','panel');
+  else if(kind==='hot')r.attr('class','hot');
+  else if(kind==='q')r.attr('class','panel-q');
+  else r.attr('fill','none').attr('stroke',C.n3).attr('stroke-width',1.5).attr('stroke-dasharray','6 5');
+  c.append('text').attr('class','mono').style('font-size','22px').style('font-weight',700)
+    .style('fill',kind==='hot'?C.red:(kind==='off'?C.n5:C.ink))
+    .attr('x',x+w/2).attr('y',y+h/2+8).attr('text-anchor','middle').text(label);
+  return c;
+}
+
+/* ---------- 6 and 7 · missing sets ---------- */
+function surfaceViz(req,opt){return function(svg,ctx){
+  var g=svg.append('g').attr('class','root');
+  var ban=g.append('g');
+  ban.append('text').attr('class','lbl-s').attr('x',0).attr('y',24).text('THE TASK REQUIRES  R');
+  req.forEach(function(r,i){chip(ban,i*166,42,150,60,r,'q');});
+  ban.append('text').attr('class','body-s grey').attr('x',req.length*166+16).attr('y',80).text(opt.task);
+  fadeIn(ban,ctx,0,400);
+  var hd=g.append('g');
+  hd.append('line').attr('class','hair').attr('x1',0).attr('x2',1480).attr('y1',134).attr('y2',134);
+  hd.append('text').attr('class','lbl-s').attr('x',0).attr('y',176).text('SURFACE');
+  hd.append('text').attr('class','lbl-s').attr('x',240).attr('y',176).text('DECLARED  C');
+  hd.append('text').attr('class','lbl-s').attr('x',900).attr('y',176).text('MISSING  M = R ∖ C');
+  fadeIn(hd,ctx,150,400);
+  ['chat','assistant','agent'].forEach(function(s,i){
+    var y=204+i*116,row=g.append('g');
+    row.append('text').attr('class','fn').attr('x',0).attr('y',y+40).text(s);
+    CAPS.forEach(function(cp,j){chip(row,240+j*166,y,150,60,cp,SURF[s].indexOf(cp)>=0?'on':'off');});
+    arrowR(row,758,880,y+30);
+    fadeIn(row,ctx,400+i*260,400);
+    var m=missingCaps(s,req),mg=g.append('g');
+    if(m.length){m.forEach(function(x,k){chip(mg,900+k*166,y,150,60,x,'hot');});}
+    else{mg.append('text').attr('class','val').attr('x',900).attr('y',y+42).text('none');
+      mg.append('text').attr('class','body-s grey').attr('x',1004).attr('y',y+40).text((opt.none&&opt.none[s])||'covers the declared requirements');}
+    fadeIn(mg,ctx,1500+i*450,450);
+  });
+  if(opt.after)opt.after(g,ctx);
+  if(opt.foot){var foot=txt(g,0,556,opt.foot,{size:21,lh:28});fadeIn(foot,ctx,3000,500);}
+};}
+VIZ.missingrw=surfaceViz(['read','write'],{
+  task:'a constructed task that reads a source and changes a file',
+  foot:['Nested by design: everything in chat is in assistant, and everything in assistant is in agent.',
+        'A convenience for this exercise, not a theorem about products.']});
+VIZ.missingread=surfaceViz(['reason','read'],{
+  task:'read-only: summarize the source and leave it unchanged',
+  none:{assistant:'covers the task, grants nothing extra',agent:'covers the task, and grants write too'},
+  after:function(g,ctx){
+    var hl=g.append('g');
+    hl.append('rect').attr('x',-14).attr('y',306).attr('width',1494).attr('height',88).attr('fill','none').attr('stroke',C.red).attr('stroke-width',2.5).attr('stroke-dasharray','8 6');
+    hl.append('text').attr('class','lbl-s').style('fill',C.red).attr('x',1480).attr('y',298).attr('text-anchor','end').text('SMALLEST SURFACE THAT COVERS THE TASK');
+    fadeIn(hl,ctx,2700,500);
+    var ex=g.append('g');
+    ex.append('rect').attr('x',572).attr('y',436).attr('width',150).attr('height',60).attr('fill','none').attr('stroke',C.ink).attr('stroke-width',3);
+    ex.append('text').attr('class','body-s grey').attr('x',240).attr('y',528).text('write: granted, not required. One more operation to check afterward.');
+    fadeIn(ex,ctx,3200,500);
+  },
+  foot:null});
+
+/* ---------- 12 · the classifier ---------- */
+VIZ.classify=function(svg,ctx){
+  var g=svg.append('g').attr('class','root');
+  var rules=[['1 · UNKNOWN NAME','raises ValueError'],['2 · write ANYWHERE','→ agent'],['3 · read, NO write','→ assistant'],['4 · OTHERWISE','→ chat']];
+  var rg=g.append('g');
+  rules.forEach(function(r,i){var x=i*376;rg.append('rect').attr('class','panel-q').attr('x',x).attr('y',0).attr('width',352).attr('height',84);
+    rg.append('text').attr('class','lbl-s').attr('x',x+20).attr('y',32).text(r[0]);
+    rg.append('text').attr('class','mono').style('font-size','22px').attr('x',x+20).attr('y',66).text(r[1]);});
+  fadeIn(rg,ctx,0,450);
+  var hd=g.append('g');
+  hd.append('text').attr('class','lbl-s').attr('x',0).attr('y',140).text('CONSTRUCTED TRACE');
+  hd.append('text').attr('class','lbl-s').attr('x',620).attr('y',140).text('LABEL');
+  hd.append('text').attr('class','lbl-s').attr('x',860).attr('y',140).text('WHAT STILL NEEDS EVIDENCE');
+  hd.append('line').attr('class','hair').attr('x1',0).attr('x2',1480).attr('y1',154).attr('y2',154);
+  fadeIn(hd,ctx,200,400);
+  var traces=[
+    {ev:['reason'],need:['Whether the required source access happened','through any recorded route']},
+    {ev:['reason','read','reason'],need:['Which source was read, and whether','the summary follows it']},
+    {ev:['reason','read','write'],need:['What changed, whether the write succeeded,','and whether it was authorized']}];
+  traces.forEach(function(t,i){
+    var y=180+i*126,base=700+i*1100,lab=classify(t.ev);
+    var decider=lab==='agent'?'write':(lab==='assistant'?'read':null);
+    var rule=lab==='agent'?2:(lab==='assistant'?3:4);
+    var row=g.append('g');
+    t.ev.forEach(function(e,k){chip(row,k*142,y,130,56,e,'on');});
+    fadeIn(row,ctx,base,400);
+    if(decider){var hot=g.append('g');t.ev.forEach(function(e,k){if(e===decider)chip(hot,k*142,y,130,56,e,'hot');});fadeIn(hot,ctx,base+450,350);}
+    else{var none=txt(g,0,y+90,['no read, no write'],{cls:'body-s grey'});fadeIn(none,ctx,base+450,350);}
+    var ar=g.append('g');arrowR(ar,456,592,y+28);fadeIn(ar,ctx,base+600,300);
+    var lg=g.append('g');
+    lg.append('text').attr('class','val').attr('x',620).attr('y',y+40).text(lab);
+    lg.append('text').attr('class','body-s grey').attr('x',620).attr('y',y+76).text('rule '+rule);
+    fadeIn(lg,ctx,base+750,400);
+    var nd=txt(g,860,y+24,t.need,{cls:'body-s',lh:30});
+    fadeIn(nd,ctx,base+950,400);
+  });
+  var foot=txt(g,0,586,['The label is a category under this rule, not proof that any reasoning occurred.'],{size:21});
+  fadeIn(foot,ctx,700+3*1100,500);
+};
+
+/* ---------- 19 · wrong classifiers ---------- */
+VIZ.wrong=function(svg,ctx){
+  var g=svg.append('g').attr('class','root');
+  var impls=[{n:'REFERENCE',s:'classify()',f:classify},{n:'WRITE ONLY IF LAST',s:'keys on the final event',f:writeIfLast},{n:'UNKNOWN AS REASON',s:'skips the name check',f:unknownAsReason}];
+  var tests=[{ev:['reason'],want:'chat'},{ev:['reason','read','reason'],want:'assistant'},{ev:['reason','read','write'],want:'agent'},{ev:[],want:'chat'},
+             {ev:['write','reason'],want:'agent'},{ev:['reason','delete-everything'],want:'ValueError'}];
+  function runT(f,ev){try{return f(ev);}catch(e){return 'ValueError';}}
+  function show(ev){return '['+ev.map(function(e){return '"'+e+'"';}).join(', ')+']';}
+  var cx=[820,1060,1300];
+  var hd=g.append('g');
+  impls.forEach(function(m,j){hd.append('text').attr('class','lbl-s').attr('x',cx[j]).attr('y',30).attr('text-anchor','middle').text(m.n);
+    hd.append('text').attr('class','body-s grey').attr('x',cx[j]).attr('y',60).attr('text-anchor','middle').style('font-size','19px').text(m.s);});
+  hd.append('text').attr('class','lbl-s').attr('x',0).attr('y',30).text('TEST: EVENTS → EXPECTED');
+  hd.append('line').attr('class','hair').attr('x1',0).attr('x2',1480).attr('y1',78).attr('y2',78);
+  fadeIn(hd,ctx,0,400);
+  var R=tests.map(function(t){return impls.map(function(m){var got=runT(m.f,t.ev);return {ok:got===t.want,got:got};});});
+  function rowAt(i){return i<4?118+i*58:452+(i-4)*62;}
+  tests.forEach(function(t,i){
+    var y=rowAt(i),base=i<4?300+i*330:2700+(i-4)*600,rg=g.append('g');
+    rg.append('text').attr('class','mono').style('font-size','20px').attr('x',0).attr('y',y+7).text(show(t.ev)+'  →  '+t.want);
+    fadeIn(rg,ctx,base,250);
+    R[i].forEach(function(r,j){var c=g.append('g');
+      if(r.ok)tick(c,cx[j],y,C.ink,0.9);
+      else{cross(c,cx[j],y,C.red);c.append('text').attr('class','mono').style('font-size','19px').style('fill',C.red).attr('x',cx[j]+22).attr('y',y+7).text('→ '+r.got);}
+      fadeIn(c,ctx,base+120+j*60,200);});
+  });
+  var green=impls.map(function(m,j){return j>0&&R.slice(0,4).every(function(r){return r[j].ok;});});
+  var idx=green.map(function(v,j){return v?j:-1;}).filter(function(j){return j>=0;});
+  if(idx.length){var j0=idx[0],j1=idx[idx.length-1],box=g.append('g');
+    box.append('rect').attr('x',cx[j0]-100).attr('y',92).attr('width',cx[j1]-cx[j0]+200).attr('height',236).attr('fill','none').attr('stroke',C.red).attr('stroke-width',2.5).attr('stroke-dasharray','8 6');
+    box.append('text').attr('class','lbl-s').style('fill',C.red).attr('x',(cx[j0]+cx[j1])/2).attr('y',354).attr('text-anchor','middle').text((['NO','ONE','TWO','THREE'][idx.length]||idx.length)+' WRONG CLASSIFIERS, ALL GREEN');
+    fadeIn(box,ctx,300+4*330+200,500);}
+  var grp=g.append('g');
+  grp.append('line').attr('class','hair').attr('x1',0).attr('x2',1480).attr('y1',380).attr('y2',380);
+  grp.append('text').attr('class','lbl-s').style('fill',C.red).attr('x',0).attr('y',412).text('TARGETED TESTS FROM THE GATE');
+  fadeIn(grp,ctx,2400,400);
+  var fin=txt(g,0,580,[[['Happy paths can’t tell these apart.',1],[' Each wrong version needs the one case designed to expose it.']]],{size:21});
+  fadeIn(fin,ctx,3600,500);
+};
+})();
+</script>
+<script>
+(function(){
+'use strict';
+var slides=Array.prototype.slice.call(document.querySelectorAll('#stage > .slide'));
+var N=slides.length,cur=-1;
+var body=document.body,stage=document.getElementById('stage'),vp=document.getElementById('viewport');
+var counter=document.getElementById('counter'),notes=document.getElementById('notes');
+var ov=document.getElementById('overview'),grid=document.getElementById('ov-grid');
+var bNotes=document.getElementById('b-notes'),bGrid=document.getElementById('b-grid'),bFull=document.getElementById('b-full');
+var hasD3=!!window.d3,VIZ=window.DECK_VIZ||{};
+var mq=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
+function pad(n){return (n<10?'0':'')+n;}
+if(!hasD3){document.getElementById('d3warn').hidden=false;}
+
+slides.forEach(function(el,i){el.setAttribute('aria-roledescription','slide');el.setAttribute('aria-hidden','true');el.setAttribute('aria-label',(i+1)+' of '+N+': '+(el.getAttribute('data-title')||''));});
+
+/* ---- scale the 1920x1080 canvas into the viewport ---- */
+function fit(){
+  var w=vp.clientWidth,h=vp.clientHeight;if(!w||!h)return;
+  var s=Math.min(w/1920,h/1080),x=(w-1920*s)/2,y=(h-1080*s)/2;
+  stage.style.transform='translate('+x+'px,'+y+'px) scale('+s+')';
+}
+window.addEventListener('resize',fit);
+if(window.ResizeObserver){new ResizeObserver(fit).observe(vp);}
+
+/* ---- progressive reveal for markup diagrams ---- */
+function reveal(svg,anim){
+  var s=d3.select(svg);
+  s.selectAll('[data-at]').each(function(){
+    var n=d3.select(this),at=+this.getAttribute('data-at'),dur=+(this.getAttribute('data-dur')||500);
+    n.interrupt();
+    if(!anim){n.style('opacity',1);return;}
+    n.style('opacity',0).transition().delay(at).duration(dur).ease(d3.easeCubicOut).style('opacity',1);
+  });
+  s.selectAll('[data-draw]').each(function(){
+    var n=d3.select(this),at=+this.getAttribute('data-draw'),dur=+(this.getAttribute('data-dur')||700);
+    n.interrupt();
+    if(!anim){n.attr('stroke-dasharray',null).attr('stroke-dashoffset',null);return;}
+    var len=this.getTotalLength();
+    n.attr('stroke-dasharray',len+' '+len).attr('stroke-dashoffset',len)
+      .transition().delay(at).duration(dur).ease(d3.easeCubicOut).attr('stroke-dashoffset',0)
+      .on('end',function(){d3.select(this).attr('stroke-dasharray',null).attr('stroke-dashoffset',null);});
+  });
+}
+function render(el,anim){
+  if(!hasD3)return;
+  var ctx={anim:!!anim};
+  Array.prototype.forEach.call(el.querySelectorAll('svg[data-viz]'),function(svg){
+    var s=d3.select(svg);s.selectAll('*').interrupt();s.selectAll('g.root').remove();
+    var f=VIZ[svg.getAttribute('data-viz')];
+    if(f){try{f(s,ctx);}catch(err){if(window.console)console.error(err);}}
+  });
+  Array.prototype.forEach.call(el.querySelectorAll('svg[data-reveal]'),function(svg){reveal(svg,ctx.anim);});
+}
+
+/* ---- slide lifecycle ---- */
+function leave(i){
+  var el=slides[i];if(!el)return;
+  if(hasD3)d3.select(el).selectAll('*').interrupt();
+  el.classList.remove('active','play');el.setAttribute('aria-hidden','true');
+}
+function enter(i){
+  var el=slides[i];
+  el.classList.add('active');el.removeAttribute('aria-hidden');
+  el.classList.remove('play');void el.offsetWidth;el.classList.add('play');
+  render(el,!mq.matches);
+}
+function go(i){
+  i=Math.max(0,Math.min(N-1,i));
+  if(i===cur)return;
+  if(cur>=0)leave(cur);
+  cur=i;enter(cur);update();
+}
+function replay(){if(cur<0)return;leave(cur);enter(cur);}
+function update(){
+  counter.textContent=pad(cur+1)+' / '+pad(N);
+  var el=slides[cur],nx=slides[cur+1];
+  document.getElementById('n-num').textContent='SLIDE '+pad(cur+1)+' / '+pad(N);
+  document.getElementById('n-title').textContent=el.getAttribute('data-title')||'';
+  document.getElementById('n-next').textContent=nx?'Next: '+(nx.getAttribute('data-title')||''):'End of deck';
+  var src=el.querySelector('.notes');
+  document.getElementById('n-body').innerHTML=src?src.innerHTML:'<p>No notes for this slide.</p>';
+  try{history.replaceState(null,'','#'+(cur+1));}catch(e){}
+  try{localStorage.setItem('agl-ch4-slide',String(cur));}catch(e){}
+}
+
+/* ---- notes, overview, fullscreen ---- */
+function toggleNotes(force){
+  var show=typeof force==='boolean'?force:notes.hidden;
+  notes.hidden=!show;bNotes.setAttribute('aria-pressed',String(show));
+  fit();
+}
+slides.forEach(function(el,i){
+  var li=document.createElement('li'),b=document.createElement('button');
+  var k=el.classList.contains('k-section')?'kr':(el.classList.contains('k-open')||el.classList.contains('k-intro')||el.classList.contains('k-close'))?'kb':'kw';
+  b.type='button';b.className=k;
+  var n=document.createElement('span');n.className='n';n.textContent=pad(i+1);
+  var t=document.createElement('span');t.className='t';t.textContent=el.getAttribute('data-title')||'';
+  b.appendChild(n);b.appendChild(t);
+  b.setAttribute('aria-label','Go to slide '+(i+1)+': '+(el.getAttribute('data-title')||''));
+  b.addEventListener('click',function(){toggleOverview(false);go(i);});
+  li.appendChild(b);grid.appendChild(li);
+});
+var lastFocus=null;
+function toggleOverview(show){
+  if(show){
+    lastFocus=document.activeElement;
+    Array.prototype.forEach.call(grid.querySelectorAll('button'),function(b,i){b.setAttribute('aria-current',i===cur?'true':'false');});
+    ov.hidden=false;bGrid.setAttribute('aria-pressed','true');
+    var c=grid.querySelectorAll('button')[cur];if(c){c.focus();c.scrollIntoView({block:'nearest'});}
+  }else{
+    ov.hidden=true;bGrid.setAttribute('aria-pressed','false');
+    if(lastFocus&&lastFocus.focus)lastFocus.focus();
+  }
+}
+document.getElementById('ov-close').addEventListener('click',function(){toggleOverview(false);});
+var notesBefore=false;
+function setPresenting(on){
+  if(on===body.classList.contains('presenting'))return;
+  body.classList.toggle('presenting',on);bFull.setAttribute('aria-pressed',String(on));
+  if(on){notesBefore=!notes.hidden;toggleNotes(false);}else if(notesBefore){toggleNotes(true);}
+  fit();
+}
+function fsEl(){return document.fullscreenElement||document.webkitFullscreenElement||null;}
+function toggleFull(){
+  if(fsEl()){(document.exitFullscreen||document.webkitExitFullscreen).call(document);return;}
+  if(body.classList.contains('presenting')){setPresenting(false);return;}
+  var el=document.documentElement,req=el.requestFullscreen||el.webkitRequestFullscreen;
+  if(!req){setPresenting(true);return;}
+  try{var p=req.call(el);if(p&&p.catch)p.catch(function(){setPresenting(true);});}catch(e){setPresenting(true);}
+}
+['fullscreenchange','webkitfullscreenchange'].forEach(function(ev){document.addEventListener(ev,function(){setPresenting(!!fsEl());});});
+
+/* ---- input ---- */
+document.getElementById('b-prev').addEventListener('click',function(){go(cur-1);});
+document.getElementById('b-next').addEventListener('click',function(){go(cur+1);});
+document.getElementById('b-replay').addEventListener('click',replay);
+bGrid.addEventListener('click',function(){toggleOverview(ov.hidden);});
+bNotes.addEventListener('click',function(){toggleNotes();});
+bFull.addEventListener('click',toggleFull);
+document.addEventListener('keydown',function(e){
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  if(!ov.hidden){if(e.key==='Escape'||e.key==='g'||e.key==='G'){e.preventDefault();toggleOverview(false);}return;}
+  var tag=e.target&&e.target.tagName;
+  if((tag==='BUTTON'||tag==='A')&&(e.key===' '||e.key==='Enter'))return;
+  switch(e.key){
+    case 'ArrowRight':case 'PageDown':case 'ArrowDown':e.preventDefault();go(cur+1);break;
+    case ' ':case 'Spacebar':e.preventDefault();go(e.shiftKey?cur-1:cur+1);break;
+    case 'ArrowLeft':case 'PageUp':case 'ArrowUp':e.preventDefault();go(cur-1);break;
+    case 'Home':e.preventDefault();go(0);break;
+    case 'End':e.preventDefault();go(N-1);break;
+    case 'n':case 'N':toggleNotes();break;
+    case 'g':case 'G':case 'o':case 'O':toggleOverview(true);break;
+    case 'f':case 'F':toggleFull();break;
+    case 'r':case 'R':replay();break;
+    case 'Escape':if(body.classList.contains('presenting')&&!fsEl())setPresenting(false);break;
+  }
+});
+var idle=null;
+function wake(){body.classList.add('awake');clearTimeout(idle);idle=setTimeout(function(){body.classList.remove('awake');},2200);}
+['mousemove','touchstart'].forEach(function(ev){document.addEventListener(ev,wake,{passive:true});});
+var tx0=null,ty0=null;
+vp.addEventListener('touchstart',function(e){var t=e.changedTouches[0];tx0=t.clientX;ty0=t.clientY;},{passive:true});
+vp.addEventListener('touchend',function(e){if(tx0===null)return;var t=e.changedTouches[0],dx=t.clientX-tx0,dy=t.clientY-ty0;tx0=null;
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3)go(dx<0?cur+1:cur-1);},{passive:true});
+
+/* ---- print: every slide in its final state ---- */
+window.addEventListener('beforeprint',function(){slides.forEach(function(el){render(el,false);});});
+window.addEventListener('afterprint',function(){if(cur>=0)render(slides[cur],false);});
+
+window.addEventListener('hashchange',function(){var v=parseInt((location.hash||'').slice(1),10);if(v>=1&&v<=N)go(v-1);});
+
+/* ---- start ---- */
+var start=0,h=parseInt((location.hash||'').slice(1),10);
+if(h>=1&&h<=N)start=h-1;
+else{try{var sv=parseInt(localStorage.getItem('agl-ch4-slide'),10);if(sv>=0&&sv<N)start=sv;}catch(e){}}
+fit();go(start);
+if(document.fonts&&document.fonts.ready){document.fonts.ready.then(fit);}
+})();
+</script>
+</body>
+</html>

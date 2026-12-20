@@ -1,0 +1,257 @@
+{
+ "agent": "jsmemory \u2014 Job-Search Agent 4",
+ "plan": "PLAN.md (v1 5c89148, effective v2 c161b57)",
+ "run_id": "2026-11-29T04-05-43Z_day1-seeded",
+ "day": "day1-seeded",
+ "mode": "seeded",
+ "started_at": "2026-11-29T04:05:43+00:00",
+ "approve_state_write": true,
+ "budget": {
+  "max_boards": 3,
+  "max_requests": 4,
+  "max_seconds": 45.0,
+  "request_timeout": 8.0,
+  "finalize_reserve": 2.0
+ },
+ "status": "finished",
+ "exit_code": 0,
+ "stop_reason": null,
+ "requests_made": 0,
+ "elapsed_seconds": 0.312,
+ "steps": [
+  "S0",
+  "S1",
+  "S3",
+  "S4",
+  "S5",
+  "J0",
+  "S6",
+  "S6",
+  "S7",
+  "S7",
+  "S6'",
+  "S7'",
+  "J1",
+  "S8",
+  "S9"
+ ],
+ "boards": [
+  {
+   "board": "klaviyo",
+   "ats": "greenhouse",
+   "watcher": "W-GH",
+   "mode": "seeded",
+   "raw_path": "evidence/js2/2026-11-10T06-33-08Z_klaviyo.body",
+   "sha256": "d92c86bc074ee6d096f6afe49c7ad4eddca51fe2766fcd855adca086b1b02067",
+   "raw_bytes": 2785684,
+   "observed_at": "2026-11-10T06:33:08+00:00",
+   "http_status": null,
+   "http_status_note": "200 as recorded by the JS2 trace; no request made in JS4",
+   "outcome": "ok",
+   "error": null,
+   "postings": 149
+  },
+  {
+   "board": "duolingo",
+   "ats": "greenhouse",
+   "watcher": "W-GH",
+   "mode": "seeded",
+   "raw_path": "evidence/js2/2026-11-10T06-33-08Z_duolingo.body",
+   "sha256": "2d26e9d9e8686415ab8f51ecac4302eb273d6c170a13548a972ff50bb74932c7",
+   "raw_bytes": 741133,
+   "observed_at": "2026-11-10T06:33:08+00:00",
+   "http_status": null,
+   "http_status_note": "200 as recorded by the JS2 trace; no request made in JS4",
+   "outcome": "ok",
+   "error": null,
+   "postings": 61
+  },
+  {
+   "board": "patchmypc",
+   "ats": "lever",
+   "watcher": "W-LV",
+   "mode": "seeded",
+   "raw_path": "evidence/js2/2026-11-10T06-33-08Z_patchmypc.body",
+   "sha256": "4baa68428e69fc3b10cfb9fa4aed433b4cca10f3b4cefd80a92f5c9d958230cf",
+   "raw_bytes": 73158,
+   "observed_at": "2026-11-10T06:33:08+00:00",
+   "http_status": null,
+   "http_status_note": "200 as recorded by the JS2 trace; no request made in JS4",
+   "outcome": "ok",
+   "error": null,
+   "postings": 5
+  }
+ ],
+ "filter": {
+  "version": "v1",
+  "boards": {
+   "klaviyo": {
+    "status": "ok",
+    "error": null,
+    "source_path": "evidence/js2/2026-11-10T06-33-08Z_klaviyo.body",
+    "scored": 149,
+    "kept": 2,
+    "below_threshold": 1,
+    "hard_rule_reject": 146,
+    "unscorable": 0
+   },
+   "duolingo": {
+    "status": "ok",
+    "error": null,
+    "source_path": "evidence/js2/2026-11-10T06-33-08Z_duolingo.body",
+    "scored": 61,
+    "kept": 0,
+    "below_threshold": 0,
+    "hard_rule_reject": 61,
+    "unscorable": 0
+   },
+   "patchmypc": {
+    "status": "ok",
+    "error": null,
+    "source_path": "evidence/js2/2026-11-10T06-33-08Z_patchmypc.body",
+    "scored": 5,
+    "kept": 2,
+    "below_threshold": 0,
+    "hard_rule_reject": 3,
+    "unscorable": 0
+   }
+  },
+  "kept": [
+   "klaviyo:7855793003",
+   "klaviyo:8041054003",
+   "patchmypc:21f4037e-2b38-4f87-8877-fd4096d36e7f",
+   "patchmypc:a71b827b-c926-4966-9207-dcc4dff7719a"
+  ]
+ },
+ "checks": {
+  "tally": {
+   "title": {
+    "supported": 215
+   },
+   "location": {
+    "supported": 215
+   },
+   "pay": {
+    "unknown": 14,
+    "supported": 3
+   },
+   "authorization": {
+    "unknown": 9,
+    "supported": 8
+   }
+  },
+  "presence_checked": 215,
+  "probes": {
+   "duolingo:8935389002": [
+    "authorization_phrase"
+   ],
+   "klaviyo:7577984003": [
+    "business_sponsor_negative"
+   ],
+   "klaviyo:7577985003": [
+    "business_sponsor_negative"
+   ],
+   "klaviyo:7776017003": [
+    "business_sponsor_negative"
+   ],
+   "klaviyo:7777369003": [
+    "authorization_phrase"
+   ],
+   "klaviyo:7855793003": [
+    "kept"
+   ],
+   "klaviyo:7985568003": [
+    "business_sponsor_negative"
+   ],
+   "klaviyo:8004625003": [
+    "authorization_phrase"
+   ],
+   "klaviyo:8009592003": [
+    "authorization_phrase"
+   ],
+   "klaviyo:8037134003": [
+    "authorization_phrase"
+   ],
+   "klaviyo:8037149003": [
+    "authorization_phrase"
+   ],
+   "klaviyo:8041054003": [
+    "kept"
+   ],
+   "patchmypc:21f4037e-2b38-4f87-8877-fd4096d36e7f": [
+    "kept",
+    "authorization_phrase"
+   ],
+   "patchmypc:31674fe9-9a81-4675-9a1d-073d1188542a": [
+    "authorization_phrase",
+    "first_lever_salary_range"
+   ],
+   "patchmypc:96e36f66-20a8-4acf-ab54-ea3a23bbf9bf": [
+    "authorization_phrase"
+   ],
+   "patchmypc:a71b827b-c926-4966-9207-dcc4dff7719a": [
+    "kept",
+    "authorization_phrase"
+   ],
+   "patchmypc:c6ae9e75-99a1-47fd-8e1b-6b8477fb1902": [
+    "authorization_phrase"
+   ]
+  },
+  "contradicted": []
+ },
+ "memory": {
+  "commits": [
+   {
+    "outcome": "accepted",
+    "watcher": "W-GH",
+    "time": "2026-11-29T04:05:43+00:00",
+    "expected_version": 0,
+    "version": 1,
+    "state_sha256_before": "absent",
+    "state_sha256_after": "fe4785bdbd8d5b27c9ae098be3504da03687e572d6c19b357a68a29aa0cd4f33",
+    "operations": 210,
+    "attempt": 1
+   },
+   {
+    "outcome": "accepted",
+    "watcher": "W-LV",
+    "time": "2026-11-29T04:05:43+00:00",
+    "expected_version": 1,
+    "version": 2,
+    "state_sha256_before": "fe4785bdbd8d5b27c9ae098be3504da03687e572d6c19b357a68a29aa0cd4f33",
+    "state_sha256_after": "75469e3519e9bacbbcd2509013aa30a759ce5c891f046c9c088e948b374e522f",
+    "operations": 5,
+    "attempt": 2
+   }
+  ],
+  "rejections": [
+   {
+    "outcome": "rejected_stale",
+    "watcher": "W-LV",
+    "time": "2026-11-29T04:05:43+00:00",
+    "expected_version": 0,
+    "actual_version": 1,
+    "state_sha256_before": "fe4785bdbd8d5b27c9ae098be3504da03687e572d6c19b357a68a29aa0cd4f33",
+    "state_sha256_after": "fe4785bdbd8d5b27c9ae098be3504da03687e572d6c19b357a68a29aa0cd4f33",
+    "attempt": 1
+   }
+  ]
+ },
+ "state_version_before": 0,
+ "state_version_after": 2,
+ "state_updated": true,
+ "diff": null,
+ "fresh_not_true": [],
+ "summary_path": "runs/js4/2026-11-29T04-05-43Z_day1-seeded_summary.json",
+ "summary_check": {
+  "ok": true,
+  "check": "raw_recount",
+  "mismatches": []
+ },
+ "notes_check": null,
+ "outputs": {
+  "checks": "runs/js4/2026-11-29T04-05-43Z_day1-seeded_checks.json"
+ },
+ "summary_text": "klaviyo: 149 postings\nduolingo: 61 postings\npatchmypc: 5 postings",
+ "trace_path": "runs/js4/2026-11-29T04-05-43Z_day1-seeded_trace.json"
+}

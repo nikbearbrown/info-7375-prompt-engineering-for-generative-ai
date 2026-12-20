@@ -1,0 +1,61 @@
+{
+  "kind": "REAL OFFLINE RUN (production mode, real clock, bundled evidence); not a simulation",
+  "clock": "2026-12-08T00:30:54Z",
+  "command": "python3 -m js5.offline_run",
+  "spec_sha256": "64885f8aa5cd0fb204d9c57b22ad8841cff1c22958abddf831dc079d59495c84",
+  "inputs": {
+    "inputs/js3/claim_labels.json": "d7d442e0d8296c6629d2edc33abc1cea12cfe280217aa5b1141202d2f67d6d8f",
+    "inputs/js3/filter_results_passed.json": "f45519600a4526c2f6e5854148550a9c953b93eb528408c7235dbe940e87bf0c",
+    "inputs/js3/scorer.py": "6f069bc75be1d9ea3e15d305a691dc3c7f9348e529e8220140cc89cb6cbdffee",
+    "inputs/js4/liveness_results.json": "28cb4a759e0405d8c43cc1ce6faae77611e5e227e2041e196f7d33056c0987b5",
+    "inputs/candidate_scope.json": "24dcd7243867f4833d8367601e6f25eacefbacc305a23702543fdc84b9ea3d32",
+    "inputs/js2_raw/20261106T191045895303Z-greenhouse-databricks.json": "4ae5c5d53be864f7a192a13c0cefc9dfcee4a664144e982d9b2fb89a33d50ce5",
+    "inputs/js2_raw/20261106T191046089299Z-greenhouse-stripe.json": "7bf2ff42a899c897677b33e20a31a2e05e8dc28e224c7fc422a8c69ae6d3ea87",
+    "inputs/js2_raw/20261106T191046946413Z-lever-spotify.json": "0df5fc233d0ee0923b8e1a2a514be5fba0b45d2d062b89fcd574b5d6eac0fc80"
+  },
+  "steps": [
+    {
+      "step": "gate",
+      "evaluated": 47,
+      "counts": {
+        "propose": 0,
+        "skip": 40,
+        "defer": 6,
+        "escalate": 1
+      },
+      "proposal_fingerprint": null
+    },
+    {
+      "step": "supervised_run",
+      "approvals_dir": "approvals",
+      "effective": "defer",
+      "reason": "no proposal file"
+    }
+  ],
+  "audit_line": {
+    "time": "2026-12-08T00:30:55Z",
+    "mode": "production",
+    "label": "offline_run",
+    "proposal": "/Users/sreevarshansathiyamurthy/eng_job_5/output/runs/20261208T003054Z/proposal.json",
+    "proposal_sha256": null,
+    "stored_fingerprint": null,
+    "recomputed_fingerprint": null,
+    "approval_record": null,
+    "approval_record_sha256": null,
+    "rules": {},
+    "failed_rules": [],
+    "decision": null,
+    "effective_outcome": "defer",
+    "reason": "no proposal file",
+    "event": "not_executed",
+    "written": [],
+    "torn_audit_lines": 0
+  },
+  "outputs": {
+    "REPORT.md": "4e901d7bfba015931f7686cc54dfe5e49dfaa208903ddb0d0dcf4c92eef4ec4b",
+    "gate_records.jsonl": "6a85ffe0d95003b9e64bd5efbb8e947dc0a5d961c58725e05fe0581118d5ccbb",
+    "summary.json": "2a85e2a878db3ef63416b8a68ae5fc7b6dbf2722ea4cfa0b1c88820ee03fda32"
+  },
+  "network_requests": 0,
+  "approval_records_created": 0
+}

@@ -1,0 +1,77 @@
+{
+ "counts": {
+  "evaluated": 243,
+  "present": 183,
+  "present_skipped": 181,
+  "reasons": {
+   "absent": 1,
+   "below_threshold": 1,
+   "hard_rule_reject": 237,
+   "sponsorship": 2
+  },
+  "skipped": 241
+ },
+ "items": [
+  {
+   "auth": "unknown",
+   "caveats": [
+    "observed 2026-11-29T04:07:22Z; not evidence of current availability",
+    "sponsorship unknown: unresolved for a candidate who needs sponsorship",
+    "reviewed experience requirement: 3+ years of professional software engineering experience"
+   ],
+   "evidence": {
+    "board": "klaviyo",
+    "memory_key": "klaviyo:8041054003",
+    "posting_id": "8041054003"
+   },
+   "fate": "kept",
+   "id": "klaviyo:8041054003",
+   "mode": null,
+   "place": "Boston, MA",
+   "reviewed_phrase": "3+ years of professional software engineering experience",
+   "status": "present_at_fetch",
+   "title": "Senior Software Engineer"
+  },
+  {
+   "auth": "unknown",
+   "caveats": [
+    "observed 2026-11-29T04:07:22Z; not evidence of current availability",
+    "sponsorship unknown: unresolved for a candidate who needs sponsorship"
+   ],
+   "evidence": {
+    "board": "klaviyo",
+    "memory_key": "klaviyo:8199437003",
+    "posting_id": "8199437003"
+   },
+   "fate": "kept",
+   "id": "klaviyo:8199437003",
+   "mode": null,
+   "place": "Boston, MA",
+   "reviewed_phrase": null,
+   "status": "present_at_fetch",
+   "title": "Software Engineer II - Flows Experience"
+  }
+ ],
+ "policy": {
+  "budget": 2,
+  "owner": "Revan C.",
+  "sha256": "477eeb5b50c01412a29ec7d69ca79b5919177cad21fddb28ba32d0d4c4c1ba7e",
+  "version": 2
+ },
+ "scope": {
+  "boards": [
+   "duolingo",
+   "klaviyo",
+   "patchmypc"
+  ],
+  "expires_at": "2026-12-14T05:00:00Z",
+  "observed_at": "2026-11-29T04:07:22Z",
+  "opens_at": "2026-12-12T05:00:00Z",
+  "purpose": "historical_review"
+ },
+ "sources": {
+  "../evidence/js4/2026-11-29T04-07-22Z_day2-live_klaviyo.body": "66e6f898ef7f80b3865b1b97f6cf5f96a8540fcb26c973c6a0a53b353174e6e2",
+  "../state/js4/postings.json": "8e3c9bb82f54f9caaee49c66fc546c8c775f7619c54cb37f11f6e0c785eb8ffe",
+  "snapshot.jsonl": "c76d9aebd3175ad01967d422b9b10837caced4f94d9fdc435e4cade37809add0"
+ }
+}

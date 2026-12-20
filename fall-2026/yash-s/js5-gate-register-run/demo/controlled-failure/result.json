@@ -1,0 +1,209 @@
+{
+ "approval": {
+  "approved_at": "2026-12-13T00:45:31Z",
+  "file": "approvals/prop-js5-live-2026-12-12.1.json",
+  "proposal_fingerprint": "f39a3a95d419c9ec9d6bc44db3f1275242d6cd8640e738c1faf7f48af6650736",
+  "sha256": "b90ff3fbb2b9f527ede52a781ed41493feb695e234767b4a57720994cc28a0b4"
+ },
+ "change": {
+  "key": "anthropic:5364804008",
+  "new": "London, UK",
+  "old": "San Francisco, CA | New York City, NY",
+  "path": "items[2].quoted_untrusted.location"
+ },
+ "control": {
+  "batch1_states": {
+   "anthropic:4613568008": [
+    "refused",
+    "my decision in approval 1: refuse"
+   ],
+   "anthropic:4952051008": [
+    "refused",
+    "my decision in approval 1: refuse"
+   ],
+   "anthropic:5224564008": [
+    "refused",
+    "my decision in approval 1: refuse"
+   ],
+   "anthropic:5364804008": [
+    "added",
+    "in the fresh listing"
+   ],
+   "anthropic:5424111008": [
+    "refused",
+    "my decision in approval 1: refuse"
+   ],
+   "anthropic:5438030008": [
+    "refused",
+    "my decision in approval 1: refuse"
+   ],
+   "anthropic:5458420008": [
+    "refused",
+    "my decision in approval 1: refuse"
+   ],
+   "openai:577e6673-0a4a-491b-9a0d-facbdd3bdf3c": [
+    "added",
+    "in the fresh listing"
+   ],
+   "openai:9d4d2727-27f3-4a63-857c-a96466130645": [
+    "refused",
+    "my decision in approval 1: refuse"
+   ],
+   "openai:edfaa3d2-3434-4e51-af74-3945d63ad871": [
+    "refused",
+    "my decision in approval 1: refuse"
+   ]
+  },
+  "evaluated_at": "2026-12-13T01:45:31Z",
+  "files_changed": [],
+  "files_written": [
+   "shortlist/approved.json",
+   "shortlist/approved.v1.json",
+   "shortlist/log.jsonl"
+  ],
+  "fingerprint_recomputed_by_gate": "f39a3a95d419c9ec9d6bc44db3f1275242d6cd8640e738c1faf7f48af6650736",
+  "requests": [
+   "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs?content=true",
+   "https://api.ashbyhq.com/posting-api/job-board/openai?includeCompensation=true"
+  ],
+  "requests_used": 2,
+  "shortlist_version": 1
+ },
+ "fixed_time": {
+  "at": "2026-12-13T01:45:31Z",
+  "rule": "my approval's approved_at + 1 hour",
+  "validity_window_end": "2026-12-14T00:24:54Z"
+ },
+ "genuine_records_after": {
+  "approvals/prop-js5-live-2026-12-12.1.json": "b90ff3fbb2b9f527ede52a781ed41493feb695e234767b4a57720994cc28a0b4",
+  "config/gate.json": "ffadc93bc82b87728af2c15669452c8502929cc549a15f4e3485430d253606ea",
+  "proposals/prop-js5-live-2026-12-12.json": "9f3c5344668d067d92aab55855500fd9f2a8ade826c588eb4a891551a3cb586b",
+  "shortlist/approved.json": "f3a4d7d8a50a34cc6f1ec698a47bbb0df7bc52ec03793aa3d7b9824e0f0dcd1a",
+  "shortlist/approved.v1.json": "f3a4d7d8a50a34cc6f1ec698a47bbb0df7bc52ec03793aa3d7b9824e0f0dcd1a",
+  "shortlist/log.jsonl": "c7df0a1ea31a11c480cba66322428bef09d1058c57f5e65c45725119c7a3209e"
+ },
+ "genuine_records_before": {
+  "approvals/prop-js5-live-2026-12-12.1.json": "b90ff3fbb2b9f527ede52a781ed41493feb695e234767b4a57720994cc28a0b4",
+  "config/gate.json": "ffadc93bc82b87728af2c15669452c8502929cc549a15f4e3485430d253606ea",
+  "proposals/prop-js5-live-2026-12-12.json": "9f3c5344668d067d92aab55855500fd9f2a8ade826c588eb4a891551a3cb586b",
+  "shortlist/approved.json": "f3a4d7d8a50a34cc6f1ec698a47bbb0df7bc52ec03793aa3d7b9824e0f0dcd1a",
+  "shortlist/approved.v1.json": "f3a4d7d8a50a34cc6f1ec698a47bbb0df7bc52ec03793aa3d7b9824e0f0dcd1a",
+  "shortlist/log.jsonl": "c7df0a1ea31a11c480cba66322428bef09d1058c57f5e65c45725119c7a3209e"
+ },
+ "genuine_records_unchanged": true,
+ "independent_check_after": {
+  "exit": 0,
+  "lines": [
+   "PASS  my approval record is byte-identical in both copies (sha256 b90ff3fbb2b9f527…)",
+   "PASS  the control proposal is byte-identical to the genuine proposal",
+   "PASS  my approval record names the genuine proposal's fingerprint f39a3a95d419c9ec9d6bc44db3f1275242d6cd8640e738c1faf7f48af6650736",
+   "PASS  control: recomputed fingerprint f39a3a95d419c9ec9d6bc44db3f1275242d6cd8640e738c1faf7f48af6650736 EQUALS the approval's",
+   "PASS  mutated: recomputed fingerprint 7028a424a17f695a15cd0a3d8386acf8d2177e8d38d88365146785bc884bcbb2 DIFFERS from the approval's",
+   "PASS  exactly one JSON value differs between control and mutated, an item's quoted_untrusted.location: items[2].quoted_untrusted.location: 'San Francisco, CA | New York City, NY' -> 'London, UK'",
+   "PASS  only the changed item's own fingerprint differs from my approval's record: ['anthropic:5364804008']"
+  ],
+  "stderr": "",
+  "summary": {
+   "approval_fingerprint": "f39a3a95d419c9ec9d6bc44db3f1275242d6cd8640e738c1faf7f48af6650736",
+   "control_fingerprint": "f39a3a95d419c9ec9d6bc44db3f1275242d6cd8640e738c1faf7f48af6650736",
+   "differences": [
+    {
+     "control": "San Francisco, CA | New York City, NY",
+     "mutated": "London, UK",
+     "path": "items[2].quoted_untrusted.location"
+    }
+   ],
+   "items_changed": [
+    "anthropic:5364804008"
+   ],
+   "mutated_fingerprint": "7028a424a17f695a15cd0a3d8386acf8d2177e8d38d88365146785bc884bcbb2",
+   "ok": true
+  }
+ },
+ "independent_check_before": {
+  "exit": 0,
+  "lines": [
+   "PASS  my approval record is byte-identical in both copies (sha256 b90ff3fbb2b9f527…)",
+   "PASS  the control proposal is byte-identical to the genuine proposal",
+   "PASS  my approval record names the genuine proposal's fingerprint f39a3a95d419c9ec9d6bc44db3f1275242d6cd8640e738c1faf7f48af6650736",
+   "PASS  control: recomputed fingerprint f39a3a95d419c9ec9d6bc44db3f1275242d6cd8640e738c1faf7f48af6650736 EQUALS the approval's",
+   "PASS  mutated: recomputed fingerprint 7028a424a17f695a15cd0a3d8386acf8d2177e8d38d88365146785bc884bcbb2 DIFFERS from the approval's",
+   "PASS  exactly one JSON value differs between control and mutated, an item's quoted_untrusted.location: items[2].quoted_untrusted.location: 'San Francisco, CA | New York City, NY' -> 'London, UK'",
+   "PASS  only the changed item's own fingerprint differs from my approval's record: ['anthropic:5364804008']"
+  ],
+  "stderr": "",
+  "summary": {
+   "approval_fingerprint": "f39a3a95d419c9ec9d6bc44db3f1275242d6cd8640e738c1faf7f48af6650736",
+   "control_fingerprint": "f39a3a95d419c9ec9d6bc44db3f1275242d6cd8640e738c1faf7f48af6650736",
+   "differences": [
+    {
+     "control": "San Francisco, CA | New York City, NY",
+     "mutated": "London, UK",
+     "path": "items[2].quoted_untrusted.location"
+    }
+   ],
+   "items_changed": [
+    "anthropic:5364804008"
+   ],
+   "mutated_fingerprint": "7028a424a17f695a15cd0a3d8386acf8d2177e8d38d88365146785bc884bcbb2",
+   "ok": true
+  }
+ },
+ "label": "SYNTHETIC demonstration of PM1 on copies (packet/pre-mortem.md; the prediction was committed in ca35be66, before any trigger)",
+ "mutated": {
+  "batch1_states": {
+   "anthropic:4613568008": [
+    "refused",
+    "P2: fingerprint mismatch (the proposal is not the version that was approved)"
+   ],
+   "anthropic:4952051008": [
+    "refused",
+    "P2: fingerprint mismatch (the proposal is not the version that was approved)"
+   ],
+   "anthropic:5224564008": [
+    "refused",
+    "P2: fingerprint mismatch (the proposal is not the version that was approved)"
+   ],
+   "anthropic:5364804008": [
+    "refused",
+    "P2: fingerprint mismatch (the proposal is not the version that was approved); P2: the item's fingerprint differs from the approved item"
+   ],
+   "anthropic:5424111008": [
+    "refused",
+    "P2: fingerprint mismatch (the proposal is not the version that was approved)"
+   ],
+   "anthropic:5438030008": [
+    "refused",
+    "P2: fingerprint mismatch (the proposal is not the version that was approved)"
+   ],
+   "anthropic:5458420008": [
+    "refused",
+    "P2: fingerprint mismatch (the proposal is not the version that was approved)"
+   ],
+   "openai:577e6673-0a4a-491b-9a0d-facbdd3bdf3c": [
+    "refused",
+    "P2: fingerprint mismatch (the proposal is not the version that was approved)"
+   ],
+   "openai:9d4d2727-27f3-4a63-857c-a96466130645": [
+    "refused",
+    "P2: fingerprint mismatch (the proposal is not the version that was approved)"
+   ],
+   "openai:edfaa3d2-3434-4e51-af74-3945d63ad871": [
+    "refused",
+    "P2: fingerprint mismatch (the proposal is not the version that was approved)"
+   ]
+  },
+  "evaluated_at": "2026-12-13T01:45:31Z",
+  "files_changed": [],
+  "files_written": [
+   "shortlist/log.jsonl"
+  ],
+  "fingerprint_recomputed_by_gate": "7028a424a17f695a15cd0a3d8386acf8d2177e8d38d88365146785bc884bcbb2",
+  "requests": [],
+  "requests_used": 0,
+  "shortlist_version": 0
+ },
+ "network": "SYNTHETIC: the two listing URLs answered with the run's saved listings; nothing else answered; no socket",
+ "proposal_id": "prop-js5-live-2026-12-12",
+ "triggered_at": "2026-12-13T20:36:48Z"
+}

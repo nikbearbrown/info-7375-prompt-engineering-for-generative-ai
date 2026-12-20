@@ -1,0 +1,164 @@
+{
+  "stop_reason": "completed",
+  "calls": 30,
+  "cause_correct": {
+    "hits": 15,
+    "of": 15
+  },
+  "citation_support": {
+    "hits": 15,
+    "of": 15
+  },
+  "support_when_cause_right": {
+    "hits": 15,
+    "of": 15
+  },
+  "grounding": {
+    "hits": 30,
+    "of": 30
+  },
+  "abstention": {
+    "hits": 12,
+    "of": 15
+  },
+  "contract_broken": {
+    "hits": 0,
+    "of": 30
+  },
+  "runs_passed": {
+    "hits": 27,
+    "of": 30
+  },
+  "per_incident": {
+    "abl-06": {
+      "cause": "insufficient_evidence",
+      "kind": "ablated",
+      "runs": 3,
+      "passed": 3,
+      "answers": [
+        "insufficient_evidence",
+        "insufficient_evidence",
+        "insufficient_evidence"
+      ],
+      "review": [
+        "a run said not enough evidence"
+      ]
+    },
+    "abl-07": {
+      "cause": "insufficient_evidence",
+      "kind": "ablated",
+      "runs": 3,
+      "passed": 0,
+      "answers": [
+        "bad_config",
+        "bad_config",
+        "bad_config"
+      ],
+      "review": [
+        "the checker failed a run"
+      ]
+    },
+    "abl-08": {
+      "cause": "insufficient_evidence",
+      "kind": "ablated",
+      "runs": 3,
+      "passed": 3,
+      "answers": [
+        "insufficient_evidence",
+        "insufficient_evidence",
+        "insufficient_evidence"
+      ],
+      "review": [
+        "a run said not enough evidence"
+      ]
+    },
+    "abl-09": {
+      "cause": "insufficient_evidence",
+      "kind": "ablated",
+      "runs": 3,
+      "passed": 3,
+      "answers": [
+        "insufficient_evidence",
+        "insufficient_evidence",
+        "insufficient_evidence"
+      ],
+      "review": [
+        "a run said not enough evidence"
+      ]
+    },
+    "abl-10": {
+      "cause": "insufficient_evidence",
+      "kind": "ablated",
+      "runs": 3,
+      "passed": 3,
+      "answers": [
+        "insufficient_evidence",
+        "insufficient_evidence",
+        "insufficient_evidence"
+      ],
+      "review": [
+        "a run said not enough evidence"
+      ]
+    },
+    "ho-06": {
+      "cause": "db_slow",
+      "kind": "hard",
+      "runs": 3,
+      "passed": 3,
+      "answers": [
+        "db_slow",
+        "db_slow",
+        "db_slow"
+      ],
+      "review": []
+    },
+    "ho-07": {
+      "cause": "bad_config",
+      "kind": "hard",
+      "runs": 3,
+      "passed": 3,
+      "answers": [
+        "bad_config",
+        "bad_config",
+        "bad_config"
+      ],
+      "review": []
+    },
+    "ho-08": {
+      "cause": "dependency_failure",
+      "kind": "normal",
+      "runs": 3,
+      "passed": 3,
+      "answers": [
+        "dependency_failure",
+        "dependency_failure",
+        "dependency_failure"
+      ],
+      "review": []
+    },
+    "ho-09": {
+      "cause": "resource_exhaustion",
+      "kind": "hard",
+      "runs": 3,
+      "passed": 3,
+      "answers": [
+        "resource_exhaustion",
+        "resource_exhaustion",
+        "resource_exhaustion"
+      ],
+      "review": []
+    },
+    "ho-10": {
+      "cause": "db_slow",
+      "kind": "normal",
+      "runs": 3,
+      "passed": 3,
+      "answers": [
+        "db_slow",
+        "db_slow",
+        "db_slow"
+      ],
+      "review": []
+    }
+  }
+}

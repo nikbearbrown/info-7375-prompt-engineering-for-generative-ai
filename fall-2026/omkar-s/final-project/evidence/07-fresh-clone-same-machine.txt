@@ -1,0 +1,16 @@
+# Fresh-clone check by Claude Code, 2026-12-18 04:57 EST, commit 1c1d759.
+# Category: FIXTURE OUTPUT. Same machine as development (Node already installed) — NOT a clean machine and NOT the stranger run.
+$ npm ci
+
+found 0 vulnerabilities
+$ npm test
+ Test Files  6 passed (6)
+      Tests  55 passed (55)
+$ npm run agent -- --mailbox fixtures/dev
+model: ScriptedModel (normal) — fixture output, not a live LLM
+stop: step_budget   steps: 20/20   simulated tokens: 4360/8000
+outcomes so far: {"reply_drafted":6,"flagged_no_reply":3}   remaining: 11
+pending drafts awaiting the gate: 6
+reconciliation: OK {"ok":true,"inboxCount":20,"accounted":9,"unaccounted":[],"outboxWithoutApproval":[]}
+logs: runs/2026-12-18T09-57-15-314Z/   state: state/state.json
+budget reached — run the same command again to resume.

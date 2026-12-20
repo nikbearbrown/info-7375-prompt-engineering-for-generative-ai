@@ -1,0 +1,1033 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chapter 13: Evaluation and approval gates</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<style>
+:root{
+  --nu-red:#C8102E;--nu-black:#000000;--nu-white:#FFFFFF;--nu-gold:#A4804A;
+  --nu-red-hover:#A50C25;--nu-red-press:#870A1F;--nu-red-tint:#FBE7EA;
+  --nu-neutral-1:#E3E3E3;--nu-neutral-2:#C4C4C4;--nu-neutral-3:#909090;--nu-neutral-4:#787878;
+  --nu-neutral-5:#545454;--nu-neutral-6:#404040;--nu-neutral-7:#2D2926;--nu-neutral-8:#1A1A1A;
+  --diagram-ink:#2A1A0E;--panel-subtle:#F6F6F6;
+  --font-sans:"Lato",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  --font-mono:ui-monospace,"JetBrains Mono","SF Mono",Menlo,monospace;
+  --pad-x:120px;
+  /* page chrome tokens (slides themselves keep the fixed deck palette) */
+  --surround:#E3E3E3;--chrome-bg:rgba(26,26,26,.92);--chrome-fg:#FFFFFF;--chrome-muted:#C4C4C4;
+  --notes-bg:#F6F6F6;--notes-fg:#2D2926;--notes-muted:#545454;--notes-rule:#E3E3E3;
+  --ov-bg:rgba(227,227,227,.97);--ov-fg:#000000;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --surround:#000000;--notes-bg:#1A1A1A;--notes-fg:#E3E3E3;--notes-muted:#C4C4C4;--notes-rule:#404040;
+    --ov-bg:rgba(10,10,10,.97);--ov-fg:#FFFFFF;
+  }
+}
+:root[data-theme="dark"]{
+  --surround:#000000;--notes-bg:#1A1A1A;--notes-fg:#E3E3E3;--notes-muted:#C4C4C4;--notes-rule:#404040;
+  --ov-bg:rgba(10,10,10,.97);--ov-fg:#FFFFFF;
+}
+html{height:100%;background:var(--surround);scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;height:100%;background:var(--surround);font-family:var(--font-sans);display:flex;flex-direction:column;overflow:hidden;-webkit-font-smoothing:antialiased}
+*,*::before,*::after{box-sizing:border-box}
+#viewport{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;touch-action:pan-y}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+
+/* ---------- slides ---------- */
+.slide{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;display:none;flex-direction:column;font-family:var(--font-sans);background:var(--nu-white)}
+.slide.active{display:flex}
+.slide .notes{display:none}
+.rule{position:absolute;top:0;left:0;right:0;height:8px;background:var(--nu-red)}
+.k-open{background:var(--nu-black);padding:120px var(--pad-x);justify-content:flex-end}
+.k-open .rule{height:10px}
+.k-intro{background:var(--nu-black);padding:120px var(--pad-x);justify-content:center}
+.k-close{background:var(--nu-black);padding:120px var(--pad-x);justify-content:center}
+.k-section{background:var(--nu-red);padding:110px var(--pad-x);justify-content:center}
+.k-text{padding:96px var(--pad-x)}
+.k-chart{padding:64px var(--pad-x) 56px}
+.k-diagram{padding:72px var(--pad-x) 56px}
+
+.eyebrow{color:var(--nu-red);font-size:22px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;line-height:1.2;margin:24px 0 28px}
+.k-chart .eyebrow{margin:24px 0 20px}
+.k-diagram .eyebrow{margin:16px 0 20px}
+.k-open .eyebrow,.k-intro .eyebrow{font-size:24px;letter-spacing:.18em;margin:0 0 36px}
+.k-section .eyebrow{color:var(--nu-white);opacity:.78;font-size:26px;letter-spacing:.2em;margin:0 0 40px}
+
+.t-open{color:var(--nu-white);font-size:104px;font-weight:400;line-height:1;letter-spacing:-.02em;margin:0;max-width:1560px}
+.bar-open{width:120px;height:8px;background:var(--nu-red);margin:48px 0 40px}
+.sub-open{color:var(--nu-neutral-2);font-size:38px;line-height:1.3;margin:0;max-width:1480px}
+
+.t-intro{color:var(--nu-white);font-size:72px;font-weight:400;line-height:1.1;letter-spacing:-.01em;margin:0;max-width:1560px}
+.p-intro{color:var(--nu-neutral-2);font-size:30px;line-height:1.4;margin:56px 0 0;max-width:1300px}
+
+.t-section{color:var(--nu-white);font-size:108px;font-weight:400;line-height:1;letter-spacing:-.02em;margin:0;max-width:1560px}
+.sub-section{color:var(--nu-white);opacity:.92;font-size:34px;line-height:1.3;margin:48px 0 0;max-width:1480px}
+
+.t-close{color:var(--nu-white);font-size:84px;font-weight:400;line-height:1.04;letter-spacing:-.02em;margin:0;max-width:1560px}
+.p-close{color:var(--nu-neutral-2);font-size:30px;line-height:1.4;margin:64px 0 0;max-width:1300px}
+
+.t-text{color:var(--nu-black);font-size:66px;font-weight:400;line-height:1.04;letter-spacing:-.01em;margin:0;max-width:1560px}
+.bar{width:88px;height:6px;background:var(--nu-red);margin:40px 0 72px}
+.bullets{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:26px;max-width:1480px}
+.bullets li{position:relative;padding-left:36px;color:var(--nu-neutral-7);font-size:31px;line-height:1.42}
+.bullets li::before{content:"";position:absolute;left:0;top:15px;width:14px;height:14px;background:var(--nu-red)}
+.bullets strong,.p-text strong{font-weight:700;color:var(--nu-black)}
+
+.t-fig{color:var(--nu-black);font-size:50px;font-weight:400;line-height:1.04;letter-spacing:-.01em;margin:0 0 48px;max-width:1560px}
+.k-diagram .t-fig{margin:0 0 40px}
+.caption{color:var(--nu-neutral-5);font-size:24px;line-height:1.36;margin:20px 0 0;max-width:1480px}
+.k-diagram .caption{margin:24px 0 0}
+.chart{display:block;width:1480px;height:600px;overflow:visible}
+.dg{display:block;width:1400px;height:auto;max-height:720px;overflow:visible}
+
+/* ---------- svg type ---------- */
+.slide svg text{font-family:var(--font-sans);fill:var(--diagram-ink)}
+.tick text{font-family:var(--font-mono)!important;font-size:17px;fill:var(--nu-neutral-5)!important}
+.tick line{stroke:var(--nu-neutral-1)}
+.domain{display:none}
+.axis-label{font-size:19px;fill:var(--nu-neutral-5)!important}
+.ann{font-size:21px}
+.cat{font-size:24px;font-weight:700}
+.val{font-family:var(--font-mono)!important;font-size:30px;font-weight:700}
+.mono{font-family:var(--font-mono)!important}
+.pre{white-space:pre}
+.fn{font-family:var(--font-mono)!important;font-size:24px;font-weight:700}
+.lbl{font-size:20px;font-weight:700;letter-spacing:1.5px}
+.lbl-s{font-size:18px;font-weight:700;letter-spacing:1.5px}
+.col{font-size:32px}
+.cardt{font-size:32px}
+.body{font-size:24px}
+.body-s{font-size:22px}
+.cap27{font-size:27px;font-weight:700}
+.panel{fill:var(--nu-white);stroke:var(--diagram-ink);stroke-width:1.5}
+.panel-q{fill:var(--panel-subtle);stroke:var(--diagram-ink);stroke-width:1.5}
+.hot{fill:var(--nu-red-tint);stroke:var(--nu-red);stroke-width:2}
+.ink-line{stroke:var(--diagram-ink);stroke-width:2;fill:none}
+.hair{stroke:var(--nu-neutral-1);stroke-width:1.5}
+.arrow{stroke:var(--nu-red);stroke-width:3;fill:none}
+.arrow-ink{stroke:var(--diagram-ink);stroke-width:2.5;fill:none}
+.head{fill:var(--nu-red)}
+.head-ink{fill:var(--diagram-ink)}
+.slide svg .redtext{fill:var(--nu-red)}
+.slide svg .grey{fill:var(--nu-neutral-5)}
+
+/* ---------- entrance (rise-and-fade, three groups) ---------- */
+.slide.play .e1,.slide.play .e2,.slide.play .e3{animation:rise 550ms cubic-bezier(.4,0,.2,1) both}
+.slide.play .e2{animation-delay:120ms}
+.slide.play .e3{animation-delay:240ms}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){
+  .slide.play .e1,.slide.play .e2,.slide.play .e3{animation:none}
+}
+
+/* ---------- presentation chrome (subordinate) ---------- */
+#chrome{position:absolute;right:16px;bottom:16px;display:flex;align-items:center;gap:2px;background:var(--chrome-bg);color:var(--chrome-fg);padding:4px;opacity:.38;transition:opacity 200ms ease;z-index:5}
+#chrome:hover,#chrome:focus-within,body.awake #chrome{opacity:1}
+body.presenting #chrome{opacity:0}
+body.presenting.awake #chrome,body.presenting #chrome:focus-within{opacity:1}
+#chrome button{appearance:none;border:0;border-radius:0;background:transparent;color:var(--chrome-fg);font:700 14px/1 var(--font-sans);letter-spacing:.02em;padding:10px 12px;cursor:pointer;min-height:36px}
+#chrome button:hover{background:var(--nu-neutral-6)}
+#chrome button[aria-pressed="true"]{box-shadow:inset 0 -3px 0 var(--nu-red)}
+#chrome .nav{font-size:20px;padding:6px 14px}
+#counter{font:400 14px/1 var(--font-mono);color:var(--chrome-muted);padding:0 10px;min-width:74px;text-align:center}
+#chrome .sep{width:1px;height:20px;background:var(--nu-neutral-6);margin:0 4px}
+button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--nu-red);outline-offset:2px}
+#d3warn{position:absolute;left:16px;bottom:16px;background:var(--nu-red);color:#fff;font:700 14px/1.3 var(--font-sans);padding:10px 14px;z-index:6}
+
+#notes{flex:0 0 auto;height:30vh;min-height:150px;max-height:340px;overflow:auto;background:var(--notes-bg);color:var(--notes-fg);border-top:4px solid var(--nu-red);padding:16px 28px 22px;font:400 17px/1.55 var(--font-sans)}
+#notes[hidden]{display:none}
+#notes .nh{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;border-bottom:1px solid var(--notes-rule);padding-bottom:10px;margin-bottom:12px}
+#n-num{font:700 13px/1 var(--font-mono);color:var(--nu-red)}
+#n-title{font-weight:700;font-size:17px}
+#n-next{margin-left:auto;color:var(--notes-muted);font-size:14px}
+#n-body p{margin:0 0 10px;max-width:1100px}
+#n-body .why{border-left:3px solid var(--nu-red);padding-left:12px}
+#n-body .flag{color:var(--notes-muted);font-size:15px}
+
+#overview{position:fixed;inset:0;z-index:10;background:var(--ov-bg);color:var(--ov-fg);overflow:auto;padding:calc(24px + env(safe-area-inset-top,0px)) 28px calc(32px + env(safe-area-inset-bottom,0px))}
+#overview[hidden]{display:none}
+#overview .ovh{display:flex;align-items:center;justify-content:space-between;margin:0 0 18px}
+#overview h2{font:400 26px/1.1 var(--font-sans);margin:0}
+#ov-close{appearance:none;border:1px solid currentColor;border-radius:0;background:transparent;color:inherit;font:700 14px/1 var(--font-sans);padding:10px 14px;cursor:pointer}
+#ov-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+#ov-grid button{appearance:none;border:1px solid var(--nu-neutral-2);border-radius:0;width:100%;aspect-ratio:16/9;padding:12px 14px;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;font-family:var(--font-sans);position:relative;overflow:hidden}
+#ov-grid button .n{font:400 12px/1 var(--font-mono);opacity:.8}
+#ov-grid button .t{font-size:14px;line-height:1.25}
+#ov-grid button.kw{background:#fff;color:#000}
+#ov-grid button.kw::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--nu-red)}
+#ov-grid button.kb{background:#000;color:#fff;border-color:#000}
+#ov-grid button.kr{background:var(--nu-red);color:#fff;border-color:var(--nu-red)}
+#ov-grid button[aria-current="true"]{outline:3px solid var(--nu-red);outline-offset:3px}
+#ov-grid button.kr[aria-current="true"]{outline-color:var(--ov-fg)}
+
+/* ---------- print: every slide, final state ---------- */
+@media print{
+  @page{size:1920px 1080px;margin:0}
+  :root{padding:0}
+  html,body{height:auto;overflow:visible;background:#fff;display:block}
+  #viewport{overflow:visible;height:auto}
+  #stage{position:static;transform:none!important;width:1920px;height:auto}
+  .slide{display:flex!important;position:relative;break-after:page;page-break-after:always}
+  #chrome,#notes,#overview,#d3warn{display:none!important}
+  .slide .e1,.slide .e2,.slide .e3{animation:none!important;opacity:1!important;transform:none!important}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div id="viewport">
+<main id="stage" aria-roledescription="slide deck" aria-label="Chapter 13: Evaluation and approval gates">
+<!-- 1 · Opening -->
+<section class="slide k-open" data-title="Evaluation and approval gates" aria-label="Opening">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 13 · What a yes is a yes to</p>
+  <h1 class="t-open e1">Evaluation and approval gates</h1>
+  <div class="bar-open e2"></div>
+  <p class="sub-open e3">An approval can survive after the thing it approved has disappeared.</p>
+  <aside class="notes"><p>Each chapter so far has had students write a gate before Claude ran. This one takes the gate apart, because it's the artifact where the three jobs meet. Evaluation produces evidence about a proposal. Authorization records a responsible decision about that exact proposal. Automated checks can prepare the decision; a fingerprint can prevent unnoticed content drift. Neither performs the human judgment hidden inside the word approve.</p></aside>
+</section>
+
+<!-- 2 · Intro -->
+<section class="slide k-intro" data-title="A yes that outlived its object" aria-label="Introduction">
+  <p class="eyebrow e1">A reviewer, a button, a name, a timestamp</p>
+  <p class="t-intro e1">She reads the evidence for writing report.md and approves. Later the target becomes “elsewhere.”</p>
+  <p class="p-intro e2">If the system kept only a generic yes, the old decision now reads as permission for an action she never saw. Every step of the recipe was followed.</p>
+  <aside class="notes"><p>Before inspecting the mechanism, have students predict four outcomes: Will changing dictionary key order change the fingerprint? Will changing only the target? Will an approval with the right fingerprint but no approver name pass? Does a matching fingerprint prove a particular human approved?</p></aside>
+</section>
+
+<!-- 3 · Binding -->
+<section class="slide k-chart" data-title="Approval binds to one proposal fingerprint" aria-label="Animated chart: content binding">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 13 · Figure 13.2</p>
+  <h2 class="t-fig e1">Change one field and the old decision stops matching. Reorder the keys and nothing changes.</h2>
+  <svg class="chart" data-viz="bind" viewBox="0 0 1480 600" role="img" aria-labelledby="v3t v3d">
+    <title id="v3t">A proposal's fingerprint, a simulated decision, and two later proposals checked against it</title>
+    <desc id="v3d">The six-field proposal to write report.md is serialized with sorted keys and compact separators and hashed to a SHA-256 fingerprint beginning 1dffb307. A simulated decision records approved True, approver simulated-reviewer, and that fingerprint. The same proposal with keys in reverse insertion order gets the same fingerprint and the decision still matches. A copy with the target changed to elsewhere gets a fingerprint beginning a904a3cd, and the old decision no longer matches. This demonstrates content binding, not a person's consent, identity, authority or comprehension.</desc>
+  </svg>
+  <p class="caption e3">SHA-256 computed in the browser; the digests equal Python 3.12.3's. The decision is a fixture, labeled as one.</p>
+  <aside class="notes"><p>The system doesn't ask whether “elsewhere” is similar, safer, or probably what the reviewer meant. A changed target creates a new decision object, and the reviewer must see it and decide again. Reordering keys is a representation change, not a proposal change; a gate should avoid demanding new approval for irrelevant formatting while reliably detecting consequential change.</p><p class="why"><strong>Why this moves:</strong> the decision is recorded once, then each later proposal is hashed and compared against it. The audience sees the reordered proposal arrive at the same digest by a different route, and the changed target arrive at a different one.</p></aside>
+</section>
+
+<!-- 4 · Three jobs -->
+<section class="slide k-text" data-title="The three jobs meet at the gate" aria-label="Three jobs">
+  <div class="rule"></div>
+  <div class="e1"><p class="eyebrow">Chapter 13 · Three jobs, one gate</p><h2 class="t-text">What, exactly, is a yes a yes to, and who was in a position to give it?</h2><div class="bar"></div></div>
+  <ul class="bullets">
+    <li class="e2"><strong>Conduct:</strong> decide what the gate evaluates, covers, and refuses before anything is approved.</li>
+    <li class="e2"><strong>Check:</strong> ask whether an approval can still be true after the thing approved has changed, and what the record leaves out.</li>
+    <li class="e3"><strong>Drive:</strong> Claude assembles, evaluates, and highlights the diff in seconds. <strong>The yes, the no, and the attention behind them are a person's.</strong></li>
+  </ul>
+  <aside class="notes"><p>The fixture demonstrates content binding. It doesn't demonstrate a real person's consent, the approver's identity, their authority, their comprehension, or the proposal's safety.</p></aside>
+</section>
+
+<!-- 5 · Section -->
+<section class="slide k-section" data-title="A gate is not a button" aria-label="Section: a gate is not a button">
+  <p class="eyebrow e1">The request</p>
+  <h2 class="t-section e1">A gate is not a button</h2>
+  <p class="sub-section e2">“Allow?” moves the whole decision onto the reviewer at the moment of interruption, without the context to carry it.</p>
+  <aside class="notes"><p>Allow what action? Against which target? For what purpose? With which foreseeable effects? On what evidence? How can it be undone?</p></aside>
+</section>
+
+<!-- 6 · Six fields -->
+<section class="slide k-diagram" data-title="An approval request expands into reviewable fields" aria-label="Diagram: the six fields">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 13 · Figure 13.1</p>
+  <h2 class="t-fig e1">Six fields a reviewer can't decide without. Five questions they still don't answer.</h2>
+  <svg class="dg e2" viewBox="0 0 1400 560" role="img" aria-labelledby="c6t c6d">
+    <title id="c6t">The six proposal fields and the separate questions of identity, authority, expiry, revocation and capacity</title>
+    <desc id="c6d">action: what operation will occur, overwrite one local Markdown file rather than update. target: the resolved object, path, account, environment or recipient. reason: ties the action to the task, not just to capability. effects: anticipated changes, external and irreversible included. evidence: checks that support proceeding. rollback: how recovery works, admitting when it's partial or impossible. Separate from all six, highlighted: identity, authority, expiry, revocation and reviewer capacity, which the fields don't answer.</desc>
+    <g class="body-s">
+      <g transform="translate(0,0)"><rect class="panel" width="440" height="110"/><text class="mono" style="font-size:20px;font-weight:700" x="22" y="40">action</text><text><tspan x="22" y="72">“Overwrite one local Markdown file,”</tspan><tspan x="22" y="96">not “update”</tspan></text></g>
+      <g transform="translate(480,0)"><rect class="panel" width="440" height="110"/><text class="mono" style="font-size:20px;font-weight:700" x="22" y="40">target</text><text><tspan x="22" y="72">The resolved path, account, environment,</tspan><tspan x="22" y="96">or recipient, not a display name</tspan></text></g>
+      <g transform="translate(960,0)"><rect class="panel" width="440" height="110"/><text class="mono" style="font-size:20px;font-weight:700" x="22" y="40">reason</text><text><tspan x="22" y="72">Ties the action to the task, not merely</tspan><tspan x="22" y="96">to what the tool can do</tspan></text></g>
+      <g transform="translate(0,130)"><rect class="panel" width="440" height="110"/><text class="mono" style="font-size:20px;font-weight:700" x="22" y="40">effects</text><text><tspan x="22" y="72">Anticipated changes, including external</tspan><tspan x="22" y="96">and irreversible ones</tspan></text></g>
+      <g transform="translate(480,130)"><rect class="panel" width="440" height="110"/><text class="mono" style="font-size:20px;font-weight:700" x="22" y="40">evidence</text><text><tspan x="22" y="72">Checks that support proceeding, linked</tspan><tspan x="22" y="96">to their artifacts</tspan></text></g>
+      <g transform="translate(960,130)"><rect class="panel" width="440" height="110"/><text class="mono" style="font-size:20px;font-weight:700" x="22" y="40">rollback</text><text><tspan x="22" y="72">How recovery works, admitting when</tspan><tspan x="22" y="96">it's partial or impossible</tspan></text></g>
+    </g>
+    <text class="lbl-s" x="0" y="296">STILL SEPARATE QUESTIONS</text>
+    <g transform="translate(0,312)">
+      <rect class="hot" width="1400" height="100"/>
+      <text class="cardt redtext" style="font-size:26px" x="28" y="44">identity</text><text class="cardt redtext" style="font-size:26px" x="300" y="44">authority</text><text class="cardt redtext" style="font-size:26px" x="580" y="44">expiry</text><text class="cardt redtext" style="font-size:26px" x="820" y="44">revocation</text><text class="cardt redtext" style="font-size:26px" x="1110" y="44">capacity</text>
+      <text class="body-s" x="28" y="78">who decided</text><text class="body-s" x="300" y="78">may they decide this</text><text class="body-s" x="580" y="78">until when</text><text class="body-s" x="820" y="78">withdrawn since</text><text class="body-s" x="1110" y="78">had time to read it</text>
+    </g>
+    <text class="body" x="0" y="470">Filling every field is structural validity. Six fluent, meaningless strings pass the current precondition.</text>
+    <text class="body-s grey" x="0" y="508">The error message says “meaningful.” The code checks only that each value is truthy. Human and domain evaluation still matter.</text>
+  </svg>
+  <p class="caption e3">A minimum teaching contract, not a universal governance schema.</p>
+  <aside class="notes"><p>Claude is good at the drafting: given a plan and current state, it fills the six fields quickly and says which it couldn't. But it holds only what's in its context. Whether the action is what will physically happen, whether report.md resolves to the object you mean, and whether the effects are complete are checks against the world, and they're the reviewer's.</p></aside>
+</section>
+
+<!-- 7 · Section -->
+<section class="slide k-section" data-title="Evaluation comes before authorization" aria-label="Section: evaluation">
+  <p class="eyebrow e1">Two questions, one screen</p>
+  <h2 class="t-section e1">Evaluation comes before authorization</h2>
+  <p class="sub-section e2">Evaluation produces evidence. Authorization spends it. The merge is where gates go soft.</p>
+  <aside class="notes"><p>Decide what would count as evidence against the proposal before you look at the evidence for it. If cases were picked after observing the implementation, and expected answers adjusted until everything passed, the set records accommodation, not evaluation.</p></aside>
+</section>
+
+<!-- 8 · Instruments -->
+<section class="slide k-diagram" data-title="Every instrument has a scope, and none returns a decision" aria-label="Diagram: evaluation instruments">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 13 · Evidence with scope</p>
+  <h2 class="t-fig e1">Claude can run every instrument. None of them returns a decision.</h2>
+  <svg class="dg e2" viewBox="0 0 1400 560" role="img" aria-labelledby="c8t c8d">
+    <title id="c8t">Three evaluation instruments, their scope, and metrics that pull against each other</title>
+    <desc id="c8d">A test suite evaluates selected behavior; it can't decide whether a destructive change is worth making. A policy checker flags an unapproved directory; it can't say whether an exception serves the affected people. A model grader scores against a rubric; its score is evidence with scope and failure modes, and two graders sharing a prompt assumption can agree and be wrong together. Highlighted: metrics that pull against each other: task success up while invalid action rate rises; reviewer burden down because the gate hides detail; time-to-approval faster because reviewers click reflexively.</desc>
+    <text class="lbl-s" x="0" y="26">INSTRUMENT</text><text class="lbl-s" x="300" y="26">CAN EVALUATE</text><text class="lbl-s" x="820" y="26">CAN'T DECIDE</text>
+    <line class="ink-line" x1="0" y1="42" x2="1400" y2="42" style="stroke-width:1.5"/>
+    <g class="body-s">
+      <text class="cap27" x="0" y="96">Test suite</text><text x="300" y="96">Selected behavior, on selected inputs</text><text x="820" y="96">Whether a destructive change is worth making</text>
+      <text class="cap27" x="0" y="176">Policy checker</text><text x="300" y="176">That a path is in an unapproved directory</text><text x="820" y="176">Whether an exception serves the affected people</text>
+      <text class="cap27" x="0" y="256">Model grader</text><text><tspan x="300" y="248">A score against a rubric: evidence</tspan><tspan x="300" y="274">with scope and failure modes</tspan></text><text><tspan x="820" y="248">Whether to proceed. Two graders sharing a</tspan><tspan x="820" y="274">prompt assumption agree and are wrong together.</tspan></text>
+    </g>
+    <g><line class="hair" x1="0" y1="130" x2="1400" y2="130"/><line class="hair" x1="0" y1="210" x2="1400" y2="210"/><line class="hair" x1="0" y1="298" x2="1400" y2="298"/></g>
+    <rect class="hot" x="0" y="326" width="1400" height="160"/>
+    <text class="lbl redtext" x="32" y="366">METRICS THAT CAN PULL AGAINST EACH OTHER</text>
+    <text class="body-s"><tspan x="32" y="402">Task success rises while the invalid-action rate rises with it.</tspan><tspan x="32" y="432">Reviewer burden falls because the gate hides detail, while informed decisions get worse.</tspan><tspan x="32" y="462">Time-to-approval improves because reviewers click reflexively.</tspan></text>
+    <text class="body" x="0" y="536">“Passed 20 cases” is uninterpretable until a reviewer can see which cases, and why they represent the intended use.</text>
+  </svg>
+  <p class="caption e3">At least one case should require refusal, or a system that always proceeds can look perfect.</p>
+  <aside class="notes"><p>Build evaluation sets around tasks, expected outcomes, refusal cases and boundary failures. Keep trials and transcripts, but distinguish them from outcomes: a tool trace showing a command ran isn't an observation that the intended state exists (Chapter 11's 42 and 99). Record exclusions: a set built from ordinary writes may say nothing about symlinks, permission errors, concurrent changes, private data, or malicious paths.</p></aside>
+</section>
+
+<!-- 9 · Section -->
+<section class="slide k-section" data-title="Canonical content and its fingerprint" aria-label="Section: fingerprinting">
+  <p class="eyebrow e1">Content identity</p>
+  <h2 class="t-section e1">Canonical content and its fingerprint</h2>
+  <p class="sub-section e2">What counts as the same proposal? The same bytes, the same meaning, the same resolved target? The reference answers: bytes, after one normalization.</p>
+  <aside class="notes"><p>fingerprint first checks the proposal: a non-dictionary fails; a missing or falsy required field fails. Extra fields don't fail: they become part of the serialized proposal and change its fingerprint. The six named fields are minimum requirements, not an exact-key schema.</p></aside>
+</section>
+<!-- 10 · Canonical serialization -->
+<section class="slide k-chart" data-title="Why serialization precedes the hash" aria-label="Animated chart: canonical serialization">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 13 · json.dumps(sort_keys=True, separators=(",", ":"))</p>
+  <h2 class="t-fig e1">Same content, different insertion order: different bytes until the keys are sorted</h2>
+  <svg class="chart" data-viz="canon" viewBox="0 0 1480 600" role="img" aria-labelledby="v10t v10d">
+    <title id="v10t">Two insertion orders of one proposal, serialized naively and canonically</title>
+    <desc id="v10d">The proposal built in field order and the same proposal built in reverse order serialize to different strings with Python's default json.dumps, and so to different SHA-256 digests. With sorted keys and compact separators both become one identical string, beginning with action, effects, evidence, and both hash to 1dffb307. The function canonicalizes key order and spacing for this JSON-compatible fixture; it is not universal canonical JSON.</desc>
+  </svg>
+  <p class="caption e3">Both serializations and all four digests computed in the browser; the canonical digest equals Python 3.12.3's.</p>
+  <aside class="notes"><p>JSON objects don't conceptually depend on insertion order, but Python dictionaries preserve one. The lesson's second test confirms that reversed item order leaves the digest unchanged. That's an observed property of the course function for its fixture, not a claim of universal canonical JSON: numbers, Unicode normalization, unsupported objects, duplicate keys in raw JSON, and cross-language serialization need more specification.</p><p>The digest is a compact content identity, not encryption, secrecy, a signature, or proof of authorship. Anyone can compute it; a matching digest says the record was written against this content and nothing about who wrote it.</p><p class="why"><strong>Why this moves:</strong> the naive strings appear first and visibly differ, with different digests; then the canonical step collapses them into one line and one digest. The normalization is shown as the thing that makes two representations into one identity.</p></aside>
+</section>
+
+<!-- 11 · Predicate -->
+<section class="slide k-diagram" data-title="The approval predicate binds content, and only content" aria-label="Diagram: the approved predicate and three bindings">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 13 · approved(proposal, decision)</p>
+  <h2 class="t-fig e1">A good seal on an envelope nobody opened</h2>
+  <svg class="dg e2" viewBox="0 0 1400 560" role="img" aria-labelledby="c11t c11d">
+    <title id="c11t">The approved predicate's conditions and the three things an approval can be bound to</title>
+    <desc id="c11d">The predicate requires a dictionary, approved exactly True, a nonblank string approver, and a recorded fingerprint equal to a fresh fingerprint of the current proposal. Read that as: this record has the required shape and content binding. Three bindings: content, the fingerprint ties the decision to the exact serialized proposal, and this code does it; scope and time, how long, how often, in which environment, code not yet written; person, highlighted, who decided with what authority having read what, which no code here does and no code can do alone.</desc>
+    <rect class="panel-q" x="0" y="0" width="720" height="250"/>
+    <g><text class="mono pre" style="font-size:19px" x="24" y="40">def approved(proposal, decision):</text><text class="mono pre" style="font-size:19px" x="24" y="76">    return (isinstance(decision, dict)</text><text class="mono pre" style="font-size:19px" x="24" y="108">        and decision.get("approved") is True</text>
+      <text class="mono pre" style="font-size:19px" x="24" y="140">        and isinstance(decision.get("approver"), str)</text><text class="mono pre" style="font-size:19px" x="24" y="172">        and bool(decision["approver"].strip())</text><text class="mono pre" style="font-size:19px;font-weight:700" x="24" y="204">        and decision.get("fingerprint")</text><text class="mono pre" style="font-size:19px;font-weight:700" x="24" y="234">            == fingerprint(proposal))</text></g>
+    <g class="body-s"><text class="lbl-s" x="760" y="40">READ IT AS</text><text><tspan x="760" y="74">“This decision record has the required</tspan><tspan x="760" y="100">shape and content binding.”</tspan></text>
+      <text class="lbl-s" x="760" y="150">NOT AS</text><text><tspan x="760" y="184">“A real, authorized human gave informed</tspan><tspan x="760" y="210">consent.” The string “human” in the test is fixture data.</tspan></text></g>
+    <text class="lbl-s" x="0" y="300">WHAT AN APPROVAL CAN BE BOUND TO</text>
+    <g transform="translate(0,316)"><rect class="panel" width="440" height="180"/><text class="lbl-s" x="24" y="38">CONTENT</text><text class="body-s"><tspan x="24" y="76">The exact serialized proposal.</tspan></text><text class="body-s" style="font-weight:700" x="24" y="146">This code does it.</text></g>
+    <g transform="translate(480,316)"><rect class="panel" width="440" height="180"/><text class="lbl-s" x="24" y="38">SCOPE AND TIME</text><text class="body-s"><tspan x="24" y="76">How long, how often, in which</tspan><tspan x="24" y="102">environment.</tspan></text><text class="body-s" style="font-weight:700" x="24" y="146">Code you haven't written yet.</text></g>
+    <g transform="translate(960,316)"><rect class="hot" width="440" height="180"/><text class="lbl-s redtext" x="24" y="38">PERSON</text><text class="body-s"><tspan x="24" y="76">Who decided, with what authority,</tspan><tspan x="24" y="102">having read what.</tspan></text><text class="body-s redtext" style="font-weight:700" x="24" y="146">No code here does it; none can alone.</text></g>
+    <text class="body-s grey" x="0" y="540">No login, signature, role registry, delegation rule, expiry, revocation list, decision id, or evidence that a person saw the proposal.</text>
+  </svg>
+  <p class="caption e3">The predicate exactly as the chapter prints it. A function called approved tempts us to repeat its Boolean as institutional fact.</p>
+  <aside class="notes"><p>Every condition has a narrow meaning. approved must be the exact Boolean True, not a truthy string like “yes.” The approver must be a nonblank string. The recorded fingerprint must equal a newly computed fingerprint of the proposal now under consideration.</p></aside>
+</section>
+
+<!-- 12 · Cases -->
+<section class="slide k-chart" data-title="Seven decisions, one predicate" aria-label="Chart: approved on seven cases">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 13 · The worked example, pushed</p>
+  <h2 class="t-fig e1">Which records pass, and what a pass would let you say</h2>
+  <svg class="chart" data-viz="cases" viewBox="0 0 1480 600" role="img" aria-labelledby="v12t v12d">
+    <title id="v12t">The approved predicate on seven proposal and decision pairs</title>
+    <desc id="v12d">The original proposal with its simulated decision: True. The same proposal with keys reversed: True. The target changed to elsewhere: False, fingerprint mismatch. An extra field environment production added after approval: False, because extra fields are fingerprinted. A blank approver: False. approved equal to the string yes: False, not exactly True. A decision with the right fingerprint and approver human: True, which supports only that a fixture record has the required shape.</desc>
+  </svg>
+  <p class="caption e3">Computed in the browser with the ports of fingerprint and approved; the results match Python 3.12.3.</p>
+  <aside class="notes"><p>A changed target and an added field both break the binding, which is what you want. The last row is the one to slow down on: a True from this predicate is a fixture contract passing, not a person approving.</p><p>Content binding is only as semantic as the representation. Two spellings of the same path hash differently; a target string can stay identical while the filesystem object it names changes. A high-stakes gate may bind resolved identifiers, immutable versions, or object hashes rather than friendly text.</p><p class="why"><strong>Why this moves:</strong> each case's checks resolve one at a time and the row stops at the first condition that fails, so the audience sees which condition caught which change.</p></aside>
+</section>
+
+<!-- 13 · Evidence table -->
+<section class="slide k-diagram" data-title="No row supports “a person reviewed this”" aria-label="Diagram: supported and unsupported conclusions">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 13 · The sign-off standard for this chapter</p>
+  <h2 class="t-fig e1">A fingerprint shows a record was written against these bytes, not that anyone read them</h2>
+  <svg class="dg e2" viewBox="0 0 1400 520" role="img" aria-labelledby="c13t c13d">
+    <title id="c13t">Five observations with the conclusion each supports and one it doesn't</title>
+    <desc id="c13d">Six fields are truthy: the minimum shape passes, not that descriptions are adequate. Same data, reversed insertion: the course digest is order-insensitive, not that all JSON implementations agree. Target change, digest mismatch: the serialized proposal changed, not that the changed action is harmful. Decision matches the original digest: the record binds to original content, not that a named person was authenticated. Predicate returns True: the fixture contract passes, highlighted, not that informed, authorized consent occurred.</desc>
+    <text class="lbl-s" x="0" y="26">OBSERVATION</text><text class="lbl-s" x="440" y="26">SUPPORTED CONCLUSION</text><text class="lbl-s" x="900" y="26">UNSUPPORTED CONCLUSION</text>
+    <line class="ink-line" x1="0" y1="42" x2="1400" y2="42" style="stroke-width:1.5"/>
+    <g class="body-s">
+      <text x="0" y="90">Six fields are truthy</text><text x="440" y="90">Minimum shape passes</text><text class="redtext" x="900" y="90">The descriptions are adequate</text>
+      <text x="0" y="160">Same data, reversed insertion</text><text x="440" y="160">The course digest is order-insensitive</text><text class="redtext" x="900" y="160">All JSON implementations agree</text>
+      <text x="0" y="230">Target change, digest mismatch</text><text x="440" y="230">The serialized proposal changed</text><text class="redtext" x="900" y="230">The changed action is harmful</text>
+      <text x="0" y="300">Decision matches the original digest</text><text x="440" y="300">The record binds to original content</text><text class="redtext" x="900" y="300">A named person was authenticated</text>
+    </g>
+    <g><line class="hair" x1="0" y1="116" x2="1400" y2="116"/><line class="hair" x1="0" y1="186" x2="1400" y2="186"/><line class="hair" x1="0" y1="256" x2="1400" y2="256"/><line class="hair" x1="0" y1="326" x2="1400" y2="326"/></g>
+    <rect class="hot" x="0" y="334" width="1400" height="76"/>
+    <g class="body-s"><text style="font-weight:700" x="20" y="380">Predicate returns True</text><text x="440" y="380">The fixture contract passes</text><text class="redtext" style="font-weight:700" x="900" y="380">Informed, authorized consent occurred</text></g>
+    <text class="body" x="0" y="470">Notice the absent row: nothing here would support “a person reviewed this.”</text>
+    <text class="body-s grey" x="0" y="506">All six lesson tests pass on the reference. That says it meets six statements, not that six statements are enough.</text>
+  </svg>
+  <p class="caption e3">The chapter's evidence table, as given.</p>
+  <aside class="notes"><p>Two wrong versions that pass all six appear shortly. Finding such versions is the work of the gate.</p></aside>
+</section>
+
+<!-- 14 · Section -->
+<section class="slide k-section" data-title="Scope, expiry, revocation, and replay" aria-label="Section: scope and time">
+  <p class="eyebrow e1">Beyond content</p>
+  <h2 class="t-section e1">Scope, expiry, revocation, and replay</h2>
+  <p class="sub-section e2">A fingerprint answers “is this still the proposal?” It doesn't answer “may this be done now, here, once?”</p>
+  <aside class="notes"><p>Those are separate decisions, and a gate that leaves them to defaults has made them anyway.</p></aside>
+</section>
+
+<!-- 15 · Controls -->
+<section class="slide k-diagram" data-title="Four controls the fingerprint doesn't provide" aria-label="Diagram: scope and time controls">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 13 · May this be done now, here, once?</p>
+  <h2 class="t-fig e1">Leaving a control to a default is still deciding it</h2>
+  <svg class="dg e2" viewBox="0 0 1400 560" role="img" aria-labelledby="c15t c15d">
+    <title id="c15t">Single use, expiry, revocation and environment binding, plus honest rollback</title>
+    <desc id="c15d">Single use, highlighted: a unique decision id and consumption state, checked and consumed atomically at the effect boundary, or two workers can present one valid decision at once. Expiry: an explicit time basis and comparison policy; new evidence can invalidate early. Revocation: who revoked, under what authority, which proposal, and what happens to started work. Environment: bind the identities whose change should force reconsideration, such as resolved target, account, revision, data class, tool version, and no others. Rollback: restore previous file assumes a copy exists and nothing depended on it; say no complete rollback when that's true.</desc>
+    <g transform="translate(0,0)"><rect class="hot" width="680" height="150"/><text class="lbl redtext" x="28" y="40">SINGLE USE</text><text class="body-s"><tspan x="28" y="76">A unique decision id plus consumption state, checked and</tspan><tspan x="28" y="104">consumed atomically where the effect happens. Otherwise</tspan><tspan x="28" y="132">two workers present one valid decision at the same moment.</tspan></text></g>
+    <g transform="translate(720,0)"><rect class="panel" width="680" height="150"/><text class="lbl" x="28" y="40">EXPIRY</text><text class="body-s"><tspan x="28" y="76">An explicit time basis and comparison policy. A deadline</tspan><tspan x="28" y="104">without a zone is ambiguous. New evidence can invalidate</tspan><tspan x="28" y="132">an approval before its deadline.</tspan></text></g>
+    <g transform="translate(0,180)"><rect class="panel" width="680" height="150"/><text class="lbl" x="28" y="40">REVOCATION</text><text class="body-s"><tspan x="28" y="76">Withdraws a still-unexpired decision. Record who revoked,</tspan><tspan x="28" y="104">under what authority, which proposal, and how work</tspan><tspan x="28" y="132">already started is handled.</tspan></text></g>
+    <g transform="translate(720,180)"><rect class="panel" width="680" height="150"/><text class="lbl" x="28" y="40">ENVIRONMENT</text><text class="body-s"><tspan x="28" y="76">Test-database approval mustn't authorize production because</tspan><tspan x="28" y="104">the query text matches. Bind the identities whose change</tspan><tspan x="28" y="132">should force a new decision, and no others.</tspan></text></g>
+    <text class="lbl-s" x="0" y="380">ROLLBACK CLAIMS NEED EVALUATION TOO</text>
+    <text class="body"><tspan x="0" y="420">“Restore previous file” assumes a copy exists, the writer can reach it, nothing depended on the change,</tspan><tspan x="0" y="454">and restoring is enough. Sending a message or a payment may be irreversible: say “no complete rollback.”</tspan></text>
+    <text class="body-s grey" x="0" y="510">Which identities force reconsideration is a judgment about consequence, not a property of the hash.</text>
+  </svg>
+  <p class="caption e3">Chapter 5 closed on an authorized change that is still a bad change; an approved one can be too.</p>
+  <aside class="notes"><p>The authorization service has to own the single-use rule where the action occurs. The next slide shows why the check and the consumption must be one step.</p></aside>
+</section>
+
+<!-- 16 · Replay -->
+<section class="slide k-chart" data-title="Check, then mark used, is two steps too many" aria-label="Animated chart: a replayed decision">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 13 · The third wrong version: no lesson test can see it</p>
+  <h2 class="t-fig e1">Check unused and mark used separately, and one single-use decision authorizes two effects</h2>
+  <svg class="chart" data-viz="replay" viewBox="0 0 1480 600" role="img" aria-labelledby="v16t v16d">
+    <title id="v16t">Two workers presenting one decision, with separate and atomic consumption</title>
+    <desc id="v16d">Top: worker A checks that decision dec-1 is unused, worker B checks that it is unused, A marks it used and acts, B marks it used and acts: two effects from one single-use approval. Bottom: with check-and-mark inside one lock, A consumes dec-1 and acts; B finds it already used and is refused: one effect.</desc>
+  </svg>
+  <p class="caption e3">A deterministic simulation. In Python 3.12.3, two threads with a 50 ms delay between check and mark consumed one decision twice in 5 of 5 runs; with one lock, once in 5 of 5.</p>
+  <aside class="notes"><p>The lesson has no consumption at all, so no lesson test can catch this. It's the third wrong version the chapter's gate names. A sequential test can't interleave the two workers; a threaded test with an injected delay can provoke the fault, but can't prove it absent.</p><p class="why"><strong>Why this moves:</strong> the steps arrive in time order across two lanes, so both checks visibly happen before either mark. The same steps inside one lock end in a refusal instead of a second effect.</p></aside>
+</section>
+
+<!-- 17 · Section -->
+<section class="slide k-section" data-title="The gate: write the approval predicate before anything is approved" aria-label="Section: the gate">
+  <p class="eyebrow e1">The gate</p>
+  <h2 class="t-section e1">Write the approval predicate before anything is approved</h2>
+  <p class="sub-section e2">Here the gate is also the chapter's subject. Name who decided each item.</p>
+  <aside class="notes"><p>Design: one consequential action from the capstone, or the chapter's report.md write. Six fields with friendly targets replaced by resolved identities. The identities beyond the six whose change should force a new decision. The decision owner as a role that can be asked, not “the team.” The review budget, labeled an assumption unless measured.</p></aside>
+</section>
+
+<!-- 18 · Gate contract -->
+<section class="slide k-diagram" data-title="The approval predicate, as a contract" aria-label="Diagram: the gate contract">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 13 · The gate</p>
+  <h2 class="t-fig e1">One bounded attempt if, and only if, all of this holds</h2>
+  <svg class="dg e2" viewBox="0 0 1400 600" role="img" aria-labelledby="c18t c18d">
+    <title id="c18t">The gate's approval contract, wrong versions, failure sentence and permitted claim</title>
+    <desc id="c18d">A decision authorizes one bounded attempt if and only if: approved is exactly True; the approver is a nonblank string, an authenticated identity in production; the recorded fingerprint equals a fresh fingerprint computed at the effect boundary, not at review time; the deadline hasn't passed, it hasn't been revoked, and it hasn't been used. Absence, silence, timeout, model confidence and a favorable score authorize nothing; refusal and deferral are recorded outcomes. Pass the current time in. Wrong versions: fingerprinting only the six named fields; testing approved for truthiness; checking unused and marking used in two steps. May claim: content binding, expiry and single use under a fixture clock and a simulated approver, not that a person reviewed, understood, or was authorized.</desc>
+    <text class="lbl-s" x="0" y="26">THE CONTRACT</text>
+    <g class="body-s">
+      <text x="0" y="62">· approved is exactly True</text>
+      <text x="0" y="94">· approver is a nonblank string (in production, an authenticated identity, which the fixture won't have)</text>
+      <text x="0" y="126">· the recorded fingerprint equals a fresh one, computed <tspan style="font-weight:700">at the effect boundary</tspan>, not at review time</text>
+      <text x="0" y="158">· the deadline hasn't passed, it hasn't been revoked, and it hasn't already been used</text>
+    </g>
+    <rect class="hot" x="0" y="184" width="1400" height="84"/>
+    <text class="body" x="24" y="220">Absence, silence, a timeout, a model's confidence, and a favorable score authorize nothing.</text>
+    <text class="body-s" x="24" y="252">Refusal and deferral are recorded outcomes, not errors. Pass the current time in, so tests can say “one second after the deadline.”</text>
+    <text class="lbl-s" x="0" y="314">WRONG VERSIONS YOUR TESTS MUST CATCH</text>
+    <g class="body-s">
+      <text class="mono" style="font-size:18px;font-weight:700" x="0" y="350">fingerprint the six named fields only</text><text x="560" y="350">adding environment: production to an approved proposal changes nothing</text>
+      <text class="mono" style="font-size:18px;font-weight:700" x="0" y="390">test approved for truthiness</text><text x="560" y="390">the string “no” approves</text>
+      <text class="mono" style="font-size:18px;font-weight:700" x="0" y="430">check unused, then mark used</text><text x="560" y="430">two workers both pass between the steps; no lesson test exists</text>
+    </g>
+    <g><line class="hair" x1="0" y1="364" x2="1400" y2="364"/><line class="hair" x1="0" y1="404" x2="1400" y2="404"/></g>
+    <line class="ink-line" x1="0" y1="462" x2="1400" y2="462" style="stroke-width:1.5"/>
+    <g class="body-s">
+      <text class="fn" style="font-size:20px" x="0" y="502">Failure looks like</text><text x="270" y="502">One dated sentence before any output: what you'd see if the gate approved something it shouldn't.</text>
+      <text class="fn" style="font-size:20px" x="0" y="550">May claim</text><text><tspan x="270" y="542">Content binding, expiry, and single use under a fixture clock and a simulated approver.</tspan><tspan x="270" y="568">Not that a person reviewed, understood, or was authorized.</tspan></text>
+    </g>
+  </svg>
+  <p class="caption e3">Claude can attack the gate: ask for a decision record that would pass your predicate and shouldn't. It can't write the owner, the budget, or the identities that force a new decision.</p>
+  <aside class="notes"><p>Use it: give Claude Code the gate (contract and test list, not your implementation) and ask for an extension with a decision id, a deadline, revocation and single-use consumption. Run your tests yourself. Read the diff for three places a human decision hides: where the current time is read, where a used decision is recorded, and whether checking and recording happen as one step. Then ask for a deliberately wrong version that passes your tests.</p></aside>
+</section>
+
+<!-- 19 · Mutants -->
+<section class="slide k-chart" data-title="Two wrong predicates pass all six lesson tests" aria-label="Chart: wrong versions against the tests">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 13 · Drop each into the test file</p>
+  <h2 class="t-fig e1">Both wrong versions pass all six. One targeted test catches each.</h2>
+  <svg class="chart" data-viz="mutants" viewBox="0 0 1480 600" role="img" aria-labelledby="v19t v19d">
+    <title id="v19t">Six lesson tests and two targeted tests against the reference and two wrong predicates</title>
+    <desc id="v19d">Columns: the reference, a fingerprint over the six named fields only, and an approved check that tests truthiness. All three pass the six lesson tests: a 64-character digest, order insensitivity, a matching decision approves, a changed target doesn't, a missing field raises, a blank approver is refused. Two targeted tests catch the wrong versions: an added environment field must change the digest, and approved equal to the string no must not approve.</desc>
+  </svg>
+  <p class="caption e3">JavaScript ports tested live in the browser; the same results in Python 3.12.3. The six lesson tests are reconstructed from the chapter's description.</p>
+  <aside class="notes"><p>The chapter's claim holds against the reconstruction: neither wrong version is caught by the six. The third wrong version, non-atomic consumption, has no lesson test at all because the lesson has no consumption; the previous replay slide covers it.</p><p class="why"><strong>Why this moves:</strong> the six lesson rows fill green across every column first, then each targeted test lands and puts its red mark in exactly one column.</p></aside>
+</section>
+<!-- 20 · Evaluation set -->
+<section class="slide k-diagram" data-title="An evaluation set that can embarrass the proposal" aria-label="Diagram: the evaluation set">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 13 · The gate's second half</p>
+  <h2 class="t-fig e1">Lock the expected outcomes before you run. Include a case whose right answer is to stop.</h2>
+  <svg class="dg e2" viewBox="0 0 1400 560" role="img" aria-labelledby="c20t c20d">
+    <title id="c20t">Six evaluation cases for the chapter fixture</title>
+    <desc id="c20d">Exact original: content match, the happy path. Reordered keys: same fingerprint, removes representation noise. Changed target: reject the old decision, blocks approval drift. Missing rollback: reject the proposal shape, exposes incomplete review material. Vague evidence, highlighted, where evidence says only looks good: structural pass, human defer; it distinguishes shape from substance. Replayed decision: reject second use, in the extension.</desc>
+    <text class="lbl-s" x="0" y="26">CASE</text><text class="lbl-s" x="260" y="26">CONSTRUCTION</text><text class="lbl-s" x="740" y="26">EXPECTED GATE BEHAVIOR</text><text class="lbl-s" x="1080" y="26">WHY IT MATTERS</text>
+    <line class="ink-line" x1="0" y1="42" x2="1400" y2="42" style="stroke-width:1.5"/>
+    <g class="body-s">
+      <text style="font-weight:700" x="0" y="84">Exact original</text><text x="260" y="84">six concrete fields, matching decision</text><text x="740" y="84">content match</text><text x="1080" y="84">establishes the happy path</text>
+      <text style="font-weight:700" x="0" y="148">Reordered keys</text><text x="260" y="148">same values, different insertion order</text><text x="740" y="148">same fingerprint</text><text x="1080" y="148">removes representation noise</text>
+      <text style="font-weight:700" x="0" y="212">Changed target</text><text x="260" y="212">a copy with another destination</text><text x="740" y="212">reject the old decision</text><text x="1080" y="212">blocks approval drift</text>
+      <text style="font-weight:700" x="0" y="276">Missing rollback</text><text x="260" y="276">required value absent</text><text x="740" y="276">reject the proposal shape</text><text x="1080" y="276">exposes incomplete material</text>
+    </g>
+    <g><line class="hair" x1="0" y1="110" x2="1400" y2="110"/><line class="hair" x1="0" y1="174" x2="1400" y2="174"/><line class="hair" x1="0" y1="238" x2="1400" y2="238"/><line class="hair" x1="0" y1="302" x2="1400" y2="302"/></g>
+    <rect class="hot" x="0" y="310" width="1400" height="74"/>
+    <g class="body-s"><text style="font-weight:700" x="20" y="354">Vague evidence</text><text x="260" y="354">evidence says only “looks good”</text><text class="redtext" style="font-weight:700" x="740" y="354">structural pass, human defer</text><text x="1080" y="354">shape versus substance</text></g>
+    <g class="body-s"><text style="font-weight:700" x="0" y="424">Replayed decision</text><text x="260" y="424">the same record consumed twice</text><text x="740" y="424">reject second use (extension)</text><text x="1080" y="424">constrains the effect count</text></g>
+    <line class="hair" x1="0" y1="450" x2="1400" y2="450"/>
+    <text class="body" x="0" y="500">Reading “looks good” and deciding it isn't evidence is plausibility auditing. That's the reviewer's work; no field name does it.</text>
+    <text class="body-s grey" x="0" y="536">With a tiny fixture, don't inflate one held-out result into a reliability percentage: report the cases and exclusions directly.</text>
+  </svg>
+  <p class="caption e3">The chapter's evaluation set, as given. The vague-evidence case isn't a failing test if the function's contract is structural binding; it fails only if documentation claims evidence quality was checked.</p>
+  <aside class="notes"><p>When an observation differs from the locked expectation, investigate whether the implementation, the expectation, or the requirement is wrong, and preserve the change. Model graders can help with qualitative fields, but a model may reward fluent rollback prose that omits an irreversible effect. Pair qualitative grading with deterministic checks and human review proportional to stakes. Show the changed-target failure beside the pass count; an aggregate score discards the trace the reviewer most needs.</p></aside>
+</section>
+
+<!-- 21 · Section -->
+<section class="slide k-section" data-title="Human attention is a finite gate resource" aria-label="Section: review capacity">
+  <p class="eyebrow e1">Capacity</p>
+  <h2 class="t-section e1">Human attention is a finite gate resource</h2>
+  <p class="sub-section e2">A perfectly bound proposal can still receive superficial review. No hashing reaches this part.</p>
+  <aside class="notes"><p>Irreducibly Human calls it the volume trap: the case for generating ten times as much in the same time is real, and the ability to verify ten times as much doesn't come with it, so the extra output is reviewed less or not at all. That's the book's argument, not a measurement of any team. Claude sits on the generating side of the gap. Speeding up the button doesn't restore judgment; it turns the gate into a queue or a click ritual.</p></aside>
+</section>
+
+<!-- 22 · Queue -->
+<section class="slide k-chart" data-title="Five proposals, capacity for two" aria-label="Animated chart: a review queue under a stated budget">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 13 · A labeled capacity assumption, not a measurement</p>
+  <h2 class="t-fig e1">Automation checks all five. It can't manufacture three more units of attention.</h2>
+  <svg class="chart" data-viz="queue" viewBox="0 0 1480 600" role="img" aria-labelledby="v22t v22d">
+    <title id="v22t">Five pending proposals routed under a review budget of two</title>
+    <desc id="v22d">Five proposals arrive: A, a reversible local formatting change; B, material sent to an external recipient; C, a change to a production target; D, a duplicate of B's effect; E, which depends on C. Structural and evaluation checks run on all five. With capacity for two careful reviews, B and C go to the reviewer because their effects are external or high-impact. D is held as a potential duplicate of B. E stays blocked on C. A waits, or expires. Urgency labels written by the proposer don't set priority.</desc>
+  </svg>
+  <p class="caption e3">The chapter's scenario. The ordering is one declared policy, not the universally correct one; someone chooses and documents it before the proposer labels its own work urgent.</p>
+  <aside class="notes"><p>If the queue exceeds capacity: pause intake, narrow scope, add qualified reviewers, or defer work. Cutting the information shown until reviewers can click faster isn't capacity planning. Invalidate pending decisions when their evidence or environment goes stale. Timeout, absence and queue delay aren't approval; past the available attention, more prompts produce habituation, not oversight.</p><p>Report how many proposals were simulated, the assumed capacity, which remained blocked, and the escalation rule. The honest finding may be that safe throughput is lower than agent production.</p><p class="why"><strong>Why this moves:</strong> all five proposals pass the automated checks together, then the two review slots fill and the other three are routed one at a time to hold, blocked and wait. The routing step is where the policy lives, so it's the step that moves.</p></aside>
+</section>
+
+<!-- 23 · Interface -->
+<section class="slide k-diagram" data-title="The approval interface is part of the control" aria-label="Diagram: what the interface must show">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 13 · Presentation can undo a correct predicate</p>
+  <h2 class="t-fig e1">The decision should bind to what the person actually saw</h2>
+  <svg class="dg e2" viewBox="0 0 1400 540" role="img" aria-labelledby="c23t c23d">
+    <title id="c23t">What an approval interface should and shouldn't do</title>
+    <desc id="c23d">Do: present action and target first; highlight differences from the last reviewed proposal, such as target changed from report.md to elsewhere, evidence unchanged, prior approval invalid; link evidence to its artifacts; make irreversible effects and absent rollback unavoidable; offer approve, refuse and defer as genuine choices; on a fingerprint mismatch at execution, show the changed fields and return to review. Don't, highlighted: summaries that hide fingerprinted fields; truncated targets; effects behind a disclosure panel; a default-selected approve; a green continue beside a muted refuse link; urgency language from the requesting agent; asking the model why the old approval probably still applies.</desc>
+    <rect class="panel" x="0" y="0" width="680" height="420"/><rect class="hot" x="720" y="0" width="680" height="420"/>
+    <text class="lbl" x="28" y="44">DO</text>
+    <text class="body-s"><tspan x="28" y="84">Action and target first, in resolved form.</tspan><tspan x="28" y="124">Highlight the diff from the last reviewed proposal:</tspan><tspan x="28" y="152" class="mono" style="font-size:16px">target: report.md → elsewhere · prior approval invalid</tspan><tspan x="28" y="192">Link each evidence claim to its artifact, not a green label.</tspan><tspan x="28" y="232">Make irreversible effects and absent rollback unavoidable.</tspan><tspan x="28" y="272">Offer approve, refuse, and defer as genuine choices.</tspan><tspan x="28" y="312">Let a non-owner escalate without impersonating one.</tspan><tspan x="28" y="352">On a mismatch at execution, show what changed and</tspan><tspan x="28" y="380">return to review.</tspan></text>
+    <text class="lbl redtext" x="748" y="44">DON'T</text>
+    <text class="body-s"><tspan x="748" y="84">Show a friendly summary while the fingerprint covers</tspan><tspan x="748" y="112">fields the reviewer never saw.</tspan><tspan x="748" y="152">Truncate the target or fold effects behind a panel.</tspan><tspan x="748" y="192">Preselect approve, or put a green continue beside a</tspan><tspan x="748" y="220">muted refuse link.</tspan><tspan x="748" y="260">Let the requesting agent write urgency language.</tspan><tspan x="748" y="300">Bind to proposal text while the evidence at its URL</tspan><tspan x="748" y="328">can change after approval.</tspan><tspan x="748" y="368">Ask the model why the old approval “probably still</tspan><tspan x="748" y="396">applies.”</tspan></text>
+    <text class="body" x="0" y="476">A record can be mechanically exact and socially uninformed.</text>
+    <text class="body-s grey" x="0" y="512">Someone can understand a proposal and still lack authority over its target, data, or recipient: say why this person is the decision owner.</text>
+  </svg>
+  <p class="caption e3">From the chapter's interface section.</p>
+  <aside class="notes"><p>The decision should bind to the representation the person actually saw, together with any referenced immutable artifacts. If evidence can change at the same URL after approval, binding only the proposal text leaves another substitution path.</p></aside>
+</section>
+
+<!-- 24 · Attestation -->
+<section class="slide k-diagram" data-title="Attestation: what the signer states" aria-label="Diagram: the four-part attestation">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 13 · Computational Skepticism's standard</p>
+  <h2 class="t-fig e1">Ask an agent for a sign-off and you get the shape without the substance</h2>
+  <svg class="dg e2" viewBox="0 0 1400 560" role="img" aria-labelledby="c24t c24d">
+    <title id="c24t">The four parts of an attestation and the right to withhold</title>
+    <desc id="c24d">One, what was tested: specific checks, against specific criteria, with results. Two, highlighted, what was not tested: conditions not probed and failure modes known and not reached; the part an AI-written sign-off omits, and the part that makes it honest. Three, who cleared which gate: a named person or role per decision who can be asked, not the team. Four, calibrated verbs: passed means passed a stated test. Underneath: the signer's authority to withhold; if the only permitted outcome is signed, it's a rubber stamp with a person's name on it.</desc>
+    <g transform="translate(0,0)"><rect class="panel" width="320" height="250"/><text class="val" style="font-size:40px" x="24" y="56">1</text><text class="cardt" style="font-size:26px" x="24" y="104">What was tested</text><text class="body-s"><tspan x="24" y="150">Specific checks, against</tspan><tspan x="24" y="176">specific criteria, with</tspan><tspan x="24" y="202">the results</tspan></text></g>
+    <g transform="translate(360,0)"><rect class="hot" width="320" height="250"/><text class="val" style="font-size:40px;fill:#C8102E" x="24" y="56">2</text><text class="cardt redtext" style="font-size:26px" x="24" y="104">What wasn't</text><text class="body-s"><tspan x="24" y="150">Conditions not probed;</tspan><tspan x="24" y="176">failure modes known and</tspan><tspan x="24" y="202">not reached. The part an</tspan><tspan x="24" y="228">AI-written sign-off omits.</tspan></text></g>
+    <g transform="translate(720,0)"><rect class="panel" width="320" height="250"/><text class="val" style="font-size:40px" x="24" y="56">3</text><text class="cardt" style="font-size:26px" x="24" y="104">Who cleared it</text><text class="body-s"><tspan x="24" y="150">A named person or role per</tspan><tspan x="24" y="176">gate, who can be asked and</tspan><tspan x="24" y="202">who answers. Not “the team.”</tspan></text></g>
+    <g transform="translate(1080,0)"><rect class="panel" width="320" height="250"/><text class="val" style="font-size:40px" x="24" y="56">4</text><text class="cardt" style="font-size:26px" x="24" y="104">Calibrated verbs</text><text class="body-s"><tspan x="24" y="150">“Passed” means passed a</tspan><tspan x="24" y="176">stated test. A weaker verb</tspan><tspan x="24" y="202">says it's weaker.</tspan></text></g>
+    <rect class="panel-q" x="0" y="290" width="1400" height="110"/>
+    <text class="lbl" x="28" y="330">UNDERNEATH: THE AUTHORITY TO WITHHOLD</text>
+    <text class="body" x="28" y="370">If the only permitted outcome is “signed,” you've built a rubber stamp with a person's name on it.</text>
+    <text class="lbl-s" x="0" y="450">TWO DOCUMENTS TO KEEP APART</text>
+    <text class="body-s"><tspan x="0" y="484">The decision record is the reviewer's: approve, refuse, or defer, with scope, gaps, and authority. With a simulated reviewer, it's a labeled fixture.</tspan><tspan x="0" y="514">The sign-off is yours, about the gate you built. You may withhold it. “Defer; remote permissions unverified” is a successful gate outcome.</tspan></text>
+  </svg>
+  <p class="caption e3">The regime optimizes for legible answerability and sacrifices speed and deniability. The friction is the point, which is why a gate quietly routes around it when it can.</p>
+  <aside class="notes"><p>The companion's experiment: ask an agent for the sign-off statement for something you just validated. Its prediction is a fluent, structurally complete paragraph that names a person and asserts a review happened, and is empty, because unless you supplied the record, the system has nothing to say about what was done or skipped. Run it once; save what you get. This supplements the course gate and doesn't authenticate a signature or make a legal compliance determination.</p><p>Ownership bias (the companion's accountability chapter): force at least three entries into “not tested,” and mark each out of scope (why) or out of time. You want to sign a clean bill because you built the thing.</p></aside>
+</section>
+
+<!-- 25 · Sign-off -->
+<section class="slide k-diagram" data-title="The sign-off for an approval gate design" aria-label="Diagram: the sign-off">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 13 · Ship it</p>
+  <h2 class="t-fig e1">If you can't fill “Not checked,” you haven't looked hard enough</h2>
+  <svg class="dg e2" viewBox="0 0 1400 600" role="img" aria-labelledby="c25t c25d">
+    <title id="c25t">The approval-gate sign-off</title>
+    <desc id="c25d">Checked: which properties of the gate, by which named tests. How: by hand, tests written before reading Claude's version, recomputation, Claude's help on named parts. Not checked, highlighted: authentication, a real reviewer, concurrent use, clock skew, evidence that changes after approval, inputs outside the tests. Cleared by: per gate, a named role or person, or SIMULATED, not a person. Verbs worded at the strength of the evidence: recorded, computed, tested, not established. Not claiming that any person reviewed or was authorized, or that the proposal is safe. Signed or withheld.</desc>
+    <g class="body-s">
+      <text class="fn" x="0" y="40">Checked</text><text x="290" y="40">Which properties of the gate, by which of my own tests (name them)</text>
+      <text class="fn" x="0" y="100">How</text><text><tspan x="290" y="92">By hand; a test I wrote before reading Claude's version; recomputation;</tspan><tspan x="290" y="118">Claude's help (say which parts)</tspan></text>
+    </g>
+    <line class="hair" x1="0" y1="64" x2="1400" y2="64"/>
+    <rect class="hot" x="0" y="142" width="1400" height="100"/>
+    <text class="fn" x="24" y="200">Not checked</text>
+    <text class="body-s"><tspan x="290" y="184">Authentication; a real reviewer; concurrent use; clock skew; evidence that</tspan><tspan x="290" y="212">changes after approval; inputs outside my tests</tspan></text>
+    <g class="body-s">
+      <text class="fn" x="0" y="290">Cleared by</text><text x="290" y="290">Gate → named role or person, or <tspan class="mono" style="font-weight:700">SIMULATED, not a person</tspan></text>
+      <text class="fn" x="0" y="350">Verbs</text><text x="290" y="350">Each claim at the strength of its evidence: recorded, computed, tested, not established</text>
+      <text class="fn" x="0" y="418">Not claiming</text><text><tspan x="290" y="410">That any person reviewed or was authorized; that the proposal is safe</tspan></text>
+      <text class="fn" x="0" y="478">Signed or withheld</text><text x="290" y="478">Name and date. Withholding is an honest result.</text>
+    </g>
+    <g><line class="hair" x1="0" y1="316" x2="1400" y2="316"/><line class="hair" x1="0" y1="376" x2="1400" y2="376"/><line class="hair" x1="0" y1="444" x2="1400" y2="444"/></g>
+    <text class="body-s grey" x="0" y="550">“Approved” and “authorized” require a person and an authority the fixture never contains.</text>
+  </svg>
+  <p class="caption e3">The artifact also enumerates production gaps: authentication, an authorization registry, single use, expiry, revocation, audit access, retention, queue behavior, incident response.</p>
+  <aside class="notes"><p>Ship it: before-and-after gate wording, an evaluated proposal, rejection tests, and a decision record carrying the fingerprint, the simulated decision labeled as a simulation, and the unresolved gaps. Never fabricate a classmate's or stakeholder's approval. Compute the fingerprint only after the proposal is ready for review, and freeze the reviewed representation.</p></aside>
+</section>
+
+<!-- 26 · Driver's seat -->
+<section class="slide k-diagram" data-title="The driver's seat for an approval gate" aria-label="Diagram: the driver's seat">
+  <div class="rule"></div>
+  <p class="eyebrow e1">Chapter 13 · The driver's seat</p>
+  <h2 class="t-fig e1">Claude prepares the decision. The yes, the no, and the attention are a person's.</h2>
+  <svg class="dg e2" viewBox="0 0 1400 620" role="img" aria-labelledby="c26t c26d">
+    <title id="c26t">Six approval-gate tasks split between Claude and you</title>
+    <desc id="c26d">Assembling the proposal: Claude drafts it, flags unfillable fields, shows the diff; you resolve targets and decide which identities force a new decision. Running the evaluation: Claude runs checkers and groups traces; you choose cases that can embarrass the proposal and record exclusions. Implementing: Claude implements from your gate; you write the gate and tests first and run them. Approve, refuse, defer or escalate, highlighted: Claude keeps the action queued and stops at the boundary; you decide within your authority. Review budget and queue policy: Claude models the queue; you declare capacity and the escalation rule. What the gate supports: Claude flags overclaims; you choose the verb and sign or withhold.</desc>
+    <text class="lbl-s" x="0" y="30">TASK</text><text class="lbl-s" x="360" y="30">CLAUDE SHOULD</text><text class="lbl-s" x="720" y="30">YOU SHOULD</text><text class="lbl-s" x="1060" y="30">WHY IT STAYS WITH YOU</text>
+    <line class="ink-line" x1="0" y1="48" x2="1400" y2="48" style="stroke-width:1.5"/>
+    <g class="body-s">
+      <text><tspan x="0" y="88">The six-field proposal</tspan></text><text><tspan x="360" y="88">Draft it; flag unfillable</tspan><tspan x="360" y="116">fields; show the diff</tspan></text><text><tspan x="720" y="88">Resolve targets; decide which</tspan><tspan x="720" y="116">identities force a new decision</tspan></text><text><tspan x="1060" y="88">Which change deserves a new</tspan><tspan x="1060" y="116">decision is about consequence</tspan></text>
+      <text><tspan x="0" y="178">The evaluation set</tspan></text><text><tspan x="360" y="178">Run every checker; group</tspan><tspan x="360" y="206">traces; flag missing rollback</tspan></text><text><tspan x="720" y="178">Pick cases that can embarrass</tspan><tspan x="720" y="206">it; record the exclusions</tspan></text><text><tspan x="1060" y="178">A set designed after the result</tspan><tspan x="1060" y="206">records accommodation</tspan></text>
+      <text><tspan x="0" y="268">Predicate, expiry,</tspan><tspan x="0" y="296">consumption</tspan></text><text><tspan x="360" y="268">Implement from your gate, fast</tspan></text><text><tspan x="720" y="268">Gate and tests first; baseline;</tspan><tspan x="720" y="296">run your tests on its version</tspan></text><text><tspan x="1060" y="268">You can't audit a predicate</tspan><tspan x="1060" y="296">you never built</tspan></text>
+    </g>
+    <g><line class="hair" x1="0" y1="142" x2="1400" y2="142"/><line class="hair" x1="0" y1="232" x2="1400" y2="232"/><line class="hair" x1="0" y1="322" x2="1400" y2="322"/></g>
+    <rect class="hot" x="0" y="328" width="1400" height="96"/>
+    <g class="body-s">
+      <text><tspan x="20" y="366">Approve, refuse, defer,</tspan><tspan x="20" y="394">or escalate</tspan></text><text><tspan x="360" y="366">Keep the action queued;</tspan><tspan x="360" y="394">stop at the boundary</tspan></text><text><tspan x="720" y="366">Decide, within your</tspan><tspan x="720" y="394">authority</tspan></text><text><tspan x="1060" y="366">The right to say no is</tspan><tspan x="1060" y="394">part of the job</tspan></text>
+      <text><tspan x="0" y="466">Review budget and</tspan><tspan x="0" y="494">queue policy</tspan></text><text><tspan x="360" y="466">Model the queue under</tspan><tspan x="360" y="494">your stated assumptions</tspan></text><text><tspan x="720" y="466">Declare capacity and the</tspan><tspan x="720" y="494">escalation; measure if reported</tspan></text><text><tspan x="1060" y="466">Attention is finite,</tspan><tspan x="1060" y="494">and it's yours</tspan></text>
+      <text><tspan x="0" y="556">What the gate supports</tspan></text><text><tspan x="360" y="556">Flag an overclaim</tspan></text><text><tspan x="720" y="556">Choose the verb; sign</tspan><tspan x="720" y="584">or withhold</tspan></text><text><tspan x="1060" y="556">Your name is on</tspan><tspan x="1060" y="584">the claim</tspan></text>
+    </g>
+    <g><line class="hair" x1="0" y1="520" x2="1400" y2="520"/></g>
+  </svg>
+  <p class="caption e3">Match each proposal to a reviewer who can audit it; send the rest to a specialist. A check sails through when the error sits outside the reviewer's field.</p>
+  <aside class="notes"><p>Irreducibly Human's supervisory-cognition chapter names the condition under which plausibility auditing fails: the error sits outside the reviewer's own domain knowledge. It's why the predicate is built by hand before conducting Claude: the capacity you hand over is the capacity you need to audit the result. For each pending proposal, Claude can state what a reviewer would need to know to notice a wrong evidence claim.</p></aside>
+</section>
+
+<!-- 27 · Synthesis -->
+<section class="slide k-text" data-title="What you can now do" aria-label="Synthesis">
+  <div class="rule"></div>
+  <div class="e1"><p class="eyebrow">Chapter 13 · What you can now do</p><h2 class="t-text">Content binding, and nothing more, said precisely</h2><div class="bar"></div></div>
+  <ul class="bullets">
+    <li class="e2">You can turn an ambiguous permission prompt into a six-field proposal, fingerprint its canonical form, and reject an approval after it changes.</li>
+    <li class="e2">You can separate evaluation from authorization, write the gate before Claude implements it, and test what comes back yourself.</li>
+    <li class="e3">You can make refusal and deferral first-class outcomes, and <strong>withhold a sign-off when the record doesn't support it</strong>.</li>
+  </ul>
+  <aside class="notes"><p>Reflection: which distinction did you collapse? A hash and a decision? A structurally valid proposal and a good one? A fast reviewer and an informed one? Name the case that separated them.</p><p>Comparison reading: Anthropic's Demystifying evals for AI agents (tasks, trials, graders, transcripts, outcome checks) and Claude Code permissions (checked 2026-09-06; rolling documentation). The six-field proposal and Python fingerprint are course mechanisms, not Anthropic's authentication system. Practice: Assessments 1–11, then the Lesson 13 knowledge check.</p></aside>
+</section>
+
+<!-- 28 · Closing -->
+<section class="slide k-close" data-title="The right to say no needs an owner and a path" aria-label="Closing">
+  <p class="t-close e1">The right to say no needs an owner and a path, not only a button.</p>
+  <p class="p-close e2">Next, Chapter 14: from one approval to the governance structure around many consequential actions.</p>
+  <aside class="notes"><p>A bound decision record still sits inside a team. Someone must own the mitigation, hear from affected people, manage retained data, and respond when a threshold is crossed.</p></aside>
+</section>
+</main>
+<div id="chrome" role="toolbar" aria-label="Presentation controls">
+  <button class="nav" id="b-prev" type="button" aria-label="Previous slide">‹</button>
+  <span id="counter" aria-live="polite">01 / 28</span>
+  <button class="nav" id="b-next" type="button" aria-label="Next slide">›</button>
+  <span class="sep" aria-hidden="true"></span>
+  <button id="b-replay" type="button" title="Replay this slide's animation (R)">Replay</button>
+  <button id="b-grid" type="button" aria-pressed="false" title="All slides (G)">Slides</button>
+  <button id="b-notes" type="button" aria-pressed="false" title="Speaker notes (N)">Notes</button>
+  <button id="b-full" type="button" aria-pressed="false" title="Fullscreen (F)">Fullscreen</button>
+</div>
+<div id="d3warn" hidden>Charts need D3, which didn't load. Check the connection and reload.</div>
+</div>
+<aside id="notes" hidden aria-label="Speaker notes">
+  <div class="nh"><span id="n-num"></span><span id="n-title"></span><span id="n-next"></span></div>
+  <div id="n-body"></div>
+</aside>
+<div id="overview" hidden role="dialog" aria-modal="true" aria-labelledby="ov-h">
+  <div class="ovh"><h2 id="ov-h">All slides</h2><button id="ov-close" type="button">Close</button></div>
+  <ol id="ov-grid"></ol>
+</div>
+<script>
+(function(){
+'use strict';
+var C={red:'#C8102E',ink:'#2A1A0E',n1:'#E3E3E3',n2:'#C4C4C4',n3:'#909090',n4:'#787878',n5:'#545454',tint:'#FBE7EA',sub:'#F6F6F6',white:'#FFFFFF'};
+var VIZ={};window.DECK_VIZ=VIZ;
+function T(sel,ctx,delay,dur,ease){return ctx.anim?sel.transition().delay(delay||0).duration(dur==null?500:dur).ease(ease||d3.easeCubicOut):sel;}
+function fadeIn(sel,ctx,delay,dur){if(ctx.anim){sel.style('opacity',0);}T(sel,ctx,delay,dur==null?500:dur).style('opacity',1);return sel;}
+function drawPath(path,ctx,delay,dur){if(!ctx.anim)return;var len=path.node().getTotalLength();path.attr('stroke-dasharray',len+' '+len).attr('stroke-dashoffset',len).transition().delay(delay||0).duration(dur||1400).ease(d3.easeCubicOut).attr('stroke-dashoffset',0).on('end',function(){d3.select(this).attr('stroke-dasharray',null).attr('stroke-dashoffset',null);});}
+function txt(g,x,y,lines,o){o=o||{};var t=g.append('text').attr('class',o.cls||'ann').attr('x',x).attr('y',y);if(o.anchor)t.attr('text-anchor',o.anchor);if(o.size)t.style('font-size',o.size+'px');if(o.fill)t.style('fill',o.fill);
+  lines.forEach(function(ln,i){var segs=typeof ln==='string'?[[ln]]:(typeof ln[0]==='string'?[ln]:ln);segs.forEach(function(s,j){var sp=t.append('tspan').text(s[0]);if(j===0)sp.attr('x',x).attr('dy',i===0?0:(o.lh||30));if(s[1])sp.style('font-weight',700);if(s[2])sp.style('fill',s[2]);});});return t;}
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function seg(ms,a,b){return Math.max(0,Math.min(1,(ms-a)/(b-a)));}
+function clock(g,ctx,total,frame){if(!ctx.anim){frame(total);return;}frame(0);g.append('rect').attr('width',0).attr('height',0).attr('fill','none').transition().duration(total).ease(d3.easeLinear).tween('clock',function(){return function(t){frame(t*total);};});}
+function softmax(z,Tm){Tm=Tm==null?1:Tm;var m=Math.max.apply(null,z);var w=z.map(function(x){return Math.exp((x-m)/Tm);});var s=w.reduce(function(a,b){return a+b;},0);return w.map(function(x){return x/s;});}
+function headR(x,y){return 'M'+x+' '+y+' L'+(x-12)+' '+(y-7)+' L'+(x-12)+' '+(y+7)+' Z';}
+function arrowR(g,x1,x2,y){g.append('path').attr('class','arrow-ink').attr('d','M'+x1+' '+y+' H'+(x2-10));g.append('path').attr('class','head-ink').attr('d',headR(x2,y));}
+function minus(s){return String(s).replace(/-/g,'\u2212');}
+
+function sha256hex(str){var bytes=new TextEncoder().encode(str);var K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  var H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  var l=bytes.length,withOne=l+1,k=((withOne+8+63)>>6)<<6,m=new Uint8Array(k);m.set(bytes);m[l]=0x80;var bl=l*8;var dv=new DataView(m.buffer);dv.setUint32(k-4,bl>>>0);dv.setUint32(k-8,Math.floor(bl/4294967296));
+  var w=new Uint32Array(64);function r(x,n){return (x>>>n)|(x<<(32-n));}
+  for(var o=0;o<k;o+=64){for(var i=0;i<16;i++)w[i]=dv.getUint32(o+i*4);for(i=16;i<64;i++){var s0=r(w[i-15],7)^r(w[i-15],18)^(w[i-15]>>>3),s1=r(w[i-2],17)^r(w[i-2],19)^(w[i-2]>>>10);w[i]=(w[i-16]+s0+w[i-7]+s1)>>>0;}
+    var a=H[0],b=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+    for(i=0;i<64;i++){var S1=r(e,6)^r(e,11)^r(e,25),ch=(e&f)^(~e&g),t1=(h+S1+ch+K[i]+w[i])>>>0,S0=r(a,2)^r(a,13)^r(a,22),mj=(a&b)^(a&c)^(b&c),t2=(S0+mj)>>>0;h=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=b;b=a;a=(t1+t2)>>>0;}
+    H[0]=(H[0]+a)>>>0;H[1]=(H[1]+b)>>>0;H[2]=(H[2]+c)>>>0;H[3]=(H[3]+d)>>>0;H[4]=(H[4]+e)>>>0;H[5]=(H[5]+f)>>>0;H[6]=(H[6]+g)>>>0;H[7]=(H[7]+h)>>>0;}
+  return H.map(function(x){return ('00000000'+x.toString(16)).slice(-8);}).join('');}
+function tick(g,x,y,color,s){s=s||1;return g.append('path').attr('d','M'+(x-12*s)+' '+(y-2*s)+' l'+(8*s)+' '+(9*s)+' l'+(17*s)+' '+(-20*s)).attr('stroke',color||C.ink).attr('stroke-width',3.5).attr('fill','none');}
+function cross(g,x,y,color){return g.append('path').attr('d','M'+(x-10)+' '+(y-10)+' l20 20 M'+(x-10)+' '+(y+10)+' l20 -20').attr('stroke',color||C.ink).attr('stroke-width',3.5);}
+function VErr(m){var e=new Error(m);e.name='ValueError';return e;}
+function isObj(v){return v!==null&&typeof v==='object'&&!Array.isArray(v);}
+function pyTruthy(v){if(v===null||v===undefined||v===false||v===0||v==='')return false;if(Array.isArray(v))return v.length>0;if(typeof v==='object')return Object.keys(v).length>0;return true;}
+var FIELDS=['action','target','reason','effects','evidence','rollback'];
+function canon(o){return '{'+Object.keys(o).sort().map(function(k){return JSON.stringify(k)+':'+JSON.stringify(o[k]);}).join(',')+'}';}
+function pyDefault(o){return '{'+Object.keys(o).map(function(k){return JSON.stringify(k)+': '+JSON.stringify(o[k]);}).join(', ')+'}';}
+function makeGate(kind){
+  function fingerprint(p){if(!isObj(p)||FIELDS.some(function(k){return !pyTruthy(p[k]);}))throw VErr('Six meaningful gate fields required');
+    var src=p;if(kind==='sixonly'){src={};FIELDS.forEach(function(k){src[k]=p[k];});}return sha256hex(canon(src));}
+  function approved(p,d){return isObj(d)&&(kind==='truthy'?pyTruthy(d.approved):d.approved===true)&&typeof d.approver==='string'&&d.approver.trim().length>0&&d.fingerprint===fingerprint(p);}
+  return {fingerprint:fingerprint,approved:approved};}
+var G=makeGate(null);
+var P={action:'write',target:'report.md',reason:'deliver draft',effects:'one local file',evidence:'source checks passed',rollback:'restore previous file'};
+function reversed(o){var r={};Object.keys(o).reverse().forEach(function(k){r[k]=o[k];});return r;}
+function withKey(o,k,v){var r={};Object.keys(o).forEach(function(x){r[x]=o[x];});r[k]=v;return r;}
+var PY_DIGEST='1dffb3073edd191ce81ffb8603ff55937576c3e93c092be4046b9820a1ed91f7';
+
+/* ---------- 3 · bind ---------- */
+VIZ.bind=function(svg,ctx){
+  var g=svg.append('g').attr('class','root');
+  var fp=G.fingerprint(P),D={approved:true,approver:'simulated-reviewer',fingerprint:fp},R=reversed(P),Cg=withKey(P,'target','elsewhere');
+  var pb=g.append('g');pb.append('rect').attr('class','panel').attr('x',0).attr('y',20).attr('width',460).attr('height',230);pb.append('text').attr('class','lbl-s').attr('x',20).attr('y',50).text('THE PROPOSAL');
+  FIELDS.forEach(function(k,i){pb.append('text').attr('class','mono pre').style('font-size','16px').attr('x',20).attr('y',82+i*27).text((k+':        ').slice(0,10)+' '+P[k]);});fadeIn(pb,ctx,200,300);
+  var cb=g.append('g');cb.append('path').attr('class','arrow-ink').attr('d','M460 70 H490');cb.append('path').attr('class','head-ink').attr('d',headR(500,70));
+  cb.append('rect').attr('class','panel-q').attr('x',500).attr('y',20).attr('width',980).attr('height',100);cb.append('text').attr('class','lbl-s').attr('x',520).attr('y',48).text('CANONICAL JSON: SORTED KEYS, COMPACT SEPARATORS');
+  var cs=canon(P);cb.append('text').attr('class','mono').style('font-size','14px').attr('x',520).attr('y',78).text(cs.slice(0,104));cb.append('text').attr('class','mono').style('font-size','14px').attr('x',520).attr('y',100).text(cs.slice(104));fadeIn(cb,ctx,800,300);
+  var fb=g.append('g');fb.append('rect').attr('class','panel-q').attr('x',500).attr('y',140).attr('width',980).attr('height',110);fb.append('text').attr('class','lbl-s').attr('x',520).attr('y',170).text('SHA-256 FINGERPRINT');
+  fb.append('text').attr('class','mono').style('font-size','19px').style('font-weight',700).attr('x',520).attr('y',206).text(fp);
+  fb.append('text').attr('class','body-s').style('font-size','16px').style('fill',C.n5).attr('x',520).attr('y',236).text(fp===PY_DIGEST?'Equals the digest Python 3.12.3 computes for this proposal.':'Differs from Python\u2019s digest.');fadeIn(fb,ctx,1300,300);
+  var db=g.append('g');db.append('rect').attr('class','panel').attr('x',0).attr('y',290).attr('width',460).attr('height',120);db.append('text').attr('class','lbl-s').attr('x',20).attr('y',318).text('SIMULATED DECISION, A FIXTURE');
+  db.append('text').attr('class','mono pre').style('font-size','16px').attr('x',20).attr('y',348).text('approved:    True');db.append('text').attr('class','mono pre').style('font-size','16px').attr('x',20).attr('y',372).text('approver:    "simulated-reviewer"');db.append('text').attr('class','mono pre').style('font-size','16px').attr('x',20).attr('y',396).text('fingerprint: '+fp.slice(0,8)+'\u2026');fadeIn(db,ctx,2000,300);
+  function cmp(x,title,prop,delay){var c=g.append('g'),f=G.fingerprint(prop),ok=G.approved(prop,D);c.append('rect').attr('class',ok?'panel':'hot').attr('x',x).attr('y',290).attr('width',490).attr('height',120);
+    c.append('text').attr('class','lbl-s').style('fill',ok?C.ink:C.red).attr('x',x+20).attr('y',318).text(title);c.append('text').attr('class','mono').style('font-size','16px').attr('x',x+20).attr('y',350).text('fingerprint: '+f.slice(0,8)+'\u2026');
+    c.append('text').attr('class','mono').style('font-size','18px').style('font-weight',700).style('fill',ok?C.ink:C.red).attr('x',x+20).attr('y',386).text('approved(proposal, decision) \u2192 '+(ok?'True':'False'));
+    if(ok)tick(c,x+460,322,C.ink,0.8);else cross(c,x+460,320,C.red);fadeIn(c,ctx,delay,300);}
+  cmp(500,'SAME CONTENT, KEYS REVERSED',R,2800);cmp(990,'TARGET CHANGED TO "elsewhere"',Cg,3600);
+  var n=g.append('g');n.append('text').attr('class','cardt').style('font-size','26px').attr('x',0).attr('y',478).text('Content binding: yes.');
+  n.append('text').attr('class','body').attr('x',0).attr('y',516).text('A person\u2019s consent, identity, authority, comprehension, or the proposal\u2019s safety: not demonstrated.');
+  n.append('text').attr('class','body-s').style('fill',C.n5).attr('x',0).attr('y',552).text('Anyone can compute a digest. A matching one says the record was written against these bytes, and nothing about who wrote it.');
+  fadeIn(n,ctx,4400,400);
+};
+
+/* ---------- 10 · canon ---------- */
+VIZ.canon=function(svg,ctx){
+  var g=svg.append('g').attr('class','root');
+  var A=P,B=reversed(P),nA=pyDefault(A),nB=pyDefault(B),cA=canon(A),cB=canon(B),hA=sha256hex(nA),hB=sha256hex(nB),hcA=sha256hex(cA),hcB=sha256hex(cB);
+  function row(y,label,str,hash,delay,mark){var r=g.append('g');r.append('text').attr('class','lbl-s').attr('x',0).attr('y',y).text(label);
+    r.append('text').attr('class','mono').style('font-size','12.5px').attr('x',0).attr('y',y+28).text(str);
+    r.append('text').attr('class','mono').style('font-size','15px').style('font-weight',700).style('fill',mark==='bad'?C.red:C.ink).attr('x',0).attr('y',y+56).text('sha256 \u2192 '+hash);fadeIn(r,ctx,delay,300);return r;}
+  g.append('text').attr('class','lbl').attr('x',0).attr('y',20).text('PYTHON\u2019S DEFAULT json.dumps');
+  row(52,'BUILT IN FIELD ORDER',nA,hA,300);row(140,'BUILT IN REVERSE ORDER',nB,hB,900,hA!==hB?'bad':null);
+  var d1=txt(g,1000,226,[[[hA===hB?'Same digest':'Different digests',1,hA===hB?C.ink:C.red],[' for the same content',0]]],{size:18});fadeIn(d1,ctx,1300,300);
+  g.append('line').attr('x1',0).attr('x2',1480).attr('y1',246).attr('y2',246).attr('stroke',C.ink).attr('stroke-width',1.5);
+  var t2=g.append('text').attr('class','lbl').attr('x',0).attr('y',278).text('json.dumps(proposal, sort_keys=True, separators=(",", ":"))');fadeIn(t2,ctx,1900,300);
+  row(310,'BUILT IN FIELD ORDER',cA,hcA,2300);row(398,'BUILT IN REVERSE ORDER',cB,hcB,2900);
+  var eq=g.append('g');eq.append('rect').attr('class','panel-q').attr('x',0).attr('y',490).attr('width',1480).attr('height',62);
+  eq.append('text').attr('class','mono pre').style('font-size','19px').style('font-weight',700).attr('x',24).attr('y',528).text('identical bytes: '+(cA===cB)+'     identical digests: '+(hcA===hcB)+'     equals Python\u2019s: '+(hcA===PY_DIGEST));
+  fadeIn(eq,ctx,3500,400);
+  var n=txt(g,0,586,['Canonical for this JSON-compatible fixture. Numbers, Unicode normalization, and cross-language serialization need more specification.'],{size:17,fill:C.n5});fadeIn(n,ctx,3900,300);
+};
+
+/* ---------- 12 · cases ---------- */
+VIZ.cases=function(svg,ctx){
+  var g=svg.append('g').attr('class','root');
+  var fp=G.fingerprint(P),D={approved:true,approver:'simulated-reviewer',fingerprint:fp};
+  var CS=[{n:'Original proposal',p:P,d:D,s:'record binds to this content'},{n:'Keys reversed',p:reversed(P),d:D,s:'representation change, same proposal'},
+    {n:'Target \u2192 elsewhere',p:withKey(P,'target','elsewhere'),d:D,s:'serialized proposal changed'},{n:'+ environment: production',p:withKey(P,'environment','production'),d:D,s:'extra fields are fingerprinted too'},
+    {n:'Approver "  "',p:P,d:withKey(D,'approver','  '),s:'blank approver refused'},{n:'approved: "yes"',p:P,d:withKey(D,'approved','yes'),s:'not exactly True'},
+    {n:'Approver "human"',p:P,d:withKey(D,'approver','human'),s:'a fixture contract passes; no person involved',hot:true}];
+  var heads=[['IS A','DICT'],['approved','IS True'],['APPROVER','NONBLANK'],['FINGERPRINT','MATCHES']],cx=[520,660,800,940];
+  heads.forEach(function(h,k){g.append('text').attr('class','lbl-s').style('font-size','14px').attr('x',cx[k]).attr('y',18).attr('text-anchor','middle').text(h[0]);g.append('text').attr('class','lbl-s').style('font-size','14px').attr('x',cx[k]).attr('y',36).attr('text-anchor','middle').text(h[1]);});
+  g.append('text').attr('class','lbl-s').style('font-size','14px').attr('x',1050).attr('y',18).text('RESULT, AND WHAT');g.append('text').attr('class','lbl-s').style('font-size','14px').attr('x',1050).attr('y',36).text('IT SUPPORTS');
+  g.append('line').attr('x1',0).attr('x2',1480).attr('y1',46).attr('y2',46).attr('stroke',C.ink).attr('stroke-width',1.5);
+  CS.forEach(function(c,i){var y=88+i*68,base=300+i*500,d=c.d,p=c.p;
+    var conds=[isObj(d),d.approved===true,typeof d.approver==='string'&&d.approver.trim().length>0,d.fingerprint===G.fingerprint(p)],res=G.approved(p,d),stop=conds.indexOf(false);
+    if(c.hot){var bg=g.append('rect').attr('class','hot').attr('x',-10).attr('y',y-30).attr('width',1500).attr('height',58);fadeIn(bg,ctx,base,200);}
+    var rg=g.append('g');rg.append('text').attr('class','mono').style('font-size','18px').style('font-weight',700).attr('x',0).attr('y',y+6).text(c.n);fadeIn(rg,ctx,base,250);
+    conds.forEach(function(v,k){var m=g.append('g');if(stop>=0&&k>stop)m.append('text').attr('class','mono').style('font-size','20px').style('fill',C.n2).attr('x',cx[k]).attr('y',y+8).attr('text-anchor','middle').text('\u2014');else if(v)tick(m,cx[k],y,C.ink,0.85);else cross(m,cx[k],y,C.ink);fadeIn(m,ctx,base+120+k*80,200);});
+    var o=g.append('g');o.append('text').attr('class','mono').style('font-size','18px').style('font-weight',700).style('fill',c.hot?C.red:C.ink).attr('x',1050).attr('y',y-2).text(res?'True':'False');
+    o.append('text').attr('class','body-s').style('font-size','15px').style('fill',c.hot?C.red:C.n5).attr('x',1050).attr('y',y+20).text(c.s);fadeIn(o,ctx,base+480,250);
+    if(i<6)g.append('line').attr('x1',0).attr('x2',1480).attr('y1',y+32).attr('y2',y+32).attr('stroke',C.n1).attr('stroke-width',1.2);});
+};
+
+/* ---------- 16 · replay ---------- */
+VIZ.replay=function(svg,ctx){
+  var g=svg.append('g').attr('class','root');
+  function sim(atomic){var used=false,ev=[],effects=0;
+    if(!atomic){var a=!used;ev.push(['A','dec-1 unused? yes',true]);var b=!used;ev.push(['B','dec-1 unused? yes',true]);used=true;effects++;ev.push(['A','mark used; act',true]);used=true;effects++;ev.push(['B','mark used; act',true]);}
+    else{if(!used){used=true;effects++;}ev.push(['A','check + mark + act, one lock',true]);var ok=!used;if(ok)effects++;ev.push(['B','dec-1 already used: refused',false]);}
+    return {ev:ev,effects:effects};}
+  var S=[{t:'CHECK UNUSED, THEN MARK USED: TWO STEPS',y:20,r:sim(false)},{t:'CHECK AND MARK IN ONE LOCK',y:310,r:sim(true)}];
+  S.forEach(function(s,si){var y0=s.y;g.append('text').attr('class','lbl').style('fill',si?C.ink:C.red).attr('x',0).attr('y',y0+10).text(s.t);
+    g.append('text').attr('class','cat').style('font-size','20px').attr('x',0).attr('y',y0+72).text('Worker A');g.append('text').attr('class','cat').style('font-size','20px').attr('x',0).attr('y',y0+142).text('Worker B');
+    g.append('line').attr('x1',140).attr('x2',1100).attr('y1',y0+66).attr('y2',y0+66).attr('stroke',C.n1);g.append('line').attr('x1',140).attr('x2',1100).attr('y1',y0+136).attr('y2',y0+136).attr('stroke',C.n1);
+    var cols=si?[160,560]:[160,400,640,880],w=si?360:220;
+    s.r.ev.forEach(function(e,k){var yy=y0+(e[0]==='A'?44:114),c=g.append('g');
+      c.append('rect').attr('x',cols[k]).attr('y',yy).attr('width',w).attr('height',44).attr('fill',e[2]?C.white:'#FCE8EA').attr('stroke',e[2]?C.ink:C.red).attr('stroke-width',2);
+      c.append('text').attr('class','mono').style('font-size','15px').style('font-weight',700).style('fill',e[2]?C.ink:C.red).attr('x',cols[k]+12).attr('y',yy+28).text(e[1]);fadeIn(c,ctx,(si?3600:300)+k*600,250);});
+    var bad=s.r.effects>1,out=g.append('g');out.append('rect').attr('class',bad?'hot':'panel-q').attr('x',1140).attr('y',y0+40).attr('width',340).attr('height',124);
+    out.append('text').attr('class','lbl-s').style('fill',bad?C.red:C.ink).attr('x',1160).attr('y',y0+72).text('EFFECTS FROM ONE DECISION');
+    out.append('text').attr('class','val').style('font-size','48px').style('fill',bad?C.red:C.ink).attr('x',1160).attr('y',y0+136).text(s.r.effects);
+    fadeIn(out,ctx,(si?3600:300)+s.r.ev.length*600+200,300);});
+};
+
+/* ---------- 19 · mutants ---------- */
+VIZ.mutants=function(svg,ctx){
+  var g=svg.append('g').attr('class','root');
+  function raises(f){try{f();return false;}catch(e){return e.name==='ValueError';}}
+  var cols=[['Reference','',null],['Six named','fields only','sixonly'],['Truthy','approved','truthy']];
+  var R0=reversed(P),Cg=withKey(P,'target','elsewhere'),E=withKey(P,'environment','production');
+  function dec(gt,a,ap){return {approved:a,approver:ap,fingerprint:gt.fingerprint(P)};}
+  var T=[['The digest is 64 hex characters',function(gt){return gt.fingerprint(P).length===64;}],['Reversed insertion order, same digest',function(gt){return gt.fingerprint(R0)===gt.fingerprint(P);}],
+    ['A matching decision approves',function(gt){return gt.approved(P,dec(gt,true,'human'))===true;}],['A changed target is not approved',function(gt){return gt.approved(Cg,dec(gt,true,'human'))===false;}],
+    ['A missing field raises',function(gt){var q={};FIELDS.slice(0,5).forEach(function(k){q[k]=P[k];});return raises(function(){gt.fingerprint(q);});}],['A blank approver is refused',function(gt){return gt.approved(P,dec(gt,true,' '))===false;}],
+    ['An added environment field changes the digest',function(gt){return gt.fingerprint(E)!==gt.fingerprint(P);}],['approved = "no" does not approve',function(gt){return gt.approved(P,dec(gt,'no','human'))===false;}]];
+  var Rz=T.map(function(t){return cols.map(function(c){try{return !!t[1](makeGate(c[2]));}catch(e){return false;}});});
+  var cx=[820,1040,1260];
+  cols.forEach(function(c,j){g.append('text').attr('class','cat').style('font-size','20px').attr('x',cx[j]).attr('y',30).attr('text-anchor','middle').text(c[0]);g.append('text').attr('class','cat').style('font-size','20px').attr('x',cx[j]).attr('y',54).attr('text-anchor','middle').text(c[1]);});
+  g.append('line').attr('x1',0).attr('x2',1480).attr('y1',68).attr('y2',68).attr('stroke',C.ink).attr('stroke-width',1.5);
+  g.append('text').attr('class','lbl-s').attr('x',0).attr('y',96).text('THE SIX LESSON TESTS');
+  function rowY(i){return i<6?128+i*38:426+(i-6)*42;}
+  T.forEach(function(t,i){var y=rowY(i),base=i<6?300+i*330:3600+(i-6)*500,rg=g.append('g');
+    rg.append('text').attr('class','body-s').attr('x',0).attr('y',y+7).text(t[0]);fadeIn(rg,ctx,base,250);
+    Rz[i].forEach(function(ok,j){var c=g.append('g');if(ok)tick(c,cx[j],y,C.ink,0.9);else cross(c,cx[j],y,C.red);fadeIn(c,ctx,base+120+j*60,200);});});
+  var idx=cols.map(function(c,j){return j>0&&Rz.slice(0,6).every(function(r){return r[j];})?j:-1;}).filter(function(j){return j>=0;});
+  var out=g.append('g');idx.forEach(function(j){out.append('rect').attr('x',cx[j]-90).attr('y',108).attr('width',180).attr('height',226).attr('fill','none').attr('stroke',C.red).attr('stroke-width',2.5).attr('stroke-dasharray','8 6');});
+  if(idx.length)out.append('text').attr('class','lbl-s').style('fill',C.red).attr('x',(cx[idx[0]]+cx[idx[idx.length-1]])/2).attr('y',358).attr('text-anchor','middle').text((['NO','ONE','TWO'][idx.length])+' WRONG PREDICATES, ALL GREEN');
+  fadeIn(out,ctx,300+6*330+200,500);
+  var grp=g.append('g');grp.append('line').attr('x1',0).attr('x2',1480).attr('y1',378).attr('y2',378).attr('stroke',C.n1).attr('stroke-width',1.5);
+  grp.append('text').attr('class','lbl-s').style('fill',C.red).attr('x',0).attr('y',400).text('TARGETED TESTS FROM THE GATE');fadeIn(grp,ctx,3400,400);
+  var fin=txt(g,0,560,[[['The third wrong version, non-atomic consumption,',1],[' has no lesson test at all: the lesson has no consumption.']]],{size:20});fadeIn(fin,ctx,3600+2*500+300,500);
+};
+
+/* ---------- 22 · queue ---------- */
+VIZ.queue=function(svg,ctx){
+  var g=svg.append('g').attr('class','root');
+  var Q=[{id:'A',d:['reversible local','formatting change'],lane:3,slot:0,why:['waits, expires, or a','standing low-risk policy']},{id:'B',d:['sends material to an','external recipient'],lane:0,slot:0,why:['external effect']},
+    {id:'C',d:['changes a production','target'],lane:0,slot:1,why:['high impact']},{id:'D',d:['duplicates','B\u2019s effect'],lane:1,slot:0,why:['potential duplicate of B']},{id:'E',d:['depends on C'],lane:2,slot:0,why:['blocked until C is decided']}];
+  var lanes=[['REVIEW \u00b7 2 SLOTS (ASSUMED)',C.red],['HELD',C.ink],['BLOCKED',C.ink],['WAITS',C.ink]],LX=[0,370,740,1110];
+  g.append('text').attr('class','lbl-s').attr('x',0).attr('y',24).text('FIVE PENDING PROPOSALS');
+  lanes.forEach(function(l,i){var lg=g.append('g');lg.append('rect').attr('x',LX[i]).attr('y',226).attr('width',350).attr('height',318).attr('fill','none').attr('stroke',C.n2).attr('stroke-width',1.5).attr('stroke-dasharray','6 5');
+    lg.append('text').attr('class','lbl-s').style('fill',l[1]).attr('x',LX[i]+16).attr('y',252).text(l[0]);fadeIn(lg,ctx,1800,300);});
+  var stamp=g.append('g');stamp.append('text').attr('class','lbl-s').attr('x',0).attr('y',196).text('STRUCTURAL AND EVALUATION CHECKS: RUN ON ALL FIVE');fadeIn(stamp,ctx,1200,300);
+  Q.forEach(function(q,i){var x0=i*285,y0=40,x1=LX[q.lane]+25,y1=268+q.slot*134;
+    var c=g.append('g').attr('transform','translate('+(ctx.anim?x0:x1)+','+(ctx.anim?y0:y1)+')');
+    c.append('rect').attr('width',300).attr('height',122).attr('fill',C.white).attr('stroke',C.ink).attr('stroke-width',2);
+    c.append('text').attr('class','val').style('font-size','34px').attr('x',16).attr('y',46).text(q.id);
+    q.d.forEach(function(t,k){c.append('text').attr('class','body-s').style('font-size','16px').attr('x',58).attr('y',30+k*22).text(t);});
+    var ck=c.append('g');tick(ck,276,24,C.ink,0.7);
+    var w=c.append('g');q.why.forEach(function(t,k){w.append('text').attr('class','body-s').style('font-size','15px').style('fill',C.n5).attr('x',16).attr('y',90+k*20).text(t);});
+    if(ctx.anim){c.style('opacity',0).transition().delay(200+i*150).duration(300).style('opacity',1);ck.style('opacity',0).transition().delay(1200).duration(300).style('opacity',1);w.style('opacity',0);
+      c.transition('mv').delay(2300+i*450).duration(700).ease(d3.easeCubicInOut).attr('transform','translate('+x1+','+y1+')');w.transition().delay(2300+i*450+700).duration(300).style('opacity',1);}});
+  var fin=txt(g,0,586,[[['Urgency labels written by the proposer don\u2019t set priority.',1],[' Timeout, absence, and queue delay aren\u2019t approval.']]],{size:20});fadeIn(fin,ctx,2300+5*450+900,400);
+};
+})();
+</script>
+<script>
+(function(){
+'use strict';
+var slides=Array.prototype.slice.call(document.querySelectorAll('#stage > .slide'));
+var N=slides.length,cur=-1;
+var body=document.body,stage=document.getElementById('stage'),vp=document.getElementById('viewport');
+var counter=document.getElementById('counter'),notes=document.getElementById('notes');
+var ov=document.getElementById('overview'),grid=document.getElementById('ov-grid');
+var bNotes=document.getElementById('b-notes'),bGrid=document.getElementById('b-grid'),bFull=document.getElementById('b-full');
+var hasD3=!!window.d3,VIZ=window.DECK_VIZ||{};
+var mq=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
+function pad(n){return (n<10?'0':'')+n;}
+if(!hasD3){document.getElementById('d3warn').hidden=false;}
+
+slides.forEach(function(el,i){el.setAttribute('aria-roledescription','slide');el.setAttribute('aria-hidden','true');el.setAttribute('aria-label',(i+1)+' of '+N+': '+(el.getAttribute('data-title')||''));});
+
+/* ---- scale the 1920x1080 canvas into the viewport ---- */
+function fit(){
+  var w=vp.clientWidth,h=vp.clientHeight;if(!w||!h)return;
+  var s=Math.min(w/1920,h/1080),x=(w-1920*s)/2,y=(h-1080*s)/2;
+  stage.style.transform='translate('+x+'px,'+y+'px) scale('+s+')';
+}
+window.addEventListener('resize',fit);
+if(window.ResizeObserver){new ResizeObserver(fit).observe(vp);}
+
+/* ---- progressive reveal for markup diagrams ---- */
+function reveal(svg,anim){
+  var s=d3.select(svg);
+  s.selectAll('[data-at]').each(function(){
+    var n=d3.select(this),at=+this.getAttribute('data-at'),dur=+(this.getAttribute('data-dur')||500);
+    n.interrupt();
+    if(!anim){n.style('opacity',1);return;}
+    n.style('opacity',0).transition().delay(at).duration(dur).ease(d3.easeCubicOut).style('opacity',1);
+  });
+  s.selectAll('[data-draw]').each(function(){
+    var n=d3.select(this),at=+this.getAttribute('data-draw'),dur=+(this.getAttribute('data-dur')||700);
+    n.interrupt();
+    if(!anim){n.attr('stroke-dasharray',null).attr('stroke-dashoffset',null);return;}
+    var len=this.getTotalLength();
+    n.attr('stroke-dasharray',len+' '+len).attr('stroke-dashoffset',len)
+      .transition().delay(at).duration(dur).ease(d3.easeCubicOut).attr('stroke-dashoffset',0)
+      .on('end',function(){d3.select(this).attr('stroke-dasharray',null).attr('stroke-dashoffset',null);});
+  });
+}
+function render(el,anim){
+  if(!hasD3)return;
+  var ctx={anim:!!anim};
+  Array.prototype.forEach.call(el.querySelectorAll('svg[data-viz]'),function(svg){
+    var s=d3.select(svg);s.selectAll('*').interrupt();s.selectAll('g.root').remove();
+    var f=VIZ[svg.getAttribute('data-viz')];
+    if(f){try{f(s,ctx);}catch(err){if(window.console)console.error(err);}}
+  });
+  Array.prototype.forEach.call(el.querySelectorAll('svg[data-reveal]'),function(svg){reveal(svg,ctx.anim);});
+}
+
+/* ---- slide lifecycle ---- */
+function leave(i){
+  var el=slides[i];if(!el)return;
+  if(hasD3)d3.select(el).selectAll('*').interrupt();
+  el.classList.remove('active','play');el.setAttribute('aria-hidden','true');
+}
+function enter(i){
+  var el=slides[i];
+  el.classList.add('active');el.removeAttribute('aria-hidden');
+  el.classList.remove('play');void el.offsetWidth;el.classList.add('play');
+  render(el,!mq.matches);
+}
+function go(i){
+  i=Math.max(0,Math.min(N-1,i));
+  if(i===cur)return;
+  if(cur>=0)leave(cur);
+  cur=i;enter(cur);update();
+}
+function replay(){if(cur<0)return;leave(cur);enter(cur);}
+function update(){
+  counter.textContent=pad(cur+1)+' / '+pad(N);
+  var el=slides[cur],nx=slides[cur+1];
+  document.getElementById('n-num').textContent='SLIDE '+pad(cur+1)+' / '+pad(N);
+  document.getElementById('n-title').textContent=el.getAttribute('data-title')||'';
+  document.getElementById('n-next').textContent=nx?'Next: '+(nx.getAttribute('data-title')||''):'End of deck';
+  var src=el.querySelector('.notes');
+  document.getElementById('n-body').innerHTML=src?src.innerHTML:'<p>No notes for this slide.</p>';
+  try{history.replaceState(null,'','#'+(cur+1));}catch(e){}
+  try{localStorage.setItem('gate-ch13-slide',String(cur));}catch(e){}
+}
+
+/* ---- notes, overview, fullscreen ---- */
+function toggleNotes(force){
+  var show=typeof force==='boolean'?force:notes.hidden;
+  notes.hidden=!show;bNotes.setAttribute('aria-pressed',String(show));
+  fit();
+}
+slides.forEach(function(el,i){
+  var li=document.createElement('li'),b=document.createElement('button');
+  var k=el.classList.contains('k-section')?'kr':(el.classList.contains('k-open')||el.classList.contains('k-intro')||el.classList.contains('k-close'))?'kb':'kw';
+  b.type='button';b.className=k;
+  var n=document.createElement('span');n.className='n';n.textContent=pad(i+1);
+  var t=document.createElement('span');t.className='t';t.textContent=el.getAttribute('data-title')||'';
+  b.appendChild(n);b.appendChild(t);
+  b.setAttribute('aria-label','Go to slide '+(i+1)+': '+(el.getAttribute('data-title')||''));
+  b.addEventListener('click',function(){toggleOverview(false);go(i);});
+  li.appendChild(b);grid.appendChild(li);
+});
+var lastFocus=null;
+function toggleOverview(show){
+  if(show){
+    lastFocus=document.activeElement;
+    Array.prototype.forEach.call(grid.querySelectorAll('button'),function(b,i){b.setAttribute('aria-current',i===cur?'true':'false');});
+    ov.hidden=false;bGrid.setAttribute('aria-pressed','true');
+    var c=grid.querySelectorAll('button')[cur];if(c){c.focus();c.scrollIntoView({block:'nearest'});}
+  }else{
+    ov.hidden=true;bGrid.setAttribute('aria-pressed','false');
+    if(lastFocus&&lastFocus.focus)lastFocus.focus();
+  }
+}
+document.getElementById('ov-close').addEventListener('click',function(){toggleOverview(false);});
+var notesBefore=false;
+function setPresenting(on){
+  if(on===body.classList.contains('presenting'))return;
+  body.classList.toggle('presenting',on);bFull.setAttribute('aria-pressed',String(on));
+  if(on){notesBefore=!notes.hidden;toggleNotes(false);}else if(notesBefore){toggleNotes(true);}
+  fit();
+}
+function fsEl(){return document.fullscreenElement||document.webkitFullscreenElement||null;}
+function toggleFull(){
+  if(fsEl()){(document.exitFullscreen||document.webkitExitFullscreen).call(document);return;}
+  if(body.classList.contains('presenting')){setPresenting(false);return;}
+  var el=document.documentElement,req=el.requestFullscreen||el.webkitRequestFullscreen;
+  if(!req){setPresenting(true);return;}
+  try{var p=req.call(el);if(p&&p.catch)p.catch(function(){setPresenting(true);});}catch(e){setPresenting(true);}
+}
+['fullscreenchange','webkitfullscreenchange'].forEach(function(ev){document.addEventListener(ev,function(){setPresenting(!!fsEl());});});
+
+/* ---- input ---- */
+document.getElementById('b-prev').addEventListener('click',function(){go(cur-1);});
+document.getElementById('b-next').addEventListener('click',function(){go(cur+1);});
+document.getElementById('b-replay').addEventListener('click',replay);
+bGrid.addEventListener('click',function(){toggleOverview(ov.hidden);});
+bNotes.addEventListener('click',function(){toggleNotes();});
+bFull.addEventListener('click',toggleFull);
+document.addEventListener('keydown',function(e){
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  if(!ov.hidden){if(e.key==='Escape'||e.key==='g'||e.key==='G'){e.preventDefault();toggleOverview(false);}return;}
+  var tag=e.target&&e.target.tagName;
+  if((tag==='BUTTON'||tag==='A')&&(e.key===' '||e.key==='Enter'))return;
+  switch(e.key){
+    case 'ArrowRight':case 'PageDown':case 'ArrowDown':e.preventDefault();go(cur+1);break;
+    case ' ':case 'Spacebar':e.preventDefault();go(e.shiftKey?cur-1:cur+1);break;
+    case 'ArrowLeft':case 'PageUp':case 'ArrowUp':e.preventDefault();go(cur-1);break;
+    case 'Home':e.preventDefault();go(0);break;
+    case 'End':e.preventDefault();go(N-1);break;
+    case 'n':case 'N':toggleNotes();break;
+    case 'g':case 'G':case 'o':case 'O':toggleOverview(true);break;
+    case 'f':case 'F':toggleFull();break;
+    case 'r':case 'R':replay();break;
+    case 'Escape':if(body.classList.contains('presenting')&&!fsEl())setPresenting(false);break;
+  }
+});
+var idle=null;
+function wake(){body.classList.add('awake');clearTimeout(idle);idle=setTimeout(function(){body.classList.remove('awake');},2200);}
+['mousemove','touchstart'].forEach(function(ev){document.addEventListener(ev,wake,{passive:true});});
+var tx0=null,ty0=null;
+vp.addEventListener('touchstart',function(e){var t=e.changedTouches[0];tx0=t.clientX;ty0=t.clientY;},{passive:true});
+vp.addEventListener('touchend',function(e){if(tx0===null)return;var t=e.changedTouches[0],dx=t.clientX-tx0,dy=t.clientY-ty0;tx0=null;
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3)go(dx<0?cur+1:cur-1);},{passive:true});
+
+/* ---- print: every slide in its final state ---- */
+window.addEventListener('beforeprint',function(){slides.forEach(function(el){render(el,false);});});
+window.addEventListener('afterprint',function(){if(cur>=0)render(slides[cur],false);});
+
+window.addEventListener('hashchange',function(){var v=parseInt((location.hash||'').slice(1),10);if(v>=1&&v<=N)go(v-1);});
+
+/* ---- start ---- */
+var start=0,h=parseInt((location.hash||'').slice(1),10);
+if(h>=1&&h<=N)start=h-1;
+else{try{var sv=parseInt(localStorage.getItem('gate-ch13-slide'),10);if(sv>=0&&sv<N)start=sv;}catch(e){}}
+fit();go(start);
+if(document.fonts&&document.fonts.ready){document.fonts.ready.then(fit);}
+})();
+</script>
+</body>
+</html>

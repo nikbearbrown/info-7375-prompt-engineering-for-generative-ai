@@ -1,0 +1,44 @@
+# 2026-12-11 14:24 EST — all tests after gate.py, evaluate.py, run.py
+$ python3 -m unittest discover -s tests -v
+test_over_budget_goes_to_next_batch_by_rank (test_gate.Budget.test_over_budget_goes_to_next_batch_by_rank) ... ok
+test_expiry_and_scope_are_inside_fingerprint (test_gate.Fingerprint.test_expiry_and_scope_are_inside_fingerprint) ... ok
+test_one_title_change_changes_fingerprint (test_gate.Fingerprint.test_one_title_change_changes_fingerprint) ... ok
+test_posting_text_change_changes_fingerprint (test_gate.Fingerprint.test_posting_text_change_changes_fingerprint) ... ok
+test_same_proposal_same_fingerprint (test_gate.Fingerprint.test_same_proposal_same_fingerprint) ... ok
+test_live_check_not_run_without_valid_approval (test_gate.LiveAtActTime.test_live_check_not_run_without_valid_approval) ... ok
+test_one_dead_posting_blocks_whole_action (test_gate.LiveAtActTime.test_one_dead_posting_blocks_whole_action) ... ok
+test_unknown_live_status_fails_closed (test_gate.LiveAtActTime.test_unknown_live_status_fails_closed) ... ok
+test_answered_file_passes (test_gate.MarkersGate.test_answered_file_passes) ... ok
+test_open_marker_blocks (test_gate.MarkersGate.test_open_marker_blocks) ... ok
+test_cannot_approve_expired_proposal (test_gate.Predicate.test_cannot_approve_expired_proposal) ... ok
+test_edited_proposal_file_is_caught (test_gate.Predicate.test_edited_proposal_file_is_caught) ... ok
+test_expiry_is_24_hours (test_gate.Predicate.test_expiry_is_24_hours) ... ok
+test_latest_decision_wins (test_gate.Predicate.test_latest_decision_wins) ... ok
+test_log_is_append_only_jsonl (test_gate.Predicate.test_log_is_append_only_jsonl) ... ok
+test_must_type_fingerprint_prefix (test_gate.Predicate.test_must_type_fingerprint_prefix) ... ok
+test_old_yes_does_not_cover_changed_proposal (test_gate.Predicate.test_old_yes_does_not_cover_changed_proposal) ... ok
+test_only_owner_can_approve (test_gate.Predicate.test_only_owner_can_approve) ... ok
+test_valid_yes_allows_opening (test_gate.Predicate.test_valid_yes_allows_opening) ... ok
+test_yes_stops_counting_after_expiry (test_gate.Predicate.test_yes_stops_counting_after_expiry) ... ok
+test_citizenship_required_is_refused (test_gate.Triage.test_citizenship_required_is_refused) ... ok
+test_clearance_is_refused (test_gate.Triage.test_clearance_is_refused) ... ok
+test_executive_sponsor_is_not_escalated (test_gate.Triage.test_executive_sponsor_is_not_escalated) ... ok
+test_no_pay_is_deferred (test_gate.Triage.test_no_pay_is_deferred) ... ok
+test_proposal_routes_items (test_gate.Triage.test_proposal_routes_items) ... ok
+test_refuse_beats_escalate_and_defer (test_gate.Triage.test_refuse_beats_escalate_and_defer) ... ok
+test_sponsorship_language_is_escalated_to_ogs (test_gate.Triage.test_sponsorship_language_is_escalated_to_ogs) ... ok
+test_visa_in_an_immigration_sentence_is_escalated (test_gate.Triage.test_visa_in_an_immigration_sentence_is_escalated) ... ok
+test_visa_the_card_network_is_not_escalated (test_gate.Triage.test_visa_the_card_network_is_not_escalated) ... ok
+test_counts_add_up (test_proposal.Proposal.test_counts_add_up) ... ok
+test_every_skip_has_a_reason (test_proposal.Proposal.test_every_skip_has_a_reason) ... ok
+test_kept_item_carries_named_checks (test_proposal.Proposal.test_kept_item_carries_named_checks) ... ok
+test_kept_set (test_proposal.Proposal.test_kept_set) ... ok
+test_non_us_kept_by_v11_known_behaviour (test_proposal.Proposal.test_non_us_kept_by_v11_known_behaviour)
+Documents CURRENT behaviour, not a wish: FILTER.md v1.1 rejected rule A (US = bonus, not required), so a ... ok
+test_scope_records_seeded_and_filter_version (test_proposal.Proposal.test_scope_records_seeded_and_filter_version) ... ok
+
+----------------------------------------------------------------------
+Ran 35 tests in 0.010s
+
+OK
+exit=0

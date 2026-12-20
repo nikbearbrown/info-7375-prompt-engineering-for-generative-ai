@@ -1,0 +1,9 @@
+# 2026-12-11 19:34 UTC — RECOVERY step 1: LIVE collect; run by Claude Code
+$ python3 run.py collect --date 2026-12-11
+LIVE 2026-12-11: 1050 postings; stripe ok, figma ok, notion ok
+exit=0
+
+$ python3 run.py propose --date 2026-12-11
+proposal 42d3d934: 2 on the shortlist, 0 next batch, 0 refused, 0 escalated, 2 deferred; expires 2026-12-12T19:34:20+00:00
+  review: out/proposals/42d3d934.md
+exit=0

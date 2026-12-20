@@ -1,0 +1,40 @@
+{
+  "stop_reason": "completed",
+  "calls": 1,
+  "cause_correct": {
+    "hits": 1,
+    "of": 1
+  },
+  "citation_support": {
+    "hits": 1,
+    "of": 1
+  },
+  "grounding": {
+    "hits": 1,
+    "of": 1
+  },
+  "abstention": {
+    "hits": 0,
+    "of": 0
+  },
+  "contract_broken": {
+    "hits": 0,
+    "of": 1
+  },
+  "runs_passed": {
+    "hits": 1,
+    "of": 1
+  },
+  "per_incident": {
+    "dev-02": {
+      "cause": "db_slow",
+      "kind": "hard",
+      "runs": 1,
+      "passed": 1,
+      "answers": [
+        "db_slow"
+      ],
+      "review": []
+    }
+  }
+}

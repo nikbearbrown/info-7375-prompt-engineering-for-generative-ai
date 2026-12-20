@@ -1,0 +1,16 @@
+# Console output of the LIVE run, captured with tee. The JS5 folder's absolute path is replaced by <js5> (1 place); nothing else is edited.
+FINISHED  openai  requests=1  counts={'new': 73, 'reappeared': 3, 'still_listed': 828, 'not_listed': 56, 'listed_in_memory': 884, 'postings': 904}
+FINISHED  anthropic  requests=11  counts={'new': 98, 'reappeared': 5, 'still_listed': 615, 'not_listed': 52, 'listed_in_memory': 667, 'postings': 718}
+S12 PASSED: 0 problem(s)  ->  <js5>/checks/js5-live-2026-12-12/checks.json
+{
+ "ended_at": "2026-12-13T00:25:01Z",
+ "worker_exit_codes": {
+  "anthropic": 0,
+  "openai": 0
+ },
+ "s12_exit_code": 0
+}
+proposal: proposals/prop-js5-live-2026-12-12.json
+fingerprint: f39a3a95d419c9ec9d6bc44db3f1275242d6cd8640e738c1faf7f48af6650736
+confirm prefix: f39a3a95d419
+counts: {"evaluated": 1622, "proposed": 44, "proposed_confirmed": 0, "proposed_review": 44, "in_batch_1": 10, "deferred": 34, "skipped": 1577, "escalated": 1}

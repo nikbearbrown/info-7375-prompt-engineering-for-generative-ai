@@ -1,0 +1,38 @@
+{
+  "_comment": "GOLDEN TEST VECTOR (APPROVAL.md 3.2). Synthetic values; not a real proposal. Deliberately messy input: unsorted keys and postings, untrimmed title, decomposed Unicode, comment and recommendation fields.",
+  "postings": [
+    {
+      "queue_position": 2,
+      "url": "https://example.org/jobs/8243617",
+      "title": "  Machine   Learning Engineer, Radar ",
+      "recommendation": "agent recommendation, not an approval: review",
+      "id": "8243617",
+      "flags": ["sponsorship_unverified", "gone_twin", "clearance_unverified"],
+      "evidence": {"liveness_status": "live", "labels": {"role_type": "supported", "us_location": "supported"}, "liveness_checked_at": "2026-11-30T16:59:42Z", "note": "Café"},
+      "board": "stripe",
+      "ats": "greenhouse",
+      "action": "shortlist_for_manual_review"
+    },
+    {
+      "action": "shortlist_for_manual_review",
+      "ats": "greenhouse",
+      "board": "databricks",
+      "evidence": {"liveness_status": "live", "labels": {}, "count": 3, "missing": null, "ok": true},
+      "flags": [],
+      "id": "5634684002",
+      "queue_position": 1,
+      "title": "Data Scientist",
+      "url": "https://example.org/jobs/5634684002"
+    }
+  ],
+  "spec_version": "0.4",
+  "schema_version": 1,
+  "spec_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "source_snapshot": {"liveness_started_at": "2026-11-30T16:59:42Z", "files": {"inputs/js4/liveness_results.json": "28cb4a759e0405d8c43cc1ce6faae77611e5e227e2041e196f7d33056c0987b5", "inputs/js3/claim_labels.json": "1111111111111111111111111111111111111111111111111111111111111111"}},
+  "candidate_ref": "priya-nair-fictional",
+  "approvers": ["TEST-FIXTURE-NOT-A-HUMAN"],
+  "created_at": "2026-12-01T12:00:00Z",
+  "expires_at": "2026-12-02T12:00:00Z",
+  "attention_budget": 10,
+  "fingerprint": "this field is never hashed"
+}

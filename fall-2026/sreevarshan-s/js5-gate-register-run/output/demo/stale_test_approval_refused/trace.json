@@ -1,0 +1,28 @@
+{
+  "kind": "TEST/SEEDED DEMO: synthetic TEST approval record and a seeded clock; not a human approval",
+  "name": "stale_test_approval_refused",
+  "description": "The SEEDED proposal and TEST record above, run at the real clock when the demo was generated (2026-12-08T00:30:54Z). The Nov-30 evidence is stale and the proposal expired, so the gate refuses it.",
+  "command": "python3 -m js5.demo",
+  "proposal_built_at": "2026-12-01T12:00:00Z",
+  "record_approved_at": "2026-12-01T12:30:00Z",
+  "fingerprint": "5c51afd5d63d44f2f5e050421409e493ce73a36b1993cfafe070e1a8ac275ae5",
+  "steps": [
+    {
+      "run_clock": "2026-12-08T00:30:54Z",
+      "label": "real clock",
+      "effective": "refused_by_gate",
+      "reason": "rules failed: 3, 8, 13",
+      "failed_rules": [
+        3,
+        8,
+        13
+      ],
+      "written": []
+    }
+  ],
+  "files": {
+    "approvals/5c51afd5d63d44f2f5e050421409e493ce73a36b1993cfafe070e1a8ac275ae5.json": "6900989e2728a624d5316fab52ec833f18453b64dfa8bab57600b47c1f54021a",
+    "audit.jsonl": "ac02df38e5f8b99aa5dec8ec530a679cbb06f6c36c48b8c198111c91c7d8a0d2",
+    "proposal.json": "1160715d67c3d6da9a4f0b4bd2ae94310c5c8ccc7973a2337095c53265abe1da"
+  }
+}

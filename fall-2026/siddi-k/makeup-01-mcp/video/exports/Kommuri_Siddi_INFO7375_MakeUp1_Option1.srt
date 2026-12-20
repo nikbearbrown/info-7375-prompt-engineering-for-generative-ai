@@ -1,0 +1,255 @@
+1
+00:00:00,600 --> 00:00:04,547
+Make-up Assignment 1, option 1. I'm Siddi Kommuri.
+
+2
+00:00:04,997 --> 00:00:08,707
+My topic is Chapter 8 of the course book, MCP from scratch.
+
+3
+00:00:08,707 --> 00:00:17,008
+I compared it with the official MCP specification and a fresh Claude session, then ran the chapter's own server to check its claims.
+
+4
+00:00:17,958 --> 00:00:22,653
+The chapter builds a tiny MCP server in seventy-two lines of Python.
+
+5
+00:00:22,653 --> 00:00:25,553
+It keeps two flags, initialized and ready.
+
+6
+00:00:26,003 --> 00:00:31,069
+A client sends initialize, gets a reply, then sends an initialized notification.
+
+7
+00:00:31,069 --> 00:00:33,918
+Only then will the server list or call tools.
+
+8
+00:00:34,368 --> 00:00:36,431
+It separates two kinds of failure:
+
+9
+00:00:36,431 --> 00:00:40,619
+a protocol error with a code, and a tool result marked is-error true.
+
+10
+00:00:41,069 --> 00:00:43,166
+The real lesson is the subtitle:
+
+11
+00:00:43,166 --> 00:00:47,426
+a tool can introduce itself perfectly and still deserve no trust.
+
+12
+00:00:47,876 --> 00:00:51,194
+A clean handshake proves compatibility, not permission.
+
+13
+00:00:51,194 --> 00:00:53,788
+So the chapter keeps four separate ledgers:
+
+14
+00:00:53,788 --> 00:00:56,623
+protocol, capability, permission, and evidence.
+
+15
+00:00:57,073 --> 00:00:58,840
+One more fact from the repo:
+
+16
+00:00:58,840 --> 00:01:04,518
+the chapter is labeled an AI draft, marked verified false, still waiting for human review.
+
+17
+00:01:05,468 --> 00:01:06,663
+My outside sources:
+
+18
+00:01:06,663 --> 00:01:15,025
+the MCP specification, both the November twenty twenty-five version the chapter cites and the current July twenty twenty-six version.
+
+19
+00:01:15,475 --> 00:01:21,107
+A fresh Claude Sonnet session with no tools and two fixed prompts, shown here word for word.
+
+20
+00:01:21,557 --> 00:01:26,421
+And Invariant Labs' April twenty twenty-five report on tool poisoning.
+
+21
+00:01:27,371 --> 00:01:27,943
+The demo.
+
+22
+00:01:27,943 --> 00:01:30,361
+I ran the chapter's server unmodified.
+
+23
+00:01:30,361 --> 00:01:33,223
+Its table and text make thirteen predictions.
+
+24
+00:01:33,223 --> 00:01:34,368
+All thirteen held.
+
+25
+00:01:34,818 --> 00:01:38,884
+Asking for tools too early gets error minus thirty-two thousand.
+
+26
+00:01:38,884 --> 00:01:43,458
+After the handshake, looking up office returns five-oh-five A Dana Hall.
+
+27
+00:01:43,908 --> 00:01:49,199
+A missing key comes back as a normal result with is-error true, not a protocol error.
+
+28
+00:01:49,649 --> 00:01:52,945
+The chapter also admits its six tests are too weak:
+
+29
+00:01:52,945 --> 00:01:56,177
+a server that skips the notification still passes.
+
+30
+00:01:56,627 --> 00:01:58,314
+I built that broken server.
+
+31
+00:01:58,314 --> 00:01:59,626
+All six tests passed.
+
+32
+00:01:59,626 --> 00:02:02,750
+The one extra test the chapter suggests caught it.
+
+33
+00:02:03,700 --> 00:02:05,123
+Where the sources agree.
+
+34
+00:02:05,123 --> 00:02:10,697
+On the old start-up order, the chapter, the November spec, and Claude describe the same steps.
+
+35
+00:02:11,147 --> 00:02:17,163
+On errors, the spec draws the same two layers and even uses the same code for an unknown tool.
+
+36
+00:02:17,613 --> 00:02:22,498
+On trust, all three agree that a description is the server talking about itself.
+
+37
+00:02:22,948 --> 00:02:30,735
+The spec says annotations from untrusted servers must be treated as untrusted, and a human should be able to deny any tool call.
+
+38
+00:02:31,685 --> 00:02:35,440
+Where they differ. First, and biggest: the handshake is gone.
+
+39
+00:02:35,890 --> 00:02:39,942
+The current spec, released July twenty-eighth, made MCP stateless.
+
+40
+00:02:39,942 --> 00:02:45,959
+It removed initialize and the initialized notification, and added a method called server discover.
+
+41
+00:02:46,409 --> 00:02:53,001
+The chapter was rewritten in October, after that release, but teaches the old version without calling it legacy.
+
+42
+00:02:53,451 --> 00:02:58,230
+Claude described the old version too, but warned its knowledge might be out of date.
+
+43
+00:02:58,680 --> 00:03:03,907
+So I tested it. I sent the new spec's exact discover probe to the chapter's server.
+
+44
+00:03:04,357 --> 00:03:11,845
+It returned an error, which under the new rules marks it as legacy, so the client falls back to the old handshake, and the lookup still works.
+
+45
+00:03:12,295 --> 00:03:16,114
+The chapter's strict readiness check is what makes that clean.
+
+46
+00:03:16,564 --> 00:03:17,404
+Second, scope.
+
+47
+00:03:17,404 --> 00:03:19,204
+The chapter covers tools only.
+
+48
+00:03:19,204 --> 00:03:25,865
+It never names read-only-hint, the spec's own flag for the read versus write question the chapter argues about.
+
+49
+00:03:26,315 --> 00:03:28,305
+Third, the word authorization.
+
+50
+00:03:28,305 --> 00:03:31,225
+In the chapter it means a person's decision.
+
+51
+00:03:31,225 --> 00:03:34,144
+In the spec it means OAuth for HTTP servers.
+
+52
+00:03:34,594 --> 00:03:41,975
+Fourth, Claude named attacks the chapter doesn't, like the rug pull, where a server changes a tool's description after you approve it.
+
+53
+00:03:42,425 --> 00:03:46,628
+Invariant Labs documented that in April twenty twenty-five.
+
+54
+00:03:47,578 --> 00:03:48,435
+Most accurate:
+
+55
+00:03:48,435 --> 00:03:57,370
+The official MCP specification, because it is the authoritative, up-to-date source and covers the complete protocol, including the latest changes.
+
+56
+00:03:57,820 --> 00:03:58,511
+Most useful:
+
+57
+00:03:58,511 --> 00:04:08,131
+Chapter 8, because its four-ledger approach (protocol, capability, permission, and evidence) provides a practical way to evaluate whether an MCP server deserves trust.
+
+58
+00:04:08,131 --> 00:04:14,929
+It is especially useful for learning and security analysis, even though some of its technical information is outdated.
+
+59
+00:04:15,379 --> 00:04:16,449
+Tell a classmate:
+
+60
+00:04:16,449 --> 00:04:27,838
+Chapter 8 is a useful introduction to MCP trust and security, but be careful because its handshake explanation is outdated and the chapter is still marked as an unverified AI draft.
+
+61
+00:04:28,788 --> 00:04:32,585
+Sources and AI use are on screen and in the README.
+
+62
+00:04:33,035 --> 00:04:36,947
+Claude helped me research, ran the demo, and drafted this script.
+
+63
+00:04:36,947 --> 00:04:41,400
+I used ChatGPT to help evaluate the sources and prepare the video content.
+
+64
+00:04:41,400 --> 00:04:42,784
+The voice is synthetic.

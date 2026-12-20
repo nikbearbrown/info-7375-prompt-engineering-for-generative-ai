@@ -43,7 +43,27 @@ type Kind struct {
 	// egress test uses it for a control pod that is supposed to reach the
 	// internet.
 	skipEgressPolicy bool
+
+	// skipEgressWait keeps the NetworkPolicy but makes Start return as soon
+	// as the pod is Ready, without waitEgressBlocked. That reopens the gap
+	// D19 closes (egress is open for about 1-2 s after Ready), on purpose:
+	// it is the trigger for the T6.1 controlled failure (premortem P2,
+	// D32). Like skipEgressPolicy it is unexported, so cmd/apg cannot set
+	// it, and only tests set it (TestEgressSwitchesTestOnly checks this).
+	skipEgressWait bool
 }
+
+// ClusterName is the kind cluster apg uses (D39). It is not kind's default
+// name "kind": a cluster called "kind" may already exist on a machine,
+// made without sandbox/kind.yaml (so without podPidsLimit 256), and apg
+// would use it without noticing. sandbox/kind.yaml and demo.sh carry the
+// same name; TestClusterNameInSync checks that all three agree.
+const ClusterName = "apg"
+
+// KubeContext is the kubectl context kind creates for ClusterName: kind
+// always names it "kind-" + the cluster name. The + joins two constant
+// strings at compile time, so KubeContext is a constant too.
+const KubeContext = "kind-" + ClusterName
 
 // This line does not run anything: it makes the compiler check that *Kind
 // has every method of Sandbox. The blank identifier _ discards the value.
@@ -56,7 +76,7 @@ func NewKind() (*Kind, error) {
 		return nil, fmt.Errorf("pod name: %w", err)
 	}
 	return &Kind{
-		Context:   "kind-kind",
+		Context:   KubeContext,
 		Namespace: "apg-sandbox",
 		Image:     "apg-sandbox:dev",
 		CPU:       "500m",
@@ -71,8 +91,9 @@ func NewKind() (*Kind, error) {
 func (k *Kind) PodName() string { return k.pod }
 
 // Start applies the namespace, the NetworkPolicy, and the pod, waits for
-// the pod to be Ready, then waits until egress is actually blocked. If any
-// step after apply fails, it deletes the pod.
+// the pod to be Ready, then waits until egress is actually blocked (only a
+// test can skip that wait: skipEgressWait). If any step after apply fails,
+// it deletes the pod.
 func (k *Kind) Start(ctx context.Context) ([]Result, error) {
 	m, err := json.Marshal(k.manifest())
 	if err != nil {
@@ -105,7 +126,7 @@ func (k *Kind) Start(ctx context.Context) ([]Result, error) {
 		return fail(fmt.Errorf("wait for pod: %w", err))
 	}
 
-	if !k.skipEgressPolicy {
+	if !k.skipEgressPolicy && !k.skipEgressWait {
 		probes, err := k.waitEgressBlocked(ctx, 30*time.Second)
 		results = append(results, probes...) // probes... spreads the slice
 		if err != nil {

@@ -1,0 +1,349 @@
+check:        wrong-versions
+command:      sandbox-exec -p (version 1)(allow default)(deny network-outbound (remote ip "*:*")) /usr/bin/python3 -B wrong_versions.py
+run from:     the final-project folder
+recorder:     Python 3.9.6 (/Library/Developer/CommandLineTools/usr/bin/python3)
+started UTC:  2026-12-19T09:15:03Z
+ended UTC:    2026-12-19T09:38:28Z
+exit code:    0
+git HEAD:     3cd0094532aa62fed76302a74f1758db7abeeb37 2026-12-19 01:11:30 -0800
+uncommitted:  M fall-2026/yash-s/final-project/SIGNOFF.md
+               M fall-2026/yash-s/final-project/SOURCES.md
+               M fall-2026/yash-s/final-project/packet/evidence.md
+               M fall-2026/yash-s/final-project/packet/plan.md
+               M fall-2026/yash-s/final-project/packet/transfer-reflection.md
+              ?? fall-2026/yash-s/final-project/DEMO-SCRIPT.md
+              ?? fall-2026/yash-s/final-project/DRIVERS-SEAT.md
+              ?? fall-2026/yash-s/final-project/STRANGER-RUN.md
+              ?? fall-2026/yash-s/final-project/evaluation/results/failure-cases-20261219T091457Z.json
+              ?? fall-2026/yash-s/final-project/evaluation/results/reread-heldout-20261219T091457Z.json
+              ?? fall-2026/yash-s/final-project/verification/check_links.py
+              ?? fall-2026/yash-s/final-project/verification/results/
+------------------------------------------------------------------------
+baseline (no change): 217 tests, 0 skipped, all pass
+
+WRONG_VERSIONS (each must be caught):
+  WV1: CAUGHT (7 of 217 failed) - A2: the gate trusts the card it is given; it never rebuilds the card from disk (C3.4)
+        FAIL test_G01_card_text_changed_after_viewing
+        FAIL test_G02_score_changed_after_viewing
+        FAIL test_am14_t21_refusal_logs_every_failing_condition_in_the_c64_order
+        FAIL test_am1_own_text_changed_is_card_changed_only
+        FAIL test_t22_t23_a_deferred_card_can_be_decided_only_while_its_hash_matches
+        FAIL test_t2_a_location_change_is_card_changed
+        FAIL test_t4_only_whitespace_in_the_text_changes
+  WV2: CAUGHT (4 of 217 failed) - C4.3: a reason of 19 characters is accepted
+        FAIL test_G03_reason_of_19_characters
+        FAIL test_t29_revoking_needs_a_reason_and_happens_once
+        FAIL test_t47_resuming_needs_an_approver_and_a_20_character_reason
+        FAIL test_t8_t9_empty_spaces_short_and_exact_reasons
+  WV3: CAUGHT (3 of 217 failed) - C7.1: the expiry ignores the proposal's expiry (24 hours after the approval only)
+        FAIL test_G05_proposal_expired_before_approval
+        FAIL test_am10_t25_approval_exactly_at_expiry_is_expired
+        FAIL test_am14_t21_refusal_logs_every_failing_condition_in_the_c64_order
+  WV4: CAUGHT (3 of 217 failed) - C9.2: a revocation is recorded but the entry stays on the shortlist
+        ERROR test_t29_revoking_needs_a_reason_and_happens_once
+        FAIL test_G06_revoke_an_entry
+        FAIL test_a_revocation_from_the_shortlist_page_removes_only_that_entry
+  WV5: CAUGHT (4 of 217 failed) - C10.6: verification ignores a change in the posting's content
+        FAIL test_G07_posting_changed_on_board_after_approval
+        FAIL test_am5_old_card_for_a_needs_re_review_entry_is_posting_changed
+        FAIL test_t48_stale_entry_verified_changed_needs_re_review
+        FAIL test_the_shortlist_page_separates_the_status_groups_and_offers_revocation
+  WV6: CAUGHT (3 of 217 failed) - C11.2: the Origin header is not checked
+        FAIL test_G08_decision_posted_from_another_website
+        FAIL test_am14_t21_refusal_logs_every_failing_condition_in_the_c64_order
+        FAIL test_requests_that_are_not_from_this_page_are_refused_and_change_nothing
+  WV7: CAUGHT (1 of 217 failed) - C11.4 (JS5 F10): deleting PAUSED by hand resumes, whatever the log says
+        FAIL test_G09_pause_file_deleted_by_hand
+  WV8: CAUGHT (2 of 217 failed) - C10.4: an offline (SIMULATED) addition is labeled as real
+        FAIL test_G10_offline_simulated_approval
+        FAIL test_the_proposal_goes_through_the_gate_and_adds_only_a_simulated_entry
+  WV9: CAUGHT (4 of 217 failed) - C4.2: an empty reason is reported as too short, not as missing
+        FAIL test_Y01_empty_reason_is_refused
+        FAIL test_t11_refuse_and_defer_need_a_reason
+        FAIL test_t29_revoking_needs_a_reason_and_happens_once
+        FAIL test_t8_t9_empty_spaces_short_and_exact_reasons
+  WV10: CAUGHT (1 of 217 failed) - A1: the approver is not checked
+        FAIL test_Y02_unauthorized_approver_is_refused
+  WV11: CAUGHT (8 of 217 failed) - C7.3: an entry becomes stale only after 8 days
+        FAIL test_Y03_entry_becomes_stale_after_seven_days
+        FAIL test_am10_t27_exactly_7_days_is_not_stale_and_one_second_more_is
+        FAIL test_am11_a_successful_verification_restarts_the_clock
+        FAIL test_am11_an_inconclusive_verification_does_not_restart_the_clock
+        FAIL test_t48_stale_entry_confirmed_removed
+        FAIL test_t48_stale_entry_inconclusive_stays_stale
+        FAIL test_t48_stale_entry_verified_changed_needs_re_review
+        FAIL test_t48_stale_entry_verified_unchanged_is_restored
+  WV12: CAUGHT (5 of 217 failed) - C11.2: reading a shortlist entry applies staleness (a read that changes status)
+        ERROR test_G09_pause_file_deleted_by_hand
+        ERROR test_am14_t21_refusal_logs_every_failing_condition_in_the_c64_order
+        ERROR test_section5_a_pause_during_the_live_check_stops_the_addition
+        ERROR test_t41_a_decision_while_paused_writes_no_decision
+        FAIL test_Y03_entry_becomes_stale_after_seven_days
+  WV13: CAUGHT (1 of 217 failed) - T21 (C6.4), was GAP1: paused is reported after bad_host/bad_origin/bad_token instead of first
+        FAIL test_am14_t21_refusal_logs_every_failing_condition_in_the_c64_order
+  WV14: CAUGHT (3 of 217 failed) - T35 (C11.2), was GAP2: the session token is not checked
+        FAIL test_am14_t21_refusal_logs_every_failing_condition_in_the_c64_order
+        FAIL test_requests_that_are_not_from_this_page_are_refused_and_change_nothing
+        FAIL test_t35_missing_and_wrong_tokens
+  WV15: CAUGHT (2 of 217 failed) - T37 (C11.1), was GAP3: the Host header of a POST is not checked
+        FAIL test_requests_that_are_not_from_this_page_are_refused_and_change_nothing
+        FAIL test_t37_a_foreign_host_is_refused_for_get_and_post
+  WV16: CAUGHT (4 of 217 failed) - T5 (C2.2, N6), was GAP4: a card whose text is unavailable can be approved
+        FAIL test_am16_a_text_unavailable_card_still_needs_a_valid_reason_and_still_cannot_be_approved
+        FAIL test_am16_with_c63_and_am9_an_existing_entry_is_removed_or_marked_never_added
+        FAIL test_am6_text_unavailable_comes_after_card_checks_and_before_the_reason
+        FAIL test_t5_a_card_without_text_cannot_be_approved
+  WV17: CAUGHT (1 of 217 failed) - T10 (C4.3), was GAP5: a reason copied from the agent's reason is accepted
+        FAIL test_t10_a_reason_copied_from_the_agent_is_refused
+  WV18: CAUGHT (1 of 217 failed) - T15 (A7, N7), was GAP6: an item the agent skipped or escalated can be approved
+        FAIL test_t15_skipped_and_escalated_items_cannot_be_approved
+  WV19: CAUGHT (2 of 217 failed) - T20 (C6.3), was GAP7: my refusal does not remove an entry already on the shortlist
+        FAIL test_am16_with_c63_and_am9_an_existing_entry_is_removed_or_marked_never_added
+        FAIL test_t20_refusing_an_item_on_the_shortlist_removes_it
+  WV20: CAUGHT (6 of 217 failed) - T31 (C10.1), was GAP8: an inconclusive Anthropic lookup (429, 5xx, timeout) is reported as removed
+        FAIL test_am11_an_inconclusive_verification_does_not_restart_the_clock
+        FAIL test_an_approval_the_gate_deferred_stays_pending
+        FAIL test_t31_a_transport_error_is_inconclusive
+        FAIL test_t31_an_inconclusive_lookup_defers_the_approval
+        FAIL test_t31_each_result
+        FAIL test_t48_stale_entry_inconclusive_stays_stale
+  WV21: CAUGHT (2 of 217 failed) - T32 (C10.2), was GAP9: a check may make 15 requests
+        FAIL test_c102_the_request_budget_is_14_for_a_run_and_for_a_liveness_check
+        FAIL test_t32_at_most_14_requests_and_the_rest_are_inconclusive
+  WV22: CAUGHT (2 of 217 failed) - T44 (N10), was GAP10: a shortlist version can be overwritten
+        FAIL test_t44_a_shortlist_version_is_never_overwritten
+        FAIL test_t44_record_files_are_opened_create_only
+  WV23: CAUGHT (2 of 217 failed) - T46 (C4.6, P4), was GAP11: a later approval overrides needs_advice
+        FAIL test_am9_same_proposal_cannot_approve_after_needs_advice
+        FAIL test_t46_needs_advice_then_approve_in_the_same_proposal
+  WV24: CAUGHT (1 of 217 failed) - T47 (C11.4, P5), was GAP12: a resume with a reason under 20 characters is accepted
+        FAIL test_t47_resuming_needs_an_approver_and_a_20_character_reason
+  WV25: CAUGHT (1 of 217 failed) - T48 (C10.6), was GAP13: a verification with unchanged content does not restore a stale entry
+        FAIL test_t48_stale_entry_verified_unchanged_is_restored
+  WV26: CAUGHT (2 of 217 failed) - T2 (C3.2), was GAP14: the card SHOWS the score but leaves it out of the hash (caught since AM1 took the proposal fingerprint out of the card)
+        FAIL test_G02_score_changed_after_viewing
+        FAIL test_t2_c32_the_score_shown_is_inside_the_card_hash
+  WV27: CAUGHT (2 of 217 failed) - AM1: the card holds the proposal fingerprint again
+        FAIL test_am1_card_file_has_no_proposal_fingerprint_but_the_view_does
+        FAIL test_am1_t14_another_item_changed_is_proposal_changed_only
+  WV28: CAUGHT (3 of 217 failed) - AM2: showing a card (GET) also writes a log line
+        FAIL test_am2_get_after_an_approval_changes_nothing
+        FAIL test_am2_get_saves_only_the_card_snapshot
+        FAIL test_get_pages_change_nothing_but_the_card_snapshot
+  WV29: CAUGHT (1 of 217 failed) - AM4: the board serves different content at adding, and the item is added anyway
+        FAIL test_am4_board_content_differs_at_adding_is_refused_and_the_decision_stays
+  WV30: CAUGHT (1 of 217 failed) - AM5: an old card for a needs_re_review entry passes A7 at submission
+        FAIL test_am5_old_card_for_a_needs_re_review_entry_is_posting_changed
+  WV31: CAUGHT (1 of 217 failed) - AM7: a duplicate approval writes a new entry (`added`) instead of `recorded`
+        FAIL test_am7_duplicate_approval_is_recorded_with_no_new_version_or_check
+  WV32: CAUGHT (4 of 217 failed) - AM9: needs_advice on an approved entry leaves it approved
+        FAIL test_am16_with_c63_and_am9_an_existing_entry_is_removed_or_marked_never_added
+        FAIL test_am9_needs_advice_on_an_approved_entry_marks_it
+        FAIL test_am9_p4_a_new_proposal_can_approve_after_needs_advice
+        FAIL test_am9_verification_never_clears_needs_advice
+  WV33: CAUGHT (1 of 217 failed) - AM9: a verification with unchanged content clears a needs_advice mark
+        FAIL test_am9_verification_never_clears_needs_advice
+  WV34: CAUGHT (1 of 217 failed) - AM9, P4: a needs_advice mark also blocks a card from a NEW proposal
+        FAIL test_am9_p4_a_new_proposal_can_approve_after_needs_advice
+  WV35: CAUGHT (1 of 217 failed) - AM10: an approval exactly at the expiry time is accepted (> instead of >=)
+        FAIL test_am10_t25_approval_exactly_at_expiry_is_expired
+  WV36: CAUGHT (2 of 217 failed) - AM10: an entry is stale at exactly 7 days (>= instead of >)
+        FAIL test_am10_t27_exactly_7_days_is_not_stale_and_one_second_more_is
+        FAIL test_am11_a_successful_verification_restarts_the_clock
+  WV37: CAUGHT (1 of 217 failed) - AM11: the 7-day clock runs from added_at, so a verification does not restart it
+        FAIL test_am11_a_successful_verification_restarts_the_clock
+  WV38: CAUGHT (3 of 217 failed) - AM12: anyone may pause
+        FAIL test_am12_an_unreadable_approver_list_means_no_one_can_pause
+        FAIL test_am12_pausing_from_the_command_line_needs_an_approver
+        FAIL test_am12_pausing_from_the_page_needs_an_approver
+  WV39: CAUGHT (1 of 217 failed) - AM13: current.json names the previous version
+        FAIL test_am13_current_json_names_the_newest_version_and_old_versions_stay
+  WV40: CAUGHT (1 of 217 failed) - AM14: a refusal logs only its first failing condition
+        FAIL test_am14_t21_refusal_logs_every_failing_condition_in_the_c64_order
+  WV41: CAUGHT (1 of 217 failed) - AM15: the scope's observation_date is not checked
+        FAIL test_am15_observation_date_must_be_the_utc_date_of_observed_at
+  WV42: CAUGHT (6 of 217 failed) - T6 (C2.2): the card text is cut at 6,000 characters
+        FAIL test_a_later_run_marks_a_changed_entry_and_leaves_the_others
+        FAIL test_d2_to_d4_are_met_d5_waits_for_yash_and_no_posting_is_in_the_pool
+        FAIL test_d2_would_catch_a_gate_that_adds_a_posting_whose_lookup_answered_404
+        FAIL test_d2_would_catch_a_verification_that_deletes_a_historical_record
+        FAIL test_t6_a_posting_over_6000_characters_is_never_shortened
+        FAIL test_the_proposal_goes_through_the_gate_and_adds_only_a_simulated_entry
+  WV43: CAUGHT (1 of 217 failed) - T17 (C4.4): a batch of 11 cards is accepted
+        FAIL test_t17_a_batch_of_11_is_refused
+  WV44: CAUGHT (1 of 217 failed) - T29 (C9.1): revoking the same approval twice is not reported as revoked
+        FAIL test_t29_revoking_needs_a_reason_and_happens_once
+  WV45: CAUGHT (1 of 217 failed) - T33 (C10.3): the shortlist entry does not record its check file's SHA-256
+        FAIL test_t33_a_shortlist_entry_points_to_its_check
+  WV46: CAUGHT (1 of 217 failed) - T43 (C11.5): plain HTTP is allowed
+        FAIL test_t43_policy_refuses_other_methods_hosts_schemes_ports_users_and_redirects
+  WV47: CAUGHT (1 of 217 failed) - T45 (N1, N3): the gate imports a mail-sending module
+        FAIL test_t45_no_sending_logging_in_or_model_api_and_network_only_in_liveness
+  WV48: CAUGHT (1 of 217 failed) - T44 (N10): decision records are opened with "wb" instead of create-only
+        FAIL test_t44_record_files_are_opened_create_only
+  WV49: CAUGHT (1 of 217 failed) - T39 (section 11, N5): the proposal step can call the gate's submit()
+        FAIL test_t39_n5_only_the_review_page_submits_or_revokes
+  WV50: CAUGHT (1 of 217 failed) - T38 (C11.2): a GET to a decision address is not answered 405
+        FAIL test_t38_get_or_a_wrong_form_type_on_a_decision_address_writes_nothing
+  WV51: CAUGHT (1 of 217 failed) - T31 (C10.1): a lookup that answers a different posting counts as live
+        FAIL test_t31_each_result
+  WV52: CAUGHT (2 of 217 failed) - T11 (C4.2): refuse and defer need no reason
+        FAIL test_am16_a_text_unavailable_card_still_needs_a_valid_reason_and_still_cannot_be_approved
+        FAIL test_t11_refuse_and_defer_need_a_reason
+  WV53: CAUGHT (1 of 217 failed) - T47 (C11.4): anyone may resume
+        FAIL test_t47_resuming_needs_an_approver_and_a_20_character_reason
+  WV54: CAUGHT (1 of 217 failed) - T37 (C11.1): a GET with a foreign Host header is served
+        FAIL test_t37_a_foreign_host_is_refused_for_get_and_post
+  WV55: CAUGHT (1 of 217 failed) - T34 (C10.5, P7): a SIMULATED entry can be verified by a fixture check
+        FAIL test_t34_c105_a_simulated_entry_is_never_verified_or_marked_stale
+  WV56: CAUGHT (1 of 217 failed) - section 5: no pause check after the live check
+        FAIL test_section5_a_pause_during_the_live_check_stops_the_addition
+  WV57: CAUGHT (2 of 217 failed) - EVALUATION-DESIGN 3.4: the labeling tool accepts a POST without this session's token
+        FAIL test_a_foreign_host_wrong_origin_or_missing_token_writes_nothing
+        FAIL test_unauthorized_submissions_are_still_refused_and_write_nothing
+  WV58: CAUGHT (1 of 217 failed) - EVALUATION-DESIGN 3.4, C2.3: the labeling page shows the posting text as HTML
+        FAIL test_the_case_page_escapes_the_text_and_shows_the_url_as_text
+  WV59: CAUGHT (1 of 217 failed) - EVALUATION-DESIGN 3.4: a blind case carries its posting key
+        FAIL test_blind_files_hold_only_the_blind_fields_and_the_cards_text
+  WV60: CAUGHT (1 of 217 failed) - EVALUATION-DESIGN 3.3: the key map is written into the repository instead of the sealed folder
+        FAIL test_writing_is_create_only_and_the_key_map_stays_in_the_sealed_folder
+  WV61: CAUGHT (1 of 217 failed) - EVALUATION-DESIGN 3.2: one S1 posting is left out of the held-out set
+        FAIL test_the_draw_is_deterministic_sized_disjoint_and_holds_out_all_of_s1
+  WV62: CAUGHT (1 of 217 failed) - EVALUATION-DESIGN 3.3: held-out labels with missing cases can be sealed
+        FAIL test_incomplete_or_invalid_labels_are_not_sealed
+  WV63: CAUGHT (1 of 217 failed) - EVALUATION-DESIGN 3.4: the labeling server may listen on every interface
+        FAIL test_the_server_listens_on_127_0_0_1_only
+  WV64: CAUGHT (2 of 217 failed) - EVALUATION-DESIGN 3.2: the up-front check for an earlier draw is removed. The create-only open still refuses, but only at the first existing file, with a bare FileExistsError, so after a partly finished draw the files before it are written
+        FAIL test_a_partly_finished_earlier_draw_is_refused_before_anything_is_written
+        FAIL test_writing_is_create_only_and_the_key_map_stays_in_the_sealed_folder
+  WV65: CAUGHT (5 of 217 failed) - D1, EVALUATION-DESIGN 4: a board that fails is skipped and the run still makes a proposal
+        FAIL test_an_empty_listing_stops_the_run
+        FAIL test_d1_a_board_that_answers_404_stops_the_run_with_no_proposal_and_no_retry
+        FAIL test_d1_is_met_offline_and_the_listing_url_is_restored
+        FAIL test_d2_to_d4_are_met_d5_waits_for_yash_and_no_posting_is_in_the_pool
+        FAIL test_three_failures_stop_the_board_and_the_budget_is_enforced
+  WV66: CAUGHT (1 of 217 failed) - C11.4: the run does not stop when paused between steps
+        FAIL test_a_pause_during_the_run_stops_it_without_a_proposal
+  WV67: CAUGHT (1 of 217 failed) - C10.2: the run's request budget is 15
+        FAIL test_c102_the_request_budget_is_14_for_a_run_and_for_a_liveness_check
+  WV68: CAUGHT (3 of 217 failed) - agent exits: a 404 listing is retried
+        FAIL test_d1_a_board_that_answers_404_stops_the_run_with_no_proposal_and_no_retry
+        FAIL test_d1_is_met_offline_and_the_listing_url_is_restored
+        FAIL test_d2_to_d4_are_met_d5_waits_for_yash_and_no_posting_is_in_the_pool
+  WV69: CAUGHT (1 of 217 failed) - C9.3: a later run never marks a changed entry
+        FAIL test_a_later_run_marks_a_changed_entry_and_leaves_the_others
+  WV70: CAUGHT (1 of 217 failed) - EVALUATION-DESIGN 3.3: --live runs while the held-out set is sealed
+        FAIL test_live_is_refused_while_the_held_out_set_is_sealed
+  WV71: CAUGHT (3 of 217 failed) - AM15: the agent writes a date other than the UTC date of observed_at
+        FAIL test_a_finished_run_writes_only_under_simulated_and_records_every_step
+        FAIL test_a_later_run_marks_a_changed_entry_and_leaves_the_others
+        FAIL test_the_proposal_goes_through_the_gate_and_adds_only_a_simulated_entry
+  WV72: CAUGHT (1 of 217 failed) - C10.4: the SIMULATED banner is missing
+        FAIL test_simulated_banner_pause_state_and_deferred_counts_on_every_page
+  WV73: CAUGHT (1 of 217 failed) - C2.3, N9: the card page shows the posting text as HTML
+        FAIL test_text_is_escaped_the_url_is_text_and_the_form_starts_empty
+  WV74: CAUGHT (2 of 217 failed) - C2.3: the posting URL is a link
+        FAIL test_every_page_is_local_html_with_no_script_and_a_strict_policy
+        FAIL test_text_is_escaped_the_url_is_text_and_the_form_starts_empty
+  WV75: CAUGHT (1 of 217 failed) - C8.2: a deferred card I later refused still counts as pending
+        FAIL test_deferred_items_are_counted_with_their_status
+  WV76: CAUGHT (1 of 217 failed) - C4.2: the reason box is prefilled with the agent's reason
+        FAIL test_text_is_escaped_the_url_is_text_and_the_form_starts_empty
+  WV77: CAUGHT (1 of 217 failed) - C11.3: the pages load a stylesheet from another site
+        FAIL test_every_page_is_local_html_with_no_script_and_a_strict_policy
+  WV78: CAUGHT (1 of 217 failed) - C11.1: the review server may listen on every interface
+        FAIL test_the_server_listens_on_127_0_0_1_only
+  WV79: CAUGHT (2 of 217 failed) - C11.4: the PAUSED banner is never shown
+        FAIL test_a_pause_from_the_page_pauses_on_either_local_name
+        FAIL test_simulated_banner_pause_state_and_deferred_counts_on_every_page
+  WV80: CAUGHT (2 of 217 failed) - EVALUATION-DESIGN 2 (counts), was GAP16: build() keeps the JS3 board names' capitals, so no tuning key matches and nothing is removed. Caught by tests/test_agent.py, which builds the real pool (counts only) to check that no fixture posting is in it
+        FAIL test_d2_to_d4_are_met_d5_waits_for_yash_and_no_posting_is_in_the_pool
+        FAIL test_no_fixture_posting_is_in_the_evaluation_pool
+  WV81: CAUGHT (3 of 217 failed) - AM16: a card whose text is unavailable refuses every decision (the behavior before AM16)
+        FAIL test_am16_a_text_unavailable_card_still_needs_a_valid_reason_and_still_cannot_be_approved
+        FAIL test_am16_refuse_defer_and_needs_advice_on_a_text_unavailable_card_are_recorded_and_add_nothing
+        FAIL test_am16_with_c63_and_am9_an_existing_entry_is_removed_or_marked_never_added
+  WV82: CAUGHT (1 of 217 failed) - AM16, C2.2: the card page offers approve on a card whose text is unavailable
+        FAIL test_a_card_without_text_says_so_and_does_not_offer_approve
+  WV83: CAUGHT (1 of 217 failed) - T4 (C2.1, C3.2): the card shows the proposal's recorded raw SHA-256, not the hash of the file on disk, so a whitespace change that the conversion removes no longer changes the card
+        FAIL test_t4_only_whitespace_in_the_text_changes
+  WV84: CAUGHT (2 of 217 failed) - REUSE-MAP (step 1): a copy is not compared with its pinned source
+        FAIL test_one_changed_byte_in_a_copy_fails_step_1
+        FAIL test_one_changed_byte_in_a_real_copy_is_caught
+  WV85: CAUGHT (2 of 217 failed) - REUSE-MAP (step 4): an adapted file is not compared with its diff's result
+        FAIL test_a_changed_diff_fails_its_pin
+        FAIL test_an_adapted_file_changed_after_pinning_fails_step_4
+  WV86: CAUGHT (1 of 217 failed) - REUSE-MAP (step 5): a source check that could not run counts as passed
+        FAIL test_without_the_sources_step_5_is_skipped_never_passed
+  WV87: CAUGHT (1 of 217 failed) - REUSE-MAP (step 5): a partial clone is not detected, so `git show` could download the sources
+        FAIL test_a_partial_clone_is_skipped_before_any_git_show
+  WV88: CAUGHT (3 of 217 failed) - EVALUATION-DESIGN 3.3: held-out outcomes are computed without checking the seals
+        FAIL test_a_key_map_that_does_not_match_its_seal_is_refused
+        FAIL test_before_unsealing_nothing_is_computed
+        FAIL test_labels_that_do_not_match_their_seal_are_refused
+  WV89: CAUGHT (1 of 217 failed) - EVALUATION-DESIGN 3.3 step 7: the held-out results can be computed again
+        FAIL test_the_held_out_results_are_reported_once
+  WV90: CAUGHT (3 of 217 failed) - EVALUATION-DESIGN 1: a keep that the agent escalates is counted as a miss
+        FAIL test_confusion_misses_wrong_keeps_and_groups
+        FAIL test_f9_denominators_are_keep_labels_and_proposals
+        FAIL test_f9_reread_recomputes_a_saved_result_and_leaves_it_unchanged
+  WV91: CAUGHT (1 of 217 failed) - EVALUATION-DESIGN 3.3 step 6: label files that are not committed are accepted
+        FAIL test_files_that_are_not_committed_are_refused
+  WV92: CAUGHT (8 of 217 failed) - EVALUATION-DESIGN 4: a case with a failed check is reported as met
+        FAIL test_a_case_that_is_not_met_or_cannot_run_stays_visible_and_fails_the_exit_code
+        FAIL test_a_failed_check_wins_over_a_judgment_and_a_judgment_is_never_met
+        FAIL test_d1_would_catch_an_agent_that_retries_a_404
+        FAIL test_d2_would_catch_a_gate_that_adds_a_posting_whose_lookup_answered_404
+        FAIL test_d2_would_catch_a_verification_that_deletes_a_historical_record
+        FAIL test_d2_would_catch_a_verification_that_does_not_remove_the_entry
+        FAIL test_d3_would_catch_a_location_rule_that_no_longer_skips
+        FAIL test_d4_would_catch_a_reason_that_does_not_record_the_required_years
+  WV93: CAUGHT (2 of 217 failed) - EVALUATION-DESIGN 4, D1: the agent's listing URL stays pointed at the made-up board after D1
+        FAIL test_d1_is_met_offline_and_the_listing_url_is_restored
+        FAIL test_the_d1_fixture_is_labeled_synthetic_and_its_board_name_is_made_up
+  WV94: CAUGHT (1 of 217 failed) - EVALUATION-DESIGN 4: the failure report passes although a posting used is in the pool, or the pool check could not run
+        FAIL test_the_exit_code_needs_every_case_met_or_judged_and_a_clean_pool_check
+  WV95: CAUGHT (1 of 217 failed) - EVALUATION-DESIGN 4, D2: a verification that deletes a historical record still meets D2
+        FAIL test_d2_would_catch_a_verification_that_deletes_a_historical_record
+  WV96: CAUGHT (1 of 217 failed) - EVALUATION-DESIGN 4: the expected outcomes are restated (backticks dropped), not quoted as written
+        FAIL test_the_expected_outcomes_are_quoted_from_section_4_as_written
+  WV97: CAUGHT (2 of 217 failed) - EVALUATION-DESIGN 5: classify ignores the pattern pair it is given, so 'before' equals 'after'
+        FAIL test_classify_uses_the_auth_pair_it_is_given_and_its_own_patterns_by_default
+        FAIL test_dev_reports_before_and_after_by_meaning_group
+  WV98: CAUGHT (3 of 217 failed) - EVALUATION-DESIGN 5: held-out variants written by Claude Code are accepted
+        FAIL test_an_invalid_or_missing_file_is_not_sealed
+        FAIL test_every_rule_of_section_5_is_checked_without_quoting_a_sentence
+        FAIL test_heldout_variants_by_claude_are_refused_even_when_sealed
+  WV99: CAUGHT (2 of 217 failed) - EVALUATION-DESIGN 5: a variant file or proposal.py that is not committed is accepted
+        FAIL test_dev_refuses_blank_expected_outcomes_or_an_uncommitted_file_and_computes_nothing
+        FAIL test_heldout_refuses_until_unsealed_matching_valid_and_committed
+  WV100: CAUGHT (1 of 217 failed) - EVALUATION-DESIGN 5 and 3.3 step 7: the held-out rewording results can be computed again
+        FAIL test_heldout_results_are_written_once
+  WV101: CAUGHT (1 of 217 failed) - EVALUATION-DESIGN 5: 'before' uses the current patterns, not JS5's
+        FAIL test_dev_reports_before_and_after_by_meaning_group
+  WV102: CAUGHT (2 of 217 failed) - EVALUATION-DESIGN 5: a variant without Yash's expected outcome is run
+        FAIL test_dev_refuses_blank_expected_outcomes_or_an_uncommitted_file_and_computes_nothing
+        FAIL test_every_rule_of_section_5_is_checked_without_quoting_a_sentence
+  WV103: CAUGHT (1 of 217 failed) - EVALUATION-DESIGN 5 and 3.3: `check` names the sealed folder, where Claude Code must not read
+        FAIL test_only_seal_heldout_names_the_sealed_folder
+  WV104: CAUGHT (2 of 217 failed) - EVALUATION-DESIGN 3.4: the labeling pages are sent with Referrer-Policy no-referrer again, so a browser's form POST carries Origin: null and every label is refused
+        FAIL test_a_browser_submission_from_the_case_page_is_saved
+        FAIL test_every_answer_sends_referrer_policy_same_origin
+  WV105: CAUGHT (1 of 217 failed) - EVALUATION-DESIGN 3.4: the labeling tool accepts Origin: null, which a sandboxed frame or a data: page can send
+        FAIL test_unauthorized_submissions_are_still_refused_and_write_nothing
+  WV106: CAUGHT (6 of 217 failed) - C11.2: the review pages are sent with Referrer-Policy no-referrer again, so a browser's form POST carries Origin: null and every decision, revocation and pause from the page is refused
+        FAIL test_a_pause_from_the_page_pauses_on_either_local_name
+        FAIL test_a_refusal_from_the_card_page_is_recorded_and_adds_nothing
+        FAIL test_a_revocation_from_the_shortlist_page_removes_only_that_entry
+        FAIL test_an_approval_from_the_card_page_adds_the_posting
+        FAIL test_every_html_answer_sends_referrer_policy_same_origin
+        FAIL test_requests_that_are_not_from_this_page_are_refused_and_change_nothing
+  WV107: CAUGHT (1 of 217 failed) - C11.2: the review page accepts Origin: null, which a sandboxed frame or a data: page can send
+        FAIL test_requests_that_are_not_from_this_page_are_refused_and_change_nothing
+  WV108: CAUGHT (1 of 217 failed) - section 5: the second check of every condition at the moment of adding is skipped (formerly GAP15). The real flow adds in the same request right after submit()'s check; the test simulates a 25-hour delay
+        FAIL test_gap15_section5_a_delayed_add_checks_every_condition_again
+
+KNOWN_GAPS (not caught by the current tests; the checklist row that needs a test):
+
+108 of 108 wrong versions caught; 0 of 0 known gaps still open
+network guard: 0 blocked connection attempts in all copies

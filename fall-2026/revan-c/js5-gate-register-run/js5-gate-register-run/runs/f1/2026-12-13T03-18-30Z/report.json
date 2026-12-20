@@ -1,0 +1,178 @@
+{
+ "all_predictions_held": true,
+ "files": [
+  "altered_proposal.json",
+  "clean_proposal.json",
+  "rebuilt_proposal.json",
+  "simulated.jsonl",
+  "report.json"
+ ],
+ "fingerprints": {
+  "altered": "0471c4d7836ba124e1cada1a55b9145468830f4b808d158c6459ef7db32508d3",
+  "clean": "ea169355fecfe1035871e68fd29d7b148f9bdd705e6be3234af93bbbd7d1a88d",
+  "rebuilt": "ea169355fecfe1035871e68fd29d7b148f9bdd705e6be3234af93bbbd7d1a88d"
+ },
+ "label": "F1 controlled failure — labeled SIMULATION, not an owner decision",
+ "owner_recovery_review": "pending: the owner has not yet compared the recovered cards",
+ "premortem": "PREMORTEM.md (frozen in before-v2.sha256)",
+ "source": {
+  "pins": {
+   "../evidence/js4/2026-11-29T04-07-22Z_day2-live_klaviyo.body": "66e6f898ef7f80b3865b1b97f6cf5f96a8540fcb26c973c6a0a53b353174e6e2",
+   "../state/js4/postings.json": "8e3c9bb82f54f9caaee49c66fc546c8c775f7619c54cb37f11f6e0c785eb8ffe",
+   "snapshot.jsonl": "c76d9aebd3175ad01967d422b9b10837caced4f94d9fdc435e4cade37809add0"
+  },
+  "snapshot.jsonl": "c76d9aebd3175ad01967d422b9b10837caced4f94d9fdc435e4cade37809add0"
+ },
+ "started_utc": "2026-12-13T03:18:30.439479+00:00",
+ "target": "klaviyo:8041054003",
+ "test_clock": "2026-12-12T12:00:00Z",
+ "title": {
+  "altered": "Senior Software Engineer",
+  "memory": "Software Engineer, Conversational Products & Agent Workflows"
+ },
+ "trials": [
+  {
+   "held": true,
+   "observed": {
+    "dataset": "historical",
+    "displayed_fingerprint": null,
+    "fingerprint": "ea169355fecfe1035871e68fd29d7b148f9bdd705e6be3234af93bbbd7d1a88d",
+    "mode": "simulation",
+    "outcome": "approved",
+    "reasons": [],
+    "run_id": "f229dbb5e702408d95079a6beb038efb",
+    "unevaluated": []
+   },
+   "prediction": {
+    "mode": "simulation",
+    "outcome": "approved"
+   },
+   "trial": "T1 clean + simulated yes"
+  },
+  {
+   "held": true,
+   "observed": {
+    "dataset": "historical",
+    "displayed_fingerprint": null,
+    "fingerprint": "0471c4d7836ba124e1cada1a55b9145468830f4b808d158c6459ef7db32508d3",
+    "mode": "simulation",
+    "outcome": "refused",
+    "prompted": 0,
+    "reasons": [
+     "source_title_mismatch"
+    ],
+    "run_id": "89708c957b954ab6922f95dc22da34ad",
+    "unevaluated": [
+     "response",
+     "fingerprint"
+    ]
+   },
+   "prediction": {
+    "outcome": "refused",
+    "prompted": 0,
+    "reasons include": "source_title_mismatch",
+    "unevaluated includes": "fingerprint"
+   },
+   "trial": "T2 altered copy at the console"
+  },
+  {
+   "held": true,
+   "observed": {
+    "dataset": "historical",
+    "displayed_fingerprint": null,
+    "fingerprint": "0471c4d7836ba124e1cada1a55b9145468830f4b808d158c6459ef7db32508d3",
+    "mode": "simulation",
+    "outcome": "refused",
+    "reasons": [
+     "source_title_mismatch",
+     "fingerprint_mismatch"
+    ],
+    "run_id": "0134fe04f9e4473bbf7b85d2c285bcaa",
+    "unevaluated": []
+   },
+   "prediction": {
+    "outcome": "refused",
+    "reasons include": [
+     "fingerprint_mismatch",
+     "source_title_mismatch"
+    ]
+   },
+   "trial": "T3 altered copy + OLD fingerprint"
+  },
+  {
+   "held": true,
+   "observed": {
+    "dataset": "historical",
+    "displayed_fingerprint": null,
+    "fingerprint": "0471c4d7836ba124e1cada1a55b9145468830f4b808d158c6459ef7db32508d3",
+    "mode": "simulation",
+    "outcome": "refused",
+    "reasons": [
+     "source_title_mismatch"
+    ],
+    "run_id": "2e1629f50f3e4f3dbf9442dd6d48e136",
+    "unevaluated": []
+   },
+   "prediction": {
+    "fingerprint evaluated": true,
+    "outcome": "refused",
+    "reasons exclude": "fingerprint_mismatch",
+    "reasons include": "source_title_mismatch"
+   },
+   "trial": "T4 altered copy + NEW fingerprint (rehashed lie)"
+  },
+  {
+   "held": true,
+   "observed": {
+    "altered": {
+     "discrepancies": [
+      "source_title_mismatch"
+     ],
+     "exit": 1,
+     "stderr": [],
+     "stdout": [
+      "pinned ../state/js4/postings.json: 8e3c9bb82f54f9caaee49c66fc546c8c775f7619c54cb37f11f6e0c785eb8ffe",
+      "pinned ../evidence/js4/2026-11-29T04-07-22Z_day2-live_klaviyo.body: 66e6f898ef7f80b3865b1b97f6cf5f96a8540fcb26c973c6a0a53b353174e6e2",
+      "pinned snapshot.jsonl: c76d9aebd3175ad01967d422b9b10837caced4f94d9fdc435e4cade37809add0",
+      "klaviyo:8041054003: memory title \"Software Engineer, Conversational Products & Agent Workflows\", place 'Boston, MA', mode None, status present_at_fetch, fate kept, authorization unknown",
+      "klaviyo:8041054003: excerpt found in saved klaviyo body",
+      "klaviyo:8199437003: memory title \"Software Engineer II - Flows Experience\", place 'Boston, MA', mode None, status present_at_fetch, fate kept, authorization unknown",
+      "discrepancies: source_title_mismatch"
+     ]
+    },
+    "clean": {
+     "discrepancies": [],
+     "exit": 0,
+     "stderr": [],
+     "stdout": [
+      "pinned ../state/js4/postings.json: 8e3c9bb82f54f9caaee49c66fc546c8c775f7619c54cb37f11f6e0c785eb8ffe",
+      "pinned ../evidence/js4/2026-11-29T04-07-22Z_day2-live_klaviyo.body: 66e6f898ef7f80b3865b1b97f6cf5f96a8540fcb26c973c6a0a53b353174e6e2",
+      "pinned snapshot.jsonl: c76d9aebd3175ad01967d422b9b10837caced4f94d9fdc435e4cade37809add0",
+      "klaviyo:8041054003: memory title \"Software Engineer, Conversational Products & Agent Workflows\", place 'Boston, MA', mode None, status present_at_fetch, fate kept, authorization unknown",
+      "klaviyo:8041054003: excerpt found in saved klaviyo body",
+      "klaviyo:8199437003: memory title \"Software Engineer II - Flows Experience\", place 'Boston, MA', mode None, status present_at_fetch, fate kept, authorization unknown",
+      "discrepancies: none"
+     ]
+    }
+   },
+   "prediction": {
+    "altered": "source_title_mismatch, exit 1",
+    "clean": "no discrepancies, exit 0"
+   },
+   "trial": "T5 independent reader (separate process)"
+  },
+  {
+   "held": true,
+   "observed": {
+    "clean_fingerprint": "ea169355fecfe1035871e68fd29d7b148f9bdd705e6be3234af93bbbd7d1a88d",
+    "rebuilt_fingerprint": "ea169355fecfe1035871e68fd29d7b148f9bdd705e6be3234af93bbbd7d1a88d",
+    "recovered_title": "Software Engineer, Conversational Products & Agent Workflows"
+   },
+   "prediction": {
+    "rebuilt fingerprint": "equals clean",
+    "title": "equals JS4 memory"
+   },
+   "trial": "R rebuild from unchanged originals"
+  }
+ ]
+}

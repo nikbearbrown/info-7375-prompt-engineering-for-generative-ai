@@ -1,0 +1,84 @@
+AMENDMENT A1 - fingerprint v1.1: the proposal's top-level fields enter the digest
+Written 2026-12-13, before the code change. APPROVAL.md section 8 is the protocol.
+
+WHY
+---
+A read-only Claude review on 2026-12-13 (reports/review-reply.md, finding 8) found
+that `coverage_gaps` iterated only over proposal items and never looked at the
+proposal's own top-level keys. The commit that added `--narrow-to-locations-ok`
+introduced a new top-level field, `"narrowed": false`, and it escaped both FIELD_LIST
+and NOT_FINGERPRINTED with no test failure. The reviewer recomputed the digest and
+confirmed it was unchanged by that commit.
+
+`narrowed` is the single most decision-relevant top-level fact in the file: it says
+whether the location narrowing was applied. A fingerprint that cannot see it would let
+a narrowed proposal be swapped for an un-narrowed one, or the reverse, with P4 still
+reporting a match. That is a strictly worse version of the controlled failure, arrived
+at by accident, in the same file, a few commits later.
+
+failure/PREDICTION.md section 6.1 claimed the recovery "addresses the class rather
+than the instance". The reviewer's finding falsifies that sentence, and the sentence
+is left in place with the falsification recorded rather than edited.
+
+THE CHANGE
+----------
+1. `TOP_LEVEL_IN_MEANING` declares the top-level keys the fingerprint's meaning
+   depends on: narrowed, scope_boards, corpus_observed_at, fingerprint_version.
+2. `TOP_LEVEL_NOT_IN_MEANING` declares the rest with a written reason each.
+3. `coverage_gaps(items, proposal)` checks both levels. A top-level key in neither
+   list is reported as `top-level:<key>`.
+4. `canonical()` and `fingerprint()` take the whole proposal and emit a header object
+   of the TOP_LEVEL_IN_MEANING values before the items.
+5. FINGERPRINT_VERSION goes from v1.0 to v1.1.
+
+What the change deliberately does NOT do: `location` stays outside FIELD_LIST. The
+controlled failure this assignment requires rests on that gap, it was declared in
+APPROVAL.md section 3.2 before any code existed, and closing it in the same commit
+that fixes a different gap would destroy the one ordering claim in this folder that is
+checkable. Moving `location` in is a separate amendment and a decision for the
+approver; DECISION.md is where it is recorded.
+
+PREDICTED EFFECT, EXACTLY
+-------------------------
+1. Every fingerprint in this folder changes. The four-item proposal's field-list
+   digest stops being 02de5692 and the narrowed two-item proposal's stops being
+   21bab23e. Every document quoting those must be updated or marked stale.
+2. Every approval issued under v1.0 stops counting. There are none on disk, so the
+   observable effect is zero, and that is luck rather than design.
+3. `coverage_gaps` returns `["top-level:narrowed"]` for a proposal built before this
+   change if `narrowed` is not added to TOP_LEVEL_IN_MEANING. It is added, so the
+   expected result on the current proposal is `[]`.
+4. Building the same proposal twice still produces the same digest; adding or removing
+   `--narrow-to-locations-ok` now changes the field-list digest and not only the byte
+   digest.
+5. The controlled failure still behaves as failure/PREDICTION.md section 3 predicts:
+   a `location` change leaves P4 passing and fails P5. If this stops being true, the
+   amendment has broken the demonstration and that is a failure of this change, not a
+   new finding.
+6. Test count rises from 50. Two new tests: a top-level gap is detected, and the
+   narrowed and un-narrowed proposals have different field-list digests.
+
+HOW IT COULD BE WRONG
+---------------------
+- `TOP_LEVEL_IN_MEANING` is another hand-maintained enumeration, which is the exact
+  failure mode this amendment is fixing one level up. It has the same defect and the
+  same mitigation (the coverage check), and the honest statement is that the class of
+  failure has been pushed up a level, not eliminated. A schema generated from the
+  builder would be the real fix and is not in this change.
+- `fingerprint_version` being inside its own digest is self-referential. It is
+  harmless because the version is a constant written into the file by the builder,
+  but it means the digest changes when the version changes even if nothing else does,
+  which is the intended behaviour stated plainly so it is not mistaken for a bug.
+- If any caller still passes items alone, that call silently keeps v1.0's behaviour
+  while reporting version v1.1. The new signature keeps `proposal` optional for the
+  item-level tests, so this is reachable, and it is the most likely way for this
+  amendment to be wrong.
+
+PINNED BY
+---------
+- tests/test_fingerprint.py::test_coverage_gaps_finds_a_top_level_field_in_no_list
+- tests/test_fingerprint.py::test_narrowing_changes_the_field_list_digest
+- tests/test_fingerprint.py::test_location_does_not_change_the_digest_at_v1_1
+- tests/test_gate.py::test_the_controlled_failure_a_location_change_passes_p4_and_fails_p5
+- reports/a1-observed.txt, written after the change, including where the predictions
+  above were wrong.

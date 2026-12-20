@@ -1,0 +1,37 @@
+check:        demo-rehearsal
+command:      /usr/bin/python3 -B verification/scripts/demo_rehearsal.py
+run from:     the final-project folder
+recorder:     Python 3.9.6 (/Library/Developer/CommandLineTools/usr/bin/python3)
+started UTC:  2026-12-19T09:57:50Z
+ended UTC:    2026-12-19T09:57:50Z
+exit code:    1
+git HEAD:     3cd0094532aa62fed76302a74f1758db7abeeb37 2026-12-19 01:11:30 -0800
+uncommitted:  M fall-2026/yash-s/final-project/SIGNOFF.md
+               M fall-2026/yash-s/final-project/SOURCES.md
+               M fall-2026/yash-s/final-project/check_reuse.py
+               M fall-2026/yash-s/final-project/packet/evidence.md
+               M fall-2026/yash-s/final-project/packet/plan.md
+               M fall-2026/yash-s/final-project/packet/transfer-reflection.md
+               M fall-2026/yash-s/final-project/reuse/PINS.json
+               M fall-2026/yash-s/final-project/reuse/diffs/wrong_versions.py.diff
+               M fall-2026/yash-s/final-project/tests/test_check_reuse.py
+               M fall-2026/yash-s/final-project/wrong_versions.py
+              ?? fall-2026/yash-s/final-project/DEMO-SCRIPT.md
+              ?? fall-2026/yash-s/final-project/DRIVERS-SEAT.md
+              ?? fall-2026/yash-s/final-project/STRANGER-RUN.md
+              ?? fall-2026/yash-s/final-project/evaluation/results/failure-cases-20261219T091457Z.json
+              ?? fall-2026/yash-s/final-project/evaluation/results/reread-heldout-20261219T091457Z.json
+              ?? fall-2026/yash-s/final-project/verification/check_links.py
+              ?? fall-2026/yash-s/final-project/verification/results/
+              ?? fall-2026/yash-s/final-project/verification/scripts/demo_rehearsal.py
+              ?? fall-2026/yash-s/final-project/verification/scripts/preflight-1-clone-and-tests.sh
+              ?? fall-2026/yash-s/final-project/verification/scripts/preflight-2-wrong-versions.sh
+              ?? fall-2026/yash-s/final-project/verification/scripts/preflight-2b-full-run-with-js-folders.sh
+              ?? fall-2026/yash-s/final-project/verification/scripts/preflight-3-reuse-agent-server.sh
+------------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering Course/info-7375-prompt-engineering-for-generative-ai/fall-2026/yash-s/final-project/verification/scripts/demo_rehearsal.py", line 26, in <module>
+    import browser_check as BC  # noqa: E402  (the WebSocket client, free_port and CHROME)
+  File "~/Desktop/Prompt Engineering Course/info-7375-prompt-engineering-for-generative-ai/fall-2026/yash-s/final-project/verification/scripts/browser_check.py", line 22, in <module>
+    PROJECT = Path(sys.argv[1]).resolve()
+IndexError: list index out of range

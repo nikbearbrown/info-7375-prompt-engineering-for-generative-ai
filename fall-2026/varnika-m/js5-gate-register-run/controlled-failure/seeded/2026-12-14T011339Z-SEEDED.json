@@ -1,0 +1,165 @@
+{
+  "run_id": "2026-12-14T011339Z-SEEDED",
+  "gate": "GATE.md of 2026-11-10",
+  "source": "seeded",
+  "fixtures": {},
+  "note": "SEEDED from live run 2026-12-14T011339Z: posting 6fe5515f-f677-4d98-8ac2-1775a425f5e7 removed from lever/palantir, to simulate it closing after the approval. started_at is the real fetch's time.",
+  "started_at": "2026-12-14T01:13:39+00:00",
+  "exit": "incomplete",
+  "exit_code": 2,
+  "exit_reason": "greenhouse/js2-deliberately-missing-board failed not_found",
+  "error_detail": null,
+  "meaning": "Every board was attempted within budget, but at least one board failed or is suspect. Those boards have no counts (not 0) and their state was not changed.",
+  "budget": {
+    "limits": {
+      "boards": 5,
+      "requests": 8,
+      "seconds": 120,
+      "seconds_per_request": 30,
+      "bytes_per_response": 20000000
+    },
+    "used": {
+      "boards": 4,
+      "requests": 4,
+      "seconds": 4.786
+    }
+  },
+  "boards": [
+    {
+      "key": "greenhouse/anthropic",
+      "system": "greenhouse",
+      "board": "anthropic",
+      "company": "Anthropic",
+      "url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs?content=true",
+      "status": "ok",
+      "reason": null,
+      "http_status": 200,
+      "requests": 1,
+      "attempts": [
+        {
+          "n": 1,
+          "url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs?content=true",
+          "timeout": 30,
+          "started_t": 0.001,
+          "seconds_left_at_start": 119.999,
+          "http_status": 200,
+          "bytes": 10880242,
+          "raw_file": "jobs/raw/2026-12-14T011339Z--greenhouse-anthropic--r1.body.gz",
+          "raw_sha256": "3b5b7df47461503637351f146e8cde43c63be86e3139172092950532ada81b95",
+          "seconds": 2.91
+        }
+      ],
+      "counts": {
+        "postings": 718,
+        "new": 0,
+        "gone": 0,
+        "duplicate_ids": 0
+      },
+      "run_kind": "watch",
+      "new_postings": []
+    },
+    {
+      "key": "lever/palantir",
+      "system": "lever",
+      "board": "palantir",
+      "company": "Palantir",
+      "url": "https://api.lever.co/v0/postings/palantir?mode=json",
+      "status": "ok",
+      "reason": null,
+      "http_status": 200,
+      "requests": 1,
+      "attempts": [
+        {
+          "n": 2,
+          "url": "https://api.lever.co/v0/postings/palantir?mode=json",
+          "timeout": 30,
+          "started_t": 2.936,
+          "seconds_left_at_start": 117.064,
+          "http_status": 200,
+          "bytes": 6016023,
+          "raw_file": "controlled-failure/seeded/2026-12-14T011339Z--lever-palantir--SEEDED.body.gz",
+          "raw_sha256": "404a4bc8aae0a8d15418756c2f77c75897702f7ef8fd2838f084b8dd3b93f4c9",
+          "seconds": 1.551
+        }
+      ],
+      "counts": {
+        "postings": 309,
+        "new": 0,
+        "gone": 0,
+        "duplicate_ids": 0
+      },
+      "run_kind": "watch",
+      "new_postings": [],
+      "postings": 308
+    },
+    {
+      "key": "ashby/linear",
+      "system": "ashby",
+      "board": "linear",
+      "company": "Linear",
+      "url": "https://api.ashbyhq.com/posting-api/job-board/linear",
+      "status": "ok",
+      "reason": null,
+      "http_status": 200,
+      "requests": 1,
+      "attempts": [
+        {
+          "n": 3,
+          "url": "https://api.ashbyhq.com/posting-api/job-board/linear",
+          "timeout": 30,
+          "started_t": 4.509,
+          "seconds_left_at_start": 115.491,
+          "http_status": 200,
+          "bytes": 426635,
+          "raw_file": "jobs/raw/2026-12-14T011339Z--ashby-linear--r3.body.gz",
+          "raw_sha256": "75af12fd5352e72dbd10dfb2275f1dfe0993223083a9f695a49becca6d67fc66",
+          "seconds": 0.15
+        }
+      ],
+      "counts": {
+        "postings": 30,
+        "new": 0,
+        "gone": 0,
+        "duplicate_ids": 0
+      },
+      "run_kind": "watch",
+      "new_postings": []
+    },
+    {
+      "key": "greenhouse/js2-deliberately-missing-board",
+      "system": "greenhouse",
+      "board": "js2-deliberately-missing-board",
+      "company": "(deliberate failure: this board does not exist)",
+      "url": "https://boards-api.greenhouse.io/v1/boards/js2-deliberately-missing-board/jobs?content=true",
+      "status": "failed",
+      "reason": "not_found",
+      "http_status": 404,
+      "requests": 1,
+      "attempts": [
+        {
+          "n": 4,
+          "url": "https://boards-api.greenhouse.io/v1/boards/js2-deliberately-missing-board/jobs?content=true",
+          "timeout": 30,
+          "started_t": 4.666,
+          "seconds_left_at_start": 115.334,
+          "http_status": 404,
+          "bytes": 38,
+          "raw_file": "jobs/raw/2026-12-14T011339Z--greenhouse-js2-deliberately-missing-board--r4.body.gz",
+          "raw_sha256": "76fe0d64c21edde1aa258ae01c07a04323d95ab31b21822348d9e3f1f400dffe",
+          "seconds": 0.119
+        }
+      ],
+      "counts": null,
+      "run_kind": null
+    }
+  ],
+  "not_attempted": [],
+  "approvals": [],
+  "files": {
+    "record": "jobs/runs/2026-12-14T011339Z.json",
+    "report": "jobs/runs/2026-12-14T011339Z.md",
+    "trace": "jobs/runs/2026-12-14T011339Z.trace.jsonl"
+  },
+  "seeded": true,
+  "seeded_at": "2026-12-14T01:14:14+00:00"
+}

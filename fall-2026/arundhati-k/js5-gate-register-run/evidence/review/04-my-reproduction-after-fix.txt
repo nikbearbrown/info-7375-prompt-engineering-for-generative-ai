@@ -1,0 +1,14 @@
+# 2026-12-11 16:36 EST — run by Arundhati from her own prompt (! in Claude Code) AFTER the fix, output copied unchanged
+$ python3 evidence/review/repro_findings.py
+F1 — text changes on the board after my yes, posting stays live
+  approved text sha: 07772f4d3f9f   board text now sha: f9f460b6dbfa  (different)
+  act -> BLOCKED  open=[]  ['G7 stripe:1: posting text changed since approval (07772f4d3f9f -> f9f460b6dbfa); needs a fresh proposal and yes']
+  => not reproduced
+
+F2 — the URL released is not the URL C-LIVE checked
+  C-LIVE would GET: https://boards-api.greenhouse.io/v1/boards/stripe/jobs/1   released: []  ["G6 stripe:1: 'https://stripe-careers.example.test/jobs/1' is not an official job-page host for its board"]
+  => not reproduced
+
+F8(b) — 'opt in' read as work-authorization language
+  triage -> ready: no refuse/escalate/defer rule matched
+  => not reproduced
