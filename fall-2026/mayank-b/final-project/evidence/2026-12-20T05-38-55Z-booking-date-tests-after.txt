@@ -1,0 +1,32 @@
+# Run at 2026-12-20T05-38-55Z, AFTER the checker change (FP-CP3). Command: python3 -I -m unittest discover -s tests -t . -v
+test_EXTENSION_unknown_changed_status_holds (tests.test_booking_date_rules.AnchorsAndRebooking)
+EXTENSION by Claude Code, not in Mayank's words: if the ticket record does not say whether the booking ... ok
+test_anchor_mismatch_holds (tests.test_booking_date_rules.AnchorsAndRebooking)
+D3.3: '"90 days of travel" vs "90 days of booking" should HOLD.' ... ok
+test_changed_booking_holds (tests.test_booking_date_rules.AnchorsAndRebooking)
+D3.3: 'for v1 any changed booking HOLDs until the rule is written down.' The claim is otherwise correct. ... ok
+test_booking_version_used_when_policy_unchanged (tests.test_booking_date_rules.BookingDatePicksVersion)
+D2: 'the booking date' picks the version. Booked under 90 days, still 90 days today: PASS. ... ok
+test_claim_matching_only_todays_version_holds (tests.test_booking_date_rules.BookingDatePicksVersion)
+D2: the booking version decides. A claim that matches only today's rule is wrong for this customer. ... ok
+test_no_version_in_effect_on_booking_date_holds (tests.test_booking_date_rules.BookingDatePicksVersion)
+D3.2: 'Without a booking date I can't pick a version' -- same when no version existed yet on that date. ... ok
+test_old_booking_uses_old_version_not_todays (tests.test_booking_date_rules.BookingDatePicksVersion)
+D2: a booking made under RFD-2024-06 (30 days) is judged by 30 days, not by a version from after it. ... ok
+test_policy_changed_since_booking_holds (tests.test_booking_date_rules.BookingDatePicksVersion)
+D3.1: 'the checker also looks at today's version ... If the two doesnt match on the claim, it's a HOLD ... ok
+test_travel_anchored_topic_uses_booking_version_and_checks_today (tests.test_booking_date_rules.BookingDatePicksVersion)
+D3.1, asked about topics tied to travel: 'Yes, the booking date still picks the version' plus today's check. ... ok
+test_booking_date_inside_a_claim_is_not_used (tests.test_booking_date_rules.MissingBookingDate)
+D3.2: 'The booking date should come from the ticket record, not from Claude reading the text.' ... ok
+test_missing_booking_date_holds (tests.test_booking_date_rules.MissingBookingDate)
+D3.2: 'HOLD. Without a booking date I can't pick a version, so the claim can't be checked.' ... ok
+test_no_fallback_to_latest_version (tests.test_booking_date_rules.MissingBookingDate)
+D3.2: 'falling to the latest version is how a wrong answer gets a PASS.' ... ok
+test_unreadable_booking_date_holds (tests.test_booking_date_rules.MissingBookingDate)
+D3.2: 'missing or unreadable' -> HOLD. ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.001s
+
+OK

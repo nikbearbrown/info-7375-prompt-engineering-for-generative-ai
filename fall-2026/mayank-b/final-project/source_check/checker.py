@@ -1,4 +1,9 @@
-"""Source Check, first slice: the deterministic checker.
+"""Source Check: the deterministic checker.
+
+Ported from final-project-film/slice (2026-10-25, FP-CP1). Changed in FP-CP3 for Mayank's
+decisions D2/D3 (notes/decisions-mayank.md): the booking date in the ticket record picks
+the policy version; today's version is also checked ("policy changed since booking");
+a missing or unreadable booking date, or a changed booking, is a HOLD.
 
 Claude's job (not built yet) is to turn a bot's answer into claims that follow
 CLAIM_FIELDS. This module decides PASS or HOLD with plain code: it never asks a
@@ -34,6 +39,20 @@ def current_version(policies, topic, today):
     A version dated in the future is ignored until its date arrives."""
     versions = [p for p in policies if p["topic"] == topic and p["effective"] <= today]
     return max(versions, key=lambda p: p["effective"]) if versions else None
+
+
+TICKET_FIELDS = {"booking_date", "booking_changed"}
+
+
+def booking_date_of(ticket):
+    """The ticket record's booking date as an ISO string, or None if it is missing or unreadable (D3.2)."""
+    raw = (ticket or {}).get("booking_date")
+    if not isinstance(raw, str) or len(raw) != 10:
+        return None
+    try:
+        return date.fromisoformat(raw).isoformat()
+    except ValueError:
+        return None
 
 
 def _condition(rule):
@@ -74,16 +93,32 @@ def check_claim(claim, policies, today):
     return False, f"answer says '{_say(said)}', policy says '{_say(_condition(policy))}'", policy
 
 
-def check_answer(claims, policies, today=None):
-    """PASS only if the answer has claims and every claim matches the policy in effect on `today`
-    (an ISO date string; defaults to the real date)."""
+def check_answer(claims, policies, ticket, today=None):
+    """PASS only if the answer has claims and every claim matches the policy version in effect on the
+    ticket's booking date (D2), and that version still agrees with today's version (D3.1).
+    `ticket` is the ticket record, never text Claude read (D3.2). `today` is an ISO date string."""
     today = today or date.today().isoformat()
+    booked = booking_date_of(ticket)
+    if booked is None:
+        return Decision(HOLD, ["no readable booking date in the ticket record, so no policy version can be picked"])
+    if not isinstance((ticket or {}).get("booking_changed"), bool):
+        return Decision(HOLD, ["the ticket record does not say whether the booking was changed"])
+    if ticket["booking_changed"]:
+        return Decision(HOLD, ["booking was changed; no rule for changed bookings is written yet (v1)"])
     if not claims:
         return Decision(HOLD, ["no claims extracted, so nothing to verify"])
     reasons, lines, versions = [], [], []
     ok_all = True
     for claim in claims:
-        ok, reason, policy = check_claim(claim, policies, today)
+        ok, reason, policy = check_claim(claim, policies, booked)
+        if ok:
+            now = current_version(policies, claim["topic"], today)
+            if now is not None and now is not policy and _condition(now) != _condition(policy):
+                ok, reason = False, (f"policy changed since booking: booked under {policy['version']} "
+                                     f"('{_say(_condition(policy))}'), today {now['version']} "
+                                     f"('{_say(_condition(now))}')")
+                lines.append(f"{now['version']}: {now['line']}")
+                versions.append(now["version"])
         ok_all = ok_all and ok
         if not ok:
             reasons.append(reason)
