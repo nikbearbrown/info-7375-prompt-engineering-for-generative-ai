@@ -35,7 +35,8 @@ changed after it was filed.
 - **R2-02, implementation gap:** the loop never chooses a tool and has no runtime allowlist or
   memory step. The documents now say so; the code was not changed (Aditya's restriction).
 - **R2-03:** Aditya's B2 criterion, Day 2 retrieval of a Day 1 observation, is unmet.
-- **R2-07:** Aditya's two personal FRICTIONAL entries (his Step 5).
+- **R2-07:** Aditya's two personal FRICTIONAL entries were drafted on 2026-12-20 from his text; the
+  status stays pending until he has reviewed them.
 
 ## Second pass (2026-12-20)
 

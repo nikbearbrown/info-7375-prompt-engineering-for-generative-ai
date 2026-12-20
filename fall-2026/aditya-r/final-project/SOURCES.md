@@ -18,6 +18,11 @@ Quoted from the record; a summary of his account, not a substitute for it.
   ([PREDICTIONS.md](PREDICTIONS.md)), and the pre-mortem PM-1 ([packet/pre-mortem.md](packet/pre-mortem.md)).
 - **Reviews:** the brief and data-boundary judgments, review round 1 of the training sample, the
   label review of the held-out set, and the decisions D-01 and D-02.
+- **Reflection and decision (drafts, 2026-12-20, pending his review):** his two retrospective
+  FRICTIONAL entries, transfer reflection 10.1, 10.2 and Memo B (NARROW), and his sign-off position
+  (audit note 9.6). The first-person text is his; Claude placed it and added marked evidence links.
+- **After R2:** his judgments on all 14 findings, his prediction results, his PM-5 hand comparison
+  and his Gap Account decisions ([packet/audit-note.md](packet/audit-note.md)).
 - **By his account:** the training run, and the controlled-failure demonstration as the fictional
   coordinator.
 - **The earlier films:** the October pitch and the November plan ([final-project-film/ (course base 5a2d1cb)](https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai/blob/5a2d1cb150531b0f9b80742d2b6d79a3cde2c57c/fall-2026/aditya-r/final-project-film/README.md),

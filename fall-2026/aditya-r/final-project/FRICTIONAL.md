@@ -4,7 +4,10 @@
 (Opus 5.5) in the development session. In those entries the template's first-person prompts ("I tried",
 "What I did (my response)", "What I understand now") mean **Claude**, not Aditya. Aditya's decisions
 appear in them only as dated quotations. The field labels are kept so the Frictional tool can read the
-log. Aditya's own entries, when he adds them, are headed "(Aditya's account)" and are written by him.
+log. Aditya's own entries are headed "(Aditya's account)" and are written by him. The two retrospective
+entries dated 2026-12-20 at the end of this file are his: Claude placed his first-person draft text into
+the template fields, unchanged except where marked "[Claude: …]" or "Written by Claude for attribution". They are **drafts pending his final
+review**. No earlier entry was changed.
 
 Dated log, kept as the work happens. Entries use the course template prompts
 ([prerequisites/frictional.md](https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai/blob/5a2d1cb150531b0f9b80742d2b6d79a3cde2c57c/prerequisites/frictional.md)). Each entry says whose account
@@ -464,3 +467,40 @@ not been pushed yet, so those commits resolve only in a clone that has the branc
 - **Still unknown:** whether a person with no uv cache, following the corrected README by hand, would finish, and how long it would take.
 
 **Evidence and next step:** [STRANGER-RUN.md](STRANGER-RUN.md), [runs/stranger-run/2026-12-19/INDEX.md](runs/stranger-run/2026-12-19/INDEX.md), [VERIFICATION.md](VERIFICATION.md) V-16 and V-17, commit `fda36573`. Next: Aditya states the open facts in STRANGER-RUN.md and writes his note.
+
+---
+
+## 2026-12-20 — A good model does not guarantee a good workflow (Aditya's account; retrospective; DRAFT pending Aditya's review)
+
+**Date and what I was working on:** 2026-12-20 (retrospective, about the held-out evaluation run on 2026-12-18) — reading the single held-out result against my D4 and D6 criteria. Account: Aditya's, from his draft of 2026-12-20.
+
+**I tried / expected:** I initially expected that if my fine-tuned model performed well enough, the overall workflow would also meet its success criteria.
+
+**What happened:** The held-out evaluation challenged that assumption. The model correctly identified 18 out of 20 positive cases, but only 16 reached the review queue. Two correctly flagged sentences were lost because the routing logic could not assign them a concern type.
+
+**What I did (my response):** My response was to preserve the original evaluation results and acknowledge the workflow failure. Changing the routing logic after seeing the held-out results would have weakened the credibility of my evaluation.
+
+**What Claude or another person contributed:** Written by Claude for attribution: Claude built the evaluation pipeline and the routing, including the choice that a flagged sentence with no concern type creates no review item (INTERFACE.md §10). It ran the single held-out evaluation that Aditya authorized, and it corrected its own mislabel of the two misses in a separate post-hoc file. Aditya set D4, D6, D-01 and D-02 and authorized exactly one run without retraining or rerunning.
+
+**What I understand now / still do not understand:** What I understand now is that evaluating an AI model and evaluating the system built around it are two separate engineering responsibilities. A correct prediction has limited value if it never reaches the person responsible for acting on it.
+
+**Evidence and next step:** [eval/results/final/REPORT.md](eval/results/final/REPORT.md) (commit `25b6c787`), [eval/results/posthoc/heldout_posthoc.json](eval/results/posthoc/heldout_posthoc.json) (`dbb4601b`), the freeze `c1149c92`, the gates rows for D-01 and D-02 (`a0d225d0`), [packet/audit-note.md](packet/audit-note.md) 9.3 (HO-013, HO-025). Next: my next improvement would be an unspecified-concern review queue, followed by evaluation on a fresh, independently authored dataset.
+
+---
+
+## 2026-12-20 — Reproducibility is more than passing tests (Aditya's account; retrospective; DRAFT pending Aditya's review)
+
+**Date and what I was working on:** 2026-12-20 (retrospective, about the stranger run on 2026-12-19 and the fixes that followed) — finding out whether someone could run DayThread on another machine. Account: Aditya's, from his draft of 2026-12-20.
+
+**I tried / expected:** I wanted to determine whether someone could run DayThread on another machine using the documentation and packaged model I provided.
+
+**What happened:** Kshitij's stranger run successfully passed all 122 tests and demonstrated the complete review workflow. However, the exercise also identified seven documentation gaps [Claude: six in the README and one in the startup script's behaviour]. The separate Claude Code session on his machine handled installation and testing, while Kshitij performed the dashboard walkthrough. His machine also had dependencies cached.
+
+**What I did (my response):** I used this feedback to have the installation instructions and startup script corrected. The revised instructions were subsequently checked on a fresh extraction [Claude: by Claude, on Aditya's development machine with its caches (V-17), not by Kshitij].
+
+**What Claude or another person contributed:** Written by Claude for attribution: Kshitij ran the stranger run and took the screenshots (Aditya's account). A separate Claude Code session on his machine ran the install and the tests and wrote the observations report. Claude, in the development session, rewrote the README install sections and `start.sh` and rechecked them. Aditya arranged the run, shared the files through Google Drive, supplied the evidence and decided what to change.
+
+**What I understand now / still do not understand:** The biggest lesson for me was that a working application does not automatically mean a reproducible application. Someone unfamiliar with the project should be able to understand the installation order, model requirements and expected behavior without relying on assumptions that I made during development. An entirely manual installation on an uncached machine remains unverified.
+
+**Evidence and next step:** [STRANGER-RUN.md](STRANGER-RUN.md), [runs/stranger-run/2026-12-19/INDEX.md](runs/stranger-run/2026-12-19/INDEX.md), the README and `start.sh` changes (`fda36573`), [VERIFICATION.md](VERIFICATION.md) V-16, V-17 (`25b187cd`) and V-19 (`3c334d8c`). Next: an entirely manual installation by a person on an uncached machine.
+

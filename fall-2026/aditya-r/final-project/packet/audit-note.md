@@ -1,7 +1,7 @@
 # 9. Audit note
 
 Status: **draft, 2026-12-18; updated 2026-12-20** with the R2 critique, Aditya's judgments, his prediction
-results and his Gap Account decisions. Claude (Opus 5.5) assembled the factual parts: the failed cases, the
+results, his Gap Account decisions and his draft sign-off position (9.6, pending his review and signature). Claude (Opus 5.5) assembled the factual parts: the failed cases, the
 corrections, the earlier review's findings and a draft Gap Account. Aditya writes the parts that
 must be his:
 
@@ -69,7 +69,7 @@ Status: **resolved**, **partially resolved** or **acknowledged limitation**.
 | R2-04 controlled failure missing from the audit note                     | "Genuine. Add the controlled-failure outcome using the existing demonstration evidence and cross-reference it."                                                                | pre-mortem linked here; no entry                                                                        | casebook entry 9.3a below; links from the pre-mortem, artifact and transfer reflection (this commit)                                                                                                                               | resolved                | one sentence and one demonstration; see 9.3a item 8                                                                                         |
 | R2-05 PM-2…PM-9 without outcomes; PM-5 and PM-6 not run | "Genuine. … Run the missing PM-5 and PM-6 checks … Leave any human-only judgment pending for me. … Do not retrospectively invent a PM-10 prediction." | pre-mortem lines 43–52 | outcome table 9.3b; PM-5 and PM-6 run as supplementary checks after R2 (`3a4bdca1`); Aditya's hand comparison recorded (`744a68ae`) | resolved | PM-5 held, by Aditya's hand comparison (2026-12-20, 9.3b). PM-10 has no prediction, by his decision. The supplementary checks were written after R2, not predicted by tests |
 | R2-06 data boundary contradicted B5; stranger-run and Drive data missing | "Genuine. Reconcile … include stranger-run evidence and Google Drive distribution, and document retention, access and deletion." | data-boundary D6, D7 and D12 against B5 | classes reconciled; D15 and D16 added; consent recorded as confirmed by Aditya on 2026-12-20 (`480d845e`); retention policy and public sharing recorded (2026-12-20) | resolved | Aditya approved the retention policy on 2026-12-20 (D6, D12, D16); the Drive folder is public by his decision. The first date of consent is not recorded; his confirmation is dated 2026-12-20 |
-| R2-07 FRICTIONAL entries all Claude's, written as "I" | "Genuine concern regarding personal reflection. Preserve historical Claude-authored entries and clearly distinguish them from my personal entries." | every "Account:" line | authorship header; labels kept (`480d845e`) | partially resolved (pending) | Aditya's two personal entries are pending (his Step 5) |
+| R2-07 FRICTIONAL entries all Claude's, written as "I" | "Genuine concern regarding personal reflection. Preserve historical Claude-authored entries and clearly distinguish them from my personal entries." | every "Account:" line | authorship header; labels kept (`480d845e`) | partially resolved (pending) | Aditya's two retrospective entries were drafted on 2026-12-20 from his text and await his final review |
 | R2-08 "independent" check shares the model and rules                     | "Genuine. Clarify … independent of the damaged summary text, while sharing the same model and rules. Explicitly disclose the fixed-string nature."                             | api.py `summary_only_concerns`; scenarios.py `SUMMARY_DAMAGED`                                          | brief, evidence C7, README and artifact narrowed (`fcebf4e5`)                                                                                                                                                                      | resolved                | by design, a checker fault would not be caught by this demonstration                                                                        |
 | R2-09 deliberate failure cases not named                                 | "Genuine. Identify CH-1 through CH-5 … and report their actual outcomes."                                                                                                      | README listed only "five known challenge sentences"                                                     | README table with keyword, untrained, model-only and workflow outcomes; evidence row (`fcebf4e5`)                                                                                                                                  | resolved                | the rules that rescue CH-3 and CH-5 were written with them in view                                                                          |
 | R2-10 stranger-run note overstated                                       | "Genuine. Narrow the stranger-run claims to the evidence available."                                                                                                           | STRANGER-RUN note and source cells                                                                      | note narrowed at Aditya's instruction (original wording in `128beca9`); facts sourced to Aditya, 2026-12-20 (`480d845e`)                                                                                                           | resolved                | no by-hand clean install has been run                                                                                                       |
@@ -181,17 +181,69 @@ Chapter 15's reviewer's-kind gaps. The last three columns were drafted by Claude
 
 ## 9.6 Sign-off (Aditya)
 
-Template from Chapter 15. It is not filled in, because only Aditya can sign or withhold. The
-residual-gap column of the [claim-to-evidence graph](evidence.md) and 9.5 above list the
-candidate "Not checked" items.
+**DRAFT pending Aditya's review (2026-12-20).** The wording is Aditya's draft position, placed into
+Chapter 15's template by Claude. Items Claude added from the claim-to-evidence graph and 9.5 are
+marked [Claude]. The signature and date are blank: only Aditya can sign or withhold.
+
+**Proposed position (Aditya):** sign off on the accuracy and limitations of the academic project
+evidence, while withholding approval for real-world deployment.
 
 ```text
 Sign-off — capstone packet
+
 Checked:
+  The model evaluation, keyword baseline comparison, controlled-failure demonstration, raw evidence
+  preservation, approval binding, stale approval rejection, duplicate execution prevention,
+  simulated receipts and stranger-run evidence.
+
 How:
+  Through my dashboard demonstration, inspection of the audit trail, pre-implementation acceptance
+  tests, recorded evaluation results, supplementary checks and independent stranger-run evidence.
+  [Claude: the stranger-run install and tests were run by a separate Claude Code session on the
+  tester's machine; the dashboard walkthrough was the tester's. The supplementary checks were
+  written by Claude after R2.]
+
 Not checked:
+  Real-world clinical performance, generalization to human-authored conversations, stakeholder
+  acceptance, coordinator comprehension, unrestricted operating conditions and a completely
+  uncached manual installation.
+  [Claude, from evidence.md and 9.5:]
+  - Day 2 retrieval of an exact Day 1 observation: not built; my B2 criterion is unmet (C14).
+  - The loop is a fixed pipeline: no runtime tool choice, allowlist or memory step (R2-02).
+  - The D6 workflow criterion failed: 16 of 20 positives reached review, 17 required; the
+    unroutable-flag gap (HO-013, HO-025) is not fixed (C9).
+  - D4 passed with FPR exactly at the limit; 40 rows; held-out and training data from the same
+    model family (C8, 9.5).
+  - Shortcut learning: suggested on development data, not testable on the held-out set (9.5).
+  - The controlled failure used one sentence and a fixed, constructed omission; the same model
+    and rules score both paths, so a checker fault would not be caught (C7, R2-08).
+  - Meaning drift: exact quotes can carry a wrong interpretation; my PM-5 comparison is one case (C2).
+  - The rules were written with the templates and challenges in view (C10).
+  - "Nothing leaves the machine" was checked by code reading and an offline run, not traffic
+    monitoring (C11).
+  - Held-out isolation is self-reported by the development assistant; nothing technically
+    stopped it from reading the file (C12).
+  - Whole-database replacement by someone with file access is detectable, not preventable (C1).
+  - A recorded snapshot request does not prove a person read it; reviewer names are typed
+    labels, not authentication (C4).
+  - No real delivery channel exists to test (C5).
+  - Correlated blind spots: the R2 reviewer is the same model family as the builder (9.5).
+
 Not claiming:
+  Clinical safety, production readiness, reliable detection of every concern, or that passing
+  automated tests guarantees correct end-to-end behavior.
+
 Cleared by:
+  Aditya Raj — project owner; author of the acceptance tests, pass marks and predictions; the
+  fictional coordinator in his own demonstration; the only person in the record with authority
+  to halt or revise this workflow.
+  [Claude, from the record:] No one else has cleared this packet. Kshitij ran the stranger run
+  as a tester and approved nothing. Claude built most of the system and wrote the R2 critique,
+  which is commentary and cannot halt anything. No instructor, TA, clinician, care organization
+  or affected person has reviewed or authorized it, and no clinical authorization exists.
+
 Verbs:
+  Tested, inspected, reviewed, recorded and computed.
+
 Signed or withheld: ____________  (name, date)
 ```

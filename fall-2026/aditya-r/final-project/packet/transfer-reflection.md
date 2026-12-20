@@ -1,10 +1,11 @@
 # 10. Transfer reflection
 
-Status: **draft, 2026-12-18.** Chapter 15 asks for the recommendation in separable parts. Memo A is
+Status: **draft, 2026-12-18; Aditya's 10.1, 10.2 and Memo B drafted 2026-12-20, pending his review.** Chapter 15 asks for the recommendation in separable parts. Memo A is
 the machine's analysis; Memo B is the person's account and decision. Claude (Opus 5.5) wrote Memo
 A below: an evidence assembly and a comparison of all four options, including doing less, against
 the chapter's criteria. **It recommends nothing.** Memo B, the reflection sections and the decision
-are Aditya's and are left blank. Links: [brief](brief.md) · [evidence](evidence.md) ·
+are Aditya's: his first-person draft text, placed by Claude on 2026-12-20, with evidence links Claude
+added marked [Claude]. Links: [brief](brief.md) · [evidence](evidence.md) ·
 [audit note](audit-note.md) · [artifact](artifact.md) · [CONTRIBUTIONS.md](../CONTRIBUTIONS.md).
 
 **Controlled recovery cited (added 2026-12-20, R2-04).** The controlled failure and its reviewed
@@ -14,7 +15,26 @@ in the stranger run ([STRANGER-RUN.md](../STRANGER-RUN.md)). Memo A's "Benefit" 
 
 ## 10.1 What I will hand to an agent more readily (Aditya)
 
-*Aditya:* (Chapter 15: point each item to project evidence: a transcript line, a diff or a commit.)
+*Aditya (DRAFT pending his review, 2026-12-20):* I would delegate implementation from a clearly defined
+interface, repetitive test execution, dashboard development, documentation consistency checks and
+structured evaluation reporting. DayThread showed me that AI coding agents are particularly useful
+when I can define the expected behavior and verify the resulting state independently.
+
+[Claude: evidence for each item]
+- **Implementation from a clearly defined interface:** interface v0.5.1 (`d70f6c90`), then the core
+  implemented against it with no signature change (`82769f49`). Aditya's acceptance tests
+  (`c70c8019`) were committed first, and 19/19 pass.
+- **Repetitive test execution:** the four suites re-run at each verification step (V-09, V-13, V-17,
+  V-18, V-19), and the 122-test stranger run on a second Mac (V-16).
+- **Dashboard development:** server `f35f137d` and dashboard `77a1474e`, plus later fixes found in
+  the browser (V-10, V-14, V-18).
+- **Documentation consistency checks:** the link audit from a fresh extraction (V-15) and the R2
+  remediation (`d50035f6`, `fcebf4e5`, `480d845e`).
+- **Structured evaluation reporting:** the frozen pipeline (`c1149c92`) and its single run's report
+  (`25b6c787`).
+- **Verifying the resulting state independently:** the audit trail and the database export of the
+  demonstration (V-11), and the stranger run's audit trail (V-16).
+
 
 Evidence Aditya may draw on (Claude's list of where the work happened, not a judgment):
 
@@ -26,7 +46,26 @@ Evidence Aditya may draw on (Claude's list of where the work happened, not a jud
 
 ## 10.2 What I will keep practising (Aditya)
 
-*Aditya:*
+*Aditya (DRAFT pending his review, 2026-12-20):* I want to continue practising requirements
+definition, acceptance criteria design, evaluation methodology, failure analysis and deciding what
+evidence is sufficient to support a claim. The difference between D4 and D6 reinforced why these
+decisions require my attention. I also want to improve my ability to recognize when a technically
+correct implementation fails to satisfy the original requirement.
+
+[Claude: evidence]
+- **Approval-gate decisions:** Aditya changed Claude's drafts. Expiry rejects at the deadline and
+  records nothing; `decide` takes the exact request id (interface v0.4, CONTRIBUTIONS 2026-12-16);
+  one decision per snapshot request (v0.5.1, `d70f6c90`).
+- **Acceptance criteria and pass marks fixed before implementation:** D4 and D6 in
+  [gates](gates.md); the tests `c70c8019`.
+- **Evaluation methodology:** the predictions before any model (`6de72f37`); D-01 and D-02 before
+  the run (`a0d225d0`); the freeze (`c1149c92`); the one held-out run (`25b6c787`). D4 passed and D6
+  failed (16/20 reached review against 17 required), and the post-hoc reading is `dbb4601b`.
+- **Deciding what evidence is sufficient:** his PM-5 hand comparison (`744a68ae`), where an exact
+  quote passed verification beside an unjustified interpretation, and his R2 judgments
+  ([audit note](audit-note.md) 9.2).
+- **A technically correct implementation that fails the requirement:** the unroutable flags HO-013
+  and HO-025 (audit note 9.3), and the unmet Day 2 criterion (evidence C14).
 
 Evidence Aditya may draw on:
 
@@ -76,12 +115,15 @@ clients, or that its checker generalises beyond Claude-written sentences.
 
 ## 10.4 Memo B: my account and decision (Aditya)
 
+**DRAFT pending Aditya's review (2026-12-20).** Aditya's first-person reasoning, placed by Claude.
+Evidence references marked [Claude] were added from the record.
+
 | Part | Aditya |
 |---|---|
-| What Claude produced (pointing to Memo A and the record) | |
-| What I add that the packet could not show | |
-| Why the evidence should be trusted (graph rows in [evidence](evidence.md), not Claude's confidence) | |
-| Why this is the right action here, for these people | |
-| **Decision: ship / narrow / defer / stop**, with reasons | |
-| Rejected alternatives, and why | |
-| Conditions, owner, review date, what would change the decision, who may revisit it | |
+| What Claude produced (pointing to Memo A and the record) | Claude implemented substantial portions of the application, training and evaluation pipelines, dashboard, automated checks and documentation. Memo A organizes the evidence and compares the four possible decisions. [Claude: [SOURCES.md](../SOURCES.md), "What Claude contributed"; Memo A in 10.3.] |
+| What I add that the packet could not show | My priority is whether a genuine concern reaches the person responsible for reviewing it. From my perspective, a missed concern carries greater consequences than an additional review request, although excessive false alarms also create unnecessary workload. |
+| Why the evidence should be trusted (graph rows in [evidence](evidence.md), not Claude's confidence) | The predictions and acceptance criteria were recorded before implementation and evaluation. The model and evaluation configuration were frozen before the single held-out run. The controlled failure, audit trail and stranger run provide additional evidence. The limits: the held-out set is small (40 rows), the held-out and training sentences come from the same model family, and there is no clinical validation. [Claude: graph rows C4, C5 and C7 (gate, executor, controlled failure); C8 and C9 (held-out D4 and D6); C12 (isolation, self-reported); C13 (stranger run); and C14 (the unmet Day 2 criterion).] |
+| Why this is the right action here, for these people | The project demonstrates how raw conversational evidence, a fine-tuned classifier and human approval can work together. However, a real care coordinator should not have to depend on a system that can identify a concern and still fail to place it in the review queue. |
+| **Decision: ship / narrow / defer / stop**, with reasons | **NARROW.** I would retain DayThread as a supervised educational prototype using synthetic conversations, local processing and simulated actions. I would restrict its use to demonstrations and further evaluation. I would not authorize real client data, clinical decisions or external follow-up actions. The model passed D4 with an F2 of 0.891, compared with 0.510 for the keyword baseline. The complete workflow failed D6 because only 16 of 20 positive cases reached review, one short of the 17 required. |
+| Rejected alternatives, and why | **SHIP:** the unresolved routing failure and limited evaluation evidence make broader use premature. **DEFER:** postponing the entire prototype would unnecessarily discard its demonstrated educational value. **STOP:** the controlled-failure recovery and approval mechanisms demonstrate enough value to justify continued experimentation. |
+| Conditions, owner, review date, what would change the decision, who may revisit it | **Owner (proposed):** Aditya Raj. **Review date (proposed):** 2027-01-20, or before any expansion of scope, whichever occurs first. **Before reconsidering broader use, I would require:** a fallback review path for unclassified model flags; fresh, independently authored evaluation data; successful D4 and D6 results on that new evaluation; additional shortcut-learning and semantic-drift checks; evidence for any claimed cross-day memory functionality; and qualified domain review and appropriate consent before considering real-world use. **What would trigger an earlier review:** any evidence of additional missed concerns, unacceptable review workload or privacy issues. The current evidence does not establish that DayThread is safe or effective for real-world care delivery. |
