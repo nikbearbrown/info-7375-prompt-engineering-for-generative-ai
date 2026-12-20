@@ -43,8 +43,11 @@ class Evaluate(unittest.TestCase):
         self.assertEqual(pa["code_misses_by_rule"], {"title": 1})              # premortem row 5, measured
         self.assertEqual(rep["coverage"]["dev"]["with_an_approved_board"], 1)
         self.assertEqual(rep["apply_source"], {"from_R": 1, "from_H_only": 1})
-        self.assertTrue(all(rep["does_not_work_checks"]["checks"].values()))
+        checks = dict(rep["does_not_work_checks"]["checks"])
+        self.assertIsNone(checks.pop("APPLY precision not below 9 in 10"))  # fewer than 10 APPLY: not a pass
+        self.assertTrue(all(checks.values()))
         self.assertIn("cannot judge", ev.markdown(rep))
+        self.assertIn("CANNOT JUDGE: APPLY precision", ev.markdown(rep))
 
     def test_wilson(self):
         self.assertEqual(ev.wilson(9, 10), [0.596, 0.982])                      # the premortem's row 17 numbers

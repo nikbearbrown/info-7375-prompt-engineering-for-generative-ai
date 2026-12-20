@@ -154,8 +154,8 @@ def evaluate(run, labels, replay_report=None, scan_paths=()):
     checks["no contact detail in SponsorScout's own outputs"] = not leaks
     if replay_report is not None:
         checks["replay of the run gives done"] = replay_report["reason"] == "done"
-    precision_ok = rep["pass_line"]["result"] != "fail"
-    checks["APPLY precision not below 9 in 10 (or cannot judge)"] = precision_ok
+    result = rep["pass_line"]["result"]
+    checks["APPLY precision not below 9 in 10"] = None if result == "cannot judge" else result == "pass"
     rep["does_not_work_checks"] = {"checks": checks, "untraced": untraced, "unapproved": unapproved,
                                    "excluded_location_postings": bad_loc, "contact_detail_hits": [h for _, h in leaks][:5],
                                    "controlled_failure": "reported in experiments/CONTROLLED_FAILURE.md"}
@@ -207,8 +207,8 @@ def markdown(rep) -> str:
               f"- Scaled to the {au['pool']} unresolved companies: about {au['estimated_missed_in_pool']} missed boards", ""]
     L += ["## \"Does not work\" checks (CONTRACT §9)", ""]
     for name, ok in rep["does_not_work_checks"]["checks"].items():
-        L.append(f"- {'PASS' if ok else 'FAIL'}: {name}")
-    L.append(f"- See {rep['does_not_work_checks']['controlled_failure']} for the controlled failure.")
+        L.append(f"- {'CANNOT JUDGE' if ok is None else 'PASS' if ok else 'FAIL'}: {name}")
+    L.append(f"- Controlled failure: {rep['does_not_work_checks']['controlled_failure']}.")
     return "\n".join(L) + "\n"
 
 
