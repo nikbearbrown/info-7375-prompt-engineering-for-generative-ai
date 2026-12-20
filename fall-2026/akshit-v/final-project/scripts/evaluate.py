@@ -141,7 +141,8 @@ def evaluate(run, labels, replay_report=None, scan_paths=()):
         missed = [r for r in done if r["board_missed"].strip().lower() == "yes"]
         pool = util.read_json(util.ROOT / "eval" / "audit_companies.json")["pool_size"]
         wi = wilson(len(missed), len(done))
-        rep["unresolved_audit"] = {"checked": len(done), "missed_boards": len(missed), "wilson95": wi,
+        rep["unresolved_audit"] = {"checked": len(done), "could_not_check": len(ar) - len(done),
+                                   "missed_boards": len(missed), "wilson95": wi,
                                    "pool": pool, "estimated_missed_in_pool": [round(x * pool, 1) for x in wi] if wi else None,
                                    "missed": [{"company": r["company"], "board_url": r["board_url"]} for r in missed]}
 
@@ -212,7 +213,9 @@ def markdown(rep) -> str:
     au = rep.get("unresolved_audit")
     if au:
         L += ["## Unresolved audit (CONTRACT §9)", "",
-              f"- Checked {au['checked']}; boards SponsorScout missed: **{au['missed_boards']}** (95% Wilson {au['wilson95']})",
+              f"- Sampled {au['checked'] + au['could_not_check']}; could not check {au['could_not_check']} "
+              f"(marked unknown); checked {au['checked']}.",
+              f"- Of the {au['checked']} checked, boards SponsorScout missed: **{au['missed_boards']}** (95% Wilson {au['wilson95']})",
               f"- Scaled to the {au['pool']} unresolved companies: about {au['estimated_missed_in_pool']} missed boards", ""]
     L += ["## \"Does not work\" checks (CONTRACT §9)", ""]
     for name, ok in rep["does_not_work_checks"]["checks"].items():
