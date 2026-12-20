@@ -379,3 +379,66 @@ entry, so it cannot read these predictions.*
 > Please save my predictions before starting the review. I want a fresh session to examine the implementation independently, without being shown my predictions or being guided toward specific findings.
 > Ask the reviewer to support each finding with concrete evidence, including file locations, reproducible steps and potential consequences wherever possible.
 > Don't implement any fixes yet. Show me the complete findings first so I can individually judge whether each one is genuine or a false positive and decide how to address it.
+
+## D21 · 2026-12-20, 03:59 ET · judgment of each of the reviewer's 14 findings
+
+*Provenance: pasted by Siddi at 03:59:28 ET on 2026-12-20, nothing typed around it. It answers Claude's presentation of
+the independent review (`evidence/audit/reviewer-findings.md`, commit `673d3534`) and the request to judge each finding as
+genuine or a false positive. No fix had been made.*
+
+> My assessment of the independent review
+> 1. Release integrity â€” Genuine
+>
+> I predicted this issue before the review. The controlled failure demonstrated that the gate correctly rejected an old approval, but it also exposed another weakness. I approved the seeded requirement of 2+ years while the actual posting still required 4+ years. The release should have detected this difference. I consider this a high-priority finding.
+>
+> 2. Unsigned posting URL â€” Genuine
+>
+> I expect my approval to cover the exact information I reviewed. If someone can change the destination URL without invalidating my signature, the approval doesn't fully protect what I authorized.
+>
+> 3. Forgotten signed refusal â€” Genuine
+>
+> I was surprised that the same posting was proposed again just 38 minutes after I refused it. I don't want my refusal to permanently block future reconsideration, but the agent should remember my decision and explain what has changed before presenting it again.
+>
+> 4. Proposal expiry â€” Genuine
+>
+> I expect the displayed expiration to be enforced. Allowing an old proposal to receive a fresh approval defeats the purpose of having an evidence expiration period.
+>
+> 5. Reproducibility and missing documentation â€” Genuine
+>
+> I had already identified the JS3 dependency as a concern. Although the documentation was still under development during the review, the external dependency and commands that fail or check zero links are genuine issues that need to be addressed before submission.
+>
+> 6. Independent checker ignoring revocations â€” Genuine
+>
+> I expect the independent checker to consider whether an approval is still valid. Reporting a successful check after a revocation or hold could give me false confidence in the authorization.
+>
+> 7. Unlogged refusals â€” Genuine
+>
+> My original permission policy required unauthorized actions to be blocked and logged. I consider rejected signing and release attempts important audit events that should leave a permanent record.
+>
+> 8. False fingerprint changes â€” Genuine
+>
+> I previously identified this issue during the supervised run. Missing historical evidence should be represented as unavailable. Reporting it as changed can mislead me during reconsideration.
+>
+> 9. Outdated contract and documentation â€” Genuine
+>
+> I want the documentation to accurately distinguish the original pre-implementation tests from additional tests introduced during development. The historical evidence should remain intact while the current totals and documentation are updated.
+>
+> 10. Passphrase verification â€” Partially genuine
+>
+> I agree that treating every key-check failure as evidence of passphrase protection is unreliable. However, I consider the suspected SSH-agent behavior unverified until it is independently reproduced. Please distinguish the confirmed weakness from the untested assumption.
+>
+> 11. Timestamp without a timezone â€” Genuine
+>
+> Although the system prevents release, I expect malformed timestamps to produce a clear refusal with an explanation. A crash makes troubleshooting and auditing unnecessarily difficult.
+>
+> 12. Memory recovery after a crash â€” Genuine
+>
+> I hadn't considered what would happen if the process stopped between creating a snapshot and updating working memory. A single interruption potentially preventing all future updates is a legitimate reliability concern.
+>
+> 13. Held-out evaluation tracking â€” Genuine
+>
+> I previously raised this concern and requested Python source hashes before the held-out evaluation. That protected the integrity of this particular run, but the automated tracking mechanism still has a limitation.
+>
+> 14. Privacy â€” False positive regarding personal data exposure
+>
+> I don't consider identifying the course through the User-Agent a personal data violation. The reviewer found no remaining personal paths or account names in the exported project. However, I acknowledge that the private backups must remain outside the submission and that the reviewer's access to the account name through its working environment is a privacy consideration.

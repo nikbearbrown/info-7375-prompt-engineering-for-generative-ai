@@ -816,3 +816,17 @@ findings and the brief contain no occurrence.
 
 **Not done:** no fixes. Siddi judges each finding as genuine or a false
 positive first.
+
+## 26 · 03:59 ET · Siddi's judgment of the 14 review findings (D21)
+
+12 genuine, 1 partially genuine (10), 1 false positive (14: "regarding
+personal data exposure"). Recorded verbatim in `DECISIONS.md` D21 and
+`packet/audit-note.md` §3.
+
+Finding 10 is split as Siddi asked:
+- **10a, confirmed:** `key_is_encrypted` treats any ssh-keygen failure as
+  "has a passphrase".
+- **10b, unverified:** the ssh-agent route.
+
+**Not done:** no fix yet. How each finding is addressed is Siddi's decision,
+asked next.

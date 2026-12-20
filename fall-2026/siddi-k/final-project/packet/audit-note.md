@@ -3,7 +3,8 @@
 Status, 2026-12-20 00:45 ET:
 - Siddi's predictions are written (§1).
 - The independent review is done (§2): 14 findings.
-- Siddi's judgment of each finding (§3) and the Gap Account follow.
+- Siddi has judged each finding (§3).
+- How each is addressed, and the Gap Account, follow.
 - The failed-cases section below was written earlier.
 
 ## 1. Siddi's predictions, written before the reviewer looked (2026-12-20 00:43 ET, D20, verbatim)
@@ -41,9 +42,93 @@ Siddi's instructions for the review (same message, verbatim):
   [evidence/audit/reviewer-findings.md](../evidence/audit/reviewer-findings.md "expects: the reviewer's final answer, verbatim, with 14 numbered findings").
 - **Not yet done:** nothing has been fixed. Siddi judges each finding first (D20).
 
-## 3. Siddi's judgment of each finding
+## 3. Siddi's judgment of each finding (2026-12-20 03:59 ET, D21)
 
-*Waiting for the findings.*
+| # | Finding (the reviewer's title, shortened) | Siddi's judgment |
+|---|---|---|
+| 1 | The check just before release looks at liveness only, not whether the text changed | Genuine (high priority) |
+| 2 | The posting URL is not covered by the signature | Genuine |
+| 3 | A signed refusal is forgotten; the next run proposes the same posting | Genuine |
+| 4 | A proposal's expiry is never enforced | Genuine |
+| 5 | Not runnable from the folder alone; missing documentation | Genuine |
+| 6 | The independent checker passes a revoked or held proposal | Genuine |
+| 7 | Blocked releases and refused signatures are not logged | Genuine |
+| 8 | A false "change" on reconsidered postings | Genuine |
+| 9 | CONTRACT.md is out of date and contradicts itself | Genuine |
+| 10 | The passphrase requirement cannot be verified | Partially genuine (see below) |
+| 11 | A timestamp without a timezone crashes `check` and `release` | Genuine |
+| 12 | The memory store can get stuck after a crash | Genuine |
+| 13 | The held-out flag ignores code changes | Genuine |
+| 14 | Privacy | False positive regarding personal data exposure |
+
+Totals: 12 genuine, 1 partially genuine, 1 false positive.
+
+**Finding 10, as Siddi asked ("Please distinguish the confirmed weakness from the untested assumption"):**
+- **10a, confirmed by reading the code.** `js5/signing.py` `key_is_encrypted` returns `r.returncode != 0`, so any
+  failure of `ssh-keygen -y -P ""` (a missing tool, an unreadable file, a format it cannot parse) is read as "has a
+  passphrase". Siddi: genuine.
+- **10b, untested assumption.** The reviewer wrote: "I think passing a `.pub` path while the key is loaded in
+  ssh-agent would get past the check and sign without a prompt, but I could not confirm that without running it."
+  Nobody has reproduced it. Siddi: "unverified until it is independently reproduced."
+
+**Siddi's words, verbatim:**
+
+> My assessment of the independent review
+> 1. Release integrity â€” Genuine
+>
+> I predicted this issue before the review. The controlled failure demonstrated that the gate correctly rejected an old approval, but it also exposed another weakness. I approved the seeded requirement of 2+ years while the actual posting still required 4+ years. The release should have detected this difference. I consider this a high-priority finding.
+>
+> 2. Unsigned posting URL â€” Genuine
+>
+> I expect my approval to cover the exact information I reviewed. If someone can change the destination URL without invalidating my signature, the approval doesn't fully protect what I authorized.
+>
+> 3. Forgotten signed refusal â€” Genuine
+>
+> I was surprised that the same posting was proposed again just 38 minutes after I refused it. I don't want my refusal to permanently block future reconsideration, but the agent should remember my decision and explain what has changed before presenting it again.
+>
+> 4. Proposal expiry â€” Genuine
+>
+> I expect the displayed expiration to be enforced. Allowing an old proposal to receive a fresh approval defeats the purpose of having an evidence expiration period.
+>
+> 5. Reproducibility and missing documentation â€” Genuine
+>
+> I had already identified the JS3 dependency as a concern. Although the documentation was still under development during the review, the external dependency and commands that fail or check zero links are genuine issues that need to be addressed before submission.
+>
+> 6. Independent checker ignoring revocations â€” Genuine
+>
+> I expect the independent checker to consider whether an approval is still valid. Reporting a successful check after a revocation or hold could give me false confidence in the authorization.
+>
+> 7. Unlogged refusals â€” Genuine
+>
+> My original permission policy required unauthorized actions to be blocked and logged. I consider rejected signing and release attempts important audit events that should leave a permanent record.
+>
+> 8. False fingerprint changes â€” Genuine
+>
+> I previously identified this issue during the supervised run. Missing historical evidence should be represented as unavailable. Reporting it as changed can mislead me during reconsideration.
+>
+> 9. Outdated contract and documentation â€” Genuine
+>
+> I want the documentation to accurately distinguish the original pre-implementation tests from additional tests introduced during development. The historical evidence should remain intact while the current totals and documentation are updated.
+>
+> 10. Passphrase verification â€” Partially genuine
+>
+> I agree that treating every key-check failure as evidence of passphrase protection is unreliable. However, I consider the suspected SSH-agent behavior unverified until it is independently reproduced. Please distinguish the confirmed weakness from the untested assumption.
+>
+> 11. Timestamp without a timezone â€” Genuine
+>
+> Although the system prevents release, I expect malformed timestamps to produce a clear refusal with an explanation. A crash makes troubleshooting and auditing unnecessarily difficult.
+>
+> 12. Memory recovery after a crash â€” Genuine
+>
+> I hadn't considered what would happen if the process stopped between creating a snapshot and updating working memory. A single interruption potentially preventing all future updates is a legitimate reliability concern.
+>
+> 13. Held-out evaluation tracking â€” Genuine
+>
+> I previously raised this concern and requested Python source hashes before the held-out evaluation. That protected the integrity of this particular run, but the automated tracking mechanism still has a limitation.
+>
+> 14. Privacy â€” False positive regarding personal data exposure
+>
+> I don't consider identifying the course through the User-Agent a personal data violation. The reviewer found no remaining personal paths or account names in the exported project. However, I acknowledge that the private backups must remain outside the submission and that the reviewer's access to the account name through its working environment is a privacy consideration.
 
 ## Failed cases and limitations from the evaluation
 
