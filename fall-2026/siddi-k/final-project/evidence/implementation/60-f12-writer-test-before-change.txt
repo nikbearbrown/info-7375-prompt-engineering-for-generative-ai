@@ -1,0 +1,25 @@
+# Review finding 12, D24 correction: a different writer must stop recovery. Tests run BEFORE the change
+# at: 2026-12-20 07:26:41 EST ; commit 7fe38f90 plus the 10b fix (uncommitted) and this test change ; command: python -m unittest discover -s tests -p "test_review_f12_store_recovery.py" -v
+test_a_different_write_stops_safely_with_a_reason (test_review_f12_store_recovery.AnInterruptedWriteIsRecoveredOnlyWhenIdentical.test_a_different_write_stops_safely_with_a_reason) ... ok
+test_a_different_writer_is_a_difference_so_recovery_stops (test_review_f12_store_recovery.AnInterruptedWriteIsRecoveredOnlyWhenIdentical.test_a_different_writer_is_a_difference_so_recovery_stops)
+D24: only the write's own timestamp may differ. ... FAIL
+test_a_recovery_is_logged (test_review_f12_store_recovery.AnInterruptedWriteIsRecoveredOnlyWhenIdentical.test_a_recovery_is_logged) ... ok
+test_an_ordinary_write_is_unchanged (test_review_f12_store_recovery.AnInterruptedWriteIsRecoveredOnlyWhenIdentical.test_an_ordinary_write_is_unchanged) ... ok
+test_the_crash_left_the_stuck_state (test_review_f12_store_recovery.AnInterruptedWriteIsRecoveredOnlyWhenIdentical.test_the_crash_left_the_stuck_state) ... ok
+test_the_same_write_again_completes_it_with_the_existing_snapshot (test_review_f12_store_recovery.AnInterruptedWriteIsRecoveredOnlyWhenIdentical.test_the_same_write_again_completes_it_with_the_existing_snapshot) ... ok
+
+======================================================================
+FAIL: test_a_different_writer_is_a_difference_so_recovery_stops (test_review_f12_store_recovery.AnInterruptedWriteIsRecoveredOnlyWhenIdentical.test_a_different_writer_is_a_difference_so_recovery_stops)
+D24: only the write's own timestamp may differ.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f12_store_recovery.py", line 73, in test_a_different_writer_is_a_difference_so_recovery_stops
+    with self.assertRaises(store.InterruptedWrite):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: InterruptedWrite not raised
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.309s
+
+FAILED (failures=1)
+exit: 1
