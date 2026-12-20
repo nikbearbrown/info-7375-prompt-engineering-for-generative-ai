@@ -49,6 +49,8 @@ def render(prop: dict) -> str:
             L.append(f"    reason: {i['reason']} | API {e.get('http_status')} checked {e.get('checked_at')} [record]")
             if i.get("decision") != "skip" or i["reason"] in ("too-senior", "timeline"):
                 L.append(f"    {sp}")
+            if i.get("liveness_conflict"):
+                L.append(f"    LIVENESS CONFLICT: API says open, but {i['liveness_conflict']} [record]")
             if i.get("refusal_phrase"):
                 L.append(f"    posting says: \"{i['refusal_phrase']}\" [record]")
             x = i.get("experience") or {}

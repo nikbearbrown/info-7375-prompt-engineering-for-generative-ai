@@ -21,7 +21,7 @@ from optc import check, common, loop, tools  # noqa: E402
 
 DOC = common.ROOT / "CONTROLLED-FAILURE.md"
 OUTD = common.ROOT / "evidence" / "controlled-failure"
-SNAP = "eval/evidence-snapshot-2026-12-20-v2.json"
+SNAP = "eval/evidence-snapshot-2026-12-20-v3.json"
 
 
 def _git(*a) -> str:

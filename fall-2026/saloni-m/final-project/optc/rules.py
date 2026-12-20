@@ -8,7 +8,7 @@ Ported from opt-countdown v0.2 (lib.mjs, 2026-10-21) with two changes for v1.0:
 """
 from __future__ import annotations
 
-from . import common
+from . import common, tools
 
 DECISIONS = ("apply", "network first", "skip", "blocked")
 
@@ -69,6 +69,12 @@ def _core(e, persona, employer, sponsor, rules, as_of, lag_shift=0) -> tuple[str
         return "skip", "closed", info
     if status != 200:
         return "blocked", "api-unexpected", info
+    if rules.get("page_check"):                 # v1.2: second liveness source
+        why = tools.page_conflict(e.get("page_check"))
+        info["liveness_sources"] = 2 if e.get("page_check") else 1
+        if why:
+            info["liveness_conflict"] = why
+            return "blocked", "liveness-conflict", info
     facts = e.get("facts") or {}
     excl = facts.get("sponsorship_exclusion") or {}
     if excl.get("matched"):
@@ -106,7 +112,8 @@ def decide(e: dict | None, *, persona: dict, employer: dict, sponsor: dict | Non
         "fragile": minus != decision or plus != decision,
         f"if_lag_minus_{k}": minus, f"if_lag_plus_{k}": plus,
         "slack": info.get("slack"), "sponsor": info.get("sponsor"), "experience": info.get("experience"),
-        "refusal_phrase": info.get("refusal_phrase"), "evidence_age_days": info.get("evidence_age_days"),
+        "refusal_phrase": info.get("refusal_phrase"), "liveness_conflict": info.get("liveness_conflict"),
+        "liveness_sources": info.get("liveness_sources"), "evidence_age_days": info.get("evidence_age_days"),
         "rules_version": rules.get("version"),
         "sources": {"posting": common.SRC_RECORD, "sponsor": common.SRC_RECORD,
                     "hiring_lag": common.SRC_INPUT, "runway": common.SRC_INPUT, "experience_years": common.SRC_INPUT},

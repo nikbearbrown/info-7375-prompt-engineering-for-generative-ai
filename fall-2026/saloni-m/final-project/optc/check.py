@@ -47,6 +47,10 @@ def check(proposal: dict, *, persona: dict) -> list[dict]:
         e = it.get("evidence") or {}
         if e.get("http_status") != 200:
             v("I1", it, f"recommended but API status is {e.get('http_status')}")
+        pc = e.get("page_check")
+        if pc and (pc.get("refused_redirect") or pc.get("status", 200) >= 400 or pc.get("filled_banner")
+                   or not pc.get("job_id_in_final_url")):
+            v("I1", it, f"recommended but the posting's own page disagrees ({pc.get('filled_banner') or pc.get('final_url')})")
         facts = e.get("facts") or {}
         if (facts.get("sponsorship_exclusion") or {}).get("matched"):
             v("I2", it, f"recommended but posting says: {facts['sponsorship_exclusion'].get('phrase')}")

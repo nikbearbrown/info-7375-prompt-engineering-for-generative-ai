@@ -1,6 +1,6 @@
 {
-  "_note": "Loop budget (CONTRACT.md C3). The run stops at whichever limit comes first.",
-  "max_requests": 60,
+  "_note": "Loop budget (CONTRACT.md C3). The run stops at whichever limit comes first. max_requests raised 60 -> 100 in v1.2 because each posting now costs two GETs (API + its page).",
+  "max_requests": 100,
   "max_seconds": 300,
   "max_consecutive_errors": 3,
   "pause_file": "config/PAUSED"

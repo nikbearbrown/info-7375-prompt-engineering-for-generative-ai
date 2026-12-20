@@ -21,7 +21,7 @@ key. Exact commands, the toolchain and what ran: [README](../README.md).
 
 ## One full worked example (asked for in the film feedback)
 
-Output of `python3 scripts/worked_example.py greenhouse:pathai:8696764002` (offline, v2 snapshot of 2026-12-20). This is a **dev** posting, and one of the two October postings still open. A held-out posting was not used, so the example could not leak the held-out set.
+Output of `python3 scripts/worked_example.py greenhouse:pathai:8696764002` (offline, v3 snapshot of 2026-12-20). This is a **dev** posting, and one of the two October postings still open. A held-out posting was not used, so the example could not leak the held-out set.
 
 **Posting:** Software Engineer I, Fullstack at pathai (greenhouse:pathai:8696764002), Boston, MA (Hybrid)  
 **Checked:** Greenhouse API 200 at 2026-12-20T21:55:12Z; first published 2026-08-11T13:48:58-04:00 [record]  

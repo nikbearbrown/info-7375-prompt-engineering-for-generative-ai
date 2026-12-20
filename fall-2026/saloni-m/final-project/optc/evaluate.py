@@ -22,6 +22,9 @@ RECOMMEND = {"apply", "network first"}
 
 
 def predicted_open(d: dict) -> str:
+    """What the agent believes: open only if the API says 200 and nothing contradicts it."""
+    if d.get("reason") == "liveness-conflict":
+        return "no"
     return "yes" if (d.get("evidence") or {}).get("http_status") == 200 else "no"
 
 
@@ -145,7 +148,7 @@ def _run_special(c, persona, rules) -> dict:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--set", choices=["dev", "heldout", "failures"], required=True)
-    ap.add_argument("--snapshot", default=str(common.EVAL / "evidence-snapshot-2026-12-20-v2.json"))
+    ap.add_argument("--snapshot", default=str(common.EVAL / "evidence-snapshot-2026-12-20-v3.json"))
     ap.add_argument("--again", default="", help="held-out only: reason for running it a second time (recorded)")
     a = ap.parse_args(argv)
     if a.set == "failures":

@@ -64,7 +64,9 @@ def run(candidates, *, persona, rules, employers, sponsor_lookup, fetch, as_of, 
                 break
             requests += 1
             try:
-                e = fetch(c["board"], c["job_id"])
+                got = fetch(c["board"], c["job_id"])
+                e, n_req = got if isinstance(got, tuple) else (got, 1)
+                requests += n_req - 1
                 errors_in_row = 0
                 trace("observe", uid=c["uid"], via="tool:fetch_posting", http_status=e.get("http_status"))
                 if memory is not None:
@@ -147,7 +149,8 @@ def main(argv=None) -> int:
             return snap[f"greenhouse:{board}:{job_id}"]
     else:
         as_of = a.as_of or common.utcnow().date().isoformat()
-        fetch = tools.fetch_posting
+        def fetch(board, job_id):
+            return tools.observe(board, job_id, page_check=bool(rules.get("page_check")))
         memory = EvidenceStore(common.OUT / "state" / "evidence.json")
 
     run_dir = common.OUT / "runs" / f"{common.stamp()}-{a.label}"

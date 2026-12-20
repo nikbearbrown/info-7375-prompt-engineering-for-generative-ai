@@ -1,13 +1,70 @@
 {
   "_note": "Permission policy, enforced in optc/policy.py. Only Saloni edits this file. Anything not listed is refused.",
-  "version": "1.0",
+  "version": "1.2",
   "tools": {
-    "fetch_posting": {"effect": "read", "method": "GET", "hosts": ["boards-api.greenhouse.io"], "authority": "none (public API, no key)"},
-    "list_board":    {"effect": "read", "method": "GET", "hosts": ["boards-api.greenhouse.io"], "authority": "none (public API, no key)"},
-    "lookup_sponsor":{"effect": "read", "paths": ["data/"], "authority": "local file"},
-    "read_file":     {"effect": "read", "paths": ["config/", "data/", "eval/", "out/"], "authority": "local file"},
-    "write_file":    {"effect": "write", "paths": ["out/"], "authority": "local file, agent's own output folder only"},
-    "export_shortlist": {"effect": "write", "paths": ["out/shortlist/"], "authority": "a valid human approval record (gate A1-A7)"}
+    "fetch_posting": {
+      "effect": "read",
+      "method": "GET",
+      "hosts": [
+        "boards-api.greenhouse.io"
+      ],
+      "authority": "none (public API, no key)"
+    },
+    "list_board": {
+      "effect": "read",
+      "method": "GET",
+      "hosts": [
+        "boards-api.greenhouse.io"
+      ],
+      "authority": "none (public API, no key)"
+    },
+    "lookup_sponsor": {
+      "effect": "read",
+      "paths": [
+        "data/"
+      ],
+      "authority": "local file"
+    },
+    "read_file": {
+      "effect": "read",
+      "paths": [
+        "config/",
+        "data/",
+        "eval/",
+        "out/"
+      ],
+      "authority": "local file"
+    },
+    "write_file": {
+      "effect": "write",
+      "paths": [
+        "out/"
+      ],
+      "authority": "local file, agent's own output folder only"
+    },
+    "export_shortlist": {
+      "effect": "write",
+      "paths": [
+        "out/shortlist/"
+      ],
+      "authority": "a valid human approval record (gate A1-A7)"
+    },
+    "check_page": {
+      "effect": "read",
+      "method": "GET",
+      "hosts": [
+        "boards.greenhouse.io",
+        "job-boards.greenhouse.io",
+        "careers.cargurus.com",
+        "careers.everquote.com",
+        "careers.formlabs.com",
+        "careers.toasttab.com",
+        "www.klaviyo.com",
+        "www.pathai.com"
+      ],
+      "authority": "none (the posting's own public page; one GET per posting per run; no login, no form)",
+      "_note": "Hosts are exactly the posting hosts seen in the 2026-12-20 snapshot. Every redirect hop is checked against this list too; a redirect elsewhere is refused and counts as a liveness conflict."
+    }
   },
   "never": [
     "submit an application",

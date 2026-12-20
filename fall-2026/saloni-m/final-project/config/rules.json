@@ -1,6 +1,6 @@
 {
-  "_note": "Decision rules (CONTRACT.md C2). Only Saloni edits this file. A change needs a version bump and a re-run of the dev evaluation; the held-out set is run once, after this file is frozen.",
-  "version": "1.0",
+  "_note": "Decision rules (CONTRACT.md C2). Only Saloni edits this file. A change needs a version bump and a re-run of the dev evaluation; the held-out set is run once, after this file is frozen. v1.2 (2026-12-20, dev tuning): page_check adds a second liveness source.",
+  "version": "1.2",
   "freshness_days": 2,
   "max_years_gap": 2,
   "apply_min_slack": 15,
@@ -8,5 +8,15 @@
   "experience_rule": true,
   "proven_p": 0.65,
   "volume_saturation": 20,
-  "senior_title_words": ["senior", "sr.", "staff", "principal", "lead", "manager", "director", "head of"]
+  "senior_title_words": [
+    "senior",
+    "sr.",
+    "staff",
+    "principal",
+    "lead",
+    "manager",
+    "director",
+    "head of"
+  ],
+  "page_check": true
 }

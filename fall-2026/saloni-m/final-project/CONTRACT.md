@@ -26,6 +26,7 @@ with stop reason `runway-halt` **before any network request**.
 | R2 | evidence older than `freshness_days` (2) before as_of, or dated after it | blocked | `evidence-stale` |
 | R3 | API status not 200 or 404 | blocked | `api-unexpected` |
 | R4 | API 404 | skip | `closed` |
+| R4b | (v1.2, `page_check` on) API 200 but the posting's own page shows a filled / not-found banner, redirects away from the job, errors, or redirects to a host outside the policy | blocked | `liveness-conflict` |
 | R5 | posting text has an explicit no-sponsorship phrase | skip | `refuses-sponsorship` |
 | R6 | employer has no H-1B row, or the row is blank | blocked | `no-sponsor-record` |
 | R7 | experience rule on, and (years asked − persona years > `max_years_gap` (2), or a senior title word) | skip | `too-senior` |
@@ -97,4 +98,5 @@ model at run time, or treat a missing record as "does not sponsor" (it is **bloc
 | date | change | why |
 |---|---|---|
 | 2026-12-20 | Refusal extractor v1.1: two patterns added (`optc/tools.py`). | Dev posting ginkgobioworks:5152834007 says "We are unable to sponsor or take over sponsorship of H-1B visas"; no v0.2 pattern matched. The second pattern ("authorized to work in the U.S. without sponsorship") came from general knowledge, not from a posting I saw. Dev set only. |
+| 2026-12-20 | **v1.2: second liveness source (R4b, tool `check_page`, policy hosts listed, budget 60 → 100 because each posting now costs 2 GETs; I1 also flags a recommended posting whose page disagrees).** | Dev evaluation with my labels FAILED (2 unsafe, open 15/20): on 3 CarGurus dev postings the API still returned 200 while the page said "has been filled". Chosen by Saloni before the held-out run. The opposite of October, when the browser checker was wrong and the API was right; now a disagreement goes to a person (**blocked**), and neither source wins. Snapshot v3 adds the page checks (`scripts/add_page_checks.py`, counts only). |
 | 2026-12-20 | C7 I3 widened from apply to apply + network first. | Planning the controlled failure on the dev snapshot: with the experience rule off, senior roles at strong sponsors came out **network first** (45–60-day lag guesses leave < 15 days of slack), so the original I3 would not have caught B6 on real data. |

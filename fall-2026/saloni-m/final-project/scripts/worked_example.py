@@ -2,7 +2,7 @@
 
     python3 scripts/worked_example.py greenhouse:pathai:8696764002
 
-Offline, from the v2 snapshot. Prints Markdown for packet/artifact.md.
+Offline, from the v3 snapshot. Prints Markdown for packet/artifact.md.
 """
 import sys
 from pathlib import Path
@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from optc import common, rules as R, tools  # noqa: E402
 
 uid = sys.argv[1] if len(sys.argv) > 1 else "greenhouse:pathai:8696764002"
-snap = tools.read_json(common.EVAL / "evidence-snapshot-2026-12-20-v2.json")
+snap = tools.read_json(common.EVAL / "evidence-snapshot-2026-12-20-v3.json")
 e = tools.refresh_facts(snap[uid])
 persona = tools.read_json(common.CONFIG / "persona.json")
 rules = tools.read_json(common.CONFIG / "rules.json")

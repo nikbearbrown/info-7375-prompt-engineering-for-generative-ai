@@ -89,7 +89,7 @@ def _get(tool: str, url: str) -> tuple[int, dict | None]:
     policy.check(tool, url=url, method="GET")
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"}, method="GET")
     try:
-        with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+        with urllib.request.build_opener(_PolicyRedirects(tool)).open(req, timeout=TIMEOUT) as r:
             return r.status, json.loads(r.read().decode("utf-8"))
     except urllib.error.HTTPError as e:
         return e.code, None
@@ -116,6 +116,65 @@ def fetch_posting(board: str, job_id: str) -> dict:
             "facts": extract_facts(text),
         })
     return ev
+
+
+def observe(board: str, job_id: str, *, page_check: bool = False) -> tuple[dict, int]:
+    """The loop's observe step: API evidence, plus the page check when enabled. Returns (evidence, requests)."""
+    ev = fetch_posting(board, job_id)
+    if page_check and ev.get("http_status") == 200 and ev.get("absolute_url"):
+        ev["page_check"] = check_page(ev["absolute_url"], job_id)
+        return ev, 2
+    return ev, 1
+
+
+FILLED_RE = re.compile(r"has been filled|no longer (?:available|accepting applications|open)|position (?:is |has been )?closed"
+                       r"|job (?:posting )?(?:is )?not found|this job (?:posting )?(?:has )?expired|job you are looking for", re.I)
+
+
+class _PolicyRedirects(urllib.request.HTTPRedirectHandler):
+    """Every redirect hop must pass the same policy as the first request."""
+    def __init__(self, tool: str):
+        self.tool = tool
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        policy.check(self.tool, url=newurl, method="GET")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def check_page(url: str, job_id: str) -> dict:
+    """Second liveness source (v1.2): GET the posting's own public page. Records whether the final
+    URL still names the job and whether the page shows a 'filled / no longer available' banner.
+    Stores no page text."""
+    policy.check("check_page", url=url, method="GET")
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (" + UA + ")"}, method="GET")
+    opener = urllib.request.build_opener(_PolicyRedirects("check_page"))
+    try:
+        with opener.open(req, timeout=TIMEOUT) as r:
+            final, status, body = r.geturl(), r.status, r.read(2_000_000).decode("utf-8", "replace")
+    except urllib.error.HTTPError as e:
+        final, status, body = url, e.code, ""
+    except policy.PolicyRefused as e:
+        return {"checked_at": common.iso(), "url": url, "final_url": None, "status": 0, "job_id_in_final_url": False,
+                "filled_banner": None, "refused_redirect": str(e), "source": common.SRC_RECORD}
+    m = FILLED_RE.search(body)
+    return {"checked_at": common.iso(), "url": url, "final_url": final, "status": status,
+            "job_id_in_final_url": str(job_id) in final, "filled_banner": m.group(0) if m else None,
+            "source": common.SRC_RECORD}
+
+
+def page_conflict(pc: dict | None) -> str | None:
+    """Why the posting's own page disagrees with an open API status, or None if it agrees."""
+    if not pc:
+        return None
+    if pc.get("refused_redirect"):
+        return "page redirected to a host outside the policy"
+    if pc.get("status", 200) >= 400:
+        return f"page returned {pc['status']}"
+    if pc.get("filled_banner"):
+        return f"page says: {pc['filled_banner']}"
+    if not pc.get("job_id_in_final_url"):
+        return f"page redirected away from the job ({pc.get('final_url')})"
+    return None
 
 
 def list_board(board: str) -> list[dict]:

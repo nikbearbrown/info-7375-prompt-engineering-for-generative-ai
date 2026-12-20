@@ -50,7 +50,7 @@ python3 -m optc.evaluate --set failures
 ```
 
 ```bash
-python3 -m optc.loop --snapshot eval/evidence-snapshot-2026-12-20-v2.json --set dev --label dev
+python3 -m optc.loop --snapshot eval/evidence-snapshot-2026-12-20-v3.json --set dev --label dev
 ```
 
 ```bash

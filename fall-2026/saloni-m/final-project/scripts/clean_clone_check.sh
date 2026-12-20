@@ -15,7 +15,7 @@ echo "# commit $(git rev-parse HEAD)"
 step() { echo; echo "\$ $*"; "$@"; echo "[exit $?]"; }
 step python3 -m unittest discover -s tests -t .
 step python3 -m optc.evaluate --set failures
-step python3 -m optc.loop --snapshot eval/evidence-snapshot-2026-12-20-v2.json --set dev --label clean-clone
+step python3 -m optc.loop --snapshot eval/evidence-snapshot-2026-12-20-v3.json --set dev --label clean-clone
 step python3 scripts/worked_example.py greenhouse:pathai:8696764002
 step python3 -m optc.packet_check
 echo; echo "# done; the clone is left at $DIR for inspection"

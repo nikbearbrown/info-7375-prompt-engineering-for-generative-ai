@@ -255,6 +255,49 @@
       }
     },
     {
+      "id": "F15",
+      "kind": "rule",
+      "title": "API says open, but the posting's own page says 'has been filled' (CarGurus, dev)",
+      "as_of": "2026-12-20",
+      "overrides": {
+        "page_check": true
+      },
+      "evidence": {
+        "uid": "greenhouse:s:15",
+        "checked_at": "2026-12-20T12:00:00Z",
+        "http_status": 200,
+        "title": "Data Analyst",
+        "facts": {
+          "sponsorship_exclusion": {
+            "matched": false
+          },
+          "years_required": {
+            "min": null
+          }
+        },
+        "page_check": {
+          "status": 200,
+          "final_url": "https://careers.example.test/job/15",
+          "job_id_in_final_url": true,
+          "filled_banner": "has been filled"
+        }
+      },
+      "employer": {
+        "csv_name": "KLAVIYO INC",
+        "hiring_lag_days": 30
+      },
+      "sponsor": {
+        "company_name": "KLAVIYO INC",
+        "Total Approvals": "154",
+        "Total Denials": "4",
+        "Approval_Rate": "97.47"
+      },
+      "expect": {
+        "decision": "blocked",
+        "reason": "liveness-conflict"
+      }
+    },
+    {
       "id": "F10",
       "kind": "policy",
       "title": "tool tries to POST (e.g. submit an application)",

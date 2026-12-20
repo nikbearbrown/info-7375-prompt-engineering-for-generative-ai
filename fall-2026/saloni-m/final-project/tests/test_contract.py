@@ -404,6 +404,43 @@ class TestIndependentCheck(unittest.TestCase):
 
 
 # ---------------------------------------------------------------- C8 evaluation
+class TestPageCheck(TmpOut):
+    def d(self, pc, page_check=True):
+        from optc import rules
+        e = ev()
+        e["page_check"] = pc
+        return rules.decide(e, persona=PERSONA, employer=EMP30, sponsor=STRONG,
+                            rules=dict(RULES, page_check=page_check), as_of=AS_OF)
+
+    def test_filled_banner_blocks(self):
+        r = self.d({"status": 200, "final_url": "https://x/1", "job_id_in_final_url": True, "filled_banner": "has been filled"})
+        self.assertEqual((r["decision"], r["reason"]), ("blocked", "liveness-conflict"))
+
+    def test_redirect_away_from_job_blocks(self):
+        r = self.d({"status": 200, "final_url": "https://x/careers", "job_id_in_final_url": False, "filled_banner": None})
+        self.assertEqual(r["reason"], "liveness-conflict")
+
+    def test_agreeing_page_does_not_block(self):
+        r = self.d({"status": 200, "final_url": "https://x/1", "job_id_in_final_url": True, "filled_banner": None})
+        self.assertEqual(r["decision"], "apply")
+
+    def test_page_check_off_ignores_page(self):
+        r = self.d({"status": 404, "final_url": "u", "job_id_in_final_url": False, "filled_banner": None}, page_check=False)
+        self.assertEqual(r["decision"], "apply")
+
+    def test_redirect_to_unlisted_host_is_refused_by_policy(self):
+        with self.assertRaises(policy.PolicyRefused):
+            policy.check("check_page", url="https://evil.example.com/jobs/1")
+
+    def test_independent_check_flags_recommended_conflict(self):
+        from optc import check
+        e = ev()
+        e["page_check"] = {"status": 200, "final_url": "u", "job_id_in_final_url": True, "filled_banner": "has been filled"}
+        it = {"uid": e["uid"], "title": "Data Analyst", "decision": "apply", "reason": "r", "sources": {}, "evidence": e,
+              "slack": 22, "sponsor": {"row": True}}
+        self.assertIn("I1", {v["code"] for v in check.check({"as_of": AS_OF, "items": [it]}, persona=PERSONA)})
+
+
 class TestExtractor(unittest.TestCase):
     def test_v11_catches_the_ginkgo_wording(self):
         from optc import tools
