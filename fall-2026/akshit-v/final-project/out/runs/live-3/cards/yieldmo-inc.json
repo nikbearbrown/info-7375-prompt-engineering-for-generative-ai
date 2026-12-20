@@ -1,0 +1,71 @@
+{
+ "company": "YIELDMO INC",
+ "verdict": "NETWORK",
+ "rule": 4,
+ "why": "recent H-1B filing; nothing qualifying open",
+ "warning": "A past filing shows this employer filed for a role on a given date; a live posting shows a job was open when fetched. Neither means it will sponsor or hire you now.",
+ "website": "yieldmo.com",
+ "recent_h1b_filings": [
+  {
+   "CASE_NUMBER": "I-200-26062-675733",
+   "VISA_CLASS": "H-1B",
+   "CASE_STATUS": "Certified - Withdrawn",
+   "DECISION_DATE": "2026-09-18",
+   "JOB_TITLE": "Principal Software Engineer",
+   "EMPLOYER_NAME": "YIELDMO, INC.",
+   "WORKSITE_CITY": "Los Angeles",
+   "WORKSITE_STATE": "CA"
+  },
+  {
+   "CASE_NUMBER": "I-200-25119-915700",
+   "VISA_CLASS": "H-1B",
+   "CASE_STATUS": "Certified - Withdrawn",
+   "DECISION_DATE": "2026-08-31",
+   "JOB_TITLE": "Principal Data Scientist",
+   "EMPLOYER_NAME": "YIELDMO, INC.",
+   "WORKSITE_CITY": "Boston",
+   "WORKSITE_STATE": "MA"
+  }
+ ],
+ "recent_filing_count": 2,
+ "lca_window": {
+  "newest_decision_date": "2026-09-30",
+  "from": "2026-06-30"
+ },
+ "h_entry": null,
+ "boards": [
+  {
+   "board_url": "https://boards.greenhouse.io/yieldmo",
+   "ats": "greenhouse",
+   "slug": "yieldmo",
+   "decision": "approve",
+   "decision_valid": true,
+   "why_invalid": "",
+   "evidence_sha256": "75eca84ff84721dd1364ae0cec2dc3d2cfdd06754b58e08438954f417c48703e",
+   "api_company_name": "Yieldmo",
+   "from_llm_alias": false
+  }
+ ],
+ "board_status": "approved",
+ "postings": [],
+ "postings_on_approved_boards": 5,
+ "manual_check": null,
+ "funding": {
+  "company": "YIELDMO INC",
+  "search_url": "https://efts.sec.gov/LATEST/search-index?q=%22Yieldmo%22&forms=D",
+  "search_status": 200,
+  "search_file": "raw/sec/yieldmo-inc/search.body",
+  "found": true,
+  "file_date": "2017-06-23",
+  "amount": {
+   "field": "totalAmountSold",
+   "value": "8873801"
+  },
+  "cik": "0001593326",
+  "adsh": "0001593326-17-000001",
+  "display_name": "YieldMo, Inc.  (CIK 0001593326)",
+  "doc_url": "https://www.sec.gov/Archives/edgar/data/1593326/000159332617000001/primary_doc.xml",
+  "doc_status": 200,
+  "doc_file": "raw/sec/yieldmo-inc/primary_doc.body"
+ }
+}

@@ -1,0 +1,82 @@
+{
+ "company": "PLUME DESIGN INC",
+ "verdict": "NETWORK",
+ "rule": 4,
+ "why": "recent H-1B filing; nothing qualifying open",
+ "warning": "A past filing shows this employer filed for a role on a given date; a live posting shows a job was open when fetched. Neither means it will sponsor or hire you now.",
+ "website": "plume-design.com",
+ "recent_h1b_filings": [
+  {
+   "CASE_NUMBER": "I-200-26247-217692",
+   "VISA_CLASS": "H-1B",
+   "CASE_STATUS": "Certified",
+   "DECISION_DATE": "2026-09-14",
+   "JOB_TITLE": "Senior Technical Account Manager",
+   "EMPLOYER_NAME": "Plume Design, Inc.",
+   "WORKSITE_CITY": "Englewood",
+   "WORKSITE_STATE": "CO"
+  },
+  {
+   "CASE_NUMBER": "I-200-26196-102348",
+   "VISA_CLASS": "H-1B",
+   "CASE_STATUS": "Certified",
+   "DECISION_DATE": "2026-07-22",
+   "JOB_TITLE": "Senior Staff Engineer",
+   "EMPLOYER_NAME": "Plume Design, Inc.",
+   "WORKSITE_CITY": "Palo Alto",
+   "WORKSITE_STATE": "CA"
+  }
+ ],
+ "recent_filing_count": 2,
+ "lca_window": {
+  "newest_decision_date": "2026-09-30",
+  "from": "2026-06-30"
+ },
+ "h_entry": "Data Scientist - Marketing Analytics",
+ "boards": [
+  {
+   "board_url": "https://boards.greenhouse.io/plume",
+   "ats": "greenhouse",
+   "slug": "plume",
+   "decision": "approve",
+   "decision_valid": true,
+   "why_invalid": "",
+   "evidence_sha256": "2fead7b6ff2d30774ca7977dfca878f8fde94b42011d3dc0bf1490d74f80cd9f",
+   "api_company_name": "Plume",
+   "from_llm_alias": false
+  },
+  {
+   "board_url": "https://jobs.lever.co/plume",
+   "ats": "lever",
+   "slug": "plume",
+   "decision": "refuse",
+   "decision_valid": true,
+   "why_invalid": "",
+   "evidence_sha256": "f2847e5441d733b5623a4e17598b8f48acfd0fa58e04529e5faa7e2ec1f3c704",
+   "api_company_name": null,
+   "from_llm_alias": false
+  }
+ ],
+ "board_status": "approved",
+ "postings": [],
+ "postings_on_approved_boards": 25,
+ "manual_check": null,
+ "funding": {
+  "company": "PLUME DESIGN INC",
+  "search_url": "https://efts.sec.gov/LATEST/search-index?q=%22Plume%20Design%22&forms=D",
+  "search_status": 200,
+  "search_file": "raw/sec/plume-design-inc/search.body",
+  "found": true,
+  "file_date": "2020-02-20",
+  "amount": {
+   "field": "totalAmountSold",
+   "value": "77857612"
+  },
+  "cik": "0001664759",
+  "adsh": "0001664759-20-000003",
+  "display_name": "Plume Design, Inc.  (CIK 0001664759)",
+  "doc_url": "https://www.sec.gov/Archives/edgar/data/1664759/000166475920000003/primary_doc.xml",
+  "doc_status": 200,
+  "doc_file": "raw/sec/plume-design-inc/primary_doc.body"
+ }
+}
