@@ -41,7 +41,7 @@ Note: in answer 2 he wrote a parenthetical aside addressed to Claude Code, sayin
 
 > 1. Who reviews a held answer, and what must they see?
 > A support supervisor trained on the policy, because a supervisor is more likely to know when a policy changed.
-> They should see the original draft, every claim Claude extracted with its source_quote, the policy line each claim was checked against, with version id and effective date including today's version if it differs from the booking date version, booking date, travel date, and fare type, the hold reasons in simple languge. However customer's name, email, payment details shouldn't be visible to them
+> They should see the original draft, every claim Claude extracted with its source_quote, the policy line each claim was checked against, with version id and effective date including today’s version if it differs from the booking date version, booking date, travel date, and fare type, the hold reasons in simple languge. However customer's name, email, payment details shouldn’t be visible to them
 >
 > 2. What can the reviewer do, and what happens after each?
 > - Approve: the exact text they saw goes to the outbox. A reason is required, because they're overriding the checker and that's what an auditor will look at first.
