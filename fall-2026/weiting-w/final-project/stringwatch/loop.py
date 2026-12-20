@@ -113,7 +113,7 @@ class Agent:
     def legal_moves(self) -> list[dict]:
         """Every move the driver may choose now, built by code from the state."""
         s = self.state
-        moves = [{"tool": "read_script", "path": str(p.relative_to(self.project))}
+        moves = [{"tool": "read_script", "path": p.relative_to(self.project).as_posix()}
                  for p in s.queue]
         if not s.queue and s.needs_fix and not s.model_asked:
             moves.append({"tool": "suggest_model"})
@@ -214,7 +214,7 @@ class Agent:
         shown = {}
         for k, v in args.items():
             if isinstance(v, Path):
-                v = str(v.relative_to(self.project)) if self.project in v.parents else v.name
+                v = v.relative_to(self.project).as_posix() if self.project in v.parents else v.name
             elif isinstance(v, tuple):
                 v = {"file": v[0], **vars(v[1])} if len(v) == 2 else str(v)
             elif isinstance(v, dict) and "finding" in v:
@@ -245,7 +245,7 @@ class Agent:
     def tool_read_script(self, path: Path):
         s = self.state
         text = self.policy.read_text(path)
-        rel = str(path.relative_to(self.project))
+        rel = path.relative_to(self.project).as_posix()
         refs = []
         for r in scan(text):
             if r.kind in SKIP_WHY:

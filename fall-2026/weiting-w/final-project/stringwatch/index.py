@@ -146,7 +146,7 @@ def build_index(policy: Policy, files: list[Path]) -> Index:
         if path.suffix == ".cs":
             continue
         text = policy.read_text(path)
-        rel = str(path.relative_to(policy.project_root))
+        rel = path.relative_to(policy.project_root).as_posix()
         index.sources.append(rel)
         if text.startswith("version https://git-lfs.github.com/spec/"):
             # Found on a real project (Boss Room): the file is a Git LFS pointer, not
