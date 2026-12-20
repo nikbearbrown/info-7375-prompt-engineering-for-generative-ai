@@ -85,6 +85,8 @@ def main(argv=None):
         decision = json.loads(Path(a.decision).read_text())
         res = gate.publish(d / "card.json", d / "log.jsonl", decision, datetime.now(timezone.utc),
                            ROOT / "published" / a.run)
+        if "written" in res:
+            res["written"] = str(Path(res["written"]).relative_to(ROOT))
         line = {"run": a.run, **res, "decision_id": decision.get("decision_id")}
         with open(ROOT / "published" / "gate-log.jsonl", "a") as f:
             f.write(json.dumps(line) + "\n")
