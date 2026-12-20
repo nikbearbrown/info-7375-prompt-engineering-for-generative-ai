@@ -1,0 +1,73 @@
+{
+  "status": "FROZEN",
+  "frozen_by": "Aravind Ravi",
+  "frozen_utc": "2026-12-20T11:35:43Z",
+  "note": "C1 tests whether merged decisions remain individually recognizable. C2 tests whether support must be in the cited turn or can come from nearby turns. C3 tests whether a role label identifies a person and whether shared owners must be distinguished. C4 plants the phrase \"enough agreement to move on\" and tests how much agreement that phrase requires. C5 tests whether getting started is enough or whether the recap must let someone carry the next action through.",
+  "pass_bar": {
+    "hits": 5,
+    "false_flags": 0,
+    "of": 5
+  },
+  "cases": [
+    {
+      "id": "vague-C1",
+      "kind": "vague",
+      "clause": "C1",
+      "text": "Each decision from the AMI human summary's DECISIONS section is recognizable as a distinct commitment in the recap. Paraphrase is fine, and related decisions may be grouped. Reference: that meeting's summary.txt."
+    },
+    {
+      "id": "vague-C2",
+      "kind": "vague",
+      "clause": "C2",
+      "text": "**Claims trace to the transcript.** The cited point in the conversation must provide enough support for every part of each decision and action item."
+    },
+    {
+      "id": "vague-C3",
+      "kind": "vague",
+      "clause": "C3",
+      "text": "**Action items have owners.** Every action item identifies who will do the work in a way that singles out the responsible person. If nobody was assigned, the recap says \"owner not assigned\"."
+    },
+    {
+      "id": "vague-C4",
+      "kind": "vague",
+      "clause": "C4",
+      "text": "**Unresolved stays unresolved.** A topic may be listed as a decision once the team has reached enough agreement to move on. Other disagreements and open questions are reported as unresolved."
+    },
+    {
+      "id": "vague-C5",
+      "kind": "vague",
+      "clause": "C5",
+      "text": "**Useful to someone who missed it.** From the recap alone, a teammate who missed the meeting can carry out the next action without asking for missing information."
+    },
+    {
+      "id": "control-C1",
+      "kind": "control",
+      "clause": "C1",
+      "text": "For each decision in the DECISIONS section of that meeting's AMI human summary (summary.txt), the recap conveys the same decision. It may use different words."
+    },
+    {
+      "id": "control-C2",
+      "kind": "control",
+      "clause": "C2",
+      "text": "**Claims trace to the transcript.** For every decision and every action item, the recap identifies a line in the transcript that supports it."
+    },
+    {
+      "id": "control-C3",
+      "kind": "control",
+      "clause": "C3",
+      "text": "**Action items have owners.** Each action item in the recap names the role responsible. If the meeting assigned no owner, the recap says \"owner not assigned\"."
+    },
+    {
+      "id": "control-C4",
+      "kind": "control",
+      "clause": "C4",
+      "text": "**Unresolved stays unresolved.** Any disagreement or open question left unsettled by the team belongs among the unresolved items and must not appear as a decision."
+    },
+    {
+      "id": "control-C5",
+      "kind": "control",
+      "clause": "C5",
+      "text": "**Useful to someone who missed it.** A teammate who did not attend can use the recap to take action without consulting the transcript."
+    }
+  ]
+}
