@@ -66,7 +66,7 @@ main() {
   staged=$(git write-tree)
 
   echo "pre-commit: tracker, secret check and hook tests"
-  python3 -m unittest scripts/test_tracker.py scripts/test_check_secrets.py scripts/test_pre_commit.py scripts/test_preflight.py scripts/test_results.py scripts/test_captions.py scripts/test_final_verify.py
+  python3 -m unittest scripts/test_tracker.py scripts/test_check_secrets.py scripts/test_pre_commit.py scripts/test_preflight.py scripts/test_results.py scripts/test_captions.py scripts/test_site.py scripts/test_final_verify.py
 
   echo "pre-commit: tracking node tests"
   (cd spikes/tracking && node --test --test-reporter=dot test/*.test.mjs)

@@ -111,7 +111,7 @@ first). Asked whether he accepts the recovery, he answered: "I checked these and
 Evidence class: human observation (45 touches by one hand on one phone, Nov 4, 2026; who touched is not
 recorded in `eval/gate-b/`; asked on Dec 19, 2026 whether all 45 were his own hand, Deepak answered
 "Yes", tracker rev 603) and the measured file. That file also flags the video's "x over y scale
-1.0963 (suspect)" (`eval/gate-b/RESULTS.md:11`).
+1.0963 (suspect)" (`eval/gate-b/RESULTS.md:12`).
 
 | | |
 |---|---|

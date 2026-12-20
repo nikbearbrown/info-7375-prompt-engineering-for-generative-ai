@@ -525,8 +525,8 @@ At my Twin AI co-op, I build RAG pipelines and LLM evaluation tooling on Azure O
 {
  "schema": 1,
  "project": "Talking Tactile",
- "rev": 688,
- "updated_at": "2026-12-20T07:23:22.285Z",
+ "rev": 697,
+ "updated_at": "2026-12-20T08:17:52.192Z",
  "file_saved_at": "2026-10-24T00:00:00.000Z",
  "budget_usd": 150,
  "tasks": [
@@ -3187,13 +3187,77 @@ At my Twin AI co-op, I build RAG pipelines and LLM evaluation tooling on Azure O
    "detail": "After Phase 10 reruns make final-verify on a clean committed tree, add a note to issue i-mw2h5wtb9cmw citing the clean-hash explore_e2e log in place of the -dirty one (Deepak, Dec 17, 2026).",
    "timebox": "",
    "fallback": "",
+   "status": "done",
+   "note": "Dec 20, 2026: issue i-mw2h5wtb9cmw's note now cites packet/evidence/raw/2026-12-19-46e42f0-final-verify-explore_e2e.txt (clean tree, PASS) in place of the -dirty Dec 17 log.",
+   "done_at": "2026-12-20T08:17:25.307Z",
+   "tags": [
+    "info7375"
+   ],
+   "changed_at": "2026-12-20T08:17:25.307Z"
+  },
+  {
+   "id": "d10-4",
+   "day": 10,
+   "title": "Owner: rotate the Meta API key",
+   "detail": "Open owner action, Deepak's to do (decision \"INFO 7375: Meta API key\", Dec 17, 2026: kept, not rotated). Rotate it on the Meta developer site and replace MODEL_API_KEY in services/api/.env. Not visible to Claude Code.",
+   "timebox": "",
+   "fallback": "",
    "status": "todo",
    "note": "",
    "done_at": null,
    "tags": [
-    "info7375"
+    "info7375",
+    "owner"
    ],
-   "changed_at": "2026-12-18T00:58:41.466Z"
+   "changed_at": "2026-12-20T08:17:49.352Z"
+  },
+  {
+   "id": "d10-5",
+   "day": 10,
+   "title": "Owner: Dependabot lint-only alerts stay open",
+   "detail": "Open on Dec 20, 2026 (GitHub API): cross-spawn #3, #5, #7 (one critical, Windows only) and minimatch #1, #4, all development dependencies of the lint tool chain in apps/web/package-lock.json; kept by Deepak's decision of Dec 18 (\"INFO 7375: Dependabot upgrades\"), stated in docs/SECURITY.md. vite #6 and opentelemetry-api #2 closed as fixed after the Dec 19 push to main.",
+   "timebox": "",
+   "fallback": "",
+   "status": "todo",
+   "note": "",
+   "done_at": null,
+   "tags": [
+    "info7375",
+    "owner"
+   ],
+   "changed_at": "2026-12-20T08:17:49.398Z"
+  },
+  {
+   "id": "d10-6",
+   "day": 10,
+   "title": "Owner: private vulnerability reporting on GitHub",
+   "detail": "docs/SECURITY.md:5 asks reporters to use it.",
+   "timebox": "",
+   "fallback": "",
+   "status": "done",
+   "note": "Checked Dec 20, 2026 by Claude Code: GET repos/DeepakKTS/talking-tactile/private-vulnerability-reporting returns {\"enabled\":true}.",
+   "done_at": "2026-12-20T08:17:52.147Z",
+   "tags": [
+    "info7375",
+    "owner"
+   ],
+   "changed_at": "2026-12-20T08:17:52.147Z"
+  },
+  {
+   "id": "d10-7",
+   "day": 10,
+   "title": "Owner: GitHub noreply commit email",
+   "detail": "Owner decision of Nov 3: no history rewrite; Deepak sets the GitHub noreply address.",
+   "timebox": "",
+   "fallback": "",
+   "status": "done",
+   "note": "Checked Dec 20, 2026 by Claude Code: every commit in 6d81bf7..HEAD has a users.noreply.github.com author email; older commits keep the earlier address (no history rewrite).",
+   "done_at": "2026-12-20T08:17:52.192Z",
+   "tags": [
+    "info7375",
+    "owner"
+   ],
+   "changed_at": "2026-12-20T08:17:52.192Z"
   }
  ],
  "gates": [
@@ -5544,6 +5608,14 @@ At my Twin AI co-op, I build RAG pipelines and LLM evaluation tooling on Azure O
    "decision": "Fix and re-point (Recommended)",
    "why": "Deepak, Dec 20, 2026, verbatim, answer to: GitHub CI failed on main at the tagged commit bde5fc1 (scripts/test_site.py: site/index.html's \"Meta credits spent\" cell no longer matches the README row changed in 4dc30bb). Fix the cell, run checks, move tag info7375-final to the new commit (force-pushing the tag), add a commit to PR #88 updating the folder, and rebuild the zip.",
    "changed_at": "2026-12-20T07:23:22.285Z"
+  },
+  {
+   "id": "dec-mxvjma6pawv0",
+   "date": "2026-12-20",
+   "title": "INFO 7375: TA-style review, fixes, then the tag moves to the fixed commit",
+   "decision": "ok, finish the rest and send me the final Canvas text and .zip file and what all to submit. compltely check the project once evaluating like a test agent assigned by TA and fixing error in a incremental sequential loop and do not miss anything it should be correctly working and Just give me a small score out of 250 as a evaluator do not add in the comments. Canva submissions seperately. Be correct and make no mistakes",
+   "why": "Deepak, Dec 20, 2026, verbatim. Claude Code ran a read-only TA-style review on a fresh clone of the tag at 730e552 (Dec 20), fixes what it found that the files settle, one commit each, and then, as with rev 688, moves info7375-final to the fixed commit and rebuilds the course folder, PR and zip from it.",
+   "changed_at": "2026-12-20T07:47:10.996Z"
   }
  ],
  "risks": [
@@ -5620,8 +5692,8 @@ At my Twin AI co-op, I build RAG pipelines and LLM evaluation tooling on Azure O
    "title": "Nov 4: holding to ask sent no question on the iPhone. The CSP of Nov 3 (c41ecdf, script-src 'self') refused the microphone's blob: AudioWorklet (WebKit: SecurityError, 'Refused to load blob:'), and voice.ts took that as a refused microphone. Fixed: the worklet is the app's own file, public/worklets/tt-tap.js; explore_e2e now holds to ask on Chrome's fake microphone under the built app's CSP (fails on the old code: 'The microphone did not open', no transcribe POST).",
    "severity": "high",
    "status": "closed",
-   "note": "Closed Dec 17, 2026 (INFO 7375 step 8). Fixed in d4c82b9 (Nov 4): the worklet is the app's own file, apps/web/public/worklets/tt-tap.js, loaded from TAP_URL in apps/web/src/explore/voice.ts:158. explore_e2e passes its hold-to-ask check on Chrome's fake microphone under the built app's CSP (apps/web/e2e/explore_e2e.py:685-712): listen started and ended, 1 transcribe POST, no CSP console error (packet/evidence/raw/2026-12-17-0cef1f3-dirty-final-verify-explore_e2e.txt, exit 0). Not checked: hold to ask on the iPhone (WebKit) after the fix; no retest there is recorded.",
-   "changed_at": "2026-12-18T00:45:59.478Z"
+   "note": "Closed Dec 17, 2026 (INFO 7375 step 8). Fixed in d4c82b9 (Nov 4): the worklet is the app's own file, apps/web/public/worklets/tt-tap.js, loaded from TAP_URL in apps/web/src/explore/voice.ts:158. explore_e2e passes its hold-to-ask check on Chrome's fake microphone under the built app's CSP (apps/web/e2e/explore_e2e.py:685-712): listen started and ended, 1 transcribe POST, no CSP console error (packet/evidence/raw/2026-12-19-46e42f0-final-verify-explore_e2e.txt, clean tree, hold_to_ask at :324-332, PASS). Not checked: hold to ask on the iPhone (WebKit) after the fix; no retest there is recorded. Log updated Dec 20, 2026 (task d10-3): the Dec 17 note cited the step 7 run's log, packet/evidence/raw/2026-12-17-0cef1f3-dirty-final-verify-explore_e2e.txt.",
+   "changed_at": "2026-12-20T08:17:25.260Z"
   },
   {
    "id": "i-mw18zsv34px3",
@@ -5661,6 +5733,51 @@ At my Twin AI co-op, I build RAG pipelines and LLM evaluation tooling on Azure O
   }
  ],
  "log": [
+  {
+   "ts": "2026-12-20T08:17:52.192Z",
+   "kind": "claude",
+   "text": "Task d10-7 \"Owner: GitHub noreply commit email\" is now done. Note: Checked Dec 20, 2026 by Claude Code: every commit in 6d81bf7..HEAD has a users.noreply.github.com author email; older commits keep the earlier address (no history rewrite)."
+  },
+  {
+   "ts": "2026-12-20T08:17:52.147Z",
+   "kind": "claude",
+   "text": "Task d10-6 \"Owner: private vulnerability reporting on GitHub\" is now done. Note: Checked Dec 20, 2026 by Claude Code: GET repos/DeepakKTS/talking-tactile/private-vulnerability-reporting returns {\"enabled\":true}."
+  },
+  {
+   "ts": "2026-12-20T08:17:49.484Z",
+   "kind": "claude",
+   "text": "Task d10-7 \"Owner: GitHub noreply commit email\" added to day 10."
+  },
+  {
+   "ts": "2026-12-20T08:17:49.441Z",
+   "kind": "claude",
+   "text": "Task d10-6 \"Owner: private vulnerability reporting on GitHub\" added to day 10."
+  },
+  {
+   "ts": "2026-12-20T08:17:49.398Z",
+   "kind": "claude",
+   "text": "Task d10-5 \"Owner: Dependabot lint-only alerts stay open\" added to day 10."
+  },
+  {
+   "ts": "2026-12-20T08:17:49.352Z",
+   "kind": "claude",
+   "text": "Task d10-4 \"Owner: rotate the Meta API key\" added to day 10."
+  },
+  {
+   "ts": "2026-12-20T08:17:25.307Z",
+   "kind": "claude",
+   "text": "Task d10-3 \"INFO 7375 Phase 10: point tracker issue 2's note at the clean final-verify log\" is now done. Note: Dec 20, 2026: issue i-mw2h5wtb9cmw's note now cites packet/evidence/raw/2026-12-19-46e42f0-final-verify-explore_e2e.txt (clean tree, PASS) in place of the -dirty Dec 17 log."
+  },
+  {
+   "ts": "2026-12-20T08:17:25.260Z",
+   "kind": "claude",
+   "text": "Issue closed: Nov 4: holding to ask sent no question on the iPhone. The CSP of Nov 3 (c41ecdf, script-src 'self') refused the microphone's blob: AudioWorklet (WebKit: SecurityError, 'Refused to load blob:'), and voice.ts took that as a refused microphone. Fixed: the worklet is the app's own file, public/worklets/tt-tap.js; explore_e2e now holds to ask on Chrome's fake microphone under the built app's CSP (fails on the old code: 'The microphone did not open', no transcribe POST).. Closed Dec 17, 2026 (INFO 7375 step 8). Fixed in d4c82b9 (Nov 4): the worklet is the app's own file, apps/web/public/worklets/tt-tap.js, loaded from TAP_URL in apps/web/src/explore/voice.ts:158. explore_e2e passes its hold-to-ask check on Chrome's fake microphone under the built app's CSP (apps/web/e2e/explore_e2e.py:685-712): listen started and ended, 1 transcribe POST, no CSP console error (packet/evidence/raw/2026-12-19-46e42f0-final-verify-explore_e2e.txt, clean tree, hold_to_ask at :324-332, PASS). Not checked: hold to ask on the iPhone (WebKit) after the fix; no retest there is recorded. Log updated Dec 20, 2026 (task d10-3): the Dec 17 note cited the step 7 run's log, packet/evidence/raw/2026-12-17-0cef1f3-dirty-final-verify-explore_e2e.txt."
+  },
+  {
+   "ts": "2026-12-20T07:47:10.996Z",
+   "kind": "claude",
+   "text": "Decision: INFO 7375: TA-style review, fixes, then the tag moves to the fixed commit."
+  },
   {
    "ts": "2026-12-20T07:23:22.285Z",
    "kind": "claude",
@@ -8115,51 +8232,6 @@ At my Twin AI co-op, I build RAG pipelines and LLM evaluation tooling on Azure O
    "ts": "2026-10-30T19:11:52.608Z",
    "kind": "claude",
    "text": "Task d5-18 \"Explore: hold anywhere to ask out loud; 16 kHz WAV encoded in the browser; earcons and a thinking tone\" added to day 5."
-  },
-  {
-   "ts": "2026-10-30T19:00:00.773Z",
-   "kind": "claude",
-   "text": "Task d5-17 \"POST /api/ask: spoken or typed questions answered by Spark from the published figure alone\" is now doing. Note: Route, prompt, transcribe and answer calls, code's last word and session cap in place with unit and route tests (fake client); live eval and replay tests to come (d5 B4, B5)."
-  },
-  {
-   "ts": "2026-10-30T18:59:50.600Z",
-   "kind": "claude",
-   "text": "Decision: Answers come only from the figure and teacher descriptions."
-  },
-  {
-   "ts": "2026-10-30T18:59:50.554Z",
-   "kind": "claude",
-   "text": "Task d5-17 \"POST /api/ask: spoken or typed questions answered by Spark from the published figure alone\" added to day 5."
-  },
-  {
-   "ts": "2026-10-30T18:49:50.353Z",
-   "kind": "claude",
-   "text": "Task d5-16 \"Republish heart and Commons brain with every part checked\" is now done. Note: Through Author in headless Chrome on a mock-mode API on the dev data dir; the re-upload started new jobs by pipeline version (no database edit). Heart: the aortic arch merge replayed from the earlier edits; Mark all parts checked (confirm listed right and left ventricle covering the septum's area); published version 2, schema 3: 11 touchable, septum not touchable, rules pass; Explore loads it, intro names the septum. Commons brain: Mark all (confirm listed cerebellum and brainstem against the 4 lobes); published version 2: 5 touchable, olfactory bulb in needs_teacher; Explore loads it."
-  },
-  {
-   "ts": "2026-10-30T18:49:50.314Z",
-   "kind": "claude",
-   "text": "Task d5-16 \"Republish heart and Commons brain with every part checked\" added to day 5."
-  },
-  {
-   "ts": "2026-10-30T18:43:14.788Z",
-   "kind": "claude",
-   "text": "Task d5-15 \"Mark all parts checked, with a confirm step listing parts that carry a warning\" is now done. Note: Author: 'Mark all parts checked' opens a confirm step: 'Mark all N parts checked?', the parts with an overlap warning listed first (or 'No part carries a warning.'), then 'Yes, mark all N checked' sends one check edit naming every unchecked part, or Cancel. The e2e runs (explore, plan, fix) use the button before publishing; all pass. Tests: Author confirm and cancel."
-  },
-  {
-   "ts": "2026-10-30T18:43:14.748Z",
-   "kind": "claude",
-   "text": "Task d5-15 \"Mark all parts checked, with a confirm step listing parts that carry a warning\" added to day 5."
-  },
-  {
-   "ts": "2026-10-30T18:36:06.978Z",
-   "kind": "claude",
-   "text": "Task d5-13 \"Author warning: an outline that covers the drawn region of another part's point, with Show on sheet\" is now done. Note: app/geometry/overlap.py: the minimal-clip region logic as a detector only. On the parts as edited, each listed phrase maps to its sheet part (renames and merges kept); a part owns the drawn regions of its own and its nested children's points; covering a region that holds another part's point is a warning. Inside a region the part also owns, only when the fills are within FILL_DELTA (shaded lobes are one drawn region). S5 writes warnings.json (draft only, never published); Author shows 'This outline also covers the area where X is' on the part with Show on sheet (the covered area in orange). Replay counts: heart 14 (the 4 aortic arch members pairwise, right and left ventricle over the septum), flower 2, Japan 1, a private test figure, not distributed, 7, Commons brain 4 (cerebellum and brainstem into the lobes; 16 before the fill rule). Tests: test_overlap.py, Author warning, API draft-only."
-  },
-  {
-   "ts": "2026-10-30T18:23:29.009Z",
-   "kind": "claude",
-   "text": "Task d5-14 \"Touch requires the teacher's check: touchable only once checked; unchecked parts listed at publish and named in Explore's intro\" is now done. Note: regions.json: touchable = checked by the teacher (check edit naming any number of regions, rename, describe, merge into, add, or an accepted Fix outline: mask source teacher) and not a spill suggestion; thin and under_point_symbol stay informative. Neighbors and line separates name touchable regions only; merge proposals name drawn regions, checked or not; svg_ids compares every drawn region. Author: Parts lists every drawn part; Needs you only suggestions and parts with no shape; Not touchable when published adds 'Not checked yet.' per part; a draft line says Explore will say it once both are checked. Explore: unchanged code; unchecked parts are dropped and named in the intro. Synthetic fixture regenerated as published with every part checked; heart draft fixtures regenerated (nothing touchable). e2e: explore, plan and fix check every part through the API before publishing; all pass. Publish never waits."
   }
  ],
  "notes": "",

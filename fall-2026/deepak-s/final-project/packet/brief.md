@@ -1,10 +1,10 @@
-Prepared by Claude Code on Dec 17, 2026 from the course prompt and the repository records, and
-checked against the files on Dec 19, 2026. "Who is affected", "What success looks like" and the
-decision on the last list are Deepak's words, Dec 18, 2026 (tracker rev 578).
-
 # Brief
 
 INFO 7375 final project packet, document 1 of 10. Describes branch `final/info7375`.
+
+Prepared by Claude Code on Dec 17, 2026 from the course prompt and the repository records, and
+checked against the files on Dec 19, 2026. "Who is affected", "What success looks like" and the
+decision on the last list are Deepak's words, Dec 18, 2026 (tracker rev 578).
 
 ## The need
 

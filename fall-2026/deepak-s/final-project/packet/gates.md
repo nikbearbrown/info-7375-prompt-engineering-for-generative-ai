@@ -107,5 +107,5 @@ the product. Their status is as recorded in `TRACKER.html` (`python3 scripts/tra
 |---|---|---|
 | A, day 1: models answer | pass | Spark, SAM and Voice returned real results; p50 and p95 in `spikes/`. SAM numbers are from point prompts; text-prompt part segmentation returned zero instances on line art. Realtime Voice untested |
 | B, day 2: tracking is accurate | fail | `eval/gate-b/touch-test-2026-11-04T19-54-20-482Z.json`: mean 7.93 mm, p95 25.77 mm over 45 touches, against a target mean of 4 mm or less ([pre-mortem.md](pre-mortem.md)) |
-| C, day 5: one figure end to end | pending, not met | The test needs the heart printed and traced; tracing was cut (d4-5). On a plain print, touch and spoken names were filmed Nov 4 (d5-5) |
-| D, day 9: demo ready | pending, not met | No record of the demo-readiness checklist passing twice in a row live (d9-2 cut) |
+| C, day 5: one figure end to end | pending in the tracker (never closed; the hackathon ended Nov 4), not met | The test needs the heart printed and traced; tracing was cut (d4-5). On a plain print, touch and spoken names were filmed Nov 4 (d5-5) |
+| D, day 9: demo ready | pending in the tracker (never closed; the hackathon ended Nov 4), not met | No record of the demo-readiness checklist passing twice in a row live (d9-2 cut) |

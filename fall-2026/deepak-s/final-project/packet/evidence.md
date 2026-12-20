@@ -66,7 +66,7 @@ Each was run on Dec 18, 2026 in the first held-out run, before the runners were 
 |---|---|---|
 | Figures with a published sheet | 2 (the heart and the Commons brain), plus 2 more eval figures in the plan eval (flower, Japan) | other figure types (graphs, maps with many labels, circuit diagrams) |
 | Development questions | 73 (38 heart, 35 brain) | generalization: the prompt was tuned while they ran |
-| Held-out model questions | 15, one run each, Dec 18, 2026 | run-to-run variation; other figures; spoken (not typed) questions |
+| Held-out model questions | 15, one run each, Dec 18, 2026 | run-to-run variation; other figures; spoken (not typed) questions; full independence from the development set: they use the same two sheets, and H3, B1 and B3 ask close to what h15, b38 and b44 ask (`eval/heldout/model-questions.md:22`, `:25`, `:27`; `eval/qa/questions.jsonl:15`, `:38`, `:44`), 3 of the 15 (review F12 in [audit-note.md](audit-note.md); Deepak's verdict there: "False positive") |
 | Held-out deterministic cases | 56, written by Claude Code from its reading of the code, except D1 to D5 | independent validation: 2 of 56 expectations were wrong (below) |
 | Gate B | 45 touches, one hand, one phone, Nov 4, 2026 | other hands, other phones, other lighting, blind users |
 | Voice | synthetic speech only (macOS `say`), three English sentences in the transcribe eval (`eval/qa/VOICE.md:5`; `fixtures/audio/` holds four clips) | real voices, accents, noise, other languages |
@@ -303,7 +303,7 @@ below had LIVE unset, and `eval/live/ledger.jsonl` has the same sha256 before an
   committed: 281 lines then, 301 at `0cef1f3`, 0 removed, 20 added. Later, on Dec 19, 2026,
   `a7d0ad7` ("plan.md checked against the files") changed 2 lines of contract 1 and 16 of
   contract 2 (22 in their place), dating facts and moving line citations, not changing what
-  either contract requires; and the Part D audit corrected contract 1's honest limit counts
+  either contract requires; and the claims audit of Dec 19, 2026 (`a509536`) corrected contract 1's honest limit counts
   from a rerun and added the clone counts to contract 2.
 - **Not checked.** No live call was made, so the table has not met the real API.
 
@@ -353,9 +353,27 @@ demo-sheets itself and passed
   them written on Oct 24, 2026, and the Gate A latency numbers of Oct 29 measured through
   `app/meta/latency_spike.py`, not by these scripts (`spikes/muse-spark.md:34`,
   `spikes/muse-voice.md:36`, `spikes/sam.md:77`).
-- **Phase 10.** `make final-verify` must run again on a clean committed tree after the last
-  commit, and the Phase 10 results cite only logs named with a clean hash. The `-dirty` logs
-  above are the step 7 review run (Deepak, Dec 17, 2026), cited as that.
+- **Phase 10, the final checks on a clean tree.** On Dec 19, 2026, `make final-verify`
+  passed all 10 steps on clean committed trees at `72987cf`, `54abc52` and `46e42f0`
+  ([`evidence/raw/2026-12-19-46e42f0-final-verify-summary.txt`](evidence/raw/2026-12-19-46e42f0-final-verify-summary.txt)
+  and the two older summaries next to it), and `make controlled-failure` gave 6 of 6 as
+  expected each time, 0 outbound attempts
+  ([`evidence/raw/2026-12-19-46e42f0-controlled-failure.txt`](evidence/raw/2026-12-19-46e42f0-controlled-failure.txt)).
+  On Dec 20 both passed again from inside the course folder built from `730e552`
+  ([`evidence/raw/2026-12-20-course-folder-ac0ded13-run.txt`](evidence/raw/2026-12-20-course-folder-ac0ded13-run.txt)).
+  Since `46e42f0`, `730e552` changed `site/index.html`, `2ad1bd5` the pre-commit hook and its
+  test, and the other commits documents only. After the last document change both run once
+  more on the clean tree, on Dec 20; those logs are in the tagged commit, named with the hash
+  they ran on. The `-dirty` logs above are the
+  step 7 review run (Deepak, Dec 17, 2026), cited as that.
+- **Phase 11, CI after the tag.** GitHub CI also runs the scripts tests (`scripts/test_*.py`),
+  which `make final-verify` does not. At `bde5fc1`, the first commit tagged `info7375-final`
+  (Dec 19, 2026), CI failed in `scripts/test_site.py`: the landing page's "Meta credits spent"
+  row no longer matched the README row changed in `4dc30bb`. `730e552` fixed the row, CI
+  passed there, and the tag moved to it (Deepak's decision, tracker rev 688). Since then the
+  pre-commit hook runs `scripts/test_site.py` too, so it runs the same scripts tests as CI.
+  A read-only TA-style review on a fresh clone of the tag (Dec 20) led to further fixes, and
+  the tag moved to the commit after them (rev 689).
 - **Dec 19, 2026, from a fresh clone.** `STRANGER-RUN.md` record 2 ran `make final-verify` on a
   fresh GitHub clone at `4dc30bb` (fixture and mock output): `make check` (862 API tests, 405
   web tests), `make eval`, `make heldout` and the four e2e scripts pass; the course packet
@@ -384,7 +402,7 @@ score stays strict: only `figure` counts (code inspection of
 
 Added Dec 18, 2026. Fixture or mock output: run by Claude Code on Dec 18, 2026, at the freeze
 commit `f1e4c39`, after preflight passed its git clean check at that commit (CI and push failed,
-accepted until Phase 11). Mock Meta client; the tests' network guard saw no outbound attempt.
+accepted until Phase 11, the merge to main and the tag). Mock Meta client; the tests' network guard saw no outbound attempt.
 
 **54 of 56 matched; 2 mismatches were wrong expectations by Claude Code.**
 

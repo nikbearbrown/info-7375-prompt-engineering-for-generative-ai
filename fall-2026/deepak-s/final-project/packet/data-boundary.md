@@ -9,7 +9,8 @@ label, license, retention and deletion. Licenses are copied from
 [`ATTRIBUTION.md`](../ATTRIBUTION.md). Where a fact is not in the repository, the entry says
 unknown.
 
-Labels: public, synthetic, internal, personal, credential, generated, unknown.
+Labels: the assignment's five (public, synthetic, internal, personal, unknown), plus two this
+document adds to be exact: credential (the API key) and generated (files the system makes).
 
 Related: [action-surface-map.md](action-surface-map.md) (what is read, written and sent),
 [brief.md](brief.md).
@@ -23,13 +24,13 @@ Related: [action-surface-map.md](action-surface-map.md) (what is read, written a
 | `fixtures/eval/flower.png` (Mature flower diagram.svg, Mariana Ruiz) | public | Public domain | yes | kept in git |
 | `fixtures/eval/japan_regions.png` (Eight regions of Japan (en).svg, Bigmorr) | public | CC BY-SA 4.0, share-alike | yes | kept in git |
 | `fixtures/control/banana.png` (Banana-Single.jpg, Evan-Amos), SAM diagnostic only | public | CC BY-SA 3.0 | yes | kept in git |
-| `eval/heldout/heart.heic`: `fixtures/heart.png` converted to HEIC by macOS `sips` on Dec 18, 2026, for held-out case H-S0-2 | public, derived | CC BY-SA 3.0, as the heart (`ATTRIBUTION.md`, "eval/heldout/heart.heic") | yes, since `d338fef` | kept in git |
+| `eval/heldout/heart.heic`: `fixtures/heart.png` converted to HEIC by macOS `sips` on Dec 18, 2026, for held-out case H-S0-2 | public (derived from the heart) | CC BY-SA 3.0, as the heart (`ATTRIBUTION.md`, "eval/heldout/heart.heic") | yes, since `d338fef` | kept in git |
 | The 17 other eval figures in `spikes/eval-figures.md` | public | listed there by URL with their licenses | no, URLs only | not stored |
 | The private test figure | unknown license: "not openly licensed" (`ATTRIBUTION.md`, "Not stored here") | not openly licensed | no. Git-ignored as `fixtures/private/` and `fixtures/recorded/private_*` (`.gitignore:27-28`). `git log --all` on those paths shows no commit (checked Dec 18, 2026). They exist in the local working tree as ignored files, so a Canvas zip must be built from git, not from the folder. `eval/plan/` keeps its counts only | local only |
 | `fixtures/synthetic/` (figure, 26 masks, regions, truth) | synthetic | own work, the project's license | yes | kept in git |
 | `fixtures/regions/golden.json`, `cases.json` | synthetic | own work | yes | kept in git |
 | `spikes/tracking/test-sheet.pdf` | synthetic | own work | yes | kept in git |
-| A teacher's uploaded figure, in use | depends on the figure; the teacher is responsible for its license | n/a | no: `data/figures/` is git-ignored (`.gitignore:10`) | until someone deletes `data/` by hand. No delete route exists (`services/api/app/routes/figures.py`) |
+| A teacher's uploaded figure, in use | unknown (depends on the figure; the teacher is responsible for its license) | n/a | no: `data/figures/` is git-ignored (`.gitignore:10`) | until someone deletes `data/` by hand. No delete route exists (`services/api/app/routes/figures.py`) |
 
 Derived files carry their figure's license (`ATTRIBUTION.md`, "Derived from the figures above"):
 the S2 reference masks in `eval/s2-bakeoff/*/reference/`, the regions files in
@@ -83,7 +84,7 @@ system (`README.md`, Limitations).
 | Camera frames | personal (the student's hand) | processed in a Web Worker on the phone (`apps/web/src/workers/hand.worker.ts`). No code path sends a frame anywhere (code inspection, Dec 18, 2026: the Explore page's only requests are the published sheet, `/api/transcribe` and `/api/ask`). In camera mode, `apps/web/e2e/explore_e2e.py` refuses every request that is not to this machine and prints the requests the page made by path (`:23-28`). No test asserts that no frame reaches the backend |
 | Question audio | personal (the student's voice) | sent to the backend, then to Muse Voice Transcribe. Not retained: a question leaves no audio, transcript or question text in the data dir, the job database, the ledger, temporary files or the logs (`services/api/tests/test_ask_retention.py:66`, in `make check`). The ledger line holds no question content: the figure id's first 12 characters, "question audio" and the number of keywords (`live_client.py:384`). With `META_RECORD` set, a recording keeps the request with the audio replaced by a hash (`record.py:3-5`) |
 | Question text | personal | sent to the backend, then to Muse Spark. Not retained (the same test). The ledger keeps its length only. With `META_RECORD` set, a recording keeps the text in the prompt |
-| The published sheet | derived from the figure | kept in the browser's `localStorage` for offline use (`apps/web/src/explore/loader.ts:3`) |
+| The published sheet | generated (derived from the figure) | kept in the browser's `localStorage` for offline use (`apps/web/src/explore/loader.ts:3`) |
 
 The Meta Model API's own retention of what it is sent: unknown. It is not stated in this
 repository.

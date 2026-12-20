@@ -154,10 +154,12 @@ Python packages are pinned in `services/api/uv.lock`, JavaScript packages in
 
 ## The one command
 
-Needs macOS or Linux, [uv](https://docs.astral.sh/uv/), Node 24 and liblouis
-(`brew install liblouis`, or `apt install liblouis-bin liblouis-data`). On Linux the heart
-replays; the brain from Wikimedia Commons does not, because its image normalizes to other pixels there, so
-no recording of it matches (`services/api/tests/recorded_png.py`).
+Needs macOS, [uv](https://docs.astral.sh/uv/), Node 24 and liblouis (`brew install liblouis`).
+`make final-verify` was run on macOS only. Linux (`apt install liblouis-bin liblouis-data`) is
+not tested for it: there the heart replays, but the brain from Wikimedia Commons does not,
+because its image normalizes to other pixels, so no recording of it matches
+(`services/api/tests/recorded_png.py`). `make eval` exits 1 when a replay suite does not
+reproduce (`eval/run.py:12-13`), so on Linux `make final-verify` may fail at that step.
 
 ```
 git clone https://github.com/DeepakKTS/talking-tactile.git
@@ -184,7 +186,7 @@ Offline and $0 unless the row says otherwise. Every command, with what needs a k
 
 | Command | What it does |
 |---|---|
-| `make check` | every test, lint and type check (pytest, vitest, ruff, eslint, mypy, tsc), as CI and the pre-commit hook do |
+| `make check` | every test, lint and type check (pytest, vitest, ruff, eslint, mypy, tsc). CI and the pre-commit hook run it after the scripts tests (`scripts/test_*.py`) and the tracking node tests (`.github/workflows/tests.yml`, `scripts/hooks/pre-commit`) |
 | `make eval` | the plan and question evals on replay; runs `make demo-sheets` first on a fresh clone; fails if a result no longer reproduces |
 | `make heldout` | the 56 frozen deterministic held-out cases |
 | `make controlled-failure` | the controlled failure: a check goes stale after an outline edit, publish is refused, then recovered ([pre-mortem.md](packet/pre-mortem.md)) |

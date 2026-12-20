@@ -405,8 +405,10 @@ in a scratch copy with only the cap (25,000) added to both S1 requests and to S1
 (the plan eval got 599 on each of the 4 public figures; the question eval did not run, with no
 published sheet). The unchanged copy passed both. So the cap as specified breaks mock mode, the
 replay tests that run S1, and `make eval`. The dev tools that call Spark
-(`services/api/app/meta/smoke.py:73`, `latency_spike.py:95`, `s2_bakeoff.py:207`) send no cap
-either, and need a worst case once it is required.
+(`services/api/app/meta/smoke.py:73`, `latency_spike.py:95`, `s2_bakeoff.py:207`, line numbers
+at `d3fe926`) sent no cap either, and needed a worst case once it was required. Since `a0fc964`
+all three send the S1 cap (`smoke.py:41`, `s2_bakeoff.py:151`, and `latency_spike.py` through
+`s2_bakeoff.s1_list_body`).
 
 Decided by Deepak on Dec 17, 2026 (AskUserQuestion, "Replay skips the cap";
 `TRACKER.html` rev 516):

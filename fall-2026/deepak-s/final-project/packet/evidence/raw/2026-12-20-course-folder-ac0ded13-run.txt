@@ -1,0 +1,44 @@
+Raw output, excerpts; local home path, host names and LAN addresses redacted (scripts/redact.py) on 2026-12-20.
+The course folder run, Dec 20, 2026 (ET), by Claude Code. The folder fall-2026/deepak-s/final-project/
+at class-repo commit ac0ded13 (branch contrib/2026fa-deepak-s-final-project) is git archive of
+talking-tactile 730e552 (then the tag info7375-final) without docs/review/ui/, plus one README line.
+Every command below ran from inside that folder. The full step logs are not committed; the
+summary table and the result lines are copied as printed.
+
+== 1. The folder against the tag commit, file by file (git ls-tree blob ids and modes)
+tag files: 1109; folder files: 1109; docs/review/ui files left out: 113
+only in folder: README.md (blob 7e45f1858ecb5266b4a21f816801862ba11fde3c)
+only in tag: README.md (blob 8b1f7b995abe1dd44590e709974faa2aa0282c31)
+
+== 2. python3 -m unittest (CI's scripts tests, .github/workflows/tests.yml)
+Ran 121 tests in 6.632s
+
+OK
+
+== 3. make install (result lines)
+cd services/api && uv sync
+Resolved 59 packages in 3ms
+cd apps/web && npm ci
+added 242 packages, and audited 243 packages in 3s
+make install  2.21s user 3.41s system 183% cpu 3.058 total
+
+== 4. make final-verify
+make final-verify on 2026-12-20, commit ac0ded13.
+
+| Step | Result | Seconds | Log |
+|---|---|---|---|
+| make check | pass | 243 | packet/evidence/raw/2026-12-20-ac0ded13-final-verify-make-check.txt |
+| make eval | pass | 73 | packet/evidence/raw/2026-12-20-ac0ded13-final-verify-make-eval.txt |
+| make heldout | pass | 15 | packet/evidence/raw/2026-12-20-ac0ded13-final-verify-make-heldout.txt |
+| plan_e2e | pass | 45 | packet/evidence/raw/2026-12-20-ac0ded13-final-verify-plan_e2e.txt |
+| fix_e2e | pass | 44 | packet/evidence/raw/2026-12-20-ac0ded13-final-verify-fix_e2e.txt |
+| ask_e2e | pass | 40 | packet/evidence/raw/2026-12-20-ac0ded13-final-verify-ask_e2e.txt |
+| explore_e2e | pass | 142 | packet/evidence/raw/2026-12-20-ac0ded13-final-verify-explore_e2e.txt |
+| course packet validator | pass | 0 | packet/evidence/raw/2026-12-20-ac0ded13-final-verify-packet-validator.txt |
+| draft guard | pass | 0 | packet/evidence/raw/2026-12-20-ac0ded13-final-verify-packet-drafts.txt |
+| link checker | pass | 0 | packet/evidence/raw/2026-12-20-ac0ded13-final-verify-links.txt |
+
+Every step passed or was skipped.
+
+== 5. make controlled-failure (last line)
+{"summary": {"steps": 6, "as expected": 6, "outbound attempts": 0, "ledger before": {"lines": 1053, "sha256": "8e60854b1d7398510c071606cb0a6c678e329a0bd7e600b5d0f471c07aef6244"}, "ledger after": {"lines": 1053, "sha256": "8e60854b1d7398510c071606cb0a6c678e329a0bd7e600b5d0f471c07aef6244"}}}

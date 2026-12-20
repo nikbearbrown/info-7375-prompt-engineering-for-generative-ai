@@ -1,8 +1,12 @@
 # STRANGER-RUN
 
-No stranger run happened. In Deepak's words (tracker rev 540): "self-test, not a stranger run;
-I built the project". No one else was available (rev 538: "No one available.
-No participant has been identified, and no consent to be named has been obtained.").
+No stranger run happened. No one else was available (tracker rev 538, Deepak: "No one
+available. No participant has been identified, and no consent to be named has been
+obtained."). In its place Deepak planned a self-test on Dec 17, 2026 (rev 540: "Self-test:
+I'll run it by hand on Dec 19, following only the README. You also run a shell version from a
+fresh clone as a second record. STRANGER-RUN.md names me as the runner and says "self-test,
+not a stranger run; I built the project"."). He did not run it (record 1 below, rev 654), so
+this file does not name him as a runner. Record 2 is the shell version, run by Claude Code.
 
 A self-test by the author can show that the README's commands work on a fresh clone. It cannot
 show that a newcomer can follow the README.
@@ -28,7 +32,7 @@ the page or heard it speak.
 
 | # | README step | What happened | Result |
 |---|---|---|---|
-| 1 | `git clone https://github.com/DeepakKTS/talking-tactile.git` | Cloned with `-b final/info7375` into `/tmp/tt-record2` instead: the README clones `main`, which holds the work only after Phase 11. HEAD `4dc30bb`. 2 s | as planned, not a README fix |
+| 1 | `git clone https://github.com/DeepakKTS/talking-tactile.git` | Cloned with `-b final/info7375` into `/tmp/tt-record2` instead: the README clones `main`, which did not hold the work then (main was merged later on Dec 19, 2026, and tagged `info7375-final`). HEAD `4dc30bb`. 2 s | as planned, not a README fix |
 | 2 | `make install` | `uv sync` (57 packages), `npm ci` (242 packages). npm printed "11 vulnerabilities (10 moderate, 1 critical)", as the README says, and a warning that `fsevents@2.3.3` has install scripts. 6 s | pass |
 | 3 | `make final-verify` | 11 min 24 s, exit 2. Passed: `make check` (862 API tests, 405 web tests, lint and types), `make eval`, `make heldout`, the four e2e scripts. Failed: the course packet validator ("data-boundary: missing", "audit-note: missing", "transfer-reflection: missing"), the draft guard (`packet/pre-mortem.md` and `packet/evidence.md` still say "DRAFT, not final") and the link checker (8 links into those three files) | fail, expected at `4dc30bb`: those documents wait on Deepak's answers. Not a README fault |
 | 4 | `make controlled-failure` | 6 of 6 steps as expected; 0 outbound attempts; the ledger 1,053 lines, the same sha256 before and after. 31 s | pass |

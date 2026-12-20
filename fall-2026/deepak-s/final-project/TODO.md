@@ -2,7 +2,7 @@ Generated from TRACKER.html by scripts/tracker.py todo. Do not edit by hand.
 
 # TODO.md
 
-Tracker rev 688, updated 2026-12-20T07:23:22.285Z. Change tasks with scripts/tracker.py, then run scripts/tracker.py todo.
+Tracker rev 697, updated 2026-12-20T08:17:52.192Z. Change tasks with scripts/tracker.py, then run scripts/tracker.py todo.
 If a task runs 50 percent over its time box, take its fallback. If it has none, propose one first.
 
 ## Day 0: Oct 23 to 25
@@ -475,8 +475,19 @@ If a task runs 50 percent over its time box, take its fallback. If it has none, 
 - [x] d10-2 Submit by 3 PM ET (30 min)
   - The official deadline is 9 PM ET. Do not use it.
   - Note: Submitted Nov 4 before the 9 PM ET deadline, after the 3 PM ET target: team 3765, Indie track, Push the Frontier, repo and video https://www.youtube.com/watch?v=t0WsLi3jYXY. Submitted state tagged hackathon-submission (6d81bf7).
-- [ ] d10-3 INFO 7375 Phase 10: point tracker issue 2's note at the clean final-verify log
+- [x] d10-3 INFO 7375 Phase 10: point tracker issue 2's note at the clean final-verify log
   - After Phase 10 reruns make final-verify on a clean committed tree, add a note to issue i-mw2h5wtb9cmw citing the clean-hash explore_e2e log in place of the -dirty one (Deepak, Dec 17, 2026).
+  - Note: Dec 20, 2026: issue i-mw2h5wtb9cmw's note now cites packet/evidence/raw/2026-12-19-46e42f0-final-verify-explore_e2e.txt (clean tree, PASS) in place of the -dirty Dec 17 log.
+- [ ] d10-4 Owner: rotate the Meta API key
+  - Open owner action, Deepak's to do (decision "INFO 7375: Meta API key", Dec 17, 2026: kept, not rotated). Rotate it on the Meta developer site and replace MODEL_API_KEY in services/api/.env. Not visible to Claude Code.
+- [ ] d10-5 Owner: Dependabot lint-only alerts stay open
+  - Open on Dec 20, 2026 (GitHub API): cross-spawn #3, #5, #7 (one critical, Windows only) and minimatch #1, #4, all development dependencies of the lint tool chain in apps/web/package-lock.json; kept by Deepak's decision of Dec 18 ("INFO 7375: Dependabot upgrades"), stated in docs/SECURITY.md. vite #6 and opentelemetry-api #2 closed as fixed after the Dec 19 push to main.
+- [x] d10-6 Owner: private vulnerability reporting on GitHub
+  - docs/SECURITY.md:5 asks reporters to use it.
+  - Note: Checked Dec 20, 2026 by Claude Code: GET repos/DeepakKTS/talking-tactile/private-vulnerability-reporting returns {"enabled":true}.
+- [x] d10-7 Owner: GitHub noreply commit email
+  - Owner decision of Nov 3: no history rewrite; Deepak sets the GitHub noreply address.
+  - Note: Checked Dec 20, 2026 by Claude Code: every commit in 6d81bf7..HEAD has a users.noreply.github.com author email; older commits keep the earlier address (no history rewrite).
 
 ## Open issues
 

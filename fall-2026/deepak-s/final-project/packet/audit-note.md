@@ -93,9 +93,9 @@ answers, verbatim (tracker revs 622 to 646). He chose an option each time and ga
 | F4 (blocking): pre-mortem result, recovery and review empty | true at `f6a5a65`; the raw run 2 file supports trigger, catch and recovery | "Genuine" | Recovery review added from his answer (rev 610): `119abfa` |
 | F5 (blocking): sign-off, Gap Account and verdicts empty | true at `f6a5a65` | "Genuine" | Filled below from his answers: `cd98f7a` |
 | F6 (blocking): no driver's seat, no ship / narrow / defer / stop | true at `f6a5a65` | "Genuine" | transfer-reflection.md from his answers: `f0faa52` |
-| F7 (blocking): the README clones main, which lacks the work; no tag info7375-final | true on Dec 19 | "Genuine" | Phase 11, after Deepak's "publish": merge to main and tag |
+| F7 (blocking): the README clones main, which lacks the work; no tag info7375-final | true on Dec 19 | "Genuine" | Merged to main and tagged `info7375-final` on Dec 19, 2026 (`bde5fc1`); the tag moved on Dec 20 after a CI fix (rev 688) and after the fixes from a TA-style review (rev 689); evidence.md "Phase 11" |
 | F8 (blocking): STRANGER-RUN.md holds no run | true at `f6a5a65` | "False positive" | Record 2 committed: `59aacbe`; record 1 not done by Deepak: `c157f2f` |
-| F9 (should fix): no make final-verify log at a committed hash | true at `f6a5a65` | "Genuine" | Record 2 ran it at `4dc30bb` (`59aacbe`); Phase 10 runs it on the clean final tree |
+| F9 (should fix): no make final-verify log at a committed hash | true at `f6a5a65` | "Genuine" | Record 2 ran it at `4dc30bb` (`59aacbe`); clean-tree runs at `72987cf`, `54abc52` and `46e42f0` (logs: `720bf2e`, `c222f18`, `bde5fc1`) |
 | F10 (should fix): the table does not stop the question path calling SAM | true: `live_client.py:318` sends caller "s2" | "Genuine" | Claim corrected, not fixed in code: `c81a4e4`; matrix rows: `90ab305` |
 | F11 (should fix): the prediction came after the check was built; the trigger cannot test the "not sure" point | true: `88b7173` and `d3fe926` (Dec 17) before `83703b2` (Dec 18); only r14 checked | "Genuine" | Stated under the prediction: `7a746f6` |
 | F12 (should fix): held-out questions reuse the development sheets, some near-copies | true: H3/h15, B3/b44, B1/b38 | "False positive" | No change |
@@ -104,7 +104,7 @@ answers, verbatim (tracker revs 622 to 646). He chose an option each time and ga
 | F15 (should fix): Gate B labeled as Deepak's touches with no record; the suspect scale flag left out | true at `f6a5a65` | "Genuine" | His answer (rev 603) and the flag added: `207d255` |
 | F16 (should fix): the requirements matrix is out of date | true at `f6a5a65` | "Genuine" | Every row of A to J updated: `90ab305` |
 | F17 (should fix): README links plan.md for a loop mapping plan.md lacks | true | "Genuine" | README points to the matrix's section L: `40c770b` |
-| F18 (should fix): no make check raw log at or after the later test files | true at `f6a5a65` | "Genuine" | Record 2's make check log at `4dc30bb` (`59aacbe`); Phase 10 saves one at the final hash |
+| F18 (should fix): no make check raw log at or after the later test files | true at `f6a5a65` | "Genuine" | Record 2's make check log at `4dc30bb` (`59aacbe`); clean-tree make check logs at `72987cf`, `54abc52` and `46e42f0` (logs: `720bf2e`, `c222f18`, `bde5fc1`) |
 | F19 (should fix): no file says who wrote the contracts and tests | true | "Genuine" | His answer (revs 647, 648) in plan.md and SOURCES.md: `1da35e7` |
 | F20 (should fix): one prediction, not a reviewer finding; the Dec 19 claim checks ran before the predictions | true | "Genuine" | "Earlier reviews" names the claim checks: `a16a41b` |
 | F21 (minor): pre-mortem header contradicts its filled prediction | true at `f6a5a65` | "Genuine" | Header rewritten: `119abfa` |
