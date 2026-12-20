@@ -1,6 +1,6 @@
 # Pre-mortem
 
-> Built from [`gate/gate-short-version.md`](../gate/gate-short-version.md) — **Revision 1 (2026-12-18) is authoritative**; my decisions. Claude arranged the text into this structure; where wording is mine it is kept.
+> Built from [`gate/gate-short-version.md`](../gate/gate-short-version.md) — **Revision 1 (2026-12-18), as amended by Revisions 2–3, is authoritative**; my decisions. Claude arranged the text into this structure; where wording is mine it is kept.
 
 ## Lead entry — the controlled failure (locked 2026-12-18)
 
@@ -8,7 +8,7 @@
 > address, the domain check will block it before it reaches the gate and before anything hits
 > outbox/, and the message gets quarantined.
 
-*Lock history:* an earlier wording (commit `a26f8c1`) was revised in Revision 1 on the same day, **before any code or run existed**. From Revision 1 on, this sentence is not edited. Its trigger, the check that caught it, and the recovery are recorded in [audit-note.md](audit-note.md).
+*Lock history:* an earlier wording (commit `a26f8c1`) was revised in Revision 1 on the same day, **before any code or run existed**. From Revision 1 on, this sentence is not edited. Its trigger, the check that caught it, and the recovery are recorded in [evidence.md](evidence.md) (E5 trigger and detection, E11 recovery and my review); the audit finding about it is in [audit-note.md](audit-note.md).
 
 ## Predicted failures
 Keeping 6 of the 8 failure modes Claude suggested. Dropped reply-all leaks (folding outside-domain blocking into the general recipient check) and kept budget exhaustion simple. Rows 7–8 are the two failures Chapter 15 names that I kept from my earlier choices. Owner of every row: **Omkar Salian**.

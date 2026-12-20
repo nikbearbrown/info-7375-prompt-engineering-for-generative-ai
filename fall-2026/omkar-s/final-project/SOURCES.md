@@ -64,6 +64,10 @@ wrote it.)
   checked those fixes and Claude reworked the ones they found wrong. One of those tests reached live mode by mistake and
   made 20 real calls to `claude-sonnet-5-5` on synthetic fixtures (disclosed in
   `packet/audit-note.md`).
+- 2026-12-20 — A separate read-only Claude agent checked every link's claim against its target;
+  Claude corrected the mismatches in its own text (the ones in my text are left for me), reran the
+  end-to-end check on the final code (`evidence/28`), and compiled the README "Driver's seat" section
+  and the labelled pointer at the end of `packet/transfer-reflection.md`.
 - Throughout — Claude asked me questions, pointed out gaps in my wording, and saved my answers into
   the files; I chose which suggestions to take.
 

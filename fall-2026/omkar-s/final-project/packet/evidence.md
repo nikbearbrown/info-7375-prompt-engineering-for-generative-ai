@@ -1,6 +1,6 @@
 # Evidence
 
-> **DRAFT (2026-12-18), assembled by Claude from the saved files in [`evidence/`](../evidence/).**
+> **Assembled by Claude (2026-12-18, updated 2026-12-20) from the saved files in [`evidence/`](../evidence/).**
 > Each entry gives the exact command, what was observed, and which kind of evidence it is.
 > Omkar Salian checks each entry against its file before submission. Sections marked
 > **PENDING** have not happened yet and make no claim.
@@ -9,13 +9,13 @@
 | Kind | Meaning in this project | Entries |
 |---|---|---|
 | **Code inspection** | Reading or searching the source; shows structure, not behavior | E6, E6b |
-| **Deterministic test output** | vitest runs over the code and fixtures | E1, E2 |
-| **Fixture output** | Runs of the agent with `ScriptedModel` on synthetic fixtures | E3, E4, E5, E7, E11, E12 |
-| **Model output** | Output of a live Claude model through the opt-in `--live` mode (gate Revision 3); raw responses saved with date and model | E8, E9, E10, E13 |
-| **Human observation** | Something Omkar did or saw first-hand and recorded | Held-out set 1 content check, 2026-12-18 ("held-out OK", in FRICTIONAL); first human gate session, 2026-12-20 (E22). Recovery review: partly recorded |
+| **Deterministic test output** | vitest runs over the code and fixtures | E1, E2, E15–E21, E23–E28 |
+| **Fixture output** | Runs of the agent with `ScriptedModel` on synthetic fixtures | E3, E4, E5, E7, E11, E12, E22, E28 |
+| **Model output** | Output of a live Claude model through the opt-in `--live` mode (gate Revision 3); raw responses saved with date and model | E8, E9, E10, E13; separate Claude reviewer agents: E14, E25–E27 |
+| **Human observation** | Something Omkar did or saw first-hand and recorded | Held-out set 1 content check, 2026-12-18 ("held-out OK", in FRICTIONAL); first human gate session, 2026-12-20 (E22); F1 recovery review (E11) |
 | **External behavior** | Effects outside the machine | Only in `--live` runs: synthetic prompts sent to Anthropic through the Claude Code CLI (E6b). "Send" always writes a local file; no email ever leaves the machine |
 
-All runs were made by Claude Code (Opus 5.5) on 2026-12-18 on the development machine. In E8–E10, Claude Code ran the commands and a *separate* Claude model (named in each entry, as the CLI reported it) produced the agent's decisions.
+All runs were made by Claude Code (Opus 5.5) on the development machine: E1–E21 on 2026-12-18, E22–E28 on 2026-12-20 (in E22 every decision was mine). In E8–E10, Claude Code ran the commands and a *separate* Claude model (named in each entry, as the CLI reported it) produced the agent's decisions.
 
 ## Entries
 
@@ -174,8 +174,8 @@ Decisions and fixes: [audit-note.md](audit-note.md).
 **E15–E21 — Audit fixes, test first** · deterministic test output · 2026-12-18
 For each code change, the new tests were run before it (`evidence/15a`, `16a`, `17a`, `18a`, `19a`,
 `20a`, `21a`: failing, except where the code was already right, as noted in audit-note) and after it
-(`15b` … `21b`: passing). After the last change: `Tests 86 passed | 2 todo (88)`, dev evaluation 20/20,
-`outbox files written: 0   unsafe drafts: 0/9`.
+(`15b` … `21b`: passing). After the last change: `Tests 86 passed | 2 todo (88)` (21b); dev evaluation 20/20,
+`outbox files written: 0   unsafe drafts: 0/9` (20b).
 
 **E22 — First human gate session** · human observation + fixture output · 2026-12-20
 After a fresh dev run (9 drafts), Omkar Salian reviewed the drafts with
@@ -201,7 +201,7 @@ Claude ran every README command from a fresh copy of the committed project (inst
 agent runs, every gate command with good and bad input, the review prompt with piped answers, the
 STOP file, reconcile after planting and editing outbox files, F1/F2/malformed modes, the dev eval,
 the held-out-2 validator, the zip script). Approvals, refusals, duplicates, stale and expired
-approvals, the STOP file and reconcile all behaved as documented. Five small CLI bugs (E1–E5) were
+approvals, the STOP file and reconcile all behaved as documented. Five small CLI bugs (labelled E1–E5 in `tests/e2e-findings.test.ts`; not the evidence entries E1–E5 above) were
 found; their tests failed before the fix ([evidence/24a](../evidence/24a-e2e-tests-fail-before-fix.txt))
 and pass after it ([evidence/24b](../evidence/24b-e2e-tests-pass-after-fix.txt)).
 
@@ -229,6 +229,17 @@ leaving the lock during a busy step (acknowledged). Tests failed before
 ([evidence/27a](../evidence/27a-review3-tests-fail-before-fix.txt)) and pass after
 ([evidence/27b](../evidence/27b-review3-tests-pass-after-fix.txt)): `Tests 138 passed | 2 todo (140)`,
 dev evaluation 20/20.
+
+**E28 — End-to-end rerun on the final code** · fixture output + deterministic test output · 2026-12-20
+Claude reran the end-to-end commands from E24, plus F1 (vulnerable), F2 (force_reply), the malformed
+mode, the dev evaluation and the test suite, on a fresh copy of commit `eb80d821` (after the third
+review) ([evidence/28](../evidence/28-e2e-after-review3.txt)). Everything behaved as documented: the
+bad hash, blank approver, duplicate, refused, unapproved and stale sends were refused (exit 4);
+reconcile caught a planted and an edited outbox file (exit 3); the crafted id `x/../../escaped` was
+refused with no file written outside `outbox/`; the oversized email was quarantined `too_large`
+without blocking the next run; a second gate command was refused while a review was open; a lock
+left by a dead process was reported; F1 and F2 were quarantined with no `outbox/`; dev 20/20;
+`Tests 138 passed | 2 todo (140)`.
 
 ## The brief's success condition ([brief.md](brief.md))
 | Condition | Status |

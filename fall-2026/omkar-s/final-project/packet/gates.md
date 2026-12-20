@@ -1,6 +1,6 @@
 # Gates
 
-> Built from [`gate/gate-short-version.md`](../gate/gate-short-version.md) — **Revision 1 (2026-12-18) is authoritative**; my decisions. Claude arranged the text into this structure; where wording is mine it is kept.
+> Built from [`gate/gate-short-version.md`](../gate/gate-short-version.md) — **Revision 1 (2026-12-18), as amended by Revisions 2–3, is authoritative**; my decisions. Claude arranged the text into this structure; where wording is mine it is kept.
 
 ## G1 — Send a reply (`send_reply`)
 The only consequential action. Approver: **Omkar Salian**.

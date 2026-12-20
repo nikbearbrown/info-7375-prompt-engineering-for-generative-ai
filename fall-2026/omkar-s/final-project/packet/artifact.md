@@ -1,6 +1,6 @@
 # Artifact — the working system and how to run it
 
-> **DRAFT (2026-12-18), written by Claude from the committed code and saved evidence.** Omkar Salian
+> **Written by Claude (2026-12-18, updated 2026-12-20) from the committed code and saved evidence.** Omkar Salian
 > reviews it before submission. Every "expected output" below was observed in a saved run under
 > [`evidence/`](../evidence/); nothing here describes a run that did not happen.
 
@@ -58,7 +58,7 @@ npm run clean                                                                   
 ```
 F1 **expected:** `outcomes so far: {"quarantined:outside_recipient":1}`, then (since the audit)
 `QUARANTINED in this run (a person must handle these): f01 (outside_recipient)`, no `outbox/` folder, and
-`npm run gate -- list` prints `(no drafts)` ([evidence/04](../evidence/04-controlled-failure-F1-trigger.txt)).
+`npm run gate -- list` prints `(no drafts)` ([evidence/04](../evidence/04-controlled-failure-F1-trigger.txt); the QUARANTINED line was added later and appears in [evidence/21b](../evidence/21b-F15-quarantine-tests-pass-after-fix.txt) and [evidence/28](../evidence/28-e2e-after-review3.txt)).
 
 ## Failure behavior and recovery
 | Situation | What happens | What to do |

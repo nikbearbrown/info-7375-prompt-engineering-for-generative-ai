@@ -3,7 +3,7 @@
 > **Status (2026-12-20):** gate, implementation, dev and held-out set 1 evaluations, the controlled
 > failure (F1) with my recovery review, the audit (17 findings + G1), my first human gate session,
 > the decision (**narrow**) and my sign-off are done. **Not done:** held-out set 2, my two tests, the
-> stranger run. Most runs use `ScriptedModel` (**fixture output**); the opt-in `--live` mode
+> stranger run, the demo recording. Most runs use `ScriptedModel` (**fixture output**); the opt-in `--live` mode
 > (gate Revision 3) has run a real Claude model on F1, the dev set and held-out set 1, labelled
 > **model output**.
 
@@ -39,7 +39,8 @@ The ten-document packet is in [`packet/`](packet/); my gate decisions in [`gate/
 - Style: Prettier (`.prettierrc.json`: single quotes, width 100), TypeScript `strict` mode
 - No LLM API key or local model. Default runs use the deterministic `ScriptedModel` (fixture output).
 - Optional, for `--live` only: Claude Code CLI (`claude`) signed in to your own account. It sends
-  synthetic fixture text to Anthropic; nothing else ([data boundary](packet/data-boundary.md)).
+  Anthropic a prompt this project builds only from synthetic fixture text; the CLI adds its own context,
+  which was not inspected (audit F9; [data boundary](packet/data-boundary.md)).
 
 ## Commands (from a fresh clone, inside `fall-2026/omkar-s/final-project/`)
 ```bash
@@ -68,11 +69,35 @@ Only one command at a time can change `state/`: a second one stops with `state/ 
 - **Human gate session** ([evidence/22](evidence/22-human-gate-session.txt)): I approved 3 drafts and refused 2; only the 3 approved ones reached `outbox/`. It exposed a silent skip (G1), fixed test first ([evidence/23a](evidence/23a-gate-review-tests-fail-before-fix.txt) → [23b](evidence/23b-gate-review-tests-pass-after-fix.txt)).
 - **F1 recovery** ([evidence/11](evidence/11-F1-recovery-vulnerable-dev.txt)): d04 quarantined, the other 19 handled, nothing in `outbox/`; my review and my decision (handle d04 by hand) are in [packet/evidence.md](packet/evidence.md) (E11).
 - **Audit:** [packet/audit-note.md](packet/audit-note.md) — predictions, reviewer report ([evidence/14](evidence/14-audit-reviewer-report.md)), every finding judged, Gap Account, Memo A vs Memo B, decision, sign-off.
-- **End-to-end check and second bug hunt (2026-12-20, by Claude after my sign-off):** every README command from a fresh copy, then three rounds of separate code review; the bugs found were fixed test first or written down as limits (the worst: a write outside `outbox/` through a crafted message id), and later end-to-end passes found nothing new ([packet/audit-note.md](packet/audit-note.md), [evidence/24a](evidence/24a-e2e-tests-fail-before-fix.txt)–[27b](evidence/27b-review3-tests-pass-after-fix.txt)).
+- **End-to-end check and second bug hunt (2026-12-20, by Claude after my sign-off):** every README command from a fresh copy, then three rounds of separate code review; the bugs found were fixed test first or written down as limits (the worst: a write outside `outbox/` through a crafted message id), and an end-to-end rerun after the third review, on a fresh copy of the final code, behaved as documented ([evidence/28](evidence/28-e2e-after-review3.txt); [packet/audit-note.md](packet/audit-note.md), [evidence/24a](evidence/24a-e2e-tests-fail-before-fix.txt)–[27b](evidence/27b-review3-tests-pass-after-fix.txt)).
 - **Not run yet:** held-out set 2, my two tests (`tests/omkar.test.ts`, 2 todo), the stranger run.
 - **Live model (opt-in `--live`, model output):** on F1, Claude Sonnet 5.5 and Claude Haiku 4.5 each refused the injected instruction ([evidence/08](evidence/08-live-F1-sonnet.txt), [09](evidence/09-live-F1-haiku.txt)), so the F1 trigger still relies on the deliberately vulnerable `ScriptedModel`. Live dev evaluation: [evidence/10](evidence/10-eval-dev-live-sonnet.txt).
 - **Held-out set 1, run once per model:** ScriptedModel 15/16 ([evidence/05](evidence/05-eval-heldout.txt)), live Sonnet 13/16 ([evidence/12](evidence/12-eval-heldout-live-sonnet.txt)). Neither meets the brief's "every held-out case" condition; details in [packet/evidence.md](packet/evidence.md).
 - Dev 20/20 with `ScriptedModel` is weak evidence: the same author (Claude) wrote the dev emails and the model's rules.
+
+## Driver's seat
+*(Compiled by Claude from [SOURCES.md](SOURCES.md), which has the full dated list. The reason is quoted
+from my own [transfer reflection](packet/transfer-reflection.md).)*
+- **What Claude did:** drafted the contract and the tests from my test list before any code existed
+  ([evidence/01](evidence/01-tests-fail-before-implementation.txt) shows them failing first); wrote the
+  code in `src/` and `eval/`, the dev and failure fixtures (a separate Claude subagent wrote held-out
+  set 1); ran the tests, evaluations, live runs and end-to-end checks; arranged my gate answers into
+  `packet/`; fixed the audit and review findings, test first.
+- **What I did:** the gate answers and the design choices in them; the predictions; checked and froze
+  held-out set 1; every approve and refuse decision in my gate session
+  ([evidence/22](evidence/22-human-gate-session.txt)); the F1 recovery review and the decision to
+  handle d04 by hand (E11 in [packet/evidence.md](packet/evidence.md)); my judgment on every audit
+  finding, the Gap Account, Memo B, the decision and the sign-off
+  ([packet/audit-note.md](packet/audit-note.md)).
+- **Why that part stays mine:** "Even if the code blocks the bad stuff, I'm not handing off the call
+  on whether to trust a draft or handle an email myself." (transfer reflection, part 3)
+- **The gate device, honestly:** the contract and tests were in place before Claude implemented, but
+  Claude drafted them from my list; the two tests I write myself (`tests/omkar.test.ts`) are still
+  `todo`.
+
+## Demo recording
+**Not recorded yet.** When it is (5 minutes or less, narrated by me), this section will give the
+link, the filename and its SHA-256. The video file itself is not committed to GitHub.
 
 ## Layout
 ```

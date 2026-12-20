@@ -118,7 +118,7 @@ The held-out results (E12, E13) were run before F1–F17 were acted on and were 
 
 ### After my sign-off: end-to-end check and a second bug hunt (Claude, 2026-12-20)
 On my instruction "do end to end testing first search for bugs if any then resolve it", Claude ran
-every README command from a fresh copy of the committed project (E1–E5) and, in parallel, a separate
+every README command from a fresh copy of the committed project (bugs E1–E5, named after the tests in `tests/e2e-findings.test.ts`, not the evidence entries E1–E5) and, in parallel, a separate
 read-only Claude agent looked for bugs in the code (R1–R6 and smaller items). **The choices below
 (fix or acknowledge) are Claude's**, made on that instruction; they came after my sign-off above,
 which I have not re-done. Every fix was test first: [evidence/24a](../evidence/24a-e2e-tests-fail-before-fix.txt)
@@ -173,7 +173,8 @@ before ([evidence/27a](../evidence/27a-review3-tests-fail-before-fix.txt)) and p
 | T8 | med | Ctrl-C while a step is busy (e.g. a live call) can be turned into a hard kill by `tsx`, leaving `state/LOCK` behind | **Acknowledged:** the next command reports the lock's process as no longer running and says to `rm state/LOCK`; README and artifact.md say so |
 
 Three review rounds each found new problems, fewer and smaller each time. **This does not show the
-code is free of bugs**; it shows what these checks found and what was done about each.
+code is free of bugs**; it shows what these checks found and what was done about each. After the third round, an end-to-end
+rerun on a fresh copy of the final code behaved as documented ([evidence/28](../evidence/28-e2e-after-review3.txt)).
 
 **Incident while testing:** before the test for E2 had a guard, its first run reached live mode
 through that very bug and made **20 real calls to `claude-sonnet-5-5`** (2026-12-20, 07:51–07:53
