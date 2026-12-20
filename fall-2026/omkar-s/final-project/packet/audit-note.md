@@ -99,6 +99,16 @@ first: the new tests were run before each change (evidence/18a–21a) and after 
 | F17 | low | `claimedOutcomes` was cumulative | **Revise:** each run's summary claims only that run's outcomes | 20a → 20b | |
 
 The held-out results (E12, E13) were run before F1–F17 were acted on and were not re-run.
+
+### Found in my own gate session (not by the reviewer)
+**G1: an unclear answer at the gate was a silent skip** · 2026-12-20 · [evidence/22](../evidence/22-human-gate-session.txt)
+- In my first real gate session I typed `approve` instead of `a` for p-d01. The gate treated it as
+  a skip and printed nothing, so p-d01 stayed pending while I could have believed it was approved.
+- **Decision: revise** (my instruction: "Yes, fix it"). The review prompt now accepts the full words
+  (approve, refuse, defer, skip, quit), refuses anything else with "not understood … nothing was
+  decided" and asks again, and confirms every choice (→ approved / refused / deferred / skipped).
+  Three tests failed before the fix ([evidence/23a](../evidence/23a-gate-review-tests-fail-before-fix.txt))
+  and pass after it ([evidence/23b](../evidence/23b-gate-review-tests-pass-after-fix.txt)).
 **Predictions vs findings, and the Gap Account: PENDING (mine to write).**
 
 ## Gap Account — ✍️ YOU

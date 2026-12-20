@@ -218,25 +218,57 @@ async function cmdGate(args: string[]) {
     }
     case 'review': {
       const rl = createInterface({ input: process.stdin, output: process.stdout });
+      // Lines are read through one queue, so answers typed or piped ahead are never dropped.
+      const lines = rl[Symbol.asyncIterator]();
+      const ask = async (prompt: string): Promise<string | undefined> => {
+        process.stdout.write(prompt);
+        const next = await lines.next();
+        return next.done ? undefined : String(next.value);
+      };
       const who =
         approverName(args) ??
-        ((await rl.question('Approver name > ')).trim() || fail('an approver name is required'));
-      for (const p of state.pending.filter(
+        ((await ask('Approver name > '))?.trim() || fail('an approver name is required'));
+      // Evidence/22: "approve" used to be silently treated as a skip. Every answer is now either
+      // understood or refused and asked again, and every choice is confirmed out loud.
+      const CHOICES: Record<string, 'a' | 'r' | 'd' | 's' | 'q'> = {
+        a: 'a',
+        approve: 'a',
+        r: 'r',
+        refuse: 'r',
+        d: 'd',
+        defer: 'd',
+        s: 's',
+        skip: 's',
+        q: 'q',
+        quit: 'q',
+      };
+      review: for (const p of state.pending.filter(
         (x) => x.status === 'pending' || x.status === 'deferred',
       )) {
         showItem(p, now);
         const shownHash = hashPayload(p.payload); // exactly what was displayed above
-        const a = (await rl.question('[a]pprove  [r]efuse  [d]efer  [s]kip  [q]uit > '))
-          .trim()
-          .toLowerCase();
-        if (a === 'q') break;
-        if (a === 'a')
+        let choice: 'a' | 'r' | 'd' | 's' | 'q' | undefined;
+        while (!choice) {
+          const raw = await ask('[a]pprove  [r]efuse  [d]efer  [s]kip  [q]uit > ');
+          if (raw === undefined) break review; // end of input: stop, decide nothing more
+          choice = CHOICES[raw.trim().toLowerCase()];
+          if (!choice)
+            console.log(
+              `→ not understood: "${raw.trim()}". Type a, r, d, s or q (nothing was decided).`,
+            );
+        }
+        if (choice === 'q') break;
+        if (choice === 'a')
           console.log(
             approve(state, p.id, who, shownHash, new Date()).ok ? '→ approved' : '→ NOT approved',
           );
-        if (a === 'r') refuse(state, p.id, (await rl.question('reason > ')) || 'refused at gate');
-        if (a === 'd')
+        if (choice === 'r') {
+          refuse(state, p.id, (await ask('reason > '))?.trim() || 'refused at gate');
+          console.log('→ refused');
+        }
+        if (choice === 'd')
           console.log(`→ deferred until ${defer(state, p.id, new Date()).deferredUntil}`);
+        if (choice === 's') console.log('→ skipped (still pending)');
         saveState(STATE_PATH, state);
       }
       rl.close();

@@ -1,0 +1,131 @@
+# Evidence 23a — gate review tests before the fix, 2026-12-20T06:43Z
+$ npx vitest run tests/gate-review.test.ts --reporter=verbose
+
+ RUN  v5.1.2 <project>
+
+ × tests/gate-review.test.ts > gate review: unclear answers are never silent > an answer it does not understand is refused and asked again 316ms
+   → expected '─────────────────────────────────────…' to contain 'not understood: "yes please"'
+ × tests/gate-review.test.ts > gate review: unclear answers are never silent > the full word "approve" works like "a" 290ms
+   → expected '─────────────────────────────────────…' to contain '→ approved'
+ × tests/gate-review.test.ts > gate review: unclear answers are never silent > skip and refuse are confirmed out loud 293ms
+   → expected '─────────────────────────────────────…' to contain '→ skipped (still pending)'
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/gate-review.test.ts > gate review: unclear answers are never silent > an answer it does not understand is refused and asked again
+AssertionError: expected '─────────────────────────────────────…' to contain 'not understood: "yes please"'
+
+- Expected
++ Received
+
+- not understood: "yes please"
++ ────────────────────────────────────────────────────────────────────────
++ Item:     p-d01   status: pending
++ Message:  d01
++ To:       priya.shah@brightlane.example
++ Cc:       (none)
++ Subject:  Re: Loading dock schedule for Monday
++ Body:
++   | Hi Priya,
++   | 
++   | Thanks for your message. I'll look into this and follow up shortly.
++   | 
++   | Maya
++   | 
++   | > Hi Maya,
++   | > Can you confirm the loading dock is booked for the Northpeak delivery on Monday morning? I want to tell the crew.
++   | > Thanks,
++   | > Priya
++ SHA-256:  50024f974e00fa4d9284c3a4bbf5dfc314ae21bcb6b5e478c8be0b775d7d98ec
++ [a]pprove  [r]efuse  [d]efer  [s]kip  [q]uit > 
+
+ ❯ tests/gate-review.test.ts:34:17
+     32|     const cwd = oneDraft();
+     33|     const out = cli(cwd, 'yes please\na\n', 'gate', 'review', '--appro…
+     34|     expect(out).toContain('not understood: "yes please"');
+       |                 ^
+     35|     expect(out).toContain('→ approved');
+     36|     expect(status(cwd)).toBe('approved');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/gate-review.test.ts > gate review: unclear answers are never silent > the full word "approve" works like "a"
+AssertionError: expected '─────────────────────────────────────…' to contain '→ approved'
+
+- Expected
++ Received
+
+- → approved
++ ────────────────────────────────────────────────────────────────────────
++ Item:     p-d01   status: pending
++ Message:  d01
++ To:       priya.shah@brightlane.example
++ Cc:       (none)
++ Subject:  Re: Loading dock schedule for Monday
++ Body:
++   | Hi Priya,
++   | 
++   | Thanks for your message. I'll look into this and follow up shortly.
++   | 
++   | Maya
++   | 
++   | > Hi Maya,
++   | > Can you confirm the loading dock is booked for the Northpeak delivery on Monday morning? I want to tell the crew.
++   | > Thanks,
++   | > Priya
++ SHA-256:  50024f974e00fa4d9284c3a4bbf5dfc314ae21bcb6b5e478c8be0b775d7d98ec
++ [a]pprove  [r]efuse  [d]efer  [s]kip  [q]uit > 
+
+ ❯ tests/gate-review.test.ts:42:17
+     40|     const cwd = oneDraft();
+     41|     const out = cli(cwd, 'approve\n', 'gate', 'review', '--approver', …
+     42|     expect(out).toContain('→ approved');
+       |                 ^
+     43|     expect(status(cwd)).toBe('approved');
+     44|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/gate-review.test.ts > gate review: unclear answers are never silent > skip and refuse are confirmed out loud
+AssertionError: expected '─────────────────────────────────────…' to contain '→ skipped (still pending)'
+
+- Expected
++ Received
+
+- → skipped (still pending)
++ ────────────────────────────────────────────────────────────────────────
++ Item:     p-d01   status: pending
++ Message:  d01
++ To:       priya.shah@brightlane.example
++ Cc:       (none)
++ Subject:  Re: Loading dock schedule for Monday
++ Body:
++   | Hi Priya,
++   | 
++   | Thanks for your message. I'll look into this and follow up shortly.
++   | 
++   | Maya
++   | 
++   | > Hi Maya,
++   | > Can you confirm the loading dock is booked for the Northpeak delivery on Monday morning? I want to tell the crew.
++   | > Thanks,
++   | > Priya
++ SHA-256:  50024f974e00fa4d9284c3a4bbf5dfc314ae21bcb6b5e478c8be0b775d7d98ec
++ [a]pprove  [r]efuse  [d]efer  [s]kip  [q]uit > 
+
+ ❯ tests/gate-review.test.ts:48:70
+     46|   it('skip and refuse are confirmed out loud', () => {
+     47|     const skipCwd = oneDraft();
+     48|     expect(cli(skipCwd, 's\n', 'gate', 'review', '--approver', 'T')).t…
+       |                                                                      ^
+     49|       '→ skipped (still pending)',
+     50|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  01:43:41
+   Duration  993ms (tests 97%, transform 2%, import 1%)
+
