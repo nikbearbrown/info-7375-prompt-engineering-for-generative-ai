@@ -8,7 +8,7 @@ Mayank Bhadrasen · INFO 7375 Final Project · Python 3.10+, standard library on
 
 In my own words, recorded in [notes/decisions-mayank.md](notes/decisions-mayank.md) (D1):
 
-> "6, it's my own October pitch and I have reviewed the TA's feedback which i couldnt implement properly in the JS assignment, so I want to work in accordance with the feedback I received, deciding not choosing and working on my own"
+> "[Source Check for Support AI], it's my own October pitch and I have reviewed the TA's feedback which i couldnt implement properly in the JS assignment, so I want to work in accordance with the feedback I received, deciding not choosing and working on my own"
 
 Every design rule in this system traces to a dated decision in that file (D1–D14). The tests quote those decisions.
 
