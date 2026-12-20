@@ -30,8 +30,15 @@ const OUTBOX = 'outbox';
 // environment variable, and a blank name is refused (audit F6). The code cannot check WHO typed the
 // name: it records whatever name is given, so the name is a claim, not an identity check.
 function approverName(args: string[]): string | undefined {
-  const name = flag(args, 'approver')?.trim();
-  return name ? name : undefined;
+  return plainName(flag(args, 'approver'));
+}
+/** Final end-to-end probe U4: a name with a line break or invisible characters is refused. */
+function plainName(raw: string | undefined): string | undefined {
+  const name = raw?.trim();
+  if (!name) return undefined;
+  if (HAS_INVISIBLE.test(name))
+    fail('the approver name must be plain text (no line breaks or invisible characters)');
+  return name;
 }
 
 /** The value after --name. A missing value, or another --flag in its place, counts as none. */
@@ -40,6 +47,19 @@ function flag(args: string[], name: string): string | undefined {
   const v = i >= 0 ? args[i + 1] : undefined;
   return v === undefined || v.startsWith('--') ? undefined : v;
 }
+
+/** Final end-to-end probe U3: an unknown or misspelled option is an error, not silently ignored. */
+function onlyOptions(args: string[], known: string[]): void {
+  for (let i = 0; i < args.length; i++) {
+    const a = args[i]!;
+    if (!a.startsWith('--')) continue;
+    const name = a.slice(2);
+    if (!known.includes(name))
+      fail(`unknown option ${visible(a)} (known: ${known.map((k) => '--' + k).join(' ')})`);
+    if (VALUED.includes(name)) i++; // skip its value, which may itself start with --
+  }
+}
+const VALUED = ['mailbox', 'mode', 'max-steps', 'live-model', 'reason', 'hash', 'approver'];
 
 /** Second review S6: a flag given without its value is an error, not a silent default. */
 function requireValues(args: string[], names: string[]): void {
@@ -129,6 +149,8 @@ function openState(mailbox: Mailbox) {
 // U+E0000–E007F) can spell a hidden message, so they are included. Newlines and tabs are kept.
 const INVISIBLE =
   /[\p{Cc}\p{Cf}\p{Zl}\p{Zp}\u034f\u115f\u1160\u17b4\u17b5\u180b-\u180f\u3164\uffa0\ufe00-\ufe0f\u{e0100}-\u{e01ef}]/gu;
+/** The same set without the g flag, so .test() keeps no state between calls. */
+const HAS_INVISIBLE = new RegExp(INVISIBLE.source, 'u');
 
 function visible(text: string): string {
   return text.replace(INVISIBLE, (c) => {
@@ -170,7 +192,7 @@ function showItem(item: PendingItem, now: Date): void {
 function reconLine(r: ReconciliationReport): string {
   const c = r.consistent
     ? 'consistent: OK'
-    : `consistent: FAILED (unaccounted: ${visible(r.unaccounted.join(', ')) || '-'}; outbox without approval: ${visible(r.outboxWithoutApproval.join(', ')) || '-'})`;
+    : `consistent: FAILED (unaccounted: ${visible(r.unaccounted.join(', ')) || '-'}; outbox without approval: ${visible(r.outboxWithoutApproval.join(', ')) || '-'}; sent without outbox file: ${visible(r.sentWithoutOutbox.join(', ')) || '-'})`;
   const n = r.neverProcessed.map(visible);
   const shown = n.slice(0, 5).join(', ') + (n.length > 5 ? ', …' : '');
   const k = r.complete
@@ -180,6 +202,7 @@ function reconLine(r: ReconciliationReport): string {
 }
 
 async function cmdRun(args: string[]) {
+  onlyOptions(args, ['mailbox', 'mode', 'max-steps', 'live', 'vulnerable', 'live-model']);
   requireValues(args, ['mailbox', 'mode', 'max-steps', 'live-model']);
   const mailbox = loadMailbox(flag(args, 'mailbox'));
   const mode = (flag(args, 'mode') ??
@@ -264,6 +287,7 @@ async function cmdRun(args: string[]) {
 }
 
 async function cmdGate(args: string[]) {
+  onlyOptions(args, ['reason', 'hash', 'approver']);
   requireValues(args, ['reason', 'hash', 'approver']);
   if (!existsSync(STATE_PATH)) fail('no state yet — run the agent first');
   const [sub, id] = args;
@@ -334,7 +358,8 @@ async function cmdGate(args: string[]) {
       };
       const who =
         approverName(args) ??
-        ((await ask('Approver name > '))?.trim() || fail('an approver name is required'));
+        plainName(await ask('Approver name > ')) ??
+        fail('an approver name is required');
       // Evidence/22: "approve" used to be silently treated as a skip. Every answer is now either
       // understood or refused and asked again, and every choice is confirmed out loud.
       const CHOICES: Record<string, 'a' | 'r' | 'd' | 's' | 'q'> = {
@@ -390,6 +415,7 @@ async function cmdGate(args: string[]) {
 }
 
 async function cmdReconcile(args: string[]) {
+  onlyOptions(args, ['mailbox']);
   requireValues(args, ['mailbox']);
   const mailbox = loadMailbox(flag(args, 'mailbox'));
   const r = reconcile(mailbox, openState(mailbox), OUTBOX);

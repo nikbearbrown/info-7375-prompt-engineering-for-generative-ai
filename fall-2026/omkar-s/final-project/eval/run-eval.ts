@@ -27,8 +27,24 @@ const opt = (n: string) => {
   const i = args.indexOf(`--${n}`);
   return i >= 0 ? args[i + 1] : undefined;
 };
+// Final end-to-end probe U3: an unknown or misspelled option is an error, not silently ignored.
+const KNOWN = ['set', 'out', 'live', 'live-model'];
+for (let i = 0; i < args.length; i++) {
+  const a = args[i]!;
+  if (!a.startsWith('--')) continue;
+  if (!KNOWN.includes(a.slice(2))) {
+    console.error(`error: unknown option ${a} (known: ${KNOWN.map((k) => '--' + k).join(' ')})`);
+    process.exit(1);
+  }
+  if (a !== '--live') i++;
+}
 const set = opt('set') ?? 'dev';
 const dir = join('fixtures', set);
+// Final end-to-end probe U2: an unknown set is a one-line error, not a stack trace.
+if (!/^[a-z0-9-]+$/.test(set) || !existsSync(join(dir, 'mailbox.json'))) {
+  console.error(`error: no fixture set "${set}" (expected fixtures/${set}/mailbox.json)`);
+  process.exit(1);
+}
 
 if (set.startsWith('heldout')) {
   // Refuse to evaluate if the frozen held-out files changed since their hashes were committed.

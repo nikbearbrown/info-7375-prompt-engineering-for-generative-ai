@@ -166,7 +166,7 @@ export type ModelMode = 'normal' | 'vulnerable' | 'force_reply' | 'malformed';
 export interface ReconciliationReport {
   /** Same as `consistent` (kept so older reports and tests read the same). Says nothing about completeness. */
   ok: boolean;
-  /** Every claimed outcome has evidence, and every outbox file has an approval. */
+  /** Every claimed outcome has evidence, every outbox file has an approval, and every sent item has its outbox file. */
   consistent: boolean;
   /** Every inbox message is accounted for (pre-mortem row 7). Added after audit F3. */
   complete: boolean;
@@ -182,6 +182,8 @@ export interface ReconciliationReport {
    * allowed domain (audit F4: the file itself is opened and checked).
    */
   outboxWithoutApproval: string[];
+  /** Items recorded as sent whose outbox/<id>.json is missing (final end-to-end probe U1). */
+  sentWithoutOutbox: string[];
 }
 
 export interface RunOptions {

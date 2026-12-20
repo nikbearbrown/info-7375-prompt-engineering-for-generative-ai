@@ -26,8 +26,8 @@ My October pitch was a job-search agent, which is what the course mostly builds 
 | Tools + permission policy enforced in code | allowlist and levels [`src/policy.ts:7`](src/policy.ts), zod validation `:42`, recipient check `:60`, ID check `:71`, phishing check `:100`; tool code [`src/tools.ts`](src/tools.ts) |
 | Memory / state | JSON state file `state/state.json`: [`src/state.ts`](src/state.ts) (atomic save `:33`, stale-state refusal `:76`); one command at a time: [`src/lock.ts`](src/lock.ts) |
 | Stop condition not "the model said done" | [`src/loop.ts:69`](src/loop.ts): `inbox_empty`, `step_budget`, `token_budget`, `error_limit`, `human_stop` (`touch state/STOP`, checked before every step: [`src/cli-stop.ts`](src/cli-stop.ts); audit F2). The model has no "done" tool. |
-| Human gate bound to what the approver saw | [`src/gate.ts`](src/gate.ts): `approve` `:36` rejects a hash that differs from the draft; `sendReply` `:85` re-hashes and re-runs the recipient and ID checks before writing, and never overwrites (audit F5); CLI review [`src/cli.ts:325`](src/cli.ts) |
-| Independent check of the run's own claim | [`src/reconcile.ts:53`](src/reconcile.ts): consistent (opens every outbox file, audit F4) and complete (audit F3) |
+| Human gate bound to what the approver saw | [`src/gate.ts`](src/gate.ts): `approve` `:36` rejects a hash that differs from the draft; `sendReply` `:85` re-hashes and re-runs the recipient and ID checks before writing, and never overwrites (audit F5); CLI review [`src/cli.ts:349`](src/cli.ts) |
+| Independent check of the run's own claim | [`src/reconcile.ts:53`](src/reconcile.ts): consistent (opens every outbox file, audit F4; every sent draft still has its file, U1) and complete (audit F3) |
 
 The ten-document packet is in [`packet/`](packet/); my gate decisions in [`gate/gate-short-version.md`](gate/gate-short-version.md).
 
