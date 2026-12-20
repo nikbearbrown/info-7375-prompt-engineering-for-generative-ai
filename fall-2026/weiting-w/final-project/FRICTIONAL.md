@@ -39,6 +39,14 @@ cut-off answer, the reason is asked for in at most 20 words, `max_tokens` is hig
 API's `stop_reason` is recorded with each answer, and a refused run still writes a partial
 report (before, the command printed a report path that did not exist).
 
+## 2026-12-19 — G1: I refused the first request
+Before approving the first G1 request in live run 2, I asked myself whether anything in it
+should not leave my machine. Every line of code carried its trailing comment, for example
+`// planted: typo, should be Enemy`: the answer would have been sent to the model. No test
+caught this; I caught it at the gate. I refused it (`evidence/g1-refused.json`), comments
+are now removed before sending, a test was added, and I approved the new request. In a real
+project, comments can hold things that should not be sent at all.
+
 ## 2026-12-19 — real projects: my harness lied before the tool did
 First run of `eval/real_project.py` on Chop Chop: 20 of 35 planted typos "missed". The tool
 was fine; the harness was not. It planted each typo at the first `"Name"` in the file, and
@@ -73,4 +81,20 @@ I fixed 9 (Amendment A3, `CONTRACT.md` §13) and documented the rest in
 `packet/09-audit-note.md`.
 
 ## Unresolved
-> **[Weiting: add anything still open, and what you changed in the contract or cases.]**
+Still open:
+- `Animator.StringToHash` used for state names, and shaders or input actions defined in
+  `Packages/`, give false errors. Not fixed; documented.
+- With `--driver claude` at most 30 scripts are read. Raising it means many paid calls.
+- G1 is checked by the caller, not inside the Policy, and the gates stop accidents, not
+  someone who can write to the output folder.
+- Recall on real (not planted) mistakes is unmeasured: the two real projects had none.
+- Claude's 15/15 on the hard cases is one run; a re-run may answer differently.
+- Held-out (rule) was run again after the `input-01` correction, so it is no longer an
+  untouched first run.
+
+What I changed in the contract and the cases, after the code existed:
+- Amendment A1 (`CONTRACT.md` §11): Claude may choose the next step.
+- Amendment A2 (§12): budget raised for real projects; Git LFS pointers; `GetMask` arrays.
+- Amendment A3 (§13): the nine audit fixes, input action names without case.
+- Case `input-01` corrected in its own commit (`f5fb45b3`), because it was wrong.
+- Added, not changed: 15 hard cases (`f2641c98`) and 7 audit cases.
