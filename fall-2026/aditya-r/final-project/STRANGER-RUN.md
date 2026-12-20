@@ -57,10 +57,11 @@ where they got stuck, and what you changed".
   `d5ebf11c`. It is not a descendant of `d5ebf11c`, and it does not appear in the development
   repository's history. So the two hashes differ even though the project files are meant to be the
   same.
-- **Not verified here.** Claude did not compare the trees. The bundle is not on the development
-  machine, and `abcb45e1` is not in the development repository. The only evidence for the "same
-  files" claim is the commit message. The phase A report also says `git status` showed no changes
-  after the run. The command that checks it is in the README ("Git bundle and snapshot commit").
+- **Verified on 2026-12-20 (Claude, development machine).** The bundle, downloaded from the public
+  Drive folder (SHA-256 `6d758efb…cf5d`), clones to `abcb45e1`. Its `fall-2026/aditya-r/final-project`
+  tree hash equals `d5ebf11c`'s (`29f6690d6637f5a7c7263ac0a35bb607ea316a87`), so the tester ran
+  exactly `d5ebf11c`'s project files ([VERIFICATION.md](VERIFICATION.md) V-19). Until then the claim
+  rested on the commit message alone.
 - **What changed after.** The README changes made in response to this run are in a later commit.
   Kshitij's run tested `d5ebf11c`'s files, not the corrected README.
 
@@ -230,8 +231,8 @@ It reused this machine's caches. Nobody has rerun the corrected README on a clea
   Windows have not.
 - The tester's database, server log and phase A logs stayed on his machine. Phase B rests on the
   screenshots.
-- The model archive is distributed outside Git, in Aditya's Google Drive folder, so a grader needs
-  access to that folder.
+- The model archive is distributed outside Git, in Aditya's Google Drive folder. Since 2026-12-20 the
+  folder is public to anyone with the link, so a grader needs no invitation.
 
 ## Aditya's note
 

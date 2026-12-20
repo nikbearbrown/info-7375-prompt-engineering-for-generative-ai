@@ -100,5 +100,7 @@ stranger-run screenshots show only the synthetic client from the Controlled Fail
 
 ## This project's license
 
-MIT, for Aditya's original code only; [LICENSE](LICENSE) states the scope. Third-party components
-keep their own licenses.
+MIT for this folder's original source code: the Python files (Aditya, 2026-12-16) and the original
+React and TypeScript dashboard code (Aditya, 2026-12-20, "to the extent I have the rights to license
+it"). [LICENSE](LICENSE) states the scope and the exclusions. Third-party components keep their own
+licenses ([THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)).

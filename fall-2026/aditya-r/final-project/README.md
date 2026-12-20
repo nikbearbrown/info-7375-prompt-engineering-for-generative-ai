@@ -33,27 +33,37 @@ project up without other context. Run every command from this folder,
 **What you need.**
 1. **This folder**, at the commit named in the Canvas submission.
 2. **The model archive, which is not in Git** (332,062,720 bytes: 332.1 MB, or 316.7 MiB). It is in Aditya's Google Drive folder
-   "DayThread - INFO 7375 - Stranger Run": <https://drive.google.com/drive/folders/1iVjM8PQUvkMwNdE6UNO9eHLZWK0Fo8Tz>
-   - `daythread-checker-20261218T193357Z.tar`: the model (332,062,720 bytes);
+   "DayThread - INFO 7375 - Final Submission", which anyone with the link can view and download (Viewer):
+   <https://drive.google.com/drive/folders/1iVjM8PQUvkMwNdE6UNO9eHLZWK0Fo8Tz>
+   - `daythread-checker-20261218T193357Z.tar`: the model (332,062,720 bytes, SHA-256 `e0ef44ca5c733b9f6aee8207ed285a62ea224f0ef2664fcfc5d380dd745b53f1`;
+     the copy in this folder was downloaded and checked on 2026-12-20, VERIFICATION V-19);
    - `daythread-checker-20261218T193357Z.tar.sha256`: its checksum;
    - `DayThread-d5ebf11c.bundle`: the Git bundle given to the stranger-run tester. You do not need
      it if you have this folder; see "Git bundle and snapshot commit" below.
 3. **Python 3.12** (see Prerequisites) and about 1.5 GB of free disk.
 
-**Getting the archive from Drive.** The folder is shared only with the people Aditya invited, so it
-opens only for a Google account he has added. A coding agent cannot sign in to Google, so this
-step is for a person:
-- Open the link in a browser signed in with an invited account. Download
-  `daythread-checker-20261218T193357Z.tar` and its `.sha256` file. They normally land in `~/Downloads`.
-- Then tell the agent where the files are.
-- If Aditya has instead set the folder to "Anyone with the link", an agent can fetch it with
-  `uvx gdown "https://drive.google.com/drive/folders/1iVjM8PQUvkMwNdE6UNO9eHLZWK0Fo8Tz" -O ~/Downloads/daythread-drive/`. That command fails on a restricted folder.
+**Getting the archive from Drive.** The folder is public to anyone with the link, so no Google
+sign-in is needed (Aditya's decision, 2026-12-20; until then it was restricted to people he
+invited). Either way works:
+- **A person:** open the link in a browser and download `daythread-checker-20261218T193357Z.tar`
+  and its `.sha256` file. They normally land in `~/Downloads`. Then tell the agent where they are.
+- **A coding agent:** fetch the whole folder (about 333 MB) with `gdown`, which needs `uv`, or
+  `pip install gdown` and then `gdown …`:
+
+  ```bash
+  uvx gdown "https://drive.google.com/drive/folders/1iVjM8PQUvkMwNdE6UNO9eHLZWK0Fo8Tz" -O ~/Downloads/daythread-drive/
+  # gdown creates a subfolder named after the Drive folder:
+  ARCHIVE="$HOME/Downloads/daythread-drive/DayThread - INFO 7375 - Final Submission/daythread-checker-20261218T193357Z.tar"
+  ```
+
+  This exact command was run on 2026-12-20 and fetched the three files; the archive's SHA-256 matched.
+- The demonstration recording will be added to the same folder; until it is, it is not there.
 
 **Steps (macOS or Linux shell):**
 
 ```bash
 cd fall-2026/aditya-r/final-project
-ARCHIVE="$HOME/Downloads/daythread-checker-20261218T193357Z.tar"   # wherever the archive was saved
+ARCHIVE="$HOME/Downloads/daythread-checker-20261218T193357Z.tar"   # wherever the archive was saved (see the gdown path above)
 
 # 1. Check the archive. Expect exactly this hash; stop if it differs.
 shasum -a 256 "$ARCHIVE"    # e0ef44ca5c733b9f6aee8207ed285a62ea224f0ef2664fcfc5d380dd745b53f1
@@ -248,8 +258,11 @@ The stranger-run tester was given `DayThread-d5ebf11c.bundle` instead of a GitHu
   `abcb45e1` is the snapshot made from it. Report both.
 - The snapshot is not in this repository's history, so its hash will not appear in `git log` here.
 
-To check that the snapshot's project files equal the source commit's, compare their tree hashes
-from a clone of the bundle and a clone of this repository (empty output means equal):
+**Checked on 2026-12-20:** the bundle downloaded from the public Drive folder clones to `abcb45e1`,
+and its `fall-2026/aditya-r/final-project` tree hash equals `d5ebf11c`'s (`29f6690d…`), so the
+stranger run tested exactly `d5ebf11c`'s project files (VERIFICATION V-19). To repeat the check,
+compare the tree hashes from a clone of the bundle and a clone of this repository (empty output
+means equal):
 
 ```bash
 diff <(git -C <bundle-clone> rev-parse HEAD:fall-2026/aditya-r/final-project) \
@@ -429,12 +442,12 @@ Aditya's acceptance tests.
 
 ## License and sources
 
-- **License:** MIT, applying only to this folder's Python source files (Aditya's decision,
-  2026-12-16). Claude assisted in writing them. [LICENSE](LICENSE) states the exact scope and its
-  exclusions.
-- **Not covered by that grant:** the dashboard's TypeScript and JavaScript source in `web/`, the
-  documentation, data, saved results and model weights. This folder grants no license for them;
-  whether to license the dashboard source is Aditya's decision.
+- **License:** MIT for this folder's original source code: the Python files (Aditya's decision,
+  2026-12-16) and, since 2026-12-20, the original React and TypeScript dashboard code (Aditya's
+  decision, "to the extent I have the rights to license it"). Claude assisted in writing both.
+  [LICENSE](LICENSE) states the exact scope and its exclusions.
+- **Not covered by that grant:** documentation, data, saved results, model weights, course
+  materials and the earlier film folders, and third-party code, which keeps its own license.
 - **Third-party code and assets copied here** (the bundled dashboard dependencies, the shadcn/ui
   components, the Geist font, and the base model inside the Drive archive) keep their own
   licenses: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

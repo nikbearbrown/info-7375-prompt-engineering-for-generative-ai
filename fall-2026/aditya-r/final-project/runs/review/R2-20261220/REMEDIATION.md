@@ -19,29 +19,37 @@ changed after it was filed.
 | R2-02 loop and tool claims | partially resolved | map, plan and README describe the fixed pipeline, its single retry, the enforced permissions and the paths that bypass the loop | action-surface-map R2-02 rows; plan "As built"; README table | `fcebf4e5` |
 | R2-03 Day 2 memory criterion | acknowledged limitation | stated as not built and unmet; ARCHITECTURE's scenario list corrected | evidence C14; brief 3a; README "Not built" | `fcebf4e5` |
 | R2-04 controlled failure not in the audit note | resolved | casebook entry in Chapter 15's eight items; cross-references | audit-note 9.3a; pre-mortem; artifact; transfer reflection | `0b96f7f7` |
-| R2-05 PM outcomes, PM-5 and PM-6 | partially resolved | PM-1..PM-10 table; PM-5 and PM-6 run as supplementary checks after R2 | audit-note 9.3b; [results.json](../../supplementary/pm5-pm6-20261220/results.json); `tests/supplementary/` | `3a4bdca1`, `0b96f7f7` |
-| R2-06 data boundary | partially resolved | D6, D7, D12 reconciled with B5; D15 (stranger-run evidence) and D16 (Drive folder) added; consent confirmation recorded | data-boundary.md | `480d845e` |
-| R2-07 FRICTIONAL authorship | partially resolved | authorship header: every entry so far is Claude's, and "I" there means Claude | FRICTIONAL.md header | `480d845e` |
+| R2-05 PM outcomes, PM-5 and PM-6 | resolved (2026-12-20, after Aditya's hand comparison) | PM-1..PM-10 table; PM-5 and PM-6 run as supplementary checks after R2 | audit-note 9.3b; [results.json](../../supplementary/pm5-pm6-20261220/results.json); `tests/supplementary/` | `3a4bdca1`, `0b96f7f7` |
+| R2-06 data boundary | resolved (2026-12-20, retention policy approved) | D6, D7, D12 reconciled with B5; D15 (stranger-run evidence) and D16 (Drive folder) added; consent confirmation recorded | data-boundary.md | `480d845e` |
+| R2-07 FRICTIONAL authorship | partially resolved (pending Aditya's Step 5 entries) | authorship header: every entry so far is Claude's, and "I" there means Claude | FRICTIONAL.md header | `480d845e` |
 | R2-08 "independent" check | resolved | narrowed to "independent of the summary text"; same model and rules; fixed string | brief 3; evidence C7; README status; artifact | `fcebf4e5` |
 | R2-09 deliberate failure cases | resolved | CH-1..CH-5 table with keyword, untrained, model-only and workflow outcomes | README "Deliberate failure cases"; evidence challenges row | `fcebf4e5` |
 | R2-10 stranger-run note | resolved | facts sourced to Aditya, 2026-12-20; note narrowed at his instruction | STRANGER-RUN.md | `480d845e` |
 | R2-11 attribution | resolved | his judgments moved into a dated entry of his; "approved the cap Claude proposed" | CONTRIBUTIONS.md | `480d845e` |
 | R2-12 stale statuses, banner | resolved | statuses updated; banner names option A and Reload checker; `web/dist` rebuilt | Overview.tsx; `web/dist/assets/index-DJm_AQup.js`; V-18 | `480d845e` |
 | R2-13 sizes and private dependency | resolved | bytes / MB / MiB stated; dry-run's private dependency stated; overwrite warning | README; artifact; FRICTIONAL-RESPONSES | `fcebf4e5`, `480d845e` |
-| R2-14 license scope and notices | partially resolved | README matches LICENSE; THIRD-PARTY-NOTICES.md generated from the packages actually bundled | [THIRD-PARTY-NOTICES.md](../../../THIRD-PARTY-NOTICES.md); scripts/third_party_notices.py | `fcebf4e5` |
+| R2-14 license scope and notices | resolved (2026-12-20, MIT extended to the dashboard code) | README matches LICENSE; THIRD-PARTY-NOTICES.md generated from the packages actually bundled | [THIRD-PARTY-NOTICES.md](../../../THIRD-PARTY-NOTICES.md); scripts/third_party_notices.py | `fcebf4e5` |
 
-## What remains (each is stated where it applies)
+## What remains (each is stated where it applies; updated 2026-12-20, second pass)
 
 - **R2-02, implementation gap:** the loop never chooses a tool and has no runtime allowlist or
   memory step. The documents now say so; the code was not changed (Aditya's restriction).
 - **R2-03:** Aditya's B2 criterion, Day 2 retrieval of a Day 1 observation, is unmet.
-- **R2-05:** PM-5's hand comparison of the two interpretations is Aditya's. PM-10 has no prediction.
-- **R2-06:** the retention period for the Drive folder is a proposal ("until grading is final")
-  awaiting Aditya. The first date of Kshitij's consent is not recorded; Aditya confirmed the consent
-  on 2026-12-20.
 - **R2-07:** Aditya's two personal FRICTIONAL entries (his Step 5).
-- **R2-14:** the dashboard's TypeScript source has no license grant. Whether to give it one is
-  Aditya's decision.
+
+## Second pass (2026-12-20)
+
+- **R2-05:** Aditya completed the PM-5 hand comparison in audit-note 9.3b, committed unchanged in
+  `744a68ae`. His conclusion: "PM-5 held for this supplementary test."
+- **R2-06:** Aditya approved the retention policy. He renamed the Drive folder to "DayThread - INFO
+  7375 - Final Submission" and made it "Anyone with the link", Viewer. Data-boundary D6, D12 and
+  D16 record this and keep the earlier restricted state as history. The public copy was downloaded
+  and checked (V-19): the archive's SHA-256 matches, and the bundle's project tree equals
+  `d5ebf11c`'s.
+- **R2-14:** Aditya approved MIT for the original React and TypeScript dashboard code "to the
+  extent I have the rights to license it". LICENSE and README were updated; third-party notices
+  are unchanged.
+- **The recording** (D12) does not exist yet. No checksum or link is claimed for it.
 
 ## Found during remediation (not R2 findings)
 
