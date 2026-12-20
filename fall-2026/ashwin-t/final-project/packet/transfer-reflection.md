@@ -127,7 +127,7 @@ on trust. Nothing here is his voice.
 | diagnostic improvement on a new independently held-out set | the current held-out set is spent — it has been seen. A new one would have to be built |
 | stronger claim support on causal and temporal assertions | **rubric R5 is where eight of eleven held-out claims failed**, and R5 is the causal/temporal criterion |
 | independent scoring with measured reviewer agreement | not started. One rater, no κ. Recorded as a limitation in [eval/FINAL-RESULTS.md](../eval/FINAL-RESULTS.md) and in Gap Account G2 |
-| reproduction on other machines and models | a fresh clone runs under a different project root and HOME on **this** Mac; another machine is Gap Account G6, another model is untested — only `qwen2.5:7b` has ever driven a run |
+| reproduction on other machines and models | a fresh clone runs under a different project root and HOME on **this** Mac, and on 2026-12-20 the **offline half** (suite, claimcheck, frontend) ran on a second Mac -- [../STRANGER-RUN.md](../STRANGER-RUN.md) §4. Docker, the live service, Ollama and the gate remain single-machine, which is what Gap Account G6 still covers. Another **model** is untested -- only `qwen2.5:7b` has ever driven a run |
 | reviewer authentication, and configuration outside deploy history | **Gap Account G7 and G5.** Neither is fixable inside the freeze; both are named as future work |
 
 ### Consistency with R1 and R3

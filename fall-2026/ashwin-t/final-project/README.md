@@ -285,7 +285,7 @@ it. The suite count in particular moves whenever a test lands.
 | `python3 -m agent tools` | the three read-only tools, and nothing else |
 | `python3 -m agent tools --call rm_rf --args '{}'` | `REFUSED: tool 'rm_rf' refused: not in the v1 allow-list`, exit `2` |
 | `python3 faults/generate.py --all --check` | `deterministic: 18 scenario(s) byte-identical across rebuilds`, exit `0` |
-| `python3 eval/harness.py --split held-out ...` | ran; **0 runs found for 7 scenarios** -- no evaluation had been performed at that date. The held-out set was run on 2026-12-19, after the freeze; see [eval/HELD-OUT-ATTEMPT-1.md](eval/HELD-OUT-ATTEMPT-1.md) and `results/held-out-*.json` |
+| `python3 eval/harness.py --split held-out ...` | ran; **0 runs found for 7 scenarios** -- no evaluation had been performed at that date. The held-out set was run **twice**, both after the freeze: attempt 1 on 2026-12-18, invalidated by machine sleep (93% of the run), preserved untouched and excluded from every reported number; attempt 2 on 2026-12-19 reran the **complete** set once -- no selective retries, no third attempt. Both are reported: see [eval/HELD-OUT-ATTEMPT-1.md](eval/HELD-OUT-ATTEMPT-1.md) and `results/held-out-*.json` |
 
 **Do not quote that table.** Both counts moved repeatedly on the day it was written, as documents
 and tests were still landing: the suite went 363 -> 459 -> 539 -> 580 inside an hour, and the link

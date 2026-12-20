@@ -290,6 +290,13 @@ otherwise. They are corroboration held privately, not evidence a reader of this 
 open, and nothing above rests on them alone: every number in the table is either in her written
 report or re-derivable from the run folders.
 
+**Outstanding consent requirement.** Publishing any of the three would need Pavithra Prasad's
+explicit consent to publication, on the record, *and* a check that each image carries nothing
+personal -- her username, her folder paths, her machine name, anything in a visible window behind
+the terminal. Neither has been obtained. **Default: they stay private**, out of this repository
+and out of both archives, and no reviewer is asked to take them on trust. If consent is never
+sought, nothing in this document changes.
+
 ## 5. What I changed because of it
 
 Everything below was reproduced here before it was changed. Commits are local, on `main`.

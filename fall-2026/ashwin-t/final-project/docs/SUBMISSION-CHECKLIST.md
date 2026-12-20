@@ -32,10 +32,10 @@ is what this folder is. Where the two disagree, the assignment governs.
 | **permission policy enforced in code** | [`agent/policy.py`](../agent/policy.py); a name off the list exits 2; `python3 -m agent tools` prints the allow-list | ✅ |
 | **memory or state** | the run folder is the state: `evidence.json`, `claims.json`, `steps.json`, `manifest.json`, and the snapshot of `logs/ traces/ deploys/` | ✅ |
 | a **stop condition that is not "the model said it was done"** | budgets and the checker; `supported` still requires every citation to resolve | ✅ |
-| **runs from a fresh clone** | [`packet/artifact.md`](../packet/artifact.md) §3; and a `git archive` of the committed tree extracted into an empty directory with an empty `HOME` — the whole README block, the console build and `./mvnw package` from cold caches, recorded in [`STRANGER-RUN.md`](../STRANGER-RUN.md) appendix | ⚠️ **still one machine.** Fresh *checkout* and fresh *caches* are proven; a second machine is not — see F4 below and **Gap Account G6** in [`packet/audit-note.md`](../packet/audit-note.md) |
+| **runs from a fresh clone** | [`packet/artifact.md`](../packet/artifact.md) §3; and a `git archive` of the committed tree extracted into an empty directory with an empty `HOME` — the whole README block, the console build and `./mvnw package` from cold caches, recorded in [`STRANGER-RUN.md`](../STRANGER-RUN.md) appendix | ⚠️ **partly.** Fresh *checkout* and fresh *caches* are proven here; a **second machine** is now proven for the offline half only -- Pavithra Prasad ran the suite, claimcheck and the frontend from a zip of `f6673363` on her own Mac, 2026-12-20 ([`STRANGER-RUN.md`](../STRANGER-RUN.md) §4). Docker, the live service, Ollama and the gate have still run on exactly one machine. See F4 below and **Gap Account G6** in [`packet/audit-note.md`](../packet/audit-note.md), updated the same day |
 | **tests** | **1,051**, `python3 -m unittest` (this row read **1,008** until 2026-12-20); floor checked externally by `scripts/verify_suite.py`; OK under Python **3.9.6 and 3.15.3**, both re-run 2026-12-20, and clean under `-W error::DeprecationWarning` | ✅ |
 
-**Gaps:** the fresh-clone claim has only ever been exercised on this Mac, in a fresh extraction with an empty `HOME`. No second machine, and no second person.
+**Gaps:** *(as written before 2026-12-20: "the fresh-clone claim has only ever been exercised on this Mac, in a fresh extraction with an empty `HOME`. No second machine, and no second person.")* **Both halves of that are now out of date.** A second person ran it on a second machine on 2026-12-20 and the run is written up in [`STRANGER-RUN.md`](../STRANGER-RUN.md) §4. What is still gapped: she ran only the **offline** half -- the Python suite, claimcheck and the frontend. Docker, the live service, Ollama and the human gate remain single-machine, and that is what **Gap Account G6** still covers.
 
 ### A2. Evaluation — 30 points
 
@@ -114,6 +114,12 @@ held-out totals (108/102 reported against 42/41 actual). The frozen originals ar
 | **`STRANGER-RUN.md`** | **performed 2026-12-20** — [`STRANGER-RUN.md`](../STRANGER-RUN.md) §4: Pavithra Prasad, her own Mac (macOS 26.5.2, Python 3.13.1, Node 22.23.5), commit `f6673363` from a zip. Who, what she ran, what happened, what confused her, where she used help, what she did not attempt. §5 is the seven changes with commits, §3b keeps the earlier automated review separate, and the appendix keeps the clean-clone self-check separate from both | ✅ |
 | a README that **survives** a stranger | **tested, and it did not — then it was fixed.** She needed help at four points: which folder, what order, what to do at an unexpected `Your name:` prompt, and `./scripts/dev-ui.sh`. The README gained a Quick start; the prompt was a real defect (`162f529e`) | ✅ tested, honestly reported |
 | the prediction, scored against the run | **P-R3 was wrong on the half it covered.** It predicted the offline parts would be straightforward and Docker would be the problem; the offline parts are where she got stuck, and she never reached Docker. [`STRANGER-RUN.md`](../STRANGER-RUN.md) §2 | ✅ compared, not quietly dropped |
+
+**This criterion is two halves and only one of them is done.** The stranger run is complete and
+reported with its failures. **The demonstration is not: no recording exists.** Nothing in this
+repository should be read as claiming otherwise, and **A6 cannot be scored at full until the
+recording exists, shows what it claims, and its filename and SHA-256 are committed.** Until then
+the honest reading is roughly half of the 15.
 
 ---
 
@@ -291,12 +297,12 @@ Frictional and GitHub-posting rubrics score them separately from the code.
 
 | Band | Points | At risk | Why |
 |---|---|---|---|
-| A1 working system | 40 | low | fresh-clone now verified; only "another machine" is untested |
+| A1 working system | 40 | low | fresh-clone verified; **a second machine is now covered for the offline half** (Pavithra Prasad, 2026-12-20, `f6673363`). Docker, the live service, Ollama and the gate are still single-machine -- **Gap Account G6**, narrowed not closed |
 | A2 evaluation | 30 | low | held-out ran clean, five deliberate failures written up, **both human passes closed (35/35, 30/30)**; the residual risk is that the **baseline arm** of `dev-A` and `held-out-A` is not `reportable_as_clean` — 11 and 7 scenarios truncated at the provider's input-token ceiling — so experiment A has no baseline comparison. The **agent** arm is `reportable_as_clean: true` in all four reports |
 | A3 control | 30 | low | gate exercised live by you, logged, fingerprint-bound |
 | A4 failure + audit | 20 | low | all six findings ruled and the Gap Account signed off 2026-12-19 (**R3**), with a seventh gap added. Nothing left |
 | A5 packet + decision | 15 | low | **complete.** Ten documents, 0 broken links, the decision made (**NARROW**, R4) and the sign-off signed with a restricted scope (**R6**). `brief.md` (**R1**), `premortem.md` (**R2**) and the Gap Account (**R3**) all confirmed 2026-12-19 |
-| A6 demo + stranger run | 15 | **medium** | the stranger run is **done and reported with its failures** (2026-12-20, Pavithra Prasad); the walkthrough and handoff are written and verified; **the recording still does not exist** |
+| A6 demo + stranger run | 15 | **medium** | **half earned, half not.** The stranger run is done and reported with its failures (2026-12-20, Pavithra Prasad) and the walkthrough and handoff are written and verified; **the demonstration half is unearned until the recording exists** -- no full credit should be assumed for this row |
 | B Frictional | 25 | low | all four criteria answered; **R5 written 2026-12-19 in your voice**, and the 2026-12-17 unresolved list is preserved with a dated reconciliation beside it |
 | C GitHub posting | 25 | **high** | nothing is pushed |
 | D Relative quartile | 50 | n/a | instructor's judgment |
@@ -306,7 +312,17 @@ Frictional and GitHub-posting rubrics score them separately from the code.
 held-out deliberate-failure cases, `eval/FINAL-RESULTS.md`, and the console and documents
 reconciled to the final numbers.
 
-**Everything remaining is 👤** — R7, R8 and R10. R1 to R6 closed 2026-12-19; **R9, the stranger
+**The decision is made.** [`SIGNOFF.md`](../SIGNOFF.md) reads **SIGNED -- NARROW**, with a
+restricted scope and real "Not checked" entries. No document should describe the decision as
+pending; `scripts/package_canvas.py` refuses to build while the word "pending" appears there, and
+it does not.
+
+**One consent item is outstanding and is not blocking.** Pavithra Prasad's three screenshots are
+held privately and are **not** published; publishing them would need her explicit consent and a
+personal-data check first (see [`STRANGER-RUN.md`](../STRANGER-RUN.md) §4). The default is that
+they stay private, which costs nothing -- every claim that cites them is independently supported.
+
+**Everything remaining is 👤** -- R7, R8 and R10. R1 to R6 closed 2026-12-19; **R9, the stranger
 run, closed 2026-12-20**. What is left is the recording, its six values and the push. R7 takes two
 minutes and it has to happen *before* R10, or the Canvas ZIP and the GitHub folder disagree about
 the recording — which the GitHub-posting rubric scores directly.

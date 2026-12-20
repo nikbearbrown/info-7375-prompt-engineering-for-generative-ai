@@ -494,8 +494,11 @@ Stated plainly, for the same reason §7a was.
 2. **The agent has never read evidence a real service produced.** The 18 scenarios in
    `faults/catalogue.json` are generated. The live service run on 2026-12-19 wrote its evidence to a
    temporary folder outside the repository and nothing was scored against it.
-3. **Nothing here has run on a second machine.** One Mac, one Homebrew Python, one Docker.
-   [../STRANGER-RUN.md](../STRANGER-RUN.md) is the only thing that can speak to it, and at the time
-   of writing it has not happened.
+3. **Most of this has run on only one machine.** One Mac, one Homebrew Python, one Docker.
+   *(As written before 2026-12-20: "Nothing here has run on a second machine... [the stranger run]
+   is the only thing that can speak to it, and at the time of writing it has not happened.")* It
+   has now happened -- [../STRANGER-RUN.md](../STRANGER-RUN.md) §4, 2026-12-20 -- and it covered
+   the **offline half only**: the Python suite, `claimcheck.py` and the frontend, on a second Mac.
+   Docker, the live service, Ollama and the human gate have still run on exactly one machine.
 4. **The scoring has one rater and no inter-rater agreement.** Both human passes were Ashwin's
    alone.

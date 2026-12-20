@@ -16,7 +16,11 @@ only a live run could have surfaced.
 
 **Nothing in `freeze-1-2026-12-18` was touched.** `service/` is not a frozen file and the
 evaluation does not read it: the 18 scenarios in `faults/catalogue.json` are generated evidence,
-not recordings of this service. No held-out scenario was rerun and no evaluation number moved.
+not recordings of this service. No held-out scenario was rerun **for this document** and no evaluation number moved. The held-out
+set itself was run twice, and that is reported elsewhere: attempt 1 (2026-12-18) was invalidated by
+machine sleep, preserved untouched and excluded from every result; attempt 2 (2026-12-19) reran the
+complete set **once**, with no selective retries and no third attempt. See
+[../eval/HELD-OUT-ATTEMPT-1.md](../eval/HELD-OUT-ATTEMPT-1.md).
 
 ---
 
