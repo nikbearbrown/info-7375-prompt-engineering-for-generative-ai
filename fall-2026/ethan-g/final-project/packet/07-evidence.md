@@ -1,6 +1,6 @@
 # Evidence
 
-*Drafted by Claude Code from the records, for Ethan to check. Ethan's check: pending.*
+*Drafted by Claude Code from the records, for Ethan to check. Ethan's check: Checked by Ethan on 2026-12-19; changes: one*
 
 Exact commands and what was observed, with each result labelled by the kind of evidence it is:
 
@@ -74,6 +74,6 @@ Each was run by Ethan in his own terminal, with `.venv/bin/python -m datasentry.
 |---|---|---|
 | Gate decisions | Version 1: approved the controlled-failure rerun, refused final-2 (October influenced: yes). Version 2: deferred yellow-v2-1 and yellow-v2-3, approved yellow-v2-2, refused green-v2. Each decision has a reason in his own words. | approved/gate-log.jsonl, runs/<run>/gate/view-*.md |
 | The controlled failure's stop point | He read the stop-point file only after the run ended, about 45 seconds after it was written | packet/controlled-failure-stop-point.md |
-| The version 2 stop-point pause | He continued with Enter after about 30 seconds left in yellow-v2-1, and about 15 seconds into the pause in the other four runs (from his terminal output) | Ethan's own terminal output; the system does not record how long a pause lasted or whether Enter was pressed |
+| The version 2 stop-point pause | Forgot to press 'Enter' before for yellow-v2-1 and pressed 'Enter' with 30 seconds left. In the other four runs he pressed Enter within the first 15 seconds. | Ethan's own terminal output; the system does not record how long a pause lasted or whether Enter was pressed |
 | The documentation PDFs | Downloaded by hand in a browser on 2026-12-17 | docs_index/MANIFEST.json |
 | Predictions, before each set of runs | Written and committed before the runs they predict | packet/predictions.md, packet/predictions-green.md, packet/predictions-v2.md |

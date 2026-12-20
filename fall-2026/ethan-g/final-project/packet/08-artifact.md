@@ -1,6 +1,6 @@
 # Artifact
 
-*Drafted by Claude Code, for Ethan to check. Ethan's check: pending.*
+*Drafted by Claude Code, for Ethan to check. Ethan's check: Checked by Ethan on 2026-12-19; changes: none.*
 
 The artifact is the working system in this folder, `fall-2026/ethan-g/final-project/`. This page says exactly how to
 get it, run it, and confirm it is the version the evidence describes.

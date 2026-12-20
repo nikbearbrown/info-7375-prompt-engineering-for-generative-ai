@@ -1,6 +1,6 @@
 # Action-surface map
 
-*Drafted by Claude Code from the code, for Ethan to check. Ethan's check: pending.*
+*Drafted by Claude Code from the code, for Ethan to check. Ethan's check: Checked by Ethan on 2026-12-19; changes: none.*
 
 What each part of DataSentry can read, write and send, and the authority each action needs. "Enforced by" names the
 code that makes it so; the rules are in [CONTRACT.md](../CONTRACT.md) sections 3, 10, 11 and 15.
