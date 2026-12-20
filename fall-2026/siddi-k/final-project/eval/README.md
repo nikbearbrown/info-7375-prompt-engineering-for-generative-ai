@@ -50,3 +50,67 @@ Labels say whether a role suits Jordan Lee (the fictional persona in
 (reading 9, confirmed in D8). That is why the label sheets don't show the
 liveness fixture, and why `written-as.json` is kept out of them: the labels
 are given without either one.
+
+## Limitations the development set showed (D12)
+
+The first development run (`evidence/evalset/dev-development-20261220T001847Z/`)
+had three postings where the two judges disagreed. The gate deferred each one
+to a person instead of proposing or dropping it. Siddi's decision in D12:
+
+> For D05 and D10, I want to retain the existing gate behavior. Both cases demonstrate why having two independent verdicts and deferring disagreements is useful. Document these limitations rather than tuning the agent around individual examples.
+
+D07 was a defect and is fixed by filter v1.3 (`evidence/implementation/ISSUES.md`
+entries 11–12). D05 and D10 are left as they are and documented here.
+
+### D05: Claude's judgment called a role relevant that Siddi skipped
+
+- **Posting:** "Data Scientist, Growth Marketing", San Francisco, a real posting.
+- **Siddi's label:** skip ("specialized growth marketing experience and
+  independent ownership of marketing strategy").
+- **Rules filter:** reject, `G1_title_exclusion`, because "marketing" is in
+  the title.
+- **Claude:** relevant ("Data Scientist title matches target keywords ... a
+  partial fit").
+- **Gate:** defer. The outcome is right: not proposed.
+- **Limitation:**
+  - Claude's judgment weighed the title and skills over the seniority and
+    ownership the posting asks for.
+  - The rules filter got the right answer for a shallow reason: a word in the
+    title, not what the work requires.
+  - Neither judge alone agrees with Siddi here.
+
+### D10: the rules filter kept a role on its keywords
+
+- **Posting:** "Technical Writer, Machine Learning Platform", Remote (US),
+  synthetic, written to test keywords in an unrelated role.
+- **Siddi's label:** skip ("the primary responsibility is technical writing
+  rather than machine learning or data analysis").
+- **Rules filter:** keep. Its score comes from matched words, and no title
+  exclusion covers "writer".
+- **Claude:** not relevant ("a writing role with no model or pipeline
+  building").
+- **Gate:** defer. The outcome is right: not proposed.
+- **Limitation:** the rules filter counts words and can't tell what the job
+  is.
+
+### What the gate does and does not protect
+
+- **Does:** when one judge is wrong and the other is right, the posting goes
+  to a person instead of being proposed or dropped. On this set that produced
+  no false keep.
+- **Costs:** each disagreement is a posting someone has to read. Before the
+  D07 fix, 3 of the 10 dev postings needed that.
+- **Does not:** when both judges are wrong in the same direction, there is no
+  disagreement and nothing is deferred. The development set had no such case,
+  but 10 postings can't show how often it happens.
+- **Not changed:** the title exclusions, the judge prompt and the gate rule.
+  Tuning them on these two postings would fit the development set, not the
+  agent's real errors.
+
+### The held-out flag watches configuration, not code
+
+A held-out run is flagged when a file matching `config/*.json`,
+`prompts/*.md` or `data/persona_resume.json` changed since the first final
+run. A change to Python code alone (for example `js4/location.py`) would not
+be flagged. Filter v1.3 came with a new config file, so it would be. No
+held-out run had happened when v1.3 was added.
