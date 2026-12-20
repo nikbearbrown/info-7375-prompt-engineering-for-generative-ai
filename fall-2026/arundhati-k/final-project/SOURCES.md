@@ -15,7 +15,15 @@
 - 2026-12-13: copied JS5 and the sponsor matcher in unchanged, reduced the sponsor CSV to six columns, ran the copied tests (PROVENANCE.md).
 
 ## Other AI tools
-**[ARUNDHATI]** (name every tool, which files, what it did — or "none")
+*My text, sent in chat 2026-12-19, pasted verbatim by Claude Code (format sample for an invented library agent).*
+
+* ChatGPT (OpenAI), December 2026:
+   * `data-boundary.md`: used it to find the relevant Northeastern data-classification guidance and clarify the policy wording. I reviewed the source and made the data-classification decisions.
+   * `action-surface-map.md`: used it to help organize my understanding of the tools, permissions, tests, and code locations into a table.
+   * `PREDICTIONS.md` and evaluation documents: discussed possible wording and structure. I selected the holdout companies, checked the SEC EDGAR references, recorded my predictions, and made the final evaluation decisions.
+   * `critique-2026-12-19.md` and sign-off documents: used it to discuss reviewer feedback and improve how I explained the findings. I checked the evidence and decided which findings I could verify and what I was comfortable signing off on.
+   * Final reflections and packet documents: used it for wording suggestions and grammar improvements. I reviewed and finalized the content.
+* No other AI tools were used for my SEC EDGAR source checks, final holdout decisions, or final sign-off decisions.
 
 ## Data and third-party code (with licenses)
 - 80 Days to Stay sponsor dataset, MIT License (© 2025 Nik Bear Brown): six tool columns only — see PROVENANCE.md.
