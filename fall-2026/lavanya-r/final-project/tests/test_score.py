@@ -2,10 +2,10 @@
 
 What they encode: Lavanya R's targets (notes/2026-12-15-fixture-plan-v1.md, "Scoring and
 sealing": held-out at least 4 correct defect detections and at most 1 false alarm), and two
-rules the scorer needs that only she can set, so it refuses to score until she has:
+rules the scorer needs that only Lavanya R can set, so it refuses to score until they are set:
 which README line each broken fixture should be flagged at, and which verdicts on a working
 fixture count as a false alarm.
-Her decisions (notes/2026-12-19-answer-key-decisions.md): a detection counts only when the
+Lavanya R's decisions (notes/2026-12-19-answer-key-decisions.md): a detection counts only when the
 expected verdict appears at the expected README line (6b); fail and blocked on a working fixture
 are false alarms, and a warning on a working fixture is checked by hand for a valid warning
 signal (4); rows 3 and 13 expect warning but are still working projects (5).

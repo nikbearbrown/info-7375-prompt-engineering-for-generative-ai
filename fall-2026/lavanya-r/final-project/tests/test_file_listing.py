@@ -5,7 +5,7 @@ the project's relative file paths and working directory so it can distinguish a 
 filename from a runner problem. Verify cited paths against the actual file list."
 Written before the code. Claude wrote the test code.
 
-Interpretation to confirm (from her draft-4 rule: a defect is confirmed only when the code
+Interpretation to confirm (from Lavanya R's draft-4 rule: a defect is confirmed only when the code
 verifies the cited evidence): a cited path that is not in the list means the citation
 failed, so the step is blocked, like a quote that is not in the receipt.
 """

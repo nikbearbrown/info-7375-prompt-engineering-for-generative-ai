@@ -1,7 +1,7 @@
 """The sandbox: one throwaway container per README run (Lavanya R's choice A,
 notes/2026-12-15-container-decision.md).
 
-Safety (her October brief, section 6): no host folders mounted, no host environment
+Safety (Lavanya R's October brief, section 6): no host folders mounted, no host environment
 passed in, no network unless a fixture network is named, the container is deleted when
 the run ends, even after a crash. Steps run one after another inside it; files, the
 current directory and exported variables carry over, as they would for a person typing

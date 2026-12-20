@@ -1,7 +1,7 @@
 # Plan
 
-> **DRAFT by Claude, 2026-12-20**, from Lavanya R's rules ([loop and gate rules](../notes/2026-12-15-loop-and-gate-rules.md),
-> [verdict rules](../notes/2026-12-14-rules-draft4.md)) and the code as it ran on 2026-12-20. Lavanya R checks it.
+> Drafted by Claude on 2026-12-20 from Lavanya R's rules ([loop and gate rules](../notes/2026-12-15-loop-and-gate-rules.md),
+> [verdict rules](../notes/2026-12-14-rules-draft4.md)) and the code as it ran on 2026-12-20. Checked by Lavanya R on 2026-12-20.
 
 ## One README run
 

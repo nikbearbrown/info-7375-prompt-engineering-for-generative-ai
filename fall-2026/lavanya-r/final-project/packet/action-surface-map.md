@@ -1,6 +1,6 @@
 # Action-surface map
 
-> **DRAFT by Claude, 2026-12-17, updated 2026-12-20** to the code that ran on 2026-12-20. Lavanya R checks it.
+> Drafted by Claude on 2026-12-17, updated 2026-12-20 to the code that ran on 2026-12-20. Checked by Lavanya R on 2026-12-20; the guarantees were qualified at that check.
 > Capability means what the code can do; authority means who or what has to allow it first.
 
 | Action | Kind | Capability (where in code) | Authority needed | Reversible? |
@@ -19,13 +19,14 @@
 | Add a phrase to a signal list | change behaviour | `checker/signals.py` `ADDITIONS` | Lavanya R reviews and approves each phrase; used once, 2026-12-19, for three phrases ([decision](../notes/2026-12-19-recovery-and-d04-decisions.md)) | yes (remove it) |
 | Replay a saved receipt with a stand-in reply | decide (offline) | `checker/replay.py`: no Docker, no Claude; output labelled SEEDED | none: reads saved files only | yes |
 
-## What it can never do
+## What it is built never to do, and the limits of each guarantee
 
-- Edit or "fix" a README: no code path writes to a fixture folder.
-- Reach the internet from a container, mount a host folder, or pass in host environment variables.
+- Edit or "fix" a README: no code path writes to a fixture folder on the host. (Commands may change the copy inside the container, which is deleted.)
+- Reach the internet from a container, mount a host folder, or pass in host environment variables, under the sandbox settings in `checker/sandbox.py`, tested on this machine's Docker only.
 - Run anything on the host other than `docker` and `claude` commands.
-- Send a message, publish, or contact a person. The only outward flow is prompts to Claude (two rows above).
-- Run a command that was not on the approved screen, or run twice on one approval.
+- Send a message, publish, or contact a person. The only outward flow is prompts sent to Anthropic's Claude service (two rows above).
+- Run a command that was not on the approved screen: `run` executes the step list stored with the approved screen and re-hashes the README first. Limits: the project files those commands use are not in the fingerprint ([audit finding 4](audit-note.md#3-findings)), and the baseline runs without any gate.
+- Run twice on one approval: the approval is marked used before anything executes. Limit: the "used" flag is a field in a local JSON file, so an edited or copied approval file could be reused ([pre-mortem](pre-mortem.md)).
 
 ## Outside the system
 

@@ -1,9 +1,9 @@
 """Signal lists and matching.
 
 The lists are Lavanya R's (notes/2026-12-14-signals-and-cases-v1.md). The matching rule is
-her decision 2 (notes/2026-12-15-cases-v2-and-decisions.md): case-insensitive, whole
+Lavanya R's decision 2 (notes/2026-12-15-cases-v2-and-decisions.md): case-insensitive, whole
 signals only, so "Warning:" matches but "0 warnings" does not. Additions found in fixture
-output are made only after she approves them; each addition is listed in ADDITIONS below.
+output are made only after Lavanya R approves them; each addition is listed in ADDITIONS below.
 """
 import re
 from typing import Optional

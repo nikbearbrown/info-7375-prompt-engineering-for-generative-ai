@@ -1,9 +1,9 @@
 # Gates
 
-> **DRAFT by Claude, 2026-12-17**, from Lavanya R's gate rules
+> Drafted by Claude on 2026-12-17 from Lavanya R's gate rules
 > ([notes/2026-12-15-loop-and-gate-rules.md](../notes/2026-12-15-loop-and-gate-rules.md), items 4–6, and
 > [notes/2026-12-15-fixture-plan-v1.md](../notes/2026-12-15-fixture-plan-v1.md), section 2) and the code at
-> commit `318041a2`; updated 2026-12-20 to what was used. Lavanya R checks it.
+> commit `318041a2`; updated 2026-12-20 to what was used. Checked by Lavanya R on 2026-12-20.
 
 ## Gate 1: run approval (one README)
 

@@ -18,7 +18,7 @@ Tests written first: `tests/test_signal_additions.py`; 3 of 6 failed before the 
 ## B. d04 fix: the judge sees the file list (item 3)
 
 - When a step fails, the sandbox lists the project's files (relative paths, at most 200) and the current directory, inside the container. Claude's judge prompt gets both. The reply may add `paths`: files it relies on. The code checks every cited path is in the list; if one is not, the citation failed and the step is **blocked**.
-- That last rule was Claude's reading of Lavanya R's draft-4 rule; she confirmed it on 2026-12-20 for files Claude claims exist, adding that a missing path quoted from the README can still be fail ([notes/2026-12-20-path-rule-freeze-audit-predictions.md](../../notes/2026-12-20-path-rule-freeze-audit-predictions.md), item 1). The code matches: `paths` holds only files Claude says are in the list; a missing file named in the quote is not a `paths` entry.
+- That last rule was Claude's reading of Lavanya R's draft-4 rule; Lavanya R confirmed it on 2026-12-20 for files Claude claims exist, adding that a missing path quoted from the README can still be fail ([notes/2026-12-20-path-rule-freeze-audit-predictions.md](../../notes/2026-12-20-path-rule-freeze-audit-predictions.md), item 1). The code matches: `paths` holds only files Claude says are in the list; a missing file named in the quote is not a `paths` entry.
 - The gate screen now states this data flow under permissions, so any earlier approval no longer matches.
 - Tests written first: `tests/test_file_listing.py`; 11 of 12 failed before the code ([before](../test-runs/2026-12-19-file-listing-tests-before-code.txt)). After all changes: 126 tests OK ([after](../test-runs/2026-12-19-tests-after-recovery-and-d04-fix.txt)).
 

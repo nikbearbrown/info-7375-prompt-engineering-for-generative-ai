@@ -2,9 +2,9 @@
 
 Every test marked "Case N" encodes one line Lavanya R wrote before any code:
   Cases 1-10:  notes/2026-12-14-signals-and-cases-v1.md
-  Cases 11-13: notes/2026-12-15-cases-v2-and-decisions.md (her cases a, b, c)
-The verdict order and the meaning of "confirmed" come from her drafts 3 and 4 in notes/.
-Claude turned each line into test code; the expected result in each test is hers.
+  Cases 11-13: notes/2026-12-15-cases-v2-and-decisions.md (Lavanya R's cases a, b, c)
+The verdict order and the meaning of "confirmed" come from Lavanya R's drafts 3 and 4 in notes/.
+Claude turned each line into test code; the expected result in each test is Lavanya R's.
 
 Tests marked "Contract" check the format Claude's reply must follow. Claude wrote
 those from the pitch's promise that "tests reject malformed output"

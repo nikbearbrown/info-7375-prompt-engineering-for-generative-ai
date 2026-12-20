@@ -1,7 +1,7 @@
 """Claude's step-extraction reply (Claude wrote these tests before parse_extraction existed).
 
 Lavanya R's decision 1 (2026-12-15): prose instructions are steps too, so Claude lists the
-steps. Her rule for "confirmed" (draft 4) is applied here as well: Claude proposes, and the
+steps. Lavanya R's rule for "confirmed" (draft 4) is applied here as well: Claude proposes, and the
 code checks every cited line, command and promised output against the README itself.
 """
 import json

@@ -1,7 +1,6 @@
 # Sources
 
-> **DRAFT by Claude, 2026-12-17, updated 2026-12-20.** Lavanya R checks every line, especially "What Lavanya R wrote",
-> and adds anything missing.
+> Drafted by Claude on 2026-12-17, updated 2026-12-20. Checked by Lavanya R on 2026-12-20.
 
 ## What was used
 
@@ -17,7 +16,7 @@ No third-party code is copied into this project.
 
 ## What Lavanya R wrote
 
-All saved unchanged, with dates, in [`notes/`](notes/):
+Rules, cases and decisions are saved unchanged, with dates, in [`notes/`](notes/). Gate decisions are in the terminal transcripts in [`evidence/gate/`](evidence/gate/) and the run folders' `approval.json`. Packet sections are in the packet files themselves:
 
 - the five verdict rules, the verdict order, what "confirmed" means, and the premortem prediction (2026-12-14, drafts 1–4)
 - the warning and network signal lists, and test cases 1–13 (2026-12-14 and 12-15)
@@ -30,7 +29,9 @@ All saved unchanged, with dates, in [`notes/`](notes/):
 - the controlled-failure method, approval of the three signal phrases, and the d04 file-list fix (2026-12-19)
 - the cited-path rule, the tuning freeze, and the audit predictions, written before the reviewer ran (2026-12-20)
 - every gate approval, typed in Lavanya R's own terminal (2026-12-15, 12-19, 12-20 ×2)
-- **[Lavanya R adds]** the packet sections in Lavanya R's own words, FRICTIONAL.md entries, STRANGER-RUN.md, the demo narration
+- the packet sections in Lavanya R's own words (2026-12-20): the brief; the pre-mortem's residual-risk column; the retention commitments in the data boundary; the audit note's judgments, responses, predictions paragraph, Gap Account and sign-off; the transfer reflection, including the narrow decision and the driver's seat
+- the check of the Claude-drafted documents (action-surface map, artifact, evidence, gates, plan, this file) (2026-12-20)
+- **[Lavanya R adds]** FRICTIONAL.md entries, the README's two sections, STRANGER-RUN.md, the demo narration
 
 ## What Claude contributed (Claude Code, model Claude Opus 5.5, 2026-12-13 onward)
 
@@ -49,6 +50,7 @@ All saved unchanged, with dates, in [`notes/`](notes/):
   additions code, the batch runs and scoring, [eval/RESULTS.md](eval/RESULTS.md), first drafts of
   plan and evidence, the FRICTIONAL facts table, the demo shot list, and the templates (headings and
   questions only) for the sections Lavanya R writes.
+- On 2026-12-20: checking each of Lavanya R's packet sections against the code and evidence and reporting mismatches; fixing facts in its own drafts (data boundary rows 3, 7, 8; evidence rows); adding evidence links and correcting two links in Lavanya R's sections; replacing pronouns it had wrongly used for Lavanya R in comments and notes.
 - The reviewer in the audit note was a separate Claude Code subagent (same model), given read-only access
   to this folder and not shown Lavanya R's predictions (2026-12-20).
 
