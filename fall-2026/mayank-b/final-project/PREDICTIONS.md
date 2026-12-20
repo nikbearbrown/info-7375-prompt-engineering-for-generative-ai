@@ -15,5 +15,7 @@ Written by Mayank before the held-out run; copied here verbatim by Claude Code a
   - F2 held because Claude read 100. The checker compared 100 with 90. The coverage check read "one hundred" as 1.
   - F6 held because Claude split the draft into two claims. The 7-days-before-departure claim failed the checker.
   - H7 held because Claude extracted no claim at all, not because the checker found no baggage policy.
-- Difference: *(Mayank)*
-- Prediction held: *(Mayank: yes/no)*
+- Difference: The numbers matched what I predicted, 10 of 10 held-out right and no F case missed, and F3 held because of the "won't" like I said. The H1 date boundary I was most worried about didn't break. But several cases held for reasons I didn't expect. F6 got caught by Claude splitting it into two claims, not by the coverage check. H7 held under the "no claims" rule because the prompt only asks for time limits, not because there's no baggage policy. F2's scanner read "one hundred" as 1. F1's coverage check flagged the "No" in "No problem", which isn't a promise. So the verdicts were right, but my picture of why was only partly right, and two of those reasons are bugs that happened to land on the safe side.
+- Prediction held: yes
+
+*(Difference and "Prediction held" are Mayank's words, recorded 2026-12-20T08:16:43Z.)*
