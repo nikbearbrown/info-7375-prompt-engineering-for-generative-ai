@@ -726,3 +726,26 @@ a labelled copy of the real proposal.
 **Inherited display issue:** the item still carries its `reconsidered` record
 from the real run, so the rebuild repeats the false `content_sha256: None ->`
 change (entry 15, finding 1).
+
+## 22 · 23:33–23:35 ET · controlled failure, R1 signed by Siddi and checked
+
+**Signature:** Siddi signed `approve` for the seeded R1 in the app's Terminal
+panel at 04:33:12Z (23:33:12 ET): "recorded: signed approve by siddi-kommuri
+(good signature by siddi-kommuri)". The note is D18 paragraphs 1–3. This time
+the passphrase prompt worked in the app's terminal, so ISSUES 18's
+empty-passphrase result is not explained by the terminal alone.
+
+**Where it went:** `evidence/controlled-failure/approvals/approvals.jsonl`
+(approve, seeded true, fingerprint `be2f44fe…`, proposal created 04:10:23Z),
+plus the snapshot `be2f44fe….json`. The real log still holds only Siddi's
+signed refusal.
+
+**Counts only for R1** (`evidence/controlled-failure/2-R1-signed-verification.txt`):
+
+| Check | Result |
+|---|---|
+| `check --proposal R1-proposal.json` | APPROVAL COUNTS, exit 0 |
+| `check` on the real proposal | NO VALID APPROVAL, exit 1 |
+| checker on R1, seeded register | CHECK PASSED, seeded approval, good signature, exit 0 |
+| checker on the real proposal, seeded register | NO APPROVAL names this proposal, exit 1 |
+| checker on the real proposal, real register | NO APPROVAL names this proposal, exit 1 |
