@@ -167,14 +167,15 @@ class Run:
             if not fields:
                 self._step("extract_fields", ok=False)
                 self._last_failed = ["1_quote_not_in_text"]
-                failed = self._last_failed
+                failed, quote_fields = self._last_failed, []
             else:
                 # S3: the six checks
                 parsed, failed = checks.run_checks(fields, text)
+                quote_fields = parsed.problems.get("quotes", [])
                 self._last_failed = failed
                 self._step("check_fields", failed=failed, problems=parsed.problems)
             # C1: Hemanth's fixed rules
-            action, flagged = checks.decide(failed, self.rereads, REREAD_CAP)
+            action, flagged = checks.decide(failed, self.rereads, REREAD_CAP, quote_fields)
             self._step("rules_c1", action=action, flagged=flagged)
             if action == "reread":
                 self.rereads += 1

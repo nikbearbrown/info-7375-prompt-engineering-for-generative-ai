@@ -32,9 +32,11 @@ Basic service was worked out as 15 days at $0.15372 (1-26-F/G, Jul 17–31) plus
 2. **So the planned catch couldn't fire.** A kWh worked out from the charge always passes the kWh × price check, because it is made from the same two numbers.
 3. **The quote check caught it instead.** Fair Rate doesn't accept a number that isn't printed on the bill, even when the number is right. Rule 1 sent the bill to Hemanth at Gate 2, and he checked it against the image.
 
-## Finding (not fixed; Hemanth decides)
+## Finding, fixed after the run
 
-- **Gate 2 marked all 10 fields "FLAGGED" when only kWh had failed.** The rules hand Gate 2 a single flag, "quotes", and the Gate 2 screen then marks every field. A real user couldn't tell which number to check.
+- **Gate 2 marked all 10 fields "FLAGGED" when only kWh had failed.** The rules handed Gate 2 a single flag, "quotes", and the Gate 2 screen then marked every field. A real user couldn't tell which number to check.
+- **Fixed** after the run, with Hemanth's go-ahead ("yes fix the gate 2 flags"). The rules now pass on the names of the fields whose quote failed. A replay of CF1, which sends nothing to Claude, now marks only `kwh`. 2 tests added, 43 pass.
+- The run above is unchanged: it happened before the fix, and `terminal.txt` shows the old screen.
 
 ## Records
 

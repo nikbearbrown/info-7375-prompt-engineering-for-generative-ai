@@ -368,3 +368,17 @@ def test_garbled_utility_name_asks_the_person_to_check_it(bill, tmp_path):
                                   "Central Hudson Gas & Electric", "Connecticut Light and Power (Eversource)"])
 def test_real_utilities_in_other_states_stay_out_of_scope(name):
     assert checks.decide(checks.run_checks(fields_for(utility={"value": name, "quote": name}), "")[1], 0)[0] == "out_of_scope"
+
+
+# ---------- Gate 2 shows which field failed (CF1 finding, Dec 19; Hemanth: "yes fix the gate 2 flags") ----------
+
+def test_rules_flag_only_the_fields_whose_quote_failed():
+    assert checks.decide(["1_quote_not_in_text"], 1, quote_fields=["kwh"]) == ("gate2", ["kwh"])
+    both = checks.decide(["1_quote_not_in_text", "2_kwh_times_price_not_charge"], 1, quote_fields=["kwh"])
+    assert both == ("gate2", ["kwh", "supplier_price", "supply_charge"])          # kwh listed once
+
+
+def test_gate2_marks_only_the_unconfirmed_kwh(bill, tmp_path):
+    f = fields_for(kwh={"value": "600", "quote": "Generation Charge §J00 kWh x $0.21000"})   # like CF1
+    run, res, _ = run_with(bill, [f, f], tmp=tmp_path)
+    assert res.outcome == "cant_verify" and res.flagged == ["kwh"]

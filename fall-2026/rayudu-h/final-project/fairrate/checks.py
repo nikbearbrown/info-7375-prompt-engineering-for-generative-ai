@@ -150,8 +150,11 @@ def run_checks(fields: dict, ocr_text: str) -> tuple[Parsed, list[str]]:
     return p, failed
 
 
-def decide(failed: list[str], rereads_used: int, reread_cap: int = 1) -> tuple[str, list[str]]:
+def decide(failed: list[str], rereads_used: int, reread_cap: int = 1,
+           quote_fields: list[str] | None = None) -> tuple[str, list[str]]:
     """C1, Hemanth's rules (Dec 17). Returns (action, fields_to_flag).
+
+    quote_fields: the fields whose quote failed, so Gate 2 marks only those (CF1 finding, Dec 19).
 
     1 quote not in text -> "re-read once and if it repeats, flag it"
     2 kWh x price != charge -> "flag it for me"
@@ -176,9 +179,9 @@ def decide(failed: list[str], rereads_used: int, reread_cap: int = 1) -> tuple[s
         return "reread", []
     flags = []
     if "1_quote_not_in_text" in failed:
-        flags.append("quotes")
+        flags += list(quote_fields) if quote_fields else ["quotes"]   # "quotes" = no field known: mark all
     if "2_kwh_times_price_not_charge" in failed:
         flags += ["kwh", "supplier_price", "supply_charge"]
     if "3_date_problem" in failed:
         flags += ["billing_start", "billing_end"]
-    return "gate2", flags
+    return "gate2", list(dict.fromkeys(flags))
