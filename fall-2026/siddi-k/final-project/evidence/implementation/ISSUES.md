@@ -286,3 +286,29 @@ D5 test, `test_the_independent_check_starts_only_ssh_keygen_verify`. It
 requires exactly one program call in the check, whose command is
 `ssh-keygen -Y verify`, never `sign`. Contract tests: 83 → 84. D5: 20 of
 20 pass.
+
+## 09 · 19:20 ET · development-set evaluation (live), before any tuning
+
+Siddi approved it in D11: "Yes, proceed with all 10 live Claude calls."
+
+**Command:** `python -m js5 evalset --set dev`, with `CLAUDE_BIN` set to
+the `claude.exe` that comes with the Claude desktop app. That is Claude Code
+2.1.353, logged in through claude.ai, according to `claude auth status`.
+`claude` is not on this machine's PATH, so JS5's README note "Set
+`CLAUDE_BIN`" applies.
+
+**Run:** 19:18:47–19:19:18 ET. 10 live calls, each `subtype: success`,
+`is_error: false`, model `claude-sonnet-5-5`, 1.6–2.8 s each, each with its
+own session. Saved unaltered as
+`evidence/evalset/dev-development-20261220T001847Z/` (`results.json` and
+`claude/judge-D01…D10.json`). Neither the path nor the account name appears
+in them.
+
+**Score:**
+- 3 suitable and live postings: found 2 (D03, D06), incorrectly rejected 0,
+  held for a person 1 (D07)
+- recall 0.67, false-rejection rate 0.00, false keeps 0
+- outcome matches the expected outcome on 9 of 10
+
+**Not done:** no tuning change, and the held-out set wasn't loaded. Any change
+is Siddi's decision.
