@@ -2,7 +2,7 @@
 (notes/decisions-mayank.md, recorded 2026-12-20T05:24:05Z and 05:37:34Z), BEFORE the checker was changed.
 
 Written by Claude Code from his words. Each test quotes the part of his answer it checks.
-One test (marked EXTENSION) goes beyond his words and is flagged for him to confirm or reject.
+One test (marked EXTENSION) went beyond his words; he confirmed it in D4 (2026-12-20T05:45:14Z).
 
 The ticket record (booking date, whether the booking changed) is passed separately from the claims:
 D3.2 "The booking date should come from the ticket record, not from Claude reading the text."
@@ -130,7 +130,7 @@ class AnchorsAndRebooking(unittest.TestCase):
     def test_EXTENSION_unknown_changed_status_holds(self):
         """EXTENSION by Claude Code, not in Mayank's words: if the ticket record does not say whether the booking
         changed, treat it as unknown and HOLD (his 'can't be checked is a HOLD' rule applied to this field).
-        Flagged for Mayank to confirm or reject."""
+        Confirmed by Mayank in D4 (2026-12-20T05:45:14Z): "yes"."""
         t = ticket("2026-02-01"); t.pop("booking_changed")
         d = check_answer([refund(90)], POLICIES, t, today="2026-12-20")
         self.assertEqual(d.verdict, HOLD)
