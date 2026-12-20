@@ -98,9 +98,20 @@ def newest_date(rows) -> str | None:
 
 
 def rows_for(company: str, rows) -> list:
-    """Every extract row whose EMPLOYER_NAME matches the company exactly after cleaning (all statuses: shown on cards)."""
+    """Every extract row whose EMPLOYER_NAME matches the company exactly after cleaning (all statuses: shown on cards).
+    `rows` is a list of rows, or an index from index_by_name (same result, fast)."""
     key = names.norm_name(company)
+    if isinstance(rows, dict):
+        return list(rows.get(key, [])) if key else []
     return [r for r in rows if names.norm_name(r["EMPLOYER_NAME"]) == key]
+
+
+def index_by_name(rows) -> dict:
+    """cleaned EMPLOYER_NAME -> rows, so 150 companies are matched in one pass over 237k rows."""
+    idx = {}
+    for r in rows:
+        idx.setdefault(names.norm_name(r["EMPLOYER_NAME"]), []).append(r)
+    return idx
 
 
 def months_back(day: str, months: int) -> str:

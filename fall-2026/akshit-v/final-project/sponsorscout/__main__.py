@@ -61,8 +61,9 @@ def cmd_fetch(a):
         print("no LCA extract: run `python -m sponsorscout extract-lca` first")
         return 2
     rows = lca.load_rows(extract)
+    idx = lca.index_by_name(rows)
     snap = {"newest_decision_date": lca.newest_date(rows), "extract_sha256": util.sha256_file(extract),
-            "rows": {c["company_name"]: lca.rows_for(c["company_name"], rows) for c in companies}}
+            "rows": {c["company_name"]: lca.rows_for(c["company_name"], idx) for c in companies}}
     canary = util.read_json(util.ROOT / "config" / "canary.json")
     reason = stages.stage_fetch(run, companies, known, snap, LiveTransport(), llm.live_runner, canary,
                                 {"max_requests": a.max_requests})
