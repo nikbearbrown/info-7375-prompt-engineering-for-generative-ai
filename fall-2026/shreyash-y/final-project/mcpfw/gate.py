@@ -5,9 +5,11 @@ and the SHA-256 of that view is the request's fingerprint. The view holds the se
 hash of the tool's approved definition, and every argument in full. Strings are shown as JSON, with
 invisible, direction-changing and control characters written as visible escapes, so the bytes a
 person reads decide the fingerprint, and two different calls can never show the same view. Since
-v1.2 (finding 11) every other character outside plain ASCII is written as an escape too, and named
-on a line of its own, so a lookalike letter (a Cyrillic а for a Latin a) or a no-break space cannot
-pass for another. A call written in plain ASCII renders exactly as it did in v1.1.
+v1.2 (finding 11) every other character outside plain ASCII is written as an escape too, so a
+lookalike letter (a Cyrillic a, U+0430, for a Latin a) or a no-break space cannot pass for another,
+and each such character in the arguments is also named on a line of its own. One in the server's or
+tool's name is escaped but not named (known limit L3). A call written in plain ASCII renders exactly
+as it did in v1.1.
 
 Requests live in <state>/gate/<fingerprint>/:
 
@@ -59,7 +61,8 @@ def _show_text(text):
 
 def render_action(server, tool, definition_sha256, arguments):
     """The exact text a person approves. Every argument, in full, keys sorted. If any character
-    outside plain ASCII appears, a list at the end names each one (v1.2, finding 11)."""
+    outside plain ASCII appears in the arguments, a list at the end names each one (v1.2, finding
+    11). One in the server's or tool's name is escaped but not listed (known limit L3)."""
     server_shown, tool_shown = _show_text(str(server)), _show_text(str(tool))
     lines = [f"server      {server_shown}",
              f"tool        {tool_shown}  (agent sees it as {server_shown}__{tool_shown})",

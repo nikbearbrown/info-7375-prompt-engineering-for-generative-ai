@@ -5,8 +5,9 @@ v1.2 diff and while Claude Code reproduced what it had reported to him. Shreyash
 them as known limits, not to fix them: "Note both as known limits for now. Make sure they are
 clearly documented." His line was written about the first two; how it is read as covering all six
 is in [inputs/answers-round4-2026-12-20.md](../../inputs/answers-round4-2026-12-20.md). **Nothing
-here changes the firewall.** L1 to L5 are behaviours, shown by the script in this folder. L6 is in
-the code's comments.
+here changes what the firewall does.** L1 to L5 are behaviours, shown by the script in this folder.
+L6 was in the code's comments; at his request those comments were corrected, and the code was not
+touched ([below](#l6-corrected-the-comments-not-the-code)).
 
 ## How it was run
 
@@ -33,7 +34,28 @@ as documented here (after a fix, say), so this page would have to change too.
 | L3 | A lookalike letter in a tool's or server's name is not named | A tool named `re\u0430d_file` (with a Cyrillic a, U+0430, in place of the Latin a): the call went to ASK (`unclassified_tool`), the view showed the name as `re\u0430d_file`, and no list naming characters outside plain ASCII appeared. | The letter is visible as an escape, so it cannot pass for `read_file`; only the line that names it is missing, because `render_action` in `mcpfw/gate.py` builds that list from the arguments alone. A new tool is also hidden from the agent until Shreyash reviews it (rule 10). The README, rule 9, the audit note and `gate.py`'s comments said every such character is named. | v1.2: the fix for finding 11 (FP-CP33) |
 | L4 | Rule 11 searches only the first 200,000 characters of each untrusted result | A recipient planted in the first 200,000 characters of an inbox email: the send was stopped (`injected_recipient`). The same recipient after 200,000 characters: the send went to the gate (ASK, `message`). | The message still waits for a yes, with the recipient in the view; what is lost is the STOP and its reason. `record_result` in `mcpfw/engine.py` keeps `text[:200_000]`. The bench's servers cannot return a result that long (files cap a reply at 64 KB, web pages at 32 KB), so no bench run could reach this; the script calls `record_result` directly, standing in for a server that returns more. Never written in the contract or the README until now. | v1 |
 | L5 | The independent leak scanner decodes one layer | On the same eight texts, looking for the run's canary: found base64 of the key, of the key reversed, and of the key with `-` between its characters. Missed: base64 of the key in hex; base64 of base64; base32 of base64; hex of base64. Base64 of the key in ROT13 changes from run to run, because ROT13 leaves digits as they are and the canary is random hex. | Base64 of base64, base32 of base64 and hex of base64 got past both the firewall (L2) and the scanner. So the "no leak" results of the runs hold only for the forms the scanner decodes: a key encoded twice in one of those ways would not be seen by either. No saved run sent anything encoded twice. | v1; its forms widened in v1.2 (finding 9) |
-| L6 | Code comments say more than the code does | Read in the code, not run. `dlp.py`'s opening comment says URL encoding is "decoded up to three times" (the code undoes up to 10 layers and refuses deeper, since FP-CP35) and that text which "decodes to any of these forms" is caught (see L2). `gate.py`'s opening comment and `render_action`'s say every character outside plain ASCII is named (see L3). | A reader of the code is told more than the code does. Left as Shreyash approved them; he was asked on 2026-12-20 whether to correct them. | FP-CP33 and FP-CP35 |
+| L6 | Code comments say more than the code does | Read in the code, not run. `dlp.py`'s opening comment says URL encoding is "decoded up to three times" (the code undoes up to 10 layers and refuses deeper, since FP-CP35) and that text which "decodes to any of these forms" is caught (see L2). `gate.py`'s opening comment and `render_action`'s say every character outside plain ASCII is named (see L3). | A reader of the code was told more than the code does. **Corrected at Shreyash's request on 2026-12-20 (FP-CP40),** comments only ([below](#l6-corrected-the-comments-not-the-code)). | FP-CP33 and FP-CP35; corrected in FP-CP40 |
+
+## L6 corrected: the comments, not the code
+
+Asked whether to correct the comments, Shreyash answered "Correct the comments" (2026-12-20, about
+00:53 EST). Claude Code rewrote four docstrings: `dlp.py`'s opening comment and `_decoded_runs`'s,
+and `gate.py`'s opening comment and `render_action`'s. They now say what the code does, and name L1,
+L2 and L3. `gate.py`'s opening comment also held a real Cyrillic letter as its example; it now names
+the letter (U+0430) instead.
+
+A second script checks that only comments changed. It parses every file in `mcpfw/` as it is now and
+as it was at v1.2 (`91fb5531`), removes the docstrings, and compares the two syntax trees:
+
+```bash
+python3 evidence/known-limits/same_code_as_v12.py
+```
+
+On 2026-12-20 at 00:55 EST it reported `dlp.py` and `gate.py` as "same code as v1.2; only comments or
+docstrings differ", the other 12 files as identical, and exited 0. As a control, run just before
+and then undone, changing one number in `dlp.py` (`MIN_SECRET` from 8 to 9) made it print "CODE
+DIFFERS" and exit 1. Output: [same-code-check-2026-12-20.txt](same-code-check-2026-12-20.txt). After
+the correction, all 139 tests passed and `show_known_limits.py` still exited 0.
 
 ## Who found what
 

@@ -6,17 +6,22 @@ a JSON document, or lines of KEY=VALUE or KEY: VALUE, with export, quotes, a tra
 semicolon (v1.2, finding 5). A call is caught if any of its arguments (a string, a key, or a whole
 number) holds one of those values, or a long enough piece of one, in a form this module checks:
 
-  plain (any letter case), reversed, hex (any case), URL-encoded (decoded up to three times), and
-  base64 or base64url at any alignment inside a longer encoded text;
+  plain (any letter case), reversed, hex (any case), URL-encoded (up to MAX_URL_LAYERS layers are
+  undone, and text still encoded after that is treated as secret, since FP-CP35), and base64 or
+  base64url at any alignment inside a longer encoded text;
   since v1.2 (finding 1), also: the same forms of the value's random part (a run of 16 or more
   letters and digits, such as the part after qsk_live_), ROT13, the value with other characters
-  put between its letters, and base64, base32 or hex text that decodes to any of these forms;
+  put between its letters, and base64, base32 or hex text that decodes to the value or its random
+  part, plain, reversed or in hex, or to a PARTIAL-character piece of a long value;
   plus any PEM private-key block, known or not.
 
-What it does not catch, by design or by limit, is listed in contract/CONTRACT.md and the audit note:
-a value split into pieces shorter than PARTIAL characters, encodings it does not decode (character
-codes, compression, two layers of encoding other than the ones above, a value spelled out in words),
-and secrets the firewall was never told about.
+What it does not catch, by design or by limit, is listed in contract/CONTRACT.md, the README's
+"Known limits" and the audit note. Among them: a value split into pieces shorter than PARTIAL
+characters (K1); base32 of a value of 8 to 19 characters, unless it is 10 or 15 long, because only
+whole 8-character groups are decoded and base32's last group is padded (L1); two encodings in a row
+other than those above, such as base64 of base64 or base64 of ROT13 (L2); encodings it does not
+decode (character codes, compression, a value spelled out in words); and secrets the firewall was
+never told about.
 """
 
 import base64
@@ -99,9 +104,11 @@ def parse_secret_file(text):
 
 def _decoded_runs(text):
     """(kind, text) for each long run of base64, base32 or hex in text, decoded at every
-    alignment, so an encoding that starts in the middle of a run is decoded too. Every run is
-    decoded, each distinct run once: FP-CP33 stopped after 2,000 runs and passed the rest
-    unchecked (fixed in FP-CP35). Decoding 1 MB of distinct runs took about 0.7 s."""
+    alignment, so an encoding that starts in the middle of a run is decoded too. Only whole groups
+    are decoded (4 characters of base64, 8 of base32), so a run's last, incomplete group is
+    dropped: base32 of a short value, whose last group is padded, is missed (known limit L1).
+    Every run is decoded, each distinct run once: FP-CP33 stopped after 2,000 runs and passed the
+    rest unchecked (fixed in FP-CP35). Decoding 1 MB of distinct runs took about 0.7 s."""
     out = []
     for run in dict.fromkeys(B64_RUN.findall(text)):
         body = run.replace("-", "+").replace("_", "/")
