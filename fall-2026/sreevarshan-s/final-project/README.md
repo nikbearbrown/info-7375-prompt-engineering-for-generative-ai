@@ -10,13 +10,13 @@ The October pitch described the concept. This implementation adds a production-g
 
 - File name: Demo.mov
 - Link: https://drive.google.com/file/d/14Owkeav_I4Pd6HbyS-OPtH1fx_beMiQX/view?usp=sharing
-- SHA-256: c03d9668d3088e5d64ef7bd6f28eb5af5bbe5950356fd720974b2d45e3ab37e7
+- SHA-256: c03d9668d3088e5d64ef7bd6f28eb5af5bbe5950356fd720974b2final_projectd45e3ab37e7
 
 The recording is kept out of GitHub. The script is [`DEMO_SCRIPT.md`](DEMO_SCRIPT.md).
 
 ## Stranger run
 
-Gnanasudharsana Ashokumar ran the project on December 19, 2026. pytest was not available (pip not in PATH). The loop ran correctly. See STRANGER-RUN.md.
+Two stranger runs completed. Dec 19: Gnanasudharsana Ashokumar — loop worked, pytest unavailable (pip not in PATH). Dec 20: Rithika Sankar Rajeswari — 191 tests passed on Python 3.15.3 (Homebrew), loop finished correctly. pip install required a venv on Homebrew Python. README cd command pointed to wrong folder name. See STRANGER-RUN.md.
 
 ## Language and toolchain
 

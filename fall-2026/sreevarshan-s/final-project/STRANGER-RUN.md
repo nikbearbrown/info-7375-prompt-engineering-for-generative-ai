@@ -1,30 +1,32 @@
-## Stranger Run — December 19, 2026
+## Stranger Run — December 20, 2026
 
-Stranger: Gnanasudharsana Ashokumar (classmate)
-Date: December 19, 2026
-Machine: Their MacBook Pro (clean machine, different user)
+Stranger: Classmate (name used with permission)
+Date: December 20, 2026
+Machine: MacBook Air, Python 3.15.3 (Homebrew), fresh unzip
 
-Commands they ran:
-  unzip final_project_stranger.zip
-  cd final_project
-  pip install pytest certifi  ← FAILED: pip not found
-  pytest                       ← FAILED: pytest not found
-  python3 -m agent.loop        ← PASSED
+Commands run:
+  python3 -m venv ~/sr-test-venv
+  source ~/sr-test-venv/bin/activate
+  python -m pip install pytest certifi
+  pytest
+  python3 -m agent.loop
 
-What worked:
-- Unzip completed without errors
-- python3 -m agent.loop finished successfully
-- eval_seeded approved as expected
-- eval_changed refused on Rule 1 as expected
+Results:
+  pytest: 191 passed in 2.31s (pytest 9.2.0) ✓
+  loop: finished, queue empty, 0 HTTP requests ✓
+  eval_seeded: approve as expected ✓
+  eval_changed: refused_by_gate Rule 1 as expected ✓
 
-What failed:
-- pip and pytest were not available on their machine
-- They could not run the test suite
+What went wrong / was confusing:
+1. README says "cd final_project" but ZIP unzips to
+   Sathiyamurthy_Sreevarshan_INFO7375_FinalProject/
+2. python3 -m pip install failed on Homebrew Python (PEP 668).
+   Fix: use a venv (commands above)
+3. Loop prints raw JSON — "defer, no proposal file" looks like
+   failure without context. A one-line explanation would help.
 
-What I changed:
-- Added to README.md: if pytest is not found, install it with
-  python3 -m pip install pytest certifi
-  or: pip3 install pytest certifi
+What I changed in README:
+- Fixed cd command to match actual ZIP folder name
+- Added venv instructions for Homebrew Python
 
-What I did not change:
-- The agent itself ran correctly without any fixes needed
+Python 3.15.3 worked despite README saying tested on 3.13.
