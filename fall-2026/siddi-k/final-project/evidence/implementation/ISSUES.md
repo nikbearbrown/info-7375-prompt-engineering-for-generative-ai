@@ -631,3 +631,42 @@ typing.
 
 Still nothing recorded (no `evidence/approvals/`), and the proposal is
 unchanged.
+
+## 19 · 22:59–23:01 ET · the first real signature: Siddi's signed refusal
+
+**In a standalone Windows PowerShell window**, outside the app (Siddi's
+screenshot):
+- `ssh-keygen -p` again asked only for a *new* passphrase, so the key still
+  had none, as ISSUES 18 concluded.
+- Then `sign ... refuse` asked "Enter passphrase:" and printed "recorded:
+  signed refuse by siddi-kommuri (good signature by siddi-kommuri)".
+- In the app's embedded terminal, the same two steps had left the passphrase
+  empty. In the standalone window they worked. Claude can't tell whether the
+  embedded terminal or the typing was the difference: it never sees keystrokes.
+
+**Record:** `evidence/approvals/approvals.jsonl`, one line.
+- decision `refuse`, run `2026-12-20T02-52-00Z`, fingerprint `7174258a…`,
+  `seeded: false`, signed 2026-12-20T03:59:31Z (22:59:31 ET), approver
+  `siddi-kommuri`.
+- The note is Siddi's D16 paragraphs 2–4, word for word.
+- The decided evidence is saved beside it as
+  `evidence/approvals/7174258a….json`, equal to the proposal.
+- No path or account name is in either file.
+
+**After it** (run by Claude, `16-signed-refusal.txt`, paths redacted):
+- `python -m js5 check` → "NO VALID APPROVAL: no approve decision for this
+  run", exit 1.
+- `python -m js5 release` → "release refused: the shortlist is not released
+  without a counting approval", exit 1. Nothing was written.
+- `python check/fingerprint_check.py runs/2026-12-20T02-52-00Z/js5/proposal.json`
+  → recomputed fingerprint equals the stored one; "NO APPROVAL names this
+  proposal ... nothing authorizes it", exit 1.
+
+**Observed, not changed:**
+- The checker considers `approve` records only, by design: it answers what
+  authorizes a proposal. Its output doesn't mention that a signed refusal
+  names this proposal.
+- Its console output prints absolute paths, which contain the account name.
+  They are redacted in the saved copy.
+- The terminal output printed by ssh-keygen shows the Windows short path. It
+  appears only on Siddi's screen and is redacted in the transcription.
