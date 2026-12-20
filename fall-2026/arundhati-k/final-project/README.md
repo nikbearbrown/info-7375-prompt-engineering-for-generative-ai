@@ -86,4 +86,8 @@ need me or the network.
 - My related-record rule sends any exact match that shares a first word with another row to a person: 12,283 of
   30,369 rows (~40%). I accepted that trade-off (packet/pre-mortem.md §4).
 - The holdout is five rows; it cannot show the matcher works for employers in general (eval/HOLDOUT.md).
+- *+ Added by Claude Code 2026-12-19:* from the reviewer critique (`evidence/review/critique-2026-12-19.md`), judged in `packet/audit-note.md`: the permission
+  policy is enforced only inside `check_sponsor` (#2, reproduced by Arundhati); no final-project proposal has gone through
+  `decide`/`act` (#3); the D-case check compares only the result word (#5); over-budget postings skip the sponsor
+  recheck at `act`, untested (#7). Only #1 (forgeable approvals log) was fixed (`41f008c1`).
 - `sponsor/tests` `FullRun` errors on the fork's repo layout; left unfixed on purpose (`evidence/logs/00-copied-code-tests.txt`).

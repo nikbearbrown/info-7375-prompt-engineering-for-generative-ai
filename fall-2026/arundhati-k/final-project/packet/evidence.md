@@ -35,6 +35,7 @@ history, replacing my "Me / Claude Code (confirm)" placeholders, and added rows 
 | + `python3 eval/run_sponsor_eval.py --tag scored` — D1–D5 on the SYNTHETIC fixture | me (Claude Code re-ran it once with the same tag after a display fix; results identical) | D1, D2 **FAIL**; D3–D5 pass — controlled failure caught | `evidence/eval/sponsor-eval-2026-12-19-scored.md` (`31db7cab`) |
 | Sponsor matcher evaluation on D1–D5 (`python3 eval/run_sponsor_eval.py --tag recovery`) | me | D1–D5 passed after the Version B recovery change | `evidence/eval/sponsor-eval-2026-12-19-recovery.md` (`99085d7d`) |
 | + fresh clone at `0082aae3`: tests on both Pythons, eval, seeded propose | Claude Code | 95 OK ×2; eval identical to recovery | `evidence/logs/06-fresh-clone-test.txt` (`73123c34`) — not the stranger run |
+| + signed-approval tests before / after (improvement for reviewer finding #1) | Claude Code | 11 errors → 104 OK on Python 3.15.2 and 3.9.6; the reviewer's hand-written approval line is blocked before any live call | `evidence/logs/07-approval-gate-tests-before-code.txt`, `08-approval-gate-tests-after-code.txt` (`41f008c1`) |
 
 ## 3. Real-data output (public data, labelled)
 
@@ -47,6 +48,8 @@ history, replacing my "Me / Claude Code (confirm)" placeholders, and added rows 
 ## 4. Model output
 
 None. The agent does not call a language model to make its matching or approval decisions. The collection, filtering, sponsor matching, and approval gates use deterministic code.
+
+*+ Added by Claude Code:* the one piece of model output in this project is **about** the system, not produced by it: the fresh reviewer critique (a Claude Code subagent, clean clone at `f36683f6`), saved as `evidence/review/critique-2026-12-19.md` and labelled MODEL OUTPUT. Arundhati reproduced its finding #2 (`evidence/review/reproduction-finding-2.md`, `2f26521c`).
 
 ## 5. Human observation
 
