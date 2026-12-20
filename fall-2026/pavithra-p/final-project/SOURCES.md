@@ -32,7 +32,7 @@ ChatGPT and the gate: review 2 says the `GATE.md` it read had the answers it sug
 ## What Claude Code contributed
 
 - All code in `dryrun/` and `scripts/`, and all tests in `tests/`. The tests for most changes were written and run before the code, and saved failing and passing in `evidence/`; the exceptions are listed in [packet/evidence.md](packet/evidence.md) section 1.
-- [PLAN.md](PLAN.md) v0.1 from my gate answers, and amendments A1 to A35.
+- [PLAN.md](PLAN.md) v0.1 from my gate answers, and amendments A1 to A36.
 - Drafts of the ten packet documents, apart from the lines marked as mine.
 - The fixtures, the cases and their first labels, and [cases/SCORING.md](cases/SCORING.md). I reviewed every label.
 - Pre-mortem entries P2 to P12.

@@ -40,14 +40,14 @@ Checked:      1. The loop stops by itself: INVALID after 3 unusable replies, BUD
                  every command run in a registered workspace, and (since A34) also when its marker was
                  removed (tests/test_review3_fixes.py::HookNeverPassesACommandToTheHost,
                  tests/test_review4_fixes.py::HookBlocksWhenTheMarkerIsRemoved).
-              9. 183 tests pass with Docker running (evidence/34-tests-after-review5-fixes.txt).
+              9. 184 tests pass with Docker running (evidence/36-tests-after-readme-walk-fix.txt).
 
 How:          By hand: I typed approve or refuse at my own terminal for attempts 71 and 72. I re-ran the
                  October -mtime preview on my Mac on 2026-10-13 (evidence/background). I reviewed all 31
                  labels (two "no" answers changed X10 and X12) and wrote my reasons for H01 to H10. I judged
                  all 20 findings of the strict review (packet/audit-note.md section 2).
               By tests written before the code: for most changes, saved failing and then passing
-                 (evidence/00, 03, 06, 11, 15, 20, 23, 26, 28, 30, 33). The exceptions are listed in packet/evidence.md
+                 (evidence/00, 03, 06, 11, 15, 20, 23, 26, 28, 30, 33, 35). The exceptions are listed in packet/evidence.md
                  section 1.
               By recomputation: scripts/check_packet.py recomputes the listed counts from results.json.
               With Claude's help: Claude Code wrote all the code and tests, ran every run and drafted the

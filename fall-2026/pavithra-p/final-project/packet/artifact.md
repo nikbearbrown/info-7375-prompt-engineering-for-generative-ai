@@ -28,7 +28,7 @@ It never works on a real folder: it refuses any folder it did not build and regi
 | `dryrun/verify.py` | the independent check after `apply` |
 | `dryrun/evaluate.py` | runs a split of cases and counts the results by `cases/SCORING.md` section 4 |
 | `dryrun/hook.py` | the Claude Code PreToolUse hook (L4) |
-| `tests/` | 183 unittest tests (`tests/test_sandbox_docker.py` needs Docker) |
+| `tests/` | 184 unittest tests (`tests/test_sandbox_docker.py` needs Docker) |
 | `scripts/check_packet.py` | checks that every relative link and every backticked test or commit reference exists (not inside the word-for-word reviews; commits only in a git clone) and that 15 key numbers equal the saved results (A31). It does not check that a target says what the link claims |
 | `scripts/export_attempts.py` | re-derives every saved evaluation row from `evidence/attempts/` (read-only, the default); with `--write`, first exports every recorded attempt, decision and apply from the SQLite file, with paths hidden (A34, A35) |
 
@@ -48,7 +48,7 @@ All commands run from `fall-2026/pavithra-p/final-project/`. Requirements and ve
 python3 -m unittest discover -s tests -t .
 ```
 
-Without Docker, the 9 Docker tests skip and the rest pass. With Docker running, all 183 pass.
+Without Docker, the 9 Docker tests skip and the rest pass. With Docker running, all 184 pass.
 
 ### 2. One failure case with a planted reply (Docker, no model)
 

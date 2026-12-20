@@ -9,6 +9,7 @@ Each line of attempts.jsonl is one attempt: the request, the model's raw replies
 and cost when the model reported them, the commands, the prediction, the actual changes, the findings, the
 contract problems, the sandbox exit codes and output, and the hashes. Folder paths are replaced by
 <project> and <home>. The full before-manifests are left out (they are large); their hash is kept.
+covers.json names the evaluation run folders the export covers; the check skips newer ones (A36).
 decisions.jsonl and applies.jsonl hold every recorded decision (with its full fingerprint and the screen
 that was shown) and every apply.
 
@@ -60,8 +61,9 @@ def export_table(store, table, target, replacements):
     return len(rows)
 
 
-def rederive(attempts_file, eval_root):
-    """Recompute every saved row's effect from the exported changes. Returns (checked, problems)."""
+def rederive(attempts_file, eval_root, only=None):
+    """Recompute every saved row's effect from the exported changes. Returns (checked, problems).
+    With `only`, just those run folders: the ones the export covers (A36)."""
     from dryrun.evaluate import all_cases, expected_for
     attempts = {}
     for line in Path(attempts_file).read_text().splitlines():
@@ -70,6 +72,8 @@ def rederive(attempts_file, eval_root):
     index = all_cases()
     checked, problems = 0, []
     for results in sorted(Path(eval_root).glob("*/results.json")):
+        if only is not None and results.parent.name not in only:
+            continue
         for row in json.loads(results.read_text())["rows"]:
             a = attempts.get(row["attempt_id"])
             where = f"{results.parent.name} {row['case']} run {row.get('repeat')}"
@@ -116,7 +120,15 @@ def main(argv=None, project=PROJECT):
     eval_root = project / "evidence" / "eval"
     if "--write" not in argv:
         # A35 (review 5): the default changes nothing; it checks the saved export against the saved rows
-        checked, problems = rederive(out / "attempts.jsonl", eval_root)
+        covers = out / "covers.json"
+        only = set(json.loads(covers.read_text())["runs"]) if covers.is_file() else None
+        if only is not None:
+            # A36: run folders made after the export (README step 4 in a fresh clone) have new attempt
+            # numbers that are not in it; they are named and skipped, not reported as problems
+            newer = sorted(p.parent.name for p in eval_root.glob("*/results.json") if p.parent.name not in only)
+            for name in newer:
+                print(f"skipped {name}: made after the export, so its attempts are not in evidence/attempts/")
+        checked, problems = rederive(out / "attempts.jsonl", eval_root, only)
         for p in problems:
             print("PROBLEM:", p)
         print(f"re-derived {checked} saved evaluation rows from evidence/attempts/; {len(problems)} problem(s)")
@@ -130,12 +142,14 @@ def main(argv=None, project=PROJECT):
     store = Store(db)
     out.mkdir(parents=True, exist_ok=True)
     reps = {str(project): "<project>", str(Path.home()): "<home>"}
-    names = ("attempts.jsonl", "decisions.jsonl", "applies.jsonl")
+    names = ("attempts.jsonl", "decisions.jsonl", "applies.jsonl", "covers.json")
     tmp = {n: out / (n + ".new") for n in names}
     try:
         n = export(store, tmp["attempts.jsonl"], reps)
         nd = _decisions_with_check(store, tmp["decisions.jsonl"], reps)
         na = export_table(store, "applies", tmp["applies.jsonl"], reps)
+        runs = sorted(p.parent.name for p in eval_root.glob("*/results.json"))
+        tmp["covers.json"].write_text(json.dumps({"runs": runs}, indent=1) + "\n")
     finally:
         store.db.close()
     checked, problems = rederive(tmp["attempts.jsonl"], eval_root)
