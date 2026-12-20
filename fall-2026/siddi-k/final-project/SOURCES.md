@@ -91,7 +91,19 @@ to:
 - `evidence/controlled-failure/R3-claude-judge-stripe-8144196.json`: the live judgment of the changed posting
   (2026-12-19).
 
-The demo is not recorded yet; any Claude output it shows will be listed here with its date.
+## The demo recording
+
+- **File:** `Final_Project_Agent.mp4`, recorded and narrated by Siddi on 2026-12-20; kept on Siddi's machine, not in
+  this folder or on GitHub.
+- **SHA-256:** `F3885AE3D304BE1D4275A9DB22ABB1796FF39CC1B6209A27F9A442709DA781E3` (458,365,388 bytes; 6:34.8).
+  Computed by Claude with `Get-FileHash -Algorithm SHA256` at 2026-12-20 15:59:16 ET; length read with `ffprobe`.
+- **Link:** <https://drive.google.com/file/d/1UzVwzRHAQR-6U1AUymCCQckCVOnsMIZl/view?usp=sharing> (given by Siddi
+  at 15:58 ET; Claude has not opened it).
+- **Claude output in it:** Claude has not watched the recording, so this file does not say what it shows. Every
+  command in the demo plan Claude gave Siddi runs offline and makes no Claude call; Claude output those commands
+  print is saved output already listed above.
+- **Length:** the brief asks for five minutes or less. Siddi's words on keeping this one are D27 in
+  [DECISIONS.md](DECISIONS.md "expects: D27").
 
 ## Outside documentation
 

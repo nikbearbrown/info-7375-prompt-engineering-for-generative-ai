@@ -71,6 +71,7 @@ Documents: 18 (packet/action-surface-map.md, packet/artifact.md, packet/audit-no
 | packet/data-boundary.md | FROZEN.json | `../eval/FROZEN.json` | OK | target contains the expected text |
 | packet/data-boundary.md | js4/policy.py | `../js4/policy.py` | OK | target contains the expected text |
 | packet/data-boundary.md | HISTORY-SANITIZED.md | `../evidence/HISTORY-SANITIZED.md` | OK | target contains the expected text |
+| packet/data-boundary.md | README.md | `../README.md` | OK | target contains the expected text |
 | packet/data-boundary.md | js4/policy.py | `../js4/policy.py` | OK | target contains the expected text |
 | packet/data-boundary.md | action-surface-map.md | `action-surface-map.md` | OK | target contains the expected text |
 | packet/evidence.md | evidence/claims.json | `../evidence/claims.json` | OK | target contains the expected text |
@@ -152,7 +153,8 @@ Documents: 18 (packet/action-surface-map.md, packet/artifact.md, packet/audit-no
 | CONTRACT.md | eval/README.md | `eval/README.md` | EXISTS | target exists |
 | SOURCES.md | DECISIONS.md | `DECISIONS.md` | EXISTS | target exists |
 | SOURCES.md | CONTRACT.md | `CONTRACT.md` | EXISTS | target exists |
+| SOURCES.md | DECISIONS.md | `DECISIONS.md` | OK | target contains the expected text |
 | eval/README.md | DECISIONS.md | `../DECISIONS.md` | EXISTS | target exists |
 | evidence/controlled-failure/README.md | CONTROLLED-FAILURE.md | `../../CONTROLLED-FAILURE.md` | EXISTS | target exists |
 
-Totals: EXISTS 13, OK 135
+Totals: EXISTS 13, OK 137

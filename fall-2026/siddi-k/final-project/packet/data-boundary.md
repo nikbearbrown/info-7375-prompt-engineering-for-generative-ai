@@ -29,7 +29,9 @@
 - Siddi's real résumé and chat transcripts: "My real résumé and private chat transcripts will remain outside the JS5
   repository" (REGISTER correction 5). The session log Claude keeps for FRICTIONAL is outside this folder and ignored
   by git.
-- The demo recording (MP4): kept out of GitHub, named here by file name and SHA-256 once recorded.
+- The demo recording (MP4): kept out of GitHub, on Siddi's machine. `Final_Project_Agent.mp4`, SHA-256
+  `F3885AE3D304BE1D4275A9DB22ABB1796FF39CC1B6209A27F9A442709DA781E3`; its link is in
+  [README.md](../README.md "expects: ## The demo recording").
 
 ## Retention and deletion
 

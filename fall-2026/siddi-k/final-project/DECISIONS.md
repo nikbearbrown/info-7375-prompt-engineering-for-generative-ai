@@ -656,3 +656,14 @@ D25 stays as it was. On assistant help, Siddi's standing statement (2026-12-17, 
 > I want to complete the clean-clone verification and prepare my own narration for the recording. Keep your pre-release verification documented separately from my verification and any independent stranger run.
 > 4. Submission
 > Once these remaining tasks are complete, I want a final checklist against every assignment requirement and grading criterion.
+
+## D27 · 2026-12-20, 15:58 ET · the demo recording kept at its current length
+
+*Provenance: one typed message from Siddi at 15:58:56 ET on 2026-12-20, with no pasted text. The recording is 6:34;
+the brief asks for five minutes or less. This records Siddi's statement about the instructor; there is no record from
+the instructor here. The rest of the message asked Claude to hash the file, record it in README.md and SOURCES.md,
+keep the MP4 off GitHub, and paste the facts digest.*
+
+> I've completed the demo recording. I've already discussed the duration with my instructor, so I'm keeping the current recording.
+>
+> The file is saved at $HOME\Videos\Screen Recordings\Final_Project_Agent.mp4.

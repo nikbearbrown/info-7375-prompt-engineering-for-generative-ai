@@ -13,9 +13,29 @@ more interested in how an agent makes decisions, handles uncertainty, and earns 
 **Status (2026-12-20).** Claude wrote this README during the review fixes (D22–D26). All ten packet documents now
 exist ([packet/audit-note.md](packet/audit-note.md "expects: written before the reviewer looked") and the nine
 others). Siddi's decision is NARROW, and Siddi withholds the final submission sign-off until the remaining tasks are
-done ([transfer-reflection.md](packet/transfer-reflection.md "expects: My final decision is NARROW")). Still to come:
-the stranger run and Siddi's own verification ([STRANGER-RUN.md](STRANGER-RUN.md "expects: ## 1. The stranger run")),
-the demo, and FRICTIONAL.md.
+done ([transfer-reflection.md](packet/transfer-reflection.md "expects: My final decision is NARROW")). Siddi's own
+clean-clone verification is recorded in STRANGER-RUN.md §2, and the demo is recorded (below). Still to come: the
+stranger run ([STRANGER-RUN.md](STRANGER-RUN.md "expects: ## 1. The stranger run")) and FRICTIONAL.md.
+
+## The demo recording
+
+Siddi recorded and narrated the demo on 2026-12-20. The MP4 is not in this folder or on GitHub; it stays on Siddi's
+machine, and a copy is shared through the link below.
+
+| | |
+|---|---|
+| File | `Final_Project_Agent.mp4` |
+| SHA-256 | `F3885AE3D304BE1D4275A9DB22ABB1796FF39CC1B6209A27F9A442709DA781E3` |
+| Size and length | 458,365,388 bytes; 6:34.8 (394.77 s); H.264 video at 1918×1132, AAC audio |
+| Link | <https://drive.google.com/file/d/1UzVwzRHAQR-6U1AUymCCQckCVOnsMIZl/view?usp=sharing> |
+
+Claude computed the hash with PowerShell's `Get-FileHash -Algorithm SHA256` at 15:59:16 ET, and read the length and
+streams with `ffprobe`, from the file on Siddi's machine (last written 15:40:58 ET). Claude has not watched the
+recording and has not opened the link. To check a downloaded copy:
+`Get-FileHash .\Final_Project_Agent.mp4 -Algorithm SHA256` should print the hash above.
+
+The brief asks for five minutes or less; this recording is 6:34. Siddi (D27, 2026-12-20 15:58 ET): "I've already
+discussed the duration with my instructor, so I'm keeping the current recording."
 
 ## Where each agentic part lives
 
