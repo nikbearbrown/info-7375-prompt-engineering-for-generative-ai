@@ -601,3 +601,33 @@ that only I control").
 **Fix, on Siddi's side only:** add a passphrase to the same key with
 `ssh-keygen -p`. The public key and its fingerprint don't change, so
 `config/allowed_signers` stays right. The proposal is unchanged.
+
+## 18 · 22:55–22:58 ET · still refused after `ssh-keygen -p`: an empty passphrase looks like success
+
+From Siddi's screenshots of the app's Terminal panel (tab 7), in order:
+1. The sign command, run twice before the passphrase step. Both refused:
+   "has no passphrase".
+2. `ssh-keygen -p -f "$HOME\.ssh\info7375_approval_key"` printed "Key has
+   comment 'siddi-kommuri approvals'", then "Enter new passphrase (empty for
+   no passphrase):" and "Enter same passphrase again:", then "Your
+   identification has been saved with the new passphrase." It didn't ask for
+   an old passphrase, which confirms the key had none.
+3. The sign command again: refused, "has no passphrase".
+
+**Checked (Claude, throwaway key, Windows ssh-keygen):** `ssh-keygen -p` with
+an empty new passphrase prints the same "saved with the new passphrase", and
+the key still has none (`key_is_encrypted` → False). The message doesn't
+show whether a passphrase was set.
+
+**So:** the key still has no passphrase. Either nothing was typed at the
+hidden prompts, or the keystrokes didn't reach ssh-keygen in the app's
+embedded terminal. Claude can't tell which: it doesn't read keystrokes or the
+key. This is the second time the passphrase came out empty (creation at
+18:51, `-p` at about 22:57).
+
+**Next, on Siddi's side:** repeat both steps in a standalone Windows
+PowerShell window, outside the app. That separates the terminal from the
+typing.
+
+Still nothing recorded (no `evidence/approvals/`), and the proposal is
+unchanged.
