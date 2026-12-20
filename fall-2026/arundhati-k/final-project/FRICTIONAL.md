@@ -5,6 +5,25 @@ Arundhati K · INFO 7375 · Final Project. Every entry in my own words, written 
 
 ## Dated entry
 
+*My entry, sent in chat 2026-12-19 ~17:30 EST and pasted verbatim by Claude Code (format-only sample for an invented
+library agent; Claude listed dated facts from my files).*
+
+Date (mark retrospective entries): 2026-12-13 (retrospective, written 2026-12-19)
+
+What I tried and expected: I started planning my final project around the hybrid approach I had already chosen. I wanted to build on my JS5 work rather than start everything from scratch. I also wanted to test whether the sponsor matcher could identify employers correctly without automatically treating every name match as reliable.
+
+What happened / what I found difficult or checked: The difficult part was deciding how to evaluate the matcher fairly. I decided I could manually label five companies for the holdout instead of reusing the 25 companies from development. I also worked on defining five synthetic failure cases, D1–D5, and explaining what the project could and could not demonstrate.
+
+What I did next: I wrote the project brief and defined the holdout and synthetic cases. I wanted the expected outcomes to be decided independently before using them to evaluate the matcher.
+
+What Claude or another person contributed: I wrote the brief sections 1–7, selected the five holdout companies, and defined D1–D5 and the can/cannot-show paragraph. Claude Code created the packet skeleton and templates and copied my existing JS5 code and sponsor matcher without changing them.
+
+What I understand now / still do not understand: I understand why the holdout companies need to stay separate from the development companies. I was still unsure how to handle employers with similar names or multiple possible legal entities, especially when the dataset did not provide enough information to confirm their relationship.
+
+Evidence, commit, and next step: The work from this date was later included in commit `f7e979c2` on 2026-12-19. There was no commit on December 13. Next: finish the independent reference sheet and verify the expected outcomes before the evaluation.
+
+## Dated entry
+
 *My entry, sent in chat 2026-12-19 ~17:10 EST and pasted verbatim by Claude Code (Claude gave a format-only sample for an
 invented library agent; no wording from it).*
 
