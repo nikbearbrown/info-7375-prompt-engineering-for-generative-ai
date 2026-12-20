@@ -442,3 +442,83 @@ genuine or a false positive. No fix had been made.*
 > 14. Privacy â€” False positive regarding personal data exposure
 >
 > I don't consider identifying the course through the User-Agent a personal data violation. The reviewer found no remaining personal paths or account names in the exported project. However, I acknowledge that the private backups must remain outside the submission and that the reviewer's access to the account name through its working environment is a privacy consideration.
+
+## D22 · 2026-12-20, 04:07 ET · how each review finding is addressed, in priority order
+
+*Provenance: one message from Siddi at 04:07:37 ET on 2026-12-20. A typed line first, then two pasted blocks. It answers
+Claude's table of what addressing each finding would involve. It approves the changes in priority order, with
+regression tests first, failing outputs kept and one commit per change.*
+
+Typed:
+
+> Given the deadline, I want to prioritize authorization integrity, reproducibility and the accuracy of the evidence. I also want to leave enough time for documentation, verification and the demo.
+
+Pasted:
+
+> 1. Release integrity â€” Fix
+>
+> I want the agent to compare the current posting's text hash against the approved hash before release. If they differ or the comparison cannot be completed, block the release and require a fresh proposal and approval. Preserve the original controlled-failure evidence and demonstrate how the corrected behavior differs.
+>
+> 2. Unsigned URL â€” Fix
+>
+> Include the posting URL and other decision-relevant displayed fields in the fingerprint. Update both the gate and independent checker. Preserve historical approvals as evidence and document why their fingerprints differ under the updated implementation.
+>
+> 4. Proposal expiry â€” Fix
+>
+> Enforce expiration during signing, gate verification and release. An expired proposal should require a fresh review.
+>
+> 6. Independent checker â€” Fix
+>
+> The checker should independently enforce signed revocations and unsigned holds while remaining separate from the agent's implementation.
+>
+> 10a. Passphrase verification â€” Fix
+>
+> If the agent cannot establish whether a key is passphrase-protected, I want it to refuse signing with a clear explanation.
+> Priority 2 â€” Reliability and reproducibility
+> 3. Forgotten refusal â€” Fix
+>
+> Show my previous signed refusal, its timestamp, my reasoning and what has changed whenever the posting returns. I don't want a permanent rejection because circumstances can change.
+>
+> 5. Reproducibility â€” Fix
+>
+> Include the required JS3 collection within the final-project folder and document its provenance. I want the project to run independently from a fresh clone. Fix the claims and links commands so they perform meaningful checks.
+>
+> 7. Unlogged refusals â€” Fix
+>
+> Record blocked releases and refused signing attempts with timestamps and reasons, without exposing sensitive information.
+>
+> 8. False fingerprint changes â€” Fix
+>
+> Display missing historical fingerprints as "not recorded." Missing evidence should never be interpreted as an actual content change.
+>
+> 11. Invalid timestamps â€” Fix
+>
+> Reject timestamps without timezone information gracefully and provide a clear reason.
+> Priority 3 â€” Documentation and remaining limitations
+> 9. Contract documentation â€” Update
+>
+> Separate the original 83 pre-implementation tests from subsequent additions. Update the current totals, complete SOURCES.md and preserve the original development history.
+>
+> 10b. SSH-agent uncertainty â€” Document
+>
+> Leave this explicitly marked as unverified unless you can safely reproduce it using a temporary key.
+>
+> 12. Memory recovery â€” Fix if time permits
+>
+> Allow recovery only when the existing snapshot is identical to the intended snapshot. Otherwise, stop safely and document the recovery procedure.
+>
+> 13. Held-out tracking â€” Update
+>
+> Include Python source hashes in future implementation records. Do not rerun the held-out evaluation or modify its original results.
+>
+> 14. Privacy â€” Document
+>
+> No additional code changes are necessary. Keep all private backups outside the submission and document the reviewer's environment-related observation.
+
+Pasted:
+
+> I approve proceeding with these changes in priority order. Write regression tests before each behavioral fix, preserve the failing outputs and commit each change separately.
+>
+> Keep the original review, evaluation results and controlled-failure evidence unchanged. Clearly distinguish what was evaluated before the fixes from what was verified afterward.
+>
+> Once the critical fixes are complete, show me the regression results and remaining limitations. I want to make my final sign-off and shipping decision based on the evidence.
