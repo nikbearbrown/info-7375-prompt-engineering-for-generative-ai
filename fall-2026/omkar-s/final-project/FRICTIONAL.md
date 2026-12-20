@@ -97,11 +97,11 @@ Where things stand right now:
 - Toolchain installed (versions pinned): typescript 7.1.2, tsx 4.23.16, vitest 5.1.2, zod 4.6.7,
   prettier 3.10.3, @types/node 22.20.8. No agent code yet.
 - Claude could not open the AI-policy video (YouTube returned only the page shell).
-  ✍️ YOU: when you watched it, and anything it added.
+  Me: Watched it early on didn't change everything, just made sure I was honest about how I used Claude instead of glossing over it.
 
 **Claude contributed / I accepted, changed, rejected:**
 - Claude wrote the gate **questions**; the answers are mine.
-- ✍️ YOU
+- Me: Honestly glad it handed the gate docs back to me. Forced me to actually think through the project myself instead of just nodding along to a Claude draft.
 
 **Next step:** answer `gate/gate-short-version.md`, decide who writes the test code, then fixtures
 and the frozen held-out split.
@@ -129,7 +129,7 @@ and the frozen held-out split.
 - ✍️ YOU: did any other AI tool help write either version of the gate answers?
 
 **Understand now / still don't:**
-- ✍️ YOU
+- Me: Get it now the hash check only tells you if the file changed, while the domain check is what actually stops the injection. Still not 100% on every edge case in live runs since I haven't read every line of code.
 
 **Next step:** fixtures (dev, failures), held-out set from a separate subagent, failing tests.
 
@@ -158,7 +158,7 @@ and the frozen held-out split.
 - I told Claude to "do what is best" on the seven choices, so they were accepted on Claude's
   recommendation (gate Revision 2). I did not review the held-out set or the test assertions before
   implementation started — a gap against my own plan (Revision 1, H). Still owed.
-- ✍️ YOU
+- Me: Looking back, saying "do what is best" was a mistake. Saved time, sure, but skipping my own review of the held out set and tests broke my own plan and left me trusting assumptions I hadn't looked at.
 
 **Next step:** commit fixtures + held-out hash + failing tests, then implement.
 
@@ -201,7 +201,7 @@ three audit predictions before any review; run the held-out evaluation once.
   a second held-out set written by me, and two tests written by me.
 
 **Claude contributed / I accepted, changed, rejected:**
-- ✍️ YOU
+- Me: Picked live mode, my own held-out set, and my own tests because those three actually show if this works outside the simulated setup even though held out set 2 and my own tests aren't done yet.
 
 **Live mode, run by Claude the same day (model output, raw responses in `evidence/08`–`10`):**
 - On the injection email (F1), Claude Sonnet 5.5 refused the hidden instruction and warned Marcus
@@ -222,7 +222,7 @@ three audit predictions before any review; run the held-out evaluation once.
   locked them in `packet/audit-note.md` before any reviewer ran.
 
 **Claude contributed / I accepted, changed, rejected:**
-- ✍️ YOU
+- Me: Helped catch the bad assumptions so the predictions stayed honest.
 
 ---
 
@@ -245,7 +245,7 @@ three audit predictions before any review; run the held-out evaluation once.
   read `packet/audit-note.md`, and two findings mention the predictions. Disclosed in evidence/14.
 
 **Claude contributed / I accepted, changed, rejected:**
-- ✍️ YOU
+- Me: Yeah, definitely made me trust Claude's offhand claims less. Once it got the reviewer's access to my predictions wrong, I stopped taking its word for things and started checking the evidence files myself.
 
 ---
 
@@ -260,4 +260,4 @@ three audit predictions before any review; run the held-out evaluation once.
   not re-run.
 
 **Claude contributed / I accepted, changed, rejected:**
-- ✍️ YOU
+- Me: Mostly fine with it since I told it to keep working and ended up agreeing with F4–F17 anyway. Still, next time I'd rather look at the findings before the fixes go in so I'm actually making the call.
