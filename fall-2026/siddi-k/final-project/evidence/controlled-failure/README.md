@@ -15,3 +15,10 @@ The procedure and Siddi's prediction are in [CONTROLLED-FAILURE.md](../../CONTRO
 | `R1-seed-input.json` | A copy of `runs/2026-12-20T02-52-00Z/js5/proposal.json`, reduced to `stripe:8144196` (AI Engineer), with Claude's verdict seeded `relevant` (real: `not_relevant`) |
 | `R1-proposal.json` | The gate's rebuild of it: the posting proposed, fingerprint `be2f44fe…`, created 2026-12-20T04:10:23Z |
 | `1-R1-console.txt` | The rebuild and the gate's check before any signature |
+| `2-R1-signed-verification.txt` | Siddi's signed approval of R1, and the checks that it counts for R1 only |
+| `R3-seeded-posting.json`, `R3-text-change.diff` | The posting with the one seeded line ("4+ years" → "2+ years"), and the diff |
+| `R3-claude-judge-stripe-8144196.json` | The live Claude judgment of the seeded text: not_relevant |
+| `R3-seed-input.json`, `R3a-proposal.json` | R3a: copy of run B's proposal reduced to the posting, judged as the judges said (deferred) |
+| `R3b-seed-input.json`, `R3b-proposal.json` | R3b: as R3a with Claude's verdict seeded relevant, as in R1 (proposed) |
+| `3-relabelled-R1-approval.jsonl` | R1's approval with R3b's run ID, fingerprint and created_at: a forged trigger, given only to the checker |
+| `4-run-B-R3-trigger-console.txt` | Run B, its proposal, the R3 build, the rebuilds and the trigger |

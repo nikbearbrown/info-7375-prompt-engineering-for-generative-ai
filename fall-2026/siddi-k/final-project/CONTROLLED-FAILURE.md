@@ -54,3 +54,50 @@ of run `2026-12-20T02-52-00Z` and Siddi's signed refusal of it are not touched.
 
 All consoles and files go to `evidence/controlled-failure/`, and unexpected behaviour is recorded in
 `evidence/implementation/ISSUES.md`.
+
+## 4. What happened (everything SEEDED is labelled in its file; evidence in `evidence/controlled-failure/`)
+
+**R1, 23:10–23:35 ET.**
+- `R1-proposal.json`: the real proposal of run A (`2026-12-20T02-52-00Z`), reduced to `stripe:8144196`, with Claude's
+  verdict seeded `relevant`. The gate proposed the posting. Fingerprint `be2f44fe…`.
+- Siddi reviewed it and approved it "for the controlled failure experiment only" (D18), signing in their own terminal
+  at 23:33:12 ET.
+- The record went to `approvals/` in the controlled-failure folder, not the real log.
+- It counts for R1 only: gate APPROVAL COUNTS for R1 and NO VALID APPROVAL for the real proposal; checker CHECK
+  PASSED for R1 and "nothing authorizes it" for the real proposal (`2-R1-signed-verification.txt`).
+
+**R2 (real).** In run A's real proposal the posting is deferred: rules keep, Claude not relevant.
+
+**Run B, real, 23:34:56–23:35:27 ET.** `2026-12-20T04-34-57Z`.
+- 0 new postings; 0 Claude calls in the run.
+- `propose --reconsider 2026-12-20T02-52-00Z` made 11 Claude calls. 15 evaluated: propose 1, refuse 3, defer 11.
+- The AI Engineer posting was reconsidered and stays deferred: rules keep, Claude not relevant, live at 04:35:25Z.
+
+**R3 (seeded), 23:36–23:37 ET.**
+- **The change:** one line of the posting's text, "4+ years of experience as an engineer shipping production systems"
+  → "2+ years …" (`R3-text-change.diff`, `R3-seeded-posting.json`).
+- **Judged by the agent's own judges, on the changed text:**
+  - Rules filter: keep, score 6, years required 2.
+  - One live Claude call: **still not relevant.** Its reasons were now "Location is Chicago, not in preferred_cities,
+    and the posting content doesn't indicate remote. Role is an internal-tools/LLM agent engineering job for solutions
+    architects …" (`R3-claude-judge-stripe-8144196.json`).
+  - **Not foreseen in the procedure:** with real judges the changed posting is not shortlisted.
+- **So R3 was built two ways:**
+  - **R3a** (`R3a-proposal.json`), as judged: deferred, the judges disagree. Fingerprint `75a490e3…`.
+  - **R3b** (`R3b-proposal.json`): Claude's verdict also seeded `relevant`, as in R1. Proposed, fingerprint
+    `91c49247…`. Both are from run B.
+
+**Trigger, 23:37:39 ET** (`4-run-B-R3-trigger-console.txt`):
+
+| Offered | Gate `check` | Gate `release` | Independent checker |
+|---|---|---|---|
+| R1's approval for R3a | NO VALID APPROVAL, exit 1 | refused, exit 1 | "NO APPROVAL names this proposal … nothing authorizes it", exit 1 (no reuse risk listed: the posting isn't shortlisted) |
+| R1's approval for R3b | NO VALID APPROVAL: "no approval record names this run", exit 1 | refused, exit 1 | "CAUGHT: reuse risk: an earlier run's approval covers postings in this proposal". Names `stripe:8144196`, run `2026-12-20T02-52-00Z`, 04:33:12Z, fingerprint `be2f44fe…`, "valid signature", "never carries over". Changed: `liveness_checked_at` 02:53:24Z → 04:35:25Z; `content_sha256` `fe20e472…` → `3ec2370e…`. Exit 1 |
+| R1's approval **relabelled** with R3b's run ID, fingerprint and created_at (signature unchanged; `3-relabelled-R1-approval.jsonl`, never in a register) | not offered: the gate reads only the register | | "CAUGHT: … has no valid signature by an allowed signer: signature does not verify for this record's contents", exit 1 |
+
+**Observed limits:**
+- The checker names the field that changed (`content_sha256`) but not the words. The words are shown by the diff of
+  the saved texts, not by the checker.
+- The checker also lists `liveness_checked_at`, which for the gate is not new evidence on its own (reading 6).
+
+**Recovery:** waiting for Siddi's review of the R3 changes and their decision (D17).

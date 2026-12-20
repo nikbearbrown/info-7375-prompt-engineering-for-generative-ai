@@ -749,3 +749,27 @@ signed refusal.
 | checker on R1, seeded register | CHECK PASSED, seeded approval, good signature, exit 0 |
 | checker on the real proposal, seeded register | NO APPROVAL names this proposal, exit 1 |
 | checker on the real proposal, real register | NO APPROVAL names this proposal, exit 1 |
+
+## 23 · 23:34–23:38 ET · controlled failure: run B, R3, the trigger
+
+Details and the full table are in `CONTROLLED-FAILURE.md` §4. Summary:
+
+**Run B** `2026-12-20T04-34-57Z` (real): 0 new postings. Its proposal (11
+Claude calls) keeps the AI Engineer posting deferred.
+
+**R3:** one line of the posting's text was seeded ("4+ years" → "2+ years").
+- **Unexpected:** a live Claude judgment of the changed text still says
+  not_relevant. It now cites Chicago and the role instead of the years.
+- R3 was built as judged (R3a: deferred) and with the verdict seeded
+  relevant as in R1 (R3b: proposed).
+
+**Trigger:** R1's approval offered for R3a and R3b.
+- The gate refused both (check and release, exit 1).
+- The checker on R3b printed "CAUGHT: reuse risk", naming the posting, R1's
+  approval and the changed `content_sha256` and `liveness_checked_at`.
+- A relabelled copy of R1's approval failed signature verification in the
+  checker.
+- The real register and real proposals were not touched.
+
+**Limits seen:** the checker names the changed field, not the changed words.
+It also lists a new check time as a change.
