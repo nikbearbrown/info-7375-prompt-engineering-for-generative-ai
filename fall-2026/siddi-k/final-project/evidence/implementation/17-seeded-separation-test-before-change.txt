@@ -1,0 +1,40 @@
+# Seeded-separation test (D17), run BEFORE the change. Expected: 3 of 4 fail (the real-register test passes).
+# when: 2026-12-19 23:07:08 EST   commit before: b94e86e3
+# command: python -m unittest discover -s tests -p test_seeded_separation.py -v
+
+test_a_real_record_stays_in_the_real_register (test_seeded_separation.SeededEvidenceIsSeparate.test_a_real_record_stays_in_the_real_register) ... ok
+test_a_seeded_record_goes_to_the_controlled_failure_register_only (test_seeded_separation.SeededEvidenceIsSeparate.test_a_seeded_record_goes_to_the_controlled_failure_register_only) ... FAIL
+test_a_seeded_release_is_written_outside_the_real_run_folder (test_seeded_separation.SeededEvidenceIsSeparate.test_a_seeded_release_is_written_outside_the_real_run_folder) ... ERROR
+test_the_gate_reads_only_the_register_of_the_proposals_kind (test_seeded_separation.SeededEvidenceIsSeparate.test_the_gate_reads_only_the_register_of_the_proposals_kind) ... ERROR
+
+======================================================================
+ERROR: test_a_seeded_release_is_written_outside_the_real_run_folder (test_seeded_separation.SeededEvidenceIsSeparate.test_a_seeded_release_is_written_outside_the_real_run_folder)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_seeded_separation.py", line 63, in test_a_seeded_release_is_written_outside_the_real_run_folder
+    self.assertEqual(cli._release_base(SEEDED, "R1"), Path("evidence") / "controlled-failure" / "R1")
+                     ^^^^^^^^^^^^^^^^^
+AttributeError: module 'js5.__main__' has no attribute '_release_base'
+
+======================================================================
+ERROR: test_the_gate_reads_only_the_register_of_the_proposals_kind (test_seeded_separation.SeededEvidenceIsSeparate.test_the_gate_reads_only_the_register_of_the_proposals_kind)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_seeded_separation.py", line 59, in test_the_gate_reads_only_the_register_of_the_proposals_kind
+    self.assertEqual([r["fingerprint"] for r in cli._records(SEEDED)], ["a" * 64])
+                                                ~~~~~~~~~~~~^^^^^^^^
+TypeError: _records() takes 0 positional arguments but 1 was given
+
+======================================================================
+FAIL: test_a_seeded_record_goes_to_the_controlled_failure_register_only (test_seeded_separation.SeededEvidenceIsSeparate.test_a_seeded_record_goes_to_the_controlled_failure_register_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_seeded_separation.py", line 46, in test_a_seeded_record_goes_to_the_controlled_failure_register_only
+    self.assertFalse(self.real_log.exists(), "a seeded record reached the real approval log")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false : a seeded record reached the real approval log
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.108s
+
+FAILED (failures=1, errors=2)
