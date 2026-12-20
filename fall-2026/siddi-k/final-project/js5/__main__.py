@@ -18,12 +18,13 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
 from js4 import policy
 
-from . import gate, proposal, signing
+from . import gate, history, proposal, signing
 
 APPROVALS = "evidence/approvals/approvals.jsonl"
 # Siddi, D17: "Keep all seeded evidence separate from the real proposals and approval records." A seeded proposal
@@ -79,6 +80,18 @@ def _records(prop: dict) -> list[dict]:
     return recs
 
 
+def _earlier(prop: dict, cfg: dict) -> dict:
+    """Earlier signed decisions on proposals that shortlisted a posting in this one (review finding 3, D22)."""
+    reg = policy.ROOT / _register(prop)
+    signers = _gate_cfg(cfg)["allowed_signers"]
+
+    def snapshot(fp):
+        if not isinstance(fp, str) or not re.fullmatch(r"[0-9a-f]{64}", fp) or not (reg / f"{fp}.json").is_file():
+            return None
+        return json.loads(policy.check_read(reg / f"{fp}.json").read_text(encoding="utf-8"))
+    return history.earlier(prop, _records(prop), snapshot, lambda r: signing.verify(r, signers))
+
+
 def write_new(path: Path, data: bytes) -> bool:
     """Create `path` with `data`; if it already exists, leave it untouched and return False (open mode "x")."""
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -90,10 +103,12 @@ def write_new(path: Path, data: bytes) -> bool:
     return True
 
 
-def show(prop: dict) -> None:
+def show(prop: dict, earlier: dict | None = None) -> None:
     print(f"run {prop['run_id']}  fingerprint {prop['fingerprint']}  created {prop['created_at']}  "
           f"expires {prop['expires_at']}")
     print(f"evaluated {prop['evaluated']}: " + ", ".join(f"{k} {v}" for k, v in prop["counts"].items()))
+    for line in history.lines(earlier or {}):     # review finding 3 (D22): before the statuses, so it is seen first
+        print(line)
     for status in gate.STATUSES:
         rows = [x for x in prop["items"] if x["gate_status"] == status]
         if rows:
@@ -210,11 +225,12 @@ def main(argv=None) -> int:
         print(f"saved: {r['out_dir']}/results.json  (Claude judgments: {r['claude_judgments']})")
         return 0
     if a.cmd == "propose":
-        show(proposal.propose(a.run_id, cfg, reconsider_from=a.reconsider))
+        new = proposal.propose(a.run_id, cfg, reconsider_from=a.reconsider)
+        show(new, _earlier(new, cfg))
         return 0
     prop = _load(a.run_id, getattr(a, "proposal", None))
     if a.cmd == "show":
-        show(prop)
+        show(prop, _earlier(prop, cfg))
         return 0
     pfile = getattr(a, "proposal", None) or f"runs/{a.run_id}/js5/proposal.json"
     if a.cmd == "sign":
@@ -228,6 +244,8 @@ def main(argv=None) -> int:
             if not signing.key_is_encrypted(a.key):
                 print(f"refused: {a.key} has no passphrase; approvals must be signed with a passphrase-protected key")
                 return 1
+            for line in history.lines(_earlier(prop, cfg)):     # review finding 3 (D22): seen before signing
+                print(line)
             rec = signing.unsigned_record(a.decision, prop, cfg["approvers"][0], a.note)
             print(f"signing as {rec['approver']}: {a.decision} for run {rec['run_id']}, fingerprint "
                   f"{rec['fingerprint'][:16]}…, at {rec['signed_at']}; ssh-keygen will ask for your key's passphrase")
