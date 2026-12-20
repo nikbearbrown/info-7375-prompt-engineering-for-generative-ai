@@ -7,7 +7,8 @@ WRITTEN BY CLAUDE CODE on 2026-12-19, so that the demo script describes only ste
 It reads DEMO-SCRIPT.md and runs its three bash blocks exactly as written (the copy, the one-byte change, the
 restore), and checks that every other command it runs appears in DEMO-SCRIPT.md word for word. In between, headless
 Chrome opens the pages and submits the card forms the way a person would. The approval it submits is a REHEARSAL in
-the scratch copy, with a reason that says so; it is not a decision. The agent and the server run with outbound
+the scratch copy, with a reason that says so; it is not a decision. (2026-12-19, later: after the restore it also
+submits the script's recovery decision, needs_advice, and checks that it is recorded and adds nothing.) The agent and the server run with outbound
 network denied. Everything is written under /tmp/fp-demo (which must not exist) and /tmp/fp-demo-raw.bak, and both
 are deleted at the end. Needs Google Chrome and macOS's sandbox-exec. Exit 0 only if every expected result is seen.
 """
@@ -106,8 +107,8 @@ def main():
             ws.wait_event("Page.loadEventFired")
             return " ".join(ws.call("Runtime.evaluate", expression="document.body.innerText")["result"]["result"]["value"].split())
 
-        def submit_approve():
-            js = ("document.querySelector('input[name=decision][value=approve]').checked = true;"
+        def submit_approve(decision="approve"):
+            js = (f"document.querySelector('input[name=decision][value={decision}]').checked = true;"
                   f"document.querySelector('form[action=\"/decide\"] textarea[name=reason]').value = {json.dumps(REASON)};"
                   "document.querySelector('form[action=\"/decide\"] input[name=approver]').value = 'Yash Saraf';"
                   "document.querySelector('form[action=\"/decide\"] button[type=submit]').click(); 'ok'")
@@ -149,6 +150,11 @@ def main():
         expect("block 3 (the restore) ran", code == 0)
         t = go(card_url(CHANGE_KEY))
         expect("the card shows the same hash again", card_hash(t) == h2, card_hash(t))
+        t = submit_approve("needs_advice")
+        expect("the recovery: needs_advice on the restored card is recorded",
+               "Result: recorded" in t and "decisions/prop-demo-1/" in t, t[t.find("Result:"):][:140])
+        t = go(BASE + "/shortlist")
+        expect("the shortlist still holds only the first entry", APPROVE_KEY in t and CHANGE_KEY not in t)
     finally:
         chrome.terminate()
         server.terminate()

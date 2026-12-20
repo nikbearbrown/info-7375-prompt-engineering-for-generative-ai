@@ -15,7 +15,7 @@
 
 At this stage, the preparation work covers the contract, evaluation design, test scenarios and project documentation. The final-project agent, approval gate and web interface have not been implemented. No final-project held-out evaluation or new live run has been completed.
 
-**Preparation commit:** [Insert actual commit hash]
+**Preparation commit:** `7c1e2cd2` (2026-12-16, before the gate implementation in `6255d355`).
 
 ### 1. The evidence-bound gate
 
@@ -182,14 +182,14 @@ I reviewed the three historical keyword-only cases, H16–H18, using the full po
 
 I am keeping this limitation visible instead of changing the rules or the earlier evaluation results after seeing the evidence.
 
-### 2026-12-__: Work completed and decisions made
+### 2026-12-19: Work completed and decisions made
 
-- **I tried / expected:**
-- **What happened:**
-- **What I did:**
-- **What Claude Code contributed, and what I accepted, changed or rejected:**
-- **What I understand now / still do not understand:**
-- **Evidence (commit, test, output) and next step:**
+- **I tried / expected:** I expected to build a job-search agent that follows my predefined contract, maintains human control over approvals and refuses decisions when the review evidence changes. I also wanted to verify the system from a clean clone before submission.
+- **What happened:** The final saved test suite passed 218 tests, and all 109 planted wrong versions were caught. The controlled failure produced `card_changed`, as expected. However, the held-out evaluation agreed with my finalized labels on only 21 of 30 cases, and the authorization rewording evaluation achieved only 3 of 10 after development tuning.
+- **What I did:** I defined the contract and expected test outcomes, reviewed the evaluation labels, made the recovery decision in the controlled failure, reviewed the audit findings and ran the tests and reuse checker myself from a fresh GitHub clone. I chose NARROW for the final sign-off.
+- **What Claude Code contributed, and what I accepted, changed or rejected:** Claude Code implemented the application, most tests and verification scripts, prepared documentation and ran the saved verification checks. I accepted the implementation after reviewing the evidence, while retaining the limitations identified by the evaluation and audit. Its preflight also identified a README error and a reuse-checker bug, which led to corrections.
+- **What I understand now / still do not understand:** I understand why passing technical tests is not sufficient evidence that every recommendation is suitable. The project still has limitations around authorization wording, identity authentication, runtime file-access enforcement and testing on live postings.
+- **Evidence (commit, test, output) and next step:** Preparation commit `7c1e2cd2`; published commit `a0ceb5c2`; `packet/evidence.md`; `packet/audit-note.md`; `STRANGER-RUN.md`; `SIGNOFF.md`. Complete the remaining documentation, record the demonstration and submit the final project.
 
 ---
 
@@ -205,3 +205,15 @@ I am keeping this limitation visible instead of changing the rules or the earlie
 | 2d | Every decision has a reason | All 30 held-out decisions have a recorded reason and evidence | [heldout.json](evaluation/results/heldout.json) |
 | 3a | 20–30% handled incorrectly by JS5 patterns | 15 of 20 variants (75%) were incorrect: 7 of 10 development and 8 of 10 held-out | [rewording-dev-20261219T041721Z.json](evaluation/results/rewording-dev-20261219T041721Z.json), [rewording-heldout.json](evaluation/results/rewording-heldout.json) |
 | 3b | 10–15% of held-out variants still incorrect after tuning | 7 of 10 (70%) remained incorrect after development tuning | [rewording-heldout.json](evaluation/results/rewording-heldout.json) |
+| 1a | Zero hash changes during a normal review batch | No normal batch of real review cards was completed, so the predicted frequency was not measured. In a deliberate SIMULATED change, the gate refused the outdated card with `card_changed`. | [pre-mortem.md](packet/pre-mortem.md) |
+| 1b | G07 and G09 most likely to fail initially | The final test suite passed, but the saved results do not establish which tests failed in the first implementation. This prediction cannot be fully evaluated from the final results alone. | [evidence.md](packet/evidence.md) |
+| 1c | 3–5 minutes per card | No timed human review batch was recorded. The prediction remains unmeasured. | [STRANGER-RUN.md](STRANGER-RUN.md) |
+| 1d | More refusals or deferrals because of written reasons | Not measured against a comparable human JS5 review batch. The held-out evaluation measured agent outcomes, not the effect of written reasons on my decisions. | [heldout.json](evaluation/results/heldout.json) |
+| 4 | Correct handling of five deliberate failure categories | D1–D4 met the saved checks. D5 was only partially demonstrated in my judgment: two explanations were incomplete, and the third case did not demonstrate keyword-only overlap. | [evidence.md](packet/evidence.md), [d5-evidence.md](evaluation/d5-evidence.md) |
+| 5a | Changing posting evidence would trigger a hash mismatch and `card_changed` refusal | The deliberate SIMULATED change was detected. The gate refused approval with `card_changed` and did not add the posting to the shortlist. The independent checker verified the raw-file change and restoration, not the gate refusal itself. I recorded `needs_advice` as the recovery decision. | [pre-mortem.md](packet/pre-mortem.md) |
+| 6a | Small numbers of new and removed postings on both boards | Not measured. No new LIVE board run was performed for this final project. | [SIGNOFF.md](SIGNOFF.md) |
+| 6b | Approximately 30–50 proposals | Not measured against newly fetched live postings. The project ran against saved or simulated data, so this prediction cannot be confirmed. | [SIGNOFF.md](SIGNOFF.md) |
+| 7a | The review-card and approval interface would take longest | The review interface required additional debugging, including a browser-form defect and a Referrer-Policy correction. No comparative development-time record establishes which component actually took longest. | [DRIVERS-SEAT.md](DRIVERS-SEAT.md), [evidence.md](packet/evidence.md) |
+| 7b | A stranger might struggle with project paths, offline mode and fixtures | Claude Code's clean-clone preflight found a README instruction error and a partial-clone reuse-checker bug. Both were addressed. I separately ran tests and the reuse check from a fresh GitHub clone, but no independent stranger run occurred. | [STRANGER-RUN.md](STRANGER-RUN.md) |
+| 7c | Finish by December 17, with UI integration or final testing most likely to slip | The work continued through December 19, including audit corrections, clean-clone testing, documentation and sign-off. My December 17 target was missed. | [evidence.md](packet/evidence.md), [SIGNOFF.md](SIGNOFF.md) |
+| 8a | Keep contract decisions, expected outcomes, labels, Git and sign-off under my control | I retained these decisions and personally ran the published-clone checks. Claude Code implemented most code and tests and helped prepare documentation. Initial label preparation also involved ChatGPT, which I disclosed. | [DRIVERS-SEAT.md](DRIVERS-SEAT.md), [SOURCES.md](SOURCES.md) |
