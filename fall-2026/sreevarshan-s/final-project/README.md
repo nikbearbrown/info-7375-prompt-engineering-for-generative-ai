@@ -29,6 +29,34 @@ If pytest is not found, run: python3 -m pip install pytest certifi
 python3 -m pip install pytest certifi
 ```
 
+### Setup in a virtual environment (works on Homebrew Python)
+
+On Homebrew Python, `python3 -m pip install` is refused (PEP 668, "externally managed environment"). These steps worked in the second stranger run (2026-12-20, Python 3.15.3, fresh unzip: 191 passed, loop finished). The ZIP unzips to `Sathiyamurthy_Sreevarshan_INFO7375_FinalProject/`.
+
+```bash
+cd Sathiyamurthy_Sreevarshan_INFO7375_FinalProject
+```
+
+```bash
+python3 -m venv ~/sr-test-venv
+```
+
+```bash
+source ~/sr-test-venv/bin/activate
+```
+
+```bash
+python -m pip install pytest certifi
+```
+
+```bash
+pytest
+```
+
+```bash
+python3 -m agent.loop
+```
+
 ## Commands
 
 Run every command from the repository root.
@@ -120,4 +148,4 @@ For a python.org install, you can instead run its bundled `Install Certificates.
 - A refusal after changing the proposal post-signing, using the real key (shown only with the fake signer, and in test mode).
 - An approval of a proposal built from real, fresh evidence. None exists: the live gate proposed nothing.
 
-The packet (`packet/`) has the full account. `packet/audit-note.md` (reviewer findings) and `packet/transfer-reflection.md` are pending the author.
+The packet (`packet/`) has the full account. The author's audit judgments are in `packet/audit-note.md`, the author's transfer reflection is in `packet/transfer-reflection.md`, and the signed decision (NARROW) is in `SIGN_OFF.md`.
