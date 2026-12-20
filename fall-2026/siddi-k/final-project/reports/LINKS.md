@@ -133,6 +133,7 @@ Documents: 17 (packet/action-surface-map.md, packet/artifact.md, packet/audit-no
 | README.md | data/js3-day1/PROVENANCE.md | `data/js3-day1/PROVENANCE.md` | OK | target contains the expected text |
 | README.md | DECISIONS.md | `DECISIONS.md` | OK | target contains the expected text |
 | README.md | SOURCES.md | `SOURCES.md` | OK | target contains the expected text |
+| CONTRACT.md | evidence/HISTORY-SANITIZED.md | `evidence/HISTORY-SANITIZED.md` | EXISTS | target exists |
 | CONTRACT.md | evidence/implementation/ISSUES.md | `evidence/implementation/ISSUES.md` | EXISTS | target exists |
 | CONTRACT.md | DECISIONS.md | `DECISIONS.md` | EXISTS | target exists |
 | CONTRACT.md | evidence/implementation/ISSUES.md | `evidence/implementation/ISSUES.md` | EXISTS | target exists |
@@ -146,4 +147,4 @@ Documents: 17 (packet/action-surface-map.md, packet/artifact.md, packet/audit-no
 | eval/README.md | DECISIONS.md | `../DECISIONS.md` | EXISTS | target exists |
 | evidence/controlled-failure/README.md | CONTROLLED-FAILURE.md | `../../CONTROLLED-FAILURE.md` | EXISTS | target exists |
 
-Totals: EXISTS 12, OK 127
+Totals: EXISTS 13, OK 127
