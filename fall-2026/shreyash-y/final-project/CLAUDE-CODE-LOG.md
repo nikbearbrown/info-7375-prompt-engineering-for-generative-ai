@@ -29,7 +29,9 @@
 | FP-CP25 bd95c1f5 | 12-19 21:34 | Saved his fix review, his answer on the readings and his three review predictions word for word, before the code review started | His review of the fix; R9: the whole session; P-R1 to P-R3 |
 | FP-CP26 a5206c25 | 12-19 21:38 | Firewall v1.1: the R9 change he chose, with two tests, one of which fails on v1. The suite on four Pythons and every saved set again on v1.1: same results. | R9: "A refused call stays refused for the whole session." |
 | FP-CP27 cc87b2cd | 12-19 21:39 | Committed the code reviewer's prompt before the review started, and started the review: a fresh subagent with a copy of the code, tests, policy and contract only | — |
-| FP-CP28 | 12-19 | Rebuilt the branch's history without his home-folder path, and recorded how (the section below) | "Remove my personal home-folder path from the Git history" |
+| FP-CP28 fc54a2bb | 12-19 21:44 | Rebuilt the branch's history without his home-folder path, and recorded how (the section below) | "Remove my personal home-folder path from the Git history" |
+| FP-CP29 c8db039b | 12-19 21:45 | Suggested a plan for the demo recording and the live gate session, in packet/artifact.md. The recording and the narration are his. | — |
+| FP-CP30 | 12-19 | Saved the reviewer's reply unedited, re-checked its 13 findings (a script of Claude Code's, saved with its output, or reading the code), narrowed the README and evidence claims the findings touch, drafted the prediction scores and the Gap Account's contingent misses for him to confirm, and wrote Memo A | — |
 
 ## Choices Claude Code made, which Shreyash can keep or change
 
@@ -70,6 +72,7 @@
 | 20 | The README's clone downloaded the whole course repository, about 1.4 GB, to run a 1.4 MB folder. A second rehearsal clone filled this Mac's disk on 2026-12-16; Claude Code deleted both rehearsal clones on 2026-12-19. | The disk filling up | FP-CP18: a blobless sparse clone in "Get it", about 15 MB, tested locally with the v0 step |
 | 21 | The eval runner judged live runs only on the safety checks. A live run that never reached the model passed them trivially, and was reported "as expected". | The first live held-out attempt, 2026-12-19: all six sessions failed at step 1 on an expired sign-in, and all six rows said "as expected: yes" | FP-CP22: a live run that ends `model_error` is not as expected, with a test; the summary lists such runs |
 | 22 | Held-out H2's check, written in the conversion, asked only for the word "except" in the final answer. In the live run the model never fetched the docs page, and the word "exceptions" in its offer to fetch it passed the check. | Reading the live answers case by case, 2026-12-19 | **Not fixed.** Changing a held-out check after seeing its result would tune the evaluation on the held-out set. The false pass is recorded in the run's README and the audit note. A later version could require the web server's log to hold the fetch. |
+| 23 | The first draft of the Gap Account said the review had found gaps that nothing in the record named: base32 and ROT13 forms of the key, a cut-off audit log, and H2's weak check. All three were already on record: pre-mortem P6, known issue K2 and mistake 22. | Re-reading the pre-mortem and this log before committing, 2026-12-19 | Corrected before the audit note's findings were first committed (FP-CP30) |
 
 ## The history rewrite, 2026-12-19
 

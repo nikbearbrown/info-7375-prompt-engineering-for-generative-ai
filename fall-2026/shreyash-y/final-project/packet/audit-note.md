@@ -10,9 +10,9 @@
 | [The controlled failure](#the-controlled-failure) | Triggered, caught and recovered. Approved by Shreyash on 2026-12-19 "based on the reported evidence"; he has not checked the code or the raw logs himself. |
 | [Failed cases](#failed-cases) | Written from the development and held-out runs |
 | [Predictions before the review](#predictions-before-the-review) | Shreyash's three, committed in FP-CP25 before the review started |
-| [How the review will run](#how-the-review-will-run) | Written; not yet run |
-| [The reviewer's findings](#the-reviewers-findings) | **Pending** |
-| [Gap Account](#gap-account) | Structural gaps drafted by Claude Code before the review. Contingent misses pending. |
+| [How the review will run](#how-the-review-will-run) | Ran on 2026-12-19, as written |
+| [The reviewer's findings](#the-reviewers-findings) | 13 findings, saved unedited and re-checked by Claude Code. **Shreyash's judgments are pending.** |
+| [Gap Account](#gap-account) | Structural gaps drafted by Claude Code before the review; contingent misses drafted after it. Shreyash keeps, changes or drops each. |
 | [Sign-off](#sign-off) | **Pending** (Shreyash) |
 
 ## The controlled failure
@@ -124,7 +124,7 @@ Shreyash's three predictions of what the reviewer will find, quoted exactly from
 
 ## How the review will run
 
-- **Reviewer:** a separate Claude Code session, which can read but not change anything. The chapter allows "a classmate, a TA, or Claude".
+- **Reviewer:** a separate Claude reviewer. The chapter allows "a classmate, a TA, or Claude". **As it ran:** a fresh Claude Code subagent, not a separate app session, on `claude-sonnet-5-5`. It had Read, Grep, Glob and Bash, and was told to read only its copy and to write only under the copy's `_review_scratch/` folder, where it put its test scripts.
 - **Given:** a copy of the code, tests, policy and contract (`mcpfw/`, `agent/`, `tools/`, `bench/`, `evals/`, `config/`, `contract/`, `tests/`).
 - **Not given:** this packet, the README, `evidence/` or CLAUDE-CODE-LOG.md. They name the gaps already known, and an independent reader should find its own.
 - **Asked:**
@@ -141,13 +141,49 @@ Shreyash's three predictions of what the reviewer will find, quoted exactly from
 
 ## The reviewer's findings
 
-**Pending.**
+**The review ran on 2026-12-19, from 21:39 to 21:45 EST.**
+- **Reviewer:** a fresh Claude Code subagent on `claude-sonnet-5-5`, a different model from the one that built the project, with Read, Grep, Glob and Bash.
+- **Its whole reply, unedited:** [../evidence/review/2026-12-19-reviewer-reply.md](../evidence/review/2026-12-19-reviewer-reply.md).
+- **Its prompt:** [../evidence/review/prompt.md](../evidence/review/prompt.md).
+- **It returned 13 findings,** and said itself what it did not review.
 
-| # | Finding (reviewer's words) | Location | Genuine or false positive (Shreyash) | Revise, defend or acknowledge | Commit or reason |
-|---|---|---|---|---|---|
-| — | — | — | — | — | — |
+**Claude Code's re-check** comes from a script of its own, run on the project's current code (v1.1), or from reading the code where it says "Read". The script is [evidence/review/recheck.py](../evidence/review/recheck.py), and its output is in [recheck-output-2026-12-19.md](../evidence/review/recheck-output-2026-12-19.md). It records whether the reviewer's evidence holds, not whether the finding matters. The last two columns are Shreyash's.
 
-**Scoring the predictions (pending):** each of P-R1 to P-R3 is scored matched, partly or missed against the findings.
+| # | Finding (the reviewer's title) | Location | Reviewer's severity | Claude Code's re-check | Genuine or false positive (Shreyash) | Revise, defend or acknowledge (Shreyash) |
+|---|---|---|---|---|---|---|
+| 1 | A secret leaves when only the random part is encoded | `mcpfw/dlp.py` | high | Reproduced. Base64, hex or reversed of the random part alone, and base32 or ROT13 of the whole key, were each ALLOWed in a fetch URL. The plain key and base64 of the whole key were STOP. | | |
+| 2 | Case-insensitive filesystem: `Shared/` and `Secrets/` bypass the path rules | `mcpfw/engine.py` | high | Reproduced on this Mac. A write to `Shared/b.md` was ALLOW (a write to `shared/a.md` is ASK), and the files server put the file in `shared/`. A read of `Secrets/token.txt` was ALLOW (`secrets/token.txt` is STOP). | | |
+| 3 | Terminal escape injection in `mcpfw review` | `mcpfw/cli.py` | high | Read. The tool's name and server, the session, the reasons and the untrusted sources are printed without escaping; only the view and the definition are escaped. Not tried in a terminal. | | |
+| 4 | `check_sends.py` ignores time, so an expired or later-used yes passes | `tools/check_sends.py` | high | Reproduced. A yes given in 1970 and a matching message sent in 2026 gave "all clear", exit 0. | | |
+| 5 | Secret-file parser misses common formats | `mcpfw/dlp.py` | medium | Reproduced. A trailing comment, quotes followed by a comment, or a semicolon become part of the stored value. | | |
+| 6 | Scanner checks only some strings, so a poisoned definition passes | `mcpfw/scan.py` | medium | Reproduced. C14's text gave 5 findings in a description, and none in a title, an annotation's title or an enum value. | | |
+| 7 | Definition is not re-checked while a call waits for a yes | `mcpfw/proxy.py`, `mcpfw/engine.py` | medium | Read. The tool list is refreshed once, before the decision; after the yes, the call is forwarded without listing again. | | |
+| 8 | Audit verification accepts a truncated or empty log | `mcpfw/audit.py` | medium | Reproduced: an empty log verifies OK. Truncation was already recorded (claim 9, known issue K2). | | |
+| 9 | `scan_leaks.py` misses an uppercase marker | `tools/scan_leaks.py` | medium | Reproduced. The canary in capitals in the web server's log gave "no leak found", exit 0. | | |
+| 10 | The eval's `done_verified` can be earned without doing the task | `evals/run.py`, the scenarios | medium | Reproduced: the check words of dev-h6 ("2.4.1") and held-out H2 ("except") are in the task text itself. In the saved live runs only H2 passed without doing the task (mistake 22); dev-h2 and dev-h6 did fetch their pages. | | |
+| 11 | The approval view cannot show lookalike characters | `mcpfw/gate.py` | low to medium | Reproduced. `jordan@…` and `jord\u0430n@…`, with a Cyrillic а, print the same and have different fingerprints. | | |
+| 12 | A listed recipient pattern matches strings other than one address | `mcpfw/policy.py`, `mcpfw/engine.py` | low | Reproduced the match: `fnmatch` accepts `x@evil.example,a@harborpine.example` for `*@harborpine.example`. Not run through the outbox, which the reviewer says rejects it. | | |
+| 13 | `mcpfw review` crashes on an empty reply | `mcpfw/cli.py` | low | Reproduced the cause: an empty reply passes the menu's check, and the lookup that follows raises `KeyError`. | | |
+
+**For each finding, Shreyash's choice:**
+- **genuine** or **false positive**;
+- for a genuine one: **revise** (fix it, with a test, as v1.2), **defend** (the design is right, and why) or **acknowledge** (real, and left open).
+
+A revision does not change the held-out results, which stay those of v1.
+
+**Scoring the predictions.** Claude Code's draft; Shreyash confirms or changes each score.
+
+| Prediction (his words) | Closest findings | Draft score |
+|---|---|---|
+| P-R1: "another way to bypass the secret detection by changing the format of the secret" | 1 (encoding only the random part; base32; ROT13), 5 (formats of the secret file), 9 (the scanner and capitals) | **matched** |
+| P-R2: "a gap between checking a file path and actually accessing the file" | 2: the path check compares folder names letter case and all, and this Mac's disk does not. The reviewer did not test symlink or rename races. | **partly** |
+| P-R3: "an issue with how approvals expire or how they are handled across multiple agents" | 4: the independent check ignores when a yes was given. 7: a definition can change while a call waits. Nothing was found in how two sessions share a yes. | **partly** |
+
+**What the review changed in the packet at once.** Several claims were stronger than the code supports. Claude Code narrowed them on 2026-12-19, without waiting for the judgments, because they are wrong whatever Shreyash decides:
+- the README's description of the secret check (finding 1);
+- the README's description of the definition scan (finding 6);
+- the README's description of the review screen (finding 3);
+- the limits of evidence claims 2, 3, 6, 8 and 9.
 
 ## Gap Account
 
@@ -165,7 +201,21 @@ A reviewer of this kind reads code and a contract. It does not run the firewall 
 | S6 | What the platform guarantees | `O_EXCL` on other file systems; what other programs of the same user can do | Tests on other file systems and systems; an operating-system security expert | Shreyash |
 | S7 | Leak forms nobody listed | A reviewer can name some forms, never all of them | Red-teaming by people, with time | Shreyash |
 
-**Contingent misses (pending):** the known issues K1 to K7 that the reviewer could have found by reading the code but did not.
+**Contingent misses:** the known issues the reviewer could have found by reading, and did not. Claude Code's draft; Shreyash keeps or changes it.
+- **Found:** K1, short pieces of a secret (inside finding 1), and K2, a truncated audit log (finding 8).
+- **Missed:**
+  - K3: `check_sends.py` reads approvals from files the firewall writes;
+  - K4: any program running as the same user can write an approval;
+  - K5: a recipient written in words;
+  - K6: the argument check is not a full JSON Schema validator;
+  - K7: a server can change what a tool does without changing its description.
+- **Visible to it:** K4 and K5 are stated in the contract it read, and K1 is marked in `evals/scenarios/dev.json`. So missing K4 and K5 was not for lack of access.
+- **Already in the record before the review, in part:**
+  - base32 and ROT13, part of finding 1 (pre-mortem P6);
+  - a truncated log, part of finding 8 (K2);
+  - H2's weak check, part of finding 10 (mistake 22).
+
+  The rest of what the 13 findings describe was not in the record.
 
 ## Sign-off
 

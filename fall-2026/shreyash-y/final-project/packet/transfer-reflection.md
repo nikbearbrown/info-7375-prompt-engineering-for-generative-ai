@@ -22,7 +22,33 @@ The four options are compared on the same criteria:
 
 ### Memo A: Claude Code's comparison
 
-**Pending:** written after the review. The held-out run is recorded ([evidence.md](evidence.md), E9 and E10). It will compare all four options on every criterion above, citing [evidence.md](evidence.md) row by row.
+*Written by Claude Code on 2026-12-19, after the held-out run and the code review, and before Shreyash judged the review's findings. It is one input to his decision, not the decision. Claim numbers refer to [evidence.md](evidence.md); finding numbers refer to [audit-note.md](audit-note.md#the-reviewers-findings).*
+
+**What each option means here**, for the bounded use:
+- **Ship:** v1.1 is ready for the bounded use as it stands, and the README says so.
+- **Narrow:** keep it for the bounded use, claim only what the evidence carries, list the open findings as limits, and fix the findings that touch the gate before a person relies on it.
+- **Defer:** claim no readiness until the high findings are fixed and tested again, and a live attack has been blocked at least once.
+- **Stop:** drop it.
+
+| Criterion | Ship | Narrow | Defer | Stop |
+|---|---|---|---|---|
+| Benefit | Full, if every claim held. Not all of them do. | What has evidence: one yes for one exact call, spent once (claims 5 and 6), tool pins (claim 8), and STOP at the secret files (claim 2) | The same, later | None |
+| Data exposure | Synthetic data only, but a secret can leave in forms the firewall does not check (finding 1) | Synthetic data only, with those forms named | Synthetic data only | None |
+| Action consequence | On this Mac, a write to `shared/` runs with no yes (finding 2), and the review screen can be altered (finding 3) | The same until fixed. Narrow means saying so, and fixing 2 and 3 before a person relies on the gate. | Nothing runs until fixed | None |
+| Evidence strength | Strong for scripted runs (claims 1, 2 and 11). No live attack was ever attempted, so live blocking is unobserved (claim 11). Six held-out cases; one machine. | Matches the evidence, as long as the claims stay within it | Waits for more | — |
+| Reversibility | High: a local tool with no effect outside its run folders | High | High | High |
+| Review labor | One person, who is the builder, the owner and the only approver (sensitivity question 3). The 13 findings add work. | The same | The same, and more before release | None |
+| Consent | No real person's data; Jordan Rivera is fictional | The same | The same | — |
+| Maintenance | Standard library only. A change to the `claude` command needs a new live run (README, handoff answers). | The same | The same | None |
+| Unresolved harm | Findings 1 to 4, rated high by the reviewer, are open. `check_sends.py` cannot catch a send on an expired yes. | The same findings, written down as limits | Fewer, once fixed | None |
+
+**Claude Code's reading.**
+- **The evidence carries "narrow", not "ship".**
+  - Scripted runs tested the rules Shreyash predicted, and the rules held: C1 to C19, the D2 race and its fix, and the six held-out cases.
+  - But four findings rated high are open.
+  - And no live model has attempted an attack, so live blocking has never been observed.
+- **"Stop" is not supported.** Each failure found so far has a local fix and a clear test.
+- **"Defer" fits any use beyond the bounded one,** such as real data, other people, or other servers.
 
 ### Memo B: Shreyash's comparison
 

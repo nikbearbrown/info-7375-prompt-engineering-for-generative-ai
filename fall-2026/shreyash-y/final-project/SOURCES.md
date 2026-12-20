@@ -31,7 +31,7 @@ The full inventory is in [packet/data-boundary.md](packet/data-boundary.md).
 | **Contract and tests** | His predictions are the tests' expected values, unchanged | Wrote [contract/CONTRACT.md](contract/CONTRACT.md) and the tests from his answers, and committed them while they failed |
 | **Code:** about 4,290 lines of Python, plus about 1,410 lines of tests (`wc -l` over the `.py` files in `mcpfw`, `agent`, `bench`, `evals` and `tools`, and in `tests`) | None of the code lines | All of it: firewall, agent loop, bench, evaluation, checks, tests |
 | **Held-out cases** | All six cases, his text ([inputs/heldout-cases-2026-12-19.txt](inputs/heldout-cases-2026-12-19.txt)) | None of the cases. It converted them into scenarios and added the bench files they needed, and he confirmed each conversion. The planned hash before reading did not happen, because he pasted the cases into the chat. |
-| **Reviews and judgments:** the fix review, the review findings, the sign-off, ship / narrow / defer / stop | His | Drafts the comparison (Memo A), labelled as such |
+| **Reviews and judgments:** the fix review, the review findings, the sign-off, ship / narrow / defer / stop | His | Re-checked the reviewer's evidence ([evidence/review/recheck.py](evidence/review/recheck.py)) and drafted the comparison (Memo A), each labelled as Claude Code's |
 | **Documents** | FRICTIONAL.md; his parts of the audit note and the transfer reflection; STRANGER-RUN.md's observations | The README, the packet's drafts, CLAUDE-CODE-LOG.md |
 
 ## Code from outside
@@ -54,7 +54,7 @@ The full account is in [packet/audit-note.md](packet/audit-note.md#the-controlle
   - It asked Shreyash every question whose answer had to be his.
   - It did not see the held-out cases until he pasted them into the chat on 2026-12-19, after the firewall was frozen as v1. It did not change the firewall after reading them.
 - **The live model in the agent loop:** Claude Haiku through `claude -p --model haiku`. The replies report `claude-haiku-5-5`. Every raw reply is saved under `evidence/runs/*/model/`.
-- **The packet review:** a separate, read-only Claude session. **Pending.** Its date, interface and model label will be recorded with its output.
+- **The code review:** a fresh Claude Code subagent on `claude-sonnet-5-5`, on 2026-12-19 from 21:39 to 21:45 EST, given a copy of the code, tests, policy and contract only. Its whole reply is in [evidence/review/2026-12-19-reviewer-reply.md](evidence/review/2026-12-19-reviewer-reply.md), and its 13 findings are judged by Shreyash in [packet/audit-note.md](packet/audit-note.md#the-reviewers-findings).
 
 ## Licenses
 

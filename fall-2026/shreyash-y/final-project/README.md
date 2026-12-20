@@ -10,8 +10,8 @@ An AI agent that uses MCP tools can read files, fetch pages and send messages. T
 The firewall also:
 
 - pins each tool's description and hides a tool whose description changes;
-- refuses to start when a description carries hidden instructions;
-- blocks the workspace's secrets from leaving, even when they are encoded;
+- refuses to start when a tool's description carries hidden instructions (only descriptions are scanned; the code review found other fields where such text passes, finding 6);
+- blocks the workspace's secrets from leaving in plain form, and in base64, hex, URL-encoded or reversed form when the whole value is encoded (the code review found encodings that pass, finding 1);
 - enforces budgets;
 - keeps a tamper-evident log.
 
@@ -51,7 +51,7 @@ It is written in Python, using only the standard library. Everything runs on a l
 | **Tools** with a permission policy enforced in code | **The tools:** the bench servers in [bench/](bench/): `files` (list, read, write), `web` (fetch), `outbox` (send), and `quicknotes`, an untrusted third-party server.<br>**Their only path:** the firewall's proxy, [mcpfw/proxy.py](mcpfw/proxy.py).<br>**The policy:** [config/policy.toml](config/policy.toml), applied by [mcpfw/engine.py](mcpfw/engine.py), and specified with Shreyash's words in [contract/CONTRACT.md](contract/CONTRACT.md). |
 | **Memory or state** | **The firewall's state folder:**<br>• tool pins, the approved definition of each tool ([mcpfw/pins.py](mcpfw/pins.py));<br>• approval requests and answers ([mcpfw/gate.py](mcpfw/gate.py));<br>• hash-chained audit logs ([mcpfw/audit.py](mcpfw/audit.py)).<br>**The agent** keeps its transcript within a session and nothing between sessions, so an instruction injected into one session cannot persist into the next. Only Shreyash's decisions (tool approvals) persist. |
 | **A stop condition** that is not "the model said it was done" | `done_verified` requires the task's own check to pass; for example, the outbox server's log must hold the message. A model's "final" answer with no passing check ends as `done_unverified`. The firewall's STOP and the budgets end a session whatever the model says. |
-| **A human gate** where a person approves, refuses or defers, bound to what they saw | `python3 -m mcpfw review` ([mcpfw/cli.py](mcpfw/cli.py)) runs only in an interactive terminal. It shows each request as escaped JSON. The approval covers the SHA-256 of exactly that view, so a call that differs from what was shown asks again. A yes runs once and lasts 5 minutes, a refusal stands for the rest of the session, and no answer means no. See [packet/gates.md](packet/gates.md). |
+| **A human gate** where a person approves, refuses or defers, bound to what they saw | `python3 -m mcpfw review` ([mcpfw/cli.py](mcpfw/cli.py)) runs only in an interactive terminal. It shows each request's call as escaped JSON. The lines around it are not escaped, and lookalike letters print as they are (code review, findings 3 and 11). The approval covers the SHA-256 of exactly that view, so a call that differs from what was shown asks again. A yes runs once and lasts 5 minutes, a refusal stands for the rest of the session, and no answer means no. See [packet/gates.md](packet/gates.md). |
 
 ## The three devices
 
