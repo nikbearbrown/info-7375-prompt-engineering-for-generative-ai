@@ -9,7 +9,9 @@
 | before 17:07 | Varnika | Read the script: "I feel its good". Accepted three accuracy changes Claude Code proposed: "ok" |
 | 17:00–17:40 | Claude Code | Wrote `make_sheet.py` and `scenes.py`, made the Kokoro audio, and checked pronunciation with faster-whisper 1.2.1 (`base.en`). Respelled the course number for the voice and narrowed one B04 sentence (see `README.md`). Re-ran the 166 tests on both Pythons (`evidence/08b`, 17:07). Wrote `FACTCHECK.md`, `SHOTLIST.md`, `PROMPTS.md` |
 | after 17:40 | Claude Code | Ran Brutalist's gates and built the master (`BUILD.md`) |
-| not yet | Varnika | Watch the cut; OK or refuse the two later changes; upload; add the link |
+| 17:56 | Varnika | Opened the cut, asked what "drawing" means, then asked, in her words: *Make "drawing" appear at the same moment as the picture, not before it.* |
+| 17:57–18:00 | Claude Code | Changed B01 (and B08, B09, where the label also came 0.3 s early) so the label fades in with the picture; re-rendered those three scenes; all gates passed; new master and SHA-256 |
+| not yet | Varnika | Watch the whole cut; OK or refuse the two later changes; upload; add the link |
 
 **Tools:** brutalist.art at `b21f625` (external checkout, its own `.venv`: Python 3.12.14, Manim 0.18.1, kokoro-onnx
 0.6.1, faster-whisper 1.2.1), ffmpeg 9.0.2, fonts EB Garamond and Menlo. Cost: $0.00. No API keys, paid services or uploads.

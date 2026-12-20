@@ -316,14 +316,15 @@ class B01_Overview(Scene):
         title = T("A Job-Search Agent With a Human Gate", 48).move_to([0, 2.8, 0])
         who = T("Varnika M · INFO 7375 final project", 32, color=MUTE).move_to([0, 2.1, 0])
         voice = foot(VOICE_NOTE)
-        self.add(title, who, voice, T("drawing", 30, color=MUTE).align_to([6.2, 0, 0], RIGHT).align_to([0, -2.3, 0], UP))
+        dlab = T("drawing", 30, color=MUTE).align_to([6.2, 0, 0], RIGHT).align_to([0, -2.3, 0], UP)
+        self.add(title, who, voice)
         self.wait(0.3)
         until(self, "It reads three")
         boards = VGroup()
         for name, yy in (("Anthropic", 0.9), ("Palantir", -0.3), ("Linear", -1.5)):
             p = posting(-5.6, yy, w=0.8, h=0.95)
             boards.add(VGroup(p, T(name, 30).next_to(p, RIGHT, buff=0.2)))
-        G(self, LaggedStart(*[FadeIn(bd, shift=RIGHT * 0.2) for bd in boards], lag_ratio=0.25), rt=1.0)
+        G(self, LaggedStart(*[FadeIn(bd, shift=RIGHT * 0.2) for bd in boards], lag_ratio=0.25), FadeIn(dlab), rt=1.0)
         until(self, "skips the postings")
         f = funnel(-0.9, -0.2)
         flab = T("filter", 30).move_to([-0.9, -1.4, 0])
@@ -534,9 +535,8 @@ class B08_ControlledFailure(Scene):
         first = VGroup(check(-1.75, 1.05, s=0.24, color=TERRA), T("written first", 30).move_to([-2.6, -2.4, 0]))
         fake = VGroup(flat_page(2.6, 0.0, w=2.4, h=3.0, n=5), T("a fake decision,", 30).move_to([2.6, -1.85, 0]),
                       T("signed \"Varnika M\"", 30).move_to([2.6, -2.4, 0]))
-        self.add(dr)
         self.wait(0.3)
-        G(self, FadeIn(pred), rt=0.6)
+        G(self, FadeIn(pred), FadeIn(dr), rt=0.6)
         G(self, FadeIn(first), rt=0.5)
         until(self, "A program wrote")
         G(self, FadeIn(fake), rt=0.6)
@@ -561,13 +561,14 @@ class B08_ControlledFailure(Scene):
 # ═════════════════════════════ 6 · evaluation ═════════════════════════════
 class B09_Evaluation(Scene):
     def construct(self):
-        self.add(part(EVAL6), foot("records: eval/RESULTS.md · claims C6, C7, C16"), foot("drawing", right=True))
+        dr = foot("drawing", right=True)
+        self.add(part(EVAL6), foot("records: eval/RESULTS.md · claims C6, C7, C16"))
         grid = VGroup(*[posting(-5.0 + (k % 5) * 0.72, 1.55 - (k // 5) * 0.82, w=0.56, h=0.66) for k in range(25)])
         ticks = VGroup(*[check(-5.0 + (k % 5) * 0.72 - 0.02, 1.5 - (k // 5) * 0.82, s=0.13, color=TERRA, w=6) for k in range(25)])
         l1 = T("25 of 25 must-skip postings", 40).move_to([2.6, 0.5, 0])
         l2 = T("from JS5: still skipped", 40).move_to([2.6, -0.2, 0])
         self.wait(0.3)
-        G(self, FadeIn(grid), rt=0.5)
+        G(self, FadeIn(grid), FadeIn(dr), rt=0.5)
         G(self, LaggedStart(*[Create(t) for t in ticks], lag_ratio=0.04), FadeIn(l1), FadeIn(l2), rt=1.2)
         until(self, "But my held-out")
         xs = [-5.25 + i * 1.05 for i in range(11)]

@@ -67,9 +67,9 @@ Gate F (paperwork missing), Gate V (B09 contrast) and Gate T (B11 outline colour
 |---|---|
 | File | `final/varnika-final-project-demo.mp4`, copied byte for byte to `final/Mujumdar_Varnika_INFO7375_FinalProject_demo.mp4` |
 | Length | 189.8 s (3:10) |
-| Format | H.264 1920×1080, 24 fps; AAC 48 kHz stereo; 9,602,893 bytes; integrated loudness −24.5 LUFS |
-| SHA-256 | `7269bb876dcaf35204f04fe5cb1f6a6049dcf585859fe196bb1c411016827e48` |
-| Built | 2026-12-20 17:25 Eastern |
+| Format | H.264 1920×1080, 24 fps; AAC 48 kHz stereo; 9,621,096 bytes; integrated loudness −24.5 LUFS |
+| SHA-256 | `9e7f21bb3e15f1c61ff69c833b7ef150fe2c8962a84a6d2c372a3e555e3b6436` |
+| Built | 2026-12-20 18:00 Eastern (first master 17:25, SHA-256 `7269bb87…7e48`, replaced: see `gate-reports/`) |
 
 ```bash
 shasum -a 256 final/Mujumdar_Varnika_INFO7375_FinalProject_demo.mp4

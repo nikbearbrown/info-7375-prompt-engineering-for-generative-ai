@@ -31,7 +31,7 @@ Varnika approved the script on 2026-12-20. She has **not yet** watched the cut: 
 | 22 | B07 | Only I can decide, at my own terminal, by typing my name | PASS, limited | Gate checks A1a/A1b in `final/gate.py`. Claim 24 says how far this holds |
 | 23 | B07 | Claude Code's decide and apply from its own shell were both refused; nothing was written | PASS | `evidence/06-shell-refused-15-15.txt` (15:15:17 Eastern). The card cuts the decide line after its first sentence, marked "…"; the cut sentence, "Claude Code's shell cannot decide.", overstated the check and was corrected after review finding 2 |
 | 24 | B07 | A review showed the check is a speed bump, not a lock; a program on my login could get past it | PASS | Review finding 2 (`review/review-claude-2026-12-20.md`, `review/JUDGMENTS.md`); `CONTRACT.md` note |
-| 25 | B07 | I have not made a decision yet | PASS (as of 17:25) | No decision file for the proposal; claim C12 (no real apply-later list) |
+| 25 | B07 | I have not made a decision yet | PASS (as of 18:00) | No decision file for the proposal; claim C12 (no real apply-later list) |
 | 26 | B08 | The failure was predicted in writing before it was triggered | PASS | `controlled-failure/PREDICTION.md` committed in `0a8bdcdd` at 14:56:44; the run was committed in `0fed5713` at 15:04:26. Review finding 7 corrected a stronger claim (that every step matched); the film does not make it |
 | 27 | B08 | A program wrote a fake decision with my name; JS5's gate wrote a list nobody approved; the trail audit caught it (no decide logged); the new gate refused the same file | PASS | `evidence/07-controlled-failure.txt` (steps 1, 2 = T3 and T6, 3a, 3b), SEEDED sandboxes |
 | 28 | B09 | Still skips all 25 must-skip postings from JS5 | PASS | Claim C7 |

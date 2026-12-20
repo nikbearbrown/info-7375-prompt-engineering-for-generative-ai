@@ -29,8 +29,8 @@ tools, memory and human gate are, plus the controlled failure, the evaluation, t
 | Step | State |
 |---|---|
 | Script approved by Varnika | yes, 2026-12-20 (two later changes above need her OK) |
-| Brutalist gates and master | all gates passed on the last run (`gate-reports/`); master built 17:25, 189.8 s, SHA-256 `7269bb87…7e48` (`BUILD.md`) |
-| Varnika watched the cut | **not yet** |
+| Brutalist gates and master | all gates passed on the last run (`gate-reports/`); master built 18:00, 189.8 s, SHA-256 `9e7f21bb…6436` (`BUILD.md`) |
+| Varnika watched the cut | the opening (her screenshot, 17:56): asked that "drawing" appear with the picture, done at 18:00; the whole cut **not yet confirmed** |
 | Uploaded, link in `../final-project/DEMO.md` | **not yet** (her upload, her link) |
 
 The MP4 is not in git (`.gitignore`). Its filename, length and SHA-256 are in `../final-project/DEMO.md`.
