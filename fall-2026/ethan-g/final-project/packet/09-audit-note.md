@@ -51,9 +51,64 @@ Why: the contract already qualifies the claim, but a reviewer may still think it
 
 ## 2. The review: who reviewed, what commit, what they were told
 
-To fill after the review: the reviewer (a fresh Claude Code session that didn't help build this), the model, the date, the exact commit hash it reviewed, and the full prompt it was given, quoted. The commit has to come after the one that adds section 1.
+*Filled in by Claude Code from the review record, for Ethan to check.*
 
-The reviewer's copy left out this file, so it couldn't see these predictions.
+- **Reviewer:** a fresh, headless Claude Code session (Claude Code 2.1.353) that didn't help build this. It had none of the building conversation, no memory, no MCP servers and no settings files (`--setting-sources ""`, `--strict-mcp-config`). Its only tools were Read, Grep, Glob and Bash (`--tools` and `--allowedTools`, `--permission-mode dontAsk`).
+- **Model:** claude-opus-5-5. The output also lists a few hundred tokens of claude-haiku-5-5, which Claude Code uses for small internal steps; the review itself was Opus.
+- **When:** 2026-12-20, from 00:07:04 to 00:17:12 EST (about 10 minutes, 67 turns, $4.15 of usage).
+- **What it reviewed:** commit `b31b84aa`, the commit that adds section 1. The review started after that commit.
+- **Its copy:** a copy of this folder at `b31b84aa`, made with `git archive`. Two changes: this file was removed, and the git history was left out (it would have let the reviewer read this file). In their place was `GIT-LOG.txt`: each commit's hash, date, message and the names of the files it changed, with no file contents. **The reviewer's copy left out this file, so it couldn't see these predictions.**
+- **What it ran:** it read the code and records, made a `.venv`, ran `setup_data.py` ("15 of 15 match") and `./run_tests.sh`, and ran its own probes in a scratch copy. It made no live runs, didn't open the gate and scored no after-approval set.
+- **The record** (on Ethan's machine, outside the repository): `DataSentry_Review_Record/` holds the prompt, the exact command, the start and end times, and the findings exactly as returned (`review-output.json`, and its text in `review-findings.md`).
+
+**The full prompt it was given** (exactly, from `reviewer-prompt.md`):
+
+````text
+You are reviewing a student's final project, DataSentry, for an INFO 7375 course on agentic AI systems. You did not build it and have no other context about it. The project is the folder you are in. Your job is to find what is wrong with it: the code, the claims, and the evidence.
+
+## What the project is
+
+Start with README.md, then CONTRACT.md (the owner's specification: what each agent may see and do, the pass line, the budget, the human gate, and what the system must never do). results/run-report.md lists every run and the record file behind each number. The packet/ folder holds the owner's documents; some are still being written and are not here.
+
+## What to look for
+
+- Bugs, and places where the code does not do what CONTRACT.md or the README says it does.
+- Ways an agent, or the system itself, could get around a rule the contract says is enforced.
+- Claims in README.md, CONTRACT.md, SOURCES.md, REQUIREMENTS-MAP.md or packet/ that the records do not support, or that go further than they show. Check numbers against the record files they cite.
+- Tests that check less than their names or docstrings say.
+- Problems someone would hit running it from a fresh clone, following the README.
+- Conclusions drawn from too little evidence.
+
+Report only what you can point to. A false positive costs the owner time, so say how sure you are.
+
+## What you may and may not do
+
+- You may read every file, and run commands that only read or test.
+- You may create .venv and run `python3.11 -m venv .venv && .venv/bin/python -m pip install -r requirements.txt`, then `.venv/bin/python setup_data.py` (it downloads about 270 MB of public NYC TLC trip data) and `./run_tests.sh`.
+- Do not modify, create or delete any other file.
+- Do not make live runs (`datasentry.run` makes model calls), do not open the gate (`datasentry.gate`), and do not run `datasentry.final` or anything that scores an after-approval set.
+- This copy has no git history. GIT-LOG.txt lists the folder's commits: hash, date, message and the files each changed. Code that calls git (for example the gate's scorer version) will behave differently here; don't report that as a finding.
+- One file is deliberately left out of this copy, packet/09-audit-note.md; it is not part of what you are reviewing.
+
+## How to report
+
+Return your findings as plain Markdown, in this form:
+
+1. A numbered list of findings, most serious first. For each:
+   - **Title** (one line)
+   - **Severity:** high, medium or low
+   - **Where:** file and line, or the record file
+   - **What is wrong:** two to four sentences
+   - **How you know:** reproduced (say the command and what it printed), read in the code, or inferred
+   - **Confidence:** high, medium or low
+   - **What would fix it:** one or two sentences
+2. **Checked and found sound:** the areas you looked at closely and found no problem in.
+3. **Not checked:** what you could not check, and why.
+
+Be specific and plain. No praise, no summary of the project.
+````
+
+**Result:** 12 findings (2 high, 5 medium, 5 low), listed with my rulings in section 3.
 
 ## 3. Findings and my rulings (genuine or false positive, and why)
 
