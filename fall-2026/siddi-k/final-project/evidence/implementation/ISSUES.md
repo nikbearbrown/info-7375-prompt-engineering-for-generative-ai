@@ -989,3 +989,21 @@ supervised runs, controlled failure, review: unchanged) from what was verified
 after: `29-regression-after-priority-1.txt`.
 
 Status table in `packet/audit-note.md` §4.
+
+## 33 · 04:27 ET · correction: the heading times of entries 28–32 are wrong
+
+I wrote those headings from estimates instead of the clock. The actual commit
+times, from `git log`:
+
+| Entry | Heading says | Actual |
+|---|---|---|
+| 27 | 04:09–04:12 | test 04:10:00, fix 04:11:55 (heading close enough) |
+| 28 | 04:13–04:20 | test 04:12:53, fix 04:14:38 |
+| 29 | 04:21–04:28 | tests 04:15:42 and 04:16:56, fix 04:18:25 |
+| 30 | 04:29–04:34 | test 04:19:27, fix 04:20:56 |
+| 31 | 04:35–04:42 | test 04:21:48, fix 04:23:58 |
+| 32 | 04:43–04:46 | regression commit 04:25:49 |
+
+All the Priority 1 work ran 04:08–04:26 ET. The entries are left as written,
+since the log is append-only. The audit note §4 heading was corrected to
+04:26 ET.

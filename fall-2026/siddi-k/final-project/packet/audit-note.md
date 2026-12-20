@@ -130,7 +130,7 @@ Totals: 12 genuine, 1 partially genuine, 1 false positive.
 >
 > I don't consider identifying the course through the User-Agent a personal data violation. The reviewer found no remaining personal paths or account names in the exported project. However, I acknowledge that the private backups must remain outside the submission and that the reviewer's access to the account name through its working environment is a privacy consideration.
 
-## 4. How each finding is addressed (D22): status at 2026-12-20 04:45 ET
+## 4. How each finding is addressed (D22): status at 2026-12-20 04:26 ET
 
 Everything in §2 and the evaluation, controlled-failure and review evidence was produced **before** these fixes and is
 kept unchanged. The fixes are verified **after**, by regression tests written first (each failing run is kept) and,
