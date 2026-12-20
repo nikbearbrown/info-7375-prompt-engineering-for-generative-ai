@@ -284,6 +284,14 @@ three audit predictions before any review; run the held-out evaluation once.
   changes I agreed with, and Claude saved my text as written.
 - Claude added a dated addendum to Memo A, because Memo A was written a few minutes before my gate
   session and still said no human had used the gate.
+- After my sign-off I asked Claude to test everything end to end and fix any bugs. Claude ran every
+  README command from a fresh copy, and a separate read-only Claude agent read the code. The bugs in ten rows of the audit-note table were
+  fixed test first (`evidence/24a`–`25b`); the worst was that a message id containing `/` could make
+  `gate send` write a file outside `outbox/`. Claude also found that it had put my F4–F17 judgments
+  into the audit table with an extra column, so GitHub would not have shown them; fixed.
+- While testing, one of Claude's new tests went live through the very bug it was testing and made
+  20 real calls to Claude Sonnet on the synthetic fixtures (about $0.40, estimated). Claude stopped
+  it from happening again and disclosed it in `packet/audit-note.md`.
 
 **Claude contributed / I accepted, changed, rejected:**
 - ✍️ YOU

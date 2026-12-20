@@ -78,6 +78,33 @@ export function runAgent(opts: RunOptions): RunResult {
       ...(lastResult ? { lastResult } : {}),
     };
 
+    // ---- budget check on this step's input, before the model is called (independent review R1) ----
+    const inputTokens = simulatedTokens(observation, null);
+    if (inputTokens > budget.maxTokens) {
+      // This message could never fit in a whole run. Quarantine it for a person, so it cannot stop
+      // every run before the rest of the inbox (and is never sent to the model).
+      steps += 1;
+      state.processed[next.id] = { outcome: 'quarantined', reason: 'too_large' };
+      if (!state.quarantined.includes(next.id)) state.quarantined.push(next.id);
+      appendFileSync(
+        resultsLog,
+        JSON.stringify({
+          step: steps,
+          messageId: next.id,
+          tool: null,
+          ok: false,
+          refusal: 'too_large',
+          outcome: state.processed[next.id],
+        }) + '\n',
+      );
+      if (statePath) saveState(statePath, state);
+      continue;
+    }
+    if (tokens + inputTokens > budget.maxTokens) {
+      stopReason = 'token_budget';
+      break;
+    }
+
     // ---- decide ----
     const call = model.decide(observation);
     steps += 1;

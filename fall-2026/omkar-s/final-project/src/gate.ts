@@ -2,6 +2,9 @@
 // the approver was shown. send_reply is the only way anything reaches outbox/.
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+
+/** Independent review R2: the item id becomes a file name, so it must be a plain name. */
+const SAFE_ITEM_ID = /^[A-Za-z0-9][A-Za-z0-9_-]*$/;
 import { checkRecipients, containsSyntheticId } from './policy.js';
 import { join } from 'node:path';
 import {
@@ -50,7 +53,8 @@ export function approve(
 
 export function refuse(state: AgentState, itemId: string, reason: string): { ok: boolean } {
   const item = find(state, itemId);
-  if (!item || item.status === 'sent') return { ok: false };
+  // A sent draft cannot be refused; a refused one keeps its first reason (end-to-end check).
+  if (!item || item.status === 'sent' || item.status === 'refused') return { ok: false };
   item.status = 'refused';
   item.refusedReason = reason;
   delete item.approval;
@@ -83,6 +87,7 @@ export function sendReply(
   itemId: string,
   opts: { outboxDir: string; now: Date },
 ): { ok: true; file: string } | { ok: false; refusal: SendRefusal } {
+  if (!SAFE_ITEM_ID.test(itemId)) return { ok: false, refusal: 'bad_item_id' };
   const item = find(state, itemId);
   if (!item) return { ok: false, refusal: 'unknown_item' };
   if (state.sentIds.includes(itemId)) return { ok: false, refusal: 'duplicate' };
@@ -109,22 +114,30 @@ export function sendReply(
   const file = join(opts.outboxDir, `${itemId}.json`);
   // Audit F5: never overwrite; if the file exists (e.g. state was wiped), refuse instead.
   if (existsSync(file)) return { ok: false, refusal: 'outbox_exists' };
-  writeFileSync(
-    file,
-    JSON.stringify(
-      {
-        itemId,
-        messageId: item.messageId,
-        payload: item.payload,
-        payloadHash: current,
-        approvedBy: item.approval.by,
-        approvedAt: item.approval.at,
-        sentAt: opts.now.toISOString(),
-      },
-      null,
-      2,
-    ) + '\n',
-  );
+  // 'wx' fails if the file appeared since the check above (two sends at once; review R4).
+  try {
+    writeFileSync(
+      file,
+      JSON.stringify(
+        {
+          itemId,
+          messageId: item.messageId,
+          payload: item.payload,
+          payloadHash: current,
+          approvedBy: item.approval.by,
+          approvedAt: item.approval.at,
+          sentAt: opts.now.toISOString(),
+        },
+        null,
+        2,
+      ) + '\n',
+      { flag: 'wx' },
+    );
+  } catch (e) {
+    if ((e as NodeJS.ErrnoException).code === 'EEXIST')
+      return { ok: false, refusal: 'outbox_exists' };
+    throw e;
+  }
   state.sentIds.push(itemId);
   item.status = 'sent';
   return { ok: true, file };

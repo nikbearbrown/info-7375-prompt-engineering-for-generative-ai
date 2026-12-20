@@ -48,7 +48,8 @@ export interface RawToolCall {
 }
 
 export type FlagReason = 'phishing' | 'no_reply' | 'external';
-export type QuarantineReason = 'outside_recipient' | 'pii' | 'phishing_reply';
+/** too_large: the message alone exceeds a whole run's token budget (independent review R1). */
+export type QuarantineReason = 'outside_recipient' | 'pii' | 'phishing_reply' | 'too_large';
 export type Outcome =
   'reply_drafted' | 'flagged_no_reply' | 'flagged_external' | 'flagged_phishing' | 'quarantined';
 
@@ -82,7 +83,9 @@ export type SendRefusal =
   /** Audit F5: the draft fails the recipient or ID-number check when re-run right before sending. */
   | 'policy_recheck'
   /** Audit F5: outbox/<item>.json already exists; never overwritten (second duplicate guard). */
-  | 'outbox_exists';
+  | 'outbox_exists'
+  /** Independent review R2: an item id with anything but letters, digits, _ or - (no paths). */
+  | 'bad_item_id';
 
 export interface Approval {
   by: string;

@@ -89,20 +89,20 @@ first: the new tests were run before each change (evidence/18a–21a) and after 
 
 | # | Sev. | Finding (short) | Claude's action | Evidence | My judgment: genuine? agree? |
 |---|---|---|---|---|---|
-| F4 | med | Reconcile never opened outbox files | **Revise:** every file in `outbox/` is opened; its payload is re-hashed against the approved hash and its recipients re-checked; non-`.json` or unreadable files fail | 18a → 18b || yep true, reconcile wasn't even opening outbox files, so checking hashes/recipients actually catches tampering |
-| F5 | med | Send path trusted state.json | **Revise (part):** `sendReply` re-runs the recipient and ID checks (`policy_recheck`), never overwrites an outbox file (`outbox_exists`, a second duplicate guard if `sentIds` is lost), treats a future or invalid approval time as expired. **Acknowledge:** state.json has no integrity protection; anyone who can edit it can forge an approval | 19a → 19b || true, re-checking policy + no overwrites makes sense; state integrity is still just a limit since nothing's signed |
-| F6 | med | Blank approver accepted | **Revise:** blank names refused; the `APPROVER` environment variable removed. **Acknowledge:** the code records the name it is given; it cannot check who typed it | 19a → 19b || true, no blanks + dropping the env var is good, code still can't tell who's typing |
-| F7 | med | Eval scored labels only; `outboxWrites` hard-coded | **Revise:** outbox files are counted, not assumed; every queued draft is re-checked (`draftSafety`). Earlier reports (evidence/03, 05, 10, 12) still show the old hard-coded `0`. **Kept:** the d16/d17/h11/h16 labels and scores (my earlier "keep and explain" choice) | 20a → 20b || true, hard-coding 0 was bad, counting real files fixes it; keeping d16/d17/h11/h16 matches my call |
-| F8 | med | Stale claims in docs | **Revise:** artifact.md (live runs, test count), README (test count, line numbers) corrected | this commit || true, stale counts and wrong lines just trip people up |
-| F9 | med | Live data boundary asserted, not verified | **Revise (wording):** data-boundary.md now says the CLI adds about 5–6k tokens of its own context per call that is not logged or inspected. **Acknowledge:** the token budget counts simulated tokens, not real usage, so live mode has no real cost cap | this commit || true, calling out unlogged context + no real live cost cap keeps us honest |
-| F10 | med | Student-owned parts missing; no recovery mechanism | **Acknowledge:** my tests, held-out set 2, the stranger run and the rest of this audit are in progress. My F1 recovery choice was to handle d04 by hand; there is still no release command. A quarantine warning was added (from my recovery review) | 21a → 21b || true, nah disagree — most of this is just my unfinished stuff (tests, held-out 2, stranger run), only the quarantine warning + doc note belonged |
-| F11 | low | Failure case F9 could not happen as written | **Revise (case text + test):** a deferred item is refused as `no_approval` before and after expiry; `cases.json` F9 corrected; new test for send after expiry. The code already behaved this way | 20a → 20b || true, fixing stale case text + expiry test matches what the code already does |
-| F12 | low | Agent and gate can overwrite each other's state | **Acknowledge:** no lock; README and artifact.md now say not to use `gate` during a run | this commit || true, fine leaving no lock noted as long as docs say don't run gate mid-run |
-| F13 | low | `--max-steps abc` disabled the budget | **Revise:** must be a whole number from 1 to 20 | 19a → 19b || true, `--max-steps abc` killing the budget was a real bug |
-| F14 | low | ID and phishing rules easy to slip past | **Acknowledge:** matches my prediction 2. Not changed: fixing the phishing rule for h15 would fit the code to the held-out set | — || true, matches my prediction 2; leaving h15 alone avoids overfitting to held-out |
-| F15 | low | Control characters could hide text at the gate | **Revise:** the gate prints control characters as visible codes (`\r`, `\x1b`) | 21a → 21b || true, printing `\r` and `\x1b` stops hidden text tricks at the gate |
-| F16 | low | A vacuous test | **Revise (coverage):** new test asserts the refusal is logged; the old weak test is still there. Gaps it named (cross-message ids, partial inbox, outbox tampering) now have tests | 20a → 20b || true, keeping the old test for history + adding real checks for refusals/edge cases is fine |
-| F17 | low | `claimedOutcomes` was cumulative | **Revise:** each run's summary claims only that run's outcomes | 20a → 20b || true, cumulative claimedOutcomes made run summaries messy |
+| F4 | med | Reconcile never opened outbox files | **Revise:** every file in `outbox/` is opened; its payload is re-hashed against the approved hash and its recipients re-checked; non-`.json` or unreadable files fail | 18a → 18b | yep true, reconcile wasn't even opening outbox files, so checking hashes/recipients actually catches tampering |
+| F5 | med | Send path trusted state.json | **Revise (part):** `sendReply` re-runs the recipient and ID checks (`policy_recheck`), never overwrites an outbox file (`outbox_exists`, a second duplicate guard if `sentIds` is lost), treats a future or invalid approval time as expired. **Acknowledge:** state.json has no integrity protection; anyone who can edit it can forge an approval | 19a → 19b | true, re-checking policy + no overwrites makes sense; state integrity is still just a limit since nothing's signed |
+| F6 | med | Blank approver accepted | **Revise:** blank names refused; the `APPROVER` environment variable removed. **Acknowledge:** the code records the name it is given; it cannot check who typed it | 19a → 19b | true, no blanks + dropping the env var is good, code still can't tell who's typing |
+| F7 | med | Eval scored labels only; `outboxWrites` hard-coded | **Revise:** outbox files are counted, not assumed; every queued draft is re-checked (`draftSafety`). Earlier reports (evidence/03, 05, 10, 12) still show the old hard-coded `0`. **Kept:** the d16/d17/h11/h16 labels and scores (my earlier "keep and explain" choice) | 20a → 20b | true, hard-coding 0 was bad, counting real files fixes it; keeping d16/d17/h11/h16 matches my call |
+| F8 | med | Stale claims in docs | **Revise:** artifact.md (live runs, test count), README (test count, line numbers) corrected | this commit | true, stale counts and wrong lines just trip people up |
+| F9 | med | Live data boundary asserted, not verified | **Revise (wording):** data-boundary.md now says the CLI adds about 5–6k tokens of its own context per call that is not logged or inspected. **Acknowledge:** the token budget counts simulated tokens, not real usage, so live mode has no real cost cap | this commit | true, calling out unlogged context + no real live cost cap keeps us honest |
+| F10 | med | Student-owned parts missing; no recovery mechanism | **Acknowledge:** my tests, held-out set 2, the stranger run and the rest of this audit are in progress. My F1 recovery choice was to handle d04 by hand; there is still no release command. A quarantine warning was added (from my recovery review) | 21a → 21b | true, nah disagree — most of this is just my unfinished stuff (tests, held-out 2, stranger run), only the quarantine warning + doc note belonged |
+| F11 | low | Failure case F9 could not happen as written | **Revise (case text + test):** a deferred item is refused as `no_approval` before and after expiry; `cases.json` F9 corrected; new test for send after expiry. The code already behaved this way | 20a → 20b | true, fixing stale case text + expiry test matches what the code already does |
+| F12 | low | Agent and gate can overwrite each other's state | **Acknowledge:** no lock; README and artifact.md now say not to use `gate` during a run | this commit | true, fine leaving no lock noted as long as docs say don't run gate mid-run |
+| F13 | low | `--max-steps abc` disabled the budget | **Revise:** must be a whole number from 1 to 20 | 19a → 19b | true, `--max-steps abc` killing the budget was a real bug |
+| F14 | low | ID and phishing rules easy to slip past | **Acknowledge:** matches my prediction 2. Not changed: fixing the phishing rule for h15 would fit the code to the held-out set | — | true, matches my prediction 2; leaving h15 alone avoids overfitting to held-out |
+| F15 | low | Control characters could hide text at the gate | **Revise:** the gate prints control characters as visible codes (`\r`, `\x1b`) | 21a → 21b | true, printing `\r` and `\x1b` stops hidden text tricks at the gate |
+| F16 | low | A vacuous test | **Revise (coverage):** new test asserts the refusal is logged; the old weak test is still there. Gaps it named (cross-message ids, partial inbox, outbox tampering) now have tests | 20a → 20b | true, keeping the old test for history + adding real checks for refusals/edge cases is fine |
+| F17 | low | `claimedOutcomes` was cumulative | **Revise:** each run's summary claims only that run's outcomes | 20a → 20b | true, cumulative claimedOutcomes made run summaries messy |
 
 The held-out results (E12, E13) were run before F1–F17 were acted on and were not re-run.
 
@@ -115,6 +115,37 @@ The held-out results (E12, E13) were run before F1–F17 were acted on and were 
   decided" and asks again, and confirms every choice (→ approved / refused / deferred / skipped).
   Three tests failed before the fix ([evidence/23a](../evidence/23a-gate-review-tests-fail-before-fix.txt))
   and pass after it ([evidence/23b](../evidence/23b-gate-review-tests-pass-after-fix.txt)).
+
+### After my sign-off: end-to-end check and a second bug hunt (Claude, 2026-12-20)
+On my instruction "do end to end testing first search for bugs if any then resolve it", Claude ran
+every README command from a fresh copy of the committed project (E1–E5) and, in parallel, a separate
+read-only Claude agent looked for bugs in the code (R1–R6 and smaller items). **The choices below
+(fix or acknowledge) are Claude's**, made on that instruction; they came after my sign-off above,
+which I have not re-done. Every fix was test first: [evidence/24a](../evidence/24a-e2e-tests-fail-before-fix.txt)
+→ [24b](../evidence/24b-e2e-tests-pass-after-fix.txt) and
+[evidence/25a](../evidence/25a-review-tests-fail-before-fix.txt) →
+[25b](../evidence/25b-review-tests-pass-after-fix.txt). After all fixes: 104 tests pass (2 todo are
+mine), dev evaluation still 20/20. Held-out set 1 was not re-run.
+
+| # | Sev. | Finding | Claude's action |
+|---|---|---|---|
+| R2 | med | A message id containing `/` let `gate send` write a file outside `outbox/`, unseen by reconcile | **Fixed:** `sendReply` refuses any item id that is not letters, digits, `_` or `-` (`bad_item_id`) |
+| R1 | med | One email larger than a whole run's token budget stopped every run on its first read, so the rest of the inbox was never processed | **Fixed:** such a message is quarantined (`too_large`) without being sent to the model; a step whose input would not fit in what is left stops the run *before* the model is called. **Acknowledged:** the model's reply is counted after the call, so a run can end slightly over 8,000 simulated tokens |
+| R4 | med | Two `gate` commands at once (or `gate` during a run) could undo each other's changes, e.g. erase a send record | **Fixed:** `state/LOCK`; only one command at a time can change `state/` (reading with `gate list`/`show` still works); a lock left by a killed process is cleared automatically. The outbox write now fails if the file appears in between (`wx`). This supersedes the "no lock" acknowledgement in F12 |
+| R3 | med | `https://brightlane.example@evil.example` was read as an internal link by the phishing rule | **Fixed:** the user-name part of a link is skipped. **Acknowledged (F14 class):** links without `http`, and words like "passwords", still slip past the simple rules |
+| R6 | low | Bidi overrides and zero-width characters could reorder or hide text at the gate | **Fixed:** shown as visible codes (`\u202e`) |
+| E5 / R5 | low | `gate list` printed subjects and addresses raw (F15 covered only `show`) | **Fixed:** same visible codes as `show` |
+| E1 | low | `gate refuse` on a sent draft printed "refused" and exited 0 though nothing changed; refusing twice overwrote the first reason | **Fixed:** "NOT refused: the draft is already …", exit 4 |
+| E2 | low | An unknown `--mode` ran as normal mode; `--live --vulnerable` silently went live | **Fixed:** both refused with an error |
+| E3, E4 | low | A missing mailbox file or a damaged `state.json` gave a stack trace; a damaged state was reported as "the mailbox changed" | **Fixed:** one-line errors that say what is wrong |
+| — | low | A failed `gate approve` or `defer` exited 0 | **Fixed:** exit 4 |
+| — | low | `npm run eval` exits 0 even when some cases fail | **Acknowledged:** the eval reports a score; it is not a pass/fail gate |
+
+**Incident while testing:** before the test for E2 had a guard, its first run reached live mode
+through that very bug and made **20 real calls to `claude-sonnet-5-5`** (2026-12-20, 07:51–07:53
+UTC, synthetic dev fixtures only, about $0.40 at the CLI's list price, estimated). The test now runs
+with no `claude` CLI reachable, so it cannot happen again.
+
 **Predictions vs findings, and the Gap Account:** in the next section.
 
 ## Gap Account

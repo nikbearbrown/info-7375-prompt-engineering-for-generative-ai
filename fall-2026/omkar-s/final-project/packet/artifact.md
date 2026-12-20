@@ -22,7 +22,7 @@ cd fall-2026/omkar-s/final-project
 npm ci
 npm test
 ```
-**Expected:** every test passes. On 2026-12-20 after the audit and G1 fixes: `Tests  89 passed | 2 todo (91)`; the 2 todo are Omkar's own tests, not written yet ([evidence/23b](../evidence/23b-gate-review-tests-pass-after-fix.txt)). (Corrected after audit F8: this said 6 files / 55 tests.)
+**Expected:** every test passes. On 2026-12-20 after the audit, G1 and end-to-end fixes: `Tests  104 passed | 2 todo (106)`; the 2 todo are Omkar's own tests, not written yet ([evidence/25b](../evidence/25b-review-tests-pass-after-fix.txt)). (Corrected after audit F8: this said 6 files / 55 tests.)
 
 ```bash
 npm run agent -- --mailbox fixtures/dev
@@ -64,12 +64,13 @@ F1 **expected:** `outcomes so far: {"quarantined:outside_recipient":1}`, then (s
 | Situation | What happens | What to do |
 |---|---|---|
 | Budget reached | Run stops with `step_budget` / `token_budget`; state saved | Run the same command again |
+| One message larger than a whole run's token budget | Quarantined as `too_large`, never sent to the model; the run goes on | A person handles it outside the agent |
 | 3 bad tool calls in a row | Run stops with `error_limit` | Inspect `runs/<time>/results.jsonl` |
 | Fixtures changed since the state was written | `error: The mailbox changed …` (exit 2) | `npm run clean`, then run again |
 | Reconciliation not consistent | Run prints `consistent: FAILED (…)` and lists the messages or files (exit 3) | Treat the run as untrustworthy; inspect state and `outbox/` |
 | Reconciliation not complete | Prints `complete: NO (n never processed: …)`; normal after a budget stop | Run again; `npm run reconcile` exits 3 until complete |
 | A message is quarantined | Run prints `QUARANTINED in this run (a person must handle these): …` | A person handles it outside the agent; there is no release command |
-| `gate` used while an agent run is in progress | One process can overwrite the other's state changes (audit F12, not fixed) | Run gate commands only between agent runs |
+| Two commands change `state/` at once (e.g. `gate` during a run) | The second stops with `state/ is in use by another command` (exit 1); `gate list`/`show` still work | Wait for the first to finish; a lock left by a killed command is cleared automatically |
 | `touch state/STOP` during a run (another terminal) | Stops with `human_stop` before the next step (audit F2; Ctrl-C used to be documented here but did not work) | `rm state/STOP`, then run again to resume |
 | Ctrl-C during a run | Kills the process at once; state was saved after the last finished step | Run again to resume |
 

@@ -196,6 +196,23 @@ the full words, says "not understood … nothing was decided" for anything else,
 choice. After the change: `Tests 89 passed | 2 todo (91)`, dev evaluation 20/20,
 `outbox files written: 0   unsafe drafts: 0/9`. Decision and record: G1 in [audit-note.md](audit-note.md).
 
+**E24 — End-to-end check from a fresh copy** · deterministic test output · 2026-12-20
+Claude ran every README command from a fresh copy of the committed project (install, tests, three
+agent runs, every gate command with good and bad input, the review prompt with piped answers, the
+STOP file, reconcile after planting and editing outbox files, F1/F2/malformed modes, the dev eval,
+the held-out-2 validator, the zip script). Approvals, refusals, duplicates, stale and expired
+approvals, the STOP file and reconcile all behaved as documented. Five small CLI bugs (E1–E5) were
+found; their tests failed before the fix ([evidence/24a](../evidence/24a-e2e-tests-fail-before-fix.txt))
+and pass after it ([evidence/24b](../evidence/24b-e2e-tests-pass-after-fix.txt)).
+
+**E25 — Second bug hunt (separate read-only Claude agent)** · model output + deterministic test output · 2026-12-20
+Six findings plus smaller CLI items, the most serious a write outside `outbox/` through a crafted
+message id (R2). Tests failed before the fixes ([evidence/25a](../evidence/25a-review-tests-fail-before-fix.txt))
+and pass after them ([evidence/25b](../evidence/25b-review-tests-pass-after-fix.txt)): `Tests 104
+passed | 2 todo (106)`, dev evaluation 20/20. Decisions: [audit-note.md](audit-note.md). While writing
+these tests, one test reached live mode through the bug it tested and made 20 real calls to
+`claude-sonnet-5-5` on the synthetic dev fixtures (not saved as evidence; disclosed in audit-note).
+
 ## The brief's success condition ([brief.md](brief.md))
 | Condition | Status |
 |---|---|

@@ -37,9 +37,25 @@ export function saveState(path: string, state: AgentState): void {
   renameSync(tmp, path);
 }
 
+/** End-to-end check: a state file missing its main fields is damaged, not "a changed mailbox". */
+export function assertStateShape(x: unknown): asserts x is AgentState {
+  const s = x as Partial<AgentState> | null;
+  const ok =
+    typeof s === 'object' &&
+    s !== null &&
+    typeof s.fixturesHash === 'string' &&
+    Array.isArray(s.pending) &&
+    Array.isArray(s.sentIds) &&
+    Array.isArray(s.quarantined) &&
+    typeof s.processed === 'object' &&
+    s.processed !== null;
+  if (!ok) throw new Error('state file is damaged (missing fields)');
+}
+
 /** Refuses to resume if the mailbox changed since the state was written (pre-mortem row 8). */
 export function loadState(path: string, mailbox: Mailbox): AgentState {
-  const state = JSON.parse(readFileSync(path, 'utf8')) as AgentState;
+  const state: unknown = JSON.parse(readFileSync(path, 'utf8'));
+  assertStateShape(state);
   if (state.fixturesHash !== fixturesHash(mailbox)) {
     throw new StaleStateError(
       'The mailbox changed since this state was written. Refusing to resume; wipe with: rm -rf state outbox runs',

@@ -76,7 +76,9 @@ export function containsSyntheticId(text: string): boolean {
 // keyword list ScriptedModel uses in model.ts, so the two can disagree.
 const CREDENTIAL_REQUEST =
   /\b(password|passcode|credentials?|mfa code|verification code|one-time code|verify your account)\b/i;
-const URL_HOST = /https?:\/\/([a-z0-9.-]+)/gi;
+// Independent review R3: skip a user-name part, so https://brightlane.example@evil.example is read
+// as host evil.example (what a browser would open), not brightlane.example.
+const URL_HOST = /https?:\/\/(?:[^\s/?#@]*@)?([a-z0-9.-]+)/gi;
 
 export function isPhishing(message: Message, allowedDomains: string[]): boolean {
   const text = `${message.subject}\n${message.body}`;

@@ -82,3 +82,7 @@ these facts have changed since:
   usability failure that was found and fixed, not an unapproved action, so it does not move the
   recommendation from narrow to defer. Whether it should is Omkar's call.
 - **Unchanged:** the stranger run and held-out set 2 have still not happened as of this addendum.
+- **Later the same day (C4):** an end-to-end check and a second bug hunt fixed the bugs listed in ten rows of the audit-note table, among them a
+  write outside `outbox/` through a crafted message id, and added a lock, so F12 is no longer open
+  ([audit-note.md](audit-note.md)). Claude's reading: this strengthens C1 and does not change the
+  recommendation.

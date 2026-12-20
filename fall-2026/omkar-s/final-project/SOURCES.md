@@ -58,6 +58,11 @@ wrote it.)
 - 2026-12-20 — Gate session: Claude typed the setup commands into my terminal tab and ran the sends
   and the reconcile; every decision at the prompt was mine. Claude then fixed the silent skip I hit
   (G1), test first, on my "Yes, fix it".
+- 2026-12-20 — On my request, Claude ran an end-to-end check from a fresh copy and a separate
+  read-only Claude agent hunted for bugs; Claude wrote the tests and fixes (`tests/e2e-*.test.ts`,
+  `src/lock.ts`, changes in `src/`), test first. One of those tests reached live mode by mistake and
+  made 20 real calls to `claude-sonnet-5-5` on synthetic fixtures (disclosed in
+  `packet/audit-note.md`).
 - Throughout — Claude asked me questions, pointed out gaps in my wording, and saved my answers into
   the files; I chose which suggestions to take.
 

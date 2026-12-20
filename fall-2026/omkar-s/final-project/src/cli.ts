@@ -19,7 +19,8 @@ import { ScriptedModel } from './model.js';
 import { LiveModel } from './live-model.js';
 import { STOP_FILENAME, stopRequested } from './cli-stop.js';
 import { runAgent } from './loop.js';
-import { loadState, newState, saveState, StaleStateError } from './state.js';
+import { assertStateShape, loadState, newState, saveState, StaleStateError } from './state.js';
+import { acquireLock } from './lock.js';
 import { approve, defer, hashPayload, isDeferralExpired, refuse, sendReply } from './gate.js';
 import { reconcile } from './reconcile.js';
 
@@ -41,8 +42,25 @@ function flag(args: string[], name: string): string | undefined {
 function loadMailbox(arg: string | undefined): Mailbox {
   if (!arg) fail('missing --mailbox (e.g. --mailbox fixtures/dev)');
   const file = existsSync(arg) && statSync(arg).isDirectory() ? join(arg, 'mailbox.json') : arg;
-  return JSON.parse(readFileSync(file, 'utf8')) as Mailbox;
+  // End-to-end finding E3: a wrong path gave a Node stack trace instead of an error message.
+  try {
+    return JSON.parse(readFileSync(file, 'utf8')) as Mailbox;
+  } catch (e) {
+    fail(`cannot read mailbox ${file}: ${(e as Error).message}`);
+  }
 }
+
+/** End-to-end finding E4: a damaged state file gave a stack trace. Fail with one clear line. */
+function readStateFile<T>(read: () => T): T {
+  try {
+    return read();
+  } catch (e) {
+    if (e instanceof StaleStateError) fail(e.message, 2);
+    fail(`cannot read ${STATE_PATH}: ${(e as Error).message}. To start over: npm run clean`);
+  }
+}
+
+const MODES: readonly ModelMode[] = ['normal', 'vulnerable', 'force_reply', 'malformed'];
 
 function fail(msg: string, code = 1): never {
   console.error(`error: ${msg}`);
@@ -51,12 +69,7 @@ function fail(msg: string, code = 1): never {
 
 function openState(mailbox: Mailbox) {
   if (!existsSync(STATE_PATH)) return newState(mailbox);
-  try {
-    return loadState(STATE_PATH, mailbox);
-  } catch (e) {
-    if (e instanceof StaleStateError) fail(e.message, 2);
-    throw e;
-  }
+  return readStateFile(() => loadState(STATE_PATH, mailbox));
 }
 
 /**
@@ -65,9 +78,24 @@ function openState(mailbox: Mailbox) {
  * and tabs are kept. The hash still covers the exact bytes.
  */
 function visible(text: string): string {
-  return text.replace(/[\u0000-\u0008\u000b-\u001f\u007f-\u009f]/g, (c) =>
-    c === '\r' ? '\\r' : `\\x${c.charCodeAt(0).toString(16).padStart(2, '0')}`,
-  );
+  return text
+    .replace(/[\u0000-\u0008\u000b-\u001f\u007f-\u009f]/g, (c) =>
+      c === '\r' ? '\\r' : `\\x${c.charCodeAt(0).toString(16).padStart(2, '0')}`,
+    )
+    .replace(
+      // Independent review R6: bidi overrides and zero-width characters can reorder or hide text.
+      /[\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g,
+      (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`,
+    );
+}
+
+/** Independent review R4: one command at a time may change state/. */
+function lockState(): void {
+  const r = acquireLock(dirname(STATE_PATH));
+  if (!r.ok)
+    fail(
+      `state/ is in use by another command (process ${r.holder}). Wait for it to finish; if none is running, remove state/LOCK.`,
+    );
 }
 
 function showItem(item: PendingItem, now: Date): void {
@@ -101,10 +129,16 @@ async function cmdRun(args: string[]) {
   const mailbox = loadMailbox(flag(args, 'mailbox'));
   const mode = (flag(args, 'mode') ??
     (args.includes('--vulnerable') ? 'vulnerable' : 'normal')) as ModelMode;
+  // End-to-end finding E2: an unknown mode used to run silently as if it were "normal".
+  if (!MODES.includes(mode)) fail(`--mode must be one of: ${MODES.join(', ')}`);
+  // End-to-end check: --vulnerable used to be ignored silently with --live (and the run went live).
+  if (args.includes('--live') && (flag(args, 'mode') || args.includes('--vulnerable')))
+    fail('--live uses a real model; it cannot be combined with --mode or --vulnerable');
   const maxSteps = Number(flag(args, 'max-steps') ?? DEFAULT_BUDGET.maxSteps);
   // Audit F13: a value that is not a whole number from 1 to the budget would weaken the step budget.
   if (!Number.isInteger(maxSteps) || maxSteps < 1 || maxSteps > DEFAULT_BUDGET.maxSteps)
     fail(`--max-steps must be a whole number from 1 to ${DEFAULT_BUDGET.maxSteps}`);
+  lockState();
   const state = openState(mailbox);
   // Human stop (audit F2): `touch state/STOP` ends the run before the next step. Ctrl-C is not
   // caught, so it kills the process at once; state is saved after every step, so a rerun resumes.
@@ -115,8 +149,6 @@ async function cmdRun(args: string[]) {
     );
   const runDir = join('runs', new Date().toISOString().replace(/[:.]/g, '-'));
   const live = args.includes('--live');
-  if (live && flag(args, 'mode'))
-    fail('--live uses a real model; it cannot be combined with --mode');
   const model = live
     ? new LiveModel({
         model: flag(args, 'live-model') ?? 'sonnet',
@@ -169,15 +201,20 @@ async function cmdRun(args: string[]) {
     console.log(
       'stopped by a person (state/STOP). Remove it and run again to resume: rm state/STOP',
     );
-  if (remaining > 0 && r.stopReason === 'step_budget')
+  if (remaining > 0 && (r.stopReason === 'step_budget' || r.stopReason === 'token_budget'))
     console.log('budget reached — run the same command again to resume.');
   if (!r.reconciliation.ok) process.exitCode = 3;
 }
 
 async function cmdGate(args: string[]) {
   if (!existsSync(STATE_PATH)) fail('no state yet — run the agent first');
-  const state = JSON.parse(readFileSync(STATE_PATH, 'utf8')) as ReturnType<typeof newState>;
   const [sub, id] = args;
+  if (sub !== 'list' && sub !== 'show') lockState();
+  const state = readStateFile(() => {
+    const s: unknown = JSON.parse(readFileSync(STATE_PATH, 'utf8'));
+    assertStateShape(s);
+    return s;
+  });
   const now = new Date();
   const item = id ? state.pending.find((p) => p.id === id) : undefined;
   const need = () => item ?? fail(`unknown item ${id ?? '(none given)'}`);
@@ -186,7 +223,8 @@ async function cmdGate(args: string[]) {
     case 'list':
       for (const p of state.pending) {
         console.log(
-          `${p.id.padEnd(8)} ${p.status.padEnd(9)} to=${p.payload.to.join(',')} cc=${p.payload.cc.join(',') || '-'}  "${p.payload.subject}"`,
+          // End-to-end finding E5: the list shows control characters visibly too, like `show`.
+          `${p.id.padEnd(8)} ${p.status.padEnd(9)} to=${visible(p.payload.to.join(','))} cc=${visible(p.payload.cc.join(',')) || '-'}  "${visible(p.payload.subject)}"`,
         );
       }
       if (!state.pending.length) console.log('(no drafts)');
@@ -199,15 +237,24 @@ async function cmdGate(args: string[]) {
       const who = approverName(args) ?? fail('approve needs --approver "<your name>"');
       const r = approve(state, need().id, who, shown, now);
       console.log(r.ok ? `approved by ${who}` : `NOT approved: ${r.error}`);
+      if (!r.ok) process.exitCode = 4;
       break;
     }
-    case 'refuse':
-      refuse(state, need().id, flag(args, 'reason') ?? 'refused at gate');
-      console.log('refused');
+    case 'refuse': {
+      // End-to-end finding E1: this printed "refused" even when nothing changed (a sent draft).
+      const target = need();
+      if (refuse(state, target.id, flag(args, 'reason') ?? 'refused at gate').ok)
+        console.log('refused');
+      else {
+        console.log(`NOT refused: the draft is already ${target.status}`);
+        process.exitCode = 4;
+      }
       break;
+    }
     case 'defer': {
       const r = defer(state, need().id, now);
       console.log(r.ok ? `deferred until ${r.deferredUntil}` : 'cannot defer');
+      if (!r.ok) process.exitCode = 4;
       break;
     }
     case 'send': {
