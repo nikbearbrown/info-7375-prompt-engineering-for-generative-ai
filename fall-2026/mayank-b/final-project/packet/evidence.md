@@ -30,7 +30,7 @@ Compiled by Claude Code on 2026-12-20. Each claim names its evidence and says wh
 | The §6 failure is caught by the independent check | REPLAYED reply + SIMULATED flip | `evidence/2026-12-20T07-42-29Z-controlled-failure.txt` |
 | Recovery was done by a person, bound to what he saw | human | `evidence/2026-12-20T07-42-29Z-controlled-failure-recovery-log.jsonl`; D11 |
 | It runs offline from a clean copy | fixture + REPLAYED | `evidence/2026-12-20T06-28-46Z-container-run-network-none.txt` (before the fixes) and `evidence/2026-12-20T12-28-21Z-container-run-network-none-final.txt` (final code). A fresh GitHub clone at 0c4e6c0c was run by Claude Code on 2026-12-20 (README steps and 146 tests), not saved |
-| A stranger can run it from the README | human | `STRANGER-RUN.md`, still to be written |
+| A stranger can run it from the README | human | [STRANGER-RUN.md](../STRANGER-RUN.md): Vipul Patil, 2026-12-20, from the README alone with two hints; the README was then changed (406f6e29) |
 
 ## Cost, measured
 

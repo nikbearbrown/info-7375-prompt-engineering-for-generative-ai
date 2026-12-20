@@ -26,6 +26,8 @@ Compiled by Claude Code from `git log -- fall-2026/mayank-b/final-project` on 20
 | 9. Audit predictions, then an independent review | D12 | — | 82181da3, 7d8ce83b | `review/claude-review.md` |
 | 10. Verdicts on the review, then fixes | D14 | d9dbe71c | ad50d1b4 | `evidence/*-review-fix*`, `*-review-fixes-*` |
 | 11. Driver's seat, decision, brief, retention, cap | D15, D16 | test for $15 changed first | 8b46a414 | `evidence/*-dollar-cap-15-*` |
+| 12. Stranger run (Vipul Patil), then README changes from it | D6, STRANGER-RUN.md | — | 406f6e29, 8a4aa93b | [STRANGER-RUN.md](../STRANGER-RUN.md) |
+| 13. Final offline container run | — | — | d308eecc | `evidence/*-container-run-network-none-final.txt` |
 
 ## Where the plan changed
 
@@ -37,6 +39,5 @@ Compiled by Claude Code from `git log -- fall-2026/mayank-b/final-project` on 20
 
 ## Still to do (as of this file)
 
-- The stranger run by Vipul Patil, and `STRANGER-RUN.md` in Mayank's words (D6).
 - Mayank's sign-off, after he runs the checks himself.
 - The demo video (5 minutes or less, narrated by Mayank). Its file name and SHA-256 are recorded; the file itself is not committed.
