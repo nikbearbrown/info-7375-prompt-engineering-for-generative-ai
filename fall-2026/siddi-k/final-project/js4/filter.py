@@ -14,7 +14,7 @@ EXPERIENCE_RE = whole_word("experience")
 
 # The filter version the agent uses, in a supervised run (js4/run.py, js5/proposal.py) and in evaluation
 # (js5/evalset.py). One place, so a test can check the version the agent actually runs.
-CONFIG = "config/filter.v1.2.json"
+CONFIG = "config/filter.v1.3.json"   # v1.2 until D12 (2026-12-19)
 
 # Filter v1.2 (Siddi's decision after the JS5 evaluation set, evidence/evalset/siddi-set-2026-12-13/REPORT.md): an
 # experience requirement need not contain the word "experience" ("5+ years in an analytics engineering or data analyst
@@ -118,7 +118,7 @@ def evaluate(cfg: dict, posting: dict) -> dict:
     excl = first_hit(cfg["title_exclusions"], t)
     senior = re.search(cfg["seniority_regex"], t)
     years, years_sentence = years_required(sentences, bool(cfg.get("years_without_experience_word")))
-    place = posting_place(posting["location"], cfg.get("us_place_names", ()))
+    place = posting_place(posting["location"], cfg.get("us_place_names", ()), bool(cfg.get("location_code_before_note")))
     gates = {
         "G1_title_exclusion": {"passed": excl is None, "hit": excl},
         "G2_seniority": {"passed": senior is None, "hit": senior.group(1) if senior else None},

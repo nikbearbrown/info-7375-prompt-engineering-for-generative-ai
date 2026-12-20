@@ -23,10 +23,21 @@ US_COUNTRY_VALUES = {"united states", "united states of america", "us", "usa"}
 SPLIT_RE = re.compile(r";|\||/|(?<![a-z0-9])or(?![a-z0-9])")
 TRAILING_CODE_RE = re.compile(r",\s*([a-z]{2})\s*$")
 NORTH_AMERICA = whole_word("north america")
+# Filter v1.3 (Siddi, D12, after D07 "Boston, MA (hybrid, three days a week in the office)" failed G4): a note after
+# the place hid its state code from TRAILING_CODE_RE. The place is the text before the first note: an opening
+# bracket, a dash or middle dot with spaces around it, or a ZIP code. Used only when the config sets
+# "location_code_before_note": true, so v1.2 is unchanged.
+NOTE_RE = re.compile(r"\s*[(\[]|\s+[-\u2013\u2014\u00b7]\s+|\s+\d{5}(?:-\d{4})?(?!\d)")
 
 
-def part_place(part: str, us_place_names=()) -> str:
-    """One location part, by name only. `us_place_names` is empty in filter v1 (candidate v1.1 adds US cities)."""
+def place_before_note(p: str) -> str:
+    """"boston, ma (hybrid, ...)" -> "boston, ma"; "austin, tx - hybrid" -> "austin, tx"; no note -> unchanged."""
+    return NOTE_RE.split(p, maxsplit=1)[0].strip()
+
+
+def part_place(part: str, us_place_names=(), code_before_note=False) -> str:
+    """One location part, by name only. `us_place_names` is empty in filter v1 (candidate v1.1 adds US cities).
+    `code_before_note` (v1.3) also reads a state code that ends the place but is followed by a note."""
     p = part.strip().lower()
     if not p:
         return "unknown"
@@ -35,6 +46,10 @@ def part_place(part: str, us_place_names=()) -> str:
     m = TRAILING_CODE_RE.search(p)
     if m and m.group(1) in CODES:
         return "us"
+    if code_before_note:
+        m = TRAILING_CODE_RE.search(place_before_note(p))
+        if m and m.group(1) in CODES:
+            return "us"
     if any(whole_word(name).search(p) for name in STATES):
         return "us"
     if "remote" in p:
@@ -45,11 +60,12 @@ def part_place(part: str, us_place_names=()) -> str:
     return "not_us"          # a place the rule does not recognise as US is not guessed to be US
 
 
-def place_of(name: str, country, us_place_names=()) -> tuple[str, str]:
+def place_of(name: str, country, us_place_names=(), code_before_note=False) -> tuple[str, str]:
     """(place, the text that decided). A country field, when present, decides instead of the name."""
     if country:
         return ("us" if str(country).strip().lower() in US_COUNTRY_VALUES else "not_us"), f"country={country}"
-    places = [(part_place(part, us_place_names), part.strip()) for part in SPLIT_RE.split((name or "").lower())]
+    places = [(part_place(part, us_place_names, code_before_note), part.strip())
+              for part in SPLIT_RE.split((name or "").lower())]
     places = [x for x in places if x[1]] or [("unknown", "")]
     for want in ("us", "unknown"):
         for pl, part in places:
@@ -58,11 +74,11 @@ def place_of(name: str, country, us_place_names=()) -> tuple[str, str]:
     return "not_us", places[0][1]
 
 
-def posting_place(loc: dict, us_place_names=()) -> dict:
+def posting_place(loc: dict, us_place_names=(), code_before_note=False) -> dict:
     """Gate G4 for a collected posting: any US entry passes; else unknown if any entry is unknown; else not_us."""
     entries = [(loc.get("name") or "", loc.get("country"))] + [(o.get("name") or "", o.get("country"))
                                                               for o in (loc.get("other") or [])]
-    results = [(*place_of(n, c, us_place_names), n) for n, c in entries]
+    results = [(*place_of(n, c, us_place_names, code_before_note), n) for n, c in entries]
     for want in ("us", "unknown"):
         for pl, why, n in results:
             if pl == want:

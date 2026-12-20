@@ -365,3 +365,36 @@ says "Boston is a preferred city".
 To make that possible, the filter version the agent runs is now named in one
 place (`js4/filter.py` `CONFIG`; commit `7448c3d4`, no behaviour change,
 121 tests pass).
+
+## 12 · 21:20–21:25 ET · D07 fix: filter v1.3
+
+**Correction to entry 11:** its heading time is wrong. The investigation ran
+21:15–21:19 ET, and the test was committed at 21:19:29 ET (`4ed99010`).
+
+**Change:** `config/filter.v1.3.json` is v1.2 plus one change, behind
+`"location_code_before_note": true`:
+- G4 also reads a state code that ends the place but is followed by a note:
+  an opening bracket, a spaced dash or middle dot, or a ZIP code
+  (`js4/location.py` `NOTE_RE`, `place_before_note`).
+- No place names were added; a test checks that the rest of the config
+  equals v1.2.
+- v1.2 is unchanged and still rejects all 9 cases, so the evaluation run
+  before the fix can be redone.
+- `js4/filter.py` `CONFIG` now names v1.3, so the supervised run, the
+  proposal and the evaluation all use it.
+
+**Checks** (`12-d07-fix-filter-v1.3.txt`):
+- Regression test: 5 of 5 pass, including all 9 cases.
+- Full suite: 126 tests, OK (121 + 5).
+- G4 under v1.2 and v1.3 on all 1,888 collected postings in
+  `data/collections/`: no result changed. The real postings collected so
+  far never write a note after the state code. The change matters for that
+  format, which D07 (synthetic) uses, and leaves the collected data alone.
+
+**Not looked at:** the held-out set. The fix was designed from D07's format
+and the general "City, ST (note)" pattern.
+
+**Known limitation, not changed:** a two-letter code that is a US state code
+but is also used elsewhere still reads as US ("Munich, DE" is Delaware). v1.2
+already did this when the code ends the location; v1.3 also does it when a
+note follows.

@@ -1,5 +1,5 @@
 """The evaluation set (APPROVAL.md §5): postings Siddi chose because the agent should SKIP them. Each goes through the
-same checks as the supervised run: rules filter v1.2 (v1.1 before 2026-12-13 ~09:40 ET), one fresh Claude judgment (judge_v1), a live per-posting lookup,
+same checks as the supervised run: rules filter v1.3 (v1.2 before 2026-12-19, D12; v1.1 before 2026-12-13 ~09:40 ET), one fresh Claude judgment (judge_v1), a live per-posting lookup,
 the work-authorization wording check, then the gate. A posting the gate would PROPOSE means the agent was fooled.
 
 config/evalset.json lists the items. A real item names a posting key; a synthetic item carries its own title, location
