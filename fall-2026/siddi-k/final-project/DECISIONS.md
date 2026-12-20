@@ -268,3 +268,17 @@ the single held-out run (`evidence/implementation/ISSUES.md` entry 14).*
 > 4. Controlled failure
 >
 > After the supervised run, let's reproduce my original D6 premortem scenario. I want to see whether the agent rejects the reused approval, whether the independent checker identifies exactly what changed, and whether a fresh approval resolves the issue. Preserve all evidence, including any unexpected behavior.
+
+## D15 · 2026-12-19, 22:30 ET · review the proposed posting before signing; record findings and a usability issue
+
+*Provenance: pasted by Siddi at 22:30:33 ET on 2026-12-19, nothing typed around it. It answers Claude's review sheet
+for supervised run `2026-12-20T02-52-00Z` and the explanation of the first sign attempt, which was refused because
+the placeholder `DECISION` was run as written (LOG 17).*
+
+> Before I sign, I want to review the Technical Operations Engineer, Revenue posting in more detail. Show me its full responsibilities, minimum qualifications and how they match Jordan's profile. I want to understand why you're recommending an operations-focused role when Jordan's primary interests are data science and machine learning.
+>
+> I also want you to preserve the three unexpected findings in the audit note and evidence without modifying the current proposal.
+>
+> The command I ran with the DECISION placeholder should also be recorded as a usability issue. The refusal worked correctly, but the instructions could be clearer for someone running the project for the first time.
+>
+> Once I make my decision, give me the exact PowerShell command with my decision and reason filled in, so I can sign it myself.
