@@ -1,0 +1,97 @@
+# Day 1 and Day 2 re-checked with the code after the review fixes (2026-11-30 18:09 EST); read-only: nothing in the runs or the notes was changed
+
+# recheck of runs/20261130-day1-SEEDED with the code at this commit
+A E2: holds
+A E3: holds
+A E4: holds
+A E5: holds
+A E6: holds
+A E7: holds
+A E8: holds
+A E9: holds
+A greenhouse:klaviyo:7696724003#still_listed: recorded not-checked, now not-checked
+A greenhouse:klaviyo:7696724003#new: recorded verified, now verified
+A greenhouse:klaviyo:7696724003#location: recorded verified, now verified
+A greenhouse:klaviyo:7696724003#sponsorship: recorded verified, now verified
+A greenhouse:klaviyo:7696724003#pay: recorded verified, now verified
+A greenhouse:klaviyo:8041054003#still_listed: recorded not-checked, now not-checked
+A greenhouse:klaviyo:8041054003#new: recorded verified, now verified
+A greenhouse:klaviyo:8041054003#location: recorded verified, now verified
+A greenhouse:klaviyo:8041054003#sponsorship: recorded verified, now verified
+A greenhouse:klaviyo:8041054003#pay: recorded verified, now verified
+A greenhouse:klaviyo:8199437003#still_listed: recorded not-checked, now not-checked
+A greenhouse:klaviyo:8199437003#new: recorded verified, now verified
+A greenhouse:klaviyo:8199437003#location: recorded verified, now verified
+A greenhouse:klaviyo:8199437003#sponsorship: recorded verified, now verified
+A greenhouse:klaviyo:8199437003#pay: recorded verified, now verified
+A greenhouse:klaviyo:7792539003#still_listed: recorded not-checked, now not-checked
+A greenhouse:klaviyo:7792539003#new: recorded verified, now verified
+A greenhouse:klaviyo:7792539003#location: recorded verified, now verified
+A greenhouse:klaviyo:7792539003#sponsorship: recorded verified, now verified
+A greenhouse:klaviyo:7792539003#pay: recorded verified, now verified
+B E2: holds
+B E3: holds
+B E4: holds
+B E5: holds
+B E6: holds
+B E7: holds
+B E8: holds
+B E9: holds
+B ashby:linear:0c7c2e26-0a98-42cf-a47c-9a3999fb513b#still_listed: recorded not-checked, now not-checked
+B ashby:linear:0c7c2e26-0a98-42cf-a47c-9a3999fb513b#new: recorded verified, now verified
+B ashby:linear:0c7c2e26-0a98-42cf-a47c-9a3999fb513b#location: recorded failed, now failed
+B ashby:linear:0c7c2e26-0a98-42cf-a47c-9a3999fb513b#sponsorship: recorded verified, now verified
+B ashby:linear:0c7c2e26-0a98-42cf-a47c-9a3999fb513b#pay: recorded verified, now verified
+check-report: passed
+
+# recheck of runs/20261130-day2-LIVE with the code at this commit
+A E2: holds
+A E3: holds
+A E4: holds
+A E5: holds
+A E6: holds
+A E7: holds
+A E8: holds
+A E9: holds
+A greenhouse:klaviyo:7696724003#still_listed: recorded verified, now verified
+A greenhouse:klaviyo:7696724003#new: recorded verified, now verified
+A greenhouse:klaviyo:7696724003#location: recorded verified, now verified
+A greenhouse:klaviyo:7696724003#sponsorship: recorded verified, now verified
+A greenhouse:klaviyo:7696724003#pay: recorded verified, now verified
+A greenhouse:klaviyo:8041054003#still_listed: recorded verified, now verified
+A greenhouse:klaviyo:8041054003#new: recorded verified, now verified
+A greenhouse:klaviyo:8041054003#location: recorded verified, now verified
+A greenhouse:klaviyo:8041054003#sponsorship: recorded verified, now verified
+A greenhouse:klaviyo:8041054003#pay: recorded verified, now verified
+A greenhouse:klaviyo:8199437003#still_listed: recorded verified, now verified
+A greenhouse:klaviyo:8199437003#new: recorded verified, now verified
+A greenhouse:klaviyo:8199437003#location: recorded verified, now verified
+A greenhouse:klaviyo:8199437003#sponsorship: recorded verified, now verified
+A greenhouse:klaviyo:8199437003#pay: recorded verified, now verified
+A greenhouse:klaviyo:7792539003#still_listed: recorded verified, now verified
+A greenhouse:klaviyo:7792539003#new: recorded verified, now verified
+A greenhouse:klaviyo:7792539003#location: recorded verified, now verified
+A greenhouse:klaviyo:7792539003#sponsorship: recorded verified, now verified
+A greenhouse:klaviyo:7792539003#pay: recorded verified, now verified
+B E2: holds
+B E3: holds
+B E4: holds
+B E5: holds
+B E6: holds
+B E7: holds
+B E8: holds
+B E9: holds
+B ashby:linear:0c7c2e26-0a98-42cf-a47c-9a3999fb513b#still_listed: recorded not-checked, now not-checked
+B ashby:linear:0c7c2e26-0a98-42cf-a47c-9a3999fb513b#new: recorded verified, now verified
+B ashby:linear:0c7c2e26-0a98-42cf-a47c-9a3999fb513b#location: recorded failed, now failed
+B ashby:linear:0c7c2e26-0a98-42cf-a47c-9a3999fb513b#sponsorship: recorded verified, now verified
+B ashby:linear:0c7c2e26-0a98-42cf-a47c-9a3999fb513b#pay: recorded verified, now verified
+check-report: passed
+
+$ python3 -m js4 notes verify   # the real notes, with the parent-diff and attempt-hash checks
+5 versions in runs/memory: chain and labels OK
+
+$ python3 -m js4 notes verify --memory <the T2 scratch notes>
+3 versions in runs/premortem-T2-20261130T222918Z/memory: PROBLEMS
+  v0002: 304 facts differ from v0001 but are not in its changed list (a lost or silent update), e.g. ['boards/klaviyo', 'boards/oscar', 'postings/greenhouse:klaviyo:7559750003']
+  v0002: drops 2 source labels its parent had

@@ -1,0 +1,70 @@
+# JS5 tests run before any js5/ code existed
+# 2026-12-13 03:04:50 EST, commit 0e8e8f5a + the uncommitted test files
+# command: python3 -m unittest tests.test_js5_gate_predictions tests.test_js5_gate_more tests.test_js5_stage tests.test_js5_evalset tests.test_js5_register
+# ls js5: ls: js5: No such file or directory
+EEEEE
+======================================================================
+ERROR: test_js5_gate_predictions (unittest.loader._FailedTest.test_js5_gate_predictions)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_js5_gate_predictions
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "/Users/shreyashyadav/Project Shrey/info7375/course-js5/fall-2026/shreyash-y/js5-gate-register-run/tests/test_js5_gate_predictions.py", line 19, in <module>
+    from js5 import gate, proposal
+ModuleNotFoundError: No module named 'js5'
+
+
+======================================================================
+ERROR: test_js5_gate_more (unittest.loader._FailedTest.test_js5_gate_more)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_js5_gate_more
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "/Users/shreyashyadav/Project Shrey/info7375/course-js5/fall-2026/shreyash-y/js5-gate-register-run/tests/test_js5_gate_more.py", line 12, in <module>
+    from js5 import gate, proposal
+ModuleNotFoundError: No module named 'js5'
+
+
+======================================================================
+ERROR: test_js5_stage (unittest.loader._FailedTest.test_js5_stage)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_js5_stage
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "/Users/shreyashyadav/Project Shrey/info7375/course-js5/fall-2026/shreyash-y/js5-gate-register-run/tests/test_js5_stage.py", line 7, in <module>
+    from js5 import stage
+ModuleNotFoundError: No module named 'js5'
+
+
+======================================================================
+ERROR: test_js5_evalset (unittest.loader._FailedTest.test_js5_evalset)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_js5_evalset
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "/Users/shreyashyadav/Project Shrey/info7375/course-js5/fall-2026/shreyash-y/js5-gate-register-run/tests/test_js5_evalset.py", line 11, in <module>
+    from js5 import evalset
+ModuleNotFoundError: No module named 'js5'
+
+
+======================================================================
+ERROR: test_js5_register (unittest.loader._FailedTest.test_js5_register)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_js5_register
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "/Users/shreyashyadav/Project Shrey/info7375/course-js5/fall-2026/shreyash-y/js5-gate-register-run/tests/test_js5_register.py", line 15, in <module>
+    from js5 import gate, register, retention
+ModuleNotFoundError: No module named 'js5'
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+FAILED (errors=5)
+# exit code: 1

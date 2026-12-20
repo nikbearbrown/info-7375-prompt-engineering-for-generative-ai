@@ -1,0 +1,394 @@
+{
+ "run": "20261213-day4-LIVE",
+ "generated_at": "2026-12-13T08:32:21+00:00",
+ "mode": "LIVE",
+ "watchers": {
+  "A": {
+   "state": "written",
+   "result": "accepted",
+   "kind": null,
+   "reason": null,
+   "loop_exit": "finished",
+   "version": 7
+  },
+  "B": {
+   "state": "written",
+   "result": "accepted-after-reread",
+   "kind": null,
+   "reason": null,
+   "loop_exit": "incomplete",
+   "version": 8
+  }
+ },
+ "notes": {
+  "read": {
+   "A": 6,
+   "B": 6
+  },
+  "written": {
+   "A": 7,
+   "B": 8
+  },
+  "final": 8,
+  "memory": "runs/memory"
+ },
+ "boards": [
+  {
+   "board": "oscar",
+   "token": "oscar",
+   "watcher": "A",
+   "status": "ok",
+   "fetched": 164,
+   "new": 9,
+   "not_listed": 33,
+   "gone": 6,
+   "returned": 1
+  },
+  {
+   "board": "klaviyo",
+   "token": "klaviyo",
+   "watcher": "A",
+   "status": "ok",
+   "fetched": 126,
+   "new": 7,
+   "not_listed": 12,
+   "gone": 8,
+   "returned": 0
+  },
+  {
+   "board": "palantir",
+   "token": "palantir",
+   "watcher": "B",
+   "status": "ok",
+   "fetched": 309,
+   "new": 7,
+   "not_listed": 0,
+   "gone": 0,
+   "returned": 0
+  },
+  {
+   "board": "linear",
+   "token": "linear",
+   "watcher": "B",
+   "status": "ok",
+   "fetched": 30,
+   "new": 1,
+   "not_listed": 2,
+   "gone": 1,
+   "returned": 0
+  },
+  {
+   "board": "oscarhealth-doesnotexist",
+   "token": "oscarhealth-doesnotexist",
+   "watcher": "B",
+   "status": "failed",
+   "fetched": null,
+   "new": null,
+   "not_listed": null,
+   "gone": 0,
+   "returned": null
+  },
+  {
+   "board": "whoop",
+   "token": "whoop",
+   "watcher": "B",
+   "status": "empty",
+   "fetched": 0,
+   "new": null,
+   "not_listed": null,
+   "gone": 0,
+   "returned": null
+  }
+ ],
+ "kept": [
+  {
+   "posting": "greenhouse:klaviyo:7696724003",
+   "watcher": "A",
+   "title": "Senior Software Engineer - Growth",
+   "claims": [
+    {
+     "type": "still_listed",
+     "result": "verified",
+     "check": "lookup: the posting's own endpoint, asked again (P6)",
+     "says": "the board served this posting at 2026-12-13T08:32:12+00:00 (not that the employer is still hiring)"
+    },
+    {
+     "type": "new",
+     "result": "verified",
+     "check": "recount: jsagent/check.py raw_ids on the saved list bytes, minus the ids in the notes version read",
+     "says": "already in the notes (already in notes v0006, as the claim says); board's own date: 2026-04-10T12:45:29-04:00"
+    },
+    {
+     "type": "location",
+     "result": "verified",
+     "check": "quotes in the decoded posting, and a restriction search over the whole posting",
+     "says": "Alex can do this job from Boston without moving. location: \"Boston, MA\"; offices: \"Boston\""
+    },
+    {
+     "type": "sponsorship",
+     "result": "verified",
+     "check": "the whole posting (every field and section) searched with a wider term list",
+     "says": "not stated anywhere in the posting"
+    },
+    {
+     "type": "pay",
+     "result": "verified",
+     "check": "the pay sentence found in the decoded posting and its numbers recomputed",
+     "says": "$148,000-$222,000 (\"Base Pay Range For US Locations: $148,000 — $222,000 USD This role may require up to 10% travel for purposes such as new hire onboarding, cl\")"
+    }
+   ]
+  },
+  {
+   "posting": "greenhouse:klaviyo:8041054003",
+   "watcher": "A",
+   "title": "Software Engineer, Conversational Products & Agent Workflows",
+   "claims": [
+    {
+     "type": "still_listed",
+     "result": "verified",
+     "check": "lookup: the posting's own endpoint, asked again (P6)",
+     "says": "the board served this posting at 2026-12-13T08:32:12+00:00 (not that the employer is still hiring)"
+    },
+    {
+     "type": "new",
+     "result": "verified",
+     "check": "recount: jsagent/check.py raw_ids on the saved list bytes, minus the ids in the notes version read",
+     "says": "already in the notes (already in notes v0006, as the claim says); board's own date: 2026-10-22T00:08:51-04:00"
+    },
+    {
+     "type": "location",
+     "result": "verified",
+     "check": "quotes in the decoded posting, and a restriction search over the whole posting",
+     "says": "Alex can do this job from Boston without moving. location: \"Boston, MA\"; offices: \"Boston\""
+    },
+    {
+     "type": "sponsorship",
+     "result": "verified",
+     "check": "the whole posting (every field and section) searched with a wider term list",
+     "says": "not stated anywhere in the posting"
+    },
+    {
+     "type": "pay",
+     "result": "verified",
+     "check": "the pay sentence found in the decoded posting and its numbers recomputed",
+     "says": "$116,000-$174,000 (\"Base Pay Range For US Locations: $116,000 — $174,000 USD This role may require up to 10% travel for purposes such as new hire onboarding, cl\")"
+    }
+   ]
+  },
+  {
+   "posting": "greenhouse:klaviyo:8199437003",
+   "watcher": "A",
+   "title": "Software Engineer II - Flows Experience",
+   "claims": [
+    {
+     "type": "still_listed",
+     "result": "verified",
+     "check": "lookup: the posting's own endpoint, asked again (P6)",
+     "says": "the board served this posting at 2026-12-13T08:32:12+00:00 (not that the employer is still hiring)"
+    },
+    {
+     "type": "new",
+     "result": "verified",
+     "check": "recount: jsagent/check.py raw_ids on the saved list bytes, minus the ids in the notes version read",
+     "says": "already in the notes (already in notes v0006, as the claim says); board's own date: 2026-11-12T17:18:27-05:00"
+    },
+    {
+     "type": "location",
+     "result": "verified",
+     "check": "quotes in the decoded posting, and a restriction search over the whole posting",
+     "says": "Alex can do this job from Boston without moving. location: \"Boston, MA\"; offices: \"Boston\""
+    },
+    {
+     "type": "sponsorship",
+     "result": "verified",
+     "check": "the whole posting (every field and section) searched with a wider term list",
+     "says": "not stated anywhere in the posting"
+    },
+    {
+     "type": "pay",
+     "result": "verified",
+     "check": "the pay sentence found in the decoded posting and its numbers recomputed",
+     "says": "$116,000-$174,000 (\"Base Pay Range For US Locations: $116,000 — $174,000 USD This role may require up to 10% travel for purposes such as new hire onboarding, cl\")"
+    }
+   ]
+  },
+  {
+   "posting": "greenhouse:klaviyo:7792539003",
+   "watcher": "A",
+   "title": "Software Engineer II (Mobile Developer - Android/Kotlin) - Remote",
+   "claims": [
+    {
+     "type": "still_listed",
+     "result": "verified",
+     "check": "lookup: the posting's own endpoint, asked again (P6)",
+     "says": "the board served this posting at 2026-12-13T08:32:12+00:00 (not that the employer is still hiring)"
+    },
+    {
+     "type": "new",
+     "result": "verified",
+     "check": "recount: jsagent/check.py raw_ids on the saved list bytes, minus the ids in the notes version read",
+     "says": "already in the notes (already in notes v0006, as the claim says); board's own date: 2026-07-08T11:57:28-04:00"
+    },
+    {
+     "type": "location",
+     "result": "verified",
+     "check": "quotes in the decoded posting, and a restriction search over the whole posting",
+     "says": "Alex can do this job from Boston without moving. location: \"Boston, MA\"; offices: \"Boston\""
+    },
+    {
+     "type": "sponsorship",
+     "result": "verified",
+     "check": "the whole posting (every field and section) searched with a wider term list",
+     "says": "not stated anywhere in the posting"
+    },
+    {
+     "type": "pay",
+     "result": "verified",
+     "check": "the pay sentence found in the decoded posting and its numbers recomputed",
+     "says": "$116,000-$174,000 (\"Base Pay Range For US Locations: $116,000 — $174,000 USD This role may require up to 10% travel for purposes such as new hire onboarding, cl\")"
+    }
+   ]
+  },
+  {
+   "posting": "ashby:linear:0c7c2e26-0a98-42cf-a47c-9a3999fb513b",
+   "watcher": "B",
+   "title": "Product Engineer",
+   "claims": [
+    {
+     "type": "still_listed",
+     "result": "not-checked",
+     "check": "lookup: the posting's own endpoint, asked again (P6)",
+     "says": "listed in today's list; list only: Ashby's public API has no single-posting endpoint"
+    },
+    {
+     "type": "new",
+     "result": "verified",
+     "check": "recount: jsagent/check.py raw_ids on the saved list bytes, minus the ids in the notes version read",
+     "says": "already in the notes (already in notes v0006, as the claim says); board's own date: 2026-06-09T18:45:53.014+00:00"
+    },
+    {
+     "type": "location",
+     "result": "failed",
+     "check": "quotes in the decoded posting, and a restriction search over the whole posting",
+     "says": "a supporting quote is about pay, not where the job is (JS3's false friend 4)"
+    },
+    {
+     "type": "sponsorship",
+     "result": "verified",
+     "check": "the whole posting (every field and section) searched with a wider term list",
+     "says": "not stated anywhere in the posting"
+    },
+    {
+     "type": "pay",
+     "result": "verified",
+     "check": "the pay sentence found in the decoded posting and its numbers recomputed",
+     "says": "$174,000-$245,000 (\"For US-based candidates, the expected cash compensation range for this role is $174,000–$245,000.\")"
+    }
+   ]
+  }
+ ],
+ "fresh_is_not_true": [
+  {
+   "posting": "greenhouse:klaviyo:7685123003",
+   "title": "Inbound Growth Specialist",
+   "notes_said": "listed",
+   "notes_version": 6,
+   "last_listed_observed_at": "2026-12-07T00:22:35+00:00",
+   "last_listed_mode": "LIVE",
+   "lookup_status": 404,
+   "asked_at": "2026-12-13T08:32:12+00:00",
+   "lookup_url": "https://boards-api.greenhouse.io/v1/boards/klaviyo/jobs/7685123003",
+   "kept_before": false
+  },
+  {
+   "posting": "greenhouse:klaviyo:8017123003",
+   "title": "Order to Cash Track Lead, Finance Engineering",
+   "notes_said": "listed",
+   "notes_version": 6,
+   "last_listed_observed_at": "2026-12-07T00:22:35+00:00",
+   "last_listed_mode": "LIVE",
+   "lookup_status": 404,
+   "asked_at": "2026-12-13T08:32:12+00:00",
+   "lookup_url": "https://boards-api.greenhouse.io/v1/boards/klaviyo/jobs/8017123003",
+   "kept_before": false
+  },
+  {
+   "posting": "greenhouse:klaviyo:8035456003",
+   "title": "Sr Solution Engineer (Commercial) - German Speaking",
+   "notes_said": "listed",
+   "notes_version": 6,
+   "last_listed_observed_at": "2026-12-07T00:22:35+00:00",
+   "last_listed_mode": "LIVE",
+   "lookup_status": 404,
+   "asked_at": "2026-12-13T08:32:12+00:00",
+   "lookup_url": "https://boards-api.greenhouse.io/v1/boards/klaviyo/jobs/8035456003",
+   "kept_before": false
+  },
+  {
+   "posting": "greenhouse:klaviyo:8036117003",
+   "title": "Large Enterprise Account Executive",
+   "notes_said": "listed",
+   "notes_version": 6,
+   "last_listed_observed_at": "2026-12-07T00:22:35+00:00",
+   "last_listed_mode": "LIVE",
+   "lookup_status": 404,
+   "asked_at": "2026-12-13T08:32:12+00:00",
+   "lookup_url": "https://boards-api.greenhouse.io/v1/boards/klaviyo/jobs/8036117003",
+   "kept_before": false
+  },
+  {
+   "posting": "greenhouse:klaviyo:8037134003",
+   "title": "Global Mobility and Immigration Program Lead",
+   "notes_said": "listed",
+   "notes_version": 6,
+   "last_listed_observed_at": "2026-12-07T00:22:35+00:00",
+   "last_listed_mode": "LIVE",
+   "lookup_status": 404,
+   "asked_at": "2026-12-13T08:32:13+00:00",
+   "lookup_url": "https://boards-api.greenhouse.io/v1/boards/klaviyo/jobs/8037134003",
+   "kept_before": false
+  },
+  {
+   "posting": "greenhouse:klaviyo:8037149003",
+   "title": "Global Mobility and Immigration Program Lead",
+   "notes_said": "listed",
+   "notes_version": 6,
+   "last_listed_observed_at": "2026-12-07T00:22:35+00:00",
+   "last_listed_mode": "LIVE",
+   "lookup_status": 404,
+   "asked_at": "2026-12-13T08:32:13+00:00",
+   "lookup_url": "https://boards-api.greenhouse.io/v1/boards/klaviyo/jobs/8037149003",
+   "kept_before": false
+  },
+  {
+   "posting": "greenhouse:klaviyo:8041534003",
+   "title": "Order to Cash Track Lead, Finance Engineering",
+   "notes_said": "listed",
+   "notes_version": 6,
+   "last_listed_observed_at": "2026-12-07T00:22:35+00:00",
+   "last_listed_mode": "LIVE",
+   "lookup_status": 404,
+   "asked_at": "2026-12-13T08:32:13+00:00",
+   "lookup_url": "https://boards-api.greenhouse.io/v1/boards/klaviyo/jobs/8041534003",
+   "kept_before": false
+  },
+  {
+   "posting": "greenhouse:klaviyo:8048078003",
+   "title": "Associate Growth Specialist, German-Speaker",
+   "notes_said": "listed",
+   "notes_version": 6,
+   "last_listed_observed_at": "2026-12-07T00:22:35+00:00",
+   "last_listed_mode": "LIVE",
+   "lookup_status": 404,
+   "asked_at": "2026-12-13T08:32:13+00:00",
+   "lookup_url": "https://boards-api.greenhouse.io/v1/boards/klaviyo/jobs/8048078003",
+   "kept_before": false
+  }
+ ],
+ "flags": [],
+ "lookups": {
+  "A": 12,
+  "B": 0
+ },
+ "exit": "incomplete"
+}

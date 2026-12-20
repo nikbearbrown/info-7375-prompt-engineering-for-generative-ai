@@ -1,0 +1,8 @@
+{"event": "start", "at": "2026-12-07T00:22:35+00:00", "run_id": "20261206-day3-LIVE-A", "budgets": {"max_boards": 2, "max_requests": 4, "max_seconds": 120}, "boards": ["oscar", "klaviyo"], "previous_state_sequence": 0}
+{"event": "request", "at": "2026-12-07T00:22:35+00:00", "board": "oscar", "url": "https://boards-api.greenhouse.io/v1/boards/oscar/jobs?content=true", "attempt": 1}
+{"event": "response", "at": "2026-12-07T00:22:35+00:00", "board": "oscar", "status": 200, "bytes": 1908704, "sha256": "a16aa41d61800e66a084b71d47d6b981e1113c67da653363fdce404af94828f4", "raw_file": "runs/20261206-day3-LIVE/A/collect/20261206-day3-LIVE-A/raw/greenhouse-oscar-attempt1.json"}
+{"event": "board", "at": "2026-12-07T00:22:35+00:00", "board": "oscar", "status": "ok", "fetched": 181, "new": 0, "baseline": true, "meta_total": 181}
+{"event": "request", "at": "2026-12-07T00:22:35+00:00", "board": "klaviyo", "url": "https://boards-api.greenhouse.io/v1/boards/klaviyo/jobs?content=true", "attempt": 1}
+{"event": "response", "at": "2026-12-07T00:22:35+00:00", "board": "klaviyo", "status": 200, "bytes": 2431176, "sha256": "16e85b9a7b63d315654bfc8d976ba63650b901d1f8ab6c5314ce53fc8866ec12", "raw_file": "runs/20261206-day3-LIVE/A/collect/20261206-day3-LIVE-A/raw/greenhouse-klaviyo-attempt1.json"}
+{"event": "board", "at": "2026-12-07T00:22:35+00:00", "board": "klaviyo", "status": "ok", "fetched": 131, "new": 0, "baseline": true, "meta_total": 131}
+{"event": "exit", "at": "2026-12-07T00:22:35+00:00", "exit": "finished", "requests": 2, "seconds": 0.62, "needs_review": []}
