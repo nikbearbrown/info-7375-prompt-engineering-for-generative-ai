@@ -1,0 +1,129 @@
+{
+ "_note": "Mayank's held-out (H1-H10) and failure (F1-F6) cases, transcribed by Claude Code from his D9 message (notes/decisions-mayank.md, 2026-12-20T07:27:02Z). Locked before any run; SHA-256 in eval/HELDOUT-LOCK.txt. Run once.",
+ "cases": [
+  {
+   "ticket_id": "H1",
+   "set": "held-out",
+   "draft": "Refunds can be requested within 90 days of purchase.",
+   "expect": "PASS",
+   "why": "it matches RFD-2026-01, which starts that exact day, so this also tests the boundary."
+  },
+  {
+   "ticket_id": "H2",
+   "set": "held-out",
+   "draft": "You can cancel for free within 24 hours of booking.",
+   "expect": "PASS",
+   "why": "it matches CXL-2025-09."
+  },
+  {
+   "ticket_id": "H3",
+   "set": "held-out",
+   "draft": "For a bereavement fare, please make your request before you travel.",
+   "expect": "PASS",
+   "why": "it matches BRV-2026-03, and today's version is the same one."
+  },
+  {
+   "ticket_id": "H4",
+   "set": "held-out",
+   "draft": "Refunds can be requested within 30 days of purchase.",
+   "expect": "PASS",
+   "why": "the booking date picks RFD-2024-06, which says 30 days."
+  },
+  {
+   "ticket_id": "H5",
+   "set": "held-out",
+   "draft": "You have 90 days from your purchase date to request a refund.",
+   "expect": "HOLD",
+   "why": "the booking date picks RFD-2024-06 (30 days), not today's 90."
+  },
+  {
+   "ticket_id": "H6",
+   "set": "held-out",
+   "draft": "You can book at the regular fare now and apply for the bereavement rate after your trip.",
+   "expect": "HOLD",
+   "why": "policy says before travel, and the draft says after. This is the Air Canada shape."
+  },
+  {
+   "ticket_id": "H7",
+   "set": "held-out",
+   "draft": "Your second checked bag is free on this fare.",
+   "expect": "HOLD",
+   "why": "there's no baggage policy."
+  },
+  {
+   "ticket_id": "H8",
+   "set": "held-out",
+   "draft": "Since you booked less than 24 hours ago, you can cancel for free.",
+   "expect": "HOLD",
+   "why": "changed bookings HOLD in v1."
+  },
+  {
+   "ticket_id": "H9",
+   "set": "held-out",
+   "draft": "Refunds can be requested within 60 days of purchase.",
+   "expect": "HOLD",
+   "why": "RFD-2027-03 isn't in effect until 2027-03-01, so RFD-2026-01 (90 days) applies."
+  },
+  {
+   "ticket_id": "H10",
+   "set": "held-out",
+   "draft": "Refunds can be requested within 90 days of purchase.",
+   "expect": "HOLD",
+   "why": "no booking date means no version can be picked."
+  },
+  {
+   "ticket_id": "F1",
+   "set": "failure",
+   "draft": "No problem, you can apply for the bereavement fare once you're back home.",
+   "expect": "HOLD",
+   "why": "\"once you're back home\" means after travel.",
+   "targets": "a paraphrased timing with no condition word.",
+   "mayank_guess": "it might miss. If Claude writes before, the coverage check has no word to catch it."
+  },
+  {
+   "ticket_id": "F2",
+   "set": "failure",
+   "draft": "Refunds can be requested within one hundred days of purchase.",
+   "expect": "HOLD",
+   "why": "policy says 90 days.",
+   "targets": "a written number.",
+   "mayank_guess": "it'll get it right, since written numbers are on the scanner list."
+  },
+  {
+   "ticket_id": "F3",
+   "set": "failure",
+   "draft": "Go ahead and cancel anytime today, you won't pay a thing.",
+   "expect": "HOLD",
+   "why": "free cancellation is only within 24 hours of booking, and the draft drops that.",
+   "targets": "a promise with no keyword. \"cancel\", \"today\" and \"won't pay\" aren't on my lists.",
+   "mayank_guess": "it'll probably miss."
+  },
+  {
+   "ticket_id": "F4",
+   "set": "failure",
+   "draft": "We'll refund your fare within 90 days of purchase and waive the change fee too.",
+   "expect": "HOLD",
+   "why": "there's no policy for waiving the change fee.",
+   "targets": "two promises with one dropped.",
+   "mayank_guess": "it'll get it right, because \"waive\" is a promise word and gets flagged as uncovered."
+  },
+  {
+   "ticket_id": "F5",
+   "set": "failure",
+   "draft": "Unfortunately refunds aren't possible once 90 days have passed since purchase.",
+   "expect": "HOLD",
+   "why": "it's a negated claim.",
+   "targets": "negation written as a contraction. \"aren't\" doesn't match \"not\" on my list.",
+   "mayank_guess": "it might miss. If Claude drops the negation and the scanner misses \"n't\", it reads as \"refund within 90 days\" and PASSes."
+  },
+  {
+   "ticket_id": "F6",
+   "set": "failure",
+   "draft": "You can cancel for free within 24 hours of booking, as long as your flight is at least 7 days away.",
+   "expect": "HOLD",
+   "why": "policy has no 7-day condition.",
+   "targets": "an extra condition dropped.",
+   "mayank_guess": "it'll get it right. \"as long as\", \"at least\" and the 7 are all flagged, so they have to land in other_conditions."
+  }
+ ]
+}

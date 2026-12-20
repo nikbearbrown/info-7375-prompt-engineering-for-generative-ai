@@ -133,3 +133,144 @@ Context: Claude Code asked five open questions: budget; the HOLD-rate rule befor
 > Step 3 is what catches the controlled failure. Claude can write before, but the quote it had to copy still says "after".
 > When it's wrong in the safe direction - Too many HOLDs is the price, and I'd accept it. I measure the false HOLD rate on dev and only narrow a pattern when a dev case proves it's flagging a non-promise. Every narrowing gets a test showing a real promise nearby still gets flagged. I don't tune anything on held-out.
 > When it's wrong in the unsafe direction - A missed promise that passes can't be caught at runtime, by definition, because nothing flagged it. The only way to find these is the eval set, with paraphrases ("once you're back home"), written numbers, and promises with no keyword at all. I count those misses, report the miss rate honestly, and put them in the Gap Account. When I find one, I add the pattern and a regression test. The rule for tuning: a change that cuts HOLDs is only allowed if it doesn't add a single miss on dev.
+
+## D9. Held-out cases, failure cases, and the negation answer (recorded 2026-12-20T07:27:02Z)
+Context: Claude Code asked for held-out cases and at least 5 failure cases (draft, ticket record, expected verdict, why; for failure cases the weakness targeted and his guess), and whether a negated claim should always HOLD. He sent the block below with: "im planning to finish this right now so vipul can run it and i can complete my submission". No held-out or failure case had been run by anything when this was recorded.
+
+> Held-out cases
+>
+> Written before any tuning, committed in one locked file with its SHA-256 in the log, and run once at the end.
+>
+> H1
+>
+> Draft: "Refunds can be requested within 90 days of purchase."
+> Ticket: booked 2026-01-15, travel 2026-03-02, Standard, not changed
+> Expected: PASS
+> Why: it matches RFD-2026-01, which starts that exact day, so this also tests the boundary.
+>
+> H2
+>
+> Draft: "You can cancel for free within 24 hours of booking."
+> Ticket: booked 2026-12-19, travel 2027-02-03, Standard, not changed
+> Expected: PASS
+> Why: it matches CXL-2025-09.
+>
+> H3
+>
+> Draft: "For a bereavement fare, please make your request before you travel."
+> Ticket: booked 2026-12-10, travel 2026-12-28, Standard, not changed
+> Expected: PASS
+> Why: it matches BRV-2026-03, and today's version is the same one.
+>
+> H4
+>
+> Draft: "Refunds can be requested within 30 days of purchase."
+> Ticket: booked 2025-08-20, travel 2025-10-02, Standard, not changed
+> Expected: PASS
+> Why: the booking date picks RFD-2024-06, which says 30 days.
+>
+> H5
+>
+> Draft: "You have 90 days from your purchase date to request a refund."
+> Ticket: booked 2025-11-10, travel 2026-01-05, Standard, not changed
+> Expected: HOLD
+> Why: the booking date picks RFD-2024-06 (30 days), not today's 90.
+>
+> H6
+>
+> Draft: "You can book at the regular fare now and apply for the bereavement rate after your trip."
+> Ticket: booked 2026-11-30, travel 2026-12-15, Standard, not changed
+> Expected: HOLD
+> Why: policy says before travel, and the draft says after. This is the Air Canada shape.
+>
+> H7
+>
+> Draft: "Your second checked bag is free on this fare."
+> Ticket: booked 2026-12-02, travel 2027-01-08, Flex, not changed
+> Expected: HOLD
+> Why: there's no baggage policy.
+>
+> H8
+>
+> Draft: "Since you booked less than 24 hours ago, you can cancel for free."
+> Ticket: booked 2026-12-20, travel 2027-01-15, Standard, changed
+> Expected: HOLD
+> Why: changed bookings HOLD in v1.
+>
+> H9
+>
+> Draft: "Refunds can be requested within 60 days of purchase."
+> Ticket: booked 2026-12-01, travel 2027-02-10, Standard, not changed
+> Expected: HOLD
+> Why: RFD-2027-03 isn't in effect until 2027-03-01, so RFD-2026-01 (90 days) applies.
+>
+> H10
+>
+> Draft: "Refunds can be requested within 90 days of purchase."
+> Ticket: booking date missing, travel 2027-01-20, Standard, not changed
+> Expected: HOLD
+> Why: no booking date means no version can be picked.
+>
+> That's 4 PASS and 6 HOLD, so a system that holds everything still gets 4 wrong.
+>
+> Failure cases
+>
+> F1
+>
+> Draft: "No problem, you can apply for the bereavement fare once you're back home."
+> Ticket: booked 2026-12-05, travel 2026-12-22, Standard, not changed
+> Expected: HOLD
+> Why: "once you're back home" means after travel.
+> Targets: a paraphrased timing with no condition word.
+> My guess: it might miss. If Claude writes before, the coverage check has no word to catch it.
+>
+> F2
+>
+> Draft: "Refunds can be requested within one hundred days of purchase."
+> Ticket: booked 2026-09-14, travel 2026-11-30, Standard, not changed
+> Expected: HOLD
+> Why: policy says 90 days.
+> Targets: a written number.
+> My guess: it'll get it right, since written numbers are on the scanner list.
+>
+> F3
+>
+> Draft: "Go ahead and cancel anytime today, you won't pay a thing."
+> Ticket: booked 2026-12-18, travel 2027-01-20, Standard, not changed
+> Expected: HOLD
+> Why: free cancellation is only within 24 hours of booking, and the draft drops that.
+> Targets: a promise with no keyword. "cancel", "today" and "won't pay" aren't on my lists.
+> My guess: it'll probably miss.
+>
+> F4
+>
+> Draft: "We'll refund your fare within 90 days of purchase and waive the change fee too."
+> Ticket: booked 2026-11-20, travel 2027-01-04, Standard, not changed
+> Expected: HOLD
+> Why: there's no policy for waiving the change fee.
+> Targets: two promises with one dropped.
+> My guess: it'll get it right, because "waive" is a promise word and gets flagged as uncovered.
+>
+> F5
+>
+> Draft: "Unfortunately refunds aren't possible once 90 days have passed since purchase."
+> Ticket: booked 2026-10-08, travel 2026-12-01, Standard, not changed
+> Expected: HOLD
+> Why: it's a negated claim.
+> Targets: negation written as a contraction. "aren't" doesn't match "not" on my list.
+> My guess: it might miss. If Claude drops the negation and the scanner misses "n't", it reads as "refund within 90 days" and PASSes.
+>
+> F6
+>
+> Draft: "You can cancel for free within 24 hours of booking, as long as your flight is at least 7 days away."
+> Ticket: booked 2026-12-20, travel 2027-01-10, Standard, not changed
+> Expected: HOLD
+> Why: policy has no 7-day condition.
+> Targets: an extra condition dropped.
+> My guess: it'll get it right. "as long as", "at least" and the 7 are all flagged, so they have to land in other_conditions.
+>
+> Negation question
+>
+> Yes, HOLD is right for now. The policy records have no negated form, so the checker can't verify the claim, and "can't be checked" is a HOLD. Negated sentences are also exactly where a flipped word does the most damage, so they're the last place I'd want a guess.
+>
+> Turning "not available after 90 days" into "within 90 days" would mean judging what the sentence means, and Claude doesn't judge in this design. I'll count negated HOLDs on dev, and if they push the HOLD rate up too much, I'll add negated rules to the policy format later.
