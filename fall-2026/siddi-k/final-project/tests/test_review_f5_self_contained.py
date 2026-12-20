@@ -52,8 +52,10 @@ class TheJS3CollectionIsInsideThisFolder(unittest.TestCase):
         summary = json.loads((memory.DAY1_DIR / "summary.json").read_text(encoding="utf-8"))
         postings = gzip.decompress((memory.DAY1_DIR / "postings.jsonl.gz").read_bytes())
         self.assertEqual(_sha(postings), summary["postings_sha256"])
+        # JS3 recorded each raw file's hash over its decompressed content (js3/collect.py), not over the .gz bytes.
+        # Corrected at 06:28 ET (clock): the first version of this test hashed the .gz bytes and so failed for that reason.
         for rel, want in summary["raw_sha256"].items():
-            self.assertEqual(_sha((memory.DAY1_DIR / rel).read_bytes()), want, rel)
+            self.assertEqual(_sha(gzip.decompress((memory.DAY1_DIR / rel).read_bytes())), want, rel)
 
     def test_reads_outside_this_folder_are_refused(self):
         sibling = (policy.ROOT.parent / "js3-filter-tool-score" / "data" / "collections" / memory.DAY1_RUN
