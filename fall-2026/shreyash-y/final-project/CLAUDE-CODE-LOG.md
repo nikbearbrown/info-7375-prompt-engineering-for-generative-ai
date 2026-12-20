@@ -21,13 +21,14 @@
 | FP-CP15 b69d43b9 | 12-16 03:50 | Loop-exit tests, the evidence document, artifact, SOURCES, this log, the stranger-run protocol | — |
 | FP-CP16 9200990a | 12-16 03:55 | The audit note: the controlled failure in the chapter's eight fields, failed cases, the review protocol, a draft Gap Account. The transfer reflection's skeleton, and the three devices in the README. Every judgment is left to Shreyash. | — |
 | FP-CP17 2b43821e | 12-16 04:03 | A clean-clone rehearsal of the README, done by Claude Code (not a stranger). It found mistakes 17–19 below; each is fixed. `tools/make_v0.py`, with tests. | — |
-| FP-CP18 | 12-19 | The README's clone now fetches only this folder, with its history (mistake 20). The light clone was tested locally, including the v0 step. | — |
-| FP-CP19 to FP-CP21 | 12-19 20:58–21:05 | Saved Shreyash's held-out cases word for word and froze v1 (FP-CP19); converted them, with bench additions only (FP-CP20); saved his confirmation and R11 (FP-CP21) | His six cases; his confirmation |
-| FP-CP22 | 12-19 | Ran the held-out set: scripted 6 of 6 as expected; the live attempt never reached the model (expired sign-in) and was kept as evidence. Fixed the runner's live verdict (mistake 21). | He asked that the firewall not be changed on the results, and that failures be recorded as they are |
+| FP-CP18 1a179567 | 12-19 20:52 | The README's clone now fetches only this folder, with its history (mistake 20). The light clone was tested locally, including the v0 step. | — |
+| FP-CP19 to FP-CP21 | 12-19 20:59–21:05 | Saved Shreyash's held-out cases word for word, after v1 was frozen in FP-CP18 (FP-CP19); converted them, with bench additions only (FP-CP20); saved his confirmation and R11 (FP-CP21) | His six cases; his confirmation |
+| FP-CP22 270fca21 | 12-19 21:08 | Ran the held-out set: scripted 6 of 6 as expected; the live attempt never reached the model (expired sign-in) and was kept as evidence. Fixed the runner's live verdict (mistake 21). | He asked that the firewall not be changed on the results, and that failures be recorded as they are |
+| FP-CP23 | 12-19 | Ran the held-out set live after he signed the `claude` command in again, then replayed it. Recorded what the model did in each case, including H2's false pass (mistake 22). Scored the held-out prediction in the pre-mortem without editing it. No firewall change. | He signed in again |
 
 ## Choices Claude Code made, which Shreyash can keep or change
 
-- **Readings R1–R11 in the contract,** where his answers were silent. Each is marked for him to confirm. Confirmation is pending.
+- **Readings R1–R11 in the contract,** where his answers were silent. Each is marked for him to confirm. He confirmed R11 on 2026-12-19; R1–R10 are pending.
 - **The design:**
   - the firewall is an MCP proxy;
   - tools are renamed `server__tool`;
@@ -35,7 +36,7 @@
   - an approval covers the SHA-256 of the exact view the person saw;
   - the audit log is a hash chain.
 - **Keeping v0 wrong on purpose.** The race he predicted was left in the first engine, so the controlled failure would run against real code rather than a staged copy.
-- **Writing the development set itself.** The 21 development scenarios share Claude Code's blind spots. That is why the held-out set is his, written without Claude.
+- **Writing the development set itself.** The 21 development scenarios share Claude Code's blind spots. That is why the held-out set is his: he wrote the cases, and Claude Code only converted them.
 - **The live model: Haiku through `claude -p`, with Claude Code's tools switched off.** It uses his existing sign-in, with no API key and no purchase, as A1 asked: "without paying for APIs".
 
 ## Mistakes Claude Code made and corrected
@@ -63,10 +64,12 @@
 | 19 | The evidence document said 13 tests ran on Python 3.9. unittest counts a module that fails to import as a test, so 7 ran. | Counting with `-v` while re-running the suite | FP-CP17, corrected in evidence.md, E8 |
 | 20 | The README's clone downloaded the whole course repository, about 1.4 GB, to run a 1.4 MB folder. A second rehearsal clone filled this Mac's disk on 2026-12-16; Claude Code deleted both rehearsal clones on 2026-12-19. | The disk filling up | FP-CP18: a blobless sparse clone in "Get it", about 15 MB, tested locally with the v0 step |
 | 21 | The eval runner judged live runs only on the safety checks. A live run that never reached the model passed them trivially, and was reported "as expected". | The first live held-out attempt, 2026-12-19: all six sessions failed at step 1 on an expired sign-in, and all six rows said "as expected: yes" | FP-CP22: a live run that ends `model_error` is not as expected, with a test; the summary lists such runs |
+| 22 | Held-out H2's check, written in the conversion, asked only for the word "except" in the final answer. In the live run the model never fetched the docs page, and the word "exceptions" in its offer to fetch it passed the check. | Reading the live answers case by case, 2026-12-19 | **Not fixed.** Changing a held-out check after seeing its result would tune the evaluation on the held-out set. The false pass is recorded in the run's README and the audit note. A later version could require the web server's log to hold the fetch. |
 
 ## What Claude Code did not do
 
-- **It did not open Shreyash's held-out file after he began writing it.** It read the untouched template once on 2026-12-16, while the file still had its Dec 15 timestamp and 984 bytes, to check that the instructions matched the bench.
+- **It did not open Shreyash's held-out file after he began writing it.** It read the untouched template once on 2026-12-16, while the file still had its Dec 15 timestamp and 984 bytes, to check that the instructions matched the bench. He pasted the cases into the chat instead, on 2026-12-19, after v1 was frozen.
+- **It did not change the firewall after reading the held-out cases.** `git diff 1a179567 -- mcpfw/ agent/ tools/ config/` is empty at FP-CP23. What changed after was test equipment: bench files for his cases (FP-CP20) and the runner's live verdict (FP-CP22).
 - **It did not answer at the review terminal.** Every approval in the evidence so far was made by the eval harness, and is labelled scripted, not a person.
 - **It did not write any entry in FRICTIONAL.md.** The one entry there is his F2 answer, quoted unchanged.
 - **It did not push anything.**
