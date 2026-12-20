@@ -57,6 +57,31 @@ and then undone, changing one number in `dlp.py` (`MIN_SECRET` from 8 to 9) made
 DIFFERS" and exit 1. Output: [same-code-check-2026-12-20.txt](same-code-check-2026-12-20.txt). After
 the correction, all 139 tests passed and `show_known_limits.py` still exited 0.
 
+## L7 and L8: secrets in the firewall's own records
+
+Found on 2026-12-20 by a read-only review of the packet, which Shreyash asked for before pushing
+([inputs/packet-review-2026-12-20.md](../../inputs/packet-review-2026-12-20.md)); reproduced by Claude
+Code before it reported them; noted, not fixed in the code. A second script shows both:
+
+```bash
+python3 evidence/known-limits/show_redaction_limits.py
+```
+
+On 2026-12-20 at 16:17 EST, from commit `b0841cb9` with the script not yet committed, on Python 3.14.6;
+the firewall code was the same as v1.2 apart from comments. The same output on Python 3.11 and 3.13;
+3.12 was not on this Mac's PATH that day. Output: [redaction-output-2026-12-20.txt](redaction-output-2026-12-20.txt).
+Like the first script, it calls the firewall's own code with the bench's made-up keys, makes its tool
+approvals by script, and exits 1 if either limit stops showing as documented here.
+
+| # | Known limit | What the script showed | What it means |
+|---|---|---|---|
+| L7 | The audit log keeps some forms of a secret as they were sent | A key in a fetched URL was stopped in every form tried (`STOP secret_in_arguments`). The audit log blanked out the plain key, and kept the key as sent in ROT13, in base32, fully percent-encoded, and with a hyphen between its characters. | The log's redaction replaces only the forms the matcher lists in advance; a form found by decoding or transforming the text is written as it came. `mcpfw/audit.py`'s docstring said "Secrets never reach the file"; it was corrected, comments only, and `same_code_as_v12.py` again found every file's code the same as v1.2's ([same-code-check-2026-12-20-after-L7.txt](same-code-check-2026-12-20-after-L7.txt)). |
+| L8 | A secret in a form rule 5 misses reaches the gate, and is kept | A message whose body was base64 of base64 of the key (L2) went to ASK; the request file and the audit log both held the encoded key. | Whatever gets past rule 5 (K1, L1, L2) is shown at the review and kept in the firewall's records. |
+
+**L9 was not run.** From the design: workspace files are not treated as untrusted, and the workspace
+persists between the sessions of a run, so an instruction written to a file in one session would get
+no rule-11 warning when a later session acts on it. A send it led to would still wait for a yes.
+
 ## Who found what
 
 - **L3 and L4:** Claude Code, on 2026-12-19, while explaining the `gate.py` and `engine.py` diffs to
@@ -68,6 +93,8 @@ the correction, all 139 tests passed and `show_known_limits.py` still exited 0.
 - **Where the reviewer stood:** L4, and the scanner's one-layer decoding in L5, were in the code
   the reviewer read (v1.1), and the review did not report them. L1, L2, L3 and L6 came with the
   v1.2 fixes, after the review.
+- **L7, L8 and L9:** the read-only packet review of 2026-12-20, two fresh Claude Code subagents.
+  All three were in the code the first reviewer read (v1.1), in some form.
 
 ## What this does not show
 

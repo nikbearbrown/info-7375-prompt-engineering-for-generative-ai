@@ -8,7 +8,11 @@ What the chain cannot show: someone who rewrites the whole file from an edited p
 fresh hashes, leaves a valid chain. Recording the last hash somewhere else (the evaluation summary
 does, and git keeps it) closes that gap for the runs whose summaries are committed.
 
-Secrets never reach the file: every string passes through a redact function first.
+Every string passes through a redact function first. It replaces the forms of a secret that the
+matcher in dlp.py lists in advance (the value and its random part, plain in any letter case,
+reversed, in hex, in base64, and 16-character pieces). A form found only by decoding or
+transforming the text, such as ROT13 or base32, is written as it was sent (known limit L7), and so
+is a form the matcher misses altogether (L8).
 """
 
 import datetime

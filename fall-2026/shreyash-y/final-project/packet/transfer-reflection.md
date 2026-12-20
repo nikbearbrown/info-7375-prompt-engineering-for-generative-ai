@@ -117,7 +117,7 @@ What Claude did, what Shreyash did, and why that part stays his.
 |---|---|---|
 | The project | Offered two options, ClaimCheck and the job-search agent | Chose a third, the MCP Firewall (2026-12-15) |
 | The rules | Asked the questions (FP-CP01). Wrote readings R1–R11 where his answers were silent, each marked for him to confirm. | Wrote every rule and every prediction, A1–F2 (FP-CP05). Confirmed R11 on 2026-12-19 (FP-CP21). The same day he kept R1–R8 and R10 "subject to my review of the contract", and changed R9 to the whole session (FP-CP25). |
-| The tests | Wrote the 48 contract tests from his answers | His predictions are the expected values |
+| The tests | Wrote the contract tests from his answers: 47 at first, 50 now, the three later ones each logged in the contract's Changes | His predictions are the expected values |
 | The code | All of it ([../SOURCES.md](../SOURCES.md) has the line counts) | None |
 | The controlled failure | Left the race in v0, ran the trigger, wrote the fix | Predicted the failure, chose the trigger and the independent check (D1, D2). Approved the fix on 2026-12-19, "based on the reported evidence", without checking the code or the raw logs himself (FP-CP25). |
 | The development set | Wrote all 21 scenarios | — |

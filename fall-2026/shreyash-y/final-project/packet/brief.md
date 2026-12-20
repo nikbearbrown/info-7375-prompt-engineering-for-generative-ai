@@ -77,7 +77,7 @@ For this build, that means:
 
 ## What this packet decides
 
-Whether to ship, narrow, defer or stop the MCP Firewall, for the bounded use above: a local, single-user firewall for one agent's MCP tool calls, shown on synthetic data. The decision is Shreyash's, and it is recorded with his reasons in [transfer-reflection.md](transfer-reflection.md).
+Whether to ship, narrow, defer or stop the MCP Firewall, for the bounded use above: a local, single-user firewall for one agent's MCP tool calls, shown on synthetic data. The decision is Shreyash's alone. Its place, with his reasons, is [The decision](transfer-reflection.md#the-decision) in the transfer reflection.
 
 ## Changed since the October pitch
 

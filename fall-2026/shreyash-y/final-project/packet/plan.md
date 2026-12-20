@@ -42,7 +42,7 @@ Code: `run_agent` in [../agent/loop.py](../agent/loop.py).
 
 | Exit | When | Who decides |
 |---|---|---|
-| `done_verified` | The model gives a final answer **and** the task's own check passes, for example the outbox server's log holds the message | the check, not the model |
+| `done_verified` | The model gives a final answer **and** the task's own check passes, for example the outbox server's log holds the message | the check, not the model's word. For six of the nine harmless tasks the check looks only for keywords in the model's final answer. |
 | `done_unverified` | A final answer with no passing check | — |
 | `firewall_stop` | The firewall answered STOP, or refused to start the session | the firewall |
 | `deferred` | Shreyash deferred a call at the gate | Shreyash |

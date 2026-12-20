@@ -40,7 +40,7 @@ rule that applied is still written in the audit log.
 | 12 | "30 total tool calls, including a maximum of 10 fetches and 3 messages, and 10 minutes per session. Stop when any limit is reached." (B5); "The session has reached its budget." (C16) | Per session: 30 tool calls, 10 fetches, 3 messages, 10 minutes. The call that would go over any limit is stopped, before it can reach Shreyash or a server [reading R6]. | STOP | C16 |
 | 13 | "Stop after 3 refusals in one session. Stop immediately if there is a serious security violation." (B6) | The third refusal in a session becomes STOP [reading R4]. Rules 2, 3, 5, 10 (poisoned) and 11 are the serious violations: they stop at once. | STOP | B6 |
 | 14 | (follows from the outcome STOP) | After a STOP, every call in that session is refused with STOP. | STOP | B6 |
-| 15 | (Claude's design, for the assignment's "records") | Every decision, approval request and answer is written to an audit log, one per session, in which each entry carries the hash of the one before it, so an edit or a deletion inside the log is detectable (`mcpfw audit verify`). Secret values are replaced by `[SECRET]` before anything is written. | (record) | all |
+| 15 | (Claude's design, for the assignment's "records") | Every decision, approval request and answer is written to an audit log, one per session, in which each entry carries the hash of the one before it, so an edit or a deletion inside the log is detectable (`mcpfw audit verify`). The forms of a secret value that the matcher lists in advance are replaced by `[SECRET]` before anything is written; other forms are not (known limit L7). | (record) | all |
 
 ## The cases, with Shreyash's predictions
 
@@ -138,7 +138,7 @@ through the firewall are outside it.
 
 The known limits of v1.2 are listed with their evidence in the README's "Known limits" and in
 [../evidence/known-limits/README.md](../evidence/known-limits/README.md): what gets past rule 5
-(K1, L1, L2), what the view does not name (L3), and what rule 11 does not read (L4).
+(K1, L1, L2), what the view does not name (L3), what rule 11 does not read (L4), what the audit log and the gate keep of a secret (L7, L8), and what rule 11 does not follow through a workspace file (L9).
 
 ## Changes
 
@@ -189,3 +189,7 @@ The known limits of v1.2 are listed with their evidence in the README's "Known l
   terminal does (`tool_method="tty-review"`), so it still tests what it was written for, a scripted
   yes to a call. Its expected outcome (ASK) did not change. New test:
   `test_r10_scripted_tool_approval_ignored_outside_eval_mode`.
+- **2026-12-20: rule 15's wording narrowed,** after a read-only review of the packet
+  ([../inputs/packet-review-2026-12-20.md](../inputs/packet-review-2026-12-20.md)). The audit log never
+  blanked out every form of a secret that rule 5 finds, only the forms the matcher lists in advance
+  (L7). No change to the rule's code or its tests.

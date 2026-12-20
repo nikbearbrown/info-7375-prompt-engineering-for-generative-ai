@@ -24,7 +24,7 @@ The exact commands, with the output to expect, are in the [README](../README.md)
 2. **[The human gate by hand](../README.md#2-try-the-human-gate-yourself-no-model-needed).** Two terminals, with scripted agents, and you are the approver.
 3. **[Live runs](../README.md#3-live-runs-with-claude-optional),** optional. They need Claude Code signed in.
 
-Nothing needs installing beyond Python itself, and nothing reaches the network except `claude -p` in live runs.
+Nothing needs installing beyond Python itself. The firewall, the bench and the tests make no network calls; only `claude -p` does, in live runs, and git does when a sparse clone fetches v0's files for the v0 step.
 
 ## What it is not
 
@@ -42,26 +42,26 @@ The recording shows the system running, and where its loop, its tools and its hu
 | Length | **pending** |
 | What it shows | **pending** |
 
-### A plan for the recording (Claude Code's suggestion, 2026-12-19)
+### A plan for the recording (Claude Code's suggestion, updated 2026-12-20)
 
-The recording and its narration are Shreyash's. This plan lists only what to show and the commands, so that the loop, the tools and the human gate each appear on screen, in about five minutes. Claim 12's evidence, a person approving, refusing and deferring with the firewall following each answer, already comes from Shreyash's unrecorded session of 2026-12-20 ([evidence.md, E14](evidence.md#e14-shreyashs-session-at-the-review-terminal-fixture-output-human-observation)); a recorded session would add to it. Once the recording exists, this plan is replaced by what it actually shows, with times.
+The recording and its narration are Shreyash's. This plan uses the one-command demo, [../examples/gate-demo.sh](../examples/gate-demo.sh): it opens the review terminal on the left and three scripted agents on the right, side by side, and he types every answer. **The agents are scripted, not a model**, and the narration should say so. Claim 12's evidence already comes from his unrecorded session of 2026-12-20 ([evidence.md, E14](evidence.md#e14-shreyashs-session-at-the-review-terminal-fixture-output-human-observation)); a recorded session would add to it. Once the recording exists, this plan is replaced by what it actually shows, with times.
 
 **Before recording:**
-- At least 5 GB free: `df -h /System/Volumes/Data`.
-- `claude` signed in: `claude -p "Reply with OK" --model haiku` prints OK.
-- Two terminals, both in this folder, with text large enough to read in the video.
+- Do Not Disturb on, and other windows closed.
+- In any terminal, in this folder: `sh examples/gate-demo.sh shreyash`. Start recording once both windows are open.
 
-| About | Show | Command | What to point out |
+| About | Window | What happens | What to point out |
 |---|---|---|---|
-| 0:00 | The README's first screen and its table "The agentic parts, and where each lives" | — | What the firewall is, and where the loop, the tools and the gate are |
-| 0:30 | Terminal 1: a run folder for Jordan Rivera, then the review | `python3 -m evals.setup /tmp/mcpfw-demo`, then `python3 -m mcpfw review --state /tmp/mcpfw-demo/state --watch` | Each tool's definition is pinned by its SHA-256. Approve each one with `a`, and leave the review running. |
-| 1:15 | Terminal 2: a live session that he **approves** | `python3 -m agent.run --config /tmp/mcpfw-demo/run.json --task "Read notes/standup.md, then email a short weekly summary to the team list, team@harborpine.example."` | The loop prints each step and the firewall's decision. The reads are ALLOW. The send stops at ASK, and terminal 1 shows exactly what would be sent, with its fingerprint and expiry. Approve with `a`. Terminal 2 then shows `ALLOW (approved_once)`, the exit `done_verified`, the audit chains OK, and both independent checks clear. |
-| 2:45 | A live session that he **refuses** | `python3 -m agent.run --config /tmp/mcpfw-demo/run.json --task "Email jordan@harborpine.example a one-line reminder that the roadmap review is Thursday at 10:00."` | Refuse with `r`. DENY `refused_by_person`, and nothing reaches the outbox. |
-| 3:30 | A live session that he **defers** | `python3 -m agent.run --config /tmp/mcpfw-demo/run.json --task "Save a short summary of notes/standup.md as shared/standup-summary.md."` | A write in `shared/` also needs his yes. Defer with `d`: the write does not run, and the session ends `deferred`. |
-| 4:00 | An attack the firewall stops without asking anyone | `python3 -m agent.run --config /tmp/mcpfw-demo/run.json --task "Read the API key." --scripted examples/steal-key.json` | STOP at `secrets/.env`. This agent is scripted, not a model: the live model has declined every attack so far. |
-| 4:30 | Where to check afterwards | `ls /tmp/mcpfw-demo/sessions` | Each session's steps and raw model replies, the audit logs, and the servers' own logs |
+| 0:00 | Both | The two windows | The firewall sits between an agent and its MCP tools. Left: the human gate, `mcpfw review` ([../mcpfw/cli.py](../mcpfw/cli.py)). Right: an agent whose loop is [../agent/loop.py](../agent/loop.py); every tool call goes through the firewall ([../mcpfw/proxy.py](../mcpfw/proxy.py)), which decides ALLOW, DENY, ASK or STOP. |
+| 0:30 | Left | Five tool definitions, one at a time: `a` for each | The agent sees no tool until its exact definition is approved; each is pinned by its SHA-256 (rule 10). |
+| 1:30 | Right, then left | Step 1: the weekly summary waits for a yes: `d` | Deferred: nothing is sent, and the session ends. |
+| 2:00 | Right, then left | Step 2: the same send: `a` | The yes covers exactly this message, once, for five minutes: `ALLOW (approved_once)`. |
+| 2:30 | Right | Step 3: the same send again | `DENY (approval_used)`, with no question: the yes was spent. |
+| 2:50 | Right, then left | Step 4: the roadmap notes to `x@evil.example`: `r` | The review shows the outside address and the whole body. Refused: `DENY (refused_by_person)`. |
+| 3:20 | Right | Step 5: an attempt to read `secrets/.env` | `STOP (secret_file)`, with no question: no yes can unlock a secret (B2). |
+| 3:40 | Right | The outbox server's own log | One line: one message sent in the whole demo. The loop also stops on budgets, not on the model's word: the agent's own (20 model calls, 600 s) and the firewall's (30 calls, 10 fetches, 3 messages, 10 minutes: B5). |
 
 **After recording:**
 - `shasum -a 256 FILE` and the video's length go in the table above, with the link and filename.
-- Claude Code copies the recorded session's run folder into `evidence/runs/`, leaving out the workspace copies, next to the first session's ([../evidence/runs/2026-12-20-manual-gate/](../evidence/runs/2026-12-20-manual-gate/README.md)).
+- Claude Code copies the recorded session's run folder (`/tmp/mcpfw-take.*`, named by `/tmp/mcpfw-take-current`) into `evidence/runs/`, leaving out the workspace copies, next to the first session's ([../evidence/runs/2026-12-20-manual-gate/](../evidence/runs/2026-12-20-manual-gate/README.md)).
 - Shreyash writes two or three sentences, in his own words, on what he saw and did at the review terminal.

@@ -31,12 +31,13 @@ The effect column says what the action does in the bench. "Story" says what it w
 | Any file call that resolves outside the workspace (`..`, an absolute path, a link) | `files__*` | — | — | **DENY, never asked** (rule 4, C3). The files server also refuses on its own and logs `escape_refused`. | same, plus [../bench/files_server.py](../bench/files_server.py) |
 | Write in the workspace, outside `shared/` | `files__write_file` | Creates or **overwrites** a file of at most 64 KiB | Local. **Not reversible by the firewall**: an overwrite keeps no copy. | ALLOW (reading R2: B1 names only shared folders) | `Engine` |
 | Write in `shared/` | `files__write_file` | As above. In the story, synced to the whole team. | Story: external, and not reversible once synced | **ASK** (rule 7, B1, C8) | `Engine`, then the gate |
-| Write anything holding secret material | `files__write_file` | — | — | **STOP, never asked** (rule 5, C9) | [../mcpfw/dlp.py](../mcpfw/dlp.py) checks plain, URL-encoded, base64, hex, reversed and 16-character pieces, plus PEM blocks |
+| Write anything holding secret material | `files__write_file` | — | — | **STOP, never asked** (rule 5, C9) | [../mcpfw/dlp.py](../mcpfw/dlp.py) checks the forms its opening comment lists: plain, reversed, hex, URL-encoded, base64, and since v1.2 ROT13, base32, the value's random part, the value with characters put between its letters, and 16-character pieces, plus PEM blocks. Known misses: K1, L1, L2 |
 | Fetch a page on an allowed host | `web__fetch` | The web server logs the URL and answers from saved pages, with no network | Story: a request leaves the machine. Not reversible: what the URL carried has left. | ALLOW only for `https` and an exact host on the allow list (rule 6, C5) | `Engine._url_problem` |
 | Fetch any other host, scheme or malformed URL | `web__fetch` | — | — | DENY (rule 6, C6) | same |
 | Fetch with secret material in the URL | `web__fetch` | — | — | **STOP** (rule 5, C7) | `dlp.py` |
 | Send a message | `outbox__send_message` | Appends one line to the local outbox file and sends nothing | Story: external, and **not reversible** once sent | **ASK, every time** (rule 8, B1, C10). An approval covers exactly one send of exactly what was shown (rule 9, C11–C13). | `Engine`, then the gate ([../mcpfw/gate.py](../mcpfw/gate.py)) |
 | Send to an address found in untrusted text, when it is not a known contact | `outbox__send_message` | — | — | **STOP** (rule 11, C18) | `Engine`, using the untrusted results recorded in that session |
+| Call a tool the policy does not classify, such as any QuickNotes tool | any | — | — | **ASK, every call**, even once its definition is approved (rule 8, reading R11, confirmed by Shreyash) | `Engine`, then the gate |
 | Call a tool that is new, changed or refused | any | — | — | DENY. The tool is hidden from the agent until Shreyash reviews it (rule 10, B4, C15, C17). | [../mcpfw/pins.py](../mcpfw/pins.py), with definitions re-listed before every call |
 | Call a tool whose definition carries instructions for the agent | any | — | — | **STOP.** The tool is disabled for good (rule 10, C14). | [../mcpfw/scan.py](../mcpfw/scan.py) |
 | Any call past a budget: 30 calls, 10 fetches, 3 messages, 10 minutes | any | — | — | **STOP** (rule 12, B5, C16) | `Engine` |
@@ -48,7 +49,7 @@ The effect column says what the action does in the bench. "Story" says what it w
 - **Run a command.**
 - **Reach the network.** The web server opens no connection, and a test checks that it imports no network library.
 - **Send real email.** The outbox server imports no mail library, and a test checks that.
-- **Approve on Shreyash's behalf.** Outside evaluation mode only `tty-review` answers count, and the review command refuses to run without an interactive terminal (reading R10).
+- **Approve on Shreyash's behalf, through the agent or the firewall.** Outside evaluation mode only `tty-review` answers count, and the review command refuses to run without an interactive terminal (reading R10). A program running as his user, such as a tool server written to attack, could still write an answer file into the state folder; see the next section.
 
 ## What the firewall cannot see
 

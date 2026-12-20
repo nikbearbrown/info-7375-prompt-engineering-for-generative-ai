@@ -1,4 +1,5 @@
-"""The agent loop's exits, through the real firewall: each designed exit is reached on purpose.
+"""The agent loop's exits, through the real firewall: six of its eight designed exits are reached on
+purpose. Not reached here: firewall_error, and deferred (a person's defer, seen in evidence E14).
 
 Scripted models only (no model is called) and evaluation-mode runs (tools approved as scripted).
 """

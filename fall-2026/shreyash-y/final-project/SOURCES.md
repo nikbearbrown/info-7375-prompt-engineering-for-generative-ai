@@ -33,7 +33,7 @@ The full inventory is in [packet/data-boundary.md](packet/data-boundary.md).
 | **Held-out cases** | All six cases, his text ([inputs/heldout-cases-2026-12-19.txt](inputs/heldout-cases-2026-12-19.txt)) | None of the cases. It converted them into scenarios and added the bench files they needed, and he confirmed each conversion. The planned hash before reading did not happen, because he pasted the cases into the chat. |
 | **The gate session at the review terminal** (2026-12-20) | All of it: he approved the tools and answered every request | Gave the commands in the chat. Afterwards, saved and checked the records, and wrote [evidence/runs/2026-12-20-manual-gate/show_session.py](evidence/runs/2026-12-20-manual-gate/show_session.py) |
 | **Reviews and judgments:** the fix review, the review findings, the sign-off, ship / narrow / defer / stop | His | Re-checked the reviewer's evidence ([evidence/review/recheck.py](evidence/review/recheck.py)), wrote the tests and fixes for the findings he marked revise (v1.2) the scripts that re-checked v1.2 against the saved runs ([evidence/runs/2026-12-19-v1.2-recheck/](evidence/runs/2026-12-19-v1.2-recheck/README.md)), and the scripts that show v1.2's known limits and check that its code is unchanged ([evidence/known-limits/](evidence/known-limits/README.md)), and drafted the comparison (Memo A), each labelled as Claude Code's |
-| **Documents** | FRICTIONAL.md; his parts of the audit note and the transfer reflection; STRANGER-RUN.md's observations | The README, the packet's drafts, CLAUDE-CODE-LOG.md |
+| **Documents** | FRICTIONAL.md; his parts of the audit note and the transfer reflection; STRANGER-RUN.md's observations | The README, the packet's drafts, CLAUDE-CODE-LOG.md. In FRICTIONAL.md, only the title and each entry's dated heading; entry 1 is his round-1 answer F2, unchanged ([inputs/answers-round1-2026-12-15.md](inputs/answers-round1-2026-12-15.md), FP-CP05) |
 
 ## Code from outside
 
@@ -50,7 +50,7 @@ The full account is in [packet/audit-note.md](packet/audit-note.md#the-controlle
 
 ## Claude
 
-- **Claude Code**, in the Claude desktop app, model `claude-opus-5-5`, on 2026-12-15, 2026-12-16 and 2026-12-19.
+- **Claude Code**, in the Claude desktop app, model `claude-opus-5-5`, on 2026-12-15, 2026-12-16, 2026-12-19 and 2026-12-20.
   - It wrote the code, tests and document drafts, and ran every command.
   - It asked Shreyash every question whose answer had to be his.
   - It did not see the held-out cases until he pasted them into the chat on 2026-12-19, after the firewall was frozen as v1. It did not change the firewall because of them. The later versions came from his choices: v1.1 from his R9 answer, and v1.2 from the review findings he marked revise.
