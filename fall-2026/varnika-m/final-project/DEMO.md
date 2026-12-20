@@ -1,45 +1,58 @@
-# DEMO — the recording (5 minutes or less, narrated by Varnika)
+# DEMO — the recording (5 minutes or less)
 
-**Status: not recorded yet.** Claude Code cannot record or narrate it; the brief asks Varnika to narrate as herself.
-This page is a plan: commands to run on screen, in order, and points to cover in her own words. Nothing here is a
-transcript.
+**Status: film built on 2026-12-20; not uploaded yet.** Varnika chose Brutalist on her TA's and classmates' advice. The
+film is 3:10 long, drawn in Manim from code. The narration is a **computer voice** (Kokoro `am_onyx`) reading a
+first-person script in Varnika's name. Claude Code drafted the script from this folder's records, and Varnika approved
+it. The film says it is a computer voice at the start and at the end. The sources, script, real outputs, fact check and
+gate reports are in `fall-2026/varnika-m/final-project-demo/` on GitHub, next to this folder (not in the Canvas zip).
 
-## Recording details (fill in after recording)
+## Recording details
 
 | Field | Value |
 |---|---|
-| Filename | `Mujumdar_Varnika_INFO7375_FinalProject_demo.mp4` (suggested) |
-| Length | |
-| SHA-256 | |
-| Link (OneDrive, YouTube unlisted, or another host) | |
-| Recorded on | |
+| Filename | `Mujumdar_Varnika_INFO7375_FinalProject_demo.mp4` |
+| Length | 3:10 (189.8 s) |
+| SHA-256 | `7269bb876dcaf35204f04fe5cb1f6a6049dcf585859fe196bb1c411016827e48` |
+| Link (OneDrive, YouTube unlisted, or another host) | *(Varnika adds it after she uploads)* |
+| Made on | 2026-12-20, built at 17:25 Eastern with brutalist.art `b21f625` |
+| Narration | computer voice (Kokoro `am_onyx`), script approved by Varnika on 2026-12-20; two later wording changes listed in `../final-project-demo/README.md` |
 
-The MP4 stays **out of GitHub** (`.gitignore` has `*.mp4`). Compute the checksum with:
+The MP4 stays **out of GitHub** (`.gitignore` has `*.mp4`). Check that a copy is the same file with:
 
 ```bash
 shasum -a 256 Mujumdar_Varnika_INFO7375_FinalProject_demo.mp4
 ```
 
-## Plan (about 4½ minutes; any screen recorder; terminal font large)
+## What the film shows, and where
 
-| Time | On screen (from `final-project/`) | Points to cover in your own words |
-|---|---|---|
-| 0:00–0:30 | `README.md`, the "agentic" table | what it is (a first filter for one fictional candidate); it never applies or sends; who built what today |
-| 0:30–1:15 | commands 1 and 2 below | **the loop**: one GET per board, the budgets (`LIMITS`, line 29), the four exits; "incomplete" today because JS2 keeps one missing board on purpose; the checker recounts from the raw bodies |
-| 1:15–1:45 | command 3 below | **the tools and the permission policy**: GET only, three hosts, board paths only; writes only new files in `jobs/`. This covers the loop's tools only; the gate writes its own files outside it |
-| 1:45–2:30 | commands 4 and 5 below, **in your own terminal** | **the human gate**: the review sheet is what the fingerprint covers; 7 of 10 are flagged and cannot be approved. Either make your real decision on camera, or press Ctrl+C at the name prompt (Python prints a traceback; nothing is saved) and say you did not decide |
-| 2:30–3:30 | command 6 below | **the controlled failure**: JS5's gate wrote a decision nobody typed; the trail audit caught it on T3 (and now T6); the final gate refused it on A1a and A1b; a SEEDED decision made through `decide` still goes through. Then the review's point: the script passed the terminal check itself, so the check is a speed bump, not a wall |
-| 3:30–4:15 | `eval/RESULTS.md`, the pass-line table | the held-out set (11 items, H1 not tested, a Claude judge's labels, not yours); the one real error (DevOps Engineer, over-flagged) |
-| 4:15–4:40 | `packet/10-transfer-reflection.md` | your ship / narrow / defer / stop decision and one reason, in your words |
+| Time | Beat | The brief's point | On screen |
+|---|---|---|---|
+| 0:00 | B01 | what it is; it never applies or sends; who built it; the voice is a computer voice | drawing |
+| 0:20 | B02 | **the loop**, in `agent/loop.py`: budget, four exits, the stop is code | real `LIMITS` and `EXIT_CODES` lines |
+| 0:37 | B03 | today's live run (725 + 315 + 32; one board missing on purpose); the separate checker | real `check_run.py` output |
+| 0:53 | B04 | **the tools and the permission policy**, in `agent/policy.py`: GET, HTTPS, three hosts, writes inside `jobs/`; covers the loop only | real policy lines |
+| 1:12 | B05 | **state**: 78 new postings today | drawing |
+| 1:20 | B06 | **the human gate**, in `final/gate.py`: 10 to review, 7 flagged, fingerprint, 24-hour expiry | real review-sheet lines |
+| 1:40 | B07 | who can decide; Claude Code's shell refused; the check is a speed bump, not a lock; no decision yet | real 15:15 refusal |
+| 1:58 | B08 | **the controlled failure** (SEEDED): JS5's gate wrote, the trail audit caught it, the final gate refused | real controlled-failure lines |
+| 2:15 | B09 | **the held-out evaluation** and its weaknesses (9 of 11 seen before, H2 cannot fail, model labels, one over-flag) | drawing |
+| 2:32 | B10 | the review's 10 findings, 4 fixed test-first; 166 tests on 3.9.6 and 3.12.14; 16 of 16 claims | real test and claims output |
+| 2:49 | B11 | the decision (NARROW) and the withheld sign-off, from Varnika's own words | — |
+
+**Not in the film:** a live screen recording (the terminal cards are outputs captured at 15:15, 16:57 and 17:07, not a
+session filmed as it ran); a real gate decision (none made yet); Varnika's own clean-clone run.
+
+## To see it run live
+
+From `final-project/`, in your own terminal:
 
 ```bash
 sed -n 383,437p agent/loop.py                                          # 1  the loop
 python3 check_run.py jobs/runs/2026-12-20T200432Z.json                 # 2  the independent run check
 sed -n 13,20p agent/policy.py                                          # 3  the allow-list
 python3 -m final.gate show 2026-12-20T200432Z | head -30               # 4  the review sheet
-python3 -m final.gate decide 2026-12-20T200432Z                        # 5  the gate (your terminal only)
-python3 -m final.controlled_failure | grep -E "^==|apply:|FAIL|outcome"  # 6  the controlled failure
+python3 -m final.controlled_failure | grep -E "^==|apply:|FAIL|outcome"  # 5  the controlled failure (SEEDED temp sandboxes)
 ```
 
-**Do not show:** your real résumé, email, other tabs, or your Claude Code chat. If you decide at the gate on camera, the
-decision is real and is recorded in `runs/` and the gate log.
+`python3 -m final.gate decide 2026-12-20T200432Z` makes a **real** decision, recorded in `runs/` and the gate log. Only
+Varnika runs it, at her own terminal.

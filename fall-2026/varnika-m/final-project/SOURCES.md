@@ -13,7 +13,8 @@ checked these lines yet; where a line says "Varnika", it is her own act, recorde
 | Asked "what to select?", then said **"please do everything on your own"** | about 14:54 | the same |
 | Judged the review's 10 findings after reading each one and Claude Code's checks: all genuine, one part of finding 5 not supported | about 16:35, in chat | [review/JUDGMENTS.md](review/JUDGMENTS.md), her column and her words |
 | Wrote her Gap Account lines, her "Checked by" line, **withheld** the sign-off with her reason, decided **NARROW**, wrote her two transfer answers and why her part stays hers, and FRICTIONAL Part 2 | about 16:50, in chat; Claude Code entered them word for word | [packet/09-audit-note.md](packet/09-audit-note.md), [packet/10-transfer-reflection.md](packet/10-transfer-reflection.md), [FRICTIONAL.md](FRICTIONAL.md) |
-| **To do, hers only:** the demo recording; checking this file; pushing; the Canvas upload. Optional: the gate decision and apply; her own clean-clone run | — | [README.md](README.md), "What did not run" |
+| Chose Brutalist for the demo (her TA's and classmates' advice) and the computer voice; approved the demo script, with three accuracy changes | before 17:07, in chat | [DEMO.md](DEMO.md); `../final-project-demo/` on GitHub |
+| **To do, hers only:** watch the demo film, OK or refuse its two later wording changes, upload it and add the link; checking this file; pushing; the Canvas upload. Optional: the gate decision and apply; her own clean-clone run | — | [README.md](README.md), "What did not run" |
 
 ## What Claude Code did (Claude Opus 5.5 in Claude Code 2.1.283, on Varnika's machine)
 
@@ -28,6 +29,7 @@ checked these lines yet; where a line says "Varnika", it is her own act, recorde
 | Ran the read-only review, judged its 10 findings (all genuine), fixed 4 in code with tests first and corrected the claims of the rest | [review/JUDGMENTS.md](review/JUDGMENTS.md); `2cd2610d`, `ba59064d`; [FINDINGS F10](FINDINGS.md). Varnika judged the findings herself after reading them (see below) |
 | Read the boards' API docs and terms (through a web-fetch subagent) | [packet/02-data-boundary.md](packet/02-data-boundary.md); Varnika has not read them |
 | Wrote every document in this folder, the review predictions, the judgments of the review's findings, the Gap Account draft, the option comparison and its recommendation | labeled in each file |
+| Built the demo film (17:00–17:25): drafted its script, captured real outputs, drew the scenes, made the Kokoro audio, ran Brutalist's gates, and made two wording changes after her approval | `../final-project-demo/` on GitHub (README, SOURCES, FACTCHECK, gate-reports); [DEMO.md](DEMO.md) |
 | Made local commits only | it never pushed; Varnika pushes |
 
 **The live fetch ran without Varnika's per-fetch yes** that APPROVAL.md v1.2 asks for; it ran on her general instruction.

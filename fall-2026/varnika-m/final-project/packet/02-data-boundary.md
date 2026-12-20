@@ -20,7 +20,7 @@
 | Varnika's real résumé, contacts, email | **personal** | **never** read, sent or written by this project | — | — |
 | Her macOS user name, inside an absolute path | **personal** | in one record of today ([../runs/2026-12-20T200432Z/apply-2026-12-20T201517Z.json](../runs/2026-12-20T200432Z/apply-2026-12-20T201517Z.json)), two copied JS5 records in `data/js5-run/`, and the review's quotation of it; the gate no longer writes it (FINDINGS F8). Already public in JS5's folder | kept as evidence; once pushed, git history keeps it | hers: she may remove it before pushing (review finding 9) |
 | Claude Code session transcripts | **personal** (Varnika's conversations) | her machine only; never copied into this folder | her choice | hers |
-| The recording (MP4) | **personal** (her voice, if she records) | **not in git** (`.gitignore` has `*.mp4`); link, filename and SHA-256 in [../DEMO.md](../DEMO.md) | her choice | hers |
+| The recording (MP4) | the film uses a computer voice, not her voice; it shows her name and her decisions | **not in git** (`.gitignore` has `*.mp4`); link, filename and SHA-256 in [../DEMO.md](../DEMO.md) | her choice | hers |
 
 **Excluded:** posting pages (the agent never opens a URL from a posting), any host outside the allow-list, any other
 company's board, any real person's data. The one approval file with a real name, Varnika's own, is her coursework record.
