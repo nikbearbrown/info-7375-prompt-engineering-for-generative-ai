@@ -49,11 +49,29 @@ git clone --depth 1 --filter=blob:none --sparse https://github.com/nikbearbrown/
 ```
 
 ```bash
-cd info-7375-prompt-engineering-for-generative-ai && git sparse-checkout set fall-2026/lavanya-r/final-project
+cd info-7375-prompt-engineering-for-generative-ai
+```
+
+Keep line endings as they are in the repository (otherwise Windows rewrites them and the seal check reports changes):
+
+```bash
+git config core.autocrlf false
+```
+
+```bash
+git sparse-checkout set fall-2026/lavanya-r/final-project
 ```
 
 ```bash
 cd fall-2026/lavanya-r/final-project
+```
+
+**On Windows** (added 2026-12-20 after the stranger run; the author has not run it on Windows): use PowerShell and
+run each command on its own line, as above (older PowerShell rejects `&&`). Type `python` wherever a command says
+`python3` if `python3` is not found. Before the Python commands, set UTF-8 mode so files are read and written as UTF-8:
+
+```powershell
+$env:PYTHONUTF8=1
 ```
 
 ```bash
@@ -97,7 +115,7 @@ python3 -m checker run-batch out/dev-run
 Replay the controlled failure (SEEDED: a real saved receipt with a stand-in "fail" reply; no Docker, no Claude):
 
 ```bash
-python3 -m checker.replay out/dev-2026-12-19-b/f16-greeter-a/receipts/step-01.json --quote-contains "ERROR:" --out /tmp/replay.json
+python3 -m checker.replay out/dev-2026-12-19-b/f16-greeter-a/receipts/step-01.json --quote-contains "ERROR:" --out out/replay.json
 ```
 
 Check that the held-out set is unchanged since it was sealed:
