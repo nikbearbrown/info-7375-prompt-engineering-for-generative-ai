@@ -1,0 +1,12 @@
+Readback run run · FIXTURE · split dev (4 items) · rubric 1c466f3cd176 (v0)
+Threshold 0.80: a clause clears only with 4/4 matching valid pairs (unanimous).
+  C1 agreement 1.00 coverage 1.00 clears
+  C2 agreement 1.00 coverage 1.00 clears
+  C3 agreement 1.00 coverage 1.00 clears
+  C4 agreement 0.75 coverage 1.00 below threshold
+  C5 agreement 1.00 coverage 1.00 clears
+stop: awaiting_human · calls used 44 of 150
+Card awaiting your decision. Exact display payload (the digest covers these bytes):
+{"card_id":"r0-C4-1","clause_id":"C4","item_ids":["ES2010b"],"ledger_seqs":[81,84,135,138,139],"old_text":"**Unresolved stays unresolved.** Disagreements and open questions the team didn't settle are reported as unresolved, not as decisions.","phrase":"didn't settle","proposed_text":"**Unresolved stays unresolved.** Disagreements and open questions the team didn't settle (FIXTURE: per reading A) are reported as unresolved, not as decisions.","question":"In ES2010b, judge A applied \"An agreed goal counts as settled even when the method is still open.\" and judge B applied \"An item counts as settled only once the team chose what to do.\". Under C4, which did you mean: (A) the first reading or (B) the second?","reading_a":{"cites":[{"quote":"Um welcome to our second meeting.","source":"transcript"}],"judge":"A","model":"fixture:default:A","test":"An agreed goal counts as settled even when the method is still open.","verdict":"pass"},"reading_b":{"cites":[{"quote":"Um welcome to our second meeting.","source":"transcript"}],"judge":"B","model":"fixture:default:B","test":"An item counts as settled only once the team chose what to do.","verdict":"fail"},"rubric_sha256":"1c466f3cd176be2acabe379e66f59c6617c9ede3a8f37b8641c6b1de948657c1","run_id":"run"}
+card_sha256: 531ae65803ed3ef88751007ddba66ed6436cfa308ed966f3729c6e4c004dab9a
+Decide with: python3 -m readback gate --run <run dir> --card r0-C4-1 --sha 531ae65803ed3ef88751007ddba66ed6436cfa308ed966f3729c6e4c004dab9a (--approve --answer A|B | --refuse | --defer | --rewrite TEXT)

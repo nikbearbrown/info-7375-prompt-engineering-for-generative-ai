@@ -1,0 +1,49 @@
+{
+  "case": "answer-mismatch",
+  "expected": "refused_answer_mismatch, exit 2, no rubric-v1.md",
+  "label": "FIXTURE",
+  "ledgers": [
+    {
+      "events": 139,
+      "path": "evidence/failure-cases/answer-mismatch/run/ledger.jsonl",
+      "sha256": "af5f1734b0677bc992a3f0c45980d995d5d62575c83bbac4d1f551a5581caf99",
+      "verifies": true
+    }
+  ],
+  "rubric_v1_written": false,
+  "seqs": {
+    "analyst.reply": [
+      136
+    ],
+    "card.created": [
+      137
+    ],
+    "gate.decision refused_answer_mismatch": [
+      139
+    ]
+  },
+  "steps": [
+    {
+      "command": "python3 -m readback run --data data/ami --split dev --provider fixture --budget 150 --out-root evidence/failure-cases/answer-mismatch --run-id run",
+      "exit_code": 0,
+      "stderr": "evidence/failure-cases/answer-mismatch/01-setup-run/stderr.txt",
+      "stdout": "evidence/failure-cases/answer-mismatch/01-setup-run/stdout.txt",
+      "step": "01-setup-run"
+    },
+    {
+      "command": "python3 -m readback gate --run evidence/failure-cases/answer-mismatch/run --card r0-C4-1 --sha 927dd4fce8e61d5c5964f0809d7641e5cec65eadfd5fc15b6ccb39a5d1f578c6 --approve --answer B",
+      "exit_code": 2,
+      "stderr": "evidence/failure-cases/answer-mismatch/02-gate-answer-B/stderr.txt",
+      "stdout": "evidence/failure-cases/answer-mismatch/02-gate-answer-B/stdout.txt",
+      "step": "02-gate-answer-B"
+    }
+  ],
+  "stop": {
+    "budget": 150,
+    "calls_used": 43,
+    "reason": "awaiting_human",
+    "round": 0,
+    "seq": 138
+  },
+  "what": "The analyst recorded implements=A; gate --approve --answer B with the correct digest."
+}

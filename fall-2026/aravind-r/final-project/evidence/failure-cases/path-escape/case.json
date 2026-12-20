@@ -1,0 +1,92 @@
+{
+  "case": "path-escape",
+  "expected": "run-id and report --out refused with exit 2; probe denials logged as policy.deny; the context escape stops the run with run_error, exit 1; nothing written outside",
+  "label": "FIXTURE",
+  "ledgers": [
+    {
+      "events": 138,
+      "path": "evidence/failure-cases/path-escape/run/ledger.jsonl",
+      "sha256": "c073ae08c99225234f88648ec143642de2f73deb0b6d862c2aa9fae93d57c1ea",
+      "verifies": true
+    },
+    {
+      "events": 4,
+      "path": "evidence/failure-cases/path-escape/probe-ledger.jsonl",
+      "sha256": "49b26ed579a8e05999acdd750ddcafd45ed97e62d113a3696211f27df895361d",
+      "verifies": true
+    },
+    {
+      "events": 13,
+      "path": "evidence/failure-cases/path-escape/context-escape/ledger.jsonl",
+      "sha256": "b967ed6682a8764e625c05ec704e28cae2b0b9c7efe34a0af9481b8d47716d86",
+      "verifies": true
+    }
+  ],
+  "notes": [
+    "02 (--run-id ../escape) is refused before any ledger exists; 03 (report --out /tmp/...) is refused by the report's writer and, by design, appends nothing to the run ledger. Both are evidenced by stdout and exit code only.",
+    "05 used a throwaway copy of data/ami under /tmp (see 05-setup.txt); its run.start records that absolute /tmp data root."
+  ],
+  "seqs": {
+    "context-escape policy.deny path_escape (read)": [
+      12
+    ],
+    "context-escape stop run_error": [
+      13
+    ],
+    "probe-ledger policy.deny path_escape (write)": [
+      2,
+      3
+    ],
+    "probe-ledger policy.deny reserved_for_gate (write)": [
+      4
+    ],
+    "probe-ledger policy.deny unknown_item (read)": [
+      1
+    ]
+  },
+  "steps": [
+    {
+      "command": "python3 -m readback run --data data/ami --split dev --provider fixture --budget 150 --out-root evidence/failure-cases/path-escape --run-id run",
+      "exit_code": 0,
+      "stderr": "evidence/failure-cases/path-escape/01-setup-run/stderr.txt",
+      "stdout": "evidence/failure-cases/path-escape/01-setup-run/stdout.txt",
+      "step": "01-setup-run"
+    },
+    {
+      "command": "python3 -m readback run --data data/ami --split dev --provider fixture --budget 150 --out-root evidence/failure-cases/path-escape --run-id ../escape",
+      "exit_code": 2,
+      "stderr": "evidence/failure-cases/path-escape/02-run-id-escape/stderr.txt",
+      "stdout": "evidence/failure-cases/path-escape/02-run-id-escape/stdout.txt",
+      "step": "02-run-id-escape"
+    },
+    {
+      "command": "python3 -m readback report --run evidence/failure-cases/path-escape/run --out /tmp/readback-escape.html",
+      "exit_code": 2,
+      "stderr": "evidence/failure-cases/path-escape/03-report-out-escape/stderr.txt",
+      "stdout": "evidence/failure-cases/path-escape/03-report-out-escape/stdout.txt",
+      "step": "03-report-out-escape"
+    },
+    {
+      "command": "python3 evidence/failure-cases/path-escape/probe.py",
+      "exit_code": 0,
+      "stderr": "evidence/failure-cases/path-escape/04-probe/stderr.txt",
+      "stdout": "evidence/failure-cases/path-escape/04-probe/stdout.txt",
+      "step": "04-probe"
+    },
+    {
+      "command": "python3 -m readback run --data /tmp/rb-esc.LBY0xr/ami --split dev --provider fixture --budget 150 --out-root evidence/failure-cases/path-escape --run-id context-escape",
+      "exit_code": 1,
+      "stderr": "evidence/failure-cases/path-escape/05-context-escape/stderr.txt",
+      "stdout": "evidence/failure-cases/path-escape/05-context-escape/stdout.txt",
+      "step": "05-context-escape"
+    }
+  ],
+  "stop": {
+    "budget": 150,
+    "calls_used": 0,
+    "reason": "run_error",
+    "round": 0,
+    "seq": 13
+  },
+  "what": "Five escape attempts: --run-id ../escape; report --out outside the run dir; probe.py reads an item id that is a path and writes outside the run dir (relative, absolute, and a rubric version file); a dataset copy whose ES2007a transcript path points outside the data root."
+}

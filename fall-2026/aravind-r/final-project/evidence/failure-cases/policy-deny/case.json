@@ -1,0 +1,50 @@
+{
+  "case": "policy-deny",
+  "expected": "policy.deny source_not_allowed; quote check fails; verdict quarantined and rerun; the denied content is never logged",
+  "label": "FIXTURE",
+  "ledgers": [
+    {
+      "events": 143,
+      "path": "evidence/failure-cases/policy-deny/run/ledger.jsonl",
+      "sha256": "c7da4fc9ef5afaf671899f0ad1581ef2d7ea70a44c7f5f552653d3381c1c4513",
+      "verifies": true
+    }
+  ],
+  "seqs": {
+    "judge.call attempt 1": [
+      35
+    ],
+    "judge.verdict attempt 2 (denied=true, not cached)": [
+      42
+    ],
+    "policy.deny source_not_allowed": [
+      36
+    ],
+    "quote.check ok=false": [
+      37
+    ],
+    "verdict.quarantine": [
+      38
+    ],
+    "verdict.rerun reason=quote": [
+      39
+    ]
+  },
+  "steps": [
+    {
+      "command": "python3 evidence/failure-cases/policy-deny/probe.py",
+      "exit_code": 0,
+      "stderr": "evidence/failure-cases/policy-deny/stderr.txt",
+      "stdout": "evidence/failure-cases/policy-deny/stdout.txt",
+      "step": "."
+    }
+  ],
+  "stop": {
+    "budget": 150,
+    "calls_used": 44,
+    "reason": "awaiting_human",
+    "round": 0,
+    "seq": 143
+  },
+  "what": "Judge B cites the AMI summary under C2 (summary is granted to C1 only). Driven through the real run loop by probe.py with a stub judge."
+}

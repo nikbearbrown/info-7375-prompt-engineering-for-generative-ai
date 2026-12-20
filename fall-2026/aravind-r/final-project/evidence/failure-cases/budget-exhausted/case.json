@@ -1,0 +1,42 @@
+{
+  "case": "budget-exhausted",
+  "expected": "stop budget_exhausted after 5 judge calls (exit 0, as the loop returns for a budget stop)",
+  "label": "FIXTURE",
+  "ledgers": [
+    {
+      "events": 17,
+      "path": "evidence/failure-cases/budget-exhausted/run/ledger.jsonl",
+      "sha256": "226895b55a6c4a4c61db31ab0b1409439ab4b1fa45f177fd401ef6760a4579bc",
+      "verifies": true
+    }
+  ],
+  "seqs": {
+    "judge.call": [
+      2,
+      5,
+      8,
+      11,
+      14
+    ],
+    "stop": [
+      17
+    ]
+  },
+  "steps": [
+    {
+      "command": "python3 -m readback run --data data/ami --split dev --provider fixture --budget 5 --out-root evidence/failure-cases/budget-exhausted --run-id run",
+      "exit_code": 0,
+      "stderr": "evidence/failure-cases/budget-exhausted/stderr.txt",
+      "stdout": "evidence/failure-cases/budget-exhausted/stdout.txt",
+      "step": "."
+    }
+  ],
+  "stop": {
+    "budget": 5,
+    "calls_used": 5,
+    "reason": "budget_exhausted",
+    "round": 0,
+    "seq": 17
+  },
+  "what": "Fixture run with --budget 5."
+}

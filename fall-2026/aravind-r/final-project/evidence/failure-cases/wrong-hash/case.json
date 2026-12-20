@@ -1,0 +1,49 @@
+{
+  "case": "wrong-hash",
+  "expected": "refused_hash_mismatch, exit 2, no rubric-v1.md",
+  "label": "FIXTURE",
+  "ledgers": [
+    {
+      "events": 139,
+      "path": "evidence/failure-cases/wrong-hash/run/ledger.jsonl",
+      "sha256": "f29fd2265219e5f1e07882996e9c36a098041483b2b11549f5646a78ed04058d",
+      "verifies": true
+    }
+  ],
+  "rubric_v1_written": false,
+  "seqs": {
+    "analyst.reply": [
+      136
+    ],
+    "card.created": [
+      137
+    ],
+    "gate.decision refused_hash_mismatch": [
+      139
+    ]
+  },
+  "steps": [
+    {
+      "command": "python3 -m readback run --data data/ami --split dev --provider fixture --budget 150 --out-root evidence/failure-cases/wrong-hash --run-id run",
+      "exit_code": 0,
+      "stderr": "evidence/failure-cases/wrong-hash/01-setup-run/stderr.txt",
+      "stdout": "evidence/failure-cases/wrong-hash/01-setup-run/stdout.txt",
+      "step": "01-setup-run"
+    },
+    {
+      "command": "python3 -m readback gate --run evidence/failure-cases/wrong-hash/run --card r0-C4-1 --sha 0000000000000000000000000000000000000000000000000000000000000000 --approve --answer A",
+      "exit_code": 2,
+      "stderr": "evidence/failure-cases/wrong-hash/02-gate-wrong-sha/stderr.txt",
+      "stdout": "evidence/failure-cases/wrong-hash/02-gate-wrong-sha/stdout.txt",
+      "step": "02-gate-wrong-sha"
+    }
+  ],
+  "stop": {
+    "budget": 150,
+    "calls_used": 43,
+    "reason": "awaiting_human",
+    "round": 0,
+    "seq": 138
+  },
+  "what": "Gate with an all-zero --sha on the active card."
+}
