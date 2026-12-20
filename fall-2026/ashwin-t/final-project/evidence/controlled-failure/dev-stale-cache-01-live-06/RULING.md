@@ -93,3 +93,12 @@ this forced.
 - `before/` — the pre-plant copies, untouched.
 - `docs/screenshots/2026-12-17-planted/` — the console as it appeared while the fingerprint was
   mismatched. Kept as historical evidence; the current screenshots show the restored state.
+
+---
+
+*Addendum, 2026-12-20: this file is unedited above this line. `history.jsonl` now holds four
+entries rather than the two the Preservation list describes — a second plant/restore pair written
+by `change-demo` during the recording session, kept because the file is append-only. The account
+is in [../../../docs/EVIDENCE-APPEND-2026-12-20.md](../../../docs/EVIDENCE-APPEND-2026-12-20.md)
+and the gap it exposes is G8 in [../../../packet/audit-note.md](../../../packet/audit-note.md).
+The evidence itself is byte-identical to the approved state.*
