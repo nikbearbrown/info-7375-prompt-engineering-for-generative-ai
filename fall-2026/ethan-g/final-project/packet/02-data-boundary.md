@@ -1,6 +1,6 @@
 # Data boundary
 
-*Drafted by Claude Code from the repository and its records, for Ethan to check. Ethan's check: Checked by Ethan on 2026-12-19; changes: none. Rows on the independent review added 2026-12-20, Ethan's check: Checked by Ethan on 2026-12-19; changes: none.*
+*Drafted by Claude Code from the repository and its records, for Ethan to check. Checked by Ethan on 2026-12-19; changes: none. Rows on the independent review added 2026-12-20 and checked by Ethan on 2026-12-20.*
 
 Every source and file DataSentry touches, labelled **public, synthetic, internal, personal or unknown** by the policy
 that actually governs it, with where it lives, whether it is committed, and how long it is kept. Nothing is labelled
