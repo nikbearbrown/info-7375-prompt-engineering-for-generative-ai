@@ -5,7 +5,7 @@
   python3 run.py decide out/proposals/<fp8>.json --decision approve|refuse|defer|escalate --as arundhati-k
                                                              (needs a real terminal: you type the fingerprint prefix)
   python3 run.py show out/proposals/<fp8>.json               the review sheet + decisions on record
-  python3 run.py act out/proposals/<fp8>.json                G8 sponsor recheck, G1-G4, then C-LIVE on every item -> out/acts/
+  python3 run.py act out/proposals/<fp8>.json                G9 signed approval, G8 sponsor recheck, G1-G4, then C-LIVE -> out/acts/
   python3 run.py eval                                        eval/cases.json, live C-LIVE -> evidence/eval/
 
 Nothing here applies, emails, messages, logs in or opens a URL. "allowed" prints the URLs for me to open myself.
@@ -18,7 +18,7 @@ from pathlib import Path
 
 from jsagent4 import checks, collect
 from jsagent5 import evaluate, gate, live, proposal
-from finalagent import agent, sponsor_tool
+from finalagent import agent, approvals, sponsor_tool
 
 HERE = Path(__file__).resolve().parent
 LOG = HERE / "approvals" / "approvals.jsonl"
@@ -131,7 +131,7 @@ def cmd_decide(a):
     print(sheet(p))
     typed = input(f"{a.decision.upper()} as {a.who}? Type the first 8 characters of the fingerprint: ").strip()
     try:
-        rec = gate.record_decision(p, a.decision, a.who, typed, now(), LOG, note=a.note or "")
+        rec = approvals.record(p, a.decision, a.who, typed, now(), LOG, note=a.note or "")  # signed (G9), 2026-12-19
     except gate.GateError as e:
         sys.exit(f"REFUSED: {e}")
     print(f"recorded: {rec['decision']} {rec['fingerprint'][:8]} by {rec['approver']} at {rec['at']} -> {LOG.relative_to(HERE)}")

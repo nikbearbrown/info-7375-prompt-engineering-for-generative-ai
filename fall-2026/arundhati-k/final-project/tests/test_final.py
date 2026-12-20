@@ -213,11 +213,13 @@ class Fingerprint(unittest.TestCase):  # GATES Q2: everything shown, sponsor res
 
 
 class ActRechecksSponsor(unittest.TestCase):  # GATES Q3: a changed sponsor result cancels the approval
-    def setUp(self):
-        self.log = Path(tempfile.mkdtemp()) / "approvals.jsonl"
+    def setUp(self):  # 2026-12-19: approval now recorded with finalagent.approvals.record (signed), see SignedApproval
+        from finalagent import approvals
+        d = Path(tempfile.mkdtemp())
+        self.log, self.key = d / "approvals.jsonl", d / "approval.key"
         self.p = proposal_with_sponsor()
         fp = self.p["fingerprint"]
-        gate.record_decision(self.p, "approve", gate.OWNER, fp[:8], NOW, self.log)
+        approvals.record(self.p, "approve", gate.OWNER, fp[:8], NOW, self.log, key_path=self.key)
         self.live_calls = []
 
     def live(self, pid):
@@ -228,13 +230,13 @@ class ActRechecksSponsor(unittest.TestCase):  # GATES Q3: a changed sponsor resu
     def test_unchanged_sponsor_result_is_allowed(self):
         from finalagent import agent
         r = agent.authorize(self.p, self.log, NOW, self.live, recheck=lambda e: {"result": "record found",
-                            "legal_entity": "ZEPHYRLINE SOFTWARE INC", "csv_line": 2})
+                            "legal_entity": "ZEPHYRLINE SOFTWARE INC", "csv_line": 2}, key_path=self.key)
         self.assertEqual(r["status"], "allowed", r["reasons"])
 
     def test_changed_sponsor_result_blocks_before_any_live_check(self):
         from finalagent import agent
         r = agent.authorize(self.p, self.log, NOW, self.live, recheck=lambda e: {"result": "needs a person",
-                            "legal_entity": None, "csv_line": None})
+                            "legal_entity": None, "csv_line": None}, key_path=self.key)
         self.assertEqual(r["status"], "blocked")
         self.assertTrue(any(x.startswith("G8") for x in r["reasons"]))
         self.assertEqual(self.live_calls, [])
@@ -259,6 +261,108 @@ class RelatedRecord(unittest.TestCase):  # packet/pre-mortem.md §4, my recovery
         found_by = {c["company_name"]: c["found_by"] for c in r["candidates"]}
         self.assertEqual(found_by["ORVALE TECHNOLOGIES INC"], "exact name")
         self.assertIn("same first word", found_by["ORVALE TECHNOLOGY GROUP INC"])
+
+
+class SignedApproval(unittest.TestCase):
+    """Reviewer finding #1 (evidence/review/critique-2026-12-19.md), my chosen improvement: editing the approvals log
+    must not create an approval or extend it. The gate checks a signature made at `decide` with a key kept outside the
+    repo, the approver, the typed prefix, and takes expiry from the PROPOSAL (inside the fingerprint), not the log."""
+
+    def setUp(self):
+        from finalagent import approvals
+        self.approvals = approvals
+        d = Path(tempfile.mkdtemp())
+        self.log, self.key = d / "approvals.jsonl", d / "approval.key"
+        self.p = proposal_with_sponsor()
+        self.fp = self.p["fingerprint"]
+        self.live_calls = []
+
+    def live(self, pid):
+        self.live_calls.append(pid)
+        return {"posting": pid, "check": "C-LIVE", "verdict": "pass", "detail": "fake 200",
+                "text": "Build Java services. " + PAY}
+
+    def recheck(self, e):
+        return {"result": "record found", "legal_entity": "ZEPHYRLINE SOFTWARE INC", "csv_line": 2}
+
+    def act(self, now=NOW):
+        from finalagent import agent
+        return agent.authorize(self.p, self.log, now, self.live, recheck=self.recheck, key_path=self.key)
+
+    def sign(self):
+        return self.approvals.record(self.p, "approve", gate.OWNER, self.fp[:8], NOW, self.log, key_path=self.key)
+
+    def lines(self):
+        return [json.loads(x) for x in self.log.read_text(encoding="utf-8").splitlines() if x.strip()]
+
+    def write(self, recs):
+        self.log.write_text("".join(json.dumps(r) + "\n" for r in recs), encoding="utf-8")
+
+    def test_signed_approval_by_the_owner_is_allowed(self):
+        self.sign()
+        r = self.act()
+        self.assertEqual(r["status"], "allowed", r["reasons"])
+
+    def test_hand_written_approval_line_is_refused_before_any_live_check(self):
+        # the reviewer's reproduction: one JSON line typed into the log, no decide
+        self.approvals.ensure_key(self.key)
+        self.write([{"fingerprint": self.fp, "decision": "approve", "approver": gate.OWNER, "at": NOW.isoformat(),
+                     "expires_at": "2099-01-01T00:00:00+00:00", "scope": self.p["scope"], "note": ""}])
+        r = self.act()
+        self.assertEqual(r["status"], "blocked")
+        self.assertTrue(any(x.startswith("G9") for x in r["reasons"]), r["reasons"])
+        self.assertEqual(self.live_calls, [])
+
+    def test_extending_expiry_in_the_log_is_refused(self):
+        self.sign()
+        rec = self.lines()[-1]
+        rec["expires_at"] = "2099-01-01T00:00:00+00:00"
+        self.write([rec])
+        r = self.act(now=NOW + gate.TTL + gate.TTL)  # two days later
+        self.assertEqual(r["status"], "blocked")
+        self.assertEqual(self.live_calls, [])
+
+    def test_expiry_comes_from_the_proposal_not_the_log(self):
+        self.sign()
+        r = self.act(now=NOW + gate.TTL)  # exactly at the proposal's expiry
+        self.assertEqual(r["status"], "blocked")
+        self.assertTrue(any(x.startswith("G9") and "expired" in x for x in r["reasons"]), r["reasons"])
+
+    def test_editing_the_approver_or_decision_is_refused(self):
+        self.sign()
+        rec = self.lines()[-1]
+        rec["decision"] = "approve"
+        rec["note"] = "edited"
+        self.write([rec])
+        self.assertEqual(self.act()["status"], "blocked")
+
+    def test_a_line_signed_with_another_key_is_refused(self):
+        other = self.key.parent / "other.key"
+        self.approvals.record(self.p, "approve", gate.OWNER, self.fp[:8], NOW, self.log, key_path=other)
+        self.approvals.ensure_key(self.key)
+        self.assertEqual(self.act()["status"], "blocked")
+
+    def test_no_key_file_means_no_approval_counts(self):
+        self.sign()
+        self.key.unlink()
+        r = self.act()
+        self.assertEqual(r["status"], "blocked")
+        self.assertTrue(any(x.startswith("G9") for x in r["reasons"]), r["reasons"])
+
+    def test_record_still_refuses_someone_else_and_a_wrong_prefix(self):
+        with self.assertRaises(gate.GateError):
+            self.approvals.record(self.p, "approve", "someone-else", self.fp[:8], NOW, self.log, key_path=self.key)
+        with self.assertRaises(gate.GateError):
+            self.approvals.record(self.p, "approve", gate.OWNER, "00000000", NOW, self.log, key_path=self.key)
+        self.assertFalse(self.log.exists())
+
+    def test_key_file_is_created_readable_by_owner_only_and_outside_the_repo(self):
+        import os
+        import stat
+        self.approvals.ensure_key(self.key)
+        self.assertEqual(stat.S_IMODE(os.stat(self.key).st_mode), 0o600)
+        repo = Path(__file__).resolve().parent.parent
+        self.assertNotIn(repo, self.approvals.KEY_PATH.resolve().parents)
 
 
 if __name__ == "__main__":

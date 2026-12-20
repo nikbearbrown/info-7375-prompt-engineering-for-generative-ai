@@ -20,7 +20,7 @@ applies, emails, messages or logs in.
 ## Commands
 
 ```bash
-# 1. All tests (offline): 64 from JS5 + 31 final-project tests
+# 1. All tests (offline): 64 from JS5 + 40 final-project tests
 python3 -m unittest discover -s tests -t .
 
 # 2. Sponsor evaluation (offline): held-out H1–H5 on the real dataset + D1–D5 on the SYNTHETIC fixture
@@ -32,13 +32,15 @@ python3 run.py propose --date 2026-12-11 --seeded    # writes out/proposals/<fp8
 # 4. Review it, decide (only the owner, at a real terminal, typing the fingerprint prefix), then act
 python3 run.py show out/proposals/<fp8>.json
 python3 run.py decide out/proposals/<fp8>.json --decision approve --as arundhati-k
-python3 run.py act out/proposals/<fp8>.json          # G8 sponsor recheck, G1–G4, then LIVE C-LIVE per item
+python3 run.py act out/proposals/<fp8>.json          # G9 signed approval, G8 sponsor recheck, G1–G4, then LIVE C-LIVE
 
 # 5. LIVE collection of the three allow-listed boards (network; 3 requests max)
 python3 run.py collect --date YYYY-MM-DD
 ```
 
-`decide` refuses unless stdin is a terminal and the approver is `arundhati-k`. A stranger can run 1–3 and `show`; 4–5
+`decide` refuses unless stdin is a terminal and the approver is `arundhati-k`, and signs the approval with a key kept
+outside the repo (`~/.config/info7375-final/approval.key`, mode 600, created on first use); `act` ignores any approval
+line that is not signed with it (G9), so editing `approvals/approvals.jsonl` cannot create or extend an approval. A stranger can run 1–3 and `show`; 4–5
 need me or the network.
 
 ## What is where
@@ -65,6 +67,8 @@ need me or the network.
 | Sponsor eval, scored | me | holdout precision 1/1, coverage 1/5; **D1, D2 FAIL** (controlled failure caught) | `…-scored.md` (`31db7cab`) |
 | Recovery tests before / after my rule | Claude Code | 3 fail → 95 OK on both Pythons | `evidence/logs/04-…`, `05-…` (`08dee783`) |
 | Sponsor eval, recovery | me | D1–D5 all pass; holdout unchanged | `…-recovery.md` (`99085d7d`) |
+| Reviewer critique (fresh subagent, clean clone at `f36683f6`) | Claude Code subagent | 8 findings; #1 approvals log could be forged | `evidence/review/critique-2026-12-19.md` |
+| Signed-approval tests before / after (my chosen improvement for finding #1) | Claude Code | 11 errors → 104 OK on both Pythons; the reviewer's forged line now blocked before any live call | `evidence/logs/07-…`, `08-approval-gate-tests-after-code.txt` |
 | Fresh clone of the local repo at `0082aae3`: tests (both Pythons), eval, seeded propose | Claude Code | 95 OK ×2; eval identical to recovery; propose same counts | `evidence/logs/06-fresh-clone-test.txt` (not the stranger run) |
 
 ## What did not run (yet)

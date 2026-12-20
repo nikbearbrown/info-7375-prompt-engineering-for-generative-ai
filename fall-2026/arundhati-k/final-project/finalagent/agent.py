@@ -2,6 +2,8 @@
 authorize (G8 sponsor recheck, then JS5 G1-G7). Built 2026-12-19 to packet/plan.md and packet/gates.md (3f3b68b5)."""
 from jsagent5 import gate
 
+from . import approvals
+
 from .sponsor_tool import NOT_CHECKED
 
 # Posting ids are "<board>:<n>"; the posting data has no company field, so the employer is the board's company.
@@ -55,9 +57,14 @@ def make_proposal(build, texts, now, held=(), sponsor_summary=None, **kw):
 KEYS = ("result", "legal_entity", "csv_line")
 
 
-def authorize(proposal, log_path, now, live, recheck):
-    """G8 (gates Q3): re-run check_sponsor for each approved item's employer and compare result, legal entity and CSV
-    line with what was approved. Any difference blocks BEFORE G1-G7, so no live call is made."""
+def authorize(proposal, log_path, now, live, recheck, key_path=approvals.KEY_PATH):
+    """G9 (signed approval, 2026-12-19, reviewer finding #1) first, then G8 (gates Q3): re-run check_sponsor for each
+    approved item's employer and compare result, legal entity and CSV line with what was approved. Any failure blocks
+    BEFORE G1-G7, so no live call is made."""
+    g9 = approvals.verify(proposal, log_path, now, key_path)
+    if g9:
+        return {"status": "blocked", "fingerprint": proposal.get("fingerprint"), "at": now.isoformat(),
+                "reasons": g9, "sponsor_rechecks": [], "live_checks": [], "open": []}
     reasons, rechecks = [], []
     for it in proposal["items"]:
         s = it.get("sponsor")
