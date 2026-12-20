@@ -45,7 +45,8 @@ def parse_choice(raw: str) -> tuple[int | None, str]:
     try:
         answer = json.loads(raw[raw.find("{"):raw.rfind("}") + 1])
         move = answer.get("move")
-        return (move if isinstance(move, int) else None), str(answer.get("why", ""))
+        ok = isinstance(move, int) and not isinstance(move, bool)   # review finding 19
+        return (move if ok else None), str(answer.get("why", ""))
     except (json.JSONDecodeError, ValueError, AttributeError):
         m = _MOVE.search(raw)
         return (int(m.group(1)) if m else None), "answer cut off; move number read from it"
@@ -91,7 +92,7 @@ class ClaudeDriver:
         req = urllib.request.Request(url, data=body, method="POST", headers={
             "x-api-key": key, "anthropic-version": "2023-06-01",
             "content-type": "application/json"})
-        with urllib.request.urlopen(req, timeout=60) as resp:
+        with claude.urlopen(req, timeout=60) as resp:
             data = json.loads(resp.read().decode("utf-8"))
         raw = "".join(b.get("text", "") for b in data.get("content", []))
         move, why = parse_choice(raw)

@@ -3,6 +3,8 @@
     python3 eval/run_eval.py dev
     python3 eval/run_eval.py heldout
     python3 eval/run_eval.py heldout_mine
+    python3 eval/run_eval.py hard            # renames and traps the rule cannot solve
+    python3 eval/run_eval.py audit           # one case per fix made after the audit
     python3 eval/run_eval.py dev --suggester replay --replay-file eval/replay/x.json
     python3 eval/run_eval.py heldout --suggester claude     # stops at gate G1 first
 
@@ -111,7 +113,7 @@ def claude_answers(split: str, cases: list[dict]) -> dict:
 
 def main(argv=None) -> int:
     p = argparse.ArgumentParser()
-    p.add_argument("split", choices=("dev", "heldout", "heldout_mine", "all_cases", "hard"))
+    p.add_argument("split", choices=("dev", "heldout", "heldout_mine", "all_cases", "hard", "audit"))
     p.add_argument("--suggester", default="rule", choices=("rule", "claude", "replay"))
     p.add_argument("--replay-file", type=Path)
     a = p.parse_args(argv)

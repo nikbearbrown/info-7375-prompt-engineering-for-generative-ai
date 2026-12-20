@@ -23,6 +23,78 @@
       "findings": [],
       "not_checked": [
         {
+          "file": "Assets/Addons/DOTween/Modules/DOTweenModuleUnityVersion.cs",
+          "line": 63,
+          "name": "property",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Addons/DOTween/Modules/DOTweenModuleUnityVersion.cs",
+          "line": 190,
+          "name": "propertyID",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Addons/DOTween/Modules/DOTweenModuleUnityVersion.cs",
+          "line": 206,
+          "name": "propertyID",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Scripts/Audio/AudioCueOnTriggerEnter.cs",
+          "line": 17,
+          "name": "_tagToDetect",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Scripts/Characters/Attack.cs",
+          "line": 17,
+          "name": "gameObject.tag",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Scripts/Characters/StateMachine/Actions/AnimatorMoveSpeedActionSO.cs",
+          "line": 15,
+          "name": "parameterName",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Scripts/Characters/StateMachine/Actions/AnimatorMoveSpeedActionSO.cs",
+          "line": 42,
+          "name": "_parameterHash",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Scripts/Characters/StateMachine/Actions/AnimatorParameterActionSO.cs",
+          "line": 22,
+          "name": "parameterName",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Scripts/Characters/StateMachine/Actions/AnimatorParameterActionSO.cs",
+          "line": 64,
+          "name": "_parameterHash",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Scripts/Characters/StateMachine/Actions/AnimatorParameterActionSO.cs",
+          "line": 67,
+          "name": "_parameterHash",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Scripts/Characters/StateMachine/Actions/AnimatorParameterActionSO.cs",
+          "line": 70,
+          "name": "_parameterHash",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Scripts/Characters/StateMachine/Actions/AnimatorParameterActionSO.cs",
+          "line": 73,
+          "name": "_parameterHash",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
           "file": "Assets/Scripts/Effects/DissolveHelper.cs",
           "line": 28,
           "name": "_Dissolve",
@@ -33,6 +105,12 @@
           "line": 55,
           "name": "_Dissolve",
           "why": "receiver type unknown; not guessed"
+        },
+        {
+          "file": "Assets/Scripts/StateMachine/ScriptableObjects/StateSO.cs",
+          "line": 36,
+          "name": "i",
+          "why": "argument is a variable or a constant from another file; its value is not read"
         }
       ]
     },
@@ -407,7 +485,7 @@
       "exit": "done",
       "scripts": 204,
       "budget_used": {
-        "tool_calls": 230,
+        "tool_calls": 235,
         "scripts": 204,
         "model_calls": 0,
         "driver_calls": 0
@@ -419,8 +497,18 @@
         "layer": 5,
         "input_action": 50
       },
-      "references_read": 24,
+      "references_read": 29,
       "findings": [
+        {
+          "file": "Assets/Scripts/CameraUtils/CameraController.cs",
+          "line": 18,
+          "kind": "tag",
+          "name": "CMCamera",
+          "verdict": "unverifiable",
+          "fix": null,
+          "suggested_by": null,
+          "why": "ProjectSettings/TagManager.asset is a Git LFS pointer"
+        },
         {
           "file": "Assets/Scripts/Editor/BakingMenu.cs",
           "line": 15,
@@ -522,6 +610,26 @@
           "why": "ProjectSettings/TagManager.asset is a Git LFS pointer"
         },
         {
+          "file": "Assets/Scripts/Gameplay/Action/ConcreteActions/PickUpAction.cs",
+          "line": 57,
+          "kind": "layer",
+          "name": "NPCs",
+          "verdict": "unverifiable",
+          "fix": null,
+          "suggested_by": null,
+          "why": "ProjectSettings/TagManager.asset is a Git LFS pointer"
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/Action/ConcreteActions/PickUpAction.cs",
+          "line": 64,
+          "kind": "tag",
+          "name": "Heavy",
+          "verdict": "unverifiable",
+          "fix": null,
+          "suggested_by": null,
+          "why": "ProjectSettings/TagManager.asset is a Git LFS pointer"
+        },
+        {
           "file": "Assets/Scripts/Gameplay/GameplayObjects/Projectiles/PhysicsProjectile.cs",
           "line": 96,
           "kind": "layer",
@@ -614,9 +722,189 @@
       ],
       "not_checked": [
         {
+          "file": "Assets/Scripts/Editor/SceneBootstrapper.cs",
+          "line": 55,
+          "name": "LoadBootstrapScene",
+          "why": "receiver type unknown; not guessed"
+        },
+        {
+          "file": "Assets/Scripts/Editor/SceneBootstrapper.cs",
+          "line": 58,
+          "name": "LoadBootstrapScene",
+          "why": "receiver type unknown; not guessed"
+        },
+        {
+          "file": "Assets/Scripts/Editor/SceneBootstrapper.cs",
+          "line": 60,
+          "name": "LoadBootstrapScene",
+          "why": "receiver type unknown; not guessed"
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/Action/ConcreteActions/PickUpAction.cs",
+          "line": 69,
+          "name": "PickUpFailed",
+          "why": "receiver type unknown; not guessed"
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/Configuration/VisualizationConfiguration.cs",
+          "line": 71,
+          "name": "m_AliveStateTrigger",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/Configuration/VisualizationConfiguration.cs",
+          "line": 72,
+          "name": "m_FaintedStateTrigger",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/Configuration/VisualizationConfiguration.cs",
+          "line": 73,
+          "name": "m_DeadStateTrigger",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/Configuration/VisualizationConfiguration.cs",
+          "line": 74,
+          "name": "m_AnticipateMoveTrigger",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/Configuration/VisualizationConfiguration.cs",
+          "line": 75,
+          "name": "m_EntryDeathTrigger",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/Configuration/VisualizationConfiguration.cs",
+          "line": 76,
+          "name": "m_EntryFaintedTrigger",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/Configuration/VisualizationConfiguration.cs",
+          "line": 78,
+          "name": "m_SpeedVariable",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/Configuration/VisualizationConfiguration.cs",
+          "line": 79,
+          "name": "m_BaseNodeTag",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/GameState/ClientCharSelectState.cs",
+          "line": 284,
+          "name": "m_AnimationTriggerOnCharChosen",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/GameState/ClientCharSelectState.cs",
+          "line": 300,
+          "name": "m_AnimationTriggerOnCharSelect",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/GameplayObjects/AnimationCallbacks/AnimatorFootstepSounds.cs",
+          "line": 86,
+          "name": "m_AnimatorVariableHash",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/GameplayObjects/AnimationCallbacks/AnimatorFootstepSounds.cs",
+          "line": 142,
+          "name": "m_AnimatorVariable",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/GameplayObjects/Character/ClientCharacter.cs",
+          "line": 197,
+          "name": "m_VisualizationConfiguration.AnticipateMoveTriggerID",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/GameplayObjects/Character/ClientCharacter.cs",
+          "line": 282,
+          "name": "m_VisualizationConfiguration.SpeedVariableID",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/GameplayObjects/Character/ClientCharacter.cs",
+          "line": 299,
+          "name": "m_VisualizationConfiguration.SpeedVariableID",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
           "file": "Assets/Scripts/Gameplay/GameplayObjects/Character/ServerCharacter.cs",
           "line": 324,
           "name": "HitReact1",
+          "why": "receiver type unknown; not guessed"
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/GameplayObjects/Character/ServerCharacterMovement.cs",
+          "line": 72,
+          "name": "NavigationSystem.NavigationSystemTag",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/GameplayObjects/FloorSwitch.cs",
+          "line": 69,
+          "name": "m_AnimatorPressedDownBoolVarID",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/GameplayObjects/SwitchedDoor.cs",
+          "line": 97,
+          "name": "m_AnimatorDoorOpenBoolID",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/UI/UICharSelectPlayerSeat.cs",
+          "line": 93,
+          "name": "m_AnimatorTriggerWhenUnlocked",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/UI/UICharSelectPlayerSeat.cs",
+          "line": 94,
+          "name": "m_AnimatorTriggerWhenLockedIn",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/UI/UICharSelectPlayerSeat.cs",
+          "line": 102,
+          "name": "m_AnimatorTriggerWhenLockedIn",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Scripts/Gameplay/UI/UICharSelectPlayerSeat.cs",
+          "line": 103,
+          "name": "m_AnimatorTriggerWhenUnlocked",
+          "why": "argument is a variable or a constant from another file; its value is not read"
+        },
+        {
+          "file": "Assets/Scripts/Utils/ClientPrefs.cs",
+          "line": 22,
+          "name": "MasterVolume",
+          "why": "receiver type unknown; not guessed"
+        },
+        {
+          "file": "Assets/Scripts/Utils/ClientPrefs.cs",
+          "line": 27,
+          "name": "MasterVolume",
+          "why": "receiver type unknown; not guessed"
+        },
+        {
+          "file": "Assets/Scripts/Utils/ClientPrefs.cs",
+          "line": 32,
+          "name": "MusicVolume",
+          "why": "receiver type unknown; not guessed"
+        },
+        {
+          "file": "Assets/Scripts/Utils/ClientPrefs.cs",
+          "line": 37,
+          "name": "MusicVolume",
           "why": "receiver type unknown; not guessed"
         }
       ]

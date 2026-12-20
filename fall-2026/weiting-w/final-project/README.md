@@ -61,6 +61,7 @@ python3 eval/run_eval.py dev
 python3 eval/run_eval.py heldout
 python3 eval/run_eval.py heldout_mine
 python3 eval/run_eval.py hard                     # renames and traps the rule cannot solve
+python3 eval/run_eval.py audit                    # one case per fix made after the audit
 python3 eval/real_project.py                      # two public Unity projects; needs github.com, about 2 minutes
 
 # 5. the controlled failure: a suggester invents a name; the verifier rejects it
@@ -97,7 +98,7 @@ Details and raw outputs: [`packet/07-evidence.md`](packet/07-evidence.md).
 
 | | result |
 |---|---|
-| tests | 69 passed on Linux / Python 3.13; 57 passed on macOS / Python 3.14 before the amendments |
+| tests | 78 passed on Linux / Python 3.13; 57 passed on macOS / Python 3.14 before the amendments |
 | dev cases (rule) | 22 / 22 |
 | held-out cases (rule), run once | 15 / 15 |
 | my own held-out cases (rule), run once | 8 / 8 |
@@ -108,11 +109,17 @@ Details and raw outputs: [`packet/07-evidence.md`](packet/07-evidence.md).
 | hard cases (renames and traps): rule / Claude | 6 / 15 (no wrong fix) and 15 / 15 |
 | real projects, shipped code: Chop Chop, Boss Room | 0 false errors on 515 scripts |
 | real projects, planted typos reported | 56 / 56 (37 with the right fix; Boss Room's tags are in Git LFS) |
+| independent audit | 21 findings, none false; 9 fixed (each with a test), 1 held-out case found wrong and corrected |
+| audit regression cases | 7 / 7 |
 | gates used for real | G1 refused once (comments leaked the answer), fixed, approved; G2 approved |
 
-**Not covered by version 1:** `Animator.Play` / `CrossFade` state names; names in prefabs,
-`const string` fields or Addressables; calls on an object whose type cannot be read from the
-same file (listed in the report under "Calls not checked", not guessed); Windows.
+**Not covered:** `Animator.Play` / `CrossFade` state names, and `StringToHash` used for
+state names (gives a false error); shaders and input actions defined in `Packages/` or
+built into Unity (not indexed); names in prefabs, scenes or Addressables; constants from
+other files and calls on an object whose type cannot be read from the same file (both
+listed in the report under "Calls not checked", not guessed); names are pooled across the
+project, so a name valid in another controller passes; with `--driver claude` at most 30
+scripts are read; Windows. The full list is in [`packet/09-audit-note.md`](packet/09-audit-note.md).
 
 ## Contents
 

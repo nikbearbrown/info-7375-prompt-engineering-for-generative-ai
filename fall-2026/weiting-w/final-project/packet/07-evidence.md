@@ -18,7 +18,7 @@ Limit: git shows when files entered the repository, not when they were written. 
 
 ## Fixture output (deterministic; anyone can re-run)
 
-**Tests.** `python3 -m pytest -q` → `57 passed` at `e0a2862d` (Linux, Python 3.13; and on my Mac, below). After amendment A1 (the Claude driver, CONTRACT.md §11) and the fixes found in live runs: `67 passed`. After amendment A2 (real projects, CONTRACT.md §12): `69 passed`. After A2 the dev, held-out and all-cases splits and the wrong versions below were run again as a regression check: same results.
+**Tests.** `python3 -m pytest -q` → `57 passed` at `e0a2862d` (Linux, Python 3.13; and on my Mac, below). After amendment A1 (the Claude driver, CONTRACT.md §11) and the fixes found in live runs: `67 passed`. After amendment A2 (real projects, CONTRACT.md §12): `69 passed`. After amendment A3 (the audit fixes, §13): `78 passed`. After A2 the dev, held-out and all-cases splits and the wrong versions below were run again as a regression check: same results.
 
 **Evaluation, rule suggester** (`python3 eval/run_eval.py <split>`, run on commit `e0a2862d`):
 
@@ -94,8 +94,13 @@ runs the rule version on them. Results:
 
 | project | scripts | references read | errors on shipped code | unverifiable | calls not checked | planted typos reported | with right fix |
 |---|---|---|---|---|---|---|---|
-| Chop Chop (Apache-2.0) | 311 | 37 | 0 | 0 | 2 | 35/35 | 35/35 |
-| Boss Room (Unity Companion License) | 204 | 24 | 0 | 19 | 1 | 21/21 | 2/21 |
+| Chop Chop (Apache-2.0) | 311 | 37 | 0 | 0 | 15 | 35/35 | 35/35 |
+| Boss Room (Unity Companion License) | 204 | 29 | 0 | 22 | 31 | 21/21 | 2/21 |
+
+Numbers after Amendment A3. Before it, "calls not checked" was 2 and 1, because variable
+arguments were dropped silently; now they are listed (13 and 22 of them are variables or
+hash ids). Boss Room reads 5 more references, through same-file constants and
+`FindGameObjectWithTag`.
 
 - **Shipped code: no false errors.** A released game should have none, and the tool reports
   none. This is the false-positive check; it cannot show recall.
@@ -108,6 +113,23 @@ runs the rule version on them. Results:
   (`CONTRACT.md` §12): the budget stopped both runs after 100 of 204 to 311 scripts; the
   LFS pointer caused 16 false errors on Boss Room; `GetMask(new[] { ... })` was not read.
   A bug in the harness itself is in [`FRICTIONAL.md`](../FRICTIONAL.md).
+
+## After the audit (Amendment A3)
+
+An independent review found 21 problems ([`09-audit-note.md`](09-audit-note.md)). Nine
+were fixed, each with a test. The review also showed that held-out case `input-01` was
+wrong (Unity's Input System ignores case); it was corrected in its own commit.
+
+| check after A3 | result |
+|---|---|
+| dev | 22 / 22 |
+| held-out (rule), with `input-01` corrected | 15 / 15 |
+| hard (rule) | 6 / 15, unchanged |
+| audit cases, one per scanner fix ([`eval/cases/audit.json`](../eval/cases/audit.json)) | 7 / 7 (each fails on the code before A3) |
+| wrong versions | all still caught; W4 (case ignored) now fails 3 cases, not 4, because one of its 4 was the wrong case |
+
+The audit cases were written after the findings, by the same people who wrote the fixes,
+so they show each fix works; they are not a held-out test.
 
 ## Model output (live Claude, `claude-sonnet-5-5`, 2026-12-19, on my Mac)
 
@@ -178,3 +200,4 @@ cases are typos the rule already handles.
 - `../eval/results/heldout-claude.json` -- contains `"passed": 15`
 - `../eval/results/hard-claude.json` -- contains `"fixes_given_and_right": 9`
 - `../eval/results/real-project.json` -- contains `"project": "boss-room"`
+- `../evidence/review.md` -- contains `G2`
