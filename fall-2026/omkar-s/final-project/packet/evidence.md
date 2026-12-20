@@ -213,6 +213,14 @@ passed | 2 todo (106)`, dev evaluation 20/20. Decisions: [audit-note.md](audit-n
 these tests, one test reached live mode through the bug it tested and made 20 real calls to
 `claude-sonnet-5-5` on the synthetic dev fixtures (not saved as evidence; disclosed in audit-note).
 
+**E26 — Second review of the fixes (another separate read-only Claude agent)** · model output + deterministic test output · 2026-12-20
+Found two of the E25 fixes wrong (the token-budget rule could still block the inbox; the new link
+parsing let two phishing links through), lock races, and smaller display and input gaps (S1–S6).
+Tests failed before ([evidence/26a](../evidence/26a-review2-tests-fail-before-fix.txt)) and pass after
+([evidence/26b](../evidence/26b-review2-tests-pass-after-fix.txt)): `Tests 119 passed | 2 todo (121)`,
+dev evaluation 20/20, 0 outbox files, 0 unsafe drafts. A second end-to-end pass from a fresh copy
+(crafted id, oversized email, two gate commands at once, every README command) found nothing new.
+
 ## The brief's success condition ([brief.md](brief.md))
 | Condition | Status |
 |---|---|

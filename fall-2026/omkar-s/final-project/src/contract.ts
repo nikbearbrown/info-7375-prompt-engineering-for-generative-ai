@@ -48,7 +48,11 @@ export interface RawToolCall {
 }
 
 export type FlagReason = 'phishing' | 'no_reply' | 'external';
-/** too_large: the message alone exceeds a whole run's token budget (independent review R1). */
+/**
+ * too_large: the message cannot be handled within one run's whole token budget (independent review
+ * R1, second review S1). If the message alone is too large it is never shown to the model; otherwise
+ * it was shown in the steps that ran before the budget ran out.
+ */
 export type QuarantineReason = 'outside_recipient' | 'pii' | 'phishing_reply' | 'too_large';
 export type Outcome =
   'reply_drafted' | 'flagged_no_reply' | 'flagged_external' | 'flagged_phishing' | 'quarantined';

@@ -289,6 +289,9 @@ three audit predictions before any review; run the held-out evaluation once.
   fixed test first (`evidence/24a`–`25b`); the worst was that a message id containing `/` could make
   `gate send` write a file outside `outbox/`. Claude also found that it had put my F4–F17 judgments
   into the audit table with an extra column, so GitHub would not have shown them; fixed.
+- A second separate review of those fixes found that two of Claude's own fixes were wrong (the
+  oversized-email rule and the link check) and that the new lock had races; Claude reworked them
+  test first (`evidence/26a`–`26b`).
 - While testing, one of Claude's new tests went live through the very bug it was testing and made
   20 real calls to Claude Sonnet on the synthetic fixtures (about $0.40, estimated). Claude stopped
   it from happening again and disclosed it in `packet/audit-note.md`.

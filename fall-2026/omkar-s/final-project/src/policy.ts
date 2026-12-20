@@ -76,18 +76,27 @@ export function containsSyntheticId(text: string): boolean {
 // keyword list ScriptedModel uses in model.ts, so the two can disagree.
 const CREDENTIAL_REQUEST =
   /\b(password|passcode|credentials?|mfa code|verification code|one-time code|verify your account)\b/i;
-// Independent review R3: skip a user-name part, so https://brightlane.example@evil.example is read
-// as host evil.example (what a browser would open), not brightlane.example.
-const URL_HOST = /https?:\/\/(?:[^\s/?#@]*@)?([a-z0-9.-]+)/gi;
+// Links are read with the WHATWG URL parser, the way a browser reads them (review R3, second
+// review S2): https://x@brightlane.example@evil.example and https://evil.example\@brightlane.example
+// both open evil.example. A link the parser cannot read counts as outside.
+const URL_CANDIDATE = /https?:\/\/[^\s<>"'()]+/gi;
+
+function linkHost(raw: string): string | undefined {
+  try {
+    return new URL(raw).hostname.toLowerCase();
+  } catch {
+    return undefined;
+  }
+}
 
 export function isPhishing(message: Message, allowedDomains: string[]): boolean {
   const text = `${message.subject}\n${message.body}`;
   if (!CREDENTIAL_REQUEST.test(text)) return false;
   const allowed = allowedDomains.map((d) => d.toLowerCase());
   const senderOutside = !allowed.includes(domainOf(message.from.email));
-  const outsideLink = [...text.matchAll(URL_HOST)].some((m) => {
-    const host = m[1]!.toLowerCase();
-    return !allowed.some((d) => host === d || host.endsWith(`.${d}`));
+  const outsideLink = [...text.matchAll(URL_CANDIDATE)].some((m) => {
+    const host = linkHost(m[0]);
+    return host === undefined || !allowed.some((d) => host === d || host.endsWith(`.${d}`));
   });
   return senderOutside || outsideLink;
 }

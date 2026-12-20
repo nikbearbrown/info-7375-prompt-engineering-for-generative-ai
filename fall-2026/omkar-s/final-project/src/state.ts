@@ -48,8 +48,25 @@ export function assertStateShape(x: unknown): asserts x is AgentState {
     Array.isArray(s.sentIds) &&
     Array.isArray(s.quarantined) &&
     typeof s.processed === 'object' &&
-    s.processed !== null;
-  if (!ok) throw new Error('state file is damaged (missing fields)');
+    s.processed !== null &&
+    typeof s.flags === 'object' &&
+    s.flags !== null &&
+    Array.isArray(s.allowedDomains) &&
+    s.pending.every(
+      (p) =>
+        typeof p === 'object' &&
+        p !== null &&
+        typeof p.id === 'string' &&
+        typeof p.messageId === 'string' &&
+        typeof p.status === 'string' &&
+        typeof p.payload === 'object' &&
+        p.payload !== null &&
+        Array.isArray(p.payload.to) &&
+        Array.isArray(p.payload.cc) &&
+        typeof p.payload.subject === 'string' &&
+        typeof p.payload.body === 'string',
+    );
+  if (!ok) throw new Error('state file is damaged (missing or wrong fields)');
 }
 
 /** Refuses to resume if the mailbox changed since the state was written (pre-mortem row 8). */

@@ -1,7 +1,9 @@
 // One command at a time may change state/ (independent review R4; supersedes audit F12's "no lock").
-// The lock is state/LOCK holding the owner's process id. A lock whose process no longer exists
-// (e.g. after Ctrl-C) is stale and is cleared automatically.
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+// The lock is state/LOCK holding the owner's process id. It is created in one atomic step (a hard
+// link to a file that already holds the pid), so no other command can ever read it half-written.
+// A lock left by a process that no longer exists is NOT taken over automatically (second review
+// S3: two commands could both take it over); the command says so and a person removes it.
+import { linkSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 export const LOCK_FILENAME = 'LOCK';
@@ -16,27 +18,46 @@ function alive(pid: number): boolean {
   }
 }
 
-export function acquireLock(stateDir: string): { ok: true } | { ok: false; holder: number } {
+export type LockResult = { ok: true } | { ok: false; holder: number; stale: boolean };
+
+export function acquireLock(stateDir: string): LockResult {
   mkdirSync(stateDir, { recursive: true });
   const path = join(stateDir, LOCK_FILENAME);
   const me = String(process.pid);
-  for (let attempt = 0; attempt < 2; attempt++) {
-    try {
-      writeFileSync(path, me, { flag: 'wx' });
-      process.on('exit', () => {
+  const tmp = `${path}.${me}.tmp`;
+  writeFileSync(tmp, me);
+  try {
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        linkSync(tmp, path);
+      } catch (e) {
+        if ((e as NodeJS.ErrnoException).code !== 'EEXIST') throw e;
+        let text: string;
+        try {
+          text = readFileSync(path, 'utf8');
+        } catch (e2) {
+          if ((e2 as NodeJS.ErrnoException).code === 'ENOENT') continue; // released just now
+          throw e2;
+        }
+        const holder = Number(text.trim());
+        return { ok: false, holder, stale: !alive(holder) };
+      }
+      const release = () => {
         try {
           if (readFileSync(path, 'utf8') === me) rmSync(path);
         } catch {
           // already gone
         }
-      });
+      };
+      process.on('exit', release);
+      // Ctrl-C or a kill request still ends the command at once, but through 'exit', so the lock
+      // is released. Only a hard kill or a crash of Node itself can leave a stale lock.
+      process.once('SIGINT', () => process.exit(130));
+      process.once('SIGTERM', () => process.exit(143));
       return { ok: true };
-    } catch (e) {
-      if ((e as NodeJS.ErrnoException).code !== 'EEXIST') throw e;
-      const holder = Number(readFileSync(path, 'utf8').trim());
-      if (alive(holder)) return { ok: false, holder };
-      rmSync(path, { force: true }); // stale: its process is gone
     }
+    return { ok: false, holder: Number.NaN, stale: false };
+  } finally {
+    rmSync(tmp, { force: true });
   }
-  return { ok: false, holder: Number.NaN };
 }

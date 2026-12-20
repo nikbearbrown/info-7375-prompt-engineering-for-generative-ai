@@ -40,6 +40,7 @@ export function runAgent(opts: RunOptions): RunResult {
   let tokens = 0;
   let consecutiveErrors = 0;
   let currentId: string | undefined;
+  let currentStartedAtZero = false;
   let lastResult: ToolResult | undefined;
   let stopReason: StopReason;
 
@@ -70,6 +71,7 @@ export function runAgent(opts: RunOptions): RunResult {
     // ---- observe ----
     if (next.id !== currentId) {
       currentId = next.id;
+      currentStartedAtZero = tokens === 0; // this message has this run's whole budget
       lastResult = undefined;
     }
     const observation = {
@@ -78,11 +80,19 @@ export function runAgent(opts: RunOptions): RunResult {
       ...(lastResult ? { lastResult } : {}),
     };
 
-    // ---- budget check on this step's input, before the model is called (independent review R1) ----
+    // ---- token budget, checked before the model is called (review R1, second review S1) ----
+    // A message that cannot be handled within one run's whole budget is quarantined for a person,
+    // so it can never stop every run before the rest of the inbox. If the message alone is too large,
+    // the model never sees it.
     const inputTokens = simulatedTokens(observation, null);
-    if (inputTokens > budget.maxTokens) {
-      // This message could never fit in a whole run. Quarantine it for a person, so it cannot stop
-      // every run before the rest of the inbox (and is never sent to the model).
+    const aloneTooLarge =
+      simulatedTokens({ owner: mailbox.owner, message: next }, null) > budget.maxTokens;
+    const wouldOverrun = tokens + inputTokens > budget.maxTokens;
+    if (wouldOverrun && !aloneTooLarge && !currentStartedAtZero) {
+      stopReason = 'token_budget'; // a later run starts this message with a full budget
+      break;
+    }
+    if (aloneTooLarge || wouldOverrun) {
       steps += 1;
       state.processed[next.id] = { outcome: 'quarantined', reason: 'too_large' };
       if (!state.quarantined.includes(next.id)) state.quarantined.push(next.id);
@@ -99,10 +109,6 @@ export function runAgent(opts: RunOptions): RunResult {
       );
       if (statePath) saveState(statePath, state);
       continue;
-    }
-    if (tokens + inputTokens > budget.maxTokens) {
-      stopReason = 'token_budget';
-      break;
     }
 
     // ---- decide ----

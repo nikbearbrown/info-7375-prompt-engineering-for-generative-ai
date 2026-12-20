@@ -1,7 +1,7 @@
 // Bugs found by the independent code review on 2026-12-20 (evidence/25). Written before the fixes.
 import { describe, it, expect } from 'vitest';
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -103,7 +103,8 @@ describe('R3: phishing link with a user-name part', () => {
 });
 
 describe('R4: two commands cannot change state at the same time', () => {
-  it('a live lock blocks changes but not reading; a stale lock is cleared', () => {
+  // Changed after the second review (S3): a stale lock is reported, not taken over automatically.
+  it('a live lock blocks changes but not reading; a stale lock is reported, then removed by hand', () => {
     const cwd = fresh();
     cli(cwd, 'run', '--mailbox', dev, '--max-steps', '2');
     writeFileSync(join(cwd, 'state', 'LOCK'), String(process.pid)); // this test process is alive
@@ -114,6 +115,10 @@ describe('R4: two commands cannot change state at the same time', () => {
     expect(cli(cwd, 'gate', 'list').code).toBe(0);
     expect(readState(cwd).pending[0]!.status).toBe('pending');
     writeFileSync(join(cwd, 'state', 'LOCK'), '999999999'); // no such process
+    const stale = cli(cwd, 'gate', 'defer', 'p-d01');
+    expect(stale.code).toBe(1);
+    expect(stale.out).toContain('no longer running');
+    rmSync(join(cwd, 'state', 'LOCK'));
     expect(cli(cwd, 'gate', 'defer', 'p-d01').code).toBe(0);
     expect(existsSync(join(cwd, 'state', 'LOCK'))).toBe(false);
   });

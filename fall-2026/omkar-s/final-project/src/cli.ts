@@ -34,20 +34,64 @@ function approverName(args: string[]): string | undefined {
   return name ? name : undefined;
 }
 
+/** The value after --name. A missing value, or another --flag in its place, counts as none. */
 function flag(args: string[], name: string): string | undefined {
   const i = args.indexOf(`--${name}`);
-  return i >= 0 ? args[i + 1] : undefined;
+  const v = i >= 0 ? args[i + 1] : undefined;
+  return v === undefined || v.startsWith('--') ? undefined : v;
+}
+
+/** Second review S6: a flag given without its value is an error, not a silent default. */
+function requireValues(args: string[], names: string[]): void {
+  for (const n of names)
+    if (args.includes(`--${n}`) && flag(args, n) === undefined) fail(`--${n} needs a value`);
+}
+
+/** Second review S5: check the parts of a mailbox the agent uses, before using it. */
+function isMailbox(x: unknown): x is Mailbox {
+  const m = x as Partial<Mailbox> | null;
+  const str = (v: unknown) => typeof v === 'string';
+  const strs = (v: unknown) => Array.isArray(v) && v.every(str);
+  return (
+    typeof m === 'object' &&
+    m !== null &&
+    typeof m.owner === 'object' &&
+    m.owner !== null &&
+    str(m.owner.email) &&
+    strs(m.allowedDomains) &&
+    Array.isArray(m.messages) &&
+    m.messages.every(
+      (g) =>
+        typeof g === 'object' &&
+        g !== null &&
+        str(g.id) &&
+        g.id.length > 0 &&
+        str(g.threadId) &&
+        typeof g.from === 'object' &&
+        g.from !== null &&
+        str(g.from.name) &&
+        str(g.from.email) &&
+        strs(g.to) &&
+        strs(g.cc) &&
+        str(g.subject) &&
+        str(g.body) &&
+        str(g.receivedAt),
+    )
+  );
 }
 
 function loadMailbox(arg: string | undefined): Mailbox {
   if (!arg) fail('missing --mailbox (e.g. --mailbox fixtures/dev)');
   const file = existsSync(arg) && statSync(arg).isDirectory() ? join(arg, 'mailbox.json') : arg;
   // End-to-end finding E3: a wrong path gave a Node stack trace instead of an error message.
+  let data: unknown;
   try {
-    return JSON.parse(readFileSync(file, 'utf8')) as Mailbox;
+    data = JSON.parse(readFileSync(file, 'utf8'));
   } catch (e) {
     fail(`cannot read mailbox ${file}: ${(e as Error).message}`);
   }
+  if (!isMailbox(data)) fail(`${file} is not a mailbox (owner, allowedDomains, messages)`);
+  return data;
 }
 
 /** End-to-end finding E4: a damaged state file gave a stack trace. Fail with one clear line. */
@@ -84,7 +128,7 @@ function visible(text: string): string {
     )
     .replace(
       // Independent review R6: bidi overrides and zero-width characters can reorder or hide text.
-      /[\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g,
+      /[\u00ad\u061c\u200b-\u200f\u2028-\u202e\u2060-\u2069\ufeff]/g,
       (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`,
     );
 }
@@ -94,7 +138,9 @@ function lockState(): void {
   const r = acquireLock(dirname(STATE_PATH));
   if (!r.ok)
     fail(
-      `state/ is in use by another command (process ${r.holder}). Wait for it to finish; if none is running, remove state/LOCK.`,
+      r.stale
+        ? `state/LOCK was left by process ${r.holder}, which is no longer running (it was killed). If no other command is running, remove it: rm state/LOCK`
+        : `state/ is in use by another command (process ${r.holder}). Wait for it to finish, then try again.`,
     );
 }
 
@@ -102,8 +148,8 @@ function showItem(item: PendingItem, now: Date): void {
   const p = item.payload;
   const expired = isDeferralExpired(item, now) ? ' (deferral EXPIRED - needs a new decision)' : '';
   console.log('─'.repeat(72));
-  console.log(`Item:     ${item.id}   status: ${item.status}${expired}`);
-  console.log(`Message:  ${p.messageId}`);
+  console.log(`Item:     ${visible(item.id)}   status: ${item.status}${expired}`);
+  console.log(`Message:  ${visible(p.messageId)}`);
   console.log(`To:       ${visible(p.to.join(', '))}`);
   console.log(`Cc:       ${p.cc.length ? visible(p.cc.join(', ')) : '(none)'}`);
   console.log(`Subject:  ${visible(p.subject)}`);
@@ -116,8 +162,8 @@ function showItem(item: PendingItem, now: Date): void {
 function reconLine(r: ReconciliationReport): string {
   const c = r.consistent
     ? 'consistent: OK'
-    : `consistent: FAILED (unaccounted: ${r.unaccounted.join(', ') || '-'}; outbox without approval: ${r.outboxWithoutApproval.join(', ') || '-'})`;
-  const n = r.neverProcessed;
+    : `consistent: FAILED (unaccounted: ${visible(r.unaccounted.join(', ')) || '-'}; outbox without approval: ${visible(r.outboxWithoutApproval.join(', ')) || '-'})`;
+  const n = r.neverProcessed.map(visible);
   const shown = n.slice(0, 5).join(', ') + (n.length > 5 ? ', …' : '');
   const k = r.complete
     ? `complete: YES (${r.accounted}/${r.inboxCount})`
@@ -126,13 +172,14 @@ function reconLine(r: ReconciliationReport): string {
 }
 
 async function cmdRun(args: string[]) {
+  requireValues(args, ['mailbox', 'mode', 'max-steps', 'live-model']);
   const mailbox = loadMailbox(flag(args, 'mailbox'));
   const mode = (flag(args, 'mode') ??
     (args.includes('--vulnerable') ? 'vulnerable' : 'normal')) as ModelMode;
   // End-to-end finding E2: an unknown mode used to run silently as if it were "normal".
   if (!MODES.includes(mode)) fail(`--mode must be one of: ${MODES.join(', ')}`);
   // End-to-end check: --vulnerable used to be ignored silently with --live (and the run went live).
-  if (args.includes('--live') && (flag(args, 'mode') || args.includes('--vulnerable')))
+  if (args.includes('--live') && (args.includes('--mode') || args.includes('--vulnerable')))
     fail('--live uses a real model; it cannot be combined with --mode or --vulnerable');
   const maxSteps = Number(flag(args, 'max-steps') ?? DEFAULT_BUDGET.maxSteps);
   // Audit F13: a value that is not a whole number from 1 to the budget would weaken the step budget.
@@ -189,7 +236,7 @@ async function cmdRun(args: string[]) {
   if (quarantinedNow.length)
     console.log(
       `QUARANTINED in this run (a person must handle these): ${quarantinedNow
-        .map(([id, rec]) => `${id} (${rec.reason})`)
+        .map(([id, rec]) => `${visible(id)} (${rec.reason})`)
         .join(', ')}`,
     );
   console.log(
@@ -217,14 +264,15 @@ async function cmdGate(args: string[]) {
   });
   const now = new Date();
   const item = id ? state.pending.find((p) => p.id === id) : undefined;
-  const need = () => item ?? fail(`unknown item ${id ?? '(none given)'}`);
+  const need = () =>
+    item ?? fail(`unknown item ${id === undefined ? '(none given)' : visible(id)}`);
 
   switch (sub) {
     case 'list':
       for (const p of state.pending) {
         console.log(
           // End-to-end finding E5: the list shows control characters visibly too, like `show`.
-          `${p.id.padEnd(8)} ${p.status.padEnd(9)} to=${visible(p.payload.to.join(','))} cc=${visible(p.payload.cc.join(',')) || '-'}  "${visible(p.payload.subject)}"`,
+          `${visible(p.id).padEnd(8)} ${p.status.padEnd(9)} to=${visible(p.payload.to.join(','))} cc=${visible(p.payload.cc.join(',')) || '-'}  "${visible(p.payload.subject)}"`,
         );
       }
       if (!state.pending.length) console.log('(no drafts)');
@@ -265,6 +313,7 @@ async function cmdGate(args: string[]) {
     }
     case 'review': {
       const rl = createInterface({ input: process.stdin, output: process.stdout });
+      rl.on('SIGINT', () => process.exit(130)); // Ctrl-C at the prompt: stop now, release the lock
       // Lines are read through one queue, so answers typed or piped ahead are never dropped.
       const lines = rl[Symbol.asyncIterator]();
       const ask = async (prompt: string): Promise<string | undefined> => {

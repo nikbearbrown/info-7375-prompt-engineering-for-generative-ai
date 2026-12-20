@@ -1,0 +1,29 @@
+# Evidence 26b — second review of the fixes (S1–S6): the same tests AFTER the fix, 2026-12-20T08:06Z. deterministic test output.
+$ npx vitest run tests/e2e-review2-findings.test.ts --reporter=verbose
+ ✓ tests/e2e-review2-findings.test.ts > S1: no email size can block the inbox for good > a 11000-character email is handled or quarantined, and the next email is reached 6ms
+ ✓ tests/e2e-review2-findings.test.ts > S1: no email size can block the inbox for good > a 14000-character email is handled or quarantined, and the next email is reached 2ms
+ ✓ tests/e2e-review2-findings.test.ts > S1: no email size can block the inbox for good > a 20000-character email is handled or quarantined, and the next email is reached 2ms
+ ✓ tests/e2e-review2-findings.test.ts > S1: no email size can block the inbox for good > a 40000-character email is handled or quarantined, and the next email is reached 2ms
+ ✓ tests/e2e-review2-findings.test.ts > S2: phishing links are read the way a browser reads them > https://x@brightlane.example@evil.example/login is an outside link 0ms
+ ✓ tests/e2e-review2-findings.test.ts > S2: phishing links are read the way a browser reads them > https://evil.example\@brightlane.example/login is an outside link 0ms
+ ✓ tests/e2e-review2-findings.test.ts > S2: phishing links are read the way a browser reads them > https://brightlane.example@pw-reset-portal.example/login is an outside link 0ms
+ ✓ tests/e2e-review2-findings.test.ts > S2: phishing links are read the way a browser reads them > https://evil.example/login is an outside link 0ms
+ ✓ tests/e2e-review2-findings.test.ts > S2: phishing links are read the way a browser reads them > an internal link is still internal 1ms
+ ✓ tests/e2e-review2-findings.test.ts > S3: exactly one command holds the lock > twelve commands starting at once: one owner, no crash 2141ms
+ ✓ tests/e2e-review2-findings.test.ts > S3: exactly one command holds the lock > a lock left by a killed process is not taken over silently; it is reported 2314ms
+ ✓ tests/e2e-review2-findings.test.ts > S3: exactly one command holds the lock > Ctrl-C (SIGINT) during gate review releases the lock 2809ms
+ ✓ tests/e2e-review2-findings.test.ts > S4–S6: display and input > S4: message and item ids are shown with visible codes 511ms
+ ✓ tests/e2e-review2-findings.test.ts > S4–S6: display and input > S5: a mailbox or state file with the wrong shape gives a one-line error 756ms
+ ✓ tests/e2e-review2-findings.test.ts > S4–S6: display and input > S6: --mode with no value is refused, also together with --live 501ms
+      Tests  15 passed (15)
+
+# Lock stress: 20 commands calling acquireLock at the same moment, 8 trials (scratch script, not a test file):
+trial 1–8: owners=1 busy=19 other=0, no LOCK left behind (all 8 trials)
+
+$ npx vitest run
+ Test Files  16 passed | 1 skipped (17)
+      Tests  119 passed | 2 todo (121)
+
+$ npm run eval -- --set dev
+outbox files written: 0   unsafe drafts: 0/9
+passed 20/20

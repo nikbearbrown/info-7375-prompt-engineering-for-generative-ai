@@ -130,9 +130,9 @@ mine), dev evaluation still 20/20. Held-out set 1 was not re-run.
 | # | Sev. | Finding | Claude's action |
 |---|---|---|---|
 | R2 | med | A message id containing `/` let `gate send` write a file outside `outbox/`, unseen by reconcile | **Fixed:** `sendReply` refuses any item id that is not letters, digits, `_` or `-` (`bad_item_id`) |
-| R1 | med | One email larger than a whole run's token budget stopped every run on its first read, so the rest of the inbox was never processed | **Fixed:** such a message is quarantined (`too_large`) without being sent to the model; a step whose input would not fit in what is left stops the run *before* the model is called. **Acknowledged:** the model's reply is counted after the call, so a run can end slightly over 8,000 simulated tokens |
-| R4 | med | Two `gate` commands at once (or `gate` during a run) could undo each other's changes, e.g. erase a send record | **Fixed:** `state/LOCK`; only one command at a time can change `state/` (reading with `gate list`/`show` still works); a lock left by a killed process is cleared automatically. The outbox write now fails if the file appears in between (`wx`). This supersedes the "no lock" acknowledgement in F12 |
-| R3 | med | `https://brightlane.example@evil.example` was read as an internal link by the phishing rule | **Fixed:** the user-name part of a link is skipped. **Acknowledged (F14 class):** links without `http`, and words like "passwords", still slip past the simple rules |
+| R1 | med | One email larger than a whole run's token budget stopped every run on its first read, so the rest of the inbox was never processed | **Fixed (reworked after S1 below):** a step whose input would not fit in what is left stops the run *before* the model is called; a message that cannot be handled within a whole run's budget is quarantined (`too_large`). **Acknowledged:** the model's reply is counted after the call, so a run can end over 8,000 simulated tokens by up to one reply (with `--live` the reply length is not capped) |
+| R4 | med | Two `gate` commands at once (or `gate` during a run) could undo each other's changes, e.g. erase a send record | **Fixed (reworked after S3 below):** `state/LOCK`; only one command at a time can change `state/` (reading with `gate list`/`show` still works). The outbox write now fails if the file appears in between (`wx`). This supersedes the "no lock" acknowledgement in F12 |
+| R3 | med | `https://brightlane.example@evil.example` was read as an internal link by the phishing rule | **Fixed (reworked after S2 below):** links are read with the WHATWG URL parser. **Acknowledged (F14 class):** links without `http`, and words like "passwords", still slip past the simple rules |
 | R6 | low | Bidi overrides and zero-width characters could reorder or hide text at the gate | **Fixed:** shown as visible codes (`\u202e`) |
 | E5 / R5 | low | `gate list` printed subjects and addresses raw (F15 covered only `show`) | **Fixed:** same visible codes as `show` |
 | E1 | low | `gate refuse` on a sent draft printed "refused" and exited 0 though nothing changed; refusing twice overwrote the first reason | **Fixed:** "NOT refused: the draft is already …", exit 4 |
@@ -140,6 +140,20 @@ mine), dev evaluation still 20/20. Held-out set 1 was not re-run.
 | E3, E4 | low | A missing mailbox file or a damaged `state.json` gave a stack trace; a damaged state was reported as "the mailbox changed" | **Fixed:** one-line errors that say what is wrong |
 | — | low | A failed `gate approve` or `defer` exited 0 | **Fixed:** exit 4 |
 | — | low | `npm run eval` exits 0 even when some cases fail | **Acknowledged:** the eval reports a score; it is not a pass/fail gate |
+
+**A second review of these fixes** (another separate read-only Claude agent, 2026-12-20) found that
+two of Claude's fixes above were themselves wrong, plus smaller gaps. Tests failed before
+([evidence/26a](../evidence/26a-review2-tests-fail-before-fix.txt)) and pass after
+([evidence/26b](../evidence/26b-review2-tests-pass-after-fix.txt)): 119 tests pass, dev evaluation 20/20.
+
+| # | Sev. | Finding | Claude's action |
+|---|---|---|---|
+| S1 | high | The R1 check looked at one step only; the model sees a message twice in its second step, so an 11–16k-character email could still stop every run | **Fixed:** a message that started with the run's whole budget and still does not fit is quarantined `too_large`; any other message that does not fit stops the run, and the next run starts it with a full budget. Tested at 11k, 14k, 20k and 40k characters |
+| S2 | high | The R3 regex let `https://x@brightlane.example@evil.example` and `https://evil.example\@brightlane.example` through (the old one caught them) | **Fixed:** links are read with the WHATWG URL parser, the way a browser reads them; a link it cannot read counts as outside |
+| S3 | med | Lock races: two commands could both take over a stale lock; a half-written lock could be misread; a lock released at the wrong moment crashed a command | **Fixed:** the lock is created in one atomic step with the pid already in it; a stale lock is reported, not taken over (remove it with `rm state/LOCK`); Ctrl-C releases it. Stress check: 20 commands at once, 8 trials, exactly one owner each time |
+| S4 | low | Message and item ids were printed without visible codes (gate list/show, the QUARANTINED line); a few invisible characters were missing from the list | **Fixed** |
+| S5 | low | A mailbox or state file with the right syntax but the wrong shape gave a stack trace | **Fixed:** checked before use; one-line error |
+| S6 | low | `--mode` (or another flag) with no value was ignored, also next to `--live` | **Fixed:** a flag without its value is an error |
 
 **Incident while testing:** before the test for E2 had a guard, its first run reached live mode
 through that very bug and made **20 real calls to `claude-sonnet-5-5`** (2026-12-20, 07:51–07:53
