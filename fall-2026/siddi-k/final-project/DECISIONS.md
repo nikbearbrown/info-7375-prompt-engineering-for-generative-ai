@@ -544,3 +544,56 @@ stay in track, however every decision is made by me.."*
 > I'm concerned that estimated timestamps have been recorded multiple times. Going forward, use actual system timestamps for every evidence entry. Preserve the previous corrections as part of the development history.
 > Continue working test-first and committing each fix separately. Once Priority 2 is complete, proceed with the approved Priority 3 tasks, prioritizing documentation and submission readiness.
 > Do not rerun the held-out evaluation or modify the original evidence. Keep my final sign-off, shipping decision and GitHub push pending my explicit approval.
+
+## D24 · 2026-12-20, 07:23 ET · Siddi's answers: inappropriate use, the register, Gap Account, sign-off, driver's seat, transfer reflection (NARROW), finding 12, finding 10b
+
+*Provenance: one message from Siddi at 07:23:18 ET on 2026-12-20, all pasted text with no typed words around it. It
+answers Claude's seven open questions (Claude asked them without drafts or options) and adds item 8. On assistant
+help, Siddi's standing statement (2026-12-17, 20:18:42 ET) applies: "An assistant is only helping me summarize our
+contents so that i stay in track, however every decision is made by me.." Item 2 asks to see JS5's REGISTER.md §2–5
+beside the current policies before Siddi records a final confirmation, so it is not a confirmation yet. Item 8
+approves a test-first fix of finding 10b.*
+
+> 1. What would make this system inappropriate to use?
+> I would consider this system inappropriate if it started submitting applications, contacting recruiters, accessing private information or making final career decisions without my approval.
+> I also wouldn't use it to determine someone's employability, visa eligibility or qualifications. My evaluation showed that suitable opportunities can be overlooked and irrelevant postings can pass both judges. I would only use it as a supervised job-search assistant.
+> 2. JS5 register
+> I want to retain the original principles regarding ownership, prohibited actions, affected people and human accountability.
+> However, the deferral policy should reflect the new reconsideration mechanism. Previously deferred postings can return for review when meaningful new evidence becomes available, and any subsequent release requires fresh approval.
+> Please show me the original sections 2–5 alongside the updated policies before recording my final confirmation.
+> 3. Gap Account
+> The independent reviewer identified several weaknesses that I overlooked, including the difference between verifying an approval and verifying whether the current posting still matches that approval.
+> However, the reviewer was limited to static inspection. It couldn't execute the system, observe live API behavior, reproduce signing issues or experience the difficulties I encountered while using PowerShell.
+> Finding 10b demonstrates this limitation particularly well. The reviewer suspected that SSH-agent could allow signing without entering a passphrase, but confirming that required a separate experiment.
+> The reviewer also couldn't determine whether Jordan's career preferences accurately represented a real job seeker's priorities. Those judgments require human context and accountability.
+> 4. My sign-off
+> What I checked
+> I reviewed the contract tests, development and held-out results, supervised proposals, controlled-failure outcomes and independent review findings. I personally signed the real refusal and the two seeded approvals. I also reviewed the regression results you reported after the fixes.
+> What I did not check
+>
+> * I didn't independently execute all 207 tests.
+> * I didn't manually inspect every line of generated code.
+> * I didn't verify long-term reliability across different job-board conditions.
+> * I haven't completed the stranger run or verified the final submission package.
+> * The course validator hasn't been run.
+>
+> What I'm not claiming
+> I'm not claiming perfect classification, complete security, production readiness or that the held-out results establish general reliability.
+> My decision
+> I sign off on the documented supervised experiment within its demonstrated limitations. I'm withholding final submission sign-off until the remaining verification and submission tasks are complete.
+> 5. The driver's seat
+> I delegated implementation, test generation, evidence collection and repetitive verification to you. I retained responsibility for defining the requirements, reviewing evaluation labels, approving or refusing proposals, judging audit findings and deciding which risks were acceptable.
+> My refusal of the Technical Operations Engineer posting is the clearest example. Both judges accepted it, and I had previously approved it in JS5. After examining the responsibilities more closely, I changed my decision.
+> These decisions stay mine because I'm responsible for the consequences of acting on the agent's recommendations.
+> 6. Transfer reflection
+> I'm more comfortable delegating repetitive tasks such as generating regression tests, comparing outputs, organizing evidence and identifying inconsistencies.
+> I want to keep practicing requirement definition, debugging, interpreting evaluation metrics, questioning assumptions and independently reviewing generated code.
+> My final decision is NARROW.
+> The project has improved considerably since JS5, particularly in approval verification, reconsideration, permission enforcement and release integrity. However, inconsistent model judgments, shared classification errors, limited evaluation samples and unresolved board-specific limitations prevent me from supporting autonomous use.
+> I would continue using it as a supervised decision-support tool with human approval required before release.
+> 7. Finding 12 — Memory recovery
+> Yes, I agree with your interpretation. Identical means the same underlying content apart from the timestamp generated by the write itself. Any other difference should stop recovery and require investigation.
+> 8. Finding 10b — SSH-agent
+> Now that you've reproduced this behavior, I consider it a genuine finding.
+> I want each approval to require deliberate interaction from me. Please implement a test-first fix that prevents signing through an already-loaded SSH-agent key without requiring me to enter my passphrase. Use temporary keys for testing and leave my personal key and SSH-agent configuration untouched.
+> Preserve the original reproduction and subsequent regression results.
