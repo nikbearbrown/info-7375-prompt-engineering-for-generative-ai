@@ -108,7 +108,7 @@ I also accept that a summary claiming ten wrong versions were caught is not suff
 
 Decision: Record the reproducibility limitations and verify the complete test evidence before submission.
 
-Status: A complete independent stranger run or verified clean-clone run has not been demonstrated in the evidence reviewed here.
+Status: No independent stranger was available, so I personally verified four offline README commands from a clean GitHub clone at approximately 07:03 IST on December 21, 2026. I made no changes during this verification. The complete live workflow was not re-run from the clean clone, so full end-to-end reproducibility remains unverified.
 
 ### 10. Work authorization rules contradict written decisions — Genuine
 
@@ -155,7 +155,7 @@ The original four-job shortlist was refused because three jobs were on my must-s
 
 I accepted the refusal and narrowed my approval to the Stripe Data Analyst Intern position.
 
-The gate returned APPROVE on December 21 at 06:27:34. IST.
+The gate returned APPROVE on December 21 at 06:27:34 IST.
 
 This demonstrated that the gate could refuse my initial approval when the shortlist violated the existing must-skip rule.
 
