@@ -25,6 +25,7 @@ Times are CST (Fair Rate's machine) on Dec 19–20, 2026. Where a finding is Cla
 | OCR lighting fix, measured on the **75 practice photos only** | Dec 19, ~20:16 | kWh and charge read exactly: 56/75 before, **71/75** after. Masking leaks: 3 before, **0** after. | FRICTIONAL-NOTES row "~20:16" |
 | Privacy scan of every evaluation run record (names, streets, account numbers from the answer keys) | Dec 19, ~23:45 | 200 bills, **0** found in any record. This checks the records only, not what was sent: the records keep the approved text's fingerprint, not the text (review #6). | FRICTIONAL-NOTES row "23:40–23:50" |
 | Clean-clone self-test: fresh clone from GitHub, new environment, no key, README word for word | Dec 20, 14:32–14:34 | Every step passed; $0; no `.env` | [`../STRANGER-RUN.md`](../STRANGER-RUN.md), [`../evals/clean-clone-20261220.log`](../evals/clean-clone-20261220.log) |
+| The same clean-clone self-test on the final code (commit `6e36c8c`, after the review fixes) | Dec 20, 19:17–19:20 | Every step passed: 53 tests, seal OK, 148/150 and 49/50 from saved answers, $0; no `.env` | [`../STRANGER-RUN.md`](../STRANGER-RUN.md), [`../evals/clean-clone-20261220-1917.log`](../evals/clean-clone-20261220-1917.log) |
 | Replay of both sets from saved model answers (`eval --set practice`, `eval --set test --again`, no key) | Dec 20, 14:33–14:34 (clean clone) | 148/150 and 49/50, the same as the live runs | clean-clone log |
 
 The replays reuse saved **model output**. They show that the saved answers reproduce the scores; they are not new model runs.
