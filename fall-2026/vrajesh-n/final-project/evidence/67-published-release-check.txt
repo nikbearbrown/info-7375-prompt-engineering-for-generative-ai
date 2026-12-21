@@ -1,0 +1,11 @@
+Run by Claude (Opus 5.5), 2026-12-21T05:58Z: the published connector release, checked the way an installed connector checks it.
+$ curl -sL https://github.com/Vrajesh-works/agent-proxa/releases/latest/download/latest.json
+{
+  "version": "0.8.1",
+  "sha256": "2ada50401a88a430e137902c8d9385db28be330f3255c70a9e2630f8f7954a3d",
+  "sig": "MGQCMGSf+XEsLp52SUq3Lr98aJ8ImsrN/dzs8sbmZJibwf71i/FnKr+gLv3qvnAKmTrpfAIwRob2MHSYYQwiqJDfL4uwQ5kSDujfEGgy92dWxAApzgmtI2jgDnIGvTsExT950z5Q"
+}
+$ curl -sL https://github.com/Vrajesh-works/agent-proxa/releases/download/connector-v0.8.1/ProxaConnector.exe
+checkRelease as connector 0.8.0: {"version":"0.8.1","sha256":"2ada50401a88a430e137902c8d9385db28be330f3255c70a9e2630f8f7954a3d"}
+checkRelease as connector 0.8.1: null
+downloaded program SHA-256 equals the signed one: true

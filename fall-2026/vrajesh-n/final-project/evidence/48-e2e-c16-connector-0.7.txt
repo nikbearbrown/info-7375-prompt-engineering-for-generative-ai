@@ -1,0 +1,29 @@
+program said:
+  | Proxa Connector 0.7.0
+  | 
+  | Installed for this Windows user in %USERPROFILE%\AppData\Local\Temp\proxa-local-spe8ce\Proxa\Connector
+  | Registered with Chrome, Edge, Brave and Chromium.
+  | 
+  |   Claude Code: found and signed in
+  |   Codex CLI: found and signed in
+  | 
+  | Done. Close every Chrome window and open Chrome again, then open Proxa: Profile, Models.
+  | To remove it later: "%USERPROFILE%\AppData\Local\Temp\proxa-local-spe8ce\Proxa\Connector\proxa-connector.exe" --uninstall
+  | 
+PASS it says it installed for this Windows user and registered four browsers
+PASS it reports each model tool
+PASS it tells the user what to do next
+PASS it copied itself into LocalAppData\Proxa\Connector
+PASS the manifest runs the installed copy and allows only the Proxa extension
+PASS all four browser keys point at that manifest
+PASS the extension talks to the installed program: version 0.7.0 with each tool's status
+PASS Models has no "Set up once" card once the program is installed
+PASS and Claude shows its real status through it
+PASS the Models page shows no email
+uninstall said:
+  | Proxa Connector removed. Restart Chrome to finish.
+  | 
+PASS --uninstall removes all four keys and the manifest
+PASS and the folder, once the program has closed
+browser keys restored to their old values: yes
+ALL PASSED

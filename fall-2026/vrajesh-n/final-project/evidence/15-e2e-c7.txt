@@ -1,0 +1,33 @@
+extension 0.9.0
+PASS profile answers saved in the browser
+PASS handoff staged without a form address
+PASS handoff carries the profile answers
+PASS handoff carries the master and the job for drafting
+PASS handoff carries the banned words
+panel card: Software Engineer, New Grad Acme · Approval valid until Dec 21, 7:01 PM Will fill: Alex Rivera · alex.rivera@example.com · (555) 010-0142 · Boston, MA · https://github.com/alexrivera-demo · 2 roles, 2 schools · 0 kept answers Fill this tab Draft answers View resume
+PASS an unknown site is shown by host and must be confirmed
+PASS two open questions found on the page
+PASS the passing draft passes the check
+PASS the flagged draft names the invented number and tool
+PASS the flagged draft cannot be kept as written
+PASS a rewritten answer can be kept
+PASS both kept answers stored with the approval
+PASS drafts stay open after keeping (no re-render)
+report: Filled 30 fields and attached Alex Rivera - Acme.pdf. What Proxa filled Left for you I currently work here Are you willing to relocate? How did you hear about us? Referrer name I agree to the privacy notice * Pickers that need your click Office location 1 required field still empty. Filled fields are outlined in orange. Check the form, then submit it yourself. On a form with several pages, press Next and click Fill again.
+form values: {"fn":"Alex","ln":"Rivera","em":"alex.rivera@example.com","ph":"617 555 0000","gh":"https://github.com/alexrivera-demo","cv":"Alex Rivera - Acme.pdf","t0":"Software Engineer","c0":"Northwind Labs","l0":"Boston, MA","f0":"01/2026","u0":"09/2026","t1":"Software Engineering Intern","c1":"Contoso Data","f1":"05/2025","u1":"08/2025","s0":"Example University","d0":"Master's Degree","sm0":"September","sy0":"2024","em0":"May","ey0":"2026","auth":"Yes","sp":"No","rl":"Select...","sal":"$120,000","av":"January 2027","hear":"","ref":"","q1":"At Northwind Labs I built backend services in Python and FastAPI, and the Software Engineer, New Grad role at Acme is the same kind of work.","q2":"I am proud of the FastAPI service I built at Northwind Labs.","gd":"Decline To Self Identify","hs":"Decline To Self Identify","vt":"I am not a protected veteran","dis":"I do not want to answer","agree":false,"cur0":false,"submitted":false,"clicked":false}
+PASS contact fields filled; a typed phone kept
+PASS the approved resume attached
+PASS both experience blocks filled in master order
+PASS education with degree and month/year selects
+PASS profile questions answered
+PASS relocate left (no answer in the profile)
+PASS self-identification declined, veteran from the profile
+PASS kept answers filled
+PASS other people's fields and how-did-you-hear left empty
+PASS no checkbox ticked
+PASS nothing submitted or clicked
+PASS report lists the fields left and the picker
+PASS report counts the one required field left (the consent box)
+PASS another site naming the company asks again and fills nothing
+PASS another company's form is refused and left untouched
+ALL PASSED

@@ -1,0 +1,38 @@
+extension 0.10.0
+PASS Claude is the default and Ready through Claude Code on this computer
+PASS the Claude card states its lock: every tool off
+PASS Connect a model offers ChatGPT (found here) and lists Gemini as Coming soon
+PASS Gemini cannot be picked
+PASS ChatGPT becomes the backup, Ready on the ChatGPT plan
+PASS the Codex card states its lock and its limit honestly
+PASS Claude default, ChatGPT backup, in that order
+PASS with every tool connected, Connect a model is gone
+PASS the sidebar names the default and the backup
+PASS no test mode bar once real models are on
+PASS the Models page shows no email
+PASS the side panel shows the app's account
+PASS and the app's models with their status
+PASS the side panel has no API key and no model picker
+PASS the side panel shows no email
+model run took 14 s
+log: Started for Software Engineer, New Grad at Acme Labs Dec 20, 10:19 PM Skill overlap 100%: Python, FastAPI, React, TypeScript, PostgreSQL, AWS in your master. Dec 20, 10:19 PM Asked your default model (Claude) to write the resume from your master resume Dec 20, 10:19 PM Show what was sent Claude failed (Simulated outage for this test), so the same request went to your backup Dec 20, 10:20 PM ChatGPT answered (1,057 characters) Dec 20, 10:20 PM Show what was received Truthfulness check passed: every line traces to your master resume Dec 20, 10:20 PM Resume ready for your review Dec 20, 10:20 PM
+PASS the session asks the default model by name
+PASS the default's failure is recorded with its reason
+PASS the backup's answer is recorded as ChatGPT's
+PASS the real resume passes the truthfulness check (or the session says why not)
+PASS the resume says which model wrote it
+PASS Apply with autofill opens the application form
+PASS the extension holds the approval with the same session id
+PASS Fill fills the form and attaches the resume
+PASS Draft answers found the two open questions
+PASS three events wait for the app: fill, draft, applied, all in this session
+PASS the draft event says which model drafted (the backup, after Claude failed)
+PASS the session continues with the fill, the drafts and the submission, in order
+PASS the events went into the same session, not a new one
+PASS the tracker has it as Applied
+PASS the extension gave the events up
+PASS no sideways scroll on a phone
+PASS after sign out the side panel asks to sign in to Proxa
+PASS no console errors
+connector key restored to its old value
+ALL PASSED

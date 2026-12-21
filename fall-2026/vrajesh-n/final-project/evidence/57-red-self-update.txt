@@ -1,0 +1,1989 @@
+
+> test
+> node --test "tests/*.test.js"
+
+TAP version 13
+# Subtest: C7a splitDates reads month and year, and "Present" as current
+ok 1 - C7a splitDates reads month and year, and "Present" as current
+  ---
+  duration_ms: 3.1615
+  type: 'test'
+  ...
+# Subtest: C7a profileFields takes facts from the master only, and self-identification defaults to decline
+ok 2 - C7a profileFields takes facts from the master only, and self-identification defaults to decline
+  ---
+  duration_ms: 2.5078
+  type: 'test'
+  ...
+# Subtest: C7a profileFields passes the user's own answers through, and only known keys
+ok 3 - C7a profileFields passes the user's own answers through, and only known keys
+  ---
+  duration_ms: 0.4522
+  type: 'test'
+  ...
+# Subtest: C7c classify reads the user's own history fields, and profile questions on selects and radios
+ok 4 - C7c classify reads the user's own history fields, and profile questions on selects and radios
+  ---
+  duration_ms: 3.3463
+  type: 'test'
+  ...
+# Subtest: C7c classify: free-text questions are "question"; other people's details, checkboxes and unknown selects stay refused
+ok 5 - C7c classify: free-text questions are "question"; other people's details, checkboxes and unknown selects stay refused
+  ---
+  duration_ms: 0.6413
+  type: 'test'
+  ...
+# Subtest: C7c choose picks the one option that matches the answer, in common wordings, or none
+ok 6 - C7c choose picks the one option that matches the answer, in common wordings, or none
+  ---
+  duration_ms: 5.7326
+  type: 'test'
+  ...
+# Subtest: C7c plan fills repeating blocks in master order, and never more blocks than the page has
+ok 7 - C7c plan fills repeating blocks in master order, and never more blocks than the page has
+  ---
+  duration_ms: 3.057
+  type: 'test'
+  ...
+# Subtest: C7c plan answers profile questions once per radio group, leaves unanswered questions, and fills a question only from a kept draft
+ok 8 - C7c plan answers profile questions once per radio group, leaves unanswered questions, and fills a question only from a kept draft
+  ---
+  duration_ms: 1.5857
+  type: 'test'
+  ...
+# Subtest: C7c plan keeps C6c: contact fields, one resume, only empty fields
+ok 9 - C7c plan keeps C6c: contact fields, one resume, only empty fields
+  ---
+  duration_ms: 1.0703
+  type: 'test'
+  ...
+# Subtest: C7c questionKey ignores case, spacing, asterisks and trailing punctuation
+ok 10 - C7c questionKey ignores case, spacing, asterisks and trailing punctuation
+  ---
+  duration_ms: 0.8614
+  type: 'test'
+  ...
+# Subtest: C7b sameCompany: the page must name the job's company
+ok 11 - C7b sameCompany: the page must name the job's company
+  ---
+  duration_ms: 0.9493
+  type: 'test'
+  ...
+# Subtest: C7c checkAnswer passes master facts and the job's own name, and fails invented numbers, tools and dashes
+ok 12 - C7c checkAnswer passes master facts and the job's own name, and fails invented numbers, tools and dashes
+  ---
+  duration_ms: 7.3581
+  type: 'test'
+  ...
+# Subtest: C7 handoff carries the profile, the facts for drafting and the banned words
+ok 13 - C7 handoff carries the profile, the facts for drafting and the banned words
+  ---
+  duration_ms: 30.7599
+  type: 'test'
+  ...
+# Subtest: C7 the extension's check is byte for byte the app's
+ok 14 - C7 the extension's check is byte for byte the app's
+  ---
+  duration_ms: 1.168
+  type: 'test'
+  ...
+# Subtest: C7d the fill script never clicks, submits, focuses or presses keys
+ok 15 - C7d the fill script never clicks, submits, focuses or presses keys
+  ---
+  duration_ms: 0.617
+  type: 'test'
+  ...
+# Warning: Please use the `legacy` build in Node.js environments.
+# Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.
+# Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.
+# Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.
+# Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.
+# Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.
+# Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.
+# Subtest: C6a the PDF says exactly what the approved HTML says, in the same order
+ok 16 - C6a the PDF says exactly what the approved HTML says, in the same order
+  ---
+  duration_ms: 142.1478
+  type: 'test'
+  ...
+# Subtest: C6a a long resume flows onto a second page without losing a word
+ok 17 - C6a a long resume flows onto a second page without losing a word
+  ---
+  duration_ms: 54.3627
+  type: 'test'
+  ...
+# Subtest: C6a PDF syntax characters and Latin accents survive; a character the fonts cannot show throws
+ok 18 - C6a PDF syntax characters and Latin accents survive; a character the fonts cannot show throws
+  ---
+  duration_ms: 10.7585
+  type: 'test'
+  ...
+# Subtest: C6b fillFields takes contact details only from the master
+ok 19 - C6b fillFields takes contact details only from the master
+  ---
+  duration_ms: 1.396
+  type: 'test'
+  ...
+# Subtest: C6b formUrl points at the hosted application form for Greenhouse, Lever and Ashby only
+ok 20 - C6b formUrl points at the hosted application form for Greenhouse, Lever and Ashby only
+  ---
+  duration_ms: 0.7283
+  type: 'test'
+  ...
+# Subtest: C6b handoff only for a valid approval, bound to the approved resume and its expiry
+ok 21 - C6b handoff only for a valid approval, bound to the approved resume and its expiry
+  ---
+  duration_ms: 29.3784
+  type: 'test'
+  ...
+# Subtest: C6c classify reads Greenhouse, Lever and Ashby fields
+ok 22 - C6c classify reads Greenhouse, Lever and Ashby fields
+  ---
+  duration_ms: 4.9422
+  type: 'test'
+  ...
+# Subtest: C6c classify never fills referral, reference, manager, preferred-name or cover-letter fields, checkboxes or unknown selects
+ok 23 - C6c classify never fills referral, reference, manager, preferred-name or cover-letter fields, checkboxes or unknown selects
+  ---
+  duration_ms: 0.5192
+  type: 'test'
+  ...
+# Subtest: C6c plan fills only empty fields, attaches one resume, and keeps what the user typed
+ok 24 - C6c plan fills only empty fields, attaches one resume, and keeps what the user typed
+  ---
+  duration_ms: 1.8271
+  type: 'test'
+  ...
+# Subtest: C6c sameForm: a resume approved for one job is never filled into another job's form
+ok 25 - C6c sameForm: a resume approved for one job is never filled into another job's form
+  ---
+  duration_ms: 1.3954
+  type: 'test'
+  ...
+# Subtest: C6c the fill script never submits, clicks or presses keys
+ok 26 - C6c the fill script never submits, clicks or presses keys
+  ---
+  duration_ms: 0.4624
+  type: 'test'
+  ...
+# Subtest: C15a the connector knows the Proxa extension ids, and only those
+ok 27 - C15a the connector knows the Proxa extension ids, and only those
+  ---
+  duration_ms: 1.8678
+  type: 'test'
+  ...
+# Subtest: C15a started by Chrome it is the host; opened by the user it installs; --uninstall removes
+ok 28 - C15a started by Chrome it is the host; opened by the user it installs; --uninstall removes
+  ---
+  duration_ms: 0.4751
+  type: 'test'
+  ...
+# Subtest: C15a the install plan: one folder under LocalAppData, a manifest that allows only Proxa, four browsers, current user
+ok 29 - C15a the install plan: one folder under LocalAppData, a manifest that allows only Proxa, four browsers, current user
+  ---
+  duration_ms: 1.6742
+  type: 'test'
+  ...
+# Subtest: C15c the app and the extension point to the same download
+ok 30 - C15c the app and the extension point to the same download
+  ---
+  duration_ms: 14.7874
+  type: 'test'
+  ...
+# Subtest: C15d a store install trusts only proxafor.me; the unpacked one also the local run
+ok 31 - C15d a store install trusts only proxafor.me; the unpacked one also the local run
+  ---
+  duration_ms: 7.2307
+  type: 'test'
+  ...
+# Subtest: C15d the Web Store package is the extension without the development key or the local app page
+ok 32 - C15d the Web Store package is the extension without the development key or the local app page
+  ---
+  duration_ms: 59.0744
+  type: 'test'
+  ...
+# Subtest: C15c a connector older than the one this Proxa needs is out of date, with the download button
+not ok 33 - C15c a connector older than the one this Proxa needs is out of date, with the download button
+  ---
+  duration_ms: 7.2064
+  type: 'test'
+  location: '<repo>\\tests\\connector-setup.test.js:93:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    connector 0.8.0 is the first that updates itself (C17d), after the sign-in of C16
+    
+    '0.7.1' !== '0.8.0'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '0.8.0'
+  actual: '0.7.1'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///<repo>/tests/connector-setup.test.js:97:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: C17a only the installed Windows program updates, from Chrome as the host or with --update
+not ok 34 - C17a only the installed Windows program updates, from Chrome as the host or with --update
+  ---
+  duration_ms: 5.1581
+  type: 'test'
+  location: '<repo>\\tests\\connector-update.test.js:47:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    'help' !== 'update'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'update'
+  actual: 'help'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///<repo>/tests/connector-update.test.js:48:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: C17a it checks at most once every 6 hours, recorded beside the program
+not ok 35 - C17a it checks at most once every 6 hours, recorded beside the program
+  ---
+  duration_ms: 7.4605
+  type: 'test'
+  location: '<repo>\\tests\\connector-update.test.js:56:1'
+  failureType: 'testCodeFailure'
+  error: 'host.updateDue is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///<repo>/tests/connector-update.test.js:59:23)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: C17a the host starts a hidden --update copy of itself when due, and never otherwise
+not ok 36 - C17a the host starts a hidden --update copy of itself when due, and never otherwise
+  ---
+  duration_ms: 4.6183
+  type: 'test'
+  location: '<repo>\\tests\\connector-update.test.js:71:1'
+  failureType: 'testCodeFailure'
+  error: 'host.maybeStartUpdate is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///<repo>/tests/connector-update.test.js:77:23)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: C17a on start the host removes the copy a previous update moved aside
+not ok 37 - C17a on start the host removes the copy a previous update moved aside
+  ---
+  duration_ms: 3.9012
+  type: 'test'
+  location: '<repo>\\tests\\connector-update.test.js:91:1'
+  failureType: 'testCodeFailure'
+  error: 'host.cleanupOld is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///<repo>/tests/connector-update.test.js:95:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: C17b versions compare by number, and only a newer one counts
+not ok 38 - C17b versions compare by number, and only a newer one counts
+  ---
+  duration_ms: 0.3559
+  type: 'test'
+  location: '<repo>\\tests\\connector-update.test.js:102:1'
+  failureType: 'testCodeFailure'
+  error: 'host.newer is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///<repo>/tests/connector-update.test.js:105:23)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: C17b a release counts only with a valid signature by the Proxa key over its version and SHA-256
+not ok 39 - C17b a release counts only with a valid signature by the Proxa key over its version and SHA-256
+  ---
+  duration_ms: 2.498
+  type: 'test'
+  location: '<repo>\\tests\\connector-update.test.js:109:1'
+  failureType: 'testCodeFailure'
+  error: 'host.releaseMessage is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    signed (file:///<repo>/tests/connector-update.test.js:22:62)
+    TestContext.<anonymous> (file:///<repo>/tests/connector-update.test.js:111:15)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: C17b an update downloads the signed program from its own release, checks it, and swaps it in
+not ok 40 - C17b an update downloads the signed program from its own release, checks it, and swaps it in
+  ---
+  duration_ms: 4.2938
+  type: 'test'
+  location: '<repo>\\tests\\connector-update.test.js:125:1'
+  failureType: 'testCodeFailure'
+  error: 'host.releaseMessage is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    signed (file:///<repo>/tests/connector-update.test.js:22:62)
+    TestContext.<anonymous> (file:///<repo>/tests/connector-update.test.js:129:72)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: C17b a program whose SHA-256 does not match the signed one is never installed
+not ok 41 - C17b a program whose SHA-256 does not match the signed one is never installed
+  ---
+  duration_ms: 3.4957
+  type: 'test'
+  location: '<repo>\\tests\\connector-update.test.js:143:1'
+  failureType: 'testCodeFailure'
+  error: 'host.releaseMessage is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    signed (file:///<repo>/tests/connector-update.test.js:22:62)
+    TestContext.<anonymous> (file:///<repo>/tests/connector-update.test.js:146:72)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: C17b a wrong signature is refused before anything is downloaded
+not ok 42 - C17b a wrong signature is refused before anything is downloaded
+  ---
+  duration_ms: 3.3531
+  type: 'test'
+  location: '<repo>\\tests\\connector-update.test.js:155:1'
+  failureType: 'testCodeFailure'
+  error: 'host.releaseMessage is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    signed (file:///<repo>/tests/connector-update.test.js:22:62)
+    TestContext.<anonymous> (file:///<repo>/tests/connector-update.test.js:159:72)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: C17b already current, no release file, or no network: nothing changes and the check is recorded
+not ok 43 - C17b already current, no release file, or no network: nothing changes and the check is recorded
+  ---
+  duration_ms: 1.1326
+  type: 'test'
+  location: '<repo>\\tests\\connector-update.test.js:167:1'
+  failureType: 'testCodeFailure'
+  error: 'host.releaseMessage is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    signed (file:///<repo>/tests/connector-update.test.js:22:62)
+    TestContext.<anonymous> (file:///<repo>/tests/connector-update.test.js:169:60)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: C17b a failed swap puts the old program back
+not ok 44 - C17b a failed swap puts the old program back
+  ---
+  duration_ms: 6.2093
+  type: 'test'
+  location: '<repo>\\tests\\connector-update.test.js:187:1'
+  failureType: 'testCodeFailure'
+  error: 'host.releaseMessage is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    signed (file:///<repo>/tests/connector-update.test.js:22:62)
+    TestContext.<anonymous> (file:///<repo>/tests/connector-update.test.js:191:72)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: C17b one update at a time: a fresh lock stops a second one, a lock older than 10 minutes does not
+not ok 45 - C17b one update at a time: a fresh lock stops a second one, a lock older than 10 minutes does not
+  ---
+  duration_ms: 4.2865
+  type: 'test'
+  location: '<repo>\\tests\\connector-update.test.js:201:1'
+  failureType: 'testCodeFailure'
+  error: 'host.releaseMessage is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    signed (file:///<repo>/tests/connector-update.test.js:22:62)
+    TestContext.<anonymous> (file:///<repo>/tests/connector-update.test.js:205:62)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: C17b the real program uses the GitHub releases of this repository and a real Ed25519 key
+not ok 46 - C17b the real program uses the GitHub releases of this repository and a real Ed25519 key
+  ---
+  duration_ms: 0.7564
+  type: 'test'
+  location: '<repo>\\tests\\connector-update.test.js:217:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - 'https://github.com/Vrajesh-works/agent-proxa/releases'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'https://github.com/Vrajesh-works/agent-proxa/releases'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///<repo>/tests/connector-update.test.js:218:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: C17c the release workflow signs the program and attaches latest.json; the signer refuses a key that does not match
+not ok 47 - C17c the release workflow signs the program and attaches latest.json; the signer refuses a key that does not match
+  ---
+  duration_ms: 1.7681
+  type: 'test'
+  location: '<repo>\\tests\\connector-update.test.js:223:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /CONNECTOR_SIGNING_KEY: \$\{\{ secrets\.CONNECTOR_SIGNING_KEY \}\}/. Input:
+    
+    '# C15b: builds the one-click Proxa Connector for Windows from the tagged source and attaches it to a GitHub release.\n' +
+      '# Push a tag such as connector-v0.6.0; the app links releases/latest/download/ProxaConnector.exe.\n' +
+      'name: connector\n' +
+      'on:\n' +
+      '  push:\n' +
+      "    tags: ['connector-v*']\n" +
+      '  workflow_dispatch:\n' +
+      'permissions:\n' +
+      '  contents: write\n' +
+      'jobs:\n' +
+      '  windows:\n' +
+      '    runs-on: windows-latest\n' +
+      '    steps:\n' +
+      '      - uses: actions/checkout@v7\n' +
+      '      - uses: actions/setup-node@v7\n' +
+      '        with:\n' +
+      '          node-version: 22\n' +
+      '      - run: npm test\n' +
+      '      - run: node scripts/build-connector.mjs\n' +
+      '      - name: Release\n' +
+      "        if: startsWith(github.ref, 'refs/tags/connector-v')\n" +
+      '        shell: bash\n' +
+      '        env:\n' +
+      '          GH_TOKEN: ${{ github.token }}\n' +
+      '        run: |\n' +
+      '          gh release create "$GITHUB_REF_NAME" dist/ProxaConnector.exe dist/ProxaConnector.exe.sha256 \\\n' +
+      '            --title "Proxa Connector ${GITHUB_REF_NAME#connector-v}" \\\n' +
+      `            --notes "One-click Proxa Connector for Windows, built by this workflow from commit $GITHUB_SHA. Open it once; it installs for the current Windows user and registers with Chrome, Edge, Brave and Chromium. SHA-256: $(cut -d' ' -f1 dist/ProxaConnector.exe.sha256). Remove it with: %LOCALAPPDATA%\\\\Proxa\\\\Connector\\\\proxa-connector.exe --uninstall"\n`
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    # C15b: builds the one-click Proxa Connector for Windows from the tagged source and attaches it to a GitHub release.
+    # Push a tag such as connector-v0.6.0; the app links releases/latest/download/ProxaConnector.exe.
+    name: connector
+    on:
+      push:
+        tags: ['connector-v*']
+      workflow_dispatch:
+    permissions:
+      contents: write
+    jobs:
+      windows:
+        runs-on: windows-latest
+        steps:
+          - uses: actions/checkout@v7
+          - uses: actions/setup-node@v7
+            with:
+              node-version: 22
+          - run: npm test
+          - run: node scripts/build-connector.mjs
+          - name: Release
+            if: startsWith(github.ref, 'refs/tags/connector-v')
+            shell: bash
+            env:
+              GH_TOKEN: ${{ github.token }}
+            run: |
+              gh release create "$GITHUB_REF_NAME" dist/ProxaConnector.exe dist/ProxaConnector.exe.sha256 \
+                --title "Proxa Connector ${GITHUB_REF_NAME#connector-v}" \
+                --notes "One-click Proxa Connector for Windows, built by this workflow from commit $GITHUB_SHA. Open it once; it installs for the current Windows user and registers with Chrome, Edge, Brave and Chromium. SHA-256: $(cut -d' ' -f1 dist/ProxaConnector.exe.sha256). Remove it with: %LOCALAPPDATA%\\Proxa\\Connector\\proxa-connector.exe --uninstall"
+    
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///<repo>/tests/connector-update.test.js:225:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: C17d the installer says it keeps itself up to date; the privacy page says it checks GitHub
+not ok 48 - C17d the installer says it keeps itself up to date; the privacy page says it checks GitHub
+  ---
+  duration_ms: 2.1285
+  type: 'test'
+  location: '<repo>\\tests\\connector-update.test.js:243:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /keeps itself up to date/. Input:
+    
+    '#!/usr/bin/env node\r\n' +
+      "// Proxa Connector: Chrome native messaging host that runs the user's own, unmodified model command line tools:\r\n" +
+      '// Claude Code or Codex CLI (ChatGPT) (C13a; Gemini CLI is refused for now, see SOON). Proxa never sees or stores a\r\n' +
+      '// credential; each tool signs in through its own flow, which Proxa starts and shows (C16a).\r\n' +
+      "const { spawn, execFileSync } = require('child_process');\r\n" +
+      "const { EventEmitter } = require('events');\r\n" +
+      "const fs = require('fs');\r\n" +
+      "const os = require('os');\r\n" +
+      "const path = require('path');\r\n" +
+      '\r\n' +
+      "const VERSION = '0.7.1';\r\n" +
+      '// Each call gets its own private folder (mkdtemp, owner-only) as its working folder, removed afterwards.\r\n' +
+      "const LOG = path.join(os.homedir(), '.proxa-connector.log');\r\n" +
+      'const log = m => { try { fs.appendFileSync(LOG, `${new Date().toISOString()} ${m}\\n`); } catch {} };\r\n' +
+      "const WIN = process.platform === 'win32';\r\n" +
+      '\r\n' +
+      "// The model names each tool accepts; anything else is the first (the tool's default for Codex and Gemini).\r\n" +
+      "const MODELS = { claude: ['sonnet', 'opus', 'haiku'], codex: ['default'], gemini: ['default'] };\r\n" +
+      "const NAMES = { claude: 'Claude Code', codex: 'Codex CLI', gemini: 'Gemini CLI' };\r\n" +
+      "// Gemini CLI keeps its read-only tools on and can load the user's own MCP servers and GEMINI.md, so until Proxa can\r\n" +
+      '// lock it down as tightly as the others the connector refuses to run it (C13a). Its status is still reported.\r\n' +
+      "const SOON = ['gemini'];\r\n" +
+      'function usable(provider) {\r\n' +
+      '  if (!MODELS[provider]) throw new Error(`Unknown provider: ${provider}`);\r\n' +
+      '  if (SOON.includes(provider)) throw new Error(`${NAMES[provider]} is not supported by Proxa yet. Use Claude Code or Codex CLI.`);\r\n' +
+      '}\r\n' +
+      '\r\n' +
+      '// `where` (Windows) lists every match; npm installs a shell script and a .cmd side by side, and only the .exe or .cmd\r\n' +
+      '// runs from Windows.\r\n' +
+      'function pickBin(out, platform = process.platform) {\r\n' +
+      "  const list = String(out || '').split(/\\r?\\n/).map(s => s.trim()).filter(Boolean);\r\n" +
+      "  if (platform !== 'win32') return list[0] || null;\r\n" +
+      '  return list.find(s => /\\.exe$/i.test(s)) || list.find(s => /\\.cmd$/i.test(s)) || null;\r\n' +
+      '}\r\n' +
+      'function findBin(name) {\r\n' +
+      '  const exe = WIN ? `${name}.exe` : name;\r\n' +
+      '  const known = {\r\n' +
+      "    claude: [process.env.PROXA_CLAUDE_PATH, path.join(os.homedir(), '.local', 'bin', exe), path.join(os.homedir(), '.claude', 'local', exe), '/opt/homebrew/bin/claude', '/usr/local/bin/claude'],\r\n" +
+      "    codex: [process.env.PROXA_CODEX_PATH, '/opt/homebrew/bin/codex', '/usr/local/bin/codex'],\r\n" +
+      "    gemini: [process.env.PROXA_GEMINI_PATH, '/opt/homebrew/bin/gemini', '/usr/local/bin/gemini'],\r\n" +
+      '  }[name].filter(Boolean);\r\n' +
+      '  for (const c of known) if (fs.existsSync(c)) return c;\r\n' +
+      "  try { return pickBin(execFileSync(WIN ? 'where' : 'which', [name], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })); } catch { return null; }\r\n" +
+      '}\r\n' +
+      '\r\n' +
+      '// A .cmd runs only through cmd.exe, which splits on spaces and treats & | < > ^ as commands, so each argument is\r\n' +
+      '// quoted. No argument ever holds user text (the prompt goes on standard input); a quote inside one is refused.\r\n' +
+      'function quoteWin(a) {\r\n' +
+      '  a = String(a);\r\n' +
+      `  if (a.includes('"')) throw new Error('An argument with a quote cannot be passed safely');\r\n` +
+      '  return a === \'\' || /[\\s&|<>^()%!,;=]/.test(a) ? `"${a}"` : a;\r\n' +
+      '}\r\n' +
+      '\r\n' +
+      'function run(bin, args, input, timeoutMs = 300000, cwd = os.tmpdir()) {\r\n' +
+      '  return new Promise((resolve, reject) => {\r\n' +
+      '    const cmd = WIN && /\\.cmd$/i.test(bin);\r\n' +
+      '    const p = cmd\r\n' +
+      "      ? spawn([bin, ...args].map(quoteWin).join(' '), { cwd, windowsHide: true, shell: true, env: { ...process.env, NO_COLOR: '1' } })\r\n" +
+      "      : spawn(bin, args, { cwd, windowsHide: true, env: { ...process.env, NO_COLOR: '1' } });\r\n" +
+      "    let out = '', err = '';\r\n" +
+      '    const t = setTimeout(() => { p.kill(); reject(new Error(`${path.basename(bin)} timed out`)); }, timeoutMs);\r\n' +
+      "    p.stdout.on('data', d => (out += d));\r\n" +
+      "    p.stderr.on('data', d => (err += d));\r\n" +
+      "    p.on('error', e => { clearTimeout(t); reject(e); });\r\n" +
+      "    p.on('close', code => { clearTimeout(t); resolve({ code, out, err }); });\r\n" +
+      '    if (input != null) p.stdin.end(input); else p.stdin.end();\r\n' +
+      '  });\r\n' +
+      '}\r\n' +
+      '\r\n' +
+      '// C13a: the locks for each tool. Claude Code has every tool off. Codex has its acting features off one by one, in a\r\n' +
+      '// read-only sandbox. Gemini has no such switch: default approval mode, so nothing that writes or needs approval runs.\r\n' +
+      '// Every Codex feature that lets it act: the shell, command execution, apps, browser and computer use, images, plugins,\r\n' +
+      '// hooks and skills (`codex features list`). With these off, a request to read a file gets no tool to do it with.\r\n' +
+      "const CODEX_OFF = ['shell_tool', 'unified_exec', 'apps', 'browser_use', 'computer_use', 'view_image', 'image_generation', 'plugins', 'hooks', 'skill_search', 'tool_suggest'];\r\n" +
+      "const GEMINI_ASK = 'Follow the INSTRUCTIONS and answer the REQUEST above. Reply with the answer only.';\r\n" +
+      'function argsFor(provider, { model, sysFile, dir, outFile }) {\r\n' +
+      '  const m = MODELS[provider];\r\n' +
+      '  if (!m) throw new Error(`Unknown provider: ${provider}`);\r\n' +
+      '  const pick = m.includes(model) ? model : m[0];\r\n' +
+      "  if (provider === 'claude') return ['-p', '--output-format', 'json', '--tools', '', '--no-session-persistence',\r\n" +
+      "    '--safe-mode', '--strict-mcp-config', '--disable-slash-commands', '--setting-sources', '',\r\n" +
+      "    '--system-prompt-file', sysFile, '--model', pick];\r\n" +
+      "  if (provider === 'codex') return ['exec', '--sandbox', 'read-only', '-c', 'approval_policy=never', '-c', 'web_search=disabled', '--skip-git-repo-check',\r\n" +
+      "    '--ephemeral', '--ignore-user-config', '--ignore-rules', ...CODEX_OFF.flatMap(f => ['--disable', f]),\r\n" +
+      "    '--color', 'never', '-C', dir, '-o', outFile, ...(pick === 'default' ? [] : ['-m', pick]), '-'];\r\n" +
+      "  return ['--approval-mode', 'default', '--extensions', 'none', ...(pick === 'default' ? [] : ['-m', pick]), '-p', GEMINI_ASK];\r\n" +
+      '}\r\n' +
+      '// Claude Code reads the system prompt from its file; the other two get it first in the same input.\r\n' +
+      "const promptFor = (provider, system, user) => (provider === 'claude' ? String(user)\r\n" +
+      '  : `INSTRUCTIONS\\n${system}\\n\\nREQUEST\\n${user}`);\r\n' +
+      '\r\n' +
+      'const notSignedIn = (provider, msg) => /log ?in|auth|credential|unauthori[sz]ed|api key/i.test(msg)\r\n' +
+      '  ? new Error(`${NAMES[provider]} is not signed in. Sign in from Proxa: Profile, Models.`) : null;\r\n' +
+      "const tail = s => String(s || '').trim().split(/\\r?\\n/).slice(-6).join(' ').slice(-400);\r\n" +
+      '\r\n' +
+      'async function statusOf(provider) {\r\n' +
+      '  const bin = findBin(provider);\r\n' +
+      '  if (!bin) return { installed: false };\r\n' +
+      "  if (provider === 'claude') {\r\n" +
+      "    const r = await run(bin, ['auth', 'status'], null, 30000);\r\n" +
+      '    let s = {};\r\n' +
+      '    try { s = JSON.parse(r.out); } catch {}\r\n' +
+      "    return { installed: true, loggedIn: !!s.loggedIn, email: s.email || '', plan: s.subscriptionType || s.authMethod || '' };\r\n" +
+      '  }\r\n' +
+      "  if (provider === 'codex') {\r\n" +
+      "    const r = await run(bin, ['login', 'status'], null, 30000);\r\n" +
+      '    const text = `${r.out}\\n${r.err}`;\r\n' +
+      "    return { installed: true, loggedIn: r.code === 0 && /logged in/i.test(text), plan: (text.match(/logged in using (\\w+)/i) || [])[1] || '' };\r\n" +
+      '  }\r\n' +
+      "  return { installed: true, loggedIn: fs.existsSync(path.join(os.homedir(), '.gemini', 'oauth_creds.json')) || !!process.env.GEMINI_API_KEY, plan: '' };\r\n" +
+      '}\r\n' +
+      '\r\n' +
+      "// ---- C16a: the tool's own sign-in, started from Proxa ----\r\n" +
+      '// Fixed arguments, no user text. Proxa passes on only the link and the code the tool prints; the tool keeps its\r\n' +
+      '// credential where it always does.\r\n' +
+      "const SIGNIN = { claude: ['auth', 'login'], codex: ['login', '--device-auth'] };\r\n" +
+      "const SIGNIN_HOSTS = { claude: ['claude.ai', 'claude.com', 'anthropic.com'], codex: ['auth.openai.com', 'chatgpt.com', 'openai.com'] };\r\n" +
+      'const SIGNIN_MS = 15 * 60e3, PROMPT_MS = 30e3, RELAY_WAIT_MS = 1500;\r\n' +
+      'const ANSI = /\\x1b\\[[0-9;?]*[ -/]*[@-~]/g;\r\n' +
+      'const signinEvents = new EventEmitter();\r\n' +
+      'const sessions = {};\r\n' +
+      'function signinArgs(provider) { usable(provider); return SIGNIN[provider]; }\r\n' +
+      '// The same rule as signinLink and cleanSigninCode in proxa-web/js/core/models.js (tests/signin.test.js runs both).\r\n' +
+      'function safeLink(provider, url) {\r\n' +
+      '  try {\r\n' +
+      '    const u = new URL(url);\r\n' +
+      "    return u.protocol === 'https:' && !u.username && !u.password && (SIGNIN_HOSTS[provider] || []).some(h => u.hostname === h || u.hostname.endsWith(`.${h}`)) ? u.href : '';\r\n" +
+      "  } catch { return ''; }\r\n" +
+      '}\r\n' +
+      'function cleanCode(code) {\r\n' +
+      "  const c = String(code ?? '').trim();\r\n" +
+      "  return c.length <= 2000 && /^[\\w\\-#.~%+=/]+$/.test(c) ? c : '';\r\n" +
+      '}\r\n' +
+      'function readPrompt(provider, text) {\r\n' +
+      "  const t = String(text || '').replace(ANSI, '');\r\n" +
+      `  const url = (t.match(/https:\\/\\/[^\\s"'<>]+/g) || []).map(u => safeLink(provider, u)).find(Boolean);\r\n` +
+      '  if (!url) return null;\r\n' +
+      "  if (provider !== 'codex') return { url };\r\n" +
+      '  const code = (t.match(/\\b[A-Z0-9]{4,8}-[A-Z0-9]{4,8}\\b/) || [])[0];\r\n' +
+      '  return code ? { url, code } : null;\r\n' +
+      '}\r\n' +
+      "// Why a sign-in failed, in the tool's own last words: no links, no prompts, no instructions it printed before.\r\n" +
+      'function lastWords(text) {\r\n' +
+      "  const parts = String(text || '').replace(ANSI, '').split(/\\r?\\n|> /).map(s => s.trim()).filter(s => s && !/https?:\\/\\//.test(s) && !/^(Opening browser|If the browser|Paste code)/i.test(s));\r\n" +
+      "  return parts.slice(-2).join(' ').slice(-400);\r\n" +
+      '}\r\n' +
+      "// Claude opens its sign-in page through BROWSER: a relay in the session's private folder writes the link down instead,\r\n" +
+      '// so Proxa shows the full link (it finishes by itself on this computer) and no second tab opens.\r\n' +
+      'function relayScript(dir) {\r\n' +
+      "  const file = path.join(dir, WIN ? 'open.cmd' : 'open.sh');\r\n" +
+      `  fs.writeFileSync(file, WIN ? '@echo off\\r\\n>"%~dp0url.txt" echo(%*\\r\\n' : '#!/bin/sh\\nprintf \\'%s\\\\n\\' "$*" > "$(dirname "$0")/url.txt"\\n', { mode: 0o700 });\r\n` +
+      '  return file;\r\n' +
+      '}\r\n' +
+      '// Only a whole authorize link is taken: a tool that passed it unquoted would hand over a link cut at its first "&".\r\n' +
+      'function relayed(provider, dir) {\r\n' +
+      '  try {\r\n' +
+      `    const url = safeLink(provider, fs.readFileSync(path.join(dir, 'url.txt'), 'utf8').trim().replace(/^"|"$/g, ''));\r\n` +
+      '    const q = url && new URL(ur'... 12412 more characters
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    #!/usr/bin/env node
+    // Proxa Connector: Chrome native messaging host that runs the user's own, unmodified model command line tools:
+    // Claude Code or Codex CLI (ChatGPT) (C13a; Gemini CLI is refused for now, see SOON). Proxa never sees or stores a
+    // credential; each tool signs in through its own flow, which Proxa starts and shows (C16a).
+    const { spawn, execFileSync } = require('child_process');
+    const { EventEmitter } = require('events');
+    const fs = require('fs');
+    const os = require('os');
+    const path = require('path');
+    
+    const VERSION = '0.7.1';
+    // Each call gets its own private folder (mkdtemp, owner-only) as its working folder, removed afterwards.
+    const LOG = path.join(os.homedir(), '.proxa-connector.log');
+    const log = m => { try { fs.appendFileSync(LOG, `${new Date().toISOString()} ${m}\n`); } catch {} };
+    const WIN = process.platform === 'win32';
+    
+    // The model names each tool accepts; anything else is the first (the tool's default for Codex and Gemini).
+    const MODELS = { claude: ['sonnet', 'opus', 'haiku'], codex: ['default'], gemini: ['default'] };
+    const NAMES = { claude: 'Claude Code', codex: 'Codex CLI', gemini: 'Gemini CLI' };
+    // Gemini CLI keeps its read-only tools on and can load the user's own MCP servers and GEMINI.md, so until Proxa can
+    // lock it down as tightly as the others the connector refuses to run it (C13a). Its status is still reported.
+    const SOON = ['gemini'];
+    function usable(provider) {
+      if (!MODELS[provider]) throw new Error(`Unknown provider: ${provider}`);
+      if (SOON.includes(provider)) throw new Error(`${NAMES[provider]} is not supported by Proxa yet. Use Claude Code or Codex CLI.`);
+    }
+    
+    // `where` (Windows) lists every match; npm installs a shell script and a .cmd side by side, and only the .exe or .cmd
+    // runs from Windows.
+    function pickBin(out, platform = process.platform) {
+      const list = String(out || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+      if (platform !== 'win32') return list[0] || null;
+      return list.find(s => /\.exe$/i.test(s)) || list.find(s => /\.cmd$/i.test(s)) || null;
+    }
+    function findBin(name) {
+      const exe = WIN ? `${name}.exe` : name;
+      const known = {
+        claude: [process.env.PROXA_CLAUDE_PATH, path.join(os.homedir(), '.local', 'bin', exe), path.join(os.homedir(), '.claude', 'local', exe), '/opt/homebrew/bin/claude', '/usr/local/bin/claude'],
+        codex: [process.env.PROXA_CODEX_PATH, '/opt/homebrew/bin/codex', '/usr/local/bin/codex'],
+        gemini: [process.env.PROXA_GEMINI_PATH, '/opt/homebrew/bin/gemini', '/usr/local/bin/gemini'],
+      }[name].filter(Boolean);
+      for (const c of known) if (fs.existsSync(c)) return c;
+      try { return pickBin(execFileSync(WIN ? 'where' : 'which', [name], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })); } catch { return null; }
+    }
+    
+    // A .cmd runs only through cmd.exe, which splits on spaces and treats & | < > ^ as commands, so each argument is
+    // quoted. No argument ever holds user text (the prompt goes on standard input); a quote inside one is refused.
+    function quoteWin(a) {
+      a = String(a);
+      if (a.includes('"')) throw new Error('An argument with a quote cannot be passed safely');
+      return a === '' || /[\s&|<>^()%!,;=]/.test(a) ? `"${a}"` : a;
+    }
+    
+    function run(bin, args, input, timeoutMs = 300000, cwd = os.tmpdir()) {
+      return new Promise((resolve, reject) => {
+        const cmd = WIN && /\.cmd$/i.test(bin);
+        const p = cmd
+          ? spawn([bin, ...args].map(quoteWin).join(' '), { cwd, windowsHide: true, shell: true, env: { ...process.env, NO_COLOR: '1' } })
+          : spawn(bin, args, { cwd, windowsHide: true, env: { ...process.env, NO_COLOR: '1' } });
+        let out = '', err = '';
+        const t = setTimeout(() => { p.kill(); reject(new Error(`${path.basename(bin)} timed out`)); }, timeoutMs);
+        p.stdout.on('data', d => (out += d));
+        p.stderr.on('data', d => (err += d));
+        p.on('error', e => { clearTimeout(t); reject(e); });
+        p.on('close', code => { clearTimeout(t); resolve({ code, out, err }); });
+        if (input != null) p.stdin.end(input); else p.stdin.end();
+      });
+    }
+    
+    // C13a: the locks for each tool. Claude Code has every tool off. Codex has its acting features off one by one, in a
+    // read-only sandbox. Gemini has no such switch: default approval mode, so nothing that writes or needs approval runs.
+    // Every Codex feature that lets it act: the shell, command execution, apps, browser and computer use, images, plugins,
+    // hooks and skills (`codex features list`). With these off, a request to read a file gets no tool to do it with.
+    const CODEX_OFF = ['shell_tool', 'unified_exec', 'apps', 'browser_use', 'computer_use', 'view_image', 'image_generation', 'plugins', 'hooks', 'skill_search', 'tool_suggest'];
+    const GEMINI_ASK = 'Follow the INSTRUCTIONS and answer the REQUEST above. Reply with the answer only.';
+    function argsFor(provider, { model, sysFile, dir, outFile }) {
+      const m = MODELS[provider];
+      if (!m) throw new Error(`Unknown provider: ${provider}`);
+      const pick = m.includes(model) ? model : m[0];
+      if (provider === 'claude') return ['-p', '--output-format', 'json', '--tools', '', '--no-session-persistence',
+        '--safe-mode', '--strict-mcp-config', '--disable-slash-commands', '--setting-sources', '',
+        '--system-prompt-file', sysFile, '--model', pick];
+      if (provider === 'codex') return ['exec', '--sandbox', 'read-only', '-c', 'approval_policy=never', '-c', 'web_search=disabled', '--skip-git-repo-check',
+        '--ephemeral', '--ignore-user-config', '--ignore-rules', ...CODEX_OFF.flatMap(f => ['--disable', f]),
+        '--color', 'never', '-C', dir, '-o', outFile, ...(pick === 'default' ? [] : ['-m', pick]), '-'];
+      return ['--approval-mode', 'default', '--extensions', 'none', ...(pick === 'default' ? [] : ['-m', pick]), '-p', GEMINI_ASK];
+    }
+    // Claude Code reads the system prompt from its file; the other two get it first in the same input.
+    const promptFor = (provider, system, user) => (provider === 'claude' ? String(user)
+      : `INSTRUCTIONS\n${system}\n\nREQUEST\n${user}`);
+    
+    const notSignedIn = (provider, msg) => /log ?in|auth|credential|unauthori[sz]ed|api key/i.test(msg)
+      ? new Error(`${NAMES[provider]} is not signed in. Sign in from Proxa: Profile, Models.`) : null;
+    const tail = s => String(s || '').trim().split(/\r?\n/).slice(-6).join(' ').slice(-400);
+    
+    async function statusOf(provider) {
+      const bin = findBin(provider);
+      if (!bin) return { installed: false };
+      if (provider === 'claude') {
+        const r = await run(bin, ['auth', 'status'], null, 30000);
+        let s = {};
+        try { s = JSON.parse(r.out); } catch {}
+        return { installed: true, loggedIn: !!s.loggedIn, email: s.email || '', plan: s.subscriptionType || s.authMethod || '' };
+      }
+      if (provider === 'codex') {
+        const r = await run(bin, ['login', 'status'], null, 30000);
+        const text = `${r.out}\n${r.err}`;
+        return { installed: true, loggedIn: r.code === 0 && /logged in/i.test(text), plan: (text.match(/logged in using (\w+)/i) || [])[1] || '' };
+      }
+      return { installed: true, loggedIn: fs.existsSync(path.join(os.homedir(), '.gemini', 'oauth_creds.json')) || !!process.env.GEMINI_API_KEY, plan: '' };
+    }
+    
+    // ---- C16a: the tool's own sign-in, started from Proxa ----
+    // Fixed arguments, no user text. Proxa passes on only the link and the code the tool prints; the tool keeps its
+    // credential where it always does.
+    const SIGNIN = { claude: ['auth', 'login'], codex: ['login', '--device-auth'] };
+    const SIGNIN_HOSTS = { claude: ['claude.ai', 'claude.com', 'anthropic.com'], codex: ['auth.openai.com', 'chatgpt.com', 'openai.com'] };
+    const SIGNIN_MS = 15 * 60e3, PROMPT_MS = 30e3, RELAY_WAIT_MS = 1500;
+    const ANSI = /\x1b\[[0-9;?]*[ -/]*[@-~]/g;
+    const signinEvents = new EventEmitter();
+    const sessions = {};
+    function signinArgs(provider) { usable(provider); return SIGNIN[provider]; }
+    // The same rule as signinLink and cleanSigninCode in proxa-web/js/core/models.js (tests/signin.test.js runs both).
+    function safeLink(provider, url) {
+      try {
+        const u = new URL(url);
+        return u.protocol === 'https:' && !u.username && !u.password && (SIGNIN_HOSTS[provider] || []).some(h => u.hostname === h || u.hostname.endsWith(`.${h}`)) ? u.href : '';
+      } catch { return ''; }
+    }
+    function cleanCode(code) {
+      const c = String(code ?? '').trim();
+      return c.length <= 2000 && /^[\w\-#.~%+=/]+$/.test(c) ? c : '';
+    }
+    function readPrompt(provider, text) {
+      const t = String(text || '').replace(ANSI, '');
+      const url = (t.match(/https:\/\/[^\s"'<>]+/g) || []).map(u => safeLink(provider, u)).find(Boolean);
+      if (!url) return null;
+      if (provider !== 'codex') return { url };
+      const code = (t.match(/\b[A-Z0-9]{4,8}-[A-Z0-9]{4,8}\b/) || [])[0];
+      return code ? { url, code } : null;
+    }
+    // Why a sign-in failed, in the tool's own last words: no links, no prompts, no instructions it printed before.
+    function lastWords(text) {
+      const parts = String(text || '').replace(ANSI, '').split(/\r?\n|> /).map(s => s.trim()).filter(s => s && !/https?:\/\//.test(s) && !/^(Opening browser|If the browser|Paste code)/i.test(s));
+      return parts.slice(-2).join(' ').slice(-400);
+    }
+    // Claude opens its sign-in page through BROWSER: a relay in the session's private folder writes the link down instead,
+    // so Proxa shows the full link (it finishes by itself on this computer) and no second tab opens.
+    function relayScript(dir) {
+      const file = path.join(dir, WIN ? 'open.cmd' : 'open.sh');
+      fs.writeFileSync(file, WIN ? '@echo off\r\n>"%~dp0url.txt" echo(%*\r\n' : '#!/bin/sh\nprintf \'%s\\n\' "$*" > "$(dirname "$0")/url.txt"\n', { mode: 0o700 });
+      return file;
+    }
+    // Only a whole authorize link is taken: a tool that passed it unquoted would hand over a link cut at its first "&".
+    function relayed(provider, dir) {
+      try {
+        const url = safeLink(provider, fs.readFileSync(path.join(dir, 'url.txt'), 'utf8').trim().replace(/^"|"$/g, ''));
+        const q = url && new URL(url).searchParams;
+        return q && q.get('redirect_uri') && q.get('state') ? url : '';
+      } catch { return ''; }
+    }
+    // A .cmd tool runs under cmd.exe, and npm's Codex starts its own program: the whole tree is stopped.
+    function killTree(p) {
+      if (!p || p.exitCode !== null) return;
+      if (WIN) { try { execFileSync('taskkill', ['/pid', String(p.pid), '/T', '/F'], { stdio: 'ignore' }); } catch { /* already gone */ } }
+      else p.kill();
+    }
+    function stopSignin(provider) {
+      const s = sessions[provider];
+      if (!s) return;
+      s.cancelled = true;
+      delete sessions[provider];
+      killTree(s.p);
+    }
+    async function startSignin(provider) {
+      const args = signinArgs(provider);
+      const bin = findBin(provider);
+      if (!bin) throw new Error(`${NAMES[provider]} is not installed on this computer.`);
+      // Never over a signed-in account (security review of C16, 2026-12-20): no page can switch the user's tool to another account.
+      if ((await statusOf(provider)).loggedIn) throw new Error(`${NAMES[provider]} is already signed in. To use another account, sign out in a terminal first (${provider === 'claude' ? 'claude auth logout' : 'codex logout'}).`);
+      stopSignin(provider);
+      const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'proxa-signin-'));
+      fs.chmodSync(dir, 0o700);
+      const env = { ...process.env, NO_COLOR: '1' };
+      if (provider === 'claude') env.BROWSER = relayScript(dir);
+      const p = WIN && /\.cmd$/i.test(bin)
+        ? spawn([bin, ...args].map(quoteWin).join(' '), { cwd: dir, windowsHide: true, shell: true, env })
+        : spawn(bin, args, { cwd: dir, windowsHide: true, env });
+      const s = { p, out: '', cancelled: false, prompted: false, timedOut: false };
+      sessions[provider] = s;
+      return new Promise((resolve, reject) => {
+        let relayWait = null;
+        const prompt = r => { if (s.prompted) return; s.prompted = true; clearTimeout(quiet); clearTimeout(relayWait); resolve({ provider, ...r }); };
+        const check = () => {
+          if (s.prompted) return;
+          const r = readPrompt(provider, s.out);
+          if (provider !== 'claude') { if (r) prompt(r); return; }
+          const full = relayed(provider, dir);
+          if (full) prompt({ url: full });
+          else if (r && !relayWait) relayWait = setTimeout(() => prompt({ url: relayed(provider, dir) || r.url }), RELAY_WAIT_MS);
+        };
+        const quiet = setTimeout(() => { if (!s.prompted) { s.quiet = true; killTree(p); } }, PROMPT_MS).unref();
+        const limit = setTimeout(() => { s.timedOut = true; killTree(p); }, SIGNIN_MS).unref();
+        const read = d => { s.out = (s.out + d).slice(-20000); check(); };
+        p.stdout.on('data', read);
+        p.stderr.on('data', read);
+        p.on('error', e => { if (!s.prompted) { s.prompted = true; reject(e); } });
+        p.on('close', code => {
+          clearTimeout(quiet); clearTimeout(limit); clearTimeout(relayWait);
+          if (sessions[provider] === s) delete sessions[provider];
+          try { fs.rmSync(dir, { recursive: true, force: true }); } catch { /* removed with the temp folder later */ }
+          const words = lastWords(s.out);
+          if (!s.prompted) {
+            s.prompted = true;
+            return reject(new Error(s.cancelled ? 'Cancelled' : s.quiet ? `${NAMES[provider]} did not show a sign-in link. ${words}`.trim() : words || `${NAMES[provider]} stopped before showing a sign-in link`));
+          }
+          signinEvents.emit('signin', s.cancelled ? { provider, ok: false, error: 'Cancelled', cancelled: true }
+            : code === 0 ? { provider, ok: true, error: '' }
+            : { provider, ok: false, error: s.timedOut ? 'The sign-in timed out after 15 minutes. Start it again.' : words || `${NAMES[provider]} sign-in failed` });
+        });
+      });
+    }
+    
+    const ops = {
+      async status() {
+        const out = { connector: VERSION };
+        await Promise.all(Object.keys(MODELS).map(async p => {
+          try { out[p] = await statusOf(p); } catch (e) { out[p] = { installed: false, error: e.message }; }
+        }));
+        return out;
+      },
+      async signin({ provider } = {}) { return startSignin(provider); },
+      async signinCode({ provider, code } = {}) {
+        if (provider !== 'claude') throw new Error('Only Claude asks for a pasted code.');
+        const c = cleanCode(code);
+        if (!c) throw new Error('That does not look like a sign-in code.');
+        const s = sessions.claude;
+        if (!s) throw new Error('No Claude sign-in is running. Start it again.');
+        s.p.stdin.write(`${c}\n`);
+        return { sent: true };
+      },
+      async signinCancel({ provider } = {}) {
+        if (!SIGNIN[provider]) throw new Error(`Unknown provider: ${provider}`);
+        stopSignin(provider);
+        return { cancelled: true };
+      },
+      async ask({ provider = 'claude', system = '', user = '', model = '' }) {
+        usable(provider);
+        const bin = findBin(provider);
+        if (!bin) throw new Error(`${NAMES[provider]} is not installed on this computer.`);
+        const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'proxa-'));
+        fs.chmodSync(dir, 0o700);
+        const sysFile = path.join(dir, 'system.txt'), outFile = path.join(dir, 'out.txt');
+        if (provider === 'claude') fs.writeFileSync(sysFile, String(system), { flag: 'wx', mode: 0o600 });
+        try {
+          const r = await run(bin, argsFor(provider, { model, sysFile, dir, outFile }), promptFor(provider, system, user), 300000, dir);
+          if (provider === 'claude') {
+            let j;
+            try { j = JSON.parse(r.out); } catch { throw new Error(tail(r.err || r.out) || 'Claude Code returned no output'); }
+            if (j.is_error) { const msg = String(j.result || j.api_error_status || 'Claude Code error'); throw notSignedIn(provider, msg) || new Error(msg.slice(0, 400)); }
+            return { text: j.result || '', usage: { input: j.usage?.input_tokens, output: j.usage?.output_tokens }, ms: j.duration_ms };
+          }
+          const text = provider === 'codex' ? (fs.existsSync(outFile) ? fs.readFileSync(outFile, 'utf8') : '') : r.out;
+          if (r.code !== 0 || !text.trim()) { const msg = tail(r.err || r.out) || `${NAMES[provider]} returned no output`; throw notSignedIn(provider, msg) || new Error(msg); }
+          return { text: text.trim() };
+        } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+      },
+    };
+    
+    // C15a: the program installs itself when the user opens it, and is the host when Chrome starts it.
+    // The Proxa extension ids allowed to talk to it: the unpacked one (extension-id.json) and the Chrome Web Store one.
+    const EXTENSION_IDS = ['hnlbigccpgofefkmdloohacoeoadjnck'];
+    const HOST_NAME = 'com.proxa.connector';
+    const BROWSERS = ['Google\\Chrome', 'Microsoft\\Edge', 'BraveSoftware\\Brave-Browser', 'Chromium'];
+    function modeOf(args, sea) {
+      if (args.some(a => String(a).startsWith('chrome-extension://')) || !sea) return 'host';
+      if (args.length === 0 || (args.length === 1 && args[0] === '--install')) return 'install';
+      if (args.length === 1 && args[0] === '--uninstall') return 'uninstall';
+      return 'help'; // never install on an argument it does not know
+    }
+    function setupPlan({ localAppData, ids = EXTENSION_IDS }) {
+      const dir = path.win32.join(localAppData, 'Proxa', 'Connector');
+      const exe = path.win32.join(dir, 'proxa-connector.exe');
+      return {
+        dir, exe, manifestPath: path.win32.join(dir, `${HOST_NAME}.json`),
+        manifest: { name: HOST_NAME, description: 'Proxa Connector: lets the Proxa extension use your own Claude Code or Codex CLI sign-in', path: exe, type: 'stdio',
+          allowed_origins: ids.map(id => `chrome-extension://${id}/`) },
+        keys: BROWSERS.map(b => `HKCU\\Software\\${b}\\NativeMessagingHosts\\${HOST_NAME}`),
+      };
+    }
+    const say = m => process.stdout.write(`${m}\n`);
+    async function pause() {
+      if (!process.stdin.isTTY) return;
+      say('\nPress Enter to close this window.');
+      await new Promise(res => { process.stdin.resume(); process.stdin.once('data', res); });
+    }
+    async function install() {
+      const p = setupPlan({ localAppData: process.env.LOCALAPPDATA });
+      say(`Proxa Connector ${VERSION}\n`);
+      fs.mkdirSync(p.dir, { recursive: true });
+      try { fs.rmSync(`${p.exe}.old`, { force: true }); } catch {}
+      if (path.resolve(process.execPath).toLowerCase() !== p.exe.toLowerCase()) {
+        // A copy Chrome is running cannot be overwritten, but it can be moved aside.
+        if (fs.existsSync(p.exe)) fs.renameSync(p.exe, `${p.exe}.old`);
+        fs.copyFileSync(process.execPath, p.exe);
+      }
+      fs.writeFileSync(p.manifestPath, JSON.stringify(p.manifest, null, 2));
+      for (const k of p.keys) execFileSync('reg', ['add', k, '/ve', '/t', 'REG_SZ', '/d', p.manifestPath, '/f'], { stdio: 'ignore' });
+      say(`Installed for this Windows user in ${p.dir}`);
+      say('Registered with Chrome, Edge, Brave and Chromium.\n');
+      const st = await ops.status();
+      let ready = 0;
+      for (const t of ['claude', 'codex']) {
+        const s = st[t] || {};
+        if (s.installed && s.loggedIn) ready++;
+        say(`  ${NAMES[t]}: ${!s.installed ? 'not found on this computer' : s.loggedIn ? 'found and signed in' : 'found, not signed in (sign in from Proxa: Profile, Models)'}`);
+      }
+      say(ready ? '\nDone. Close every Chrome window and open Chrome again, then open Proxa: Profile, Models.'
+        : '\nDone. Close every Chrome window and open Chrome again, then open Proxa: Profile, Models, and sign in there.');
+      say(`To remove it later: "${p.exe}" --uninstall`);
+    }
+    async function uninstall() {
+      const p = setupPlan({ localAppData: process.env.LOCALAPPDATA });
+      for (const k of p.keys) { try { execFileSync('reg', ['delete', k, '/f'], { stdio: 'ignore' }); } catch { /* not there */ } }
+      fs.rmSync(p.manifestPath, { force: true });
+      if (path.resolve(process.execPath).toLowerCase() === p.exe.toLowerCase()) {
+        // A running program cannot delete itself: a hidden command removes the folder once this one has closed.
+        spawn('cmd.exe', ['/d', '/c', `ping -n 3 127.0.0.1 >nul & rmdir /s /q "${p.dir}"`], { detached: true, stdio: 'ignore', windowsHide: true, windowsVerbatimArguments: true }).unref();
+      } else fs.rmSync(p.dir, { recursive: true, force: true });
+      say('Proxa Connector removed. Restart Chrome to finish.');
+    }
+    
+    module.exports = { MODELS, CODEX_OFF, argsFor, promptFor, pickBin, quoteWin, ops, EXTENSION_IDS, modeOf, setupPlan,
+      signinArgs, safeLink, cleanCode, readPrompt, lastWords, signinEvents };
+    
+    // Native messaging framing: 4-byte little-endian length + UTF-8 JSON.
+    function send(obj) {
+      const b = Buffer.from(JSON.stringify(obj), 'utf8');
+      const h = Buffer.alloc(4); h.writeUInt32LE(b.length, 0);
+      process.stdout.write(Buffer.concat([h, b]));
+    }
+    function serve() {
+      let buf = Buffer.alloc(0), busy = 0, ended = false;
+      // A sign-in runs on a long-lived connection (C16a): its end is sent as an event, and closing the connection stops it.
+      signinEvents.on('signin', ev => send({ event: 'signin', ...ev }));
+      const maybeExit = () => { if (ended && !busy) { Object.keys(sessions).forEach(stopSignin); process.exit(0); } };
+      process.stdin.on('data', chunk => {
+        buf = Buffer.concat([buf, chunk]);
+        while (buf.length >= 4) {
+          const n = buf.readUInt32LE(0);
+          if (buf.length < 4 + n) break;
+          const msg = JSON.parse(buf.subarray(4, 4 + n).toString('utf8'));
+          buf = buf.subarray(4 + n);
+          busy++;
+          const op = ops[msg?.op];
+          (op ? op(msg.payload || {}) : Promise.reject(new Error('Unknown op')))
+            .then(data => send({ id: msg.id, ok: true, data }))
+            .catch(e => { log(`${msg?.op} error: ${e.message}`); send({ id: msg.id, ok: false, error: String(e.message || e) }); })
+            .finally(() => { busy--; maybeExit(); });
+        }
+      });
+      process.stdin.on('end', () => { ended = true; maybeExit(); });
+    }
+    
+    // node:sea exists from Node 20.12; as a script (or on an older Node) the program is not a single executable.
+    const isSea = () => { try { return require('node:sea').isSea(); } catch { return false; } };
+    if (require.main === module || isSea()) {
+      const mode = modeOf(process.argv.slice(2), isSea());
+      if (mode === 'host') serve();
+      else if (mode === 'help') {
+        say(`Proxa Connector ${VERSION}\nOpen it with no arguments (double-click) to install it for this Windows user; run it with --uninstall to remove it.`);
+      } else (mode === 'install' ? install() : uninstall())
+        .catch(e => say(`\nSomething went wrong: ${e.message}\nClose Chrome and open this file again.`))
+        .then(pause).then(() => process.exit(0));
+    }
+    
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///<repo>/tests/connector-update.test.js:245:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: C11a the prompt carries the master without contact details, the job, its overlap and the question
+ok 49 - C11a the prompt carries the master without contact details, the job, its overlap and the question
+  ---
+  duration_ms: 2.464
+  type: 'test'
+  ...
+# Subtest: C11a without a job there is no job block; history keeps the last turns; untrusted text cannot form tags
+ok 50 - C11a without a job there is no job block; history keeps the last turns; untrusted text cannot form tags
+  ---
+  duration_ms: 0.8771
+  type: 'test'
+  ...
+# Subtest: C11b the check flags facts the master lacks and names missing skills the reply mentions
+ok 51 - C11b the check flags facts the master lacks and names missing skills the reply mentions
+  ---
+  duration_ms: 7.8716
+  type: 'test'
+  ...
+# Subtest: C11 the Replay model answers a copilot prompt from master lines only, and names the gaps
+ok 52 - C11 the Replay model answers a copilot prompt from master lines only, and names the gaps
+  ---
+  duration_ms: 2.6926
+  type: 'test'
+  ...
+# Subtest: C1 good tailored resume passes
+ok 53 - C1 good tailored resume passes
+  ---
+  duration_ms: 7.5771
+  type: 'test'
+  ...
+# Subtest: C1.1 unknown source bullet fails
+ok 54 - C1.1 unknown source bullet fails
+  ---
+  duration_ms: 2.2906
+  type: 'test'
+  ...
+# Subtest: C1.1 source from another entry fails
+ok 55 - C1.1 source from another entry fails
+  ---
+  duration_ms: 1.2349
+  type: 'test'
+  ...
+# Subtest: C1.2 invented number fails (300 -> 3000)
+ok 56 - C1.2 invented number fails (300 -> 3000)
+  ---
+  duration_ms: 2.2055
+  type: 'test'
+  ...
+# Subtest: C1.2 number moved from another bullet fails
+ok 57 - C1.2 number moved from another bullet fails
+  ---
+  duration_ms: 1.0633
+  type: 'test'
+  ...
+# Subtest: C1.2 summary may use numbers from anywhere in the master, not new ones
+ok 58 - C1.2 summary may use numbers from anywhere in the master, not new ones
+  ---
+  duration_ms: 1.0898
+  type: 'test'
+  ...
+# Subtest: C1.3 invented technical term fails
+ok 59 - C1.3 invented technical term fails
+  ---
+  duration_ms: 2.38
+  type: 'test'
+  ...
+# Subtest: C1.3 sentence-start capital is not a term
+ok 60 - C1.3 sentence-start capital is not a term
+  ---
+  duration_ms: 4.8573
+  type: 'test'
+  ...
+# Subtest: C1.4 dashes fail
+ok 61 - C1.4 dashes fail
+  ---
+  duration_ms: 2.46
+  type: 'test'
+  ...
+# Subtest: C1.5 banned word fails
+ok 62 - C1.5 banned word fails
+  ---
+  duration_ms: 1.594
+  type: 'test'
+  ...
+# Subtest: C1.6 invented skill fails
+ok 63 - C1.6 invented skill fails
+  ---
+  duration_ms: 0.956
+  type: 'test'
+  ...
+# Subtest: C1.7 unknown entry fails
+ok 64 - C1.7 unknown entry fails
+  ---
+  duration_ms: 0.8172
+  type: 'test'
+  ...
+# Subtest: C1 malformed output fails instead of throwing
+ok 65 - C1 malformed output fails instead of throwing
+  ---
+  duration_ms: 0.278
+  type: 'test'
+  ...
+# Subtest: render copies company, title, dates, education from the master
+ok 66 - render copies company, title, dates, education from the master
+  ---
+  duration_ms: 0.3188
+  type: 'test'
+  ...
+# Subtest: render escapes HTML in bullet text
+ok 67 - render escapes HTML in bullet text
+  ---
+  duration_ms: 0.4752
+  type: 'test'
+  ...
+# Subtest: C2 approval is valid for what was seen
+ok 68 - C2 approval is valid for what was seen
+  ---
+  duration_ms: 26.932
+  type: 'test'
+  ...
+# Subtest: C2 each change invalidates the approval with its reason
+ok 69 - C2 each change invalidates the approval with its reason
+  ---
+  duration_ms: 9.1352
+  type: 'test'
+  ...
+# Subtest: C2 refuse and defer are never valid; unknown decision throws
+ok 70 - C2 refuse and defer are never valid; unknown decision throws
+  ---
+  duration_ms: 2.774
+  type: 'test'
+  ...
+# Subtest: C3 allowed tool runs and is logged
+ok 71 - C3 allowed tool runs and is logged
+  ---
+  duration_ms: 1.0119
+  type: 'test'
+  ...
+# Subtest: C3 tool not in allow list is denied and logged
+ok 72 - C3 tool not in allow list is denied and logged
+  ---
+  duration_ms: 1.2375
+  type: 'test'
+  ...
+# Subtest: C3 never-list wins over the allow list
+ok 73 - C3 never-list wins over the allow list
+  ---
+  duration_ms: 1.3004
+  type: 'test'
+  ...
+# Subtest: C5 match counts master skills, deterministic
+ok 74 - C5 match counts master skills, deterministic
+  ---
+  duration_ms: 16.9182
+  type: 'test'
+  ...
+# Subtest: C5 low overlap and finder screens reject
+ok 75 - C5 low overlap and finder screens reject
+  ---
+  duration_ms: 0.6748
+  type: 'test'
+  ...
+# Subtest: master: ids assigned, strings trimmed, skills deduped, bullets from strings or objects
+ok 76 - master: ids assigned, strings trimmed, skills deduped, bullets from strings or objects
+  ---
+  duration_ms: 0.8703
+  type: 'test'
+  ...
+# Subtest: master: missing name or experience is refused
+ok 77 - master: missing name or experience is refused
+  ---
+  duration_ms: 0.3996
+  type: 'test'
+  ...
+# Subtest: master: the fixture survives normalization unchanged
+ok 78 - master: the fixture survives normalization unchanged
+  ---
+  duration_ms: 0.5502
+  type: 'test'
+  ...
+# Subtest: prompt sent to the model leaves out contact details
+ok 79 - prompt sent to the model leaves out contact details
+  ---
+  duration_ms: 0.4606
+  type: 'test'
+  ...
+# Subtest: R1 single-capital tech word mid-sentence is a new term
+ok 80 - R1 single-capital tech word mid-sentence is a new term
+  ---
+  duration_ms: 1.9252
+  type: 'test'
+  ...
+# Subtest: R1 lowercase well-known tech word not in the master is a new term
+ok 81 - R1 lowercase well-known tech word not in the master is a new term
+  ---
+  duration_ms: 1.0886
+  type: 'test'
+  ...
+# Subtest: R2 fullwidth digits and letters are normalized, number words are new numbers
+ok 82 - R2 fullwidth digits and letters are normalized, number words are new numbers
+  ---
+  duration_ms: 1.4167
+  type: 'test'
+  ...
+# Subtest: R3 inflation qualifiers not in the source fail
+ok 83 - R3 inflation qualifiers not in the source fail
+  ---
+  duration_ms: 2.1233
+  type: 'test'
+  ...
+# Subtest: R6 empty output or a dropped experience entry fails
+ok 84 - R6 empty output or a dropped experience entry fails
+  ---
+  duration_ms: 0.8886
+  type: 'test'
+  ...
+# Subtest: R7 zero-width and inflected banned words fail; R12 banned word is whole-word
+ok 85 - R7 zero-width and inflected banned words fail; R12 banned word is whole-word
+  ---
+  duration_ms: 1.3837
+  type: 'test'
+  ...
+# Subtest: R8 other dash characters fail
+ok 86 - R8 other dash characters fail
+  ---
+  duration_ms: 1.3088
+  type: 'test'
+  ...
+# Subtest: R10 truthful rewrites with hyphens, slashes, curly quotes and generic acronyms pass
+ok 87 - R10 truthful rewrites with hyphens, slashes, curly quotes and generic acronyms pass
+  ---
+  duration_ms: 1.4055
+  type: 'test'
+  ...
+# Subtest: R11 thousands separators and trailing zeros compare as numbers
+ok 88 - R11 thousands separators and trailing zeros compare as numbers
+  ---
+  duration_ms: 0.5287
+  type: 'test'
+  ...
+# Subtest: R15 approval with a future time, or from an old proposal, is not valid
+ok 89 - R15 approval with a future time, or from an old proposal, is not valid
+  ---
+  duration_ms: 9.7195
+  type: 'test'
+  ...
+# Subtest: R16 approval is bound to the job identity; empty html or description is refused
+ok 90 - R16 approval is bound to the job identity; empty html or description is refused
+  ---
+  duration_ms: 1.774
+  type: 'test'
+  ...
+# Subtest: R17 malformed decision returns a reason instead of throwing
+ok 91 - R17 malformed decision returns a reason instead of throwing
+  ---
+  duration_ms: 0.5023
+  type: 'test'
+  ...
+# Subtest: R19 never-list catches camelCase, kebab-case and joined verbs
+ok 92 - R19 never-list catches camelCase, kebab-case and joined verbs
+  ---
+  duration_ms: 1.205
+  type: 'test'
+  ...
+# Subtest: R27 short skills match case-sensitively; NaN minSkills falls back to 2
+ok 93 - R27 short skills match case-sensitively; NaN minSkills falls back to 2
+  ---
+  duration_ms: 0.8054
+  type: 'test'
+  ...
+# Subtest: R34 the model prompt leaves out name and location too
+ok 94 - R34 the model prompt leaves out name and location too
+  ---
+  duration_ms: 0.2555
+  type: 'test'
+  ...
+# Subtest: R38 a job description cannot close the job data block
+ok 95 - R38 a job description cannot close the job data block
+  ---
+  duration_ms: 0.1973
+  type: 'test'
+  ...
+# Subtest: S9 a nested tag cannot rebuild a closing tag after stripping
+ok 96 - S9 a nested tag cannot rebuild a closing tag after stripping
+  ---
+  duration_ms: 0.1681
+  type: 'test'
+  ...
+# Subtest: R40 master facts are traced back to the uploaded text
+ok 97 - R40 master facts are traced back to the uploaded text
+  ---
+  duration_ms: 0.9566
+  type: 'test'
+  ...
+# Subtest: C4 tailors each match, records it ready, never approves
+ok 98 - C4 tailors each match, records it ready, never approves
+  ---
+  duration_ms: 7.1713
+  type: 'test'
+  ...
+# Subtest: C4 max-jobs stops the loop
+ok 99 - C4 max-jobs stops the loop
+  ---
+  duration_ms: 4.391
+  type: 'test'
+  ...
+# Subtest: C4 max-calls stops the loop
+ok 100 - C4 max-calls stops the loop
+  ---
+  duration_ms: 1.6976
+  type: 'test'
+  ...
+# Subtest: C4 deadline stops the loop
+ok 101 - C4 deadline stops the loop
+  ---
+  duration_ms: 0.5818
+  type: 'test'
+  ...
+# Subtest: C4 seen jobs cost no model call
+ok 102 - C4 seen jobs cost no model call
+  ---
+  duration_ms: 0.6536
+  type: 'test'
+  ...
+# Subtest: C4 failed check gets one repair, then check-failed
+ok 103 - C4 failed check gets one repair, then check-failed
+  ---
+  duration_ms: 2.9839
+  type: 'test'
+  ...
+# Subtest: C4 repair that fixes the problem becomes ready
+ok 104 - C4 repair that fixes the problem becomes ready
+  ---
+  duration_ms: 1.5256
+  type: 'test'
+  ...
+# Subtest: C4 model text saying done does not stop the loop
+ok 105 - C4 model text saying done does not stop the loop
+  ---
+  duration_ms: 2.4204
+  type: 'test'
+  ...
+# Subtest: R21 undefined or NaN budget fields fall back to the defaults
+ok 106 - R21 undefined or NaN budget fields fall back to the defaults
+  ---
+  duration_ms: 3.8644
+  type: 'test'
+  ...
+# Subtest: R22 a failed save does not mark the job seen and ends with a stop reason
+ok 107 - R22 a failed save does not mark the job seen and ends with a stop reason
+  ---
+  duration_ms: 1.5964
+  type: 'test'
+  ...
+# Subtest: R23 a failed repair call still records the first result as check-failed
+ok 108 - R23 a failed repair call still records the first result as check-failed
+  ---
+  duration_ms: 1.3745
+  type: 'test'
+  ...
+# Subtest: R24 cheap screens run before read_job, and reads have a budget
+ok 109 - R24 cheap screens run before read_job, and reads have a budget
+  ---
+  duration_ms: 4.205
+  type: 'test'
+  ...
+# Subtest: R25 a hung model call is cut off at the deadline
+ok 110 - R25 a hung model call is cut off at the deadline
+  ---
+  duration_ms: 200.4908
+  type: 'test'
+  ...
+# Subtest: R26 search is retried, bad search output and keyless jobs are handled
+ok 111 - R26 search is retried, bad search output and keyless jobs are handled
+  ---
+  duration_ms: 2.5631
+  type: 'test'
+  ...
+# Subtest: R26 skipped jobs are not remembered, so they are screened again next run
+ok 112 - R26 skipped jobs are not remembered, so they are screened again next run
+  ---
+  duration_ms: 0.3752
+  type: 'test'
+  ...
+# Subtest: R30 the loop has no path to an approval: records carry no decision, and agent.js does not import the gate
+ok 113 - R30 the loop has no path to an approval: records carry no decision, and agent.js does not import the gate
+  ---
+  duration_ms: 4.2074
+  type: 'test'
+  ...
+# Subtest: C4 three tool errors in a row stop the loop
+ok 114 - C4 three tool errors in a row stop the loop
+  ---
+  duration_ms: 1.762
+  type: 'test'
+  ...
+# Subtest: S1 only the Proxa app origins may call page ops
+ok 115 - S1 only the Proxa app origins may call page ops
+  ---
+  duration_ms: 2.2427
+  type: 'test'
+  ...
+# Subtest: C8e every op from the extension's own pages; page ops only from the app; nothing else
+ok 116 - C8e every op from the extension's own pages; page ops only from the app; nothing else
+  ---
+  duration_ms: 0.5197
+  type: 'test'
+  ...
+# Subtest: C7b the extension has no standing host access; job sites only through optional permissions
+ok 117 - C7b the extension has no standing host access; job sites only through optional permissions
+  ---
+  duration_ms: 3.2431
+  type: 'test'
+  ...
+# Subtest: C6c the extension accepts only a fresh, bounded PDF handoff
+ok 118 - C6c the extension accepts only a fresh, bounded PDF handoff
+  ---
+  duration_ms: 2.2971
+  type: 'test'
+  ...
+# Subtest: C6c the extension refuses a handoff whose PDF does not match its SHA-256
+ok 119 - C6c the extension refuses a handoff whose PDF does not match its SHA-256
+  ---
+  duration_ms: 13.8831
+  type: 'test'
+  ...
+# Subtest: C7c the stored profile and facts keep known fields only, capped
+ok 120 - C7c the stored profile and facts keep known fields only, capped
+  ---
+  duration_ms: 8.4757
+  type: 'test'
+  ...
+# Subtest: C8c the synced master, criteria and banned words keep known fields only
+ok 121 - C8c the synced master, criteria and banned words keep known fields only
+  ---
+  duration_ms: 1.4627
+  type: 'test'
+  ...
+# Subtest: C8d the pending job keeps known fields, an https address and a real description only
+ok 122 - C8d the pending job keeps known fields, an https address and a real description only
+  ---
+  duration_ms: 0.7418
+  type: 'test'
+  ...
+# Subtest: C10a ranked by skill overlap, then matched skills, then newest; no score last
+ok 123 - C10a ranked by skill overlap, then matched skills, then newest; no score last
+  ---
+  duration_ms: 37.9176
+  type: 'test'
+  ...
+# Subtest: C10a a job with a screen reason is dropped, and at most 100 are kept
+ok 124 - C10a a job with a screen reason is dropped, and at most 100 are kept
+  ---
+  duration_ms: 60.8555
+  type: 'test'
+  ...
+# Subtest: C8a readJob prefers a schema.org JobPosting, with the HTML removed
+ok 125 - C8a readJob prefers a schema.org JobPosting, with the HTML removed
+  ---
+  duration_ms: 5.2589
+  type: 'test'
+  ...
+# Subtest: C8a readJob finds a JobPosting inside @graph or a list, and skips other or broken JSON-LD
+ok 126 - C8a readJob finds a JobPosting inside @graph or a list, and skips other or broken JSON-LD
+  ---
+  duration_ms: 1.3983
+  type: 'test'
+  ...
+# Subtest: C8a readJob falls back to the page itself and says so
+ok 127 - C8a readJob falls back to the page itself and says so
+  ---
+  duration_ms: 0.599
+  type: 'test'
+  ...
+# Subtest: C8a readJob: a short description, no title, or a non-https page is not a job
+ok 128 - C8a readJob: a short description, no title, or a non-https page is not a job
+  ---
+  duration_ms: 0.7877
+  type: 'test'
+  ...
+# Subtest: C8a readJob caps what it keeps
+ok 129 - C8a readJob caps what it keeps
+  ---
+  duration_ms: 3.8127
+  type: 'test'
+  ...
+# Subtest: C8b fit: matched master skills, missing listed skills, and the overlap score
+ok 130 - C8b fit: matched master skills, missing listed skills, and the overlap score
+  ---
+  duration_ms: 20.7398
+  type: 'test'
+  ...
+# Subtest: C8b fit: a skill anywhere in the master text is not missing, and aliases count
+ok 131 - C8b fit: a skill anywhere in the master text is not missing, and aliases count
+  ---
+  duration_ms: 16.7628
+  type: 'test'
+  ...
+# Subtest: C8b fit: short skills match only in their exact case; no listed skill means no score
+ok 132 - C8b fit: short skills match only in their exact case; no listed skill means no score
+  ---
+  duration_ms: 6.1306
+  type: 'test'
+  ...
+# Subtest: C8b fit: the C5 screens explain a drop; age is not a reason on a page the user opened
+ok 133 - C8b fit: the C5 screens explain a drop; age is not a reason on a page the user opened
+  ---
+  duration_ms: 4.6507
+  type: 'test'
+  ...
+# Subtest: C8b the skills list has no duplicate names or aliases
+ok 134 - C8b the skills list has no duplicate names or aliases
+  ---
+  duration_ms: 0.8423
+  type: 'test'
+  ...
+# Subtest: C8b the extension's copies of the matching code are byte for byte the app's
+ok 135 - C8b the extension's copies of the matching code are byte for byte the app's
+  ---
+  duration_ms: 3.3438
+  type: 'test'
+  ...
+# Subtest: C8d tailorOne: one call, the C1 check, and one repair when the first draft fails
+ok 136 - C8d tailorOne: one call, the C1 check, and one repair when the first draft fails
+  ---
+  duration_ms: 8.2636
+  type: 'test'
+  ...
+# Subtest: C8d tailorOne keeps the first draft when the repair call fails, and reports the error
+ok 137 - C8d tailorOne keeps the first draft when the repair call fails, and reports the error
+  ---
+  duration_ms: 1.0358
+  type: 'test'
+  ...
+# Subtest: C8d the loop still tailors through the same path
+ok 138 - C8d the loop still tailors through the same path
+  ---
+  duration_ms: 2.7385
+  type: 'test'
+  ...
+# Subtest: C14a filter defaults match the finder defaults the loop and the extension use
+ok 139 - C14a filter defaults match the finder defaults the loop and the extension use
+  ---
+  duration_ms: 3.7262
+  type: 'test'
+  ...
+# Subtest: C14a fetchBoards keeps every title match whatever its age or place, and reads no Greenhouse description
+ok 140 - C14a fetchBoards keeps every title match whatever its age or place, and reads no Greenhouse description
+  ---
+  duration_ms: 4.1551
+  type: 'test'
+  ...
+# Subtest: C14a date posted: within the hours chosen; a job with no date only with any time
+ok 141 - C14a date posted: within the hours chosen; a job with no date only with any time
+  ---
+  duration_ms: 32.2163
+  type: 'test'
+  ...
+# Subtest: C14a location, remote, defense, sponsorship, agencies
+ok 142 - C14a location, remote, defense, sponsorship, agencies
+  ---
+  duration_ms: 27.5419
+  type: 'test'
+  ...
+# Subtest: C14a United States only: foreign places out, US ones in, whatever the capitals
+ok 143 - C14a United States only: foreign places out, US ones in, whatever the capitals
+  ---
+  duration_ms: 3.9091
+  type: 'test'
+  ...
+# Subtest: C14b experience applies once a description is read; an unread job is kept, unscored and last
+ok 144 - C14b experience applies once a description is read; an unread job is kept, unscored and last
+  ---
+  duration_ms: 2.9751
+  type: 'test'
+  ...
+# Subtest: C14b at most 80 unread jobs are asked for at a time, newest first, only among those shown
+ok 145 - C14b at most 80 unread jobs are asked for at a time, newest first, only among those shown
+  ---
+  duration_ms: 42.3656
+  type: 'test'
+  ...
+# Subtest: C14a text search over title, company, location and matched skills; order by match or newest
+ok 146 - C14a text search over title, company, location and matched skills; order by match or newest
+  ---
+  duration_ms: 10.5629
+  type: 'test'
+  ...
+# Subtest: C14c the Jobs page has no board list; Settings has the background rules
+ok 147 - C14c the Jobs page has no board list; Settings has the background rules
+  ---
+  duration_ms: 2.1286
+  type: 'test'
+  ...
+# Subtest: C13a three local tools, each with fixed model names
+ok 148 - C13a three local tools, each with fixed model names
+  ---
+  duration_ms: 3.1573
+  type: 'test'
+  ...
+# Subtest: C13a every tool is locked down and the prompt is never on the command line
+ok 149 - C13a every tool is locked down and the prompt is never on the command line
+  ---
+  duration_ms: 3.4708
+  type: 'test'
+  ...
+# Subtest: C13a on Windows the real program is picked and its arguments are quoted for cmd
+ok 150 - C13a on Windows the real program is picked and its arguments are quoted for cmd
+  ---
+  duration_ms: 2.4788
+  type: 'test'
+  ...
+# Subtest: C13a Gemini is coming soon: it cannot be connected and the connector refuses to run it
+ok 151 - C13a Gemini is coming soon: it cannot be connected and the connector refuses to run it
+  ---
+  duration_ms: 1.624
+  type: 'test'
+  ...
+# Subtest: C13b prefs: connected tools, one default, at most one backup, a known model each
+ok 152 - C13b prefs: connected tools, one default, at most one backup, a known model each
+  ---
+  duration_ms: 1.0564
+  type: 'test'
+  ...
+# Subtest: C13b a failed call goes once to the backup; a good reply never does
+ok 153 - C13b a failed call goes once to the backup; a good reply never does
+  ---
+  duration_ms: 1.9758
+  type: 'test'
+  ...
+# Subtest: C13c sync carries the account (name and email only) and the model choice
+ok 154 - C13c sync carries the account (name and email only) and the model choice
+  ---
+  duration_ms: 1.9438
+  type: 'test'
+  ...
+# Subtest: C13c the ask op is rebuilt from known fields, capped, and refuses an unknown tool
+ok 155 - C13c the ask op is rebuilt from known fields, capped, and refuses an unknown tool
+  ---
+  duration_ms: 1.8097
+  type: 'test'
+  ...
+# Subtest: C13c the extension keeps a byte-for-byte copy of core/models.js and no API key path
+ok 156 - C13c the extension keeps a byte-for-byte copy of core/models.js and no API key path
+  ---
+  duration_ms: 2.388
+  type: 'test'
+  ...
+# Subtest: C13d events: known kinds, capped, latest applied per job, gone after 30 days
+ok 157 - C13d events: known kinds, capped, latest applied per job, gone after 30 days
+  ---
+  duration_ms: 13.4606
+  type: 'test'
+  ...
+# Subtest: C13d the app appends each event to its session, or the job's latest
+ok 158 - C13d the app appends each event to its session, or the job's latest
+  ---
+  duration_ms: 4.574
+  type: 'test'
+  ...
+# Subtest: the demo master traces to the sample resume text
+ok 159 - the demo master traces to the sample resume text
+  ---
+  duration_ms: 12.8679
+  type: 'test'
+  ...
+# Subtest: replay reads only the sample resume
+ok 160 - replay reads only the sample resume
+  ---
+  duration_ms: 2.2929
+  type: 'test'
+  ...
+# Subtest: replay accepts the sample resume as text extracted from a PDF (spacing differs)
+ok 161 - replay accepts the sample resume as text extracted from a PDF (spacing differs)
+  ---
+  duration_ms: 0.9086
+  type: 'test'
+  ...
+# Subtest: the shipped sample PDF is the sample resume, read by pdf.js-like text extraction
+ok 162 - the shipped sample PDF is the sample resume, read by pdf.js-like text extraction
+  ---
+  duration_ms: 2.3519
+  type: 'test'
+  ...
+# Subtest: replay tailoring passes C1 and reaches ready in one call
+ok 163 - replay tailoring passes C1 and reaches ready in one call
+  ---
+  duration_ms: 22.3672
+  type: 'test'
+  ...
+# Subtest: seeded fabrication is caught by C1 and repaired with one more call
+ok 164 - seeded fabrication is caught by C1 and repaired with one more call
+  ---
+  duration_ms: 7.9465
+  type: 'test'
+  ...
+# Subtest: C12c steps are appended in order, never edited, and capped
+ok 165 - C12c steps are appended in order, never edited, and capped
+  ---
+  duration_ms: 9.1952
+  type: 'test'
+  ...
+# Subtest: C12c the chat keeps capped turns; a job keeps its last sessions
+ok 166 - C12c the chat keeps capped turns; a job keeps its last sessions
+  ---
+  duration_ms: 1.3808
+  type: 'test'
+  ...
+# Subtest: C12c the Agent list holds jobs with a session or a resume, latest activity first
+ok 167 - C12c the Agent list holds jobs with a session or a resume, latest activity first
+  ---
+  duration_ms: 0.5656
+  type: 'test'
+  ...
+# Subtest: C12d Home lists what needs you: review, apply, follow up, interview
+ok 168 - C12d Home lists what needs you: review, apply, follow up, interview
+  ---
+  duration_ms: 1.2388
+  type: 'test'
+  ...
+# Subtest: C16a the connector reads the link and the code from what each tool prints
+ok 169 - C16a the connector reads the link and the code from what each tool prints
+  ---
+  duration_ms: 3.3878
+  type: 'test'
+  ...
+# Subtest: C16a, C16b one rule for links and pasted codes, in the connector and in the extension
+ok 170 - C16a, C16b one rule for links and pasted codes, in the connector and in the extension
+  ---
+  duration_ms: 0.9176
+  type: 'test'
+  ...
+# Subtest: C16a a failure is told in the tool's last words
+ok 171 - C16a a failure is told in the tool's last words
+  ---
+  duration_ms: 0.7012
+  type: 'test'
+  ...
+# Subtest: C16a fixed arguments for each tool; Gemini refused; the terminal login op is gone
+ok 172 - C16a fixed arguments for each tool; Gemini refused; the terminal login op is gone
+  ---
+  duration_ms: 0.7173
+  type: 'test'
+  ...
+# Subtest: C16b a web page may only open the sign-in tab, read how it ended and cancel; never see the link or code
+ok 173 - C16b a web page may only open the sign-in tab, read how it ended and cancel; never see the link or code
+  ---
+  duration_ms: 1.99
+  type: 'test'
+  ...
+# Subtest: C16b the extension's own sign-in tab takes only known actions and providers
+ok 174 - C16b the extension's own sign-in tab takes only known actions and providers
+  ---
+  duration_ms: 0.7996
+  type: 'test'
+  ...
+# Subtest: C16a Codex: the link and code come back at once; the event says signed in when the tool finishes
+ok 175 - C16a Codex: the link and code come back at once; the event says signed in when the tool finishes
+  ---
+  duration_ms: 342.1233
+  type: 'test'
+  ...
+# Subtest: C16a Claude: the relayed link that finishes by itself, then a pasted code; a bad code fails with the tool's words
+ok 176 - C16a Claude: the relayed link that finishes by itself, then a pasted code; a bad code fails with the tool's words
+  ---
+  duration_ms: 442.3633
+  type: 'test'
+  ...
+# Subtest: C16a a relayed link cut short (handed over unquoted) is not used: the link Claude prints is
+ok 177 - C16a a relayed link cut short (handed over unquoted) is not used: the link Claude prints is
+  ---
+  duration_ms: 2240.1655
+  type: 'test'
+  ...
+# Subtest: C16a a tool that is already signed in is refused: no page can replace the user's account
+ok 178 - C16a a tool that is already signed in is refused: no page can replace the user's account
+  ---
+  duration_ms: 107.6078
+  type: 'test'
+  ...
+# Subtest: C16a cancel stops the tool and everything it started; a second start replaces the first
+ok 179 - C16a cancel stops the tool and everything it started; a second start replaces the first
+  ---
+  duration_ms: 1667.6468
+  type: 'test'
+  ...
+# Subtest: C9a the stages, and approved is derived from the decision
+ok 180 - C9a the stages, and approved is derived from the decision
+  ---
+  duration_ms: 1.9404
+  type: 'test'
+  ...
+# Subtest: C9a moveTo records each move in order; only approved jobs; unknown stages throw; the same stage changes nothing
+ok 181 - C9a moveTo records each move in order; only approved jobs; unknown stages throw; the same stage changes nothing
+  ---
+  duration_ms: 2.3039
+  type: 'test'
+  ...
+# Subtest: C9a history is capped at 50 moves and notes at 2000 characters
+ok 182 - C9a history is capped at 50 moves and notes at 2000 characters
+  ---
+  duration_ms: 0.6589
+  type: 'test'
+  ...
+# Subtest: C9b board: five columns, newest move first, days since the last move, follow up after 14 days applied
+ok 183 - C9b board: five columns, newest move first, days since the last move, follow up after 14 days applied
+  ---
+  duration_ms: 1.3741
+  type: 'test'
+  ...
+# Subtest: C9b summary counts each stage and the applications of the last 7 days
+ok 184 - C9b summary counts each stage and the applications of the last 7 days
+  ---
+  duration_ms: 0.6559
+  type: 'test'
+  ...
+# Subtest: C9d CSV of every tracked job, quoted, with spreadsheet formulas neutralized
+ok 185 - C9d CSV of every tracked job, quoted, with spreadsheet formulas neutralized
+  ---
+  duration_ms: 3.0171
+  type: 'test'
+  ...
+# Subtest: C9c the app moves known, approved jobs to applied at the mark's time, and ignores the rest
+ok 186 - C9c the app moves known, approved jobs to applied at the mark's time, and ignores the rest
+  ---
+  duration_ms: 0.9538
+  type: 'test'
+  ...
+# Subtest: a Google ID token is decoded, including non-ASCII names
+ok 187 - a Google ID token is decoded, including non-ASCII names
+  ---
+  duration_ms: 1.3125
+  type: 'test'
+  ...
+# Subtest: token claims are checked: client id, issuer, expiry, account id, verified email
+ok 188 - token claims are checked: client id, issuer, expiry, account id, verified email
+  ---
+  duration_ms: 0.2676
+  type: 'test'
+  ...
+# Subtest: DOCX text is read with the browser's own DecompressionStream: paragraphs, tabs and entities
+ok 189 - DOCX text is read with the browser's own DecompressionStream: paragraphs, tabs and entities
+  ---
+  duration_ms: 31.2229
+  type: 'test'
+  ...
+1..189
+# tests 189
+# suites 0
+# pass 173
+# fail 16
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5570.2493

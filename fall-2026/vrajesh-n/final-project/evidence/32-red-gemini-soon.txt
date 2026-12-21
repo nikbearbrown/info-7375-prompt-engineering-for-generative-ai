@@ -1,0 +1,40 @@
+  ...
+# Subtest: C13c sync carries the account (name and email only) and the model choice
+ok 7 - C13c sync carries the account (name and email only) and the model choice
+  ---
+  duration_ms: 0.5641
+  type: 'test'
+  ...
+# Subtest: C13c the ask op is rebuilt from known fields, capped, and refuses an unknown tool
+ok 8 - C13c the ask op is rebuilt from known fields, capped, and refuses an unknown tool
+  ---
+  duration_ms: 0.6742
+  type: 'test'
+  ...
+# Subtest: C13c the extension keeps a byte-for-byte copy of core/models.js and no API key path
+ok 9 - C13c the extension keeps a byte-for-byte copy of core/models.js and no API key path
+  ---
+  duration_ms: 1.0347
+  type: 'test'
+  ...
+# Subtest: C13d events: known kinds, capped, latest applied per job, gone after 30 days
+ok 10 - C13d events: known kinds, capped, latest applied per job, gone after 30 days
+  ---
+  duration_ms: 6.0719
+  type: 'test'
+  ...
+# Subtest: C13d the app appends each event to its session, or the job's latest
+ok 11 - C13d the app appends each event to its session, or the job's latest
+  ---
+  duration_ms: 3.7075
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 9
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 145.6203

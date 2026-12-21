@@ -1,0 +1,25 @@
+PASS the sign-in page offers Google only, no demo account
+PASS five tabs: Home, Jobs, Agent, Tracker, Profile
+PASS Home asks to finish setting up, master first
+PASS test mode is labelled
+PASS #/feed goes to #/jobs
+PASS #/run goes to #/jobs
+PASS #/settings goes to #/profile/settings
+PASS #/master goes to #/profile/master
+PASS the master resume is confirmed inside Profile
+PASS Profile holds Master resume, Application answers, Models, Settings
+PASS Jobs ranks the matches, best first, without the senior title
+PASS every match offers Create resume
+log: Started for Software Engineer, New Grad at Acme Labs Dec 20, 9:10 PM Skill overlap 100%: Python, FastAPI, React, TypeScript, PostgreSQL, AWS in your master. Dec 20, 9:10 PM Asked the Replay model to write the resume from your master resume Dec 20, 9:10 PM Show what was sent The Replay model answered (1,182 characters) Dec 20, 9:10 PM Show what was received Truthfulness check passed: every line tra
+PASS the log shows start, overlap, prompt, answer, check and result in order
+PASS the exact prompt sent can be opened
+PASS approval is a step in the session
+PASS Apply with autofill waits for the extension
+PASS the chat answers from the master and labels the Replay model
+PASS Agent lists the session with its last step
+PASS the tracker card says which resume and links to its session
+PASS the move to Applied is a step in the session
+PASS Home counts matches and applied
+PASS no sideways scroll on a phone
+PASS no console errors
+ALL PASSED

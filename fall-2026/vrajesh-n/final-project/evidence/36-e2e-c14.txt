@@ -1,0 +1,28 @@
+PASS the Jobs page has no board list, excluded words or skipped companies
+PASS the job titles are chips, four shown and the rest behind "+ more"
+PASS the filter bar: date, experience, location, then on and off filters
+PASS before a search the page says what to do
+PASS the status line counts the search and says descriptions are being read
+PASS an unread row has no score and cannot be used yet
+PASS only the shown Greenhouse jobs were read: not the London one
+PASS defaults: new and US, at most 3 years; the 5+ years job drops once read; senior never
+PASS Past week adds the 5 day old job
+PASS Any experience adds the 5+ years job
+PASS Anywhere adds the London job, read only now
+PASS Remote only keeps the two remote jobs
+PASS Hide no sponsorship drops the job that will not sponsor
+PASS Hide agencies drops the staffing agency job
+PASS Reset filters counts what changed
+PASS Search in results narrows as you type and keeps the cursor
+PASS Newest orders by date
+PASS no filter change asked the boards again
+PASS Reset filters brings back the defaults
+PASS adding a job title runs Find jobs again
+PASS and shows it as a chip
+PASS removing it searches again
+PASS no sideways scroll on a phone
+PASS Create resume opens the Agent session with a resume to review
+PASS Settings, Job search holds the excluded words and the companies to skip
+PASS the career pages list is folded away, with its count
+PASS no console errors
+ALL PASSED

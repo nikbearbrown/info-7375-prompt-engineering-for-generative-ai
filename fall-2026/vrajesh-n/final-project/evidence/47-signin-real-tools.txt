@@ -1,0 +1,7 @@
+C16a against the real tools on this computer (codex-cli 0.167.0, Claude Code 2.1.353), through proxa-connector/host.js ops.signin and ops.signinCancel.
+Each ran in a throwaway config folder (CODEX_HOME, CLAUDE_CONFIG_DIR), so no real sign-in was started or changed. Codes are masked.
+codex in 418 ms: https://auth.openai.com/codex/device (printed link) code XXXX-XXXXX
+codex after cancel: {"provider":"codex","ok":false,"error":"Cancelled","cancelled":true}
+claude in 1703 ms: https://claude.com/cai/oauth/authorize (full link with local callback) 
+claude after cancel: {"provider":"claude","ok":false,"error":"Cancelled","cancelled":true}
+sign-in processes left running: 0

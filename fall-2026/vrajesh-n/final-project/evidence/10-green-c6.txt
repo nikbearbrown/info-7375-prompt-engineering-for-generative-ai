@@ -1,0 +1,90 @@
+# Green run after C6 code, 2026-12-20T16:47:17Z, on top of commit eb11244 (C6 contract and tests)
+# command: npm test
+ok 1 - C6a the PDF says exactly what the approved HTML says, in the same order
+ok 2 - C6a a long resume flows onto a second page without losing a word
+ok 3 - C6a PDF syntax characters and Latin accents survive; a character the fonts cannot show throws
+ok 4 - C6b fillFields takes contact details only from the master
+ok 5 - C6b formUrl points at the hosted application form for Greenhouse, Lever and Ashby only
+ok 6 - C6b handoff only for a valid approval, bound to the approved resume and its expiry
+ok 7 - C6c classify reads Greenhouse, Lever and Ashby fields
+ok 8 - C6c classify never fills referral, reference, manager, preferred-name, company, school, cover letter or free text
+ok 9 - C6c plan fills only empty fields, attaches one resume, and keeps what the user typed
+ok 10 - C6c sameForm: a resume approved for one job is never filled into another job's form
+ok 11 - C6c the fill script never submits, clicks or presses keys
+ok 12 - C1 good tailored resume passes
+ok 13 - C1.1 unknown source bullet fails
+ok 14 - C1.1 source from another entry fails
+ok 15 - C1.2 invented number fails (300 -> 3000)
+ok 16 - C1.2 number moved from another bullet fails
+ok 17 - C1.2 summary may use numbers from anywhere in the master, not new ones
+ok 18 - C1.3 invented technical term fails
+ok 19 - C1.3 sentence-start capital is not a term
+ok 20 - C1.4 dashes fail
+ok 21 - C1.5 banned word fails
+ok 22 - C1.6 invented skill fails
+ok 23 - C1.7 unknown entry fails
+ok 24 - C1 malformed output fails instead of throwing
+ok 25 - render copies company, title, dates, education from the master
+ok 26 - render escapes HTML in bullet text
+ok 27 - C2 approval is valid for what was seen
+ok 28 - C2 each change invalidates the approval with its reason
+ok 29 - C2 refuse and defer are never valid; unknown decision throws
+ok 30 - C3 allowed tool runs and is logged
+ok 31 - C3 tool not in allow list is denied and logged
+ok 32 - C3 never-list wins over the allow list
+ok 33 - C5 match counts master skills, deterministic
+ok 34 - C5 low overlap and finder screens reject
+ok 35 - master: ids assigned, strings trimmed, skills deduped, bullets from strings or objects
+ok 36 - master: missing name or experience is refused
+ok 37 - master: the fixture survives normalization unchanged
+ok 38 - prompt sent to the model leaves out contact details
+ok 39 - R1 single-capital tech word mid-sentence is a new term
+ok 40 - R1 lowercase well-known tech word not in the master is a new term
+ok 41 - R2 fullwidth digits and letters are normalized, number words are new numbers
+ok 42 - R3 inflation qualifiers not in the source fail
+ok 43 - R6 empty output or a dropped experience entry fails
+ok 44 - R7 zero-width and inflected banned words fail; R12 banned word is whole-word
+ok 45 - R8 other dash characters fail
+ok 46 - R10 truthful rewrites with hyphens, slashes, curly quotes and generic acronyms pass
+ok 47 - R11 thousands separators and trailing zeros compare as numbers
+ok 48 - R15 approval with a future time, or from an old proposal, is not valid
+ok 49 - R16 approval is bound to the job identity; empty html or description is refused
+ok 50 - R17 malformed decision returns a reason instead of throwing
+ok 51 - R19 never-list catches camelCase, kebab-case and joined verbs
+ok 52 - R27 short skills match case-sensitively; NaN minSkills falls back to 2
+ok 53 - R34 the model prompt leaves out name and location too
+ok 54 - R38 a job description cannot close the job data block
+ok 55 - S9 a nested tag cannot rebuild a closing tag after stripping
+ok 56 - R40 master facts are traced back to the uploaded text
+ok 57 - C4 tailors each match, records it ready, never approves
+ok 58 - C4 max-jobs stops the loop
+ok 59 - C4 max-calls stops the loop
+ok 60 - C4 deadline stops the loop
+ok 61 - C4 seen jobs cost no model call
+ok 62 - C4 failed check gets one repair, then check-failed
+ok 63 - C4 repair that fixes the problem becomes ready
+ok 64 - C4 model text saying done does not stop the loop
+ok 65 - R21 undefined or NaN budget fields fall back to the defaults
+ok 66 - R22 a failed save does not mark the job seen and ends with a stop reason
+ok 67 - R23 a failed repair call still records the first result as check-failed
+ok 68 - R24 cheap screens run before read_job, and reads have a budget
+ok 69 - R25 a hung model call is cut off at the deadline
+ok 70 - R26 search is retried, bad search output and keyless jobs are handled
+ok 71 - R26 skipped jobs are not remembered, so they are screened again next run
+ok 72 - R30 the loop has no path to an approval: records carry no decision, and agent.js does not import the gate
+ok 73 - C4 three tool errors in a row stop the loop
+ok 74 - S1 only the Proxa app origins may call page ops
+ok 75 - C6c the extension has standing access only to the Claude API; job sites only through optional permissions
+ok 76 - C6c the extension accepts only a fresh, bounded PDF handoff
+ok 77 - the demo master traces to the sample resume text
+ok 78 - replay reads only the sample resume
+ok 79 - replay accepts the sample resume as text extracted from a PDF (spacing differs)
+ok 80 - the shipped sample PDF is the sample resume, read by pdf.js-like text extraction
+ok 81 - replay tailoring passes C1 and reaches ready in one call
+ok 82 - seeded fabrication is caught by C1 and repaired with one more call
+ok 83 - a Google ID token is decoded, including non-ASCII names
+ok 84 - token claims are checked: client id, issuer, expiry, account id, verified email
+ok 85 - DOCX text is read with the browser's own DecompressionStream: paragraphs, tabs and entities
+# tests 85
+# pass 85
+# fail 0

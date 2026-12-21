@@ -1,0 +1,56 @@
+# C15b: builds the one-click Proxa Connector for Windows from the tagged source and attaches it to a GitHub release.
+# Push a tag such as connector-v0.6.0; the app links releases/latest/download/ProxaConnector.exe.
+# C18e (review V5): actions are pinned by commit SHA; postject comes from package-lock.json (npm ci); the release key is
+# used only in the sign job, which installs nothing from npm and gets only the built program and its SHA-256.
+name: connector
+on:
+  push:
+    tags: ['connector-v*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm test
+      - run: node scripts/build-connector.mjs
+      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        with:
+          name: connector
+          path: |
+            dist/ProxaConnector.exe
+            dist/ProxaConnector.exe.sha256
+          if-no-files-found: error
+  sign:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/connector-v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v6
+        with:
+          name: connector
+          path: dist
+      # C17c: the self-update installs only a program signed with the Proxa release key.
+      - name: Sign
+        env:
+          CONNECTOR_SIGNING_KEY: ${{ secrets.CONNECTOR_SIGNING_KEY }}
+        run: node scripts/sign-connector.mjs dist/ProxaConnector.exe dist/latest.json
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/ProxaConnector.exe dist/ProxaConnector.exe.sha256 dist/latest.json \
+            --title "Proxa Connector ${GITHUB_REF_NAME#connector-v}" \
+            --notes "One-click Proxa Connector for Windows, built by this workflow from commit $GITHUB_SHA. Open it once; it installs for the current Windows user and registers with Chrome, Edge, Brave and Chromium. SHA-256: $(cut -d' ' -f1 dist/ProxaConnector.exe.sha256). It keeps itself up to date, installing only versions signed with the Proxa release key that start correctly. Remove it with: %LOCALAPPDATA%\\Proxa\\Connector\\proxa-connector.exe --uninstall"

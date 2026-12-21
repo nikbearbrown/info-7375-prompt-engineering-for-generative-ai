@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proxa</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1D1D1B">
+<!-- No inline script anywhere; the only network hosts are the job boards and Google sign-in (models are reached through the extension). Fonts are served from this site. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; font-src 'self'; img-src 'self' data: https://*.googleusercontent.com; connect-src 'self' https://boards-api.greenhouse.io https://api.lever.co https://api.ashbyhq.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script src="../js/boot.js"></script>
+<link rel="icon" href="../brand/favicon.ico" sizes="48x48">
+<link rel="icon" href="../brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../brand/apple-touch-icon.png">
+<link rel="manifest" href="../brand/site.webmanifest">
+<link rel="preload" href="../fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/style.css">
+</head><body>
+<div id="auth" hidden></div>
+<div class="app" hidden>
+  <aside class="side">
+    <a class="brand" href="../" aria-label="Proxa home">
+      <svg class="mk lockup" viewBox="0 65 864.28 183" aria-hidden="true"><g transform="translate(-32.81 -10) scale(1.1719)"><path class="ring" d="M110.88 66.85A64 64 0 1 0 110.88 189.15A76 76 0 0 1 95.41 173.87A46 46 0 1 1 95.41 82.13A76 76 0 0 1 110.88 66.85Z"/><circle class="disc" cx="156" cy="128" r="64"/></g><path class="wm" transform="translate(277 0)" d="M0 80H24V248H0ZM0 140.0A60 60 0 1 1 120 140.0A60 60 0 1 1 0 140.0ZM24 140.0A36 36 0 1 0 96 140.0A36 36 0 1 0 24 140.0ZM140 80H164V200H140ZM140 140.0A60 60 0 0 1 200 80V104A36 36 0 0 0 164 140.0ZM218 140.0A60 60 0 1 1 338 140.0A60 60 0 1 1 218 140.0ZM242 140.0A36 36 0 1 0 314 140.0A36 36 0 1 0 242 140.0ZM352 80H384L453.28 200H421.28ZM421.28 80H453.28L384 200H352ZM467.28 140.0A60 60 0 1 1 587.28 140.0A60 60 0 1 1 467.28 140.0ZM491.28 140.0A36 36 0 1 0 563.28 140.0A36 36 0 1 0 491.28 140.0ZM563.28 80H587.28V200H563.28Z"/></svg>
+    </a>
+    <a class="nav" data-n="home" href="#/home"><i data-i="home"></i>Home</a>
+    <a class="nav" data-n="jobs" href="#/jobs"><i data-i="briefcase"></i>Jobs</a>
+    <a class="nav" data-n="agent" href="#/agent"><i data-i="run"></i>Agent<span class="cnt" id="cnt-ready" title="Resumes waiting for your decision"></span></a>
+    <a class="nav" data-n="tracker" href="#/tracker"><i data-i="board"></i>Tracker</a>
+    <a class="nav" data-n="profile" href="#/profile"><i data-i="user"></i>Profile</a>
+    <div class="side-foot">
+      <a class="conn" id="conn" href="#/profile/models"><span class="dot"></span><div class="grow"><b>Checking</b><span>Model connection</span></div></a>
+      <div class="me-wrap"><button class="me" id="me" aria-label="Account menu"><span class="av" id="me-av"></span><span class="grow" style="min-width:0"><b id="me-name"></b><span id="me-email"></span></span><i data-i="sort" class="muted"></i></button></div>
+    </div>
+  </aside>
+  <main class="main"><header class="mtop"><a class="brand" href="../" aria-label="Proxa home"><svg class="mk lockup" viewBox="0 65 864.28 183" aria-hidden="true"><g transform="translate(-32.81 -10) scale(1.1719)"><path class="ring" d="M110.88 66.85A64 64 0 1 0 110.88 189.15A76 76 0 0 1 95.41 173.87A46 46 0 1 1 95.41 82.13A76 76 0 0 1 110.88 66.85Z"/><circle class="disc" cx="156" cy="128" r="64"/></g><path class="wm" transform="translate(277 0)" d="M0 80H24V248H0ZM0 140.0A60 60 0 1 1 120 140.0A60 60 0 1 1 0 140.0ZM24 140.0A36 36 0 1 0 96 140.0A36 36 0 1 0 24 140.0ZM140 80H164V200H140ZM140 140.0A60 60 0 0 1 200 80V104A36 36 0 0 0 164 140.0ZM218 140.0A60 60 0 1 1 338 140.0A60 60 0 1 1 218 140.0ZM242 140.0A36 36 0 1 0 314 140.0A36 36 0 1 0 242 140.0ZM352 80H384L453.28 200H421.28ZM421.28 80H453.28L384 200H352ZM467.28 140.0A60 60 0 1 1 587.28 140.0A60 60 0 1 1 467.28 140.0ZM491.28 140.0A36 36 0 1 0 563.28 140.0A36 36 0 1 0 491.28 140.0ZM563.28 80H587.28V200H563.28Z"/></svg></a></header><div id="demobar"></div><div id="view"></div></main>
+</div>
+<script type="module" src="../js/app.js?v=22"></script>
+</body></html>

@@ -1,0 +1,29 @@
+$ npm test   # 2026-12-20T03:54:05-05:00, regression tests for review 1 added, before the fixes (trace.js has only a placeholder checkMasterSource returning [])
+not ok 28 - R1 single-capital tech word mid-sentence is a new term
+not ok 29 - R1 lowercase well-known tech word not in the master is a new term
+not ok 30 - R2 fullwidth digits and letters are normalized, number words are new numbers
+not ok 31 - R3 inflation qualifiers not in the source fail
+not ok 32 - R6 empty output or a dropped experience entry fails
+not ok 33 - R7 zero-width and inflected banned words fail; R12 banned word is whole-word
+not ok 34 - R8 other dash characters fail
+not ok 35 - R10 truthful rewrites with hyphens, slashes, curly quotes and generic acronyms pass
+not ok 36 - R11 thousands separators and trailing zeros compare as numbers
+not ok 37 - R15 approval with a future time, or from an old proposal, is not valid
+not ok 38 - R16 approval is bound to the job identity; empty html or description is refused
+not ok 39 - R17 malformed decision returns a reason instead of throwing
+not ok 40 - R19 never-list catches camelCase, kebab-case and joined verbs
+not ok 41 - R27 short skills match case-sensitively; NaN minSkills falls back to 2
+not ok 43 - R38 a job description cannot close the job data block
+not ok 44 - R40 master facts are traced back to the uploaded text
+not ok 53 - R21 undefined or NaN budget fields fall back to the defaults
+not ok 54 - R22 a failed save does not mark the job seen and ends with a stop reason
+not ok 55 - R23 a failed repair call still records the first result as check-failed
+not ok 56 - R24 cheap screens run before read_job, and reads have a budget
+not ok 57 - R25 a hung model call is cut off at the deadline
+not ok 58 - R26 search is retried, bad search output and keyless jobs are handled
+not ok 59 - R26 skipped jobs are not remembered, so they are screened again next run
+not ok 60 - R30 the loop has no path to an approval: records carry no decision, and agent.js does not import the gate
+not ok 61 - C4 three tool errors in a row stop the loop
+# tests 61
+# pass 36
+# fail 20

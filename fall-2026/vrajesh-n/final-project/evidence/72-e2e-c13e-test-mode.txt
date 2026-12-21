@@ -1,0 +1,10 @@
+PASS the app told the extension it is in test mode
+PASS the side panel says test mode and the Replay model, and lists no real model
+PASS the side panel shows no email
+PASS a model request from the side panel is refused, with the reason, before the connector
+PASS Use the real models: the extension knows at once
+PASS the side panel no longer says test mode
+PASS a request is no longer refused for test mode (it goes on to the connector)
+PASS Back to the Replay model: test mode is on again in the extension
+PASS no page errors
+ALL PASSED

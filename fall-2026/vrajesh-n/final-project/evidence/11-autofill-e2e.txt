@@ -1,0 +1,32 @@
+# Autofill E2E with the real unpacked extension (v0.7.0) in Playwright's Chromium 1255, --headless=new, fresh profile.
+# Run by Claude on 2026-12-20T16:50:44Z against proxa-web on localhost:8080 (demo account, Replay model, fictional Alex Rivera).
+# Script: evidence/e2e/autofill-extension-e2e.mjs (needs playwright-core, installed outside the repo).
+# Not covered here: Chrome's permission prompt and the fill on a live job site (Vrajesh checks those in their own Chrome).
+
+extension hnlbigccpgofefkmdloohacoeoadjnck 0.7.0
+before approve: autofill disabled = true
+after approve: autofill disabled = false | title: Send to the Proxa extension and open the application form
+opened form tab: https://jobs.lever.co/acme/abc-123/apply
+toast: Sent to the Proxa extension. On the form, open the side panel and click Fill.
+staged in extension: [ 'lv:acme:abc-123' ] {
+  formUrl: 'https://jobs.lever.co/acme/abc-123/apply',
+  pdf: 'Alex Rivera - Acme.pdf',
+  pdfBytes: 2574,
+  sha256: '177709cb8187',
+  fields: {
+    email: 'alex.rivera@example.com',
+    firstName: 'Alex',
+    fullName: 'Alex Rivera',
+    github: 'https://github.com/alexrivera-demo',
+    lastName: 'Rivera',
+    linkedin: '',
+    location: 'Boston, MA',
+    phone: '(555) 010-0142',
+    website: ''
+  },
+  hoursValid: '24.00'
+}
+side panel autofill card: Autofill Software Engineer, New Grad Acme. Approval valid until Dec 21, 11:50 AM. Will fill: Alex Rivera · alex.rivera@example.com · (555) 010-0142 · Boston, MA · https://github.com/alexrivera-demo Fill this tab Open form View resume Fill sets your name, email, phone, location and links from your ma
+fill on a non-form tab: 
+after Refuse, staged: []
+side panel after refuse: No approved resumes waiting. In the Proxa app, approve a resume, then click Autofill.

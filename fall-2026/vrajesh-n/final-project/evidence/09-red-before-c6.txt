@@ -1,0 +1,42 @@
+# Red run before C6 code, 2026-12-20T16:31:59Z, commit d620f83 + uncommitted C6 contract and tests
+# command: npm test
+  ...
+# Subtest: replay tailoring passes C1 and reaches ready in one call
+ok 71 - replay tailoring passes C1 and reaches ready in one call
+  ---
+  duration_ms: 12.0481
+  type: 'test'
+  ...
+# Subtest: seeded fabrication is caught by C1 and repaired with one more call
+ok 72 - seeded fabrication is caught by C1 and repaired with one more call
+  ---
+  duration_ms: 3.8515
+  type: 'test'
+  ...
+# Subtest: a Google ID token is decoded, including non-ASCII names
+ok 73 - a Google ID token is decoded, including non-ASCII names
+  ---
+  duration_ms: 2.1823
+  type: 'test'
+  ...
+# Subtest: token claims are checked: client id, issuer, expiry, account id, verified email
+ok 74 - token claims are checked: client id, issuer, expiry, account id, verified email
+  ---
+  duration_ms: 0.5275
+  type: 'test'
+  ...
+# Subtest: DOCX text is read with the browser's own DecompressionStream: paragraphs, tabs and entities
+ok 75 - DOCX text is read with the browser's own DecompressionStream: paragraphs, tabs and entities
+  ---
+  duration_ms: 36.1279
+  type: 'test'
+  ...
+1..75
+# tests 75
+# suites 0
+# pass 72
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 445.577
