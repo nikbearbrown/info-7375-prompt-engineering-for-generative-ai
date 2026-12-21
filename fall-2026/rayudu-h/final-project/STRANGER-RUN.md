@@ -42,7 +42,7 @@ After the review fixes, the same script ran again: a fresh clone from GitHub at 
 | `python -m fairrate check bills/practice/P001.pdf` (typed `a, a`) | DONE: the supplier was $9.59 less than basic service |
 | key or spending | no `.env` in the clone, no `spend.json`, nothing sent |
 
-The commit after this run only adds this section, its log, and the matching row in `packet/evidence.md`. **Not run in the clone:** the web page (`streamlit run app.py`), which needs a browser. Its 3 tests are among the 53.
+Commits after this run change only documentation (this section and its log, evidence and README notes, and Hemanth's sign-off words); no code, tests, bills or saved answers. **Not run in the clone:** the web page (`streamlit run app.py`), which needs a browser. Its 3 tests are among the 53.
 
 ## What it found
 
