@@ -40,7 +40,8 @@ Siddi's instructions for the review (same message, verbatim):
   ([evidence/audit/reviewer-tool-log.txt](../evidence/audit/reviewer-tool-log.txt "expects: Reviewer tool log (72 calls)")).
 - **Findings:** 14 problems, ranked by severity:
   [evidence/audit/reviewer-findings.md](../evidence/audit/reviewer-findings.md "expects: the reviewer's findings, verbatim").
-- **Not yet done:** nothing has been fixed. Siddi judges each finding first (D20).
+- **When the review arrived** (2026-12-20 00:52 ET, `673d3534`): nothing had been fixed yet, because Siddi judged
+  each finding first (D20, D21). What was fixed afterwards, finding by finding, is in §4 below.
 
 ## 3. Siddi's judgment of each finding (2026-12-20 03:59 ET, D21)
 
