@@ -1,0 +1,202 @@
+{
+  "threshold": 0.8,
+  "rows": {
+    "train": 1280,
+    "dev": 320
+  },
+  "corpora": {
+    "acceptance_tests": 57,
+    "claude_reference_tests": 93,
+    "challenges": 5,
+    "film_examples": 9204,
+    "practice_set": 40
+  },
+  "practice_set_present": true,
+  "exact": {
+    "acceptance_tests": [],
+    "claude_reference_tests": [],
+    "challenges": [],
+    "film_examples": [],
+    "practice_set": []
+  },
+  "near": {
+    "acceptance_tests": [],
+    "claude_reference_tests": [],
+    "challenges": [],
+    "film_examples": [],
+    "practice_set": []
+  },
+  "excluded_phrases": [],
+  "within_split_duplicates": {
+    "train": 0,
+    "dev": 0
+  },
+  "cross_split": {
+    "exact": [],
+    "near": []
+  },
+  "closest_below_threshold": {
+    "acceptance_tests": [
+      [
+        "TR-0087",
+        "acceptance/_example_support.py:10",
+        0.5
+      ],
+      [
+        "DV-0005",
+        "acceptance/_example_support.py:11",
+        0.5
+      ],
+      [
+        "DV-0003",
+        "acceptance/_example_support.py:11",
+        0.5
+      ],
+      [
+        "DV-0005",
+        "acceptance/_example_support.py:14",
+        0.471
+      ],
+      [
+        "TR-0163",
+        "acceptance/_example_support.py:18",
+        0.462
+      ]
+    ],
+    "claude_reference_tests": [
+      [
+        "DV-0005",
+        "claude/test_c07_paraphrase.py:14",
+        0.727
+      ],
+      [
+        "DV-0003",
+        "claude/test_c07_paraphrase.py:14",
+        0.727
+      ],
+      [
+        "DV-0011",
+        "claude/test_c07_paraphrase.py:14",
+        0.615
+      ],
+      [
+        "TR-0307",
+        "claude/test_c07_paraphrase.py:14",
+        0.5
+      ],
+      [
+        "TR-0087",
+        "claude/test_c07_paraphrase.py:18",
+        0.5
+      ]
+    ],
+    "challenges": [
+      [
+        "TR-0047",
+        "CH-1",
+        0.462
+      ],
+      [
+        "TR-0191",
+        "CH-4",
+        0.4
+      ],
+      [
+        "TR-0001",
+        "CH-4",
+        0.4
+      ],
+      [
+        "TR-0007",
+        "CH-1",
+        0.385
+      ],
+      [
+        "TR-0512",
+        "CH-2",
+        0.375
+      ]
+    ],
+    "film_examples": [
+      [
+        "DV-0005",
+        "final-project-film/replay/fixture/day1_transcript.txt",
+        0.471
+      ],
+      [
+        "DV-0003",
+        "final-project-film/replay/fixture/day1_transcript.txt",
+        0.389
+      ],
+      [
+        "DV-0051",
+        "final-project-film/replay/runs/20261025T135900/claude_provisional.json",
+        0.385
+      ],
+      [
+        "DV-0051",
+        "final-project-film/replay/runs/20261025T135900/REVIEW-SHEET.md",
+        0.385
+      ],
+      [
+        "DV-0045",
+        "final-project-film/replay/runs/20261025T135900/claude_provisional.json",
+        0.357
+      ]
+    ],
+    "practice_set": [
+      [
+        "TR-0487",
+        "AI-DEMO-005",
+        0.583
+      ],
+      [
+        "TR-0447",
+        "AI-DEMO-005",
+        0.583
+      ],
+      [
+        "DV-0243",
+        "AI-DEMO-012",
+        0.571
+      ],
+      [
+        "TR-0532",
+        "AI-DEMO-005",
+        0.538
+      ],
+      [
+        "TR-0492",
+        "AI-DEMO-005",
+        0.538
+      ]
+    ],
+    "train_vs_dev": [
+      [
+        "DV-0129",
+        "TR-0491",
+        0.667
+      ],
+      [
+        "DV-0125",
+        "TR-0486",
+        0.636
+      ],
+      [
+        "DV-0002",
+        "TR-0083",
+        0.625
+      ],
+      [
+        "DV-0121",
+        "TR-0562",
+        0.615
+      ],
+      [
+        "DV-0089",
+        "TR-0447",
+        0.583
+      ]
+    ]
+  }
+}
