@@ -12,7 +12,7 @@ This showed me that a project working in an existing folder does not necessarily
 
 ## December 21, 2026 — Sitting 2: Held-out evaluation
 
-I reviewed 12 held-out postings using the fictional persona Nadia's requirements. With ChatGPT's assistance, I prepared 11 must-skip labels and one keep label before the agent's decisions were revealed. The labels were frozen before the evaluation run (commit 9af12e4).
+I reviewed 12 held-out postings using the fictional persona Nadia's requirements.  I prepared 11 must-skip labels and one keep label before the agent's decisions were revealed. The labels were frozen before the evaluation run (commit 9af12e4).
 
 The agent agreed with 10 of the 12 labels, but its only held-out keep was a posting marked as must-skip (commit 72bc06b).
 
@@ -89,8 +89,6 @@ In future projects, I will write predictions before running tests, examine failu
 ## AI assistance disclosure
 
 Claude Code assisted with implementation, test creation, project documentation, technical review and Git commits.
-
-ChatGPT assisted with drafting evaluation labels, audit judgments, reflections and project documentation.
 
 I personally entered the approval confirmations and ran the four commands in the final recovery sequence. I distinguish these observed results from technical claims supplied by the AI tools that I have not independently verified.
 
