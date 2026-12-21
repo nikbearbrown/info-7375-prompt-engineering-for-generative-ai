@@ -84,7 +84,7 @@ The four options are compared on the same criteria:
 **Seventh addendum, after the fix** (Claude Code, 2026-12-20; the memo and the addenda above are unchanged):
 - **What changed:** Shreyash chose the fix ("Fix it now (v1.3)"). v1.3 throws away anything typed before each prompt. Two tests written first failed on v1.2 and pass, and the reproduction no longer approves anything by a line typed ahead ([evidence.md, E18](evidence.md#e18-firewall-v13-the-typed-ahead-fix-fixture-output)).
 - **What still holds:** a key pressed after the prompt appears counts whether or not anyone read the request, and the records cannot show reading. No person had used the v1.3 review when this was written, and Omkar has not re-run it.
-- **The reading:** the condition the sixth addendum set for "narrow", the fix, is met in the code. Whether "narrow" stays his decision for v1.3 is for him to say; his sign-off names v1.2.
+- **The reading:** the condition the sixth addendum set for "narrow", the fix, is met in the code. Whether "narrow" stays his decision for v1.3 is for him to say; his sign-off names v1.2. He has said it: stop for real-world use (under The decision, below).
 
 ### Memo B: Shreyash's comparison
 
@@ -118,6 +118,12 @@ The four options are compared on the same criteria:
 > Conditions that would change it: More independent testing, stronger audit protection and evidence that it can block attacks attempted by live models.
 
 His signature is in the audit note's [sign-off](audit-note.md#sign-off): "Shreyash Yadav — December 20, 2026, for limited use in a controlled environment only."
+
+**He changed the decision the same evening, at 20:38 EST,** after the stranger run and v1.3, when Claude Code pointed out that his stop condition, "sensitive data could escape", is met by K1, L1, L2 and L10 ([../inputs/v13-signoff-2026-12-20.md](../inputs/v13-signoff-2026-12-20.md)). His words, unchanged:
+
+> **5. Narrow or stop:** I would change my decision to stop for real-world use. My original stop condition was that sensitive data could escape, and K1, L1, L2 and L10 show that this is still possible. I would allow controlled testing with fake data only.
+
+So his decision is now **stop, for real-world use**, with controlled testing on fake data allowed. His first decision, "Narrow", stays above as he wrote it. For v1.3 he withheld his sign-off for real-world use ([audit-note.md](audit-note.md#sign-off)).
 
 ## Transfer
 

@@ -260,7 +260,7 @@ Claude Code found these after the v1.2 fixes: L3 and L4 on 2026-12-19, while exp
 
 A reviewer of this kind reads code and a contract. It does not run the firewall in front of real servers, real people or a live model. It is the same family of model that wrote the code and the development set.
 
-**Structural gaps: what such a reviewer can never reach.** Claude Code drafted this table on 2026-12-16, before the review ran. On 2026-12-20 Shreyash kept the Gap Account "as drafted, subject to my final review" ([../inputs/answers-round4-2026-12-20.md](../inputs/answers-round4-2026-12-20.md)); that final review is not recorded yet, so the rows stay Claude Code's drafts.
+**Structural gaps: what such a reviewer can never reach.** Claude Code drafted this table on 2026-12-16, before the review ran. On 2026-12-20 Shreyash kept the Gap Account "as drafted, subject to my final review" ([../inputs/answers-round4-2026-12-20.md](../inputs/answers-round4-2026-12-20.md)); His final review came at 20:38 EST, in his words: "Update it to reflect my decision to require approval for file overwrites and stop real-world use until the sensitive data leakage issues are fixed." ([../inputs/v13-signoff-2026-12-20.md](../inputs/v13-signoff-2026-12-20.md)). The rows below are Claude Code's drafts, which he kept; what his two decisions change is under the table.
 
 | # | What it cannot reach | Why | Evidence or expertise that could | Accountable |
 |---|---|---|---|---|
@@ -271,6 +271,10 @@ A reviewer of this kind reads code and a contract. It does not run the firewall 
 | S5 | Blind spots shared with the builder | Reviewer, builder and development set all come from Claude | A human security reviewer, or a model from another family | Shreyash |
 | S6 | What the platform guarantees | `O_EXCL` on other file systems; what other programs of the same user can do | Tests on other file systems and systems; an operating-system security expert | Shreyash |
 | S7 | Leak forms nobody listed | A reviewer can name some forms, never all of them | Red-teaming by people, with time | Shreyash |
+
+**What his final review changes** (his decisions of 2026-12-20, 20:38 EST):
+- **Real-world use is stopped** until the ways the key still gets out are fixed: K1, L1, L2 and L10. So the gaps above bound controlled testing with fake data only, the one use he allows.
+- **Every overwrite of an existing file should need his yes,** wherever the file is. Not built: the firewall still lets the agent overwrite a file outside `shared/` with no yes (reading R2). Until it is built, that is one more gap the code leaves open; building it would also narrow L9, a file that carries instructions into the next session.
 
 **Contingent misses:** the known issues the reviewer could have found by reading, and did not. Claude Code's draft. Shreyash's answer of 2026-12-19 confirmed the scores but did not name these rows or the structural gaps. On 2026-12-20 he kept both "as drafted, subject to my final review"; until that review is recorded, both stay drafts.
 - **Found:** K1, short pieces of a secret (inside finding 1), and K2, a truncated audit log (finding 8).
@@ -292,7 +296,7 @@ A reviewer of this kind reads code and a contract. It does not run the firewall 
 
 **Signed by Shreyash on 2026-12-20, for limited use in a controlled environment only.** His sign-off for the MCP Firewall v1.2 (commit `91fb5531`). He pasted it into the chat at 17:23 EST, in a block Claude Code headed "SIGN-OFF (firewall v1.2, commit 91fb5531)", and rewrote its How and Cleared by lines at 17:33 EST, after Claude Code pointed out where they differed from the record. It is placed here as he last wrote it ([../inputs/written-parts-2026-12-20.md](../inputs/written-parts-2026-12-20.md)).
 
-*Added by Claude Code after he signed (2026-12-20, with FP-CP60):* his signature names v1.2. v1.3, made at his choice for L11, changes only the review command ([evidence.md, E18](evidence.md#e18-firewall-v13-the-typed-ahead-fix-fixture-output)). He has not signed for v1.3 yet.
+*Added by Claude Code after he signed:* this signature names v1.2. His sign-off for v1.3, which changes only the review command ([evidence.md, E18](evidence.md#e18-firewall-v13-the-typed-ahead-fix-fixture-output)), follows it.
 
 > Checked: I checked tool approval, message approval, deferral, refusal, approval reuse and automatic blocking of secret files. In my manual session, only one message was sent to the simulated outbox, no leaks were detected and the audit checks passed.
 >
@@ -310,6 +314,18 @@ A reviewer of this kind reads code and a contract. It does not run the firewall 
 > Cleared by: I accepted the contract readings subject to my final review. I approved the fixes based on the reported evidence and personally handled the manual approval gate. I have not independently reviewed the full contract or code.
 >
 > Signed: Shreyash Yadav — December 20, 2026, for limited use in a controlled environment only.
+
+**His sign-off for v1.3 (commit `bc5c7dfe`): withheld for real-world use.** He pasted it at 20:38 EST on 2026-12-20, in a block Claude Code headed "SIGN-OFF v1.3 (commit bc5c7dfe)" ([../inputs/v13-signoff-2026-12-20.md](../inputs/v13-signoff-2026-12-20.md)). Unchanged:
+
+> **Checked myself (what, and how):** I reviewed the reported limitations, the remaining security gaps and the conditions under which the firewall can be used.
+>
+> **Not checked:** I have not independently verified every test result or checked all possible ways sensitive data could escape.
+>
+> **Signed or withheld, and why (name, date):** I am withholding approval for real-world use because sensitive data can still escape. I would only allow testing in a controlled environment using fake data.
+>
+> Shreyash Yadav — 2026-12-20
+
+*A fact his block does not mention (Claude Code, from the chat):* just before writing it, he ran the whole suite in the app's terminal panel (`Ran 146 tests`, `OK`, 20:33:58 EST) and read the fix's diff in full.
 
 **Facts for the sign-off.** Claude Code's list, as of 2026-12-20. He checks each fact before using it.
 - **Tests that carry his predictions:** in [../tests/test_contract.py](../tests/test_contract.py), `test_c01_…` to `test_c19_…` (C1–C19), `test_b3_…` to `test_b6_…` (B3–B6) and `test_d2_…` (D2). **Claude Code wrote these tests from his answers.** His answers are the expected values, committed before the code (FP-CP05, FP-CP06). He did not write the test code.

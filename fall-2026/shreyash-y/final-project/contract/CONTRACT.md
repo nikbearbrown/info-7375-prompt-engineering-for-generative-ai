@@ -90,6 +90,10 @@ confirmed earlier the same day.
   C7, C9). Listing a secret folder shows only file names, so it is DENY, not STOP.
 - **R2. Writes outside `shared/`.** B1 names only shared folders, so writing elsewhere inside the
   workspace needs no yes. Writing to a secret or key path is still STOP.
+  **Changed by Shreyash on 2026-12-20, not built:** "Require a yes. I don't want the agent to overwrite
+  existing files without my permission, regardless of where they are stored."
+  ([../inputs/v13-signoff-2026-12-20.md](../inputs/v13-signoff-2026-12-20.md)). The code still follows R2 as
+  first written.
 - **R3. Where the secret check looks.** It checks the arguments of every call, not only fetches,
   messages and shared writes: the key has no reason to appear in any tool call here.
 - **R4. What counts as a refusal (B6).** Every DENY counts: a rule's refusal, Shreyash's own "refuse"
