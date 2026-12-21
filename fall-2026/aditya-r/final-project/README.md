@@ -33,6 +33,20 @@ Everything here is local and synthetic. Nothing is sent anywhere.
 
 ## For graders and AI coding agents: quick start
 
+**Start here.**
+- **Demo video:** <https://drive.google.com/file/d/1h-uLvtNTSN0pv19Cx_lAUYslU7oG-vrD/view> (5:44.5; details
+  under "Demo recording").
+- **Model archive and other large files:** the public Drive folder
+  <https://drive.google.com/drive/folders/1iVjM8PQUvkMwNdE6UNO9eHLZWK0Fo8Tz>.
+- **For a reviewer's Claude Code:** [CLAUDE.md](CLAUDE.md) in this folder gives the setup steps, the
+  commands not to run, where each piece of evidence is, and the known limitations. A prompt you can
+  paste:
+
+  > Read fall-2026/aditya-r/final-project/CLAUDE.md and README.md. Set the project up by following
+  > the README quick start: download the model archive from the public Drive folder, verify its
+  > SHA-256, install, run the four test suites, and start the dashboard. Report each result. Do not
+  > run `eval.final run`, retrain, or modify, commit or push anything.
+
 This section is written so that a person or a coding agent (for example Claude Code) can set the
 project up without other context. Run every command from this folder,
 `fall-2026/aditya-r/final-project/`. Each step says what to expect.
@@ -89,6 +103,9 @@ What it shows, in order:
 
 Known shortcomings (Aditya accepted them on 2026-12-20): the length, and that the held-out D4 and D6
 numbers are narrated while the screen has already scrolled to the development-set charts.
+
+**Where the video and the model are not:** neither is in Git or in the Canvas ZIP, by Aditya's
+decision (2026-12-20). The ZIP and this README give the Drive links and SHA-256 values instead.
 
 **Steps (macOS or Linux shell):**
 
