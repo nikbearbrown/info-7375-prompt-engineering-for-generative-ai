@@ -47,7 +47,7 @@ io.write(out / "gate_on_constructed.json", json.dumps(g, indent=1, ensure_ascii=
 print(f"\nGATE on the changed shortlist (my approval of {dec['approval']['approved_at']}): {g['decision']}")
 for k, v in g["reasons"].items():
     for x in v: print(f"  {k}: {x}")
-# Review finding #2 (Anisha, d3dce4c): the failure was caught, so the approval that was in force is REVOKED for good.
+# Review finding #2 (Anisha, fcbaa11): the failure was caught, so the approval that was in force is REVOKED for good.
 if r.returncode:
     from datetime import datetime
     rv = gate.revoke(dec["approval"], "controlled failure: a stale report claimed a closed job was live (tools/final_trigger.py)",

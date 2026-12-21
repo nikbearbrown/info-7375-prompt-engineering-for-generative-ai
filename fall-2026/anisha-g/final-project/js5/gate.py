@@ -50,7 +50,7 @@ def _key(a): return (a.get("approver"), a.get("approved_at"), a.get("fingerprint
 
 
 def revoke(approval, reason, at):
-    """Review finding #2 (Anisha, d3dce4c): after a failure the approval that was in force is revoked for good, so it can
+    """Review finding #2 (Anisha, fcbaa11): after a failure the approval that was in force is revoked for good, so it can
     never be reused, even on a recovered proposal with the same fingerprint. Stored in state/revoked.jsonl."""
     return {"approver": approval.get("approver"), "approved_at": approval.get("approved_at"),
             "fingerprint": approval.get("fingerprint"), "reason": reason, "revoked_at": at}

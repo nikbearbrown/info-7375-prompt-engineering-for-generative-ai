@@ -27,11 +27,6 @@ This was a clean-clone verification of the four offline commands, rather than a 
 
 ## Where they got stuck
 
-
-This was a clean-clone verification of the four offline commands, rather than a repeat of the complete live workflow.
-
-## Where they got stuck
-
 During the earlier fresh-copy run, Claude Code encountered two setup problems:
 
 - The logs directory was missing, causing a FileNotFoundError when the worker attempted to write its event log.
