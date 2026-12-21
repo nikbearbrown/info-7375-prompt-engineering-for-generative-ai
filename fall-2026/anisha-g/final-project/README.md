@@ -3,6 +3,8 @@
 
 **GitHub folder:** https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai/tree/main/fall-2026/anisha-g/final-project · **The final commit** is the one named in Canvas.
 
+**Dates and times:** every time in this folder (git commits, logs, approvals, the README and the packet) is **India Standard Time (IST, UTC+05:30)**, because I worked from India. All the work ran on **2026-12-21 between 06:13 and about 07:30 IST**, which is **2026-12-20 between 19:43 and about 21:00 ET** (the course's time zone, UTC−05:00). Timestamps inside the JSON files carry their offset (`+05:30`).
+
 ## What it is
 An agent that watches 5 public job boards for a **fictional** persona (Nadia Okafor), remembers what it has seen, re-checks whether postings are still live, filters them, and **proposes** a shortlist. A **human gate** decides whether a proposal may stand: my yes binds to a fingerprint of exactly what I was shown, expires after 24 hours, needs live checks under 2 hours old, refuses anything on my must-skip list, and is **revoked for good after a failure**. It never applies, emails, messages anyone or logs in.
 
@@ -53,7 +55,7 @@ python3 tools/final_trigger.py                               # my controlled fai
 | Stop condition not decided by a model | fixed steps and exits in [js4/run.py](js4/run.py); no model call in any final-project run |
 | Human gate bound to what I saw | [js5/gate.py](js5/gate.py), [js5/approve.py](js5/approve.py), [packet/05-gates.md](packet/05-gates.md) |
 
-## What ran (2026-12-21 IST, from `git log`)
+## What ran (2026-12-21 IST = 2026-12-20 evening ET, from `git log`)
 | When | What |
 |---|---|
 | 06:13 | folder started from JS5 (code copied unchanged); **EMPTY** files for my writing |
