@@ -1,6 +1,6 @@
 # Artifact
 
-> The working system and the precise way to run it. Claude Code wrote this file on 2026-12-16. The demo recording is pending; the table at the end will hold its link, filename and SHA-256 when it exists.
+> The working system and the precise way to run it. Claude Code wrote this file on 2026-12-16. The demo recording's link, filename and SHA-256 are in the table at the end, filled in on 2026-12-20 (FP-CP67 and FP-CP68).
 
 ## What the artifact is
 
