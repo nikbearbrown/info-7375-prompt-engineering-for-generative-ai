@@ -35,9 +35,9 @@ His own notes, written after the run and saved as he sent them: [evidence/strang
 
 The tests were written first and failed ([evidence/37](evidence/37-stranger-run-tests-before.txt)). After the changes all 203 pass ([evidence/38](evidence/38-tests-after-stranger-run-fixes.txt)). The new tests are in `tests/test_stranger_run_fixes.py`. No case, label, prompt, rule or saved result changed.
 
-## The final commit, from a clean unzip
+## After A37, from a clean unzip
 
-Ashwin ran commit `089598e4`, before A37. On 2026-12-20 Claude Code unzipped the final project commit (`70b07fb1`) into an empty folder and ran README steps 1, 2, 3 without `review`, 4 and 6 there: 203 tests OK, 158 rows and 0 problems, X02 BLOCKED with 6 deletions predicted and 5 made, 13 of 13 failure cases as labelled, and clean-up done ([evidence/39](evidence/39-clean-extract-final-commit.txt)). This was not a stranger. It shows the README steps still work on the final commit, not that a new person can follow them.
+Ashwin ran commit `089598e4`, before A37. On 2026-12-20 Claude Code unzipped the project at commit `70b07fb1` into an empty folder and ran README steps 1, 2, 3 without `review`, 4 and 6 there: 203 tests OK, 158 rows and 0 problems, X02 BLOCKED with 6 deletions predicted and 5 made, 13 of 13 failure cases as labelled, and clean-up done ([evidence/39](evidence/39-clean-extract-final-commit.txt)). This was not a stranger. It shows the README steps still work after A37, not that a new person can follow them. The commits after `70b07fb1` changed only documents and added that evidence file; the code and tests are the same.
 
 ## Still open
 

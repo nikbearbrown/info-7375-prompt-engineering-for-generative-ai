@@ -8,11 +8,11 @@ What I used, what I wrote, what Claude contributed, and third-party licenses. Dr
 |---|---|---|
 | Claude Code CLI 2.1.337, model `claude-opus-5-5` | wrote the code and tests, drafted documents, ran commands; the model behind every live Claude run (`claude -p`, tools off) | my Northeastern account |
 | A fresh Claude Code subagent | review 1 of the plan, before any code ([review/review-1-claude.md](review/review-1-claude.md)) | the same |
-| ChatGPT | review 2 of the plan, before any code ([review/review-2-chatgpt.md](review/review-2-chatgpt.md)); reviews 4 and 5 of the whole project on 2026-12-19 ([review/review-4-chatgpt.md](review/review-4-chatgpt.md), [review/review-5-chatgpt.md](review/review-5-chatgpt.md)); earlier, suggested answers to the gate questions (see below) | my own account |
+| ChatGPT | review 2 of the plan, before any code ([review/review-2-chatgpt.md](review/review-2-chatgpt.md)); a strict review of the zip of commit `9db28554` on 2026-12-20, before submission (not saved; it led to the last two on-screen notes in the demo and the tested-commit wording in README and STRANGER-RUN.md); reviews 4 and 5 of the whole project on 2026-12-19 ([review/review-4-chatgpt.md](review/review-4-chatgpt.md), [review/review-5-chatgpt.md](review/review-5-chatgpt.md)); earlier, suggested answers to the gate questions (see below) | my own account |
 | Ollama 0.40.13, `qwen2.5:3b` | the local model in the dev and held-out runs | local, no account |
 | Ashwin Sunil Thankachan, a classmate | the stranger run on 2026-12-20, its report and his own notes ([evidence/stranger-run/](evidence/stranger-run/ashwin-report-2026-12-20.md), [his notes](evidence/stranger-run/ashwin-notes-2026-12-20.md)); both say AI assistance was used from setup | his own Mac |
-| Codex | listened to the finished demo recording on 2026-12-20 (Claude Code cannot hear audio) and found the "seventy days" slip that the on-screen note covers | - |
-| macOS screen recording, ffmpeg 9.0.2 | recording the demo; the pauses, volume, trim and on-screen note | local |
+| Codex | listened to the finished demo recording on 2026-12-20 (Claude Code cannot hear audio) and found the "seventy days" slip that the first on-screen note covers | - |
+| macOS screen recording, ffmpeg 9.0.2 | recording the demo; the pauses, volume, trim and on-screen notes | local |
 
 ChatGPT and the gate: review 2 says the `GATE.md` it read had the answers it suggested earlier, in the same wording. I had changed my answers before pasting them into `GATE.md`; [review/responses.md](review/responses.md) records the point as disputed. The six answers in `GATE.md` are the ones I chose.
 
@@ -45,7 +45,8 @@ ChatGPT and the gate: review 2 says the `GATE.md` it read had the answers it sug
 - Removing my Mac's project path and username from saved evidence (replaced with `<project>`).
 - This file, the README and the link checks.
 - [STRANGER-RUN.md](STRANGER-RUN.md), from Ashwin's report and its own check of each of his six findings, and the A37 changes and tests that followed (2026-12-20). In return, Claude Code ran the offline checks of Ashwin's project for him, at my request, and wrote that report; it is not part of this project.
-- For the demo (2026-12-20): the step-through script that ran the commands with pauses, the narration script, which I asked it to change in several places and then read aloud, and the editing (pauses, volume, trim and the on-screen note).
+- On 2026-12-20, before submission: a fresh Claude Code subagent checked the whole project as a strict TA (read-only; its report is not saved), and Claude Code made the document fixes in `9db28554` from it, at my request.
+- For the demo (2026-12-20): the step-through script that ran the commands with pauses, the narration script, which I asked it to change in several places and then read aloud, and the editing (pauses, volume, trim and the three on-screen notes, the last two after ChatGPT's strict review pointed out where my narration said more than the screen showed).
 - In FRICTIONAL.md every entry is in my own words, pasted as I sent them (spelling fixed only). Claude Code added the date headings where I had not written a date, the Refs lines (commit and file pointers), and the two lists "What I expected before each run" and "Where to find it": in those, my Expected lines and my prompts are copied word for word from the commits and my chat, and the results and pointers come from the saved files.
 - On 2026-12-18 Claude Code read the posted final-project folders of four classmates on the course repository, to compare scope. Nothing was copied from them, and their code was not run. On 2026-12-19 it read the six posted folders again, and two README ideas came from them: the sparse clone (pavan-m's stranger run found the full clone slow; yash-s's README uses a sparse clone) and a "where each required part lives" table like the one in tushar-p's README. The text and the table's contents are ours.
 

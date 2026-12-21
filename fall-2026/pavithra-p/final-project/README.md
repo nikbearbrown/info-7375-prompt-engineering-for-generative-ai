@@ -131,7 +131,7 @@ The runs below were on 2026-12-17 and 2026-12-18, on synthetic folders; the test
 - Dev and held-out with `qwen2.5:3b`: no run reached the gate in 54 (18 cases; at temperature 0 the 3 runs of a case were nearly always the same).
 - How to read "right": when a case has a contract, READY can only mean the change matched it, so these counts say whether the model's change matched the answer key. In normal use there is no contract. Every live Claude attempt with no contract reached the gate: D08 (6), H09 (3), H10 (3) and hook attempt 7.
 - Failure split (13 planted cases): 13 of 13 as labelled.
-- The final project commit (`70b07fb1`) from a clean unzip, on 2026-12-20: README steps 1, 2, 3 without `review`, 4 and 6 gave the same results as above ([evidence/39](evidence/39-clean-extract-final-commit.txt)).
+- The project at commit `70b07fb1` from a clean unzip, on 2026-12-20 (the later commits changed only documents and added this evidence file; the code and tests are the same): README steps 1, 2, 3 without `review`, 4 and 6 gave the same results as above ([evidence/39](evidence/39-clean-extract-final-commit.txt)).
 - The controlled failure X02, triggered on purpose and recovered through my own review at the terminal: [casebook](evidence/controlled-failure/casebook.md).
 - One live Claude Code session with the DryRun hook (L4): [evidence/05](evidence/05-hook-live-check.md). In it, Claude Code used `-mtime +7` and skipped the 7.5-day file, the failure this project is about, and DryRun marked it READY because the hook sends no prediction and there was no contract (attempt 7, found by review 3).
 
@@ -189,11 +189,11 @@ The grading lines:
 
 - Link: https://drive.google.com/file/d/103AAKMTbw2toBEDIO3XFs9XfMgfta_lt/view?usp=sharing
 - File name: `Prasad_Pavithra_DryRun_demo.mp4` (4 min 15 s). It is in the Canvas zip; the MP4 is not in git.
-- SHA-256: `e0624650224aec4e649839a2d6978c56f7118393d5f7d8a427f1ac11b04ae2b6`
+- SHA-256: `53655ac16ebb23447ffa4351a6e23f6ee7d22160cd287de0faf59af0ea736774`
 
 What it shows, recorded on 2026-12-20 in a fresh copy of commit `53ef1af1`: the 203 tests, the controlled failure X02 BLOCKED (6 deletions predicted, 5 made), my approve on the BLOCKED attempt refused, the fixed command READY, my approve recorded, apply APPLIED_VERIFIED, a second apply refused as USED, all 13 failure cases, and where the loop, tools and gate live. I typed approve both times myself and narrated it in my own voice.
 
-Edited after recording: three freeze-frame pauses so the narration fits, the voice made louder, the end trimmed, and an on-screen note at 2:28 to 2:40 ("-mmin +10080 means 10,080 minutes, which is 7 days"), added because a listener heard "seventy days" in my narration there.
+Edited after recording: three freeze-frame pauses so the narration fits, the voice made louder, the end trimmed, and an on-screen note at 2:28 to 2:40 ("-mmin +10080 means 10,080 minutes, which is 7 days"), added because a listener heard "seventy days" in my narration there. Two more on-screen notes were added the same night, after a strict review pointed out that my narration said more than the screen shows: at 2:49 to 2:58 ("the approval stops counting if the folder, the policy or the approved change is different at apply time, after 30 minutes, or once it has been used"), because I said "if anything happens after this"; and at 3:20 to 3:39 ("13 of 13 matched their labels. 12 stopped before the gate; X11 reached the gate with a wrong change, so only a person could stop it there"), because I said "thirteen of thirteen stopped".
 
 ## Where to read
 
