@@ -85,6 +85,15 @@ I recorded my review of the recovery in Section 6 of `FAILURE_PREDICTION.md`, co
 I learned that I should not judge an agent only by whether its commands run successfully or its tests pass. I need to understand what the evidence demonstrates, what it does not demonstrate and whether the remaining risks are acceptable.
 
 In future projects, I will write predictions before running tests, examine failures instead of hiding them, and keep important decisions under human control.
+## What I accepted, modified or rejected from Claude
+
+I accepted Claude's audit findings and the two priority fixes after checking the recovery results.
+
+I modified the original four-job shortlist by keeping only the Stripe Data Analyst Intern position. I also changed my interpretation of the evaluation results because high agreement did not mean the agent was recommending suitable jobs.
+
+I rejected the earlier recovery behavior that allowed an old approval to be reused after a failure. I insisted that the gate enforce fresh approval rather than simply display a warning.
+
+I also rejected treating the successful controlled failure test as proof that the entire agent was reliable. I kept the unresolved limitations in my documentation and chose NARROW instead of giving unrestricted approval.
 
 ## AI assistance disclosure
 
