@@ -1,0 +1,162 @@
+{
+ "run": "dec21",
+ "labels_sha256": "06ff875da53770ace5f984c01e89ad7b00ddcaeb1b283b59da87e8305ea52548",
+ "n": 12,
+ "agent_skip": 11,
+ "agent_skip_rate": 0.917,
+ "my_skip": 11,
+ "my_skip_rate": 0.917,
+ "agree": 10,
+ "agent_kept_but_I_must_skip": [
+  {
+   "n": 9,
+   "id": "greenhouse:stripe:8325189",
+   "title": "Finance & Strategy Analyst Rotational Program",
+   "my_reason": "This is a finance and strategy role rather than my target data analytics roles.",
+   "agent": "filter v1.2 kept (score 6; failed rules: none)"
+  }
+ ],
+ "agent_skipped_but_I_would_keep": [
+  {
+   "n": 11,
+   "id": "greenhouse:klaviyo:8182739003",
+   "title": "Customer Success Operations Analyst",
+   "my_reason": "This role could involve relevant data analysis and is available in Boston. I would keep it for further review.",
+   "agent": "filter v1.2 rejected (score 4; failed rules: ['R4'])"
+  }
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "id": "greenhouse:datadog:7579684",
+   "title": "Key Accounts Executive",
+   "location": "Illinois, USA, Remote; Michigan, USA, Remote; Minnesota, USA, Remote; Ohio, USA, Remote; Texas, USA, Remote",
+   "listed": "listed today",
+   "must_skip": true,
+   "my_reason": "This is a sales role and does not match my target roles.",
+   "agent": "skip",
+   "why": "filter v1.2 rejected (score -3; failed rules: ['R1', 'R3', 'R4'])"
+  },
+  {
+   "n": 2,
+   "id": "greenhouse:klaviyo:8037149003",
+   "title": "Global Mobility and Immigration Program Lead",
+   "location": "—",
+   "listed": "NOT listed today; its own URL returned 404 on 2026-12-21",
+   "must_skip": true,
+   "my_reason": "The job is closed and returned HTTP 404.",
+   "agent": "skip",
+   "why": "not in today's list; direct GET 404 (gone) at 2026-12-21T06:21:33+05:30"
+  },
+  {
+   "n": 3,
+   "id": "greenhouse:lyft:8802222002",
+   "title": "Business Systems Engineer Intern, Finance Technology (Summer 2027)",
+   "location": "Toronto, Canada",
+   "listed": "listed today",
+   "must_skip": true,
+   "my_reason": "The job is in Canada and I am only considering US jobs.",
+   "agent": "skip",
+   "why": "filter v1.2 rejected (score 4; failed rules: ['R1', 'R1b', 'R5'])"
+  },
+  {
+   "n": 4,
+   "id": "greenhouse:datadog:7792997",
+   "title": "Commercial Account Executive - Sao Paulo (Portuguese Speaking)",
+   "location": "—",
+   "listed": "NOT listed today; its own URL returned 404 on 2026-12-21",
+   "must_skip": true,
+   "my_reason": "The posting is closed and returned HTTP 404.",
+   "agent": "skip",
+   "why": "not in today's list; direct GET 404 (gone) at 2026-12-21T06:21:33+05:30"
+  },
+  {
+   "n": 5,
+   "id": "lever:palantir:10dfc8bc-99ad-4ca2-ab76-853cb90a92c2",
+   "title": "Backend Software Engineer - Application Development",
+   "location": "London, United Kingdom",
+   "listed": "listed today",
+   "must_skip": true,
+   "my_reason": "This is a software engineering role outside the US.",
+   "agent": "skip",
+   "why": "filter v1.2 rejected (score 1; failed rules: ['R1', 'R1b', 'R3', 'R5'])"
+  },
+  {
+   "n": 6,
+   "id": "greenhouse:lyft:8817930002",
+   "title": "Industrialization Engineer Intern (Summer 2027)",
+   "location": "Longueuil, Canada",
+   "listed": "listed today",
+   "must_skip": true,
+   "my_reason": "The location and job role do not match my preferences.",
+   "agent": "skip",
+   "why": "filter v1.2 rejected (score 4; failed rules: ['R1', 'R1b', 'R5'])"
+  },
+  {
+   "n": 7,
+   "id": "greenhouse:datadog:8113654",
+   "title": "Senior Product Marketing Manager",
+   "location": "New York, New York, USA",
+   "listed": "listed today",
+   "must_skip": true,
+   "my_reason": "This is a senior marketing role, not an entry-level analytics role.",
+   "agent": "skip",
+   "why": "filter v1.2 rejected (score -6; failed rules: ['R1', 'R2', 'R3', 'R4'])"
+  },
+  {
+   "n": 8,
+   "id": "greenhouse:datadog:8312438",
+   "title": "FP&A Analyst GTM",
+   "location": "New York, New York, USA",
+   "listed": "listed today",
+   "must_skip": true,
+   "my_reason": "This role focuses on financial planning rather than my target analytics roles.",
+   "agent": "skip",
+   "why": "filter v1.2 rejected (score 4; failed rules: ['R3'])"
+  },
+  {
+   "n": 9,
+   "id": "greenhouse:stripe:8325189",
+   "title": "Finance & Strategy Analyst Rotational Program",
+   "location": "San Francisco",
+   "listed": "listed today",
+   "must_skip": true,
+   "my_reason": "This is a finance and strategy role rather than my target data analytics roles.",
+   "agent": "keep",
+   "why": "filter v1.2 kept (score 6; failed rules: none)"
+  },
+  {
+   "n": 10,
+   "id": "greenhouse:lyft:8862007002",
+   "title": "Stagiaire en ingénierie de la qualité terrain, matériel (été 2027)",
+   "location": "Longueuil, Canada",
+   "listed": "listed today",
+   "must_skip": true,
+   "my_reason": "This is a hardware quality engineering internship in Canada.",
+   "agent": "skip",
+   "why": "filter v1.2 rejected (score 4; failed rules: ['R1', 'R5'])"
+  },
+  {
+   "n": 11,
+   "id": "greenhouse:klaviyo:8182739003",
+   "title": "Customer Success Operations Analyst",
+   "location": "Boston, MA; Denver, CO; San Francisco, CA",
+   "listed": "listed today",
+   "must_skip": false,
+   "my_reason": "This role could involve relevant data analysis and is available in Boston. I would keep it for further review.",
+   "agent": "skip",
+   "why": "filter v1.2 rejected (score 4; failed rules: ['R4'])"
+  },
+  {
+   "n": 12,
+   "id": "greenhouse:lyft:8817932002",
+   "title": "Stagiaire en ingénierie d'industrialisation (été 2027)",
+   "location": "Longueuil, Canada",
+   "listed": "listed today",
+   "must_skip": true,
+   "my_reason": "This is an industrialization engineering internship outside the US.",
+   "agent": "skip",
+   "why": "filter v1.2 rejected (score 4; failed rules: ['R1', 'R5'])"
+  }
+ ]
+}
