@@ -85,6 +85,11 @@ I recorded my review of the recovery in Section 6 of `FAILURE_PREDICTION.md`, co
 I learned that I should not judge an agent only by whether its commands run successfully or its tests pass. I need to understand what the evidence demonstrates, what it does not demonstrate and whether the remaining risks are acceptable.
 
 In future projects, I will write predictions before running tests, examine failures instead of hiding them, and keep important decisions under human control.
+## December 21, 2026 — Sitting 7: The demo recording
+
+I prepared and recorded my project demonstration, explaining the agent's workflow, permissions, approval gate, controlled failure, recovery and evaluation limitations. Because I had a cough, I used the macOS Samantha synthetic voice to narrate my script.
+
+I recorded two takes, with the first take documented in commit 0838a74 and the second in commit 1a786db. Preparing the demonstration helped me explain why a matching fingerprint cannot restore a revoked approval and why my final decision remains NARROW.
 ## What I accepted, modified or rejected from Claude
 
 I accepted Claude's audit findings and the two priority fixes after checking the recovery results.
