@@ -274,8 +274,14 @@ writing checks over two rounds, scored against five fixed defect types. That fir
 
 ## Demo
 
-The recording (five minutes or less, narrated by Ethan) is kept out of git. Its filename, link and SHA-256: *added
-before submission*.
+The recording, narrated by Ethan (4 min 17 s), shows a live run in a throwaway clone, where the loop, tools and gate
+live, the gate opened and decided in his own terminal, and the scorer refusing to score June a second time.
+
+- **File:** `Gomes_Ethan_INFO7375_FinalProject_demo.mp4` (kept out of git; included in the Canvas zip)
+- **Link:** https://drive.google.com/file/d/1El2x7qA42elGTCq-sdoT3tI-hoXejBCg/view?usp=sharing
+- **SHA-256:** `3bc6aaca18866305822b34d3116cbd0402d19bd277fde647a95e20a2ed75fbe4`
+
+Check a downloaded copy with `shasum -a 256 Gomes_Ethan_INFO7375_FinalProject_demo.mp4`.
 
 ## Data and privacy
 
