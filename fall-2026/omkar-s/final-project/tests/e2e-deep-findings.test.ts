@@ -13,6 +13,11 @@
 // V1b: after V1, `gate review | head` kept reading answers once its output was gone, so it could
 //      approve drafts the person never saw. (Before V1 the crash stopped it.)
 // V4b: V4 had no length limit: a 260-character id loaded, then crashed `gate send` (ENAMETOOLONG).
+// Found by a third reviewer, checking V1b (each confirmed by running it):
+// V1c: V1b only noticed lost output at the next write, and nothing is written between reading an
+//      answer and recording it. So a draft cut off part-way (`| head -25` stopping inside item 2), or
+//      a slow reader that had already gone, was still approved or deferred, with exit 0; and with
+//      stdout closed (`>&-`, which Node points at /dev/null) review approved and exited 0.
 import { describe, it, expect } from 'vitest';
 import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
@@ -241,5 +246,79 @@ describe('V4b: very long message ids', () => {
       ok: false,
       refusal: 'bad_item_id',
     });
+  });
+});
+
+/** Run a bash pipeline around `gate review`; $REVIEW is the CLI's review command. */
+function reviewPipeline(cwd: string, pipeline: string): { out: string; exit: number } {
+  const r = spawnSync('bash', ['-c', pipeline], {
+    cwd,
+    encoding: 'utf8',
+    env: {
+      ...env,
+      PATH: '/usr/bin:/bin', // for bash, sleep, head; still no `claude` CLI
+      REVIEW: `"${process.execPath}" "${tsx}" "${join(root, 'src', 'cli.ts')}" gate review --approver Tester`,
+    },
+  });
+  const exit = Number(/review-exit=(\d+)/.exec(r.stdout)?.[1] ?? NaN);
+  return { out: r.stdout + r.stderr, exit };
+}
+const statusOf = (cwd: string, id: string) =>
+  new RegExp(`${id}\\s+(\\w+)`).exec(cli(cwd, 'gate', 'list').out)?.[1];
+
+describe('V1c: a decision is recorded only while the review output still reaches a reader', () => {
+  it('a draft cut off part-way by `| head` is not approved', () => {
+    const cwd = withDrafts();
+    const r = reviewPipeline(
+      cwd,
+      `(sleep 2; printf 'a\\n'; sleep 2; printf 'a\\n'; sleep 1; printf 'a\\n') | eval "$REVIEW" | head -25; echo "review-exit=\${PIPESTATUS[1]}"`,
+    );
+    expect(statusOf(cwd, 'p-d02')).toBe('pending');
+    expect(r.exit).not.toBe(0);
+  });
+  it('a draft cut off part-way is not deferred either', () => {
+    const cwd = withDrafts();
+    const r = reviewPipeline(
+      cwd,
+      `(sleep 2; printf 'a\\n'; sleep 2; printf 'd\\n'; sleep 1; printf 'a\\n') | eval "$REVIEW" | head -25; echo "review-exit=\${PIPESTATUS[1]}"`,
+    );
+    expect(statusOf(cwd, 'p-d02')).toBe('pending');
+    expect(r.exit).not.toBe(0);
+  });
+  it('an answer that arrives after a slow reader has gone is not recorded', () => {
+    const cwd = withDrafts();
+    const r = reviewPipeline(
+      cwd,
+      `(sleep 3; printf 'a\\n') | eval "$REVIEW" | (sleep 1; head -3); echo "review-exit=\${PIPESTATUS[1]}"`,
+    );
+    expect(statusOf(cwd, 'p-d01')).toBe('pending');
+    expect(r.exit).not.toBe(0);
+  });
+  it('with stdout closed, review refuses to start', () => {
+    const cwd = withDrafts();
+    const r = reviewPipeline(cwd, `printf 'a\\nq\\n' | eval "$REVIEW" >&-; echo "review-exit=$?"`);
+    expect(statusOf(cwd, 'p-d01')).toBe('pending');
+    expect(r.exit).not.toBe(0);
+    expect(r.out).toContain('goes nowhere');
+  });
+  it('with stdout sent to /dev/null, review refuses to start', () => {
+    const cwd = withDrafts();
+    const r = reviewPipeline(
+      cwd,
+      `printf 'a\\nq\\n' | eval "$REVIEW" > /dev/null; echo "review-exit=$?"`,
+    );
+    expect(statusOf(cwd, 'p-d01')).toBe('pending');
+    expect(r.exit).not.toBe(0);
+  });
+  it('with its output intact, approve, refuse and defer still work', () => {
+    const cwd = withDrafts();
+    const r = reviewPipeline(
+      cwd,
+      `printf 'a\\nr\\nnot needed\\nd\\nq\\n' | eval "$REVIEW" | cat; echo "review-exit=\${PIPESTATUS[1]}"`,
+    );
+    expect(r.exit).toBe(0);
+    expect(statusOf(cwd, 'p-d01')).toBe('approved');
+    expect(statusOf(cwd, 'p-d02')).toBe('refused');
+    expect(statusOf(cwd, 'p-d03')).toBe('deferred');
   });
 });

@@ -191,6 +191,31 @@ fixed code behaved as documented ([evidence/29c](../evidence/29c-e2e-after-final
 Seen and left as they are (safe, not bugs): an upper-case or space-padded hash is refused as a
 mismatch; approving then deferring cancels the approval; a refused draft cannot be approved.
 
+**Deep end-to-end pass (Claude, 2026-12-20, on my instruction "do one proper deep end to end
+testing … if you find bug resolve it and again start the entire process"):** full passes on fresh
+clones, each followed by a separate read-only Claude reviewer agent. **The choices below (fix or
+acknowledge) are Claude's.** Fixed test first ([evidence/31a](../evidence/31a-deep-pass-tests-fail-before-fix.txt)
+→ [31b](../evidence/31b-deep-pass-tests-pass-after-fix.txt); [evidence/31d](../evidence/31d-second-review-tests-fail-before-fix.txt)
+→ [31e](../evidence/31e-deep-pass-e2e-round3.txt)). Round 2 ([evidence/31c](../evidence/31c-deep-pass-e2e-after-fixes.txt))
+and round 3 ([evidence/31e](../evidence/31e-deep-pass-e2e-round3.txt)) behaved as documented:
+167 tests pass, dev evaluation 20/20. Held-out set 1 was not re-run.
+
+| # | Severity (Claude's) | Problem | Claude's action |
+|---|---|---|---|
+| V1 | low | `gate show p-d01 \| head -2` (output piped into a command that stops reading) crashed with a stack trace; with output closed, a successful `gate send` exited 1 | **Fixed:** a closed output pipe is not treated as an error |
+| V1b | high | Found by the second reviewer *in Claude's V1 fix*: `gate review \| head -3` kept reading answers after its output was gone, so it could approve drafts the person never saw | **Fixed:** once the review's output is lost it stops, decides nothing more and exits 1 |
+| V2 | med | Three model errors in a row on one message stopped every later run on that same message | **Fixed:** that message is quarantined `model_errors`; the run still stops with `error_limit`, and the next run moves on |
+| V4 | med | Ids like `msg.01`, or `m01` next to `M01`, loaded and could be approved but never sent | **Fixed:** refused when the mailbox is loaded (letters, digits, `_` or `-`; no two that differ only in case) |
+| V4b | low | An id of a few hundred characters loaded, and `gate send` then crashed (file name too long) | **Fixed:** ids over 100 characters are refused at load; `sendReply` refuses item ids over 120 (`bad_item_id`) |
+| V3 | low | `--max-steps 1` quarantined every message, one per run | **Fixed:** `--max-steps` must be 2–20 |
+| V5 | low | A macOS `.DS_Store` file in `outbox/` made reconcile fail | **Fixed:** that exact name is ignored; every other file is still checked |
+| V6 | low | `eval --out` into a folder that does not exist crashed | **Fixed:** the folder is created |
+| #4 | low | If saving `state/` fails right after a send has written its `outbox/` file, the draft stays approved, a second send is refused (`outbox_exists`) and reconcile reports FAILED | **Acknowledged, not fixed:** it needs a disk failure at that moment; reconcile makes it visible, and a person checks `outbox/` and the run log |
+
+The first reviewer also raised four suspicions that were not confirmed as bugs and were left
+unchanged: how the phishing rule treats internal subdomains, whether `gate review` shows that an
+approval has expired, `--approver` given twice, and an option value that begins with `--`.
+
 **Incident while testing:** before the test for E2 had a guard, its first run reached live mode
 through that very bug and made **20 real calls to `claude-sonnet-5-5`** (2026-12-20, 07:51–07:53
 UTC, synthetic dev fixtures only, about $0.40 at the CLI's list price, estimated). The test now runs

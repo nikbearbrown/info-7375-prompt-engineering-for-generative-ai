@@ -5,7 +5,7 @@
 //                  | approve <id> --hash <sha256> --approver "Name" | refuse <id> --reason "…"
 //                  | defer <id> | send <id>
 //   npm run reconcile -- --mailbox fixtures/dev
-import { existsSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, fstatSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { createInterface } from 'node:readline/promises';
 import {
@@ -36,6 +36,25 @@ for (const stream of [process.stdout, process.stderr])
   });
 /** True once the person can no longer see what this command prints (deep pass V1b). */
 const cannotShow = () => outputLost || process.stdout.destroyed;
+/**
+ * Deep pass V1c: a lost reader is only noticed at the next write, so before a decision is recorded
+ * write its first characters and wait until the system has taken them. A reader that has gone
+ * makes this fail. It cannot tell whether a reader that is still there shows the text to anyone.
+ */
+const stillShowing = (text: string) =>
+  new Promise<boolean>((resolve) => {
+    if (cannotShow()) return resolve(false);
+    process.stdout.write(text, (e) => resolve(!e && !cannotShow()));
+  });
+/** V1c: stdout closed (Node then points it at /dev/null) or sent to /dev/null: nobody can see it. */
+function outputGoesNowhere(): boolean {
+  try {
+    const out = fstatSync(1);
+    return out.isCharacterDevice() && out.rdev === statSync('/dev/null').rdev;
+  } catch {
+    return true;
+  }
+}
 const OUTBOX = 'outbox';
 // The approver must be named on every decision (packet/gates.md). There is no default and no
 // environment variable, and a blank name is refused (audit F6). The code cannot check WHO typed the
@@ -372,6 +391,14 @@ async function cmdGate(args: string[]) {
       break;
     }
     case 'review': {
+      if (outputGoesNowhere())
+        fail(
+          'gate review shows each draft before you decide, but its output goes nowhere (stdout is closed or /dev/null). Run it with its output on screen.',
+        );
+      const lost = () => {
+        process.exitCode = 1;
+        console.error('error: the review output was lost; stopped without deciding anything more');
+      };
       const rl = createInterface({ input: process.stdin, output: process.stdout });
       rl.on('SIGINT', () => process.exit(130)); // Ctrl-C at the prompt: stop now, release the lock
       // Lines are read through one queue, so answers typed or piped ahead are never dropped.
@@ -407,7 +434,10 @@ async function cmdGate(args: string[]) {
         let choice: 'a' | 'r' | 'd' | 's' | 'q' | undefined;
         while (!choice) {
           const raw = await ask('[a]pprove  [r]efuse  [d]efer  [s]kip  [q]uit > ');
-          if (raw === undefined) break review; // end of input: stop, decide nothing more
+          if (raw === undefined) {
+            if (cannotShow()) lost(); // V1c: the exit code says the output was lost
+            break review; // end of input: stop, decide nothing more
+          }
           choice = CHOICES[raw.trim().toLowerCase()];
           if (!choice)
             console.log(
@@ -415,30 +445,25 @@ async function cmdGate(args: string[]) {
             );
         }
         if (choice === 'q') break;
-        // Deep pass V1b: a decision counts only if the draft could be seen. If the output is gone
-        // (e.g. `| head` stopped reading), stop here and decide nothing, not even this answer.
-        if (cannotShow()) {
-          process.exitCode = 1;
-          console.error(
-            'error: the review output was lost; stopped without deciding anything more',
-          );
+        // Deep pass V1b/V1c: a decision counts only if the draft could be seen. If the output is
+        // gone (e.g. `| head` stopped reading), stop here and decide nothing, not even this answer.
+        // The check writes the start of the confirmation line ("→ ") and waits for it (V1c).
+        const reason =
+          choice === 'r' ? (await ask('reason > '))?.trim() || 'refused at gate' : undefined;
+        if (choice !== 's' && !(await stillShowing('→ '))) {
+          lost();
           break;
         }
         if (choice === 'a')
           console.log(
-            approve(state, p.id, who, shownHash, new Date()).ok ? '→ approved' : '→ NOT approved',
+            approve(state, p.id, who, shownHash, new Date()).ok ? 'approved' : 'NOT approved',
           );
         if (choice === 'r') {
-          const reason = (await ask('reason > '))?.trim() || 'refused at gate';
-          if (cannotShow()) {
-            process.exitCode = 1;
-            break;
-          }
-          refuse(state, p.id, reason);
-          console.log('→ refused');
+          refuse(state, p.id, reason ?? 'refused at gate');
+          console.log('refused');
         }
         if (choice === 'd')
-          console.log(`→ deferred until ${defer(state, p.id, new Date()).deferredUntil}`);
+          console.log(`deferred until ${defer(state, p.id, new Date()).deferredUntil}`);
         if (choice === 's') console.log('→ skipped (still pending)');
         saveState(STATE_PATH, state);
       }

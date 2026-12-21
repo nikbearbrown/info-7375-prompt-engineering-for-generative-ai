@@ -9,13 +9,13 @@
 | Kind | Meaning in this project | Entries |
 |---|---|---|
 | **Code inspection** | Reading or searching the source; shows structure, not behavior | E6, E6b |
-| **Deterministic test output** | vitest runs over the code and fixtures | E1, E2, E15–E21, E23–E30 |
-| **Fixture output** | Runs of the agent with `ScriptedModel` on synthetic fixtures | E3, E4, E5, E7, E11, E12, E22, E28, E29 |
-| **Model output** | Output of a live Claude model through the opt-in `--live` mode (gate Revision 3); raw responses saved with date and model | E8, E9, E10, E13; separate Claude reviewer agents: E14, E25–E27 |
+| **Deterministic test output** | vitest runs over the code and fixtures | E1, E2, E15–E21, E23–E31 |
+| **Fixture output** | Runs of the agent with `ScriptedModel` on synthetic fixtures | E3, E4, E5, E7, E11, E12, E22, E28, E29, E31 |
+| **Model output** | Output of a live Claude model through the opt-in `--live` mode (gate Revision 3); raw responses saved with date and model | E8, E9, E10, E13; separate Claude reviewer agents: E14, E25–E27, E31 |
 | **Human observation** | Something Omkar did or saw first-hand and recorded | Held-out set 1 content check, 2026-12-18 ("held-out OK", in FRICTIONAL); first human gate session, 2026-12-20 (E22); F1 recovery review (E11) |
 | **External behavior** | Effects outside the machine | Only in `--live` runs: synthetic prompts sent to Anthropic through the Claude Code CLI (E6b). "Send" always writes a local file; no email ever leaves the machine |
 
-All runs were made by Claude Code (Opus 5.5) on the development machine: E1–E21 on 2026-12-18, E22–E30 on 2026-12-20 (in E22 every decision was mine). In E8–E10, Claude Code ran the commands and a *separate* Claude model (named in each entry, as the CLI reported it) produced the agent's decisions.
+All runs were made by Claude Code (Opus 5.5) on the development machine: E1–E21 on 2026-12-18, E22–E31 on 2026-12-20 (in E22 every decision was mine). In E8–E10, Claude Code ran the commands and a *separate* Claude model (named in each entry, as the CLI reported it) produced the agent's decisions.
 
 ## Entries
 
@@ -263,6 +263,20 @@ check in a scratch copy: with `defer` no longer changing the status, test 1 fail
 `stale_approval` check removed, test 2 fails because the edited draft is sent. Full suite: 151 passed,
 ten runs in a row, after a 30 s test time limit was set for the whole suite (two of Claude's CLI tests had
 timed out once each at the 5 s default) ([evidence/30](../evidence/30-omkar-tests.txt)).
+
+**E31 — Deep end-to-end pass, three rounds** · fixture output + deterministic test output + model output (separate reviewer agents) · 2026-12-20
+On Omkar's request for one deep end-to-end test that restarts after every fix, Claude ran the whole
+check (install, typecheck, format, packet links, the suite three times, every README command except
+`--live`, the E28 and E29 scripts, new probes) on a fresh `git clone`, then had a separate read-only
+Claude agent look for bugs. Round 1 (`2d6bedd1`) found V1–V6, round 2's review found V1b (a bug in
+Claude's own V1 fix: `gate review | head` could approve drafts the person never saw) and V4b; all
+fixed test first ([evidence/31a](../evidence/31a-deep-pass-tests-fail-before-fix.txt) →
+[31b](../evidence/31b-deep-pass-tests-pass-after-fix.txt),
+[evidence/31d](../evidence/31d-second-review-tests-fail-before-fix.txt)), one acknowledged (#4); details
+in [audit-note.md](audit-note.md). Round 2 ([evidence/31c](../evidence/31c-deep-pass-e2e-after-fixes.txt))
+and round 3 on `a29c75a8` ([evidence/31e](../evidence/31e-deep-pass-e2e-round3.txt)) behaved as
+documented: `Tests 167 passed (167)` three times, dev 20/20, and with `gate review | head -3` nothing
+was approved.
 
 ## The brief's success condition ([brief.md](brief.md))
 | Condition | Status |
