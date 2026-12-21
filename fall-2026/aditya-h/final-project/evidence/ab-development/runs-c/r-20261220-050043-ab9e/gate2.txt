@@ -1,0 +1,80 @@
+GATE 2 · FINAL BRIEF APPROVAL · run r-20261220-050043-ab9e
+Mode: LIVE
+
+DECISION BRIEF · S07 Offline field inspections
+Feature: Add an offline mode to an existing field-inspection app.
+Objective: Let inspectors complete and save inspections without connectivity and sync reliably later.
+
+Summary:
+  14 findings: 9 supported by a verified quote, 5 labelled as hypotheses or unverified.
+  Top risk R1 (score 20): Inspectors believe an inspection has synced to the server when it is still only saved on the device, so records are missing from the back office.
+  Top risk R2 (score 12): The offline scope is left vague, so some core inspection steps (for example photo capture, signatures or validation) fail or are blocked without connectivity.
+  Top risk R3 (score 12): A submission is lost or left half-sent when connectivity drops during the upload or the app is closed mid-send.
+  Test first (E1): Inspectors can correctly tell whether an inspection is saved locally or synced when the app shows an explicit sync status (R1). — metric Percentage of sync-status answers that match the actual server state, per arm., threshold 95 percent correct for the explicit-status arm, and at least 10 percentage points above the baseline arm..
+
+MARKET FINDINGS:
+  [supported] M1: Android's developer guidance defines an offline-first app as one that can perform all, or a critical subset of, its core functionality without internet access. This is a generic definition, not market evidence about field-inspection products. — S07-A1: "An offline-first app is an app that is able to perform all, or a critical subset of its core functionality without access to the internet."
+  [supported] M2: web.dev's design guidance says a web app should tell users whether it is ready for offline use when it first loads. This is a UX guideline for web apps in general, not evidence about how competing inspection apps behave. — S07-W1: "When a web app first loads, it must indicate to the user whether it's ready for offline use."
+  [supported] M3: MDN uses an email example to illustrate background sending of an action after connectivity is lost. The source is general progressive-web-app guidance, not field-inspection guidance, so it shows the pattern only and says nothing about inspection-specific market needs or differentiation. — S07-M1: "The device sends the email in the background"
+  [insufficient] M4: The sources read do not identify any competing field-inspection apps, their offline capabilities, or how this feature could differentiate ProductLens AI's client product. Competitive positioning is therefore unresolved from this evidence.
+  [unknown] Which existing field-inspection apps offer offline modes, and how well they work, is not covered by any source read.
+  [unknown] Whether inspectors or buyers would switch products or pay more for offline support is not covered by any source.
+  [unknown] The three sources are general developer or platform guidance; none is market research, competitor analysis, or an inspection-industry source.
+  [unknown] S07-M1 is an excerpt that appears truncated and carries a caveat that it is not about field inspections; the wider MDN article was not checked.
+  [unknown] The existing app's platform (native Android, iOS, or web) is not stated, so which offline patterns apply directly is unknown.
+  [unknown] Whether inspectors work in areas with poor connectivity, and how often, is not established by these sources.
+
+CUSTOMER FINDINGS:
+  [supported] C1: Android's guidance defines an offline-first app as one that can perform all, or a critical subset of, its core functionality without internet access. This is a general definition, not evidence about inspectors' needs. — S07-A1: "An offline-first app is an app that is able to perform all, or a critical subset of its core functionality without access to the internet."
+  [supported] C2: web.dev guidance says an app should tell users whether it is ready for offline use. This describes what the guidance recommends for web apps, not what inspectors need. Whether inspectors need the same signal is a hypothesis. — S07-W1: "When a web app first loads, it must indicate to the user whether it's ready for offline use."
+  [supported] C3: MDN's offline example shows a message being sent in the background after connectivity is lost. The source's own caveat says this is an email illustration, not field inspections, so it does not show how inspectors behave. — S07-M1: "The device sends the email in the background"
+  [hypothesis] C4: Hypothesis: inspectors need to see clearly which completed inspections are still unsynced, and need sync to finish reliably without repeated manual retries. None of the sources tests this with inspectors.
+  [insufficient] C5: None of the sources reports inspector pain points, current workarounds, or adoption barriers for offline inspection work. The customer needs for this feature are not yet evidenced.
+  [unknown] No source reports interviews, surveys or usage data from field inspectors or their managers.
+  [unknown] Frequency, duration and locations of connectivity loss during real inspections are unknown.
+  [unknown] Whether inspectors currently use paper, workarounds or other tools when offline is unknown.
+  [unknown] How often the same inspection might be edited on two devices, and how such conflicts should be resolved, is not covered.
+  [unknown] Inspection data volume, attachments such as photos, and device types in the field are not covered.
+  [unknown] Regulatory or customer requirements for how inspection records are retained and audited are not covered.
+  [unknown] Willingness to adopt an offline mode, and what would stop adoption, is unknown.
+  [unknown] The excerpts are short extracts; the full articles may contain more detail than was read.
+
+RISK FINDINGS:
+  [supported] C1: Android defines an offline-first app as one that can perform all, or a critical subset of its core functionality without internet access. The source does not say which inspection functions belong in that subset; that scoping is a product decision. — S07-A1: "An offline-first app is an app that is able to perform all, or a critical subset of its core functionality without access to the internet."
+  [supported] C2: The web.dev guidance says a web app should tell users whether it is ready for offline use when it first loads. This is web-app guidance. Whether the same signal applies to this native or unknown-platform field-inspection app is unverified (hypothesis). — S07-W1: "When a web app first loads, it must indicate to the user whether it's ready for offline use."
+  [supported] C3: The MDN example shows a submission continuing in the background after connectivity is lost. This is an email example, and its caveat says it does not cover field inspections. Applying the same behaviour to inspection records is a hypothesis. — S07-M1: "The device sends the email in the background"
+  [hypothesis] C4: Hypothesis: offline edits made by several inspectors, or on one device over a long offline period, may conflict when they sync. None of the sources covers conflict handling, so this risk is unverified.
+  [hypothesis] C5: Hypothesis: a sync-status indicator is needed so inspectors can tell saved-locally from synced-to-server. The sources do not address sync-state display for inspections.
+  [unknown] The excerpts are short and do not contain the full text of any source, so the claims rest on partial quotes.
+  [unknown] The app's platform (native, web or hybrid) is not known, so whether the web offline-readiness guidance (C2) applies is unverified.
+  [unknown] No source describes how inspectors use connectivity in the field (how long offline sessions last, how often they reconnect), so the likelihood ratings are judgement, not measured.
+  [unknown] None of the sources covers conflict resolution, data merge, or sync-state display; risks R1 and R4 depend on hypotheses C4 and C5.
+  [unknown] The MDN source is an email example and its caveat says it does not cover field inspections; it is used only for the background-send behaviour in R3.
+  [unknown] The sources do not describe the existing app's architecture, backend, or device fleet, so it is unknown which offline storage and sync approaches are feasible.
+  [unknown] No regulatory or record-retention requirements for inspection data were provided, so the impact of lost or altered records is assessed only from the scenarios given.
+  [unknown] The E1 minimum of 10 inspections per inspector and the 10-point margin over baseline are proposed values, not drawn from any source, and need the PM's confirmation.
+
+RISKS (score = likelihood × impact; judgement, not probability):
+  R1 score 20: Inspectors believe an inspection has synced to the server when it is still only saved on the device, so records are missing from the back office. | signal: Support tickets or inspector reports asking whether an inspection was submitted; inspections marked complete with no server record after a set period. | mitigation: Show an explicit per-inspection sync status (local, pending, synced, failed), a hypothesis pending the sync-state need in C5. Whether to also show an offline-readiness banner on first load is a candidate pending confirmation of the app's platform (C2).
+  R2 score 12: The offline scope is left vague, so some core inspection steps (for example photo capture, signatures or validation) fail or are blocked without connectivity. | signal: Inspectors in a pilot hit disabled screens or errors offline; a high share of offline sessions end with a switch to paper or a retry. | mitigation: Write an explicit list of inspection functions that must work offline, and test each one with the device offline before release.
+  R3 score 12: A submission is lost or left half-sent when connectivity drops during the upload or the app is closed mid-send. | signal: Records stuck in a pending or partial state; mismatch between the local record count and the server record count. | mitigation: Use a persistent outbox with retry and idempotent upload, so an interrupted submit can be re-sent without duplicates or loss.
+  R4 score 12: Conflicting edits to the same inspection from two devices or two sessions overwrite each other when sync runs. | signal: Sync reports that a record was overwritten; inspectors reporting changes that disappear after sync. | mitigation: Before building sync, choose and document a conflict policy. A candidate is a per-record version check that holds the second sync and flags the conflict to the inspector with both versions. E3 is a precondition that runs only after this policy is written down.
+
+EXPERIMENTS:
+  E1: Inspectors can correctly tell whether an inspection is saved locally or synced when the app shows an explicit sync status (R1). | method: Usability test with inspectors using a prototype offline. Each inspector records the sync status they believe each inspection has after reconnecting. Answers are compared with server state. Run three arms: explicit status, no explicit status (baseline), and an alternative status display if one is designed. | cohort: Five to eight inspectors from the existing user base. Each answers sync status for at least 10 inspections across one offline shift (proposed minimum, to be confirmed). | metric: Percentage of sync-status answers that match the actual server state, per arm. | threshold: 95 percent correct for the explicit-status arm, and at least 10 percentage points above the baseline arm. | decision rule: If the explicit-status arm reaches 95 percent and beats the baseline by at least 10 percentage points, keep it as the default. If the explicit-status arm reaches 95 percent but does not beat the baseline by that margin, the status display does not show a measurable benefit; keep it only if other reasons apply, and record the finding. If the explicit-status arm falls below 95 percent, redesign the status display and re-test before release.
+  E2: Interrupting a submission during upload does not lose or duplicate inspection records (R3). | method: Automated test that cuts connectivity at random points during submit (including app kill), then restores it and counts server records per inspection. | cohort: Test devices in a lab with scripted network drops; 50 interrupted submits. | metric: Number of lost or duplicated inspection records out of 50 interrupted submits. | threshold: 0 lost and 0 duplicated records. | decision rule: Any loss or duplicate blocks release until the outbox and upload logic are fixed and the test is re-run.
+  E3: The documented version-check conflict policy flags every conflicting edit to the inspector and never silently overwrites one (R4). This experiment runs only after the policy is written down. | method: Two test devices edit the same inspection offline, then sync. The policy under test: the second sync is held, the record version is compared, and the inspector sees a flag showing both versions. For each run, record whether the conflict was flagged to the inspector and whether any edit disappeared. | cohort: Scripted conflict scenarios, 100 runs covering field-level and whole-record edits. | metric: Two metrics: (a) percentage of conflicts flagged to the inspector; (b) number of runs in which an edit is silently lost. | threshold: 100 percent of conflicts flagged, and 0 silent overwrites in 100 runs. | decision rule: If any conflict is unflagged or any silent overwrite occurs, the conflict policy is not ready; fix the merge or flagging logic, then re-run before pilot.
+
+This brief supports a decision; it does not make one. The build/no-build decision stays with the PM.
+
+Downgraded claims (failed a code check):
+  none
+Unresolved evaluator findings:
+  - [major] R1: R1's rationale says 'The web guidance suggests that offline readiness should be signalled to users (C2)' and uses this to justify likelihood 4. But C2's quote is 'When a web app first loads, it must indicate to the user whether it's ready for offline use.' That concerns readiness at app load. R1 concerns whether an individual inspection has reached the server, which is a different signal. The source does not support the use made of it in R1.
+  - [major] E1: E1's method adds 'an alternative status display if one is designed' as a third arm. Its threshold and decision rule cover only the explicit-status arm and the baseline arm, so the outcome for the third arm is undefined and the experiment cannot yield a decision if that arm is run.
+  - [minor] E1: E1 compares three arms with 5 to 8 inspectors and at least 10 inspections each, but gives no number of answers per arm and no test for whether a 10-point difference is meaningful. With roughly 50 to 80 answers per arm, a 10-point gap can arise by chance, so the decision rule may not be reliable.
+Incomplete sections: none
+Budget used: 9 calls · 93s · $0.0176
+Approving writes this brief to out/ only. It does not publish, share or act on it.
+
+sha256 eba5c5042fc88c1bc08bdc7a5133bf086ecaab5a5043116ee236225a8c45b77e

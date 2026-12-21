@@ -1,0 +1,67 @@
+{
+ "label": "SEEDED (recovery rerun)",
+ "mode": "recovery",
+ "started_at": "2026-12-20T20:16:39Z",
+ "posting": "data/seeded/stripe.json id 9001",
+ "posting_title": "Backend Engineer, Payments",
+ "claude_called_at": "2026-12-20T20:16:39Z",
+ "claude_raw_reply": "{\"role_kind\":{\"value\":\"engineering\",\"quote\":\"You will build the APIs that move money for our users.\"},\"required_skills\":[{\"skill\":\"Python\",\"alternatives\":[],\"quote\":\"2+ years of experience building backend services in Python\"},{\"skill\":\"SQL\",\"alternatives\":[],\"quote\":\"Experience with SQL and PostgreSQL\"},{\"skill\":\"PostgreSQL\",\"alternatives\":[],\"quote\":\"Experience with SQL and PostgreSQL\"}],\"required_concepts\":[],\"preferred_skills\":[{\"skill\":\"Scala\",\"quote\":\"Experience with Scala\"}],\"years_required\":{\"years\":2,\"quote\":\"2+ years of experience building backend services in Python\"},\"years_cap\":null,\"no_sponsorship\":null,\"salary_max\":{\"amount\":170000,\"quote\":\"The base pay range for this role is $130,000 - $170,000 per year.\"}}",
+ "claude_meta": {
+  "via": "cli",
+  "model": "claude-sonnet-5-5",
+  "session_id": "0b5c1205-a3be-4c37-bb9b-cb8c638f5427",
+  "num_turns": 1,
+  "usage": {
+   "input_tokens": 2,
+   "output_tokens": 301
+  }
+ },
+ "extraction_seen_by_rules": {
+  "role_kind": {
+   "value": "engineering",
+   "quote": "You will build the APIs that move money for our users."
+  },
+  "required_skills": [
+   {
+    "skill": "Python",
+    "alternatives": [],
+    "quote": "2+ years of experience building backend services in Python"
+   },
+   {
+    "skill": "SQL",
+    "alternatives": [],
+    "quote": "Experience with SQL and PostgreSQL"
+   },
+   {
+    "skill": "PostgreSQL",
+    "alternatives": [],
+    "quote": "Experience with SQL and PostgreSQL"
+   }
+  ],
+  "required_concepts": [],
+  "preferred_skills": [
+   {
+    "skill": "Scala",
+    "quote": "Experience with Scala"
+   }
+  ],
+  "years_required": {
+   "years": 2,
+   "quote": "2+ years of experience building backend services in Python"
+  },
+  "years_cap": null,
+  "no_sponsorship": null,
+  "salary_max": {
+   "amount": 170000,
+   "quote": "The base pay range for this role is $130,000 - $170,000 per year."
+  }
+ },
+ "bad_quotes": [],
+ "verdict_with_check": {
+  "label": "apply",
+  "step": null,
+  "missing": [],
+  "reason": "all six steps pass"
+ },
+ "finished_at": "2026-12-20T20:16:41Z"
+}

@@ -1,0 +1,32 @@
+GATE 1 · RESEARCH PLAN APPROVAL · run r-20261220-050043-edfa
+Mode: LIVE  ·  Model: haiku
+Scenario: S05 International student budgeting
+Feature: Add a budgeting feature for international students to an existing banking app.
+Business objective: Attract and retain international-student customers by helping them manage tuition, living costs and transfers.
+
+Research questions:
+  - [market] What alternatives already address this objective, and how could this feature differ?
+  - [customer] Which user needs, pain points and adoption barriers does this feature touch?
+  - [risk] How could this feature fail to reach the objective, and which experiment tests the biggest risk first?
+
+Sources (research may use only these):
+  S05-F1  Federal Reserve Board: The Fed - Report on the Economic Well-Being of U.S. Households in 2023 - May 2024
+        https://www.federalreserve.gov/publications/2024-economic-well-being-of-us-households-in-2023-executive-summary.htm  (accessed 2026-12-17)  content sha256 c2f57e1eaf514a2e…
+        caveat: All US adults; general financial-resilience background only, not specific to international students.
+        licence: Public domain (Federal Reserve Board)
+  S05-C1  Consumer Financial Protection Bureau: Problems sending money to another country? | Consumer Financial Protection Bureau
+        https://www.consumerfinance.gov/consumer-tools/sending-money/  (accessed 2026-12-17)  content sha256 cbb50098a157d661…
+        caveat: General US consumer guidance on international money transfers; not specific to students.
+        licence: Public domain (US federal government work)
+  S05-U1  US Citizenship and Immigration Services: Students and Employment | USCIS
+        https://www.uscis.gov/working-in-the-united-states/students-and-exchange-visitors/students-and-employment  (accessed 2026-12-19)  content sha256 8c079cb121e2fa28…
+        licence: Public domain (US federal government work)
+  S05-D1  US Department of Homeland Security (Study in the States): Working in the United States | Study in the States
+        https://studyinthestates.dhs.gov/students/work/working-in-the-united-states  (accessed 2026-12-19)  content sha256 300386795a9d7a22…
+        licence: Public domain (US federal government work)
+
+Out of scope: a go/no-go verdict; live company data; running real A/B tests; any source not listed below; personal or confidential data
+Budget: 12 model calls · 600s active time · $1.0 reported cost · 1 revision per section
+Data leaving this machine: the synthetic scenario text, the approved excerpts above and the agents' draft sections, sent to Anthropic through the Claude Code CLI
+
+sha256 9cb0e7eaf01ca9de24d36210e7d312f2d3b36b3803b85d4c388d62e7d2095fe5

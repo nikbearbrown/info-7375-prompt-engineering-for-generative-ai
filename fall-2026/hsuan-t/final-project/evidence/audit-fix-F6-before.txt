@@ -1,0 +1,46 @@
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+_________________ test_F6_a_waiting_card_goes_before_new_cards _________________
+
+tmp_path = PosixPath('/private/var/folders/6t/vz3wfh4s37g8z0zpnyhtv78h0000gn/T/pytest-of-tisaac/pytest-942/test_F6_a_waiting_card_goes_be0')
+
+    def test_F6_a_waiting_card_goes_before_new_cards(tmp_path):
+        paths = _paths(tmp_path, waiting=[_card("zeta", "9")])     # its board is not watched today
+        r = _run(paths, list(range(1, 21)))                         # 20 new apply cards
+        shown = json.loads((r.run_dir / "cards.json").read_text())
+>       assert shown[0]["board"] == "zeta" and len(shown) == 20
+E       AssertionError: assert ('stripe' == 'zeta'
+E         
+E         - zeta
+E         + stripe)
+
+tests/test_audit_fixes.py:111: AssertionError
+______ test_F6_a_waiting_card_whose_posting_closed_is_dropped_and_counted ______
+
+tmp_path = PosixPath('/private/var/folders/6t/vz3wfh4s37g8z0zpnyhtv78h0000gn/T/pytest-of-tisaac/pytest-942/test_F6_a_waiting_card_whose_p0')
+
+    def test_F6_a_waiting_card_whose_posting_closed_is_dropped_and_counted(tmp_path):
+        paths = _paths(tmp_path, waiting=[_card("stripe", "999")])
+        r = _run(paths, [1])
+>       assert r.counts["waiting_dropped_closed"] == 1
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'waiting_dropped_closed'
+
+tests/test_audit_fixes.py:117: KeyError
+__________________ test_F6_shown_keeps_the_order_it_is_given ___________________
+
+    def test_F6_shown_keeps_the_order_it_is_given():
+        from agent.morning_list import shown
+        cards = [_card("zeta", "1"), _card("alpha", "2"), _card("beta", "3")]
+>       assert [c["board"] for c in shown(cards, limit=2)[0]] == ["zeta", "alpha"]
+E       AssertionError: assert ['alpha', 'beta'] == ['zeta', 'alpha']
+E         
+E         At index 0 diff: 'alpha' != 'zeta'
+E         Use -v to get more diff
+
+tests/test_audit_fixes.py:124: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_audit_fixes.py::test_F6_a_waiting_card_goes_before_new_cards
+FAILED tests/test_audit_fixes.py::test_F6_a_waiting_card_whose_posting_closed_is_dropped_and_counted
+FAILED tests/test_audit_fixes.py::test_F6_shown_keeps_the_order_it_is_given
+3 failed, 13 deselected in 0.06s

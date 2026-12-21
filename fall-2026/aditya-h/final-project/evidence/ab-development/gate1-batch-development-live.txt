@@ -1,0 +1,230 @@
+GATE 1 · RESEARCH PLAN APPROVAL · run r-20261220-050043-4701
+Mode: LIVE  ·  Model: haiku
+Scenario: S01 One-page checkout
+Feature: Replace the multi-step checkout of an existing online shoe store with a one-page checkout.
+Business objective: Raise checkout completion (reduce checkout abandonment) without hurting average order value.
+
+Research questions:
+  - [market] What alternatives already address this objective, and how could this feature differ?
+  - [customer] Which user needs, pain points and adoption barriers does this feature touch?
+  - [risk] How could this feature fail to reach the objective, and which experiment tests the biggest risk first?
+
+Sources (research may use only these):
+  S01-E1  Eurostat (European Commission): E-commerce statistics for individuals - Statistics Explained - Eurostat
+        https://ec.europa.eu/eurostat/statistics-explained/index.php?title=E-commerce_statistics_for_individuals  (accessed 2026-12-19)  content sha256 2b3af29407bf4897…
+        caveat: All online purchases by EU internet users; a website-usability problem rate, not a checkout-abandonment rate, and not US or shoe retail.
+        licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+        credit: Source: Eurostat (European Commission), licensed under CC BY 4.0.
+  S01-N2  Nielsen Norman Group: Website Forms Usability: Top 10 Recommendations - NN/G
+        https://www.nngroup.com/articles/web-form-design/  (accessed 2026-12-19)  content sha256 c8ccd02a785439c0…
+        caveat: Web forms in general, measured as one-try submission success; not checkout completion or conversion.
+        licence: Quotation permitted with proper citation and a link to the original (NN/g terms)
+        credit: Kathryn Whitenton, Nielsen Norman Group, 2016-05-01.
+  S01-W1  web.dev (Google): Payment and address form best practices | web.dev
+        https://web.dev/articles/payment-and-address-form-best-practices  (accessed 2026-12-19)  content sha256 4ef6e5d4be200bb7…
+        caveat: General form-design guidance from Google's web.dev; no measured effect size.
+        licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+        credit: Sam Dutton, web.dev (Google), licensed under CC BY 4.0.
+  S01-G1  GOV.UK Service Manual (UK Government Digital Service): Structuring forms - Service Manual - GOV.UK
+        https://www.gov.uk/service-manual/design/form-structure  (accessed 2026-12-19)  content sha256 f60a7af3e018e65e…
+        caveat: UK government service design guidance, not e-commerce; it argues for one thing per page, which cuts against a single-page checkout.
+        licence: Open Government Licence v3.0 (https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)
+        credit: Contains public sector information licensed under the Open Government Licence v3.0.
+
+Out of scope: a go/no-go verdict; live company data; running real A/B tests; any source not listed below; personal or confidential data
+Budget: 12 model calls · 600s active time · $1.0 reported cost · 1 revision per section
+Data leaving this machine: the synthetic scenario text, the approved excerpts above and the agents' draft sections, sent to Anthropic through the Claude Code CLI
+
+sha256 79e0033f0a31eeaa027224180c86755481f78b27ff8f44e8fb4060c16cd147ca
+
+
+GATE 1 · RESEARCH PLAN APPROVAL · run r-20261220-050043-954a
+Mode: LIVE  ·  Model: haiku
+Scenario: S02 Passwordless login
+Feature: Add passkey-based passwordless sign-in to an existing B2B SaaS web app.
+Business objective: Cut account-takeover risk and password-reset support load while keeping sign-in friction low.
+
+Research questions:
+  - [market] What alternatives already address this objective, and how could this feature differ?
+  - [customer] Which user needs, pain points and adoption barriers does this feature touch?
+  - [risk] How could this feature fail to reach the objective, and which experiment tests the biggest risk first?
+
+Sources (research may use only these):
+  S02-N1  NIST: NIST Special Publication 800-63B
+        https://pages.nist.gov/800-63-4/sp800-63b.html  (accessed 2026-12-17)  content sha256 af3c916aef3a6570…
+        licence: Public domain (US federal government work)
+  S02-C1  CISA: More than a Password | CISA
+        https://www.cisa.gov/MFA  (accessed 2026-12-17)  content sha256 983f2c3a68b7dec5…
+        licence: Public domain (US federal government work)
+  S02-D1  Google for Developers: Passkeys | Google for Developers
+        https://developers.google.com/identity/passkeys  (accessed 2026-12-19)  content sha256 40ede533907b67fe…
+        caveat: Google developer documentation; Google promotes passkeys, so possible commercial bias. No adoption or outcome figure.
+        licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+        credit: Google for Developers, licensed under CC BY 4.0.
+  S02-W1  web.dev (Google) case study: Yahoo! JAPAN's password-free authentication reduced inquiries by 25%, sped up sign-in time by 2.6x | web.dev
+        https://web.dev/case-studies/yahoo-japan-identity  (accessed 2026-12-19)  content sha256 7cc60fbcc9f5552f…
+        caveat: Company case study (Yahoo! JAPAN, a consumer service) published by Google, which promotes passkeys: possible commercial bias; not B2B.
+        licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+        credit: Eiji Kitamura, Alexandra Klepper and Yuya Ito, web.dev (Google), licensed under CC BY 4.0.
+  S02-W2  web.dev (Google) case study: How pixiv reached 29% higher login success rate for passkey users | web.dev
+        https://web.dev/case-studies/pixiv-passkeys  (accessed 2026-12-19)  content sha256 f904aecb6d3b69d7…
+        caveat: Company case study (pixiv, a consumer service) published by Google, which promotes passkeys: possible commercial bias; not B2B. The same page also calls the uplift 29 percentage points, so the 29% is ambiguous.
+        licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+        credit: Yuriko Hirota and Anna Ogawa, web.dev (Google), licensed under CC BY 4.0.
+
+Out of scope: a go/no-go verdict; live company data; running real A/B tests; any source not listed below; personal or confidential data
+Budget: 12 model calls · 600s active time · $1.0 reported cost · 1 revision per section
+Data leaving this machine: the synthetic scenario text, the approved excerpts above and the agents' draft sections, sent to Anthropic through the Claude Code CLI
+
+sha256 4d228a66af7d390fa8b15699af521dc0339b8abf6fc3a6880e07e688c6d141c6
+
+
+GATE 1 · RESEARCH PLAN APPROVAL · run r-20261220-050043-4113
+Mode: LIVE  ·  Model: haiku
+Scenario: S03 AI lecture-note summaries
+Feature: Add AI-generated lecture-note summaries to an existing campus learning platform.
+Business objective: Help students review course material faster while keeping summaries accurate and policy-compliant.
+
+Research questions:
+  - [market] What alternatives already address this objective, and how could this feature differ?
+  - [customer] Which user needs, pain points and adoption barriers does this feature touch?
+  - [risk] How could this feature fail to reach the objective, and which experiment tests the biggest risk first?
+
+Sources (research may use only these):
+  S03-P1  Pew Research Center: Share of teens using ChatGPT for schoolwork doubled from 2023 to 2024 | Pew Research Center
+        https://www.pewresearch.org/short-reads/2025/01/15/about-a-quarter-of-us-teens-have-used-chatgpt-for-schoolwork-double-the-share-in-2023/  (accessed 2026-12-17)  content sha256 6af40367d1929ba1…
+        caveat: US teens ages 13 to 17 (Pew survey); not university students.
+        licence: Copying and citation permitted with attribution to Pew Research Center and notices kept (Pew terms)
+        credit: Olivia Sidoti, Eugenie Park and Jeffrey Gottfried, Pew Research Center, 2025-01-15.
+  S03-R1  arXiv preprint (Stanford University researchers; the study MIT Sloan cited): [2405.20362] Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools
+        https://arxiv.org/abs/2405.20362  (accessed 2026-12-19)  content sha256 09e6ebab002cf66f…
+        caveat: Legal research tools that use retrieval (RAG), tested in 2024; not lecture-note summarisation.
+        licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+        credit: Varun Magesh, Faiz Surani, Matthew Dahl, Mirac Suzgun, Christopher D. Manning and Daniel E. Ho, arXiv:2405.20362, licensed under CC BY 4.0.
+  S03-R2  arXiv preprint (original study behind the 58% figure that MIT Sloan relayed): [2401.01301] Large Legal Fictions: Profiling Legal Hallucinations in Large Language Models
+        https://arxiv.org/abs/2401.01301  (accessed 2026-12-19)  content sha256 8c436faeb5c7f2a7…
+        caveat: General-purpose 2023-era models answering specific questions about US federal court cases; legal domain, not lecture notes.
+        licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+        credit: Matthew Dahl, Varun Magesh, Mirac Suzgun and Daniel E. Ho, arXiv:2401.01301, licensed under CC BY 4.0.
+  S03-D1  UK Department for Education (GOV.UK): Generative artificial intelligence (AI) in education - GOV.UK
+        https://www.gov.uk/government/publications/generative-artificial-intelligence-in-education/generative-artificial-intelligence-ai-in-education  (accessed 2026-12-19)  content sha256 2f98d7dbe956ab11…
+        caveat: Department for Education guidance for schools and colleges in England; not written for universities.
+        licence: Open Government Licence v3.0 (https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)
+        credit: Contains public sector information licensed under the Open Government Licence v3.0.
+  S03-E1  US Department of Education (Student Privacy Policy Office): What is FERPA? | Protecting Student Privacy
+        https://studentprivacy.ed.gov/faq/what-ferpa  (accessed 2026-12-17)  content sha256 13f84384c98b2101…
+        licence: Public domain (US federal government work)
+
+Out of scope: a go/no-go verdict; live company data; running real A/B tests; any source not listed below; personal or confidential data
+Budget: 12 model calls · 600s active time · $1.0 reported cost · 1 revision per section
+Data leaving this machine: the synthetic scenario text, the approved excerpts above and the agents' draft sections, sent to Anthropic through the Claude Code CLI
+
+sha256 dc6a28ac5600ef53a875eabb982fb93d985e306f9d9687124d98bdf008a7ffa8
+
+
+GATE 1 · RESEARCH PLAN APPROVAL · run r-20261220-050043-edfa
+Mode: LIVE  ·  Model: haiku
+Scenario: S05 International student budgeting
+Feature: Add a budgeting feature for international students to an existing banking app.
+Business objective: Attract and retain international-student customers by helping them manage tuition, living costs and transfers.
+
+Research questions:
+  - [market] What alternatives already address this objective, and how could this feature differ?
+  - [customer] Which user needs, pain points and adoption barriers does this feature touch?
+  - [risk] How could this feature fail to reach the objective, and which experiment tests the biggest risk first?
+
+Sources (research may use only these):
+  S05-F1  Federal Reserve Board: The Fed - Report on the Economic Well-Being of U.S. Households in 2023 - May 2024
+        https://www.federalreserve.gov/publications/2024-economic-well-being-of-us-households-in-2023-executive-summary.htm  (accessed 2026-12-17)  content sha256 c2f57e1eaf514a2e…
+        caveat: All US adults; general financial-resilience background only, not specific to international students.
+        licence: Public domain (Federal Reserve Board)
+  S05-C1  Consumer Financial Protection Bureau: Problems sending money to another country? | Consumer Financial Protection Bureau
+        https://www.consumerfinance.gov/consumer-tools/sending-money/  (accessed 2026-12-17)  content sha256 cbb50098a157d661…
+        caveat: General US consumer guidance on international money transfers; not specific to students.
+        licence: Public domain (US federal government work)
+  S05-U1  US Citizenship and Immigration Services: Students and Employment | USCIS
+        https://www.uscis.gov/working-in-the-united-states/students-and-exchange-visitors/students-and-employment  (accessed 2026-12-19)  content sha256 8c079cb121e2fa28…
+        licence: Public domain (US federal government work)
+  S05-D1  US Department of Homeland Security (Study in the States): Working in the United States | Study in the States
+        https://studyinthestates.dhs.gov/students/work/working-in-the-united-states  (accessed 2026-12-19)  content sha256 300386795a9d7a22…
+        licence: Public domain (US federal government work)
+
+Out of scope: a go/no-go verdict; live company data; running real A/B tests; any source not listed below; personal or confidential data
+Budget: 12 model calls · 600s active time · $1.0 reported cost · 1 revision per section
+Data leaving this machine: the synthetic scenario text, the approved excerpts above and the agents' draft sections, sent to Anthropic through the Claude Code CLI
+
+sha256 9cb0e7eaf01ca9de24d36210e7d312f2d3b36b3803b85d4c388d62e7d2095fe5
+
+
+GATE 1 · RESEARCH PLAN APPROVAL · run r-20261220-050043-ab9e
+Mode: LIVE  ·  Model: haiku
+Scenario: S07 Offline field inspections
+Feature: Add an offline mode to an existing field-inspection app.
+Business objective: Let inspectors complete and save inspections without connectivity and sync reliably later.
+
+Research questions:
+  - [market] What alternatives already address this objective, and how could this feature differ?
+  - [customer] Which user needs, pain points and adoption barriers does this feature touch?
+  - [risk] How could this feature fail to reach the objective, and which experiment tests the biggest risk first?
+
+Sources (research may use only these):
+  S07-A1  Android Developers (Google): Build an offline-first app | App architecture | Android Developers
+        https://developer.android.com/topic/architecture/data-layer/offline-first  (accessed 2026-12-17)  content sha256 9599bc455b484b12…
+        licence: CC BY 2.5 (https://creativecommons.org/licenses/by/2.5/)
+        credit: Android Developers (Google), licensed under CC BY 2.5.
+  S07-M1  MDN Web Docs (Mozilla): Offline and background operation - Progressive web apps | MDN
+        https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Offline_and_background_operation  (accessed 2026-12-17)  content sha256 916330870eb4b1f3…
+        caveat: General progressive-web-app guidance illustrated with an email example; not field inspections.
+        licence: CC BY-SA 2.5 or later (https://creativecommons.org/licenses/by-sa/2.5/); share-alike: this excerpt stays under the same licence
+        credit: Mozilla Contributors, MDN Web Docs, licensed under CC BY-SA 2.5.
+  S07-W1  web.dev (Google): Offline UX design guidelines | web.dev
+        https://web.dev/articles/offline-ux-design-guidelines  (accessed 2026-12-17)  content sha256 522192418a8eebe9…
+        licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+        credit: Mustafa Kurtuldu and Thomas Steiner, web.dev (Google), licensed under CC BY 4.0.
+  S07-F1  US Federal Communications Commission: 5G Fund | Federal Communications Commission
+        https://www.fcc.gov/5g-fund  (accessed 2026-12-19)  content sha256 26ff0c7cb3088354…
+        caveat: US rural 5G coverage policy; gives no figure on how often field inspectors lack connectivity.
+        licence: Public domain (US federal government work)
+
+Out of scope: a go/no-go verdict; live company data; running real A/B tests; any source not listed below; personal or confidential data
+Budget: 12 model calls · 600s active time · $1.0 reported cost · 1 revision per section
+Data leaving this machine: the synthetic scenario text, the approved excerpts above and the agents' draft sections, sent to Anthropic through the Claude Code CLI
+
+sha256 5f5324202452f7d1f47da4fcb7232289aaab73a675b059796ad5232446dc7134
+
+
+GATE 1 · RESEARCH PLAN APPROVAL · run r-20261220-050043-7acb
+Mode: LIVE  ·  Model: haiku
+Scenario: S08 Free-shipping threshold banner
+Feature: Add a free-shipping threshold progress banner to an existing grocery delivery app.
+Business objective: Raise average order value and reduce cart abandonment caused by delivery costs.
+
+Research questions:
+  - [market] What alternatives already address this objective, and how could this feature differ?
+  - [customer] Which user needs, pain points and adoption barriers does this feature touch?
+  - [risk] How could this feature fail to reach the objective, and which experiment tests the biggest risk first?
+
+Sources (research may use only these):
+  S08-N1  Nielsen Norman Group: How to Display Taxes, Fees, and Shipping Charges on Ecommerce Sites - NN/G
+        https://www.nngroup.com/articles/ecommerce-taxes-fees/  (accessed 2026-12-17)  content sha256 edd1be8acf3495b9…
+        licence: Quotation permitted with proper citation and a link to the original (NN/g terms)
+        credit: Kim Flaherty, Nielsen Norman Group, 2018-09-16.
+  S08-U1  US Census Bureau: Monthly Retail Trade - Quarterly Retail E-Commerce Sales Report
+        https://www.census.gov/retail/ecommerce.html  (accessed 2026-12-17)  content sha256 d38bab0a36c0bb00…
+        caveat: All US retail e-commerce, Q3 2026 against Q3 2025; indirect evidence, not grocery-specific.
+        licence: Public domain (US federal government work)
+  S08-N2  Nielsen Norman Group: Communicating Ecommerce Discounts and Promotions - NN/G
+        https://www.nngroup.com/articles/communicating-discounts/  (accessed 2026-12-19)  content sha256 889c538c0338ca90…
+        caveat: General e-commerce usability research (qualitative); not grocery-specific and no effect size.
+        licence: Quotation permitted with proper citation and a link to the original (NN/g terms)
+        credit: Kim Flaherty, Nielsen Norman Group, 2019-03-10.
+  S08-A1  USDA Economic Research Service: Eating and Health Module (ATUS) - Summary Findings | Economic Research Service
+        https://www.ers.usda.gov/data-products/eating-and-health-module-atus/summary-findings  (accessed 2026-12-19)  content sha256 eef84d93b761b6e5…
+        caveat: Among US individuals who do some of their household's grocery shopping; measures online grocery buying, not the effect of delivery fees or banners.
+        licence: Public domain (US federal government work)
+
+Out of scope: a go/no-go verdict; live company data; running real A/B tests; any source not listed below; personal or confidential data
+Budget: 12 model calls · 600s active time · $1.0 reported cost · 1 revision per section
+Data leaving this machine: the synthetic scenario text, the approved excerpts above and the agents' draft sections, sent to Anthropic through the Claude Code CLI
+
+sha256 3fc5741492c2af924d0db9e245610cc52266120079181b08a49ce0b08e44f099

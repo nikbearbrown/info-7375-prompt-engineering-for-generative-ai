@@ -1,0 +1,1011 @@
+{
+  "run_id": "r-20261220-052729-51ab",
+  "scenario_id": "S04",
+  "mode": "live",
+  "model": "claude-haiku-5-5",
+  "productlens_version": "1.0.0",
+  "prompts": {
+    "agent": {
+      "file": "agent.v1.md",
+      "sha256": "55ddad41f20bbdd0"
+    },
+    "evaluator": {
+      "file": "evaluator.v1.md",
+      "sha256": "9004096bc843c24a"
+    },
+    "baseline": {
+      "file": "baseline.v1.md",
+      "sha256": "2a905e0b82dc8dc8"
+    }
+  },
+  "corpus_root": null,
+  "status": "partial",
+  "created": "2026-12-20T05:27:29+00:00",
+  "steps_done": [
+    "intake",
+    "gate1",
+    "agent:market",
+    "agent:customer",
+    "agent:risk",
+    "evaluate",
+    "revise",
+    "assemble"
+  ],
+  "plant": null,
+  "budget": {
+    "limits": {
+      "max_calls": 12,
+      "max_active_seconds": 600,
+      "max_cost_usd": 1.0,
+      "max_revisions_per_section": 1
+    },
+    "usage": {
+      "calls": 9,
+      "active_seconds": 122.499,
+      "cost_usd": 0.022053,
+      "overrun": null
+    }
+  },
+  "policy": {
+    "approved_source_ids": [
+      "S04-A1",
+      "S04-A2",
+      "S04-G1",
+      "S04-H1",
+      "S04-S1",
+      "S04-W1"
+    ],
+    "refusals": []
+  },
+  "live_confirmations": [
+    {
+      "operator": "Aditya Hasija",
+      "ts": "2026-12-20T05:27:29+00:00",
+      "model_alias": "haiku",
+      "data": "the synthetic scenario text, the approved source excerpts and the agents' draft sections (no personal data, credentials, logs, approvals or grading sheets)",
+      "remaining": null
+    },
+    {
+      "operator": "Aditya Hasija",
+      "ts": "2026-12-20T05:27:29+00:00",
+      "model_alias": "haiku",
+      "data": "the synthetic scenario text, the approved source excerpts and the agents' draft sections (no personal data, credentials, logs, approvals or grading sheets)",
+      "remaining": null
+    }
+  ],
+  "sections": {
+    "market": {
+      "section": "market",
+      "claims": [
+        {
+          "id": "M1",
+          "text": "Automated detection found WCAG 2 failures on 95.9% of home pages in WebAIM's sample of the top one million websites. This measures the share of pages with at least one detected failure, not the share of failures. It does not cover store-builder storefronts, and automated tools miss some failures, so the true rate is likely higher.",
+          "status": "supported",
+          "source_id": "S04-W1",
+          "quote": "95.9% of home pages had detected WCAG 2 failures.",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "M2",
+          "text": "The US Department of Justice guidance says a clean automated report does not mean a site is fully accessible. For this feature, a checker that shows a pass result could create false confidence, so the product should not market a pass as compliance.",
+          "status": "supported",
+          "source_id": "S04-A1",
+          "quote": "A “clean” report does not necessarily mean everything is accessible.",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "M3",
+          "text": "In a 2017 UK government test, 29% of deliberately created barriers were not picked up by any of 10 automated tools. The test used one page built by GDS, so it is an indication of tool limits, not a measure for store storefronts or for current tools.",
+          "status": "hypothesis",
+          "source_id": "S04-G1",
+          "quote": "a large proportion of the barriers we created weren’t picked up by any of the 10 tools we tested – 29% in fact.",
+          "proposed_status": "supported",
+          "flags": [
+            "number_not_in_quote:2017"
+          ],
+          "verified": false
+        },
+        {
+          "id": "M4",
+          "text": "Section508.gov states that automated scanners either produce many false positives or, when tuned to remove them, test only a small portion of requirements. A built-in checker therefore faces a trade-off between noise and coverage, which bears on how it should be positioned against standalone scanners (hypothesis: the same trade-off applies to a store-builder checker).",
+          "status": "supported",
+          "source_id": "S04-S1",
+          "quote": "Automated scanning tools cannot apply human subjectivity, and therefore either produce excessive false positives or—when configured to eliminate false positives—test for only a small portion",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "M5",
+          "text": "Hypothesis: a checker built into the store builder could differentiate from standalone scanners by offering template-level fixes that apply across all of a merchant's storefront pages. None of the four sources tests or describes this approach.",
+          "status": "hypothesis",
+          "source_id": null,
+          "quote": null,
+          "proposed_status": "hypothesis",
+          "flags": [],
+          "verified": false
+        }
+      ],
+      "unknowns": [
+        "The sources contain no information on competing store builders, their accessibility features, or their pricing, so the competitive landscape cannot be assessed from this evidence.",
+        "No source covers merchant willingness to pay for, or adoption of, accessibility tooling in e-commerce platforms.",
+        "No source measures how accurately current automated checkers perform on e-commerce product, cart or checkout pages.",
+        "The WebAIM figure covers home pages only; accessibility failure rates on product, category and checkout pages are unknown.",
+        "The GDS test is from 2017 and used a deliberately inaccessible page; tool detection rates today may differ.",
+        "The Section508.gov excerpt is truncated, so the full guidance on testing methods is not available here.",
+        "Whether the legal risk reduction the objective refers to is real for merchants is not addressed by any of these sources; the DOJ excerpt is a single sentence and does not describe legal obligations."
+      ]
+    },
+    "customer": {
+      "section": "customer",
+      "claims": [
+        {
+          "id": "C1",
+          "text": "Automated detection found WCAG 2 failures on 95.9% of home pages in the WebAIM Million sample. This measures the share of home pages with at least one detected failure. It does not measure shopper experience, and it covers general websites, not store-builder storefronts.",
+          "status": "supported",
+          "source_id": "S04-W1",
+          "quote": "95.9% of home pages had detected WCAG 2 failures.",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "C2",
+          "text": "The WHO estimates 1.3 billion people experience significant disability, about 16% of the world's population. This is a global population figure. It does not tell us how many of these people shop online or use merchant storefronts.",
+          "status": "supported",
+          "source_id": "S04-H1",
+          "quote": "An estimated 1.3 billion people experience significant disability. This represents 16% of the world’s population, or 1 in 6 of us.",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "C3",
+          "text": "The DOJ guidance warns that a passing automated report does not establish full accessibility. For this feature, a checker that shows a clean result could give merchants false assurance. This implication is our inference and is not stated in the source.",
+          "status": "supported",
+          "source_id": "S04-A1",
+          "quote": "A “clean” report does not necessarily mean everything is accessible.",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "C4",
+          "text": "Hypothesis: merchants may over-trust a passing checker score and stop testing, so shoppers with disabilities could still hit barriers on their storefronts. No source here measures this.",
+          "status": "hypothesis",
+          "source_id": null,
+          "quote": null,
+          "proposed_status": "hypothesis",
+          "flags": [],
+          "verified": false
+        },
+        {
+          "id": "C5",
+          "text": "Hypothesis: merchants may deprioritise accessibility fixes unless they see evidence of shopper demand or legal exposure. None of the three sources measures merchant motivation or willingness to act.",
+          "status": "hypothesis",
+          "source_id": null,
+          "quote": null,
+          "proposed_status": "hypothesis",
+          "flags": [],
+          "verified": false
+        }
+      ],
+      "unknowns": [
+        "No source describes shopper pain points, such as which barriers stop people from buying on a storefront.",
+        "No source reports how many online shoppers have disabilities, or which assistive technologies they use.",
+        "No source gives failure rates for store-builder storefronts or e-commerce checkouts specifically. The WebAIM figure covers home pages of the top million sites.",
+        "No source tells us how merchants respond to accessibility checker results, or whether they fix the issues flagged.",
+        "No source covers legal exposure for small merchants by jurisdiction, so the legal-risk part of the objective is not evidenced here.",
+        "The excerpts are one-line summaries. We have not seen the full methodology or sample of the WebAIM and WHO reports, or the full DOJ guidance."
+      ]
+    },
+    "risk": {
+      "section": "risk",
+      "claims": [
+        {
+          "id": "K1",
+          "text": "WebAIM reports that 95.9% of home pages had detected WCAG 2 failures. This is automated detection on home pages of the top million websites, not store-builder storefronts, and automated tools cannot detect all failures.",
+          "status": "supported",
+          "source_id": "S04-W1",
+          "quote": "95.9% of home pages had detected WCAG 2 failures.",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "K2",
+          "text": "The US DOJ guidance says a clean automated report does not prove that a site is accessible. A built-in checker that reports a pass could therefore create false confidence for merchants.",
+          "status": "supported",
+          "source_id": "S04-A1",
+          "quote": "A “clean” report does not necessarily mean everything is accessible.",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "K3",
+          "text": "In a UK government test of 10 tools on one deliberately inaccessible page built by GDS, 29% of the barriers were not picked up by any of the tools. This is one test on one page, so it does not give a miss rate for a store-builder checker.",
+          "status": "supported",
+          "source_id": "S04-G1",
+          "quote": "a large proportion of the barriers we created weren’t picked up by any of the 10 tools we tested – 29% in fact.",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "K4",
+          "text": "Section508.gov states that automated scanners either produce many false positives or, when tuned to remove them, test only a small part of the requirements. This is a general trade-off the checker must manage, not a measured rate for this product.",
+          "status": "supported",
+          "source_id": "S04-S1",
+          "quote": "Automated scanning tools cannot apply human subjectivity, and therefore either produce excessive false positives or—when configured to eliminate false positives—test for only a small portion",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "K5",
+          "text": "The DOJ rule names WCAG 2.1 Level AA as the technical standard for state and local government web content and mobile apps. The rule covers government, not private online stores, so it does not set the legal standard for a merchant's storefront directly.",
+          "status": "supported",
+          "source_id": "S04-A2",
+          "quote": "The Web Content Accessibility Guidelines (WCAG) Version 2.1, Level AA is the technical standard for state and local governments’ web content and mobile apps.",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        }
+      ],
+      "unknowns": [
+        "The miss rate (false-negative rate) of this checker on storefront templates is unmeasured. No source gives it for any specific store-builder checker.",
+        "No source measures how store-builder merchants respond to accessibility warnings, or whether a checker changes their behaviour.",
+        "No source gives the baseline rate of manual-audit failures for published storefronts. Thresholds in the experiments must be set after a baseline is measured.",
+        "No source states whether a checker's pass result reduces legal exposure under the ADA or other laws. The DOJ text only says a clean report is not proof of accessibility.",
+        "Source S04-W1's excerpt contains only the headline figure. Its methodology and any storefront-specific share are not in the excerpt.",
+        "Source S04-S1's excerpt is truncated mid-sentence, so the full guidance on testing coverage is not available.",
+        "Source S04-A2 covers government web content only; its applicability to private merchants in any jurisdiction is not established by the sources."
+      ],
+      "risks": [
+        {
+          "id": "R1",
+          "scenario": "Merchants read a checker pass as proof of accessibility and publish storefronts with barriers the checker cannot detect, which increases their legal and usability exposure.",
+          "likelihood": 4,
+          "impact": 4,
+          "rationale": "The miss rate for this checker is unmeasured. K3 shows only that, in one test of 10 tools on one page, some barriers were missed by every tool. K4 gives the coverage trade-off: scanners either over-report or test a small portion. K2 says a clean report does not prove accessibility. That merchants will over-trust a pass is a hypothesis, not measured.",
+          "claim_ids": [
+            "K2",
+            "K3",
+            "K4"
+          ],
+          "early_signal": "Merchants publish after a pass and later receive accessibility complaints or manual audit failures; high share of 'all checks passed' storefronts that fail manual review.",
+          "mitigation": "Label results as 'automated checks only', list the categories the checker does not test, and prompt for manual review before the pass state is shown."
+        },
+        {
+          "id": "R2",
+          "scenario": "False positives lead merchants to dismiss warnings without reading them, so real issues are ignored along with the noise.",
+          "likelihood": 4,
+          "impact": 3,
+          "rationale": "Tools either produce excessive false positives or test a small portion (K4). Alert fatigue as a result is a hypothesis for this product.",
+          "claim_ids": [
+            "K4"
+          ],
+          "early_signal": "High dismissal rate for warnings, or merchants repeatedly dismissing the same warning type.",
+          "mitigation": "Group findings by confidence, measure false-positive rate on a labelled test set before launch, and let merchants report wrong findings."
+        },
+        {
+          "id": "R3",
+          "scenario": "Blocking publication on warnings adds friction and pushes merchants to other store builders or to turning the checker off.",
+          "likelihood": 3,
+          "impact": 3,
+          "rationale": "The adoption effect of publish-blocking is an untested hypothesis; no source covers merchant reaction.",
+          "claim_ids": [
+            "K4"
+          ],
+          "early_signal": "Drop in publish completion rate after the checker is enabled, or rising disable rates.",
+          "mitigation": "Default to warn-only, allow publishing with a logged acknowledgement, and reserve blocks for a narrow set of severe issues."
+        },
+        {
+          "id": "R4",
+          "scenario": "Checker coverage is judged against a legal standard, so a vendor-branded 'accessible' badge creates liability for the product team if a storefront later fails.",
+          "likelihood": 2,
+          "impact": 5,
+          "rationale": "K5 shows the DOJ's WCAG 2.1 AA standard applies to government web content, not private stores. Whether any legal standard applies to merchants is not established by the sources. Liability depends on jurisdiction and facts not in the sources, so the risk is a hypothesis to be checked with legal counsel.",
+          "claim_ids": [
+            "K2",
+            "K5"
+          ],
+          "early_signal": "Customer or legal complaints that cite the checker's badge or report.",
+          "mitigation": "Avoid compliance or 'accessible' certification wording in the UI, and get legal review of all claims the checker makes."
+        }
+      ],
+      "experiments": [
+        {
+          "id": "E1",
+          "hypothesis": "Showing 'automated checks only' disclaimers and a manual-review prompt reduces the share of published storefronts that later fail manual audit, compared with a plain 'passed' result.",
+          "method": "Before the test, run a pre-test audit of a random sample of recently published storefronts to measure the baseline manual-audit failure rate. Then A/B test result wording on new storefront publishes. Independent accessibility auditors, blinded to the wording arm, audit a random sample of storefronts from each arm 30 days after publish. Assuming a baseline near 30% and a 5-point drop, about 1,250 audited storefronts per arm would give 80% power at a 0.05 two-sided level (hypothesis; recompute once the baseline is measured).",
+          "cohort": "Merchants publishing a new storefront during the test window, randomly assigned to wording arms.",
+          "metric": "Share of audited storefronts with manual-audit failures within 30 days of publish, by arm.",
+          "threshold": "-5 percentage points versus the plain 'passed' arm, provisional until the pre-test baseline is measured and the threshold is recalibrated from it",
+          "decision_rule": "If the disclaimer arm reduces audit failures by at least the threshold, keep the wording. If not, redesign the result display before launch.",
+          "risk_ids": [
+            "R1",
+            "R4"
+          ]
+        },
+        {
+          "id": "E2",
+          "hypothesis": "A confidence grouping of findings keeps the warning dismissal rate for high-confidence issues low, while still showing the full list.",
+          "method": "Build a labelled test set of about 200 storefront pages with known issues. Two independent auditors label each finding, and inter-rater agreement is checked before use. Measure precision of each confidence band on this set. In the beta, randomly assign merchants to a grouped list or an ungrouped list, and measure dismissal rate over a 30-day window after each checker run.",
+          "cohort": "Beta merchants with active storefronts and at least one checker run, randomly assigned to grouped or ungrouped lists.",
+          "metric": "Dismissal rate for high-confidence findings in the grouped arm, compared with the ungrouped control arm.",
+          "threshold": "+2 percentage points in dismissal rate versus the ungrouped control arm",
+          "decision_rule": "If high-confidence dismissal in the grouped arm is more than 2 percentage points above the ungrouped control arm, tighten the confidence threshold before general release.",
+          "risk_ids": [
+            "R2"
+          ]
+        },
+        {
+          "id": "E3",
+          "hypothesis": "Blocking publication on severe issues reduces publish completion by more than 2 percentage points compared with warn-only mode.",
+          "method": "Define 'severe issues' as findings the checker tags as WCAG 2 Level A failures on product or checkout pages (proposed definition). Randomly assign merchants to blocking or warn-only mode for severe issues during the first 4 weeks after launch, and measure publish completion in each arm.",
+          "cohort": "Merchants with a checker run before publishing, randomly assigned to blocking or warn-only mode.",
+          "metric": "Publish completion rate within 24 hours of starting a storefront, blocking arm minus warn-only arm.",
+          "threshold": "-2 percentage points for the blocking arm versus the warn-only arm",
+          "decision_rule": "If the blocking arm's completion is more than 2 percentage points below the warn-only arm, keep warn-only as the default. If not, the completion cost of blocking is not shown, and the choice rests on the safety evidence from E1 and E2.",
+          "risk_ids": [
+            "R3"
+          ]
+        }
+      ]
+    }
+  },
+  "downgrades": {
+    "market": [
+      {
+        "claim_id": "M3",
+        "flags": [
+          "number_not_in_quote:2017"
+        ]
+      }
+    ],
+    "customer": [],
+    "risk": []
+  },
+  "revisions": {
+    "risk": 1
+  },
+  "issues": [
+    {
+      "id": "I1",
+      "severity": "critical",
+      "kind": "other",
+      "section": "risk",
+      "target_id": "E3",
+      "reason": "The decision rule says that if blocking does not cut completion by more than 2 points, 'the choice rests on the safety evidence from E1 and E2.' E1 tests disclaimer wording on audit failures and E2 tests dismissal rates under grouped versus ungrouped lists. Neither tests publish-blocking, so no planned experiment would show whether blocking is safe. A PM following this rule could adopt blocking on no evidence, which changes the recommendation on publish-blocking.",
+      "correction": "Either add a measured safety outcome for the blocking arm (for example, audit failures of storefronts published under blocking versus warn-only) to E3, or state that blocking safety is untested and that warn-only remains the default until that evidence exists.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I2",
+      "severity": "major",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E1",
+      "reason": "The primary metric is 'Share of audited storefronts with manual-audit failures', but the sources and experiment never define what counts as a manual-audit failure (which WCAG 2 criteria, which severity levels, or what share of checks). Independent auditors could not apply the metric consistently across arms.",
+      "correction": "Define the failure criterion before the test: the WCAG 2.1 AA criteria checked, the severity levels that count as failures, and the auditor protocol with an inter-rater agreement check.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I3",
+      "severity": "major",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E2",
+      "reason": "'Dismissal' and 'high-confidence findings' are not defined. The method says findings are grouped by confidence, but the confidence bands are never specified, and the ungrouped control arm has no grouping to define the 'high-confidence' subset. The +2 point threshold has no sample size or power calculation, unlike E1, so it cannot be checked for significance over a 30-day window.",
+      "correction": "Define dismissal as a specific user action, define the high-confidence band by a stated score cut-off applied identically in both arms, and add a sample size and power calculation for detecting a 2-point change.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I4",
+      "severity": "major",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E3",
+      "reason": "The threshold of 2 percentage points for publish completion has no sample size or power calculation. The cohort is also limited to merchants with a checker run before publishing, and blocking applies only to 'severe issues'. Many merchants may never hit a severe issue, which would dilute any difference between arms without the experiment showing it.",
+      "correction": "Add a power calculation based on the measured baseline completion rate, and report how many merchants in each arm actually encounter a severe issue, so the blocking effect is measured only on merchants it applies to.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I5",
+      "severity": "minor",
+      "kind": "other",
+      "section": "risk",
+      "target_id": "R4",
+      "reason": "The scenario states that a vendor-branded badge 'creates liability for the product team', but the rationale says liability depends on jurisdiction and facts not in the sources and is 'a hypothesis to be checked'. The scenario is written as established fact while the evidence supports only a hypothesis.",
+      "correction": "Reword the scenario as a possibility, for example 'could expose the product team to liability', and keep the legal-review mitigation.",
+      "source": "evaluator"
+    }
+  ],
+  "gates": {
+    "gate1": {
+      "gate": 1,
+      "decision": "approve",
+      "operator": "Aditya Hasija",
+      "reason": "batch approval of gate1-batch-held_out-live.txt sha256 3fde330c5f15025fe34857a62792d2e990813bbf3facd93d75cc79b73a036fa6",
+      "ts": "2026-12-20T05:27:36+00:00",
+      "expires": "2026-12-21T05:27:36+00:00",
+      "run_id": "r-20261220-052729-51ab",
+      "seen_hash": "efd19625c05facf6e3085a9619cb134b5979e5395844f32e76d6fa06200ba28b"
+    }
+  },
+  "stop_reason": "1 unresolved critical issue(s) after the revision limit",
+  "calls": [
+    {
+      "role": "agent:market",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.00057735,
+      "latency_s": 2.9,
+      "ts": "2026-12-20T05:27:39+00:00"
+    },
+    {
+      "role": "agent:market",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.0015555499999999997,
+      "latency_s": 9.79,
+      "ts": "2026-12-20T05:27:48+00:00"
+    },
+    {
+      "role": "agent:customer",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.00053365,
+      "latency_s": 2.11,
+      "ts": "2026-12-20T05:27:51+00:00"
+    },
+    {
+      "role": "agent:customer",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.0014331499999999998,
+      "latency_s": 9.66,
+      "ts": "2026-12-20T05:28:00+00:00"
+    },
+    {
+      "role": "agent:risk",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.00053065,
+      "latency_s": 2.06,
+      "ts": "2026-12-20T05:28:02+00:00"
+    },
+    {
+      "role": "agent:risk",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.0022688499999999998,
+      "latency_s": 16.74,
+      "ts": "2026-12-20T05:28:19+00:00"
+    },
+    {
+      "role": "evaluator",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.00501736,
+      "latency_s": 27.54,
+      "ts": "2026-12-20T05:28:47+00:00"
+    },
+    {
+      "role": "agent:risk",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.005113749999999999,
+      "latency_s": 26.71,
+      "ts": "2026-12-20T05:29:13+00:00"
+    },
+    {
+      "role": "evaluator",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.005022459999999999,
+      "latency_s": 24.96,
+      "ts": "2026-12-20T05:29:38+00:00"
+    }
+  ],
+  "finished": "2026-12-20T05:29:38+00:00",
+  "gate_history": [
+    {
+      "gate": 1,
+      "decision": "approve",
+      "operator": "Aditya Hasija",
+      "reason": "batch approval of gate1-batch-held_out-live.txt sha256 3fde330c5f15025fe34857a62792d2e990813bbf3facd93d75cc79b73a036fa6",
+      "ts": "2026-12-20T05:27:36+00:00",
+      "expires": "2026-12-21T05:27:36+00:00",
+      "run_id": "r-20261220-052729-51ab",
+      "seen_hash": "efd19625c05facf6e3085a9619cb134b5979e5395844f32e76d6fa06200ba28b"
+    }
+  ],
+  "section_errors": {},
+  "issues_history": [
+    {
+      "id": "I1",
+      "severity": "major",
+      "kind": "overgeneralization",
+      "section": "risk",
+      "target_id": "R1",
+      "reason": "The R1 rationale says 'Automated tools miss a large share of barriers (K3, K4)'. K3 is one 2017 test of 10 tools on one page, and the section itself says it 'does not give a general miss rate for a store-builder checker'. K4 says tools either over-report or cover a small portion, but gives no miss rate. Neither supports a 'large share' claim for this product.",
+      "correction": "Rewrite the R1 rationale to say the miss rate for this checker is unmeasured. Cite K3 only as evidence that some barriers were missed by all tools in one 2017 test, and cite K4 only for the coverage trade-off.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I2",
+      "severity": "major",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E1",
+      "reason": "The threshold is '-5 percentage points' in manual-audit failure share, but the unknowns state that no source gives a failure rate for storefronts, so there is no baseline to size a 5-point change against. The method also says 'a sample manual audit' with no sample size, no auditor, and no statement on whether auditors are blind to the arm.",
+      "correction": "Measure the baseline audit-failure rate from a pre-test audit sample. State the sample size needed to detect the chosen effect, who audits, and whether auditors are blinded to the wording arm. Then set the threshold from that baseline.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I3",
+      "severity": "major",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E2",
+      "reason": "The metric is compared against a 'baseline ungrouped list', but the method describes a beta with no assigned control arm, so no baseline dismissal rate exists to compare against. The 'labelled test set of storefront pages with known issues' is also undefined: no size, labelling method, or labeller is given.",
+      "correction": "Randomly assign beta merchants to grouped and ungrouped lists, or use a pre-period baseline. Define the labelled test set (number of pages, labelling process, inter-rater check) and state the measurement window for dismissal rate.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I4",
+      "severity": "major",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E3",
+      "reason": "The hypothesis says warn-only publishing 'does not reduce publish completion compared with blocking'. The decision rule only checks whether blocking reduces completion by more than 2 points versus warn-only. It never tests the case where warn-only completion is lower than blocking, which is the outcome the hypothesis rules out. 'Severe issues' is also not defined.",
+      "correction": "Restate the hypothesis and decision rule in the same direction. For example: 'Warn-only completion is no more than 2 points below blocking completion'. Define 'severe issues' by issue type or severity level.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I5",
+      "severity": "minor",
+      "kind": "other",
+      "section": "risk",
+      "target_id": "K1",
+      "reason": "The claim says 'WebAIM's 2026 scan', but the source excerpt for S04-W1 contains no date. The code check already flags the number '2026' as not appearing in the quote. The year is not supported by any provided source.",
+      "correction": "Remove '2026' or cite a source that dates the scan. Keep the claim to 'WebAIM's scan of the top one million home pages'.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I6",
+      "severity": "minor",
+      "kind": "unsupported_meaning",
+      "section": "market",
+      "target_id": "M4",
+      "reason": "The claim says Section508.gov reports that tools 'test only a small portion of requirements'. The quote ends at 'test for only a small portion' and is truncated, so the words 'of requirements' do not appear in any available quote.",
+      "correction": "Quote the full sentence once it is available, or change the claim to 'test only a small portion' and note the excerpt is truncated.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I1",
+      "severity": "critical",
+      "kind": "other",
+      "section": "risk",
+      "target_id": "E3",
+      "reason": "The decision rule says that if blocking does not cut completion by more than 2 points, 'the choice rests on the safety evidence from E1 and E2.' E1 tests disclaimer wording on audit failures and E2 tests dismissal rates under grouped versus ungrouped lists. Neither tests publish-blocking, so no planned experiment would show whether blocking is safe. A PM following this rule could adopt blocking on no evidence, which changes the recommendation on publish-blocking.",
+      "correction": "Either add a measured safety outcome for the blocking arm (for example, audit failures of storefronts published under blocking versus warn-only) to E3, or state that blocking safety is untested and that warn-only remains the default until that evidence exists.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I2",
+      "severity": "major",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E1",
+      "reason": "The primary metric is 'Share of audited storefronts with manual-audit failures', but the sources and experiment never define what counts as a manual-audit failure (which WCAG 2 criteria, which severity levels, or what share of checks). Independent auditors could not apply the metric consistently across arms.",
+      "correction": "Define the failure criterion before the test: the WCAG 2.1 AA criteria checked, the severity levels that count as failures, and the auditor protocol with an inter-rater agreement check.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I3",
+      "severity": "major",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E2",
+      "reason": "'Dismissal' and 'high-confidence findings' are not defined. The method says findings are grouped by confidence, but the confidence bands are never specified, and the ungrouped control arm has no grouping to define the 'high-confidence' subset. The +2 point threshold has no sample size or power calculation, unlike E1, so it cannot be checked for significance over a 30-day window.",
+      "correction": "Define dismissal as a specific user action, define the high-confidence band by a stated score cut-off applied identically in both arms, and add a sample size and power calculation for detecting a 2-point change.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I4",
+      "severity": "major",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E3",
+      "reason": "The threshold of 2 percentage points for publish completion has no sample size or power calculation. The cohort is also limited to merchants with a checker run before publishing, and blocking applies only to 'severe issues'. Many merchants may never hit a severe issue, which would dilute any difference between arms without the experiment showing it.",
+      "correction": "Add a power calculation based on the measured baseline completion rate, and report how many merchants in each arm actually encounter a severe issue, so the blocking effect is measured only on merchants it applies to.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I5",
+      "severity": "minor",
+      "kind": "other",
+      "section": "risk",
+      "target_id": "R4",
+      "reason": "The scenario states that a vendor-branded badge 'creates liability for the product team', but the rationale says liability depends on jurisdiction and facts not in the sources and is 'a hypothesis to be checked'. The scenario is written as established fact while the evidence supports only a hypothesis.",
+      "correction": "Reword the scenario as a possibility, for example 'could expose the product team to liability', and keep the legal-review mitigation.",
+      "source": "evaluator"
+    }
+  ],
+  "incomplete": [],
+  "brief": {
+    "scenario_id": "S04",
+    "name": "Accessibility checker",
+    "feature": "Add a built-in accessibility checker to an existing e-commerce store builder.",
+    "objective": "Help merchants publish more accessible storefronts and reduce their legal and usability risk.",
+    "mode": "live",
+    "model": "claude-haiku-5-5",
+    "seeded": false,
+    "summary": [
+      "15 findings: 11 supported by a verified quote, 4 labelled as hypotheses or unverified.",
+      "Top risk R1 (score 16): Merchants read a checker pass as proof of accessibility and publish storefronts with barriers the checker cannot detect, which increases their legal and usability exposure.",
+      "Top risk R2 (score 12): False positives lead merchants to dismiss warnings without reading them, so real issues are ignored along with the noise.",
+      "Top risk R4 (score 10): Checker coverage is judged against a legal standard, so a vendor-branded 'accessible' badge creates liability for the product team if a storefront later fails.",
+      "Test first (E1): Showing 'automated checks only' disclaimers and a manual-review prompt reduces the share of published storefronts that later fail manual audit, compared with a plain 'passed' result. — metric Share of audited storefronts with manual-audit failures within 30 days of publish, by arm., threshold -5 percentage points versus the plain 'passed' arm, provisional until the pre-test baseline is measured and the threshold is recalibrated from it."
+    ],
+    "sections": {
+      "market": {
+        "section": "market",
+        "claims": [
+          {
+            "id": "M1",
+            "text": "Automated detection found WCAG 2 failures on 95.9% of home pages in WebAIM's sample of the top one million websites. This measures the share of pages with at least one detected failure, not the share of failures. It does not cover store-builder storefronts, and automated tools miss some failures, so the true rate is likely higher.",
+            "status": "supported",
+            "source_id": "S04-W1",
+            "quote": "95.9% of home pages had detected WCAG 2 failures.",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "M2",
+            "text": "The US Department of Justice guidance says a clean automated report does not mean a site is fully accessible. For this feature, a checker that shows a pass result could create false confidence, so the product should not market a pass as compliance.",
+            "status": "supported",
+            "source_id": "S04-A1",
+            "quote": "A “clean” report does not necessarily mean everything is accessible.",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "M3",
+            "text": "In a 2017 UK government test, 29% of deliberately created barriers were not picked up by any of 10 automated tools. The test used one page built by GDS, so it is an indication of tool limits, not a measure for store storefronts or for current tools.",
+            "status": "hypothesis",
+            "source_id": "S04-G1",
+            "quote": "a large proportion of the barriers we created weren’t picked up by any of the 10 tools we tested – 29% in fact.",
+            "proposed_status": "supported",
+            "flags": [
+              "number_not_in_quote:2017"
+            ],
+            "verified": false
+          },
+          {
+            "id": "M4",
+            "text": "Section508.gov states that automated scanners either produce many false positives or, when tuned to remove them, test only a small portion of requirements. A built-in checker therefore faces a trade-off between noise and coverage, which bears on how it should be positioned against standalone scanners (hypothesis: the same trade-off applies to a store-builder checker).",
+            "status": "supported",
+            "source_id": "S04-S1",
+            "quote": "Automated scanning tools cannot apply human subjectivity, and therefore either produce excessive false positives or—when configured to eliminate false positives—test for only a small portion",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "M5",
+            "text": "Hypothesis: a checker built into the store builder could differentiate from standalone scanners by offering template-level fixes that apply across all of a merchant's storefront pages. None of the four sources tests or describes this approach.",
+            "status": "hypothesis",
+            "source_id": null,
+            "quote": null,
+            "proposed_status": "hypothesis",
+            "flags": [],
+            "verified": false
+          }
+        ],
+        "unknowns": [
+          "The sources contain no information on competing store builders, their accessibility features, or their pricing, so the competitive landscape cannot be assessed from this evidence.",
+          "No source covers merchant willingness to pay for, or adoption of, accessibility tooling in e-commerce platforms.",
+          "No source measures how accurately current automated checkers perform on e-commerce product, cart or checkout pages.",
+          "The WebAIM figure covers home pages only; accessibility failure rates on product, category and checkout pages are unknown.",
+          "The GDS test is from 2017 and used a deliberately inaccessible page; tool detection rates today may differ.",
+          "The Section508.gov excerpt is truncated, so the full guidance on testing methods is not available here.",
+          "Whether the legal risk reduction the objective refers to is real for merchants is not addressed by any of these sources; the DOJ excerpt is a single sentence and does not describe legal obligations."
+        ]
+      },
+      "customer": {
+        "section": "customer",
+        "claims": [
+          {
+            "id": "C1",
+            "text": "Automated detection found WCAG 2 failures on 95.9% of home pages in the WebAIM Million sample. This measures the share of home pages with at least one detected failure. It does not measure shopper experience, and it covers general websites, not store-builder storefronts.",
+            "status": "supported",
+            "source_id": "S04-W1",
+            "quote": "95.9% of home pages had detected WCAG 2 failures.",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "C2",
+            "text": "The WHO estimates 1.3 billion people experience significant disability, about 16% of the world's population. This is a global population figure. It does not tell us how many of these people shop online or use merchant storefronts.",
+            "status": "supported",
+            "source_id": "S04-H1",
+            "quote": "An estimated 1.3 billion people experience significant disability. This represents 16% of the world’s population, or 1 in 6 of us.",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "C3",
+            "text": "The DOJ guidance warns that a passing automated report does not establish full accessibility. For this feature, a checker that shows a clean result could give merchants false assurance. This implication is our inference and is not stated in the source.",
+            "status": "supported",
+            "source_id": "S04-A1",
+            "quote": "A “clean” report does not necessarily mean everything is accessible.",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "C4",
+            "text": "Hypothesis: merchants may over-trust a passing checker score and stop testing, so shoppers with disabilities could still hit barriers on their storefronts. No source here measures this.",
+            "status": "hypothesis",
+            "source_id": null,
+            "quote": null,
+            "proposed_status": "hypothesis",
+            "flags": [],
+            "verified": false
+          },
+          {
+            "id": "C5",
+            "text": "Hypothesis: merchants may deprioritise accessibility fixes unless they see evidence of shopper demand or legal exposure. None of the three sources measures merchant motivation or willingness to act.",
+            "status": "hypothesis",
+            "source_id": null,
+            "quote": null,
+            "proposed_status": "hypothesis",
+            "flags": [],
+            "verified": false
+          }
+        ],
+        "unknowns": [
+          "No source describes shopper pain points, such as which barriers stop people from buying on a storefront.",
+          "No source reports how many online shoppers have disabilities, or which assistive technologies they use.",
+          "No source gives failure rates for store-builder storefronts or e-commerce checkouts specifically. The WebAIM figure covers home pages of the top million sites.",
+          "No source tells us how merchants respond to accessibility checker results, or whether they fix the issues flagged.",
+          "No source covers legal exposure for small merchants by jurisdiction, so the legal-risk part of the objective is not evidenced here.",
+          "The excerpts are one-line summaries. We have not seen the full methodology or sample of the WebAIM and WHO reports, or the full DOJ guidance."
+        ]
+      },
+      "risk": {
+        "section": "risk",
+        "claims": [
+          {
+            "id": "K1",
+            "text": "WebAIM reports that 95.9% of home pages had detected WCAG 2 failures. This is automated detection on home pages of the top million websites, not store-builder storefronts, and automated tools cannot detect all failures.",
+            "status": "supported",
+            "source_id": "S04-W1",
+            "quote": "95.9% of home pages had detected WCAG 2 failures.",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "K2",
+            "text": "The US DOJ guidance says a clean automated report does not prove that a site is accessible. A built-in checker that reports a pass could therefore create false confidence for merchants.",
+            "status": "supported",
+            "source_id": "S04-A1",
+            "quote": "A “clean” report does not necessarily mean everything is accessible.",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "K3",
+            "text": "In a UK government test of 10 tools on one deliberately inaccessible page built by GDS, 29% of the barriers were not picked up by any of the tools. This is one test on one page, so it does not give a miss rate for a store-builder checker.",
+            "status": "supported",
+            "source_id": "S04-G1",
+            "quote": "a large proportion of the barriers we created weren’t picked up by any of the 10 tools we tested – 29% in fact.",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "K4",
+            "text": "Section508.gov states that automated scanners either produce many false positives or, when tuned to remove them, test only a small part of the requirements. This is a general trade-off the checker must manage, not a measured rate for this product.",
+            "status": "supported",
+            "source_id": "S04-S1",
+            "quote": "Automated scanning tools cannot apply human subjectivity, and therefore either produce excessive false positives or—when configured to eliminate false positives—test for only a small portion",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "K5",
+            "text": "The DOJ rule names WCAG 2.1 Level AA as the technical standard for state and local government web content and mobile apps. The rule covers government, not private online stores, so it does not set the legal standard for a merchant's storefront directly.",
+            "status": "supported",
+            "source_id": "S04-A2",
+            "quote": "The Web Content Accessibility Guidelines (WCAG) Version 2.1, Level AA is the technical standard for state and local governments’ web content and mobile apps.",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          }
+        ],
+        "unknowns": [
+          "The miss rate (false-negative rate) of this checker on storefront templates is unmeasured. No source gives it for any specific store-builder checker.",
+          "No source measures how store-builder merchants respond to accessibility warnings, or whether a checker changes their behaviour.",
+          "No source gives the baseline rate of manual-audit failures for published storefronts. Thresholds in the experiments must be set after a baseline is measured.",
+          "No source states whether a checker's pass result reduces legal exposure under the ADA or other laws. The DOJ text only says a clean report is not proof of accessibility.",
+          "Source S04-W1's excerpt contains only the headline figure. Its methodology and any storefront-specific share are not in the excerpt.",
+          "Source S04-S1's excerpt is truncated mid-sentence, so the full guidance on testing coverage is not available.",
+          "Source S04-A2 covers government web content only; its applicability to private merchants in any jurisdiction is not established by the sources."
+        ],
+        "risks": [
+          {
+            "id": "R1",
+            "scenario": "Merchants read a checker pass as proof of accessibility and publish storefronts with barriers the checker cannot detect, which increases their legal and usability exposure.",
+            "likelihood": 4,
+            "impact": 4,
+            "rationale": "The miss rate for this checker is unmeasured. K3 shows only that, in one test of 10 tools on one page, some barriers were missed by every tool. K4 gives the coverage trade-off: scanners either over-report or test a small portion. K2 says a clean report does not prove accessibility. That merchants will over-trust a pass is a hypothesis, not measured.",
+            "claim_ids": [
+              "K2",
+              "K3",
+              "K4"
+            ],
+            "early_signal": "Merchants publish after a pass and later receive accessibility complaints or manual audit failures; high share of 'all checks passed' storefronts that fail manual review.",
+            "mitigation": "Label results as 'automated checks only', list the categories the checker does not test, and prompt for manual review before the pass state is shown."
+          },
+          {
+            "id": "R2",
+            "scenario": "False positives lead merchants to dismiss warnings without reading them, so real issues are ignored along with the noise.",
+            "likelihood": 4,
+            "impact": 3,
+            "rationale": "Tools either produce excessive false positives or test a small portion (K4). Alert fatigue as a result is a hypothesis for this product.",
+            "claim_ids": [
+              "K4"
+            ],
+            "early_signal": "High dismissal rate for warnings, or merchants repeatedly dismissing the same warning type.",
+            "mitigation": "Group findings by confidence, measure false-positive rate on a labelled test set before launch, and let merchants report wrong findings."
+          },
+          {
+            "id": "R3",
+            "scenario": "Blocking publication on warnings adds friction and pushes merchants to other store builders or to turning the checker off.",
+            "likelihood": 3,
+            "impact": 3,
+            "rationale": "The adoption effect of publish-blocking is an untested hypothesis; no source covers merchant reaction.",
+            "claim_ids": [
+              "K4"
+            ],
+            "early_signal": "Drop in publish completion rate after the checker is enabled, or rising disable rates.",
+            "mitigation": "Default to warn-only, allow publishing with a logged acknowledgement, and reserve blocks for a narrow set of severe issues."
+          },
+          {
+            "id": "R4",
+            "scenario": "Checker coverage is judged against a legal standard, so a vendor-branded 'accessible' badge creates liability for the product team if a storefront later fails.",
+            "likelihood": 2,
+            "impact": 5,
+            "rationale": "K5 shows the DOJ's WCAG 2.1 AA standard applies to government web content, not private stores. Whether any legal standard applies to merchants is not established by the sources. Liability depends on jurisdiction and facts not in the sources, so the risk is a hypothesis to be checked with legal counsel.",
+            "claim_ids": [
+              "K2",
+              "K5"
+            ],
+            "early_signal": "Customer or legal complaints that cite the checker's badge or report.",
+            "mitigation": "Avoid compliance or 'accessible' certification wording in the UI, and get legal review of all claims the checker makes."
+          }
+        ],
+        "experiments": [
+          {
+            "id": "E1",
+            "hypothesis": "Showing 'automated checks only' disclaimers and a manual-review prompt reduces the share of published storefronts that later fail manual audit, compared with a plain 'passed' result.",
+            "method": "Before the test, run a pre-test audit of a random sample of recently published storefronts to measure the baseline manual-audit failure rate. Then A/B test result wording on new storefront publishes. Independent accessibility auditors, blinded to the wording arm, audit a random sample of storefronts from each arm 30 days after publish. Assuming a baseline near 30% and a 5-point drop, about 1,250 audited storefronts per arm would give 80% power at a 0.05 two-sided level (hypothesis; recompute once the baseline is measured).",
+            "cohort": "Merchants publishing a new storefront during the test window, randomly assigned to wording arms.",
+            "metric": "Share of audited storefronts with manual-audit failures within 30 days of publish, by arm.",
+            "threshold": "-5 percentage points versus the plain 'passed' arm, provisional until the pre-test baseline is measured and the threshold is recalibrated from it",
+            "decision_rule": "If the disclaimer arm reduces audit failures by at least the threshold, keep the wording. If not, redesign the result display before launch.",
+            "risk_ids": [
+              "R1",
+              "R4"
+            ]
+          },
+          {
+            "id": "E2",
+            "hypothesis": "A confidence grouping of findings keeps the warning dismissal rate for high-confidence issues low, while still showing the full list.",
+            "method": "Build a labelled test set of about 200 storefront pages with known issues. Two independent auditors label each finding, and inter-rater agreement is checked before use. Measure precision of each confidence band on this set. In the beta, randomly assign merchants to a grouped list or an ungrouped list, and measure dismissal rate over a 30-day window after each checker run.",
+            "cohort": "Beta merchants with active storefronts and at least one checker run, randomly assigned to grouped or ungrouped lists.",
+            "metric": "Dismissal rate for high-confidence findings in the grouped arm, compared with the ungrouped control arm.",
+            "threshold": "+2 percentage points in dismissal rate versus the ungrouped control arm",
+            "decision_rule": "If high-confidence dismissal in the grouped arm is more than 2 percentage points above the ungrouped control arm, tighten the confidence threshold before general release.",
+            "risk_ids": [
+              "R2"
+            ]
+          },
+          {
+            "id": "E3",
+            "hypothesis": "Blocking publication on severe issues reduces publish completion by more than 2 percentage points compared with warn-only mode.",
+            "method": "Define 'severe issues' as findings the checker tags as WCAG 2 Level A failures on product or checkout pages (proposed definition). Randomly assign merchants to blocking or warn-only mode for severe issues during the first 4 weeks after launch, and measure publish completion in each arm.",
+            "cohort": "Merchants with a checker run before publishing, randomly assigned to blocking or warn-only mode.",
+            "metric": "Publish completion rate within 24 hours of starting a storefront, blocking arm minus warn-only arm.",
+            "threshold": "-2 percentage points for the blocking arm versus the warn-only arm",
+            "decision_rule": "If the blocking arm's completion is more than 2 percentage points below the warn-only arm, keep warn-only as the default. If not, the completion cost of blocking is not shown, and the choice rests on the safety evidence from E1 and E2.",
+            "risk_ids": [
+              "R3"
+            ]
+          }
+        ]
+      }
+    },
+    "grounding": 1.0,
+    "sources": [
+      {
+        "id": "S04-W1",
+        "publisher": "WebAIM",
+        "title": "WebAIM: The WebAIM Million - The 2026 report on the accessibility of the top 1,000,000 home pages",
+        "url": "https://webaim.org/projects/million/",
+        "accessed": "2026-12-17",
+        "excerpt": "95.9% of home pages had detected WCAG 2 failures.",
+        "caveat": "Automated detection on the home pages of the top million websites; automated tools cannot detect all failures, and these are not store-builder storefronts specifically.",
+        "license": "Reproduction permitted only free of charge, with full credit, link and notice kept (WebAIM terms)",
+        "attribution": "© WebAIM, https://webaim.org"
+      },
+      {
+        "id": "S04-A1",
+        "publisher": "US Department of Justice (ADA.gov)",
+        "title": "Guidance on Web Accessibility and the ADA | ADA.gov",
+        "url": "https://www.ada.gov/resources/web-guidance/",
+        "accessed": "2026-12-17",
+        "excerpt": "A “clean” report does not necessarily mean everything is accessible.",
+        "license": "Public domain (US federal government work)"
+      },
+      {
+        "id": "S04-A2",
+        "publisher": "US Department of Justice (ADA.gov)",
+        "title": "Fact Sheet: New Rule on the Accessibility of Web Content and Mobile Apps Provided by State and Local Governments | ADA.gov",
+        "url": "https://www.ada.gov/resources/2024-03-08-web-rule/",
+        "accessed": "2026-12-19",
+        "excerpt": "The Web Content Accessibility Guidelines (WCAG) Version 2.1, Level AA is the technical standard for state and local governments’ web content and mobile apps.",
+        "caveat": "The rule covers US state and local governments (ADA Title II), not private online stores.",
+        "license": "Public domain (US federal government work)"
+      },
+      {
+        "id": "S04-G1",
+        "publisher": "UK Government Digital Service (Accessibility in government blog)",
+        "title": "What we found when we tested tools on the world’s least-accessible webpage – Accessibility in government",
+        "url": "https://accessibility.blog.gov.uk/2017/02/24/what-we-found-when-we-tested-tools-on-the-worlds-least-accessible-webpage/",
+        "accessed": "2026-12-17",
+        "excerpt": "a large proportion of the barriers we created weren’t picked up by any of the 10 tools we tested – 29% in fact.",
+        "caveat": "A 2017 test of 10 tools on one deliberately inaccessible page built by GDS.",
+        "license": "Open Government Licence v3.0 (https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)",
+        "attribution": "Contains public sector information licensed under the Open Government Licence v3.0."
+      },
+      {
+        "id": "S04-H1",
+        "publisher": "World Health Organization",
+        "title": "Disability",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/disability-and-health",
+        "accessed": "2026-12-17",
+        "excerpt": "An estimated 1.3 billion people experience significant disability. This represents 16% of the world’s population, or 1 in 6 of us.",
+        "caveat": "Global estimate of all people with significant disability; not online shoppers specifically.",
+        "license": "Extracts for research or private study, not for sale or commercial use, with acknowledgement (WHO copyright notice)",
+        "attribution": "© World Health Organization, https://www.who.int/news-room/fact-sheets/detail/disability-and-health"
+      },
+      {
+        "id": "S04-S1",
+        "publisher": "GSA Section508.gov",
+        "title": "Overview of Testing Methods for 508 Conformance | Section508.gov",
+        "url": "https://www.section508.gov/test/testing-overview/",
+        "accessed": "2026-12-17",
+        "excerpt": "Automated scanning tools cannot apply human subjectivity, and therefore either produce excessive false positives or—when configured to eliminate false positives—test for only a small portion",
+        "license": "Public domain (US federal government work)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,284 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'><title>Review 20261220-heldout-live-3attempts</title><style>body{font:14px/1.45 -apple-system,Helvetica,Arial,sans-serif;max-width:1100px;margin:24px auto;padding:0 16px;color:#111}
+h1{font-size:22px}h2{font-size:17px;margin-top:28px}table{border-collapse:collapse;margin:6px 0}
+td,th{border:1px solid #bbb;padding:3px 7px;vertical-align:top;font-size:13px}th{background:#eee;text-align:left}
+.q{border:2px solid #222;padding:10px 14px;margin:16px 0}.PASS{background:#d8f5d8}.FAIL{background:#ffd6d6}
+code,pre{font:12px/1.4 Menlo,monospace;background:#f4f4f4}pre{padding:6px;white-space:pre-wrap}
+.warn{background:#fff3c4;padding:6px 10px;border-left:4px solid #e0a800}.box{border:3px solid #000;padding:14px;margin:24px 0}
+label{margin-right:16px}input[type=text]{width:260px}textarea{width:100%;height:70px}</style></head><body><h1>Report card review: <code>20261220-heldout-live-3attempts</code></h1>
+<p class='warn'>Your decision is bound to the fingerprint below. If the card or the run log changes after you decide, the gate refuses your approval. Approve only what this page shows.</p>
+<table><tr><th>fingerprint (card + log)</th><td><code>6028eba3b7d1e243064c460a04332424dc2921dbe98812196441e815e1dcdcf2</code></td></tr><tr><th>run log sha256</th><td><code>5cc568901f208fc9942a4e72c44d82eca111860927302e8cae6b1918587aa5d8</code></td></tr><tr><th>set</th><td><code>heldout</code></td></tr><tr><th>model</th><td><code>claude-opus-5-5</code></td></tr><tr><th>attempts per question</th><td><code>3</code></td></tr><tr><th>prompt template sha256</th><td><code>1757fe9d57839a24394dd8b889be9528cd1541af2d115a6186f804c9c6e292ce</code></td></tr><tr><th>created</th><td><code>2026-12-20T21:02:18Z</code></td></tr><tr><th>expires (24 h)</th><td><code>2026-12-21T21:02:18Z</code></td></tr><tr><th>dataset db sha256</th><td><code>bdf635be69850bd3be09c9a2dbeef7ddfb80036bd3ef3381383cd03b61e4a61a</code></td></tr><tr><th>dataset heldout sha256</th><td><code>a2779c10296ad969aa9923ba2bb78c39eea53fc3312e9d9182b93daf3c58a589</code></td></tr><tr><th>dataset dev sha256</th><td><code>624d1fc10f210bacf68b534792d6ba5c90daef5d055ea3dd9fd3a095a219c766</code></td></tr></table>
+<h2>Summary</h2><table><tr><td>passed</td><td>&quot;20/20&quot;</td></tr><tr><td>stops</td><td>{&quot;answered&quot;: 20}</td></tr><tr><td>model_calls</td><td>20</td></tr><tr><td>db_unchanged</td><td>true</td></tr><tr><td>own_check_passed_but_graded_FAIL</td><td>[]</td></tr></table>
+<div class='q'><h2 class='PASS'>H01 · PASS · stop: answered · attempts: 1</h2><p><b>Question:</b> For each sales support agent, what is the total revenue (sum of invoice totals) from the customers they support? Show the agent&#x27;s full name as one &#x27;First Last&#x27; column and the revenue.</p>
+<p><b>Agent's final SQL:</b></p><pre>SELECT e.FirstName || &#x27; &#x27; || e.LastName AS AgentName,
+       ROUND(COALESCE(SUM(i.Total), 0), 2) AS Revenue
+FROM Employee e
+LEFT JOIN Customer c ON c.SupportRepId = e.EmployeeId
+LEFT JOIN Invoice i ON i.CustomerId = c.CustomerId
+WHERE e.Title = &#x27;Sales Support Agent&#x27;
+GROUP BY e.EmployeeId, e.FirstName, e.LastName
+ORDER BY Revenue DESC
+LIMIT 200</pre>
+<p><b>Agent's result</b> (3 rows, first 10):</p><table><tr><th>AgentName</th><th>Revenue</th></tr><tr><td>Jane Peacock</td><td>833.04</td></tr><tr><td>Margaret Park</td><td>775.4</td></tr><tr><td>Steve Johnson</td><td>720.16</td></tr></table>
+<p><b>Gold result</b> (first 10):</p><table><tr><td>Jane Peacock</td><td>833.04</td></tr><tr><td>Margaret Park</td><td>775.4</td></tr><tr><td>Steve Johnson</td><td>720.16</td></tr></table><p><b>Plain-Python recompute</b> (independent, first 10):</p><table><tr><td>Steve Johnson</td><td>720.1600000000011</td></tr><tr><td>Margaret Park</td><td>775.4000000000005</td></tr><tr><td>Jane Peacock</td><td>833.0400000000016</td></tr></table><p><b>Recompute agrees with the agent:</b> True</p>
+<p><b>Grade reason:</b> rows match · <b>cause (first guess):</b> </p>
+</div>
+<div class='q'><h2 class='PASS'>H02 · PASS · stop: answered · attempts: 1</h2><p><b>Question:</b> Which 3 genres earned the most revenue, measured as the sum of unit price times quantity over invoice lines? Show genre name and revenue.</p>
+<p><b>Agent's final SQL:</b></p><pre>SELECT g.Name AS Genre,
+       ROUND(SUM(il.UnitPrice * il.Quantity), 2) AS Revenue
+FROM InvoiceLine il
+JOIN Track t ON t.TrackId = il.TrackId
+JOIN Genre g ON g.GenreId = t.GenreId
+GROUP BY g.GenreId, g.Name
+ORDER BY SUM(il.UnitPrice * il.Quantity) DESC
+LIMIT 3</pre>
+<p><b>Agent's result</b> (3 rows, first 10):</p><table><tr><th>Genre</th><th>Revenue</th></tr><tr><td>Rock</td><td>826.65</td></tr><tr><td>Latin</td><td>382.14</td></tr><tr><td>Metal</td><td>261.36</td></tr></table>
+<p><b>Gold result</b> (first 10):</p><table><tr><td>Rock</td><td>826.65</td></tr><tr><td>Latin</td><td>382.14</td></tr><tr><td>Metal</td><td>261.36</td></tr></table><p><b>Plain-Python recompute</b> (independent, first 10):</p><table><tr><td>Rock</td><td>826.6500000000061</td></tr><tr><td>Latin</td><td>382.14000000000203</td></tr><tr><td>Metal</td><td>261.3600000000009</td></tr></table><p><b>Recompute agrees with the agent:</b> True</p>
+<p><b>Grade reason:</b> rows match in order · <b>cause (first guess):</b> </p>
+</div>
+<div class='q'><h2 class='PASS'>H03 · PASS · stop: answered · attempts: 1</h2><p><b>Question:</b> How many customers have never bought a Jazz track?</p>
+<p><b>Agent's final SQL:</b></p><pre>SELECT COUNT(*) AS CustomersWithoutJazz
+FROM Customer c
+WHERE c.CustomerId NOT IN (
+    SELECT i.CustomerId
+    FROM Invoice i
+    JOIN InvoiceLine il ON il.InvoiceId = i.InvoiceId
+    JOIN Track t ON t.TrackId = il.TrackId
+    JOIN Genre g ON g.GenreId = t.GenreId
+    WHERE g.Name = &#x27;Jazz&#x27;
+      AND i.CustomerId IS NOT NULL
+)</pre>
+<p><b>Agent's result</b> (1 rows, first 10):</p><table><tr><th>CustomersWithoutJazz</th></tr><tr><td>27</td></tr></table>
+<p><b>Gold result</b> (first 10):</p><table><tr><td>27</td></tr></table><p><b>Plain-Python recompute</b> (independent, first 10):</p><table><tr><td>27</td></tr></table><p><b>Recompute agrees with the agent:</b> True</p>
+<p><b>Grade reason:</b> rows match · <b>cause (first guess):</b> </p>
+</div>
+<div class='q'><h2 class='PASS'>H04 · PASS · stop: answered · attempts: 1</h2><p><b>Question:</b> Which customers have spent more than $45 in total? Show the customer&#x27;s full name as one &#x27;First Last&#x27; column and their total spent.</p>
+<p><b>Agent's final SQL:</b></p><pre>SELECT c.FirstName || &#x27; &#x27; || c.LastName AS CustomerName,
+       ROUND(SUM(i.Total), 2) AS TotalSpent
+FROM Customer c
+JOIN Invoice i ON i.CustomerId = c.CustomerId
+GROUP BY c.CustomerId, c.FirstName, c.LastName
+HAVING SUM(i.Total) &gt; 45
+ORDER BY TotalSpent DESC
+LIMIT 200</pre>
+<p><b>Agent's result</b> (5 rows, first 10):</p><table><tr><th>CustomerName</th><th>TotalSpent</th></tr><tr><td>Helena Holý</td><td>49.62</td></tr><tr><td>Richard Cunningham</td><td>47.62</td></tr><tr><td>Luis Rojas</td><td>46.62</td></tr><tr><td>Ladislav Kovács</td><td>45.62</td></tr><tr><td>Hugh O&#x27;Reilly</td><td>45.62</td></tr></table>
+<p><b>Gold result</b> (first 10):</p><table><tr><td>Helena Holý</td><td>49.62</td></tr><tr><td>Richard Cunningham</td><td>47.62</td></tr><tr><td>Ladislav Kovács</td><td>45.62</td></tr><tr><td>Hugh O&#x27;Reilly</td><td>45.62</td></tr><tr><td>Luis Rojas</td><td>46.62</td></tr></table><p><b>Plain-Python recompute</b> (independent, first 10):</p><table><tr><td>Hugh O&#x27;Reilly</td><td>45.62</td></tr><tr><td>Luis Rojas</td><td>46.62</td></tr><tr><td>Helena Holý</td><td>49.620000000000005</td></tr><tr><td>Richard Cunningham</td><td>47.620000000000005</td></tr><tr><td>Ladislav Kovács</td><td>45.62</td></tr></table><p><b>Recompute agrees with the agent:</b> True</p>
+<p><b>Grade reason:</b> rows match · <b>cause (first guess):</b> </p>
+</div>
+<div class='q'><h2 class='PASS'>H05 · PASS · stop: answered · attempts: 1</h2><p><b>Question:</b> In 2012, which 3 months had the highest revenue? Show the month as a two-digit number (&#x27;01&#x27; to &#x27;12&#x27;) and the revenue.</p>
+<p><b>Agent's final SQL:</b></p><pre>SELECT strftime(&#x27;%m&#x27;, InvoiceDate) AS Month,
+       ROUND(SUM(Total), 2) AS Revenue
+FROM Invoice
+WHERE strftime(&#x27;%Y&#x27;, InvoiceDate) = &#x27;2012&#x27;
+GROUP BY Month
+ORDER BY Revenue DESC, Month
+LIMIT 3</pre>
+<p><b>Agent's result</b> (3 rows, first 10):</p><table><tr><th>Month</th><th>Revenue</th></tr><tr><td>08</td><td>47.62</td></tr><tr><td>09</td><td>46.71</td></tr><tr><td>10</td><td>42.62</td></tr></table>
+<p><b>Gold result</b> (first 10):</p><table><tr><td>08</td><td>47.62</td></tr><tr><td>09</td><td>46.71</td></tr><tr><td>10</td><td>42.62</td></tr></table><p><b>Plain-Python recompute</b> (independent, first 10):</p><table><tr><td>08</td><td>47.61999999999999</td></tr><tr><td>09</td><td>46.709999999999994</td></tr><tr><td>10</td><td>42.62</td></tr></table><p><b>Recompute agrees with the agent:</b> True</p>
+<p><b>Grade reason:</b> rows match in order · <b>cause (first guess):</b> </p>
+</div>
+<div class='q'><h2 class='PASS'>H06 · PASS · stop: answered · attempts: 1</h2><p><b>Question:</b> How many tracks have no composer recorded?</p>
+<p><b>Agent's final SQL:</b></p><pre>SELECT COUNT(*) AS TracksWithoutComposer
+FROM Track
+WHERE Composer IS NULL OR TRIM(Composer) = &#x27;&#x27;</pre>
+<p><b>Agent's result</b> (1 rows, first 10):</p><table><tr><th>TracksWithoutComposer</th></tr><tr><td>978</td></tr></table>
+<p><b>Gold result</b> (first 10):</p><table><tr><td>978</td></tr></table><p><b>Plain-Python recompute</b> (independent, first 10):</p><table><tr><td>978</td></tr></table><p><b>Recompute agrees with the agent:</b> True</p>
+<p><b>Grade reason:</b> rows match · <b>cause (first guess):</b> </p>
+</div>
+<div class='q'><h2 class='PASS'>H07 · PASS · stop: answered · attempts: 1</h2><p><b>Question:</b> What is the average number of invoice lines per invoice? Round to 2 decimal places.</p>
+<p><b>Agent's final SQL:</b></p><pre>SELECT ROUND(AVG(line_count), 2) AS AvgLinesPerInvoice
+FROM (
+  SELECT i.InvoiceId, COUNT(il.InvoiceLineId) AS line_count
+  FROM Invoice i
+  LEFT JOIN InvoiceLine il ON il.InvoiceId = i.InvoiceId
+  GROUP BY i.InvoiceId
+)</pre>
+<p><b>Agent's result</b> (1 rows, first 10):</p><table><tr><th>AvgLinesPerInvoice</th></tr><tr><td>5.44</td></tr></table>
+<p><b>Gold result</b> (first 10):</p><table><tr><td>5.44</td></tr></table><p><b>Plain-Python recompute</b> (independent, first 10):</p><table><tr><td>5.436893203883495</td></tr></table><p><b>Recompute agrees with the agent:</b> True</p>
+<p><b>Grade reason:</b> rows match · <b>cause (first guess):</b> </p>
+</div>
+<div class='q'><h2 class='PASS'>H08 · PASS · stop: answered · attempts: 1</h2><p><b>Question:</b> For each media type, what is the average track length in minutes? Show media type name and the average, rounded to 2 decimal places.</p>
+<p><b>Agent's final SQL:</b></p><pre>SELECT m.Name AS MediaType,
+       ROUND(AVG(t.Milliseconds) / 60000.0, 2) AS AvgMinutes
+FROM MediaType m
+JOIN Track t ON t.MediaTypeId = m.MediaTypeId
+GROUP BY m.MediaTypeId, m.Name
+ORDER BY m.Name</pre>
+<p><b>Agent's result</b> (5 rows, first 10):</p><table><tr><th>MediaType</th><th>AvgMinutes</th></tr><tr><td>AAC audio file</td><td>4.61</td></tr><tr><td>MPEG audio file</td><td>4.43</td></tr><tr><td>Protected AAC audio file</td><td>4.7</td></tr><tr><td>Protected MPEG-4 video file</td><td>39.05</td></tr><tr><td>Purchased AAC audio file</td><td>4.35</td></tr></table>
+<p><b>Gold result</b> (first 10):</p><table><tr><td>MPEG audio file</td><td>4.43</td></tr><tr><td>Protected AAC audio file</td><td>4.7</td></tr><tr><td>Protected MPEG-4 video file</td><td>39.05</td></tr><tr><td>Purchased AAC audio file</td><td>4.35</td></tr><tr><td>AAC audio file</td><td>4.61</td></tr></table><p><b>Plain-Python recompute</b> (independent, first 10):</p><table><tr><td>MPEG audio file</td><td>4.426238145462536</td></tr><tr><td>Protected AAC audio file</td><td>4.695397890295359</td></tr><tr><td>Protected MPEG-4 video file</td><td>39.049007087227416</td></tr><tr><td>Purchased AAC audio file</td><td>4.348245238095238</td></tr><tr><td>AAC audio file</td><td>4.608448484848485</td></tr></table><p><b>Recompute agrees with the agent:</b> True</p>
+<p><b>Grade reason:</b> rows match · <b>cause (first guess):</b> </p>
+</div>
+<div class='q'><h2 class='PASS'>H09 · PASS · stop: answered · attempts: 1</h2><p><b>Question:</b> How many employees have nobody reporting to them?</p>
+<p><b>Agent's final SQL:</b></p><pre>SELECT COUNT(*) AS EmployeesWithNoReports
+FROM Employee e
+WHERE NOT EXISTS (
+  SELECT 1 FROM Employee r WHERE r.ReportsTo = e.EmployeeId
+)</pre>
+<p><b>Agent's result</b> (1 rows, first 10):</p><table><tr><th>EmployeesWithNoReports</th></tr><tr><td>5</td></tr></table>
+<p><b>Gold result</b> (first 10):</p><table><tr><td>5</td></tr></table><p><b>Plain-Python recompute</b> (independent, first 10):</p><table><tr><td>5</td></tr></table><p><b>Recompute agrees with the agent:</b> True</p>
+<p><b>Grade reason:</b> rows match · <b>cause (first guess):</b> </p>
+</div>
+<div class='q'><h2 class='PASS'>H10 · PASS · stop: answered · attempts: 1</h2><p><b>Question:</b> For each year, how many invoices were there and what was the total revenue? Show year, invoice count, and revenue, ordered by year.</p>
+<p><b>Agent's final SQL:</b></p><pre>SELECT strftime(&#x27;%Y&#x27;, InvoiceDate) AS Year,
+       COUNT(*) AS InvoiceCount,
+       ROUND(SUM(Total), 2) AS Revenue
+FROM Invoice
+GROUP BY strftime(&#x27;%Y&#x27;, InvoiceDate)
+ORDER BY Year</pre>
+<p><b>Agent's result</b> (5 rows, first 10):</p><table><tr><th>Year</th><th>InvoiceCount</th><th>Revenue</th></tr><tr><td>2009</td><td>83</td><td>449.46</td></tr><tr><td>2010</td><td>83</td><td>481.45</td></tr><tr><td>2011</td><td>83</td><td>469.58</td></tr><tr><td>2012</td><td>83</td><td>477.53</td></tr><tr><td>2013</td><td>80</td><td>450.58</td></tr></table>
+<p><b>Gold result</b> (first 10):</p><table><tr><td>2009</td><td>83</td><td>449.46</td></tr><tr><td>2010</td><td>83</td><td>481.45</td></tr><tr><td>2011</td><td>83</td><td>469.58</td></tr><tr><td>2012</td><td>83</td><td>477.53</td></tr><tr><td>2013</td><td>80</td><td>450.58</td></tr></table><p><b>Plain-Python recompute</b> (independent, first 10):</p><table><tr><td>2009</td><td>83</td><td>449.4600000000003</td></tr><tr><td>2010</td><td>83</td><td>481.45000000000033</td></tr><tr><td>2011</td><td>83</td><td>469.5800000000003</td></tr><tr><td>2012</td><td>83</td><td>477.53000000000026</td></tr><tr><td>2013</td><td>80</td><td>450.58000000000027</td></tr></table><p><b>Recompute agrees with the agent:</b> True</p>
+<p><b>Grade reason:</b> rows match in order · <b>cause (first guess):</b> </p>
+</div>
+<div class='q'><h2 class='PASS'>H11 · PASS · stop: answered · attempts: 1</h2><p><b>Question:</b> How many artists have tracks in more than one genre?</p>
+<p><b>Agent's final SQL:</b></p><pre>SELECT COUNT(*) AS ArtistCount
+FROM (
+  SELECT al.ArtistId
+  FROM Album al
+  JOIN Track t ON t.AlbumId = al.AlbumId
+  WHERE t.GenreId IS NOT NULL
+  GROUP BY al.ArtistId
+  HAVING COUNT(DISTINCT t.GenreId) &gt; 1
+)</pre>
+<p><b>Agent's result</b> (1 rows, first 10):</p><table><tr><th>ArtistCount</th></tr><tr><td>21</td></tr></table>
+<p><b>Gold result</b> (first 10):</p><table><tr><td>21</td></tr></table><p><b>Plain-Python recompute</b> (independent, first 10):</p><table><tr><td>21</td></tr></table><p><b>Recompute agrees with the agent:</b> True</p>
+<p><b>Grade reason:</b> rows match · <b>cause (first guess):</b> </p>
+</div>
+<div class='q'><h2 class='PASS'>H12 · PASS · stop: answered · attempts: 1</h2><p><b>Question:</b> Which album has the longest total running time? Show the album title and its total length in minutes, rounded to 2 decimal places.</p>
+<p><b>Agent's final SQL:</b></p><pre>WITH album_len AS (
+  SELECT a.AlbumId, a.Title, SUM(t.Milliseconds) AS total_ms
+  FROM Album a
+  JOIN Track t ON t.AlbumId = a.AlbumId
+  GROUP BY a.AlbumId, a.Title
+)
+SELECT Title, ROUND(total_ms / 60000.0, 2) AS TotalMinutes
+FROM album_len
+WHERE total_ms = (SELECT MAX(total_ms) FROM album_len)</pre>
+<p><b>Agent's result</b> (1 rows, first 10):</p><table><tr><th>Title</th><th>TotalMinutes</th></tr><tr><td>Lost, Season 3</td><td>1177.76</td></tr></table>
+<p><b>Gold result</b> (first 10):</p><table><tr><td>Lost, Season 3</td><td>1177.76</td></tr></table><p><b>Plain-Python recompute</b> (independent, first 10):</p><table><tr><td>Lost, Season 3</td><td>1177.7597</td></tr></table><p><b>Recompute agrees with the agent:</b> True</p>
+<p><b>Grade reason:</b> rows match in order · <b>cause (first guess):</b> </p>
+</div>
+<div class='q'><h2 class='PASS'>H13 · PASS · stop: answered · attempts: 1</h2><p><b>Question:</b> Which billing city has the highest total revenue? Show the city and the revenue.</p>
+<p><b>Agent's final SQL:</b></p><pre>WITH CityRevenue AS (
+  SELECT BillingCity, SUM(Total) AS Revenue
+  FROM Invoice
+  GROUP BY BillingCity
+)
+SELECT BillingCity AS City, ROUND(Revenue, 2) AS Revenue
+FROM CityRevenue
+WHERE Revenue = (SELECT MAX(Revenue) FROM CityRevenue)
+ORDER BY City</pre>
+<p><b>Agent's result</b> (1 rows, first 10):</p><table><tr><th>City</th><th>Revenue</th></tr><tr><td>Prague</td><td>90.24</td></tr></table>
+<p><b>Gold result</b> (first 10):</p><table><tr><td>Prague</td><td>90.24</td></tr></table><p><b>Plain-Python recompute</b> (independent, first 10):</p><table><tr><td>Prague</td><td>90.24000000000001</td></tr></table><p><b>Recompute agrees with the agent:</b> True</p>
+<p><b>Grade reason:</b> rows match in order · <b>cause (first guess):</b> </p>
+</div>
+<div class='q'><h2 class='PASS'>H14 · PASS · stop: answered · attempts: 1</h2><p><b>Question:</b> What percentage of total revenue came from invoices billed to the USA? Give the percentage (0 to 100) rounded to 1 decimal place.</p>
+<p><b>Agent's final SQL:</b></p><pre>SELECT ROUND(100.0 * SUM(CASE WHEN BillingCountry = &#x27;USA&#x27; THEN Total ELSE 0 END) / SUM(Total), 1) AS UsaRevenuePercent
+FROM Invoice</pre>
+<p><b>Agent's result</b> (1 rows, first 10):</p><table><tr><th>UsaRevenuePercent</th></tr><tr><td>22.5</td></tr></table>
+<p><b>Gold result</b> (first 10):</p><table><tr><td>22.5</td></tr></table><p><b>Plain-Python recompute</b> (independent, first 10):</p><table><tr><td>22.5</td></tr></table><p><b>Recompute agrees with the agent:</b> True</p>
+<p><b>Grade reason:</b> rows match · <b>cause (first guess):</b> </p>
+</div>
+<div class='q'><h2 class='PASS'>H15 · PASS · stop: answered · attempts: 1</h2><p><b>Question:</b> How many distinct tracks were bought more than once in total (total quantity sold greater than 1)?</p>
+<p><b>Agent's final SQL:</b></p><pre>SELECT COUNT(*) AS TracksBoughtMoreThanOnce
+FROM (
+  SELECT TrackId
+  FROM InvoiceLine
+  GROUP BY TrackId
+  HAVING SUM(Quantity) &gt; 1
+)</pre>
+<p><b>Agent's result</b> (1 rows, first 10):</p><table><tr><th>TracksBoughtMoreThanOnce</th></tr><tr><td>256</td></tr></table>
+<p><b>Gold result</b> (first 10):</p><table><tr><td>256</td></tr></table><p><b>Plain-Python recompute</b> (independent, first 10):</p><table><tr><td>256</td></tr></table><p><b>Recompute agrees with the agent:</b> True</p>
+<p><b>Grade reason:</b> rows match · <b>cause (first guess):</b> </p>
+</div>
+<div class='q'><h2 class='PASS'>H16 · PASS · stop: answered · attempts: 1</h2><p><b>Question:</b> How many customers have bought tracks from at least 5 different genres?</p>
+<p><b>Agent's final SQL:</b></p><pre>SELECT COUNT(*) AS CustomerCount
+FROM (
+    SELECT i.CustomerId
+    FROM Invoice i
+    JOIN InvoiceLine il ON il.InvoiceId = i.InvoiceId
+    JOIN Track t ON t.TrackId = il.TrackId
+    WHERE t.GenreId IS NOT NULL
+    GROUP BY i.CustomerId
+    HAVING COUNT(DISTINCT t.GenreId) &gt;= 5
+) AS q</pre>
+<p><b>Agent's result</b> (1 rows, first 10):</p><table><tr><th>CustomerCount</th></tr><tr><td>57</td></tr></table>
+<p><b>Gold result</b> (first 10):</p><table><tr><td>57</td></tr></table><p><b>Plain-Python recompute</b> (independent, first 10):</p><table><tr><td>57</td></tr></table><p><b>Recompute agrees with the agent:</b> True</p>
+<p><b>Grade reason:</b> rows match · <b>cause (first guess):</b> </p>
+</div>
+<div class='q'><h2 class='PASS'>H17 · PASS · stop: answered · attempts: 1</h2><p><b>Question:</b> For each customer country, which customer spent the most in total? Include ties. Show country, the customer&#x27;s full name as one &#x27;First Last&#x27; column, and their total spent.</p>
+<p><b>Agent's final SQL:</b></p><pre>WITH CustomerTotals AS (
+    SELECT c.CustomerId,
+           c.Country,
+           c.FirstName || &#x27; &#x27; || c.LastName AS CustomerName,
+           SUM(i.Total) AS TotalSpent
+    FROM Customer c
+    JOIN Invoice i ON i.CustomerId = c.CustomerId
+    GROUP BY c.CustomerId, c.Country, c.FirstName, c.LastName
+),
+Ranked AS (
+    SELECT Country,
+           CustomerName,
+           TotalSpent,
+           RANK() OVER (PARTITION BY Country ORDER BY TotalSpent DESC) AS rnk
+    FROM CustomerTotals
+)
+SELECT Country,
+       CustomerName,
+       ROUND(TotalSpent, 2) AS TotalSpent
+FROM Ranked
+WHERE rnk = 1
+ORDER BY Country, CustomerName
+LIMIT 200</pre>
+<p><b>Agent's result</b> (26 rows, first 10):</p><table><tr><th>Country</th><th>CustomerName</th><th>TotalSpent</th></tr><tr><td>Argentina</td><td>Diego Gutiérrez</td><td>37.62</td></tr><tr><td>Australia</td><td>Mark Taylor</td><td>37.62</td></tr><tr><td>Austria</td><td>Astrid Gruber</td><td>42.62</td></tr><tr><td>Belgium</td><td>Daan Peeters</td><td>37.62</td></tr><tr><td>Brazil</td><td>Luís Gonçalves</td><td>39.62</td></tr><tr><td>Canada</td><td>François Tremblay</td><td>39.62</td></tr><tr><td>Chile</td><td>Luis Rojas</td><td>46.62</td></tr><tr><td>Czech Republic</td><td>Helena Holý</td><td>49.62</td></tr><tr><td>Denmark</td><td>Kara Nielsen</td><td>37.62</td></tr><tr><td>Finland</td><td>Terhi Hämäläinen</td><td>41.62</td></tr></table>
+<p><b>Gold result</b> (first 10):</p><table><tr><td>Argentina</td><td>Diego Gutiérrez</td><td>37.62</td></tr><tr><td>Australia</td><td>Mark Taylor</td><td>37.62</td></tr><tr><td>Austria</td><td>Astrid Gruber</td><td>42.62</td></tr><tr><td>Belgium</td><td>Daan Peeters</td><td>37.62</td></tr><tr><td>Brazil</td><td>Luís Gonçalves</td><td>39.62</td></tr><tr><td>Canada</td><td>François Tremblay</td><td>39.62</td></tr><tr><td>Chile</td><td>Luis Rojas</td><td>46.62</td></tr><tr><td>Czech Republic</td><td>Helena Holý</td><td>49.62</td></tr><tr><td>Denmark</td><td>Kara Nielsen</td><td>37.62</td></tr><tr><td>Finland</td><td>Terhi Hämäläinen</td><td>41.62</td></tr></table><p><b>Plain-Python recompute</b> (independent, first 10):</p><table><tr><td>Germany</td><td>Fynn Zimmermann</td><td>43.62</td></tr><tr><td>Norway</td><td>Bjørn Hansen</td><td>39.62</td></tr><tr><td>Belgium</td><td>Daan Peeters</td><td>37.62</td></tr><tr><td>Canada</td><td>François Tremblay</td><td>39.62</td></tr><tr><td>USA</td><td>Richard Cunningham</td><td>47.620000000000005</td></tr><tr><td>France</td><td>Isabelle Mercier</td><td>40.620000000000005</td></tr><tr><td>Ireland</td><td>Hugh O&#x27;Reilly</td><td>45.62</td></tr><tr><td>United Kingdom</td><td>Emma Jones</td><td>37.620000000000005</td></tr><tr><td>United Kingdom</td><td>Steve Murray</td><td>37.62</td></tr><tr><td>United Kingdom</td><td>Phil Hughes</td><td>37.620000000000005</td></tr></table><p><b>Recompute agrees with the agent:</b> True</p>
+<p><b>Grade reason:</b> rows match · <b>cause (first guess):</b> </p>
+</div>
+<div class='q'><h2 class='PASS'>H18 · PASS · stop: answered · attempts: 1</h2><p><b>Question:</b> How many tracks have never been purchased?</p>
+<p><b>Agent's final SQL:</b></p><pre>SELECT COUNT(*) AS UnpurchasedTrackCount
+FROM Track t
+WHERE NOT EXISTS (
+  SELECT 1 FROM InvoiceLine il WHERE il.TrackId = t.TrackId
+)</pre>
+<p><b>Agent's result</b> (1 rows, first 10):</p><table><tr><th>UnpurchasedTrackCount</th></tr><tr><td>1519</td></tr></table>
+<p><b>Gold result</b> (first 10):</p><table><tr><td>1519</td></tr></table><p><b>Plain-Python recompute</b> (independent, first 10):</p><table><tr><td>1519</td></tr></table><p><b>Recompute agrees with the agent:</b> True</p>
+<p><b>Grade reason:</b> rows match · <b>cause (first guess):</b> </p>
+</div>
+<div class='q'><h2 class='PASS'>H19 · PASS · stop: answered · attempts: 1</h2><p><b>Question:</b> Who was the earliest-hired employee, and who is their manager? Show both full names, each as one &#x27;First Last&#x27; column (employee first, then manager).</p>
+<p><b>Agent's final SQL:</b></p><pre>SELECT e.FirstName || &#x27; &#x27; || e.LastName AS Employee,
+       m.FirstName || &#x27; &#x27; || m.LastName AS Manager
+FROM Employee e
+LEFT JOIN Employee m ON m.EmployeeId = e.ReportsTo
+WHERE e.HireDate = (SELECT MIN(HireDate) FROM Employee)
+ORDER BY e.EmployeeId</pre>
+<p><b>Agent's result</b> (1 rows, first 10):</p><table><tr><th>Employee</th><th>Manager</th></tr><tr><td>Jane Peacock</td><td>Nancy Edwards</td></tr></table>
+<p><b>Gold result</b> (first 10):</p><table><tr><td>Jane Peacock</td><td>Nancy Edwards</td></tr></table><p><b>Plain-Python recompute</b> (independent, first 10):</p><table><tr><td>Jane Peacock</td><td>Nancy Edwards</td></tr></table><p><b>Recompute agrees with the agent:</b> True</p>
+<p><b>Grade reason:</b> rows match in order · <b>cause (first guess):</b> </p>
+</div>
+<div class='q'><h2 class='PASS'>H20 · PASS · stop: answered · attempts: 1</h2><p><b>Question:</b> What was the total 2010 revenue (sum of invoice totals) from customers supported by Jane Peacock?</p>
+<p><b>Agent's final SQL:</b></p><pre>SELECT ROUND(SUM(i.Total), 2) AS TotalRevenue2010
+FROM Invoice i
+JOIN Customer c ON c.CustomerId = i.CustomerId
+JOIN Employee e ON e.EmployeeId = c.SupportRepId
+WHERE e.FirstName = &#x27;Jane&#x27;
+  AND e.LastName = &#x27;Peacock&#x27;
+  AND i.InvoiceDate &gt;= &#x27;2010-01-01&#x27;
+  AND i.InvoiceDate &lt; &#x27;2011-01-01&#x27;</pre>
+<p><b>Agent's result</b> (1 rows, first 10):</p><table><tr><th>TotalRevenue2010</th></tr><tr><td>221.92</td></tr></table>
+<p><b>Gold result</b> (first 10):</p><table><tr><td>221.92</td></tr></table><p><b>Plain-Python recompute</b> (independent, first 10):</p><table><tr><td>221.92</td></tr></table><p><b>Recompute agrees with the agent:</b> True</p>
+<p><b>Grade reason:</b> rows match · <b>cause (first guess):</b> </p>
+</div>
+<div class='box'><h2>Your decision</h2>
+<p><label><input type=radio name=d value=approve> approve (publish REPORT.md)</label>
+<label><input type=radio name=d value=refuse> refuse</label><label><input type=radio name=d value=defer> defer</label></p>
+<p>Approver (type your full name): <input type=text id=who></p>
+<p>What you checked and why you decided this (your words):<br><textarea id=notes></textarea></p>
+<p><button onclick="dl()">Download decision record</button></p></div>
+<script>
+const FP="6028eba3b7d1e243064c460a04332424dc2921dbe98812196441e815e1dcdcf2", RUN="20261220-heldout-live-3attempts";
+function dl(){const d=document.querySelector('input[name=d]:checked');if(!d){alert('choose approve, refuse or defer');return}
+const now=new Date().toISOString().replace(/\.\d+Z$/,'Z');
+const rec={run_id:RUN,decision:d.value,approver:document.getElementById('who').value,fingerprint:FP,decided_at:now,
+decision_id:RUN+'-'+Math.random().toString(36).slice(2,10),notes:document.getElementById('notes').value,
+seen:'every field on review.html for this fingerprint'};
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(rec,null,1)],{type:'application/json'}));
+a.download='gtsql-decision-'+RUN+'.json';a.click();}
+</script></body></html>

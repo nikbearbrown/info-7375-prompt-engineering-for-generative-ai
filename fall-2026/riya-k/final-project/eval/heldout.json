@@ -1,0 +1,206 @@
+{
+ "database": "data/Chinook_Sqlite.sqlite",
+ "heldout": [
+  {
+   "id": "H01",
+   "split": "heldout",
+   "question": "For each sales support agent, what is the total revenue (sum of invoice totals) from the customers they support? Show the agent's full name as one 'First Last' column and the revenue.",
+   "gold_sql": "SELECT e.FirstName||' '||e.LastName AS agent, ROUND(SUM(i.Total),2) FROM Employee e JOIN Customer c ON c.SupportRepId=e.EmployeeId JOIN Invoice i ON i.CustomerId=c.CustomerId GROUP BY e.EmployeeId",
+   "ordered": false,
+   "ambiguous": null,
+   "tie": false,
+   "order_col": null
+  },
+  {
+   "id": "H02",
+   "split": "heldout",
+   "question": "Which 3 genres earned the most revenue, measured as the sum of unit price times quantity over invoice lines? Show genre name and revenue.",
+   "gold_sql": "SELECT g.Name, ROUND(SUM(il.UnitPrice*il.Quantity),2) AS r FROM InvoiceLine il JOIN Track t ON t.TrackId=il.TrackId JOIN Genre g ON g.GenreId=t.GenreId GROUP BY g.GenreId ORDER BY r DESC LIMIT 3",
+   "ordered": true,
+   "ambiguous": null,
+   "tie": false,
+   "order_col": 1
+  },
+  {
+   "id": "H03",
+   "split": "heldout",
+   "question": "How many customers have never bought a Jazz track?",
+   "gold_sql": "SELECT COUNT(*) FROM Customer WHERE CustomerId NOT IN (SELECT i.CustomerId FROM Invoice i JOIN InvoiceLine il ON il.InvoiceId=i.InvoiceId JOIN Track t ON t.TrackId=il.TrackId JOIN Genre g ON g.GenreId=t.GenreId WHERE g.Name='Jazz')",
+   "ordered": false,
+   "ambiguous": null,
+   "tie": false,
+   "order_col": null
+  },
+  {
+   "id": "H04",
+   "split": "heldout",
+   "question": "Which customers have spent more than $45 in total? Show the customer's full name as one 'First Last' column and their total spent.",
+   "gold_sql": "SELECT c.FirstName||' '||c.LastName, ROUND(SUM(i.Total),2) AS s FROM Customer c JOIN Invoice i ON i.CustomerId=c.CustomerId GROUP BY c.CustomerId HAVING SUM(i.Total)>45",
+   "ordered": false,
+   "ambiguous": null,
+   "tie": false,
+   "order_col": null
+  },
+  {
+   "id": "H05",
+   "split": "heldout",
+   "question": "In 2012, which 3 months had the highest revenue? Show the month as a two-digit number ('01' to '12') and the revenue.",
+   "gold_sql": "SELECT strftime('%m',InvoiceDate) AS m, ROUND(SUM(Total),2) AS r FROM Invoice WHERE strftime('%Y',InvoiceDate)='2012' GROUP BY m ORDER BY r DESC LIMIT 3",
+   "ordered": true,
+   "ambiguous": null,
+   "tie": false,
+   "order_col": 1
+  },
+  {
+   "id": "H06",
+   "split": "heldout",
+   "question": "How many tracks have no composer recorded?",
+   "gold_sql": "SELECT COUNT(*) FROM Track WHERE Composer IS NULL",
+   "ordered": false,
+   "ambiguous": null,
+   "tie": false,
+   "order_col": null
+  },
+  {
+   "id": "H07",
+   "split": "heldout",
+   "question": "What is the average number of invoice lines per invoice? Round to 2 decimal places.",
+   "gold_sql": "SELECT ROUND(CAST((SELECT COUNT(*) FROM InvoiceLine) AS REAL)/(SELECT COUNT(*) FROM Invoice),2)",
+   "ordered": false,
+   "ambiguous": null,
+   "tie": false,
+   "order_col": null
+  },
+  {
+   "id": "H08",
+   "split": "heldout",
+   "question": "For each media type, what is the average track length in minutes? Show media type name and the average, rounded to 2 decimal places.",
+   "gold_sql": "SELECT m.Name, ROUND(AVG(t.Milliseconds)/60000.0,2) FROM MediaType m JOIN Track t ON t.MediaTypeId=m.MediaTypeId GROUP BY m.MediaTypeId",
+   "ordered": false,
+   "ambiguous": null,
+   "tie": false,
+   "order_col": null
+  },
+  {
+   "id": "H09",
+   "split": "heldout",
+   "question": "How many employees have nobody reporting to them?",
+   "gold_sql": "SELECT COUNT(*) FROM Employee WHERE EmployeeId NOT IN (SELECT ReportsTo FROM Employee WHERE ReportsTo IS NOT NULL)",
+   "ordered": false,
+   "ambiguous": null,
+   "tie": false,
+   "order_col": null
+  },
+  {
+   "id": "H10",
+   "split": "heldout",
+   "question": "For each year, how many invoices were there and what was the total revenue? Show year, invoice count, and revenue, ordered by year.",
+   "gold_sql": "SELECT strftime('%Y',InvoiceDate) AS y, COUNT(*), ROUND(SUM(Total),2) FROM Invoice GROUP BY y ORDER BY y",
+   "ordered": true,
+   "ambiguous": null,
+   "tie": false,
+   "order_col": 0
+  },
+  {
+   "id": "H11",
+   "split": "heldout",
+   "question": "How many artists have tracks in more than one genre?",
+   "gold_sql": "SELECT COUNT(*) FROM (SELECT al.ArtistId FROM Album al JOIN Track t ON t.AlbumId=al.AlbumId GROUP BY al.ArtistId HAVING COUNT(DISTINCT t.GenreId)>1)",
+   "ordered": false,
+   "ambiguous": null,
+   "tie": false,
+   "order_col": null
+  },
+  {
+   "id": "H12",
+   "split": "heldout",
+   "question": "Which album has the longest total running time? Show the album title and its total length in minutes, rounded to 2 decimal places.",
+   "gold_sql": "SELECT al.Title, ROUND(SUM(t.Milliseconds)/60000.0,2) AS mins FROM Album al JOIN Track t ON t.AlbumId=al.AlbumId GROUP BY al.AlbumId ORDER BY SUM(t.Milliseconds) DESC LIMIT 1",
+   "ordered": true,
+   "ambiguous": null,
+   "tie": false,
+   "order_col": 1
+  },
+  {
+   "id": "H13",
+   "split": "heldout",
+   "question": "Which billing city has the highest total revenue? Show the city and the revenue.",
+   "gold_sql": "SELECT BillingCity, ROUND(SUM(Total),2) AS r FROM Invoice GROUP BY BillingCity ORDER BY r DESC LIMIT 1",
+   "ordered": true,
+   "ambiguous": null,
+   "tie": false,
+   "order_col": 1
+  },
+  {
+   "id": "H14",
+   "split": "heldout",
+   "question": "What percentage of total revenue came from invoices billed to the USA? Give the percentage (0 to 100) rounded to 1 decimal place.",
+   "gold_sql": "SELECT ROUND(100.0*SUM(CASE WHEN BillingCountry='USA' THEN Total ELSE 0 END)/SUM(Total),1) FROM Invoice",
+   "ordered": false,
+   "ambiguous": null,
+   "tie": false,
+   "order_col": null,
+   "tolerance": 0.05
+  },
+  {
+   "id": "H15",
+   "split": "heldout",
+   "question": "How many distinct tracks were bought more than once in total (total quantity sold greater than 1)?",
+   "gold_sql": "SELECT COUNT(*) FROM (SELECT TrackId FROM InvoiceLine GROUP BY TrackId HAVING SUM(Quantity)>1)",
+   "ordered": false,
+   "ambiguous": null,
+   "tie": false,
+   "order_col": null
+  },
+  {
+   "id": "H16",
+   "split": "heldout",
+   "question": "How many customers have bought tracks from at least 5 different genres?",
+   "gold_sql": "SELECT COUNT(*) FROM (SELECT i.CustomerId FROM Invoice i JOIN InvoiceLine il ON il.InvoiceId=i.InvoiceId JOIN Track t ON t.TrackId=il.TrackId GROUP BY i.CustomerId HAVING COUNT(DISTINCT t.GenreId)>=5)",
+   "ordered": false,
+   "ambiguous": null,
+   "tie": false,
+   "order_col": null
+  },
+  {
+   "id": "H17",
+   "split": "heldout",
+   "question": "For each customer country, which customer spent the most in total? Include ties. Show country, the customer's full name as one 'First Last' column, and their total spent.",
+   "gold_sql": "WITH s AS (SELECT c.Country, c.FirstName||' '||c.LastName AS name, ROUND(SUM(i.Total),2) AS total, RANK() OVER (PARTITION BY c.Country ORDER BY SUM(i.Total) DESC) AS rk FROM Customer c JOIN Invoice i ON i.CustomerId=c.CustomerId GROUP BY c.CustomerId) SELECT Country, name, total FROM s WHERE rk=1",
+   "ordered": false,
+   "ambiguous": null,
+   "tie": false,
+   "order_col": null
+  },
+  {
+   "id": "H18",
+   "split": "heldout",
+   "question": "How many tracks have never been purchased?",
+   "gold_sql": "SELECT COUNT(*) FROM Track WHERE TrackId NOT IN (SELECT TrackId FROM InvoiceLine)",
+   "ordered": false,
+   "ambiguous": null,
+   "tie": false,
+   "order_col": null
+  },
+  {
+   "id": "H19",
+   "split": "heldout",
+   "question": "Who was the earliest-hired employee, and who is their manager? Show both full names, each as one 'First Last' column (employee first, then manager).",
+   "gold_sql": "SELECT e.FirstName||' '||e.LastName, m.FirstName||' '||m.LastName FROM Employee e LEFT JOIN Employee m ON m.EmployeeId=e.ReportsTo ORDER BY e.HireDate LIMIT 1",
+   "ordered": true,
+   "ambiguous": null,
+   "tie": false,
+   "order_col": null
+  },
+  {
+   "id": "H20",
+   "split": "heldout",
+   "question": "What was the total 2010 revenue (sum of invoice totals) from customers supported by Jane Peacock?",
+   "gold_sql": "SELECT ROUND(SUM(i.Total),2) FROM Invoice i JOIN Customer c ON c.CustomerId=i.CustomerId JOIN Employee e ON e.EmployeeId=c.SupportRepId WHERE e.FirstName='Jane' AND e.LastName='Peacock' AND strftime('%Y',i.InvoiceDate)='2010'",
+   "ordered": false,
+   "ambiguous": null,
+   "tie": false,
+   "order_col": null
+  }
+ ]
+}

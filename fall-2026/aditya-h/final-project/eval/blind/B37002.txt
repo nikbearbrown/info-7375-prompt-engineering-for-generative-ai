@@ -1,0 +1,26 @@
+Scenario S03
+
+MARKET
+  (supported) M1: About 26% of US teens ages 13 to 17 say they use ChatGPT for schoolwork, per a Pew survey. This is a teen usage figure, not a market size, and it does not cover university students. [quote S03-P1: "The share of teens who say they use ChatGPT for their schoolwork has risen to 26%, according to a Pew Research Center survey"]
+  (hypothesis) M2: Hypothesis: rising teen use of AI for schoolwork may signal similar demand among university students for AI study aids, including lecture-note summaries. The sources do not measure university demand.
+  (insufficient) M3: The excerpts contain no market size, competitor, pricing or willingness-to-pay data for AI lecture-note tools in higher education.
+  (hypothesis) M4: Hypothesis: the teen figure in M1 may not transfer to a campus learning platform, because teens and university students differ in age, setting and course requirements, and the platform's own usage rates are unknown.
+
+CUSTOMER
+  (supported) C1: UK Department for Education guidance says content produced by generative AI needs critical checking for accuracy. It covers schools and colleges in England, not universities, so applying it to this feature is a hypothesis. [quote S03-D1: "Any content produced requires critical judgement to check for appropriateness and accuracy."]
+  (hypothesis) C2: Hypothesis: students who rely on AI summaries may need built-in prompts to check them against the original lecture material, since the sources support the need for checking but not how students behave.
+  (insufficient) C3: No user research with this platform's students, such as interviews, surveys or usage logs, appears in the sources.
+  (hypothesis) C4: Hypothesis: teen schoolwork use figures (M1) suggest students may already use general AI tools for study, so a campus summary feature may compete with tools students already use. This is not measured for this user group.
+
+RISK
+  (supported) RC1: A 2024 study of legal research tools (retrieval-based, not lecture-note summarisers) found that they hallucinate 17% to 33% of the time, per the quote. Applying this rate to lecture summaries is a hypothesis. [quote S03-R1: "made by LexisNexis (Lexis+ AI) and Thomson Reuters (Westlaw AI-Assisted Research and Ask Practical Law AI) each hallucinate between 17% and 33% of the time"]
+  (supported) RC2: A study of 2023-era general-purpose models answering questions about US federal court cases found legal hallucinations at 58% with ChatGPT 4 and 88% with Llama 2. This is a legal-domain result and is not evidence about lecture notes. [quote S03-R2: "legal hallucinations are alarmingly prevalent, occurring between 58% of the time with ChatGPT 4 and 88% with Llama 2"]
+  (supported) RC3: Under FERPA, the rights transfer from parents to the student when the student enters a postsecondary institution. The excerpt is a fragment and comes from a US source, so applicability at this institution depends on its jurisdiction and legal review. [quote S03-E1: "or enters a postsecondary institution at any age, the rights under FERPA transfer from the parents to the student"]
+  (hypothesis) RC4: Hypothesis: lecture recordings and notes may contain identifiable student information, such as questions or names, that could reach a third-party model if prompts are not restricted. No source tests this for lecture content.
+  (insufficient) RC5: The excerpts contain no error-rate data for AI summaries of lecture notes. The legal figures in RC1 and RC2 cannot be used as lecture-note error rates.
+  RISK R1: Summaries include statements not supported by the lecture material (hallucination), and students study from them. (L4 x I5)
+  RISK R2: Student personal data in lecture material or prompts is sent to a third-party model without a valid legal basis. (L3 x I4)
+  RISK R3: Students use summaries as a substitute for lectures and reading, or breach course rules on AI use. (L3 x I3)
+  EXPERIMENT E1: Hypothesis: grounded summaries contain few statements that cannot be traced to the lecture material. | metric Share of summary statements not traceable to the lecture material. | threshold 3% or lower (a proposed design threshold, not taken from any source). | rule If above 3%, revise prompts and grounding and retest on a new sample before expanding. At or below 3%, extend to a larger pilot.
+  EXPERIMENT E2: Hypothesis: most students check summaries against the source material rather than relying on them alone. | metric Share of summary views followed by a source-view action within the same session. | threshold 60% or higher (a proposed design threshold, not taken from any source). | rule Below 60%, add stronger source prompts and rerun the pilot before widening access. At or above 60%, keep the current design and continue monitoring.
+  EXPERIMENT E3: Hypothesis: the prompt pipeline sends no student-identifying data to the model. | metric Number of prompts or logs containing a student identifier. | threshold 0 identifiers in the sample (a proposed design threshold, not taken from any source). | rule Any identifier found stops the pilot until the pipeline is fixed and the audit is repeated.

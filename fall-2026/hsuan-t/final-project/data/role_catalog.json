@@ -1,0 +1,66 @@
+{
+ "_about": "Job-title spellings per kind of work (D23). Drafted by Claude on 2026-12-20, reviewed by Isaac. A user picks groups; agent/roles.py copies their titles into the profile's target_roles, and the user deletes or adds titles there. Step 1 matches only target_roles (strict, D22). Matching is word-order free after agent/titles.py normalizes the title, so 'Engineer, Backend' and 'Back-End Engineer' need no extra entry. Left out on purpose because word-order-free matching makes them too wide: 'systems engineer' (matches 'AI Systems Engineer'), 'product engineer' (matches 'Product Security Engineer'), 'application engineer' (often a customer-facing sales role).",
+ "software engineering": [
+  "software engineer",
+  "software developer",
+  "software development engineer",
+  "member of technical staff"
+ ],
+ "backend": [
+  "backend",
+  "back end",
+  "server engineer",
+  "api engineer",
+  "distributed systems engineer"
+ ],
+ "platform and infrastructure": [
+  "platform engineer",
+  "infrastructure engineer",
+  "cloud engineer",
+  "cloud infrastructure engineer"
+ ],
+ "devops and sre": [
+  "devops",
+  "site reliability engineer",
+  "sre",
+  "reliability engineer",
+  "production engineer",
+  "build engineer",
+  "release engineer"
+ ],
+ "full stack": [
+  "full stack",
+  "fullstack"
+ ],
+ "frontend": [
+  "frontend",
+  "front end",
+  "ui engineer",
+  "web engineer"
+ ],
+ "data engineering": [
+  "data engineer",
+  "analytics engineer",
+  "data platform engineer",
+  "data infrastructure engineer"
+ ],
+ "ai and ml engineering": [
+  "ai engineer",
+  "applied ai engineer",
+  "machine learning engineer",
+  "ml engineer",
+  "research engineer",
+  "llm engineer",
+  "ai systems engineer"
+ ],
+ "security engineering": [
+  "security engineer",
+  "application security engineer",
+  "detection engineer",
+  "threat detection engineer"
+ ],
+ "network engineering": [
+  "network engineer",
+  "network reliability engineer"
+ ]
+}

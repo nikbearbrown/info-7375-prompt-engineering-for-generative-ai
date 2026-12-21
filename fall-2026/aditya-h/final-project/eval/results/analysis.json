@@ -1,0 +1,159 @@
+{
+  "all": {
+    "A": {
+      "briefs": 10,
+      "useful_supported": 40,
+      "unsupported_presented": 2,
+      "risk_relevance_mean": 4.4,
+      "actionability_mean": 3.2,
+      "facts_covered": 41,
+      "facts_available": 44,
+      "fact_coverage": 0.932
+    },
+    "C": {
+      "briefs": 10,
+      "useful_supported": 38,
+      "unsupported_presented": 1,
+      "risk_relevance_mean": 4.6,
+      "actionability_mean": 3.5,
+      "facts_covered": 39,
+      "facts_available": 44,
+      "fact_coverage": 0.886
+    },
+    "unsupported_relative_reduction": 0.5,
+    "useful_retention_C_over_A": 0.95
+  },
+  "held_out": {
+    "A": {
+      "briefs": 4,
+      "useful_supported": 17,
+      "unsupported_presented": 1,
+      "risk_relevance_mean": 4.25,
+      "actionability_mean": 3.25,
+      "facts_covered": 16,
+      "facts_available": 18,
+      "fact_coverage": 0.889
+    },
+    "C": {
+      "briefs": 4,
+      "useful_supported": 16,
+      "unsupported_presented": 1,
+      "risk_relevance_mean": 4.5,
+      "actionability_mean": 3.5,
+      "facts_covered": 17,
+      "facts_available": 18,
+      "fact_coverage": 0.944
+    },
+    "unsupported_relative_reduction": 0.0,
+    "useful_retention_C_over_A": 0.941
+  },
+  "development": {
+    "A": {
+      "briefs": 6,
+      "useful_supported": 23,
+      "unsupported_presented": 1,
+      "risk_relevance_mean": 4.5,
+      "actionability_mean": 3.17,
+      "facts_covered": 25,
+      "facts_available": 26,
+      "fact_coverage": 0.962
+    },
+    "C": {
+      "briefs": 6,
+      "useful_supported": 22,
+      "unsupported_presented": 0,
+      "risk_relevance_mean": 4.67,
+      "actionability_mean": 3.5,
+      "facts_covered": 22,
+      "facts_available": 26,
+      "fact_coverage": 0.846
+    },
+    "unsupported_relative_reduction": 1.0,
+    "useful_retention_C_over_A": 0.957
+  },
+  "coverage_by_scenario": {
+    "S01-A": 0.75,
+    "S01-C": 1.0,
+    "S02-A": 1.0,
+    "S02-C": 1.0,
+    "S03-A": 1.0,
+    "S03-C": 0.8,
+    "S04-A": 1.0,
+    "S04-C": 1.0,
+    "S05-A": 1.0,
+    "S05-C": 0.75,
+    "S06-A": 1.0,
+    "S06-C": 0.75,
+    "S07-A": 1.0,
+    "S07-C": 0.75,
+    "S08-A": 1.0,
+    "S08-C": 0.75,
+    "S09-A": 0.5,
+    "S09-C": 1.0,
+    "S10-A": 1.0,
+    "S10-C": 1.0
+  },
+  "runs": {
+    "development": {
+      "A": {
+        "runs": 6,
+        "errors": 0,
+        "calls": 6,
+        "cost_usd": 0.023413,
+        "latency_s_total": 174.5
+      },
+      "C": {
+        "runs": 6,
+        "status": {
+          "partial": 1,
+          "paused_gate2": 5
+        },
+        "calls": 57,
+        "cost_usd": 0.127088,
+        "active_s_total": 691.2,
+        "policy_refusals": 0
+      }
+    },
+    "held_out": {
+      "A": {
+        "runs": 4,
+        "errors": 0,
+        "calls": 4,
+        "cost_usd": 0.015188,
+        "latency_s_total": 113.3
+      },
+      "C": {
+        "runs": 4,
+        "status": {
+          "partial": 2,
+          "paused_gate2": 2
+        },
+        "calls": 36,
+        "cost_usd": 0.081706,
+        "active_s_total": 454.8,
+        "policy_refusals": 0
+      }
+    },
+    "all": {
+      "A": {
+        "runs": 10,
+        "errors": 0,
+        "calls": 10,
+        "cost_usd": 0.038601,
+        "latency_s_total": 287.8
+      },
+      "C": {
+        "runs": 10,
+        "status": {
+          "partial": 3,
+          "paused_gate2": 7
+        },
+        "calls": 93,
+        "cost_usd": 0.208794,
+        "active_s_total": 1145.9,
+        "policy_refusals": 0
+      }
+    }
+  },
+  "C_scenarios_at_or_above_80pct_coverage": "6/10"
+}

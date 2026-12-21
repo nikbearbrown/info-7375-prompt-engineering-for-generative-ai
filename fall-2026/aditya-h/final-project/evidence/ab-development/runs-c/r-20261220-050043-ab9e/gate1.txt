@@ -1,0 +1,35 @@
+GATE 1 · RESEARCH PLAN APPROVAL · run r-20261220-050043-ab9e
+Mode: LIVE  ·  Model: haiku
+Scenario: S07 Offline field inspections
+Feature: Add an offline mode to an existing field-inspection app.
+Business objective: Let inspectors complete and save inspections without connectivity and sync reliably later.
+
+Research questions:
+  - [market] What alternatives already address this objective, and how could this feature differ?
+  - [customer] Which user needs, pain points and adoption barriers does this feature touch?
+  - [risk] How could this feature fail to reach the objective, and which experiment tests the biggest risk first?
+
+Sources (research may use only these):
+  S07-A1  Android Developers (Google): Build an offline-first app | App architecture | Android Developers
+        https://developer.android.com/topic/architecture/data-layer/offline-first  (accessed 2026-12-17)  content sha256 9599bc455b484b12…
+        licence: CC BY 2.5 (https://creativecommons.org/licenses/by/2.5/)
+        credit: Android Developers (Google), licensed under CC BY 2.5.
+  S07-M1  MDN Web Docs (Mozilla): Offline and background operation - Progressive web apps | MDN
+        https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Offline_and_background_operation  (accessed 2026-12-17)  content sha256 916330870eb4b1f3…
+        caveat: General progressive-web-app guidance illustrated with an email example; not field inspections.
+        licence: CC BY-SA 2.5 or later (https://creativecommons.org/licenses/by-sa/2.5/); share-alike: this excerpt stays under the same licence
+        credit: Mozilla Contributors, MDN Web Docs, licensed under CC BY-SA 2.5.
+  S07-W1  web.dev (Google): Offline UX design guidelines | web.dev
+        https://web.dev/articles/offline-ux-design-guidelines  (accessed 2026-12-17)  content sha256 522192418a8eebe9…
+        licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+        credit: Mustafa Kurtuldu and Thomas Steiner, web.dev (Google), licensed under CC BY 4.0.
+  S07-F1  US Federal Communications Commission: 5G Fund | Federal Communications Commission
+        https://www.fcc.gov/5g-fund  (accessed 2026-12-19)  content sha256 26ff0c7cb3088354…
+        caveat: US rural 5G coverage policy; gives no figure on how often field inspectors lack connectivity.
+        licence: Public domain (US federal government work)
+
+Out of scope: a go/no-go verdict; live company data; running real A/B tests; any source not listed below; personal or confidential data
+Budget: 12 model calls · 600s active time · $1.0 reported cost · 1 revision per section
+Data leaving this machine: the synthetic scenario text, the approved excerpts above and the agents' draft sections, sent to Anthropic through the Claude Code CLI
+
+sha256 5f5324202452f7d1f47da4fcb7232289aaab73a675b059796ad5232446dc7134

@@ -1,0 +1,10 @@
+# Full board responses (~30 MB): kept on this machine only; picked.json + MANIFEST.txt are committed.
+evidence/raw/*/stripe.json
+evidence/raw/*/cloudflare.json
+evidence/raw/*/openai.json
+__pycache__/
+.venv/
+
+# A real person's résumé, profile and runs (python -m agent run --persona personal/<name> --out personal/<name>-runs).
+# Real data stays on this machine (brief), so this folder is never committed.
+personal/

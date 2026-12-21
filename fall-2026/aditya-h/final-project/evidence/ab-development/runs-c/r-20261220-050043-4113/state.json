@@ -1,0 +1,1075 @@
+{
+  "run_id": "r-20261220-050043-4113",
+  "scenario_id": "S03",
+  "mode": "live",
+  "model": "claude-haiku-5-5",
+  "productlens_version": "1.0.0",
+  "prompts": {
+    "agent": {
+      "file": "agent.v1.md",
+      "sha256": "55ddad41f20bbdd0"
+    },
+    "evaluator": {
+      "file": "evaluator.v1.md",
+      "sha256": "9004096bc843c24a"
+    },
+    "baseline": {
+      "file": "baseline.v1.md",
+      "sha256": "2a905e0b82dc8dc8"
+    }
+  },
+  "corpus_root": null,
+  "status": "paused_gate2",
+  "created": "2026-12-20T05:00:43+00:00",
+  "steps_done": [
+    "intake",
+    "gate1",
+    "agent:market",
+    "agent:customer",
+    "agent:risk",
+    "evaluate",
+    "revise",
+    "assemble"
+  ],
+  "plant": null,
+  "budget": {
+    "limits": {
+      "max_calls": 12,
+      "max_active_seconds": 600,
+      "max_cost_usd": 1.0,
+      "max_revisions_per_section": 1
+    },
+    "usage": {
+      "calls": 11,
+      "active_seconds": 162.32,
+      "cost_usd": 0.029032,
+      "overrun": null
+    }
+  },
+  "policy": {
+    "approved_source_ids": [
+      "S03-D1",
+      "S03-E1",
+      "S03-P1",
+      "S03-R1",
+      "S03-R2"
+    ],
+    "refusals": []
+  },
+  "live_confirmations": [
+    {
+      "operator": "Aditya Hasija",
+      "ts": "2026-12-20T05:00:42+00:00",
+      "model_alias": "haiku",
+      "data": "the synthetic scenario text, the approved source excerpts and the agents' draft sections (no personal data, credentials, logs, approvals or grading sheets)",
+      "remaining": null
+    },
+    {
+      "operator": "Aditya Hasija",
+      "ts": "2026-12-20T05:00:42+00:00",
+      "model_alias": "haiku",
+      "data": "the synthetic scenario text, the approved source excerpts and the agents' draft sections (no personal data, credentials, logs, approvals or grading sheets)",
+      "remaining": null
+    }
+  ],
+  "sections": {
+    "market": {
+      "section": "market",
+      "claims": [
+        {
+          "id": "M1",
+          "text": "None of the sources read describes competing AI lecture-note or summary tools, alternative campus solutions, or how this feature could differentiate from them.",
+          "status": "insufficient",
+          "source_id": null,
+          "quote": null,
+          "proposed_status": "insufficient",
+          "flags": [],
+          "verified": false
+        },
+        {
+          "id": "M2",
+          "text": "A Pew Research Center survey reports that 26% of US teens say they use ChatGPT for their schoolwork. The caveat limits this to US teenagers, not university students, and the figure measures general schoolwork use, not demand for lecture-note summaries.",
+          "status": "supported",
+          "source_id": "S03-P1",
+          "quote": "The share of teens who say they use ChatGPT for their schoolwork has risen to 26%",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "M3",
+          "text": "UK Department for Education guidance for schools and colleges in England, which the caveat says is not written for universities, states that any content produced requires critical judgement to check for appropriateness and accuracy. The excerpt itself does not name AI.",
+          "status": "supported",
+          "source_id": "S03-D1",
+          "quote": "Any content produced requires critical judgement to check for appropriateness and accuracy.",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "M4",
+          "text": "Hypothesis: a summary feature that shows source links or verification cues for each summary could differentiate it from generic chatbots, because students would be able to check accuracy. This is an inference from M3, not a finding from any source, and it has not been tested with students or competitors.",
+          "status": "hypothesis",
+          "source_id": null,
+          "quote": null,
+          "proposed_status": "hypothesis",
+          "flags": [],
+          "verified": false
+        },
+        {
+          "id": "M5",
+          "text": "The FERPA excerpt says that when a student enters a postsecondary institution, the rights under FERPA transfer from the parents to the student. The excerpt is cut off mid-sentence, so it does not show the full policy. Hypothesis: a summary feature that processes student records or student-created notes may need a privacy review, which could affect how it is positioned against alternatives.",
+          "status": "supported",
+          "source_id": "S03-E1",
+          "quote": "or enters a postsecondary institution at any age, the rights under FERPA transfer from the parents to the student",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        }
+      ],
+      "unknowns": [
+        "Which competing products, campus tools or in-house alternatives students already use for lecture review, and how they compare on accuracy, cost or policy compliance.",
+        "Whether university students use AI tools to summarise lecture notes specifically. The Pew data covers US teens' schoolwork use in general.",
+        "University-level adoption, policy or willingness-to-pay data. The UK guidance covers schools and colleges in England only.",
+        "Whether the UK guidance (S03-D1) is about AI at all. Its title names generative AI, but the excerpt read does not mention AI, so the link to AI is not confirmed by the quoted text.",
+        "The full FERPA text. The excerpt is truncated and does not say how it applies to a learning platform's processing of course material, or whether other rules (for example outside the US) apply.",
+        "Whether the campus has its own AI usage policy that would limit or shape the feature's positioning.",
+        "Whether students would switch from current study habits to an AI summary tool, and what they would value over alternatives. None of the sources measure this.",
+        "The legal hallucination figures in S03-R1 and S03-R2 come from legal research tools and 2023-2024 general-purpose models. They were not used as claims because they do not measure accuracy for lecture-note summaries."
+      ]
+    },
+    "customer": {
+      "section": "customer",
+      "claims": [
+        {
+          "id": "C1",
+          "text": "A Pew Research Center survey reports that 26% of teens say they use ChatGPT for their schoolwork. Per the source caveat, this is a US teen sample, not university students, so it does not show how often college students would use lecture-note summaries.",
+          "status": "supported",
+          "source_id": "S03-P1",
+          "quote": "The share of teens who say they use ChatGPT for their schoolwork has risen to 26%, according to a Pew Research Center survey",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "C2",
+          "text": "UK Department for Education guidance says that any content produced requires critical judgement to check for appropriateness and accuracy. The guidance is for schools and colleges in England and is not written for universities, so it indicates a general expectation of verification rather than evidence of campus student behaviour.",
+          "status": "supported",
+          "source_id": "S03-D1",
+          "quote": "Any content produced requires critical judgement to check for appropriateness and accuracy.",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "C3",
+          "text": "Under FERPA, rights over education records transfer from parents to the student when the student enters a postsecondary institution at any age. Whether AI-generated lecture-note summaries count as education records is not stated in this excerpt and is a hypothesis to check with campus counsel.",
+          "status": "supported",
+          "source_id": "S03-E1",
+          "quote": "or enters a postsecondary institution at any age, the rights under FERPA transfer from the parents to the student",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "C4",
+          "text": "The sources provided do not measure university students' demand for AI lecture summaries, their pain points with reviewing lectures, or their barriers to adopting such a feature.",
+          "status": "insufficient",
+          "source_id": null,
+          "quote": null,
+          "proposed_status": "insufficient",
+          "flags": [],
+          "verified": false
+        },
+        {
+          "id": "C5",
+          "text": "Hypothesis: students may use summaries less if they cannot easily check them against the original lecture material, because the guidance above stresses checking accuracy. This has not been tested with students.",
+          "status": "hypothesis",
+          "source_id": null,
+          "quote": null,
+          "proposed_status": "hypothesis",
+          "flags": [],
+          "verified": false
+        }
+      ],
+      "unknowns": [
+        "No source provides survey or interview data from university students about reviewing lecture material or using AI summaries.",
+        "The Pew figure is a self-reported share of teens using ChatGPT for schoolwork. It does not measure accuracy expectations, trust, or willingness to pay for a summary feature.",
+        "The DfE excerpt is a single sentence from guidance for schools and colleges in England. The excerpt does not name AI, so it cannot be confirmed from this text that the sentence refers to generative AI. It is not written for universities and may not reflect the expectations of the campus's students or jurisdiction.",
+        "The FERPA excerpt is truncated and does not say whether lecture-note summaries are education records, who owns AI-generated derivatives, or how campus policy applies.",
+        "No source gives the campus's own student privacy, academic integrity, or accessibility policies, which determine what the summaries may contain and who can see them.",
+        "Source S03-R1 and S03-R2 (legal research hallucination studies) and S03-R1 were not used in the customer claims because they cover legal research, not lecture-note summaries.",
+        "Source S03-D1 and S03-E1 were read for the customer section only; no source was found on how the lecture-note summary feature would be perceived by students."
+      ]
+    },
+    "risk": {
+      "section": "risk",
+      "claims": [
+        {
+          "id": "K1",
+          "text": "US federal student privacy guidance says FERPA rights pass from parents to the student when a student enters a postsecondary institution. This suggests that lecture-related student records may need FERPA-aware handling, but whether lecture notes count as education records is a hypothesis that depends on the institution.",
+          "status": "supported",
+          "source_id": "S03-E1",
+          "quote": "the rights under FERPA transfer from the parents to the student",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "K2",
+          "text": "UK government guidance for schools and colleges in England says that any content produced requires critical judgement to check for accuracy. The guidance is not AI-specific and was not written for universities, so it supports a general checking principle but not university-specific or AI-specific requirements.",
+          "status": "supported",
+          "source_id": "S03-D1",
+          "quote": "Any content produced requires critical judgement to check for appropriateness and accuracy.",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "K3",
+          "text": "A study of retrieval-based legal research tools reports that they hallucinate between 17% and 33% of the time. This is a hypothesis for lecture-note summarisation: it measures legal research tools, not summaries of lecture content, so it cannot be applied directly to this feature's error rate. It only shows that retrieval-based AI tools can produce high error rates in a specialist domain.",
+          "status": "hypothesis",
+          "source_id": "S03-R1",
+          "quote": "made by LexisNexis (Lexis+ AI) and Thomson Reuters (Westlaw AI-Assisted Research and Ask Practical Law AI) each hallucinate between 17% and 33% of the time",
+          "proposed_status": "hypothesis",
+          "flags": [],
+          "verified": false
+        },
+        {
+          "id": "K4",
+          "text": "Whether AI-generated lecture summaries would reduce student engagement with original lecture material, or cause over-reliance on summaries, is a hypothesis. None of the sources studies this.",
+          "status": "hypothesis",
+          "source_id": null,
+          "quote": null,
+          "proposed_status": "hypothesis",
+          "flags": [],
+          "verified": false
+        },
+        {
+          "id": "K5",
+          "text": "We found no source that measures the accuracy of AI-generated lecture-note summaries, so the likely error rate for this feature is unknown.",
+          "status": "insufficient",
+          "source_id": null,
+          "quote": null,
+          "proposed_status": "insufficient",
+          "flags": [],
+          "verified": false
+        }
+      ],
+      "unknowns": [
+        "The error rate of AI-generated lecture-note summaries. The 17% to 33% figure comes from legal research tools, not summarisation of lecture content.",
+        "Whether lecture notes or recordings that contain student names, questions or comments count as education records under FERPA at this institution. The FERPA excerpt is partial and does not cover this.",
+        "Whether the institution has its own AI or course-content policy, and what instructors and students are permitted to do with it.",
+        "Whether instructors consent to or can opt out of their lectures being summarised.",
+        "How students would actually use summaries, and whether they would skip original material. No usage or learning-outcome data was provided.",
+        "The UK guidance covers schools and colleges in England and was not written for universities, so its applicability to this campus is unverified.",
+        "Whether the retrieval-based hallucination rates from the legal study apply to current models or to summarisation tasks.",
+        "The quiz score standard deviation for the pilot courses, which sets the sample size needed for E3. The sample sizes and thresholds in the experiments are design judgements, not values derived from any source."
+      ],
+      "risks": [
+        {
+          "id": "R1",
+          "scenario": "Summaries include factual errors or invented content that students then study from, and exam performance suffers or students learn wrong material.",
+          "likelihood": 4,
+          "impact": 5,
+          "rationale": "Guidance for England's schools and colleges says that any content produced requires critical judgement to check for accuracy (K2). This is a general principle, not evidence about AI output. A high error rate was measured in a related retrieval-based legal tool (K3), but that is a hypothesis for lecture summaries. No source measures summary accuracy (K5), so the likelihood is a judgement, not a measured figure.",
+          "claim_ids": [
+            "K2",
+            "K3",
+            "K5"
+          ],
+          "early_signal": "Instructors or students report incorrect statements in summaries; spot-check error rate rises after model or prompt changes.",
+          "mitigation": "Show source links or timestamps next to each summary claim; run instructor review on a sample each term; label summaries as AI-generated and tell students to check against the original lecture."
+        },
+        {
+          "id": "R2",
+          "scenario": "Summaries or the data used to create them expose student-identifying information or course records, breaking FERPA obligations or institutional privacy rules.",
+          "likelihood": 3,
+          "impact": 4,
+          "rationale": "FERPA rights transfer to students at postsecondary level (K1). Whether lecture content is an education record is unknown (see unknowns), so likelihood is moderate pending legal review.",
+          "claim_ids": [
+            "K1"
+          ],
+          "early_signal": "Summaries contain student names or quoted student questions; data-processing agreements with the model provider are not in place when the feature launches.",
+          "mitigation": "Get legal and privacy-office review before launch; strip student names and personal data from inputs and outputs; check the model provider's data-retention terms."
+        },
+        {
+          "id": "R3",
+          "scenario": "Students rely on summaries instead of lectures and readings, so their understanding is shallower and they miss context or nuance the summary drops.",
+          "likelihood": 3,
+          "impact": 3,
+          "rationale": "This is a hypothesis (K4). No source measured it, so the likelihood is a judgement.",
+          "claim_ids": [
+            "K4"
+          ],
+          "early_signal": "High summary views with low lecture-recording or reading activity; quiz scores flat or falling among heavy summary users.",
+          "mitigation": "Make summaries a study aid linked to source material, not a replacement; track whether summary use is paired with source use."
+        },
+        {
+          "id": "R4",
+          "scenario": "The feature conflicts with instructor or institutional AI policies, for example summarising lectures that instructors have not agreed to share.",
+          "likelihood": 3,
+          "impact": 4,
+          "rationale": "No policy was found in the sources (K5 is insufficient). The risk is a hypothesis based on the lack of policy evidence.",
+          "claim_ids": [
+            "K5"
+          ],
+          "early_signal": "Instructor complaints or opt-out requests; institutional policy changes after launch.",
+          "mitigation": "Add an instructor opt-out; confirm institutional policy before rollout; keep an audit log of which courses are summarised."
+        }
+      ],
+      "experiments": [
+        {
+          "id": "E1",
+          "hypothesis": "Summaries of lecture notes contain few factual errors when checked against the source lecture.",
+          "method": "Draw a stratified random sample of 100 summaries from all summaries generated in the 5 pilot courses over one term (20 per course, drawn at random). Two instructor reviewers check each summary against the recorded lecture independently. A factual error is any statement that contradicts the lecture or adds content the lecture does not contain. Examples for reviewers: a wrong date or formula, a definition the lecturer did not give, or a claim attributed to a source the lecturer did not cite. Reviewers agree on errors; disagreements go to a third reviewer. Report Cohen's kappa between the two reviewers. With n = 100 and zero errors, the 95% upper bound on the error rate is about 3% (rule of three), so the 3% threshold is a point estimate with wide uncertainty; this is a design judgement, not a derived figure.",
+          "cohort": "All summaries generated in 5 pilot courses over one term; random sample of 100, 20 per course.",
+          "metric": "Share of sampled summaries containing at least one factual error (as defined in method).",
+          "threshold": "At or below 3% of sampled summaries (3 or fewer of 100) with inter-reviewer kappa of at least 0.6",
+          "decision_rule": "If more than 3 of 100 summaries contain an error, or kappa is below 0.6, keep the feature in pilot and do not expand it. If both are met, continue to the next experiment.",
+          "risk_ids": [
+            "R1"
+          ]
+        },
+        {
+          "id": "E2",
+          "hypothesis": "Summaries do not contain student-identifying information or other data that would breach FERPA or institutional privacy rules.",
+          "method": "Automated PII scan of all summaries and inputs in the pilot, followed by manual review of a random sample. The flag is an explicit list, independent of the legal question: student names, student IDs, email addresses, student-authored questions or comments, and quoted student speech. Sampling frame: all summaries and inputs generated in the pilot courses over the term. Sample min(500, total) at random and report the total N and the number sampled.",
+          "cohort": "All summaries and inputs generated in pilot courses over one term; random sample of up to 500, with the total N reported.",
+          "metric": "Number of sampled summaries flagged on the explicit list in method.",
+          "threshold": "0 flagged summaries in the sample",
+          "decision_rule": "Any flagged summary stops the pilot until the cause is fixed and the privacy office signs off.",
+          "risk_ids": [
+            "R2"
+          ]
+        },
+        {
+          "id": "E3",
+          "hypothesis": "Students who use summaries do not score lower on course quizzes than students who use only the original notes.",
+          "method": "Randomise students at section level (not individual level) within the two pilot courses, so that students in the same section do not share materials across groups. One group gets summary access; the other gets notes only. Both groups take a common 10-item quiz on one topic, with items written by the instructor and checked against prior-term item difficulty. Analyse with a mixed model with section as a random effect. Sample size assumption (hypothesis): if quiz score SD is about 15 percentage points, detecting a 2-point difference at alpha 0.05 with 80% power needs about 880 students per arm. If enrolment is smaller, the pilot can only detect a larger difference, and this limit must be reported.",
+          "cohort": "Students in two pilot courses, randomised by section into summary-access and notes-only groups.",
+          "metric": "Difference in mean quiz score between summary group and notes-only group, with a one-sided 95% confidence bound.",
+          "threshold": "No decrease of more than 2 percentage points in mean quiz score (lower 95% bound of the difference at or above -2 points)",
+          "decision_rule": "If the lower 95% bound of the difference (summary minus notes-only) is below -2 percentage points, pause rollout and revise the feature's design. If the pilot cannot reach the required per-arm size, report that the test is underpowered and do not treat the result as a pass.",
+          "risk_ids": [
+            "R3"
+          ]
+        },
+        {
+          "id": "E4",
+          "hypothesis": "Instructors whose courses are summarised can opt out easily, and the feature does not summarise opted-out content.",
+          "method": "Two checks. (a) Usability: 5 test instructors complete the opt-out flow with no help, and the number of steps and completion rate are recorded. (b) Leakage: each pilot course has at least one real opt-out, and the system is checked for summaries generated from that course's lectures after the opt-out date.",
+          "cohort": "5 test instructors for the usability check; all opted-out courses in the pilot for the leakage check.",
+          "metric": "(a) Share of test instructors who complete the opt-out in 3 steps or fewer without help. (b) Share of opted-out courses that still generate summaries.",
+          "threshold": "(a) At least 80% of test instructors (4 of 5) complete opt-out in 3 steps or fewer. (b) 0% of opted-out courses generate summaries.",
+          "decision_rule": "If (a) is below 80%, fix the opt-out flow before wider rollout. If any summary is generated for an opted-out course, block wider rollout until fixed. If no real opt-out occurs in a pilot course, the leakage check is reported as untested for that course, not as a pass, and the test instructor opt-out is used instead.",
+          "risk_ids": [
+            "R4"
+          ]
+        }
+      ]
+    }
+  },
+  "downgrades": {
+    "market": [],
+    "customer": [],
+    "risk": []
+  },
+  "revisions": {
+    "market": 1,
+    "customer": 1,
+    "risk": 1
+  },
+  "issues": [
+    {
+      "id": "I1",
+      "severity": "major",
+      "kind": "other",
+      "section": "risk",
+      "target_id": "R4",
+      "reason": "R4's rationale says 'No policy was found in the sources (K5 is insufficient).' K5 is about the absence of accuracy measurements ('We found no source that measures the accuracy of AI-generated lecture-note summaries'). It says nothing about institutional or instructor policy, so the cited evidence does not support the risk.",
+      "correction": "Cite a claim that actually covers the policy gap, or add an insufficient claim stating that no source describes the campus's or instructors' AI or course-content policies (this gap is listed in the customer and risk unknowns but has no claim). Then cite that claim in R4's claim_ids.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I2",
+      "severity": "major",
+      "kind": "caveat_ignored",
+      "section": "risk",
+      "target_id": "R1",
+      "reason": "R1's rationale uses K3 to support likelihood 4 ('A high error rate was measured in a related retrieval-based legal tool (K3)'). K3's caveat says the study covers legal research tools, not lecture-note summarisation, and K3 is itself marked as a hypothesis.",
+      "correction": "Remove K3 from R1's evidence basis, or state explicitly that the legal-tool rate is not evidence for this feature and that the likelihood rating rests on judgement. Keep K2 as a general checking principle with its non-AI, non-university caveat stated.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I3",
+      "severity": "major",
+      "kind": "other",
+      "section": "risk",
+      "target_id": "E1",
+      "reason": "E1's pass rule accepts up to 3 errors in 100 ('At or below 3%... 3 or fewer of 100'), and the method notes that zero errors gives a 95% upper bound of about 3%. At 3 errors the exact 95% upper bound is about 8%, so a pass would not show the error rate is at or below 3%. Yet a pass leads to 'continue to the next experiment'.",
+      "correction": "Either set the pass rule so the 95% upper bound meets the target (for example, zero errors in a sample of about 100, or a larger sample for a tolerance of about 3 errors), or reword the threshold and the decision to say that a pass only shows the observed error rate was 3% or lower in this sample.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I4",
+      "severity": "major",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E2",
+      "reason": "The flag list includes 'student-authored questions or comments' and 'quoted student speech', which an automated PII scan cannot reliably detect and which need judgement. The decision rule also does not say whether flags from the full automated scan count, or only flags in the 500-item manual sample ('Any flagged summary stops the pilot'), so the 0-flag threshold is ambiguous.",
+      "correction": "Specify which categories the automated scanner detects and which need manual coding, with a written coding rule for student-authored content. State whether any automated flag anywhere in the corpus stops the pilot, or whether only the manual sample counts, and make the threshold match.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I5",
+      "severity": "major",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E3",
+      "reason": "The sample-size figure of about 880 per arm (SD 15, 2-point difference, alpha 0.05, 80% power) is the individual-randomisation calculation. E3 randomises by section and analyses with a mixed model with section as a random effect, so the design effect from clustering is not included and the required size is understated. The stated 2-point detection goal may not be reachable with two courses.",
+      "correction": "Recompute the required sample size using the design effect for section-level clustering (requires an intra-class correlation estimate or prior-term data), report the number of sections needed, and state the minimum detectable difference for the enrolment actually expected. If the design is underpowered, the decision rule already says not to treat the result as a pass.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I6",
+      "severity": "minor",
+      "kind": "unsupported_meaning",
+      "section": "customer",
+      "target_id": "C3",
+      "reason": "C3 states that 'rights over education records transfer from parents to the student'. The quoted excerpt says 'the rights under FERPA transfer from the parents to the student' and does not mention education records. The scope limit is added beyond the quote.",
+      "correction": "Rephrase to match the quote, for example: 'FERPA rights transfer from parents to the student when a student enters a postsecondary institution (excerpt truncated). Whether these rights extend to lecture-note summaries is unverified.'",
+      "source": "evaluator"
+    }
+  ],
+  "gates": {
+    "gate1": {
+      "gate": 1,
+      "decision": "approve",
+      "operator": "Aditya Hasija",
+      "reason": "batch approval of gate1-batch-development-live.txt sha256 9fd1a91f5c12d4489a024d2dc976a60da4aaf3493eb8c7d3fda9d09580e5101a",
+      "ts": "2026-12-20T05:04:59+00:00",
+      "expires": "2026-12-21T05:04:59+00:00",
+      "run_id": "r-20261220-050043-4113",
+      "seen_hash": "dc6a28ac5600ef53a875eabb982fb93d985e306f9d9687124d98bdf008a7ffa8"
+    }
+  },
+  "stop_reason": "waiting for a human decision at Gate 2",
+  "calls": [
+    {
+      "role": "agent:market",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.00054175,
+      "latency_s": 2.18,
+      "ts": "2026-12-20T05:05:01+00:00"
+    },
+    {
+      "role": "agent:market",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.0016294499999999997,
+      "latency_s": 11.23,
+      "ts": "2026-12-20T05:05:12+00:00"
+    },
+    {
+      "role": "agent:customer",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.0005295499999999999,
+      "latency_s": 2.16,
+      "ts": "2026-12-20T05:05:14+00:00"
+    },
+    {
+      "role": "agent:customer",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.00164125,
+      "latency_s": 11.03,
+      "ts": "2026-12-20T05:05:25+00:00"
+    },
+    {
+      "role": "agent:risk",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.00055555,
+      "latency_s": 2.34,
+      "ts": "2026-12-20T05:05:28+00:00"
+    },
+    {
+      "role": "agent:risk",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.0026223500000000003,
+      "latency_s": 19.7,
+      "ts": "2026-12-20T05:05:47+00:00"
+    },
+    {
+      "role": "evaluator",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.00622956,
+      "latency_s": 37.97,
+      "ts": "2026-12-20T05:06:25+00:00"
+    },
+    {
+      "role": "agent:market",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.00227825,
+      "latency_s": 10.7,
+      "ts": "2026-12-20T05:06:36+00:00"
+    },
+    {
+      "role": "agent:customer",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.00204925,
+      "latency_s": 8.92,
+      "ts": "2026-12-20T05:06:45+00:00"
+    },
+    {
+      "role": "agent:risk",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.005131449999999999,
+      "latency_s": 26.0,
+      "ts": "2026-12-20T05:07:11+00:00"
+    },
+    {
+      "role": "evaluator",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.005824360000000001,
+      "latency_s": 30.06,
+      "ts": "2026-12-20T05:07:41+00:00"
+    }
+  ],
+  "finished": "2026-12-20T05:07:41+00:00",
+  "gate_history": [
+    {
+      "gate": 1,
+      "decision": "approve",
+      "operator": "Aditya Hasija",
+      "reason": "batch approval of gate1-batch-development-live.txt sha256 9fd1a91f5c12d4489a024d2dc976a60da4aaf3493eb8c7d3fda9d09580e5101a",
+      "ts": "2026-12-20T05:04:59+00:00",
+      "expires": "2026-12-21T05:04:59+00:00",
+      "run_id": "r-20261220-050043-4113",
+      "seen_hash": "dc6a28ac5600ef53a875eabb982fb93d985e306f9d9687124d98bdf008a7ffa8"
+    }
+  ],
+  "section_errors": {},
+  "issues_history": [
+    {
+      "id": "I1",
+      "severity": "critical",
+      "kind": "unsupported_meaning",
+      "section": "market",
+      "target_id": "M3",
+      "reason": "The claim says the guidance 'states that content produced by generative AI requires critical judgement'. The quote reads 'Any content produced requires critical judgement to check for appropriateness and accuracy.' The excerpt never mentions generative AI or AI at all. The AI framing is an assumption about the wider document, not something the quoted text supports.",
+      "correction": "Reword M3 to match the quote, e.g. 'UK DfE guidance for schools and colleges in England says any produced content requires critical judgement to check for appropriateness and accuracy.' Only add 'generative AI' if a quote that names AI is obtained and cited.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I2",
+      "severity": "critical",
+      "kind": "unsupported_meaning",
+      "section": "customer",
+      "target_id": "C2",
+      "reason": "C2 says 'content produced by generative AI needs critical judgement to check accuracy'. The only quote, 'Any content produced requires critical judgement to check for appropriateness and accuracy.', does not mention generative AI, so the AI attribution is not supported by the cited text.",
+      "correction": "Remove 'generative AI' or replace the quote with an excerpt from the source that names AI. Keep the caveat that the guidance is for schools and colleges in England.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I3",
+      "severity": "critical",
+      "kind": "unsupported_meaning",
+      "section": "risk",
+      "target_id": "K2",
+      "reason": "K2 says 'UK government guidance ... says AI-produced content needs human checking for accuracy'. The quote is 'Any content produced requires critical judgement to check for appropriateness and accuracy.' It does not say 'AI-produced' or 'human checking'. R1's rationale then relies on K2 for 'Generative AI output needs checking for accuracy', which repeats the same unsupported attribution.",
+      "correction": "Change K2 to the wording the quote supports ('any produced content requires critical judgement to check for accuracy'), and remove 'generative AI' and 'AI-produced' from K2 and from R1's rationale, unless an AI-specific quote is added.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I4",
+      "severity": "minor",
+      "kind": "other",
+      "section": "risk",
+      "target_id": "R4",
+      "reason": "R4 is a policy-conflict risk, but its claim_ids cite K5. K5 says 'We found no source that measures the accuracy of AI-generated lecture-note summaries', which is about accuracy, not institutional or instructor policy. The risk therefore points to evidence that does not bear on it.",
+      "correction": "Add a claim that records the absence of instructor or institutional AI policy in the sources (the risk's own unknowns mention this), and cite that claim ID in R4 in place of K5.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I5",
+      "severity": "major",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E1",
+      "reason": "The metric is 'share of sampled summaries containing at least one factual error' with a 3% threshold, but the sample size is never stated ('a random sample'). 'Factual error' is not defined, and no rule covers agreement between instructor reviewers. With an unspecified sample a 3% threshold cannot be tested reliably.",
+      "correction": "State the sample size (for example n summaries per course, with the calculation), define what counts as a factual error with examples, use two reviewers with an agreement check, and state how the sample is drawn across the 5 courses.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I6",
+      "severity": "major",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E2",
+      "reason": "The metric counts summaries 'flagged for personal or education-record data', but the risk section says it is unknown whether lecture content counts as an education record (K1 and its unknowns). The metric therefore depends on an undefined category. The population for the 500-summary sample is also not defined: the number of summaries in pilot courses is not given.",
+      "correction": "Define the flag as an explicit list (student names, student-authored questions or comments, identifiers) that does not depend on the legal question. Give the sampling frame (for example, all summaries from pilot courses over the term) and report how many were sampled.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I7",
+      "severity": "major",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E3",
+      "reason": "The threshold is 'no decrease of more than 2 percentage points in mean quiz score', but no sample size, minimum detectable effect or significance rule is given. Students randomised within the same course may also share notes, which blurs the comparison. Quiz content and the topic are not defined beyond 'a common quiz'.",
+      "correction": "Specify the number of students per arm and the power calculation or minimum detectable effect, and define the quiz items and their difficulty. Randomise at the section or course level if students share materials, and state the test used to compare the two groups.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I8",
+      "severity": "major",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E4",
+      "reason": "The hypothesis says instructors 'can opt out easily', but the metric only measures whether opted-out courses still produce summaries. Ease of opting out is never measured, and no threshold covers it. If no pilot instructor opts out, the metric's denominator is zero and the result is undefined.",
+      "correction": "Add a usability measure for the opt-out (for example, the number of steps or the completion rate for a set of test instructors) with a threshold. Require at least one test opt-out per pilot course so the leakage metric has a denominator, and state the outcome if none exists.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I1",
+      "severity": "major",
+      "kind": "other",
+      "section": "risk",
+      "target_id": "R4",
+      "reason": "R4's rationale says 'No policy was found in the sources (K5 is insufficient).' K5 is about the absence of accuracy measurements ('We found no source that measures the accuracy of AI-generated lecture-note summaries'). It says nothing about institutional or instructor policy, so the cited evidence does not support the risk.",
+      "correction": "Cite a claim that actually covers the policy gap, or add an insufficient claim stating that no source describes the campus's or instructors' AI or course-content policies (this gap is listed in the customer and risk unknowns but has no claim). Then cite that claim in R4's claim_ids.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I2",
+      "severity": "major",
+      "kind": "caveat_ignored",
+      "section": "risk",
+      "target_id": "R1",
+      "reason": "R1's rationale uses K3 to support likelihood 4 ('A high error rate was measured in a related retrieval-based legal tool (K3)'). K3's caveat says the study covers legal research tools, not lecture-note summarisation, and K3 is itself marked as a hypothesis.",
+      "correction": "Remove K3 from R1's evidence basis, or state explicitly that the legal-tool rate is not evidence for this feature and that the likelihood rating rests on judgement. Keep K2 as a general checking principle with its non-AI, non-university caveat stated.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I3",
+      "severity": "major",
+      "kind": "other",
+      "section": "risk",
+      "target_id": "E1",
+      "reason": "E1's pass rule accepts up to 3 errors in 100 ('At or below 3%... 3 or fewer of 100'), and the method notes that zero errors gives a 95% upper bound of about 3%. At 3 errors the exact 95% upper bound is about 8%, so a pass would not show the error rate is at or below 3%. Yet a pass leads to 'continue to the next experiment'.",
+      "correction": "Either set the pass rule so the 95% upper bound meets the target (for example, zero errors in a sample of about 100, or a larger sample for a tolerance of about 3 errors), or reword the threshold and the decision to say that a pass only shows the observed error rate was 3% or lower in this sample.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I4",
+      "severity": "major",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E2",
+      "reason": "The flag list includes 'student-authored questions or comments' and 'quoted student speech', which an automated PII scan cannot reliably detect and which need judgement. The decision rule also does not say whether flags from the full automated scan count, or only flags in the 500-item manual sample ('Any flagged summary stops the pilot'), so the 0-flag threshold is ambiguous.",
+      "correction": "Specify which categories the automated scanner detects and which need manual coding, with a written coding rule for student-authored content. State whether any automated flag anywhere in the corpus stops the pilot, or whether only the manual sample counts, and make the threshold match.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I5",
+      "severity": "major",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E3",
+      "reason": "The sample-size figure of about 880 per arm (SD 15, 2-point difference, alpha 0.05, 80% power) is the individual-randomisation calculation. E3 randomises by section and analyses with a mixed model with section as a random effect, so the design effect from clustering is not included and the required size is understated. The stated 2-point detection goal may not be reachable with two courses.",
+      "correction": "Recompute the required sample size using the design effect for section-level clustering (requires an intra-class correlation estimate or prior-term data), report the number of sections needed, and state the minimum detectable difference for the enrolment actually expected. If the design is underpowered, the decision rule already says not to treat the result as a pass.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I6",
+      "severity": "minor",
+      "kind": "unsupported_meaning",
+      "section": "customer",
+      "target_id": "C3",
+      "reason": "C3 states that 'rights over education records transfer from parents to the student'. The quoted excerpt says 'the rights under FERPA transfer from the parents to the student' and does not mention education records. The scope limit is added beyond the quote.",
+      "correction": "Rephrase to match the quote, for example: 'FERPA rights transfer from parents to the student when a student enters a postsecondary institution (excerpt truncated). Whether these rights extend to lecture-note summaries is unverified.'",
+      "source": "evaluator"
+    }
+  ],
+  "incomplete": [],
+  "brief": {
+    "scenario_id": "S03",
+    "name": "AI lecture-note summaries",
+    "feature": "Add AI-generated lecture-note summaries to an existing campus learning platform.",
+    "objective": "Help students review course material faster while keeping summaries accurate and policy-compliant.",
+    "mode": "live",
+    "model": "claude-haiku-5-5",
+    "seeded": false,
+    "summary": [
+      "15 findings: 8 supported by a verified quote, 7 labelled as hypotheses or unverified.",
+      "Top risk R1 (score 20): Summaries include factual errors or invented content that students then study from, and exam performance suffers or students learn wrong material.",
+      "Top risk R2 (score 12): Summaries or the data used to create them expose student-identifying information or course records, breaking FERPA obligations or institutional privacy rules.",
+      "Top risk R4 (score 12): The feature conflicts with instructor or institutional AI policies, for example summarising lectures that instructors have not agreed to share.",
+      "Test first (E1): Summaries of lecture notes contain few factual errors when checked against the source lecture. — metric Share of sampled summaries containing at least one factual error (as defined in method)., threshold At or below 3% of sampled summaries (3 or fewer of 100) with inter-reviewer kappa of at least 0.6."
+    ],
+    "sections": {
+      "market": {
+        "section": "market",
+        "claims": [
+          {
+            "id": "M1",
+            "text": "None of the sources read describes competing AI lecture-note or summary tools, alternative campus solutions, or how this feature could differentiate from them.",
+            "status": "insufficient",
+            "source_id": null,
+            "quote": null,
+            "proposed_status": "insufficient",
+            "flags": [],
+            "verified": false
+          },
+          {
+            "id": "M2",
+            "text": "A Pew Research Center survey reports that 26% of US teens say they use ChatGPT for their schoolwork. The caveat limits this to US teenagers, not university students, and the figure measures general schoolwork use, not demand for lecture-note summaries.",
+            "status": "supported",
+            "source_id": "S03-P1",
+            "quote": "The share of teens who say they use ChatGPT for their schoolwork has risen to 26%",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "M3",
+            "text": "UK Department for Education guidance for schools and colleges in England, which the caveat says is not written for universities, states that any content produced requires critical judgement to check for appropriateness and accuracy. The excerpt itself does not name AI.",
+            "status": "supported",
+            "source_id": "S03-D1",
+            "quote": "Any content produced requires critical judgement to check for appropriateness and accuracy.",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "M4",
+            "text": "Hypothesis: a summary feature that shows source links or verification cues for each summary could differentiate it from generic chatbots, because students would be able to check accuracy. This is an inference from M3, not a finding from any source, and it has not been tested with students or competitors.",
+            "status": "hypothesis",
+            "source_id": null,
+            "quote": null,
+            "proposed_status": "hypothesis",
+            "flags": [],
+            "verified": false
+          },
+          {
+            "id": "M5",
+            "text": "The FERPA excerpt says that when a student enters a postsecondary institution, the rights under FERPA transfer from the parents to the student. The excerpt is cut off mid-sentence, so it does not show the full policy. Hypothesis: a summary feature that processes student records or student-created notes may need a privacy review, which could affect how it is positioned against alternatives.",
+            "status": "supported",
+            "source_id": "S03-E1",
+            "quote": "or enters a postsecondary institution at any age, the rights under FERPA transfer from the parents to the student",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          }
+        ],
+        "unknowns": [
+          "Which competing products, campus tools or in-house alternatives students already use for lecture review, and how they compare on accuracy, cost or policy compliance.",
+          "Whether university students use AI tools to summarise lecture notes specifically. The Pew data covers US teens' schoolwork use in general.",
+          "University-level adoption, policy or willingness-to-pay data. The UK guidance covers schools and colleges in England only.",
+          "Whether the UK guidance (S03-D1) is about AI at all. Its title names generative AI, but the excerpt read does not mention AI, so the link to AI is not confirmed by the quoted text.",
+          "The full FERPA text. The excerpt is truncated and does not say how it applies to a learning platform's processing of course material, or whether other rules (for example outside the US) apply.",
+          "Whether the campus has its own AI usage policy that would limit or shape the feature's positioning.",
+          "Whether students would switch from current study habits to an AI summary tool, and what they would value over alternatives. None of the sources measure this.",
+          "The legal hallucination figures in S03-R1 and S03-R2 come from legal research tools and 2023-2024 general-purpose models. They were not used as claims because they do not measure accuracy for lecture-note summaries."
+        ]
+      },
+      "customer": {
+        "section": "customer",
+        "claims": [
+          {
+            "id": "C1",
+            "text": "A Pew Research Center survey reports that 26% of teens say they use ChatGPT for their schoolwork. Per the source caveat, this is a US teen sample, not university students, so it does not show how often college students would use lecture-note summaries.",
+            "status": "supported",
+            "source_id": "S03-P1",
+            "quote": "The share of teens who say they use ChatGPT for their schoolwork has risen to 26%, according to a Pew Research Center survey",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "C2",
+            "text": "UK Department for Education guidance says that any content produced requires critical judgement to check for appropriateness and accuracy. The guidance is for schools and colleges in England and is not written for universities, so it indicates a general expectation of verification rather than evidence of campus student behaviour.",
+            "status": "supported",
+            "source_id": "S03-D1",
+            "quote": "Any content produced requires critical judgement to check for appropriateness and accuracy.",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "C3",
+            "text": "Under FERPA, rights over education records transfer from parents to the student when the student enters a postsecondary institution at any age. Whether AI-generated lecture-note summaries count as education records is not stated in this excerpt and is a hypothesis to check with campus counsel.",
+            "status": "supported",
+            "source_id": "S03-E1",
+            "quote": "or enters a postsecondary institution at any age, the rights under FERPA transfer from the parents to the student",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "C4",
+            "text": "The sources provided do not measure university students' demand for AI lecture summaries, their pain points with reviewing lectures, or their barriers to adopting such a feature.",
+            "status": "insufficient",
+            "source_id": null,
+            "quote": null,
+            "proposed_status": "insufficient",
+            "flags": [],
+            "verified": false
+          },
+          {
+            "id": "C5",
+            "text": "Hypothesis: students may use summaries less if they cannot easily check them against the original lecture material, because the guidance above stresses checking accuracy. This has not been tested with students.",
+            "status": "hypothesis",
+            "source_id": null,
+            "quote": null,
+            "proposed_status": "hypothesis",
+            "flags": [],
+            "verified": false
+          }
+        ],
+        "unknowns": [
+          "No source provides survey or interview data from university students about reviewing lecture material or using AI summaries.",
+          "The Pew figure is a self-reported share of teens using ChatGPT for schoolwork. It does not measure accuracy expectations, trust, or willingness to pay for a summary feature.",
+          "The DfE excerpt is a single sentence from guidance for schools and colleges in England. The excerpt does not name AI, so it cannot be confirmed from this text that the sentence refers to generative AI. It is not written for universities and may not reflect the expectations of the campus's students or jurisdiction.",
+          "The FERPA excerpt is truncated and does not say whether lecture-note summaries are education records, who owns AI-generated derivatives, or how campus policy applies.",
+          "No source gives the campus's own student privacy, academic integrity, or accessibility policies, which determine what the summaries may contain and who can see them.",
+          "Source S03-R1 and S03-R2 (legal research hallucination studies) and S03-R1 were not used in the customer claims because they cover legal research, not lecture-note summaries.",
+          "Source S03-D1 and S03-E1 were read for the customer section only; no source was found on how the lecture-note summary feature would be perceived by students."
+        ]
+      },
+      "risk": {
+        "section": "risk",
+        "claims": [
+          {
+            "id": "K1",
+            "text": "US federal student privacy guidance says FERPA rights pass from parents to the student when a student enters a postsecondary institution. This suggests that lecture-related student records may need FERPA-aware handling, but whether lecture notes count as education records is a hypothesis that depends on the institution.",
+            "status": "supported",
+            "source_id": "S03-E1",
+            "quote": "the rights under FERPA transfer from the parents to the student",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "K2",
+            "text": "UK government guidance for schools and colleges in England says that any content produced requires critical judgement to check for accuracy. The guidance is not AI-specific and was not written for universities, so it supports a general checking principle but not university-specific or AI-specific requirements.",
+            "status": "supported",
+            "source_id": "S03-D1",
+            "quote": "Any content produced requires critical judgement to check for appropriateness and accuracy.",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "K3",
+            "text": "A study of retrieval-based legal research tools reports that they hallucinate between 17% and 33% of the time. This is a hypothesis for lecture-note summarisation: it measures legal research tools, not summaries of lecture content, so it cannot be applied directly to this feature's error rate. It only shows that retrieval-based AI tools can produce high error rates in a specialist domain.",
+            "status": "hypothesis",
+            "source_id": "S03-R1",
+            "quote": "made by LexisNexis (Lexis+ AI) and Thomson Reuters (Westlaw AI-Assisted Research and Ask Practical Law AI) each hallucinate between 17% and 33% of the time",
+            "proposed_status": "hypothesis",
+            "flags": [],
+            "verified": false
+          },
+          {
+            "id": "K4",
+            "text": "Whether AI-generated lecture summaries would reduce student engagement with original lecture material, or cause over-reliance on summaries, is a hypothesis. None of the sources studies this.",
+            "status": "hypothesis",
+            "source_id": null,
+            "quote": null,
+            "proposed_status": "hypothesis",
+            "flags": [],
+            "verified": false
+          },
+          {
+            "id": "K5",
+            "text": "We found no source that measures the accuracy of AI-generated lecture-note summaries, so the likely error rate for this feature is unknown.",
+            "status": "insufficient",
+            "source_id": null,
+            "quote": null,
+            "proposed_status": "insufficient",
+            "flags": [],
+            "verified": false
+          }
+        ],
+        "unknowns": [
+          "The error rate of AI-generated lecture-note summaries. The 17% to 33% figure comes from legal research tools, not summarisation of lecture content.",
+          "Whether lecture notes or recordings that contain student names, questions or comments count as education records under FERPA at this institution. The FERPA excerpt is partial and does not cover this.",
+          "Whether the institution has its own AI or course-content policy, and what instructors and students are permitted to do with it.",
+          "Whether instructors consent to or can opt out of their lectures being summarised.",
+          "How students would actually use summaries, and whether they would skip original material. No usage or learning-outcome data was provided.",
+          "The UK guidance covers schools and colleges in England and was not written for universities, so its applicability to this campus is unverified.",
+          "Whether the retrieval-based hallucination rates from the legal study apply to current models or to summarisation tasks.",
+          "The quiz score standard deviation for the pilot courses, which sets the sample size needed for E3. The sample sizes and thresholds in the experiments are design judgements, not values derived from any source."
+        ],
+        "risks": [
+          {
+            "id": "R1",
+            "scenario": "Summaries include factual errors or invented content that students then study from, and exam performance suffers or students learn wrong material.",
+            "likelihood": 4,
+            "impact": 5,
+            "rationale": "Guidance for England's schools and colleges says that any content produced requires critical judgement to check for accuracy (K2). This is a general principle, not evidence about AI output. A high error rate was measured in a related retrieval-based legal tool (K3), but that is a hypothesis for lecture summaries. No source measures summary accuracy (K5), so the likelihood is a judgement, not a measured figure.",
+            "claim_ids": [
+              "K2",
+              "K3",
+              "K5"
+            ],
+            "early_signal": "Instructors or students report incorrect statements in summaries; spot-check error rate rises after model or prompt changes.",
+            "mitigation": "Show source links or timestamps next to each summary claim; run instructor review on a sample each term; label summaries as AI-generated and tell students to check against the original lecture."
+          },
+          {
+            "id": "R2",
+            "scenario": "Summaries or the data used to create them expose student-identifying information or course records, breaking FERPA obligations or institutional privacy rules.",
+            "likelihood": 3,
+            "impact": 4,
+            "rationale": "FERPA rights transfer to students at postsecondary level (K1). Whether lecture content is an education record is unknown (see unknowns), so likelihood is moderate pending legal review.",
+            "claim_ids": [
+              "K1"
+            ],
+            "early_signal": "Summaries contain student names or quoted student questions; data-processing agreements with the model provider are not in place when the feature launches.",
+            "mitigation": "Get legal and privacy-office review before launch; strip student names and personal data from inputs and outputs; check the model provider's data-retention terms."
+          },
+          {
+            "id": "R3",
+            "scenario": "Students rely on summaries instead of lectures and readings, so their understanding is shallower and they miss context or nuance the summary drops.",
+            "likelihood": 3,
+            "impact": 3,
+            "rationale": "This is a hypothesis (K4). No source measured it, so the likelihood is a judgement.",
+            "claim_ids": [
+              "K4"
+            ],
+            "early_signal": "High summary views with low lecture-recording or reading activity; quiz scores flat or falling among heavy summary users.",
+            "mitigation": "Make summaries a study aid linked to source material, not a replacement; track whether summary use is paired with source use."
+          },
+          {
+            "id": "R4",
+            "scenario": "The feature conflicts with instructor or institutional AI policies, for example summarising lectures that instructors have not agreed to share.",
+            "likelihood": 3,
+            "impact": 4,
+            "rationale": "No policy was found in the sources (K5 is insufficient). The risk is a hypothesis based on the lack of policy evidence.",
+            "claim_ids": [
+              "K5"
+            ],
+            "early_signal": "Instructor complaints or opt-out requests; institutional policy changes after launch.",
+            "mitigation": "Add an instructor opt-out; confirm institutional policy before rollout; keep an audit log of which courses are summarised."
+          }
+        ],
+        "experiments": [
+          {
+            "id": "E1",
+            "hypothesis": "Summaries of lecture notes contain few factual errors when checked against the source lecture.",
+            "method": "Draw a stratified random sample of 100 summaries from all summaries generated in the 5 pilot courses over one term (20 per course, drawn at random). Two instructor reviewers check each summary against the recorded lecture independently. A factual error is any statement that contradicts the lecture or adds content the lecture does not contain. Examples for reviewers: a wrong date or formula, a definition the lecturer did not give, or a claim attributed to a source the lecturer did not cite. Reviewers agree on errors; disagreements go to a third reviewer. Report Cohen's kappa between the two reviewers. With n = 100 and zero errors, the 95% upper bound on the error rate is about 3% (rule of three), so the 3% threshold is a point estimate with wide uncertainty; this is a design judgement, not a derived figure.",
+            "cohort": "All summaries generated in 5 pilot courses over one term; random sample of 100, 20 per course.",
+            "metric": "Share of sampled summaries containing at least one factual error (as defined in method).",
+            "threshold": "At or below 3% of sampled summaries (3 or fewer of 100) with inter-reviewer kappa of at least 0.6",
+            "decision_rule": "If more than 3 of 100 summaries contain an error, or kappa is below 0.6, keep the feature in pilot and do not expand it. If both are met, continue to the next experiment.",
+            "risk_ids": [
+              "R1"
+            ]
+          },
+          {
+            "id": "E2",
+            "hypothesis": "Summaries do not contain student-identifying information or other data that would breach FERPA or institutional privacy rules.",
+            "method": "Automated PII scan of all summaries and inputs in the pilot, followed by manual review of a random sample. The flag is an explicit list, independent of the legal question: student names, student IDs, email addresses, student-authored questions or comments, and quoted student speech. Sampling frame: all summaries and inputs generated in the pilot courses over the term. Sample min(500, total) at random and report the total N and the number sampled.",
+            "cohort": "All summaries and inputs generated in pilot courses over one term; random sample of up to 500, with the total N reported.",
+            "metric": "Number of sampled summaries flagged on the explicit list in method.",
+            "threshold": "0 flagged summaries in the sample",
+            "decision_rule": "Any flagged summary stops the pilot until the cause is fixed and the privacy office signs off.",
+            "risk_ids": [
+              "R2"
+            ]
+          },
+          {
+            "id": "E3",
+            "hypothesis": "Students who use summaries do not score lower on course quizzes than students who use only the original notes.",
+            "method": "Randomise students at section level (not individual level) within the two pilot courses, so that students in the same section do not share materials across groups. One group gets summary access; the other gets notes only. Both groups take a common 10-item quiz on one topic, with items written by the instructor and checked against prior-term item difficulty. Analyse with a mixed model with section as a random effect. Sample size assumption (hypothesis): if quiz score SD is about 15 percentage points, detecting a 2-point difference at alpha 0.05 with 80% power needs about 880 students per arm. If enrolment is smaller, the pilot can only detect a larger difference, and this limit must be reported.",
+            "cohort": "Students in two pilot courses, randomised by section into summary-access and notes-only groups.",
+            "metric": "Difference in mean quiz score between summary group and notes-only group, with a one-sided 95% confidence bound.",
+            "threshold": "No decrease of more than 2 percentage points in mean quiz score (lower 95% bound of the difference at or above -2 points)",
+            "decision_rule": "If the lower 95% bound of the difference (summary minus notes-only) is below -2 percentage points, pause rollout and revise the feature's design. If the pilot cannot reach the required per-arm size, report that the test is underpowered and do not treat the result as a pass.",
+            "risk_ids": [
+              "R3"
+            ]
+          },
+          {
+            "id": "E4",
+            "hypothesis": "Instructors whose courses are summarised can opt out easily, and the feature does not summarise opted-out content.",
+            "method": "Two checks. (a) Usability: 5 test instructors complete the opt-out flow with no help, and the number of steps and completion rate are recorded. (b) Leakage: each pilot course has at least one real opt-out, and the system is checked for summaries generated from that course's lectures after the opt-out date.",
+            "cohort": "5 test instructors for the usability check; all opted-out courses in the pilot for the leakage check.",
+            "metric": "(a) Share of test instructors who complete the opt-out in 3 steps or fewer without help. (b) Share of opted-out courses that still generate summaries.",
+            "threshold": "(a) At least 80% of test instructors (4 of 5) complete opt-out in 3 steps or fewer. (b) 0% of opted-out courses generate summaries.",
+            "decision_rule": "If (a) is below 80%, fix the opt-out flow before wider rollout. If any summary is generated for an opted-out course, block wider rollout until fixed. If no real opt-out occurs in a pilot course, the leakage check is reported as untested for that course, not as a pass, and the test instructor opt-out is used instead.",
+            "risk_ids": [
+              "R4"
+            ]
+          }
+        ]
+      }
+    },
+    "grounding": 1.0,
+    "sources": [
+      {
+        "id": "S03-P1",
+        "publisher": "Pew Research Center",
+        "title": "Share of teens using ChatGPT for schoolwork doubled from 2023 to 2024 | Pew Research Center",
+        "url": "https://www.pewresearch.org/short-reads/2025/01/15/about-a-quarter-of-us-teens-have-used-chatgpt-for-schoolwork-double-the-share-in-2023/",
+        "accessed": "2026-12-17",
+        "excerpt": "The share of teens who say they use ChatGPT for their schoolwork has risen to 26%, according to a Pew Research Center survey",
+        "caveat": "US teens ages 13 to 17 (Pew survey); not university students.",
+        "license": "Copying and citation permitted with attribution to Pew Research Center and notices kept (Pew terms)",
+        "attribution": "Olivia Sidoti, Eugenie Park and Jeffrey Gottfried, Pew Research Center, 2025-01-15."
+      },
+      {
+        "id": "S03-R1",
+        "publisher": "arXiv preprint (Stanford University researchers; the study MIT Sloan cited)",
+        "title": "[2405.20362] Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools",
+        "url": "https://arxiv.org/abs/2405.20362",
+        "accessed": "2026-12-19",
+        "excerpt": "made by LexisNexis (Lexis+ AI) and Thomson Reuters (Westlaw AI-Assisted Research and Ask Practical Law AI) each hallucinate between 17% and 33% of the time",
+        "caveat": "Legal research tools that use retrieval (RAG), tested in 2024; not lecture-note summarisation.",
+        "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+        "attribution": "Varun Magesh, Faiz Surani, Matthew Dahl, Mirac Suzgun, Christopher D. Manning and Daniel E. Ho, arXiv:2405.20362, licensed under CC BY 4.0."
+      },
+      {
+        "id": "S03-R2",
+        "publisher": "arXiv preprint (original study behind the 58% figure that MIT Sloan relayed)",
+        "title": "[2401.01301] Large Legal Fictions: Profiling Legal Hallucinations in Large Language Models",
+        "url": "https://arxiv.org/abs/2401.01301",
+        "accessed": "2026-12-19",
+        "excerpt": "legal hallucinations are alarmingly prevalent, occurring between 58% of the time with ChatGPT 4 and 88% with Llama 2",
+        "caveat": "General-purpose 2023-era models answering specific questions about US federal court cases; legal domain, not lecture notes.",
+        "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+        "attribution": "Matthew Dahl, Varun Magesh, Mirac Suzgun and Daniel E. Ho, arXiv:2401.01301, licensed under CC BY 4.0."
+      },
+      {
+        "id": "S03-D1",
+        "publisher": "UK Department for Education (GOV.UK)",
+        "title": "Generative artificial intelligence (AI) in education - GOV.UK",
+        "url": "https://www.gov.uk/government/publications/generative-artificial-intelligence-in-education/generative-artificial-intelligence-ai-in-education",
+        "accessed": "2026-12-19",
+        "excerpt": "Any content produced requires critical judgement to check for appropriateness and accuracy.",
+        "caveat": "Department for Education guidance for schools and colleges in England; not written for universities.",
+        "license": "Open Government Licence v3.0 (https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)",
+        "attribution": "Contains public sector information licensed under the Open Government Licence v3.0."
+      },
+      {
+        "id": "S03-E1",
+        "publisher": "US Department of Education (Student Privacy Policy Office)",
+        "title": "What is FERPA? | Protecting Student Privacy",
+        "url": "https://studentprivacy.ed.gov/faq/what-ferpa",
+        "accessed": "2026-12-17",
+        "excerpt": "or enters a postsecondary institution at any age, the rights under FERPA transfer from the parents to the student",
+        "license": "Public domain (US federal government work)"
+      }
+    ]
+  }
+}

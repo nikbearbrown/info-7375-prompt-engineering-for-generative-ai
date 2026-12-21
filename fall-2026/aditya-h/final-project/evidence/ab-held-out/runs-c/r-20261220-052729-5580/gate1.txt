@@ -1,0 +1,36 @@
+GATE 1 · RESEARCH PLAN APPROVAL · run r-20261220-052729-5580
+Mode: LIVE  ·  Model: haiku
+Scenario: S10 Marketplace photo reviews
+Feature: Add customer photo uploads to reviews in an existing online marketplace.
+Business objective: Increase buyer trust and conversion while keeping reviews authentic and compliant.
+
+Research questions:
+  - [market] What alternatives already address this objective, and how could this feature differ?
+  - [customer] Which user needs, pain points and adoption barriers does this feature touch?
+  - [risk] How could this feature fail to reach the objective, and which experiment tests the biggest risk first?
+
+Sources (research may use only these):
+  S10-F1  US Federal Trade Commission (Federal Register): Federal Register, Volume 89 Issue 163 (Thursday, August 22, 2024)
+        https://www.govinfo.gov/content/pkg/FR-2024-08-22/html/2024-18519.htm  (accessed 2026-12-17)  content sha256 4c078848c529826f…
+        licence: Public domain (US federal government work)
+  S10-E1  European Commission: Sweeps - European Commission
+        https://commission.europa.eu/live-work-travel-eu/consumer-rights-and-complaints/enforcement-consumer-protection/sweeps_en  (accessed 2026-12-17)  content sha256 3d0d2d90270451dc…
+        caveat: EU consumer-protection sweep of 223 websites; checks of trader measures, not a measured fake-review rate.
+        licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+        credit: © European Union, licensed under CC BY 4.0.
+  S10-P1  Pew Research Center: Online reviews and ratings | Pew Research Center
+        https://www.pewresearch.org/internet/2016/12/19/online-reviews/  (accessed 2026-12-19)  content sha256 203bbe80a29e3b58…
+        caveat: US adults surveyed in 2016 (may be dated); reviews in general, not photo reviews.
+        licence: Copying and citation permitted with attribution to Pew Research Center and notices kept (Pew terms)
+        credit: Aaron Smith and Monica Anderson, Pew Research Center, 2016-12-19.
+  S10-G1  GOV.UK (UK Department for Business and Trade): Fake online reviews research: executive summary - GOV.UK
+        https://www.gov.uk/government/publications/investigating-the-prevalence-and-impact-of-fake-reviews/fake-online-reviews-research-executive-summary  (accessed 2026-12-19)  content sha256 28091189d06d9f19…
+        caveat: UK government research on three product categories; estimates fake reviews, not photo reviews.
+        licence: Open Government Licence v3.0 (https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)
+        credit: Contains public sector information licensed under the Open Government Licence v3.0.
+
+Out of scope: a go/no-go verdict; live company data; running real A/B tests; any source not listed below; personal or confidential data
+Budget: 12 model calls · 600s active time · $1.0 reported cost · 1 revision per section
+Data leaving this machine: the synthetic scenario text, the approved excerpts above and the agents' draft sections, sent to Anthropic through the Claude Code CLI
+
+sha256 6ca9fec009ca9351317f2a86171ba6cf8a406aef911e12f1028faa9da0352dae

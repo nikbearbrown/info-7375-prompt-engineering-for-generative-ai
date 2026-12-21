@@ -1,0 +1,26 @@
+Scenario S02
+
+MARKET
+  (supported) M1: NIST SP 800-63B requires verifiers to offer at least one phishing-resistant authentication option at AAL2. Whether this app operates at AAL2 is not stated in the excerpt. [quote S02-N1: "Verifiers SHALL offer at least one phishing-resistant authentication option at AAL2"]
+  (supported) M2: CISA states that FIDO/WebAuthn is the only widely available phishing-resistant authentication. This is a CISA statement about availability, not about B2B SaaS adoption. [quote S02-C1: "The only widely available phishing-resistant authentication is FIDO/WebAuthn authentication."]
+  (hypothesis) M3: Hypothesis: passkeys are a FIDO/WebAuthn credential type, so a passkey option would meet the NIST phishing-resistant requirement for this app. The excerpts do not state this link and it still depends on the app's AAL target.
+  (insufficient) M4: No excerpt gives passkey adoption rates, competitor offerings, or market size for B2B SaaS. Market demand is unverified.
+
+CUSTOMER
+  (supported) C1: In a consumer service (Yahoo! JAPAN, a case study published by Google, which promotes passkeys), the percentage of inquiries involving forgotten IDs or passwords fell by 25%. The excerpt does not say total inquiries fell, and it is not B2B evidence. [quote S02-W1: "the percentage of inquiries involving forgotten login IDs or passwords has decreased by 25%"]
+  (disputed) C2: A consumer case study (pixiv, also published by Google) reports a 99% passkey login success rate and a 29% higher success rate than password login. The excerpt does not say whether 29% means a relative or percentage-point uplift, so the figure is ambiguous and should not be used as a precise number.
+  (supported) C3: Google's developer documentation claims passkeys give robust phishing protection and can remove the need for SMS or app-based one-time passcodes at sign-in. This is vendor documentation with possible commercial bias and no outcome figures. [quote S02-D1: "Passkeys deliver robust protection against phishing attacks and can eliminate the need to prompt for SMS or app-based one-time passcodes at sign-in"]
+  (hypothesis) C4: Hypothesis: this app's B2B users will file fewer password-reset support tickets after passkeys are offered. No excerpt covers this app's users or its ticket data.
+  (insufficient) C5: No excerpt describes enrollment friction, device or browser coverage, or how B2B users with shared or managed devices would experience passkeys.
+
+RISK
+  (hypothesis) K1: Hypothesis: consumer case-study results (C1, C2) may not transfer to a B2B SaaS app with different users, devices and sign-in patterns. The excerpts give no evidence either way.
+  (hypothesis) K2: Hypothesis: a passkey-only or passkey-first flow without a well-designed recovery path could create new support tickets from lockouts, which would offset some of the reduction in password-reset tickets.
+  (insufficient) K3: No excerpt gives this app's current account-takeover rate or the share of takeovers that involve phishing, so the security benefit cannot be sized from these sources.
+  RISK R1: Users who lose their only passkey device get locked out, creating recovery tickets that offset the drop in password-reset tickets. (L3 x I4)
+  RISK R2: Planning documents treat the consumer figures (25% fewer inquiries, 29% higher success) as expected B2B results. (L4 x I3)
+  RISK R3: Enrollment stays low, especially among users on shared or managed devices, so most sign-ins still use passwords and the takeover benefit stays small. (L3 x I3)
+  RISK R4: Password fallback stays available to all users, so phishable sign-ins remain common and the phishing-resistance benefit is only partial. (L4 x I4)
+  EXPERIMENT E1: Hypothesis: offering passkeys reduces password-reset tickets per active user compared with password-only sign-in. | metric Password-reset support tickets per 100 active users per month. | threshold At least 20% lower ticket rate in the passkey arm than in control. The 20% is a proposed planning threshold, not a sourced figure. | rule If the reduction is at least 20% and recovery tickets (R1) do not rise, continue the pilot. If the reduction is below 10%, stop and review the design.
+  EXPERIMENT E2: Hypothesis: passkey sign-in succeeds on the first attempt at a rate close to password sign-in. | metric First-attempt sign-in success rate for passkey and for password. | threshold Passkey first-attempt success is at least 95% and within 2 percentage points of the password rate. The thresholds are proposed, not sourced. | rule If the passkey rate is below the threshold, investigate device and browser failures before expanding the rollout.
+  EXPERIMENT E3: Hypothesis: enough pilot users will enroll a passkey within 30 days to measure the security effect. | metric Share of pilot users with at least one enrolled passkey after 30 days. | threshold At least 25% enrollment in individual-device accounts and at least 10% in shared or managed-device accounts within 30 days. The thresholds are proposed, not sourced. | rule If enrollment is below threshold in either group, change the enrollment prompt or device support before judging the security outcome.

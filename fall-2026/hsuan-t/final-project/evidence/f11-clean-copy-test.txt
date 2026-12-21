@@ -1,0 +1,18 @@
+Clean-copy test by Claude, 2026-12-20 ~20:27-20:29 UTC (not a stranger run; see SIGN-OFF "Not checked").
+Copy: only `git ls-files fall-2026/hsuan-t/final-project` (plus the new README), copied with rsync into
+the session scratchpad; a new .venv made inside the copy.
+
+$ python3 -m venv .venv && .venv/bin/pip install -q -r requirements-dev.txt
+(only a pip upgrade notice)
+$ .venv/bin/python -m pytest -q
+144 passed in 0.23s
+$ .venv/bin/python eval/recompute.py runs/eval-held_out-2026-12-20T195749Z
+agent recall 1.0, precision 0.5; baseline recall 1.0, precision 0.455
+$ .venv/bin/python -m agent run --seeded data/seeded --out <scratch>/seeded-run
+SEEDED run: finished: every board ok and every new posting decided
+counts: {"candidates": 6, "decided": 6, "claude_calls": 2, "apply": 1, "skip": 5, "needs_isaac": 0, "cards_shown": 1, "cards_waiting": 0, "queued": 0}
+cards fingerprint: 87009d89eb7e984432e1890b6aaae443fe7b9a09c1075e3984f9540b19737f6b
+exit=0
+$ .venv/bin/python -m agent gate <scratch>/seeded-run/runs/2026-12-20T202842Z  < /dev/null
+defer: nobody deferred this list
+gate exit=2

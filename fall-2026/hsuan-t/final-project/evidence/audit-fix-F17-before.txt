@@ -1,0 +1,30 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+______________ test_F17_a_skill_listed_twice_is_one_missing_item _______________
+
+    def test_F17_a_skill_listed_twice_is_one_missing_item():
+        from agent.decide import missing_required
+        req = [{"skill": "Go", "alternatives": []}, {"skill": "Go", "alternatives": []}]
+>       assert missing_required(req, ["Python"], {}) == ("Go",)
+E       AssertionError: assert ('Go', 'Go') == ('Go',)
+E         
+E         Left contains one more item: 'Go'
+E         Use -v to get more diff
+
+tests/test_audit_fixes.py:204: AssertionError
+_______ test_F17_a_queued_posting_that_closed_is_counted_in_the_summary ________
+
+tmp_path = PosixPath('/private/var/folders/6t/vz3wfh4s37g8z0zpnyhtv78h0000gn/T/pytest-of-tisaac/pytest-943/test_F17_a_queued_posting_that0')
+
+    def test_F17_a_queued_posting_that_closed_is_counted_in_the_summary(tmp_path):
+        paths = _paths(tmp_path, queue=[["stripe", "999"]])
+        r = _run(paths, [1])
+>       assert r.counts["queue_dropped_closed"] == 1
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'queue_dropped_closed'
+
+tests/test_audit_fixes.py:210: KeyError
+=========================== short test summary info ============================
+FAILED tests/test_audit_fixes.py::test_F17_a_skill_listed_twice_is_one_missing_item
+FAILED tests/test_audit_fixes.py::test_F17_a_queued_posting_that_closed_is_counted_in_the_summary
+2 failed, 14 deselected in 0.05s

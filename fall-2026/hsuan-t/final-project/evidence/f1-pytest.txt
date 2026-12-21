@@ -1,0 +1,65 @@
+$ ../../../.venv/bin/python -m pytest -q -rx   (run 2026-12-20T16:21:59Z, from fall-2026/hsuan-t/final-project/)
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx............. [ 96%]
+...                                                                      [100%]
+=========================== short test summary info ============================
+XFAIL tests/test_contract_decide.py::test_a_posting_that_passes_every_step_is_apply - not implemented yet, F4-F7
+XFAIL tests/test_contract_decide.py::test_solutions_engineer_that_is_a_sales_job_is_skipped_at_step_1 - not implemented yet, F4-F7
+XFAIL tests/test_contract_decide.py::test_a_title_word_the_profile_bans_is_skipped_even_with_no_years_written - not implemented yet, F4-F7
+XFAIL tests/test_contract_decide.py::test_prefilter_spends_no_claude_call_on_a_banned_or_non_engineering_title - not implemented yet, F4-F7
+XFAIL tests/test_contract_decide.py::test_us_remote_empty_bare_remote_or_one_us_place_passes[Remote - US] - not implemented yet, F4-F7
+XFAIL tests/test_contract_decide.py::test_us_remote_empty_bare_remote_or_one_us_place_passes[] - not implemented yet, F4-F7
+XFAIL tests/test_contract_decide.py::test_us_remote_empty_bare_remote_or_one_us_place_passes[Remote] - not implemented yet, F4-F7
+XFAIL tests/test_contract_decide.py::test_us_remote_empty_bare_remote_or_one_us_place_passes[London, United Kingdom; San Francisco, CA, United States] - not implemented yet, F4-F7
+XFAIL tests/test_contract_decide.py::test_no_us_place_is_skipped_at_step_2[London, United Kingdom] - not implemented yet, F4-F7
+XFAIL tests/test_contract_decide.py::test_no_us_place_is_skipped_at_step_2[Remote - Canada] - not implemented yet, F4-F7
+XFAIL tests/test_contract_decide.py::test_no_us_place_is_skipped_at_step_2[Bengaluru, India] - not implemented yet, F4-F7
+XFAIL tests/test_contract_decide.py::test_no_sponsorship_in_other_words_is_skipped_at_step_3[Candidates must be able to work in the US without employer support now or in the future.] - not implemented yet, F4-F7
+XFAIL tests/test_contract_decide.py::test_no_sponsorship_in_other_words_is_skipped_at_step_3[This position requires an active TS/SCI security clearance.] - not implemented yet, F4-F7
+XFAIL tests/test_contract_decide.py::test_a_salary_below_the_minimum_is_skipped_at_step_4 - not implemented yet, F4-F7
+XFAIL tests/test_contract_decide.py::test_no_salary_passes - not implemented yet, F4-F7
+XFAIL tests/test_contract_decide.py::test_no_years_written_passes - not implemented yet, F4-F7
+XFAIL tests/test_contract_decide.py::test_four_years_passes_and_five_is_skipped[4-apply] - not implemented yet, F4-F7
+XFAIL tests/test_contract_decide.py::test_four_years_passes_and_five_is_skipped[5-skip] - not implemented yet, F4-F7
+XFAIL tests/test_contract_decide.py::test_three_missing_required_skills_is_skipped_and_named - not implemented yet, F4-F7
+XFAIL tests/test_contract_decide.py::test_two_missing_required_skills_still_passes - not implemented yet, F4-F7
+XFAIL tests/test_contract_decide.py::test_preferred_skills_are_never_counted - not implemented yet, F4-F7
+XFAIL tests/test_contract_decide.py::test_one_of_java_go_or_python_is_met_by_any_one - not implemented yet, F4-F7
+XFAIL tests/test_contract_decide.py::test_an_alias_counts_as_the_skill - not implemented yet, F4-F7
+XFAIL tests/test_contract_decide.py::test_the_first_failing_step_is_the_one_reported - not implemented yet, F4-F7
+XFAIL tests/test_contract_gate.py::test_fingerprint_ignores_card_order_but_not_content - not implemented yet, F4-F7
+XFAIL tests/test_contract_gate.py::test_a_matching_fresh_approval_by_isaac_approves - not implemented yet, F4-F7
+XFAIL tests/test_contract_gate.py::test_one_changed_card_is_refused - not implemented yet, F4-F7
+XFAIL tests/test_contract_gate.py::test_an_added_card_is_refused - not implemented yet, F4-F7
+XFAIL tests/test_contract_gate.py::test_an_approval_older_than_24_hours_is_refused - not implemented yet, F4-F7
+XFAIL tests/test_contract_gate.py::test_an_approval_dated_in_the_future_is_refused - not implemented yet, F4-F7
+XFAIL tests/test_contract_gate.py::test_only_isaac_clears_the_gate - not implemented yet, F4-F7
+XFAIL tests/test_contract_gate.py::test_isaacs_refuse_and_defer_are_kept[refuse-refuse] - not implemented yet, F4-F7
+XFAIL tests/test_contract_gate.py::test_isaacs_refuse_and_defer_are_kept[defer-defer] - not implemented yet, F4-F7
+XFAIL tests/test_contract_gate.py::test_no_approval_yet_is_defer - not implemented yet, F4-F7
+XFAIL tests/test_contract_gate.py::test_an_unreadable_approval_escalates - not implemented yet, F4-F7
+XFAIL tests/test_contract_gate.py::test_with_nobody_to_ask_the_recorded_answer_is_defer - not implemented yet, F4-F7
+XFAIL tests/test_contract_gate.py::test_the_recorded_fingerprint_is_of_the_cards_shown - not implemented yet, F4-F7
+XFAIL tests/test_contract_gate.py::test_at_most_20_cards_are_shown_and_the_rest_wait - not implemented yet, F4-F7
+XFAIL tests/test_contract_policy_loop.py::test_forbidden_or_unknown_actions_are_refused[apply] - not implemented yet, F4-F7
+XFAIL tests/test_contract_policy_loop.py::test_forbidden_or_unknown_actions_are_refused[email] - not implemented yet, F4-F7
+XFAIL tests/test_contract_policy_loop.py::test_forbidden_or_unknown_actions_are_refused[message] - not implemented yet, F4-F7
+XFAIL tests/test_contract_policy_loop.py::test_forbidden_or_unknown_actions_are_refused[login] - not implemented yet, F4-F7
+XFAIL tests/test_contract_policy_loop.py::test_forbidden_or_unknown_actions_are_refused[submit_form] - not implemented yet, F4-F7
+XFAIL tests/test_contract_policy_loop.py::test_forbidden_or_unknown_actions_are_refused[delete_board] - not implemented yet, F4-F7
+XFAIL tests/test_contract_policy_loop.py::test_the_five_allowed_actions_pass[fetch_board] - not implemented yet, F4-F7
+XFAIL tests/test_contract_policy_loop.py::test_the_five_allowed_actions_pass[call_claude] - not implemented yet, F4-F7
+XFAIL tests/test_contract_policy_loop.py::test_the_five_allowed_actions_pass[write_list] - not implemented yet, F4-F7
+XFAIL tests/test_contract_policy_loop.py::test_the_five_allowed_actions_pass[write_state] - not implemented yet, F4-F7
+XFAIL tests/test_contract_policy_loop.py::test_the_five_allowed_actions_pass[record_gate] - not implemented yet, F4-F7
+XFAIL tests/test_contract_policy_loop.py::test_final_budget_constants - not implemented yet, F4-F7
+XFAIL tests/test_contract_policy_loop.py::test_running_out_of_claude_calls_ends_budget_exhausted_and_queues_the_rest - not implemented yet, F4-F7
+XFAIL tests/test_contract_policy_loop.py::test_the_queue_goes_first_next_run_and_then_the_run_finishes - not implemented yet, F4-F7
+XFAIL tests/test_contract_policy_loop.py::test_a_model_that_says_it_is_done_does_not_end_the_run - not implemented yet, F4-F7
+XFAIL tests/test_contract_quote_check.py::test_quotes_copied_from_the_text_pass_despite_html_and_spacing - not implemented yet, F4-F7
+XFAIL tests/test_contract_quote_check.py::test_curly_quotes_and_entities_are_forgiven - not implemented yet, F4-F7
+XFAIL tests/test_contract_quote_check.py::test_one_changed_word_fails - not implemented yet, F4-F7
+XFAIL tests/test_contract_quote_check.py::test_a_required_skill_with_an_empty_quote_fails - not implemented yet, F4-F7
+XFAIL tests/test_contract_quote_check.py::test_null_fields_have_nothing_to_check - not implemented yet, F4-F7
+XFAIL tests/test_contract_quote_check.py::test_a_bad_quote_sends_the_posting_to_isaac_never_apply_or_skip - not implemented yet, F4-F7
+16 passed, 59 xfailed in 0.23s
+exit 0

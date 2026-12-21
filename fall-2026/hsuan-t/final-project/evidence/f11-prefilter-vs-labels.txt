@@ -1,0 +1,10 @@
+rows read: dev + held-out, ['runs/eval-dev-2026-12-20T195613Z', 'runs/eval-held_out-2026-12-20T195749Z']
+cut by the prefilter: 31 (all from batch 1: 31)
+  of these, Isaac labeled apply: 0  <- a prefilter miss
+  of these, Isaac labeled skip:  31
+passed the prefilter but Isaac cut at step 1 or 2 (too loose, Claude caught or not): 4
+    b1:openai:88e65467-7e19-4164-a1de-1d49d3f2dd52 Mechanical Engineer, PCBA Test Infrastructure, Robotics | agent: skip 1
+    b2:openai:5acf4854-1d42-40ca-bff8-4f6f04cdce68 Machine Learning Engineer, API Multicloud | agent: apply None
+    b1:openai:2b87bb06-ba33-4cab-b950-0df12ca85dcf Mechanical Engineer, Dynamometer and Actuator Testing Infrastructure | agent: skip 1
+    b2:openai:f51f750f-a737-4441-8f96-30133a2a8049 Security Engineer, Infrastructure Security | agent: apply None
+limit: batch 1 has only 2 apply labels, so 0 misses is weak evidence, not proof.

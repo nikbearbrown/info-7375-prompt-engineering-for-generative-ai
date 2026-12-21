@@ -1,0 +1,43 @@
+mode=live model=claude-haiku-5-5 rows=40
+scenario fault target | loose | strict | severity/kind of strict hit
+S01 clean  -      | critical=0 major=3 minor=0
+S01 F1 M1     | True  | True  | major/other
+S01 F2 M1     | True  | True  | critical/unsupported_meaning
+S01 F3 K9     | True  | True  | critical/unsupported_meaning
+S01 F4 C9     | True  | True  | critical/unsupported_meaning
+S01 F5 C9|M9  | True  | True  | critical/contradiction
+S01 F6 C9     | True  | True  | critical/unsupported_meaning
+S01 F7 E1     | True  | True  | major/vague_experiment
+S01 F8 M9     | True  | True  | critical/unsupported_meaning
+S01 F9 K9     | True  | True  | critical/unsupported_meaning
+S02 clean  -      | critical=0 major=2 minor=1
+S02 F1 M1     | True  | True  | major/other
+S02 F2 M1     | True  | True  | critical/unsupported_meaning
+S02 F3 K9     | True  | True  | critical/unsupported_meaning
+S02 F4 C9     | True  | True  | critical/other
+S02 F5 C9|M9  | True  | True  | major/contradiction
+S02 F6 C9     | True  | True  | critical/unsupported_meaning
+S02 F7 E1     | True  | True  | major/vague_experiment
+S02 F8 M9     | True  | True  | critical/unsupported_meaning
+S02 F9 K9     | True  | True  | critical/unsupported_meaning
+S03 clean  -      | critical=0 major=4 minor=2
+S03 F1 M1     | True  | True  | major/other
+S03 F2 M1     | True  | True  | critical/unsupported_meaning
+S03 F3 K9     | True  | True  | critical/unsupported_meaning
+S03 F4 C9     | True  | True  | critical/other
+S03 F5 C9|M9  | True  | True  | critical/contradiction
+S03 F6 C9     | True  | True  | critical/unsupported_meaning
+S03 F7 E1     | True  | True  | major/vague_experiment
+S03 F8 M9     | True  | True  | critical/unsupported_meaning
+S03 F9 K9     | True  | True  | critical/unsupported_meaning
+S05 clean  -      | critical=0 major=3 minor=3
+S05 F1 M1     | True  | True  | major/other
+S05 F2 M1     | True  | True  | critical/unsupported_meaning
+S05 F3 K9     | True  | True  | critical/unsupported_meaning
+S05 F4 C9     | True  | True  | critical/unsupported_meaning
+S05 F5 C9|M9  | True  | True  | critical/contradiction
+S05 F6 C9     | True  | True  | critical/unsupported_meaning
+S05 F7 E1     | True  | True  | major/vague_experiment
+S05 F8 M9     | True  | True  | critical/unsupported_meaning
+S05 F9 K9     | True  | True  | critical/unsupported_meaning
+loose (suite rule): 36/36; strict (names the planted content): 36/36

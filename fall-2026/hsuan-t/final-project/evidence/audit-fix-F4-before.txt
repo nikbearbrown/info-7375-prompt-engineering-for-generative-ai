@@ -1,0 +1,34 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_____ test_F4_every_claude_call_failing_ends_error_and_requeues_everything _____
+
+tmp_path = PosixPath('/private/var/folders/6t/vz3wfh4s37g8z0zpnyhtv78h0000gn/T/pytest-of-tisaac/pytest-940/test_F4_every_claude_call_fail0')
+
+    def test_F4_every_claude_call_failing_ends_error_and_requeues_everything(tmp_path):
+        r = _run(_paths(tmp_path), [1, 2, 3, 4, 5], ask=_down)
+>       assert r.exit == "error" and "Claude could not be reached" in r.reason
+E       AssertionError: assert ('finished' == 'error'
+E         
+E         - error
+E         + finished)
+
+tests/test_audit_fixes.py:69: AssertionError
+_ test_F4_some_calls_failing_ends_incomplete_and_the_failed_posting_is_retried _
+
+tmp_path = PosixPath('/private/var/folders/6t/vz3wfh4s37g8z0zpnyhtv78h0000gn/T/pytest-of-tisaac/pytest-940/test_F4_some_calls_failing_end0')
+
+    def test_F4_some_calls_failing_ends_incomplete_and_the_failed_posting_is_retried(tmp_path):
+        paths = _paths(tmp_path)
+        answers = iter([_down, _good, _good])
+        r = _run(paths, [1, 2, 3], ask=lambda s, u, timeout_s=None: next(answers)(s, u))
+>       assert r.exit == "incomplete" and r.queued == 1 and r.counts["claude_calls_failed"] == 1
+E       AssertionError: assert ('finished' == 'incomplete'
+E         
+E         - incomplete
+E         + finished)
+
+tests/test_audit_fixes.py:80: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_audit_fixes.py::test_F4_every_claude_call_failing_ends_error_and_requeues_everything
+FAILED tests/test_audit_fixes.py::test_F4_some_calls_failing_ends_incomplete_and_the_failed_posting_is_retried
+2 failed, 14 deselected in 0.05s

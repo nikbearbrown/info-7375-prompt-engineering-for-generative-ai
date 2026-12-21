@@ -1,0 +1,1007 @@
+{
+  "run_id": "r-20261220-050043-edfa",
+  "scenario_id": "S05",
+  "mode": "live",
+  "model": "claude-haiku-5-5",
+  "productlens_version": "1.0.0",
+  "prompts": {
+    "agent": {
+      "file": "agent.v1.md",
+      "sha256": "55ddad41f20bbdd0"
+    },
+    "evaluator": {
+      "file": "evaluator.v1.md",
+      "sha256": "9004096bc843c24a"
+    },
+    "baseline": {
+      "file": "baseline.v1.md",
+      "sha256": "2a905e0b82dc8dc8"
+    }
+  },
+  "corpus_root": null,
+  "status": "partial",
+  "created": "2026-12-20T05:00:43+00:00",
+  "steps_done": [
+    "intake",
+    "gate1",
+    "agent:market",
+    "agent:customer",
+    "agent:risk",
+    "evaluate",
+    "revise",
+    "assemble"
+  ],
+  "plant": null,
+  "budget": {
+    "limits": {
+      "max_calls": 12,
+      "max_active_seconds": 600,
+      "max_cost_usd": 1.0,
+      "max_revisions_per_section": 1
+    },
+    "usage": {
+      "calls": 9,
+      "active_seconds": 101.564,
+      "cost_usd": 0.019079,
+      "overrun": null
+    }
+  },
+  "policy": {
+    "approved_source_ids": [
+      "S05-C1",
+      "S05-D1",
+      "S05-F1",
+      "S05-U1"
+    ],
+    "refusals": []
+  },
+  "live_confirmations": [
+    {
+      "operator": "Aditya Hasija",
+      "ts": "2026-12-20T05:00:42+00:00",
+      "model_alias": "haiku",
+      "data": "the synthetic scenario text, the approved source excerpts and the agents' draft sections (no personal data, credentials, logs, approvals or grading sheets)",
+      "remaining": null
+    },
+    {
+      "operator": "Aditya Hasija",
+      "ts": "2026-12-20T05:00:42+00:00",
+      "model_alias": "haiku",
+      "data": "the synthetic scenario text, the approved source excerpts and the agents' draft sections (no personal data, credentials, logs, approvals or grading sheets)",
+      "remaining": null
+    }
+  ],
+  "sections": {
+    "market": {
+      "section": "market",
+      "claims": [
+        {
+          "id": "M1",
+          "text": "US consumer guidance says that before sending money abroad, the user generally sees the total cost of the transfer, including taxes and fees. This is general guidance and is not specific to students, so it does not show what international students expect from transfer features.",
+          "status": "supported",
+          "source_id": "S05-C1",
+          "quote": "The total cost for the transfer, including taxes and fees",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "M2",
+          "text": "F-1 students in the US may not work off-campus during their first academic year, so the budget for living costs may depend on family or savings funds during that period. Whether the app's target users are F-1 students is an assumption (hypothesis), and the source does not cover other visa types.",
+          "status": "supported",
+          "source_id": "S05-U1",
+          "quote": "F-1 students may not work off-campus during the first academic year",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "M3",
+          "text": "F-1 students must show they can pay tuition and living expenses, for example with bank statements. This suggests that a clear view of balances and spending could be useful to these students (hypothesis: the source does not say whether budgeting tools help with this requirement).",
+          "status": "supported",
+          "source_id": "S05-D1",
+          "quote": "F-1 students must prove they have the financial ability (e.g., present bank statements) to pay for tuition and living expenses while studying.",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "M4",
+          "text": "None of the three sources covers competing budgeting features, competing student banking offers, or how international students choose a bank. Differentiation against alternatives cannot be assessed from this evidence.",
+          "status": "insufficient",
+          "source_id": null,
+          "quote": null,
+          "proposed_status": "insufficient",
+          "flags": [],
+          "verified": false
+        },
+        {
+          "id": "M5",
+          "text": "Hypothesis: clear, upfront transfer cost and exchange rate display could differentiate the feature for students sending money home or paying tuition abroad. This is an inference from the general CFPB guidance and has not been tested with students or compared with competitors.",
+          "status": "hypothesis",
+          "source_id": "S05-C1",
+          "quote": null,
+          "proposed_status": "hypothesis",
+          "flags": [],
+          "verified": false
+        }
+      ],
+      "unknowns": [
+        "Size of the international-student segment for this bank and the share that would use a budgeting feature.",
+        "Which competing banks and budgeting apps already offer student-focused budgeting, transfer cost views or tuition tools, and how they price them.",
+        "Whether the bank's target users are F-1 students or include other visa types, and which countries they come from, since US rules and home-country banking rules differ.",
+        "Whether the CFPB transfer disclosure guidance applies to this bank's products, and what fee and exchange-rate information the bank already shows.",
+        "Whether students value budgeting features more than lower transfer fees or other banking features, which these sources do not measure.",
+        "Source S05-C1 is general US consumer guidance and does not cover students, so its findings should not be read as student-specific."
+      ]
+    },
+    "customer": {
+      "section": "customer",
+      "claims": [
+        {
+          "id": "C1",
+          "text": "US government guidance says F-1 students must show they can pay tuition and living costs, for example by presenting bank statements. This is a visa requirement, not evidence of how students use budgeting tools.",
+          "status": "supported",
+          "source_id": "S05-D1",
+          "quote": "F-1 students must prove they have the financial ability (e.g., present bank statements) to pay for tuition and living expenses while studying.",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "C2",
+          "text": "F-1 students are generally restricted from off-campus work in their first academic year, so they may rely more on funds for tuition and living costs. The reliance on funds is a hypothesis drawn from this rule and is not measured in the source.",
+          "status": "supported",
+          "source_id": "S05-U1",
+          "quote": "F-1 students may not work off-campus during the first academic year, but may accept on-campus employment subject to certain conditions and restrictions.",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "C3",
+          "text": "General US consumer guidance says that before sending money abroad, consumers generally see the total cost and the exchange rate. This describes general transfer disclosures, not student needs. The source is not specific to students.",
+          "status": "supported",
+          "source_id": "S05-C1",
+          "quote": "Before sending money, you generally see: The total cost for the transfer, including taxes and fees The exchange rate, if applicable",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "C4",
+          "text": "Hypothesis: international students who send money home or pay tuition abroad may want to see cross-border cost and exchange-rate information alongside their budget. No source tested this with students.",
+          "status": "hypothesis",
+          "source_id": null,
+          "quote": null,
+          "proposed_status": "hypothesis",
+          "flags": [],
+          "verified": false
+        }
+      ],
+      "unknowns": [
+        "No source reports student pain points, budgeting habits, or unmet needs for tuition, living costs or transfers.",
+        "The sources are government and regulatory guidance, not user research. They do not show what students want from a budgeting feature.",
+        "S05-C1 is general US consumer guidance and does not cover students. Its disclosure list does not show what students need or value.",
+        "S05-D1 and S05-U1 cover F-1 students in the US only. Other visa types, other countries, and the bank's own customer base are not covered.",
+        "No evidence on adoption barriers, such as trust in a bank's budgeting tool, data privacy concerns, or language and onboarding needs.",
+        "No evidence on whether budgeting features affect retention or acquisition of international-student customers.",
+        "Excerpts are short extracts. The full pages may contain more detail that was not read."
+      ]
+    },
+    "risk": {
+      "section": "risk",
+      "claims": [
+        {
+          "id": "C1",
+          "text": "Consumer guidance says a user should see the total cost of an international transfer, including taxes and fees, before sending. This is US general guidance, not student-specific. Whether international students expect or notice these costs in a budgeting app is a hypothesis.",
+          "status": "supported",
+          "source_id": "S05-C1",
+          "quote": "The total cost for the transfer, including taxes and fees",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "C2",
+          "text": "F-1 students cannot work off-campus during their first academic year. A budget that assumes off-campus income for this group would overstate expected income. How often users actually plan around such income is a hypothesis.",
+          "status": "supported",
+          "source_id": "S05-U1",
+          "quote": "F-1 students may not work off-campus during the first academic year",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "C3",
+          "text": "F-1 students must show financial ability to pay tuition and living costs, and bank statements are one example of proof. Users may expect the app's budget or statements to serve as visa proof, which the app may not be able to provide. This expectation is a hypothesis.",
+          "status": "supported",
+          "source_id": "S05-D1",
+          "quote": "F-1 students must prove they have the financial ability (e.g., present bank statements) to pay for tuition and living expenses while studying.",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "C4",
+          "text": "In a Federal Reserve survey of all US adults, sixty-three percent said they would cover a hypothetical $400 emergency expense using only cash or its equivalent. This is general population background and does not describe international students' savings.",
+          "status": "supported",
+          "source_id": "S05-F1",
+          "quote": "Sixty-three percent of adults said they would cover a hypothetical $400 emergency expense exclusively using cash or its equivalent",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        }
+      ],
+      "risks": [
+        {
+          "id": "R1",
+          "scenario": "Users are surprised by transfer fees or exchange-rate markups when sending tuition or living money abroad, so they lose trust in the budget figures and in the bank.",
+          "likelihood": 4,
+          "impact": 4,
+          "rationale": "Consumer guidance treats total cost and exchange rate as things users should see before sending (C1). Whether this app's flows hide these costs is untested; the likelihood score is a hypothesis.",
+          "claim_ids": [
+            "C1"
+          ],
+          "early_signal": "Support tickets or reviews that mention unexpected transfer charges; transfer abandonment at the confirmation step.",
+          "mitigation": "Show total cost and exchange rate before confirmation; reconcile the budget with the amount actually received."
+        },
+        {
+          "id": "R2",
+          "scenario": "The budget projects income from off-campus work for students in their first academic year, so the plan looks feasible when it is not, and users run short on living costs.",
+          "likelihood": 3,
+          "impact": 4,
+          "rationale": "F-1 students may not work off-campus in the first year (C2). Whether the feature's default templates assume such income is unknown.",
+          "claim_ids": [
+            "C2"
+          ],
+          "early_signal": "Users who enter zero or negative balances soon after setup; high use of the 'add income' flow with no income source selected.",
+          "mitigation": "Default to on-campus or no income for first-year F-1 profiles; let users enter only income types that fit their visa status."
+        },
+        {
+          "id": "R3",
+          "scenario": "Users treat the app's budget or statements as proof of financial ability for visa or school purposes, and the bank or school does not accept them.",
+          "likelihood": 3,
+          "impact": 3,
+          "rationale": "Proof of financial ability may be needed for tuition and living costs (C3). Whether users will assume the app covers this is a hypothesis.",
+          "claim_ids": [
+            "C3"
+          ],
+          "early_signal": "Support questions asking whether statements or budget exports are 'official' or accepted by a school or embassy.",
+          "mitigation": "State clearly what the app's statements and exports do and do not certify; link to official guidance on required documents."
+        },
+        {
+          "id": "R4",
+          "scenario": "Students with little savings rely on the budget's spending limits without a financial buffer, so one unexpected cost leaves them unable to pay.",
+          "likelihood": 3,
+          "impact": 3,
+          "rationale": "C4 shows only general US adult resilience. Student savings levels are unknown, so this risk is a hypothesis.",
+          "claim_ids": [
+            "C4"
+          ],
+          "early_signal": "Users who repeatedly hit their budget limit or overdraw soon after the feature is enabled.",
+          "mitigation": "Include an emergency-buffer setting and warnings when the buffer falls; do not hard-block payments without a clear explanation."
+        }
+      ],
+      "experiments": [
+        {
+          "id": "E1",
+          "hypothesis": "Showing total transfer cost and exchange rate before confirmation reduces unexpected-fee complaints without lowering transfer completion.",
+          "method": "A/B test: current confirmation screen (control) versus one showing total cost and exchange rate before the final tap (treatment). Randomise by user.",
+          "cohort": "International-student customers who start an international transfer in a 4-week window.",
+          "metric": "Transfer completion rate and fee-related support tickets per 1,000 transfers.",
+          "threshold": "Completion drop no greater than -1 percentage point; fee tickets down by at least 20%",
+          "decision_rule": "Ship if completion is within the threshold and fee tickets fall by at least 20%; otherwise revisit the layout.",
+          "risk_ids": [
+            "R1"
+          ]
+        },
+        {
+          "id": "E2",
+          "hypothesis": "A default template that excludes off-campus income for first-year F-1 profiles increases the share of participants who correctly identify an income gap in their plan, compared with the current template that assumes off-campus income.",
+          "method": "Directional usability screen with prototype plans. Baseline arm: current default template assuming off-campus income. Comparison arm: default template using on-campus or no income for first-year F-1 profiles. Each participant reviews one arm's plan (between-subjects) to avoid carry-over. This study is directional only: at n=12 to 15 it cannot reliably detect a 15-point difference, so it cannot justify adoption on its own. A follow-up quantitative test (E5) is required before the default is changed.",
+          "cohort": "Prospective first-year F-1 users in moderated sessions (n=12 to 15, recruited through the bank's student program).",
+          "metric": "Share of participants in each arm who correctly identify an income gap in their plan.",
+          "threshold": "+15 percentage points in correct gap identification, comparison arm versus baseline arm",
+          "decision_rule": "If the threshold is met and no participant reports the template as confusing, proceed to E5 with the stricter default. If the threshold is not met or participants find the template confusing, add an explicit income-type question before any default change. Do not change the default on this study alone.",
+          "risk_ids": [
+            "R2"
+          ]
+        },
+        {
+          "id": "E3",
+          "hypothesis": "Clear labelling of what the app's statements can and cannot be used for reduces support questions about visa or school acceptance.",
+          "method": "Add a plain-language notice on the statement export screen; compare support-contact rates for 6 weeks before and after.",
+          "cohort": "All users who export a statement from the budgeting feature.",
+          "metric": "Support contacts about statement acceptance per 1,000 exports.",
+          "threshold": "-25% relative reduction",
+          "decision_rule": "Keep the notice if the reduction meets the threshold; if not, review the export wording with compliance.",
+          "risk_ids": [
+            "R3"
+          ]
+        },
+        {
+          "id": "E4",
+          "hypothesis": "An emergency-buffer setting reduces the rate of overdraw or budget-limit breaches among students with low balances.",
+          "method": "Randomised rollout at the individual user level: half of eligible users see the buffer setting prompt at setup (treatment); the other half see no prompt (control). Breach is defined as either (a) account overdrawn at any point in the 8 weeks, or (b) spend above a category limit in any calendar month. Launch is blocked until the bank's risk team records the balance cut-off in writing.",
+          "cohort": "International-student customers whose account balance is below the cut-off that the bank's risk team sets and records before launch. The exact value is not yet set and the experiment cannot start without it.",
+          "metric": "Share of users with an overdraw or budget-limit breach (as defined above) in the 8 weeks.",
+          "threshold": "-3 percentage points in breach rate, treatment versus control",
+          "decision_rule": "Make the buffer prompt default if the breach rate falls by at least 3 points without a rise in account closures; otherwise test a different buffer amount.",
+          "risk_ids": [
+            "R4"
+          ]
+        },
+        {
+          "id": "E5",
+          "hypothesis": "The stricter first-year F-1 default from E2 reduces the share of plans that show an unacknowledged income shortfall, in a quantitative sample.",
+          "method": "Follow-up A/B test in the live app: current default (control) versus stricter on-campus or no-income default for first-year F-1 profiles (treatment). Randomise by user. Run only if E2 meets its threshold.",
+          "cohort": "New first-year F-1 users who complete budget setup during the test window.",
+          "metric": "Share of plans with an income shortfall that the user does not act on (no edit or acknowledgement) within 14 days.",
+          "threshold": "-5 percentage points in unacknowledged shortfall, treatment versus control",
+          "decision_rule": "Adopt the stricter default if the shortfall rate falls by at least 5 points without a rise in budget-setup abandonment; otherwise keep the current default and add an explicit income-type question.",
+          "risk_ids": [
+            "R2"
+          ]
+        }
+      ],
+      "unknowns": [
+        "No source in this set measures international students' transfer fees, exchange-rate awareness, or how they judge a budgeting app's accuracy.",
+        "S05-C1 is general US consumer guidance and says nothing about students or any specific provider's fees.",
+        "S05-U1 gives the first-year off-campus work rule but not how many F-1 students actually depend on work income or on-campus pay.",
+        "S05-D1 states the proof requirement but not which documents specific schools or consulates accept, or whether app statements qualify.",
+        "S05-F1 covers all US adults and a hypothetical expense; it does not show savings or emergency capacity for international students, so R4 rests on hypothesis.",
+        "Likelihood and impact scores are judgement-based and are not calibrated against any product data.",
+        "The balance cut-off for E4 has not been set by the bank's risk team; E4 cannot launch until it is.",
+        "E2 uses 12 to 15 participants and is directional only; its result alone does not establish that the stricter default works."
+      ]
+    }
+  },
+  "downgrades": {
+    "market": [],
+    "customer": [],
+    "risk": []
+  },
+  "revisions": {
+    "risk": 1
+  },
+  "issues": [
+    {
+      "id": "I1",
+      "severity": "critical",
+      "kind": "contradiction",
+      "section": "risk",
+      "target_id": "R2",
+      "reason": "R2's mitigation says to 'Default to on-campus or no income for first-year F-1 profiles' now. E2's decision rule says 'Do not change the default on this study alone,' and E5 exists to test the stricter default before any change. The mitigation recommends shipping the default change that the experiments are designed to gate.",
+      "correction": "Reword R2's mitigation as a candidate to be tested: keep the current default until E5 meets its threshold, and add an explicit income-type question as the interim mitigation.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I2",
+      "severity": "major",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E4",
+      "reason": "The cohort is 'customers whose account balance is below the cut-off that the bank's risk team sets,' and 'the exact value is not yet set and the experiment cannot start without it.' The decision rule also relies on 'without a rise in account closures,' which has no defined metric or threshold, and 'otherwise test a different buffer amount' does not name an amount.",
+      "correction": "Record the balance cut-off in the experiment definition before launch. Define the account-closure metric and its maximum allowed change, and name the alternative buffer amount(s) to test.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I3",
+      "severity": "major",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E1",
+      "reason": "The threshold reads 'Completion drop no greater than -1 percentage point.' As written, 'no greater than -1' means a drop of at least 1 point, which is the opposite of the intended guardrail. The decision rule depends on this threshold, so the ship/revisit call cannot be made reliably.",
+      "correction": "Restate it as 'completion change no worse than -1 percentage point (treatment minus control ≥ -1 pp)' and state the required sample size or minimum detectable effect.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I4",
+      "severity": "major",
+      "kind": "other",
+      "section": "risk",
+      "target_id": "E3",
+      "reason": "The method is 'compare support-contact rates for 6 weeks before and after' with no control group. Support volume can shift with seasonal changes such as term start, so a -25% change could reflect timing rather than the added notice. The decision rule treats the before/after change as evidence the notice works.",
+      "correction": "Use a concurrent control (for example, randomised or staggered rollout of the notice) or compare against a matched period from a prior term, and state how the effect will be separated from seasonality.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I5",
+      "severity": "minor",
+      "kind": "unsupported_meaning",
+      "section": "customer",
+      "target_id": "C3",
+      "reason": "The claim says consumers 'generally see the total cost and the exchange rate,' but the quote says 'The exchange rate, if applicable.' The claim drops the conditional, so it overstates what the source says is shown.",
+      "correction": "Restate as: consumers generally see the total cost, and the exchange rate where applicable.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I6",
+      "severity": "minor",
+      "kind": "unsupported_meaning",
+      "section": "risk",
+      "target_id": "C1",
+      "reason": "The claim says 'a user should see the total cost,' but the quote describes what users 'generally see' ('Before sending money, you generally see'). That is a descriptive statement of practice, not a normative requirement. R1's rationale ('Consumer guidance treats total cost and exchange rate as things users should see') repeats the stronger reading.",
+      "correction": "Change C1 to say consumer guidance describes total cost as something users generally see before sending. Revise R1's rationale to match, and treat the 'should' reading as an assumption.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I7",
+      "severity": "minor",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E2",
+      "reason": "The metric is 'share of participants who correctly identify an income gap,' but the study does not define what counts as a correct identification or provide a scoring rubric. The +15-point threshold and the 'proceed to E5' decision depend on that scoring.",
+      "correction": "Define the correct answer for each prototype plan and the scoring rule (for example, a moderator-coded checklist), and state whether scoring is blind to arm.",
+      "source": "evaluator"
+    }
+  ],
+  "gates": {
+    "gate1": {
+      "gate": 1,
+      "decision": "approve",
+      "operator": "Aditya Hasija",
+      "reason": "batch approval of gate1-batch-development-live.txt sha256 9fd1a91f5c12d4489a024d2dc976a60da4aaf3493eb8c7d3fda9d09580e5101a",
+      "ts": "2026-12-20T05:07:41+00:00",
+      "expires": "2026-12-21T05:07:41+00:00",
+      "run_id": "r-20261220-050043-edfa",
+      "seen_hash": "9cb0e7eaf01ca9de24d36210e7d312f2d3b36b3803b85d4c388d62e7d2095fe5"
+    }
+  },
+  "stop_reason": "1 unresolved critical issue(s) after the revision limit",
+  "calls": [
+    {
+      "role": "agent:market",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.00044005,
+      "latency_s": 1.97,
+      "ts": "2026-12-20T05:07:43+00:00"
+    },
+    {
+      "role": "agent:market",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.0012729500000000001,
+      "latency_s": 8.08,
+      "ts": "2026-12-20T05:07:51+00:00"
+    },
+    {
+      "role": "agent:customer",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.0004863500000000001,
+      "latency_s": 2.34,
+      "ts": "2026-12-20T05:07:54+00:00"
+    },
+    {
+      "role": "agent:customer",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.00148625,
+      "latency_s": 9.67,
+      "ts": "2026-12-20T05:08:03+00:00"
+    },
+    {
+      "role": "agent:risk",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.00052485,
+      "latency_s": 2.59,
+      "ts": "2026-12-20T05:08:06+00:00"
+    },
+    {
+      "role": "agent:risk",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.0023617499999999997,
+      "latency_s": 17.5,
+      "ts": "2026-12-20T05:08:23+00:00"
+    },
+    {
+      "role": "evaluator",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.0034614599999999995,
+      "latency_s": 14.83,
+      "ts": "2026-12-20T05:08:38+00:00"
+    },
+    {
+      "role": "agent:risk",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.00379665,
+      "latency_s": 16.77,
+      "ts": "2026-12-20T05:08:55+00:00"
+    },
+    {
+      "role": "evaluator",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.005249360000000001,
+      "latency_s": 27.8,
+      "ts": "2026-12-20T05:09:23+00:00"
+    }
+  ],
+  "finished": "2026-12-20T05:09:23+00:00",
+  "gate_history": [
+    {
+      "gate": 1,
+      "decision": "approve",
+      "operator": "Aditya Hasija",
+      "reason": "batch approval of gate1-batch-development-live.txt sha256 9fd1a91f5c12d4489a024d2dc976a60da4aaf3493eb8c7d3fda9d09580e5101a",
+      "ts": "2026-12-20T05:07:41+00:00",
+      "expires": "2026-12-21T05:07:41+00:00",
+      "run_id": "r-20261220-050043-edfa",
+      "seen_hash": "9cb0e7eaf01ca9de24d36210e7d312f2d3b36b3803b85d4c388d62e7d2095fe5"
+    }
+  ],
+  "section_errors": {},
+  "issues_history": [
+    {
+      "id": "I1",
+      "severity": "minor",
+      "kind": "unsupported_meaning",
+      "section": "customer",
+      "target_id": "C3",
+      "reason": "The claim says consumers 'generally see the total cost and the exchange rate'. The quote says the exchange rate is shown 'if applicable', so the claim drops a qualifier the source includes.",
+      "correction": "Rephrase to: 'consumers generally see the total cost, and the exchange rate if applicable.'",
+      "source": "evaluator"
+    },
+    {
+      "id": "I2",
+      "severity": "major",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E2",
+      "reason": "The threshold is '+15 percentage points in correct gap identification', but the sample is only n=12 to 15 and the threshold does not name the comparison arm or baseline. At this size a 15-point difference is not reliably measurable, so the decision rule cannot be applied with confidence.",
+      "correction": "Name the baseline and comparison arm explicitly, and either increase the sample or state that the study is directional only and add a follow-up quantitative test before adopting the default.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I3",
+      "severity": "major",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E4",
+      "reason": "The cohort is defined by 'a balance under a threshold set by the bank's risk team (exact cut-off to be decided)'. The eligible population, the randomisation unit and the breach definition therefore cannot be run as written.",
+      "correction": "Set the balance cut-off (or the eligibility rule) before launch, and define 'budget-limit breach' precisely (for example, spend above the category limit in a calendar month).",
+      "source": "evaluator"
+    },
+    {
+      "id": "I4",
+      "severity": "minor",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E1",
+      "reason": "The threshold 'Completion drop no greater than -1 percentage point' has a confusing sign. It is unclear whether a drop of 1 point is allowed or whether the bound is -1 as a signed change.",
+      "correction": "Write it as: 'Completion rate may fall by at most 1 percentage point (treatment minus control ≥ -1 pp).'",
+      "source": "evaluator"
+    },
+    {
+      "id": "I5",
+      "severity": "minor",
+      "kind": "other",
+      "section": "risk",
+      "target_id": "E3",
+      "reason": "The design compares support contacts 6 weeks before and 6 weeks after the notice, with no control group. Student intake and term timing can shift support volume, so a 25% drop could be caused by the calendar rather than the notice.",
+      "correction": "Compare against a same-period control (for example, the prior intake cycle) or a holdout group, and record the term calendar alongside the metric.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I1",
+      "severity": "critical",
+      "kind": "contradiction",
+      "section": "risk",
+      "target_id": "R2",
+      "reason": "R2's mitigation says to 'Default to on-campus or no income for first-year F-1 profiles' now. E2's decision rule says 'Do not change the default on this study alone,' and E5 exists to test the stricter default before any change. The mitigation recommends shipping the default change that the experiments are designed to gate.",
+      "correction": "Reword R2's mitigation as a candidate to be tested: keep the current default until E5 meets its threshold, and add an explicit income-type question as the interim mitigation.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I2",
+      "severity": "major",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E4",
+      "reason": "The cohort is 'customers whose account balance is below the cut-off that the bank's risk team sets,' and 'the exact value is not yet set and the experiment cannot start without it.' The decision rule also relies on 'without a rise in account closures,' which has no defined metric or threshold, and 'otherwise test a different buffer amount' does not name an amount.",
+      "correction": "Record the balance cut-off in the experiment definition before launch. Define the account-closure metric and its maximum allowed change, and name the alternative buffer amount(s) to test.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I3",
+      "severity": "major",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E1",
+      "reason": "The threshold reads 'Completion drop no greater than -1 percentage point.' As written, 'no greater than -1' means a drop of at least 1 point, which is the opposite of the intended guardrail. The decision rule depends on this threshold, so the ship/revisit call cannot be made reliably.",
+      "correction": "Restate it as 'completion change no worse than -1 percentage point (treatment minus control ≥ -1 pp)' and state the required sample size or minimum detectable effect.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I4",
+      "severity": "major",
+      "kind": "other",
+      "section": "risk",
+      "target_id": "E3",
+      "reason": "The method is 'compare support-contact rates for 6 weeks before and after' with no control group. Support volume can shift with seasonal changes such as term start, so a -25% change could reflect timing rather than the added notice. The decision rule treats the before/after change as evidence the notice works.",
+      "correction": "Use a concurrent control (for example, randomised or staggered rollout of the notice) or compare against a matched period from a prior term, and state how the effect will be separated from seasonality.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I5",
+      "severity": "minor",
+      "kind": "unsupported_meaning",
+      "section": "customer",
+      "target_id": "C3",
+      "reason": "The claim says consumers 'generally see the total cost and the exchange rate,' but the quote says 'The exchange rate, if applicable.' The claim drops the conditional, so it overstates what the source says is shown.",
+      "correction": "Restate as: consumers generally see the total cost, and the exchange rate where applicable.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I6",
+      "severity": "minor",
+      "kind": "unsupported_meaning",
+      "section": "risk",
+      "target_id": "C1",
+      "reason": "The claim says 'a user should see the total cost,' but the quote describes what users 'generally see' ('Before sending money, you generally see'). That is a descriptive statement of practice, not a normative requirement. R1's rationale ('Consumer guidance treats total cost and exchange rate as things users should see') repeats the stronger reading.",
+      "correction": "Change C1 to say consumer guidance describes total cost as something users generally see before sending. Revise R1's rationale to match, and treat the 'should' reading as an assumption.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I7",
+      "severity": "minor",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E2",
+      "reason": "The metric is 'share of participants who correctly identify an income gap,' but the study does not define what counts as a correct identification or provide a scoring rubric. The +15-point threshold and the 'proceed to E5' decision depend on that scoring.",
+      "correction": "Define the correct answer for each prototype plan and the scoring rule (for example, a moderator-coded checklist), and state whether scoring is blind to arm.",
+      "source": "evaluator"
+    }
+  ],
+  "incomplete": [],
+  "brief": {
+    "scenario_id": "S05",
+    "name": "International student budgeting",
+    "feature": "Add a budgeting feature for international students to an existing banking app.",
+    "objective": "Attract and retain international-student customers by helping them manage tuition, living costs and transfers.",
+    "mode": "live",
+    "model": "claude-haiku-5-5",
+    "seeded": false,
+    "summary": [
+      "13 findings: 10 supported by a verified quote, 3 labelled as hypotheses or unverified.",
+      "Top risk R1 (score 16): Users are surprised by transfer fees or exchange-rate markups when sending tuition or living money abroad, so they lose trust in the budget figures and in the bank.",
+      "Top risk R2 (score 12): The budget projects income from off-campus work for students in their first academic year, so the plan looks feasible when it is not, and users run short on living costs.",
+      "Top risk R3 (score 9): Users treat the app's budget or statements as proof of financial ability for visa or school purposes, and the bank or school does not accept them.",
+      "Test first (E1): Showing total transfer cost and exchange rate before confirmation reduces unexpected-fee complaints without lowering transfer completion. — metric Transfer completion rate and fee-related support tickets per 1,000 transfers., threshold Completion drop no greater than -1 percentage point; fee tickets down by at least 20%."
+    ],
+    "sections": {
+      "market": {
+        "section": "market",
+        "claims": [
+          {
+            "id": "M1",
+            "text": "US consumer guidance says that before sending money abroad, the user generally sees the total cost of the transfer, including taxes and fees. This is general guidance and is not specific to students, so it does not show what international students expect from transfer features.",
+            "status": "supported",
+            "source_id": "S05-C1",
+            "quote": "The total cost for the transfer, including taxes and fees",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "M2",
+            "text": "F-1 students in the US may not work off-campus during their first academic year, so the budget for living costs may depend on family or savings funds during that period. Whether the app's target users are F-1 students is an assumption (hypothesis), and the source does not cover other visa types.",
+            "status": "supported",
+            "source_id": "S05-U1",
+            "quote": "F-1 students may not work off-campus during the first academic year",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "M3",
+            "text": "F-1 students must show they can pay tuition and living expenses, for example with bank statements. This suggests that a clear view of balances and spending could be useful to these students (hypothesis: the source does not say whether budgeting tools help with this requirement).",
+            "status": "supported",
+            "source_id": "S05-D1",
+            "quote": "F-1 students must prove they have the financial ability (e.g., present bank statements) to pay for tuition and living expenses while studying.",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "M4",
+            "text": "None of the three sources covers competing budgeting features, competing student banking offers, or how international students choose a bank. Differentiation against alternatives cannot be assessed from this evidence.",
+            "status": "insufficient",
+            "source_id": null,
+            "quote": null,
+            "proposed_status": "insufficient",
+            "flags": [],
+            "verified": false
+          },
+          {
+            "id": "M5",
+            "text": "Hypothesis: clear, upfront transfer cost and exchange rate display could differentiate the feature for students sending money home or paying tuition abroad. This is an inference from the general CFPB guidance and has not been tested with students or compared with competitors.",
+            "status": "hypothesis",
+            "source_id": "S05-C1",
+            "quote": null,
+            "proposed_status": "hypothesis",
+            "flags": [],
+            "verified": false
+          }
+        ],
+        "unknowns": [
+          "Size of the international-student segment for this bank and the share that would use a budgeting feature.",
+          "Which competing banks and budgeting apps already offer student-focused budgeting, transfer cost views or tuition tools, and how they price them.",
+          "Whether the bank's target users are F-1 students or include other visa types, and which countries they come from, since US rules and home-country banking rules differ.",
+          "Whether the CFPB transfer disclosure guidance applies to this bank's products, and what fee and exchange-rate information the bank already shows.",
+          "Whether students value budgeting features more than lower transfer fees or other banking features, which these sources do not measure.",
+          "Source S05-C1 is general US consumer guidance and does not cover students, so its findings should not be read as student-specific."
+        ]
+      },
+      "customer": {
+        "section": "customer",
+        "claims": [
+          {
+            "id": "C1",
+            "text": "US government guidance says F-1 students must show they can pay tuition and living costs, for example by presenting bank statements. This is a visa requirement, not evidence of how students use budgeting tools.",
+            "status": "supported",
+            "source_id": "S05-D1",
+            "quote": "F-1 students must prove they have the financial ability (e.g., present bank statements) to pay for tuition and living expenses while studying.",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "C2",
+            "text": "F-1 students are generally restricted from off-campus work in their first academic year, so they may rely more on funds for tuition and living costs. The reliance on funds is a hypothesis drawn from this rule and is not measured in the source.",
+            "status": "supported",
+            "source_id": "S05-U1",
+            "quote": "F-1 students may not work off-campus during the first academic year, but may accept on-campus employment subject to certain conditions and restrictions.",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "C3",
+            "text": "General US consumer guidance says that before sending money abroad, consumers generally see the total cost and the exchange rate. This describes general transfer disclosures, not student needs. The source is not specific to students.",
+            "status": "supported",
+            "source_id": "S05-C1",
+            "quote": "Before sending money, you generally see: The total cost for the transfer, including taxes and fees The exchange rate, if applicable",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "C4",
+            "text": "Hypothesis: international students who send money home or pay tuition abroad may want to see cross-border cost and exchange-rate information alongside their budget. No source tested this with students.",
+            "status": "hypothesis",
+            "source_id": null,
+            "quote": null,
+            "proposed_status": "hypothesis",
+            "flags": [],
+            "verified": false
+          }
+        ],
+        "unknowns": [
+          "No source reports student pain points, budgeting habits, or unmet needs for tuition, living costs or transfers.",
+          "The sources are government and regulatory guidance, not user research. They do not show what students want from a budgeting feature.",
+          "S05-C1 is general US consumer guidance and does not cover students. Its disclosure list does not show what students need or value.",
+          "S05-D1 and S05-U1 cover F-1 students in the US only. Other visa types, other countries, and the bank's own customer base are not covered.",
+          "No evidence on adoption barriers, such as trust in a bank's budgeting tool, data privacy concerns, or language and onboarding needs.",
+          "No evidence on whether budgeting features affect retention or acquisition of international-student customers.",
+          "Excerpts are short extracts. The full pages may contain more detail that was not read."
+        ]
+      },
+      "risk": {
+        "section": "risk",
+        "claims": [
+          {
+            "id": "C1",
+            "text": "Consumer guidance says a user should see the total cost of an international transfer, including taxes and fees, before sending. This is US general guidance, not student-specific. Whether international students expect or notice these costs in a budgeting app is a hypothesis.",
+            "status": "supported",
+            "source_id": "S05-C1",
+            "quote": "The total cost for the transfer, including taxes and fees",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "C2",
+            "text": "F-1 students cannot work off-campus during their first academic year. A budget that assumes off-campus income for this group would overstate expected income. How often users actually plan around such income is a hypothesis.",
+            "status": "supported",
+            "source_id": "S05-U1",
+            "quote": "F-1 students may not work off-campus during the first academic year",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "C3",
+            "text": "F-1 students must show financial ability to pay tuition and living costs, and bank statements are one example of proof. Users may expect the app's budget or statements to serve as visa proof, which the app may not be able to provide. This expectation is a hypothesis.",
+            "status": "supported",
+            "source_id": "S05-D1",
+            "quote": "F-1 students must prove they have the financial ability (e.g., present bank statements) to pay for tuition and living expenses while studying.",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "C4",
+            "text": "In a Federal Reserve survey of all US adults, sixty-three percent said they would cover a hypothetical $400 emergency expense using only cash or its equivalent. This is general population background and does not describe international students' savings.",
+            "status": "supported",
+            "source_id": "S05-F1",
+            "quote": "Sixty-three percent of adults said they would cover a hypothetical $400 emergency expense exclusively using cash or its equivalent",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          }
+        ],
+        "risks": [
+          {
+            "id": "R1",
+            "scenario": "Users are surprised by transfer fees or exchange-rate markups when sending tuition or living money abroad, so they lose trust in the budget figures and in the bank.",
+            "likelihood": 4,
+            "impact": 4,
+            "rationale": "Consumer guidance treats total cost and exchange rate as things users should see before sending (C1). Whether this app's flows hide these costs is untested; the likelihood score is a hypothesis.",
+            "claim_ids": [
+              "C1"
+            ],
+            "early_signal": "Support tickets or reviews that mention unexpected transfer charges; transfer abandonment at the confirmation step.",
+            "mitigation": "Show total cost and exchange rate before confirmation; reconcile the budget with the amount actually received."
+          },
+          {
+            "id": "R2",
+            "scenario": "The budget projects income from off-campus work for students in their first academic year, so the plan looks feasible when it is not, and users run short on living costs.",
+            "likelihood": 3,
+            "impact": 4,
+            "rationale": "F-1 students may not work off-campus in the first year (C2). Whether the feature's default templates assume such income is unknown.",
+            "claim_ids": [
+              "C2"
+            ],
+            "early_signal": "Users who enter zero or negative balances soon after setup; high use of the 'add income' flow with no income source selected.",
+            "mitigation": "Default to on-campus or no income for first-year F-1 profiles; let users enter only income types that fit their visa status."
+          },
+          {
+            "id": "R3",
+            "scenario": "Users treat the app's budget or statements as proof of financial ability for visa or school purposes, and the bank or school does not accept them.",
+            "likelihood": 3,
+            "impact": 3,
+            "rationale": "Proof of financial ability may be needed for tuition and living costs (C3). Whether users will assume the app covers this is a hypothesis.",
+            "claim_ids": [
+              "C3"
+            ],
+            "early_signal": "Support questions asking whether statements or budget exports are 'official' or accepted by a school or embassy.",
+            "mitigation": "State clearly what the app's statements and exports do and do not certify; link to official guidance on required documents."
+          },
+          {
+            "id": "R4",
+            "scenario": "Students with little savings rely on the budget's spending limits without a financial buffer, so one unexpected cost leaves them unable to pay.",
+            "likelihood": 3,
+            "impact": 3,
+            "rationale": "C4 shows only general US adult resilience. Student savings levels are unknown, so this risk is a hypothesis.",
+            "claim_ids": [
+              "C4"
+            ],
+            "early_signal": "Users who repeatedly hit their budget limit or overdraw soon after the feature is enabled.",
+            "mitigation": "Include an emergency-buffer setting and warnings when the buffer falls; do not hard-block payments without a clear explanation."
+          }
+        ],
+        "experiments": [
+          {
+            "id": "E1",
+            "hypothesis": "Showing total transfer cost and exchange rate before confirmation reduces unexpected-fee complaints without lowering transfer completion.",
+            "method": "A/B test: current confirmation screen (control) versus one showing total cost and exchange rate before the final tap (treatment). Randomise by user.",
+            "cohort": "International-student customers who start an international transfer in a 4-week window.",
+            "metric": "Transfer completion rate and fee-related support tickets per 1,000 transfers.",
+            "threshold": "Completion drop no greater than -1 percentage point; fee tickets down by at least 20%",
+            "decision_rule": "Ship if completion is within the threshold and fee tickets fall by at least 20%; otherwise revisit the layout.",
+            "risk_ids": [
+              "R1"
+            ]
+          },
+          {
+            "id": "E2",
+            "hypothesis": "A default template that excludes off-campus income for first-year F-1 profiles increases the share of participants who correctly identify an income gap in their plan, compared with the current template that assumes off-campus income.",
+            "method": "Directional usability screen with prototype plans. Baseline arm: current default template assuming off-campus income. Comparison arm: default template using on-campus or no income for first-year F-1 profiles. Each participant reviews one arm's plan (between-subjects) to avoid carry-over. This study is directional only: at n=12 to 15 it cannot reliably detect a 15-point difference, so it cannot justify adoption on its own. A follow-up quantitative test (E5) is required before the default is changed.",
+            "cohort": "Prospective first-year F-1 users in moderated sessions (n=12 to 15, recruited through the bank's student program).",
+            "metric": "Share of participants in each arm who correctly identify an income gap in their plan.",
+            "threshold": "+15 percentage points in correct gap identification, comparison arm versus baseline arm",
+            "decision_rule": "If the threshold is met and no participant reports the template as confusing, proceed to E5 with the stricter default. If the threshold is not met or participants find the template confusing, add an explicit income-type question before any default change. Do not change the default on this study alone.",
+            "risk_ids": [
+              "R2"
+            ]
+          },
+          {
+            "id": "E3",
+            "hypothesis": "Clear labelling of what the app's statements can and cannot be used for reduces support questions about visa or school acceptance.",
+            "method": "Add a plain-language notice on the statement export screen; compare support-contact rates for 6 weeks before and after.",
+            "cohort": "All users who export a statement from the budgeting feature.",
+            "metric": "Support contacts about statement acceptance per 1,000 exports.",
+            "threshold": "-25% relative reduction",
+            "decision_rule": "Keep the notice if the reduction meets the threshold; if not, review the export wording with compliance.",
+            "risk_ids": [
+              "R3"
+            ]
+          },
+          {
+            "id": "E4",
+            "hypothesis": "An emergency-buffer setting reduces the rate of overdraw or budget-limit breaches among students with low balances.",
+            "method": "Randomised rollout at the individual user level: half of eligible users see the buffer setting prompt at setup (treatment); the other half see no prompt (control). Breach is defined as either (a) account overdrawn at any point in the 8 weeks, or (b) spend above a category limit in any calendar month. Launch is blocked until the bank's risk team records the balance cut-off in writing.",
+            "cohort": "International-student customers whose account balance is below the cut-off that the bank's risk team sets and records before launch. The exact value is not yet set and the experiment cannot start without it.",
+            "metric": "Share of users with an overdraw or budget-limit breach (as defined above) in the 8 weeks.",
+            "threshold": "-3 percentage points in breach rate, treatment versus control",
+            "decision_rule": "Make the buffer prompt default if the breach rate falls by at least 3 points without a rise in account closures; otherwise test a different buffer amount.",
+            "risk_ids": [
+              "R4"
+            ]
+          },
+          {
+            "id": "E5",
+            "hypothesis": "The stricter first-year F-1 default from E2 reduces the share of plans that show an unacknowledged income shortfall, in a quantitative sample.",
+            "method": "Follow-up A/B test in the live app: current default (control) versus stricter on-campus or no-income default for first-year F-1 profiles (treatment). Randomise by user. Run only if E2 meets its threshold.",
+            "cohort": "New first-year F-1 users who complete budget setup during the test window.",
+            "metric": "Share of plans with an income shortfall that the user does not act on (no edit or acknowledgement) within 14 days.",
+            "threshold": "-5 percentage points in unacknowledged shortfall, treatment versus control",
+            "decision_rule": "Adopt the stricter default if the shortfall rate falls by at least 5 points without a rise in budget-setup abandonment; otherwise keep the current default and add an explicit income-type question.",
+            "risk_ids": [
+              "R2"
+            ]
+          }
+        ],
+        "unknowns": [
+          "No source in this set measures international students' transfer fees, exchange-rate awareness, or how they judge a budgeting app's accuracy.",
+          "S05-C1 is general US consumer guidance and says nothing about students or any specific provider's fees.",
+          "S05-U1 gives the first-year off-campus work rule but not how many F-1 students actually depend on work income or on-campus pay.",
+          "S05-D1 states the proof requirement but not which documents specific schools or consulates accept, or whether app statements qualify.",
+          "S05-F1 covers all US adults and a hypothetical expense; it does not show savings or emergency capacity for international students, so R4 rests on hypothesis.",
+          "Likelihood and impact scores are judgement-based and are not calibrated against any product data.",
+          "The balance cut-off for E4 has not been set by the bank's risk team; E4 cannot launch until it is.",
+          "E2 uses 12 to 15 participants and is directional only; its result alone does not establish that the stricter default works."
+        ]
+      }
+    },
+    "grounding": 1.0,
+    "sources": [
+      {
+        "id": "S05-F1",
+        "publisher": "Federal Reserve Board",
+        "title": "The Fed - Report on the Economic Well-Being of U.S. Households in 2023 - May 2024",
+        "url": "https://www.federalreserve.gov/publications/2024-economic-well-being-of-us-households-in-2023-executive-summary.htm",
+        "accessed": "2026-12-17",
+        "excerpt": "Sixty-three percent of adults said they would cover a hypothetical $400 emergency expense exclusively using cash or its equivalent",
+        "caveat": "All US adults; general financial-resilience background only, not specific to international students.",
+        "license": "Public domain (Federal Reserve Board)"
+      },
+      {
+        "id": "S05-C1",
+        "publisher": "Consumer Financial Protection Bureau",
+        "title": "Problems sending money to another country? | Consumer Financial Protection Bureau",
+        "url": "https://www.consumerfinance.gov/consumer-tools/sending-money/",
+        "accessed": "2026-12-17",
+        "excerpt": "Before sending money, you generally see: The total cost for the transfer, including taxes and fees The exchange rate, if applicable",
+        "caveat": "General US consumer guidance on international money transfers; not specific to students.",
+        "license": "Public domain (US federal government work)"
+      },
+      {
+        "id": "S05-U1",
+        "publisher": "US Citizenship and Immigration Services",
+        "title": "Students and Employment | USCIS",
+        "url": "https://www.uscis.gov/working-in-the-united-states/students-and-exchange-visitors/students-and-employment",
+        "accessed": "2026-12-19",
+        "excerpt": "F-1 students may not work off-campus during the first academic year, but may accept on-campus employment subject to certain conditions and restrictions.",
+        "license": "Public domain (US federal government work)"
+      },
+      {
+        "id": "S05-D1",
+        "publisher": "US Department of Homeland Security (Study in the States)",
+        "title": "Working in the United States | Study in the States",
+        "url": "https://studyinthestates.dhs.gov/students/work/working-in-the-united-states",
+        "accessed": "2026-12-19",
+        "excerpt": "F-1 students must prove they have the financial ability (e.g., present bank statements) to pay for tuition and living expenses while studying.",
+        "license": "Public domain (US federal government work)"
+      }
+    ]
+  }
+}

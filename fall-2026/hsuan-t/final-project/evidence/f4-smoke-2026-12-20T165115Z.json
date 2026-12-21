@@ -1,0 +1,97 @@
+{
+ "label": "SEEDED",
+ "when_utc": "2026-12-20T16:51:15+00:00",
+ "command": [
+  "claude",
+  "-p",
+  "--model",
+  "claude-sonnet-5-5",
+  "--tools",
+  "",
+  "--no-session-persistence",
+  "--setting-sources",
+  "",
+  "--strict-mcp-config",
+  "--output-format",
+  "json",
+  "--system-prompt",
+  "<prompts/extract_system.md>"
+ ],
+ "posting": {
+  "id": "seeded-smoke-1",
+  "title": "Software Engineer, Payments Platform",
+  "location": "Seattle, WA",
+  "content": "<p>About the role</p><p>You will build and run the services that move money for our merchants.</p><h3>What you'll need</h3><ul><li>3+ years of experience building backend services</li><li>Proficiency in one of Java, Go or Kotlin</li><li>Experience with PostgreSQL and Kafka</li></ul><h3>Nice to have</h3><ul><li>Experience with Scala, Haskell and Elixir</li></ul><p>Candidates must be able to work in the US without employer support now or in the future.</p><p>The base pay range for this role is $140,000 - $180,000 per year.</p>"
+ },
+ "reply_text": "{\"role_kind\":{\"value\":\"engineering\",\"quote\":\"You will build and run the services that move money for our merchants.\"},\"required_skills\":[{\"skill\":\"Java\",\"alternatives\":[\"Go\",\"Kotlin\"],\"quote\":\"Proficiency in one of Java, Go or Kotlin\"},{\"skill\":\"PostgreSQL\",\"alternatives\":[],\"quote\":\"Experience with PostgreSQL and Kafka\"},{\"skill\":\"Kafka\",\"alternatives\":[],\"quote\":\"Experience with PostgreSQL and Kafka\"}],\"preferred_skills\":[{\"skill\":\"Scala\",\"quote\":\"Experience with Scala, Haskell and Elixir\"},{\"skill\":\"Haskell\",\"quote\":\"Experience with Scala, Haskell and Elixir\"},{\"skill\":\"Elixir\",\"quote\":\"Experience with Scala, Haskell and Elixir\"}],\"years_required\":{\"years\":3,\"quote\":\"3+ years of experience building backend services\"},\"no_sponsorship\":{\"value\":true,\"quote\":\"Candidates must be able to work in the US without employer support now or in the future.\"},\"salary_max\":{\"amount\":180000,\"quote\":\"The base pay range for this role is $140,000 - $180,000 per year.\"}}",
+ "stop_reason": "end_turn",
+ "meta": {
+  "via": "cli",
+  "model": "claude-sonnet-5-5",
+  "session_id": "0eb70d22-378e-4000-92cd-d9f0d11f01f1",
+  "num_turns": 1,
+  "usage": {
+   "input_tokens": 2,
+   "output_tokens": 410
+  }
+ },
+ "extraction": {
+  "role_kind": {
+   "value": "engineering",
+   "quote": "You will build and run the services that move money for our merchants."
+  },
+  "required_skills": [
+   {
+    "skill": "Java",
+    "alternatives": [
+     "Go",
+     "Kotlin"
+    ],
+    "quote": "Proficiency in one of Java, Go or Kotlin"
+   },
+   {
+    "skill": "PostgreSQL",
+    "alternatives": [],
+    "quote": "Experience with PostgreSQL and Kafka"
+   },
+   {
+    "skill": "Kafka",
+    "alternatives": [],
+    "quote": "Experience with PostgreSQL and Kafka"
+   }
+  ],
+  "preferred_skills": [
+   {
+    "skill": "Scala",
+    "quote": "Experience with Scala, Haskell and Elixir"
+   },
+   {
+    "skill": "Haskell",
+    "quote": "Experience with Scala, Haskell and Elixir"
+   },
+   {
+    "skill": "Elixir",
+    "quote": "Experience with Scala, Haskell and Elixir"
+   }
+  ],
+  "years_required": {
+   "years": 3,
+   "quote": "3+ years of experience building backend services"
+  },
+  "no_sponsorship": {
+   "value": true,
+   "quote": "Candidates must be able to work in the US without employer support now or in the future."
+  },
+  "salary_max": {
+   "amount": 180000,
+   "quote": "The base pay range for this role is $140,000 - $180,000 per year."
+  }
+ },
+ "bad_quotes": [],
+ "verdict": {
+  "label": "skip",
+  "step": 3,
+  "missing": [],
+  "reason": "step 3: no visa sponsorship: \"Candidates must be able to work in the US without employer support now or in the future.\""
+ }
+}

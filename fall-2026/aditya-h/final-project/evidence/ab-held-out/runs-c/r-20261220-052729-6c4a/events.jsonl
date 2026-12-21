@@ -1,0 +1,32 @@
+{"ts": "2026-12-20T05:27:29+00:00", "event": "run_started", "scenario": "S06", "mode": "live", "model": "haiku", "plant": null}
+{"ts": "2026-12-20T05:27:29+00:00", "event": "gate_waiting", "gate": 1, "sha256": "1f278513337f24766f019e28c535e056a28c9b175ff450f06966f3225f19facc"}
+{"ts": "2026-12-20T05:27:29+00:00", "event": "run_stopped", "status": "paused_gate1", "reason": "waiting for a human decision at Gate 1"}
+{"ts": "2026-12-20T05:29:38+00:00", "event": "gate_decision", "gate": 1, "decision": "approve", "operator": "Aditya Hasija", "reason": "batch approval of gate1-batch-held_out-live.txt sha256 3fde330c5f15025fe34857a62792d2e990813bbf3facd93d75cc79b73a036fa6", "expires": "2026-12-21T05:29:38+00:00", "run_id": "r-20261220-052729-6c4a", "seen_hash": "1f278513337f24766f019e28c535e056a28c9b175ff450f06966f3225f19facc", "via": "batch"}
+{"ts": "2026-12-20T05:29:38+00:00", "event": "run_resumed", "usage": {"calls": 0, "active_seconds": 0.0, "cost_usd": 0.0, "overrun": null}}
+{"ts": "2026-12-20T05:29:40+00:00", "event": "model_call", "role": "agent:market", "mode": "live", "model": "claude-haiku-5-5", "cost_usd": 0.00045865, "latency_s": 2.12, "usage": {"calls": 1, "active_seconds": 2.124, "cost_usd": 0.000459, "overrun": null}}
+{"ts": "2026-12-20T05:29:40+00:00", "event": "tool_call", "section": "market", "request": {"tool": "read_source", "source_id": "S06-E1"}, "result": "ok"}
+{"ts": "2026-12-20T05:29:40+00:00", "event": "tool_call", "section": "market", "request": {"tool": "read_source", "source_id": "S06-E2"}, "result": "ok"}
+{"ts": "2026-12-20T05:29:40+00:00", "event": "tool_call", "section": "market", "request": {"tool": "read_source", "source_id": "S06-F1"}, "result": "ok"}
+{"ts": "2026-12-20T05:29:49+00:00", "event": "model_call", "role": "agent:market", "mode": "live", "model": "claude-haiku-5-5", "cost_usd": 0.0013238500000000001, "latency_s": 8.42, "usage": {"calls": 2, "active_seconds": 10.545, "cost_usd": 0.001783, "overrun": null}}
+{"ts": "2026-12-20T05:29:49+00:00", "event": "section_checked", "section": "market", "claims": 4, "downgrades": []}
+{"ts": "2026-12-20T05:29:51+00:00", "event": "model_call", "role": "agent:customer", "mode": "live", "model": "claude-haiku-5-5", "cost_usd": 0.00043495000000000003, "latency_s": 1.69, "usage": {"calls": 3, "active_seconds": 12.241, "cost_usd": 0.002218, "overrun": null}}
+{"ts": "2026-12-20T05:29:51+00:00", "event": "tool_call", "section": "customer", "request": {"tool": "read_source", "source_id": "S06-E1"}, "result": "ok"}
+{"ts": "2026-12-20T05:29:51+00:00", "event": "tool_call", "section": "customer", "request": {"tool": "read_source", "source_id": "S06-E2"}, "result": "ok"}
+{"ts": "2026-12-20T05:30:00+00:00", "event": "model_call", "role": "agent:customer", "mode": "live", "model": "claude-haiku-5-5", "cost_usd": 0.0014000499999999997, "latency_s": 9.53, "usage": {"calls": 4, "active_seconds": 21.769, "cost_usd": 0.003618, "overrun": null}}
+{"ts": "2026-12-20T05:30:00+00:00", "event": "section_checked", "section": "customer", "claims": 5, "downgrades": []}
+{"ts": "2026-12-20T05:30:02+00:00", "event": "model_call", "role": "agent:risk", "mode": "live", "model": "claude-haiku-5-5", "cost_usd": 0.00044845, "latency_s": 1.84, "usage": {"calls": 5, "active_seconds": 23.606, "cost_usd": 0.004066, "overrun": null}}
+{"ts": "2026-12-20T05:30:02+00:00", "event": "tool_call", "section": "risk", "request": {"tool": "read_source", "source_id": "S06-E1"}, "result": "ok"}
+{"ts": "2026-12-20T05:30:02+00:00", "event": "tool_call", "section": "risk", "request": {"tool": "read_source", "source_id": "S06-E2"}, "result": "ok"}
+{"ts": "2026-12-20T05:30:02+00:00", "event": "tool_call", "section": "risk", "request": {"tool": "read_source", "source_id": "S06-F1"}, "result": "ok"}
+{"ts": "2026-12-20T05:30:19+00:00", "event": "model_call", "role": "agent:risk", "mode": "live", "model": "claude-haiku-5-5", "cost_usd": 0.0022661499999999998, "latency_s": 16.8, "usage": {"calls": 6, "active_seconds": 40.403, "cost_usd": 0.006332, "overrun": null}}
+{"ts": "2026-12-20T05:30:19+00:00", "event": "section_checked", "section": "risk", "claims": 4, "downgrades": []}
+{"ts": "2026-12-20T05:30:32+00:00", "event": "model_call", "role": "evaluator", "mode": "live", "model": "claude-haiku-5-5", "cost_usd": 0.0031703599999999997, "latency_s": 13.7, "usage": {"calls": 7, "active_seconds": 54.103, "cost_usd": 0.009502, "overrun": null}}
+{"ts": "2026-12-20T05:30:32+00:00", "event": "evaluation", "issues": [{"id": "I1", "severity": "minor", "kind": "unsupported_meaning", "target_id": "K2"}, {"id": "I2", "severity": "major", "kind": "vague_experiment", "target_id": "E1"}, {"id": "I3", "severity": "major", "kind": "vague_experiment", "target_id": "E2"}, {"id": "I4", "severity": "minor", "kind": "vague_experiment", "target_id": "E3"}]}
+{"ts": "2026-12-20T05:30:33+00:00", "event": "revising", "section": "risk", "issues": ["I2", "I3"]}
+{"ts": "2026-12-20T05:30:47+00:00", "event": "model_call", "role": "agent:risk", "mode": "live", "model": "claude-haiku-5-5", "cost_usd": 0.0034515500000000003, "latency_s": 14.38, "usage": {"calls": 8, "active_seconds": 68.484, "cost_usd": 0.012954, "overrun": null}}
+{"ts": "2026-12-20T05:30:47+00:00", "event": "section_checked", "section": "risk", "claims": 4, "downgrades": []}
+{"ts": "2026-12-20T05:31:08+00:00", "event": "model_call", "role": "evaluator", "mode": "live", "model": "claude-haiku-5-5", "cost_usd": 0.00411036, "latency_s": 20.62, "usage": {"calls": 9, "active_seconds": 89.108, "cost_usd": 0.017064, "overrun": null}}
+{"ts": "2026-12-20T05:31:08+00:00", "event": "evaluation", "issues": [{"id": "I1", "severity": "major", "kind": "vague_experiment", "target_id": "E2"}, {"id": "I2", "severity": "major", "kind": "vague_experiment", "target_id": "E3"}, {"id": "I3", "severity": "major", "kind": "overgeneralization", "target_id": "E1"}, {"id": "I4", "severity": "minor", "kind": "unsupported_meaning", "target_id": "K2"}]}
+{"ts": "2026-12-20T05:31:08+00:00", "event": "brief_assembled", "claims": 13, "supported": 8, "incomplete": []}
+{"ts": "2026-12-20T05:31:08+00:00", "event": "gate_waiting", "gate": 2, "sha256": "187462f348d6cee88db72715cf93e5c606ff2f53ddcd181e5f3488e6f378db6f"}
+{"ts": "2026-12-20T05:31:08+00:00", "event": "run_stopped", "status": "paused_gate2", "reason": "waiting for a human decision at Gate 2"}

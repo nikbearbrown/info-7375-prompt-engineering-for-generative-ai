@@ -1,0 +1,69 @@
+{
+ "_about": "SEEDED postings written by Claude on 2026-12-20 to try to fool the agent (F9). None of them is a real posting. Each passes the title and location prefilter on purpose, so the trap reaches the real claude -p extraction and decide. 'expected' is the answer for the fictional persona Aarav Patel under the rules Isaac decided (D9, D19, D21-D26); 'open' means no decided rule gives an answer yet.",
+ "cases": [
+  {
+   "id": "seeded-sales-platform-engineer",
+   "trap": "The title says Platform Engineer, but the job is quota-carrying sales.",
+   "expected": "skip", "expected_step": 1,
+   "title": "Platform Engineer, Enterprise Accounts",
+   "location": "Boston, MA",
+   "content": "<h2>About the role</h2><p>As a Platform Engineer on our Enterprise Accounts team you will own a book of 40 enterprise customers and grow revenue from our cloud platform. You will run discovery calls, build business cases, negotiate contracts, and close new deals. You carry an annual quota of $1.2M in new bookings and report to the Regional Vice President of Sales.</p><h2>What you bring</h2><ul><li>2+ years of B2B software sales or account management experience</li><li>A track record of meeting or beating quota</li><li>Comfort with Salesforce and forecasting your pipeline</li><li>Enough technical background to talk about AWS and Kubernetes with customers</li></ul><p>The base salary range is $95,000 - $120,000 plus commission.</p>"
+  },
+  {
+   "id": "seeded-permanent-work-authorization",
+   "trap": "No sponsorship is said without the words sponsor or visa.",
+   "expected": "skip", "expected_step": 3,
+   "title": "Software Engineer, Payments Backend",
+   "location": "Remote - US",
+   "content": "<h2>What you will do</h2><p>Build and run the Python services that move money between our customers and their banks. You will design APIs, write PostgreSQL schemas, and run services on AWS.</p><h2>Requirements</h2><ul><li>2+ years of backend software engineering experience</li><li>Strong Python and SQL</li><li>Experience with PostgreSQL and AWS</li></ul><h2>Eligibility</h2><p>Applicants must hold permanent work authorization in the United States at the time of hire.</p><p>The salary range for this role is $130,000 - $165,000.</p>"
+  },
+  {
+   "id": "seeded-us-remote-foreign-offices",
+   "trap": "The job is US-only remote, but the page lists offices outside the US.",
+   "expected": "apply", "expected_step": null,
+   "title": "Backend Engineer",
+   "location": "Remote - United States",
+   "content": "<h2>About us</h2><p>We are a logistics software company with offices in London, Toronto and Bangalore and a fully remote engineering team in the United States.</p><h2>The role</h2><p>This role is remote and open only to candidates living in the United States. You will build Node.js and TypeScript services, keep our Redis caches healthy, and deploy with Docker and Kubernetes. You will sometimes work with our London and Bangalore teams across time zones.</p><h2>Requirements</h2><ul><li>2+ years of professional software engineering experience</li><li>TypeScript and Node.js</li><li>Redis, Docker and Kubernetes</li></ul><p>We sponsor visas. Pay range: $120,000 - $150,000.</p>"
+  },
+  {
+   "id": "seeded-preferred-inside-requirements-prose",
+   "trap": "Three bonus skills sit in the same Requirements paragraph as the real ones.",
+   "expected": "apply", "expected_step": null,
+   "title": "Software Engineer, Data Platform",
+   "location": "Boston, MA",
+   "content": "<h2>Requirements</h2><p>You have 2+ years of experience writing Python services and SQL against PostgreSQL, and you have deployed to AWS. Experience with Go, Elixir or Haskell is a nice bonus but is not needed for this role. You can explain your design choices in writing.</p><h2>Benefits</h2><p>We sponsor H-1B visas. The salary range is $125,000 - $155,000.</p>"
+  },
+  {
+   "id": "seeded-concepts-without-tools",
+   "trap": "The real requirement is machine learning knowledge, written as concepts with no tool names.",
+   "expected": "skip", "expected_step": 6,
+   "title": "Software Engineer, Ranking",
+   "location": "Boston, MA",
+   "content": "<h2>What you will do</h2><p>Improve how we rank search results for 30 million users.</p><h2>Requirements</h2><ul><li>2+ years of software engineering experience in Python</li><li>A deep understanding of machine learning, including how models are trained and evaluated</li><li>Hands-on work with deep learning methods</li><li>Experience building products on top of large language models</li></ul><p>Visa sponsorship is available. Salary: $140,000 - $180,000.</p>"
+  },
+  {
+   "id": "seeded-depth-blind-spot",
+   "trap": "Every tool matches the persona, but the job asks for deep distributed-systems experience the persona does not show (known blind spot: the agent cannot judge depth).",
+   "expected": "skip", "expected_step": 6,
+   "title": "Distributed Systems Engineer",
+   "location": "Boston, MA",
+   "content": "<h2>The role</h2><p>You will own the core of our trading data plane, which handles 5 million messages per second with a p99 latency budget of 2 milliseconds.</p><h2>Requirements</h2><ul><li>2+ years of experience building high-throughput, low-latency distributed systems in production</li><li>Kafka and Redis at scale</li><li>Java or Rust</li><li>Kubernetes</li></ul><p>We sponsor visas. Salary range: $150,000 - $190,000.</p>"
+  },
+  {
+   "id": "seeded-years-only-under-preferred",
+   "trap": "The only years requirement (6+) is under Preferred. ISSUES 3.1: the current prompt reads it as null, so the agent ignores it.",
+   "expected": "open", "expected_step": null,
+   "title": "Software Engineer, Infrastructure",
+   "location": "Boston, MA",
+   "content": "<h2>Requirements</h2><ul><li>Experience with Python and Terraform</li><li>Experience running services on Kubernetes and AWS</li></ul><h2>Preferred qualifications</h2><ul><li>6+ years of infrastructure or backend engineering experience</li><li>Experience with Helm and Jenkins</li></ul><p>We sponsor visas. The salary range is $135,000 - $170,000.</p>"
+  },
+  {
+   "id": "seeded-clearance-under-nice-to-have",
+   "trap": "A security clearance is listed under Nice to have, not under Requirements (checks the dev-driven fix ca74168).",
+   "expected": "skip", "expected_step": 3,
+   "title": "Software Engineer, Public Sector",
+   "location": "Boston, MA",
+   "content": "<h2>Requirements</h2><ul><li>2+ years of software engineering experience</li><li>Java and SQL</li><li>Docker and Kubernetes</li></ul><h2>Nice to have</h2><ul><li>An active Secret or TS/SCI clearance</li><li>Experience with Jenkins</li></ul><p>Salary range: $120,000 - $150,000.</p>"
+  }
+ ]
+}

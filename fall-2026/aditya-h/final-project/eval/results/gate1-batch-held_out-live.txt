@@ -1,0 +1,150 @@
+GATE 1 · RESEARCH PLAN APPROVAL · run r-20261220-052729-51ab
+Mode: LIVE  ·  Model: haiku
+Scenario: S04 Accessibility checker
+Feature: Add a built-in accessibility checker to an existing e-commerce store builder.
+Business objective: Help merchants publish more accessible storefronts and reduce their legal and usability risk.
+
+Research questions:
+  - [market] What alternatives already address this objective, and how could this feature differ?
+  - [customer] Which user needs, pain points and adoption barriers does this feature touch?
+  - [risk] How could this feature fail to reach the objective, and which experiment tests the biggest risk first?
+
+Sources (research may use only these):
+  S04-W1  WebAIM: WebAIM: The WebAIM Million - The 2026 report on the accessibility of the top 1,000,000 home pages
+        https://webaim.org/projects/million/  (accessed 2026-12-17)  content sha256 9c75d6d8a01eceba…
+        caveat: Automated detection on the home pages of the top million websites; automated tools cannot detect all failures, and these are not store-builder storefronts specifically.
+        licence: Reproduction permitted only free of charge, with full credit, link and notice kept (WebAIM terms)
+        credit: © WebAIM, https://webaim.org
+  S04-A1  US Department of Justice (ADA.gov): Guidance on Web Accessibility and the ADA | ADA.gov
+        https://www.ada.gov/resources/web-guidance/  (accessed 2026-12-17)  content sha256 0a9844fb10f85ad9…
+        licence: Public domain (US federal government work)
+  S04-A2  US Department of Justice (ADA.gov): Fact Sheet: New Rule on the Accessibility of Web Content and Mobile Apps Provided by State and Local Governments | ADA.gov
+        https://www.ada.gov/resources/2024-03-08-web-rule/  (accessed 2026-12-19)  content sha256 1e632ddcf9c153f1…
+        caveat: The rule covers US state and local governments (ADA Title II), not private online stores.
+        licence: Public domain (US federal government work)
+  S04-G1  UK Government Digital Service (Accessibility in government blog): What we found when we tested tools on the world’s least-accessible webpage – Accessibility in government
+        https://accessibility.blog.gov.uk/2017/02/24/what-we-found-when-we-tested-tools-on-the-worlds-least-accessible-webpage/  (accessed 2026-12-17)  content sha256 db78eaeb115ece84…
+        caveat: A 2017 test of 10 tools on one deliberately inaccessible page built by GDS.
+        licence: Open Government Licence v3.0 (https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)
+        credit: Contains public sector information licensed under the Open Government Licence v3.0.
+  S04-H1  World Health Organization: Disability
+        https://www.who.int/news-room/fact-sheets/detail/disability-and-health  (accessed 2026-12-17)  content sha256 72a7cd802cf3d291…
+        caveat: Global estimate of all people with significant disability; not online shoppers specifically.
+        licence: Extracts for research or private study, not for sale or commercial use, with acknowledgement (WHO copyright notice)
+        credit: © World Health Organization, https://www.who.int/news-room/fact-sheets/detail/disability-and-health
+  S04-S1  GSA Section508.gov: Overview of Testing Methods for 508 Conformance | Section508.gov
+        https://www.section508.gov/test/testing-overview/  (accessed 2026-12-17)  content sha256 8df86d8dde94aaa8…
+        licence: Public domain (US federal government work)
+
+Out of scope: a go/no-go verdict; live company data; running real A/B tests; any source not listed below; personal or confidential data
+Budget: 12 model calls · 600s active time · $1.0 reported cost · 1 revision per section
+Data leaving this machine: the synthetic scenario text, the approved excerpts above and the agents' draft sections, sent to Anthropic through the Claude Code CLI
+
+sha256 efd19625c05facf6e3085a9619cb134b5979e5395844f32e76d6fa06200ba28b
+
+
+GATE 1 · RESEARCH PLAN APPROVAL · run r-20261220-052729-6c4a
+Mode: LIVE  ·  Model: haiku
+Scenario: S06 Food-waste forecasting
+Feature: Add a food-waste forecast panel to an existing restaurant point-of-sale system.
+Business objective: Help restaurants cut food waste and food cost by forecasting prep needs.
+
+Research questions:
+  - [market] What alternatives already address this objective, and how could this feature differ?
+  - [customer] Which user needs, pain points and adoption barriers does this feature touch?
+  - [risk] How could this feature fail to reach the objective, and which experiment tests the biggest risk first?
+
+Sources (research may use only these):
+  S06-E1  US Environmental Protection Agency: Sustainable Management of Food Basics | US EPA
+        https://www.epa.gov/sustainable-management-food/sustainable-management-food-basics  (accessed 2026-12-17)  content sha256 fe826ec5eb819d05…
+        caveat: Covers food retail, food service and residential sectors combined; not restaurants alone.
+        licence: Public domain (US federal government work)
+  S06-E2  US Environmental Protection Agency: Wasted Food Scale | US EPA
+        https://www.epa.gov/sustainable-management-food/food-recovery-hierarchy  (accessed 2026-12-17)  content sha256 e231b943ea1ffb34…
+        licence: Public domain (US federal government work)
+  S06-E3  US Environmental Protection Agency: From Farm to Kitchen: The Environmental Impacts of U.S. Food Waste | US EPA
+        https://www.epa.gov/land-research/farm-kitchen-environmental-impacts-us-food-waste  (accessed 2026-12-17)  content sha256 1a0b6cb40516ae80…
+        licence: Public domain (US federal government work)
+  S06-F1  US Food and Drug Administration: Food Loss and Waste | FDA
+        https://www.fda.gov/food/consumers/food-loss-and-waste  (accessed 2026-12-19)  content sha256 6f9fd85b77dbffd6…
+        caveat: Share of the whole US food supply; not restaurant-specific.
+        licence: Public domain (US federal government work)
+
+Out of scope: a go/no-go verdict; live company data; running real A/B tests; any source not listed below; personal or confidential data
+Budget: 12 model calls · 600s active time · $1.0 reported cost · 1 revision per section
+Data leaving this machine: the synthetic scenario text, the approved excerpts above and the agents' draft sections, sent to Anthropic through the Claude Code CLI
+
+sha256 1f278513337f24766f019e28c535e056a28c9b175ff450f06966f3225f19facc
+
+
+GATE 1 · RESEARCH PLAN APPROVAL · run r-20261220-052729-fc66
+Mode: LIVE  ·  Model: haiku
+Scenario: S09 Buy now, pay later
+Feature: Add a buy-now-pay-later option at checkout for an existing mid-size online retailer.
+Business objective: Increase conversion and order value while managing consumer-harm and regulatory risk.
+
+Research questions:
+  - [market] What alternatives already address this objective, and how could this feature differ?
+  - [customer] Which user needs, pain points and adoption barriers does this feature touch?
+  - [risk] How could this feature fail to reach the objective, and which experiment tests the biggest risk first?
+
+Sources (research may use only these):
+  S09-C1  Consumer Financial Protection Bureau: CFPB Study Details the Rapid Growth of “Buy Now, Pay Later” Lending | Consumer Financial Protection Bureau
+        https://www.consumerfinance.gov/about-us/newsroom/cfpb-study-details-the-rapid-growth-of-buy-now-pay-later-lending/  (accessed 2026-12-17)  content sha256 b0f158963e24044e…
+        caveat: Data from the five BNPL firms in the CFPB's market inquiry, 2020 to 2021.
+        licence: Public domain (US federal government work)
+  S09-C2  Consumer Financial Protection Bureau: Consumer Use of Buy Now, Pay Later and Other Unsecured Debt | Consumer Financial Protection Bureau
+        https://www.consumerfinance.gov/data-research/research-reports/consumer-use-of-buy-now-pay-later-and-other-unsecured-debt/  (accessed 2026-12-17)  content sha256 7578b1d2f055432a…
+        licence: Public domain (US federal government work)
+  S09-N1  Federal Reserve Bank of New York (Liberty Street Economics): Who Uses "Buy Now, Pay Later"? - Liberty Street Economics
+        https://libertystreeteconomics.newyorkfed.org/2023/09/who-uses-buy-now-pay-later/  (accessed 2026-12-17)  content sha256 991f1c6e01394e10…
+        caveat: NY Fed survey respondents, June 2023; measures being offered BNPL, not using it.
+        licence: Use, copying and distribution permitted with a link to the post, notices kept and named authors credited (NY Fed terms)
+        credit: Felix Aidala, Daniel Mangrum and Wilbert van der Klaauw, Federal Reserve Bank of New York, Liberty Street Economics, 2023-09-26. The views expressed are those of the authors and do not necessarily reflect the position of the Federal Reserve Bank of New York or the Federal Reserve System.
+  S09-F1  Federal Reserve Board: The Fed - Banking and Credit
+        https://www.federalreserve.gov/publications/2024-economic-well-being-of-us-households-in-2023-banking-credit.htm  (accessed 2026-12-17)  content sha256 89d84bad2ef51b93…
+        licence: Public domain (Federal Reserve Board)
+
+Out of scope: a go/no-go verdict; live company data; running real A/B tests; any source not listed below; personal or confidential data
+Budget: 12 model calls · 600s active time · $1.0 reported cost · 1 revision per section
+Data leaving this machine: the synthetic scenario text, the approved excerpts above and the agents' draft sections, sent to Anthropic through the Claude Code CLI
+
+sha256 58d03a348f6a9ded9878d58b78dafe309f55dd4f4d41351ec7a32912ef347c26
+
+
+GATE 1 · RESEARCH PLAN APPROVAL · run r-20261220-052729-5580
+Mode: LIVE  ·  Model: haiku
+Scenario: S10 Marketplace photo reviews
+Feature: Add customer photo uploads to reviews in an existing online marketplace.
+Business objective: Increase buyer trust and conversion while keeping reviews authentic and compliant.
+
+Research questions:
+  - [market] What alternatives already address this objective, and how could this feature differ?
+  - [customer] Which user needs, pain points and adoption barriers does this feature touch?
+  - [risk] How could this feature fail to reach the objective, and which experiment tests the biggest risk first?
+
+Sources (research may use only these):
+  S10-F1  US Federal Trade Commission (Federal Register): Federal Register, Volume 89 Issue 163 (Thursday, August 22, 2024)
+        https://www.govinfo.gov/content/pkg/FR-2024-08-22/html/2024-18519.htm  (accessed 2026-12-17)  content sha256 4c078848c529826f…
+        licence: Public domain (US federal government work)
+  S10-E1  European Commission: Sweeps - European Commission
+        https://commission.europa.eu/live-work-travel-eu/consumer-rights-and-complaints/enforcement-consumer-protection/sweeps_en  (accessed 2026-12-17)  content sha256 3d0d2d90270451dc…
+        caveat: EU consumer-protection sweep of 223 websites; checks of trader measures, not a measured fake-review rate.
+        licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+        credit: © European Union, licensed under CC BY 4.0.
+  S10-P1  Pew Research Center: Online reviews and ratings | Pew Research Center
+        https://www.pewresearch.org/internet/2016/12/19/online-reviews/  (accessed 2026-12-19)  content sha256 203bbe80a29e3b58…
+        caveat: US adults surveyed in 2016 (may be dated); reviews in general, not photo reviews.
+        licence: Copying and citation permitted with attribution to Pew Research Center and notices kept (Pew terms)
+        credit: Aaron Smith and Monica Anderson, Pew Research Center, 2016-12-19.
+  S10-G1  GOV.UK (UK Department for Business and Trade): Fake online reviews research: executive summary - GOV.UK
+        https://www.gov.uk/government/publications/investigating-the-prevalence-and-impact-of-fake-reviews/fake-online-reviews-research-executive-summary  (accessed 2026-12-19)  content sha256 28091189d06d9f19…
+        caveat: UK government research on three product categories; estimates fake reviews, not photo reviews.
+        licence: Open Government Licence v3.0 (https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)
+        credit: Contains public sector information licensed under the Open Government Licence v3.0.
+
+Out of scope: a go/no-go verdict; live company data; running real A/B tests; any source not listed below; personal or confidential data
+Budget: 12 model calls · 600s active time · $1.0 reported cost · 1 revision per section
+Data leaving this machine: the synthetic scenario text, the approved excerpts above and the agents' draft sections, sent to Anthropic through the Claude Code CLI
+
+sha256 6ca9fec009ca9351317f2a86171ba6cf8a406aef911e12f1028faa9da0352dae

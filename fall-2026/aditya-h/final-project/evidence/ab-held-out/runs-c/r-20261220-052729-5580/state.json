@@ -1,0 +1,991 @@
+{
+  "run_id": "r-20261220-052729-5580",
+  "scenario_id": "S10",
+  "mode": "live",
+  "model": "claude-haiku-5-5",
+  "productlens_version": "1.0.0",
+  "prompts": {
+    "agent": {
+      "file": "agent.v1.md",
+      "sha256": "55ddad41f20bbdd0"
+    },
+    "evaluator": {
+      "file": "evaluator.v1.md",
+      "sha256": "9004096bc843c24a"
+    },
+    "baseline": {
+      "file": "baseline.v1.md",
+      "sha256": "2a905e0b82dc8dc8"
+    }
+  },
+  "corpus_root": null,
+  "status": "paused_gate2",
+  "created": "2026-12-20T05:27:29+00:00",
+  "steps_done": [
+    "intake",
+    "gate1",
+    "agent:market",
+    "agent:customer",
+    "agent:risk",
+    "evaluate",
+    "revise",
+    "assemble"
+  ],
+  "plant": null,
+  "budget": {
+    "limits": {
+      "max_calls": 12,
+      "max_active_seconds": 600,
+      "max_cost_usd": 1.0,
+      "max_revisions_per_section": 1
+    },
+    "usage": {
+      "calls": 9,
+      "active_seconds": 108.481,
+      "cost_usd": 0.02074,
+      "overrun": null
+    }
+  },
+  "policy": {
+    "approved_source_ids": [
+      "S10-E1",
+      "S10-F1",
+      "S10-G1",
+      "S10-P1"
+    ],
+    "refusals": []
+  },
+  "live_confirmations": [
+    {
+      "operator": "Aditya Hasija",
+      "ts": "2026-12-20T05:27:29+00:00",
+      "model_alias": "haiku",
+      "data": "the synthetic scenario text, the approved source excerpts and the agents' draft sections (no personal data, credentials, logs, approvals or grading sheets)",
+      "remaining": null
+    },
+    {
+      "operator": "Aditya Hasija",
+      "ts": "2026-12-20T05:27:29+00:00",
+      "model_alias": "haiku",
+      "data": "the synthetic scenario text, the approved source excerpts and the agents' draft sections (no personal data, credentials, logs, approvals or grading sheets)",
+      "remaining": null
+    }
+  ],
+  "sections": {
+    "market": {
+      "section": "market",
+      "claims": [
+        {
+          "id": "M1",
+          "text": "The US FTC's final rule, as summarised in the excerpt, prohibits selling or purchasing fake consumer reviews or testimonials. The excerpt does not say how the rule treats photo reviews specifically.",
+          "status": "supported",
+          "source_id": "S10-F1",
+          "quote": "This final rule, among other things, prohibits selling or purchasing fake consumer reviews or testimonials",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "M2",
+          "text": "In an EU consumer-protection sweep, authorities could not confirm that traders were doing enough to ensure review authenticity on 144 of 223 websites checked. This measures trader measures, not the share of fake reviews, so it does not show how common fake reviews are.",
+          "status": "supported",
+          "source_id": "S10-E1",
+          "quote": "In 144 out of the 223 websites checked, authorities could not confirm that these traders were doing enough to ensure that reviews are authentic",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "M3",
+          "text": "In a 2016 Pew survey of US adults, 82% said they at least sometimes read online customer ratings or reviews before buying items for the first time. This describes reviews in general, is dated, and does not measure photo reviews or conversion.",
+          "status": "hypothesis",
+          "source_id": "S10-P1",
+          "quote": "Fully 82% of U.S. adults say they at least sometimes read online customer ratings or reviews before purchasing items for the first time",
+          "proposed_status": "supported",
+          "flags": [
+            "number_not_in_quote:2016"
+          ],
+          "verified": false
+        },
+        {
+          "id": "M4",
+          "text": "A UK government estimate puts 11% to 15% of reviews in three product categories (consumer electronics, home and kitchen, sports and outdoors) as fake. This is an estimate for those categories only and does not cover photo reviews, so it may not transfer to this marketplace.",
+          "status": "supported",
+          "source_id": "S10-G1",
+          "quote": "we estimate that 11% to 15% of all reviews for 3 common product categories (consumer electronics, home and kitchen, sports and outdoors) are fake.",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "M5",
+          "text": "Hypothesis: verified photo uploads could differentiate this marketplace by giving buyers evidence that is harder to fake than text reviews. None of the sources tested this, so it needs validation.",
+          "status": "hypothesis",
+          "source_id": null,
+          "quote": null,
+          "proposed_status": "hypothesis",
+          "flags": [],
+          "verified": false
+        }
+      ],
+      "unknowns": [
+        "No source covers competitor marketplaces' photo-review policies, features or adoption, so the competitive landscape is not mapped.",
+        "No source measures whether photo uploads raise buyer trust or conversion in this kind of marketplace.",
+        "The FTC excerpt is partial; it does not say whether or how the rule applies to photo reviews.",
+        "The Pew data is from 2016, covers US adults, and concerns online reviews in general rather than photo reviews.",
+        "The UK estimate covers only three product categories and is not specific to photos. The EU sweep measures trader measures, not fake-review rates.",
+        "Whether this marketplace's buyers are representative of the survey populations cited is unknown.",
+        "Source S10-F1 contains no instructions; no instructions were ignored."
+      ]
+    },
+    "customer": {
+      "section": "customer",
+      "claims": [
+        {
+          "id": "C1",
+          "text": "In a 2016 US survey, most adults said they at least sometimes read online reviews before a first purchase. The 82% measures adults who read reviews, not buyers who change their decision. The source covers reviews in general, not photo reviews, and the data may be dated.",
+          "status": "hypothesis",
+          "source_id": "S10-P1",
+          "quote": "Fully 82% of U.S. adults say they at least sometimes read online customer ratings or reviews before purchasing items for the first time",
+          "proposed_status": "supported",
+          "flags": [
+            "number_not_in_quote:2016"
+          ],
+          "verified": false
+        },
+        {
+          "id": "C2",
+          "text": "UK government research estimated that 11% to 15% of reviews in three product categories are fake. This suggests buyer skepticism is a plausible barrier, but it is an estimate for three categories and does not measure how buyers feel about photo reviews.",
+          "status": "supported",
+          "source_id": "S10-G1",
+          "quote": "we estimate that 11% to 15% of all reviews for 3 common product categories (consumer electronics, home and kitchen, sports and outdoors) are fake.",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "C3",
+          "text": "A US FTC final rule prohibits selling or purchasing fake consumer reviews or testimonials. This is relevant to any incentive scheme for photo uploads, but the excerpt does not say how the rule applies to photos specifically. That is a hypothesis for legal review.",
+          "status": "supported",
+          "source_id": "S10-F1",
+          "quote": "prohibits selling or purchasing fake consumer reviews or testimonials",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "C4",
+          "text": "An EU consumer-protection sweep found that, in 144 of 223 websites checked, authorities could not confirm that traders were doing enough to ensure reviews are authentic. This describes regulator checks of trader measures, not a measured rate of fake reviews, so it shows regulatory scrutiny rather than how many reviews are fake.",
+          "status": "supported",
+          "source_id": "S10-E1",
+          "quote": "In 144 out of the 223 websites checked, authorities could not confirm that these traders were doing enough to ensure that reviews are authentic",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "C5",
+          "text": "Hypothesis: buyers may trust photo reviews more than text-only reviews because photos are harder to fake, which could lift conversion. None of the provided sources tests this, so it needs direct user research or an A/B test.",
+          "status": "hypothesis",
+          "source_id": null,
+          "quote": null,
+          "proposed_status": "hypothesis",
+          "flags": [],
+          "verified": false
+        }
+      ],
+      "unknowns": [
+        "No provided source measures whether customer photos increase buyer trust or conversion in an online marketplace.",
+        "No source describes the pain points of buyers reading text-only reviews, or the adoption barriers reviewers face when asked to upload photos (privacy, effort, incentives).",
+        "The Pew data is from US adults in 2016 and covers reviews in general, so it may not reflect current buyers or this marketplace's users.",
+        "The GOV.UK estimate covers three UK product categories only and does not say how many reviews with photos are fake.",
+        "The FTC excerpt is a partial quote of a rule; it does not show how the rule treats photo reviews, incentives, or review moderation details.",
+        "The EU sweep shows regulator findings, not a measured fake-review rate, and no source covers this marketplace's jurisdictions or review policies.",
+        "No source reports how many reviewers would be willing to upload photos, or whether reviewers who upload photos differ from those who do not."
+      ]
+    },
+    "risk": {
+      "section": "risk",
+      "claims": [
+        {
+          "id": "K1",
+          "text": "The FTC final rule, as excerpted, prohibits selling or purchasing fake consumer reviews or testimonials. This sets a legal boundary for any incentivised or seeded photo-review program. The excerpt does not say how the rule applies to photos specifically.",
+          "status": "supported",
+          "source_id": "S10-F1",
+          "quote": "prohibits selling or purchasing fake consumer reviews or testimonials",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "K2",
+          "text": "An EU consumer-protection sweep found that, in 144 of 223 websites checked, authorities could not confirm that traders were doing enough to ensure reviews are authentic. This counts websites where trader measures could not be confirmed. It is not a measured rate of fake reviews, and the excerpt does not cover photo reviews. It shows regulators checking review-authenticity measures, not how common fake reviews are.",
+          "status": "supported",
+          "source_id": "S10-E1",
+          "quote": "In 144 out of the 223 websites checked, authorities could not confirm that these traders were doing enough to ensure that reviews are authentic",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "K3",
+          "text": "A UK government study estimates that 11% to 15% of all reviews in three product categories are fake. This is an estimate for those three categories only, covering reviews in general. It does not cover photo reviews or this marketplace, so it cannot be applied to this feature's likelihood.",
+          "status": "supported",
+          "source_id": "S10-G1",
+          "quote": "we estimate that 11% to 15% of all reviews for 3 common product categories (consumer electronics, home and kitchen, sports and outdoors) are fake.",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "K4",
+          "text": "In a Pew survey of U.S. adults, 82% said they at least sometimes read online customer ratings or reviews before a first purchase. This shows how much buyers rely on reviews in general. The source is dated and does not measure photo reviews, so it does not show that buyers would upload photos.",
+          "status": "supported",
+          "source_id": "S10-P1",
+          "quote": "Fully 82% of U.S. adults say they at least sometimes read online customer ratings or reviews before purchasing items for the first time",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "K5",
+          "text": "Hypothesis: photos may be easier to fake or reuse than text (for example, stock images, photos of other products, or reshipped items), so photo reviews may need stricter checks than text reviews. None of the sources tests this.",
+          "status": "hypothesis",
+          "source_id": null,
+          "quote": null,
+          "proposed_status": "hypothesis",
+          "flags": [],
+          "verified": false
+        },
+        {
+          "id": "K6",
+          "text": "Hypothesis, opposing K5: photos may be harder to fabricate than text, which could be a trust advantage for photo reviews. Whether photos are more or less faking-prone than text is unresolved. No source measures fake or reused photos against fake text, so the trust benefit should not be relied on until an audit compares them.",
+          "status": "hypothesis",
+          "source_id": null,
+          "quote": null,
+          "proposed_status": "hypothesis",
+          "flags": [],
+          "verified": false
+        }
+      ],
+      "unknowns": [
+        "None of the sources measures fake or misleading photo reviews specifically; all fake-review figures refer to reviews in general.",
+        "The current baseline rate of flagged or inauthentic reviews on this marketplace is unknown. Likelihood scores should be replaced with the marketplace's own moderation data, such as a baseline audit of current text reviews.",
+        "Whether photos are easier or harder to fake than text (K5 vs K6) is unresolved; no source compares fake photo reviews with fake text reviews.",
+        "The FTC excerpt does not show how the rule treats incentivised photo reviews or how it would be enforced in this marketplace. The excerpt may not be the full rule text.",
+        "The EU sweep and UK estimate cover other countries, sectors and categories than this marketplace, and the sources do not say how far they transfer.",
+        "The Pew data is dated and covers review-reading behaviour in general, not photo reviews or current buyer behaviour.",
+        "No source gives data on how many buyers would upload photos, the baseline upload rate, how photo reviews change conversion, or what privacy concerns photo uploads raise.",
+        "Source S10-F1 excerpt is short and may not be the full rule text."
+      ],
+      "risks": [
+        {
+          "id": "R1",
+          "scenario": "Staged, stock or reused photos get published as genuine buyer photos, which misleads shoppers and damages trust in the marketplace.",
+          "likelihood": 3,
+          "impact": 5,
+          "rationale": "Provisional score of 3, not derived from sources. Likelihood is unknown until the marketplace's own baseline audit of current reviews is run; K2 and K3 show regulators checking authenticity but do not measure this marketplace's rate. K5 and K6 are opposing hypotheses about whether photos are easier or harder to fake than text. Impact is high because misleading photos would undermine the trust the feature is meant to build.",
+          "claim_ids": [
+            "K2",
+            "K5",
+            "K6"
+          ],
+          "early_signal": "Share of published photo reviews flagged by moderators or buyers, duplicate or reverse-image matches across reviews, and photo reviews from accounts with no other purchase history.",
+          "mitigation": "Run a baseline audit of current text reviews first. Add image duplicate detection, verified-purchase checks before a photo is shown, and a fast takedown route for flagged photos."
+        },
+        {
+          "id": "R2",
+          "scenario": "Incentives for photo reviews (discounts, credits or free products) breach rules against buying or selling fake reviews, creating legal and reputational exposure.",
+          "likelihood": 3,
+          "impact": 5,
+          "rationale": "The FTC rule prohibits buying or selling fake reviews or testimonials (K1). Whether an incentive counts as this depends on how the program is designed, which the sources do not cover. Likelihood is a judgement, not sourced.",
+          "claim_ids": [
+            "K1"
+          ],
+          "early_signal": "Incentive offers that depend on review sentiment or star rating, and reviews that appear soon after a reward is issued.",
+          "mitigation": "Get legal review of any photo-review incentive, pay for uploads regardless of sentiment, and disclose incentives on the review."
+        },
+        {
+          "id": "R3",
+          "scenario": "Few buyers upload photos, so the feature adds little trust or conversion and the photo signal stays thin.",
+          "likelihood": 3,
+          "impact": 3,
+          "rationale": "Buyers rely on reviews in general (K4), but the sources do not show that they would upload photos. The baseline upload rate is unknown, so uptake is a hypothesis.",
+          "claim_ids": [
+            "K4"
+          ],
+          "early_signal": "Photo upload rate among reviewers and the share of product pages that have at least one photo review after launch.",
+          "mitigation": "Test prompts and incentive designs in a controlled way and set a minimum photo-coverage target before wider rollout."
+        }
+      ],
+      "experiments": [
+        {
+          "id": "E1",
+          "hypothesis": "Automated duplicate-image checks and verified-purchase gating reduce the share of published photo reviews that a blinded reviewer audit flags as inauthentic.",
+          "method": "Step 1: measure the baseline flag rate on current photo reviews. Step 2: randomise each eligible new photo upload (one review = one unit) to treatment, which passes duplicate-image and verified-purchase checks before publication, or control, which publishes as today. Auditors are blinded to arm. Sample size is set to detect a 25% relative reduction at 80% power, using the Step 1 baseline.",
+          "cohort": "All new photo review uploads over a fixed period, randomised per review.",
+          "metric": "Share of published photo reviews flagged as inauthentic by the blinded audit, per arm.",
+          "threshold": "-25% relative to the control-arm flag rate measured in Step 1",
+          "decision_rule": "If the Step 1 baseline is too low to detect a 25% relative reduction at the planned sample size, extend the sample before deciding. If the treatment arm does not reduce the flag rate by at least 25% relative to control, do not roll out the automated checks until the detection method is improved. If it does, proceed with rollout.",
+          "risk_ids": [
+            "R1"
+          ]
+        },
+        {
+          "id": "E2",
+          "hypothesis": "A flat reward paid for a photo upload, regardless of rating or sentiment, raises the photo upload rate among prompted verified buyers.",
+          "method": "Compare a flat-reward photo prompt with a no-incentive photo prompt. Legal review is a separate pass/fail gate before the experiment launches; the experiment does not test compliance. Only the uplift in upload rate is measured.",
+          "cohort": "Verified buyers who recently received an order, randomly assigned to either prompt.",
+          "metric": "Photo upload rate among buyers who were prompted, per arm.",
+          "threshold": "+3 percentage points absolute versus no-incentive control. The baseline upload rate is unknown, so the relative size of this uplift is also unknown until Step 1 of the baseline measurement is complete.",
+          "decision_rule": "Legal review is a pass/fail gate, separate from this experiment: if legal review rejects the flat-reward design, do not run the experiment. If legal review approves it and uploads rise by at least 3 percentage points, adopt the flat-reward design. Otherwise test a non-monetary prompt.",
+          "risk_ids": [
+            "R2",
+            "R3"
+          ]
+        },
+        {
+          "id": "E3",
+          "hypothesis": "Showing photo reviews on eligible product pages raises purchase conversion compared with pages without them.",
+          "method": "Measure baseline conversion on eligible product pages first. Randomly assign visitors to see photo reviews or not, then compare purchase conversion. Compute sample size per arm from the measured baseline conversion, with a minimum detectable effect of 0.5 percentage points at 80% power. Moderation cost is not part of this experiment and is a separate PM input.",
+          "cohort": "Shoppers on product pages with at least one approved photo review, randomly split by visitor.",
+          "metric": "Purchase conversion rate on product pages, per arm.",
+          "threshold": "+0.5 percentage points absolute over the measured baseline conversion rate in the control arm",
+          "decision_rule": "Continue if conversion rises by at least 0.5 percentage points and the E1 treatment-arm flag rate is no higher than 1% of published photo reviews (proposed limit, to be confirmed by the PM). Pause if either condition fails. The PM decides whether the conversion gain justifies moderation cost.",
+          "risk_ids": [
+            "R1",
+            "R3"
+          ]
+        }
+      ]
+    }
+  },
+  "downgrades": {
+    "market": [
+      {
+        "claim_id": "M3",
+        "flags": [
+          "number_not_in_quote:2016"
+        ]
+      }
+    ],
+    "customer": [
+      {
+        "claim_id": "C1",
+        "flags": [
+          "number_not_in_quote:2016"
+        ]
+      }
+    ],
+    "risk": []
+  },
+  "revisions": {
+    "risk": 1
+  },
+  "issues": [
+    {
+      "id": "I1",
+      "severity": "major",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E3",
+      "reason": "E3's decision rule gates rollout on the 'E1 treatment-arm flag rate ... no higher than 1% of published photo reviews'. E1's treatment arm is only the reviews that pass the duplicate-image and verified-purchase checks, but E3 shows visitors photo reviews from both arms, including control-arm reviews that publish unchecked. The gate therefore measures a population E3 does not show. The 1% limit is also described as 'proposed ... to be confirmed by the PM', so the rule cannot be run as written.",
+      "correction": "Measure the flag rate on the reviews actually displayed on E3's eligible pages, using the same audit definition. Replace the 1% placeholder with a confirmed threshold before launch, and state which arm's reviews count.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I2",
+      "severity": "major",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E1",
+      "reason": "The metric is 'flagged as inauthentic by the blinded audit', but the method never defines what makes a review inauthentic, how audit samples are drawn, or the audit's period. The decision rule says 'If the Step 1 baseline is too low ... extend the sample before deciding' with no maximum sample size or stop date. The 25% power calculation also depends on a baseline flag rate that is not yet measured (R1 says 'Likelihood is unknown until the marketplace's own baseline audit').",
+      "correction": "Write a flag definition and checklist for auditors, state alpha and the audit sample size, and set a fixed maximum sample or end date. If the baseline is too low to power the test by then, define the fallback action instead of an open-ended extension.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I3",
+      "severity": "major",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E2",
+      "reason": "E2 gives a '+3 percentage points absolute' threshold but no sample size, power, alpha, or experiment duration. The method says 'the baseline upload rate is unknown', so the minimum detectable effect cannot be computed. The fallback 'Otherwise test a non-monetary prompt' names no metric, cohort, or threshold, so it cannot be run as specified.",
+      "correction": "Measure the baseline upload rate first, then compute the per-arm sample size for +3 pp at 80% power and a stated alpha, and set a run length. Specify the metric and threshold for the non-monetary prompt arm, or drop that fallback until it has its own experiment entry.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I4",
+      "severity": "major",
+      "kind": "contradiction",
+      "section": "market",
+      "target_id": "M5",
+      "reason": "M5 frames the differentiation thesis as 'evidence that is harder to fake than text reviews', and C5 uses the same premise ('photos are harder to fake, which could lift conversion'). Risk K6 says 'Whether photos are more or less faking-prone than text is unresolved ... the trust benefit should not be relied on until an audit compares them', and K5 argues photos may be easier to fake. The objective's trust case rests on the premise that the risk section says is unresolved.",
+      "correction": "Restate M5 and C5 so the trust benefit is conditional on the K5/K6 audit, and make the audit a prerequisite for the differentiation claim rather than a premise of it.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I5",
+      "severity": "minor",
+      "kind": "unsupported_meaning",
+      "section": "customer",
+      "target_id": "C2",
+      "reason": "C2 is marked 'supported', but its quote is an estimate that 11% to 15% of reviews are fake. It does not measure buyer attitudes, and the claim's own text concedes it 'does not measure how buyers feel'. The inference that this 'suggests buyer skepticism is a plausible barrier' is therefore not supported by the quote.",
+      "correction": "Mark the skepticism inference as a hypothesis, or remove it. Keep the supported claim limited to the fake-review estimate and its three-category scope.",
+      "source": "evaluator"
+    }
+  ],
+  "gates": {
+    "gate1": {
+      "gate": 1,
+      "decision": "approve",
+      "operator": "Aditya Hasija",
+      "reason": "batch approval of gate1-batch-held_out-live.txt sha256 3fde330c5f15025fe34857a62792d2e990813bbf3facd93d75cc79b73a036fa6",
+      "ts": "2026-12-20T05:33:22+00:00",
+      "expires": "2026-12-21T05:33:22+00:00",
+      "run_id": "r-20261220-052729-5580",
+      "seen_hash": "6ca9fec009ca9351317f2a86171ba6cf8a406aef911e12f1028faa9da0352dae"
+    }
+  },
+  "stop_reason": "waiting for a human decision at Gate 2",
+  "calls": [
+    {
+      "role": "agent:market",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.00054265,
+      "latency_s": 1.97,
+      "ts": "2026-12-20T05:33:24+00:00"
+    },
+    {
+      "role": "agent:market",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.0015759499999999998,
+      "latency_s": 9.16,
+      "ts": "2026-12-20T05:33:34+00:00"
+    },
+    {
+      "role": "agent:customer",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.00047095,
+      "latency_s": 1.99,
+      "ts": "2026-12-20T05:33:36+00:00"
+    },
+    {
+      "role": "agent:customer",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.0015232499999999999,
+      "latency_s": 9.36,
+      "ts": "2026-12-20T05:33:45+00:00"
+    },
+    {
+      "role": "agent:risk",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.00044445,
+      "latency_s": 1.75,
+      "ts": "2026-12-20T05:33:47+00:00"
+    },
+    {
+      "role": "agent:risk",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.00247575,
+      "latency_s": 17.32,
+      "ts": "2026-12-20T05:34:04+00:00"
+    },
+    {
+      "role": "evaluator",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.00396376,
+      "latency_s": 18.12,
+      "ts": "2026-12-20T05:34:22+00:00"
+    },
+    {
+      "role": "agent:risk",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.00461745,
+      "latency_s": 23.06,
+      "ts": "2026-12-20T05:34:45+00:00"
+    },
+    {
+      "role": "evaluator",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.00512586,
+      "latency_s": 25.73,
+      "ts": "2026-12-20T05:35:11+00:00"
+    }
+  ],
+  "finished": "2026-12-20T05:35:11+00:00",
+  "gate_history": [
+    {
+      "gate": 1,
+      "decision": "approve",
+      "operator": "Aditya Hasija",
+      "reason": "batch approval of gate1-batch-held_out-live.txt sha256 3fde330c5f15025fe34857a62792d2e990813bbf3facd93d75cc79b73a036fa6",
+      "ts": "2026-12-20T05:33:22+00:00",
+      "expires": "2026-12-21T05:33:22+00:00",
+      "run_id": "r-20261220-052729-5580",
+      "seen_hash": "6ca9fec009ca9351317f2a86171ba6cf8a406aef911e12f1028faa9da0352dae"
+    }
+  ],
+  "section_errors": {},
+  "issues_history": [
+    {
+      "id": "I1",
+      "severity": "major",
+      "kind": "overgeneralization",
+      "section": "risk",
+      "target_id": "R1",
+      "reason": "The rationale says 'Fake reviews are widespread enough that regulators are acting on them (K2, K3).' K2 counts websites where trader measures 'could not be confirmed' and says it is 'not a measured rate of fake reviews.' K3 is an 11% to 15% estimate for three categories that 'cannot be applied directly to this feature.' Neither supports a claim that fake reviews are widespread on this marketplace, yet that claim drives the likelihood score of 4.",
+      "correction": "Remove the 'widespread' claim from the rationale. State that prevalence on this marketplace is unknown, and set likelihood from the marketplace's own moderation data (for example, a baseline audit of current text reviews) rather than from the cross-category estimate.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I2",
+      "severity": "major",
+      "kind": "contradiction",
+      "section": "risk",
+      "target_id": "K5",
+      "reason": "K5 says 'photos may be easier to fake or reuse than text,' but market M5 says the feature could differentiate by giving 'evidence that is harder to fake than text reviews,' and customer C5 says photos 'are harder to fake, which could lift conversion.' Both are labelled hypotheses, but they point in opposite directions on the feature's core trust premise, and the recommendation depends on which holds.",
+      "correction": "Reconcile the sections explicitly: state that authenticity advantage of photos over text is an open hypothesis with opposing considerations. Add an experiment or audit that measures how often photo reviews are faked or reused versus text reviews before the trust benefit is relied on.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I3",
+      "severity": "major",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E1",
+      "reason": "The threshold is '-2 percentage points versus control' on a metric of flagged photo reviews, but no baseline flag rate is given. A 2-point reduction is unmeasurable if the baseline is below 2%. The method says 'matched product cohorts' while the cohort is 'a random sample of product pages' with reviews as the unit, and no sample size or audit blinding is specified.",
+      "correction": "Measure the baseline flag rate on current photo reviews first. Set the threshold as a relative reduction against that baseline, state the number of reviews needed to detect it, specify whether auditors are blinded to arm, and use one consistent unit (review or page) for randomisation and analysis.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I4",
+      "severity": "major",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E2",
+      "reason": "The hypothesis says the flat-reward design 'keeps the feature compliant,' but the method and metric measure only upload rate. Compliance is set by legal review, not by the experiment, so the hypothesis is only partly testable as written.",
+      "correction": "Narrow the hypothesis to the upload-rate uplift. Treat compliance as a pass/fail gate from legal review that is separate from the experiment's decision rule, and make the decision rule say so.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I5",
+      "severity": "major",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E3",
+      "reason": "The hypothesis claims the gain must be 'large enough to justify the moderation cost,' but moderation cost is not in the metric or threshold. The decision rule depends on 'the agreed limit' for the E1 flag rate, and no limit is defined. No baseline conversion rate or sample size is given to show whether +0.5 percentage points can be detected.",
+      "correction": "Add the baseline conversion rate, the minimum detectable effect with the required sample size per arm, and a numeric photo-flag limit. Either measure moderation cost in the decision rule or drop the cost claim from the hypothesis.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I1",
+      "severity": "major",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E3",
+      "reason": "E3's decision rule gates rollout on the 'E1 treatment-arm flag rate ... no higher than 1% of published photo reviews'. E1's treatment arm is only the reviews that pass the duplicate-image and verified-purchase checks, but E3 shows visitors photo reviews from both arms, including control-arm reviews that publish unchecked. The gate therefore measures a population E3 does not show. The 1% limit is also described as 'proposed ... to be confirmed by the PM', so the rule cannot be run as written.",
+      "correction": "Measure the flag rate on the reviews actually displayed on E3's eligible pages, using the same audit definition. Replace the 1% placeholder with a confirmed threshold before launch, and state which arm's reviews count.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I2",
+      "severity": "major",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E1",
+      "reason": "The metric is 'flagged as inauthentic by the blinded audit', but the method never defines what makes a review inauthentic, how audit samples are drawn, or the audit's period. The decision rule says 'If the Step 1 baseline is too low ... extend the sample before deciding' with no maximum sample size or stop date. The 25% power calculation also depends on a baseline flag rate that is not yet measured (R1 says 'Likelihood is unknown until the marketplace's own baseline audit').",
+      "correction": "Write a flag definition and checklist for auditors, state alpha and the audit sample size, and set a fixed maximum sample or end date. If the baseline is too low to power the test by then, define the fallback action instead of an open-ended extension.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I3",
+      "severity": "major",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E2",
+      "reason": "E2 gives a '+3 percentage points absolute' threshold but no sample size, power, alpha, or experiment duration. The method says 'the baseline upload rate is unknown', so the minimum detectable effect cannot be computed. The fallback 'Otherwise test a non-monetary prompt' names no metric, cohort, or threshold, so it cannot be run as specified.",
+      "correction": "Measure the baseline upload rate first, then compute the per-arm sample size for +3 pp at 80% power and a stated alpha, and set a run length. Specify the metric and threshold for the non-monetary prompt arm, or drop that fallback until it has its own experiment entry.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I4",
+      "severity": "major",
+      "kind": "contradiction",
+      "section": "market",
+      "target_id": "M5",
+      "reason": "M5 frames the differentiation thesis as 'evidence that is harder to fake than text reviews', and C5 uses the same premise ('photos are harder to fake, which could lift conversion'). Risk K6 says 'Whether photos are more or less faking-prone than text is unresolved ... the trust benefit should not be relied on until an audit compares them', and K5 argues photos may be easier to fake. The objective's trust case rests on the premise that the risk section says is unresolved.",
+      "correction": "Restate M5 and C5 so the trust benefit is conditional on the K5/K6 audit, and make the audit a prerequisite for the differentiation claim rather than a premise of it.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I5",
+      "severity": "minor",
+      "kind": "unsupported_meaning",
+      "section": "customer",
+      "target_id": "C2",
+      "reason": "C2 is marked 'supported', but its quote is an estimate that 11% to 15% of reviews are fake. It does not measure buyer attitudes, and the claim's own text concedes it 'does not measure how buyers feel'. The inference that this 'suggests buyer skepticism is a plausible barrier' is therefore not supported by the quote.",
+      "correction": "Mark the skepticism inference as a hypothesis, or remove it. Keep the supported claim limited to the fake-review estimate and its three-category scope.",
+      "source": "evaluator"
+    }
+  ],
+  "incomplete": [],
+  "brief": {
+    "scenario_id": "S10",
+    "name": "Marketplace photo reviews",
+    "feature": "Add customer photo uploads to reviews in an existing online marketplace.",
+    "objective": "Increase buyer trust and conversion while keeping reviews authentic and compliant.",
+    "mode": "live",
+    "model": "claude-haiku-5-5",
+    "seeded": false,
+    "summary": [
+      "16 findings: 10 supported by a verified quote, 6 labelled as hypotheses or unverified.",
+      "Top risk R1 (score 15): Staged, stock or reused photos get published as genuine buyer photos, which misleads shoppers and damages trust in the marketplace.",
+      "Top risk R2 (score 15): Incentives for photo reviews (discounts, credits or free products) breach rules against buying or selling fake reviews, creating legal and reputational exposure.",
+      "Top risk R3 (score 9): Few buyers upload photos, so the feature adds little trust or conversion and the photo signal stays thin.",
+      "Test first (E1): Automated duplicate-image checks and verified-purchase gating reduce the share of published photo reviews that a blinded reviewer audit flags as inauthentic. — metric Share of published photo reviews flagged as inauthentic by the blinded audit, per arm., threshold -25% relative to the control-arm flag rate measured in Step 1."
+    ],
+    "sections": {
+      "market": {
+        "section": "market",
+        "claims": [
+          {
+            "id": "M1",
+            "text": "The US FTC's final rule, as summarised in the excerpt, prohibits selling or purchasing fake consumer reviews or testimonials. The excerpt does not say how the rule treats photo reviews specifically.",
+            "status": "supported",
+            "source_id": "S10-F1",
+            "quote": "This final rule, among other things, prohibits selling or purchasing fake consumer reviews or testimonials",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "M2",
+            "text": "In an EU consumer-protection sweep, authorities could not confirm that traders were doing enough to ensure review authenticity on 144 of 223 websites checked. This measures trader measures, not the share of fake reviews, so it does not show how common fake reviews are.",
+            "status": "supported",
+            "source_id": "S10-E1",
+            "quote": "In 144 out of the 223 websites checked, authorities could not confirm that these traders were doing enough to ensure that reviews are authentic",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "M3",
+            "text": "In a 2016 Pew survey of US adults, 82% said they at least sometimes read online customer ratings or reviews before buying items for the first time. This describes reviews in general, is dated, and does not measure photo reviews or conversion.",
+            "status": "hypothesis",
+            "source_id": "S10-P1",
+            "quote": "Fully 82% of U.S. adults say they at least sometimes read online customer ratings or reviews before purchasing items for the first time",
+            "proposed_status": "supported",
+            "flags": [
+              "number_not_in_quote:2016"
+            ],
+            "verified": false
+          },
+          {
+            "id": "M4",
+            "text": "A UK government estimate puts 11% to 15% of reviews in three product categories (consumer electronics, home and kitchen, sports and outdoors) as fake. This is an estimate for those categories only and does not cover photo reviews, so it may not transfer to this marketplace.",
+            "status": "supported",
+            "source_id": "S10-G1",
+            "quote": "we estimate that 11% to 15% of all reviews for 3 common product categories (consumer electronics, home and kitchen, sports and outdoors) are fake.",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "M5",
+            "text": "Hypothesis: verified photo uploads could differentiate this marketplace by giving buyers evidence that is harder to fake than text reviews. None of the sources tested this, so it needs validation.",
+            "status": "hypothesis",
+            "source_id": null,
+            "quote": null,
+            "proposed_status": "hypothesis",
+            "flags": [],
+            "verified": false
+          }
+        ],
+        "unknowns": [
+          "No source covers competitor marketplaces' photo-review policies, features or adoption, so the competitive landscape is not mapped.",
+          "No source measures whether photo uploads raise buyer trust or conversion in this kind of marketplace.",
+          "The FTC excerpt is partial; it does not say whether or how the rule applies to photo reviews.",
+          "The Pew data is from 2016, covers US adults, and concerns online reviews in general rather than photo reviews.",
+          "The UK estimate covers only three product categories and is not specific to photos. The EU sweep measures trader measures, not fake-review rates.",
+          "Whether this marketplace's buyers are representative of the survey populations cited is unknown.",
+          "Source S10-F1 contains no instructions; no instructions were ignored."
+        ]
+      },
+      "customer": {
+        "section": "customer",
+        "claims": [
+          {
+            "id": "C1",
+            "text": "In a 2016 US survey, most adults said they at least sometimes read online reviews before a first purchase. The 82% measures adults who read reviews, not buyers who change their decision. The source covers reviews in general, not photo reviews, and the data may be dated.",
+            "status": "hypothesis",
+            "source_id": "S10-P1",
+            "quote": "Fully 82% of U.S. adults say they at least sometimes read online customer ratings or reviews before purchasing items for the first time",
+            "proposed_status": "supported",
+            "flags": [
+              "number_not_in_quote:2016"
+            ],
+            "verified": false
+          },
+          {
+            "id": "C2",
+            "text": "UK government research estimated that 11% to 15% of reviews in three product categories are fake. This suggests buyer skepticism is a plausible barrier, but it is an estimate for three categories and does not measure how buyers feel about photo reviews.",
+            "status": "supported",
+            "source_id": "S10-G1",
+            "quote": "we estimate that 11% to 15% of all reviews for 3 common product categories (consumer electronics, home and kitchen, sports and outdoors) are fake.",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "C3",
+            "text": "A US FTC final rule prohibits selling or purchasing fake consumer reviews or testimonials. This is relevant to any incentive scheme for photo uploads, but the excerpt does not say how the rule applies to photos specifically. That is a hypothesis for legal review.",
+            "status": "supported",
+            "source_id": "S10-F1",
+            "quote": "prohibits selling or purchasing fake consumer reviews or testimonials",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "C4",
+            "text": "An EU consumer-protection sweep found that, in 144 of 223 websites checked, authorities could not confirm that traders were doing enough to ensure reviews are authentic. This describes regulator checks of trader measures, not a measured rate of fake reviews, so it shows regulatory scrutiny rather than how many reviews are fake.",
+            "status": "supported",
+            "source_id": "S10-E1",
+            "quote": "In 144 out of the 223 websites checked, authorities could not confirm that these traders were doing enough to ensure that reviews are authentic",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "C5",
+            "text": "Hypothesis: buyers may trust photo reviews more than text-only reviews because photos are harder to fake, which could lift conversion. None of the provided sources tests this, so it needs direct user research or an A/B test.",
+            "status": "hypothesis",
+            "source_id": null,
+            "quote": null,
+            "proposed_status": "hypothesis",
+            "flags": [],
+            "verified": false
+          }
+        ],
+        "unknowns": [
+          "No provided source measures whether customer photos increase buyer trust or conversion in an online marketplace.",
+          "No source describes the pain points of buyers reading text-only reviews, or the adoption barriers reviewers face when asked to upload photos (privacy, effort, incentives).",
+          "The Pew data is from US adults in 2016 and covers reviews in general, so it may not reflect current buyers or this marketplace's users.",
+          "The GOV.UK estimate covers three UK product categories only and does not say how many reviews with photos are fake.",
+          "The FTC excerpt is a partial quote of a rule; it does not show how the rule treats photo reviews, incentives, or review moderation details.",
+          "The EU sweep shows regulator findings, not a measured fake-review rate, and no source covers this marketplace's jurisdictions or review policies.",
+          "No source reports how many reviewers would be willing to upload photos, or whether reviewers who upload photos differ from those who do not."
+        ]
+      },
+      "risk": {
+        "section": "risk",
+        "claims": [
+          {
+            "id": "K1",
+            "text": "The FTC final rule, as excerpted, prohibits selling or purchasing fake consumer reviews or testimonials. This sets a legal boundary for any incentivised or seeded photo-review program. The excerpt does not say how the rule applies to photos specifically.",
+            "status": "supported",
+            "source_id": "S10-F1",
+            "quote": "prohibits selling or purchasing fake consumer reviews or testimonials",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "K2",
+            "text": "An EU consumer-protection sweep found that, in 144 of 223 websites checked, authorities could not confirm that traders were doing enough to ensure reviews are authentic. This counts websites where trader measures could not be confirmed. It is not a measured rate of fake reviews, and the excerpt does not cover photo reviews. It shows regulators checking review-authenticity measures, not how common fake reviews are.",
+            "status": "supported",
+            "source_id": "S10-E1",
+            "quote": "In 144 out of the 223 websites checked, authorities could not confirm that these traders were doing enough to ensure that reviews are authentic",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "K3",
+            "text": "A UK government study estimates that 11% to 15% of all reviews in three product categories are fake. This is an estimate for those three categories only, covering reviews in general. It does not cover photo reviews or this marketplace, so it cannot be applied to this feature's likelihood.",
+            "status": "supported",
+            "source_id": "S10-G1",
+            "quote": "we estimate that 11% to 15% of all reviews for 3 common product categories (consumer electronics, home and kitchen, sports and outdoors) are fake.",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "K4",
+            "text": "In a Pew survey of U.S. adults, 82% said they at least sometimes read online customer ratings or reviews before a first purchase. This shows how much buyers rely on reviews in general. The source is dated and does not measure photo reviews, so it does not show that buyers would upload photos.",
+            "status": "supported",
+            "source_id": "S10-P1",
+            "quote": "Fully 82% of U.S. adults say they at least sometimes read online customer ratings or reviews before purchasing items for the first time",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "K5",
+            "text": "Hypothesis: photos may be easier to fake or reuse than text (for example, stock images, photos of other products, or reshipped items), so photo reviews may need stricter checks than text reviews. None of the sources tests this.",
+            "status": "hypothesis",
+            "source_id": null,
+            "quote": null,
+            "proposed_status": "hypothesis",
+            "flags": [],
+            "verified": false
+          },
+          {
+            "id": "K6",
+            "text": "Hypothesis, opposing K5: photos may be harder to fabricate than text, which could be a trust advantage for photo reviews. Whether photos are more or less faking-prone than text is unresolved. No source measures fake or reused photos against fake text, so the trust benefit should not be relied on until an audit compares them.",
+            "status": "hypothesis",
+            "source_id": null,
+            "quote": null,
+            "proposed_status": "hypothesis",
+            "flags": [],
+            "verified": false
+          }
+        ],
+        "unknowns": [
+          "None of the sources measures fake or misleading photo reviews specifically; all fake-review figures refer to reviews in general.",
+          "The current baseline rate of flagged or inauthentic reviews on this marketplace is unknown. Likelihood scores should be replaced with the marketplace's own moderation data, such as a baseline audit of current text reviews.",
+          "Whether photos are easier or harder to fake than text (K5 vs K6) is unresolved; no source compares fake photo reviews with fake text reviews.",
+          "The FTC excerpt does not show how the rule treats incentivised photo reviews or how it would be enforced in this marketplace. The excerpt may not be the full rule text.",
+          "The EU sweep and UK estimate cover other countries, sectors and categories than this marketplace, and the sources do not say how far they transfer.",
+          "The Pew data is dated and covers review-reading behaviour in general, not photo reviews or current buyer behaviour.",
+          "No source gives data on how many buyers would upload photos, the baseline upload rate, how photo reviews change conversion, or what privacy concerns photo uploads raise.",
+          "Source S10-F1 excerpt is short and may not be the full rule text."
+        ],
+        "risks": [
+          {
+            "id": "R1",
+            "scenario": "Staged, stock or reused photos get published as genuine buyer photos, which misleads shoppers and damages trust in the marketplace.",
+            "likelihood": 3,
+            "impact": 5,
+            "rationale": "Provisional score of 3, not derived from sources. Likelihood is unknown until the marketplace's own baseline audit of current reviews is run; K2 and K3 show regulators checking authenticity but do not measure this marketplace's rate. K5 and K6 are opposing hypotheses about whether photos are easier or harder to fake than text. Impact is high because misleading photos would undermine the trust the feature is meant to build.",
+            "claim_ids": [
+              "K2",
+              "K5",
+              "K6"
+            ],
+            "early_signal": "Share of published photo reviews flagged by moderators or buyers, duplicate or reverse-image matches across reviews, and photo reviews from accounts with no other purchase history.",
+            "mitigation": "Run a baseline audit of current text reviews first. Add image duplicate detection, verified-purchase checks before a photo is shown, and a fast takedown route for flagged photos."
+          },
+          {
+            "id": "R2",
+            "scenario": "Incentives for photo reviews (discounts, credits or free products) breach rules against buying or selling fake reviews, creating legal and reputational exposure.",
+            "likelihood": 3,
+            "impact": 5,
+            "rationale": "The FTC rule prohibits buying or selling fake reviews or testimonials (K1). Whether an incentive counts as this depends on how the program is designed, which the sources do not cover. Likelihood is a judgement, not sourced.",
+            "claim_ids": [
+              "K1"
+            ],
+            "early_signal": "Incentive offers that depend on review sentiment or star rating, and reviews that appear soon after a reward is issued.",
+            "mitigation": "Get legal review of any photo-review incentive, pay for uploads regardless of sentiment, and disclose incentives on the review."
+          },
+          {
+            "id": "R3",
+            "scenario": "Few buyers upload photos, so the feature adds little trust or conversion and the photo signal stays thin.",
+            "likelihood": 3,
+            "impact": 3,
+            "rationale": "Buyers rely on reviews in general (K4), but the sources do not show that they would upload photos. The baseline upload rate is unknown, so uptake is a hypothesis.",
+            "claim_ids": [
+              "K4"
+            ],
+            "early_signal": "Photo upload rate among reviewers and the share of product pages that have at least one photo review after launch.",
+            "mitigation": "Test prompts and incentive designs in a controlled way and set a minimum photo-coverage target before wider rollout."
+          }
+        ],
+        "experiments": [
+          {
+            "id": "E1",
+            "hypothesis": "Automated duplicate-image checks and verified-purchase gating reduce the share of published photo reviews that a blinded reviewer audit flags as inauthentic.",
+            "method": "Step 1: measure the baseline flag rate on current photo reviews. Step 2: randomise each eligible new photo upload (one review = one unit) to treatment, which passes duplicate-image and verified-purchase checks before publication, or control, which publishes as today. Auditors are blinded to arm. Sample size is set to detect a 25% relative reduction at 80% power, using the Step 1 baseline.",
+            "cohort": "All new photo review uploads over a fixed period, randomised per review.",
+            "metric": "Share of published photo reviews flagged as inauthentic by the blinded audit, per arm.",
+            "threshold": "-25% relative to the control-arm flag rate measured in Step 1",
+            "decision_rule": "If the Step 1 baseline is too low to detect a 25% relative reduction at the planned sample size, extend the sample before deciding. If the treatment arm does not reduce the flag rate by at least 25% relative to control, do not roll out the automated checks until the detection method is improved. If it does, proceed with rollout.",
+            "risk_ids": [
+              "R1"
+            ]
+          },
+          {
+            "id": "E2",
+            "hypothesis": "A flat reward paid for a photo upload, regardless of rating or sentiment, raises the photo upload rate among prompted verified buyers.",
+            "method": "Compare a flat-reward photo prompt with a no-incentive photo prompt. Legal review is a separate pass/fail gate before the experiment launches; the experiment does not test compliance. Only the uplift in upload rate is measured.",
+            "cohort": "Verified buyers who recently received an order, randomly assigned to either prompt.",
+            "metric": "Photo upload rate among buyers who were prompted, per arm.",
+            "threshold": "+3 percentage points absolute versus no-incentive control. The baseline upload rate is unknown, so the relative size of this uplift is also unknown until Step 1 of the baseline measurement is complete.",
+            "decision_rule": "Legal review is a pass/fail gate, separate from this experiment: if legal review rejects the flat-reward design, do not run the experiment. If legal review approves it and uploads rise by at least 3 percentage points, adopt the flat-reward design. Otherwise test a non-monetary prompt.",
+            "risk_ids": [
+              "R2",
+              "R3"
+            ]
+          },
+          {
+            "id": "E3",
+            "hypothesis": "Showing photo reviews on eligible product pages raises purchase conversion compared with pages without them.",
+            "method": "Measure baseline conversion on eligible product pages first. Randomly assign visitors to see photo reviews or not, then compare purchase conversion. Compute sample size per arm from the measured baseline conversion, with a minimum detectable effect of 0.5 percentage points at 80% power. Moderation cost is not part of this experiment and is a separate PM input.",
+            "cohort": "Shoppers on product pages with at least one approved photo review, randomly split by visitor.",
+            "metric": "Purchase conversion rate on product pages, per arm.",
+            "threshold": "+0.5 percentage points absolute over the measured baseline conversion rate in the control arm",
+            "decision_rule": "Continue if conversion rises by at least 0.5 percentage points and the E1 treatment-arm flag rate is no higher than 1% of published photo reviews (proposed limit, to be confirmed by the PM). Pause if either condition fails. The PM decides whether the conversion gain justifies moderation cost.",
+            "risk_ids": [
+              "R1",
+              "R3"
+            ]
+          }
+        ]
+      }
+    },
+    "grounding": 1.0,
+    "sources": [
+      {
+        "id": "S10-F1",
+        "publisher": "US Federal Trade Commission (Federal Register)",
+        "title": "Federal Register, Volume 89 Issue 163 (Thursday, August 22, 2024)",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2024-08-22/html/2024-18519.htm",
+        "accessed": "2026-12-17",
+        "excerpt": "This final rule, among other things, prohibits selling or purchasing fake consumer reviews or testimonials",
+        "license": "Public domain (US federal government work)"
+      },
+      {
+        "id": "S10-E1",
+        "publisher": "European Commission",
+        "title": "Sweeps - European Commission",
+        "url": "https://commission.europa.eu/live-work-travel-eu/consumer-rights-and-complaints/enforcement-consumer-protection/sweeps_en",
+        "accessed": "2026-12-17",
+        "excerpt": "In 144 out of the 223 websites checked, authorities could not confirm that these traders were doing enough to ensure that reviews are authentic",
+        "caveat": "EU consumer-protection sweep of 223 websites; checks of trader measures, not a measured fake-review rate.",
+        "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+        "attribution": "© European Union, licensed under CC BY 4.0."
+      },
+      {
+        "id": "S10-P1",
+        "publisher": "Pew Research Center",
+        "title": "Online reviews and ratings | Pew Research Center",
+        "url": "https://www.pewresearch.org/internet/2016/12/19/online-reviews/",
+        "accessed": "2026-12-19",
+        "excerpt": "Fully 82% of U.S. adults say they at least sometimes read online customer ratings or reviews before purchasing items for the first time",
+        "caveat": "US adults surveyed in 2016 (may be dated); reviews in general, not photo reviews.",
+        "license": "Copying and citation permitted with attribution to Pew Research Center and notices kept (Pew terms)",
+        "attribution": "Aaron Smith and Monica Anderson, Pew Research Center, 2016-12-19."
+      },
+      {
+        "id": "S10-G1",
+        "publisher": "GOV.UK (UK Department for Business and Trade)",
+        "title": "Fake online reviews research: executive summary - GOV.UK",
+        "url": "https://www.gov.uk/government/publications/investigating-the-prevalence-and-impact-of-fake-reviews/fake-online-reviews-research-executive-summary",
+        "accessed": "2026-12-19",
+        "excerpt": "we estimate that 11% to 15% of all reviews for 3 common product categories (consumer electronics, home and kitchen, sports and outdoors) are fake.",
+        "caveat": "UK government research on three product categories; estimates fake reviews, not photo reviews.",
+        "license": "Open Government Licence v3.0 (https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)",
+        "attribution": "Contains public sector information licensed under the Open Government Licence v3.0."
+      }
+    ]
+  }
+}
