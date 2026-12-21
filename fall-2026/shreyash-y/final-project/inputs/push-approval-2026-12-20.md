@@ -40,3 +40,12 @@ He answered at 23:03:28 EST, a click on the first button, exactly as it reached 
 Claude Code read this as approval to push `shreyash-y/final-project` to his fork, which updates pull request
 91, and nothing more: not to merge it, and not to post on Canvas, which he does himself. This record was
 committed before the push, as the branch's last commit, and the zip was rebuilt from that commit.
+
+## Push of v1.5, 2026-12-20, 23:35:21 EST
+
+- **The question it answered** (the next-step box, 23:35 EST, after his v1.5 sign-off was recorded in FP-CP79):
+  "Push v1.5 to your fork and pull request 91, and rebuild the zip?"
+- **His answer, word for word** (a button click): "Yes, push it"
+- **What it covers:** the branch `shreyash-y/final-project` pushed to his fork, which updates pull request 91, with
+  this commit (FP-CP80) as its last; the Canvas zip rebuilt from it. Nothing else: no merge, no other branch.
+
