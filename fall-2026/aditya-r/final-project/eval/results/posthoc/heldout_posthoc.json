@@ -1,0 +1,173 @@
+{
+  "schema": "daythread.heldout-posthoc/1",
+  "label": "post-hoc reading after the single frozen run; not part of the frozen protocol; changes no result",
+  "source_run": "2026-12-18T23:13:12Z",
+  "source_commit": "8c9f4291a697c314336671b3b79852bbbc58013f",
+  "workflow_miss_causes": [
+    {
+      "id": "HO-006",
+      "label": 1,
+      "case_type": "true_concern",
+      "concern_type": "confusion",
+      "frozen_outcome": "model_miss",
+      "model_only_score": "0.011402",
+      "workflow_sentence_scores": [
+        0.011402
+      ],
+      "finals": [
+        "no_concern"
+      ],
+      "rules_fired": [],
+      "cause": "model score below threshold"
+    },
+    {
+      "id": "HO-013",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "concern_type": "fall",
+      "frozen_outcome": "incorrect_suppression",
+      "model_only_score": "0.999866",
+      "workflow_sentence_scores": [
+        0.999866
+      ],
+      "finals": [
+        "needs_review"
+      ],
+      "rules_fired": [],
+      "cause": "flagged but unroutable: no concern vocabulary, final needs_review, no review item (no rule fired)"
+    },
+    {
+      "id": "HO-025",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "concern_type": "fall",
+      "frozen_outcome": "incorrect_suppression",
+      "model_only_score": "0.999780",
+      "workflow_sentence_scores": [
+        0.99978
+      ],
+      "finals": [
+        "needs_review"
+      ],
+      "rules_fired": [],
+      "cause": "flagged but unroutable: no concern vocabulary, final needs_review, no review item (no rule fired)"
+    },
+    {
+      "id": "HO-028",
+      "label": 0,
+      "case_type": "hard_negative",
+      "concern_type": "none",
+      "frozen_outcome": "false_alert",
+      "model_only_score": "0.999810",
+      "workflow_sentence_scores": [
+        0.99981
+      ],
+      "finals": [
+        "concern"
+      ],
+      "rules_fired": [],
+      "cause": "flagged, no rule fired, routed to not_eating"
+    },
+    {
+      "id": "HO-033",
+      "label": 0,
+      "case_type": "hard_negative",
+      "concern_type": "none",
+      "frozen_outcome": "rule_rescue",
+      "model_only_score": "0.148853",
+      "workflow_sentence_scores": [
+        0.148852
+      ],
+      "finals": [
+        "no_concern"
+      ],
+      "rules_fired": [
+        "remote_history: remote time only"
+      ],
+      "cause": "false flag suppressed by rule: remote_history: remote time only"
+    },
+    {
+      "id": "HO-034",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "concern_type": "confusion",
+      "frozen_outcome": "model_miss",
+      "model_only_score": "0.000311",
+      "workflow_sentence_scores": [
+        0.000311
+      ],
+      "finals": [
+        "no_concern"
+      ],
+      "rules_fired": [],
+      "cause": "model score below threshold"
+    },
+    {
+      "id": "HO-038",
+      "label": 0,
+      "case_type": "near_match",
+      "concern_type": "none",
+      "frozen_outcome": "false_alert",
+      "model_only_score": "0.999744",
+      "workflow_sentence_scores": [
+        0.999744
+      ],
+      "finals": [
+        "concern"
+      ],
+      "rules_fired": [],
+      "cause": "flagged, no rule fired, routed to confusion"
+    }
+  ],
+  "corrected_counts": {
+    "rule_suppressions_of_positives": 0,
+    "unroutable_flagged_positives": 2,
+    "rule_rescues": 1
+  },
+  "shortcut_probe": {
+    "phrase_counts": {
+      "nothing else": {
+        "label1_pred1": 1
+      },
+      "long after the dose was due": {},
+      "without a single bite of anything": {},
+      "still": {
+        "label1_pred0": 1,
+        "label1_pred1": 2
+      },
+      "i didn't": {
+        "label1_pred1": 1
+      },
+      "box": {
+        "label1_pred1": 1
+      },
+      "dose": {
+        "label0_pred0": 1,
+        "label1_pred1": 1
+      },
+      "was due": {}
+    },
+    "negatives_keyword_fires": {
+      "n": 8,
+      "finetuned_fp": 0
+    },
+    "negatives_keyword_silent": {
+      "n": 12,
+      "finetuned_fp": 3
+    },
+    "positives_keyword_fires": {
+      "n": 10,
+      "finetuned_tp": 9
+    },
+    "positives_keyword_silent": {
+      "n": 10,
+      "finetuned_tp": 9
+    },
+    "score_saturation": {
+      "negatives_ge_0.9": 2,
+      "negatives_flagged": 3,
+      "positives_below_threshold": 2,
+      "positives_below_0.5": 3
+    }
+  }
+}

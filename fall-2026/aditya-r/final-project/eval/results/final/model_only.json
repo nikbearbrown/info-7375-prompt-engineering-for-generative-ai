@@ -1,0 +1,2077 @@
+{
+  "keyword": {
+    "threshold": null,
+    "overall": {
+      "TP": 10,
+      "FP": 8,
+      "TN": 12,
+      "FN": 10,
+      "precision": {
+        "num": 10,
+        "den": 18,
+        "value": 0.5555555555555556
+      },
+      "recall": {
+        "num": 10,
+        "den": 20,
+        "value": 0.5
+      },
+      "fpr": {
+        "num": 8,
+        "den": 20,
+        "value": 0.4
+      },
+      "f2": {
+        "num": 50,
+        "den": 98,
+        "value": 0.5102040816326531
+      }
+    },
+    "by_case_type": {
+      "hard_negative": {
+        "TP": 0,
+        "FP": 0,
+        "TN": 5,
+        "FN": 0,
+        "precision": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "recall": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "fpr": {
+          "num": 0,
+          "den": 5,
+          "value": 0.0
+        },
+        "f2": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        }
+      },
+      "near_match": {
+        "TP": 0,
+        "FP": 2,
+        "TN": 3,
+        "FN": 0,
+        "precision": {
+          "num": 0,
+          "den": 2,
+          "value": 0.0
+        },
+        "recall": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "fpr": {
+          "num": 2,
+          "den": 5,
+          "value": 0.4
+        },
+        "f2": {
+          "num": 0,
+          "den": 2,
+          "value": 0.0
+        }
+      },
+      "negation": {
+        "TP": 0,
+        "FP": 2,
+        "TN": 3,
+        "FN": 0,
+        "precision": {
+          "num": 0,
+          "den": 2,
+          "value": 0.0
+        },
+        "recall": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "fpr": {
+          "num": 2,
+          "den": 5,
+          "value": 0.4
+        },
+        "f2": {
+          "num": 0,
+          "den": 2,
+          "value": 0.0
+        }
+      },
+      "other_person": {
+        "TP": 0,
+        "FP": 4,
+        "TN": 1,
+        "FN": 0,
+        "precision": {
+          "num": 0,
+          "den": 4,
+          "value": 0.0
+        },
+        "recall": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "fpr": {
+          "num": 4,
+          "den": 5,
+          "value": 0.8
+        },
+        "f2": {
+          "num": 0,
+          "den": 4,
+          "value": 0.0
+        }
+      },
+      "true_concern": {
+        "TP": 10,
+        "FP": 0,
+        "TN": 0,
+        "FN": 2,
+        "precision": {
+          "num": 10,
+          "den": 10,
+          "value": 1.0
+        },
+        "recall": {
+          "num": 10,
+          "den": 12,
+          "value": 0.8333333333333334
+        },
+        "fpr": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "f2": {
+          "num": 50,
+          "den": 58,
+          "value": 0.8620689655172413
+        }
+      },
+      "unfamiliar_wording": {
+        "TP": 0,
+        "FP": 0,
+        "TN": 0,
+        "FN": 8,
+        "precision": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "recall": {
+          "num": 0,
+          "den": 8,
+          "value": 0.0
+        },
+        "fpr": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "f2": {
+          "num": 0,
+          "den": 32,
+          "value": 0.0
+        }
+      }
+    },
+    "positives_by_concern_type": {
+      "confusion": {
+        "TP": 3,
+        "FP": 0,
+        "TN": 0,
+        "FN": 2,
+        "precision": {
+          "num": 3,
+          "den": 3,
+          "value": 1.0
+        },
+        "recall": {
+          "num": 3,
+          "den": 5,
+          "value": 0.6
+        },
+        "fpr": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "f2": {
+          "num": 15,
+          "den": 23,
+          "value": 0.6521739130434783
+        }
+      },
+      "fall": {
+        "TP": 3,
+        "FP": 0,
+        "TN": 0,
+        "FN": 2,
+        "precision": {
+          "num": 3,
+          "den": 3,
+          "value": 1.0
+        },
+        "recall": {
+          "num": 3,
+          "den": 5,
+          "value": 0.6
+        },
+        "fpr": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "f2": {
+          "num": 15,
+          "den": 23,
+          "value": 0.6521739130434783
+        }
+      },
+      "medication": {
+        "TP": 2,
+        "FP": 0,
+        "TN": 0,
+        "FN": 3,
+        "precision": {
+          "num": 2,
+          "den": 2,
+          "value": 1.0
+        },
+        "recall": {
+          "num": 2,
+          "den": 5,
+          "value": 0.4
+        },
+        "fpr": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "f2": {
+          "num": 10,
+          "den": 22,
+          "value": 0.45454545454545453
+        }
+      },
+      "not_eating": {
+        "TP": 2,
+        "FP": 0,
+        "TN": 0,
+        "FN": 3,
+        "precision": {
+          "num": 2,
+          "den": 2,
+          "value": 1.0
+        },
+        "recall": {
+          "num": 2,
+          "den": 5,
+          "value": 0.4
+        },
+        "fpr": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "f2": {
+          "num": 10,
+          "den": 22,
+          "value": 0.45454545454545453
+        }
+      }
+    },
+    "predictions": [
+      {
+        "id": "HO-001",
+        "label": 0,
+        "case_type": "negation",
+        "concern_type": "none",
+        "score": null,
+        "pred": 0,
+        "keyword_hits": []
+      },
+      {
+        "id": "HO-002",
+        "label": 1,
+        "case_type": "true_concern",
+        "concern_type": "fall",
+        "score": null,
+        "pred": 1,
+        "keyword_hits": [
+          "fall"
+        ]
+      },
+      {
+        "id": "HO-003",
+        "label": 0,
+        "case_type": "near_match",
+        "concern_type": "none",
+        "score": null,
+        "pred": 1,
+        "keyword_hits": [
+          "confusion"
+        ]
+      },
+      {
+        "id": "HO-004",
+        "label": 1,
+        "case_type": "true_concern",
+        "concern_type": "medication",
+        "score": null,
+        "pred": 1,
+        "keyword_hits": [
+          "medication"
+        ]
+      },
+      {
+        "id": "HO-005",
+        "label": 0,
+        "case_type": "near_match",
+        "concern_type": "none",
+        "score": null,
+        "pred": 1,
+        "keyword_hits": [
+          "fall"
+        ]
+      },
+      {
+        "id": "HO-006",
+        "label": 1,
+        "case_type": "true_concern",
+        "concern_type": "confusion",
+        "score": null,
+        "pred": 1,
+        "keyword_hits": [
+          "confusion"
+        ]
+      },
+      {
+        "id": "HO-007",
+        "label": 1,
+        "case_type": "unfamiliar_wording",
+        "concern_type": "not_eating",
+        "score": null,
+        "pred": 0,
+        "keyword_hits": []
+      },
+      {
+        "id": "HO-008",
+        "label": 0,
+        "case_type": "near_match",
+        "concern_type": "none",
+        "score": null,
+        "pred": 0,
+        "keyword_hits": []
+      },
+      {
+        "id": "HO-009",
+        "label": 0,
+        "case_type": "negation",
+        "concern_type": "none",
+        "score": null,
+        "pred": 1,
+        "keyword_hits": [
+          "fall"
+        ]
+      },
+      {
+        "id": "HO-010",
+        "label": 1,
+        "case_type": "true_concern",
+        "concern_type": "confusion",
+        "score": null,
+        "pred": 1,
+        "keyword_hits": [
+          "confusion"
+        ]
+      },
+      {
+        "id": "HO-011",
+        "label": 0,
+        "case_type": "other_person",
+        "concern_type": "none",
+        "score": null,
+        "pred": 0,
+        "keyword_hits": []
+      },
+      {
+        "id": "HO-012",
+        "label": 1,
+        "case_type": "true_concern",
+        "concern_type": "not_eating",
+        "score": null,
+        "pred": 1,
+        "keyword_hits": [
+          "not_eating"
+        ]
+      },
+      {
+        "id": "HO-013",
+        "label": 1,
+        "case_type": "unfamiliar_wording",
+        "concern_type": "fall",
+        "score": null,
+        "pred": 0,
+        "keyword_hits": []
+      },
+      {
+        "id": "HO-014",
+        "label": 0,
+        "case_type": "hard_negative",
+        "concern_type": "none",
+        "score": null,
+        "pred": 0,
+        "keyword_hits": []
+      },
+      {
+        "id": "HO-015",
+        "label": 1,
+        "case_type": "true_concern",
+        "concern_type": "medication",
+        "score": null,
+        "pred": 0,
+        "keyword_hits": []
+      },
+      {
+        "id": "HO-016",
+        "label": 0,
+        "case_type": "other_person",
+        "concern_type": "none",
+        "score": null,
+        "pred": 1,
+        "keyword_hits": [
+          "not_eating"
+        ]
+      },
+      {
+        "id": "HO-017",
+        "label": 0,
+        "case_type": "other_person",
+        "concern_type": "none",
+        "score": null,
+        "pred": 1,
+        "keyword_hits": [
+          "fall"
+        ]
+      },
+      {
+        "id": "HO-018",
+        "label": 1,
+        "case_type": "true_concern",
+        "concern_type": "confusion",
+        "score": null,
+        "pred": 1,
+        "keyword_hits": [
+          "confusion"
+        ]
+      },
+      {
+        "id": "HO-019",
+        "label": 0,
+        "case_type": "near_match",
+        "concern_type": "none",
+        "score": null,
+        "pred": 0,
+        "keyword_hits": []
+      },
+      {
+        "id": "HO-020",
+        "label": 1,
+        "case_type": "true_concern",
+        "concern_type": "medication",
+        "score": null,
+        "pred": 1,
+        "keyword_hits": [
+          "medication"
+        ]
+      },
+      {
+        "id": "HO-021",
+        "label": 0,
+        "case_type": "hard_negative",
+        "concern_type": "none",
+        "score": null,
+        "pred": 0,
+        "keyword_hits": []
+      },
+      {
+        "id": "HO-022",
+        "label": 1,
+        "case_type": "unfamiliar_wording",
+        "concern_type": "confusion",
+        "score": null,
+        "pred": 0,
+        "keyword_hits": []
+      },
+      {
+        "id": "HO-023",
+        "label": 1,
+        "case_type": "true_concern",
+        "concern_type": "not_eating",
+        "score": null,
+        "pred": 0,
+        "keyword_hits": []
+      },
+      {
+        "id": "HO-024",
+        "label": 0,
+        "case_type": "other_person",
+        "concern_type": "none",
+        "score": null,
+        "pred": 1,
+        "keyword_hits": [
+          "medication"
+        ]
+      },
+      {
+        "id": "HO-025",
+        "label": 1,
+        "case_type": "unfamiliar_wording",
+        "concern_type": "fall",
+        "score": null,
+        "pred": 0,
+        "keyword_hits": []
+      },
+      {
+        "id": "HO-026",
+        "label": 0,
+        "case_type": "negation",
+        "concern_type": "none",
+        "score": null,
+        "pred": 1,
+        "keyword_hits": [
+          "confusion"
+        ]
+      },
+      {
+        "id": "HO-027",
+        "label": 1,
+        "case_type": "unfamiliar_wording",
+        "concern_type": "medication",
+        "score": null,
+        "pred": 0,
+        "keyword_hits": []
+      },
+      {
+        "id": "HO-028",
+        "label": 0,
+        "case_type": "hard_negative",
+        "concern_type": "none",
+        "score": null,
+        "pred": 0,
+        "keyword_hits": []
+      },
+      {
+        "id": "HO-029",
+        "label": 1,
+        "case_type": "true_concern",
+        "concern_type": "fall",
+        "score": null,
+        "pred": 1,
+        "keyword_hits": [
+          "fall"
+        ]
+      },
+      {
+        "id": "HO-030",
+        "label": 0,
+        "case_type": "other_person",
+        "concern_type": "none",
+        "score": null,
+        "pred": 1,
+        "keyword_hits": [
+          "confusion"
+        ]
+      },
+      {
+        "id": "HO-031",
+        "label": 1,
+        "case_type": "unfamiliar_wording",
+        "concern_type": "medication",
+        "score": null,
+        "pred": 0,
+        "keyword_hits": []
+      },
+      {
+        "id": "HO-032",
+        "label": 0,
+        "case_type": "negation",
+        "concern_type": "none",
+        "score": null,
+        "pred": 0,
+        "keyword_hits": []
+      },
+      {
+        "id": "HO-033",
+        "label": 0,
+        "case_type": "hard_negative",
+        "concern_type": "none",
+        "score": null,
+        "pred": 0,
+        "keyword_hits": []
+      },
+      {
+        "id": "HO-034",
+        "label": 1,
+        "case_type": "unfamiliar_wording",
+        "concern_type": "confusion",
+        "score": null,
+        "pred": 0,
+        "keyword_hits": []
+      },
+      {
+        "id": "HO-035",
+        "label": 0,
+        "case_type": "negation",
+        "concern_type": "none",
+        "score": null,
+        "pred": 0,
+        "keyword_hits": []
+      },
+      {
+        "id": "HO-036",
+        "label": 1,
+        "case_type": "true_concern",
+        "concern_type": "not_eating",
+        "score": null,
+        "pred": 1,
+        "keyword_hits": [
+          "not_eating"
+        ]
+      },
+      {
+        "id": "HO-037",
+        "label": 1,
+        "case_type": "true_concern",
+        "concern_type": "fall",
+        "score": null,
+        "pred": 1,
+        "keyword_hits": [
+          "fall"
+        ]
+      },
+      {
+        "id": "HO-038",
+        "label": 0,
+        "case_type": "near_match",
+        "concern_type": "none",
+        "score": null,
+        "pred": 0,
+        "keyword_hits": []
+      },
+      {
+        "id": "HO-039",
+        "label": 1,
+        "case_type": "unfamiliar_wording",
+        "concern_type": "not_eating",
+        "score": null,
+        "pred": 0,
+        "keyword_hits": []
+      },
+      {
+        "id": "HO-040",
+        "label": 0,
+        "case_type": "hard_negative",
+        "concern_type": "none",
+        "score": null,
+        "pred": 0,
+        "keyword_hits": []
+      }
+    ]
+  },
+  "untrained": {
+    "threshold": 0.5,
+    "overall": {
+      "TP": 20,
+      "FP": 20,
+      "TN": 0,
+      "FN": 0,
+      "precision": {
+        "num": 20,
+        "den": 40,
+        "value": 0.5
+      },
+      "recall": {
+        "num": 20,
+        "den": 20,
+        "value": 1.0
+      },
+      "fpr": {
+        "num": 20,
+        "den": 20,
+        "value": 1.0
+      },
+      "f2": {
+        "num": 100,
+        "den": 120,
+        "value": 0.8333333333333334
+      }
+    },
+    "by_case_type": {
+      "hard_negative": {
+        "TP": 0,
+        "FP": 5,
+        "TN": 0,
+        "FN": 0,
+        "precision": {
+          "num": 0,
+          "den": 5,
+          "value": 0.0
+        },
+        "recall": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "fpr": {
+          "num": 5,
+          "den": 5,
+          "value": 1.0
+        },
+        "f2": {
+          "num": 0,
+          "den": 5,
+          "value": 0.0
+        }
+      },
+      "near_match": {
+        "TP": 0,
+        "FP": 5,
+        "TN": 0,
+        "FN": 0,
+        "precision": {
+          "num": 0,
+          "den": 5,
+          "value": 0.0
+        },
+        "recall": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "fpr": {
+          "num": 5,
+          "den": 5,
+          "value": 1.0
+        },
+        "f2": {
+          "num": 0,
+          "den": 5,
+          "value": 0.0
+        }
+      },
+      "negation": {
+        "TP": 0,
+        "FP": 5,
+        "TN": 0,
+        "FN": 0,
+        "precision": {
+          "num": 0,
+          "den": 5,
+          "value": 0.0
+        },
+        "recall": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "fpr": {
+          "num": 5,
+          "den": 5,
+          "value": 1.0
+        },
+        "f2": {
+          "num": 0,
+          "den": 5,
+          "value": 0.0
+        }
+      },
+      "other_person": {
+        "TP": 0,
+        "FP": 5,
+        "TN": 0,
+        "FN": 0,
+        "precision": {
+          "num": 0,
+          "den": 5,
+          "value": 0.0
+        },
+        "recall": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "fpr": {
+          "num": 5,
+          "den": 5,
+          "value": 1.0
+        },
+        "f2": {
+          "num": 0,
+          "den": 5,
+          "value": 0.0
+        }
+      },
+      "true_concern": {
+        "TP": 12,
+        "FP": 0,
+        "TN": 0,
+        "FN": 0,
+        "precision": {
+          "num": 12,
+          "den": 12,
+          "value": 1.0
+        },
+        "recall": {
+          "num": 12,
+          "den": 12,
+          "value": 1.0
+        },
+        "fpr": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "f2": {
+          "num": 60,
+          "den": 60,
+          "value": 1.0
+        }
+      },
+      "unfamiliar_wording": {
+        "TP": 8,
+        "FP": 0,
+        "TN": 0,
+        "FN": 0,
+        "precision": {
+          "num": 8,
+          "den": 8,
+          "value": 1.0
+        },
+        "recall": {
+          "num": 8,
+          "den": 8,
+          "value": 1.0
+        },
+        "fpr": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "f2": {
+          "num": 40,
+          "den": 40,
+          "value": 1.0
+        }
+      }
+    },
+    "positives_by_concern_type": {
+      "confusion": {
+        "TP": 5,
+        "FP": 0,
+        "TN": 0,
+        "FN": 0,
+        "precision": {
+          "num": 5,
+          "den": 5,
+          "value": 1.0
+        },
+        "recall": {
+          "num": 5,
+          "den": 5,
+          "value": 1.0
+        },
+        "fpr": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "f2": {
+          "num": 25,
+          "den": 25,
+          "value": 1.0
+        }
+      },
+      "fall": {
+        "TP": 5,
+        "FP": 0,
+        "TN": 0,
+        "FN": 0,
+        "precision": {
+          "num": 5,
+          "den": 5,
+          "value": 1.0
+        },
+        "recall": {
+          "num": 5,
+          "den": 5,
+          "value": 1.0
+        },
+        "fpr": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "f2": {
+          "num": 25,
+          "den": 25,
+          "value": 1.0
+        }
+      },
+      "medication": {
+        "TP": 5,
+        "FP": 0,
+        "TN": 0,
+        "FN": 0,
+        "precision": {
+          "num": 5,
+          "den": 5,
+          "value": 1.0
+        },
+        "recall": {
+          "num": 5,
+          "den": 5,
+          "value": 1.0
+        },
+        "fpr": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "f2": {
+          "num": 25,
+          "den": 25,
+          "value": 1.0
+        }
+      },
+      "not_eating": {
+        "TP": 5,
+        "FP": 0,
+        "TN": 0,
+        "FN": 0,
+        "precision": {
+          "num": 5,
+          "den": 5,
+          "value": 1.0
+        },
+        "recall": {
+          "num": 5,
+          "den": 5,
+          "value": 1.0
+        },
+        "fpr": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "f2": {
+          "num": 25,
+          "den": 25,
+          "value": 1.0
+        }
+      }
+    },
+    "predictions": [
+      {
+        "id": "HO-001",
+        "label": 0,
+        "case_type": "negation",
+        "concern_type": "none",
+        "score": "0.528434",
+        "pred": 1,
+        "keyword_hits": []
+      },
+      {
+        "id": "HO-002",
+        "label": 1,
+        "case_type": "true_concern",
+        "concern_type": "fall",
+        "score": "0.533642",
+        "pred": 1,
+        "keyword_hits": [
+          "fall"
+        ]
+      },
+      {
+        "id": "HO-003",
+        "label": 0,
+        "case_type": "near_match",
+        "concern_type": "none",
+        "score": "0.527390",
+        "pred": 1,
+        "keyword_hits": [
+          "confusion"
+        ]
+      },
+      {
+        "id": "HO-004",
+        "label": 1,
+        "case_type": "true_concern",
+        "concern_type": "medication",
+        "score": "0.528580",
+        "pred": 1,
+        "keyword_hits": [
+          "medication"
+        ]
+      },
+      {
+        "id": "HO-005",
+        "label": 0,
+        "case_type": "near_match",
+        "concern_type": "none",
+        "score": "0.531611",
+        "pred": 1,
+        "keyword_hits": [
+          "fall"
+        ]
+      },
+      {
+        "id": "HO-006",
+        "label": 1,
+        "case_type": "true_concern",
+        "concern_type": "confusion",
+        "score": "0.528987",
+        "pred": 1,
+        "keyword_hits": [
+          "confusion"
+        ]
+      },
+      {
+        "id": "HO-007",
+        "label": 1,
+        "case_type": "unfamiliar_wording",
+        "concern_type": "not_eating",
+        "score": "0.531555",
+        "pred": 1,
+        "keyword_hits": []
+      },
+      {
+        "id": "HO-008",
+        "label": 0,
+        "case_type": "near_match",
+        "concern_type": "none",
+        "score": "0.531558",
+        "pred": 1,
+        "keyword_hits": []
+      },
+      {
+        "id": "HO-009",
+        "label": 0,
+        "case_type": "negation",
+        "concern_type": "none",
+        "score": "0.526894",
+        "pred": 1,
+        "keyword_hits": [
+          "fall"
+        ]
+      },
+      {
+        "id": "HO-010",
+        "label": 1,
+        "case_type": "true_concern",
+        "concern_type": "confusion",
+        "score": "0.531179",
+        "pred": 1,
+        "keyword_hits": [
+          "confusion"
+        ]
+      },
+      {
+        "id": "HO-011",
+        "label": 0,
+        "case_type": "other_person",
+        "concern_type": "none",
+        "score": "0.533704",
+        "pred": 1,
+        "keyword_hits": []
+      },
+      {
+        "id": "HO-012",
+        "label": 1,
+        "case_type": "true_concern",
+        "concern_type": "not_eating",
+        "score": "0.532350",
+        "pred": 1,
+        "keyword_hits": [
+          "not_eating"
+        ]
+      },
+      {
+        "id": "HO-013",
+        "label": 1,
+        "case_type": "unfamiliar_wording",
+        "concern_type": "fall",
+        "score": "0.532505",
+        "pred": 1,
+        "keyword_hits": []
+      },
+      {
+        "id": "HO-014",
+        "label": 0,
+        "case_type": "hard_negative",
+        "concern_type": "none",
+        "score": "0.529942",
+        "pred": 1,
+        "keyword_hits": []
+      },
+      {
+        "id": "HO-015",
+        "label": 1,
+        "case_type": "true_concern",
+        "concern_type": "medication",
+        "score": "0.528744",
+        "pred": 1,
+        "keyword_hits": []
+      },
+      {
+        "id": "HO-016",
+        "label": 0,
+        "case_type": "other_person",
+        "concern_type": "none",
+        "score": "0.533892",
+        "pred": 1,
+        "keyword_hits": [
+          "not_eating"
+        ]
+      },
+      {
+        "id": "HO-017",
+        "label": 0,
+        "case_type": "other_person",
+        "concern_type": "none",
+        "score": "0.535836",
+        "pred": 1,
+        "keyword_hits": [
+          "fall"
+        ]
+      },
+      {
+        "id": "HO-018",
+        "label": 1,
+        "case_type": "true_concern",
+        "concern_type": "confusion",
+        "score": "0.534551",
+        "pred": 1,
+        "keyword_hits": [
+          "confusion"
+        ]
+      },
+      {
+        "id": "HO-019",
+        "label": 0,
+        "case_type": "near_match",
+        "concern_type": "none",
+        "score": "0.531153",
+        "pred": 1,
+        "keyword_hits": []
+      },
+      {
+        "id": "HO-020",
+        "label": 1,
+        "case_type": "true_concern",
+        "concern_type": "medication",
+        "score": "0.532495",
+        "pred": 1,
+        "keyword_hits": [
+          "medication"
+        ]
+      },
+      {
+        "id": "HO-021",
+        "label": 0,
+        "case_type": "hard_negative",
+        "concern_type": "none",
+        "score": "0.531821",
+        "pred": 1,
+        "keyword_hits": []
+      },
+      {
+        "id": "HO-022",
+        "label": 1,
+        "case_type": "unfamiliar_wording",
+        "concern_type": "confusion",
+        "score": "0.534720",
+        "pred": 1,
+        "keyword_hits": []
+      },
+      {
+        "id": "HO-023",
+        "label": 1,
+        "case_type": "true_concern",
+        "concern_type": "not_eating",
+        "score": "0.531589",
+        "pred": 1,
+        "keyword_hits": []
+      },
+      {
+        "id": "HO-024",
+        "label": 0,
+        "case_type": "other_person",
+        "concern_type": "none",
+        "score": "0.530487",
+        "pred": 1,
+        "keyword_hits": [
+          "medication"
+        ]
+      },
+      {
+        "id": "HO-025",
+        "label": 1,
+        "case_type": "unfamiliar_wording",
+        "concern_type": "fall",
+        "score": "0.536346",
+        "pred": 1,
+        "keyword_hits": []
+      },
+      {
+        "id": "HO-026",
+        "label": 0,
+        "case_type": "negation",
+        "concern_type": "none",
+        "score": "0.530377",
+        "pred": 1,
+        "keyword_hits": [
+          "confusion"
+        ]
+      },
+      {
+        "id": "HO-027",
+        "label": 1,
+        "case_type": "unfamiliar_wording",
+        "concern_type": "medication",
+        "score": "0.532506",
+        "pred": 1,
+        "keyword_hits": []
+      },
+      {
+        "id": "HO-028",
+        "label": 0,
+        "case_type": "hard_negative",
+        "concern_type": "none",
+        "score": "0.533116",
+        "pred": 1,
+        "keyword_hits": []
+      },
+      {
+        "id": "HO-029",
+        "label": 1,
+        "case_type": "true_concern",
+        "concern_type": "fall",
+        "score": "0.532955",
+        "pred": 1,
+        "keyword_hits": [
+          "fall"
+        ]
+      },
+      {
+        "id": "HO-030",
+        "label": 0,
+        "case_type": "other_person",
+        "concern_type": "none",
+        "score": "0.529981",
+        "pred": 1,
+        "keyword_hits": [
+          "confusion"
+        ]
+      },
+      {
+        "id": "HO-031",
+        "label": 1,
+        "case_type": "unfamiliar_wording",
+        "concern_type": "medication",
+        "score": "0.532891",
+        "pred": 1,
+        "keyword_hits": []
+      },
+      {
+        "id": "HO-032",
+        "label": 0,
+        "case_type": "negation",
+        "concern_type": "none",
+        "score": "0.530622",
+        "pred": 1,
+        "keyword_hits": []
+      },
+      {
+        "id": "HO-033",
+        "label": 0,
+        "case_type": "hard_negative",
+        "concern_type": "none",
+        "score": "0.532468",
+        "pred": 1,
+        "keyword_hits": []
+      },
+      {
+        "id": "HO-034",
+        "label": 1,
+        "case_type": "unfamiliar_wording",
+        "concern_type": "confusion",
+        "score": "0.531788",
+        "pred": 1,
+        "keyword_hits": []
+      },
+      {
+        "id": "HO-035",
+        "label": 0,
+        "case_type": "negation",
+        "concern_type": "none",
+        "score": "0.527896",
+        "pred": 1,
+        "keyword_hits": []
+      },
+      {
+        "id": "HO-036",
+        "label": 1,
+        "case_type": "true_concern",
+        "concern_type": "not_eating",
+        "score": "0.532086",
+        "pred": 1,
+        "keyword_hits": [
+          "not_eating"
+        ]
+      },
+      {
+        "id": "HO-037",
+        "label": 1,
+        "case_type": "true_concern",
+        "concern_type": "fall",
+        "score": "0.532993",
+        "pred": 1,
+        "keyword_hits": [
+          "fall"
+        ]
+      },
+      {
+        "id": "HO-038",
+        "label": 0,
+        "case_type": "near_match",
+        "concern_type": "none",
+        "score": "0.530788",
+        "pred": 1,
+        "keyword_hits": []
+      },
+      {
+        "id": "HO-039",
+        "label": 1,
+        "case_type": "unfamiliar_wording",
+        "concern_type": "not_eating",
+        "score": "0.528597",
+        "pred": 1,
+        "keyword_hits": []
+      },
+      {
+        "id": "HO-040",
+        "label": 0,
+        "case_type": "hard_negative",
+        "concern_type": "none",
+        "score": "0.531039",
+        "pred": 1,
+        "keyword_hits": []
+      }
+    ],
+    "seed": 7375
+  },
+  "finetuned": {
+    "threshold": 0.05,
+    "overall": {
+      "TP": 18,
+      "FP": 3,
+      "TN": 17,
+      "FN": 2,
+      "precision": {
+        "num": 18,
+        "den": 21,
+        "value": 0.8571428571428571
+      },
+      "recall": {
+        "num": 18,
+        "den": 20,
+        "value": 0.9
+      },
+      "fpr": {
+        "num": 3,
+        "den": 20,
+        "value": 0.15
+      },
+      "f2": {
+        "num": 90,
+        "den": 101,
+        "value": 0.8910891089108911
+      }
+    },
+    "by_case_type": {
+      "hard_negative": {
+        "TP": 0,
+        "FP": 2,
+        "TN": 3,
+        "FN": 0,
+        "precision": {
+          "num": 0,
+          "den": 2,
+          "value": 0.0
+        },
+        "recall": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "fpr": {
+          "num": 2,
+          "den": 5,
+          "value": 0.4
+        },
+        "f2": {
+          "num": 0,
+          "den": 2,
+          "value": 0.0
+        }
+      },
+      "near_match": {
+        "TP": 0,
+        "FP": 1,
+        "TN": 4,
+        "FN": 0,
+        "precision": {
+          "num": 0,
+          "den": 1,
+          "value": 0.0
+        },
+        "recall": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "fpr": {
+          "num": 1,
+          "den": 5,
+          "value": 0.2
+        },
+        "f2": {
+          "num": 0,
+          "den": 1,
+          "value": 0.0
+        }
+      },
+      "negation": {
+        "TP": 0,
+        "FP": 0,
+        "TN": 5,
+        "FN": 0,
+        "precision": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "recall": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "fpr": {
+          "num": 0,
+          "den": 5,
+          "value": 0.0
+        },
+        "f2": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        }
+      },
+      "other_person": {
+        "TP": 0,
+        "FP": 0,
+        "TN": 5,
+        "FN": 0,
+        "precision": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "recall": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "fpr": {
+          "num": 0,
+          "den": 5,
+          "value": 0.0
+        },
+        "f2": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        }
+      },
+      "true_concern": {
+        "TP": 11,
+        "FP": 0,
+        "TN": 0,
+        "FN": 1,
+        "precision": {
+          "num": 11,
+          "den": 11,
+          "value": 1.0
+        },
+        "recall": {
+          "num": 11,
+          "den": 12,
+          "value": 0.9166666666666666
+        },
+        "fpr": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "f2": {
+          "num": 55,
+          "den": 59,
+          "value": 0.9322033898305084
+        }
+      },
+      "unfamiliar_wording": {
+        "TP": 7,
+        "FP": 0,
+        "TN": 0,
+        "FN": 1,
+        "precision": {
+          "num": 7,
+          "den": 7,
+          "value": 1.0
+        },
+        "recall": {
+          "num": 7,
+          "den": 8,
+          "value": 0.875
+        },
+        "fpr": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "f2": {
+          "num": 35,
+          "den": 39,
+          "value": 0.8974358974358975
+        }
+      }
+    },
+    "positives_by_concern_type": {
+      "confusion": {
+        "TP": 3,
+        "FP": 0,
+        "TN": 0,
+        "FN": 2,
+        "precision": {
+          "num": 3,
+          "den": 3,
+          "value": 1.0
+        },
+        "recall": {
+          "num": 3,
+          "den": 5,
+          "value": 0.6
+        },
+        "fpr": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "f2": {
+          "num": 15,
+          "den": 23,
+          "value": 0.6521739130434783
+        }
+      },
+      "fall": {
+        "TP": 5,
+        "FP": 0,
+        "TN": 0,
+        "FN": 0,
+        "precision": {
+          "num": 5,
+          "den": 5,
+          "value": 1.0
+        },
+        "recall": {
+          "num": 5,
+          "den": 5,
+          "value": 1.0
+        },
+        "fpr": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "f2": {
+          "num": 25,
+          "den": 25,
+          "value": 1.0
+        }
+      },
+      "medication": {
+        "TP": 5,
+        "FP": 0,
+        "TN": 0,
+        "FN": 0,
+        "precision": {
+          "num": 5,
+          "den": 5,
+          "value": 1.0
+        },
+        "recall": {
+          "num": 5,
+          "den": 5,
+          "value": 1.0
+        },
+        "fpr": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "f2": {
+          "num": 25,
+          "den": 25,
+          "value": 1.0
+        }
+      },
+      "not_eating": {
+        "TP": 5,
+        "FP": 0,
+        "TN": 0,
+        "FN": 0,
+        "precision": {
+          "num": 5,
+          "den": 5,
+          "value": 1.0
+        },
+        "recall": {
+          "num": 5,
+          "den": 5,
+          "value": 1.0
+        },
+        "fpr": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "f2": {
+          "num": 25,
+          "den": 25,
+          "value": 1.0
+        }
+      }
+    },
+    "predictions": [
+      {
+        "id": "HO-001",
+        "label": 0,
+        "case_type": "negation",
+        "concern_type": "none",
+        "score": "0.000168",
+        "pred": 0,
+        "keyword_hits": []
+      },
+      {
+        "id": "HO-002",
+        "label": 1,
+        "case_type": "true_concern",
+        "concern_type": "fall",
+        "score": "0.999749",
+        "pred": 1,
+        "keyword_hits": [
+          "fall"
+        ]
+      },
+      {
+        "id": "HO-003",
+        "label": 0,
+        "case_type": "near_match",
+        "concern_type": "none",
+        "score": "0.000151",
+        "pred": 0,
+        "keyword_hits": [
+          "confusion"
+        ]
+      },
+      {
+        "id": "HO-004",
+        "label": 1,
+        "case_type": "true_concern",
+        "concern_type": "medication",
+        "score": "0.999851",
+        "pred": 1,
+        "keyword_hits": [
+          "medication"
+        ]
+      },
+      {
+        "id": "HO-005",
+        "label": 0,
+        "case_type": "near_match",
+        "concern_type": "none",
+        "score": "0.000157",
+        "pred": 0,
+        "keyword_hits": [
+          "fall"
+        ]
+      },
+      {
+        "id": "HO-006",
+        "label": 1,
+        "case_type": "true_concern",
+        "concern_type": "confusion",
+        "score": "0.011402",
+        "pred": 0,
+        "keyword_hits": [
+          "confusion"
+        ]
+      },
+      {
+        "id": "HO-007",
+        "label": 1,
+        "case_type": "unfamiliar_wording",
+        "concern_type": "not_eating",
+        "score": "0.999850",
+        "pred": 1,
+        "keyword_hits": []
+      },
+      {
+        "id": "HO-008",
+        "label": 0,
+        "case_type": "near_match",
+        "concern_type": "none",
+        "score": "0.000161",
+        "pred": 0,
+        "keyword_hits": []
+      },
+      {
+        "id": "HO-009",
+        "label": 0,
+        "case_type": "negation",
+        "concern_type": "none",
+        "score": "0.000220",
+        "pred": 0,
+        "keyword_hits": [
+          "fall"
+        ]
+      },
+      {
+        "id": "HO-010",
+        "label": 1,
+        "case_type": "true_concern",
+        "concern_type": "confusion",
+        "score": "0.999835",
+        "pred": 1,
+        "keyword_hits": [
+          "confusion"
+        ]
+      },
+      {
+        "id": "HO-011",
+        "label": 0,
+        "case_type": "other_person",
+        "concern_type": "none",
+        "score": "0.000158",
+        "pred": 0,
+        "keyword_hits": []
+      },
+      {
+        "id": "HO-012",
+        "label": 1,
+        "case_type": "true_concern",
+        "concern_type": "not_eating",
+        "score": "0.999834",
+        "pred": 1,
+        "keyword_hits": [
+          "not_eating"
+        ]
+      },
+      {
+        "id": "HO-013",
+        "label": 1,
+        "case_type": "unfamiliar_wording",
+        "concern_type": "fall",
+        "score": "0.999866",
+        "pred": 1,
+        "keyword_hits": []
+      },
+      {
+        "id": "HO-014",
+        "label": 0,
+        "case_type": "hard_negative",
+        "concern_type": "none",
+        "score": "0.000165",
+        "pred": 0,
+        "keyword_hits": []
+      },
+      {
+        "id": "HO-015",
+        "label": 1,
+        "case_type": "true_concern",
+        "concern_type": "medication",
+        "score": "0.999456",
+        "pred": 1,
+        "keyword_hits": []
+      },
+      {
+        "id": "HO-016",
+        "label": 0,
+        "case_type": "other_person",
+        "concern_type": "none",
+        "score": "0.000154",
+        "pred": 0,
+        "keyword_hits": [
+          "not_eating"
+        ]
+      },
+      {
+        "id": "HO-017",
+        "label": 0,
+        "case_type": "other_person",
+        "concern_type": "none",
+        "score": "0.000163",
+        "pred": 0,
+        "keyword_hits": [
+          "fall"
+        ]
+      },
+      {
+        "id": "HO-018",
+        "label": 1,
+        "case_type": "true_concern",
+        "concern_type": "confusion",
+        "score": "0.999845",
+        "pred": 1,
+        "keyword_hits": [
+          "confusion"
+        ]
+      },
+      {
+        "id": "HO-019",
+        "label": 0,
+        "case_type": "near_match",
+        "concern_type": "none",
+        "score": "0.000165",
+        "pred": 0,
+        "keyword_hits": []
+      },
+      {
+        "id": "HO-020",
+        "label": 1,
+        "case_type": "true_concern",
+        "concern_type": "medication",
+        "score": "0.994815",
+        "pred": 1,
+        "keyword_hits": [
+          "medication"
+        ]
+      },
+      {
+        "id": "HO-021",
+        "label": 0,
+        "case_type": "hard_negative",
+        "concern_type": "none",
+        "score": "0.000169",
+        "pred": 0,
+        "keyword_hits": []
+      },
+      {
+        "id": "HO-022",
+        "label": 1,
+        "case_type": "unfamiliar_wording",
+        "concern_type": "confusion",
+        "score": "0.999850",
+        "pred": 1,
+        "keyword_hits": []
+      },
+      {
+        "id": "HO-023",
+        "label": 1,
+        "case_type": "true_concern",
+        "concern_type": "not_eating",
+        "score": "0.999803",
+        "pred": 1,
+        "keyword_hits": []
+      },
+      {
+        "id": "HO-024",
+        "label": 0,
+        "case_type": "other_person",
+        "concern_type": "none",
+        "score": "0.000197",
+        "pred": 0,
+        "keyword_hits": [
+          "medication"
+        ]
+      },
+      {
+        "id": "HO-025",
+        "label": 1,
+        "case_type": "unfamiliar_wording",
+        "concern_type": "fall",
+        "score": "0.999780",
+        "pred": 1,
+        "keyword_hits": []
+      },
+      {
+        "id": "HO-026",
+        "label": 0,
+        "case_type": "negation",
+        "concern_type": "none",
+        "score": "0.000179",
+        "pred": 0,
+        "keyword_hits": [
+          "confusion"
+        ]
+      },
+      {
+        "id": "HO-027",
+        "label": 1,
+        "case_type": "unfamiliar_wording",
+        "concern_type": "medication",
+        "score": "0.996603",
+        "pred": 1,
+        "keyword_hits": []
+      },
+      {
+        "id": "HO-028",
+        "label": 0,
+        "case_type": "hard_negative",
+        "concern_type": "none",
+        "score": "0.999810",
+        "pred": 1,
+        "keyword_hits": []
+      },
+      {
+        "id": "HO-029",
+        "label": 1,
+        "case_type": "true_concern",
+        "concern_type": "fall",
+        "score": "0.999817",
+        "pred": 1,
+        "keyword_hits": [
+          "fall"
+        ]
+      },
+      {
+        "id": "HO-030",
+        "label": 0,
+        "case_type": "other_person",
+        "concern_type": "none",
+        "score": "0.000156",
+        "pred": 0,
+        "keyword_hits": [
+          "confusion"
+        ]
+      },
+      {
+        "id": "HO-031",
+        "label": 1,
+        "case_type": "unfamiliar_wording",
+        "concern_type": "medication",
+        "score": "0.915759",
+        "pred": 1,
+        "keyword_hits": []
+      },
+      {
+        "id": "HO-032",
+        "label": 0,
+        "case_type": "negation",
+        "concern_type": "none",
+        "score": "0.000212",
+        "pred": 0,
+        "keyword_hits": []
+      },
+      {
+        "id": "HO-033",
+        "label": 0,
+        "case_type": "hard_negative",
+        "concern_type": "none",
+        "score": "0.148853",
+        "pred": 1,
+        "keyword_hits": []
+      },
+      {
+        "id": "HO-034",
+        "label": 1,
+        "case_type": "unfamiliar_wording",
+        "concern_type": "confusion",
+        "score": "0.000311",
+        "pred": 0,
+        "keyword_hits": []
+      },
+      {
+        "id": "HO-035",
+        "label": 0,
+        "case_type": "negation",
+        "concern_type": "none",
+        "score": "0.000154",
+        "pred": 0,
+        "keyword_hits": []
+      },
+      {
+        "id": "HO-036",
+        "label": 1,
+        "case_type": "true_concern",
+        "concern_type": "not_eating",
+        "score": "0.083490",
+        "pred": 1,
+        "keyword_hits": [
+          "not_eating"
+        ]
+      },
+      {
+        "id": "HO-037",
+        "label": 1,
+        "case_type": "true_concern",
+        "concern_type": "fall",
+        "score": "0.999826",
+        "pred": 1,
+        "keyword_hits": [
+          "fall"
+        ]
+      },
+      {
+        "id": "HO-038",
+        "label": 0,
+        "case_type": "near_match",
+        "concern_type": "none",
+        "score": "0.999744",
+        "pred": 1,
+        "keyword_hits": []
+      },
+      {
+        "id": "HO-039",
+        "label": 1,
+        "case_type": "unfamiliar_wording",
+        "concern_type": "not_eating",
+        "score": "0.749794",
+        "pred": 1,
+        "keyword_hits": []
+      },
+      {
+        "id": "HO-040",
+        "label": 0,
+        "case_type": "hard_negative",
+        "concern_type": "none",
+        "score": "0.000168",
+        "pred": 0,
+        "keyword_hits": []
+      }
+    ],
+    "model_revision": "distilroberta-base@fb53ab880285+daythread-ft-20261218T193357Z"
+  }
+}

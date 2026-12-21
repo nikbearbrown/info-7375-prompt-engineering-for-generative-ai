@@ -1,0 +1,104 @@
+{
+  "run_id": "20261218T193357Z",
+  "config": {
+    "base_model": "distilbert/distilroberta-base",
+    "base_revision": "fb53ab8802853c8e4fbdbcd0529f21fc6f459b2b",
+    "seed": 7375,
+    "epochs": 4,
+    "learning_rate": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_fraction": 0.1,
+    "batch_size": 16,
+    "eval_batch_size": 64,
+    "max_length": 64,
+    "grad_clip": 1.0,
+    "log_every_steps": 5,
+    "threshold_grid": [
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95
+    ],
+    "selection": "epoch and threshold maximising development F2; ties -> fewer development false positives, then higher threshold, then earlier epoch",
+    "untrained_threshold": 0.5,
+    "train_file": "data/train.jsonl",
+    "dev_file": "data/dev.jsonl",
+    "output_dir": "models/daythread-checker"
+  },
+  "environment": {
+    "python": "3.12.13",
+    "machine": "arm64",
+    "torch": "2.15.0",
+    "transformers": "5.27.1",
+    "numpy": "2.5.5",
+    "device": "mps",
+    "deterministic_note": "CPU runs with the same seed are reproducible; MPS kernels may differ in the last decimal places between runs."
+  },
+  "data": {
+    "data/train.jsonl": "0e9226d4d80985e6e414349b3c823cdc57fa003833a8fbd0828be48fad80f568",
+    "data/dev.jsonl": "fd6c001fffc48b640093ae115bff58e5c02f0490d9068ae5cc14d24e54bfc9ce"
+  },
+  "steps": 320,
+  "steps_per_epoch": 80,
+  "selected": {
+    "model_revision": "distilroberta-base@fb53ab880285+daythread-ft-20261218T193357Z",
+    "threshold": 0.05,
+    "selected_epoch": 2,
+    "run_id": "20261218T193357Z",
+    "base_model": "distilbert/distilroberta-base",
+    "base_revision": "fb53ab8802853c8e4fbdbcd0529f21fc6f459b2b",
+    "selection_rule": "epoch and threshold maximising development F2; ties -> fewer development false positives, then higher threshold, then earlier epoch; command line: only thresholds with development FPR <= 0.15",
+    "constraint_met": true,
+    "dev_metrics_at_threshold": {
+      "TP": 159,
+      "FP": 24,
+      "TN": 136,
+      "FN": 1,
+      "precision": {
+        "num": 159,
+        "den": 183,
+        "value": 0.8688524590163934
+      },
+      "recall": {
+        "num": 159,
+        "den": 160,
+        "value": 0.99375
+      },
+      "fpr": {
+        "num": 24,
+        "den": 160,
+        "value": 0.15
+      },
+      "f2": {
+        "num": 795,
+        "den": 823,
+        "value": 0.9659781287970839
+      }
+    }
+  },
+  "process": {
+    "os_user": "adityaraj",
+    "interactive_terminal": true,
+    "argv": [
+      "--max-dev-fpr",
+      "0.15"
+    ],
+    "note": "observed by the script; who typed the command is a human statement, not verified here"
+  },
+  "duration_s": 39.3
+}

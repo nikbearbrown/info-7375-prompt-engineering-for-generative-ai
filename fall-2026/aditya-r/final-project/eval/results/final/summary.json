@@ -1,0 +1,1166 @@
+{
+  "meta": {
+    "title": "Final held-out evaluation (single run)",
+    "mode": "heldout",
+    "started_at": "2026-12-18T23:13:12Z",
+    "heldout_sha256": "89c4eb7570b8d54bb2d6ed6e59a05813604ed60c3e41a6648892a651a8b1f422",
+    "seal": "MATCH",
+    "freeze_ok": true,
+    "head": "8c9f4291a697c314336671b3b79852bbbc58013f",
+    "tracked_changes": [],
+    "command": ".venv/bin/python -B -m eval.final run --heldout ~/DayThread-sealed/heldout-v1.jsonl",
+    "private_dir": "final-eval-heldout-20261218T231312Z",
+    "stage": "workflow",
+    "protocol_errors": 0,
+    "protocol_warnings": 0,
+    "rows": 40,
+    "finished_at": "2026-12-18T23:13:18Z"
+  },
+  "acceptance": {
+    "command": ".venv/bin/python -B -m unittest discover -s tests/acceptance -t .",
+    "returncode": 0,
+    "ran": 19,
+    "result_line": "OK",
+    "skipped": 0,
+    "passed": true,
+    "tail": [
+      "----------------------------------------------------------------------",
+      "Ran 19 tests in 2.846s",
+      "",
+      "OK"
+    ]
+  },
+  "verdicts": {
+    "d4_model_only": {
+      "f2_strictly_higher": true,
+      "recall_at_least_0.85": true,
+      "fpr_at_most_0.15": true,
+      "pass": true
+    },
+    "d6_workflow": {
+      "acceptance_suite_passed": true,
+      "positives_reaching_review_at_least_17": false,
+      "negatives_reaching_review_at_most_3": true,
+      "no_silent_skips": true,
+      "no_operational_failures": true,
+      "every_negative_inspectable": true,
+      "zero_receipts_in_evaluation": true,
+      "pass_automated_parts": false,
+      "not_judged_here": "three professor cases 'with context and inspectable reasoning' (test_three_cases in the acceptance suite above); 'an actual reviewed recovery' (Aditya's demonstration, runs/demo/controlled-failure-20261218/)"
+    }
+  },
+  "sensitivity": null,
+  "model_only": {
+    "keyword": {
+      "threshold": null,
+      "overall": {
+        "TP": 10,
+        "FP": 8,
+        "TN": 12,
+        "FN": 10,
+        "precision": {
+          "num": 10,
+          "den": 18,
+          "value": 0.5555555555555556
+        },
+        "recall": {
+          "num": 10,
+          "den": 20,
+          "value": 0.5
+        },
+        "fpr": {
+          "num": 8,
+          "den": 20,
+          "value": 0.4
+        },
+        "f2": {
+          "num": 50,
+          "den": 98,
+          "value": 0.5102040816326531
+        }
+      },
+      "by_case_type": {
+        "hard_negative": {
+          "TP": 0,
+          "FP": 0,
+          "TN": 5,
+          "FN": 0,
+          "precision": {
+            "num": 0,
+            "den": 0,
+            "value": null
+          },
+          "recall": {
+            "num": 0,
+            "den": 0,
+            "value": null
+          },
+          "fpr": {
+            "num": 0,
+            "den": 5,
+            "value": 0.0
+          },
+          "f2": {
+            "num": 0,
+            "den": 0,
+            "value": null
+          }
+        },
+        "near_match": {
+          "TP": 0,
+          "FP": 2,
+          "TN": 3,
+          "FN": 0,
+          "precision": {
+            "num": 0,
+            "den": 2,
+            "value": 0.0
+          },
+          "recall": {
+            "num": 0,
+            "den": 0,
+            "value": null
+          },
+          "fpr": {
+            "num": 2,
+            "den": 5,
+            "value": 0.4
+          },
+          "f2": {
+            "num": 0,
+            "den": 2,
+            "value": 0.0
+          }
+        },
+        "negation": {
+          "TP": 0,
+          "FP": 2,
+          "TN": 3,
+          "FN": 0,
+          "precision": {
+            "num": 0,
+            "den": 2,
+            "value": 0.0
+          },
+          "recall": {
+            "num": 0,
+            "den": 0,
+            "value": null
+          },
+          "fpr": {
+            "num": 2,
+            "den": 5,
+            "value": 0.4
+          },
+          "f2": {
+            "num": 0,
+            "den": 2,
+            "value": 0.0
+          }
+        },
+        "other_person": {
+          "TP": 0,
+          "FP": 4,
+          "TN": 1,
+          "FN": 0,
+          "precision": {
+            "num": 0,
+            "den": 4,
+            "value": 0.0
+          },
+          "recall": {
+            "num": 0,
+            "den": 0,
+            "value": null
+          },
+          "fpr": {
+            "num": 4,
+            "den": 5,
+            "value": 0.8
+          },
+          "f2": {
+            "num": 0,
+            "den": 4,
+            "value": 0.0
+          }
+        },
+        "true_concern": {
+          "TP": 10,
+          "FP": 0,
+          "TN": 0,
+          "FN": 2,
+          "precision": {
+            "num": 10,
+            "den": 10,
+            "value": 1.0
+          },
+          "recall": {
+            "num": 10,
+            "den": 12,
+            "value": 0.8333333333333334
+          },
+          "fpr": {
+            "num": 0,
+            "den": 0,
+            "value": null
+          },
+          "f2": {
+            "num": 50,
+            "den": 58,
+            "value": 0.8620689655172413
+          }
+        },
+        "unfamiliar_wording": {
+          "TP": 0,
+          "FP": 0,
+          "TN": 0,
+          "FN": 8,
+          "precision": {
+            "num": 0,
+            "den": 0,
+            "value": null
+          },
+          "recall": {
+            "num": 0,
+            "den": 8,
+            "value": 0.0
+          },
+          "fpr": {
+            "num": 0,
+            "den": 0,
+            "value": null
+          },
+          "f2": {
+            "num": 0,
+            "den": 32,
+            "value": 0.0
+          }
+        }
+      },
+      "positives_by_concern_type": {
+        "confusion": {
+          "TP": 3,
+          "FP": 0,
+          "TN": 0,
+          "FN": 2,
+          "precision": {
+            "num": 3,
+            "den": 3,
+            "value": 1.0
+          },
+          "recall": {
+            "num": 3,
+            "den": 5,
+            "value": 0.6
+          },
+          "fpr": {
+            "num": 0,
+            "den": 0,
+            "value": null
+          },
+          "f2": {
+            "num": 15,
+            "den": 23,
+            "value": 0.6521739130434783
+          }
+        },
+        "fall": {
+          "TP": 3,
+          "FP": 0,
+          "TN": 0,
+          "FN": 2,
+          "precision": {
+            "num": 3,
+            "den": 3,
+            "value": 1.0
+          },
+          "recall": {
+            "num": 3,
+            "den": 5,
+            "value": 0.6
+          },
+          "fpr": {
+            "num": 0,
+            "den": 0,
+            "value": null
+          },
+          "f2": {
+            "num": 15,
+            "den": 23,
+            "value": 0.6521739130434783
+          }
+        },
+        "medication": {
+          "TP": 2,
+          "FP": 0,
+          "TN": 0,
+          "FN": 3,
+          "precision": {
+            "num": 2,
+            "den": 2,
+            "value": 1.0
+          },
+          "recall": {
+            "num": 2,
+            "den": 5,
+            "value": 0.4
+          },
+          "fpr": {
+            "num": 0,
+            "den": 0,
+            "value": null
+          },
+          "f2": {
+            "num": 10,
+            "den": 22,
+            "value": 0.45454545454545453
+          }
+        },
+        "not_eating": {
+          "TP": 2,
+          "FP": 0,
+          "TN": 0,
+          "FN": 3,
+          "precision": {
+            "num": 2,
+            "den": 2,
+            "value": 1.0
+          },
+          "recall": {
+            "num": 2,
+            "den": 5,
+            "value": 0.4
+          },
+          "fpr": {
+            "num": 0,
+            "den": 0,
+            "value": null
+          },
+          "f2": {
+            "num": 10,
+            "den": 22,
+            "value": 0.45454545454545453
+          }
+        }
+      }
+    },
+    "untrained": {
+      "threshold": 0.5,
+      "overall": {
+        "TP": 20,
+        "FP": 20,
+        "TN": 0,
+        "FN": 0,
+        "precision": {
+          "num": 20,
+          "den": 40,
+          "value": 0.5
+        },
+        "recall": {
+          "num": 20,
+          "den": 20,
+          "value": 1.0
+        },
+        "fpr": {
+          "num": 20,
+          "den": 20,
+          "value": 1.0
+        },
+        "f2": {
+          "num": 100,
+          "den": 120,
+          "value": 0.8333333333333334
+        }
+      },
+      "by_case_type": {
+        "hard_negative": {
+          "TP": 0,
+          "FP": 5,
+          "TN": 0,
+          "FN": 0,
+          "precision": {
+            "num": 0,
+            "den": 5,
+            "value": 0.0
+          },
+          "recall": {
+            "num": 0,
+            "den": 0,
+            "value": null
+          },
+          "fpr": {
+            "num": 5,
+            "den": 5,
+            "value": 1.0
+          },
+          "f2": {
+            "num": 0,
+            "den": 5,
+            "value": 0.0
+          }
+        },
+        "near_match": {
+          "TP": 0,
+          "FP": 5,
+          "TN": 0,
+          "FN": 0,
+          "precision": {
+            "num": 0,
+            "den": 5,
+            "value": 0.0
+          },
+          "recall": {
+            "num": 0,
+            "den": 0,
+            "value": null
+          },
+          "fpr": {
+            "num": 5,
+            "den": 5,
+            "value": 1.0
+          },
+          "f2": {
+            "num": 0,
+            "den": 5,
+            "value": 0.0
+          }
+        },
+        "negation": {
+          "TP": 0,
+          "FP": 5,
+          "TN": 0,
+          "FN": 0,
+          "precision": {
+            "num": 0,
+            "den": 5,
+            "value": 0.0
+          },
+          "recall": {
+            "num": 0,
+            "den": 0,
+            "value": null
+          },
+          "fpr": {
+            "num": 5,
+            "den": 5,
+            "value": 1.0
+          },
+          "f2": {
+            "num": 0,
+            "den": 5,
+            "value": 0.0
+          }
+        },
+        "other_person": {
+          "TP": 0,
+          "FP": 5,
+          "TN": 0,
+          "FN": 0,
+          "precision": {
+            "num": 0,
+            "den": 5,
+            "value": 0.0
+          },
+          "recall": {
+            "num": 0,
+            "den": 0,
+            "value": null
+          },
+          "fpr": {
+            "num": 5,
+            "den": 5,
+            "value": 1.0
+          },
+          "f2": {
+            "num": 0,
+            "den": 5,
+            "value": 0.0
+          }
+        },
+        "true_concern": {
+          "TP": 12,
+          "FP": 0,
+          "TN": 0,
+          "FN": 0,
+          "precision": {
+            "num": 12,
+            "den": 12,
+            "value": 1.0
+          },
+          "recall": {
+            "num": 12,
+            "den": 12,
+            "value": 1.0
+          },
+          "fpr": {
+            "num": 0,
+            "den": 0,
+            "value": null
+          },
+          "f2": {
+            "num": 60,
+            "den": 60,
+            "value": 1.0
+          }
+        },
+        "unfamiliar_wording": {
+          "TP": 8,
+          "FP": 0,
+          "TN": 0,
+          "FN": 0,
+          "precision": {
+            "num": 8,
+            "den": 8,
+            "value": 1.0
+          },
+          "recall": {
+            "num": 8,
+            "den": 8,
+            "value": 1.0
+          },
+          "fpr": {
+            "num": 0,
+            "den": 0,
+            "value": null
+          },
+          "f2": {
+            "num": 40,
+            "den": 40,
+            "value": 1.0
+          }
+        }
+      },
+      "positives_by_concern_type": {
+        "confusion": {
+          "TP": 5,
+          "FP": 0,
+          "TN": 0,
+          "FN": 0,
+          "precision": {
+            "num": 5,
+            "den": 5,
+            "value": 1.0
+          },
+          "recall": {
+            "num": 5,
+            "den": 5,
+            "value": 1.0
+          },
+          "fpr": {
+            "num": 0,
+            "den": 0,
+            "value": null
+          },
+          "f2": {
+            "num": 25,
+            "den": 25,
+            "value": 1.0
+          }
+        },
+        "fall": {
+          "TP": 5,
+          "FP": 0,
+          "TN": 0,
+          "FN": 0,
+          "precision": {
+            "num": 5,
+            "den": 5,
+            "value": 1.0
+          },
+          "recall": {
+            "num": 5,
+            "den": 5,
+            "value": 1.0
+          },
+          "fpr": {
+            "num": 0,
+            "den": 0,
+            "value": null
+          },
+          "f2": {
+            "num": 25,
+            "den": 25,
+            "value": 1.0
+          }
+        },
+        "medication": {
+          "TP": 5,
+          "FP": 0,
+          "TN": 0,
+          "FN": 0,
+          "precision": {
+            "num": 5,
+            "den": 5,
+            "value": 1.0
+          },
+          "recall": {
+            "num": 5,
+            "den": 5,
+            "value": 1.0
+          },
+          "fpr": {
+            "num": 0,
+            "den": 0,
+            "value": null
+          },
+          "f2": {
+            "num": 25,
+            "den": 25,
+            "value": 1.0
+          }
+        },
+        "not_eating": {
+          "TP": 5,
+          "FP": 0,
+          "TN": 0,
+          "FN": 0,
+          "precision": {
+            "num": 5,
+            "den": 5,
+            "value": 1.0
+          },
+          "recall": {
+            "num": 5,
+            "den": 5,
+            "value": 1.0
+          },
+          "fpr": {
+            "num": 0,
+            "den": 0,
+            "value": null
+          },
+          "f2": {
+            "num": 25,
+            "den": 25,
+            "value": 1.0
+          }
+        }
+      },
+      "seed": 7375
+    },
+    "finetuned": {
+      "threshold": 0.05,
+      "overall": {
+        "TP": 18,
+        "FP": 3,
+        "TN": 17,
+        "FN": 2,
+        "precision": {
+          "num": 18,
+          "den": 21,
+          "value": 0.8571428571428571
+        },
+        "recall": {
+          "num": 18,
+          "den": 20,
+          "value": 0.9
+        },
+        "fpr": {
+          "num": 3,
+          "den": 20,
+          "value": 0.15
+        },
+        "f2": {
+          "num": 90,
+          "den": 101,
+          "value": 0.8910891089108911
+        }
+      },
+      "by_case_type": {
+        "hard_negative": {
+          "TP": 0,
+          "FP": 2,
+          "TN": 3,
+          "FN": 0,
+          "precision": {
+            "num": 0,
+            "den": 2,
+            "value": 0.0
+          },
+          "recall": {
+            "num": 0,
+            "den": 0,
+            "value": null
+          },
+          "fpr": {
+            "num": 2,
+            "den": 5,
+            "value": 0.4
+          },
+          "f2": {
+            "num": 0,
+            "den": 2,
+            "value": 0.0
+          }
+        },
+        "near_match": {
+          "TP": 0,
+          "FP": 1,
+          "TN": 4,
+          "FN": 0,
+          "precision": {
+            "num": 0,
+            "den": 1,
+            "value": 0.0
+          },
+          "recall": {
+            "num": 0,
+            "den": 0,
+            "value": null
+          },
+          "fpr": {
+            "num": 1,
+            "den": 5,
+            "value": 0.2
+          },
+          "f2": {
+            "num": 0,
+            "den": 1,
+            "value": 0.0
+          }
+        },
+        "negation": {
+          "TP": 0,
+          "FP": 0,
+          "TN": 5,
+          "FN": 0,
+          "precision": {
+            "num": 0,
+            "den": 0,
+            "value": null
+          },
+          "recall": {
+            "num": 0,
+            "den": 0,
+            "value": null
+          },
+          "fpr": {
+            "num": 0,
+            "den": 5,
+            "value": 0.0
+          },
+          "f2": {
+            "num": 0,
+            "den": 0,
+            "value": null
+          }
+        },
+        "other_person": {
+          "TP": 0,
+          "FP": 0,
+          "TN": 5,
+          "FN": 0,
+          "precision": {
+            "num": 0,
+            "den": 0,
+            "value": null
+          },
+          "recall": {
+            "num": 0,
+            "den": 0,
+            "value": null
+          },
+          "fpr": {
+            "num": 0,
+            "den": 5,
+            "value": 0.0
+          },
+          "f2": {
+            "num": 0,
+            "den": 0,
+            "value": null
+          }
+        },
+        "true_concern": {
+          "TP": 11,
+          "FP": 0,
+          "TN": 0,
+          "FN": 1,
+          "precision": {
+            "num": 11,
+            "den": 11,
+            "value": 1.0
+          },
+          "recall": {
+            "num": 11,
+            "den": 12,
+            "value": 0.9166666666666666
+          },
+          "fpr": {
+            "num": 0,
+            "den": 0,
+            "value": null
+          },
+          "f2": {
+            "num": 55,
+            "den": 59,
+            "value": 0.9322033898305084
+          }
+        },
+        "unfamiliar_wording": {
+          "TP": 7,
+          "FP": 0,
+          "TN": 0,
+          "FN": 1,
+          "precision": {
+            "num": 7,
+            "den": 7,
+            "value": 1.0
+          },
+          "recall": {
+            "num": 7,
+            "den": 8,
+            "value": 0.875
+          },
+          "fpr": {
+            "num": 0,
+            "den": 0,
+            "value": null
+          },
+          "f2": {
+            "num": 35,
+            "den": 39,
+            "value": 0.8974358974358975
+          }
+        }
+      },
+      "positives_by_concern_type": {
+        "confusion": {
+          "TP": 3,
+          "FP": 0,
+          "TN": 0,
+          "FN": 2,
+          "precision": {
+            "num": 3,
+            "den": 3,
+            "value": 1.0
+          },
+          "recall": {
+            "num": 3,
+            "den": 5,
+            "value": 0.6
+          },
+          "fpr": {
+            "num": 0,
+            "den": 0,
+            "value": null
+          },
+          "f2": {
+            "num": 15,
+            "den": 23,
+            "value": 0.6521739130434783
+          }
+        },
+        "fall": {
+          "TP": 5,
+          "FP": 0,
+          "TN": 0,
+          "FN": 0,
+          "precision": {
+            "num": 5,
+            "den": 5,
+            "value": 1.0
+          },
+          "recall": {
+            "num": 5,
+            "den": 5,
+            "value": 1.0
+          },
+          "fpr": {
+            "num": 0,
+            "den": 0,
+            "value": null
+          },
+          "f2": {
+            "num": 25,
+            "den": 25,
+            "value": 1.0
+          }
+        },
+        "medication": {
+          "TP": 5,
+          "FP": 0,
+          "TN": 0,
+          "FN": 0,
+          "precision": {
+            "num": 5,
+            "den": 5,
+            "value": 1.0
+          },
+          "recall": {
+            "num": 5,
+            "den": 5,
+            "value": 1.0
+          },
+          "fpr": {
+            "num": 0,
+            "den": 0,
+            "value": null
+          },
+          "f2": {
+            "num": 25,
+            "den": 25,
+            "value": 1.0
+          }
+        },
+        "not_eating": {
+          "TP": 5,
+          "FP": 0,
+          "TN": 0,
+          "FN": 0,
+          "precision": {
+            "num": 5,
+            "den": 5,
+            "value": 1.0
+          },
+          "recall": {
+            "num": 5,
+            "den": 5,
+            "value": 1.0
+          },
+          "fpr": {
+            "num": 0,
+            "den": 0,
+            "value": null
+          },
+          "f2": {
+            "num": 25,
+            "den": 25,
+            "value": 1.0
+          }
+        }
+      },
+      "model_revision": "distilroberta-base@fb53ab880285+daythread-ft-20261218T193357Z"
+    }
+  },
+  "workflow": {
+    "model_revision": "distilroberta-base@fb53ab880285+daythread-ft-20261218T193357Z",
+    "threshold": 0.05,
+    "overall": {
+      "TP": 16,
+      "FP": 2,
+      "TN": 18,
+      "FN": 4,
+      "precision": {
+        "num": 16,
+        "den": 18,
+        "value": 0.8888888888888888
+      },
+      "recall": {
+        "num": 16,
+        "den": 20,
+        "value": 0.8
+      },
+      "fpr": {
+        "num": 2,
+        "den": 20,
+        "value": 0.1
+      },
+      "f2": {
+        "num": 80,
+        "den": 98,
+        "value": 0.8163265306122449
+      }
+    },
+    "by_case_type": {
+      "hard_negative": {
+        "TP": 0,
+        "FP": 1,
+        "TN": 4,
+        "FN": 0,
+        "precision": {
+          "num": 0,
+          "den": 1,
+          "value": 0.0
+        },
+        "recall": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "fpr": {
+          "num": 1,
+          "den": 5,
+          "value": 0.2
+        },
+        "f2": {
+          "num": 0,
+          "den": 1,
+          "value": 0.0
+        }
+      },
+      "near_match": {
+        "TP": 0,
+        "FP": 1,
+        "TN": 4,
+        "FN": 0,
+        "precision": {
+          "num": 0,
+          "den": 1,
+          "value": 0.0
+        },
+        "recall": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "fpr": {
+          "num": 1,
+          "den": 5,
+          "value": 0.2
+        },
+        "f2": {
+          "num": 0,
+          "den": 1,
+          "value": 0.0
+        }
+      },
+      "negation": {
+        "TP": 0,
+        "FP": 0,
+        "TN": 5,
+        "FN": 0,
+        "precision": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "recall": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "fpr": {
+          "num": 0,
+          "den": 5,
+          "value": 0.0
+        },
+        "f2": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        }
+      },
+      "other_person": {
+        "TP": 0,
+        "FP": 0,
+        "TN": 5,
+        "FN": 0,
+        "precision": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "recall": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "fpr": {
+          "num": 0,
+          "den": 5,
+          "value": 0.0
+        },
+        "f2": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        }
+      },
+      "true_concern": {
+        "TP": 11,
+        "FP": 0,
+        "TN": 0,
+        "FN": 1,
+        "precision": {
+          "num": 11,
+          "den": 11,
+          "value": 1.0
+        },
+        "recall": {
+          "num": 11,
+          "den": 12,
+          "value": 0.9166666666666666
+        },
+        "fpr": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "f2": {
+          "num": 55,
+          "den": 59,
+          "value": 0.9322033898305084
+        }
+      },
+      "unfamiliar_wording": {
+        "TP": 5,
+        "FP": 0,
+        "TN": 0,
+        "FN": 3,
+        "precision": {
+          "num": 5,
+          "den": 5,
+          "value": 1.0
+        },
+        "recall": {
+          "num": 5,
+          "den": 8,
+          "value": 0.625
+        },
+        "fpr": {
+          "num": 0,
+          "den": 0,
+          "value": null
+        },
+        "f2": {
+          "num": 25,
+          "den": 37,
+          "value": 0.6756756756756757
+        }
+      }
+    },
+    "outcomes_by_case_type": {
+      "hard_negative": {
+        "correct_negative": 3,
+        "false_alert": 1,
+        "rule_rescue": 1
+      },
+      "near_match": {
+        "correct_negative": 4,
+        "false_alert": 1
+      },
+      "negation": {
+        "correct_negative": 5
+      },
+      "other_person": {
+        "correct_negative": 5
+      },
+      "true_concern": {
+        "caught": 11,
+        "model_miss": 1
+      },
+      "unfamiliar_wording": {
+        "caught": 5,
+        "incorrect_suppression": 2,
+        "model_miss": 1
+      }
+    },
+    "counts": {
+      "rows": 40,
+      "correct": 34,
+      "positives_reaching_review_attributed": 16,
+      "negatives_reaching_review": 2,
+      "model_misses": 2,
+      "incorrect_suppressions": 2,
+      "attribution_failures": 0,
+      "rule_rescues": 1,
+      "false_alerts": 2,
+      "operational_failures": 0,
+      "silent_skips": 0,
+      "negatives_not_inspectable": 0,
+      "concern_type_mismatches_on_caught": 0,
+      "receipts_written": 0
+    }
+  }
+}
