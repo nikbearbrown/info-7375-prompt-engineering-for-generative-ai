@@ -70,8 +70,14 @@ Documents: 19 (packet/action-surface-map.md, packet/artifact.md, packet/audit-no
 | packet/brief.md | gates.md | `gates.md` | OK | target contains the expected text |
 | packet/brief.md | data-boundary.md | `data-boundary.md` | OK | target contains the expected text |
 | packet/data-boundary.md | REGISTER.md §1 and its corrections | `../inherited/REGISTER.md` | OK | target contains the expected text |
+| packet/data-boundary.md | D32 | `../DECISIONS.md` | OK | target contains the expected text |
+| packet/data-boundary.md | D32 | `../DECISIONS.md` | OK | target contains the expected text |
 | packet/data-boundary.md | PROVENANCE | `../data/js3-day1/PROVENANCE.md` | OK | target contains the expected text |
 | packet/data-boundary.md | FROZEN.json | `../eval/FROZEN.json` | OK | target contains the expected text |
+| packet/data-boundary.md | D32 | `../DECISIONS.md` | OK | target contains the expected text |
+| packet/data-boundary.md | D32 | `../DECISIONS.md` | OK | target contains the expected text |
+| packet/data-boundary.md | D32 | `../DECISIONS.md` | OK | target contains the expected text |
+| packet/data-boundary.md | D32 | `../DECISIONS.md` | OK | target contains the expected text |
 | packet/data-boundary.md | SOURCES.md | `../SOURCES.md` | OK | target contains the expected text |
 | packet/data-boundary.md | DECISIONS.md D31 | `../DECISIONS.md` | OK | target contains the expected text |
 | packet/data-boundary.md | js4/policy.py | `../js4/policy.py` | OK | target contains the expected text |
@@ -186,9 +192,10 @@ Documents: 19 (packet/action-surface-map.md, packet/artifact.md, packet/audit-no
 | SOURCES.md | DECISIONS.md | `DECISIONS.md` | EXISTS | target exists |
 | SOURCES.md | FRICTIONAL.md | `FRICTIONAL.md` | OK | target contains the expected text |
 | SOURCES.md | CONTRACT.md | `CONTRACT.md` | EXISTS | target exists |
+| SOURCES.md | D32 | `DECISIONS.md` | OK | target contains the expected text |
 | SOURCES.md | DECISIONS.md | `DECISIONS.md` | OK | target contains the expected text |
 | SOURCES.md | DECISIONS.md D31 | `DECISIONS.md` | OK | target contains the expected text |
 | eval/README.md | DECISIONS.md | `../DECISIONS.md` | EXISTS | target exists |
 | evidence/controlled-failure/README.md | CONTROLLED-FAILURE.md | `../../CONTROLLED-FAILURE.md` | EXISTS | target exists |
 
-Totals: EXISTS 13, EXTERNAL 1, OK 170
+Totals: EXISTS 13, EXTERNAL 1, OK 177

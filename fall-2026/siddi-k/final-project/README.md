@@ -33,7 +33,8 @@ machine, and a copy is shared through the link below.
 
 Claude computed the hash with PowerShell's `Get-FileHash -Algorithm SHA256` at 15:59:16 ET, and read the length and
 streams with `ffprobe`, from the file on Siddi's machine (last written 15:40:58 ET). Claude has not watched the
-recording and has not opened the link. To check a downloaded copy:
+recording and has not opened the link. Siddi checked that the link works (D32, 2026-12-20 20:40 ET): "I verified the google drive
+link its working". To check a downloaded copy:
 `Get-FileHash .\Final_Project_Agent.mp4 -Algorithm SHA256` should print the hash above.
 
 The brief asks for five minutes or less; this recording is 6:34. Siddi (D27, 2026-12-20 15:58 ET): "I've already

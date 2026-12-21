@@ -760,3 +760,40 @@ with SmartRecruiters' published API policy could not be established (SOURCES.md,
 documentation").*
 
 > Keep it, documented
+
+## D32 · 2026-12-20, 20:40 ET · the five (Claude) data-boundary rows confirmed; D31 unchanged; the Drive link verified
+
+*Provenance: one message from Siddi at 20:40:12 ET on 2026-12-20: typed lines, then pasted text (the confirmations).
+The typed part and the pasted part are quoted separately. On assistant help, Siddi's standing statement (2026-12-17,
+20:18:42 ET) and Siddi's FRICTIONAL.md note apply. The message does not address the missing-field placement in
+gates.md.*
+
+Typed:
+
+> My D31 decision remains unchanged. Keep the Canva postings with the documented limitation.
+>
+> I verified the google drive link its working
+>
+> Once these remaining items are resolved, I'll provide my final submission sign-off and explicit approval to push.
+
+Pasted:
+
+> a. JS3 collection — Confirmed
+>
+> I agree with classifying the collection as public data because it originated from the same publicly accessible job boards. The existing terms-of-use limitations should remain documented.
+>
+> b. Seeded controlled-failure records — Confirmed with clarification
+>
+> I agree with classifying these as synthetic experimental and audit data. My signed approvals should also be classified as personal data. Please retain the documented limitation that the seeded release file lacks its own top-level seeded label.
+>
+> c. Public key — Confirmed
+>
+> I agree with classifying my public key as personal and audit data because it identifies my signing principal. My private key and passphrase must remain outside the repository and submission.
+>
+> d. Refusal log — Confirmed
+>
+> I agree with classifying the refusal log as internal audit data. Any personally identifiable information appearing in future entries should be treated as personal data and appropriately redacted before publication.
+>
+> e. Independent review — Confirmed
+>
+> I agree with classifying the independent review as internally generated project and audit data. The existing redactions should remain in place.
