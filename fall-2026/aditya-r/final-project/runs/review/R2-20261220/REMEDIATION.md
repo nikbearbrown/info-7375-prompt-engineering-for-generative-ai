@@ -21,7 +21,7 @@ changed after it was filed.
 | R2-04 controlled failure not in the audit note | resolved | casebook entry in Chapter 15's eight items; cross-references | audit-note 9.3a; pre-mortem; artifact; transfer reflection | `0b96f7f7` |
 | R2-05 PM outcomes, PM-5 and PM-6 | resolved (2026-12-20, after Aditya's hand comparison) | PM-1..PM-10 table; PM-5 and PM-6 run as supplementary checks after R2 | audit-note 9.3b; [results.json](../../supplementary/pm5-pm6-20261220/results.json); `tests/supplementary/` | `3a4bdca1`, `0b96f7f7` |
 | R2-06 data boundary | resolved (2026-12-20, retention policy approved) | D6, D7, D12 reconciled with B5; D15 (stranger-run evidence) and D16 (Drive folder) added; consent confirmation recorded | data-boundary.md | `480d845e` |
-| R2-07 FRICTIONAL authorship | partially resolved (pending Aditya's Step 5 entries) | authorship header: every entry so far is Claude's, and "I" there means Claude | FRICTIONAL.md header | `480d845e` |
+| R2-07 FRICTIONAL authorship | resolved (2026-12-20, Aditya's retrospective entries reviewed) | authorship header: every entry so far is Claude's, and "I" there means Claude | FRICTIONAL.md header | `480d845e` |
 | R2-08 "independent" check | resolved | narrowed to "independent of the summary text"; same model and rules; fixed string | brief 3; evidence C7; README status; artifact | `fcebf4e5` |
 | R2-09 deliberate failure cases | resolved | CH-1..CH-5 table with keyword, untrained, model-only and workflow outcomes | README "Deliberate failure cases"; evidence challenges row | `fcebf4e5` |
 | R2-10 stranger-run note | resolved | facts sourced to Aditya, 2026-12-20; note narrowed at his instruction | STRANGER-RUN.md | `480d845e` |
@@ -35,8 +35,7 @@ changed after it was filed.
 - **R2-02, implementation gap:** the loop never chooses a tool and has no runtime allowlist or
   memory step. The documents now say so; the code was not changed (Aditya's restriction).
 - **R2-03:** Aditya's B2 criterion, Day 2 retrieval of a Day 1 observation, is unmet.
-- **R2-07:** Aditya's two personal FRICTIONAL entries were drafted on 2026-12-20 from his text; the
-  status stays pending until he has reviewed them.
+
 
 ## Second pass (2026-12-20)
 
@@ -62,3 +61,15 @@ changed after it was filed.
   `/base_model_files/README.md`. All 24 project files listed in `eval/FREEZE.json` match.
 
 Verification: [VERIFICATION.md](../../../VERIFICATION.md) V-18.
+
+## Final disposition (2026-12-20)
+
+R2-07 was closed on 2026-12-20. Genuine and now resolved (Aditya, 2026-12-20): "The original Frictional log documented Claude's development experience but did not adequately distinguish that from my own experience directing and evaluating the project. My two retrospective entries address this gap by documenting what I learned from the difference between model performance and workflow performance, and from the independent stranger run. I have retained the original development history because it provides evidence of how the project evolved. My retrospective reflections are identified separately. The distinction matters because my responsibility is to understand the system's behavior, evaluate its limitations and take accountability for the decisions I make."
+
+| Status | Count | Findings |
+|---|---:|---|
+| resolved | 12 | R2-01, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14 |
+| partially resolved | 1 | R2-02 (documentation corrected; the loop still has no runtime tool choice) |
+| acknowledged limitation | 1 | R2-03 (Day 2 retrieval not built; criterion unmet) |
+
+These counts were checked against the status column of [packet/audit-note.md](../../../packet/audit-note.md) 9.2.

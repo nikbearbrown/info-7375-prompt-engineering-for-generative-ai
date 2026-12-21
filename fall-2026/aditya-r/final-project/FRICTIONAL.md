@@ -4,10 +4,15 @@
 (Opus 5.5) in the development session. In those entries the template's first-person prompts ("I tried",
 "What I did (my response)", "What I understand now") mean **Claude**, not Aditya. Aditya's decisions
 appear in them only as dated quotations. The field labels are kept so the Frictional tool can read the
-log. Aditya's own entries are headed "(Aditya's account)" and are written by him. The two retrospective
-entries dated 2026-12-20 at the end of this file are his: Claude placed his first-person draft text into
-the template fields, unchanged except where marked "[Claude: …]" or "Written by Claude for attribution". They are **drafts pending his final
-review**. No earlier entry was changed.
+log.
+
+There are two kinds of entry, both kept:
+- **Historical development record:** the entries dated 2026-12-16 to 2026-12-19, written by Claude as
+  the work happened. They are evidence of how the project evolved and were not rewritten.
+- **Aditya's retrospective entries:** the two entries dated 2026-12-20 at the end, headed
+  "(Aditya's account; retrospective)". The first-person text is his. Claude placed it into the template
+  fields, adding only what is marked "[Claude: …]" or "Written by Claude for attribution". Aditya
+  reviewed both entries and committed them on 2026-12-20 (`4ee34e54`).
 
 Dated log, kept as the work happens. Entries use the course template prompts
 ([prerequisites/frictional.md](https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai/blob/5a2d1cb150531b0f9b80742d2b6d79a3cde2c57c/prerequisites/frictional.md)). Each entry says whose account
@@ -470,9 +475,9 @@ not been pushed yet, so those commits resolve only in a clone that has the branc
 
 ---
 
-## 2026-12-20 — A good model does not guarantee a good workflow (Aditya's account; retrospective; DRAFT pending Aditya's review)
+## 2026-12-20 — A good model does not guarantee a good workflow (Aditya's account; retrospective)
 
-**Date and what I was working on:** 2026-12-20 (retrospective, about the held-out evaluation run on 2026-12-18) — reading the single held-out result against my D4 and D6 criteria. Account: Aditya's, from his draft of 2026-12-20.
+**Date and what I was working on:** 2026-12-20 (retrospective, about the held-out evaluation run on 2026-12-18) — reading the single held-out result against my D4 and D6 criteria. Account: Aditya's, his text, reviewed by him on 2026-12-20.
 
 **I tried / expected:** I initially expected that if my fine-tuned model performed well enough, the overall workflow would also meet its success criteria.
 
@@ -488,9 +493,9 @@ not been pushed yet, so those commits resolve only in a clone that has the branc
 
 ---
 
-## 2026-12-20 — Reproducibility is more than passing tests (Aditya's account; retrospective; DRAFT pending Aditya's review)
+## 2026-12-20 — Reproducibility is more than passing tests (Aditya's account; retrospective)
 
-**Date and what I was working on:** 2026-12-20 (retrospective, about the stranger run on 2026-12-19 and the fixes that followed) — finding out whether someone could run DayThread on another machine. Account: Aditya's, from his draft of 2026-12-20.
+**Date and what I was working on:** 2026-12-20 (retrospective, about the stranger run on 2026-12-19 and the fixes that followed) — finding out whether someone could run DayThread on another machine. Account: Aditya's, his text, reviewed by him on 2026-12-20.
 
 **I tried / expected:** I wanted to determine whether someone could run DayThread on another machine using the documentation and packaged model I provided.
 

@@ -16,7 +16,8 @@
   Claude Code did the install and the 122 tests there (all passed). Kshitij did the controlled
   failure and the reviewed recovery in the dashboard. See [STRANGER-RUN.md](STRANGER-RUN.md).
 - **Review (2026-12-20):** a fresh-context critique (R2) found 14 problems in the packet. Aditya
-  judged all 14 genuine; what was corrected and what remains is in
+  judged all 14 genuine. Final disposition: 12 resolved, R2-02 partially resolved and R2-03 an
+  acknowledged limitation. What was corrected and what remains is in
   [runs/review/R2-20261220/REMEDIATION.md](runs/review/R2-20261220/REMEDIATION.md).
 - **Not built:** Day 2 retrieval of an exact Day 1 observation, one of Aditya's success criteria,
   and a loop that chooses tools or consults memory. See "What ran and what did not".

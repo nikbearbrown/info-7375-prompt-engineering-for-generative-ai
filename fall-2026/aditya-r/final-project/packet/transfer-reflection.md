@@ -1,6 +1,6 @@
 # 10. Transfer reflection
 
-Status: **draft, 2026-12-18; Aditya's 10.1, 10.2 and Memo B drafted 2026-12-20, pending his review.** Chapter 15 asks for the recommendation in separable parts. Memo A is
+Status: **draft 2026-12-18; Aditya's 10.1, 10.2 and Memo B added 2026-12-20 and reviewed by him.** Chapter 15 asks for the recommendation in separable parts. Memo A is
 the machine's analysis; Memo B is the person's account and decision. Claude (Opus 5.5) wrote Memo
 A below: an evidence assembly and a comparison of all four options, including doing less, against
 the chapter's criteria. **It recommends nothing.** Memo B, the reflection sections and the decision
@@ -15,7 +15,7 @@ in the stranger run ([STRANGER-RUN.md](../STRANGER-RUN.md)). Memo A's "Benefit" 
 
 ## 10.1 What I will hand to an agent more readily (Aditya)
 
-*Aditya (DRAFT pending his review, 2026-12-20):* I would delegate implementation from a clearly defined
+*Aditya (2026-12-20):* I would delegate implementation from a clearly defined
 interface, repetitive test execution, dashboard development, documentation consistency checks and
 structured evaluation reporting. DayThread showed me that AI coding agents are particularly useful
 when I can define the expected behavior and verify the resulting state independently.
@@ -46,7 +46,7 @@ Evidence Aditya may draw on (Claude's list of where the work happened, not a jud
 
 ## 10.2 What I will keep practising (Aditya)
 
-*Aditya (DRAFT pending his review, 2026-12-20):* I want to continue practising requirements
+*Aditya (2026-12-20):* I want to continue practising requirements
 definition, acceptance criteria design, evaluation methodology, failure analysis and deciding what
 evidence is sufficient to support a claim. The difference between D4 and D6 reinforced why these
 decisions require my attention. I also want to improve my ability to recognize when a technically
@@ -115,7 +115,7 @@ clients, or that its checker generalises beyond Claude-written sentences.
 
 ## 10.4 Memo B: my account and decision (Aditya)
 
-**DRAFT pending Aditya's review (2026-12-20).** Aditya's first-person reasoning, placed by Claude.
+**Reviewed by Aditya (2026-12-20).** Aditya's first-person reasoning, placed by Claude.
 Evidence references marked [Claude] were added from the record.
 
 | Part | Aditya |
