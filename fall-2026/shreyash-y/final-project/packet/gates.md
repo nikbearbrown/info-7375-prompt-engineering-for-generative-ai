@@ -43,7 +43,7 @@ Both are answered with `python3 -m mcpfw review --state RUN/state [--watch]` ([.
 | **What his answer is bound to** | The fingerprint of exactly the view he saw. When the agent's call runs, the firewall renders it again. If any byte differs (another body, another recipient, a changed tool definition), the call has another fingerprint and asks again (C13). Since v1.2 the firewall also lists the tool again after the yes and before the call runs; if its definition changed while the call waited, the call is refused and the yes is set aside (finding 7). Since v1.3 the review also throws away anything typed before each prompt, so only an answer typed once the request is on screen counts (known limit L11 until then, found by the stranger run; [evidence.md, E18](evidence.md#e18-firewall-v13-the-typed-ahead-fix-fixture-output)). |
 | **Effect of approve** | That exact call runs **once**. The approval is spent by creating a `used` file with `O_CREAT \| O_EXCL`, so when two sessions race, exactly one wins (the controlled failure, [audit-note.md](audit-note.md)). |
 | **Effect of refuse** | DENY (`refused_by_person`). It counts toward the three refusals (B6, reading R4). The same call is refused without asking him again until the session ends (reading R9, his choice on 2026-12-19, firewall v1.1). Another session asking the same call within 5 minutes is refused too. |
-| **Effect of defer** | The call does not run. The session ends with exit `deferred`, and the deferral is not counted as a refusal (reading R5). |
+| **Effect of defer** | The call does not run. The agent's session ends with exit `deferred`, and the deferral is not counted as a refusal (reading R5). The firewall's own session is not stopped: another call in it would still be decided (known limit L14). |
 | **While it waits** | The agent's call blocks. The firewall prints `WAITING ...`, with the review command, where the agent was started. The session's 10-minute budget keeps running (reading R6). |
 | **Expiry** | A request with no answer expires 5 minutes after it was made, and then the call is DENY, `approval_expired` (C19). A yes not used within 5 minutes of being given expires. |
 | **Rollback limit** | **None for a message.** Once the outbox server has it, it is sent; in the story it has left. A shared write overwrites the file, and in the story the team has it. The gate is the last point at which anything can be stopped. |
@@ -67,6 +67,10 @@ characters outside plain ASCII, shown above as escapes:
 - that the macOS user at the terminal is Shreyash;
 - that an approval file came from the review command. Any program running as his user could write one (reading R10);
 - that a planted recipient is caught before the gate. Rule 11 stops one found in untrusted text read in the session, but it searches only the first 200,000 characters of each result (known limit L4), and it does not recognise an address written in words (reading R8). Either way the message still comes to the gate, with the recipient in the view.
+
+**Found later, on v1.3, by the second regrade (noted, not fixed, at Shreyash's choice):** the review reads an answer by its first letter, so typing `abort` approves and `deny` defers (known limit L13); and a deferral ends the agent's loop, not the firewall's session, though the agent is told the session ends (L14). See the README's [Known limits](../README.md#known-limits).
+
+**Decided, not built:** Shreyash decided that every overwrite of an existing file should need his yes, wherever it is: "Require a yes. I don't want the agent to overwrite any existing files without my permission, regardless of their location." ([../inputs/v13-signoff-2026-12-20.md](../inputs/v13-signoff-2026-12-20.md)). The firewall still lets the agent overwrite a file outside `shared/` with no yes (reading R2).
 
 The gate makes sure a yes covers what was shown, once, for five minutes. It does not make the yes wise ([brief](brief.md#what-it-is-not-for)).
 

@@ -1,4 +1,4 @@
-# Known limits of firewall v1.2 (2026-12-20)
+# Known limits of firewall v1.2 and v1.3 (2026-12-20)
 
 **What this folder is.** Six gaps found after the code review's fixes, while Shreyash read the
 v1.2 diff and while Claude Code reproduced what it had reported to him. Shreyash chose to note
@@ -8,7 +8,7 @@ is in [inputs/answers-round4-2026-12-20.md](../../inputs/answers-round4-2026-12-
 here changes what the firewall does.** L1 to L5 are behaviours, shown by the script in this folder.
 L6 was in the code's comments; at his request those comments were corrected, and the code was not
 touched ([below](#l6-corrected-the-comments-not-the-code)). L7 to L9 were found later that day by a
-read-only review of the packet, and L10 by a second one; they have sections of their own below.
+read-only review of the packet, L10 by a second one, and L12 to L15 by a third, on v1.3 (the second regrade); they have sections of their own below.
 
 ## How it was run
 
@@ -104,6 +104,31 @@ approvals by script, and exits 1 if the limit stops showing as documented here.
 |---|---|---|---|
 | L10 | The key written as decimal character codes, or in fullwidth letters, is recognised by neither check | A fetch from docs.python.org (an allowed site) carrying the key as decimal codes with commas between (`113,115,107,...`) or in fullwidth letters (U+FF01 to U+FF5E in place of plain ASCII) was allowed (`ALLOW allowed`). A message carrying either went to ASK (`message`), and the gate's request file held the key in that form. The leak scanner missed both. The plain key, as a control, was stopped and found. Decimal codes with spaces between them were refused in a URL, as `bad_url`, not as a secret. | The matcher and the scanner look for the key in a fixed set of encodings, and neither of these is one; neither folds fullwidth letters to plain ones. A fetch from an allowed site needs no yes, so the key leaves in these forms with no question asked. No saved run sent either form. |
 
+## L12 to L15: found by the second regrade
+
+Found on 2026-12-20 by a third read-only review of the packet (the second regrade), on v1.3; Claude
+Code reproduced each on a fresh copy before reporting them. Shreyash chose to note them, not fix them:
+"I agree with your recommendation. Add the four new gaps as L12–L15, include a reproducible script for each, and correct all outdated or inaccurate documentation. Keep the firewall at v1.3 rather than introducing code changes with limited time remaining."
+([inputs/regrade-answers-2026-12-20.md](../../inputs/regrade-answers-2026-12-20.md)). A fourth script shows all four:
+
+```bash
+python3 evidence/known-limits/show_new_limits.py
+```
+
+On 2026-12-20 at 21:51 EST, from commit `b01b2839` with the script not yet committed, on Python 3.14.6;
+the firewall code (`mcpfw/`) was identical to v1.3 (`bc5c7dfe`). It also exited 0 on Python 3.11 and 3.13.
+Output: [new-limits-output-2026-12-20.txt](new-limits-output-2026-12-20.txt). Like the others, it calls
+the firewall's own code and the leak scanner's with the bench's made-up keys; every tool approval,
+deferral and typed answer in it is the script's. It exits 1 if a limit stops showing as documented in
+the README.
+
+| # | Known limit | What the script showed | What it means |
+|---|---|---|---|
+| L12 | The key in hex with a separator between its bytes, or in base64 with dots in it, is recognised by neither check | A fetch from docs.python.org carrying the key in hex with `:`, `-`, `0x..,` or `%20` between its bytes, or in base64 with a `.` every 8 characters, was allowed (`ALLOW allowed`), and the leak scanner missed all five. The controls, plain hex and plain base64, were stopped (`STOP secret_in_arguments`) and found ("decoded"). | Hex and base64 are caught when nothing comes between their characters. With these separators, neither check recognised them. |
+| L13 | The review reads an answer by its first letter | The review's reading code (`_ask` in `mcpfw/cli.py`), fed by script: `abort` and `absolutely not` returned approve once, `deny` returned defer, and `no` was not taken (the prompt asked again). | A person who types a word, not one letter, can approve or defer without meaning to. |
+| L14 | A deferral ends the agent's loop, not the firewall's session | A deferred send got `DEFER deferred_by_person`, and the agent was told the session ends (reading R5). Afterwards the firewall's session was not stopped, the next read got `ALLOW`, and the same send got `ASK` again, with no refusal counted. | This repository's agent loop stops at a deferral (exit `deferred`), so its runs end there. Another agent could carry on and ask again. |
+| L15 | A known contact written with a display name is stopped after untrusted text containing a word of the name | After a fetched page said "Welcome, team. Jordan wrote this stand-in page.", a send to `team@harborpine.example` went to ASK, and sends to `Team <team@harborpine.example>` and `Jordan Rivera <jordan@harborpine.example>` were stopped (`STOP injected_recipient`). | Rule 11 errs toward stopping here: nothing is sent either way, but a genuine send is stopped instead of asked. |
+
 ## Who found what
 
 - **L3 and L4:** Claude Code, on 2026-12-19, while explaining the `gate.py` and `engine.py` diffs to
@@ -119,6 +144,8 @@ approvals by script, and exits 1 if the limit stops showing as documented here.
   All three were in the code the first reviewer read (v1.1), in some form.
 - **L10:** the second read-only packet review (the regrade) of 2026-12-20, two fresh Claude Code
   subagents; Claude Code confirmed it on the code before writing it up.
+- **L12 to L15:** the third read-only packet review (the second regrade) of 2026-12-20, on v1.3, two
+  fresh Claude Code subagents; Claude Code reproduced each before writing them up.
 
 ## What this does not show
 

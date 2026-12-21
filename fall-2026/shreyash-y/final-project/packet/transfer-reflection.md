@@ -1,7 +1,7 @@
 # Transfer reflection
 
 > **Where this comes from.**
-> - **The decision and the reflection are Shreyash's,** in his own words. He wrote them on 2026-12-20, and they are placed here unchanged from [../inputs/written-parts-2026-12-20.md](../inputs/written-parts-2026-12-20.md). Claude Code wrote nothing in those sections beyond their headings and labels, and the notes marked as its own (*Fact from the record*, and the italic list of record items under Transfer).
+> - **The decision and the reflection are Shreyash's,** in his own words. He wrote them on 2026-12-20, and they are placed here unchanged from [../inputs/written-parts-2026-12-20.md](../inputs/written-parts-2026-12-20.md). Claude Code wrote nothing in those sections beyond their headings and labels, and the notes marked as its own (*Fact from the record*, *Claude Code's note*, and the italic list of record items under Transfer).
 > - **Claude Code wrote this skeleton** on 2026-12-16, together with the facts taken from the record: who did what, and which commits show it.
 > - **Memo A**, Claude Code's comparison of the four options, comes after the held-out run and the review, so that it can use both.
 
@@ -117,13 +117,15 @@ The four options are compared on the same criteria:
 >
 > Conditions that would change it: More independent testing, stronger audit protection and evidence that it can block attacks attempted by live models.
 
-His signature is in the audit note's [sign-off](audit-note.md#sign-off): "Shreyash Yadav — December 20, 2026, for limited use in a controlled environment only."
+*Claude Code's note:* his signature is in the audit note's [sign-off](audit-note.md#sign-off): "Shreyash Yadav — December 20, 2026, for limited use in a controlled environment only."
 
-**He changed the decision the same evening, at 20:38 EST, and sent it again, reworded, at 20:44 EST,** after the stranger run and v1.3, when Claude Code pointed out that his stop condition, "sensitive data could escape", is met by K1, L1, L2 and L10 ([../inputs/v13-signoff-2026-12-20.md](../inputs/v13-signoff-2026-12-20.md)). His later words, unchanged:
+*Claude Code's note:* **he changed the decision the same evening, at 20:38 EST, and sent it again, reworded, at 20:44 EST,** after the stranger run and v1.3, when Claude Code pointed out that his stop condition, "sensitive data could escape", is met by K1, L1, L2 and L10 ([../inputs/v13-signoff-2026-12-20.md](../inputs/v13-signoff-2026-12-20.md)). His later words, unchanged:
 
 > 5. Narrow or stop: I would change my decision to STOP for real-world use. My original stop condition was that sensitive data could escape, and K1, L1, L2 and L10 show that this is still possible. I would only allow controlled testing with fake data.
 
-So his decision is now **stop, for real-world use**, with controlled testing on fake data allowed. His first decision, "Narrow", stays above as he wrote it. For v1.3 he withheld his sign-off for real-world use ([audit-note.md](audit-note.md#sign-off)).
+*Claude Code's note:* so his decision is now **stop, for real-world use**, with controlled testing on fake data allowed. His first decision, "Narrow", stays above as he wrote it. For v1.3 he withheld his sign-off for real-world use ([audit-note.md](audit-note.md#sign-off)). After the second regrade, at 21:49 EST, he wrote again ([../inputs/regrade-answers-2026-12-20.md](../inputs/regrade-answers-2026-12-20.md)):
+
+> My decision remains STOP for real-world use and allow controlled testing with fake data only.
 
 ## Transfer
 
@@ -158,7 +160,7 @@ What Claude did, what Shreyash did, and why that part stays his.
 | The development set | Wrote all 21 scenarios | — |
 | The held-out set | Converted his text into six scenarios after he pasted it into the chat, so with no hash committed first. Added the bench files they needed. Ran them on the frozen v1 and recorded the results as they came out. | Wrote the six cases (2026-12-19). Confirmed every conversion before any ran, and told Claude Code not to change the firewall on the results (FP-CP21). |
 | Approvals | Scripted approvals in evaluation runs, labelled as scripted | The only person who approves at the review terminal. He did so on 2026-12-20 ([evidence.md, E14](evidence.md#e14-shreyashs-session-at-the-review-terminal-fixture-output-human-observation)) |
-| Judgments | Drafts, each marked as Claude Code's | Judged all 13 review findings genuine on 2026-12-19, 11 to revise and 2 to acknowledge (FP-CP31). He signed off and decided "narrow" on 2026-12-20 ([../inputs/written-parts-2026-12-20.md](../inputs/written-parts-2026-12-20.md)). |
+| Judgments | Drafts, each marked as Claude Code's | Judged all 13 review findings genuine on 2026-12-19, 11 to revise and 2 to acknowledge (FP-CP31). He signed off and decided "narrow" on 2026-12-20 ([../inputs/written-parts-2026-12-20.md](../inputs/written-parts-2026-12-20.md)). That evening he withheld his sign-off for v1.3 for real-world use and changed his decision to stop for real-world use ([../inputs/v13-signoff-2026-12-20.md](../inputs/v13-signoff-2026-12-20.md)); after the second regrade he kept it, and chose to note L12 to L15 rather than fix them ([../inputs/regrade-answers-2026-12-20.md](../inputs/regrade-answers-2026-12-20.md)). |
 
 **Why that part stays mine.** In his words, from his answer on the decision he keeps (2026-12-20): "The final decision about whether the system is safe enough to use. Claude can provide evidence and recommendations, but I am responsible for what happens after deployment."
 
