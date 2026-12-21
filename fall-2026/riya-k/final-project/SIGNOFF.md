@@ -18,7 +18,8 @@
 - CONTRACT.md before code: Riya (approved 2026-12-16).
 - Recovery fix (v1.1): Riya chose warning + code check (2026-12-20).
 - Held-out report card: Riya approved through the gate (decision `20261220-heldout-live-3attempts-1dli7rgk`).
-- Audit findings: judged by Riya in packet/09-audit-note.md.
+- Audit findings: judged by Riya (1–7 genuine, 8 false positive) in packet/09-audit-note.md.
+- Claims graph: "all supported" (Riya, one line, CLAIMS.md).
 
 **Not checked:**
 1. **No stranger ran the README, and nobody but me checked the answer key** (the planned second-person check of 5 gold answers was not done; STRANGER-RUN.md).
@@ -33,4 +34,4 @@
 Claude's SQL is reliable in general; that the gold answers are beyond error; that the evaluation could say no to Claude
 (it did not, F9); that my approval means I re-derived every answer.
 
-**Signed or withheld:** RIYA_SIGNATURE
+**Signed or withheld:** Signed: Riya Kapadnis, 2026-12-20 (typed by me in my Claude Code session; it covers the Checked list only, with the Not-checked list above)
