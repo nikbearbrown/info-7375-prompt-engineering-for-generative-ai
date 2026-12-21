@@ -4,7 +4,9 @@
 >
 > **Status:** draft, before any code.
 
-The **permission policy is enforced in code**: every read, write and network call goes through one `Policy` check first, adapted from JS5's `jsagent/policy.py`. A refused action raises an error before anything is read, written or sent, and the refusal is recorded.
+The **permission policy is enforced in code**: the run's reads, its writes to `runs/<id>/` and every network call go through one `Policy` check first, adapted from JS5's `jsagent/policy.py`. A refused action raises an error before anything is read, written or sent, and the refusal is recorded.
+
+**Not every write goes through it** (found by the review, #7; updated Dec 20). The model client also writes each live answer to `replay/<kind>/` and the running cost to `spend.json`, with no policy check, and `gates.py` writes each run's `state.json` inside `runs/<id>/` without one. `replay/` and `spend.json` are in `.gitignore`, so an answer from a real bill isn't picked up by `git add`; the saved answers already in the repo stay tracked.
 
 | Action | Capability (can it?) | Authority (who allows it?) | Effect | Reversible? |
 |---|---|---|---|---|
@@ -16,6 +18,7 @@ The **permission policy is enforced in code**: every read, write and network cal
 | Decide the next step after a failed check | yes, **fixed rules in code** (C1, C2) | Hemanth's rules | changes the run's path only | yes |
 | Calculate (`lookup_rates`, `compare`) | yes | **Gate 2 approval** required | none | yes |
 | Write records | yes, **only inside `runs/<id>/`** | the code | local files | yes: delete the folder |
+| Save a live answer and its cost | yes: `replay/<kind>/` and `spend.json`, **not policy-checked** (review #7) | the code | local files, gitignored | yes: delete the files |
 | Delete the bill | yes | the code, after the answer or after 12 hours deferred | the bill file is removed | no (intended) |
 | Network | **only the Anthropic API host**; every other host is refused | the policy | — | — |
 | **Switch supplier, sign up, contact a utility or supplier** | **no: the capability does not exist** | — | — | — |
@@ -32,7 +35,7 @@ The **permission policy is enforced in code**: every read, write and network cal
 
 Hemanth's never-list is "never decide to switch on behalf of user, never leak bills, account numbers and address, and never switch directly", plus never picking an offer. It's enforced in two ways:
 - by **absence**: there's no switching, contact or email code at all;
-- by the **policy**: one allowed network host, writes only to `runs/<id>/`, masking before Gate 1.
+- by the **policy**: one allowed network host, the run's writes only to `runs/<id>/` (the two model-client writes above are the exception), masking before Gate 1.
 
 A test checks each one.
 

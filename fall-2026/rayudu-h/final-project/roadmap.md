@@ -83,7 +83,7 @@ D5–D9 were moved from Thursday to tonight. Gate-first means no code until they
 
 1. **Replay mode.** Every live model answer is saved as a dated file in `replay/`. Tests, the stranger run and the grader use those, so no API key is needed. Only `--live` calls the API.
 2. **Independent answer keys.** The bill generator works out each answer with a different method from the calculator: day by day, not in price segments. A sample of at least 10 is also checked by hand. The honest limit is still written down: synthetic bills share our assumptions about layout and day counting.
-3. **The evaluation run doesn't fake a person.** It uses a gate setting called "accept as read" that works only in evaluation mode, is refused by the web app (enforced by the policy), and is named in every score. The scores measure reading without human fixes.
+3. **The evaluation run doesn't fake a person.** It uses a gate setting called "accept as read" that works only in evaluation mode, is refused outside evaluation mode, so the web page can't use it either (enforced by the policy), and is named in every score. The scores measure reading without human fixes.
 4. **The quote check proves less than it seems.** It shows a quote is in the OCR text, not that the OCR read the bill correctly. The arithmetic check and the person at the gate catch misreads. This is written into the premortem.
 5. **Time and cost are measured** for every bill: seconds to the answer and model cost, set against the film's "under a minute".
 6. **System requirements** go in the README: Tesseract and poppler (`brew install tesseract poppler`). PDFs with their own text still work without OCR.
