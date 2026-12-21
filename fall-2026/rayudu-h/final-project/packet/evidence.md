@@ -15,7 +15,8 @@ Times are CST (Fair Rate's machine) on Dec 19–20, 2026. Where a finding is Cla
 
 | Command | When | Observed | Record |
 |---|---|---|---|
-| `python -m pytest -q` | Dec 20, ~14:52 | `44 passed`. The clean clone at 14:34, before the step 4 test was added, showed `43 passed`. | [`../tests/test_fairrate.py`](../tests/test_fairrate.py) |
+| `python -m pytest -q` | Dec 20, 16:16 | `47 passed`, after the closed-window fix added 3 tests. Earlier the same day: `44 passed` (~14:52), and the clean clone at 14:34, before the step 4 test was added, showed `43 passed`. | [`../tests/test_fairrate.py`](../tests/test_fairrate.py) |
+| `python -m fairrate eval --set practice` and `eval --set test --again` (replay, scratch copy) | Dec 20, 16:16–16:18, after the closed-window fix | Practice 148/150, test 49/50, 0 wrong dollar amounts, $0.0000; the seal still matches. Same as before the fix. | FRICTIONAL-NOTES row "Closed-window bill delete" |
 | `python -m fairrate verify-seal` | Dec 20, 14:32 (clean clone) | `all files match the seal` | [`../evals/clean-clone-20261220.log`](../evals/clean-clone-20261220.log) |
 | Answer keys against the calculator, all bills that end "done" (`test_answer_keys_agree_with_the_calculator_on_every_bill`) | Dec 19, ~20:04, and every test run since | 182 bills, 0 mismatches. One fix came before this: P008's key was off by a cent ($120.295 should round to $120.30); fixed with exact fractions. | test file, FRICTIONAL-NOTES row "~20:04" |
 | OCR lighting fix, measured on the **75 practice photos only** | Dec 19, ~20:16 | kWh and charge read exactly: 56/75 before, **71/75** after. Masking leaks: 3 before, **0** after. | FRICTIONAL-NOTES row "~20:16" |
@@ -74,14 +75,14 @@ Claude's reading of the code (Claude Code, Dec 20), with the test that backs eac
 
 | Claim | Where it's enforced | Test |
 |---|---|---|
-| Nothing is sent to Claude unless a person approved that exact masked text | `fairrate/controller.py:148–164` (Gate 1, then `a1.require` before each call); `fairrate/gates.py:51–55` | `test_gate1_refusal_sends_nothing`, `test_only_masked_text_is_sent`, `test_gate1_change_one_character_after_approval_is_refused` |
-| Gate 2 approves exactly what the person saw; any fix cancels the approval | `controller.py:195–220` (`a2.require` before the math) | `test_gate2_change_one_number_after_approval_is_refused`, `test_fix_at_gate2_rechecks_and_needs_a_new_approval` |
-| Fixed rules choose the next step, not the model | `fairrate/checks.py:153` (`decide`), called at `controller.py:178` | `test_rules_map_each_check_to_hemanths_action` and related tests |
-| Budgets: 4 calls, 2 redrafts, 60 s outside the gates, 13 steps | `controller.py:23, 73–79, 91–93, 239–247` | `test_time_budget_stops_the_run` |
+| Nothing is sent to Claude unless a person approved that exact masked text | `fairrate/controller.py:160–176` (Gate 1, then `a1.require` before each call); `fairrate/gates.py:51–55` | `test_gate1_refusal_sends_nothing`, `test_only_masked_text_is_sent`, `test_gate1_change_one_character_after_approval_is_refused` |
+| Gate 2 approves exactly what the person saw; any fix cancels the approval | `controller.py:207–232` (`a2.require` before the math) | `test_gate2_change_one_number_after_approval_is_refused`, `test_fix_at_gate2_rechecks_and_needs_a_new_approval` |
+| Fixed rules choose the next step, not the model | `fairrate/checks.py:153` (`decide`), called at `controller.py:190` | `test_rules_map_each_check_to_hemanths_action` and related tests |
+| Budgets: 4 calls, 2 redrafts, 60 s outside the gates, 13 steps | `controller.py:24, 75–81, 98–100, 251–259` | `test_time_budget_stops_the_run` |
 | A run may write only inside `runs/<id>/` and connect only to `api.anthropic.com` | `fairrate/policy.py:13, 40–55`; `fairrate/model.py:123` | `test_policy_refuses_writes_outside_the_run_and_other_hosts` |
-| No number in the wording that the calculator didn't produce | `fairrate/explain.py:24` (`verify_numbers`); `controller.py:236–252` | `test_invented_number_is_redrafted_then_template`, `test_minus_sign_before_a_dollar_amount_is_rejected` |
+| No number in the wording that the calculator didn't produce | `fairrate/explain.py:24` (`verify_numbers`); `controller.py:248–264` | `test_invented_number_is_redrafted_then_template`, `test_minus_sign_before_a_dollar_amount_is_rejected` |
 | $15 spending cap | `model.py:115–116`; the ledger is `spend.json` | (not tested on its own) |
-| The copy of the bill is deleted after the run | `controller.py:129–131` | (CF1 and P150 records: no bill file left) |
+| The copy of the bill is deleted after the run, including when the person closes the window or presses Ctrl-C at a gate (fixed Dec 20, 16:16: before that, closing the window left the copy; found in check 6) | `controller.py:86–96, 129–143`; `fairrate/cli.py:75–87` (`stop_on_hangup`) | `test_closing_the_terminal_at_gate1_deletes_the_bill_copy` (a real hang-up in a pseudo-terminal; fails on the old code), `test_ctrl_c_at_gate1_ends_stopped_and_deletes_the_bill_copy`, `test_lost_input_at_gate2_ends_stopped_and_deletes_the_bill_copy`. Not covered: a forced kill (`kill -9`), a crash from a bug, or the computer losing power. |
 
 ## 5. Claims and who answers for them
 

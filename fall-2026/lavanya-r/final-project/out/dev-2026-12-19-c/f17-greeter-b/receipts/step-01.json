@@ -1,0 +1,36 @@
+{
+  "step": {
+    "id": 1,
+    "readme_line": 12,
+    "text": "cp config/greeter.example.json config/greeter.json",
+    "command": "cp config/greeter.example.json config/greeter.json",
+    "promised_output": null,
+    "independent": false
+  },
+  "status": "ran",
+  "verdict": {
+    "label": "pass",
+    "reason": "exit code 0, promised output present or none promised, no warning signal",
+    "evidence": {
+      "readme_line": 12,
+      "command": "cp config/greeter.example.json config/greeter.json",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    "ran": true,
+    "claude_original": null,
+    "override_signal": null
+  },
+  "receipt": {
+    "command": "cp config/greeter.example.json config/greeter.json",
+    "readme_line": 12,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "duration_s": 0.05,
+    "timed_out": false,
+    "output_truncated": false
+  },
+  "claude_attempts": [],
+  "files_when_failed": null
+}

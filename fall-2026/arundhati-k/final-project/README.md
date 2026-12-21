@@ -15,6 +15,19 @@ recheck and a G9 signed approval gate. How and why, in my words: [packet/brief.m
 > README written by Claude Code 2026-12-19 from the commits and run records listed below. The packet documents,
 > labels, predictions, rules and decisions are mine (see SOURCES.md for who wrote what).
 
+## Where the agentic parts live
+
+*Code inspection by Claude Code, 2026-12-20, at `61ba9584`. The demo recording shows the loop, the tools and the gate.*
+
+| Part | Where (file:line) | What it does |
+|---|---|---|
+| **Loop** | `run.py:101` `cmd_propose` | observe (seeded or live postings) → filter and triage → `check_sponsor` per employer → build a fingerprinted proposal → write the review sheet, then stop |
+| **Budget** | `finalagent/sponsor_tool.py:27` (`LOOKUP_BUDGET = 25`), `:125` `check_all`; `jsagent4/collect.py:26` `Budget` (`run.py:96`: one request per board, 3 max) | past the budget an employer is marked `not checked (budget)`, never guessed; a request over the limit raises before it is sent |
+| **Tools + permission policy** | `finalagent/policy.py:15` `TOOLS` (4 tools, read/write limits, `send` false for all), `:44` `require` | `require` is enforced only inside `check_sponsor` (`sponsor_tool.py:67`, `:69`) — reviewer finding #2, see Known limits |
+| **State** | `out/proposals/<fp8>.json` and `.md`; `approvals/approvals.jsonl` (signed, `finalagent/approvals.py:45`); `out/acts/`; `data/raw/` snapshots | each run is written to disk; approvals are bound to the proposal's fingerprint and expire |
+| **Stop condition** | `sponsor_tool.py:125` and `run.py:101` | the loop ends when the posting list ends or the lookup budget is used up — no model decides it is done (there is no model in the loop) |
+| **Human gate** | `run.py:126` `cmd_decide` (real terminal + typed fingerprint prefix); `finalagent/agent.py:60` `authorize` (G9 signed approval, G8 sponsor recheck); `jsagent5/gate.py:164` (G1–G7) | approve / refuse / defer by me only, bound to the fingerprint of the sheet I saw; `act` prints URLs for me to open and sends nothing |
+
 ## Toolchain
 
 - Python 3 standard library only — no `pip install`. Tested on **Python 3.15.2** and on macOS's **/usr/bin/python3 3.9.6**.

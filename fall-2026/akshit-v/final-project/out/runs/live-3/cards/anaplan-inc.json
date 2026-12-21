@@ -1,0 +1,110 @@
+{
+ "company": "ANAPLAN INC",
+ "verdict": "NETWORK",
+ "rule": 4,
+ "why": "recent H-1B filing; nothing qualifying open",
+ "warning": "A past filing shows this employer filed for a role on a given date; a live posting shows a job was open when fetched. Neither means it will sponsor or hire you now.",
+ "website": "anaplan.com",
+ "recent_h1b_filings": [
+  {
+   "CASE_NUMBER": "I-200-26239-199339",
+   "VISA_CLASS": "H-1B",
+   "CASE_STATUS": "Certified",
+   "DECISION_DATE": "2026-09-03",
+   "JOB_TITLE": "Solution Implementation Manager",
+   "EMPLOYER_NAME": "Anaplan, Inc.",
+   "WORKSITE_CITY": "Lynnwood",
+   "WORKSITE_STATE": "WA"
+  },
+  {
+   "CASE_NUMBER": "I-200-26233-186266",
+   "VISA_CLASS": "H-1B",
+   "CASE_STATUS": "Certified",
+   "DECISION_DATE": "2026-08-28",
+   "JOB_TITLE": "Senior Manager, Software Development",
+   "EMPLOYER_NAME": "Anaplan, Inc.",
+   "WORKSITE_CITY": "San Francisco",
+   "WORKSITE_STATE": "CA"
+  },
+  {
+   "CASE_NUMBER": "I-200-26223-161710",
+   "VISA_CLASS": "H-1B",
+   "CASE_STATUS": "Certified",
+   "DECISION_DATE": "2026-08-18",
+   "JOB_TITLE": "Senior Director, Enterprise Applications",
+   "EMPLOYER_NAME": "Anaplan, Inc.",
+   "WORKSITE_CITY": "FRISCO",
+   "WORKSITE_STATE": "TX"
+  },
+  {
+   "CASE_NUMBER": "I-200-26203-118686",
+   "VISA_CLASS": "H-1B",
+   "CASE_STATUS": "Certified",
+   "DECISION_DATE": "2026-07-29",
+   "JOB_TITLE": "Workforce Strategy & Transformation Director",
+   "EMPLOYER_NAME": "Anaplan, Inc.",
+   "WORKSITE_CITY": "Hudson Falls",
+   "WORKSITE_STATE": "NY"
+  }
+ ],
+ "recent_filing_count": 4,
+ "lca_window": {
+  "newest_decision_date": "2026-09-30",
+  "from": "2026-06-30"
+ },
+ "h_entry": "Business Intelligence Engineer",
+ "boards": [
+  {
+   "board_url": "https://boards.greenhouse.io/anaplan",
+   "ats": "greenhouse",
+   "slug": "anaplan",
+   "decision": "approve",
+   "decision_valid": true,
+   "why_invalid": "",
+   "evidence_sha256": "34a5473b6a8c9020c7e4e991f221b7f7827f9b6a4ac12522d15ecfa3aaf122fb",
+   "api_company_name": "Anaplan",
+   "from_llm_alias": false
+  }
+ ],
+ "board_status": "approved",
+ "postings": [
+  {
+   "title": "Workday HCM Business Analyst",
+   "location": "Gurugram, India",
+   "url": "https://job-boards.greenhouse.io/anaplan/jobs/8509598002",
+   "board_url": "https://boards.greenhouse.io/anaplan",
+   "qualifies": false,
+   "title_rule": "title rule",
+   "years_rule": {
+    "ok": false,
+    "quote": "5 – 7 years"
+   },
+   "location_rule": "excluded location 'india'",
+   "exclusion_rule": {
+    "excluded": false,
+    "quote": null
+   },
+   "text_excerpt": "At Anaplan, we are a team of innovators focused on optimizing business decision-making through our leading AI-infused scenario planning and analysis platform so our customers can outpace their competition and the market.\nWhat unites Anaplanners across teams and geographies is our collective commitment to our customers’ success and to our Winning Culture.\nOur customers rank among the who’s who in the Fortune 50. Coca-Cola, LinkedIn, Adobe, LVMH and Bayer are just a few of the 2,400+ global companies who rely on our best-in-class platform.\n Our Winning Culture is the engine that drives our teams"
+  }
+ ],
+ "postings_on_approved_boards": 124,
+ "manual_check": null,
+ "funding": {
+  "company": "ANAPLAN INC",
+  "search_url": "https://efts.sec.gov/LATEST/search-index?q=%22Anaplan%22&forms=D",
+  "search_status": 200,
+  "search_file": "raw/sec/anaplan-inc/search.body",
+  "found": true,
+  "file_date": "2017-12-06",
+  "amount": {
+   "field": "totalAmountSold",
+   "value": "59999962"
+  },
+  "cik": "0001540755",
+  "adsh": "0001540755-17-000002",
+  "display_name": "Anaplan, Inc.  (CIK 0001540755)",
+  "doc_url": "https://www.sec.gov/Archives/edgar/data/1540755/000154075517000002/primary_doc.xml",
+  "doc_status": 200,
+  "doc_file": "raw/sec/anaplan-inc/primary_doc.body"
+ }
+}

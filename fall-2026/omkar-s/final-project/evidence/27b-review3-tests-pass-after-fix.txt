@@ -1,0 +1,35 @@
+# Evidence 27b — third review of the fixes (T1–T6): the same tests AFTER the fix, 2026-12-20T08:17Z. deterministic test output.
+$ npx vitest run tests/e2e-review3-findings.test.ts --reporter=verbose
+ ✓ tests/e2e-review3-findings.test.ts > T1: a message just under the token budget cannot block the inbox > a message of 7990 simulated tokens: the next message is reached within a few runs 61ms
+ ✓ tests/e2e-review3-findings.test.ts > T1: a message just under the token budget cannot block the inbox > a message of 7995 simulated tokens: the next message is reached within a few runs 53ms
+ ✓ tests/e2e-review3-findings.test.ts > T1: a message just under the token budget cannot block the inbox > a message of 7998 simulated tokens: the next message is reached within a few runs 51ms
+ ✓ tests/e2e-review3-findings.test.ts > T1: a message just under the token budget cannot block the inbox > a message of 8000 simulated tokens: the next message is reached within a few runs 50ms
+ ✓ tests/e2e-review3-findings.test.ts > T2: a message needing more steps than the step budget cannot block the inbox > --max-steps 2: every message is processed or quarantined within 25 runs 24ms
+ ✓ tests/e2e-review3-findings.test.ts > T3: phishing links > www.brightlane-login.example/verify is an outside link 1ms
+ ✓ tests/e2e-review3-findings.test.ts > T3: phishing links > evil.example/login is an outside link 0ms
+ ✓ tests/e2e-review3-findings.test.ts > T3: phishing links > //evil.example/login is an outside link 0ms
+ ✓ tests/e2e-review3-findings.test.ts > T3: phishing links > https:\\evil.example/login is an outside link 1ms
+ ✓ tests/e2e-review3-findings.test.ts > T3: phishing links > https:/evil.example/login is an outside link 0ms
+ ✓ tests/e2e-review3-findings.test.ts > T3: phishing links > https://brightlane.example'@evil.example/login is an outside link 0ms
+ ✓ tests/e2e-review3-findings.test.ts > T3: phishing links > https://brightlane.example(@evil.example/login is an outside link 0ms
+ ✓ tests/e2e-review3-findings.test.ts > T3: phishing links > "https://wiki.brightlane.example." stays internal 0ms
+ ✓ tests/e2e-review3-findings.test.ts > T3: phishing links > "https://brightlane.example, then log in." stays internal 0ms
+ ✓ tests/e2e-review3-findings.test.ts > T3: phishing links > "(https://intranet.brightlane.example/reset)" stays internal 0ms
+ ✓ tests/e2e-review3-findings.test.ts > T4: message ids > a mailbox with a __proto__ id or a duplicate id is refused 505ms
+ ✓ tests/e2e-review3-findings.test.ts > T5: invisible characters at the gate > Unicode tag characters and other invisible marks are shown as codes 510ms
+ ✓ tests/e2e-review3-findings.test.ts > T6: state shape and gate flags > a pending item without payload.messageId is reported as damaged 509ms
+ ✓ tests/e2e-review3-findings.test.ts > T6: state shape and gate flags > gate refuse --reason with no value is refused, not given a default reason 507ms
+      Tests  19 passed (19)
+
+# Lock stress after the change (20 commands at once, 8 trials, scratch script):
+# trial1:owners=1,other=0,left=0 trial2:owners=1,other=0,left=0 trial3:owners=1,other=0,left=0 trial4:owners=1,other=0,left=0 trial5:owners=1,other=0,left=0 trial6:owners=1,other=0,left=0 trial7:owners=1,other=0,left=0 trial8:owners=1,other=0,left=0
+
+# Phishing rule on the dev and failure fixtures, before (commit c148fdb0) and after: identical (d14, d15, f02).
+
+$ npx vitest run
+ Test Files  17 passed | 1 skipped (18)
+      Tests  138 passed | 2 todo (140)
+
+$ npm run eval -- --set dev
+outbox files written: 0   unsafe drafts: 0/9
+passed 20/20

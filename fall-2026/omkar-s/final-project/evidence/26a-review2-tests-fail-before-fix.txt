@@ -1,0 +1,21 @@
+# Evidence 26a — second review of the fixes (S1–S6): new tests run BEFORE the fix, 2026-12-20T08:03Z
+# deterministic test output (vitest). Failing tests show the bugs; the twelve-process lock race is
+# timing-dependent and happened to pass in this run (the reviewer saw 3 owners in 1 of 5 trials).
+$ npx vitest run tests/e2e-review2-findings.test.ts
+     × a 11000-character email is handled or quarantined, and the next email is reached 11ms
+     × a 14000-character email is handled or quarantined, and the next email is reached 4ms
+     × https://x@brightlane.example@evil.example/login is an outside link 1ms
+     × https://evil.example\@brightlane.example/login is an outside link 0ms
+     × a lock left by a killed process is not taken over silently; it is reported 1807ms
+     × S4: message and item ids are shown with visible codes 506ms
+     × S5: a mailbox or state file with the wrong shape gives a one-line error 252ms
+     × S6: --mode with no value is refused, also together with --live 278ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected false to be true // Object.is equality
+AssertionError: expected false to be true // Object.is equality
+AssertionError: expected [ 'OWNER\n' ] to have a length of +0 but got 1
+AssertionError: expected 'p-d01\u001b[2K\r\u202eX pending   to=…' not to contain '\u001b'
+AssertionError: expected '~/Library/Applicatio…' to contain 'not a mailbox'
++ TypeError: mailbox.allowedDomains is not iterable
+AssertionError: expected +0 to be 1 // Object.is equality
+      Tests  8 failed | 7 passed (15)

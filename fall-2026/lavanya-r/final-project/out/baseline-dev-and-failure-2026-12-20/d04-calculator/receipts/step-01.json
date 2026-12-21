@@ -1,0 +1,24 @@
+{
+  "step": {
+    "id": 1,
+    "readme_line": 12,
+    "text": "python calculate.py 2 3",
+    "command": "python calculate.py 2 3",
+    "promised_output": null,
+    "independent": false
+  },
+  "status": "ran",
+  "verdict": {
+    "label": "fail"
+  },
+  "receipt": {
+    "command": "python calculate.py 2 3",
+    "readme_line": 12,
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "python: can't open file '/work/calculate.py': [Errno 2] No such file or directory\n",
+    "duration_s": 0.06,
+    "timed_out": false,
+    "output_truncated": false
+  }
+}

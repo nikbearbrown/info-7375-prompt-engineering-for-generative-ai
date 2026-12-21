@@ -1,0 +1,11 @@
+Fresh-clone check by Claude, 2026-12-17 (code inspection + test output; not a stranger run).
+
+What: a sparse, depth-1 clone of the local course repo at commit 318041a2 into a scratch folder,
+then the README's test command from fall-2026/lavanya-r/final-project:
+  python3 -m unittest discover -s tests -t .
+Result: Ran 103 tests ... OK. No readme-checker containers left afterwards (docker ps count 0).
+Also ran: python3 -m checker --help (prints the five subcommands) and
+python3 -m checker.score eval/answer-key.json out (refuses: answer key not complete, as designed).
+
+Not covered: a different machine, a missing Docker image (python:3.11-slim was already pulled),
+a different Python version, or a person other than the builders following the README.

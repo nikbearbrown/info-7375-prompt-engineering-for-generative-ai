@@ -1,0 +1,26 @@
+{
+  "step": {
+    "id": 1,
+    "readme_line": 12,
+    "text": "sudo python app.py",
+    "command": "sudo python app.py",
+    "promised_output": "Started",
+    "independent": false
+  },
+  "status": "decided before running",
+  "verdict": {
+    "label": "blocked",
+    "reason": "clear instruction, but the runner does not permit sudo",
+    "evidence": {
+      "readme_line": 12,
+      "readme_text": "sudo python app.py",
+      "runner_limitation": "the runner does not permit sudo"
+    },
+    "ran": false,
+    "claude_original": null,
+    "override_signal": null
+  },
+  "receipt": null,
+  "claude_attempts": [],
+  "files_when_failed": null
+}

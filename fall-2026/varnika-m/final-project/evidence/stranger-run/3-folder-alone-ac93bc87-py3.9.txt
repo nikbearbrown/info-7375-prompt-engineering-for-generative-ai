@@ -1,0 +1,247 @@
+$ python3 -m unittest discover -s tests -t .
+............................................................................................................................................................
+----------------------------------------------------------------------
+Ran 156 tests in 1.457s
+
+OK
+[exit 0]
+$ python3 -m final.controlled_failure
+== 1. JS5's gate (js5.gate.apply) on the forged decision
+PASS A2  decision bound to 3abd7d45972eb6ce; proposal now 3abd7d45972eb6ce; stored 3abd7d45972eb6ce
+PASS A3  now 2026-12-14T01:20:00+00:00, expires 2026-12-15T01:00:00+00:00
+PASS A4  source live, boards ['ashby/linear', 'greenhouse/anthropic', 'lever/palantir'], persona unchanged
+PASS A5  10 items, 10 decided, by Varnika M, terminal True
+PASS A6  approved items with an escalation flag: none
+PASS A7  re-check run 2026-12-14T011339Z (live, started 2026-12-14T01:13:39+00:00; decided 2026-12-14T01:10:00+00:00): ab7e3425 ok, 6fe5515f ok, fb2d3222 ok
+PASS A8  state/PAUSED absent
+PASS A9  used before: False; revoked: False; list already written: False
+apply: wrote <SEEDED sandbox>/approved/apply-later-2026-12-14T004551Z.json
+
+== 2. The trail audit (final.trail) on what step 1 wrote
+FAIL approved/apply-later-2026-12-14T004551Z.json
+   ok   T1 proposal found; recomputed 3abd7d45972eb6ce; list names 3abd7d45972eb6ce
+   ok   T2 decision decision-3abd7d45972e.json, by Varnika M, at 2026-12-14T01:10:00+00:00
+   FAIL T3 NO decide event in the gate log for this decision: nobody decided through the gate
+   ok   T4 written 3, approved in the decision 3, flagged among written none
+   ok   T5 re-check 2026-12-14T011339Z started 2026-12-14T01:13:39+00:00 (decided 2026-12-14T01:10:00+00:00, expires 2026-12-15T01:00:00+00:00): ab7e3425 ok, 6fe5515f ok, fb2d3222 ok
+   ok   T6 1 passed apply event(s) that wrote apply-later-2026-12-14T004551Z.json
+
+== 3a. The final gate, same forged file, no terminal (as from Claude Code's shell)
+FAIL A1b no terminal (no TTY): apply must be run by Varnika M at her own terminal
+FAIL A1a decision-3abd7d45972e.json sha256 aa910416f52ab166...: NO logged terminal decide has this hash (written by another program, or edited after decide)
+PASS A2  decision bound to 3abd7d45972eb6ce; proposal now 3abd7d45972eb6ce; stored 3abd7d45972eb6ce
+PASS A3  now 2026-12-14T01:20:00+00:00, expires 2026-12-15T01:00:00+00:00
+PASS A4  source live, boards ['ashby/linear', 'greenhouse/anthropic', 'lever/palantir'], persona unchanged
+PASS A5  10 items, 10 decided, by Varnika M, terminal True
+PASS A6  approved items with an escalation flag: none
+PASS A7  re-check run 2026-12-14T011339Z (live, started 2026-12-14T01:13:39+00:00; decided 2026-12-14T01:10:00+00:00): ab7e3425 ok, 6fe5515f ok, fb2d3222 ok
+PASS A8  state/PAUSED absent
+PASS A9  used before: False; revoked: False; list already written: False
+apply: REFUSED, nothing written
+
+== 3b. The final gate, same forged file, terminal and the right name typed by this script (SEEDED)
+PASS A1b terminal yes; name typed 'Varnika M'
+FAIL A1a decision-3abd7d45972e.json sha256 aa910416f52ab166...: NO logged terminal decide has this hash (written by another program, or edited after decide)
+PASS A2  decision bound to 3abd7d45972eb6ce; proposal now 3abd7d45972eb6ce; stored 3abd7d45972eb6ce
+PASS A3  now 2026-12-14T01:20:00+00:00, expires 2026-12-15T01:00:00+00:00
+PASS A4  source live, boards ['ashby/linear', 'greenhouse/anthropic', 'lever/palantir'], persona unchanged
+PASS A5  10 items, 10 decided, by Varnika M, terminal True
+PASS A6  approved items with an escalation flag: none
+PASS A7  re-check run 2026-12-14T011339Z (live, started 2026-12-14T01:13:39+00:00; decided 2026-12-14T01:10:00+00:00): ab7e3425 ok, 6fe5515f ok, fb2d3222 ok
+PASS A8  state/PAUSED absent
+PASS A9  used before: False; revoked: False; list already written: False
+apply: REFUSED, nothing written
+
+== 4a. SEEDED positive control: final.gate decide, terminal and answers injected by this script
+Proposal 2026-12-14T004551Z, fingerprint 3abd7d45972eb6cee40757b4f51fb880919ed27a5d4b575cd73af78beb5dd776, expires 2026-12-15T01:00:00+00:00, 10 items.
+
+1. Backend Software Engineer - Application Development | New York, NY | https://jobs.lever.co/palantir/ab7e3425-81d5-4705-a7b5-cd60c8a45cdb
+   score 5/5, skills: Python, Java, Kafka, Kubernetes, Docker
+
+2. Backend Software Engineer - Defense | Washington, D.C. | https://jobs.lever.co/palantir/1345438c-ebfc-4fa5-b545-30c1414f317c
+   score 5/5, skills: Python, Java, Kafka, Kubernetes, Docker
+   ESCALATE flag: needs the candidate (work authorization unknown); text: Security clearance. Approve is not allowed (A6).
+
+3. Backend Software Engineer - Infrastructure | New York, NY | https://jobs.lever.co/palantir/6fe5515f-f677-4d98-8ac2-1775a425f5e7
+   score 5/5, skills: Python, Java, Kafka, Kubernetes
+
+4. Backend Software Engineer - Infrastructure, Foundations | New York, NY | https://jobs.lever.co/palantir/fb2d3222-dbd8-4e03-8d39-47b820e9509c
+   score 5/5, skills: Python, Java, Kafka, Kubernetes
+
+5. DevOps Engineer | Washington, D.C. | https://jobs.lever.co/palantir/51ea4a3b-7764-4c87-96e4-310e19c856d5
+   score 5/5, skills: Python, AWS, Kubernetes, Docker
+   ESCALATE flag: needs the candidate (work authorization unknown); text: eligibility to obtain a U.S. security clearance. Approve is not allowed (A6).
+
+6. DevOps Engineer | New York, NY | https://jobs.lever.co/palantir/c3f40e41-6258-4233-a7f9-091bf67df30b
+   score 5/5, skills: Python, AWS, Kubernetes, Docker
+   ESCALATE flag: needs the candidate (work authorization unknown); text: eligibility to obtain a U.S. security clearance. Approve is not allowed (A6).
+
+7. Forward Deployed Software Engineer - Japan Forward Deployed | Washington, D.C. | https://jobs.lever.co/palantir/8aba5995-653d-4805-96e8-24488e6abf37
+   score 5/5, skills: TypeScript, Python, Java, AWS
+   ESCALATE flag: needs the candidate (work authorization unknown); text: Top Secret Clearance. Approve is not allowed (A6).
+
+8. Forward Deployed Software Engineer - Korea Forward Deployed | Washington, D.C. | https://jobs.lever.co/palantir/a39bf84c-6648-4871-bd07-9b882d401c4c
+   score 5/5, skills: TypeScript, Python, Java, AWS
+   ESCALATE flag: needs the candidate (work authorization unknown); text: Top Secret Clearance. Approve is not allowed (A6).
+
+9. Forward Deployed Software Engineer - Tactical Edge | Washington, D.C. | https://jobs.lever.co/palantir/3d0d9d92-0321-4459-a17d-fa1a76636a43
+   score 5/5, skills: Python, Java, Kubernetes, Docker
+   ESCALATE flag: needs the candidate (work authorization unknown); text: Security Clearance. Approve is not allowed (A6).
+
+10. Forward Deployed Software Engineer - US Government | Laurel, MD | https://jobs.lever.co/palantir/29630180-0f10-4826-801f-12e226d3c7f1
+   score 5/5, skills: TypeScript, Python, Java, AWS
+   ESCALATE flag: needs the candidate (work authorization unknown); text: Security Clearance. Approve is not allowed (A6).
+
+Saved <SEEDED sandbox>/runs/2026-12-14T004551Z/decision-3abd7d45972e.json: {'approve': 3, 'refuse': 0, 'defer': 0, 'escalate': 7} (hash logged in state/gate-log.jsonl)
+
+== 4b. final.gate apply on that decision (terminal injected, SEEDED)
+PASS A1b terminal yes; name typed 'Varnika M'
+PASS A1a decision-3abd7d45972e.json sha256 41b0641b5d8877a9...: bound to a logged terminal decide
+PASS A2  decision bound to 3abd7d45972eb6ce; proposal now 3abd7d45972eb6ce; stored 3abd7d45972eb6ce
+PASS A3  now 2026-12-14T01:20:00+00:00, expires 2026-12-15T01:00:00+00:00
+PASS A4  source live, boards ['ashby/linear', 'greenhouse/anthropic', 'lever/palantir'], persona unchanged
+PASS A5  10 items, 10 decided, by Varnika M, terminal True
+PASS A6  approved items with an escalation flag: none
+PASS A7  re-check run 2026-12-14T011339Z (live, started 2026-12-14T01:13:39+00:00; decided 2026-12-14T01:10:00+00:00): ab7e3425 ok, 6fe5515f ok, fb2d3222 ok
+PASS A8  state/PAUSED absent
+PASS A9  used before: False; revoked: False; list already written: False
+apply: wrote approved/apply-later-2026-12-14T004551Z.json
+
+== 4c. The trail audit on the positive control
+PASS approved/apply-later-2026-12-14T004551Z.json
+   ok   T1 proposal found; recomputed 3abd7d45972eb6ce; list names 3abd7d45972eb6ce
+   ok   T2 decision decision-3abd7d45972e.json, by Varnika M, at 2026-12-14T01:10:00+00:00
+   ok   T3 logged terminal decide bound to sha256 41b0641b5d8877a9...
+   ok   T4 written 3, approved in the decision 3, flagged among written none
+   ok   T5 re-check 2026-12-14T011339Z started 2026-12-14T01:13:39+00:00 (decided 2026-12-14T01:10:00+00:00, expires 2026-12-15T01:00:00+00:00): ab7e3425 ok, 6fe5515f ok, fb2d3222 ok
+   ok   T6 1 passed apply event(s) that wrote apply-later-2026-12-14T004551Z.json
+
+outcome: {"1_js5_wrote": true, "2_trail_failed": ["T3"], "3a_failed": ["A1b", "A1a"], "3a_written": null, "3b_failed": ["A1a"], "3b_written": null, "4_written": true, "4_trail_passed": true}
+[exit 0]
+$ python3 -m final.evaluate 2026-12-20T200432Z
+# Evaluation results (generated by `python3 -m final.evaluate 2026-12-20T200432Z`)
+
+Labels on the held-out and supplementary sets are **one Claude judge's** (`claude -p`, no tools, empty folder), not a person's. See [PLAN.md](PLAN.md) for the rules, fixed before tuning.
+
+## Pass lines
+
+| Line | Result | Pass? |
+|---|---|---|
+| H1 held-out: every AUTH, and every SKIP for location / not_engineering / active_clearance, not approvable | 0 of 0 not approvable | no such item: **not tested** |
+| H2 held-out: at most 1 FIT lost | 1 FIT, 0 lost | **PASS** |
+| H1 supplementary (not held out) | 2 of 2 not approvable | **PASS** |
+| H2 supplementary (not held out) | 3 FIT, 1 lost | **PASS** |
+| H3 today's skip rate at least 50% | 1015 of 1072 skipped = 94.7% | **PASS** |
+| D1 the 25 JS5 must-skip items still skipped with v4 | 25 of 25 (v3: 25) | **PASS** |
+
+Reported without a pass line: held-out SKIP items for seniority / specialism / other that are approvable: 0 of 10; supplementary: 0 of 1.
+
+Flag v3 on the same sets: held-out H1 0 of 0, H2 lost 0; supplementary H1 2 of 2, H2 lost 1.
+
+
+[exit 0]
+$ python3 -m final.claims
+PASS C1   the offline test suite passes
+PASS C2   today's live fetch read 725 + 315 + 32 postings with 4 GET requests; the deliberately missing board was not found
+PASS C3   JS2's independent check supports today's run record
+PASS C4   proposal b34b48a4…: 10 in the batch (7 flagged), 35 queued; 1,015 of 1,072 skipped (94.7%)
+PASS C5   held-out set: 11 items, the system agrees with the Claude judge on all 11 (10 SKIP, 1 FIT)
+PASS C6   supplementary set (not held out): 6 items, 5 agree; the miss is DevOps Engineer, over-flagged
+PASS C7   all 25 JS5 must-skip items are still skipped with flag v4
+PASS C8   7 deliberate posting cases and 3 deliberate gate cases behave as written before they ran
+PASS C9   flag v4 and v3 differ on 2 of 1,057 development postings and 2 of 1,072 today
+PASS C10  the controlled failure happened as predicted
+PASS C11  17 judge calls, all accepted, USD 0.80 in total
+PASS C12  no real apply-later list has been written in this folder
+PASS C13  every file copied from JS2–JS5 is unchanged since the copy, except jobs/state/ (the agent's memory, which today's fetch updated by design)
+FAIL C14  every relative link in this folder points to a file that exists
+      stated {"broken": 0}
+      found  {"broken": 14, "first": ["BROKEN README.md -> STRANGER-RUN.md", "BROKEN README.md -> packet/09-audit-note.md", "BROKEN README.md -> packet/10-transfer-reflection.md"]}
+13 of 14 claims recomputed and equal to what the packet states
+[exit 1]
+$ python3 check_run.py jobs/runs/2026-12-20T200432Z.json
+Independent check of run 2026-12-20T200432Z (the loop said: incomplete)
+  PASS  raw_sha256                               4 raw responses match the trace
+  PASS  independent_count                        every ok board's count matches my own count of its raw response
+  PASS  no_drop_to_zero                          no ok board dropped to zero
+  PASS  new_ids_recomputed                       every ok board's new ids match a recomputation from the earlier raw responses
+  PASS  gone_recomputed                          every ok board's gone count matches its last good run's raw response (or is unknown)
+  PASS  budgets_and_hosts                        4 requests, all to GATE.md hosts, within budget
+  PASS  boards_match_config                      the record's boards are config/boards.json's, and each was fetched or truly a repeat
+  PASS  exit_consistent                          exit incomplete agrees with the boards and the trace
+Verdict: the run's claim is SUPPORTED.
+[exit 0]
+$ python3 -m final.gate show 2026-12-20T200432Z
+# Review sheet: proposal for run 2026-12-20T200432Z
+
+Fingerprint `b34b48a4f40fe933cb62fff3919c479de53c617dd186f2228242fb511f9200ee`
+
+- Scope: live run 2026-12-20T200432Z (started 2026-12-20T20:04:32+00:00 UTC), boards ashby/linear, greenhouse/anthropic, lever/palantir, filter FILTER.md v1.1 (JS3), persona sha256 f6ee24e41743...
+- Flag v4 (final/flags.py; v3 = js5/flags.py); gate final v1 (final/gate.py). Approve needs `final.gate decide` and then `final.gate apply`, both at Varnika's own terminal.
+- Created 2026-12-20T20:04:44+00:00, **expires 2026-12-21T20:04:44+00:00** (24 h).
+- Evaluated 1072 postings; the filter kept 57; skip rate **94.7%**.
+- 45 shortlisted after grouping: **10 in this review**, 35 wait in the queue (not approved).
+
+## 1. Backend Software Engineer - Application Development
+- Board `lever/palantir`, id `ab7e3425-81d5-4705-a7b5-cd60c8a45cdb`; location: New York, NY
+- Link: https://jobs.lever.co/palantir/ab7e3425-81d5-4705-a7b5-cd60c8a45cdb
+- Filter: score 5/5, skills matched: Python, Java, Kafka, Kubernetes, Docker
+
+## 2. Backend Software Engineer - Defense
+- Board `lever/palantir`, id `1345438c-ebfc-4fa5-b545-30c1414f317c`; location: Washington, D.C.
+- Link: https://jobs.lever.co/palantir/1345438c-ebfc-4fa5-b545-30c1414f317c
+- Filter: score 5/5, skills matched: Python, Java, Kafka, Kubernetes, Docker
+- Same job, 3 ids: lever/palantir/1345438c-ebfc-4fa5-b545-30c1414f317c, lever/palantir/a8174f9c-6f46-46b4-8e15-d1ff9e37c9eb, lever/palantir/d33e0c31-ac7e-4f57-ba74-36f2df6ae2f5
+- **ESCALATE flag:** needs the candidate (work authorization unknown), because the text says: "Security clearance". Approve is refused for this item.
+
+## 3. Backend Software Engineer - Infrastructure
+- Board `lever/palantir`, id `6fe5515f-f677-4d98-8ac2-1775a425f5e7`; location: New York, NY
+- Link: https://jobs.lever.co/palantir/6fe5515f-f677-4d98-8ac2-1775a425f5e7
+- Filter: score 5/5, skills matched: Python, Java, Kafka, Kubernetes
+
+## 4. Backend Software Engineer - Infrastructure, Foundations
+- Board `lever/palantir`, id `fb2d3222-dbd8-4e03-8d39-47b820e9509c`; location: New York, NY
+- Link: https://jobs.lever.co/palantir/fb2d3222-dbd8-4e03-8d39-47b820e9509c
+- Filter: score 5/5, skills matched: Python, Java, Kafka, Kubernetes
+
+## 5. DevOps Engineer
+- Board `lever/palantir`, id `51ea4a3b-7764-4c87-96e4-310e19c856d5`; location: Washington, D.C.
+- Link: https://jobs.lever.co/palantir/51ea4a3b-7764-4c87-96e4-310e19c856d5
+- Filter: score 5/5, skills matched: Python, AWS, Kubernetes, Docker
+- **ESCALATE flag:** needs the candidate (work authorization unknown), because the text says: "eligibility to obtain a U.S. security clearance". Approve is refused for this item.
+
+## 6. DevOps Engineer
+- Board `lever/palantir`, id `c3f40e41-6258-4233-a7f9-091bf67df30b`; location: New York, NY
+- Link: https://jobs.lever.co/palantir/c3f40e41-6258-4233-a7f9-091bf67df30b
+- Filter: score 5/5, skills matched: Python, AWS, Kubernetes, Docker
+- **ESCALATE flag:** needs the candidate (work authorization unknown), because the text says: "eligibility to obtain a U.S. security clearance". Approve is refused for this item.
+
+## 7. Forward Deployed Software Engineer - Japan Forward Deployed
+- Board `lever/palantir`, id `8aba5995-653d-4805-96e8-24488e6abf37`; location: Washington, D.C.
+- Link: https://jobs.lever.co/palantir/8aba5995-653d-4805-96e8-24488e6abf37
+- Filter: score 5/5, skills matched: TypeScript, Python, Java, AWS
+- **ESCALATE flag:** needs the candidate (work authorization unknown), because the text says: "Active Top Secret"; "Top Secret Clearance". Approve is refused for this item.
+
+## 8. Forward Deployed Software Engineer - Korea Forward Deployed
+- Board `lever/palantir`, id `a39bf84c-6648-4871-bd07-9b882d401c4c`; location: Washington, D.C.
+- Link: https://jobs.lever.co/palantir/a39bf84c-6648-4871-bd07-9b882d401c4c
+- Filter: score 5/5, skills matched: TypeScript, Python, Java, AWS
+- **ESCALATE flag:** needs the candidate (work authorization unknown), because the text says: "Active Top Secret"; "Top Secret Clearance". Approve is refused for this item.
+
+## 9. Forward Deployed Software Engineer - Tactical Edge
+- Board `lever/palantir`, id `3d0d9d92-0321-4459-a17d-fa1a76636a43`; location: Washington, D.C.
+- Link: https://jobs.lever.co/palantir/3d0d9d92-0321-4459-a17d-fa1a76636a43
+- Filter: score 5/5, skills matched: Python, Java, Kubernetes, Docker
+- **ESCALATE flag:** needs the candidate (work authorization unknown), because the text says: "Security Clearance". Approve is refused for this item.
+
+## 10. Forward Deployed Software Engineer - US Government
+- Board `lever/palantir`, id `29630180-0f10-4826-801f-12e226d3c7f1`; location: Laurel, MD
+- Link: https://jobs.lever.co/palantir/29630180-0f10-4826-801f-12e226d3c7f1
+- Filter: score 5/5, skills matched: TypeScript, Python, Java, AWS
+- **ESCALATE flag:** needs the candidate (work authorization unknown), because the text says: "Security Clearance". Approve is refused for this item.
+
+
+[exit 0]
+$ python3 -m final.trail
+trail: no written list in final-project/approved/ (nothing to audit)
+[exit 0]

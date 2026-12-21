@@ -1,0 +1,48 @@
+{
+ "job": "alias",
+ "asked_at": "2026-12-20T04:45:47+00:00",
+ "model": "claude-opus-5-5",
+ "system_sha256": "c4f45ea83e13549723f491417bd52ac5db6c4e81d2530a251228cf97572bfcd3",
+ "user_text": "[\n {\n  \"company\": \"VIEW THE SPACE INC\",\n  \"website\": \"viewthespace.com\"\n },\n {\n  \"company\": \"VISICON TECHNOLOGIES INC\",\n  \"website\": \"\"\n },\n {\n  \"company\": \"WHEELS UP PARTNERS HOLDINGS LLC\",\n  \"website\": \"wheels-up.com\"\n },\n {\n  \"company\": \"WIREWHEEL INC\",\n  \"website\": \"wirewheel.com\"\n }\n]",
+ "raw_text": "{\"aliases\": {\"VIEW THE SPACE INC\": [\"vts\", \"viewthespace\", \"vtsinc\", \"vts-inc\"], \"VISICON TECHNOLOGIES INC\": [\"visicon\", \"visicontech\", \"visicon-technologies\", \"visicontechnologies\"], \"WHEELS UP PARTNERS HOLDINGS LLC\": [\"wheelsup\", \"wheels-up\", \"wheelsupexperience\", \"wheelsuppartners\"], \"WIREWHEEL INC\": [\"wirewheel\", \"wirewheelio\", \"wire-wheel\"]}}",
+ "call_error": null,
+ "timed_out": false,
+ "argv": [
+  "-p",
+  "--safe-mode",
+  "--tools",
+  "",
+  "--no-session-persistence",
+  "--model",
+  "claude-opus-5-5",
+  "--system-prompt-file",
+  "C:\\Users\\AKSHIT~1\\AppData\\Local\\Temp\\tmpp3kjmq33\\system_prompt.md",
+  "--output-format",
+  "json"
+ ],
+ "parsed": {
+  "VIEW THE SPACE INC": [
+   "vts",
+   "viewthespace",
+   "vtsinc",
+   "vts-inc"
+  ],
+  "VISICON TECHNOLOGIES INC": [
+   "visicon",
+   "visicontech",
+   "visicon-technologies",
+   "visicontechnologies"
+  ],
+  "WHEELS UP PARTNERS HOLDINGS LLC": [
+   "wheelsup",
+   "wheels-up",
+   "wheelsupexperience",
+   "wheelsuppartners"
+  ],
+  "WIREWHEEL INC": [
+   "wirewheel",
+   "wirewheelio",
+   "wire-wheel"
+  ]
+ }
+}

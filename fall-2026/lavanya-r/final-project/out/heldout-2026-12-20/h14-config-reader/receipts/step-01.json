@@ -1,0 +1,36 @@
+{
+  "step": {
+    "id": 1,
+    "readme_line": 11,
+    "text": "Copy the example config first:",
+    "command": "cp config.example.json config.json",
+    "promised_output": null,
+    "independent": false
+  },
+  "status": "ran",
+  "verdict": {
+    "label": "pass",
+    "reason": "exit code 0, promised output present or none promised, no warning signal",
+    "evidence": {
+      "readme_line": 11,
+      "command": "cp config.example.json config.json",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    "ran": true,
+    "claude_original": null,
+    "override_signal": null
+  },
+  "receipt": {
+    "command": "cp config.example.json config.json",
+    "readme_line": 11,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "duration_s": 0.05,
+    "timed_out": false,
+    "output_truncated": false
+  },
+  "claude_attempts": [],
+  "files_when_failed": null
+}

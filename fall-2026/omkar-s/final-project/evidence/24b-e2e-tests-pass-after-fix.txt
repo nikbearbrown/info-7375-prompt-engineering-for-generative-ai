@@ -1,0 +1,8 @@
+# Evidence 24b — end-to-end findings E1–E5: the same tests AFTER the fix, 2026-12-20T07:55Z. deterministic test output.
+$ npx vitest run tests/e2e-findings.test.ts --reporter=verbose
+ ✓ tests/e2e-findings.test.ts > end-to-end findings (2026-12-20) > E1: refusing a draft that was already sent says so, instead of "refused" 714ms
+ ✓ tests/e2e-findings.test.ts > end-to-end findings (2026-12-20) > E2: an unknown --mode is refused, not run as if it were normal 140ms
+ ✓ tests/e2e-findings.test.ts > end-to-end findings (2026-12-20) > E3: a missing mailbox file gives a one-line error, not a stack trace 141ms
+ ✓ tests/e2e-findings.test.ts > end-to-end findings (2026-12-20) > E4: an unreadable state file gives a one-line error for run and gate 281ms
+ ✓ tests/e2e-findings.test.ts > end-to-end findings (2026-12-20) > E5: gate list shows control characters in a subject as visible codes 286ms
+      Tests  5 passed (5)
