@@ -4,7 +4,7 @@ and runs the gate with my must-skip list (eval/candidates.md, frozen).
 Usage: python3 -m js5.approve --run dec13 --approver <name> [--only ID ID ...]
   --only narrows the proposal to the listed ids (a new proposal, so a new fingerprint).
 Writes out/<run>/proposal*.json, out/<run>/live_at_approval*.json, out/<run>/gate_decision*.json; appends state/approvals.jsonl."""
-import argparse, gzip, json, sys
+import argparse, getpass, gzip, json, sys
 from datetime import datetime
 from zoneinfo import ZoneInfo
 from pathlib import Path
@@ -36,6 +36,11 @@ def build(run, only=None):
 def main(argv=None):
     ap = argparse.ArgumentParser(); ap.add_argument("--run", required=True); ap.add_argument("--approver", required=True)
     ap.add_argument("--only", nargs="*"); a = ap.parse_args(argv)
+    # FINAL (JS5 grader: "the approver is a typed name with no check of who typed it"): the typed name must match the
+    # macOS login it belongs to. Still weak (anyone at my unlocked laptop passes); see the sign-off's "Not checked".
+    ACCOUNTS = {"Anisha": "anishagaikar"}
+    if ACCOUNTS.get(a.approver) != getpass.getuser():
+        print(f"APPROVAL REFUSED: approver '{a.approver}' is not the person logged in ('{getpass.getuser()}'); nothing recorded"); return 2
     tag = "_narrowed" if a.only else ""
     prop = build(a.run, a.only); prop["fingerprint"] = gate.fingerprint(prop)
     Path(f"out/{a.run}").mkdir(parents=True, exist_ok=True)
