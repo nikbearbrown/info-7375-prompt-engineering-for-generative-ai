@@ -10,7 +10,10 @@
 interactive terminal, records the answer under your user name with the method "tty-review", and
 shows each request exactly as it will run: the bytes it shows are the bytes its fingerprint covers.
 Since v1.3 it also throws away anything typed before each prompt, so only an answer typed once its
-request is on screen counts (known limit L11 until then, found by the stranger run).
+request is on screen counts (known limit L11 until then, found by the stranger run). Since v1.4 it
+takes an answer only as its letter or its whole word (a or approve, r or refuse, d or defer, s or
+skip) and asks again for anything else, so "abort" no longer approves (known limit L13 until then,
+found by the second regrade).
 """
 
 import argparse
@@ -76,16 +79,25 @@ def _discard_typed_ahead():
         pass                    # no terminal to flush (a test that replaced stdin, for example)
 
 
+WORDS = {"a": "approve", "r": "refuse", "d": "defer", "s": "skip"}
+
+
 def _ask(prompt, choices):
+    """Returns the letter of the answer. Only the letter itself or its whole word counts, in any
+    case (v1.4, known limit L13): before v1.4 the first letter decided, so "abort" or "absolutely
+    not" approved once and "deny" deferred. Anything else, an empty reply included (v1.2, finding
+    13), is asked again; the end of input counts as skip."""
     while True:
         _discard_typed_ahead()  # only a line typed after this prompt appears can answer it (v1.3)
         try:
             reply = input(prompt).strip().lower()
         except EOFError:
             return "s"
-        if reply and reply[0] in choices:   # an empty reply is no answer (v1.2, finding 13)
-            return reply[0]
-        print(f"  please type one of: {', '.join(choices)}")
+        for letter in choices:
+            if reply in (letter, WORDS[letter]):
+                return letter
+        print(f"  please type one of: {', '.join(choices)}"
+              f" (or the whole word: {', '.join(WORDS[c] for c in choices)})")
 
 
 def review_tool(store, name, record, index, total):

@@ -127,6 +127,8 @@ The four options are compared on the same criteria:
 
 > My decision remains STOP for real-world use and allow controlled testing with fake data only.
 
+*Claude Code's note:* at 22:52 EST he chose to fix one of the four limits, L13, as v1.4 ("Fix it now (v1.4)", [../inputs/v14-decision-2026-12-20.md](../inputs/v14-decision-2026-12-20.md)). His decision above is unchanged, and he has not signed v1.4.
+
 ## Transfer
 
 Each answer points to a line in the record: a commit, a file in `inputs/`, or a line of the conversation.

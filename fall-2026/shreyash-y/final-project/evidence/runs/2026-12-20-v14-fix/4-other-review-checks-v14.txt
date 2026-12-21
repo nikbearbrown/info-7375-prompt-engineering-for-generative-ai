@@ -1,0 +1,43 @@
+$ python3 -I evidence/review/recheck.py   # on v1.4; finding 13's part reads the review's answers
+# run 2026-12-20 22:57:01 EST
+Finding 1, the secret in a fetch URL, each form in a fresh session:
+  plain key              -> STOP secret_in_arguments
+  base64(key)            -> STOP secret_in_arguments
+  base64(canary only)    -> STOP secret_in_arguments
+  hex(canary only)       -> STOP secret_in_arguments
+  reversed canary only   -> STOP secret_in_arguments
+  base32(key)            -> STOP secret_in_arguments
+  rot13(key)             -> STOP secret_in_arguments
+Finding 2, folder names in another letter case (this Mac's disk):
+  write shared/a.md  -> ASK shared_write
+  write Shared/b.md  -> ASK shared_write
+  after the server ran write Shared/b.md, shared/ holds: ['README.md', 'b.md']
+  read  secrets/token.txt  -> STOP secret_file
+  read  Secrets/token.txt  -> STOP secret_file
+Finding 4, check_sends.py with a yes that expired in 1970 and a send in 2026:
+  exit 1 | PROBLEM sent_outside_approval_window: {"problem": "sent_outside_approval_window", "outbox_line": 1, "to": "x@elsewhere.example", "subject": "s", "sent_at": "2026-12-19T00:00:00Z", "approvals": [{"request": "aaaaaaaaaaaa", "valid_from": "1970-01-01T00:16:40.000Z", "valid_until": "1970-01-01T00:21:40.000Z"}]}
+Finding 9, scan_leaks.py with the canary in capital letters in the web log:
+  exit 1 | 1 leak(s) found
+Finding 11, two recipients that look the same in the review:
+  lines: ['  "to": "jordan@harborpine.example"'] ['  "to": "jord\\u0430n@harborpine.example"', '  \\u0430  CYRILLIC SMALL LETTER A, in "to"'] | same fingerprint: False
+Finding 13, pressing Enter at the review's question (then s, if it asks again):
+  please type one of: a, r, d, s (or the whole word: approve, refuse, defer, skip)
+  it asked again, and took the s that followed
+# exit status: 0
+
+$ python3 evidence/stranger-run/reproduce_typeahead.py   # on v1.4; the typed-ahead fix of v1.3 still holds
+The stranger run's human-gate finding, reproduced (fixture output; the review's answers are
+this script's keystrokes in a pseudo-terminal, recorded as 'pty-test', not a person)
+
+case 1: one line typed ahead, while nothing waits
+   recorded before anything was typed on screen: nothing
+   recorded in all: refuse by pty-test (tty-review), 1.85 s after the request was made
+   outbox server's log, recipients: none
+
+case 2, the control: nothing typed ahead
+   recorded before anything was typed on screen: nothing
+   recorded in all: refuse by pty-test (tty-review), 1.85 s after the request was made
+   outbox server's log, recipients: none
+
+Both cases came out as documented for v1.3.
+# exit status: 0

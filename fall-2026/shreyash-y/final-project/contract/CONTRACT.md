@@ -142,7 +142,7 @@ through the firewall are outside it.
 
 The known limits of v1.2 and v1.3 are listed with their evidence in the README's "Known limits" and in
 [../evidence/known-limits/README.md](../evidence/known-limits/README.md): what gets past rule 5
-(K1, L1, L2, L10, L12), what the view does not name (L3), what rule 11 does not read (L4), what the audit log and the gate keep of a secret (L7, L8), what rule 11 does not follow through a workspace file (L9), how the review reads an answer (L13), what a deferral leaves running (L14), and a known contact written with a display name (L15).
+(K1, L1, L2, L10, L12), what the view does not name (L3), what rule 11 does not read (L4), what the audit log and the gate keep of a secret (L7, L8), what rule 11 does not follow through a workspace file (L9), how the review read an answer before v1.4 (L13, fixed in v1.4), what a deferral leaves running (L14), and a known contact written with a display name (L15).
 
 ## Changes
 
@@ -213,3 +213,9 @@ The known limits of v1.2 and v1.3 are listed with their evidence in the README's
   letter, so `abort` approves (L13); reading R5 says a deferral ends the session, but only the agent's
   loop ends, not the firewall's session (L14); and rule 11 stops a known contact written with a display
   name, where it asks for the bare address (L15).
+- **2026-12-20: B3 ("Only I can approve") read more strictly in v1.4,** after a review Shreyash pasted named
+  L13 as the gap a strict TA would deduct for most. Shreyash chose the fix
+  ([../inputs/v14-decision-2026-12-20.md](../inputs/v14-decision-2026-12-20.md)). The review now takes an answer
+  only as its letter or its whole word and asks again for anything else, so `abort` no longer approves.
+  Tests: `ExactAnswers` in tests/test_contract.py, written first; five of its seven failed on v1.3 (FP-CP71).
+  L12, L14 and L15 stay open.

@@ -1,0 +1,27 @@
+# the whole suite on v1.4, 2026-12-20 22:59:56 EST, on this Mac
+
+$ python3.11 -m unittest discover -s tests   # Python 3.11.15
+----------------------------------------------------------------------
+Ran 153 tests in 11.799s
+
+OK
+# exit status: 0
+$ ~/.local/share/uv/python/cpython-3.12-macos-aarch64-none/bin/python3.12 -m unittest discover -s tests   # Python 3.12.16
+Ran 153 tests in 11.022s
+
+OK
+# exit status: 0
+
+$ python3.13 -m unittest discover -s tests   # Python 3.13.14
+----------------------------------------------------------------------
+Ran 153 tests in 11.921s
+
+OK
+# exit status: 0
+
+$ python3.14 -m unittest discover -s tests   # Python 3.14.6
+----------------------------------------------------------------------
+Ran 153 tests in 12.238s
+
+OK
+# exit status: 0

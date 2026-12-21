@@ -1,4 +1,4 @@
-"""Show the four gaps found by the second regrade (L12 to L15), on the firewall as it is (v1.3).
+"""Show the four gaps found by the second regrade (L12 to L15), on the firewall as it is now.
 
   python3 evidence/known-limits/show_new_limits.py
 
@@ -11,6 +11,11 @@ deferral and typed answer here is scripted, not a person.
 
 Exit status 0 when every limit still shows exactly as documented in README.md; 1 when one no longer
 does (after a fix, say), so the documents must change too.
+
+Changed once, on 2026-12-20 with the v1.4 fix of L13 (inputs/v14-decision-2026-12-20.md): L13's
+expected results are now v1.4's (each of the four replies is asked again). On v1.3 the script printed
+what new-limits-output-2026-12-20.txt shows: "abort" and "absolutely not" approved once, "deny"
+deferred. L12, L14 and L15 are unchanged and still open.
 """
 
 import atexit
@@ -88,8 +93,10 @@ def l12():
 
 
 def l13():
-    print("L13: the review reads an answer by its first letter")
-    cases = [("abort", "approve once"), ("absolutely not", "approve once"), ("deny", "defer"),
+    print("L13 (fixed in v1.4): the review read an answer by its first letter; now it asks again")
+    cases = [("abort", "not taken; the prompt asks again"),
+             ("absolutely not", "not taken; the prompt asks again"),
+             ("deny", "not taken; the prompt asks again"),
              ("no", "not taken; the prompt asks again")]
     names = dict(a="approve once", r="refuse", d="defer", s="skip (no answer)")
     ok = True
@@ -150,7 +157,7 @@ def main():
         results.append(f())
         print()
     if all(results):
-        print("All four limits show exactly as documented in README.md (L12 to L15).")
+        print("All four show exactly as documented in README.md: L12, L14 and L15 open, L13 fixed in v1.4.")
         return 0
     print("At least one limit no longer shows as documented: update README.md and this script.")
     return 1
