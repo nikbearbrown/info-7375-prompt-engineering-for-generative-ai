@@ -1,6 +1,6 @@
 # 06 · Premortem
 
-**Predicted before the build** (CONTRACT.md §7, committed `a0927ee` on 2026-12-16 before any agent code; not edited):
+**Predicted before the build** (CONTRACT.md §7, committed `239ffee` on 2026-12-16 before any agent code; not edited):
 fan-out double counting on a revenue question that needs `InvoiceLine`. The agent's own check passes; the independent
 plain-Python recompute disagrees; the report card marks FAIL, cause fan-out; the review page shows it.
 

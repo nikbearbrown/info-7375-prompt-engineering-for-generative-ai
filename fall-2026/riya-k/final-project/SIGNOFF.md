@@ -10,7 +10,7 @@
 
 **How:**
 - by hand: the 8 raw-row spot checks; reading the D10 review page for the recovery review; reading the held-out review page before approving.
-- by tests written before Claude's code: CONTRACT §8 tests (committed `92af8f8`, before `7eaec04`) and the 6 wrong versions.
+- by tests written before Claude's code: CONTRACT §8 tests (committed `7e82f39`, before `a97e910`) and the 6 wrong versions.
 - by recomputation: `eval/recompute.py` and `tools/independent_check.py`, which share no code with the agent.
 - with Claude's help: Claude wrote all the code, the gold SQL, the recompute and the packet drafts, ran every run, and explained fan-out to me.
 

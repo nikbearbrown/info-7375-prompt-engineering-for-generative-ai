@@ -1,6 +1,6 @@
 # Controlled failure: fan-out double counting (SEEDED)
 
-**Prediction** (CONTRACT.md §7, committed `a0927ee` on 2026-12-16 before any agent code, not edited):
+**Prediction** (CONTRACT.md §7, committed `239ffee` on 2026-12-16 before any agent code, not edited):
 the agent's own check passes; the independent plain-Python recompute disagrees; the report card marks it FAIL, cause
 fan-out; the review page shows the disagreement before anything is published.
 

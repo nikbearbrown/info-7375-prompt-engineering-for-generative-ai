@@ -16,11 +16,11 @@ only): no caches, no settings, no `__pycache__`, nothing from my working copy.
 
 | Attempt | Commit | What happened | Record |
 |---|---|---|---|
-| 1 | `c1d6b99` | **Two problems.** (1) With `PATH=/usr/bin:/bin`, `python3` was macOS's built-in **Python 3.9.6**, not the 3.13 I built with. On 3.9, `sqlite3` reports "one statement at a time" as a `sqlite3.Warning`, not a `ProgrammingError`, so 2 tests **errored** (`test_two_statements_refused`, `test_hidden_drop_refused_without_retry`). A stranger on a fresh Mac would have hit this. (2) The README's controlled-failure command no longer showed the failure: after my v1.1 recovery the agent *rejects* the fan-out, so the "own check passes" step it promised could not be reproduced. | [evidence/clean-clone/1-first-attempt-c1d6b99.txt](evidence/clean-clone/1-first-attempt-c1d6b99.txt) |
-| fix | `dce6eb2` | `gtsql/policy.py` catches both exception types; `tools/stage_failure.py --as-v10` switches the v1.1 check off to reproduce the original failure; README updated (Python 3.9+, new commands) | git diff `dce6eb2` |
-| 2 | `dce6eb2` | **Every offline README step passed on both Python 3.9.6 and 3.13.7**: 38 tests OK, 6/6 wrong versions, 30/30 recompute, offline pipeline 10/10, original failure reproduced (FAIL, fan-out, 4.62×), stubborn fan-out → could_not_answer, recovery PASS with 0 disagreements, F1/F2 refused | [evidence/clean-clone/2-after-fix-dce6eb2.txt](evidence/clean-clone/2-after-fix-dce6eb2.txt) |
+| 1 | `816b79c` | **Two problems.** (1) With `PATH=/usr/bin:/bin`, `python3` was macOS's built-in **Python 3.9.6**, not the 3.13 I built with. On 3.9, `sqlite3` reports "one statement at a time" as a `sqlite3.Warning`, not a `ProgrammingError`, so 2 tests **errored** (`test_two_statements_refused`, `test_hidden_drop_refused_without_retry`). A stranger on a fresh Mac would have hit this. (2) The README's controlled-failure command no longer showed the failure: after my v1.1 recovery the agent *rejects* the fan-out, so the "own check passes" step it promised could not be reproduced. | [evidence/clean-clone/1-first-attempt-816b79c.txt](evidence/clean-clone/1-first-attempt-816b79c.txt) |
+| fix | `1af1f2f` | `gtsql/policy.py` catches both exception types; `tools/stage_failure.py --as-v10` switches the v1.1 check off to reproduce the original failure; README updated (Python 3.9+, new commands) | git diff `1af1f2f` |
+| 2 | `1af1f2f` | **Every offline README step passed on both Python 3.9.6 and 3.13.7**: 38 tests OK, 6/6 wrong versions, 30/30 recompute, offline pipeline 10/10, original failure reproduced (FAIL, fan-out, 4.62×), stubborn fan-out → could_not_answer, recovery PASS with 0 disagreements, F1/F2 refused | [evidence/clean-clone/2-after-fix-1af1f2f.txt](evidence/clean-clone/2-after-fix-1af1f2f.txt) |
 
-**Note on hashes:** the tests ran on commits `99f3100` and `cb76fe2`, which became `c1d6b99` and `dce6eb2` when I
+**Note on hashes:** the tests ran on commits `99f3100` and `cb76fe2`, which became `816b79c` and `1af1f2f` when I
 rebased onto the course repo (same code). The transcript files were renamed to the new hashes; their contents are
 unedited raw output.
 
