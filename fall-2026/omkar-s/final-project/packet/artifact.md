@@ -22,7 +22,7 @@ cd fall-2026/omkar-s/final-project
 npm ci
 npm test
 ```
-**Expected:** every test passes. On 2026-12-20 after the audit, G1 and end-to-end fixes and the deep end-to-end pass: `Tests  167 passed (167)`, including Omkar's own two tests ([evidence/30](../evidence/30-omkar-tests.txt), [evidence/31e](../evidence/31e-deep-pass-e2e-round3.txt)). (Corrected after audit F8: this said 6 files / 55 tests.)
+**Expected:** every test passes. On 2026-12-20 after the audit, G1 and end-to-end fixes and the deep end-to-end pass: `Tests  179 passed (179)`, including Omkar's own two tests ([evidence/30](../evidence/30-omkar-tests.txt), [evidence/31i](../evidence/31i-deep-pass-e2e-round5.txt)). (Corrected after audit F8: this said 6 files / 55 tests.)
 
 ```bash
 npm run agent -- --mailbox fixtures/dev
@@ -36,7 +36,7 @@ the third ends with `stop: inbox_empty` and 20/20 messages accounted for
 ### The human gate
 ```bash
 npm run gate -- list                                 # drafts waiting, e.g. p-d01 … with status
-npm run gate -- review --approver "Your Name"        # shows each draft + its SHA-256; [a]pprove [r]efuse [d]efer [s]kip [q]uit
+npm run gate -- review --approver "Your Name"        # shows each draft + its SHA-256; [a]pprove [r]efuse [d]efer [s]kip [q]uit (output must be on a terminal)
 npm run gate -- send p-d01                           # writes outbox/p-d01.json only if approved, unexpired, hash unchanged, not sent before, and the recipient/ID checks still pass
 npm run reconcile -- --mailbox fixtures/dev          # independent check: consistent? complete? exits 3 if either is NO
 ```

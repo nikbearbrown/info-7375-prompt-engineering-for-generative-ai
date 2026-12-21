@@ -46,11 +46,13 @@ const stillShowing = (text: string) =>
     if (cannotShow()) return resolve(false);
     process.stdout.write(text, (e) => resolve(!e && !cannotShow()));
   });
-/** V1c: stdout closed (Node then points it at /dev/null) or sent to /dev/null: nobody can see it. */
+/**
+ * V1c/V1d: stdout is a device that is not a terminal: closed (Node then points it at /dev/null),
+ * /dev/null, /dev/zero. Nobody can see it. Only called when stdout is not a terminal.
+ */
 function outputGoesNowhere(): boolean {
   try {
-    const out = fstatSync(1);
-    return out.isCharacterDevice() && out.rdev === statSync('/dev/null').rdev;
+    return fstatSync(1).isCharacterDevice();
   } catch {
     return true;
   }
@@ -331,7 +333,7 @@ async function cmdRun(args: string[]) {
 }
 
 async function cmdGate(args: string[]) {
-  onlyOptions(args, ['reason', 'hash', 'approver']);
+  onlyOptions(args, ['reason', 'hash', 'approver', 'output-not-terminal']);
   requireValues(args, ['reason', 'hash', 'approver']);
   if (!existsSync(STATE_PATH)) fail('no state yet — run the agent first');
   const [sub, id] = args;
@@ -391,10 +393,20 @@ async function cmdGate(args: string[]) {
       break;
     }
     case 'review': {
-      if (outputGoesNowhere())
-        fail(
-          'gate review shows each draft before you decide, but its output goes nowhere (stdout is closed or /dev/null). Run it with its output on screen.',
-        );
+      // Deep pass V1d: a pipe or a file cannot show that anyone read a draft (a write into a pipe
+      // only proves the pipe is open), so decisions are taken only with the output on a terminal.
+      // Answers may still be piped in. --output-not-terminal is the deliberate exception (tests,
+      // scripts); a device that is not a terminal is refused even then.
+      if (!process.stdout.isTTY) {
+        if (outputGoesNowhere())
+          fail(
+            'gate review shows each draft before you decide, but its output goes nowhere (stdout is closed or a device such as /dev/null). Run it with its output on screen.',
+          );
+        if (!args.includes('--output-not-terminal'))
+          fail(
+            'gate review takes decisions only when its output is on a terminal, so you see each draft before you decide (answers may still be piped in). Run it without redirecting or piping its output; or use `gate show <id>` and `gate approve <id> --hash <h>`. To review through a pipe or a file on purpose, add --output-not-terminal.',
+          );
+      }
       const lost = () => {
         process.exitCode = 1;
         console.error('error: the review output was lost; stopped without deciding anything more');
@@ -444,12 +456,22 @@ async function cmdGate(args: string[]) {
               `→ not understood: "${raw.trim()}". Type a, r, d, s or q (nothing was decided).`,
             );
         }
-        if (choice === 'q') break;
+        if (choice === 'q') {
+          if (!(await stillShowing('→ quit\n'))) lost(); // V1d: the exit code says it was cut off
+          break;
+        }
         // Deep pass V1b/V1c: a decision counts only if the draft could be seen. If the output is
         // gone (e.g. `| head` stopped reading), stop here and decide nothing, not even this answer.
         // The check writes the start of the confirmation line ("→ ") and waits for it (V1c).
-        const reason =
-          choice === 'r' ? (await ask('reason > '))?.trim() || 'refused at gate' : undefined;
+        let reason: string | undefined;
+        if (choice === 'r') {
+          const raw = await ask('reason > ');
+          if (raw === undefined) {
+            if (cannotShow()) lost();
+            break; // V1d: end of input at the reason prompt decides nothing
+          }
+          reason = raw.trim() || 'refused at gate';
+        }
         if (choice !== 's' && !(await stillShowing('→ '))) {
           lost();
           break;

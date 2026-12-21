@@ -18,6 +18,12 @@
 //      answer and recording it. So a draft cut off part-way (`| head -25` stopping inside item 2), or
 //      a slow reader that had already gone, was still approved or deferred, with exit 0; and with
 //      stdout closed (`>&-`, which Node points at /dev/null) review approved and exited 0.
+// Found by a fourth reviewer, checking V1c (each confirmed by running it):
+// V1d: a write into a pipe only proves the pipe is open, not that anyone read the draft. With the
+//      answers piped in at once, `gate review | head -25` still approved (or refused, or deferred) a
+//      draft cut off part-way, and `| head -150` approved all nine with exit 0. Also: `> /dev/zero`
+//      was accepted; quitting after the output was cut off exited 0; and end of input at the
+//      "reason >" prompt recorded a refusal instead of stopping.
 import { describe, it, expect } from 'vitest';
 import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
@@ -205,7 +211,15 @@ describe('V1b: once its output is gone, gate review decides nothing more', () =>
     const r = await new Promise<{ code: number | null }>((resolve) => {
       const c = spawn(
         process.execPath,
-        [tsx, join(root, 'src', 'cli.ts'), 'gate', 'review', '--approver', 'Tester'],
+        [
+          tsx,
+          join(root, 'src', 'cli.ts'),
+          'gate',
+          'review',
+          '--approver',
+          'Tester',
+          '--output-not-terminal',
+        ],
         { cwd, env, stdio: ['pipe', 'pipe', 'pipe'] },
       );
       c.stdout.destroy(); // like `| head` that has stopped reading
@@ -219,7 +233,15 @@ describe('V1b: once its output is gone, gate review decides nothing more', () =>
     const cwd = withDrafts();
     const r = spawnSync(
       process.execPath,
-      [tsx, join(root, 'src', 'cli.ts'), 'gate', 'review', '--approver', 'Tester'],
+      [
+        tsx,
+        join(root, 'src', 'cli.ts'),
+        'gate',
+        'review',
+        '--approver',
+        'Tester',
+        '--output-not-terminal',
+      ],
       { cwd, env, encoding: 'utf8', input: 'a\nq\n' },
     );
     expect(r.status).toBe(0);
@@ -271,7 +293,7 @@ describe('V1c: a decision is recorded only while the review output still reaches
     const cwd = withDrafts();
     const r = reviewPipeline(
       cwd,
-      `(sleep 2; printf 'a\\n'; sleep 2; printf 'a\\n'; sleep 1; printf 'a\\n') | eval "$REVIEW" | head -25; echo "review-exit=\${PIPESTATUS[1]}"`,
+      `(sleep 2; printf 'a\\n'; sleep 2; printf 'a\\n'; sleep 1; printf 'a\\n') | eval "$REVIEW --output-not-terminal" | head -25; echo "review-exit=\${PIPESTATUS[1]}"`,
     );
     expect(statusOf(cwd, 'p-d02')).toBe('pending');
     expect(r.exit).not.toBe(0);
@@ -280,7 +302,7 @@ describe('V1c: a decision is recorded only while the review output still reaches
     const cwd = withDrafts();
     const r = reviewPipeline(
       cwd,
-      `(sleep 2; printf 'a\\n'; sleep 2; printf 'd\\n'; sleep 1; printf 'a\\n') | eval "$REVIEW" | head -25; echo "review-exit=\${PIPESTATUS[1]}"`,
+      `(sleep 2; printf 'a\\n'; sleep 2; printf 'd\\n'; sleep 1; printf 'a\\n') | eval "$REVIEW --output-not-terminal" | head -25; echo "review-exit=\${PIPESTATUS[1]}"`,
     );
     expect(statusOf(cwd, 'p-d02')).toBe('pending');
     expect(r.exit).not.toBe(0);
@@ -289,14 +311,17 @@ describe('V1c: a decision is recorded only while the review output still reaches
     const cwd = withDrafts();
     const r = reviewPipeline(
       cwd,
-      `(sleep 3; printf 'a\\n') | eval "$REVIEW" | (sleep 1; head -3); echo "review-exit=\${PIPESTATUS[1]}"`,
+      `(sleep 3; printf 'a\\n') | eval "$REVIEW --output-not-terminal" | (sleep 1; head -3); echo "review-exit=\${PIPESTATUS[1]}"`,
     );
     expect(statusOf(cwd, 'p-d01')).toBe('pending');
     expect(r.exit).not.toBe(0);
   });
   it('with stdout closed, review refuses to start', () => {
     const cwd = withDrafts();
-    const r = reviewPipeline(cwd, `printf 'a\\nq\\n' | eval "$REVIEW" >&-; echo "review-exit=$?"`);
+    const r = reviewPipeline(
+      cwd,
+      `printf 'a\\nq\\n' | eval "$REVIEW --output-not-terminal" >&-; echo "review-exit=$?"`,
+    );
     expect(statusOf(cwd, 'p-d01')).toBe('pending');
     expect(r.exit).not.toBe(0);
     expect(r.out).toContain('goes nowhere');
@@ -305,7 +330,7 @@ describe('V1c: a decision is recorded only while the review output still reaches
     const cwd = withDrafts();
     const r = reviewPipeline(
       cwd,
-      `printf 'a\\nq\\n' | eval "$REVIEW" > /dev/null; echo "review-exit=$?"`,
+      `printf 'a\\nq\\n' | eval "$REVIEW --output-not-terminal" > /dev/null; echo "review-exit=$?"`,
     );
     expect(statusOf(cwd, 'p-d01')).toBe('pending');
     expect(r.exit).not.toBe(0);
@@ -314,7 +339,67 @@ describe('V1c: a decision is recorded only while the review output still reaches
     const cwd = withDrafts();
     const r = reviewPipeline(
       cwd,
-      `printf 'a\\nr\\nnot needed\\nd\\nq\\n' | eval "$REVIEW" | cat; echo "review-exit=\${PIPESTATUS[1]}"`,
+      `printf 'a\\nr\\nnot needed\\nd\\nq\\n' | eval "$REVIEW --output-not-terminal" | cat; echo "review-exit=\${PIPESTATUS[1]}"`,
+    );
+    expect(r.exit).toBe(0);
+    expect(statusOf(cwd, 'p-d01')).toBe('approved');
+    expect(statusOf(cwd, 'p-d02')).toBe('refused');
+    expect(statusOf(cwd, 'p-d03')).toBe('deferred');
+  });
+});
+
+describe('V1d: decisions are recorded only when the review output is on a terminal', () => {
+  const nineA = "printf 'a\\na\\na\\na\\na\\na\\na\\na\\na\\n'";
+  it('answers piped in at once, output cut by `| head -25`: nothing is decided', () => {
+    const cwd = withDrafts();
+    const r = reviewPipeline(
+      cwd,
+      `${nineA} | eval "$REVIEW" 2>&1 | head -25; echo "review-exit=\${PIPESTATUS[1]}"`,
+    );
+    expect(cli(cwd, 'gate', 'list').out).not.toMatch(/approved|refused|deferred/);
+    expect(r.exit).not.toBe(0);
+  });
+  it('output into `| head -150`: nothing is decided, and the error says why', () => {
+    const cwd = withDrafts();
+    const r = reviewPipeline(
+      cwd,
+      `${nineA} | eval "$REVIEW" 2>&1 | head -150; echo "review-exit=\${PIPESTATUS[1]}"`,
+    );
+    expect(cli(cwd, 'gate', 'list').out).not.toContain('approved');
+    expect(r.exit).not.toBe(0);
+    expect(r.out).toContain('terminal');
+  });
+  it('a device that is not a terminal (/dev/zero) is refused even with --output-not-terminal', () => {
+    const cwd = withDrafts();
+    const r = reviewPipeline(
+      cwd,
+      `printf 'a\\nq\\n' | eval "$REVIEW --output-not-terminal" > /dev/zero; echo "review-exit=$?"`,
+    );
+    expect(statusOf(cwd, 'p-d01')).toBe('pending');
+    expect(r.exit).not.toBe(0);
+  });
+  it('with --output-not-terminal, quitting after the output was cut off exits 1', () => {
+    const cwd = withDrafts();
+    const r = reviewPipeline(
+      cwd,
+      `(sleep 2; printf 'a\\n'; sleep 2; printf 'q\\n') | eval "$REVIEW --output-not-terminal" | head -25; echo "review-exit=\${PIPESTATUS[1]}"`,
+    );
+    expect(statusOf(cwd, 'p-d02')).toBe('pending');
+    expect(r.exit).toBe(1);
+  });
+  it('end of input at the reason prompt decides nothing', () => {
+    const cwd = withDrafts();
+    reviewPipeline(
+      cwd,
+      `printf 'r\\n' | eval "$REVIEW --output-not-terminal"; echo "review-exit=$?"`,
+    );
+    expect(statusOf(cwd, 'p-d01')).toBe('pending');
+  });
+  it('with --output-not-terminal and output read in full, decisions still work', () => {
+    const cwd = withDrafts();
+    const r = reviewPipeline(
+      cwd,
+      `printf 'a\\nr\\nnot needed\\nd\\nq\\n' | eval "$REVIEW --output-not-terminal" | cat; echo "review-exit=\${PIPESTATUS[1]}"`,
     );
     expect(r.exit).toBe(0);
     expect(statusOf(cwd, 'p-d01')).toBe('approved');

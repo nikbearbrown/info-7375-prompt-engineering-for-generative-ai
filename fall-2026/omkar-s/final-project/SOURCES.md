@@ -76,6 +76,11 @@ wrote it.)
   `src/reconcile.ts`, `src/contract.ts`, `eval/run-eval.ts`; `evidence/29a`–`29c`).
 - 2026-12-20 — Claude ran my two tests, explained the errors between my drafts, ran the mutation
   check in `evidence/30`, and added `vitest.config.ts` (a 30 s test time limit for the whole suite).
+- 2026-12-20 — On my request for one deep end-to-end test, Claude ran five full passes on fresh
+  clones; separate read-only Claude reviewer agents checked the code and Claude's fixes between
+  them. Claude wrote the tests and fixes (`tests/e2e-deep-findings.test.ts`, changes in `src/cli.ts`,
+  `src/loop.ts`, `src/gate.ts`, `src/reconcile.ts`, `src/contract.ts`, `eval/run-eval.ts`;
+  `evidence/31a`–`31i`).
 - Throughout — Claude asked me questions, pointed out gaps in my wording, and saved my answers into
   the files; I chose which suggestions to take.
 
@@ -88,7 +93,7 @@ wrote it.)
   Memo B and the sign-off are mine.
 
 ## Code contribution estimate (2026-12-20)
-About 4,400 lines of TypeScript in `src/`, `tests/`, `eval/`, `scripts/` (`wc -l`): written by Claude
+About 4,900 lines of TypeScript in `src/`, `tests/`, `eval/`, `scripts/` (`wc -l`): written by Claude
 from my gate, my test list and my audit decisions. Lines typed by me: the 85 lines of
 `tests/omkar.test.ts` (my two tests; Claude set up the file header and imports). My contribution is the design decisions in `gate/`, which the
 code and tests implement. No external code was copied; only the npm packages below are used.

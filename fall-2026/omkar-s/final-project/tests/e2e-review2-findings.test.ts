@@ -127,7 +127,15 @@ describe('S3: exactly one command holds the lock', () => {
     cli(cwd, 'run', '--mailbox', dev, '--max-steps', '2');
     const p = spawn(
       process.execPath,
-      [tsx, join(root, 'src', 'cli.ts'), 'gate', 'review', '--approver', 'T'],
+      [
+        tsx,
+        join(root, 'src', 'cli.ts'),
+        'gate',
+        'review',
+        '--approver',
+        'T',
+        '--output-not-terminal',
+      ],
       {
         cwd,
         env,

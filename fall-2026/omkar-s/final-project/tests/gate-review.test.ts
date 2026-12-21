@@ -11,6 +11,8 @@ import type { AgentState } from '../src/contract.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const tsx = join(root, 'node_modules', 'tsx', 'dist', 'cli.mjs');
+// Deep pass V1d: review needs a terminal for its output; these tests read it through a pipe.
+const NOT_TTY = '--output-not-terminal';
 const cli = (cwd: string, input: string, ...args: string[]) =>
   execFileSync(process.execPath, [tsx, join(root, 'src', 'cli.ts'), ...args], {
     cwd,
@@ -30,7 +32,15 @@ const status = (cwd: string) =>
 describe('gate review: unclear answers are never silent', () => {
   it('an answer it does not understand is refused and asked again', () => {
     const cwd = oneDraft();
-    const out = cli(cwd, 'yes please\na\n', 'gate', 'review', '--approver', 'Test Approver');
+    const out = cli(
+      cwd,
+      'yes please\na\n',
+      'gate',
+      'review',
+      '--approver',
+      'Test Approver',
+      NOT_TTY,
+    );
     expect(out).toContain('not understood: "yes please"');
     expect(out).toContain('→ approved');
     expect(status(cwd)).toBe('approved');
@@ -38,21 +48,21 @@ describe('gate review: unclear answers are never silent', () => {
 
   it('the full word "approve" works like "a"', () => {
     const cwd = oneDraft();
-    const out = cli(cwd, 'approve\n', 'gate', 'review', '--approver', 'Test Approver');
+    const out = cli(cwd, 'approve\n', 'gate', 'review', '--approver', 'Test Approver', NOT_TTY);
     expect(out).toContain('→ approved');
     expect(status(cwd)).toBe('approved');
   });
 
   it('skip and refuse are confirmed out loud', () => {
     const skipCwd = oneDraft();
-    expect(cli(skipCwd, 's\n', 'gate', 'review', '--approver', 'T')).toContain(
+    expect(cli(skipCwd, 's\n', 'gate', 'review', '--approver', 'T', NOT_TTY)).toContain(
       '→ skipped (still pending)',
     );
     expect(status(skipCwd)).toBe('pending');
     const refuseCwd = oneDraft();
-    expect(cli(refuseCwd, 'r\nnot needed\n', 'gate', 'review', '--approver', 'T')).toContain(
-      '→ refused',
-    );
+    expect(
+      cli(refuseCwd, 'r\nnot needed\n', 'gate', 'review', '--approver', 'T', NOT_TTY),
+    ).toContain('→ refused');
     expect(status(refuseCwd)).toBe('refused');
   });
 });

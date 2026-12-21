@@ -123,7 +123,15 @@ describe('U4: the approver name must be plain text', () => {
     const cwd = withDrafts();
     const r = spawnSync(
       process.execPath,
-      [tsx, join(root, 'src', 'cli.ts'), 'gate', 'review', '--approver', 'Bob\u202eX'],
+      [
+        tsx,
+        join(root, 'src', 'cli.ts'),
+        'gate',
+        'review',
+        '--approver',
+        'Bob\u202eX',
+        '--output-not-terminal',
+      ],
       { cwd, encoding: 'utf8', env, input: 'a\nq\n' },
     );
     expect(r.status).toBe(1);

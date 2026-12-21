@@ -196,14 +196,18 @@ testing … if you find bug resolve it and again start the entire process"):** f
 clones, each followed by a separate read-only Claude reviewer agent. **The choices below (fix or
 acknowledge) are Claude's.** Fixed test first ([evidence/31a](../evidence/31a-deep-pass-tests-fail-before-fix.txt)
 → [31b](../evidence/31b-deep-pass-tests-pass-after-fix.txt); [evidence/31d](../evidence/31d-second-review-tests-fail-before-fix.txt)
-→ [31e](../evidence/31e-deep-pass-e2e-round3.txt)). Round 2 ([evidence/31c](../evidence/31c-deep-pass-e2e-after-fixes.txt))
-and round 3 ([evidence/31e](../evidence/31e-deep-pass-e2e-round3.txt)) behaved as documented:
-167 tests pass, dev evaluation 20/20. Held-out set 1 was not re-run.
+→ [31e](../evidence/31e-deep-pass-e2e-round3.txt); [evidence/31f](../evidence/31f-third-review-tests-fail-before-fix.txt); [evidence/31h](../evidence/31h-fourth-review-before-after.txt)).
+Each round of fixes was followed by a full pass on a fresh clone of the fixed commit
+([evidence/31c](../evidence/31c-deep-pass-e2e-after-fixes.txt), [31e](../evidence/31e-deep-pass-e2e-round3.txt),
+[31g](../evidence/31g-deep-pass-e2e-round4.txt), [31i](../evidence/31i-deep-pass-e2e-round5.txt)); the last one behaved as documented:
+179 tests pass, dev evaluation 20/20. Held-out set 1 was not re-run.
 
 | # | Severity (Claude's) | Problem | Claude's action |
 |---|---|---|---|
 | V1 | low | `gate show p-d01 \| head -2` (output piped into a command that stops reading) crashed with a stack trace; with output closed, a successful `gate send` exited 1 | **Fixed:** a closed output pipe is not treated as an error |
 | V1b | high | Found by the second reviewer *in Claude's V1 fix*: `gate review \| head -3` kept reading answers after its output was gone, so it could approve drafts the person never saw | **Fixed:** once the review's output is lost it stops, decides nothing more and exits 1 |
+| V1c | high | Found by the third reviewer *in the V1b fix*: lost output was noticed only at the next write, so a draft cut off part-way (`\| head -25` stopping inside item 2), or an answer arriving after a slow reader had gone, was still approved or deferred with exit 0; with output closed (`>&-`) review approved and exited 0 | **Fixed:** before recording a decision, review writes the start of its confirmation line and waits for it; if no reader is left it stops, decides nothing more and exits 1. It refuses to start when its output is closed or `/dev/null`. (Not enough on its own: see V1d) |
+| V1d | high | Found by the fourth reviewer *in the V1c fix*: a write into a pipe only proves the pipe is open, not that anyone read the draft. With answers piped in at once, `gate review \| head -25` still decided a draft cut off part-way, and `\| head -150` approved all nine with exit 0. Also `> /dev/zero` was accepted, quitting after the output was cut off exited 0, and end of input at the "reason >" prompt recorded a refusal | **Fixed:** review takes decisions only when its output is on a terminal (answers may still be piped in); piped or redirected output is refused unless `--output-not-terminal` is given on purpose (the tests use it); any device that is not a terminal is refused; quitting after lost output exits 1; end of input at "reason >" decides nothing. **Acknowledged:** with `--output-not-terminal`, a pipe or file still cannot show that the draft was read ([evidence/31h](../evidence/31h-fourth-review-before-after.txt), W7) |
 | V2 | med | Three model errors in a row on one message stopped every later run on that same message | **Fixed:** that message is quarantined `model_errors`; the run still stops with `error_limit`, and the next run moves on |
 | V4 | med | Ids like `msg.01`, or `m01` next to `M01`, loaded and could be approved but never sent | **Fixed:** refused when the mailbox is loaded (letters, digits, `_` or `-`; no two that differ only in case) |
 | V4b | low | An id of a few hundred characters loaded, and `gate send` then crashed (file name too long) | **Fixed:** ids over 100 characters are refused at load; `sendReply` refuses item ids over 120 (`bad_item_id`) |
