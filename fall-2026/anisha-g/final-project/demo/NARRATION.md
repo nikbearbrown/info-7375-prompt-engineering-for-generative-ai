@@ -2,187 +2,96 @@
 *Written by Anisha, in my own words. Read aloud by the macOS voice "Samantha" (synthetic) because I had a cough on recording day, 2026-12-21. The headings are Claude Code's.*
 
 
-
 ## Step 1 · What it is
 
-Hi, my name is Anisha Gaikar, and this is my final project for INFO7375, Prompt Engineering and Agentic AI.
+Hi, I'm Anisha Gaikar. For my final project, I built a supervised job-search agent.
 
-My project is a supervised job-search agent designed to reduce the time and effort required to find relevant job opportunities.
+As a student, I know how time-consuming it can be to visit different company websites and search for relevant jobs. I wanted to make that process easier without giving the agent complete control.
 
-Instead of manually visiting multiple company websites, the agent collects public job postings, filters them based on the applicant's preferences, tracks changes and prepares a shortlist for human review.
-
-For this project, I used a fictional applicant named Nadia Okafor, who is looking for data analyst, business intelligence analyst, analytics analyst and product analyst positions.
-
-I used a fictional persona because I wanted to test the agent without exposing my actual personal information.
-
-The goal is not to automate job applications. The goal is to support better human decisions using organized and verifiable information.
+I used a fictional applicant named Nadia Okafor, who is looking for data and analytics roles. This allowed me to test the agent without using my real personal information.
 
 ## Step 2 · The loop, its stops and the budget
 
-The agent collects job postings from five approved public job boards: Klaviyo, Datadog, Stripe, Lyft and Palantir.
+The agent collects public job postings from five companies: Klaviyo, Datadog, Stripe, Lyft and Palantir.
 
-It processes the postings, compares them with previous memory, identifies changes and evaluates potential matches against the applicant's preferences.
+It checks previous memory, identifies changes, filters postings and prepares a shortlist.
 
-The agent then prepares a shortlist with a maximum of five postings for human review.
+I limited the shortlist to five jobs and set a target of skipping at least half the candidates.
 
-I wanted the agent to skip at least half of the collected candidates rather than overwhelm me with irrelevant opportunities.
+If a posting is closed, the gate should refuse it. If the agent cannot verify its status, it should defer instead of guessing.
 
-The agent must stop, refuse or defer when important conditions are not satisfied.
-
-For example, a closed posting must be refused. If the agent cannot verify whether a posting is still available because of a network error, it should defer rather than assume the posting is live.
-
-The shortlist limit and the five-board boundary help keep the workload manageable.
-
-However, I also identified that the collection loop and the approval gate do not always evaluate the same candidate pool. I documented this as an unresolved limitation.
+I wanted fewer, more useful recommendations rather than a long list of irrelevant jobs.
 
 ## Step 3 · Tools and permissions
 
-The agent uses public API requests, Python scripts, local memory files, evaluation files and an approval gate.
+The agent uses public APIs, Python scripts, local memory and an approval gate.
 
-I defined what the agent is allowed to read, write and access.
+I allowed it to collect and organize public job information, but not to apply for jobs, contact recruiters or access private accounts.
 
-It can collect public job postings from the five approved boards, organize the information and prepare recommendations.
+I also defined what information it can retain and when unnecessary data must be deleted.
 
-It cannot apply for jobs, contact recruiters, log into private accounts or make work authorization decisions on my behalf.
-
-I also created a data boundary that distinguishes public, synthetic, internal, personal and unknown information.
-
-My approval records are classified as personal because they contain my name and approval timestamps. I accept their public visibility in the class repository as required submission evidence.
-
-I established a retention deadline of seven calendar days after receiving my final project grade for deleting unnecessary working data.
-
-I also acknowledge that some permission and privacy boundaries are written policies rather than fully enforced technical controls.
+Some of these boundaries are written policies and are not fully enforced by the code. I documented that limitation.
 
 ## Step 4 · The human gate, live
 
-The human approval gate is one of the most important parts of my project.
+During my initial run, I approved a shortlist of four jobs. However, the gate refused it because three jobs were marked as must-skip.
 
-Initially, I reviewed and approved a shortlist containing four job postings.
+Instead of bypassing the gate, I narrowed the shortlist to the Stripe Data Analyst Intern position, which the gate approved.
 
-However, the gate returned REFUSE because three of those postings were marked as must-skip in my evaluation labels.
+The reviewer also found that the earlier approval process could record approval before I had actually seen the proposal.
 
-This was important because my approval alone was not enough to override an existing safety rule.
+After the fix, I could review the proposal and its fingerprint before entering my confirmation.
 
-Instead of bypassing the gate, I narrowed the shortlist to one position, the Stripe Data Analyst Intern role.
-
-The gate then returned APPROVE.
-
-During the technical review, another problem was identified. The earlier approval process could record approval before I had actually reviewed the proposal.
-
-I accepted this finding and asked Claude Code to implement an interactive confirmation step.
-
-After the fix, the proposal displays its contents and fingerprint before I enter my confirmation.
-
-The fingerprint identifies the specific proposal that I am approving.
-
-The gate also checks approval expiry, posting availability and other required conditions.
-
-However, the typed approver name is not strong identity authentication. This remains a documented limitation.
+This gave me more control over exactly what I was approving.
 
 ## Step 5 · The controlled failure and recovery
 
-Before running the controlled failure, I predicted that the agent might incorrectly claim that every shortlisted job was live by relying on stale memory.
+This was the most interesting part of my project.
 
-I also predicted that removing the closed posting and correcting the report should eliminate the contradiction.
+I predicted that the agent might use outdated memory and incorrectly report that all shortlisted jobs were still available.
 
-After the technical fixes, I personally ran four commands to test the approval and recovery process.
+To test this, I added a closed Lyft posting to a copy of the approved shortlist. The posting had an HTTP 404 response, but the report claimed both jobs were live.
 
-First, I reviewed the Stripe proposal, checked its live status and entered my approval confirmation.
+The checker detected one contradiction. The gate refused the proposal and revoked my earlier approval.
 
-At 6:43 AM Indian Standard Time, the gate returned APPROVE.
+I then removed the closed job, corrected the report and ran the checker again. This time, there were zero contradictions.
 
-Next, I triggered a controlled failure by adding a closed Lyft posting to a copy of the shortlist.
+But the gate still refused the recovered proposal.
 
-The saved evidence showed an HTTP 404 response for that posting. However, the stale report incorrectly claimed that both shortlisted jobs were live.
+Even though the fingerprint matched the original proposal, my previous approval had been revoked.
 
-The claim checker detected one contradiction.
+I learned that restoring the original proposal does not mean restoring its approval. Otherwise, the agent could bypass human review after a failure.
 
-The gate returned REFUSE because the proposal fingerprint had changed and the added posting was closed.
+I reviewed the proposal again, verified its live status and provided fresh approval.
 
-The original approval was also revoked.
+The final sequence was APPROVE, REFUSE, REFUSE and APPROVE.
 
-I then removed the closed posting, corrected the report and ran the checker again.
-
-The corrected report had zero contradictions.
-
-However, the gate still returned REFUSE, even though the recovered proposal had the same fingerprint as the original approved proposal.
-
-This is the most important part of my recovery test.
-
-A matching fingerprint only proves that the proposal contents are the same. It does not prove that an earlier approval is still valid.
-
-Once an approval has been revoked because of a failure, restoring the original proposal should not automatically restore that approval.
-
-Otherwise, the agent could bypass human review simply by returning to its previous state.
-
-I therefore reviewed the recovered proposal again, checked the fresh HTTP 200 response and entered a new approval confirmation.
-
-At 6:44 AM Indian Standard Time, the gate returned APPROVE.
-
-The complete sequence was APPROVE, REFUSE, REFUSE and APPROVE.
-
-This demonstrated that fresh approval was enforced by the gate rather than simply suggested through a warning.
-
-The controlled test demonstrated the expected behavior for this specific failure scenario. It does not prove that every possible failure is handled correctly.
+This showed that fresh approval was actually enforced in the tested scenario.
 
 ## Step 6 · The evaluation: honest limits
 
-I evaluated the agent using a development set of 20 postings and a held-out set of 12 postings.
+The agent agreed with 17 out of 20 development labels and 10 out of 12 held-out labels.
 
-For the development set, the agent agreed with 17 out of my 20 labels.
+Initially, these results looked good. But when I looked more closely, the combined keep precision was only 25 percent, and the held-out keep precision was zero.
 
-For the held-out set, the agent agreed with 10 out of my 12 labels.
+I realized that skipping many jobs does not necessarily mean the agent is good at finding suitable ones.
 
-At first, these agreement numbers looked encouraging.
+The reviewer identified ten concerns. I prioritized two approval-related fixes and documented the remaining limitations.
 
-However, most of the postings were unsuitable, so agreement alone did not demonstrate that the agent was good at finding suitable jobs.
-
-The agent recommended only one posting in the held-out set, and that recommendation was incorrect according to my labels.
-
-Its held-out keep precision was therefore zero percent.
-
-Across both evaluation sets, only one of the four recommendations matched my keep labels, giving a combined keep precision of 25 percent.
-
-This changed how I interpreted the evaluation. I realized that a high skip rate and high agreement can hide poor recommendation quality.
-
-The reviewer also identified ten concerns about the project.
-
-I prioritized two approval-related issues and accepted a test-first implementation approach.
-
-Claude Code's recorded results showed seven failing regression tests before the fixes and seven passing tests afterward.
-
-I documented the remaining concerns rather than claiming that they had all been resolved.
-
-For reproducibility, no independent stranger was available, so I personally cloned the GitHub repository into a separate temporary directory at approximately 7:03 AM Indian Standard Time.
-
-I ran four offline README commands without modifying the project.
-
-However, I did not repeat the complete live workflow from the clean clone, so full end-to-end reproducibility remains unverified.
+I also tested four offline commands from a clean GitHub clone myself. No independent stranger was available, and I did not repeat the complete live workflow.
 
 ## Step 7 · My decision
 
 My final decision is NARROW.
 
-I would allow the agent to continue collecting and organizing public job postings from the five approved boards, with a maximum of five recommendations for human review.
+I would use this agent to collect and organize job postings, but I would not trust it to make independent application decisions.
 
-I would not allow it to apply for jobs, contact recruiters, make eligibility decisions or approve its own proposals.
+Claude Code helped with implementation and testing.
 
-Claude Code helped me with implementation, testing, live data collection, technical review and documentation. 
+My role was to review the evidence, define boundaries, make predictions, provide approvals and decide what was acceptable.
 
-My responsibility was to review the evaluation labels, define the boundaries, make failure predictions, examine the evidence, provide approvals and decide what behavior was acceptable.
+The biggest thing I learned is that a successful agent is not just one that completes a task. It should also know when to stop and when to ask for human approval.
 
-I accepted the technical fixes that improved human control.
-
-I modified the shortlist and my interpretation of the evaluation results when the evidence showed weaknesses.
-
-I rejected the earlier behavior that allowed a revoked approval to be reused.
-
-I also rejected the idea that passing a controlled failure test was enough to justify unrestricted autonomy.
-
-My biggest learning from this course is that building an agent is not only about making it perform tasks successfully.
-
-It is also about understanding when it should stop, how its decisions can be verified and which responsibilities must remain with the human.
-
-I would rather have a limited agent that I can supervise and understand than a fully autonomous agent whose decisions I cannot reliably trust.
+I would rather have an agent with limited capabilities that I can understand and supervise than one that makes decisions I cannot trust.
 
 Thank you.
