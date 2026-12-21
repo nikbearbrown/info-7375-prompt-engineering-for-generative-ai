@@ -40,11 +40,16 @@ function outboxFileMatchesApproval(
     return false;
   }
   let written: Record<string, unknown>;
+  let raw: string;
   try {
-    written = JSON.parse(readFileSync(join(outboxDir, file), 'utf8')) as typeof written;
+    raw = readFileSync(join(outboxDir, file), 'utf8');
+    written = JSON.parse(raw) as typeof written;
   } catch {
     return false;
   }
+  // Round 10 P1: the file must be byte for byte what sendReply writes. JSON.parse keeps only the
+  // last of two equal keys, so a second "to" added before the real one was invisible to the checks.
+  if (raw !== JSON.stringify(written, null, 2) + '\n') return false;
   // Round 9 N2: a file holding null, a number or a list is not a send record (it used to crash).
   if (!written || typeof written !== 'object' || Array.isArray(written)) return false;
   // Round 9 N3: the whole record must be exactly what sendReply writes, and match the approval;

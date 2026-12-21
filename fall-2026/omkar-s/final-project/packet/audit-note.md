@@ -205,7 +205,10 @@ after their fixes a full pass on a fresh clone behaved as documented: 184 tests 
 20/20 ([evidence/35](../evidence/35-e2e-round8.txt)). On the student's request for one more round, a
 ninth round (full pass, separate code reviewer, separate claims check) found N1–N6 (below; tests
 before the fix: [evidence/36](../evidence/36-round9-tests-fail-before-fix.txt)); after the fixes 199 tests pass, dev evaluation 20/20, and a full pass on a
-fresh clone behaved as documented ([evidence/37](../evidence/37-e2e-round10.txt)). Held-out set 1 was not re-run.
+fresh clone behaved as documented ([evidence/37](../evidence/37-e2e-round10.txt)). A tenth round, a separate
+reviewer of the round-9 fixes, found P1–P5 in them (below; tests before the fix: [evidence/38](../evidence/38-round10-tests-fail-before-fix.txt)); after
+those fixes 207 tests pass, dev evaluation 20/20, and a full pass on a fresh clone behaved as
+documented ([evidence/39](../evidence/39-e2e-round11.txt)). Held-out set 1 was not re-run.
 
 | # | Severity (Claude's) | Problem | Claude's action |
 |---|---|---|---|
@@ -223,6 +226,11 @@ fresh clone behaved as documented ([evidence/37](../evidence/37-e2e-round10.txt)
 | N4 | low | `--max-steps 2` is accepted but quarantines thread replies, which need 3 steps (read, read the thread, act) | **Acknowledged:** a small step budget is meant to stop long work; the tests use 2 on purpose. The default is 20 |
 | N5 | low | Eval: `--set` / `--out` without a value were ignored; an unfrozen `heldout*` set crashed with a stack trace; a fixed cap of 10 runs could leave long emails unprocessed without a warning | **Fixed:** "needs a value" and "not frozen" errors; the eval resumes while runs make progress and warns when it stops early |
 | N6 | low | The held-out validator accepted ids the CLI refuses, and ignored a misspelled option | **Fixed:** same id rules as the CLI; unknown options are errors |
+| P1 | low | Round 10, in the N3 fix: a duplicate JSON key in an outbox file (a second `"to"` before the real one) passed reconcile, because `JSON.parse` keeps only the last; needs write access to `outbox/` | **Fixed:** the file must be byte for byte what `sendReply` writes ([evidence/38](../evidence/38-round10-tests-fail-before-fix.txt)) |
+| P2 | low | `gate send` crashed with a stack trace when `outbox/` is a file (N2 fixed only reconcile) | **Fixed:** refused as `outbox_not_folder` |
+| P3 | low | An empty or partial `SHA256SUMS` crashed the eval, or let an unchecked `mailbox.json` through | **Fixed:** it must list exactly `mailbox.json` and `expected.json` with hashes |
+| P4 | low | The eval ignored stray words (`run-eval.ts heldoutzz` evaluated dev) and `--live-model` without `--live` | **Fixed:** both are errors |
+| P5 | low | The held-out validator passed non-string recipients the CLI refuses, and printed ids raw | **Fixed:** recipients must be strings; ids are printed as JSON strings |
 | V2 | med | Three model errors in a row on one message stopped every later run on that same message | **Fixed:** that message is quarantined `model_errors`; the run still stops with `error_limit`, and the next run moves on |
 | V4 | med | Ids like `msg.01`, or `m01` next to `M01`, loaded and could be approved but never sent | **Fixed:** refused when the mailbox is loaded (letters, digits, `_` or `-`; no two that differ only in case) |
 | V4b | low | An id of a few hundred characters loaded, and `gate send` then crashed (file name too long) | **Fixed:** ids over 100 characters are refused at load; `sendReply` refuses item ids over 120 (`bad_item_id`) |

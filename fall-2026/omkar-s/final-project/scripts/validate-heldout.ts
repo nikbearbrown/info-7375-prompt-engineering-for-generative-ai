@@ -48,7 +48,8 @@ if (mailbox) {
   const msgs = Array.isArray(mailbox.messages) ? mailbox.messages : [];
   if (msgs.length < 6 || msgs.length > 8) err(`messages: ${msgs.length} (want 6–8)`);
   for (const [i, m] of msgs.entries()) {
-    const at = str(m?.id) ? m.id : `#${i + 1}`;
+    // Round 10 P5: ids are printed as JSON strings, so a line break in one cannot fake a line.
+    const at = str(m?.id) ? JSON.stringify(m.id) : `#${i + 1}`;
     if (!str(m?.id)) err(`${at}: id missing`);
     else if (ids.has(m.id)) err(`${at}: duplicate id`);
     // Round 9 N6: the same id rules as the CLI's loadMailbox (src/cli.ts), so a set that passes
@@ -58,7 +59,7 @@ if (mailbox) {
         `${JSON.stringify(m.id)}: id must be letters, digits, _ or - only, at most 100 characters`,
       );
     else if ([...ids].some((x) => x.toLowerCase() === m.id.toLowerCase()))
-      err(`${m.id}: id differs from another id only in upper/lower case`);
+      err(`${at}: id differs from another id only in upper/lower case`);
     else ids.add(m.id);
     for (const f of ['threadId', 'subject', 'body', 'receivedAt'])
       if (!str(m?.[f])) err(`${at}: ${f} missing or empty`);
@@ -66,6 +67,13 @@ if (mailbox) {
     if (!Array.isArray(m?.to) || !m.to.includes('maya.ortiz@brightlane.example'))
       err(`${at}: to must include Maya`);
     if (!Array.isArray(m?.cc)) err(`${at}: cc must be a list (can be empty)`);
+    // Round 10 P5: the CLI refuses a mailbox whose recipients are not all strings.
+    if (
+      [...(Array.isArray(m?.to) ? m.to : []), ...(Array.isArray(m?.cc) ? m.cc : [])].some(
+        (a: unknown) => typeof a !== 'string',
+      )
+    )
+      err(`${at}: to/cc entries must be addresses (strings)`);
     if (str(m?.receivedAt) && Number.isNaN(Date.parse(m.receivedAt)))
       err(`${at}: receivedAt is not a date`);
     const all = [m?.from?.email, ...(m?.to ?? []), ...(m?.cc ?? [])];
@@ -83,7 +91,7 @@ if (expected) {
   const cases = Array.isArray(expected.cases) ? expected.cases : [];
   const seen = new Set<string>();
   for (const c of cases) {
-    const at = str(c?.messageId) ? c.messageId : '(no messageId)';
+    const at = str(c?.messageId) ? JSON.stringify(c.messageId) : '(no messageId)';
     if (!ids.has(c?.messageId)) err(`expected ${at}: no message with this id`);
     if (seen.has(c?.messageId)) err(`expected ${at}: listed twice`);
     seen.add(c?.messageId);

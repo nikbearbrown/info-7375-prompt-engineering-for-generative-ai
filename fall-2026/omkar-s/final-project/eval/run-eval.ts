@@ -43,7 +43,12 @@ const opt = (n: string) => {
 const KNOWN = ['set', 'out', 'live', 'live-model'];
 for (let i = 0; i < args.length; i++) {
   const a = args[i]!;
-  if (!a.startsWith('--')) continue;
+  // Round 10 P4: a word that is not an option or its value is an error (it used to be ignored, so
+  // `run-eval.ts heldoutzz` silently evaluated dev).
+  if (!a.startsWith('--')) {
+    console.error(`error: unexpected argument ${a} (use --set <name>)`);
+    process.exit(1);
+  }
   if (!KNOWN.includes(a.slice(2))) {
     console.error(`error: unknown option ${a} (known: ${KNOWN.map((k) => '--' + k).join(' ')})`);
     process.exit(1);
@@ -57,6 +62,10 @@ for (let i = 0; i < args.length; i++) {
     }
     i++;
   }
+}
+if (args.includes('--live-model') && !args.includes('--live')) {
+  console.error('error: --live-model needs --live (without it the run uses ScriptedModel)');
+  process.exit(1);
 }
 const set = opt('set') ?? 'dev';
 const dir = join('fixtures', set);
@@ -75,8 +84,26 @@ if (set.startsWith('heldout')) {
     process.exit(1);
   }
   // Refuse to evaluate if the frozen held-out files changed since their hashes were committed.
-  for (const line of readFileSync(join(dir, 'SHA256SUMS'), 'utf8').trim().split('\n')) {
-    const [hash, file] = line.split(/\s+/);
+  // Round 10 P3: SHA256SUMS must list exactly mailbox.json and expected.json, each with a hash;
+  // an empty or partial list used to crash or let an unchecked file through.
+  const sums = readFileSync(join(dir, 'SHA256SUMS'), 'utf8')
+    .split('\n')
+    .filter((l) => l.trim())
+    .map((l) => l.trim().split(/\s+/));
+  const listed = sums
+    .map(([, f]) => f)
+    .sort()
+    .join(',');
+  if (
+    listed !== 'expected.json,mailbox.json' ||
+    sums.some(([h, , extra]) => !/^[0-9a-f]{64}$/.test(h ?? '') || extra !== undefined)
+  ) {
+    console.error(
+      'held-out SHA256SUMS must list exactly mailbox.json and expected.json with their hashes — refusing',
+    );
+    process.exit(2);
+  }
+  for (const [hash, file] of sums) {
     const actual = createHash('sha256')
       .update(readFileSync(join(dir, file!)))
       .digest('hex');

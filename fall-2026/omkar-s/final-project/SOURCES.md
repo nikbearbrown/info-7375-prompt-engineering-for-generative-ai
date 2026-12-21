@@ -100,7 +100,7 @@ wrote it.)
   Memo B and the sign-off are mine.
 
 ## Code contribution estimate (2026-12-20)
-About 5,450 lines of TypeScript in `src/`, `tests/`, `eval/`, `scripts/` (`wc -l`): written by Claude
+About 5,650 lines of TypeScript in `src/`, `tests/`, `eval/`, `scripts/` (`wc -l`): written by Claude
 from my gate, my test list and my audit decisions. Lines typed by me: the 85 lines of
 `tests/omkar.test.ts` (my two tests; Claude set up the file header and imports). My contribution is the design decisions in `gate/`, which the
 code and tests implement. No external code was copied; only the npm packages below are used.
