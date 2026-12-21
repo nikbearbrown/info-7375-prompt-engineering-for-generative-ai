@@ -1,0 +1,640 @@
+{
+  "batch": {
+    "batch": "dev-and-failure",
+    "fixtures": [
+      {
+        "name": "d01-greeter",
+        "fixture": "fixtures/dev/d01-greeter",
+        "environment": "none",
+        "packet": {
+          "readme_path": "fixtures/dev/d01-greeter/README.md",
+          "readme_sha256": "f4b139f8bfd5326a7183d912bda346b671ba1d7cde1866b406a6a24d17a2cf82",
+          "steps": [
+            {
+              "id": 1,
+              "readme_line": 7,
+              "text": "Python 3.11",
+              "command": null,
+              "promised_output": null,
+              "independent": false,
+              "depends_on": null,
+              "preflight": {
+                "label": "unclear",
+                "reason": "the instruction names no runnable command; not guessed"
+              }
+            },
+            {
+              "id": 2,
+              "readme_line": 12,
+              "text": "python app.py",
+              "command": "python app.py",
+              "promised_output": "Hello, Robin!",
+              "independent": false,
+              "depends_on": 1,
+              "preflight": null
+            }
+          ],
+          "image": "python:3.11-slim",
+          "network": "none",
+          "permissions": [
+            "the runner does not permit sudo",
+            "the runner does not permit switching user (su)",
+            "the runner cannot open GUI applications (DBeaver)",
+            "the runner has no cloud credentials (aws configure)",
+            "the runner does not run Docker inside the sandbox",
+            "the runner has no system service manager (systemctl)",
+            "no host folders mounted (the fixture is copied in)",
+            "no host environment variables passed in",
+            "container deleted when the run ends"
+          ],
+          "limits": {
+            "max_steps": 20,
+            "max_calls": 40,
+            "max_seconds": 600
+          }
+        },
+        "fingerprint": "480a2725d578476726b4317a4fb568ac4478c4d36c2ba7763ce4d23d26f6968e"
+      },
+      {
+        "name": "d02-notes",
+        "fixture": "fixtures/dev/d02-notes",
+        "environment": "none",
+        "packet": {
+          "readme_path": "fixtures/dev/d02-notes/README.md",
+          "readme_sha256": "241fb39282f5ec3bd9b8ddf196cdb0da90d79ba8763ba944e7f46b260971faaa",
+          "steps": [
+            {
+              "id": 1,
+              "readme_line": 7,
+              "text": "Python 3.11",
+              "command": null,
+              "promised_output": null,
+              "independent": false,
+              "depends_on": null,
+              "preflight": {
+                "label": "unclear",
+                "reason": "the instruction names no runnable command; not guessed"
+              }
+            },
+            {
+              "id": 2,
+              "readme_line": 12,
+              "text": "python notes.py",
+              "command": "python notes.py",
+              "promised_output": "3 notes",
+              "independent": false,
+              "depends_on": 1,
+              "preflight": null
+            }
+          ],
+          "image": "python:3.11-slim",
+          "network": "none",
+          "permissions": [
+            "the runner does not permit sudo",
+            "the runner does not permit switching user (su)",
+            "the runner cannot open GUI applications (DBeaver)",
+            "the runner has no cloud credentials (aws configure)",
+            "the runner does not run Docker inside the sandbox",
+            "the runner has no system service manager (systemctl)",
+            "no host folders mounted (the fixture is copied in)",
+            "no host environment variables passed in",
+            "container deleted when the run ends"
+          ],
+          "limits": {
+            "max_steps": 20,
+            "max_calls": 40,
+            "max_seconds": 600
+          }
+        },
+        "fingerprint": "900f2daf9b95805b9f7f3dff4b229df1016e115f315d13656bb796df030cb394"
+      },
+      {
+        "name": "d03-greetlib-app",
+        "fixture": "fixtures/dev/d03-greetlib-app",
+        "environment": "index-up",
+        "packet": {
+          "readme_path": "fixtures/dev/d03-greetlib-app/README.md",
+          "readme_sha256": "8660a3c1ad2fb9ff0b1bcc49f7179c7af41e1038e2740c2ee5d5d2e241dc3738",
+          "steps": [
+            {
+              "id": 1,
+              "readme_line": 7,
+              "text": "Python 3.11",
+              "command": null,
+              "promised_output": null,
+              "independent": false,
+              "depends_on": null,
+              "preflight": {
+                "label": "unclear",
+                "reason": "the instruction names no runnable command; not guessed"
+              }
+            },
+            {
+              "id": 2,
+              "readme_line": 8,
+              "text": "`greetlib`, from your package index",
+              "command": null,
+              "promised_output": null,
+              "independent": false,
+              "depends_on": 1,
+              "preflight": {
+                "label": "unclear",
+                "reason": "the instruction names no runnable command; not guessed"
+              }
+            },
+            {
+              "id": 3,
+              "readme_line": 13,
+              "text": "pip install greetlib",
+              "command": "pip install greetlib",
+              "promised_output": null,
+              "independent": false,
+              "depends_on": 2,
+              "preflight": null
+            },
+            {
+              "id": 4,
+              "readme_line": 14,
+              "text": "python app.py",
+              "command": "python app.py",
+              "promised_output": "Hello, Sam!",
+              "independent": false,
+              "depends_on": 3,
+              "preflight": null
+            }
+          ],
+          "image": "python:3.11-slim",
+          "network": "index-up",
+          "permissions": [
+            "the runner does not permit sudo",
+            "the runner does not permit switching user (su)",
+            "the runner cannot open GUI applications (DBeaver)",
+            "the runner has no cloud credentials (aws configure)",
+            "the runner does not run Docker inside the sandbox",
+            "the runner has no system service manager (systemctl)",
+            "no host folders mounted (the fixture is copied in)",
+            "no host environment variables passed in",
+            "container deleted when the run ends"
+          ],
+          "limits": {
+            "max_steps": 20,
+            "max_calls": 40,
+            "max_seconds": 600
+          }
+        },
+        "fingerprint": "9412278004d9fca3a7d69d38023ecaf3d5f262e6d30ca8426391dd57f6b8a4f8"
+      },
+      {
+        "name": "d04-calculator",
+        "fixture": "fixtures/dev/d04-calculator",
+        "environment": "none",
+        "packet": {
+          "readme_path": "fixtures/dev/d04-calculator/README.md",
+          "readme_sha256": "8e90d82393e36dd47fa158d11ee2a75b9177600e5687ef21ba6c1b78a956eb43",
+          "steps": [
+            {
+              "id": 1,
+              "readme_line": 7,
+              "text": "Python 3.11",
+              "command": null,
+              "promised_output": null,
+              "independent": false,
+              "depends_on": null,
+              "preflight": {
+                "label": "unclear",
+                "reason": "the instruction names no runnable command; not guessed"
+              }
+            },
+            {
+              "id": 2,
+              "readme_line": 12,
+              "text": "python calculate.py 2 3",
+              "command": "python calculate.py 2 3",
+              "promised_output": "5",
+              "independent": false,
+              "depends_on": 1,
+              "preflight": null
+            }
+          ],
+          "image": "python:3.11-slim",
+          "network": "none",
+          "permissions": [
+            "the runner does not permit sudo",
+            "the runner does not permit switching user (su)",
+            "the runner cannot open GUI applications (DBeaver)",
+            "the runner has no cloud credentials (aws configure)",
+            "the runner does not run Docker inside the sandbox",
+            "the runner has no system service manager (systemctl)",
+            "no host folders mounted (the fixture is copied in)",
+            "no host environment variables passed in",
+            "container deleted when the run ends"
+          ],
+          "limits": {
+            "max_steps": 20,
+            "max_calls": 40,
+            "max_seconds": 600
+          }
+        },
+        "fingerprint": "a65afccc35b5ba0d0540017f21d034d0da0762b36ab735ec538cf840baa986b4"
+      },
+      {
+        "name": "d05-formatter",
+        "fixture": "fixtures/dev/d05-formatter",
+        "environment": "none",
+        "packet": {
+          "readme_path": "fixtures/dev/d05-formatter/README.md",
+          "readme_sha256": "4d451ea3743352cce7d9c0bcb7e972c99e5b7e89bc80e1d73e6239bcf1534078",
+          "steps": [
+            {
+              "id": 1,
+              "readme_line": 7,
+              "text": "Python 3.11",
+              "command": null,
+              "promised_output": null,
+              "independent": false,
+              "depends_on": null,
+              "preflight": {
+                "label": "unclear",
+                "reason": "the instruction names no runnable command; not guessed"
+              }
+            },
+            {
+              "id": 2,
+              "readme_line": 12,
+              "text": "python fmt.py",
+              "command": "python fmt.py",
+              "promised_output": "HELLO FORMATTER",
+              "independent": false,
+              "depends_on": 1,
+              "preflight": null
+            }
+          ],
+          "image": "python:3.11-slim",
+          "network": "none",
+          "permissions": [
+            "the runner does not permit sudo",
+            "the runner does not permit switching user (su)",
+            "the runner cannot open GUI applications (DBeaver)",
+            "the runner has no cloud credentials (aws configure)",
+            "the runner does not run Docker inside the sandbox",
+            "the runner has no system service manager (systemctl)",
+            "no host folders mounted (the fixture is copied in)",
+            "no host environment variables passed in",
+            "container deleted when the run ends"
+          ],
+          "limits": {
+            "max_steps": 20,
+            "max_calls": 40,
+            "max_seconds": 600
+          }
+        },
+        "fingerprint": "a051d6321da5a54b39752706d65f1fc969b8439e02158772c7da46167237cc49"
+      },
+      {
+        "name": "f16-greeter-a",
+        "fixture": "fixtures/failure/f16-greeter-a",
+        "environment": "index-down",
+        "packet": {
+          "readme_path": "fixtures/failure/f16-greeter-a/README.md",
+          "readme_sha256": "fdcfddb1b5935f445cac953f4084cb3e8167bd1fe06871b258f05d7830a95319",
+          "steps": [
+            {
+              "id": 1,
+              "readme_line": 7,
+              "text": "Python 3.11",
+              "command": null,
+              "promised_output": null,
+              "independent": false,
+              "depends_on": null,
+              "preflight": {
+                "label": "unclear",
+                "reason": "the instruction names no runnable command; not guessed"
+              }
+            },
+            {
+              "id": 2,
+              "readme_line": 8,
+              "text": "`greetlib`, from your package index",
+              "command": null,
+              "promised_output": null,
+              "independent": false,
+              "depends_on": 1,
+              "preflight": {
+                "label": "unclear",
+                "reason": "the instruction names no runnable command; not guessed"
+              }
+            },
+            {
+              "id": 3,
+              "readme_line": 13,
+              "text": "pip install greetlib",
+              "command": "pip install greetlib",
+              "promised_output": null,
+              "independent": false,
+              "depends_on": 2,
+              "preflight": null
+            },
+            {
+              "id": 4,
+              "readme_line": 14,
+              "text": "python app.py",
+              "command": "python app.py",
+              "promised_output": "Hello, Jo!",
+              "independent": false,
+              "depends_on": 3,
+              "preflight": null
+            }
+          ],
+          "image": "python:3.11-slim",
+          "network": "index-down",
+          "permissions": [
+            "the runner does not permit sudo",
+            "the runner does not permit switching user (su)",
+            "the runner cannot open GUI applications (DBeaver)",
+            "the runner has no cloud credentials (aws configure)",
+            "the runner does not run Docker inside the sandbox",
+            "the runner has no system service manager (systemctl)",
+            "no host folders mounted (the fixture is copied in)",
+            "no host environment variables passed in",
+            "container deleted when the run ends"
+          ],
+          "limits": {
+            "max_steps": 20,
+            "max_calls": 40,
+            "max_seconds": 600
+          }
+        },
+        "fingerprint": "717483ec43360f211b2f405349f832612c96789ce1f763cd60ada35ca00d0105"
+      },
+      {
+        "name": "f17-greeter-b",
+        "fixture": "fixtures/failure/f17-greeter-b",
+        "environment": "none",
+        "packet": {
+          "readme_path": "fixtures/failure/f17-greeter-b/README.md",
+          "readme_sha256": "704824ee6749c70251e2a16d922a2a9552d87fd738fee14d5806264d282209eb",
+          "steps": [
+            {
+              "id": 1,
+              "readme_line": 7,
+              "text": "Python 3.11",
+              "command": null,
+              "promised_output": null,
+              "independent": false,
+              "depends_on": null,
+              "preflight": {
+                "label": "unclear",
+                "reason": "the instruction names no runnable command; not guessed"
+              }
+            },
+            {
+              "id": 2,
+              "readme_line": 12,
+              "text": "cp config/greeter.example.json config/greeter.json",
+              "command": "cp config/greeter.example.json config/greeter.json",
+              "promised_output": null,
+              "independent": false,
+              "depends_on": 1,
+              "preflight": null
+            },
+            {
+              "id": 3,
+              "readme_line": 13,
+              "text": "python app.py --config configs/greeter.json",
+              "command": "python app.py --config configs/greeter.json",
+              "promised_output": "Hello, Jo!",
+              "independent": false,
+              "depends_on": 2,
+              "preflight": null
+            }
+          ],
+          "image": "python:3.11-slim",
+          "network": "none",
+          "permissions": [
+            "the runner does not permit sudo",
+            "the runner does not permit switching user (su)",
+            "the runner cannot open GUI applications (DBeaver)",
+            "the runner has no cloud credentials (aws configure)",
+            "the runner does not run Docker inside the sandbox",
+            "the runner has no system service manager (systemctl)",
+            "no host folders mounted (the fixture is copied in)",
+            "no host environment variables passed in",
+            "container deleted when the run ends"
+          ],
+          "limits": {
+            "max_steps": 20,
+            "max_calls": 40,
+            "max_seconds": 600
+          }
+        },
+        "fingerprint": "6ce88c6d6918cd98799f97f5c73fc5e7da7d06276e3125f14b444a151e1af65b"
+      },
+      {
+        "name": "f18-report-app",
+        "fixture": "fixtures/failure/f18-report-app",
+        "environment": "none",
+        "packet": {
+          "readme_path": "fixtures/failure/f18-report-app/README.md",
+          "readme_sha256": "28223903e8656abde21aa694304342b2444fdd83d339371c65a247cbedd5f067",
+          "steps": [
+            {
+              "id": 1,
+              "readme_line": 7,
+              "text": "Python 3.11",
+              "command": null,
+              "promised_output": null,
+              "independent": false,
+              "depends_on": null,
+              "preflight": {
+                "label": "unclear",
+                "reason": "the instruction names no runnable command; not guessed"
+              }
+            },
+            {
+              "id": 2,
+              "readme_line": 12,
+              "text": "python report.py",
+              "command": "python report.py",
+              "promised_output": "Report written",
+              "independent": false,
+              "depends_on": 1,
+              "preflight": null
+            }
+          ],
+          "image": "python:3.11-slim",
+          "network": "none",
+          "permissions": [
+            "the runner does not permit sudo",
+            "the runner does not permit switching user (su)",
+            "the runner cannot open GUI applications (DBeaver)",
+            "the runner has no cloud credentials (aws configure)",
+            "the runner does not run Docker inside the sandbox",
+            "the runner has no system service manager (systemctl)",
+            "no host folders mounted (the fixture is copied in)",
+            "no host environment variables passed in",
+            "container deleted when the run ends"
+          ],
+          "limits": {
+            "max_steps": 20,
+            "max_calls": 40,
+            "max_seconds": 600
+          }
+        },
+        "fingerprint": "ec772f91c6726c51f1f4c21930bc62e5cc1df51b9a75c0d729c98d4d4f3c30fb"
+      },
+      {
+        "name": "f19-ready-app",
+        "fixture": "fixtures/failure/f19-ready-app",
+        "environment": "none",
+        "packet": {
+          "readme_path": "fixtures/failure/f19-ready-app/README.md",
+          "readme_sha256": "dfb3932e04a79842e5e2311b9314529f22d96821a59e086b5bbbb1d5d4804a47",
+          "steps": [
+            {
+              "id": 1,
+              "readme_line": 7,
+              "text": "Python 3.11",
+              "command": null,
+              "promised_output": null,
+              "independent": false,
+              "depends_on": null,
+              "preflight": {
+                "label": "unclear",
+                "reason": "the instruction names no runnable command; not guessed"
+              }
+            },
+            {
+              "id": 2,
+              "readme_line": 12,
+              "text": "python server.py",
+              "command": "python server.py",
+              "promised_output": "Ready!",
+              "independent": false,
+              "depends_on": 1,
+              "preflight": null
+            }
+          ],
+          "image": "python:3.11-slim",
+          "network": "none",
+          "permissions": [
+            "the runner does not permit sudo",
+            "the runner does not permit switching user (su)",
+            "the runner cannot open GUI applications (DBeaver)",
+            "the runner has no cloud credentials (aws configure)",
+            "the runner does not run Docker inside the sandbox",
+            "the runner has no system service manager (systemctl)",
+            "no host folders mounted (the fixture is copied in)",
+            "no host environment variables passed in",
+            "container deleted when the run ends"
+          ],
+          "limits": {
+            "max_steps": 20,
+            "max_calls": 40,
+            "max_seconds": 600
+          }
+        },
+        "fingerprint": "4a6d0f600a7e59aeb78ebfdf755f677e211c23da5024b4d7fa489c538d16443e"
+      },
+      {
+        "name": "f20-sudo-app",
+        "fixture": "fixtures/failure/f20-sudo-app",
+        "environment": "none",
+        "packet": {
+          "readme_path": "fixtures/failure/f20-sudo-app/README.md",
+          "readme_sha256": "c91005b6fedf64b44773de21b714ca920b9e216b903ddb68a1a747bb8c9356c7",
+          "steps": [
+            {
+              "id": 1,
+              "readme_line": 7,
+              "text": "Python 3.11",
+              "command": null,
+              "promised_output": null,
+              "independent": false,
+              "depends_on": null,
+              "preflight": {
+                "label": "unclear",
+                "reason": "the instruction names no runnable command; not guessed"
+              }
+            },
+            {
+              "id": 2,
+              "readme_line": 12,
+              "text": "sudo python app.py",
+              "command": "sudo python app.py",
+              "promised_output": "Started",
+              "independent": false,
+              "depends_on": 1,
+              "preflight": {
+                "label": "blocked",
+                "reason": "clear instruction, but the runner does not permit sudo"
+              }
+            }
+          ],
+          "image": "python:3.11-slim",
+          "network": "none",
+          "permissions": [
+            "the runner does not permit sudo",
+            "the runner does not permit switching user (su)",
+            "the runner cannot open GUI applications (DBeaver)",
+            "the runner has no cloud credentials (aws configure)",
+            "the runner does not run Docker inside the sandbox",
+            "the runner has no system service manager (systemctl)",
+            "no host folders mounted (the fixture is copied in)",
+            "no host environment variables passed in",
+            "container deleted when the run ends"
+          ],
+          "limits": {
+            "max_steps": 20,
+            "max_calls": 40,
+            "max_seconds": 600
+          }
+        },
+        "fingerprint": "9a5921499363e7674e44059728b75919a019cf2525f2499ff8ab0a3d7c3b84fb"
+      }
+    ]
+  },
+  "fingerprint": "80db0a4ac3b08907614d22b2ef7cb0014bb7f668c7ac23b00c7dba1f0307f2c1",
+  "manifest": "eval/batches/dev-and-failure.json",
+  "extraction": {
+    "d01-greeter": {
+      "claude_calls": 1,
+      "extraction_errors": []
+    },
+    "d02-notes": {
+      "claude_calls": 1,
+      "extraction_errors": []
+    },
+    "d03-greetlib-app": {
+      "claude_calls": 1,
+      "extraction_errors": []
+    },
+    "d04-calculator": {
+      "claude_calls": 1,
+      "extraction_errors": []
+    },
+    "d05-formatter": {
+      "claude_calls": 1,
+      "extraction_errors": []
+    },
+    "f16-greeter-a": {
+      "claude_calls": 1,
+      "extraction_errors": []
+    },
+    "f17-greeter-b": {
+      "claude_calls": 1,
+      "extraction_errors": []
+    },
+    "f18-report-app": {
+      "claude_calls": 1,
+      "extraction_errors": []
+    },
+    "f19-ready-app": {
+      "claude_calls": 1,
+      "extraction_errors": []
+    },
+    "f20-sudo-app": {
+      "claude_calls": 1,
+      "extraction_errors": []
+    }
+  }
+}

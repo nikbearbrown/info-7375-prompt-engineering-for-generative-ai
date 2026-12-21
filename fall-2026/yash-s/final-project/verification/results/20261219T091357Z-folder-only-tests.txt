@@ -1,0 +1,29 @@
+check:        folder-only-tests
+command:      /bin/sh -c mkdir /tmp/fp-folder-only && git archive --format=tar 3cd00945:fall-2026/yash-s/final-project | tar -x -C /tmp/fp-folder-only && cd /tmp/fp-folder-only && echo "extracted: $(find . -type f | wc -l | tr -d " ") files of commit 3cd00945; JS sibling folders next to it: $(ls -d ../js* 2>/dev/null | wc -l | tr -d " ")" && sandbox-exec -p "(version 1)(allow default)(deny network-outbound (remote ip \"*:*\"))" /usr/bin/python3 -B -m unittest discover -s tests
+run from:     the final-project folder
+recorder:     Python 3.9.6 (/Library/Developer/CommandLineTools/usr/bin/python3)
+started UTC:  2026-12-19T09:13:57Z
+ended UTC:    2026-12-19T09:13:57Z
+exit code:    1
+git HEAD:     3cd0094532aa62fed76302a74f1758db7abeeb37 2026-12-19 01:11:30 -0800
+uncommitted:  ?? fall-2026/yash-s/final-project/verification/results/
+------------------------------------------------------------------------
+extracted: 0 files of commit 3cd00945; JS sibling folders next to it: 1
+Traceback (most recent call last):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py", line 197, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py", line 87, in _run_code
+    exec(code, run_globals)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/__main__.py", line 18, in <module>
+    main(module=None)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/main.py", line 100, in __init__
+    self.parseArgs(argv)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/main.py", line 124, in parseArgs
+    self._do_discovery(argv[2:])
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/main.py", line 244, in _do_discovery
+    self.createTests(from_discovery=True, Loader=Loader)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/main.py", line 154, in createTests
+    self.test = loader.discover(self.start, self.pattern, self.top)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 346, in discover
+    raise ImportError('Start directory is not importable: %r' % start_dir)
+ImportError: Start directory is not importable: 'tests'

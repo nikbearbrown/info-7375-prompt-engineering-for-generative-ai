@@ -1,0 +1,38 @@
+{
+ "what": "the documentation corpus searched by search_docs (BM25); public documents only",
+ "sources": [
+  {
+   "file": "data_dictionary_trip_records_yellow.pdf",
+   "url": "https://www.nyc.gov/assets/tlc/downloads/pdf/data_dictionary_trip_records_yellow.pdf",
+   "sha256": "b63d8cd2693c25b522f0da9b3544b47dd462ef8d5daf1ab96b95e1518ff37c62",
+   "obtained": "downloaded by hand in a browser on 2026-12-17"
+  },
+  {
+   "file": "data_dictionary_trip_records_green.pdf",
+   "url": "https://www.nyc.gov/assets/tlc/downloads/pdf/data_dictionary_trip_records_green.pdf",
+   "sha256": "25dce860acf20150f3f66a56194808089fe8403d049bf998925d0815f1a77f30",
+   "obtained": "downloaded by hand in a browser on 2026-12-17"
+  },
+  {
+   "file": "trip_record_user_guide.pdf",
+   "url": "https://www.nyc.gov/assets/tlc/downloads/pdf/trip_record_user_guide.pdf",
+   "sha256": "ef1c8a67c5b1398f0a9abf370793c8bd7e3dee80089ff8e6ce85b8a2ce319164",
+   "obtained": "downloaded by hand in a browser on 2026-12-17"
+  }
+ ],
+ "pandera": "0.29.0",
+ "passages": {
+  "yellow": {
+   "dictionary": 22,
+   "guide": 11,
+   "pandera": 15,
+   "total": 48
+  },
+  "green": {
+   "dictionary": 21,
+   "guide": 11,
+   "pandera": 15,
+   "total": 47
+  }
+ }
+}

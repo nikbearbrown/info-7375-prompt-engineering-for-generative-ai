@@ -1,6 +1,7 @@
 """The human gate, interactive: show each flagged incident's evidence card and record a decision bound to it.
 
   python -m citeline.review results/<run-folder>
+  python -m citeline.review results/<run-folder> --all   # also show incidents nothing flagged (e.g. to review a recovery)
 
 The card is re-rendered from the saved run at the moment of decision; if it no longer matches the hash of
 the card you were shown, the decision is rejected (gate.decide)."""
@@ -21,11 +22,13 @@ def card_for(run_dir: Path, iid: str, log_lines: list) -> str:
 
 
 def main(argv=None, ask=input):
-    run_dir = Path((argv or sys.argv[1:])[0]).resolve()
+    args = list(argv if argv is not None else sys.argv[1:])
+    include_all = "--all" in args                 # the reviewer asks to see unflagged incidents too
+    run_dir = Path([a for a in args if a != "--all"][0]).resolve()
     summary = json.loads((run_dir / "summary.json").read_text())
     done_path = run_dir / "decisions.jsonl"
     done = {json.loads(l)["incident"] for l in done_path.read_text().splitlines()} if done_path.exists() else set()
-    flagged = [i for i, reasons in summary["review"].items() if reasons and i not in done]
+    flagged = [i for i, reasons in summary["review"].items() if (reasons or include_all) and i not in done]
     logs = {i["id"]: i["log_text"].splitlines() for i in load_incidents(ROOT / "incidents", ids=flagged)} if flagged else {}
     print(f"{len(flagged)} incident(s) waiting for a decision")
     for iid in flagged:

@@ -1,0 +1,30 @@
+{
+  "trace_id": "2dae760d8e20e74e",
+  "spans": [
+    {
+      "span_id": "1c366d43",
+      "parent_id": null,
+      "name": "POST /api/v1/checkout",
+      "start": "2026-11-27T09:54:00Z",
+      "duration_ms": 30044,
+      "attrs": {
+        "service": "api",
+        "http.status": 500
+      }
+    },
+    {
+      "span_id": "56319b28",
+      "parent_id": "1c366d43",
+      "name": "db.query",
+      "start": "2026-11-27T09:54:00Z",
+      "duration_ms": 30001,
+      "attrs": {
+        "service": "api",
+        "db.statement": "insert into ledger_entry (...) values (...)",
+        "db.wait_event": "Lock:transactionid",
+        "db.blocking_pid": 50912,
+        "db.blocking_statement": "insert into ledger_entry (...) /* batch chunk 50000 */"
+      }
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+# Evidence 30 — Omkar's two tests (tests/omkar.test.ts), 2026-12-20
+# DETERMINISTIC TEST OUTPUT. The tests were written by Omkar Salian (no AI tool wrote them); Claude
+# ran them, explained the type errors and the real function signatures between drafts, and ran
+# this check. Run by Claude Code (Opus 5.5) on the development machine.
+#
+# Part 1: `npx vitest run tests/omkar.test.ts --reporter=verbose`
+
+ RUN  v5.1.2 .
+
+ ✓ tests/omkar.test.ts > Omkar — my own tests > defer marks the draft deferred, blocks sending, and reconcile stays consistent 4ms
+ ✓ tests/omkar.test.ts > Omkar — my own tests > sendReply refuses if the draft body gets edited after approval 1ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  12:56:47
+   Duration  174ms (import 75%, transform 13%, tests 8%, worker 4%)
+
+
+# Part 2: does each test fail when the code it guards is broken? (mutation check)
+# In a scratch copy of the project, one line of src/gate.ts was replaced by a comment, the two
+# tests were run, and the line was restored. The project's own src/gate.ts was never changed.
+
+### Mutation A: defer() no longer changes the status (line 71 removed)
+  // MUTATION A: status change removed
+     × defer marks the draft deferred, blocks sending, and reconcile stays consistent 8ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected 'pending' to be 'deferred' // Object.is equality
+      Tests  1 failed | 1 passed (2)
+
+### Mutation B: sendReply() no longer checks the hash (line 101 removed)
+  // MUTATION B: stale_approval check removed
+     × sendReply refuses if the draft body gets edited after approval 6ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { ok: true, …(1) } to deeply equal { Object (ok, refusal) }
+      Tests  1 failed | 1 passed (2)
+
+### Restored (gate.ts unchanged)
+      Tests  2 passed (2)
+
+# Part 3: full suite, `npx vitest run`.
+# The first full run after adding these tests had one failure that was not in Omkar's tests: Claude's
+# U1 test (tests/e2e-final-findings.test.ts) timed out at 6.1 s against vitest's 5 s default, and a
+# rerun loop caught the R4 lock test (tests/e2e-review-findings.test.ts) doing the same once in six
+# runs. Both start several CLI processes. Fix: vitest.config.ts sets a 30 s limit for the whole suite.
+# After that, ten full runs in a row: 151 passed each time. The last of those is below.
+
+ RUN  v5.1.2 .
+
+
+ Test Files  19 passed (19)
+      Tests  151 passed (151)
+   Start at  13:05:12
+   Duration  18.73s (tests 97%, import 3%)
+

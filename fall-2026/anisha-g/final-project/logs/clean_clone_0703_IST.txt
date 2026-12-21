@@ -1,0 +1,53 @@
+Anisha's clean-clone run, 2026-12-21, about 07:03-07:04 IST. Copied VERBATIM by Claude Code from the output of the commands
+Anisha ran in this session (each prefixed with `!`). The git clone command's own output was not shown and is not reproduced.
+
+$ cd /tmp && rm -rf fp-clone && git clone -q --depth 1 --filter=blob:none --sparse https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai.git fp-clone && cd fp-clone && git sparse-checkout set fall-2026/anisha-g/final-project && cd fall-2026/anisha-g/final-project && ls
+(output not captured)
+
+$ cd /tmp/fp-clone/fall-2026/anisha-g/final-project && python3 -m unittest discover -s tests -t .
+..............................
+----------------------------------------------------------------------
+Ran 30 tests in 0.025s
+
+OK
+
+$ cd /tmp/fp-clone/fall-2026/anisha-g/final-project && python3 tools/run_wrong_versions.py
+anyone may approve               1 of 14 tests fail -> CAUGHT  test_2_approved_by_claude_REFUSE
+no expiry                        1 of 14 tests fail -> CAUGHT  test_3_approved_25h_ago_REFUSE
+fingerprint ignores location     2 of 14 tests fail -> CAUGHT  test_4_location_changed_REFUSE test_each_field_in_my_list_changes_the_fingerprint
+whitespace not normalised        2 of 14 tests fail -> CAUGHT  test_5_only_whitespace_changed_APPROVE test_whitespace_does_not
+stale live check accepted        1 of 14 tests fail -> CAUGHT  test_8_live_check_3h_old_DEFER
+unknown counts as live           1 of 14 tests fail -> CAUGHT  test_7_network_error_DEFER
+no work-authorization check      1 of 14 tests fail -> CAUGHT  test_10_work_authorization_ESCALATE
+equal-opportunity not ignored    1 of 14 tests fail -> CAUGHT  test_12_eeo_citizenship_APPROVE
+must-skip list ignored           1 of 14 tests fail -> CAUGHT  test_9_must_skip_on_shortlist_REFUSE
+queue beyond 5 auto-approved     1 of 14 tests fail -> CAUGHT  test_11_eight_postings_6_to_8_DEFER
+
+10 of 10 wrong versions caught
+
+$ cd /tmp/fp-clone/fall-2026/anisha-g/final-project && python3 -m js5.evaluate --run dec21 --set heldout
+# Evaluation result, HELDOUT set (dec21): the agent vs my blind labels
+My labels: `eval/heldout/candidates.md`, sha256 `06ff875da53770ac…` (unchanged since frozen).
+- **Agent skip rate:** 11/12 = 92%
+- **My skip rate:** 11/12 = 92%
+- **Agreement:** 10/12
+- **The agent KEPT postings I said it must skip** (it was fooled): 1
+  - #9 Finance & Strategy Analyst Rotational Program (`greenhouse:stripe:8325189`): my reason "This is a finance and strategy role rather than my target data analytics roles."; agent: filter v1.2 kept (score 6; failed rules: none)
+- **The agent SKIPPED postings I would keep:** 1
+  - #11 Customer Success Operations Analyst (`greenhouse:klaviyo:8182739003`): my reason "This role could involve relevant data analysis and is available in Boston. I would keep it for further review."; agent: filter v1.2 rejected (score 4; failed rules: ['R4'])
+
+$ cd /tmp/fp-clone/fall-2026/anisha-g/final-project && python3 tools/final_recover.py
+removed: ['greenhouse:lyft:8767715002']
+corrected report: All 1 of 1 shortlisted jobs were live as of 2026-12-21T06:42:50+05:30 (direct GET at my approval).
+
+$ python3 -m js5.claimcheck --report out/failure/recovered_report.json --out out/failure/recovered_claims
+F1   SUPPORTED     All 1 of 1 shortlisted jobs were live as of 2026-12-21T06:42:50+05:30  <- out/failure/live_records.json: every shortlisted id has a live record; oldest 2026-12-21T06:42:50+05:30, within 2 h at 2026-12-21T07:04:05+05:30
+
+1 supported, 0 contradicted, 0 unsupported
+
+fingerprint now 669ce43cda15ea34…, approved 669ce43cda15ea34… -> MATCH
+approval expires 2026-12-22T06:43:08+05:30; now 2026-12-21T07:04:05+05:30
+GATE on the recovered shortlist: REFUSE
+  refuse: this approval (2026-12-21T06:43:08+05:30) was revoked at 2026-12-21T06:43:17+05:30: controlled failure: a stale report claimed a closed job was live (tools/final_trigger.py); a fresh approval is required
+-> the gate refuses my earlier approval. FRESH APPROVAL REQUIRED:
+   python3 -m js5.approve --run dec21 --approver Anisha --only greenhouse:stripe:8194291

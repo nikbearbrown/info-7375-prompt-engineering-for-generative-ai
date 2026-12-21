@@ -1,0 +1,24 @@
+{
+  "step": {
+    "id": 1,
+    "readme_line": 13,
+    "text": "pip install greetlib",
+    "command": "pip install greetlib",
+    "promised_output": null,
+    "independent": false
+  },
+  "status": "ran",
+  "verdict": {
+    "label": "pass"
+  },
+  "receipt": {
+    "command": "pip install greetlib",
+    "readme_line": 13,
+    "exit_code": 0,
+    "stdout": "Looking in indexes: http://pypi.local:8080/simple/\nCollecting greetlib\n  Downloading http://pypi.local:8080/simple/greetlib/greetlib-1.0.0-py3-none-any.whl (1.1 kB)\nInstalling collected packages: greetlib\nSuccessfully installed greetlib-1.0.0\n",
+    "stderr": "WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv\n",
+    "duration_s": 0.71,
+    "timed_out": false,
+    "output_truncated": false
+  }
+}

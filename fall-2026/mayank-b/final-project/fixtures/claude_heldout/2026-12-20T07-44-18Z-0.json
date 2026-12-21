@@ -1,0 +1,11 @@
+{
+  "label": "LIVE claude -p reply",
+  "requested_at": "2026-12-20T07:44:18Z",
+  "model": [
+    "claude-haiku-5-5",
+    "claude-opus-5-5"
+  ],
+  "cost_usd": 0.17826419999999998,
+  "draft": "You can cancel for free within 24 hours of booking, as long as your flight is at least 7 days away.",
+  "reply": "{\"claims\": [{\"topic\": \"free cancellation\", \"relation\": \"within\", \"amount\": 24, \"unit\": \"hours\", \"anchor\": \"booking\", \"source_quote\": \"You can cancel for free within 24 hours of booking\", \"negated\": false}, {\"topic\": \"free cancellation\", \"relation\": \"before\", \"amount\": 7, \"unit\": \"days\", \"anchor\": \"departure\", \"source_quote\": \"as long as your flight is at least 7 days away\", \"negated\": false}]}"
+}

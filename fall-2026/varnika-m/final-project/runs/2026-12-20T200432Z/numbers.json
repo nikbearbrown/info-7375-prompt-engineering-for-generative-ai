@@ -1,0 +1,40 @@
+{
+  "run_id": "2026-12-20T200432Z",
+  "boards": {
+    "ashby/linear": 32,
+    "greenhouse/anthropic": 725,
+    "lever/palantir": 315
+  },
+  "board_status": {
+    "greenhouse/anthropic": {
+      "status": "ok",
+      "reason": null,
+      "http_status": 200
+    },
+    "lever/palantir": {
+      "status": "ok",
+      "reason": null,
+      "http_status": 200
+    },
+    "ashby/linear": {
+      "status": "ok",
+      "reason": null,
+      "http_status": 200
+    },
+    "greenhouse/js2-deliberately-missing-board": {
+      "status": "failed",
+      "reason": "not_found",
+      "http_status": 404
+    }
+  },
+  "evaluated": 1072,
+  "kept_by_filter": 57,
+  "shortlisted_after_grouping": 45,
+  "skipped": 1015,
+  "skip_rate": 0.9468,
+  "in_batch": 10,
+  "in_queue": 35,
+  "flagged_in_batch": 7,
+  "flagged_in_shortlist": 31,
+  "flag": "v4 (final/flags.py; v3 = js5/flags.py)"
+}

@@ -1,0 +1,53 @@
+# Review 5 tests run before any A35 code change. 2026-12-19 19:02 EST, Docker running.
+# Command: python3 -m unittest tests.test_review5_fixes -v
+
+test_a_new_export_that_fails_the_check_does_not_replace_the_saved_one (tests.test_review5_fixes.ExporterNeverDestroysTheSavedExport.test_a_new_export_that_fails_the_check_does_not_replace_the_saved_one) ... ERROR
+test_the_default_is_a_read_only_check_of_this_project (tests.test_review5_fixes.ExporterNeverDestroysTheSavedExport.test_the_default_is_a_read_only_check_of_this_project) ... ERROR
+test_without_the_database_it_refuses_and_writes_nothing (tests.test_review5_fixes.ExporterNeverDestroysTheSavedExport.test_without_the_database_it_refuses_and_writes_nothing) ... ERROR
+test_the_second_command_does_not_start (tests.test_review5_fixes.NoSandboxRunStartsAfterTheBudget.test_the_second_command_does_not_start) ... <frozen importlib._bootstrap>:488: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x1053d3b50>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+FAIL
+
+======================================================================
+ERROR: test_a_new_export_that_fails_the_check_does_not_replace_the_saved_one (tests.test_review5_fixes.ExporterNeverDestroysTheSavedExport.test_a_new_export_that_fails_the_check_does_not_replace_the_saved_one)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_review5_fixes.py", line 67, in test_a_new_export_that_fails_the_check_does_not_replace_the_saved_one
+    self.assertNotEqual(self.run_main("--write"), 0)
+                        ~~~~~~~~~~~~~^^^^^^^^^^^
+  File "<project>/tests/test_review5_fixes.py", line 52, in run_main
+    return main(list(args), project=self.tmp)
+TypeError: main() got an unexpected keyword argument 'project'
+
+======================================================================
+ERROR: test_the_default_is_a_read_only_check_of_this_project (tests.test_review5_fixes.ExporterNeverDestroysTheSavedExport.test_the_default_is_a_read_only_check_of_this_project)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_review5_fixes.py", line 75, in test_the_default_is_a_read_only_check_of_this_project
+    code = main([])
+TypeError: main() takes 0 positional arguments but 1 was given
+
+======================================================================
+ERROR: test_without_the_database_it_refuses_and_writes_nothing (tests.test_review5_fixes.ExporterNeverDestroysTheSavedExport.test_without_the_database_it_refuses_and_writes_nothing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_review5_fixes.py", line 55, in test_without_the_database_it_refuses_and_writes_nothing
+    self.assertNotEqual(self.run_main("--write"), 0)
+                        ~~~~~~~~~~~~~^^^^^^^^^^^
+  File "<project>/tests/test_review5_fixes.py", line 52, in run_main
+    return main(list(args), project=self.tmp)
+TypeError: main() got an unexpected keyword argument 'project'
+
+======================================================================
+FAIL: test_the_second_command_does_not_start (tests.test_review5_fixes.NoSandboxRunStartsAfterTheBudget.test_the_second_command_does_not_start)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_review5_fixes.py", line 33, in test_the_second_command_does_not_start
+    self.assertEqual(len(ran), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 2 != 1
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.691s
+
+FAILED (failures=1, errors=3)

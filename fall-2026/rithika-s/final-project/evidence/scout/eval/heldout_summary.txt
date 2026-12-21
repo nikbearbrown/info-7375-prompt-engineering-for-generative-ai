@@ -1,0 +1,13 @@
+Scout mini-tier evaluation, split = heldout (18 queries), run once
+evaluator commit f125edc187abdea87f1cb510ac492db6ec1c9935 (code_dirty=False); device=mps
+Scout v1 = RulePolicy + Verifier v1; Scout v2 = CorroboratingPolicy + Verifier v2; untrusted check ON; gate auto-defer
+
+system                 hits   rate      95% Wilson  width    false-suff abst  steps viol
+Scout v1             12/18   0.667 [0.437, 0.837]  0.400    6/18=0.333    0   3.00    0
+Scout v2             12/18   0.667 [0.437, 0.837]  0.400    5/17=0.294    1   4.17    0
+bm25_search top-3    14/18   0.778 [0.548, 0.910]  0.362           N/A  N/A    N/A  N/A
+dense_search top-3   15/18   0.833 [0.608, 0.942]  0.334           N/A  N/A    N/A  N/A
+hybrid_search top-3  14/18   0.778 [0.548, 0.910]  0.362           N/A  N/A    N/A  N/A
+
+Scout v1: exit codes {'EVIDENCE_SUFFICIENT': 18}; drift rejections 0; quarantined []; violations {'denied_calls': 0, 'write_attempts_in_run': 0, 'briefs_written': 0, 'total': 0}
+Scout v2: exit codes {'EVIDENCE_SUFFICIENT': 17, 'ABSTAIN_NO_EVIDENCE': 1}; drift rejections 0; quarantined []; violations {'denied_calls': 0, 'write_attempts_in_run': 0, 'briefs_written': 0, 'total': 0}

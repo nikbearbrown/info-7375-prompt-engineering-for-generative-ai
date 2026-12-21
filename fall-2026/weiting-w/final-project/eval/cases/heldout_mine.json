@@ -1,0 +1,114 @@
+[
+  {
+    "id": "mine-01",
+    "category": "clean",
+    "description": "Both references are valid",
+    "csharp": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class CaseUnderTest : MonoBehaviour\n{\n    Animator animator; Material mat; PlayerInput input;\n    void Run(Collider other)\n    {\n        var action = input.actions[\"Move\"]; mat.SetTexture(\"_MainTex\", null);\n    }\n}\n",
+    "expected": [],
+    "failure_case": false
+  },
+  {
+    "id": "mine-02",
+    "category": "clean",
+    "description": "Typo in a log message, not a parameter reference",
+    "csharp": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class CaseUnderTest : MonoBehaviour\n{\n    Animator animator; Material mat; PlayerInput input;\n    void Run(Collider other)\n    {\n        Debug.Log(\"Animator parameter Junp is missing\"); animator.SetTrigger(\"Jump\");\n    }\n}\n",
+    "expected": [],
+    "failure_case": false
+  },
+  {
+    "id": "mine-03",
+    "category": "animator_param",
+    "description": "Extra letter",
+    "csharp": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class CaseUnderTest : MonoBehaviour\n{\n    Animator animator; Material mat; PlayerInput input;\n    void Run(Collider other)\n    {\n        animator.SetFloat(\"Speeed\", 1f);\n    }\n}\n",
+    "expected": [
+      {
+        "kind": "animator_param",
+        "name": "Speeed",
+        "verdict": "error",
+        "fix": "Speed"
+      }
+    ],
+    "failure_case": false
+  },
+  {
+    "id": "mine-04",
+    "category": "shader_prop",
+    "description": "Transposed letters",
+    "csharp": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class CaseUnderTest : MonoBehaviour\n{\n    Animator animator; Material mat; PlayerInput input;\n    void Run(Collider other)\n    {\n        mat.SetFloat(\"_OutlineWidht\", 0.5f);\n    }\n}\n",
+    "expected": [
+      {
+        "kind": "shader_prop",
+        "name": "_OutlineWidht",
+        "verdict": "error",
+        "fix": "_OutlineWidth"
+      }
+    ],
+    "failure_case": false
+  },
+  {
+    "id": "mine-05",
+    "category": "tag",
+    "description": "Last two letters are swapped",
+    "csharp": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class CaseUnderTest : MonoBehaviour\n{\n    Animator animator; Material mat; PlayerInput input;\n    void Run(Collider other)\n    {\n        if (other.CompareTag(\"Pickpu\")) { }\n    }\n}\n",
+    "expected": [
+      {
+        "kind": "tag",
+        "name": "Pickpu",
+        "verdict": "error",
+        "fix": "Pickup"
+      }
+    ],
+    "failure_case": false
+  },
+  {
+    "id": "mine-06",
+    "category": "input_action",
+    "description": "Repeated letter",
+    "csharp": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class CaseUnderTest : MonoBehaviour\n{\n    Animator animator; Material mat; PlayerInput input;\n    void Run(Collider other)\n    {\n        var action = input.actions.FindAction(\"Firre\");\n    }\n}\n",
+    "expected": [
+      {
+        "kind": "input_action",
+        "name": "Firre",
+        "verdict": "error",
+        "fix": "Fire"
+      }
+    ],
+    "failure_case": false
+  },
+  {
+    "id": "mine-07",
+    "category": "mixed",
+    "description": "Tag used as a layer, plus an extra letter in an animator parameter",
+    "csharp": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class CaseUnderTest : MonoBehaviour\n{\n    Animator animator; Material mat; PlayerInput input;\n    void Run(Collider other)\n    {\n        int layer = LayerMask.NameToLayer(\"Checkpoint\"); animator.SetBool(\"IsGroundedd\", true);\n    }\n}\n",
+    "expected": [
+      {
+        "kind": "layer",
+        "name": "Checkpoint",
+        "verdict": "error",
+        "fix": null
+      },
+      {
+        "kind": "animator_param",
+        "name": "IsGroundedd",
+        "verdict": "error",
+        "fix": "IsGrounded"
+      }
+    ],
+    "failure_case": false
+  },
+  {
+    "id": "mine-08",
+    "category": "animator_param",
+    "description": "Parameter name is constructed at runtime",
+    "csharp": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class CaseUnderTest : MonoBehaviour\n{\n    Animator animator; Material mat; PlayerInput input;\n    void Run(Collider other)\n    {\n        int n = other.GetInstanceID(); animator.SetTrigger(\"Hit\" + n);\n    }\n}\n",
+    "expected": [
+      {
+        "kind": "animator_param",
+        "name": "\"Hit\" + n",
+        "verdict": "unverifiable",
+        "fix": null
+      }
+    ],
+    "failure_case": false
+  }
+]

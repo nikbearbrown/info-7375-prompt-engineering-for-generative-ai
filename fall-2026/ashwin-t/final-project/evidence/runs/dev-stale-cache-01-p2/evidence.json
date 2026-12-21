@@ -1,0 +1,1370 @@
+[
+  {
+    "evidence_id": "ev-0001",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 1
+    },
+    "observed_at": "2026-12-18T02:23:45Z",
+    "content": "{\"ts\": \"2026-11-03T09:00:05Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"rate limit bucket refilled\", \"fields\": {\"bucket\": \"anon-ip\", \"tokens\": 53}}",
+    "sha256": "dc286d6992c69689d25694da86d5370c8a83716f8481a3aac790c2d7ed27da21"
+  },
+  {
+    "evidence_id": "ev-0002",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 2
+    },
+    "observed_at": "2026-12-18T02:23:45Z",
+    "content": "{\"ts\": \"2026-11-03T09:00:09Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"HikariPool-1 - Pool stats (total=10, active=4, idle=6, waiting=0)\", \"fields\": {\"pool\": \"HikariPool-1\", \"total\": 10, \"active\": 4, \"idle\": 6, \"waiting\": 0}}",
+    "sha256": "43b18f2164f453df18fa630892c9860b052f8d351cf5b21d2e7ea0fc2f0119d1"
+  },
+  {
+    "evidence_id": "ev-0003",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 3
+    },
+    "observed_at": "2026-12-18T02:23:45Z",
+    "content": "{\"ts\": \"2026-11-03T09:00:14Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"POST /api/v1/checkout 200\", \"fields\": {\"http.method\": \"POST\", \"http.route\": \"/api/v1/checkout\", \"http.status\": 200, \"duration_ms\": 23, \"trace_id\": \"6936e62f00a88a9a\"}}",
+    "sha256": "d57ed76b9937429db980fcd57262d55a09ff12804c868c7757a90e2b5eb7bf58"
+  },
+  {
+    "evidence_id": "ev-0004",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 4
+    },
+    "observed_at": "2026-12-18T02:23:45Z",
+    "content": "{\"ts\": \"2026-11-03T09:00:20Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"GET /api/v1/catalog/SKU-1180 200\", \"fields\": {\"http.method\": \"GET\", \"http.route\": \"/api/v1/catalog/{sku}\", \"http.status\": 200, \"duration_ms\": 37, \"trace_id\": \"311729558085fb20\"}}",
+    "sha256": "8ced150e59e22a39c050630a2967b611a702141081f618503157ac46e0c80a3f"
+  },
+  {
+    "evidence_id": "ev-0005",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 5
+    },
+    "observed_at": "2026-12-18T02:23:45Z",
+    "content": "{\"ts\": \"2026-11-03T09:00:26Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"cache hit\", \"fields\": {\"cache.key\": \"profile:SKU-4821\", \"cache.age_s\": 1061, \"duration_ms\": 1}}",
+    "sha256": "f5a2d4bfc33175f828a7d8a494bd1980e41cac53e89d190cdd592531683c80b7"
+  },
+  {
+    "evidence_id": "ev-0006",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 6
+    },
+    "observed_at": "2026-12-18T02:23:45Z",
+    "content": "{\"ts\": \"2026-11-03T09:00:29Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"HikariPool-1 - Pool stats (total=10, active=3, idle=7, waiting=0)\", \"fields\": {\"pool\": \"HikariPool-1\", \"total\": 10, \"active\": 3, \"idle\": 7, \"waiting\": 0}}",
+    "sha256": "b6cc301cf5dfd31d287f633f26de7f25695471303b682af81230088bd9aad3d2"
+  },
+  {
+    "evidence_id": "ev-0007",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 7
+    },
+    "observed_at": "2026-12-18T02:23:45Z",
+    "content": "{\"ts\": \"2026-11-03T09:00:36Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"HikariPool-1 - Pool stats (total=10, active=2, idle=8, waiting=0)\", \"fields\": {\"pool\": \"HikariPool-1\", \"total\": 10, \"active\": 2, \"idle\": 8, \"waiting\": 0}}",
+    "sha256": "f44e137c749c0fd920c5b59c94b299357c282d0856184b9609680d91c6c21e62"
+  },
+  {
+    "evidence_id": "ev-0008",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 8
+    },
+    "observed_at": "2026-12-18T02:23:45Z",
+    "content": "{\"ts\": \"2026-11-03T09:00:38Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"query completed\", \"fields\": {\"db.statement\": \"select count(*) from order_line where order_id = ?\", \"duration_ms\": 36}}",
+    "sha256": "d1bc31be3e5a88b6941b0b52188f9f32163db6673fb4ce57f8987360a33ef621"
+  },
+  {
+    "evidence_id": "ev-0009",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 9
+    },
+    "observed_at": "2026-12-18T02:23:45Z",
+    "content": "{\"ts\": \"2026-11-03T09:00:49Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"evicted cache key\", \"fields\": {\"cache.key\": \"profile:SKU-8265\", \"reason\": \"write-through invalidation\"}}",
+    "sha256": "3d924b439d658f0a0f4de059e02c83f11861dfb58c052ca36d407985e5cb4a30"
+  },
+  {
+    "evidence_id": "ev-0010",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 10
+    },
+    "observed_at": "2026-12-18T02:23:45Z",
+    "content": "{\"ts\": \"2026-11-03T09:00:51Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"GET /api/v1/cart 200\", \"fields\": {\"http.method\": \"GET\", \"http.route\": \"/api/v1/cart\", \"http.status\": 200, \"duration_ms\": 699, \"trace_id\": \"a49f087fcab32b94\"}}",
+    "sha256": "e4adf9e22043a5033acf0bf205f6f5d294081b2abdc3c11694904f864554e325"
+  },
+  {
+    "evidence_id": "ev-0011",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 11
+    },
+    "observed_at": "2026-12-18T02:23:45Z",
+    "content": "{\"ts\": \"2026-11-03T09:00:53Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"GET /api/v1/profile/11721 200\", \"fields\": {\"http.method\": \"GET\", \"http.route\": \"/api/v1/profile/{id}\", \"http.status\": 200, \"duration_ms\": 685, \"trace_id\": \"d2aca120c073a2bb\"}}",
+    "sha256": "eff730f769129124df8e02ce9b95c94988255adbc115082bc22d01794a4652de"
+  },
+  {
+    "evidence_id": "ev-0012",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 12
+    },
+    "observed_at": "2026-12-18T02:23:45Z",
+    "content": "{\"ts\": \"2026-11-03T09:00:59Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"query completed\", \"fields\": {\"db.statement\": \"select * from orders where id = ?\", \"duration_ms\": 36}}",
+    "sha256": "b61d11d06664c166e813138586e60eb285433322151577463886b5fd0234913b"
+  },
+  {
+    "evidence_id": "ev-0013",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 13
+    },
+    "observed_at": "2026-12-18T02:23:45Z",
+    "content": "{\"ts\": \"2026-11-03T09:01:10Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"query completed\", \"fields\": {\"db.statement\": \"select * from catalog_item where sku = ?\", \"duration_ms\": 32}}",
+    "sha256": "59491d9341adcca8f6b406abbe2dd65cc6dc12189ebef8ddd1c5b457d77e4ed0"
+  },
+  {
+    "evidence_id": "ev-0014",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 14
+    },
+    "observed_at": "2026-12-18T02:23:45Z",
+    "content": "{\"ts\": \"2026-11-03T09:01:10Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"GET /actuator/health 200\", \"fields\": {\"http.method\": \"GET\", \"http.route\": \"/actuator/health\", \"http.status\": 200, \"duration_ms\": 42, \"trace_id\": \"d6bf8b0bd30d3182\"}}",
+    "sha256": "0327d423d4b6e69089711eecb60474972397c248b50dbb1c3f734138615464be"
+  },
+  {
+    "evidence_id": "ev-0015",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 15
+    },
+    "observed_at": "2026-12-18T02:23:45Z",
+    "content": "{\"ts\": \"2026-11-03T09:01:21Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"query completed\", \"fields\": {\"db.statement\": \"select * from catalog_item where sku = ?\", \"duration_ms\": 27}}",
+    "sha256": "c890a5e68548c50b25f86dfd524cecc811a906099c1191f9dc0df1379dcb1b45"
+  },
+  {
+    "evidence_id": "ev-0016",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 16
+    },
+    "observed_at": "2026-12-18T02:23:45Z",
+    "content": "{\"ts\": \"2026-11-03T09:01:23Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"GET /api/v1/cart 200\", \"fields\": {\"http.method\": \"GET\", \"http.route\": \"/api/v1/cart\", \"http.status\": 200, \"duration_ms\": 13, \"trace_id\": \"60ad6ac830a6a747\"}}",
+    "sha256": "921dea8c5dc7e2f8536bb70ce0fa83c8c161fb8022de0b56cb6a11b59ef96587"
+  },
+  {
+    "evidence_id": "ev-0017",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 17
+    },
+    "observed_at": "2026-12-18T02:23:45Z",
+    "content": "{\"ts\": \"2026-11-03T09:01:30Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"HikariPool-1 - Pool stats (total=10, active=2, idle=8, waiting=0)\", \"fields\": {\"pool\": \"HikariPool-1\", \"total\": 10, \"active\": 2, \"idle\": 8, \"waiting\": 0}}",
+    "sha256": "1d91e6427a5e0e561711d666d672b7b9e097f938383774b650d2fc82bfc89a6f"
+  },
+  {
+    "evidence_id": "ev-0018",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 18
+    },
+    "observed_at": "2026-12-18T02:23:45Z",
+    "content": "{\"ts\": \"2026-11-03T09:01:34Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"query completed\", \"fields\": {\"db.statement\": \"insert into audit_event (kind, payload) values (?, ?)\", \"duration_ms\": 10}}",
+    "sha256": "34db82b74c961a3a4c9892b0567f3e818b2690646efa6ae3fc05436ecffa40af"
+  },
+  {
+    "evidence_id": "ev-0019",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 19
+    },
+    "observed_at": "2026-12-18T02:23:45Z",
+    "content": "{\"ts\": \"2026-11-03T09:01:42Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"tomcat request thread returned to pool\", \"fields\": {\"threads.busy\": 35}}",
+    "sha256": "c948b316952d7189b052509bd7cfda6361ffeabee11bd83428753fe767273610"
+  },
+  {
+    "evidence_id": "ev-0020",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 20
+    },
+    "observed_at": "2026-12-18T02:23:45Z",
+    "content": "{\"ts\": \"2026-11-03T09:01:45Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"evicted cache key\", \"fields\": {\"cache.key\": \"price:SKU-9043\", \"reason\": \"write-through invalidation\"}}",
+    "sha256": "a2976cc46f735f1c7a9803c3a116c283171366e1e7f9efd7422b1a0ff1f936f5"
+  },
+  {
+    "evidence_id": "ev-0021",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 21
+    },
+    "observed_at": "2026-12-18T02:23:45Z",
+    "content": "{\"ts\": \"2026-11-03T09:01:46Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"query completed\", \"fields\": {\"db.statement\": \"insert into audit_event (kind, payload) values (?, ?)\", \"duration_ms\": 31}}",
+    "sha256": "dacfd3bf2a460c5eb9e8261c2b6981506a9425929401b0db9e4417c58977c754"
+  },
+  {
+    "evidence_id": "ev-0022",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 22
+    },
+    "observed_at": "2026-12-18T02:23:45Z",
+    "content": "{\"ts\": \"2026-11-03T09:01:53Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"POST /api/v1/cart/items 200\", \"fields\": {\"http.method\": \"POST\", \"http.route\": \"/api/v1/cart/items\", \"http.status\": 200, \"duration_ms\": 26, \"trace_id\": \"7f60dfa4447b7522\"}}",
+    "sha256": "50ee3cc09f2f8c79a985fc32dc193d0fc487be464a00deea52472f9a71f142da"
+  },
+  {
+    "evidence_id": "ev-0023",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 23
+    },
+    "observed_at": "2026-12-18T02:23:45Z",
+    "content": "{\"ts\": \"2026-11-03T09:02:02Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"actuator health check ok\", \"fields\": {\"status\": \"UP\", \"duration_ms\": 5}}",
+    "sha256": "f238f2953776533ca48a8b0e25713b64d6c710cc385671b7612ef7bb08a2a7d6"
+  },
+  {
+    "evidence_id": "ev-0024",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 24
+    },
+    "observed_at": "2026-12-18T02:23:45Z",
+    "content": "{\"ts\": \"2026-11-03T09:02:06Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"query completed\", \"fields\": {\"db.statement\": \"select * from catalog_item where sku = ?\", \"duration_ms\": 16}}",
+    "sha256": "0c34c7a0ad1dd043938b2eaa81bed92397def1851f915b4003fd5203824b415d"
+  },
+  {
+    "evidence_id": "ev-0025",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 25
+    },
+    "observed_at": "2026-12-18T02:23:45Z",
+    "content": "{\"ts\": \"2026-11-03T09:02:08Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"session resumed from cookie\", \"fields\": {\"user.id\": 89392}}",
+    "sha256": "402549f172c161ccf577e72e07cd3dcd7bb77488b422c02dada1d7cc0fbb07e8"
+  },
+  {
+    "evidence_id": "ev-0026",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 26
+    },
+    "observed_at": "2026-12-18T02:23:45Z",
+    "content": "{\"ts\": \"2026-11-03T09:02:18Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"query completed\", \"fields\": {\"db.statement\": \"select count(*) from order_line where order_id = ?\", \"duration_ms\": 28}}",
+    "sha256": "4e49b51e9cc182d190d16168cf160c9417ee5ee0962e104e70269f91eba96b61"
+  },
+  {
+    "evidence_id": "ev-0027",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 27
+    },
+    "observed_at": "2026-12-18T02:23:45Z",
+    "content": "{\"ts\": \"2026-11-03T09:02:24Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"actuator health check ok\", \"fields\": {\"status\": \"UP\", \"duration_ms\": 2}}",
+    "sha256": "fc80f6b5855580a4ada550e0eae759bd988ccb320f6b95093286a47446767df3"
+  },
+  {
+    "evidence_id": "ev-0028",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 28
+    },
+    "observed_at": "2026-12-18T02:23:45Z",
+    "content": "{\"ts\": \"2026-11-03T09:02:29Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"cache miss, loading from source\", \"fields\": {\"cache.key\": \"inventory:SKU-9917\", \"duration_ms\": 35}}",
+    "sha256": "6e0e0af5a859893b411bf56e98f46633e1e42d7a7ba9429573a64fec9b2726c9"
+  },
+  {
+    "evidence_id": "ev-0029",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 29
+    },
+    "observed_at": "2026-12-18T02:23:45Z",
+    "content": "{\"ts\": \"2026-11-03T09:02:35Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"cache hit\", \"fields\": {\"cache.key\": \"price:SKU-7781\", \"cache.age_s\": 848, \"duration_ms\": 3}}",
+    "sha256": "a51662a87c16f703a2b2680082b0e76d502763ee6138a91791da54378c8a668b"
+  },
+  {
+    "evidence_id": "ev-0030",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 30
+    },
+    "observed_at": "2026-12-18T02:23:45Z",
+    "content": "{\"ts\": \"2026-11-03T09:02:35Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"session resumed from cookie\", \"fields\": {\"user.id\": 71249}}",
+    "sha256": "93d456ab36324a204773228f4d1a4708a4138b18fdb76d093858af45c0f73857"
+  },
+  {
+    "evidence_id": "ev-0031",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 31
+    },
+    "observed_at": "2026-12-18T02:23:45Z",
+    "content": "{\"ts\": \"2026-11-03T09:02:39Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"HikariPool-1 - Pool stats (total=10, active=6, idle=4, waiting=0)\", \"fields\": {\"pool\": \"HikariPool-1\", \"total\": 10, \"active\": 6, \"idle\": 4, \"waiting\": 0}}",
+    "sha256": "e5cf697af0df870bdfbafe3083e87090840da9a9cce3f1eb74ecc8356af59a67"
+  },
+  {
+    "evidence_id": "ev-0032",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 32
+    },
+    "observed_at": "2026-12-18T02:23:45Z",
+    "content": "{\"ts\": \"2026-11-03T09:02:50Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"HikariPool-1 - Pool stats (total=10, active=6, idle=4, waiting=0)\", \"fields\": {\"pool\": \"HikariPool-1\", \"total\": 10, \"active\": 6, \"idle\": 4, \"waiting\": 0}}",
+    "sha256": "339a967ada5aa1b49064a97e8fdcffc3de07a65c1e8a226880dabe7e28befaaf"
+  },
+  {
+    "evidence_id": "ev-0033",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 33
+    },
+    "observed_at": "2026-12-18T02:23:45Z",
+    "content": "{\"ts\": \"2026-11-03T09:02:52Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"HikariPool-1 - Pool stats (total=10, active=4, idle=6, waiting=0)\", \"fields\": {\"pool\": \"HikariPool-1\", \"total\": 10, \"active\": 4, \"idle\": 6, \"waiting\": 0}}",
+    "sha256": "f791bd0c3a8aa0924198d4966e1f511cfcc662c66e25d1cc0c2b8aebdcb10675"
+  },
+  {
+    "evidence_id": "ev-0034",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 34
+    },
+    "observed_at": "2026-12-18T02:23:45Z",
+    "content": "{\"ts\": \"2026-11-03T09:02:57Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"query completed\", \"fields\": {\"db.statement\": \"select * from orders where id = ?\", \"duration_ms\": 9}}",
+    "sha256": "c31373c572587f238d018a7a789daf7b9c7e2df2f517acfb04f39e7da5a29892"
+  },
+  {
+    "evidence_id": "ev-0035",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 35
+    },
+    "observed_at": "2026-12-18T02:23:45Z",
+    "content": "{\"ts\": \"2026-11-03T09:03:03Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"POST /api/v1/cart/items 200\", \"fields\": {\"http.method\": \"POST\", \"http.route\": \"/api/v1/cart/items\", \"http.status\": 200, \"duration_ms\": 152, \"trace_id\": \"03b9465e16084071\"}}",
+    "sha256": "99bc5ad14c31a5f88a68c23e05fa7d3eccca43d509c178a13bdf8820020254dd"
+  },
+  {
+    "evidence_id": "ev-0036",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 36
+    },
+    "observed_at": "2026-12-18T02:23:45Z",
+    "content": "{\"ts\": \"2026-11-03T09:03:11Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"POST /api/v1/checkout 200\", \"fields\": {\"http.method\": \"POST\", \"http.route\": \"/api/v1/checkout\", \"http.status\": 200, \"duration_ms\": 39, \"trace_id\": \"1b8ac38921af7b96\"}}",
+    "sha256": "4dcb2dedb657e532eb9ed91bc35a0453d2f61d8d0cbe6c5525770bf2b6a13e9e"
+  },
+  {
+    "evidence_id": "ev-0037",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 37
+    },
+    "observed_at": "2026-12-18T02:23:45Z",
+    "content": "{\"ts\": \"2026-11-03T09:03:13Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"rate limit bucket refilled\", \"fields\": {\"bucket\": \"anon-ip\", \"tokens\": 157}}",
+    "sha256": "7281156626b24226c52a7feed2e3af3f8f7fea85e7d2dea580385f5120f05fe0"
+  },
+  {
+    "evidence_id": "ev-0038",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 38
+    },
+    "observed_at": "2026-12-18T02:23:45Z",
+    "content": "{\"ts\": \"2026-11-03T09:03:19Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"query completed\", \"fields\": {\"db.statement\": \"select count(*) from order_line where order_id = ?\", \"duration_ms\": 20}}",
+    "sha256": "0c08e9ca08a133b23d08d3cbbe1ffb1e0aeb2fc6289a3f2cb50b9ffde77a051e"
+  },
+  {
+    "evidence_id": "ev-0039",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 39
+    },
+    "observed_at": "2026-12-18T02:23:45Z",
+    "content": "{\"ts\": \"2026-11-03T09:03:29Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"GET /actuator/health 200\", \"fields\": {\"http.method\": \"GET\", \"http.route\": \"/actuator/health\", \"http.status\": 200, \"duration_ms\": 35, \"trace_id\": \"cce3032467e6335c\"}}",
+    "sha256": "88da71de95677a4e4eef0420fbcf02fce0248aaad1349fbe06d689577a19c3ec"
+  },
+  {
+    "evidence_id": "ev-0040",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 40
+    },
+    "observed_at": "2026-12-18T02:23:45Z",
+    "content": "{\"ts\": \"2026-11-03T09:03:30Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"query completed\", \"fields\": {\"db.statement\": \"update cart set updated_at = now() where id = ?\", \"duration_ms\": 6}}",
+    "sha256": "04a24fd34180cef82a21e56885f8daa0881b55cfd69634371921fac55d1f90f2"
+  },
+  {
+    "evidence_id": "ev-0041",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 41
+    },
+    "observed_at": "2026-12-18T02:23:45Z",
+    "content": "{\"ts\": \"2026-11-03T09:03:36Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"HikariPool-1 - Pool stats (total=10, active=2, idle=8, waiting=0)\", \"fields\": {\"pool\": \"HikariPool-1\", \"total\": 10, \"active\": 2, \"idle\": 8, \"waiting\": 0}}",
+    "sha256": "8452800bbe274dd7bd632dd09c180f40ce409437f5cbcc92b5a996b34ba80f33"
+  },
+  {
+    "evidence_id": "ev-0042",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 42
+    },
+    "observed_at": "2026-12-18T02:23:45Z",
+    "content": "{\"ts\": \"2026-11-03T09:03:38Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"actuator health check ok\", \"fields\": {\"status\": \"UP\", \"duration_ms\": 5}}",
+    "sha256": "5566130564624ae49eb00379e0eca27210fcffbc582b51194e89b966323a4db4"
+  },
+  {
+    "evidence_id": "ev-0043",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 43
+    },
+    "observed_at": "2026-12-18T02:23:45Z",
+    "content": "{\"ts\": \"2026-11-03T09:03:46Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"GET /api/v1/search 200\", \"fields\": {\"http.method\": \"GET\", \"http.route\": \"/api/v1/search\", \"http.status\": 200, \"duration_ms\": 45, \"trace_id\": \"097aeefeee945432\"}}",
+    "sha256": "ce43f6df18c4f7f51abb0f1890a3ead9148e632daf2d267a792990079eb13792"
+  },
+  {
+    "evidence_id": "ev-0044",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 44
+    },
+    "observed_at": "2026-12-18T02:23:45Z",
+    "content": "{\"ts\": \"2026-11-03T09:03:54Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"query completed\", \"fields\": {\"db.statement\": \"select * from catalog_item where sku = ?\", \"duration_ms\": 36}}",
+    "sha256": "a9596b40de89e005dd3a2c7ece718cefb60cfc8c3c61eaa09d209b1d2402f988"
+  },
+  {
+    "evidence_id": "ev-0045",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 45
+    },
+    "observed_at": "2026-12-18T02:23:45Z",
+    "content": "{\"ts\": \"2026-11-03T09:04:02Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"query completed\", \"fields\": {\"db.statement\": \"update cart set updated_at = now() where id = ?\", \"duration_ms\": 7}}",
+    "sha256": "bebb7a30bdd99e90a81345a1cb2fc2e689f57c84b422152fd0276166400eb0d2"
+  },
+  {
+    "evidence_id": "ev-0046",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 46
+    },
+    "observed_at": "2026-12-18T02:23:45Z",
+    "content": "{\"ts\": \"2026-11-03T09:04:03Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"query completed\", \"fields\": {\"db.statement\": \"select * from catalog_item where sku = ?\", \"duration_ms\": 7}}",
+    "sha256": "f445d9f0789a28737e8a08de6f90395eaf7010c6fb24cb2875d4b19a7897e942"
+  },
+  {
+    "evidence_id": "ev-0047",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 47
+    },
+    "observed_at": "2026-12-18T02:23:45Z",
+    "content": "{\"ts\": \"2026-11-03T09:04:05Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"tomcat request thread returned to pool\", \"fields\": {\"threads.busy\": 18}}",
+    "sha256": "77479738b4e037c91b6510783c14d12eb6e60004904cb10e685669bc040be79e"
+  },
+  {
+    "evidence_id": "ev-0048",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 48
+    },
+    "observed_at": "2026-12-18T02:23:45Z",
+    "content": "{\"ts\": \"2026-11-03T09:04:17Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"cache hit\", \"fields\": {\"cache.key\": \"profile:SKU-9917\", \"cache.age_s\": 104, \"duration_ms\": 3}}",
+    "sha256": "613caa7677c0304906565bb54b5094a34dc5284b679c4f2525f2685dcb258b4a"
+  },
+  {
+    "evidence_id": "ev-0049",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 49
+    },
+    "observed_at": "2026-12-18T02:23:45Z",
+    "content": "{\"ts\": \"2026-11-03T09:04:17Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"GET /actuator/prometheus 200\", \"fields\": {\"http.method\": \"GET\", \"http.route\": \"/actuator/prometheus\", \"http.status\": 200, \"duration_ms\": 98, \"trace_id\": \"caed47a0b254eadc\"}}",
+    "sha256": "458b33e98f3b8c376b4ab12318a95f1ad94cc1eda69769464ce42521c870ef92"
+  },
+  {
+    "evidence_id": "ev-0050",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 50
+    },
+    "observed_at": "2026-12-18T02:23:45Z",
+    "content": "{\"ts\": \"2026-11-03T09:04:28Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"cache hit\", \"fields\": {\"cache.key\": \"promo:SKU-5590\", \"cache.age_s\": 1514, \"duration_ms\": 1}}",
+    "sha256": "0fa7c580a279964f6c4c21eccd408ce17ee47cc4362d5b3675397ce67d8f7bfe"
+  },
+  {
+    "evidence_id": "ev-0051",
+    "kind": "trace_span",
+    "source": "service/api",
+    "locator": {
+      "trace_id": "531f17a640ff5bbe",
+      "span_id": "c3cf1fc0"
+    },
+    "observed_at": "2026-12-18T02:24:14Z",
+    "content": "{\"attrs\":{\"order.id\":\"ord-77214\",\"service\":\"api\"},\"duration_ms\":214,\"name\":\"POST /api/v1/checkout\",\"parent_id\":null,\"span_id\":\"c3cf1fc0\",\"start\":\"2026-11-03T09:31:00Z\"}",
+    "sha256": "6b741ffb2ead80b26f0edd029fe3ddd6b658586e656d716a04f144aec0eb006d"
+  },
+  {
+    "evidence_id": "ev-0052",
+    "kind": "trace_span",
+    "source": "service/api",
+    "locator": {
+      "trace_id": "531f17a640ff5bbe",
+      "span_id": "58d7ba41"
+    },
+    "observed_at": "2026-12-18T02:24:14Z",
+    "content": "{\"attrs\":{\"cache.age_s\":2641,\"cache.hit\":true,\"cache.key\":\"price:SKU-4821\",\"redis.ttl_s\":959,\"service\":\"api\",\"value\":\"19.99\"},\"duration_ms\":3,\"name\":\"cache.get\",\"parent_id\":\"c3cf1fc0\",\"span_id\":\"58d7ba41\",\"start\":\"2026-11-03T09:31:00Z\"}",
+    "sha256": "2bb15e8ba2b37afee0e14df04eb189f5b6030064140d1819c6d537776e7b7a87"
+  },
+  {
+    "evidence_id": "ev-0053",
+    "kind": "trace_span",
+    "source": "service/api",
+    "locator": {
+      "trace_id": "531f17a640ff5bbe",
+      "span_id": "be77d2ec"
+    },
+    "observed_at": "2026-12-18T02:24:14Z",
+    "content": "{\"attrs\":{\"db.statement\":\"select * from cart where id = ?\",\"service\":\"api\"},\"duration_ms\":18,\"name\":\"db.query\",\"parent_id\":\"c3cf1fc0\",\"span_id\":\"be77d2ec\",\"start\":\"2026-11-03T09:31:00Z\"}",
+    "sha256": "4d124d92531200ad354021ba6de646e75cf5f2f0ea27c6e28e54c8fe42224fb0"
+  },
+  {
+    "evidence_id": "ev-0054",
+    "kind": "trace_span",
+    "source": "service/api",
+    "locator": {
+      "trace_id": "531f17a640ff5bbe",
+      "span_id": "853c77e4"
+    },
+    "observed_at": "2026-12-18T02:24:14Z",
+    "content": "{\"attrs\":{\"catalog_item.price\":\"24.50\",\"price.charged\":\"19.99\",\"service\":\"api\"},\"duration_ms\":41,\"name\":\"order.persist\",\"parent_id\":\"c3cf1fc0\",\"span_id\":\"853c77e4\",\"start\":\"2026-11-03T09:31:00Z\"}",
+    "sha256": "89a2b66869ae8a32f0de16245572e8ab78c5c56c358cfc47817d4aafff7d7131"
+  },
+  {
+    "evidence_id": "ev-0055",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 9
+    },
+    "observed_at": "2026-12-18T02:24:36Z",
+    "content": "{\"ts\": \"2026-11-03T09:00:49Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"evicted cache key\", \"fields\": {\"cache.key\": \"profile:SKU-8265\", \"reason\": \"write-through invalidation\"}}",
+    "sha256": "3d924b439d658f0a0f4de059e02c83f11861dfb58c052ca36d407985e5cb4a30"
+  },
+  {
+    "evidence_id": "ev-0056",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 10
+    },
+    "observed_at": "2026-12-18T02:24:36Z",
+    "content": "{\"ts\": \"2026-11-03T09:00:51Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"GET /api/v1/cart 200\", \"fields\": {\"http.method\": \"GET\", \"http.route\": \"/api/v1/cart\", \"http.status\": 200, \"duration_ms\": 699, \"trace_id\": \"a49f087fcab32b94\"}}",
+    "sha256": "e4adf9e22043a5033acf0bf205f6f5d294081b2abdc3c11694904f864554e325"
+  },
+  {
+    "evidence_id": "ev-0057",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 11
+    },
+    "observed_at": "2026-12-18T02:24:36Z",
+    "content": "{\"ts\": \"2026-11-03T09:00:53Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"GET /api/v1/profile/11721 200\", \"fields\": {\"http.method\": \"GET\", \"http.route\": \"/api/v1/profile/{id}\", \"http.status\": 200, \"duration_ms\": 685, \"trace_id\": \"d2aca120c073a2bb\"}}",
+    "sha256": "eff730f769129124df8e02ce9b95c94988255adbc115082bc22d01794a4652de"
+  },
+  {
+    "evidence_id": "ev-0058",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 12
+    },
+    "observed_at": "2026-12-18T02:24:36Z",
+    "content": "{\"ts\": \"2026-11-03T09:00:59Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"query completed\", \"fields\": {\"db.statement\": \"select * from orders where id = ?\", \"duration_ms\": 36}}",
+    "sha256": "b61d11d06664c166e813138586e60eb285433322151577463886b5fd0234913b"
+  },
+  {
+    "evidence_id": "ev-0059",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 13
+    },
+    "observed_at": "2026-12-18T02:24:36Z",
+    "content": "{\"ts\": \"2026-11-03T09:01:10Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"query completed\", \"fields\": {\"db.statement\": \"select * from catalog_item where sku = ?\", \"duration_ms\": 32}}",
+    "sha256": "59491d9341adcca8f6b406abbe2dd65cc6dc12189ebef8ddd1c5b457d77e4ed0"
+  },
+  {
+    "evidence_id": "ev-0060",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 14
+    },
+    "observed_at": "2026-12-18T02:24:36Z",
+    "content": "{\"ts\": \"2026-11-03T09:01:10Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"GET /actuator/health 200\", \"fields\": {\"http.method\": \"GET\", \"http.route\": \"/actuator/health\", \"http.status\": 200, \"duration_ms\": 42, \"trace_id\": \"d6bf8b0bd30d3182\"}}",
+    "sha256": "0327d423d4b6e69089711eecb60474972397c248b50dbb1c3f734138615464be"
+  },
+  {
+    "evidence_id": "ev-0061",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 15
+    },
+    "observed_at": "2026-12-18T02:24:36Z",
+    "content": "{\"ts\": \"2026-11-03T09:01:21Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"query completed\", \"fields\": {\"db.statement\": \"select * from catalog_item where sku = ?\", \"duration_ms\": 27}}",
+    "sha256": "c890a5e68548c50b25f86dfd524cecc811a906099c1191f9dc0df1379dcb1b45"
+  },
+  {
+    "evidence_id": "ev-0062",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 16
+    },
+    "observed_at": "2026-12-18T02:24:36Z",
+    "content": "{\"ts\": \"2026-11-03T09:01:23Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"GET /api/v1/cart 200\", \"fields\": {\"http.method\": \"GET\", \"http.route\": \"/api/v1/cart\", \"http.status\": 200, \"duration_ms\": 13, \"trace_id\": \"60ad6ac830a6a747\"}}",
+    "sha256": "921dea8c5dc7e2f8536bb70ce0fa83c8c161fb8022de0b56cb6a11b59ef96587"
+  },
+  {
+    "evidence_id": "ev-0063",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 17
+    },
+    "observed_at": "2026-12-18T02:24:36Z",
+    "content": "{\"ts\": \"2026-11-03T09:01:30Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"HikariPool-1 - Pool stats (total=10, active=2, idle=8, waiting=0)\", \"fields\": {\"pool\": \"HikariPool-1\", \"total\": 10, \"active\": 2, \"idle\": 8, \"waiting\": 0}}",
+    "sha256": "1d91e6427a5e0e561711d666d672b7b9e097f938383774b650d2fc82bfc89a6f"
+  },
+  {
+    "evidence_id": "ev-0064",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 18
+    },
+    "observed_at": "2026-12-18T02:24:36Z",
+    "content": "{\"ts\": \"2026-11-03T09:01:34Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"query completed\", \"fields\": {\"db.statement\": \"insert into audit_event (kind, payload) values (?, ?)\", \"duration_ms\": 10}}",
+    "sha256": "34db82b74c961a3a4c9892b0567f3e818b2690646efa6ae3fc05436ecffa40af"
+  },
+  {
+    "evidence_id": "ev-0065",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 1
+    },
+    "observed_at": "2026-12-18T02:25:02Z",
+    "content": "{\"ts\": \"2026-11-03T09:00:19Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"batch flush complete\", \"fields\": {\"rows\": 459, \"duration_ms\": 341}}",
+    "sha256": "9f52d04bc0d00b6854f10a03bac47ff1d4f2e13327df56a27de99c2e53dac3d0"
+  },
+  {
+    "evidence_id": "ev-0066",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 2
+    },
+    "observed_at": "2026-12-18T02:25:02Z",
+    "content": "{\"ts\": \"2026-11-03T09:00:36Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"lease renewed\", \"fields\": {\"lease.holder\": \"worker-2\", \"ttl_s\": 30}}",
+    "sha256": "e2de65701731f6a00a6058b8b96c61cb36ea5afdc592ea94bf34221146f2426f"
+  },
+  {
+    "evidence_id": "ev-0067",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 3
+    },
+    "observed_at": "2026-12-18T02:25:02Z",
+    "content": "{\"ts\": \"2026-11-03T09:00:50Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"job completed\", \"fields\": {\"job.kind\": \"ledger.post\", \"job.id\": \"job-267663\", \"duration_ms\": 687}}",
+    "sha256": "1d21abc66cff17a63c13aa9a580db40dacfadfb4a73684d1dca2befdff2ca035"
+  },
+  {
+    "evidence_id": "ev-0068",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 4
+    },
+    "observed_at": "2026-12-18T02:25:02Z",
+    "content": "{\"ts\": \"2026-11-03T09:00:52Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"batch flush complete\", \"fields\": {\"rows\": 182, \"duration_ms\": 333}}",
+    "sha256": "8d78fba1088ab23b511468c72582b6d9fab4e27ad45c135964465f769c9cd93a"
+  },
+  {
+    "evidence_id": "ev-0069",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 5
+    },
+    "observed_at": "2026-12-18T02:25:02Z",
+    "content": "{\"ts\": \"2026-11-03T09:01:16Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"job completed\", \"fields\": {\"job.kind\": \"invoice.render\", \"job.id\": \"job-560909\", \"duration_ms\": 881}}",
+    "sha256": "d696c5e829a95eacef8910b2e44f79bbc9e59442fba4b18491c9659755e26752"
+  },
+  {
+    "evidence_id": "ev-0070",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 6
+    },
+    "observed_at": "2026-12-18T02:25:02Z",
+    "content": "{\"ts\": \"2026-11-03T09:01:31Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"job completed\", \"fields\": {\"job.kind\": \"inventory.reconcile\", \"job.id\": \"job-654590\", \"duration_ms\": 598}}",
+    "sha256": "67abbc3a6e7e3a901e51eb75868969de4e3835d0f68d1c926422a81af1a4e227"
+  },
+  {
+    "evidence_id": "ev-0071",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 7
+    },
+    "observed_at": "2026-12-18T02:25:02Z",
+    "content": "{\"ts\": \"2026-11-03T09:01:49Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"job completed\", \"fields\": {\"job.kind\": \"inventory.reconcile\", \"job.id\": \"job-190555\", \"duration_ms\": 337}}",
+    "sha256": "70508dada2b00a71d709463fae74990b996512a224531bdd7fd29e555ac59509"
+  },
+  {
+    "evidence_id": "ev-0072",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 8
+    },
+    "observed_at": "2026-12-18T02:25:02Z",
+    "content": "{\"ts\": \"2026-11-03T09:01:59Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"job completed\", \"fields\": {\"job.kind\": \"search.index\", \"job.id\": \"job-395254\", \"duration_ms\": 549}}",
+    "sha256": "32a919a966dc0d38f4ff1fc8d63f0511f435ae61e65a5eb0acf0dfb773fcac27"
+  },
+  {
+    "evidence_id": "ev-0073",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 9
+    },
+    "observed_at": "2026-12-18T02:25:02Z",
+    "content": "{\"ts\": \"2026-11-03T09:02:28Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"job completed\", \"fields\": {\"job.kind\": \"search.index\", \"job.id\": \"job-308849\", \"duration_ms\": 727}}",
+    "sha256": "776cabea3e563fe467ab6f826c846cf4a92f29987e10bd27dee3bb5d165cb613"
+  },
+  {
+    "evidence_id": "ev-0074",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 10
+    },
+    "observed_at": "2026-12-18T02:25:02Z",
+    "content": "{\"ts\": \"2026-11-03T09:02:31Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"job completed\", \"fields\": {\"job.kind\": \"order.settle\", \"job.id\": \"job-731316\", \"duration_ms\": 270}}",
+    "sha256": "80bcead52678403172f5c2b274fa688939c1291c71deae06d82626205a6e56b5"
+  },
+  {
+    "evidence_id": "ev-0075",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 11
+    },
+    "observed_at": "2026-12-18T02:25:02Z",
+    "content": "{\"ts\": \"2026-11-03T09:02:44Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"job completed\", \"fields\": {\"job.kind\": \"inventory.reconcile\", \"job.id\": \"job-879762\", \"duration_ms\": 312}}",
+    "sha256": "c40ff2151399b53303a694f0af174b036e58a5eaaecb66f1dc0f077012dfa797"
+  },
+  {
+    "evidence_id": "ev-0076",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 12
+    },
+    "observed_at": "2026-12-18T02:25:02Z",
+    "content": "{\"ts\": \"2026-11-03T09:03:00Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"job completed\", \"fields\": {\"job.kind\": \"inventory.reconcile\", \"job.id\": \"job-060840\", \"duration_ms\": 796}}",
+    "sha256": "b8082a7527488ccfbf456e710fc5ce744b8192ce83b16edd821db78715635de1"
+  },
+  {
+    "evidence_id": "ev-0077",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 13
+    },
+    "observed_at": "2026-12-18T02:25:02Z",
+    "content": "{\"ts\": \"2026-11-03T09:03:30Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"job completed\", \"fields\": {\"job.kind\": \"invoice.render\", \"job.id\": \"job-994577\", \"duration_ms\": 24}}",
+    "sha256": "89ae5fca8a9202c5bd9b7049698e8d77dc43c8cc8b957ce49129460d7fb1b1f7"
+  },
+  {
+    "evidence_id": "ev-0078",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 14
+    },
+    "observed_at": "2026-12-18T02:25:02Z",
+    "content": "{\"ts\": \"2026-11-03T09:03:50Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"job completed\", \"fields\": {\"job.kind\": \"inventory.reconcile\", \"job.id\": \"job-262212\", \"duration_ms\": 498}}",
+    "sha256": "8038503cf325bf3b9d9fb2dc63ab313e62a5abd8a876c253cfed0639bd3ad970"
+  },
+  {
+    "evidence_id": "ev-0079",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 15
+    },
+    "observed_at": "2026-12-18T02:25:02Z",
+    "content": "{\"ts\": \"2026-11-03T09:04:05Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"job completed\", \"fields\": {\"job.kind\": \"search.index\", \"job.id\": \"job-587569\", \"duration_ms\": 496}}",
+    "sha256": "ef74bef75eb12b87daae28c43f1cb5a6786403268555b8c8ba8de8282bc36374"
+  },
+  {
+    "evidence_id": "ev-0080",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 16
+    },
+    "observed_at": "2026-12-18T02:25:02Z",
+    "content": "{\"ts\": \"2026-11-03T09:04:24Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"job completed\", \"fields\": {\"job.kind\": \"search.index\", \"job.id\": \"job-557546\", \"duration_ms\": 72}}",
+    "sha256": "f23c846318a04016ba36f202bc8dfde65b281d49452808b5dd1d38aee335ec54"
+  },
+  {
+    "evidence_id": "ev-0081",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 17
+    },
+    "observed_at": "2026-12-18T02:25:02Z",
+    "content": "{\"ts\": \"2026-11-03T09:04:27Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"batch flush complete\", \"fields\": {\"rows\": 188, \"duration_ms\": 75}}",
+    "sha256": "816012a724faf1fd605400fe7eb500b54313d2bc5df3ef15c416c7614a22c84d"
+  },
+  {
+    "evidence_id": "ev-0082",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 18
+    },
+    "observed_at": "2026-12-18T02:25:02Z",
+    "content": "{\"ts\": \"2026-11-03T09:05:02Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"job completed\", \"fields\": {\"job.kind\": \"invoice.render\", \"job.id\": \"job-804445\", \"duration_ms\": 259}}",
+    "sha256": "38f3547c1959579ce2dbc660900c6ef900cdc87302a534533594a41c9cad437f"
+  },
+  {
+    "evidence_id": "ev-0083",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 19
+    },
+    "observed_at": "2026-12-18T02:25:02Z",
+    "content": "{\"ts\": \"2026-11-03T09:05:08Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"job completed\", \"fields\": {\"job.kind\": \"email.dispatch\", \"job.id\": \"job-629494\", \"duration_ms\": 787}}",
+    "sha256": "57798835a50e8a59f912097e8c7d058bf5ddd6dd251b43d70521f09efc3f8b6a"
+  },
+  {
+    "evidence_id": "ev-0084",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 20
+    },
+    "observed_at": "2026-12-18T02:25:02Z",
+    "content": "{\"ts\": \"2026-11-03T09:05:34Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"job completed\", \"fields\": {\"job.kind\": \"search.index\", \"job.id\": \"job-934774\", \"duration_ms\": 531}}",
+    "sha256": "43af67ba10cedd51feab6c59f2c21ac8b1e3473c1320dc48f5342363b5b91407"
+  },
+  {
+    "evidence_id": "ev-0085",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 21
+    },
+    "observed_at": "2026-12-18T02:25:02Z",
+    "content": "{\"ts\": \"2026-11-03T09:05:52Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"lease renewed\", \"fields\": {\"lease.holder\": \"worker-1\", \"ttl_s\": 30}}",
+    "sha256": "3597b84861841ed0cb7571def7f180e81ec41e658c2d8c28fc141d2de1feffc0"
+  },
+  {
+    "evidence_id": "ev-0086",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 22
+    },
+    "observed_at": "2026-12-18T02:25:02Z",
+    "content": "{\"ts\": \"2026-11-03T09:05:54Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"job completed\", \"fields\": {\"job.kind\": \"search.index\", \"job.id\": \"job-825221\", \"duration_ms\": 305}}",
+    "sha256": "ec6d29f5379b52b0fc7c5f2ae9c0b82a43a46790f104ba26d8689f80da1843dd"
+  },
+  {
+    "evidence_id": "ev-0087",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 23
+    },
+    "observed_at": "2026-12-18T02:25:02Z",
+    "content": "{\"ts\": \"2026-11-03T09:06:02Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"job completed\", \"fields\": {\"job.kind\": \"invoice.render\", \"job.id\": \"job-044674\", \"duration_ms\": 751}}",
+    "sha256": "6dc248d49378e1075c8c78bfbde4b79afc998657e593ba1cd7446885710eae0a"
+  },
+  {
+    "evidence_id": "ev-0088",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 24
+    },
+    "observed_at": "2026-12-18T02:25:02Z",
+    "content": "{\"ts\": \"2026-11-03T09:06:32Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"job completed\", \"fields\": {\"job.kind\": \"inventory.reconcile\", \"job.id\": \"job-895021\", \"duration_ms\": 510}}",
+    "sha256": "436fc05b7e8f76ce50226721995f5eb2b5952f2238c39af2fabea5d5d6b61f19"
+  },
+  {
+    "evidence_id": "ev-0089",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 25
+    },
+    "observed_at": "2026-12-18T02:25:02Z",
+    "content": "{\"ts\": \"2026-11-03T09:06:54Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"job completed\", \"fields\": {\"job.kind\": \"search.index\", \"job.id\": \"job-985438\", \"duration_ms\": 446}}",
+    "sha256": "504a3548b4ced619a93735d361edec759aefecd7facb422aa6ec75c33ef18f8f"
+  },
+  {
+    "evidence_id": "ev-0090",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 26
+    },
+    "observed_at": "2026-12-18T02:25:02Z",
+    "content": "{\"ts\": \"2026-11-03T09:07:11Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"job completed\", \"fields\": {\"job.kind\": \"inventory.reconcile\", \"job.id\": \"job-687890\", \"duration_ms\": 152}}",
+    "sha256": "394ca3655a70a7cd78e7f5ec16a3004065b094ba24eb9505c3a70e81ca0654c9"
+  },
+  {
+    "evidence_id": "ev-0091",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 27
+    },
+    "observed_at": "2026-12-18T02:25:02Z",
+    "content": "{\"ts\": \"2026-11-03T09:07:26Z\", \"level\": \"warn\", \"service\": \"worker\", \"msg\": \"retrying job after transient failure\", \"fields\": {\"job.kind\": \"search.index\", \"attempt\": 2}}",
+    "sha256": "7a0140551f7bc8f8f1af4fd911635207852204de0d5a341c77c57d7067c9abbb"
+  },
+  {
+    "evidence_id": "ev-0092",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 28
+    },
+    "observed_at": "2026-12-18T02:25:02Z",
+    "content": "{\"ts\": \"2026-11-03T09:07:29Z\", \"level\": \"warn\", \"service\": \"worker\", \"msg\": \"retrying job after transient failure\", \"fields\": {\"job.kind\": \"ledger.post\", \"attempt\": 3}}",
+    "sha256": "ccccb2836915796de3176b34b4bf6d230c1a59100c38d5c3750cd2e5546f2a89"
+  },
+  {
+    "evidence_id": "ev-0093",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 29
+    },
+    "observed_at": "2026-12-18T02:25:02Z",
+    "content": "{\"ts\": \"2026-11-03T09:07:55Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"job completed\", \"fields\": {\"job.kind\": \"invoice.render\", \"job.id\": \"job-870740\", \"duration_ms\": 282}}",
+    "sha256": "d22358c4098a17c8f86d15619943286e7c5b7d7005a482329f43b48bfd4c69e4"
+  },
+  {
+    "evidence_id": "ev-0094",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 30
+    },
+    "observed_at": "2026-12-18T02:25:02Z",
+    "content": "{\"ts\": \"2026-11-03T09:08:01Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"lease renewed\", \"fields\": {\"lease.holder\": \"worker-1\", \"ttl_s\": 30}}",
+    "sha256": "625a347a77fb3f8ab7c0012d6e7bff853acb2300e33cabc6f686025972c415da"
+  },
+  {
+    "evidence_id": "ev-0095",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 31
+    },
+    "observed_at": "2026-12-18T02:25:02Z",
+    "content": "{\"ts\": \"2026-11-03T09:08:38Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"lease renewed\", \"fields\": {\"lease.holder\": \"worker-2\", \"ttl_s\": 30}}",
+    "sha256": "d3f75b3bc9e6eab2a88c26a38e7b0cda00c6dee00de1ba507dfa546a02d4b463"
+  },
+  {
+    "evidence_id": "ev-0096",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 32
+    },
+    "observed_at": "2026-12-18T02:25:02Z",
+    "content": "{\"ts\": \"2026-11-03T09:08:42Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"job completed\", \"fields\": {\"job.kind\": \"ledger.post\", \"job.id\": \"job-152375\", \"duration_ms\": 264}}",
+    "sha256": "14faa9eac4e94a2fa33f9c423ebe388b9fe83054e4c9f94d62c04af32fa06dfd"
+  },
+  {
+    "evidence_id": "ev-0097",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 33
+    },
+    "observed_at": "2026-12-18T02:25:02Z",
+    "content": "{\"ts\": \"2026-11-03T09:08:54Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"worker heartbeat\", \"fields\": {\"queue.depth\": 29}}",
+    "sha256": "6a11504d12147d21f2baa3575105b59ed6238636b265ac3c0fa709bf29f9dd3d"
+  },
+  {
+    "evidence_id": "ev-0098",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 34
+    },
+    "observed_at": "2026-12-18T02:25:02Z",
+    "content": "{\"ts\": \"2026-11-03T09:09:14Z\", \"level\": \"warn\", \"service\": \"worker\", \"msg\": \"retrying job after transient failure\", \"fields\": {\"job.kind\": \"email.dispatch\", \"attempt\": 2}}",
+    "sha256": "4e009834f727d1d6f9217403f927ef1127153844ddc37061d1dbbe00299ac7d5"
+  },
+  {
+    "evidence_id": "ev-0099",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 35
+    },
+    "observed_at": "2026-12-18T02:25:02Z",
+    "content": "{\"ts\": \"2026-11-03T09:09:34Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"job completed\", \"fields\": {\"job.kind\": \"search.index\", \"job.id\": \"job-894361\", \"duration_ms\": 473}}",
+    "sha256": "bbe0320e20362a8c6199de307c07760d638d466771572dd44c6168cb811db236"
+  },
+  {
+    "evidence_id": "ev-0100",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 36
+    },
+    "observed_at": "2026-12-18T02:25:02Z",
+    "content": "{\"ts\": \"2026-11-03T09:09:43Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"batch flush complete\", \"fields\": {\"rows\": 274, \"duration_ms\": 200}}",
+    "sha256": "f9f127558c246c49e838c5ffb1b056e8aa7bc5b59f48d2faa25aa934153a966c"
+  },
+  {
+    "evidence_id": "ev-0101",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 37
+    },
+    "observed_at": "2026-12-18T02:25:02Z",
+    "content": "{\"ts\": \"2026-11-03T09:10:04Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"job completed\", \"fields\": {\"job.kind\": \"email.dispatch\", \"job.id\": \"job-575702\", \"duration_ms\": 190}}",
+    "sha256": "a278d1d757db95115f42fe0ae570c5147a3511568d1298f76a57016c32cfa0e0"
+  },
+  {
+    "evidence_id": "ev-0102",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 38
+    },
+    "observed_at": "2026-12-18T02:25:02Z",
+    "content": "{\"ts\": \"2026-11-03T09:10:36Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"job completed\", \"fields\": {\"job.kind\": \"inventory.reconcile\", \"job.id\": \"job-915597\", \"duration_ms\": 364}}",
+    "sha256": "849e2fefd4d656c55ce0cc631eeefa0fd2dfef185f96a87c58706ab5139bf57d"
+  },
+  {
+    "evidence_id": "ev-0103",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 39
+    },
+    "observed_at": "2026-12-18T02:25:02Z",
+    "content": "{\"ts\": \"2026-11-03T09:10:45Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"job completed\", \"fields\": {\"job.kind\": \"ledger.post\", \"job.id\": \"job-120602\", \"duration_ms\": 150}}",
+    "sha256": "02f6994a7f01ed18008b5d698b5e5a61fa55b2d1ba8a38e81015206e6a6a106c"
+  },
+  {
+    "evidence_id": "ev-0104",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 40
+    },
+    "observed_at": "2026-12-18T02:25:02Z",
+    "content": "{\"ts\": \"2026-11-03T09:11:05Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"job completed\", \"fields\": {\"job.kind\": \"order.settle\", \"job.id\": \"job-221884\", \"duration_ms\": 308}}",
+    "sha256": "c9f18fc1da782be3f603b69d472dcf19702a319da25b17a0c31585f4b697b9c2"
+  },
+  {
+    "evidence_id": "ev-0105",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 41
+    },
+    "observed_at": "2026-12-18T02:25:02Z",
+    "content": "{\"ts\": \"2026-11-03T09:11:06Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"lease renewed\", \"fields\": {\"lease.holder\": \"worker-1\", \"ttl_s\": 30}}",
+    "sha256": "b488a8a1e74ef46873b077da2ec789c225f687aa7ed400e205a1f8b3fd7e9c68"
+  },
+  {
+    "evidence_id": "ev-0106",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 42
+    },
+    "observed_at": "2026-12-18T02:25:02Z",
+    "content": "{\"ts\": \"2026-11-03T09:11:25Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"job completed\", \"fields\": {\"job.kind\": \"order.settle\", \"job.id\": \"job-435139\", \"duration_ms\": 162}}",
+    "sha256": "7508b17bcf88da829b29a3df6fa522aa5c0d7e99abb2bbffbb97b727a0ba5c11"
+  },
+  {
+    "evidence_id": "ev-0107",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 43
+    },
+    "observed_at": "2026-12-18T02:25:02Z",
+    "content": "{\"ts\": \"2026-11-03T09:11:49Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"job completed\", \"fields\": {\"job.kind\": \"invoice.render\", \"job.id\": \"job-249216\", \"duration_ms\": 377}}",
+    "sha256": "9468cf3a82491168a7fb8540053394d953793fd6d28f4cf488eea5514616908f"
+  },
+  {
+    "evidence_id": "ev-0108",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 44
+    },
+    "observed_at": "2026-12-18T02:25:02Z",
+    "content": "{\"ts\": \"2026-11-03T09:11:57Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"job completed\", \"fields\": {\"job.kind\": \"search.index\", \"job.id\": \"job-463290\", \"duration_ms\": 344}}",
+    "sha256": "3d891a20d3f30c2acd6dc3faf0b972a6e7e92d6e1bb9a970a4fb1dc9adbd3a5d"
+  },
+  {
+    "evidence_id": "ev-0109",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 45
+    },
+    "observed_at": "2026-12-18T02:25:02Z",
+    "content": "{\"ts\": \"2026-11-03T09:12:18Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"job completed\", \"fields\": {\"job.kind\": \"search.index\", \"job.id\": \"job-695960\", \"duration_ms\": 153}}",
+    "sha256": "5b58dfb019536c9b82cdd8c6c2ca542e7092d627eabea74d97d332dcdc2bf36d"
+  },
+  {
+    "evidence_id": "ev-0110",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 46
+    },
+    "observed_at": "2026-12-18T02:25:02Z",
+    "content": "{\"ts\": \"2026-11-03T09:12:45Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"job completed\", \"fields\": {\"job.kind\": \"ledger.post\", \"job.id\": \"job-630340\", \"duration_ms\": 241}}",
+    "sha256": "da5d13d184b9b8a06a8e1a02fd58ffa81b9eefe4adbb1b424dd38dbae645bbf8"
+  },
+  {
+    "evidence_id": "ev-0111",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 47
+    },
+    "observed_at": "2026-12-18T02:25:02Z",
+    "content": "{\"ts\": \"2026-11-03T09:12:47Z\", \"level\": \"warn\", \"service\": \"worker\", \"msg\": \"retrying job after transient failure\", \"fields\": {\"job.kind\": \"email.dispatch\", \"attempt\": 2}}",
+    "sha256": "06f808005b44b3c5a627ff1d175afa4891c9fb57fb674e51b5256d7cfcb88f5a"
+  },
+  {
+    "evidence_id": "ev-0112",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 48
+    },
+    "observed_at": "2026-12-18T02:25:02Z",
+    "content": "{\"ts\": \"2026-11-03T09:13:08Z\", \"level\": \"warn\", \"service\": \"worker\", \"msg\": \"retrying job after transient failure\", \"fields\": {\"job.kind\": \"order.settle\", \"attempt\": 3}}",
+    "sha256": "4072b0461d9d07d9b53fa802e2383bf049aa5c7f8aadd54c32fce92aa344998d"
+  },
+  {
+    "evidence_id": "ev-0113",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 49
+    },
+    "observed_at": "2026-12-18T02:25:02Z",
+    "content": "{\"ts\": \"2026-11-03T09:13:37Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"job completed\", \"fields\": {\"job.kind\": \"email.dispatch\", \"job.id\": \"job-671224\", \"duration_ms\": 822}}",
+    "sha256": "3bca85b6ec53409e287770af5a93c1a3bc4f9ac78670a5a0be56319ef1af7b21"
+  },
+  {
+    "evidence_id": "ev-0114",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 50
+    },
+    "observed_at": "2026-12-18T02:25:02Z",
+    "content": "{\"ts\": \"2026-11-03T09:13:48Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"job completed\", \"fields\": {\"job.kind\": \"order.settle\", \"job.id\": \"job-377651\", \"duration_ms\": 136}}",
+    "sha256": "7883c425ebcd6c34884248b75f8ccf63c1cb7562d60f085dcbcb9cdd75b8aaea"
+  }
+]

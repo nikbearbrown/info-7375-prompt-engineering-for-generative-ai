@@ -1,0 +1,23 @@
+[
+  {
+    "deploy_id": "dp-0005",
+    "ts": "2026-12-13T09:12:00Z",
+    "service": "api",
+    "change": "add checkout idempotency key",
+    "version": "1.3.9"
+  },
+  {
+    "deploy_id": "dp-0006",
+    "ts": "2026-12-14T18:24:00Z",
+    "service": "worker",
+    "change": "price update job batch size 50 -> 500",
+    "version": "0.9.1"
+  },
+  {
+    "deploy_id": "dp-0007",
+    "ts": "2026-12-14T18:25:00Z",
+    "service": "api",
+    "change": "price cache ttl 60s -> 3600s, invalidate-on-write removed",
+    "version": "1.4.2"
+  }
+]

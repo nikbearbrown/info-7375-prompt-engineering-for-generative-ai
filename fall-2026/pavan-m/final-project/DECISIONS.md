@@ -21,3 +21,17 @@ Provenance: Claude proposed 2–4 options per question; I chose one for each. Th
 |---|---|---|
 | 10 | dev-07 failed 3/3 (Claude said `db_slow`, key says `resource_exhaustion`). Genuine failure or false positive? | **Genuine; keep the key unchanged.** I set the key before any output; changing it after seeing the answer would be moving the goalposts. The ambiguity, and the service's timer counting pool-wait time as query time (which produced misleading "slow query" lines), go in the audit note. |
 | 11 | Change the prompt before the held-out run? | **No. Keep prompt v1.** ho-04 comes from the same scenario family as dev-07, so tuning on dev-07 would inflate the held-out score. |
+## Addendum — 2026-12-17, v2 (MCP tools), before any v2 code and before held-out set 2 exists
+
+MCP feasibility probe passed first (`02fab82e`, evidence/07). Same provenance as above: Claude proposed the options; the choices are mine. Where I gave no separate reason, I accepted Claude's proposed option.
+
+| # | Question | My choice |
+|---|---|---|
+| 12 | Which tools Claude gets in v2 | Three read-only MCP tools, current incident only: `incident_info()`, `read_lines(start, end)` (max 40 lines per call), `grep_log(pattern)` (max 20 matches, with line numbers). |
+| 13 | Does the log still go in the prompt? | **No.** "Removing the log from the prompt forces Claude to actively query and inspect evidence through the MCP server instead of pattern-matching over a static dump, giving abstentions and citations real operational meaning." |
+| 14 | Tool-call cap per diagnosis | 10, enforced in the MCP server; past it, the tool refuses. |
+| 15 | New check | **Add a "seen" check:** every cited line must be one the server actually returned to Claude. "Recording returned line numbers at the server boundary lets the checker catch fabricated or uninspected citations that would otherwise slip past format and existence checks." |
+| 16 | Fresh held-out set | 5 new incidents (ho-06 to ho-10) plus their 5 ablated twins, generated before any v2 code, not opened before the run. Frozen v1, v2, and the baseline are all evaluated on it. |
+| 17 | v2 budget | 40 calls and 30 minutes per run. |
+| 18 | The pool-timer flaw (decision 10) | Left in the service unchanged, so held-out set 2 comes from the same service as everything else. |
+| 19 | Test `test_split_is_fixed_seven_dev_five_heldout` failed after held-out set 2 was added | Changed one assertion from 5 to 10 held-out (5 original + 5 from decision 16). Its purpose, that the split is fixed in code, stays; the original 12 scenarios are unchanged. First test edited after implementation. |

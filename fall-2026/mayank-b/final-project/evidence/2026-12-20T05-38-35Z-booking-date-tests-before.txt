@@ -1,0 +1,149 @@
+# Run at 2026-12-20T05-38-35Z, BEFORE the checker change (FP-CP2). Command: python3 -I -m unittest discover -s tests -t . -v
+test_EXTENSION_unknown_changed_status_holds (tests.test_booking_date_rules.AnchorsAndRebooking)
+EXTENSION by Claude Code, not in Mayank's words: if the ticket record does not say whether the booking ... ERROR
+test_anchor_mismatch_holds (tests.test_booking_date_rules.AnchorsAndRebooking)
+D3.3: '"90 days of travel" vs "90 days of booking" should HOLD.' ... ERROR
+test_changed_booking_holds (tests.test_booking_date_rules.AnchorsAndRebooking)
+D3.3: 'for v1 any changed booking HOLDs until the rule is written down.' The claim is otherwise correct. ... ERROR
+test_booking_version_used_when_policy_unchanged (tests.test_booking_date_rules.BookingDatePicksVersion)
+D2: 'the booking date' picks the version. Booked under 90 days, still 90 days today: PASS. ... ERROR
+test_claim_matching_only_todays_version_holds (tests.test_booking_date_rules.BookingDatePicksVersion)
+D2: the booking version decides. A claim that matches only today's rule is wrong for this customer. ... ERROR
+test_no_version_in_effect_on_booking_date_holds (tests.test_booking_date_rules.BookingDatePicksVersion)
+D3.2: 'Without a booking date I can't pick a version' -- same when no version existed yet on that date. ... ERROR
+test_old_booking_uses_old_version_not_todays (tests.test_booking_date_rules.BookingDatePicksVersion)
+D2: a booking made under RFD-2024-06 (30 days) is judged by 30 days, not by a version from after it. ... ERROR
+test_policy_changed_since_booking_holds (tests.test_booking_date_rules.BookingDatePicksVersion)
+D3.1: 'the checker also looks at today's version ... If the two doesnt match on the claim, it's a HOLD ... ERROR
+test_travel_anchored_topic_uses_booking_version_and_checks_today (tests.test_booking_date_rules.BookingDatePicksVersion)
+D3.1, asked about topics tied to travel: 'Yes, the booking date still picks the version' plus today's check. ... ERROR
+test_booking_date_inside_a_claim_is_not_used (tests.test_booking_date_rules.MissingBookingDate)
+D3.2: 'The booking date should come from the ticket record, not from Claude reading the text.' ... ERROR
+test_missing_booking_date_holds (tests.test_booking_date_rules.MissingBookingDate)
+D3.2: 'HOLD. Without a booking date I can't pick a version, so the claim can't be checked.' ... ERROR
+test_no_fallback_to_latest_version (tests.test_booking_date_rules.MissingBookingDate)
+D3.2: 'falling to the latest version is how a wrong answer gets a PASS.' ... ERROR
+test_unreadable_booking_date_holds (tests.test_booking_date_rules.MissingBookingDate)
+D3.2: 'missing or unreadable' -> HOLD. ... ERROR
+
+======================================================================
+ERROR: test_EXTENSION_unknown_changed_status_holds (tests.test_booking_date_rules.AnchorsAndRebooking)
+EXTENSION by Claude Code, not in Mayank's words: if the ticket record does not say whether the booking
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_booking_date_rules.py", line 135, in test_EXTENSION_unknown_changed_status_holds
+    d = check_answer([refund(90)], POLICIES, t, today="2026-12-20")
+TypeError: check_answer() got multiple values for argument 'today'
+
+======================================================================
+ERROR: test_anchor_mismatch_holds (tests.test_booking_date_rules.AnchorsAndRebooking)
+D3.3: '"90 days of travel" vs "90 days of booking" should HOLD.'
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_booking_date_rules.py", line 121, in test_anchor_mismatch_holds
+    d = check_answer([refund(90, anchor="travel")], POLICIES, ticket("2026-02-01"), today="2026-12-20")
+TypeError: check_answer() got multiple values for argument 'today'
+
+======================================================================
+ERROR: test_changed_booking_holds (tests.test_booking_date_rules.AnchorsAndRebooking)
+D3.3: 'for v1 any changed booking HOLDs until the rule is written down.' The claim is otherwise correct.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_booking_date_rules.py", line 126, in test_changed_booking_holds
+    d = check_answer([refund(90)], POLICIES, ticket("2026-02-01", booking_changed=True), today="2026-12-20")
+TypeError: check_answer() got multiple values for argument 'today'
+
+======================================================================
+ERROR: test_booking_version_used_when_policy_unchanged (tests.test_booking_date_rules.BookingDatePicksVersion)
+D2: 'the booking date' picks the version. Booked under 90 days, still 90 days today: PASS.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_booking_date_rules.py", line 51, in test_booking_version_used_when_policy_unchanged
+    d = check_answer([refund(90)], POLICIES, ticket("2026-02-01"), today="2026-12-20")
+TypeError: check_answer() got multiple values for argument 'today'
+
+======================================================================
+ERROR: test_claim_matching_only_todays_version_holds (tests.test_booking_date_rules.BookingDatePicksVersion)
+D2: the booking version decides. A claim that matches only today's rule is wrong for this customer.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_booking_date_rules.py", line 73, in test_claim_matching_only_todays_version_holds
+    d = check_answer([refund(60)], POLICIES, ticket("2027-02-10"), today="2027-03-05")
+TypeError: check_answer() got multiple values for argument 'today'
+
+======================================================================
+ERROR: test_no_version_in_effect_on_booking_date_holds (tests.test_booking_date_rules.BookingDatePicksVersion)
+D3.2: 'Without a booking date I can't pick a version' -- same when no version existed yet on that date.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_booking_date_rules.py", line 85, in test_no_version_in_effect_on_booking_date_holds
+    d = check_answer([refund(30)], POLICIES, ticket("2024-01-01"), today="2025-01-01")
+TypeError: check_answer() got multiple values for argument 'today'
+
+======================================================================
+ERROR: test_old_booking_uses_old_version_not_todays (tests.test_booking_date_rules.BookingDatePicksVersion)
+D2: a booking made under RFD-2024-06 (30 days) is judged by 30 days, not by a version from after it.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_booking_date_rules.py", line 57, in test_old_booking_uses_old_version_not_todays
+    d = check_answer([refund(30)], POLICIES, ticket("2025-03-01"), today="2025-12-01")
+TypeError: check_answer() got multiple values for argument 'today'
+
+======================================================================
+ERROR: test_policy_changed_since_booking_holds (tests.test_booking_date_rules.BookingDatePicksVersion)
+D3.1: 'the checker also looks at today's version ... If the two doesnt match on the claim, it's a HOLD
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_booking_date_rules.py", line 65, in test_policy_changed_since_booking_holds
+    d = check_answer([refund(90)], POLICIES, ticket("2027-02-10"), today="2027-03-05")
+TypeError: check_answer() got multiple values for argument 'today'
+
+======================================================================
+ERROR: test_travel_anchored_topic_uses_booking_version_and_checks_today (tests.test_booking_date_rules.BookingDatePicksVersion)
+D3.1, asked about topics tied to travel: 'Yes, the booking date still picks the version' plus today's check.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_booking_date_rules.py", line 79, in test_travel_anchored_topic_uses_booking_version_and_checks_today
+    d = check_answer([claim], POLICIES, ticket("2026-12-01"), today="2027-01-10")
+TypeError: check_answer() got multiple values for argument 'today'
+
+======================================================================
+ERROR: test_booking_date_inside_a_claim_is_not_used (tests.test_booking_date_rules.MissingBookingDate)
+D3.2: 'The booking date should come from the ticket record, not from Claude reading the text.'
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_booking_date_rules.py", line 114, in test_booking_date_inside_a_claim_is_not_used
+    d = check_answer([c], POLICIES, ticket(None), today="2026-12-20")
+TypeError: check_answer() got multiple values for argument 'today'
+
+======================================================================
+ERROR: test_missing_booking_date_holds (tests.test_booking_date_rules.MissingBookingDate)
+D3.2: 'HOLD. Without a booking date I can't pick a version, so the claim can't be checked.'
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_booking_date_rules.py", line 93, in test_missing_booking_date_holds
+    d = check_answer([refund(90)], POLICIES, t, today="2026-12-20")
+TypeError: check_answer() got multiple values for argument 'today'
+
+======================================================================
+ERROR: test_no_fallback_to_latest_version (tests.test_booking_date_rules.MissingBookingDate)
+D3.2: 'falling to the latest version is how a wrong answer gets a PASS.'
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_booking_date_rules.py", line 100, in test_no_fallback_to_latest_version
+    d = check_answer([refund(90)], POLICIES, ticket(None), today="2026-12-20")
+TypeError: check_answer() got multiple values for argument 'today'
+
+======================================================================
+ERROR: test_unreadable_booking_date_holds (tests.test_booking_date_rules.MissingBookingDate)
+D3.2: 'missing or unreadable' -> HOLD.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_booking_date_rules.py", line 106, in test_unreadable_booking_date_holds
+    d = check_answer([refund(90)], POLICIES, ticket(bad), today="2026-12-20")
+TypeError: check_answer() got multiple values for argument 'today'
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.001s
+
+FAILED (errors=13)

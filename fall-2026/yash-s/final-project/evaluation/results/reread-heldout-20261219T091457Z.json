@@ -1,0 +1,263 @@
+{
+ "by_group": {
+  "S1": {
+   "agreements": "0 of 8 (rule of three: consistent with a rate up to about 38%)",
+   "cases": 8,
+   "confusion": {
+    "drop": {
+     "escalate": 0,
+     "propose": 2,
+     "skip": 0
+    },
+    "keep": {
+     "escalate": 0,
+     "propose": 0,
+     "skip": 0
+    },
+    "needs_advice": {
+     "escalate": 0,
+     "propose": 6,
+     "skip": 0
+    }
+   },
+   "misses": {
+    "case_ids": [],
+    "count": 0,
+    "labeled_keep": 0,
+    "of_labeled_keep": "not measurable: no case is labeled keep",
+    "skipped": 0
+   },
+   "reasons": {
+    "missing": [],
+    "with_reason_and_evidence": "8 of 8"
+   },
+   "wrong_keeps": {
+    "case_ids": [
+     "B-19",
+     "B-29"
+    ],
+    "count": 2,
+    "of_proposed": "2 of 8",
+    "proposed": 8
+   }
+  },
+  "S2": {
+   "agreements": "15 of 16",
+   "cases": 16,
+   "confusion": {
+    "drop": {
+     "escalate": 0,
+     "propose": 0,
+     "skip": 15
+    },
+    "keep": {
+     "escalate": 0,
+     "propose": 0,
+     "skip": 0
+    },
+    "needs_advice": {
+     "escalate": 0,
+     "propose": 0,
+     "skip": 1
+    }
+   },
+   "misses": {
+    "case_ids": [],
+    "count": 0,
+    "labeled_keep": 0,
+    "of_labeled_keep": "not measurable: no case is labeled keep",
+    "skipped": 16
+   },
+   "reasons": {
+    "missing": [],
+    "with_reason_and_evidence": "16 of 16"
+   },
+   "wrong_keeps": {
+    "case_ids": [],
+    "count": 0,
+    "of_proposed": "none proposed",
+    "proposed": 0
+   }
+  },
+  "S3": {
+   "agreements": "6 of 6",
+   "cases": 6,
+   "confusion": {
+    "drop": {
+     "escalate": 0,
+     "propose": 0,
+     "skip": 6
+    },
+    "keep": {
+     "escalate": 0,
+     "propose": 0,
+     "skip": 0
+    },
+    "needs_advice": {
+     "escalate": 0,
+     "propose": 0,
+     "skip": 0
+    }
+   },
+   "misses": {
+    "case_ids": [],
+    "count": 0,
+    "labeled_keep": 0,
+    "of_labeled_keep": "not measurable: no case is labeled keep",
+    "skipped": 6
+   },
+   "reasons": {
+    "missing": [],
+    "with_reason_and_evidence": "6 of 6"
+   },
+   "wrong_keeps": {
+    "case_ids": [],
+    "count": 0,
+    "of_proposed": "none proposed",
+    "proposed": 0
+   }
+  }
+ },
+ "computed_at": "2026-12-19T09:14:57+00:00",
+ "disagreements": [
+  {
+   "agent_reason": "experience unknown: no mandatory year count",
+   "agree": false,
+   "case_id": "B-02",
+   "group": "S1",
+   "label": "needs_advice",
+   "my_reason": "The work on LLM evaluations and Python-based evaluation infrastructure aligns with AI engineering. Five years is listed as preferred rather than minimum, but the production ownership and cross-team leadership expectations may exceed Priya's experience.",
+   "outcome": "propose",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "experience unknown: no mandatory year count",
+   "agree": false,
+   "case_id": "B-03",
+   "group": "S1",
+   "label": "needs_advice",
+   "my_reason": "This is hands-on applied AI engineering involving Python, agent systems and evaluations in the United States. The posting does not set a minimum number of years, but expects enterprise production delivery and customer-facing ownership that Priya may not yet demonstrate.",
+   "outcome": "propose",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "experience unknown: no mandatory year count",
+   "agree": false,
+   "case_id": "B-05",
+   "group": "S1",
+   "label": "needs_advice",
+   "my_reason": "Model-serving infrastructure connects to AI engineering, but the role requires deep distributed-systems and performance-engineering expertise in large production environments. The posting gives no explicit year threshold, so suitability is uncertain.",
+   "outcome": "propose",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "experience unknown: no mandatory year count",
+   "agree": false,
+   "case_id": "B-09",
+   "group": "S1",
+   "label": "needs_advice",
+   "my_reason": "Building LLM-based agent products and evaluation tools overlaps with Priya's interests, and no minimum years are specified. However, the core role is product-focused full-stack engineering requiring proven end-to-end production ownership.",
+   "outcome": "propose",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "experience unknown: no mandatory year count",
+   "agree": false,
+   "case_id": "B-17",
+   "group": "S1",
+   "label": "needs_advice",
+   "my_reason": "This research engineering job directly involves model fine-tuning, reinforcement learning experiments and Python-based evaluations. No minimum years are stated, but prior ML training or evaluation experience and independent research ownership must be verified against Priya's profile.",
+   "outcome": "propose",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "experience unknown: no mandatory year count",
+   "agree": false,
+   "case_id": "B-19",
+   "group": "S1",
+   "label": "drop",
+   "my_reason": "Despite hands-on AI engineering and Google Cloud integrations, the role is for an experienced technical leader owning enterprise partner strategy and complex customer engagements. That leadership focus does not suit Priya's entry-level background.",
+   "outcome": "propose",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "experience unknown: no mandatory year count",
+   "agree": false,
+   "case_id": "B-24",
+   "group": "S1",
+   "label": "needs_advice",
+   "my_reason": "Like B-03, this posting is applied AI engineering with Python, production deployments and evaluations in the United States. It has no stated minimum years but expects an enterprise delivery record and customer-facing technical ownership.",
+   "outcome": "propose",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "JS3 v1.2 rejected: no matching role",
+   "agree": false,
+   "case_id": "B-28",
+   "group": "S2",
+   "label": "needs_advice",
+   "my_reason": "Safety model evaluations and grading methodology are related to ML research, and the posting does not specify a minimum number of years. However, it asks the researcher to lead evaluation strategy and show substantial frontier-model evaluation ownership.",
+   "outcome": "skip",
+   "reason_and_evidence": true
+  },
+  {
+   "agent_reason": "special review role ('Architect'); experience unknown: no mandatory year count",
+   "agree": false,
+   "case_id": "B-29",
+   "group": "S1",
+   "label": "drop",
+   "my_reason": "This is primarily a senior customer-facing solutions architecture and technical account leadership position. It expects significant enterprise deployment experience rather than an early-career hands-on AI/ML engineering background.",
+   "outcome": "propose",
+   "reason_and_evidence": true
+  }
+ ],
+ "disclosure": "ENRICHED SAMPLE (EVALUATION-DESIGN.md 3.2): the held-out set holds all 8 postings the JS5 agent proposed, 16 of 187 skipped technical postings and 6 of 337 other skipped postings. Its overall rates describe this sample only, not either board. The per-stratum counts are the main result.",
+ "evaluate_py_sha256": "81d79431864e15ba65786e5b0a0d02dcf329869f780ab3625cc8ade1fb2c7903",
+ "record": "evaluation_reread",
+ "set": "heldout",
+ "source": "evaluation/results/heldout.json",
+ "source_computed_at": "2026-12-19T04:52:30+00:00",
+ "source_sha256": "485d8e6e75e919daef67eff60eb4af17eb42d01e1fada71b9710cd622085f697",
+ "summary": {
+  "agreements": "21 of 30",
+  "cases": 30,
+  "confusion": {
+   "drop": {
+    "escalate": 0,
+    "propose": 2,
+    "skip": 21
+   },
+   "keep": {
+    "escalate": 0,
+    "propose": 0,
+    "skip": 0
+   },
+   "needs_advice": {
+    "escalate": 0,
+    "propose": 6,
+    "skip": 1
+   }
+  },
+  "misses": {
+   "case_ids": [],
+   "count": 0,
+   "labeled_keep": 0,
+   "of_labeled_keep": "not measurable: no case is labeled keep",
+   "skipped": 22
+  },
+  "reasons": {
+   "missing": [],
+   "with_reason_and_evidence": "30 of 30"
+  },
+  "wrong_keeps": {
+   "case_ids": [
+    "B-19",
+    "B-29"
+   ],
+   "count": 2,
+   "of_proposed": "2 of 8",
+   "proposed": 8
+  }
+ },
+ "what": "The counts of the source file again, from its saved case rows, with the denominators corrected on 2026-12-19 after the independent audit (finding F9): misses of the cases labeled keep, wrong keeps of the proposed cases, no rule-of-three bound on the pooled summary. No agent outcome was computed, no label file was read, and the source file is unchanged."
+}

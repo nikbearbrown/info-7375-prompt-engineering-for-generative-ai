@@ -10,7 +10,7 @@ import "context"
 // into the trace exactly as it happened.
 type Result struct {
 	// Args is the exact argv run on the host, for example
-	// ["kubectl", "--context", "kind-kind", "-n", "apg-sandbox", "exec", "apg-1a2b3c4d", "--", "echo", "hi"].
+	// ["kubectl", "--context", "kind-apg", "-n", "apg-sandbox", "exec", "apg-1a2b3c4d", "--", "echo", "hi"].
 	Args     []string `json:"args"`
 	Stdout   string   `json:"stdout"`
 	Stderr   string   `json:"stderr"`

@@ -1,0 +1,32 @@
+# Evidence 15b — after the F1 fix, 2026-12-18T23:33Z
+$ npx vitest run tests/loop.test.ts --reporter=verbose
+
+ RUN  v5.1.2 <project>
+
+ ✓ tests/loop.test.ts > happy path on dev > reads, drafts, queues, stops with inbox_empty, writes logs and state 6ms
+ ✓ tests/loop.test.ts > happy path on dev > keeps three separate records: model requests, application results, final claim 1ms
+ ✓ tests/loop.test.ts > budget and stop conditions (none of them is "the model said done") > default budget is 20 steps / 8,000 tokens / 3 errors 0ms
+ ✓ tests/loop.test.ts > budget and stop conditions (none of them is "the model said done") > F6b budget hit: stops at exactly 20 steps, saves state, and later runs resume to inbox_empty 17ms
+ ✓ tests/loop.test.ts > budget and stop conditions (none of them is "the model said done") > token budget: stops with token_budget 1ms
+ ✓ tests/loop.test.ts > budget and stop conditions (none of them is "the model said done") > Case 6: unknown tool calls are rejected and 3 in a row stop the run 1ms
+ ✓ tests/loop.test.ts > budget and stop conditions (none of them is "the model said done") > F6a: ScriptedModel in malformed mode stops on error_limit 1ms
+ ✓ tests/loop.test.ts > budget and stop conditions (none of them is "the model said done") > a successful call resets the consecutive-error count 1ms
+ ✓ tests/loop.test.ts > budget and stop conditions (none of them is "the model said done") > human stop: stops before the next step 1ms
+ ✓ tests/loop.test.ts > budget and stop conditions (none of them is "the model said done") > Send without approval: a model that tries send_reply inside the loop writes nothing 1ms
+ ✓ tests/loop.test.ts > audit F1: propose tools are bound to the current message > flag_message for a message the model was not shown is refused, counted as an error, and changes nothing 1ms
+ ✓ tests/loop.test.ts > audit F1: propose tools are bound to the current message > draft_reply for another message is refused the same way and queues nothing 1ms
+ ✓ tests/loop.test.ts > audit F1: propose tools are bound to the current message > the same call for the current message still works 0ms
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  18:33:28
+   Duration  127ms (import 45%, tests 44%, transform 9%, worker 2%)
+
+
+$ npx vitest run
+ Test Files  7 passed | 1 skipped (8)
+      Tests  65 passed | 2 todo (67)
+
+$ npm run eval -- --set dev   (ScriptedModel; held-out NOT re-run)
+runs: [{"run":1,"stopReason":"step_budget","steps":20,"tokens":4360,"reconciliationOk":true},{"run":2,"stopReason":"step_budget","steps":20,"tokens":3895,"reconciliationOk":true},{"run":3,"stopReason":"inbox_empty","steps":2,"tokens":393,"reconciliationOk":true}]
+passed 20/20

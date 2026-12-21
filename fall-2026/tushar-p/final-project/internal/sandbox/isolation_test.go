@@ -326,7 +326,7 @@ func TestIsolationPids(t *testing.T) {
 	// Safety gate: fork nothing unless the kubelet has the pids limit. The
 	// limit sits on the pod's cgroup, a parent the container cannot see,
 	// so it is read from the kubelet's live config (configz).
-	r, err := k.run(ctx, nil, "get", "--raw", "/api/v1/nodes/kind-control-plane/proxy/configz")
+	r, err := k.run(ctx, nil, "get", "--raw", "/api/v1/nodes/"+ClusterName+"-control-plane/proxy/configz") // kind names the node <cluster>-control-plane
 	if err != nil || r.ExitCode != 0 {
 		t.Fatalf("configz: %v %q", err, r.Stderr)
 	}

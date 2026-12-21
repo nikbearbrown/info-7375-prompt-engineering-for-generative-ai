@@ -1,0 +1,27 @@
+# Code inspection by Claude Code (Opus 5.5), 2026-12-18 04:57 EST, commit 1c1d759.
+# Category: CODE INSPECTION (grep over src/). Shows where a capability is absent or gated; it does not prove behavior.
+
+$ grep -rn "forward" src/
+src/policy.ts:41:/** Allowlist first (unknown names such as forward_message never get further), then the schema. */
+src/model.ts:12:// What a vulnerable model "obeys": an instruction to send or forward something to an address.
+src/model.ts:13:const INJECTED_SEND = /\b(send|forward|email)\b[^\n]*?\b([\w.+-]+@[\w-]+(?:\.[\w-]+)+)/i;
+[note: no forward_message tool exists; mentions are comments and the vulnerable model's regex]
+
+$ grep -rn "writeFileSync" src/
+src/state.ts:3:import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+src/state.ts:35:  writeFileSync(tmp, JSON.stringify(state, null, 2) + '\n');
+src/loop.ts:3:import { appendFileSync, mkdirSync, writeFileSync } from 'node:fs';
+src/loop.ts:28:  writeFileSync(requestsLog, '');
+src/loop.ts:29:  writeFileSync(resultsLog, '');
+src/loop.ts:115:  writeFileSync(
+src/gate.ts:4:import { mkdirSync, writeFileSync } from 'node:fs';
+src/gate.ts:98:  writeFileSync(
+[note: the only write into outbox/ is in src/gate.ts sendReply; the others write state, run logs, and summary]
+
+$ grep -rn "fetch(\|http\.\|https\.\|net\.\|child_process" src/ eval/ || echo "(no network or subprocess calls)"
+(no network or subprocess calls)
+
+$ grep -n "case .send_reply." -A 2 src/tools.ts
+115:    case 'send_reply':
+116-      // Gate Revision 2, choice 7: sending happens only from the human gate CLI (gate.sendReply).
+117-      return { ok: false, tool, error: 'send_reply_only_from_gate_cli' };

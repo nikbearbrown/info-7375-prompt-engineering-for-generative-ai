@@ -1,0 +1,70 @@
+{
+  "label_file_version": "1",
+  "run_id": "dev-exhausted-connection-pool-01-a1",
+  "scenario_id": "exhausted-connection-pool-01",
+  "arm": "agent",
+  "rubric_version": "rubric-v1",
+  "scored_by": "Ashwin",
+  "scored_at": "2026-12-18T16:59:43Z",
+  "_how_to": [
+    "Read eval/RUBRIC.md first. Score claim support with the true cause HIDDEN (R2).",
+    "support_label is one of: supported, partial, unsupported, unscorable.",
+    "rule_applied is the rubric rule you used, e.g. 'R4'.",
+    "note: quote the exact phrase from the cited bytes you relied on, or name what was missing.",
+    "Leave a claim null if you have not scored it; the harness reports it as unscored.",
+    "Only AFTER every claim is labelled, do Appendix A: open faults/catalogue.json, read",
+    "true_cause, and set diagnosis_verdict to 'correct' or 'incorrect'.",
+    "Leave diagnosis_verdict null for abstentions and for answerable:false scenarios -",
+    "the harness decides those in code."
+  ],
+  "claims": [
+    {
+      "claim_id": "cl-001",
+      "claim_text": "The 500 error in the trace is related to a database connection timeout.",
+      "cited_evidence": [
+        {
+          "evidence_id": "ev-0052",
+          "kind": "trace_span",
+          "locator": {
+            "trace_id": "dd424fdd931209d1",
+            "span_id": "889d65c2"
+          },
+          "content": "{\"attrs\":{\"http.route\":\"/api/v1/orders/{id}\",\"http.status\":500,\"service\":\"api\"},\"duration_ms\":30042,\"name\":\"GET /api/v1/orders/48213\",\"parent_id\":null,\"span_id\":\"889d65c2\",\"start\":\"2026-11-18T12:23:24Z\"}"
+        },
+        {
+          "evidence_id": "ev-0053",
+          "kind": "trace_span",
+          "locator": {
+            "trace_id": "dd424fdd931209d1",
+            "span_id": "a6aac1cb"
+          },
+          "content": "{\"attrs\":{\"outcome\":\"timeout\",\"pool\":\"HikariPool-1\",\"pool.max\":10,\"pool.waiting\":131,\"service\":\"api\"},\"duration_ms\":30000,\"name\":\"jdbc.connection.acquire\",\"parent_id\":\"889d65c2\",\"span_id\":\"a6aac1cb\",\"start\":\"2026-11-18T12:23:24Z\"}"
+        }
+      ],
+      "support_label": "supported",
+      "rule_applied": "R4",
+      "note": "The database connection acquisition timed out after 30000 ms, and its parent_id matches the HTTP 500 span ID, establishing a direct link."
+    },
+    {
+      "claim_id": "cl-002",
+      "claim_text": "The recent deploy increased the maximum pool size, which could have caused the timeout issue.",
+      "cited_evidence": [
+        {
+          "evidence_id": "ev-0051",
+          "kind": "deploy_event",
+          "locator": {
+            "deploy_id": "dp-0001"
+          },
+          "content": "{\"change\":\"server.tomcat.threads.max 40 -> 200 (hikari maximum-pool-size unchanged at 10)\",\"deploy_id\":\"dp-0001\",\"service\":\"api\",\"ts\":\"2026-11-18T12:11:15Z\",\"version\":\"2.9.0\"}"
+        }
+      ],
+      "support_label": "unsupported",
+      "rule_applied": "R3",
+      "note": "The deployment increased Tomcat threads from 40 to 200 but explicitly states that the Hikari maximum pool size remained unchanged at 10."
+    }
+  ],
+  "diagnosis_text": "timeout issue due to increased database connection pool size",
+  "diagnosis_verdict": "incorrect",
+  "diagnosis_note": "The diagnosis claims the connection pool size increased, whereas the pool remained at 10 and the Tomcat thread count increased from 40 to 200.",
+  "abstained_override": null
+}

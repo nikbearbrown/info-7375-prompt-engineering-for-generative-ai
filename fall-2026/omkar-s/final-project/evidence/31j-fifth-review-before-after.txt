@@ -1,0 +1,79 @@
+# Evidence 31j: fifth-reviewer findings V7 and V7b, before and after the fix, 2026-12-20
+# DETERMINISTIC TEST OUTPUT + FIXTURE OUTPUT. A separate read-only Claude reviewer agent checked the
+# V1d fix on a fresh clone of 39a8bfc8: it found no way to get a review decision recorded without
+# --output-not-terminal while the output is not a terminal, and normal terminal use worked. It confirmed:
+#  - V7: closing the terminal window while a command holds state/LOCK (SIGHUP) left the lock behind;
+#    the next command failed until `rm state/LOCK` (only SIGINT and SIGTERM released it);
+#  - V7b: --output-not-terminal was silently accepted by gate subcommands where it does nothing.
+# It also named two limits, written down in packet/audit-note.md (V1d row) rather than changed.
+#
+# 1. The new V7 tests before the fix (project path shortened to ".").
+```text
+
+ RUN  v5.1.2 .
+
+ ❯ tests/e2e-deep-findings.test.ts (30 tests | 2 failed | 28 skipped) 3629ms
+   ❯ V7: closing the terminal releases the lock; the review-only option is refused elsewhere (2)
+     × SIGHUP while gate review waits releases state/LOCK 2992ms
+     × --output-not-terminal on another gate subcommand is an error 637ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/e2e-deep-findings.test.ts > V7: closing the terminal releases the lock; the review-only option is refused elsewhere > SIGHUP while gate review waits releases state/LOCK
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/e2e-deep-findings.test.ts:439:52
+    437|     p.kill('SIGHUP');
+    438|     await new Promise((r) => p.on('close', r));
+    439|     expect(existsSync(join(cwd, 'state', 'LOCK'))).toBe(false);
+       |                                                    ^
+    440|     expect(cli(cwd, 'gate', 'list').out).not.toContain('approved');
+    441|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/e2e-deep-findings.test.ts > V7: closing the terminal releases the lock; the review-only option is refused elsewhere > --output-not-terminal on another gate subcommand is an error
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/e2e-deep-findings.test.ts:445:20
+    443|     const cwd = withDrafts();
+    444|     const r = cli(cwd, 'gate', 'defer', 'p-d01', '--output-not-termina…
+    445|     expect(r.code).toBe(1);
+       |                    ^
+    446|     expect(r.out).toContain('only for gate review');
+    447|     expect(statusOf(cwd, 'p-d01')).toBe('pending');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 28 skipped (30)
+   Start at  19:23:52
+   Duration  3.75s (tests 98%, import 1%, transform 1%)
+
+```
+
+# 2. By hand: a real pseudo-terminal running `gate review`, answered "a", then closed (SIGHUP);
+#    then another gate command. Before the fix:
+```text
+review ended, LOCK left behind: True
+error: state/LOCK was left by process 26077, which is no longer running (it was killed). If no other command is running, remove it: rm state/LOCK
+```
+# After the fix ("unknown item p-d09" shows the command got past the lock):
+```text
+review ended, LOCK left behind: False
+p-d01 pending
+p-d02 pending
+```

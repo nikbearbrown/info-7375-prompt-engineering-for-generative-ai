@@ -1,0 +1,72 @@
+{
+  "gate": "G1",
+  "title": "send these items to Claude",
+  "fingerprint": "5f9bc461524d060415a8889bd0c72edf69f71782a692ff35b50fb97369f8fa53",
+  "payload": {
+    "send_to": "https://api.anthropic.com/v1/messages",
+    "model": "claude-sonnet-5-5",
+    "items": [
+      {
+        "id": 0,
+        "kind": "tag",
+        "name": "Enemey",
+        "line_of_code": "if (other.CompareTag(\"Enemey\"))",
+        "defined_names": [
+          "Checkpoint",
+          "EditorOnly",
+          "Enemy",
+          "Finish",
+          "GameController",
+          "MainCamera",
+          "Pickup",
+          "Player",
+          "Respawn",
+          "Untagged"
+        ]
+      },
+      {
+        "id": 1,
+        "kind": "animator_param",
+        "name": "Hut",
+        "line_of_code": "animator.SetTrigger(\"Hut\");",
+        "defined_names": [
+          "Attack",
+          "AttackIndex",
+          "Hit",
+          "Hurt",
+          "IsGrounded",
+          "Jump",
+          "Speed"
+        ]
+      },
+      {
+        "id": 2,
+        "kind": "shader_prop",
+        "name": "_RimPowr",
+        "line_of_code": "mat.SetFloat(\"_RimPowr\", 4f);",
+        "defined_names": [
+          "_BaseColor",
+          "_GlowActive",
+          "_Glow_Color",
+          "_MainTex",
+          "_OutlineWidth",
+          "_RimPower"
+        ]
+      },
+      {
+        "id": 3,
+        "kind": "shader_prop",
+        "name": "_GlowColour",
+        "line_of_code": "GetComponent<Renderer>().material.SetColor(\"_GlowColour\", Color.red);",
+        "defined_names": [
+          "_BaseColor",
+          "_GlowActive",
+          "_Glow_Color",
+          "_MainTex",
+          "_OutlineWidth",
+          "_RimPower"
+        ]
+      }
+    ]
+  }
+}

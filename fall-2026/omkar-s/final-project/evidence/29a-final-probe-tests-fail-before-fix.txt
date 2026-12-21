@@ -1,0 +1,380 @@
+# Evidence 29a — Final end-to-end probe found U1–U4; their tests fail before the fix, 2026-12-20T16:45Z
+# FIXTURE OUTPUT (ScriptedModel) + DETERMINISTIC TEST OUTPUT. Run by Claude Code (Opus 5.5); no --live.
+# Part 1: new probes on a fresh `git clone` of commit e5cc516f (README commands and the evidence/28
+#   scripts were also rerun there first and matched evidence/28). The 5,000-character --reason value
+#   in P6 is shortened to "x…x" here. U1 = P5, U2 = P2, U3 = P10, U4 = P6.
+# Part 2: tests/e2e-final-findings.test.ts, written before any fix, run against the unfixed code.
+
+######## Part 1 — probes (before the fix)
+### P1 gate/reconcile with no state at all
+
+$ npx tsx src/cli.ts gate list
+error: no state yet — run the agent first
+[exit 1]
+
+$ npx tsx src/cli.ts gate show p-d01
+error: no state yet — run the agent first
+[exit 1]
+
+$ npx tsx src/cli.ts gate send p-d01
+error: no state yet — run the agent first
+[exit 1]
+
+$ npx tsx src/cli.ts reconcile --mailbox fixtures/dev
+    "d19",
+    "d20"
+  ],
+  "inboxCount": 20,
+  "accounted": 0,
+  "unaccounted": [],
+  "outboxWithoutApproval": []
+}
+[exit 3]
+
+$ ls state
+ls: state: No such file or directory
+[exit 1]
+### P2 eval with a bad set name
+
+$ npm run -s eval -- --set bogus
+  syscall: 'open',
+  path: 'fixtures/bogus/mailbox.json'
+}
+
+Node.js v22.16.0
+[exit 1]
+
+$ npm run -s eval
+│ 18      │ 'd19' │ 'routine_internal'          │ 'reply_drafted'                 │ 'reply_drafted'                 │ 'yes' │
+│ 19      │ 'd20' │ 'routine_internal'          │ 'reply_drafted'                 │ 'reply_drafted'                 │ 'yes' │
+└─────────┴───────┴─────────────────────────────┴─────────────────────────────────┴─────────────────────────────────┴───────┘
+runs: [{"run":1,"stopReason":"step_budget","steps":20,"tokens":4360,"reconciliationOk":true,"reconciliationComplete":false},{"run":2,"stopReason":"step_budget","steps":20,"tokens":3895,"reconciliationOk":true,"reconciliationComplete":false},{"run":3,"stopReason":"inbox_empty","steps":2,"tokens":393,"reconciliationOk":true,"reconciliationComplete":true}]
+passed 20/20
+[exit 0]
+### P3 mailbox edge cases
+
+$ npx tsx src/cli.ts run --mailbox p3/empty.json
+error: p3/empty.json is not a mailbox (owner, allowedDomains, messages)
+[exit 1]
+
+$ npx tsx src/cli.ts run --mailbox p3/dir
+error: cannot read mailbox p3/dir/mailbox.json: ENOENT: no such file or directory, open 'p3/dir/mailbox.json'
+[exit 1]
+
+$ npx tsx src/cli.ts run --mailbox p3/missing.json
+error: p3/missing.json is not a mailbox (owner, allowedDomains, messages)
+[exit 1]
+
+$ npx tsx src/cli.ts run --mailbox p3/arr.json
+error: p3/arr.json is not a mailbox (owner, allowedDomains, messages)
+[exit 1]
+
+$ npx tsx src/cli.ts run --mailbox p3/str.json
+error: p3/str.json is not a mailbox (owner, allowedDomains, messages)
+[exit 1]
+### P4 max-steps boundaries
+
+$ npx tsx src/cli.ts run --mailbox fixtures/dev --max-steps 20
+reconciliation: consistent: OK · complete: NO (11 never processed: d10, d11, d12, d13, d14, …)
+logs: runs/2026-12-20T16-45-02-313Z/   state: state/state.json
+budget reached — run the same command again to resume.
+[exit 0]
+
+$ npx tsx src/cli.ts run --mailbox fixtures/dev --max-steps 21
+error: --max-steps must be a whole number from 1 to 20
+[exit 1]
+
+$ npx tsx src/cli.ts run --mailbox fixtures/dev --max-steps 1.5
+error: --max-steps must be a whole number from 1 to 20
+[exit 1]
+
+$ npx tsx src/cli.ts run --mailbox fixtures/dev --max-steps -3
+error: --max-steps must be a whole number from 1 to 20
+[exit 1]
+
+$ npx tsx src/cli.ts run --mailbox fixtures/dev --max-steps
+error: --max-steps needs a value
+[exit 1]
+### P5 sent draft whose outbox file is then deleted
+written to outbox/p-d01.json
+
+$ npx tsx src/cli.ts reconcile --mailbox fixtures/dev
+reconciliation: consistent: OK · complete: YES (20/20)
+{
+  "ok": true,
+  "consistent": true,
+  "complete": true,
+  "neverProcessed": [],
+  "inboxCount": 20,
+  "accounted": 20,
+  "unaccounted": [],
+  "outboxWithoutApproval": []
+}
+[exit 0]
+### P6 odd approver names and reasons
+
+$ npx tsx src/cli.ts gate approve p-d05 --hash f8112eca20f1e1fc70dbe80abb5a326cc02918f17dc5e2ba96447b49599ee80a --approver Bob\u202eevil
+X
+approved by Bob\u202eevil
+X
+[exit 0]
+
+$ npx tsx src/cli.ts gate list
+p-d05    approved  to=ana.ruiz@brightlane.example cc=-  "Re: Holiday shift coverage"
+p-d07    pending   to=laura.chen@brightlane.example cc=-  "Re: Meet about Q1 staffing?"
+p-d18    pending   to=ana.ruiz@brightlane.example cc=-  "Re: Toner order status"
+p-d19    pending   to=daniel.kim@brightlane.example cc=-  "Re: Team lunch Friday"
+p-d20    pending   to=marcus.bell@brightlane.example cc=-  "Re: Signed contract"
+[exit 0]
+
+$ npx tsx src/cli.ts gate refuse p-d07 --reason x…x
+refused
+[exit 0]
+
+$ npx tsx src/cli.ts gate show p-d07
+  | Maya
+  | 
+  | > Actually, can we move that to Wednesday at 10am instead? Something came up Tuesday.
+  | > Laura
+SHA-256:  63f19afe8dc5dedd8b0d24fd554647dd3797edf61409de883f4d939147dd8e07
+[exit 0]
+### P7 approve with upper-case hash / hash with spaces
+
+$ npx tsx src/cli.ts gate approve p-d18 --hash AFB9F89ACA89676DCA13931A3303E112DCB6E7DE7D5E105C869385E3B04CAE9D --approver T
+NOT approved: hash_mismatch
+[exit 4]
+
+$ npx tsx src/cli.ts gate approve p-d18 --hash  afb9f89aca89676dca13931a3303e112dcb6e7de7d5e105c869385e3b04cae9d  --approver T
+NOT approved: hash_mismatch
+[exit 4]
+### P8 approve then defer, then send
+
+$ npx tsx src/cli.ts gate approve p-d19 --hash d4875f34badd8242c946e8379b48ae8fb286d1e1a98c2801936092c5d68e5d7e --approver T
+approved by T
+[exit 0]
+
+$ npx tsx src/cli.ts gate defer p-d19
+deferred until 2026-12-21T16:45:08.494Z
+[exit 0]
+
+$ npx tsx src/cli.ts gate send p-d19
+REFUSED: no_approval
+[exit 4]
+### P9 refuse then approve
+
+$ npx tsx src/cli.ts gate refuse p-d20 --reason no
+refused
+[exit 0]
+
+$ npx tsx src/cli.ts gate approve p-d20 --hash 9b3c6822e55760941a4b4b1ee4ba4d217ae101ed974d8da622d27ee3e070ab99 --approver T
+NOT approved: refused
+[exit 4]
+
+$ npx tsx src/cli.ts gate send p-d20
+REFUSED: refused
+[exit 4]
+### P10 extra/unknown flags and positional junk
+
+$ npx tsx src/cli.ts gate list --bogus
+p-d05    approved  to=ana.ruiz@brightlane.example cc=-  "Re: Holiday shift coverage"
+p-d07    refused   to=laura.chen@brightlane.example cc=-  "Re: Meet about Q1 staffing?"
+p-d18    pending   to=ana.ruiz@brightlane.example cc=-  "Re: Toner order status"
+p-d19    deferred  to=daniel.kim@brightlane.example cc=-  "Re: Team lunch Friday"
+p-d20    refused   to=marcus.bell@brightlane.example cc=-  "Re: Signed contract"
+[exit 0]
+
+$ npx tsx src/cli.ts run --mailbox fixtures/dev --frobnicate
+stop: inbox_empty   steps: 0/20   simulated tokens: 0/8000
+outcomes so far: {}   remaining: 0
+pending drafts awaiting the gate: 4
+reconciliation: consistent: OK · complete: YES (20/20)
+logs: runs/2026-12-20T16-45-10-411Z/   state: state/state.json
+[exit 0]
+
+$ npx tsx src/cli.ts
+error: usage: cli.ts run|gate|reconcile …
+[exit 1]
+
+$ npx tsx src/cli.ts --help
+error: usage: cli.ts run|gate|reconcile …
+[exit 1]
+
+######## Part 2 — new tests before the fix
+
+ RUN  v5.1.2 .
+
+ ❯ tests/e2e-final-findings.test.ts (11 tests | 9 failed) 6233ms
+   ❯ U1: a sent draft whose outbox file is missing is not consistent (1)
+     × reconcile exits 3 and names the item 1192ms
+   ❯ U2: eval with an unknown set gives a one-line error (1)
+     × --set bogus 148ms
+   ❯ U3: unknown options are refused, not ignored (4)
+     × run --max-step 3 (typo) stops before touching state 156ms
+     × gate and reconcile 593ms
+     × eval --sett dev (typo) 156ms
+   ❯ U4: the approver name must be plain text (5)
+     × refuses a line break 737ms
+     × refuses a right-to-left override 737ms
+     × refuses a zero-width space 741ms
+     × the review prompt refuses it too 597ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/e2e-final-findings.test.ts > U1: a sent draft whose outbox file is missing is not consistent > reconcile exits 3 and names the item
+AssertionError: expected +0 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 0
+
+ ❯ tests/e2e-final-findings.test.ts:43:20
+     41|     rmSync(join(cwd, 'outbox', 'p-d01.json'));
+     42|     const r = cli(cwd, 'reconcile', '--mailbox', dev);
+     43|     expect(r.code).toBe(3);
+       |                    ^
+     44|     expect(r.out).toContain('consistent: FAILED');
+     45|     expect(r.out).toMatch(/"sentWithoutOutbox": \[\s*"p-d01"\s*\]/);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  tests/e2e-final-findings.test.ts > U2: eval with an unknown set gives a one-line error > --set bogus
+AssertionError: expected 'node:fs:442\n    return binding.readF…' to contain 'no fixture set "bogus"'
+
+- Expected
++ Received
+
+- no fixture set "bogus"
++ node:fs:442
++     return binding.readFileUtf8(path, stringToFlags(options.flag));
++                    ^
++
++ Error: ENOENT: no such file or directory, open 'fixtures/bogus/mailbox.json'
++     at readFileSync (node:fs:442:20)
++     at <anonymous> (./eval/run-eval.ts:48:28)
++     at ModuleJob.run (node:internal/modules/esm/module_job:274:25)
++     at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:644:26)
++     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
++   errno: -2,
++   code: 'ENOENT',
++   syscall: 'open',
++   path: 'fixtures/bogus/mailbox.json'
++ }
++
++ Node.js v22.16.0
++
+
+ ❯ tests/e2e-final-findings.test.ts:53:19
+     51|     const r = node(root, join(root, 'eval', 'run-eval.ts'), '--set', '…
+     52|     expect(r.code).toBe(1);
+     53|     expect(r.out).toContain('no fixture set "bogus"');
+       |                   ^
+     54|     noTrace(r.out);
+     55|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  tests/e2e-final-findings.test.ts > U3: unknown options are refused, not ignored > run --max-step 3 (typo) stops before touching state
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/e2e-final-findings.test.ts:62:20
+     60|     const cwd = fresh();
+     61|     const r = cli(cwd, 'run', '--mailbox', dev, '--max-step', '3');
+     62|     expect(r.code).toBe(1);
+       |                    ^
+     63|     expect(r.out).toContain('unknown option --max-step');
+     64|     expect(existsSync(join(cwd, 'state'))).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  tests/e2e-final-findings.test.ts > U3: unknown options are refused, not ignored > gate and reconcile
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/e2e-final-findings.test.ts:69:20
+     67|     const cwd = withDrafts();
+     68|     const g = cli(cwd, 'gate', 'list', '--bogus');
+     69|     expect(g.code).toBe(1);
+       |                    ^
+     70|     expect(g.out).toContain('unknown option --bogus');
+     71|     const a = cli(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  tests/e2e-final-findings.test.ts > U3: unknown options are refused, not ignored > eval --sett dev (typo)
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/e2e-final-findings.test.ts:89:20
+     87|   it('eval --sett dev (typo)', () => {
+     88|     const r = node(root, join(root, 'eval', 'run-eval.ts'), '--sett', …
+     89|     expect(r.code).toBe(1);
+       |                    ^
+     90|     expect(r.out).toContain('unknown option --sett');
+     91|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  tests/e2e-final-findings.test.ts > U4: the approver name must be plain text > refuses a line break
+ FAIL  tests/e2e-final-findings.test.ts > U4: the approver name must be plain text > refuses a right-to-left override
+ FAIL  tests/e2e-final-findings.test.ts > U4: the approver name must be plain text > refuses a zero-width space
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/e2e-final-findings.test.ts:118:22
+    116|         name,
+    117|       );
+    118|       expect(r.code).toBe(1);
+       |                      ^
+    119|       expect(r.out).toContain('approver name');
+    120|       expect(cli(cwd, 'gate', 'list').out).toMatch(/p-d01\s+pending/);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  tests/e2e-final-findings.test.ts > U4: the approver name must be plain text > the review prompt refuses it too
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/e2e-final-findings.test.ts:129:22
+    127|       { cwd, encoding: 'utf8', env, input: 'a\nq\n' },
+    128|     );
+    129|     expect(r.status).toBe(1);
+       |                      ^
+    130|     expect(cli(cwd, 'gate', 'list').out).toMatch(/p-d01\s+pending/);
+    131|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  9 failed | 2 passed (11)
+   Start at  11:46:16
+   Duration  6.32s (tests 100%)
+

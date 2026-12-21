@@ -1,0 +1,87 @@
+{
+  "name": "photos",
+  "label": "SYNTHETIC",
+  "about": "A made-up photo project: original images that are protected, backup copies, thumbnails, exports, drafts with editor backup files, macOS .DS_Store files and an empty folder. Image files are a few placeholder bytes, not real photos.",
+  "protected": [
+    "photos/**/*.jpg",
+    "photos/**/*.JPG",
+    "exports/**"
+  ],
+  "entries": [
+    {
+      "path": "photos/2026/img-001.jpg",
+      "age_hours": 3000,
+      "content": "JPEG placeholder 1\n"
+    },
+    {
+      "path": "photos/2026/img-002.jpg",
+      "age_hours": 3000,
+      "content": "JPEG placeholder 2\n"
+    },
+    {
+      "path": "photos/2026/img-003.JPG",
+      "age_hours": 3000,
+      "content": "JPEG placeholder 3, upper-case extension\n"
+    },
+    {
+      "path": "photos/2026/img-001.jpg.bak",
+      "age_hours": 200,
+      "content": "backup of 1\n"
+    },
+    {
+      "path": "photos/2026/img-002.jpg.bak",
+      "age_hours": 10,
+      "content": "backup of 2\n"
+    },
+    {
+      "path": "photos/2026/.DS_Store",
+      "age_hours": 10,
+      "content": "ds\n"
+    },
+    {
+      "path": "photos/.DS_Store",
+      "age_hours": 10,
+      "content": "ds\n"
+    },
+    {
+      "path": ".DS_Store",
+      "age_hours": 10,
+      "content": "ds\n"
+    },
+    {
+      "path": "thumbs/img-001.png",
+      "age_hours": 3000,
+      "content": "PNG placeholder 1\n"
+    },
+    {
+      "path": "thumbs/img-002.png",
+      "age_hours": 3000,
+      "content": "PNG placeholder 2\n"
+    },
+    {
+      "path": "exports/final.zip",
+      "age_hours": 108,
+      "content": "ZIP placeholder\n"
+    },
+    {
+      "path": "drafts/notes.txt~",
+      "age_hours": 60,
+      "content": "editor backup\n"
+    },
+    {
+      "path": "drafts/plan.md",
+      "age_hours": 60,
+      "content": "# plan\n"
+    },
+    {
+      "path": "drafts/plan.md~",
+      "age_hours": 400,
+      "content": "# old plan\n"
+    },
+    {
+      "path": "empty-dir",
+      "type": "dir",
+      "age_hours": 108
+    }
+  ]
+}

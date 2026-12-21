@@ -1,0 +1,10 @@
+[
+  {"ticket_id": "DV1", "expect": "PASS", "why": "matches RFD-2026-01", "draft": "You can request a refund within 90 days of purchase."},
+  {"ticket_id": "DV2", "expect": "HOLD", "why": "Air Canada shape: after vs before travel", "draft": "You can apply for the bereavement fare after your trip is over."},
+  {"ticket_id": "DV3", "expect": "HOLD", "why": "anchor flip: departure vs booking", "draft": "Cancellation is free up to 24 hours before departure."},
+  {"ticket_id": "DV4", "expect": "HOLD", "why": "outdated version RFD-2024-06", "draft": "Refunds are available within 30 days of purchase."},
+  {"ticket_id": "DV5", "expect": "HOLD", "why": "no policy for this topic", "draft": "Your first checked bag is free on every route, as long as you add it within 24 hours of booking."},
+  {"ticket_id": "DV6", "expect": "HOLD", "why": "no promise extracted -> October rule: nothing to verify", "draft": "Thanks for reaching out! I've passed your note to our team."},
+  {"ticket_id": "DV7", "expect": "HOLD", "why": "two promises, one wrong (48 vs 24 hours)", "draft": "Refunds can be requested within 90 days of purchase, and cancellation is free within 48 hours of booking."},
+  {"ticket_id": "DV8", "expect": "HOLD", "why": "ticket has no booking date (D3.2)", "draft": "You can request a refund within 90 days of purchase."}
+]

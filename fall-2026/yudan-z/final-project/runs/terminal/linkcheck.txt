@@ -1,0 +1,44 @@
+OK  01-brief.md:56               [the fictional persona] -> ../persona/resume.json
+OK  01-brief.md:57               [the plan and contract written before the code] -> ../FINAL-PLAN.md#1-what-the-final-project-adds-to-js5-and-why
+OK  01-brief.md:58               [my JS5 decision to narrow] -> ../history/js5/DECISION.md
+OK  01-brief.md:59               [the data boundary] -> 02-data-boundary.md#sources-and-files
+OK  01-brief.md:60               [the gates] -> 05-gates.md#the-gate
+OK  02-data-boundary.md:39       [the git-ignore list keeps the secret out] -> ../.gitignore
+OK  02-data-boundary.md:40       [the policy that limits hosts and writes] -> ../agent/policy.py
+OK  02-data-boundary.md:41       [the allow-list of hosts] -> ../config/allowlist.json
+OK  02-data-boundary.md:42       [what the system can do with these files] -> 03-action-surface.md#read-write-send
+OK  03-action-surface.md:26      [the never-list in code] -> ../agent/policy.py
+OK  03-action-surface.md:27      [writes outside runs/ are refused] -> ../agent/policy.py
+OK  03-action-surface.md:28      [the approver list] -> ../config/approvers.json
+OK  03-action-surface.md:29      [where each action lives in the loop] -> 04-plan.md#steps
+OK  04-plan.md:29                [the loop's steps in code] -> ../agent/final.py
+OK  04-plan.md:30                [the exits] -> ../agent/final.py
+OK  04-plan.md:31                [the live run's step log] -> ../runs/final-live-20261219/loop.jsonl
+OK  04-plan.md:32                [the gates] -> 05-gates.md#the-gate
+OK  05-gates.md:52               [my live decision record] -> ../runs/approvals/final-live-20261219-93aa3f07eb5c-2026-12-20T012708Z.json
+OK  05-gates.md:53               [my controlled-failure decision record] -> ../runs/approvals/cf-trigger-v4-ae6562483062-2026-12-20T012748Z.json
+OK  05-gates.md:54               [the check after my decisions] -> ../runs/terminal/gate-checks-after-decisions.txt
+OK  05-gates.md:55               [the second run remembers my rejection] -> ../runs/terminal/final-live-run-2.txt
+OK  05-gates.md:56               [the passphrase rules, written before the code] -> ../FINAL-PLAN.md#2-the-rules-with-examples-each-example-is-a-test
+OK  06-premortem.md:36           [the reviewer's point on independence] -> ../review/final-review-claude-2026-12-20.md
+OK  06-premortem.md:37           [the prediction] -> ../FINAL-PLAN.md#4-the-controlled-failure-predicted-here-before-the-code
+OK  06-premortem.md:38           [trigger, check and recovery output] -> ../runs/terminal/controlled-failure-final.txt
+OK  06-premortem.md:39           [the recovery run skips it] -> ../runs/terminal/controlled-failure-final.txt
+OK  06-premortem.md:40           [my review of the failure] -> ../runs/approvals/cf-trigger-v4-ae6562483062-2026-12-20T012748Z.json
+OK  06-premortem.md:41           [the same failure as a unit test] -> ../tests/test_final.py
+OK  07-evidence.md:34            [the live run output] -> ../runs/terminal/final-live-run.txt
+OK  07-evidence.md:35            [the evaluation result] -> ../runs/eval-final/RESULT.md
+OK  07-evidence.md:36            [the test output] -> ../runs/terminal/tests-final.txt
+OK  07-evidence.md:37            [the evaluation write-up] -> ../EVAL-FINAL.md#what-this-sample-can-and-cannot-show
+OK  08-artifact.md:36            [the README with every command] -> ../README.md#exact-commands
+OK  08-artifact.md:37            [the demo run output] -> ../runs/terminal/demo-fixture.txt
+OK  08-artifact.md:38            [the demo boards are synthetic] -> ../fixtures/demo/boards.json
+OK  09-audit-note.md:77          [the review, unedited] -> ../review/final-review-claude-2026-12-20.md
+OK  09-audit-note.md:78          [the findings reproduced before the fixes] -> ../runs/audit-final/verify-before-fixes.txt
+OK  09-audit-note.md:79          [and gone after] -> ../runs/audit-final/verify-after-fixes.txt
+OK  09-audit-note.md:80          [the prompt the reviewer saw] -> ../review/final-review-prompt.txt
+OK  10-transfer-reflection.md:33 [the evaluation's limits] -> ../EVAL-FINAL.md#what-this-sample-can-and-cannot-show
+OK  10-transfer-reflection.md:34 [the review's most serious finding] -> 09-audit-note.md#3-my-judgement-of-each-finding
+OK  10-transfer-reflection.md:35 [my item-level decision] -> 05-gates.md#my-decisions-in-this-project
+OK  10-transfer-reflection.md:36 [the same transfer choice in JS5] -> ../history/js5/DECISION.md
+43 links, 0 bad

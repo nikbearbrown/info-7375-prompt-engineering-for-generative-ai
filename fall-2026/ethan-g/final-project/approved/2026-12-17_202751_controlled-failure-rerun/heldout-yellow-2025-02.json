@@ -1,0 +1,91 @@
+{
+ "checks": "checks.py",
+ "checks_sha256": "c4a8a1f65dc7b11f6abc8713d1979640f65e728e720996536c3a2d00dccf8a3a",
+ "planted": "planted",
+ "seed": 225,
+ "plantings": [
+  {
+   "id": "negative_fare",
+   "op": "negative_value",
+   "columns": [
+    "fare_amount"
+   ],
+   "planted": 25,
+   "caught": 25,
+   "verdict": "CAUGHT",
+   "error": null
+  },
+  {
+   "id": "dropoff_before_pickup",
+   "op": "order_violation",
+   "columns": [
+    "tpep_pickup_datetime",
+    "tpep_dropoff_datetime"
+   ],
+   "planted": 25,
+   "caught": 25,
+   "verdict": "CAUGHT",
+   "error": null
+  },
+  {
+   "id": "missing_value",
+   "op": "missing_value",
+   "columns": [
+    "trip_distance"
+   ],
+   "planted": 25,
+   "caught": 25,
+   "verdict": "CAUGHT",
+   "error": null
+  },
+  {
+   "id": "duplicate_rows",
+   "op": "duplicate_rows",
+   "columns": [],
+   "planted": 25,
+   "caught": 25,
+   "verdict": "CAUGHT",
+   "error": null
+  },
+  {
+   "id": "wrong_type",
+   "op": "wrong_type",
+   "columns": [
+    "fare_amount"
+   ],
+   "planted": 1,
+   "caught": 1,
+   "verdict": "CAUGHT",
+   "error": null
+  }
+ ],
+ "clean": {
+  "flagged_rows": 1,
+  "column_failures": [],
+  "crashed_checks": [],
+  "error": null,
+  "pass": false
+ },
+ "caught": 5,
+ "total": 5,
+ "all_caught": true,
+ "scored": "2026-12-17T21:11:22-05:00",
+ "set": {
+  "name": "yellow-2025-02",
+  "sha256": {
+   "clean.parquet": "09657f5d066d7e805a4f36dc29658ed9c01efb464e64af1219ec558a2387cdf7",
+   "planted/answer_key.json": "cd1d4c5974433a3eca6805250c41e67ab87b0dc4f875a3e8358d2fa98600e6a2",
+   "planted/dropoff_before_pickup.parquet": "33f77dc9e88d6f778ff478d308e0656310a104f43e201401f9889c6e9475161e",
+   "planted/duplicate_rows.parquet": "6b80de805439bd3311d2617a1b3d5108912fb3e6c87a120e9495d226d05b45a2",
+   "planted/missing_value.parquet": "01bc2dc47db6ad6e6a8eb070399123360815396f3695e49f056f2c816932e2b4",
+   "planted/negative_fare.parquet": "8477fe05bd4aaa71c8336791241cb1f560c82c0bee2647c338d7bd0869dc9e22",
+   "planted/wrong_type.parquet": "fcf896c57e020e0b4b13ff7a4c9ed1269e92710270c2181d71fbf6a3da3b6f81"
+  }
+ },
+ "approval": {
+  "run_id": "2026-12-17_202751_controlled-failure-rerun",
+  "time": "2026-12-17T20:37:01-05:00",
+  "view_sha256": "b6d137cc6462ed666e70e7415ef2fd0c36c2ee63874f5681c1e059540e3e23d5",
+  "checks_sha256": "c4a8a1f65dc7b11f6abc8713d1979640f65e728e720996536c3a2d00dccf8a3a"
+ }
+}

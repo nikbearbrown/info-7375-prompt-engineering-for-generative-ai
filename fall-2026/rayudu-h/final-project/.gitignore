@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+runs/
+.pytest_cache/
+spend.json
+# Saved model answers (review #7, Dec 20): the ones already in git stay tracked; a new live
+# answer, for example from a real bill, is never picked up by `git add`.
+replay/
+!.env.example

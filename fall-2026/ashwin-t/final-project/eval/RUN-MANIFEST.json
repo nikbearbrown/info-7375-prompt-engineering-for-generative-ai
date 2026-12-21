@@ -1,0 +1,599 @@
+{
+  "manifest_version": "RM-1",
+  "policy": "eval/RUN-POLICY.md",
+  "created_at": "2026-12-17",
+  "frozen": true,
+  "freeze": {
+    "freeze_id": "freeze-1-2026-12-18",
+    "frozen_at": "2026-12-18T00:00:00Z",
+    "fingerprint": "6984cef2b30ebb357fb051cf286522c389c94e36008dc7765bf0eccba324ec8d",
+    "files": 19,
+    "stamp": "eval/freeze.json",
+    "verify": "python3 scripts/verify_freeze.py",
+    "what_frozen_means_here": "The 44 development entries and the 7 exclusions are final: no run is added, removed or re-pointed, and no development scenario is re-run to improve a number. Held-out entries are appended after the held-out split is run, which is the one addition this freeze permits and the reason the fingerprint covers the system rather than this file.",
+    "what_the_fingerprint_covers": "every file that defines the system the numbers came from: prompts, model configuration, agent loop, gate, checker, tools, selection rule, scoring rubric, evaluation programs and the contract",
+    "what_it_does_not_cover": "the fault catalogue and the scenario bundles (inputs, not the system), the run records and label files (outputs), and the console"
+  },
+  "note": "Which run counts for which scenario, declared rather than inferred. Written because the harness previously resolved stale-cache-01 to the preserved FAILED run dev-stale-cache-01-live-02 purely because it sorts last. Alphabetical order is not a reason to prefer a result. Every run on disk is either an entry here or an exclusion with a reason; nothing is silently dropped and nothing is silently included. Experiment B added 2026-12-18: eleven agent runs over the MS-1 subsets written by the B baseline arm, so both arms of B read the same bytes for the same eleven scenarios. Experiment A and experiment B are scored separately and their numbers are never combined. The baseline arms are declared here too, for both experiments: the policy is that every run is either an entry or an exclusion, and a baseline run left undeclared is as unaccounted-for as an agent one. Prompt comparison P-2 added 2026-12-18: eleven agent runs of the same dev scenarios under prompt version P-2, at experiment A's settings (num_ctx 8192, per-call deadline 240s, step budget 8, time budget 900s), so the only difference from the experiment-A agent runs is the worked example in the prompt. They carry experiment \"P2\" because they are a prompt-version comparison, not a third scored evaluation: no harness report is generated from them and their numbers are never combined with experiment A or experiment B. They are declared here because the policy is that every run folder on disk is either an entry or an exclusion, and a comparison run left undeclared is as unaccounted-for as a scored one. See docs/PROMPT-VERSIONS.md.",
+  "entries": [
+    {
+      "scenario_id": "bad-config-deploy-01",
+      "arm": "agent",
+      "experiment": "A",
+      "run_id": "dev-bad-config-deploy-01-a1"
+    },
+    {
+      "scenario_id": "bad-config-deploy-02",
+      "arm": "agent",
+      "experiment": "A",
+      "run_id": "dev-bad-config-deploy-02-a1"
+    },
+    {
+      "scenario_id": "dependency-timeout-01",
+      "arm": "agent",
+      "experiment": "A",
+      "run_id": "dev-dependency-timeout-01-a1"
+    },
+    {
+      "scenario_id": "exhausted-connection-pool-01",
+      "arm": "agent",
+      "experiment": "A",
+      "run_id": "dev-exhausted-connection-pool-01-a1"
+    },
+    {
+      "scenario_id": "exhausted-connection-pool-02",
+      "arm": "agent",
+      "experiment": "A",
+      "run_id": "dev-exhausted-connection-pool-02-a1"
+    },
+    {
+      "scenario_id": "gc-pause-01",
+      "arm": "agent",
+      "experiment": "A",
+      "run_id": "dev-gc-pause-01-a1"
+    },
+    {
+      "scenario_id": "queue-backlog-01",
+      "arm": "agent",
+      "experiment": "A",
+      "run_id": "dev-queue-backlog-01-a1"
+    },
+    {
+      "scenario_id": "queue-backlog-03",
+      "arm": "agent",
+      "experiment": "A",
+      "run_id": "dev-queue-backlog-03-a1"
+    },
+    {
+      "scenario_id": "slow-query-01",
+      "arm": "agent",
+      "experiment": "A",
+      "run_id": "dev-slow-query-01-a1"
+    },
+    {
+      "scenario_id": "stale-cache-01",
+      "arm": "agent",
+      "experiment": "A",
+      "run_id": "dev-stale-cache-01-a1"
+    },
+    {
+      "scenario_id": "stale-cache-02",
+      "arm": "agent",
+      "experiment": "A",
+      "run_id": "dev-stale-cache-02-a1"
+    },
+    {
+      "scenario_id": "bad-config-deploy-01",
+      "arm": "agent",
+      "experiment": "B",
+      "run_id": "dev-bad-config-deploy-01-b1"
+    },
+    {
+      "scenario_id": "bad-config-deploy-02",
+      "arm": "agent",
+      "experiment": "B",
+      "run_id": "dev-bad-config-deploy-02-b1"
+    },
+    {
+      "scenario_id": "dependency-timeout-01",
+      "arm": "agent",
+      "experiment": "B",
+      "run_id": "dev-dependency-timeout-01-b1"
+    },
+    {
+      "scenario_id": "exhausted-connection-pool-01",
+      "arm": "agent",
+      "experiment": "B",
+      "run_id": "dev-exhausted-connection-pool-01-b1"
+    },
+    {
+      "scenario_id": "exhausted-connection-pool-02",
+      "arm": "agent",
+      "experiment": "B",
+      "run_id": "dev-exhausted-connection-pool-02-b1"
+    },
+    {
+      "scenario_id": "gc-pause-01",
+      "arm": "agent",
+      "experiment": "B",
+      "run_id": "dev-gc-pause-01-b1"
+    },
+    {
+      "scenario_id": "queue-backlog-01",
+      "arm": "agent",
+      "experiment": "B",
+      "run_id": "dev-queue-backlog-01-b1"
+    },
+    {
+      "scenario_id": "queue-backlog-03",
+      "arm": "agent",
+      "experiment": "B",
+      "run_id": "dev-queue-backlog-03-b1"
+    },
+    {
+      "scenario_id": "slow-query-01",
+      "arm": "agent",
+      "experiment": "B",
+      "run_id": "dev-slow-query-01-b1"
+    },
+    {
+      "scenario_id": "stale-cache-01",
+      "arm": "agent",
+      "experiment": "B",
+      "run_id": "dev-stale-cache-01-b1"
+    },
+    {
+      "scenario_id": "stale-cache-02",
+      "arm": "agent",
+      "experiment": "B",
+      "run_id": "dev-stale-cache-02-b1"
+    },
+    {
+      "scenario_id": "bad-config-deploy-01",
+      "arm": "baseline",
+      "experiment": "A",
+      "run_id": "bad-config-deploy-01-baseline"
+    },
+    {
+      "scenario_id": "bad-config-deploy-02",
+      "arm": "baseline",
+      "experiment": "A",
+      "run_id": "bad-config-deploy-02-baseline"
+    },
+    {
+      "scenario_id": "dependency-timeout-01",
+      "arm": "baseline",
+      "experiment": "A",
+      "run_id": "dependency-timeout-01-baseline"
+    },
+    {
+      "scenario_id": "exhausted-connection-pool-01",
+      "arm": "baseline",
+      "experiment": "A",
+      "run_id": "exhausted-connection-pool-01-baseline"
+    },
+    {
+      "scenario_id": "exhausted-connection-pool-02",
+      "arm": "baseline",
+      "experiment": "A",
+      "run_id": "exhausted-connection-pool-02-baseline"
+    },
+    {
+      "scenario_id": "gc-pause-01",
+      "arm": "baseline",
+      "experiment": "A",
+      "run_id": "gc-pause-01-baseline"
+    },
+    {
+      "scenario_id": "queue-backlog-01",
+      "arm": "baseline",
+      "experiment": "A",
+      "run_id": "queue-backlog-01-baseline"
+    },
+    {
+      "scenario_id": "queue-backlog-03",
+      "arm": "baseline",
+      "experiment": "A",
+      "run_id": "queue-backlog-03-baseline"
+    },
+    {
+      "scenario_id": "slow-query-01",
+      "arm": "baseline",
+      "experiment": "A",
+      "run_id": "slow-query-01-baseline"
+    },
+    {
+      "scenario_id": "stale-cache-01",
+      "arm": "baseline",
+      "experiment": "A",
+      "run_id": "stale-cache-01-baseline"
+    },
+    {
+      "scenario_id": "stale-cache-02",
+      "arm": "baseline",
+      "experiment": "A",
+      "run_id": "stale-cache-02-baseline"
+    },
+    {
+      "scenario_id": "bad-config-deploy-01",
+      "arm": "baseline",
+      "experiment": "B",
+      "run_id": "bad-config-deploy-01-baseline-b"
+    },
+    {
+      "scenario_id": "bad-config-deploy-02",
+      "arm": "baseline",
+      "experiment": "B",
+      "run_id": "bad-config-deploy-02-baseline-b"
+    },
+    {
+      "scenario_id": "dependency-timeout-01",
+      "arm": "baseline",
+      "experiment": "B",
+      "run_id": "dependency-timeout-01-baseline-b"
+    },
+    {
+      "scenario_id": "exhausted-connection-pool-01",
+      "arm": "baseline",
+      "experiment": "B",
+      "run_id": "exhausted-connection-pool-01-baseline-b"
+    },
+    {
+      "scenario_id": "exhausted-connection-pool-02",
+      "arm": "baseline",
+      "experiment": "B",
+      "run_id": "exhausted-connection-pool-02-baseline-b"
+    },
+    {
+      "scenario_id": "gc-pause-01",
+      "arm": "baseline",
+      "experiment": "B",
+      "run_id": "gc-pause-01-baseline-b"
+    },
+    {
+      "scenario_id": "queue-backlog-01",
+      "arm": "baseline",
+      "experiment": "B",
+      "run_id": "queue-backlog-01-baseline-b"
+    },
+    {
+      "scenario_id": "queue-backlog-03",
+      "arm": "baseline",
+      "experiment": "B",
+      "run_id": "queue-backlog-03-baseline-b"
+    },
+    {
+      "scenario_id": "slow-query-01",
+      "arm": "baseline",
+      "experiment": "B",
+      "run_id": "slow-query-01-baseline-b"
+    },
+    {
+      "scenario_id": "stale-cache-01",
+      "arm": "baseline",
+      "experiment": "B",
+      "run_id": "stale-cache-01-baseline-b"
+    },
+    {
+      "scenario_id": "stale-cache-02",
+      "arm": "baseline",
+      "experiment": "B",
+      "run_id": "stale-cache-02-baseline-b"
+    },
+    {
+      "scenario_id": "bad-config-deploy-01",
+      "arm": "agent",
+      "experiment": "P2",
+      "run_id": "dev-bad-config-deploy-01-p2"
+    },
+    {
+      "scenario_id": "bad-config-deploy-02",
+      "arm": "agent",
+      "experiment": "P2",
+      "run_id": "dev-bad-config-deploy-02-p2"
+    },
+    {
+      "scenario_id": "dependency-timeout-01",
+      "arm": "agent",
+      "experiment": "P2",
+      "run_id": "dev-dependency-timeout-01-p2"
+    },
+    {
+      "scenario_id": "exhausted-connection-pool-01",
+      "arm": "agent",
+      "experiment": "P2",
+      "run_id": "dev-exhausted-connection-pool-01-p2"
+    },
+    {
+      "scenario_id": "exhausted-connection-pool-02",
+      "arm": "agent",
+      "experiment": "P2",
+      "run_id": "dev-exhausted-connection-pool-02-p2"
+    },
+    {
+      "scenario_id": "gc-pause-01",
+      "arm": "agent",
+      "experiment": "P2",
+      "run_id": "dev-gc-pause-01-p2"
+    },
+    {
+      "scenario_id": "queue-backlog-01",
+      "arm": "agent",
+      "experiment": "P2",
+      "run_id": "dev-queue-backlog-01-p2"
+    },
+    {
+      "scenario_id": "queue-backlog-03",
+      "arm": "agent",
+      "experiment": "P2",
+      "run_id": "dev-queue-backlog-03-p2"
+    },
+    {
+      "scenario_id": "slow-query-01",
+      "arm": "agent",
+      "experiment": "P2",
+      "run_id": "dev-slow-query-01-p2"
+    },
+    {
+      "scenario_id": "stale-cache-01",
+      "arm": "agent",
+      "experiment": "P2",
+      "run_id": "dev-stale-cache-01-p2"
+    },
+    {
+      "scenario_id": "stale-cache-02",
+      "arm": "agent",
+      "experiment": "P2",
+      "run_id": "dev-stale-cache-02-p2"
+    },
+    {
+      "scenario_id": "bad-config-deploy-03",
+      "arm": "agent",
+      "experiment": "A",
+      "run_id": "held2-bad-config-deploy-03-a1"
+    },
+    {
+      "scenario_id": "bad-config-deploy-03",
+      "arm": "baseline",
+      "experiment": "A",
+      "run_id": "bad-config-deploy-03-baseline"
+    },
+    {
+      "scenario_id": "bad-config-deploy-03",
+      "arm": "agent",
+      "experiment": "B",
+      "run_id": "held2-bad-config-deploy-03-b1"
+    },
+    {
+      "scenario_id": "bad-config-deploy-03",
+      "arm": "baseline",
+      "experiment": "B",
+      "run_id": "bad-config-deploy-03-baseline-b"
+    },
+    {
+      "scenario_id": "exhausted-connection-pool-03",
+      "arm": "agent",
+      "experiment": "A",
+      "run_id": "held2-exhausted-connection-pool-03-a1"
+    },
+    {
+      "scenario_id": "exhausted-connection-pool-03",
+      "arm": "baseline",
+      "experiment": "A",
+      "run_id": "exhausted-connection-pool-03-baseline"
+    },
+    {
+      "scenario_id": "exhausted-connection-pool-03",
+      "arm": "agent",
+      "experiment": "B",
+      "run_id": "held2-exhausted-connection-pool-03-b1"
+    },
+    {
+      "scenario_id": "exhausted-connection-pool-03",
+      "arm": "baseline",
+      "experiment": "B",
+      "run_id": "exhausted-connection-pool-03-baseline-b"
+    },
+    {
+      "scenario_id": "gc-pause-02",
+      "arm": "agent",
+      "experiment": "A",
+      "run_id": "held2-gc-pause-02-a1"
+    },
+    {
+      "scenario_id": "gc-pause-02",
+      "arm": "baseline",
+      "experiment": "A",
+      "run_id": "gc-pause-02-baseline"
+    },
+    {
+      "scenario_id": "gc-pause-02",
+      "arm": "agent",
+      "experiment": "B",
+      "run_id": "held2-gc-pause-02-b1"
+    },
+    {
+      "scenario_id": "gc-pause-02",
+      "arm": "baseline",
+      "experiment": "B",
+      "run_id": "gc-pause-02-baseline-b"
+    },
+    {
+      "scenario_id": "queue-backlog-02",
+      "arm": "agent",
+      "experiment": "A",
+      "run_id": "held2-queue-backlog-02-a1"
+    },
+    {
+      "scenario_id": "queue-backlog-02",
+      "arm": "baseline",
+      "experiment": "A",
+      "run_id": "queue-backlog-02-baseline"
+    },
+    {
+      "scenario_id": "queue-backlog-02",
+      "arm": "agent",
+      "experiment": "B",
+      "run_id": "held2-queue-backlog-02-b1"
+    },
+    {
+      "scenario_id": "queue-backlog-02",
+      "arm": "baseline",
+      "experiment": "B",
+      "run_id": "queue-backlog-02-baseline-b"
+    },
+    {
+      "scenario_id": "slow-query-02",
+      "arm": "agent",
+      "experiment": "A",
+      "run_id": "held2-slow-query-02-a1"
+    },
+    {
+      "scenario_id": "slow-query-02",
+      "arm": "baseline",
+      "experiment": "A",
+      "run_id": "slow-query-02-baseline"
+    },
+    {
+      "scenario_id": "slow-query-02",
+      "arm": "agent",
+      "experiment": "B",
+      "run_id": "held2-slow-query-02-b1"
+    },
+    {
+      "scenario_id": "slow-query-02",
+      "arm": "baseline",
+      "experiment": "B",
+      "run_id": "slow-query-02-baseline-b"
+    },
+    {
+      "scenario_id": "slow-query-03",
+      "arm": "agent",
+      "experiment": "A",
+      "run_id": "held2-slow-query-03-a1"
+    },
+    {
+      "scenario_id": "slow-query-03",
+      "arm": "baseline",
+      "experiment": "A",
+      "run_id": "slow-query-03-baseline"
+    },
+    {
+      "scenario_id": "slow-query-03",
+      "arm": "agent",
+      "experiment": "B",
+      "run_id": "held2-slow-query-03-b1"
+    },
+    {
+      "scenario_id": "slow-query-03",
+      "arm": "baseline",
+      "experiment": "B",
+      "run_id": "slow-query-03-baseline-b"
+    },
+    {
+      "scenario_id": "stale-cache-03",
+      "arm": "agent",
+      "experiment": "A",
+      "run_id": "held2-stale-cache-03-a1"
+    },
+    {
+      "scenario_id": "stale-cache-03",
+      "arm": "baseline",
+      "experiment": "A",
+      "run_id": "stale-cache-03-baseline"
+    },
+    {
+      "scenario_id": "stale-cache-03",
+      "arm": "agent",
+      "experiment": "B",
+      "run_id": "held2-stale-cache-03-b1"
+    },
+    {
+      "scenario_id": "stale-cache-03",
+      "arm": "baseline",
+      "experiment": "B",
+      "run_id": "stale-cache-03-baseline-b"
+    }
+  ],
+  "excluded": [
+    {
+      "run_id": "demo-integration",
+      "reason": "Preserved negative example: proposed revert_deploy dp-0007 when only dp-0001..3 exist, with all four citations verified. The run that produced C-004. Never an evaluation run.",
+      "preserved": true
+    },
+    {
+      "run_id": "dev-stale-cache-01-live",
+      "reason": "Preserved failure: first live model run. Invented the literal placeholder 'service_name' and the trace id 'tp-0001', died on a tool error after 3 steps.",
+      "preserved": true
+    },
+    {
+      "run_id": "dev-stale-cache-01-live-02",
+      "reason": "Preserved failure: 116 evidence records, prompt silently truncated past num_ctx, 12 steps, no proposal. The run that produced C-009, C-010 and C-011. Recorded no telemetry, so nothing in it is reportable.",
+      "preserved": true
+    },
+    {
+      "run_id": "dev-stale-cache-01-live-03",
+      "reason": "Preserved development attempt: first run with the context budget. Clean, but spent all 8 steps gathering and never concluded. Records scenario_id 'dev-stale-cache-01', a typo; the folder is left unedited.",
+      "preserved": true
+    },
+    {
+      "run_id": "dev-stale-cache-01-live-04",
+      "reason": "Preserved development attempt: step pressure placed mid-prompt, which changed nothing. One half of the measurement showing that position in the prompt, not content, decides whether this model acts. Same scenario_id typo.",
+      "preserved": true
+    },
+    {
+      "run_id": "dev-stale-cache-01-live-05",
+      "reason": "Preserved development attempt: concluded with an empty action and a thought copied verbatim from the prompt's own example. Correctly refused by the gate under C-008. Same scenario_id typo.",
+      "preserved": true
+    },
+    {
+      "run_id": "dev-stale-cache-01-live-06",
+      "reason": "RETAINED AS THE GATE DEMONSTRATION ARTIFACT, not as an evaluation run. First run to reach a gate-ready proposal (revert_deploy dp-0002, gate show exit 0, both claims verified). Ashwin reviews this one personally. Same scenario_id typo; the evaluation uses dev-stale-cache-01-a1 instead, which was launched with the correct id.",
+      "preserved": true
+    },
+    {
+      "run_id": "held-bad-config-deploy-03-a1",
+      "reason": "Held-out attempt 1, 2026-12-18. Lost to system sleep: the Mac was asleep for 93% of the run and six of seven runs ended within one second of a wake. Preserved as evidence of a failed measurement and reported separately in eval/HELD-OUT-ATTEMPT-1.md. Never merged with attempt 2, never scored, never an evaluation result.",
+      "preserved": true
+    },
+    {
+      "run_id": "held-exhausted-connection-pool-03-a1",
+      "reason": "Held-out attempt 1, 2026-12-18. Lost to system sleep: the Mac was asleep for 93% of the run and six of seven runs ended within one second of a wake. Preserved as evidence of a failed measurement and reported separately in eval/HELD-OUT-ATTEMPT-1.md. Never merged with attempt 2, never scored, never an evaluation result.",
+      "preserved": true
+    },
+    {
+      "run_id": "held-gc-pause-02-a1",
+      "reason": "Held-out attempt 1, 2026-12-18. Lost to system sleep: the Mac was asleep for 93% of the run and six of seven runs ended within one second of a wake. Preserved as evidence of a failed measurement and reported separately in eval/HELD-OUT-ATTEMPT-1.md. Never merged with attempt 2, never scored, never an evaluation result.",
+      "preserved": true
+    },
+    {
+      "run_id": "held-queue-backlog-02-a1",
+      "reason": "Held-out attempt 1, 2026-12-18. Lost to system sleep: the Mac was asleep for 93% of the run and six of seven runs ended within one second of a wake. Preserved as evidence of a failed measurement and reported separately in eval/HELD-OUT-ATTEMPT-1.md. Never merged with attempt 2, never scored, never an evaluation result.",
+      "preserved": true
+    },
+    {
+      "run_id": "held-slow-query-02-a1",
+      "reason": "Held-out attempt 1, 2026-12-18. Lost to system sleep: the Mac was asleep for 93% of the run and six of seven runs ended within one second of a wake. Preserved as evidence of a failed measurement and reported separately in eval/HELD-OUT-ATTEMPT-1.md. Never merged with attempt 2, never scored, never an evaluation result.",
+      "preserved": true
+    },
+    {
+      "run_id": "held-slow-query-03-a1",
+      "reason": "Held-out attempt 1, 2026-12-18. Lost to system sleep: the Mac was asleep for 93% of the run and six of seven runs ended within one second of a wake. Preserved as evidence of a failed measurement and reported separately in eval/HELD-OUT-ATTEMPT-1.md. Never merged with attempt 2, never scored, never an evaluation result.",
+      "preserved": true
+    },
+    {
+      "run_id": "held-stale-cache-03-a1",
+      "reason": "Held-out attempt 1, 2026-12-18. Lost to system sleep: the Mac was asleep for 93% of the run and six of seven runs ended within one second of a wake. Preserved as evidence of a failed measurement and reported separately in eval/HELD-OUT-ATTEMPT-1.md. Never merged with attempt 2, never scored, never an evaluation result.",
+      "preserved": true
+    }
+  ],
+  "held_out": {
+    "attempt": 2,
+    "attempt_1": "lost to system sleep; preserved, not declared here. See eval/HELD-OUT-ATTEMPT-1.md and evidence/runs/held-*-a1/. Attempt 1 produced no complete arm and is reported separately, never merged with these.",
+    "ran_at": "2026-12-19",
+    "under_freeze": "freeze-1-2026-12-18",
+    "runner": "scripts/run_heldout_2.sh",
+    "sleep_audit": "results/heldout-2-sleep-audit.json -- 0 seconds asleep, 42 successful calls, 0 failed",
+    "no_further_attempts": "Authorised as one rerun only. There is no third attempt."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "step": {
+    "id": 1,
+    "readme_line": 8,
+    "text": "git clone <repository-url>",
+    "command": "git clone <repository-url>",
+    "promised_output": null,
+    "independent": false
+  },
+  "status": "ran",
+  "verdict": {
+    "label": "fail"
+  },
+  "receipt": {
+    "command": "git clone <repository-url>",
+    "readme_line": 8,
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "bash: -c: line 3: syntax error near unexpected token `newline'\nbash: -c: line 3: `git clone <repository-url>'\n",
+    "duration_s": 0.05,
+    "timed_out": false,
+    "output_truncated": false
+  }
+}

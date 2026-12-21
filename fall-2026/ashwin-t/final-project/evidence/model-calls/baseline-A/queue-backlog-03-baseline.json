@@ -1,0 +1,134 @@
+{
+  "run_id": "queue-backlog-03-baseline",
+  "scenario_id": "queue-backlog-03",
+  "arm": "baseline",
+  "freeze": {
+    "freeze_id": null,
+    "fingerprint": "2df4088406a8bb5d67ee1257ec4af2aea7052f743291f3cba7fb8c4df57cffa3",
+    "rubric_version": "rubric-v1",
+    "harness_version": "harness-v1",
+    "files": [
+      {
+        "path": "eval/RUBRIC.md",
+        "sha256": "3af44185746a2f8651e40af231d99e700f9a9a512d2edaa1f9842ed35f77b085"
+      },
+      {
+        "path": "eval/harness.py",
+        "sha256": "28a574867dc9192d57f6d8045973b6280f953870279187903b76a778634c539b"
+      },
+      {
+        "path": "eval/baseline.py",
+        "sha256": "5b794cf04b266239f6cdac5250c3a1cd6a95eaaee400625ba02070b723659455"
+      }
+    ],
+    "files_missing": [],
+    "note": "fingerprint is sha256 over the rubric, the harness and the baseline. If it differs between two result files, they were not produced by the same evaluation and their numbers are not comparable."
+  },
+  "prompt_version": "baseline-prompt-v1",
+  "prompt_sha256": "c826cb78bd673a2a3c360507e7b2dce560ccc254ef5e9e0b82b9120ef3c1a6d7",
+  "experiment": "A",
+  "warm_up": null,
+  "calls": [
+    {
+      "call_record_version": "1",
+      "started_at": "2026-12-18T01:00:27Z",
+      "adapter_requested": "ollama",
+      "adapter_served": "ollama",
+      "strict": true,
+      "prompt_sha256": "c826cb78bd673a2a3c360507e7b2dce560ccc254ef5e9e0b82b9120ef3c1a6d7",
+      "prompt_chars": 154796,
+      "parameters_requested": {
+        "max_tokens": 1024,
+        "model": null,
+        "temperature": null,
+        "seed": null,
+        "context_length": 8192
+      },
+      "parameters_sent": {
+        "max_tokens": 1024,
+        "ollama_options": {
+          "num_ctx": 8192
+        },
+        "strict": true
+      },
+      "parameters_requested_but_not_applied": {},
+      "parameters_effective": {
+        "temperature": 0.0,
+        "seed": 0,
+        "num_ctx": 8192,
+        "num_predict": 1024
+      },
+      "provider_request": {
+        "url": "http://localhost:11434/api/generate",
+        "model": "qwen2.5:7b",
+        "stream": false
+      },
+      "provider_runtime_seconds": 31.378,
+      "context": {
+        "prompt_chars_measured": 154796,
+        "input_tokens_measured": 4098,
+        "input_tokens_measured_source": "provider prompt_eval_count",
+        "context_window_configured": 8192,
+        "context_ceiling_tokens": 7168,
+        "prompt_tokens_derived": 68493,
+        "derivation_basis": "prompt_chars / 2.26 chars-per-token, a density MEASURED on real evidence for qwen2.5:7b under the Ollama build on the project machine, 2026-12-16 (C-007). Derived, not measured directly, and specific to that setup.",
+        "fraction_of_bundle_read_derived": 0.06,
+        "truncation_suspected": true,
+        "note": "the provider MEASURED 4098 input tokens against a DERIVED ~68493 in the prompt, so about 6% of the prompt reached the model. The shortfall is measured; the prompt's token total is derived from a measured density. A prompt is read in full below the ceiling of num_ctx/2 and truncated above it (C-007, corrected). See C-007 for what the full-bundle comparison does and does not measure."
+      },
+      "timing": {
+        "wall_seconds": 31.38068,
+        "wall_seconds_source": "measured by this harness around the call",
+        "generation_seconds": 11.719619,
+        "provider_total_seconds": 31.319678,
+        "load_and_prompt_eval_seconds": 19.600059,
+        "load_seconds": null,
+        "note": "generation_seconds is the provider's eval_duration. load_and_prompt_eval_seconds is everything else the provider counted: model load AND prompt evaluation together, which this adapter does not separate. load_seconds is null for that reason \u2014 it is not zero, it is unknown."
+      },
+      "model_name": "qwen2.5:7b",
+      "model_version": "qwen2.5:7b",
+      "raw_response_text": "{\n  \"trace_id\": \"87301c6d4f290ffd\",\n  \"spans\": [\n    {\n      \"span_id\": \"dd754f05\",\n      \"parent_id\": null,\n      \"name\": \"consumer.poll\",\n      \"start\": \"2026-12-06T18:24:45Z\",\n      \"duration_ms\": 980,\n      \"attrs\": {\n        \"service\": \"worker\",\n        \"topic\": \"orders.events\",\n        \"group.members\": 1,\n        \"partitions.assigned\": 6\n      }\n    },\n    {\n      \"span_id\": \"f8104bf6\",\n      \"parent_id\": \"dd754f05\",\n      \"name\": \"records.process\",\n      \"start\": \"2026-12-06T18:24:45Z\",\n      \"duration_ms\": 940,\n      \"attrs\": {\n        \"service\": \"worker\",\n        \"records\": 300\n      }\n    }\n  ]\n}",
+      "runtime_seconds": 31.38068,
+      "tool_calls": [],
+      "tokens": {
+        "input": 4098,
+        "output": 240,
+        "total": null
+      },
+      "live_calls_reported": 1,
+      "retries": [],
+      "failure": null,
+      "telemetry": {
+        "prompt_chars": 154796,
+        "prompt_char_budget": 12185,
+        "prompt_tokens": 4098,
+        "input_token_ceiling": 7168,
+        "truncated": true,
+        "completion_tokens": 240,
+        "latency_s": 31.38068,
+        "load_duration_s": 0.001023,
+        "prompt_eval_duration_s": 19.481393,
+        "eval_duration_s": 11.719619,
+        "total_duration_s": 31.319678,
+        "served_by": "ollama",
+        "call_deadline_s": null,
+        "evidence_total": 795,
+        "evidence_included_full": 795,
+        "evidence_included_ref": 0,
+        "evidence_omitted": 0,
+        "evidence_omitted_ids": [],
+        "evidence_duplicates_dropped": [],
+        "model_error": null
+      },
+      "ended_at": "2026-12-18T01:00:58Z",
+      "tokens_raw": {
+        "prompt_tokens": 4098,
+        "completion_tokens": 240,
+        "load_duration_ns": 1022625,
+        "prompt_eval_duration_ns": 19481393000,
+        "eval_duration_ns": 11719619000,
+        "total_duration_ns": 31319678084
+      }
+    }
+  ]
+}

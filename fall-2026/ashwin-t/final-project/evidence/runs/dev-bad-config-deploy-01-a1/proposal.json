@@ -1,0 +1,17 @@
+{
+  "proposal_id": "pr-0001",
+  "run_id": "dev-bad-config-deploy-01-a1",
+  "diagnosis": "Redis timeout change likely caused validation failures",
+  "claims": [
+    "cl-001"
+  ],
+  "action": {
+    "name": "revert_deploy",
+    "target": "dp-0002",
+    "params": {}
+  },
+  "evidence_version": "731a0b4a0979ea8a898143445d80b9a3e9348822ae29cb24c5b67fb9f6e1f7c8",
+  "world_version": "2d51115626c662baf6185b11ad63d727ba017d26fcc669e547d176a4dec8370c",
+  "fingerprint": "b33b6db556b648029c14329d97c9effaecbf0b347fb0dae483862d6180327a63",
+  "built_at": "2026-12-17T15:57:45Z"
+}

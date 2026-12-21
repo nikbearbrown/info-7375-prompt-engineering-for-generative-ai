@@ -1,0 +1,94 @@
+# Tests AFTER finalagent/ was written — run by Claude Code, 2026-12-19 15:38 EST. Offline; no network.
+# Before-code run: evidence/logs/02-final-tests-before-code.txt (25 errors, 2 pass).
+
+## $ python3 --version
+Python 3.15.2
+## $ python3 -m unittest tests.test_final -v
+test_changed_sponsor_result_blocks_before_any_live_check (tests.test_final.ActRechecksSponsor.test_changed_sponsor_result_blocks_before_any_live_check) ... ok
+test_unchanged_sponsor_result_is_allowed (tests.test_final.ActRechecksSponsor.test_unchanged_sponsor_result_is_allowed) ... ok
+test_board_employer_names (tests.test_final.Attach.test_board_employer_names) ... ok
+test_needs_a_person_postings_are_held_not_approvable (tests.test_final.Attach.test_needs_a_person_postings_are_held_not_approvable) ... ok
+test_posting_without_employer_is_skipped_with_reason (tests.test_final.Attach.test_posting_without_employer_is_skipped_with_reason) ... ok
+test_sponsor_result_is_inside_the_fingerprint (tests.test_final.Fingerprint.test_sponsor_result_is_inside_the_fingerprint) ... ok
+test_budget_25_marks_the_rest_not_checked (tests.test_final.OncePerEmployerAndBudget.test_budget_25_marks_the_rest_not_checked) ... ok
+test_default_budget_is_25 (tests.test_final.OncePerEmployerAndBudget.test_default_budget_is_25) ... ok
+test_each_distinct_employer_is_checked_once (tests.test_final.OncePerEmployerAndBudget.test_each_distinct_employer_is_checked_once) ... ok
+test_check_sponsor_may_not_read_other_files (tests.test_final.Policy.test_check_sponsor_may_not_read_other_files) ... ok
+test_check_sponsor_may_not_write_or_send (tests.test_final.Policy.test_check_sponsor_may_not_write_or_send) ... ok
+test_check_sponsor_may_read_its_dataset (tests.test_final.Policy.test_check_sponsor_may_read_its_dataset) ... ok
+test_no_tool_may_send (tests.test_final.Policy.test_no_tool_may_send) ... ok
+test_tool_refuses_a_dataset_path_outside_policy (tests.test_final.Policy.test_tool_refuses_a_dataset_path_outside_policy) ... ok
+test_unknown_tool_is_denied (tests.test_final.Policy.test_unknown_tool_is_denied) ... ok
+test_fourth_board_request_is_refused (tests.test_final.RequestBudget.test_fourth_board_request_is_refused) ... ok
+test_empty_employer_is_not_looked_up (tests.test_final.Results.test_empty_employer_is_not_looked_up) ... ok
+test_exact_single_row_is_record_found_with_entity_and_line (tests.test_final.Results.test_exact_single_row_is_record_found_with_entity_and_line) ... ok
+test_first_word_candidates_need_a_person (tests.test_final.Results.test_first_word_candidates_need_a_person) ... ok
+test_no_row_is_unknown_never_does_not_sponsor (tests.test_final.Results.test_no_row_is_unknown_never_does_not_sponsor) ... ok
+test_results_are_only_the_three_words (tests.test_final.Results.test_results_are_only_the_three_words) ... ok
+test_row_without_approvals_is_unknown_with_its_line (tests.test_final.Results.test_row_without_approvals_is_unknown_with_its_line) ... ok
+test_safeguard_off_turns_candidates_into_a_wrong_auto_match (tests.test_final.SafeguardSwitch.test_safeguard_off_turns_candidates_into_a_wrong_auto_match) ... ok
+test_the_cli_has_no_way_to_switch_it_off (tests.test_final.SafeguardSwitch.test_the_cli_has_no_way_to_switch_it_off) ... ok
+test_needs_a_person_with_an_entity_is_rejected (tests.test_final.Validation.test_needs_a_person_with_an_entity_is_rejected) ... ok
+test_record_found_without_line_is_rejected (tests.test_final.Validation.test_record_found_without_line_is_rejected) ... ok
+test_unexpected_result_word_is_rejected (tests.test_final.Validation.test_unexpected_result_word_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.016s
+
+OK
+
+## $ python3 -m unittest discover -s tests -t .   (64 JS5 tests + 27 final)
+----------------------------------------------------------------------
+Ran 91 tests in 0.333s
+
+OK
+
+## $ /usr/bin/python3 --version
+Python 3.9.6
+## $ /usr/bin/python3 -m unittest discover -s tests -t .
+----------------------------------------------------------------------
+Ran 91 tests in 0.360s
+
+OK
+
+## $ python3 run.py propose --date 2026-12-11 --seeded   (SEEDED snapshot; real 80 Days columns CSV)
+(output of the run made at 2026-12-19 20:38 UTC — proposal 54ff582f; sheet copied below)
+proposal 54ff582f: 0 on the shortlist, 0 next batch, 0 refused, 0 escalated, 2 deferred, 2 held (sponsor: needs a person); expires 2026-12-20T20:38:28+00:00
+
+    # Proposal 54ff582f
+    
+    - fingerprint: `54ff582f756a19cfaa5deeddc93d40806cdf979481afcd1f1ae54430cee0bbae`
+    - snapshot: 2026-12-11 — SEEDED (saved data, not fetched today)
+    - boards: figma, notion, stripe ({"stripe": "ok", "figma": "ok", "notion": "ok"})
+    - filter: v1.1
+    - created 2026-12-19T20:38:28+00:00 · **expires 2026-12-20T20:38:28+00:00** · budget 10 per sitting
+    - filter counts: 1050 evaluated, 4 kept
+    
+    ## Shortlist (what a yes covers)
+    
+    | # | id | title | location | evidence | sponsor (result · legal entity · dataset line) | gate |
+    |---|---|---|---|---|---|---|
+    
+    ## Next batch (over the attention budget): 0
+    
+    
+    ## Refused: 0
+    
+    
+    ## Escalated (needs someone else): 0
+    
+    
+    ## Deferred (not yet): 2
+    
+    - `stripe:6042172` Backend Engineer, Core Technology — US-Remote, Chicago, Seattle, San Francisco — no pay range in the posting: hold until I review whether it is worth pursuing
+    - `stripe:8231439` Software Engineer, Metronome Infrastructure — Toronto, Vancouver, Canada-Remote — no pay range in the posting: hold until I review whether it is worth pursuing
+    
+    ## Held — sponsor result 'needs a person' (not approvable; I pick the legal entity myself): 2
+    
+    - `notion:0fb1f7e2-ffe4-433c-a27d-62fa7f1d880f` Software Engineer, Collections Infra — San Francisco, California (United States) — candidates: NOTION LABS INC (line 18405)
+    - `notion:85947779-6b87-466a-98bc-30a640448c28` Software Engineer, Early Career (AI) — San Francisco, California (United States) — candidates: NOTION LABS INC (line 18405)
+    
+    Sponsor lookups: 2 of 25 · record found: 1, unknown: 0, needs a person: 1, not checked (budget): 0
+    
+    To decide: `python3 run.py decide out/proposals/54ff582f.json --decision approve --as arundhati-k`
+    and type `54ff582f` when asked.

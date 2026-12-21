@@ -1,0 +1,27 @@
+.E/Users/USER/info-7375-prompt-engineering-for-generative-ai/fall-2026/lavanya-r/final-project/checker/seal.py:36: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/USER/info-7375-prompt-engineering-for-generative-ai/fall-2026/lavanya-r/final-project/eval/SEAL-heldout.txt' mode='r' encoding='utf-8'>
+  sealed = dict(reversed(line.split("  ", 1)) for line in open(SEAL).read().splitlines())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.E
+======================================================================
+ERROR: test_posix_path_is_unchanged (tests.test_seal.SealPathKeys.test_posix_path_is_unchanged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/USER/info-7375-prompt-engineering-for-generative-ai/fall-2026/lavanya-r/final-project/tests/test_seal.py", line 18, in test_posix_path_is_unchanged
+    self.assertEqual(seal.to_key("eval/answer-key.json"), "eval/answer-key.json")
+                     ^^^^^^^^^^^
+AttributeError: module 'checker.seal' has no attribute 'to_key'
+
+======================================================================
+ERROR: test_windows_path_becomes_seal_key (tests.test_seal.SealPathKeys.test_windows_path_becomes_seal_key)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/USER/info-7375-prompt-engineering-for-generative-ai/fall-2026/lavanya-r/final-project/tests/test_seal.py", line 14, in test_windows_path_becomes_seal_key
+    self.assertEqual(seal.to_key("fixtures\\heldout\\h06-settings-reader\\README.md"),
+                     ^^^^^^^^^^^
+AttributeError: module 'checker.seal' has no attribute 'to_key'
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.008s
+
+FAILED (errors=2)
+unchanged since the seal (25 files)

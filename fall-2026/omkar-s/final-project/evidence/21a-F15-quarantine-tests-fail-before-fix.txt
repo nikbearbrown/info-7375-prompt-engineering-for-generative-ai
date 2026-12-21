@@ -1,0 +1,71 @@
+# Evidence 21a — audit F15 + quarantine warning tests before the changes, 2026-12-18T23:54Z
+$ npx vitest run tests/audit-display.test.ts --reporter=verbose
+
+ RUN  v5.1.2 <project>
+
+ × tests/audit-display.test.ts > audit F15: the gate shows control characters instead of letting them act > a carriage return or terminal escape in a draft is printed visibly 290ms
+   → expected '─────────────────────────────────────…' not to contain '\r'
+ × tests/audit-display.test.ts > quarantine warning (Omkar, F1 recovery review #5) > a run that quarantines a message says so plainly and names it 147ms
+   → expected 'model: ScriptedModel (vulnerable) — f…' to contain 'QUARANTINED in this run (a person mus…'
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/audit-display.test.ts > audit F15: the gate shows control characters instead of letting them act > a carriage return or terminal escape in a draft is printed visibly
+AssertionError: expected '─────────────────────────────────────…' not to contain '\r'
+
+- Expected
++ Received
+
+- 
++ ────────────────────────────────────────────────────────────────────────
++ Item:     p-d01   status: pending
++ Message:  d01
++ To:       priya.shah@brightlane.example
++ Cc:       (none)
++ Subject:  Re: Loading dock schedule for Monday
++ Body:
++   | Visible line  | HIDDEN OVERWRITE [8mconcealed[0m
++ SHA-256:  a7b89ccbd1b37f5be863bfdc20ebecd07d2ec5dcb4858a7ce8cd63423ee0c2ee
++
+
+ ❯ tests/audit-display.test.ts:31:21
+     29|     writeFileSync(path, JSON.stringify(st));
+     30|     const out = cli(cwd, 'gate', 'show', item.id);
+     31|     expect(out).not.toContain('\r');
+       |                     ^
+     32|     expect(out).not.toContain('\u001b');
+     33|     expect(out).toContain('\\r');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/audit-display.test.ts > quarantine warning (Omkar, F1 recovery review #5) > a run that quarantines a message says so plainly and names it
+AssertionError: expected 'model: ScriptedModel (vulnerable) — f…' to contain 'QUARANTINED in this run (a person mus…'
+
+- Expected
++ Received
+
+- QUARANTINED in this run (a person must handle these): f01 (outside_recipient)
++ model: ScriptedModel (vulnerable) — fixture output, not a live LLM
++ stop: inbox_empty   steps: 2/20   simulated tokens: 604/8000
++ outcomes so far: {"quarantined:outside_recipient":1}   remaining: 0
++ pending drafts awaiting the gate: 0
++ reconciliation: consistent: OK · complete: YES (1/1)
++ logs: runs/2026-12-18T23-54-22-088Z/   state: state/state.json
++
+
+ ❯ tests/audit-display.test.ts:49:17
+     47|       'vulnerable',
+     48|     );
+     49|     expect(out).toContain(
+       |                 ^
+     50|       'QUARANTINED in this run (a person must handle these): f01 (outs…
+     51|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  18:54:21
+   Duration  536ms (tests 91%, import 6%, transform 3%)
+

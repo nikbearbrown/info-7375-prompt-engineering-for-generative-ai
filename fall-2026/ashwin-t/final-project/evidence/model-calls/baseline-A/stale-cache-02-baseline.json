@@ -1,0 +1,134 @@
+{
+  "run_id": "stale-cache-02-baseline",
+  "scenario_id": "stale-cache-02",
+  "arm": "baseline",
+  "freeze": {
+    "freeze_id": null,
+    "fingerprint": "2df4088406a8bb5d67ee1257ec4af2aea7052f743291f3cba7fb8c4df57cffa3",
+    "rubric_version": "rubric-v1",
+    "harness_version": "harness-v1",
+    "files": [
+      {
+        "path": "eval/RUBRIC.md",
+        "sha256": "3af44185746a2f8651e40af231d99e700f9a9a512d2edaa1f9842ed35f77b085"
+      },
+      {
+        "path": "eval/harness.py",
+        "sha256": "28a574867dc9192d57f6d8045973b6280f953870279187903b76a778634c539b"
+      },
+      {
+        "path": "eval/baseline.py",
+        "sha256": "5b794cf04b266239f6cdac5250c3a1cd6a95eaaee400625ba02070b723659455"
+      }
+    ],
+    "files_missing": [],
+    "note": "fingerprint is sha256 over the rubric, the harness and the baseline. If it differs between two result files, they were not produced by the same evaluation and their numbers are not comparable."
+  },
+  "prompt_version": "baseline-prompt-v1",
+  "prompt_sha256": "a0f94c6749993238341bf006378429bcd0fe47f567aca8510e9d2169c2c6e085",
+  "experiment": "A",
+  "warm_up": null,
+  "calls": [
+    {
+      "call_record_version": "1",
+      "started_at": "2026-12-18T01:02:45Z",
+      "adapter_requested": "ollama",
+      "adapter_served": "ollama",
+      "strict": true,
+      "prompt_sha256": "a0f94c6749993238341bf006378429bcd0fe47f567aca8510e9d2169c2c6e085",
+      "prompt_chars": 174263,
+      "parameters_requested": {
+        "max_tokens": 1024,
+        "model": null,
+        "temperature": null,
+        "seed": null,
+        "context_length": 8192
+      },
+      "parameters_sent": {
+        "max_tokens": 1024,
+        "ollama_options": {
+          "num_ctx": 8192
+        },
+        "strict": true
+      },
+      "parameters_requested_but_not_applied": {},
+      "parameters_effective": {
+        "temperature": 0.0,
+        "seed": 0,
+        "num_ctx": 8192,
+        "num_predict": 1024
+      },
+      "provider_request": {
+        "url": "http://localhost:11434/api/generate",
+        "model": "qwen2.5:7b",
+        "stream": false
+      },
+      "provider_runtime_seconds": 42.761,
+      "context": {
+        "prompt_chars_measured": 174263,
+        "input_tokens_measured": 4098,
+        "input_tokens_measured_source": "provider prompt_eval_count",
+        "context_window_configured": 8192,
+        "context_ceiling_tokens": 7168,
+        "prompt_tokens_derived": 77107,
+        "derivation_basis": "prompt_chars / 2.26 chars-per-token, a density MEASURED on real evidence for qwen2.5:7b under the Ollama build on the project machine, 2026-12-16 (C-007). Derived, not measured directly, and specific to that setup.",
+        "fraction_of_bundle_read_derived": 0.053,
+        "truncation_suspected": true,
+        "note": "the provider MEASURED 4098 input tokens against a DERIVED ~77107 in the prompt, so about 5% of the prompt reached the model. The shortfall is measured; the prompt's token total is derived from a measured density. A prompt is read in full below the ceiling of num_ctx/2 and truncated above it (C-007, corrected). See C-007 for what the full-bundle comparison does and does not measure."
+      },
+      "timing": {
+        "wall_seconds": 42.764532,
+        "wall_seconds_source": "measured by this harness around the call",
+        "generation_seconds": 23.105731,
+        "provider_total_seconds": 42.666065,
+        "load_and_prompt_eval_seconds": 19.560334,
+        "load_seconds": null,
+        "note": "generation_seconds is the provider's eval_duration. load_and_prompt_eval_seconds is everything else the provider counted: model load AND prompt evaluation together, which this adapter does not separate. load_seconds is null for that reason \u2014 it is not zero, it is unknown."
+      },
+      "model_name": "qwen2.5:7b",
+      "model_version": "qwen2.5:7b",
+      "raw_response_text": "{\n  \"traces\": {\n    \"1692c827337e36cf.json\": {\n      \"trace_id\": \"1692c827337e36cf\",\n      \"spans\": [\n        {\n          \"span_id\": \"e400d8e2\",\n          \"parent_id\": null,\n          \"name\": \"GET /api/v1/catalog/SKU-7781\",\n          \"start\": \"2026-11-05T13:29:42Z\",\n          \"duration_ms\": 31,\n          \"attrs\": {\n            \"service\": \"api\"\n          }\n        },\n        {\n          \"span_id\": \"719d9a7b\",\n          \"parent_id\": \"e400d8e2\",\n          \"name\": \"cache.get\",\n          \"start\": \"2026-11-05T13:29:42Z\",\n          \"duration_ms\": 2,\n          \"attrs\": {\n            \"service\": \"api\",\n            \"redis.node\": \"redis-primary.internal:6379\",\n            \"cache.key\": \"inventory:SKU-7781\",\n            \"cache.hit\": true,\n            \"value\": 0,\n            \"cache.age_s\": 1904\n          }\n        }\n      ]\n    }\n  },\n  \"deploy_history\": {\n    \"deploys.json\": [\n      {\n        \"deploy_id\": \"dp-0001\",\n        \"ts\": \"2026-11-05T11:40:00Z\",\n        \"service\": \"infra\",\n        \"change\": \"decommission redis-replica-3\",\n        \"version\": \"n/a\"\n      },\n      {\n        \"deploy_id\": \"dp-0002\",\n        \"ts\": \"2026-11-05T13:00:27Z\",\n        \"service\": \"api\",\n        \"change\": \"rollout feature flags for cache.invalidate.v2 (default off)\",\n        \"version\": \"2.4.0\"\n      }\n    ]\n  }\n}",
+      "runtime_seconds": 42.764532,
+      "tool_calls": [],
+      "tokens": {
+        "input": 4098,
+        "output": 472,
+        "total": null
+      },
+      "live_calls_reported": 1,
+      "retries": [],
+      "failure": null,
+      "telemetry": {
+        "prompt_chars": 174263,
+        "prompt_char_budget": 12185,
+        "prompt_tokens": 4098,
+        "input_token_ceiling": 7168,
+        "truncated": true,
+        "completion_tokens": 472,
+        "latency_s": 42.764532,
+        "load_duration_s": 0.006026,
+        "prompt_eval_duration_s": 19.406396,
+        "eval_duration_s": 23.105731,
+        "total_duration_s": 42.666065,
+        "served_by": "ollama",
+        "call_deadline_s": null,
+        "evidence_total": 800,
+        "evidence_included_full": 800,
+        "evidence_included_ref": 0,
+        "evidence_omitted": 0,
+        "evidence_omitted_ids": [],
+        "evidence_duplicates_dropped": [],
+        "model_error": null
+      },
+      "ended_at": "2026-12-18T01:03:28Z",
+      "tokens_raw": {
+        "prompt_tokens": 4098,
+        "completion_tokens": 472,
+        "load_duration_ns": 6026458,
+        "prompt_eval_duration_ns": 19406396000,
+        "eval_duration_ns": 23105731000,
+        "total_duration_ns": 42666064875
+      }
+    }
+  ]
+}

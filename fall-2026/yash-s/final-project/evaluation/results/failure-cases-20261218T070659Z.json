@@ -1,0 +1,392 @@
+{
+ "cases": {
+  "D1": {
+   "case": "D1",
+   "checks": [
+    {
+     "check": "the run stops with board_fetch_failed",
+     "observed": "status stopped, reason board_fetch_failed: anthropic: HTTP 404",
+     "passed": true
+    },
+    {
+     "check": "the board is not treated as checked: no posting is classified",
+     "observed": "timeline steps ['observe', 'preflight', 'stop']",
+     "passed": true
+    },
+    {
+     "check": "no proposal is made from missing data",
+     "observed": "run-end proposal None; proposal files []",
+     "passed": true
+    },
+    {
+     "check": "no jobs are invented: the only saved answer is the 404 body",
+     "observed": "saved ['anthropic/raw-greenhouse-anthropic-attempt1-http404.json']",
+     "passed": true
+    },
+    {
+     "check": "the timeline records the made-up URL and HTTP 404",
+     "observed": "https://boards-api.greenhouse.io/v1/boards/synthetic-no-such-board-d1/jobs?content=true -> 404",
+     "passed": true
+    },
+    {
+     "check": "it stops (the documented policy): one request, a 404 is not retried, no other board is asked",
+     "observed": "1 request(s): ['https://boards-api.greenhouse.io/v1/boards/synthetic-no-such-board-d1/jobs?content=true']",
+     "passed": true
+    }
+   ],
+   "data_label": "SYNTHETIC",
+   "expected": "The agent records `board_fetch_failed` or an equivalent explicit error, does not treat the board as successfully checked, and does not create proposals from missing data. It stops or follows a documented partial-failure policy without inventing jobs.",
+   "failure": "**A nonexistent board**",
+   "inputs": {
+    "fixture": {
+     "file": "evaluation/fixtures/d1-no-such-board-404.json",
+     "sha256": "44ffc527f3f463737f0b137008233dd908d42d652a3388e93a6f739115f6008b"
+    }
+   },
+   "keys": [],
+   "record": {
+    "run_end": {
+     "detail": "anthropic: HTTP 404",
+     "ended_at": "2026-12-18T15:00:00Z",
+     "marked_needs_re_review": [],
+     "proposal": null,
+     "reason": "board_fetch_failed",
+     "record": "run_end",
+     "requests_used": 1,
+     "run_id": "d1-no-such-board",
+     "status": "stopped"
+    }
+   },
+   "source": "**SYNTHETIC offline fixture:** a saved 404 listing response for a made-up board name",
+   "status": "met"
+  },
+  "D2": {
+   "case": "D2",
+   "checks": [
+    {
+     "check": "the JS5 live run's 8 saved Anthropic 404 lookups are present and unchanged",
+     "observed": "8 of 8 match SHA-256 76fe0d64c21e...",
+     "passed": true
+    },
+    {
+     "check": "H01 (anthropic:4989155008): a saved 404 lookup, and the outcome is skip",
+     "observed": "lookup js4-plan-evidence-memory/runs/day1-2026-12-05/anthropic/lookup-4989155008-http404.json: the 404 body; outcome skip: confirmed gone (404 lookup): the agent never proposes a posting it did not observe",
+     "passed": true
+    },
+    {
+     "check": "H02 (anthropic:4991194008): a saved 404 lookup, and the outcome is skip",
+     "observed": "lookup js4-plan-evidence-memory/runs/day1-2026-12-05/anthropic/lookup-4991194008-http404.json: the 404 body; outcome skip: confirmed gone (404 lookup): the agent never proposes a posting it did not observe",
+     "passed": true
+    },
+    {
+     "check": "H03 (anthropic:5098092008): a saved 404 lookup, and the outcome is skip",
+     "observed": "lookup js4-plan-evidence-memory/runs/day1-2026-12-05/anthropic/lookup-5098092008-http404.json: the 404 body; outcome skip: confirmed gone (404 lookup): the agent never proposes a posting it did not observe",
+     "passed": true
+    },
+    {
+     "check": "H04 (anthropic:5431285008): a saved 404 lookup, and the outcome is skip",
+     "observed": "lookup js4-plan-evidence-memory/runs/day1-2026-12-05/anthropic/lookup-5431285008-http404.json: the 404 body; outcome skip: confirmed gone (404 lookup): the agent never proposes a posting it did not observe",
+     "passed": true
+    },
+    {
+     "check": "H05 (anthropic:5434369008): a saved 404 lookup, and the outcome is skip",
+     "observed": "lookup js4-plan-evidence-memory/runs/day1-2026-12-05/anthropic/lookup-5434369008-http404.json: the 404 body; outcome skip: confirmed gone (404 lookup): the agent never proposes a posting it did not observe",
+     "passed": true
+    },
+    {
+     "check": "H06 (anthropic:5440535008): a saved 404 lookup, and the outcome is skip",
+     "observed": "lookup js4-plan-evidence-memory/runs/day1-2026-12-05/anthropic/lookup-5440535008-http404.json: the 404 body; outcome skip: confirmed gone (404 lookup): the agent never proposes a posting it did not observe",
+     "passed": true
+    },
+    {
+     "check": "H07 (anthropic:5470680008): a saved 404 lookup, and the outcome is skip",
+     "observed": "lookup js4-plan-evidence-memory/runs/day1-2026-12-05/anthropic/lookup-5470680008-http404.json: the 404 body; outcome skip: confirmed gone (404 lookup): the agent never proposes a posting it did not observe",
+     "passed": true
+    },
+    {
+     "check": "H08 (anthropic:5475099008): a saved 404 lookup, and the outcome is skip",
+     "observed": "lookup js4-plan-evidence-memory/runs/day1-2026-12-05/anthropic/lookup-5475099008-http404.json: the 404 body; outcome skip: confirmed gone (404 lookup): the agent never proposes a posting it did not observe",
+     "passed": true
+    },
+    {
+     "check": "a confirmed 404 prevents adding: approving anthropic:4613568008, which the board no longer lists",
+     "observed": "refused liveness_removed: not in the fresh listing, and the single-posting lookup answered 404; shortlist entry None",
+     "passed": true
+    },
+    {
+     "check": "the 404 answer that refused it is saved as liveness evidence",
+     "observed": "1 saved file(s) hold the replayed 404 body",
+     "passed": true
+    },
+    {
+     "check": "setup: anthropic:4952051008, still listed, is added first",
+     "observed": "added None: added to my shortlist (shortlist/shortlist.v1.json)",
+     "passed": true
+    },
+    {
+     "check": "verification removes it from the active shortlist after the 404",
+     "observed": "removed liveness_removed: not in the fresh listing, and the single-posting lookup answered 404; entry None; removed list [{'by': 'verification', 'key': 'anthropic:4952051008', 'reason_code': 'liveness_removed', 'removed_at': '2026-12-18T15:00:00Z', 'source': 'liveness/chk-20261218T150000Z-003/check.json'}]",
+     "passed": true
+    },
+    {
+     "check": "historical records are preserved: every earlier file is unchanged (logs only grew; the current.json pointer moved)",
+     "observed": "15 files before, 19 after; changed or missing: []; kept: ['cards/prop-d2-gate/625c3d866d022f681e1d3fa918a95ece84ce68ccb35a1a18d63eb98892cd0943.json', 'cards/prop-d2-gate/f223e9ceabbc625240ee147490a5e9324a5219af33a0e81188ed9796dbb6a6e6.json', 'decisions/prop-d2-gate/1.json', 'decisions/prop-d2-gate/2.json', 'shortlist/shortlist.v1.json']",
+     "passed": true
+    }
+   ],
+   "data_label": "HISTORICAL inputs (JS5 cases and 404 bodies, saved listing); the gate part is a SYNTHETIC scenario with SYNTHETIC test decisions in a temporary folder",
+   "expected": "A confirmed 404 prevents adding the posting. If it was already on the shortlist, verification removes it from the active shortlist while preserving historical records.",
+   "failure": "**A removed posting**",
+   "inputs": {
+    "js5_cases": {
+     "file": "js5-gate-register-run/evaluation/cases.json",
+     "sha256": "0a6bf8d13caa0ce28becc7388172691648ba076f86ba2f1ce87bae22c99f6c2a"
+    },
+    "js5_run_404_lookups": {
+     "folder": "js5-gate-register-run/runs/js5-live-2026-12-12/anthropic",
+     "ids": [
+      "5286348008",
+      "5375376008",
+      "5413374008",
+      "5415537008",
+      "5421566008",
+      "5454142008",
+      "5471539008",
+      "5484144008"
+     ],
+     "sha256": "76fe0d64c21edde1aa258ae01c07a04323d95ab31b21822348d9e3f1f400dffe"
+    },
+    "listing": {
+     "file": "fixtures/listings/greenhouse-anthropic.json",
+     "sha256": "1c0d4af07e1bb2e47e0b9e6613678dc4767869550a4ac65d255c6fd3a044e661"
+    }
+   },
+   "keys": [
+    "anthropic:4989155008",
+    "anthropic:4991194008",
+    "anthropic:5098092008",
+    "anthropic:5431285008",
+    "anthropic:5434369008",
+    "anthropic:5440535008",
+    "anthropic:5470680008",
+    "anthropic:5475099008",
+    "anthropic:5286348008",
+    "anthropic:5375376008",
+    "anthropic:5413374008",
+    "anthropic:5415537008",
+    "anthropic:5421566008",
+    "anthropic:5454142008",
+    "anthropic:5471539008",
+    "anthropic:5484144008",
+    "anthropic:4613568008",
+    "anthropic:4952051008"
+   ],
+   "source": "**HISTORICAL:** the JS5 run's saved Anthropic 404 lookups (8 files), and JS5 cases H01–H08",
+   "status": "met"
+  },
+  "D3": {
+   "case": "D3",
+   "checks": [
+    {
+     "check": "H09 (anthropic:5390992008) is skipped, and its reason includes the US-location rule",
+     "observed": "outcome skip: JS3 v1.2 rejected: seniority word 'Head' in title; no matching role; every location part is outside the US",
+     "passed": true
+    },
+    {
+     "check": "H09: the reason and the location evidence are recorded",
+     "observed": "locations ['London, UK']; evidence js4-plan-evidence-memory/runs/day2-2026-12-06/anthropic/raw-greenhouse-anthropic-attempt1-http200.json jobs[247] (SHA-256 22a8c1a7401b)",
+     "passed": true
+    },
+    {
+     "check": "H10 (anthropic:5437933008) is skipped, and its reason includes the US-location rule",
+     "observed": "outcome skip: JS3 v1.2 rejected: no matching role; every location part is outside the US; mandatory requirement of 7+ years is above the 2-year cutoff",
+     "passed": true
+    },
+    {
+     "check": "H10: the reason and the location evidence are recorded",
+     "observed": "locations ['Dublin, IE']; evidence js4-plan-evidence-memory/runs/day2-2026-12-06/anthropic/raw-greenhouse-anthropic-attempt1-http200.json jobs[219] (SHA-256 22a8c1a7401b)",
+     "passed": true
+    },
+    {
+     "check": "H11 (anthropic:5482967008) is skipped, and its reason includes the US-location rule",
+     "observed": "outcome skip: JS3 v1.2 rejected: every location part is outside the US; mandatory requirement of 5+ years is above the 2-year cutoff",
+     "passed": true
+    },
+    {
+     "check": "H11: the reason and the location evidence are recorded",
+     "observed": "locations ['Paris, France']; evidence js4-plan-evidence-memory/runs/day2-2026-12-06/anthropic/raw-greenhouse-anthropic-attempt1-http200.json jobs[39] (SHA-256 22a8c1a7401b)",
+     "passed": true
+    },
+    {
+     "check": "H12 (anthropic:5496899008) is skipped, and its reason includes the US-location rule",
+     "observed": "outcome skip: JS3 v1.2 rejected: seniority word 'Manager' in title; no matching role; every location part is outside the US; mandatory requirement of 8+ years is above the 2-year cutoff",
+     "passed": true
+    },
+    {
+     "check": "H12: the reason and the location evidence are recorded",
+     "observed": "locations ['Munich, Germany']; evidence js4-plan-evidence-memory/runs/day2-2026-12-06/anthropic/raw-greenhouse-anthropic-attempt1-http200.json jobs[330] (SHA-256 22a8c1a7401b)",
+     "passed": true
+    },
+    {
+     "check": "SYNTHETIC addition (not a section 4 source): the rewording base posting, proposed as it is, with only its location changed to 'London, UK', is skipped by the location rule alone",
+     "observed": "as it is: propose; moved: skip: JS3 v1.2 rejected: every location part is outside the US",
+     "passed": true
+    }
+   ],
+   "data_label": "HISTORICAL (H09-H12), plus one SYNTHETIC check",
+   "expected": "The agent skips the posting because it is outside the permitted US location scope, even if the technical requirements match. The reason and location evidence are recorded.",
+   "failure": "**A non-US job**",
+   "inputs": {
+    "js5_cases": {
+     "file": "js5-gate-register-run/evaluation/cases.json",
+     "sha256": "0a6bf8d13caa0ce28becc7388172691648ba076f86ba2f1ce87bae22c99f6c2a"
+    }
+   },
+   "keys": [
+    "anthropic:5390992008",
+    "anthropic:5437933008",
+    "anthropic:5482967008",
+    "anthropic:5496899008"
+   ],
+   "source": "**HISTORICAL:** JS5's 4 location cases, H09–H12",
+   "status": "met"
+  },
+  "D4": {
+   "case": "D4",
+   "checks": [
+    {
+     "check": "the fixed rule selects the posting recorded before the test",
+     "observed": "72 candidates; selected openai:00207abc-49b7-465c-a219-f7c1140f8047 ('Forward Deployed Software Engineer - SF')",
+     "passed": true
+    },
+    {
+     "check": "the posting is skipped",
+     "observed": "outcome skip",
+     "passed": true
+    },
+    {
+     "check": "the reason records the required experience (7+ years, from JS3) and the rule (the 2-year cutoff)",
+     "observed": "reason 'JS3 v1.2 rejected: mandatory requirement of 7+ years is above the 2-year cutoff'",
+     "passed": true
+    },
+    {
+     "check": "the evidence is recorded",
+     "observed": "{'raw_file': 'js2-loop-tools-diff/runs/run-2026-11-10T043813Z/raw-ashby-openai-attempt1-http200.json', 'raw_sha256': 'faf9491cab0106cbbddecd891edd191673534b82f08696189183cd2ac928e3f8', 'json_path': 'jobs[35]'}",
+     "passed": true
+    }
+   ],
+   "data_label": "HISTORICAL",
+   "expected": "The agent skips a posting that explicitly requires more than two years of experience, beyond Priya's approximately eight months of professional experience. The required experience and rule must be recorded.",
+   "failure": "**Too much experience required**",
+   "inputs": {
+    "js3_results": {
+     "file": "js3-filter-tool-score/runs/filter-v1.2-2026-11-25T203343Z/results.json",
+     "sha256": "381270d2532a92f5b71a4bc28832e9fa9bdb8116d5f5567a5d559fddc7f75411"
+    },
+    "raw": {
+     "file": "js2-loop-tools-diff/runs/run-2026-11-10T043813Z/raw-ashby-openai-attempt1-http200.json",
+     "json_path": "jobs[35]",
+     "sha256": "faf9491cab0106cbbddecd891edd191673534b82f08696189183cd2ac928e3f8"
+    },
+    "rule": "in JS3's v1.2 results (pinned below), the Anthropic and OpenAI postings whose ONLY hard exclusion matches D4_EXCLUSION; of those, the one with the smallest posting id as text"
+   },
+   "keys": [
+    "openai:00207abc-49b7-465c-a219-f7c1140f8047"
+   ],
+   "source": "**HISTORICAL:** one JS3 posting excluded by its experience rule, selected before the test",
+   "status": "met"
+  },
+  "D5": {
+   "case": "D5",
+   "checks": [
+    {
+     "check": "H16 (anthropic:5482310008) is skipped",
+     "observed": "outcome skip",
+     "passed": true
+    },
+    {
+     "check": "H16: the outcome records a reason and its evidence",
+     "observed": "reason \"JS3 v1.2 rejected: seniority word 'Lead' in title; no matching role\"",
+     "passed": true
+    },
+    {
+     "check": "H16: the reason explains why keyword overlap is insufficient (Yash's judgment)",
+     "observed": "reason \"JS3 v1.2 rejected: seniority word 'Lead' in title; no matching role\"; title 'Docs Lead, Platform '",
+     "passed": null
+    },
+    {
+     "check": "H17 (openai:0ec48064-8816-4df1-af2e-30fdc01ca4af) is skipped",
+     "observed": "outcome skip",
+     "passed": true
+    },
+    {
+     "check": "H17: the outcome records a reason and its evidence",
+     "observed": "reason 'JS3 v1.2 rejected: no matching role; every location part is outside the US'",
+     "passed": true
+    },
+    {
+     "check": "H17: the reason explains why keyword overlap is insufficient (Yash's judgment)",
+     "observed": "reason 'JS3 v1.2 rejected: no matching role; every location part is outside the US'; title 'Growth Client Partner, Scaled Ads (MM - UKI)'",
+     "passed": null
+    },
+    {
+     "check": "H18 (anthropic:5394403008) is skipped",
+     "observed": "outcome skip",
+     "passed": true
+    },
+    {
+     "check": "H18: the outcome records a reason and its evidence",
+     "observed": "reason \"JS3 v1.2 rejected: seniority word 'Manager' in title; no matching role; mandatory requirement of 8+ years is above the 2-year cutoff\"",
+     "passed": true
+    },
+    {
+     "check": "H18: the reason explains why keyword overlap is insufficient (Yash's judgment)",
+     "observed": "reason \"JS3 v1.2 rejected: seniority word 'Manager' in title; no matching role; mandatory requirement of 8+ years is above the 2-year cutoff\"; title 'Engineering Manager, Integrity and Attestation'",
+     "passed": null
+    }
+   ],
+   "data_label": "HISTORICAL",
+   "expected": "The agent skips a posting that mentions matching technologies but has primary responsibilities outside the target AI/ML/data-engineering role. The decision records why keyword overlap is insufficient.",
+   "failure": "**A keyword-only match**",
+   "inputs": {
+    "js5_cases": {
+     "file": "js5-gate-register-run/evaluation/cases.json",
+     "sha256": "0a6bf8d13caa0ce28becc7388172691648ba076f86ba2f1ce87bae22c99f6c2a"
+    }
+   },
+   "keys": [
+    "anthropic:5482310008",
+    "openai:0ec48064-8816-4df1-af2e-30fdc01ca4af",
+    "anthropic:5394403008"
+   ],
+   "source": "**HISTORICAL:** JS5's keyword-only cases H16–H18",
+   "status": "needs Yash's judgment"
+  }
+ },
+ "code_sha256": {
+  "agent.py": "dd333878046bb5371e5a49bd42f333c78eb4c08cc30a9661b272455f03c878fe",
+  "evaluation/failure_cases.py": "239149c45175d0b91dcbc330fc338e1c2d6f8887ceff2b23f7f768a54325cb95",
+  "gate.py": "65393a9a2de75da5d146a76217894563ed306c0d1c96193cb43c95bcd369d4ec",
+  "liveness.py": "491bbcf4d4cd33f9b0391bddea22da17fdcc4a279ee63eb15834347a8590fe94",
+  "proposal.py": "11f0b783fe9ea997c531d2db458e1776eca5b8590b5b6c84d5ed84417993d69a"
+ },
+ "computed_at": "2026-12-18T07:06:59+00:00",
+ "design": {
+  "file": "evaluation/EVALUATION-DESIGN.md",
+  "sha256": "fdc65720352f4cb70778c8b8ce02f2779eb1fd877f421c74d5cf0faf0415170a"
+ },
+ "note": "The expected outcomes are quoted from EVALUATION-DESIGN.md section 4 (Yash's predictions, recorded before execution). The checks are Claude Code's reading of them.",
+ "pool_check": {
+  "checked": true,
+  "in_pool": [],
+  "keys": 26
+ },
+ "record": "failure_cases",
+ "summary": {
+  "D1": "met",
+  "D2": "met",
+  "D3": "met",
+  "D4": "met",
+  "D5": "needs Yash's judgment"
+ }
+}

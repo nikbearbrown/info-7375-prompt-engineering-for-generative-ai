@@ -1,0 +1,24 @@
+01:43:00.135 api: INFO POST /checkout 201 in 46 ms
+01:43:00.135 api: INFO POST /checkout 201 in 43 ms
+01:43:00.137 gateway: INFO POST /checkout -> 201
+01:43:00.138 gateway: INFO POST /checkout -> 201
+01:43:00.162 api: INFO GET /orders 200 in 1 ms
+01:43:00.162 api: INFO GET /orders 200 in 1 ms
+01:43:00.163 gateway: INFO GET /orders -> 200
+01:43:00.163 gateway: INFO GET /orders -> 200
+01:43:00.183 api: INFO GET /orders 200 in 0 ms
+01:43:00.183 api: INFO GET /orders 200 in 2 ms
+01:43:00.184 gateway: INFO GET /orders -> 200
+01:43:00.184 gateway: INFO GET /orders -> 200
+01:43:03.575 gateway: WARNING upstream api returned 503 for GET /orders (attempt 1/1)
+01:43:03.575 gateway: ERROR GET /orders -> 502 Bad Gateway after 1 attempt(s)
+01:43:03.582 gateway: WARNING upstream api returned 503 for POST /checkout (attempt 1/1)
+01:43:03.582 gateway: ERROR POST /checkout -> 502 Bad Gateway after 1 attempt(s)
+01:43:05.608 gateway: WARNING upstream api returned 503 for GET /orders (attempt 1/1)
+01:43:05.608 gateway: WARNING upstream api returned 503 for GET /orders (attempt 1/1)
+01:43:05.608 gateway: ERROR GET /orders -> 502 Bad Gateway after 1 attempt(s)
+01:43:05.608 gateway: ERROR GET /orders -> 502 Bad Gateway after 1 attempt(s)
+01:43:07.675 gateway: WARNING upstream api returned 503 for GET /orders (attempt 1/1)
+01:43:07.675 gateway: ERROR GET /orders -> 502 Bad Gateway after 1 attempt(s)
+01:43:07.675 gateway: WARNING upstream api returned 503 for GET /orders (attempt 1/1)
+01:43:07.675 gateway: ERROR GET /orders -> 502 Bad Gateway after 1 attempt(s)

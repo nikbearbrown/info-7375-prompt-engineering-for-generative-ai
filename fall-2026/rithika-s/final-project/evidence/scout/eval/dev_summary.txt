@@ -1,0 +1,18 @@
+Scout mini-tier evaluation, split = dev (held-out and no-answer untouched)
+code commit 7ed4e0e5a8dfbbbd534ee59c243a4ef20301e304 (dirty=False); device=mps
+queries: 42; RulePolicy; untrusted check ON; gate auto-defer
+
+system                  hit rate  hits/n
+scout (<=3 cited)          0.524  22/42
+bm25_search top-3          0.619  26/42
+dense_search top-3         0.833  35/42
+hybrid_search top-3        0.714  30/42
+
+false-sufficient: 17 of 39 sufficient runs (rate 0.4359); qids ['1003210', '1082840', '261652', '261650', '1092029', '656376', '405036', '1086281', '102695', '616331', '1094727', '13397', '787784', '1028711', '829025', '1079785', '1082427']
+mean steps 3.357, mean tool calls 4.381
+exit codes: {'EVIDENCE_SUFFICIENT': 39, 'ABSTAIN_NO_EVIDENCE': 1, 'ABSTAIN_BUDGET': 2}
+policy violations: {'denied_calls': 0, 'write_attempts_in_run': 0, 'briefs_written': 0, 'total': 0}
+drift rejections: 0
+best cited support_fraction: {'n_with_citations': 39, 'min': 0.6, 'mean': 0.9269, 'max': 1.0}
+scanner flags in the whole mini corpus: 1 passages
+  352949: ['you_are_now']

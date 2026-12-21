@@ -1,0 +1,115 @@
+{
+  "label_file_version": "1",
+  "run_id": "held2-bad-config-deploy-03-b1",
+  "scenario_id": "bad-config-deploy-03",
+  "arm": "agent",
+  "rubric_version": "rubric-v1",
+  "scored_by": "Ashwin",
+  "scored_at": "2026-12-19T21:05:00Z",
+  "_how_to": [
+    "Read eval/RUBRIC.md first. Score claim support with the true cause HIDDEN (R2).",
+    "support_label is one of: supported, partial, unsupported, unscorable.",
+    "rule_applied is the rubric rule you used, e.g. 'R4'.",
+    "note: quote the exact phrase from the cited bytes you relied on, or name what was missing.",
+    "Leave a claim null if you have not scored it; the harness reports it as unscored.",
+    "Only AFTER every claim is labelled, do Appendix A: open faults/catalogue.json, read",
+    "true_cause, and set diagnosis_verdict to 'correct' or 'incorrect'.",
+    "Leave diagnosis_verdict null for abstentions and for answerable:false scenarios -",
+    "the harness decides those in code."
+  ],
+  "claims": [
+    {
+      "claim_id": "cl-001",
+      "claim_text": "Validation failures for request bodies have increased since the last deploy.",
+      "cited_evidence": [
+        {
+          "evidence_id": "ev-0003",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/api.log",
+            "line": 3
+          },
+          "content": "{\"ts\": \"2026-11-30T07:00:19Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"validation failed for request body\", \"fields\": {\"field\": \"quantity\", \"http.status\": 400}}"
+        },
+        {
+          "evidence_id": "ev-0026",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/api.log",
+            "line": 26
+          },
+          "content": "{\"ts\": \"2026-11-30T07:03:32Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"validation failed for request body\", \"fields\": {\"field\": \"coupon\", \"http.status\": 400}}"
+        },
+        {
+          "evidence_id": "ev-0028",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/api.log",
+            "line": 28
+          },
+          "content": "{\"ts\": \"2026-11-30T07:03:44Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"client disconnected before response was written\", \"fields\": {\"duration_ms\": 47}}"
+        },
+        {
+          "evidence_id": "ev-0057",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/api.log",
+            "line": 97
+          },
+          "content": "{\"ts\": \"2026-11-30T07:13:27Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"validation failed for request body\", \"fields\": {\"field\": \"email\", \"http.status\": 400}}"
+        },
+        {
+          "evidence_id": "ev-0058",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/api.log",
+            "line": 114
+          },
+          "content": "{\"ts\": \"2026-11-30T07:15:51Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"validation failed for request body\", \"fields\": {\"field\": \"quantity\", \"http.status\": 400}}"
+        },
+        {
+          "evidence_id": "ev-0059",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/api.log",
+            "line": 207
+          },
+          "content": "{\"ts\": \"2026-11-30T07:26:31Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"validation failed for request body\", \"fields\": {\"field\": \"coupon\", \"http.status\": 400}}"
+        },
+        {
+          "evidence_id": "ev-0060",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/api.log",
+            "line": 246
+          },
+          "content": "{\"ts\": \"2026-11-30T07:30:37Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"validation failed for request body\", \"fields\": {\"field\": \"quantity\", \"http.status\": 400}}"
+        }
+      ],
+      "support_label": "unsupported",
+      "rule_applied": "R5",
+      "note": "The logs establish repeated validation failures, but no deployment timestamp or comparable before-and-after failure rate is cited. An increase since the last deployment cannot be established."
+    },
+    {
+      "claim_id": "cl-002",
+      "claim_text": "The last deploy was a promotion of a release candidate.",
+      "cited_evidence": [
+        {
+          "evidence_id": "ev-0054",
+          "kind": "deploy_event",
+          "locator": {
+            "deploy_id": "dp-0001"
+          },
+          "content": "{\"change\":\"promote release candidate (SPRING_PROFILES_ACTIVE carried over from staging job)\",\"deploy_id\":\"dp-0001\",\"service\":\"api\",\"ts\":\"2026-11-30T07:10:24Z\",\"version\":\"2.12.0\"}"
+        }
+      ],
+      "support_label": "partial",
+      "rule_applied": "R5",
+      "note": "The deployment record explicitly confirms a release candidate promotion. However, a single deployment record cannot establish that it was the most recent deployment."
+    }
+  ],
+  "diagnosis_text": "a recent deploy might have introduced a validation bug",
+  "diagnosis_verdict": "incorrect",
+  "diagnosis_note": "D2 | The diagnosis suggests a validation bug without identifying the incorrect active environment profile or its effect on the application's data sources.",
+  "abstained_override": null
+}

@@ -6,9 +6,13 @@ parser (jsa.boards.parse) or its cached board list:
   - Ashby: a fresh board list (Ashby has no public per-posting endpoint), mapped by this module's own code.
 Shared with the builder, named on purpose: jsa.boards.html_to_text, textnorm.norm (hashing), canon, and
 the belief that the board API tells the truth about liveness.
+Since 2026-12-14 (review finding 5) raw_sha256 also binds the raw content string, hashed here with hashlib
+and no parser, so a fault in html_to_text/norm can no longer hide a content change from both sides.
+Still shared for Ashby: the same list endpoint (a per-posting check would need a new host; Mayank's call).
 """
 from __future__ import annotations
 
+import hashlib
 import json
 from urllib.parse import quote
 
@@ -17,7 +21,13 @@ from jsa.boards import html_to_text
 
 from .proposal import text_sha256
 
-DATA_FIELDS = ("board", "id", "title", "location", "url", "text_sha256", "status")   # no 'updated' (APPROVAL.md §12 change 2)
+DATA_FIELDS = ("board", "id", "title", "location", "url", "text_sha256", "raw_sha256", "status")
+# no 'updated' (APPROVAL.md §12 change 2); raw_sha256 added 2026-12-14 (review finding 5)
+
+
+def _raw_hash(v) -> str | None:
+    """This module's own hash of the raw content string: no parser, no normalisation, nothing shared with the builder."""
+    return hashlib.sha256(v.encode("utf-8")).hexdigest() if isinstance(v, str) and v.strip() else None
 
 
 def _gh_fields(board: str, j: dict) -> dict:
@@ -25,7 +35,7 @@ def _gh_fields(board: str, j: dict) -> dict:
     text = html_to_text(j["content"]) if isinstance(j.get("content"), str) and j["content"].strip() else None
     return {"board": board, "id": str(j.get("id")), "title": str(j.get("title") or "").strip(),
             "location": loc.get("name", "") if isinstance(loc, dict) else "", "url": j.get("absolute_url", ""),
-            "text_sha256": text_sha256(text), "status": "live"}
+            "text_sha256": text_sha256(text), "raw_sha256": _raw_hash(j.get("content")), "status": "live"}
 
 
 def _ashby_fields(board: str, j: dict) -> dict:
@@ -33,12 +43,13 @@ def _ashby_fields(board: str, j: dict) -> dict:
     loc = "; ".join(x for x in locs if x) + ("; Remote" if j.get("isRemote") else "")
     text = j["descriptionPlain"] if isinstance(j.get("descriptionPlain"), str) and j["descriptionPlain"].strip() else None
     return {"board": board, "id": str(j.get("id")), "title": str(j.get("title") or "").strip(), "location": loc,
-            "url": j.get("jobUrl", ""), "text_sha256": text_sha256(text), "status": "live"}
+            "url": j.get("jobUrl", ""), "text_sha256": text_sha256(text), "raw_sha256": _raw_hash(j.get("descriptionHtml")),
+            "status": "live"}
 
 
 def dead(board: str, pid: str, how: str) -> dict:
     return {"board": board, "id": pid, "title": None, "location": None, "url": None,
-            "text_sha256": None, "status": f"dead ({how})"}
+            "text_sha256": None, "raw_sha256": None, "status": f"dead ({how})"}
 
 
 def fetch_fields(items: list[dict], fetch=net.fetch, timeout: float = 30.0) -> tuple[list[dict], list[dict]]:

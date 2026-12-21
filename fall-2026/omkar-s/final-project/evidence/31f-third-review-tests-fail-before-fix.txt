@@ -1,0 +1,144 @@
+# Evidence 31f: third-reviewer finding V1c, tests failing before the fix, and hand checks after it, 2026-12-20
+# DETERMINISTIC TEST OUTPUT + FIXTURE OUTPUT. The finding came from a separate read-only Claude reviewer
+# agent that checked the V1b fix on a fresh clone of a29c75a8 and confirmed each case by running it:
+#  - `(sleep 2; printf 'a\n'; sleep 2; printf 'a\n'; sleep 1; printf 'a\n') | … gate review | head -25`
+#    stops inside item 2, yet p-d02 was approved (the lost output was noticed only at item 3);
+#  - the same with `d` as the second answer: p-d02 deferred, exit 0;
+#  - `(sleep 3; printf 'a\n') | … gate review | (sleep 1; head -3)`: p-d01 approved, exit 0;
+#  - `printf 'a\nq\n' | … gate review >&-`: p-d01 approved, exit 0 (Node points a closed stdout at /dev/null).
+# The id-length fix (V4b) held in every case it tried.
+# Below: the new tests in tests/e2e-deep-findings.test.ts run before src/cli.ts was changed (the
+# project path is shortened to "."), then the same cases run by hand after the fix.
+
+```text
+
+ RUN  v5.1.2 .
+
+ ❯ tests/e2e-deep-findings.test.ts (22 tests | 5 failed | 16 skipped) 17556ms
+   ❯ V1c: a decision is recorded only while the review output still reaches a reader (6)
+     × a draft cut off part-way by `| head` is not approved 5686ms
+     × a draft cut off part-way is not deferred either 5676ms
+     × an answer that arrives after a slow reader has gone is not recorded 3645ms
+     × with stdout closed, review refuses to start 756ms
+     × with stdout sent to /dev/null, review refuses to start 749ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/e2e-deep-findings.test.ts > V1c: a decision is recorded only while the review output still reaches a reader > a draft cut off part-way by `| head` is not approved
+AssertionError: expected 'approved' to be 'pending' // Object.is equality
+
+Expected: "pending"
+Received: "approved"
+
+ ❯ tests/e2e-deep-findings.test.ts:276:36
+    274|       `(sleep 2; printf 'a\\n'; sleep 2; printf 'a\\n'; sleep 1; print…
+    275|     );
+    276|     expect(statusOf(cwd, 'p-d02')).toBe('pending');
+       |                                    ^
+    277|     expect(r.exit).not.toBe(0);
+    278|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/e2e-deep-findings.test.ts > V1c: a decision is recorded only while the review output still reaches a reader > a draft cut off part-way is not deferred either
+AssertionError: expected 'deferred' to be 'pending' // Object.is equality
+
+Expected: "pending"
+Received: "deferred"
+
+ ❯ tests/e2e-deep-findings.test.ts:285:36
+    283|       `(sleep 2; printf 'a\\n'; sleep 2; printf 'd\\n'; sleep 1; print…
+    284|     );
+    285|     expect(statusOf(cwd, 'p-d02')).toBe('pending');
+       |                                    ^
+    286|     expect(r.exit).not.toBe(0);
+    287|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/e2e-deep-findings.test.ts > V1c: a decision is recorded only while the review output still reaches a reader > an answer that arrives after a slow reader has gone is not recorded
+AssertionError: expected 'approved' to be 'pending' // Object.is equality
+
+Expected: "pending"
+Received: "approved"
+
+ ❯ tests/e2e-deep-findings.test.ts:294:36
+    292|       `(sleep 3; printf 'a\\n') | eval "$REVIEW" | (sleep 1; head -3);…
+    293|     );
+    294|     expect(statusOf(cwd, 'p-d01')).toBe('pending');
+       |                                    ^
+    295|     expect(r.exit).not.toBe(0);
+    296|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/e2e-deep-findings.test.ts > V1c: a decision is recorded only while the review output still reaches a reader > with stdout closed, review refuses to start
+AssertionError: expected 'approved' to be 'pending' // Object.is equality
+
+Expected: "pending"
+Received: "approved"
+
+ ❯ tests/e2e-deep-findings.test.ts:300:36
+    298|     const cwd = withDrafts();
+    299|     const r = reviewPipeline(cwd, `printf 'a\\nq\\n' | eval "$REVIEW" …
+    300|     expect(statusOf(cwd, 'p-d01')).toBe('pending');
+       |                                    ^
+    301|     expect(r.exit).not.toBe(0);
+    302|     expect(r.out).toContain('goes nowhere');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  tests/e2e-deep-findings.test.ts > V1c: a decision is recorded only while the review output still reaches a reader > with stdout sent to /dev/null, review refuses to start
+AssertionError: expected 'approved' to be 'pending' // Object.is equality
+
+Expected: "pending"
+Received: "approved"
+
+ ❯ tests/e2e-deep-findings.test.ts:310:36
+    308|       `printf 'a\\nq\\n' | eval "$REVIEW" > /dev/null; echo "review-ex…
+    309|     );
+    310|     expect(statusOf(cwd, 'p-d01')).toBe('pending');
+       |                                    ^
+    311|     expect(r.exit).not.toBe(0);
+    312|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 1 passed | 16 skipped (22)
+   Start at  19:02:31
+   Duration  17.68s (tests 100%)
+
+```
+
+######## after the fix: the reviewer's cases by hand (S1–S5), and the README review line (S6)
+```text
+### S1 cut inside item 2 (| head -25), answers a, a, a
+[review exit 1]
+p-d01 approved
+p-d02 pending
+### S2 same, second answer d
+[review exit 1]
+p-d02 pending
+### S3 slow reader that has gone
+────────────────────────────────────────────────────────────────────────
+Item:     p-d01   status: pending
+Message:  d01
+error: the review output was lost; stopped without deciding anything more
+[review exit 1]
+p-d01 pending
+### S4 stdout closed
+error: gate review shows each draft before you decide, but its output goes nowhere (stdout is closed or /dev/null). Run it with its output on screen.
+[review exit 1]
+p-d01 pending
+### S5 earlier V1b repro (| head -3, answers after 2 s)
+[review exit 1]
+approved: 0
+### S6 README review line, output intact
+[a]pprove  [r]efuse  [d]efer  [s]kip  [q]uit > → approved
+[a]pprove  [r]efuse  [d]efer  [s]kip  [q]uit > reason > → refused
+[a]pprove  [r]efuse  [d]efer  [s]kip  [q]uit > → deferred until 2026-12-22T00:05:15.552Z
+[a]pprove  [r]efuse  [d]efer  [s]kip  [q]uit > → skipped (still pending)
+[review exit 0]
+```

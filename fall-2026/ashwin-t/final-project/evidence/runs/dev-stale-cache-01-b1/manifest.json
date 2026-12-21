@@ -1,0 +1,54 @@
+{
+  "run_id": "dev-stale-cache-01-b1",
+  "scenario_id": "stale-cache-01",
+  "started_at": "2026-12-18T01:59:13Z",
+  "ended_at": "2026-12-18T02:01:20Z",
+  "model_adapter": "ollama",
+  "runtime_model_calls": 6,
+  "steps_used": 6,
+  "step_budget": 8,
+  "stop_reason": "supported",
+  "tool_calls": [
+    {
+      "tool": "read_logs",
+      "args": {
+        "service": "api"
+      },
+      "allowed": true,
+      "at": "2026-12-18T01:59:18Z"
+    },
+    {
+      "tool": "read_logs",
+      "args": {
+        "service": "api"
+      },
+      "allowed": true,
+      "at": "2026-12-18T01:59:39Z"
+    },
+    {
+      "tool": "read_deploys",
+      "args": {},
+      "allowed": true,
+      "at": "2026-12-18T02:00:00Z"
+    },
+    {
+      "tool": "query_traces",
+      "args": {
+        "trace_id": "531f17a640ff5bbe"
+      },
+      "allowed": true,
+      "at": "2026-12-18T02:00:24Z"
+    },
+    {
+      "tool": "query_traces",
+      "args": {
+        "trace_id": "531f17a640ff5bbe"
+      },
+      "allowed": true,
+      "at": "2026-12-18T02:00:50Z"
+    }
+  ],
+  "evidence_count": 57,
+  "proposal_id": "pr-0001",
+  "exit_code": 0
+}

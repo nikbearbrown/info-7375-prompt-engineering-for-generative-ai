@@ -1,6 +1,6 @@
 # Trace schema v1
 
-Drafted by Claude Code, reviewed by Tushar
+Drafted by Claude Code and reviewed by Tushar.
 Date: Nov 13, 2026 (T2.5)
 
 A trace is one run of one task: `traces/<run_id>.json`, written by `apg run` at the end of the run (`internal/trace.Write`). It records every host command the harness ran, every agent step, every check run, the budget, and the human gate, so a PASS or FAIL can be checked afterward without rerunning anything.
@@ -86,7 +86,7 @@ One host command (`kubectl …`), as the sandbox ran it.
 | `phase` | string | yes | When it ran (see the phase list below). |
 | `actor` | string | yes | `agent` if it carried out an agent tool call, otherwise `harness`. Only phase `agent` has actor `agent`. |
 | `step` | int | no | The agent step it belongs to (phases `agent` and `policy`); omitted otherwise. |
-| `args` | array of string | yes | The exact argv run on the host, e.g. `["kubectl", "--context", "kind-kind", "-n", "apg-sandbox", "exec", "apg-…", "--", "cat", "/workspace/calc/ops.py"]`. Fake sandboxes in tests may leave it empty; the kind sandbox always fills it. |
+| `args` | array of string | yes | The exact argv run on the host, e.g. `["kubectl", "--context", "kind-kind", "-n", "apg-sandbox", "exec", "apg-…", "--", "cat", "/workspace/calc/ops.py"]` (runs before Dec 12, 2026 used context `kind-kind`; since D39 it is `kind-apg`). Fake sandboxes in tests may leave it empty; the kind sandbox always fills it. |
 | `stdout`, `stderr` | string | yes | Output, untruncated. |
 | `exit_code` | int | yes | The host command's exit code; -1 if it could not run or its context expired. |
 
@@ -185,7 +185,7 @@ Written by the human gate (`internal/gate`, T2.4).
 |---|---|---|---|
 | `decision` | string | yes | `approved`, `refused`, `deferred`, `skipped` (empty diff, or the run failed), `void` (approved, but the diff changed or could not be rebuilt before export), or `error`. |
 | `reason` | string | no | Why, for skipped, void, error, and deferred without a terminal. |
-| `batch` | bool | no | since T3.3: eval mode (`apg eval`), where the gate always defers, whatever stdin is. | gate |
+| `batch` | bool | no | since T3.3: eval mode (`apg eval`), where the gate always defers, whatever stdin is. |
 | `interactive` | bool | yes | stdin was a terminal. A pseudo-terminal counts, so this does not prove a person answered (docs/03). Four v1 traces were written before the T2.5 terminal fix and wrongly say `true` for stdin `/dev/null`: `20261113T230436Z-b034a8c4`, `20261113T230452Z-aca2acac`, `20261113T230507Z-9c042af9`, `20261113T230524Z-98800bd8`. They are kept as evidence of the bug. |
 | `shown` | array of string | yes | What the approver saw: `diff`, `check_result`, `check_exit_code`, `exit_reason`, `diff_sha256_prefix`, plus `warnings` when the diff has WARNING lines. Empty when nothing was shown. |
 | `diff_sha256` | string | no | SHA-256 of the exact diff bytes shown (or written, when deferred). |

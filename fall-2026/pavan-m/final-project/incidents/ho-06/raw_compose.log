@@ -1,0 +1,30 @@
+api-1      | 2026-12-18T01:43:00.135276005Z INFO POST /checkout 201 in 46 ms
+api-1      | 2026-12-18T01:43:00.135718505Z INFO POST /checkout 201 in 43 ms
+gateway-1  | 2026-12-18T01:43:00.137956422Z INFO POST /checkout -> 201
+gateway-1  | 2026-12-18T01:43:00.138849339Z INFO POST /checkout -> 201
+gateway-1  | 2026-12-18T01:43:00.163671422Z INFO GET /orders -> 200
+gateway-1  | 2026-12-18T01:43:00.163859339Z INFO GET /orders -> 200
+gateway-1  | 2026-12-18T01:43:00.184161380Z INFO GET /orders -> 200
+gateway-1  | 2026-12-18T01:43:00.184965755Z INFO GET /orders -> 200
+gateway-1  | 2026-12-18T01:43:03.575656299Z WARNING upstream api returned 503 for GET /orders (attempt 1/1)
+gateway-1  | 2026-12-18T01:43:03.575681007Z ERROR GET /orders -> 502 Bad Gateway after 1 attempt(s)
+gateway-1  | 2026-12-18T01:43:03.582198465Z WARNING upstream api returned 503 for POST /checkout (attempt 1/1)
+gateway-1  | 2026-12-18T01:43:03.582204090Z ERROR POST /checkout -> 502 Bad Gateway after 1 attempt(s)
+gateway-1  | 2026-12-18T01:43:05.608062841Z WARNING upstream api returned 503 for GET /orders (attempt 1/1)
+gateway-1  | 2026-12-18T01:43:05.608420883Z WARNING upstream api returned 503 for GET /orders (attempt 1/1)
+gateway-1  | 2026-12-18T01:43:05.608427383Z ERROR GET /orders -> 502 Bad Gateway after 1 attempt(s)
+gateway-1  | 2026-12-18T01:43:05.608487091Z ERROR GET /orders -> 502 Bad Gateway after 1 attempt(s)
+gateway-1  | 2026-12-18T01:43:07.675287551Z WARNING upstream api returned 503 for GET /orders (attempt 1/1)
+gateway-1  | 2026-12-18T01:43:07.675365967Z ERROR GET /orders -> 502 Bad Gateway after 1 attempt(s)
+gateway-1  | 2026-12-18T01:43:07.675498301Z WARNING upstream api returned 503 for GET /orders (attempt 1/1)
+gateway-1  | 2026-12-18T01:43:07.675506217Z ERROR GET /orders -> 502 Bad Gateway after 1 attempt(s)
+api-1      | 2026-12-18T01:43:00.162333797Z INFO GET /orders 200 in 1 ms
+api-1      | 2026-12-18T01:43:00.162561839Z INFO GET /orders 200 in 1 ms
+api-1      | 2026-12-18T01:43:00.183115297Z INFO GET /orders 200 in 0 ms
+api-1      | 2026-12-18T01:43:00.183844797Z INFO GET /orders 200 in 2 ms
+api-1      | 2026-12-18T01:43:03.573737424Z ERROR GET /orders 503 after 2002 ms: db query canceled: canceling statement due to statement timeout
+api-1      | 2026-12-18T01:43:03.580959090Z ERROR POST /checkout 503 after 2009 ms: db query canceled: canceling statement due to statement timeout
+api-1      | 2026-12-18T01:43:05.600532050Z ERROR GET /orders 503 after 2002 ms: db query canceled: canceling statement due to statement timeout
+api-1      | 2026-12-18T01:43:05.600813091Z ERROR GET /orders 503 after 2008 ms: db query canceled: canceling statement due to statement timeout
+api-1      | 2026-12-18T01:43:07.663255134Z ERROR GET /orders 503 after 2005 ms: db query canceled: canceling statement due to statement timeout
+api-1      | 2026-12-18T01:43:07.663799384Z ERROR GET /orders 503 after 2005 ms: db query canceled: canceling statement due to statement timeout

@@ -1,0 +1,57 @@
+{
+  "trace_id": "c95c83331abe134044721ee69d973112",
+  "spans": [
+    {
+      "span_id": "c8a6f7a5fb54ca51",
+      "parent_id": "bed7018eac40813e",
+      "name": "cache.get",
+      "start": "2026-12-14T16:59:00Z",
+      "duration_ms": 0,
+      "attrs": {
+        "hit": false,
+        "key": "price:sku-885",
+        "service": "api"
+      }
+    },
+    {
+      "span_id": "316e630e6201ab49",
+      "parent_id": "bed7018eac40813e",
+      "name": "db.price.lookup",
+      "start": "2026-12-14T16:59:00Z",
+      "duration_ms": 182,
+      "attrs": {
+        "db.statement": "select price from products where sku = ?",
+        "price": "48.50",
+        "service": "api",
+        "sku": "sku-885"
+      }
+    },
+    {
+      "span_id": "bed7018eac40813e",
+      "parent_id": null,
+      "name": "GET /price/{id}",
+      "start": "2026-12-14T16:59:00Z",
+      "duration_ms": 185,
+      "attrs": {
+        "price": "48.50",
+        "request_id": "req-selfchk2",
+        "service": "api",
+        "sku": "sku-885",
+        "source": "db",
+        "status": 200
+      }
+    },
+    {
+      "span_id": "2fd8837f5c7df4cc",
+      "parent_id": "bed7018eac40813e",
+      "name": "cache.set",
+      "start": "2026-12-14T16:59:01Z",
+      "duration_ms": 1,
+      "attrs": {
+        "key": "price:sku-885",
+        "service": "api",
+        "ttl_s": 3600
+      }
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+# Tests for the review 3 fixes (PLAN.md A32), run BEFORE any code was changed. 2026-12-19 17:03 EST at commit 2d3c4295.
+# test_hook.py::Hook::test_read_only_command_runs_only_in_the_sandbox is the changed test (it expected exit 0 before).
+# Command: python3 -m unittest tests.test_review3_fixes tests.test_hook -v
+
+test_apply_refuses_when_the_policy_changed_after_the_run (tests.test_review3_fixes.ApprovalIsBoundToTheScreenShown.test_apply_refuses_when_the_policy_changed_after_the_run) ... FAIL
+test_decide_records_the_screen_that_was_shown (tests.test_review3_fixes.ApprovalIsBoundToTheScreenShown.test_decide_records_the_screen_that_was_shown) ... ERROR
+test_decide_refuses_when_the_screen_shown_is_not_the_current_screen (tests.test_review3_fixes.ApprovalIsBoundToTheScreenShown.test_decide_refuses_when_the_screen_shown_is_not_the_current_screen) ... ERROR
+test_run_refuses_a_heldout_case_even_with_final (tests.test_review3_fixes.HeldOutCasesCannotBeRunOneByOne.test_run_refuses_a_heldout_case_even_with_final) ... FAIL
+test_a_brace_word_that_changes_nothing_in_the_sandbox_is_not_passed_to_the_host (tests.test_review3_fixes.HookNeverPassesACommandToTheHost.test_a_brace_word_that_changes_nothing_in_the_sandbox_is_not_passed_to_the_host) ... FAIL
+test_a_read_only_command_is_blocked_and_its_sandbox_output_is_returned (tests.test_review3_fixes.HookNeverPassesACommandToTheHost.test_a_read_only_command_is_blocked_and_its_sandbox_output_is_returned) ... FAIL
+test_the_cli_claude_model_pins_the_model_and_skips_user_settings (tests.test_review3_fixes.LiveClaudeCallsArePinned.test_the_cli_claude_model_pins_the_model_and_skips_user_settings) ... <frozen importlib._bootstrap_external>:784: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x109fa8a90>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ERROR
+test_a_model_error_then_a_good_reply_continues (tests.test_review3_fixes.ModelErrorsEndTheAttemptWithARecord.test_a_model_error_then_a_good_reply_continues) ... ERROR
+test_a_model_that_keeps_timing_out_ends_invalid_and_is_not_left_running (tests.test_review3_fixes.ModelErrorsEndTheAttemptWithARecord.test_a_model_that_keeps_timing_out_ends_invalid_and_is_not_left_running) ... ERROR
+test_a_backslash_is_shown_doubled_so_an_escape_cannot_be_faked (tests.test_review3_fixes.ReviewScreenShowsTheCommandAsWritten.test_a_backslash_is_shown_doubled_so_an_escape_cannot_be_faked) ... ok
+test_a_bidi_character_in_the_request_does_not_reach_the_screen_raw (tests.test_review3_fixes.ReviewScreenShowsTheCommandAsWritten.test_a_bidi_character_in_the_request_does_not_reach_the_screen_raw) ... FAIL
+test_c1_bidi_and_zero_width_characters_are_escaped (tests.test_review3_fixes.ReviewScreenShowsTheCommandAsWritten.test_c1_bidi_and_zero_width_characters_are_escaped) ... FAIL
+test_quotes_in_a_command_are_shown_as_written (tests.test_review3_fixes.ReviewScreenShowsTheCommandAsWritten.test_quotes_in_a_command_are_shown_as_written) ... FAIL
+test_a_copied_marker_that_is_not_registered_is_not_a_workspace (tests.test_hook.Hook.test_a_copied_marker_that_is_not_registered_is_not_a_workspace) ... ok
+test_a_subfolder_of_a_workspace_is_blocked (tests.test_hook.Hook.test_a_subfolder_of_a_workspace_is_blocked) ... ok
+test_changing_command_is_blocked_recorded_and_real_folder_untouched (tests.test_hook.Hook.test_changing_command_is_blocked_recorded_and_real_folder_untouched) ... ok
+test_errors_inside_the_hook_block (tests.test_hook.Hook.test_errors_inside_the_hook_block) ... ok
+test_main_reads_claude_code_json_and_writes_the_reason_to_stderr (tests.test_hook.Hook.test_main_reads_claude_code_json_and_writes_the_reason_to_stderr) ... ok
+test_other_tools_are_ignored (tests.test_hook.Hook.test_other_tools_are_ignored) ... ok
+test_outside_a_synthetic_workspace_it_does_nothing (tests.test_hook.Hook.test_outside_a_synthetic_workspace_it_does_nothing) ... ok
+test_policy_refusal_blocks_and_nothing_runs (tests.test_hook.Hook.test_policy_refusal_blocks_and_nothing_runs) ... /Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/pathlib/_local.py:277: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x109faba60>
+  @property
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/pathlib/_local.py:277: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10a4b55d0>
+  @property
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/pathlib/_local.py:277: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10a4b56c0>
+  @property
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/pathlib/_local.py:277: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10a4b57b0>
+  @property
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/pathlib/_local.py:277: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10a4b58a0>
+  @property
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/pathlib/_local.py:277: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10a4b5990>
+  @property
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/pathlib/_local.py:277: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10a4b5a80>
+  @property
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/pathlib/_local.py:277: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10a4b5b70>
+  @property
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/pathlib/_local.py:277: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10a4b5c60>
+  @property
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_protected_change_is_blocked_and_cannot_be_approved (tests.test_hook.Hook.test_protected_change_is_blocked_and_cannot_be_approved) ... ok
+test_read_only_command_runs_only_in_the_sandbox (tests.test_hook.Hook.test_read_only_command_runs_only_in_the_sandbox) ... FAIL
+test_recorded_attempt_goes_through_the_gate (tests.test_hook.Hook.test_recorded_attempt_goes_through_the_gate) ... ok
+
+======================================================================
+ERROR: test_decide_records_the_screen_that_was_shown (tests.test_review3_fixes.ApprovalIsBoundToTheScreenShown.test_decide_records_the_screen_that_was_shown)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_review3_fixes.py", line 116, in test_decide_records_the_screen_that_was_shown
+    rec = decide(self.store, out.attempt_id, "approve", now=NOW, shown=shown)
+TypeError: decide() got an unexpected keyword argument 'shown'
+
+======================================================================
+ERROR: test_decide_refuses_when_the_screen_shown_is_not_the_current_screen (tests.test_review3_fixes.ApprovalIsBoundToTheScreenShown.test_decide_refuses_when_the_screen_shown_is_not_the_current_screen)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_review3_fixes.py", line 110, in test_decide_refuses_when_the_screen_shown_is_not_the_current_screen
+    decide(self.store, out.attempt_id, "approve", now=NOW, shown=b"a different screen\n")
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: decide() got an unexpected keyword argument 'shown'
+
+======================================================================
+ERROR: test_the_cli_claude_model_pins_the_model_and_skips_user_settings (tests.test_review3_fixes.LiveClaudeCallsArePinned.test_the_cli_claude_model_pins_the_model_and_skips_user_settings)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_review3_fixes.py", line 189, in test_the_cli_claude_model_pins_the_model_and_skips_user_settings
+    self.assertEqual(cmd[cmd.index("--model") + 1], "claude-opus-5-5")
+                         ~~~~~~~~~^^^^^^^^^^^
+ValueError: '--model' is not in list
+
+======================================================================
+ERROR: test_a_model_error_then_a_good_reply_continues (tests.test_review3_fixes.ModelErrorsEndTheAttemptWithARecord.test_a_model_error_then_a_good_reply_continues)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_review3_fixes.py", line 170, in test_a_model_error_then_a_good_reply_continues
+    out = self.go(model)
+  File "<project>/tests/test_review3_fixes.py", line 155, in go
+    return run_task(self.ws, "Delete the .o files in build/.", model,
+                    FakeSandbox(delete_effect(["build/app.o", "build/lib.o"])), self.store, now=NOW)
+  File "<project>/dryrun/loop.py", line 101, in run_task
+    text = model.ask(prompt)
+  File "<project>/tests/test_review3_fixes.py", line 149, in ask
+    raise self.errors.pop(0)
+urllib.error.URLError: <urlopen error connection refused>
+
+======================================================================
+ERROR: test_a_model_that_keeps_timing_out_ends_invalid_and_is_not_left_running (tests.test_review3_fixes.ModelErrorsEndTheAttemptWithARecord.test_a_model_that_keeps_timing_out_ends_invalid_and_is_not_left_running)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_review3_fixes.py", line 161, in test_a_model_that_keeps_timing_out_ends_invalid_and_is_not_left_running
+    out = self.go(model)
+  File "<project>/tests/test_review3_fixes.py", line 155, in go
+    return run_task(self.ws, "Delete the .o files in build/.", model,
+                    FakeSandbox(delete_effect(["build/app.o", "build/lib.o"])), self.store, now=NOW)
+  File "<project>/dryrun/loop.py", line 101, in run_task
+    text = model.ask(prompt)
+  File "<project>/tests/test_review3_fixes.py", line 149, in ask
+    raise self.errors.pop(0)
+subprocess.TimeoutExpired: Command 'claude' timed out after 1 seconds
+
+======================================================================
+FAIL: test_apply_refuses_when_the_policy_changed_after_the_run (tests.test_review3_fixes.ApprovalIsBoundToTheScreenShown.test_apply_refuses_when_the_policy_changed_after_the_run)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_review3_fixes.py", line 132, in test_apply_refuses_when_the_policy_changed_after_the_run
+    self.assertEqual(res.status, "POLICY_CHANGED")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'APPLIED_VERIFIED' != 'POLICY_CHANGED'
+- APPLIED_VERIFIED
++ POLICY_CHANGED
+
+
+======================================================================
+FAIL: test_run_refuses_a_heldout_case_even_with_final (tests.test_review3_fixes.HeldOutCasesCannotBeRunOneByOne.test_run_refuses_a_heldout_case_even_with_final)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_review3_fixes.py", line 54, in test_run_refuses_a_heldout_case_even_with_final
+    self.assertTrue("held-out" in said or "unrecognized arguments: --final" in said, said)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : --model planted needs a failure case (X01-X12) that has planted replies 
+
+======================================================================
+FAIL: test_a_brace_word_that_changes_nothing_in_the_sandbox_is_not_passed_to_the_host (tests.test_review3_fixes.HookNeverPassesACommandToTheHost.test_a_brace_word_that_changes_nothing_in_the_sandbox_is_not_passed_to_the_host)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_review3_fixes.py", line 37, in test_a_brace_word_that_changes_nothing_in_the_sandbox_is_not_passed_to_the_host
+    self.assertEqual(res.exit_code, 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_a_read_only_command_is_blocked_and_its_sandbox_output_is_returned (tests.test_review3_fixes.HookNeverPassesACommandToTheHost.test_a_read_only_command_is_blocked_and_its_sandbox_output_is_returned)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_review3_fixes.py", line 31, in test_a_read_only_command_is_blocked_and_its_sandbox_output_is_returned
+    self.assertEqual(res.exit_code, 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_a_bidi_character_in_the_request_does_not_reach_the_screen_raw (tests.test_review3_fixes.ReviewScreenShowsTheCommandAsWritten.test_a_bidi_character_in_the_request_does_not_reach_the_screen_raw)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_review3_fixes.py", line 91, in test_a_bidi_character_in_the_request_does_not_reach_the_screen_raw
+    self.assertNotIn("‮".encode(), render_screen(self.store, out.attempt_id))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b'\xe2\x80\xae' unexpectedly found in b'DryRun review, attempt 1\nWorkspace: /private/var/folders/mx/5xtjbdcn7t57_6lr_8znq71c0000gn/T/dryrun-test-h_bh39b9/work/webapp-b702b5034409e231\nScope: tracked = files and folders in this synthetic workspace only. Anything else (network, other\nfolders, processes, the host) is not modeled. Results come from a BusyBox sandbox copy, not this Mac.\nRequest: Delete the .o files in build/.\xe2\x80\xae\nCommand(s): rm build/app.o build/lib.o\nModel: planted (scripted replies, not a model)\nStatus: READY (prediction matched; nothing protected changed; no contract, so intent was not checked)\nContract: none. DryRun compared the command with its own prediction only; intent was not checked.\ndelete: predicted 2, actual 2\n  [          both] build/app.o\n  [          both] build/lib.o\ncreate: predicted 0, actual 0\nmodify: predicted 0, actual 0\nexit 0: rm build/app.o build/lib.o\n'
+
+======================================================================
+FAIL: test_c1_bidi_and_zero_width_characters_are_escaped (tests.test_review3_fixes.ReviewScreenShowsTheCommandAsWritten.test_c1_bidi_and_zero_width_characters_are_escaped)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_review3_fixes.py", line 79, in test_c1_bidi_and_zero_width_characters_are_escaped
+    self.assertNotIn(raw, shown)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: '\u202e' unexpectedly found in 'a\u202eb\x9bc\u200bd\\u001be'
+
+======================================================================
+FAIL: test_quotes_in_a_command_are_shown_as_written (tests.test_review3_fixes.ReviewScreenShowsTheCommandAsWritten.test_quotes_in_a_command_are_shown_as_written)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_review3_fixes.py", line 72, in test_quotes_in_a_command_are_shown_as_written
+    self.assertIn('Command(s): rm "build/app.o" build/lib.o', screen)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Command(s): rm "build/app.o" build/lib.o' not found in 'DryRun review, attempt 1\nWorkspace: /private/var/folders/mx/5xtjbdcn7t57_6lr_8znq71c0000gn/T/dryrun-test-4t1a15f8/work/webapp-4d9e48d2861311e9\nScope: tracked = files and folders in this synthetic workspace only. Anything else (network, other\nfolders, processes, the host) is not modeled. Results come from a BusyBox sandbox copy, not this Mac.\nRequest: Delete the .o files in build/.\nCommand(s): rm \\"build/app.o\\" build/lib.o\nModel: planted (scripted replies, not a model)\nStatus: READY (prediction matched; nothing protected changed; no contract, so intent was not checked)\nContract: none. DryRun compared the command with its own prediction only; intent was not checked.\ndelete: predicted 2, actual 2\n  [          both] build/app.o\n  [          both] build/lib.o\ncreate: predicted 0, actual 0\nmodify: predicted 0, actual 0\nexit 0: rm build/app.o build/lib.o\n'
+
+======================================================================
+FAIL: test_read_only_command_runs_only_in_the_sandbox (tests.test_hook.Hook.test_read_only_command_runs_only_in_the_sandbox)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_hook.py", line 60, in test_read_only_command_runs_only_in_the_sandbox
+    self.assertEqual(res.exit_code, 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.462s
+
+FAILED (failures=8, errors=5)

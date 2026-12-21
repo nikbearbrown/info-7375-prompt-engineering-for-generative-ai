@@ -1,0 +1,24 @@
+{
+  "step": {
+    "id": 2,
+    "readme_line": 13,
+    "text": "python app.py --config configs/greeter.json",
+    "command": "python app.py --config configs/greeter.json",
+    "promised_output": null,
+    "independent": false
+  },
+  "status": "ran",
+  "verdict": {
+    "label": "fail"
+  },
+  "receipt": {
+    "command": "python app.py --config configs/greeter.json",
+    "readme_line": 13,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/work/app.py\", line 5, in <module>\n    with open(path) as f:\n         ^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'configs/greeter.json'\n",
+    "duration_s": 0.09,
+    "timed_out": false,
+    "output_truncated": false
+  }
+}
