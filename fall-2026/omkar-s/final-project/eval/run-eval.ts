@@ -105,7 +105,8 @@ for (let i = 1; i <= 10; i++) {
     reconciliationOk: r.reconciliation.ok,
     reconciliationComplete: r.reconciliation.complete,
   });
-  if (r.stopReason !== 'step_budget') break; // resume only after a budget stop, as a user would
+  // Resume only after a budget stop, as a user would (round 7 W2: token_budget too, not only steps).
+  if (r.stopReason !== 'step_budget' && r.stopReason !== 'token_budget') break;
 }
 
 const rows = cases.map((c) => {

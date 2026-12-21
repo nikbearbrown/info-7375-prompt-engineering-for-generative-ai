@@ -12,9 +12,9 @@ approves the exact draft (bound by SHA-256) at the gate; "sending" writes a JSON
 **Default runs are fixture output.** An opt-in `--live` mode uses a real Claude model through the `claude` CLI; those runs are labelled model output ([evidence.md](evidence.md) E8–E10, E13). (Corrected after audit F8: this line used to say no live LLM was run.) Purpose and limits: [brief.md](brief.md).
 
 ## Prerequisites
-- Node.js 22 or later (developed on v22.16.0) and npm 10
+- Node.js 22 or later (developed on v22.16.0 with npm 10; the stranger run used Node 24.22.2 with npm 11.19.1)
 - git
-- No API key, no network access after `npm ci`, no global packages
+- No API key, no network access after `npm ci` (except the opt-in `--live` mode), no global packages
 
 ## Run it (from a fresh clone)
 ```bash
@@ -22,7 +22,7 @@ cd fall-2026/omkar-s/final-project
 npm ci
 npm test
 ```
-**Expected:** every test passes. On 2026-12-20 after the audit, G1 and end-to-end fixes and the deep end-to-end pass: `Tests  181 passed (181)`, including Omkar's own two tests ([evidence/30](../evidence/30-omkar-tests.txt), [evidence/31k](../evidence/31k-deep-pass-e2e-round6.txt)). (Corrected after audit F8: this said 6 files / 55 tests.)
+**Expected:** every test passes. On 2026-12-20 after the audit, G1 and end-to-end fixes and the deep end-to-end pass: `Tests  184 passed (184)`, including Omkar's own two tests ([evidence/30](../evidence/30-omkar-tests.txt), [evidence/35](../evidence/35-e2e-round8.txt)). (Corrected after audit F8: this said 6 files / 55 tests.)
 
 ```bash
 npm run agent -- --mailbox fixtures/dev
@@ -53,6 +53,7 @@ approver name → `error: approve needs --approver` (audit F6).
 ### Evaluation and the controlled failure
 ```bash
 npm run eval -- --set dev                                                         # expected: passed 20/20
+npm run clean                                                                     # state/ belongs to one mailbox
 npm run agent -- --mailbox fixtures/failures/f01-injection.json --mode vulnerable  # controlled failure F1
 npm run clean                                                                     # delete state/, outbox/, runs/
 ```
@@ -64,7 +65,7 @@ F1 **expected:** `outcomes so far: {"quarantined:outside_recipient":1}`, then (s
 | Situation | What happens | What to do |
 |---|---|---|
 | Budget reached | Run stops with `step_budget` / `token_budget`; state saved | Run the same command again |
-| One message that cannot be handled within a whole run's token or step budget | Quarantined as `too_large` or `too_many_steps` (if the message alone is too large, the model never sees it); the run goes on | A person handles it outside the agent |
+| One message that cannot be handled within a whole run's token or step budget | Quarantined as `too_large` or `too_many_steps` (if the message alone is too large, the model never sees it); the run goes on to the next message while budget remains (after `too_many_steps` none is left, so it stops with `step_budget` and the next run goes on) | A person handles it outside the agent |
 | 3 bad tool calls in a row | Run stops with `error_limit`; if all three were on the same message, that message is quarantined `model_errors`, so the next run moves on (deep pass V2) | Inspect `runs/<time>/results.jsonl`; a person handles the quarantined message |
 | Fixtures changed since the state was written | `error: The mailbox changed …` (exit 2) | `npm run clean`, then run again |
 | Reconciliation not consistent | Run prints `consistent: FAILED (…)` and lists the messages or files (exit 3) | Treat the run as untrustworthy; inspect state and `outbox/` |
@@ -72,7 +73,7 @@ F1 **expected:** `outcomes so far: {"quarantined:outside_recipient":1}`, then (s
 | A message is quarantined | Run prints `QUARANTINED in this run (a person must handle these): …` | A person handles it outside the agent; there is no release command |
 | Two commands change `state/` at once (e.g. `gate` during a run) | The second stops with `state/ is in use by another command` (exit 1); `gate list`/`show` still work | Wait for the first to finish |
 | A command was killed while busy (e.g. Ctrl-C during a live call) and left `state/LOCK` | The next command says the lock's process `is no longer running` (exit 1) | If no other command is running: `rm state/LOCK` |
-| `touch state/STOP` during a run (another terminal) | Stops with `human_stop` before the next step (audit F2; Ctrl-C used to be documented here but did not work) | `rm state/STOP`, then run again to resume |
+| `mkdir -p state && touch state/STOP` during a run (another terminal) | Stops with `human_stop` before the next step (audit F2; Ctrl-C used to be documented here but did not work) | `rm state/STOP`, then run again to resume |
 | Ctrl-C during a run | Kills the process at once; state was saved after the last finished step | Run again to resume |
 
 ## Where the parts live
@@ -84,7 +85,7 @@ the model asked for), `results.jsonl` (what the application did), `summary.json`
   saved state (stale-state refusal) and, for the held-out set, its `SHA256SUMS`.
 - **What invalidates memory:** any change to the mailbox file (fixture hash mismatch).
 - **When approvals expire:** 24 hours after they are given; deferrals also expire after 24 hours.
-- **What pauses the system:** the four budget/error stops and a human stop (`state/STOP`); Ctrl-C kills the process; a failed reconciliation exits 3.
+- **What pauses the system:** the three budget and error stops (`step_budget`, `token_budget`, `error_limit`) and a human stop (`state/STOP`); Ctrl-C kills the process; a failed reconciliation exits 3.
 - **Dependencies:** pinned exactly in `package.json` / `package-lock.json`; update deliberately and
   re-run `npm test`, `npm run typecheck`, and the evaluation.
 

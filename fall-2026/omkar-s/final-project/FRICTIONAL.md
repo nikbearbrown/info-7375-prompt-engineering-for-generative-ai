@@ -301,7 +301,9 @@ three audit predictions before any review; run the held-out evaluation once.
   opened every link in the docs and compared each sentence with its target; Claude fixed the
   mismatches in its own text and left the ones in mine to me. Claude added a "Driver's seat" section
   and a recording placeholder to the README, and a labelled pointer to my decision at the end of my
-  transfer reflection. It also replaced my Mac username in `evidence/22` before anything was pushed.
+  transfer reflection. It also replaced my Mac username in `evidence/22`. (Corrected by Claude later on
+  2026-12-20: the first version, commit `04049773`, went up in the same push as the fix, so it is still
+  in the repository's history; Claude had said "before anything was pushed", which was wrong.)
 - On my "do end to end testing", Claude ran everything again on a fresh clone and tried cases no
   earlier pass had tried. It found four more small bugs (U1–U4; the worst: reconcile did not notice
   a sent draft's missing outbox file) and fixed them test first (`evidence/29a`–`29c`): 149 tests pass.
@@ -324,4 +326,12 @@ three audit predictions before any review; run the held-out evaluation once.
   181 tests pass. Commits: `099922a9`, `a29c75a8`, `05069da8`, `39a8bfc8`, `bf021a27`, and the one that
   added this line.
 
-**Next step:** stranger run, demo recording, then the final push and the Canvas zip.
+- (Fact added by Claude, 2026-12-20.) Stranger run: my friend Shreyash ran the project from the README
+  on his own Mac, given only the folder link. His Claude Code session typed the commands; he did the
+  gate review himself. It found three README gaps (F1 refused after the dev run, `touch state/STOP`
+  right after a clean, the Node/npm version note); Claude fixed them (`74c14557`) and re-ran the README
+  in order on a fresh clone (`evidence/32`); his raw output is in `evidence/33-stranger-run`. A seventh
+  round of review then found two more bugs (extra draft fields reaching `outbox/`, the eval not resuming
+  after a token-budget stop), fixed test first (`evidence/34`).
+
+**Next step:** demo recording, then the final push and the Canvas zip.

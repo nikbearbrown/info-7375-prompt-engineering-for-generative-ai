@@ -81,6 +81,13 @@ wrote it.)
   them. Claude wrote the tests and fixes (`tests/e2e-deep-findings.test.ts`, changes in `src/cli.ts`,
   `src/loop.ts`, `src/gate.ts`, `src/lock.ts`, `src/reconcile.ts`, `src/contract.ts`,
   `eval/run-eval.ts`; `evidence/31a`–`31k`).
+- 2026-12-20 — Stranger run: my friend Shreyash's own Claude Code session typed the README commands on
+  his Mac; he did the gate review himself. Claude read his report, fixed the three README gaps it
+  found (`74c14557`), re-ran the README in order (`evidence/32`), added his shareable copy with his
+  folder name redacted (`evidence/33-stranger-run`), and added labelled pointers under my text in
+  `STRANGER-RUN.md`. Then a seventh review round: Claude fixed two more bugs test first
+  (`tests/e2e-round7-findings.test.ts`, `src/gate.ts`, `src/reconcile.ts`, `eval/run-eval.ts`;
+  `evidence/34`) and corrected the documentation mismatches a separate checker agent found.
 - Throughout — Claude asked me questions, pointed out gaps in my wording, and saved my answers into
   the files; I chose which suggestions to take.
 
@@ -93,7 +100,7 @@ wrote it.)
   Memo B and the sign-off are mine.
 
 ## Code contribution estimate (2026-12-20)
-About 4,900 lines of TypeScript in `src/`, `tests/`, `eval/`, `scripts/` (`wc -l`): written by Claude
+About 5,200 lines of TypeScript in `src/`, `tests/`, `eval/`, `scripts/` (`wc -l`): written by Claude
 from my gate, my test list and my audit decisions. Lines typed by me: the 85 lines of
 `tests/omkar.test.ts` (my two tests; Claude set up the file header and imports). My contribution is the design decisions in `gate/`, which the
 code and tests implement. No external code was copied; only the npm packages below are used.

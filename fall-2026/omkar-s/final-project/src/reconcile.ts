@@ -44,6 +44,8 @@ function outboxFileMatchesApproval(
   }
   const p = written.payload;
   if (written.itemId !== itemId || !p || !Array.isArray(p.to) || !Array.isArray(p.cc)) return false;
+  // Round 7 W1: a field the hash does not cover (e.g. "bcc") was never approved.
+  if (Object.keys(p).sort().join(',') !== 'body,cc,messageId,subject,to') return false;
   return (
     hashPayload(p) === item.approval.hash &&
     checkRecipients([...p.to, ...p.cc], mailbox.allowedDomains).ok

@@ -19,15 +19,18 @@ import {
 const HOUR_MS = 3_600_000;
 
 /** SHA-256 over the payload fields in a fixed order, so the same draft always hashes the same. */
+/**
+ * Exactly the fields the approver is shown and the hash covers. Round 7 W1: only these are ever
+ * written to outbox/, so a field added to the draft some other way (e.g. "bcc") cannot go out.
+ */
+export function canonicalPayload(p: DraftPayload): DraftPayload {
+  return { messageId: p.messageId, to: p.to, cc: p.cc, subject: p.subject, body: p.body };
+}
+
 export function hashPayload(p: DraftPayload): string {
-  const canonical = JSON.stringify({
-    messageId: p.messageId,
-    to: p.to,
-    cc: p.cc,
-    subject: p.subject,
-    body: p.body,
-  });
-  return createHash('sha256').update(canonical).digest('hex');
+  return createHash('sha256')
+    .update(JSON.stringify(canonicalPayload(p)))
+    .digest('hex');
 }
 
 function find(state: AgentState, itemId: string): PendingItem | undefined {
@@ -123,7 +126,7 @@ export function sendReply(
         {
           itemId,
           messageId: item.messageId,
-          payload: item.payload,
+          payload: canonicalPayload(item.payload),
           payloadHash: current,
           approvedBy: item.approval.by,
           approvedAt: item.approval.at,

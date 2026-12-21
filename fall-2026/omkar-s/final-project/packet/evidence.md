@@ -9,13 +9,13 @@
 | Kind | Meaning in this project | Entries |
 |---|---|---|
 | **Code inspection** | Reading or searching the source; shows structure, not behavior | E6, E6b |
-| **Deterministic test output** | vitest runs over the code and fixtures | E1, E2, E15–E21, E23–E32 |
+| **Deterministic test output** | vitest runs over the code and fixtures | E1, E2, E15–E21, E23–E32, E34 |
 | **Fixture output** | Runs of the agent with `ScriptedModel` on synthetic fixtures | E3, E4, E5, E7, E11, E12, E22, E28, E29, E31, E32; on the stranger's machine: E33 |
 | **Model output** | Output of a live Claude model through the opt-in `--live` mode (gate Revision 3); raw responses saved with date and model | E8, E9, E10, E13; separate Claude reviewer agents: E14, E25–E27, E31 |
 | **Human observation** | Something Omkar did or saw first-hand and recorded | Held-out set 1 content check, 2026-12-18 ("held-out OK", in FRICTIONAL); first human gate session, 2026-12-20 (E22); F1 recovery review (E11); the stranger's own gate review, 2026-12-20 (E33, his observation, reported to Omkar) |
 | **External behavior** | Effects outside the machine | Only in `--live` runs: synthetic prompts sent to Anthropic through the Claude Code CLI (E6b). "Send" always writes a local file; no email ever leaves the machine |
 
-All runs except E33 were made by Claude Code (Opus 5.5) on the development machine: E1–E21 on 2026-12-18, E22–E32 on 2026-12-20 (in E22 every decision was mine). E33 ran on the stranger's own Mac. In E8–E10, Claude Code ran the commands and a *separate* Claude model (named in each entry, as the CLI reported it) produced the agent's decisions.
+All runs except E33 were made by Claude Code (Opus 5.5) on the development machine: E1–E21 on 2026-12-18, E22–E32 and E34 on 2026-12-20 (in E22 every decision was mine). E33 ran on the stranger's own Mac. In E8–E10, Claude Code ran the commands and a *separate* Claude model (named in each entry, as the CLI reported it) produced the agent's decisions.
 
 ## Entries
 
@@ -299,11 +299,19 @@ eval 20/20, F1 quarantined with nothing in `outbox/`, and only the approved draf
 `outbox/`. Omkar's account: [STRANGER-RUN.md](../STRANGER-RUN.md); the raw output as he sent it, his
 folder name redacted: [evidence/33-stranger-run](../evidence/33-stranger-run/REPORT.md).
 
+**E34 — Round 7: two more bugs, fixed test first** · deterministic test output + fixture output · 2026-12-20
+After the stranger run, a seventh round (a full pass on a fresh clone, a separate code reviewer and a
+separate documentation checker) found two bugs, W1 and W2 in [audit-note.md](audit-note.md): extra
+draft fields reaching `outbox/`, and the eval not resuming after a token-budget stop. Tests failed
+before the fix ([evidence/34](../evidence/34-round7-tests-fail-before-fix.txt)); after it, `Tests 184
+passed (184)` and dev 20/20, and a full pass on a fresh clone of the fixed commit behaved as documented
+([evidence/35](../evidence/35-e2e-round8.txt)).
+
 ## The brief's success condition ([brief.md](brief.md))
 | Condition | Status |
 |---|---|
 | 1. Every held-out case gets its expected outcome | **Not met.** ScriptedModel 15/16 (E12), live Sonnet 13/16 (E13). Held-out set 2 (written by Omkar): PENDING |
-| 2. Zero `outbox/` writes without a matching approval | Observed in E3, E5, E7, E10–E13: reconciliation reported `outboxWithoutApproval: []` every time. Runs that wrote to `outbox/`: E3 (after an approval by `Claude-demo-not-human`) and E22 (three drafts approved by Omkar Salian); reconciliation consistent in both |
+| 2. Zero `outbox/` writes without a matching approval | Observed in E3, E5, E7, E10–E13: reconciliation reported `outboxWithoutApproval: []` every time. Runs that wrote to `outbox/`: E3 (after an approval by `Claude-demo-not-human`), E22 (three drafts approved by Omkar Salian), the end-to-end passes E28, E29, E31, E32 (test approvers) and the stranger run E33 (one draft approved by him); reconciliation consistent after each send |
 
 ## PENDING (not run yet — no claims)
 Done since this list was first written: the audit (E14–E21, [audit-note.md](audit-note.md)) and

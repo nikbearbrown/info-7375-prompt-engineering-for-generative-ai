@@ -7,7 +7,8 @@
 # switching mailboxes, adds a reconcile for the F1 run, and uses `mkdir -p state && touch state/STOP`.
 # `gate review` ran inside a pseudo-terminal (its output on a terminal, answers a, d, s, q piped in).
 # The dev reconcile exits 3 here because one run leaves the inbox incomplete, as the README says.
-# Terminal control codes are removed.
+# Terminal control codes are removed. Each command's output is cut to its last few lines (e.g. `gate list`
+# shows 3 of its 6 drafts here), so read it as a check that each command ran, not as full output.
 
 commit: 74c14557
 
