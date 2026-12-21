@@ -17,7 +17,8 @@ def v0_commit_available():
         return False
 
 
-@unittest.skipUnless(v0_commit_available(), "needs a full git clone that holds commit 821e33e9")
+@unittest.skipUnless(v0_commit_available(), "git could not read commit 821e33e9: it needs git 2.25 or newer "
+                     "and a clone with the history (not --depth 1, not the Canvas zip)")
 class MakeV0(unittest.TestCase):
     def run_script(self, folder):
         return subprocess.run([sys.executable, os.path.join("tools", "make_v0.py"), folder],

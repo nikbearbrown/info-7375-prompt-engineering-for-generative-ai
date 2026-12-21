@@ -76,6 +76,11 @@ The four options are compared on the same criteria:
 - **What it means:** the "no secret left" results hold only for the forms the matcher and the scanner know, as L1, L2 and L5 already said; L10 is a form that leaves with no question at all.
 - **The reading stays "narrow",** but one tension is his to settle: his sensitivity answer says he would stop "if the approval system could be bypassed or sensitive data could escape", and K1 (dev-a14), L1, L2 and L10 each show a form in which the bench's fake key gets out.
 
+**Sixth addendum, after the stranger run** (Claude Code, 2026-12-20; added after Shreyash wrote Memo B; the memo and the addenda above are unchanged):
+- **What happened:** Omkar Salian ran the project from the README. The offline path matched it row for row. At the review terminal, a send he meant to refuse was approved and sent, by a line typed before the request appeared; Claude Code reproduced it (L11, [../STRANGER-RUN.md](../STRANGER-RUN.md)).
+- **What it means:** the gate binds a yes to exactly what runs, but nothing makes sure the yes came after the view was read. That is the gate's own promise, so it weighs more than the other limits. It also meets his sensitivity answer about stopping "if the approval system could be bypassed".
+- **The reading:** "narrow" holds only if the review terminal is used one request at a time with nothing typed ahead, or the fix is made. Which, or whether to stop, is his decision.
+
 ### Memo B: Shreyash's comparison
 
 *His words, 2026-12-20, unchanged.*
