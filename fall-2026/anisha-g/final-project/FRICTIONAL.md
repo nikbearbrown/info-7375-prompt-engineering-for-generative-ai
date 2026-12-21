@@ -22,7 +22,7 @@ I learned that a high agreement rate does not necessarily mean the agent is maki
 
 I initially approved a four-job shortlist, but the gate refused it because three postings were on the must-skip list.
 
-Instead of trying to override the gate, I accepted its refusal and narrowed my approval to the Stripe Data Analyst Intern position. The gate returned APPROVE at 06:31:30 IST.
+Instead of trying to override the gate, I accepted its refusal and narrowed my approval to the Stripe Data Analyst Intern position. The gate returned APPROVE at 06:27:34" IST.
 
 This showed me that human approval should not automatically override safety rules. The gate needs to protect the workflow even when my initial decision is unsuitable.
 
