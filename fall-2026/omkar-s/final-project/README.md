@@ -118,6 +118,11 @@ from my own [transfer reflection](packet/transfer-reflection.md).)*
 - **How it was made:** I narrated it myself, recorded on 2026-12-20. Claude drafted the narration
   script (section 1 is in my words) and rendered the video with Brutalist's Remotion runtime from an
   external checkout, which is not part of this folder.
+- **Second clip, a live screen recording (no narration):** `Salian_Omkar_INFO7375_FinalProject_live-run.mp4`
+  (2 min 41 s, no audio track; recorded 2026-12-20 at 23:26 on my Mac), SHA-256
+  `f80684a8d2d95f2e2072a610e77d81bee90d7a2e67a5cc331e24d23ac03e4bfc`. It shows me typing the README
+  commands live: the tests (227 passed), the agent runs on `fixtures/dev`, the gate, reconcile and
+  F1 quarantined with nothing in `outbox/`. It is in the Canvas zip only (no online link).
 
 ## Layout
 ```
