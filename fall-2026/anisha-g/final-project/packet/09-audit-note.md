@@ -155,7 +155,7 @@ The original four-job shortlist was refused because three jobs were on my must-s
 
 I accepted the refusal and narrowed my approval to the Stripe Data Analyst Intern position.
 
-The gate returned APPROVE on December 21 at 06:31:30 IST.
+The gate returned APPROVE on December 21 at 06:27:34. IST.
 
 This demonstrated that the gate could refuse my initial approval when the shortlist violated the existing must-skip rule.
 
