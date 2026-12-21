@@ -165,6 +165,9 @@ What changed in his clone, from the same report:
 
 — Ethan G., 2026-12-20
 
+His report says it was drafted with Claude Code, so Akshit asked whether this section is Ethan's own writing.
+On 2026-12-20, after sending the report, Ethan confirmed to Akshit that it is.
+
 ## What changed because of this run
 
 Both of Ethan's README points were fixed after his run, in the README's "Run it from a fresh clone" section:

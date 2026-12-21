@@ -2,11 +2,9 @@
 
 **Document 10 of 10.** Ashwin Thankachan · INFO 7375 · final project.
 
-> **The decision in §3 is blank and must stay blank until Ashwin fills it.** Claude Code assembled the
-> factual record in §1 and §2 from what actually happened in this project. The judgements — what he
-> will hand over more readily, what he will keep doing himself, and ship / narrow / defer / stop — are
-> his, and writing them for him would be the same failure as the predictions table in
-> [audit-note.md](audit-note.md) §1.
+> I chose **NARROW** on 2026-12-19 (§3). Claude Code assembled the factual
+> record in §§1–2. Sections 4 and 5 explain what I would delegate and what I
+> will keep practicing.
 
 ---
 

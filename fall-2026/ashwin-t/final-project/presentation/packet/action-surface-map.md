@@ -2,6 +2,8 @@
 
 # Action surface map
 
+Claude Code drafted this map from the implementation. The review decision is in [transfer-reflection.md](transfer-reflection.md) §3.
+
 Everything the system can read, everything it can write, everything it can
 send, and the authority each needs.
 

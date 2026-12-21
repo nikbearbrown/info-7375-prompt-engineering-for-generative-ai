@@ -42,7 +42,7 @@ directory. I did not type most of them.
 
 These were withheld from the assistant on purpose, and it was told repeatedly
 not to simulate them. One attempt to write reflective entries in my voice was
-blocked, correctly, and not repeated.
+blocked, correctly, and not repeated. I am responsible for everything below.
 
 | | |
 |---|---|
@@ -70,22 +70,14 @@ one with authority.*
 | 1 | **Implementation — Claude Code (Anthropic).** | the agent, the harness, the API, the console, the tests, most of the prose in `docs/`, `eval/` and `packet/` | a `support_label`, a `rule_applied` or a `diagnosis_verdict`; a reflection in Ashwin's voice; an approval |
 | 2 | **Transcription — Claude Code.** | printed the claims and the cited bytes, waited, and wrote the reply into the label file unchanged | any of the three fields above, and any suggestion of one. It was instructed in those words and did not |
 | 3 | **Independent review — an external AI-assisted acceptance review, 2026-12-19, from a separate clone; and Codex, which tested a separate copy.** | a patch, test observations, a verdict of "partial acceptance"; later, changes to the run instructions, the reporting labels, the local service setup, packaging and the verification notes | any scoring judgement. Its own document records the held-out human judgements as pending at the time it ran. **It is not the stranger run** and is recorded as such in [STRANGER-RUN.md](STRANGER-RUN.md) §3b, with its environment, what it could not reach, and its five usability findings |
-| 4 | **Scoring suggestions — ChatGPT.** | suggested classifications, rubric rules and wording for some of the scoring responses, and helped draft and review documentation | the final label. Every label file records `scored_by: "Ashwin"`, which names who accepted the decision, not who first proposed it |
+| 4 | **~~Scoring suggestions — ChatGPT.~~ Asserted, and withdrawn as untrue.** | nothing. A row naming ChatGPT as a source of scoring classifications, rules and wording entered this file on 2026-12-19 in commit `6ba5799b`, carried in from an external review's patch, and it arrived with an unresolved note asking Ashwin to confirm it. That review ran against a separate clone and had no way to observe how the scoring was produced; it asserted the involvement rather than recording it. A second patch on 2026-12-20 (`99636c4c`) widened the claim before the note was ever answered. Asked directly on 2026-12-20, Ashwin answered that there was no AI assistance at all. **Ashwin states that no AI assistance was used for any claim label, rule application or diagnosis verdict, and none for the R1–R6 confirmations.** The row is withdrawn on his statement, and is left here struck through rather than deleted so the correction is visible. | Of 84 label files, the 32 containing judgments record `scored_by: "Ashwin"`. The other 52 contain no support label and no diagnosis verdict. That field names the rater; it cannot by itself establish who reached the judgement, which is why this row says who is asserting what |
 | 4b | **Independent stranger run — Pavithra Prasad, a person, 2026-12-20.** She had not seen this project before. | running it from the README on her own Mac and writing down what happened: one real defect (the test suite stopped and waited for input), two environment failures, and three points where the documentation was unclear in her own words. Four of her findings changed the repository — [STRANGER-RUN.md](STRANGER-RUN.md) §4 and §5 | any code, any document, any judgement and any scoring. She wrote her own report; it is quoted, not edited. Her three screenshots are **not published**: consent has not been confirmed and nothing in the write-up depends on them |
-| 5 | **Decision authority — Ashwin.** | every label, rule and note as accepted; every diagnosis verdict; every audit ruling; the gate approval at his own terminal; which of rows 3 and 4's suggestions were adopted; the ship decision and the sign-off | — |
+| 5 | **Decision authority — Ashwin.** | every label, rule and note as accepted; every diagnosis verdict; every audit ruling; the gate approval at his own terminal; which of row 3's suggestions were adopted; the ship decision and the sign-off | — |
 
-**Row 4 is the uncomfortable one and it is stated plainly: the scoring is AI-assisted, by a
-single rater, with no independent second human rating.** `scored_by` identifies who accepted a
-decision, not who first proposed it, and a label file cannot establish who typed the response or
-whether the rater reached it independently. Every number in this project that depends on a human
-judgement — claim support and diagnosis accuracy — carries that limitation. Citation validity
-does not: it is computed by `agent.checker.verify()` and no person touches it.
-
-> 👤 **Ashwin, confirm row 4 before submission.** This row was added on 2026-12-19 from the
-> independent review's patch, which asserted it. Claude Code has no record of how the scoring
-> responses were drafted on your side and cannot verify it either way. If the characterisation is
-> wrong in either direction — too strong or too weak — correct the row rather than leaving it;
-> an inaccurate honesty disclosure is worse than a blunt one.
+**Scoring limitation.** One rater, Ashwin, scored the claims and diagnoses.
+There was no second independent human rating. The scorer field identifies the recorded
+rater. It cannot establish who proposed each answer. Citation validity is checked
+separately by `agent.checker.verify()`.
 
 The initial technical review's recommendations were not adopted wholesale. Of its patch, four bug fixes, a structural
 validator, a report selector and two environment overrides were taken; a set of wording changes

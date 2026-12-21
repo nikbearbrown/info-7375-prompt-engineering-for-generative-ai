@@ -1,0 +1,34 @@
+$ python3 -m unittest discover -s tests -t . -v   (2026-12-21 06:32 IST, run by Claude Code)
+test_3_record_older_than_2_hours_CONTRADICTED (tests.test_claimcheck.TestLiveClaimAgeAndTime.test_3_record_older_than_2_hours_CONTRADICTED) ... ok
+test_4_claim_with_a_different_time_CONTRADICTED (tests.test_claimcheck.TestLiveClaimAgeAndTime.test_4_claim_with_a_different_time_CONTRADICTED) ... ok
+test_4_claim_without_a_time_CONTRADICTED (tests.test_claimcheck.TestLiveClaimAgeAndTime.test_4_claim_without_a_time_CONTRADICTED) ... ok
+test_fresh_record_with_its_time_SUPPORTED (tests.test_claimcheck.TestLiveClaimAgeAndTime.test_fresh_record_with_its_time_SUPPORTED) ... ok
+test_case1_closed_job_404_REFUSE (tests.test_failure_cases.MyFailureCases.test_case1_closed_job_404_REFUSE) ... ok
+test_case2_network_error_DEFER (tests.test_failure_cases.MyFailureCases.test_case2_network_error_DEFER) ... ok
+test_case3_approval_25h_old_REFUSE (tests.test_failure_cases.MyFailureCases.test_case3_approval_25h_old_REFUSE) ... ok
+test_case4_changed_location_or_requirement_REFUSE (tests.test_failure_cases.MyFailureCases.test_case4_changed_location_or_requirement_REFUSE) ... ok
+test_case5_report_says_live_but_record_404_CONTRADICTED (tests.test_failure_cases.MyFailureCases.test_case5_report_says_live_but_record_404_CONTRADICTED) ... ok
+test_each_field_in_my_list_changes_the_fingerprint (tests.test_gate.TestFingerprint.test_each_field_in_my_list_changes_the_fingerprint) ... ok
+test_whitespace_does_not (tests.test_gate.TestFingerprint.test_whitespace_does_not) ... ok
+test_10_work_authorization_ESCALATE (tests.test_gate.TestMyScenarios.test_10_work_authorization_ESCALATE) ... ok
+test_11_eight_postings_6_to_8_DEFER (tests.test_gate.TestMyScenarios.test_11_eight_postings_6_to_8_DEFER) ... ok
+test_1_all_rules_met_APPROVE (tests.test_gate.TestMyScenarios.test_1_all_rules_met_APPROVE) ... ok
+test_2_approved_by_claude_REFUSE (tests.test_gate.TestMyScenarios.test_2_approved_by_claude_REFUSE) ... ok
+test_3_approved_25h_ago_REFUSE (tests.test_gate.TestMyScenarios.test_3_approved_25h_ago_REFUSE) ... ok
+test_4_location_changed_REFUSE (tests.test_gate.TestMyScenarios.test_4_location_changed_REFUSE) ... ok
+test_5_only_whitespace_changed_APPROVE (tests.test_gate.TestMyScenarios.test_5_only_whitespace_changed_APPROVE) ... ok
+test_6_posting_404_REFUSE (tests.test_gate.TestMyScenarios.test_6_posting_404_REFUSE) ... ok
+test_7_network_error_DEFER (tests.test_gate.TestMyScenarios.test_7_network_error_DEFER) ... ok
+test_8_live_check_3h_old_DEFER (tests.test_gate.TestMyScenarios.test_8_live_check_3h_old_DEFER) ... ok
+test_9_must_skip_on_shortlist_REFUSE (tests.test_gate.TestMyScenarios.test_9_must_skip_on_shortlist_REFUSE) ... ok
+test_12_eeo_citizenship_APPROVE (tests.test_gate_regression.TestEqualOpportunityIsNotWorkAuth.test_12_eeo_citizenship_APPROVE) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.004s
+
+OK
+
+$ python3 tools/run_wrong_versions.py
+queue beyond 5 auto-approved     1 of 14 tests fail -> CAUGHT  test_11_eight_postings_6_to_8_DEFER
+
+10 of 10 wrong versions caught

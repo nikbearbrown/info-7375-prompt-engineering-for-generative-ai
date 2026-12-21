@@ -22,6 +22,7 @@ from .policy import Policy, Refused
 
 RUNS = ROOT / "runs"
 MAX_CALLS, MAX_REDRAFTS, MAX_SECONDS, MAX_STEPS, REREAD_CAP = 4, 2, 60.0, 13, 1
+FIXED_AT_GATE2 = "(fixed by the person at Gate 2)"
 
 
 class OverBudget(Exception):
@@ -213,10 +214,16 @@ class Run:
             self._append("approvals.jsonl", a2.record())
             self._step("gate2", choice=d2.choice, fingerprint=fp2[:12], flagged=flagged)
             if d2.choice == "fix":
-                fields[d2.field] = {"value": d2.value, "quote": "(fixed by the person at Gate 2)"}
+                if d2.field not in view["fields"]:   # review #4: a name not on the form changes nothing
+                    self._step("fix_ignored", field=d2.field, why="not a field on this form")
+                    continue
+                fields[d2.field] = {"value": d2.value, "quote": FIXED_AT_GATE2}
                 parsed, failed = checks.run_checks({k: v for k, v in fields.items()}, text + "\n" + d2.value)
-                failed = [f for f in failed if f != "1_quote_not_in_text"]
-                _, flagged = checks.decide(failed, REREAD_CAP, REREAD_CAP)
+                # review #4: only the fields the person fixed lose their quote failure; the others stay flagged
+                quote_fields = [n for n in parsed.problems.get("quotes", []) if fields[n]["quote"] != FIXED_AT_GATE2]
+                if not quote_fields:
+                    failed = [f for f in failed if f != "1_quote_not_in_text"]
+                _, flagged = checks.decide(failed, REREAD_CAP, REREAD_CAP, quote_fields)
                 self._step("recheck_after_fix", failed=failed)
                 continue
             break
