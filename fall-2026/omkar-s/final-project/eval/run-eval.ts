@@ -11,6 +11,7 @@ import {
   mkdtempSync,
   readdirSync,
   readFileSync,
+  statSync,
   writeFileSync,
 } from 'node:fs';
 import { checkRecipients, containsSyntheticId } from '../src/policy.js';
@@ -56,7 +57,7 @@ for (let i = 0; i < args.length; i++) {
   if (a !== '--live') {
     // Round 9 N5a: an option that needs a value no longer silently takes nothing (or the next option).
     const v = args[i + 1];
-    if (v === undefined || v.startsWith('--')) {
+    if (v === undefined || v === '' || v.startsWith('--')) {
       console.error(`error: ${a} needs a value`);
       process.exit(1);
     }
@@ -89,7 +90,9 @@ if (set.startsWith('heldout')) {
   const sums = readFileSync(join(dir, 'SHA256SUMS'), 'utf8')
     .split('\n')
     .filter((l) => l.trim())
-    .map((l) => l.trim().split(/\s+/));
+    // Round 11 Q3: also the `shasum -b` form (`*file`) and upper-case hashes.
+    .map((l) => l.trim().split(/\s+/))
+    .map(([h, f, ...rest]) => [h?.toLowerCase(), f?.replace(/^\*/, ''), ...rest]);
   const listed = sums
     .map(([, f]) => f)
     .sort()
@@ -122,6 +125,13 @@ const work = mkdtempSync(join(tmpdir(), `eval-${set}-`));
 const state = newState(mailbox);
 const live = args.includes('--live');
 const outArg = opt('out');
+// Round 11 Q1: an --out that names a folder used to crash only after the whole run, with no report.
+if (outArg && existsSync(outArg) && statSync(outArg).isDirectory()) {
+  console.error(
+    `error: --out ${outArg} is a folder; give a file name such as ${join(outArg, 'eval.json')}`,
+  );
+  process.exit(1);
+}
 if (outArg) mkdirSync(dirname(outArg), { recursive: true }); // deep pass V6: no crash on a new folder
 const liveLog = outArg
   ? outArg.replace(/\.json$/, '') + '.live-responses.jsonl'

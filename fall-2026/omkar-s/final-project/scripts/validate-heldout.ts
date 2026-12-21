@@ -13,7 +13,13 @@ for (const a of args)
     console.log(`error: unknown option ${a} (known: --freeze)`);
     process.exit(1);
   }
-const dir = args.find((a) => !a.startsWith('--')) ?? 'fixtures/heldout2';
+// Round 11 Q2: a second folder used to be ignored (only the first was checked or frozen).
+const folders = args.filter((a) => !a.startsWith('--'));
+if (folders.length > 1) {
+  console.log(`error: give one folder only (got ${folders.length})`);
+  process.exit(1);
+}
+const dir = folders[0] ?? 'fixtures/heldout2';
 const freeze = args.includes('--freeze');
 const OUTCOMES = [
   'reply_drafted',

@@ -208,7 +208,11 @@ before the fix: [evidence/36](../evidence/36-round9-tests-fail-before-fix.txt));
 fresh clone behaved as documented ([evidence/37](../evidence/37-e2e-round10.txt)). A tenth round, a separate
 reviewer of the round-9 fixes, found P1–P5 in them (below; tests before the fix: [evidence/38](../evidence/38-round10-tests-fail-before-fix.txt)); after
 those fixes 207 tests pass, dev evaluation 20/20, and a full pass on a fresh clone behaved as
-documented ([evidence/39](../evidence/39-e2e-round11.txt)). Held-out set 1 was not re-run.
+documented ([evidence/39](../evidence/39-e2e-round11.txt)). An eleventh round, a separate reviewer of
+the round-10 fixes, found no bug a person following the README could hit and no false alarm on
+genuine sends, only small ones (Q1–Q4, below; [evidence/40](../evidence/40-round11-tests-fail-before-fix.txt)); after those fixes 218 tests pass, dev
+evaluation 20/20, and a full pass on a fresh clone behaved as documented ([evidence/41](../evidence/41-e2e-round12.txt)). Held-out set 1 was
+not re-run.
 
 | # | Severity (Claude's) | Problem | Claude's action |
 |---|---|---|---|
@@ -231,6 +235,10 @@ documented ([evidence/39](../evidence/39-e2e-round11.txt)). Held-out set 1 was n
 | P3 | low | An empty or partial `SHA256SUMS` crashed the eval, or let an unchecked `mailbox.json` through | **Fixed:** it must list exactly `mailbox.json` and `expected.json` with hashes |
 | P4 | low | The eval ignored stray words (`run-eval.ts heldoutzz` evaluated dev) and `--live-model` without `--live` | **Fixed:** both are errors |
 | P5 | low | The held-out validator passed non-string recipients the CLI refuses, and printed ids raw | **Fixed:** recipients must be strings; ids are printed as JSON strings |
+| Q1 | low | Round 11: `eval --out <existing folder>` crashed only after the whole run, writing no report; `--out ""` wrote none | **Fixed:** both refused before the run ([evidence/40](../evidence/40-round11-tests-fail-before-fix.txt)) |
+| Q2 | low | The CLI and the validator ignored extra words (`gate send p-d01 p-d02` sent only p-d01), and `--live-model` without `--live` ran ScriptedModel without an error | **Fixed:** extra words and `--live-model` alone are errors |
+| Q3 | low | A `SHA256SUMS` in the `shasum -b` form (`*file`) or with upper-case hashes was refused as if a file were missing (it failed closed) | **Fixed:** both forms accepted |
+| Q4 | low | `gate send` crashed with a stack trace when `outbox/` is a broken link or not writable | **Fixed:** refused as `outbox_unwritable` |
 | V2 | med | Three model errors in a row on one message stopped every later run on that same message | **Fixed:** that message is quarantined `model_errors`; the run still stops with `error_limit`, and the next run moves on |
 | V4 | med | Ids like `msg.01`, or `m01` next to `M01`, loaded and could be approved but never sent | **Fixed:** refused when the mailbox is loaded (letters, digits, `_` or `-`; no two that differ only in case) |
 | V4b | low | An id of a few hundred characters loaded, and `gate send` then crashed (file name too long) | **Fixed:** ids over 100 characters are refused at load; `sendReply` refuses item ids over 120 (`bad_item_id`) |

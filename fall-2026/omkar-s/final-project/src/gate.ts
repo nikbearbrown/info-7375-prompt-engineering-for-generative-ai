@@ -117,7 +117,12 @@ export function sendReply(
   // Round 10 P2: an outbox/ that is a file is a refusal, not a crash.
   if (existsSync(opts.outboxDir) && !statSync(opts.outboxDir).isDirectory())
     return { ok: false, refusal: 'outbox_not_folder' };
-  mkdirSync(opts.outboxDir, { recursive: true });
+  // Round 11 Q4: a broken link or a folder without write permission is a refusal, not a crash.
+  try {
+    mkdirSync(opts.outboxDir, { recursive: true });
+  } catch {
+    return { ok: false, refusal: 'outbox_unwritable' };
+  }
   const file = join(opts.outboxDir, `${itemId}.json`);
   // Audit F5: never overwrite; if the file exists (e.g. state was wiped), refuse instead.
   if (existsSync(file)) return { ok: false, refusal: 'outbox_exists' };
@@ -141,8 +146,10 @@ export function sendReply(
       { flag: 'wx' },
     );
   } catch (e) {
-    if ((e as NodeJS.ErrnoException).code === 'EEXIST')
-      return { ok: false, refusal: 'outbox_exists' };
+    const code = (e as NodeJS.ErrnoException).code;
+    if (code === 'EEXIST') return { ok: false, refusal: 'outbox_exists' };
+    if (code === 'EACCES' || code === 'EPERM' || code === 'ENOENT' || code === 'ENOTDIR')
+      return { ok: false, refusal: 'outbox_unwritable' };
     throw e;
   }
   state.sentIds.push(itemId);

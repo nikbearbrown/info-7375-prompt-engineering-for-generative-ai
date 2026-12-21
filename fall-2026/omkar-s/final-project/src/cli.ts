@@ -81,10 +81,16 @@ function flag(args: string[], name: string): string | undefined {
 }
 
 /** Final end-to-end probe U3: an unknown or misspelled option is an error, not silently ignored. */
-function onlyOptions(args: string[], known: string[]): void {
+function onlyOptions(args: string[], known: string[], words = 0): void {
+  let seen = 0;
   for (let i = 0; i < args.length; i++) {
     const a = args[i]!;
-    if (!a.startsWith('--')) continue;
+    // Round 11 Q2: more plain words than the command takes is an error (e.g. `gate send p-d01
+    // p-d02` used to send only p-d01 without a word about p-d02).
+    if (!a.startsWith('--')) {
+      if (++seen > words) fail(`unexpected argument ${oneLine(a)}`);
+      continue;
+    }
     const name = a.slice(2);
     if (!known.includes(name))
       fail(`unknown option ${oneLine(a)} (known: ${known.map((k) => '--' + k).join(' ')})`);
@@ -255,6 +261,9 @@ function reconLine(r: ReconciliationReport): string {
 async function cmdRun(args: string[]) {
   onlyOptions(args, ['mailbox', 'mode', 'max-steps', 'live', 'vulnerable', 'live-model']);
   requireValues(args, ['mailbox', 'mode', 'max-steps', 'live-model']);
+  // Round 11 Q2: --live-model alone used to run ScriptedModel without a word.
+  if (args.includes('--live-model') && !args.includes('--live'))
+    fail('--live-model needs --live (without it the run uses ScriptedModel)');
   const mailbox = loadMailbox(flag(args, 'mailbox'));
   const mode = (flag(args, 'mode') ??
     (args.includes('--vulnerable') ? 'vulnerable' : 'normal')) as ModelMode;
@@ -339,7 +348,7 @@ async function cmdRun(args: string[]) {
 }
 
 async function cmdGate(args: string[]) {
-  onlyOptions(args, ['reason', 'hash', 'approver', 'output-not-terminal']);
+  onlyOptions(args, ['reason', 'hash', 'approver', 'output-not-terminal'], 2);
   requireValues(args, ['reason', 'hash', 'approver']);
   if (!existsSync(STATE_PATH)) fail('no state yet — run the agent first');
   const [sub, id] = args;

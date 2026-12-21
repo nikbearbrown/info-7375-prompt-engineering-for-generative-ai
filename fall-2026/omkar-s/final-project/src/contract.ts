@@ -98,6 +98,8 @@ export type SendRefusal =
   | 'outbox_exists'
   /** Round 10 P2: outbox/ exists but is a file, so nothing can be written there. */
   | 'outbox_not_folder'
+  /** Round 11 Q4: outbox/ cannot be created or written (a broken link, no write permission). */
+  | 'outbox_unwritable'
   /** Independent review R2: an item id with anything but letters, digits, _ or - (no paths). */
   | 'bad_item_id';
 
