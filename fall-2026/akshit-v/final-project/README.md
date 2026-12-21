@@ -219,4 +219,14 @@ claude mcp add sponsorscout -- python -m sponsorscout.mcp_server
 
 ## Demo recording
 
-Recorded after this README was drafted; the link, filename and SHA-256 are added here before submission.
+Narrated by Akshit Verma, recorded on 2026-12-20. The MP4 is kept out of git.
+
+| | |
+|---|---|
+| Link | https://drive.google.com/file/d/1DX9f_XSVA-_4oCMMP066cmTQQ8xuNO81/view?usp=drive_link |
+| Filename | `SponsorScout_Demo.mp4` |
+| Length | 4:59.7 |
+| Size | 144,723,091 bytes |
+| SHA-256 | `8fc558d87ff1d7294197c546c0efdc840f46f723e9ff227812bded52da1971f5` |
+
+To check a downloaded copy: `Get-FileHash SponsorScout_Demo.mp4` (PowerShell) or `shasum -a 256 SponsorScout_Demo.mp4` (macOS).
