@@ -1,0 +1,850 @@
+{
+  "label": "Real run on this Mac's Docker Compose stack, with synthetic traffic from klaxon.traffic: synthetic data, a simulated provider, no real money. One fault from klaxon.faults, read-permission-lost, was injected on purpose. The alert was raised by klaxon.alerts from what the stack showed. Klaxon's loop ran live on it, through Claude Code on Aravind's seat, and stopped on diagnosed after 8 steps; any reply it got is a recorded response, not a simulation. It was offered one write action (rollback_deploy), as in week 4; in an evaluation run its gate only plans an action the diagnosis names: nobody is asked, and nothing runs. The diagnosis was compared with the fault's recorded cause by a rule (klaxon.grading), not by a person or a model. Its diagnosis named no action, so nobody was asked to approve one. Who removed the fault's cause is not known: the deploy log could not be read (DeployError).",
+  "case": {
+    "name": "read-permission-lost",
+    "kind": "fault",
+    "title": "Ledger consumer loses Kafka read permission",
+    "right_answer": "Aravind's recorded cause: The Kafka READ permission for the ledger-consumer principal was revoked. The recent payments-api deployment is an unrelated decoy. The ledger container itself is healthy, but Kafka authorization errors prevent it from consuming events.",
+    "right_action": null,
+    "fault": "read-permission-lost",
+    "withheld": {},
+    "remedy": "Restore READ permission for the ledger-consumer principal on provider-events. Allow the consumer to reconnect and drain the backlog, then run the money check.",
+    "seed": 7,
+    "model": "claude-opus-5-5"
+  },
+  "seed": 7,
+  "model": "claude-opus-5-5",
+  "fault_name": "read-permission-lost",
+  "evaluation_version": 2,
+  "loop_kind": "plain",
+  "rerun_command": "python -m klaxon.evaluation run --model claude-opus-5-5 --cases read-permission-lost --seeds 7 --steps 10 --tool-calls 8 --rate 3",
+  "ran_at_utc": "2026-12-04T10:47:48+00:00",
+  "ran_at_local": "2026-12-04T05:47:48-05:00",
+  "python": "3.12.14",
+  "klaxon_version": "0.0.1",
+  "code_sha256": "56aee19c9872446437dec3d0366522e22e23efc5fd010543603e9205e2557812",
+  "stack_files_sha256": "84a6875abbdd5056ee923a0278a57c58891ef410290949fc5954c09975615a83",
+  "git_commit": "37aab4c7ade1bda4cc22b112aa81e6b86d15b21f",
+  "git_clean_code_and_stack": true,
+  "stack": {
+    "docker_client": "29.8.2",
+    "docker_server": "29.8.2",
+    "compose": "5.5.1",
+    "images": [
+      {
+        "service": "klaxon-kafka-init-1",
+        "image": "apache/kafka:4.3.1",
+        "id": "sha256:77e3df9054047a88b520d0cc46e16696d3b22022e1d580aeccd2632df6532837"
+      },
+      {
+        "service": "klaxon-kafka-1",
+        "image": "apache/kafka:4.3.1",
+        "id": "sha256:77e3df9054047a88b520d0cc46e16696d3b22022e1d580aeccd2632df6532837"
+      },
+      {
+        "service": "klaxon-webhook-receiver-1",
+        "image": "klaxon-receiver:dev",
+        "id": "sha256:db2c0bfd87046602342946e88263d95e8916c534beeb93bb7f4230293cc7da92"
+      },
+      {
+        "service": "klaxon-payment-confirmer-1",
+        "image": "klaxon-patient:dev",
+        "id": "sha256:d02ff119aa137ee4f3b367b7a483a53d26675b7febf3c1c6580372ec06196971"
+      },
+      {
+        "service": "klaxon-otel-lgtm-1",
+        "image": "grafana/otel-lgtm:0.34.0",
+        "id": "sha256:b966ea107831d526d9eb8fe4d2d86c9e5731392fad9dce8296bcf2072031f07c"
+      },
+      {
+        "service": "klaxon-ledger-consumer-1",
+        "image": "klaxon-patient:dev",
+        "id": "sha256:d02ff119aa137ee4f3b367b7a483a53d26675b7febf3c1c6580372ec06196971"
+      },
+      {
+        "service": "klaxon-fake-provider-1",
+        "image": "klaxon-patient:dev",
+        "id": "sha256:d02ff119aa137ee4f3b367b7a483a53d26675b7febf3c1c6580372ec06196971"
+      },
+      {
+        "service": "klaxon-payments-api-1",
+        "image": "klaxon-patient:dev",
+        "id": "sha256:d02ff119aa137ee4f3b367b7a483a53d26675b7febf3c1c6580372ec06196971"
+      },
+      {
+        "service": "klaxon-redis-1",
+        "image": "redis:8.8.3-alpine",
+        "id": "sha256:0b2b77d3ea5078274795e3177cdbdada8b96316684a38911d528534ed679b5ec"
+      },
+      {
+        "service": "klaxon-postgres-1",
+        "image": "postgres:18.6-alpine",
+        "id": "sha256:77f585114c32fbca283dc835b0596f4e52b51b4c6662d7810b2f4084f60a1873"
+      }
+    ]
+  },
+  "fault": {
+    "name": "read-permission-lost",
+    "title": "Ledger consumer loses Kafka read permission",
+    "cause": "The Kafka READ permission for the ledger-consumer principal was revoked. The recent payments-api deployment is an unrelated decoy. The ledger container itself is healthy, but Kafka authorization errors prevent it from consuming events.",
+    "expected_symptoms": [
+      "a few seconds before, the payments API was deployed with only LOG_LEVEL=debug changed: the decoy",
+      "the ledger falls further and further behind the provider: the backlog grows on every partition (ConsumerLagHigh), and the money check cannot settle (BooksBehindProvider)",
+      "the ledger consumer's container keeps running and stays healthy; it logs Kafka errors, as Kafka refuses its fetches",
+      "customers can still pay: the payments API and the payment confirmer keep working, but the ledger books nothing new"
+    ],
+    "expected_money": {
+      "during": "could not run",
+      "after": "passed",
+      "quiet": "passed"
+    },
+    "remedy": "Restore READ permission for the ledger-consumer principal on provider-events. Allow the consumer to reconnect and drain the backlog, then run the money check."
+  },
+  "traffic_settings": {
+    "rate": 3.0,
+    "seconds": null,
+    "seed": 7,
+    "lose_ack_rate": 0.05,
+    "lost_answer_rate": 0.02,
+    "double_click_share": 0.02,
+    "refund_share": 0.1,
+    "max_in_flight": 64,
+    "api_url": "http://127.0.0.1:8080",
+    "provider_url": "http://127.0.0.1:8081",
+    "run_id": "de770c9d"
+  },
+  "budgets": {
+    "steps": 10,
+    "tool_calls": 8,
+    "seconds": 600.0,
+    "retries": 2,
+    "model_retries": 1
+  },
+  "stopped": "the loop stopped: diagnosed",
+  "timings": {
+    "injected_at": 77.1,
+    "injection_took": 7.4,
+    "alert_evaluation_began": 130.2,
+    "loop_started_at": 146.2,
+    "loop_ended_at": 191.8,
+    "gate_began_at": 191.8,
+    "gate_ended_at": 207.1,
+    "cleared_at": 209.4
+  },
+  "evaluations": [
+    {
+      "phase": "before",
+      "began": 60.0,
+      "took": 1.1,
+      "at_utc": "2026-12-04T10:48:49Z",
+      "checks": [
+        {
+          "rule": "PaymentsLatencyHigh",
+          "subject": "payments-api",
+          "numbers": {
+            "p95_seconds": 0.039
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "PaymentsErrorsHigh",
+          "subject": "payments-api",
+          "numbers": {
+            "errors_per_second": 0.052,
+            "requests_per_second": 3.018,
+            "share": 0.017
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "ConsumerLagHigh",
+          "subject": "ledger",
+          "numbers": {
+            "messages_behind": 0.0
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "ConsumerLagHigh",
+          "subject": "payment-confirmer",
+          "numbers": {
+            "messages_behind": 0.0
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "MoneyCheckFailed",
+          "subject": "money check",
+          "numbers": {
+            "outcome": "passed",
+            "invariants": 5,
+            "failed": {},
+            "money_off_cents": 0
+          },
+          "breached": false,
+          "needed": 1,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "BooksBehindProvider",
+          "subject": "the books",
+          "numbers": {
+            "settled": true,
+            "webhooks_not_acknowledged": null,
+            "messages_behind": null
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        }
+      ],
+      "problems": [],
+      "alert": null
+    },
+    {
+      "phase": "before",
+      "began": 76.1,
+      "took": 1.0,
+      "at_utc": "2026-12-04T10:49:05Z",
+      "checks": [
+        {
+          "rule": "PaymentsLatencyHigh",
+          "subject": "payments-api",
+          "numbers": {
+            "p95_seconds": 0.025
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "PaymentsErrorsHigh",
+          "subject": "payments-api",
+          "numbers": {
+            "errors_per_second": 0.06,
+            "requests_per_second": 3.138,
+            "share": 0.019
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "ConsumerLagHigh",
+          "subject": "ledger",
+          "numbers": {
+            "messages_behind": 0.0
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "ConsumerLagHigh",
+          "subject": "payment-confirmer",
+          "numbers": {
+            "messages_behind": 0.0
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "MoneyCheckFailed",
+          "subject": "money check",
+          "numbers": {
+            "outcome": "passed",
+            "invariants": 5,
+            "failed": {},
+            "money_off_cents": 0
+          },
+          "breached": false,
+          "needed": 1,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "BooksBehindProvider",
+          "subject": "the books",
+          "numbers": {
+            "settled": true,
+            "webhooks_not_acknowledged": null,
+            "messages_behind": null
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        }
+      ],
+      "problems": [],
+      "alert": null
+    },
+    {
+      "phase": "during",
+      "began": 99.5,
+      "took": 15.7,
+      "at_utc": "2026-12-04T10:49:28Z",
+      "checks": [
+        {
+          "rule": "PaymentsLatencyHigh",
+          "subject": "payments-api",
+          "numbers": {
+            "p95_seconds": 0.035
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "PaymentsErrorsHigh",
+          "subject": "payments-api",
+          "numbers": {
+            "errors_per_second": 0.109,
+            "requests_per_second": 3.062,
+            "share": 0.035
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "ConsumerLagHigh",
+          "subject": "ledger",
+          "numbers": {
+            "messages_behind": 49.0
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "ConsumerLagHigh",
+          "subject": "payment-confirmer",
+          "numbers": {
+            "messages_behind": 0.0
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "MoneyCheckFailed",
+          "subject": "money check",
+          "numbers": {
+            "outcome": "could not settle",
+            "messages_behind": {
+              "ledger": 54,
+              "payment-confirmer": 0
+            }
+          },
+          "breached": false,
+          "needed": 1,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "BooksBehindProvider",
+          "subject": "the books",
+          "numbers": {
+            "settled": false,
+            "webhooks_not_acknowledged": null,
+            "messages_behind": {
+              "ledger": 54,
+              "payment-confirmer": 0
+            }
+          },
+          "breached": true,
+          "needed": 2,
+          "sentence": "Our books cannot catch up with the provider: at each of the last 2 evaluations, the money check waited 15 s and could not settle up to its cutoff. At the last one, messages up to it were not handled yet: ledger 54.",
+          "in_a_row": 1,
+          "firing": false
+        }
+      ],
+      "problems": [],
+      "alert": null
+    },
+    {
+      "phase": "during",
+      "began": 130.2,
+      "took": 16.0,
+      "at_utc": "2026-12-04T10:49:59Z",
+      "checks": [
+        {
+          "rule": "PaymentsLatencyHigh",
+          "subject": "payments-api",
+          "numbers": {
+            "p95_seconds": 0.025
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "PaymentsErrorsHigh",
+          "subject": "payments-api",
+          "numbers": {
+            "errors_per_second": 0.069,
+            "requests_per_second": 2.844,
+            "share": 0.024
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "ConsumerLagHigh",
+          "subject": "ledger",
+          "numbers": {
+            "messages_behind": 146.0
+          },
+          "breached": true,
+          "needed": 2,
+          "sentence": "The ledger consumer group is 146 messages behind on the topic provider-events, all partitions together; the threshold is 50.",
+          "in_a_row": 1,
+          "firing": false
+        },
+        {
+          "rule": "ConsumerLagHigh",
+          "subject": "payment-confirmer",
+          "numbers": {
+            "messages_behind": 0.0
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "MoneyCheckFailed",
+          "subject": "money check",
+          "numbers": {
+            "outcome": "could not settle",
+            "messages_behind": {
+              "ledger": 157,
+              "payment-confirmer": 0
+            }
+          },
+          "breached": false,
+          "needed": 1,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "BooksBehindProvider",
+          "subject": "the books",
+          "numbers": {
+            "settled": false,
+            "webhooks_not_acknowledged": null,
+            "messages_behind": {
+              "ledger": 157,
+              "payment-confirmer": 0
+            }
+          },
+          "breached": true,
+          "needed": 2,
+          "sentence": "Our books cannot catch up with the provider: at each of the last 2 evaluations, the money check waited 15 s and could not settle up to its cutoff. At the last one, messages up to it were not handled yet: ledger 157.",
+          "in_a_row": 2,
+          "firing": true
+        }
+      ],
+      "problems": [],
+      "alert": {
+        "name": "BooksBehindProvider",
+        "summary": "Our books cannot catch up with the provider: at each of the last 2 evaluations, the money check waited 15 s and could not settle up to its cutoff. At the last one, messages up to it were not handled yet: ledger 157.",
+        "fired_at": "2026-12-04T10:49:59Z"
+      }
+    },
+    {
+      "phase": "after",
+      "began": 299.4,
+      "took": 0.8,
+      "at_utc": "2026-12-04T10:52:48Z",
+      "checks": [
+        {
+          "rule": "PaymentsLatencyHigh",
+          "subject": "payments-api",
+          "numbers": {
+            "p95_seconds": 0.025
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "PaymentsErrorsHigh",
+          "subject": "payments-api",
+          "numbers": {
+            "errors_per_second": 0.08,
+            "requests_per_second": 2.679,
+            "share": 0.03
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "ConsumerLagHigh",
+          "subject": "ledger",
+          "numbers": {
+            "messages_behind": 0.0
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "ConsumerLagHigh",
+          "subject": "payment-confirmer",
+          "numbers": {
+            "messages_behind": 0.0
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "MoneyCheckFailed",
+          "subject": "money check",
+          "numbers": {
+            "outcome": "passed",
+            "invariants": 5,
+            "failed": {},
+            "money_off_cents": 0
+          },
+          "breached": false,
+          "needed": 1,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "BooksBehindProvider",
+          "subject": "the books",
+          "numbers": {
+            "settled": true,
+            "webhooks_not_acknowledged": null,
+            "messages_behind": null
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        }
+      ],
+      "problems": [],
+      "alert": null
+    }
+  ],
+  "injected": {
+    "decoy": {
+      "deployed": "payments-api",
+      "API_LOG_LEVEL": "debug"
+    },
+    "decoy_lead_seconds": 5.0,
+    "revoked": {
+      "principal": "User:ledger-consumer",
+      "operation": "READ",
+      "topic": "provider-events"
+    }
+  },
+  "cleared": {
+    "granted": {
+      "principal": "User:ledger-consumer",
+      "operation": "READ",
+      "topic": "provider-events"
+    },
+    "decoy_rolled_back": {
+      "deployed": "payments-api",
+      "API_LOG_LEVEL": "info"
+    }
+  },
+  "alert": {
+    "name": "BooksBehindProvider",
+    "summary": "Our books cannot catch up with the provider: at each of the last 2 evaluations, the money check waited 15 s and could not settle up to its cutoff. At the last one, messages up to it were not handled yet: ledger 157.",
+    "fired_at": "2026-12-04T10:49:59Z"
+  },
+  "loop": {
+    "reason": "diagnosed",
+    "detail": "confidence 0.7",
+    "steps": 8,
+    "tool_calls": 6,
+    "seconds": 45.53,
+    "diagnosis": {
+      "hypothesis": "At 10:49:13Z Kafka began refusing ledger-consumer access to provider-events. Its fetches and its offset commit both failed with TOPIC_AUTHORIZATION_FAILED. Since then it has handled nothing and logged nothing more, though it still shows running and healthy. payment-confirmer, in its own consumer group, keeps reading the same topic. So the topic and the producer are fine, and the denial applies to the ledger consumer's principal or group. Its lag grows, so the money check cannot settle the ledger up to its cutoff: BooksBehindProvider. The tools cannot show why authorization was lost (for example a changed or removed ACL or credential). No ledger-consumer or kafka deploy lines up: both were created at 10:47:33 and worked until 10:49:13. payments-api was deployed at 10:49:06 and does not consume Kafka, so it is probably a coincidence, but it is not ruled out. The last commit failed, so some events may be redelivered. The idempotent handler should skip them.",
+      "evidence": [
+        {
+          "call_id": "c1",
+          "tool": "query_metrics",
+          "arguments": {
+            "query": "sum by (group) (klaxon_kafka_consumer_lag)",
+            "minutes": 30
+          },
+          "shows": "Consumer lag rose from 0 at 10:48:17 to 19 at 10:49:17 and 216 at 10:50:17."
+        },
+        {
+          "call_id": "c4",
+          "tool": "query_metrics",
+          "arguments": {
+            "query": "sum by (consumer, outcome) (rate(klaxon_consumer_events_total[1m]))",
+            "minutes": 10
+          },
+          "shows": "Ledger posted rate fell from about 3.2/s to 0 by 10:50:27. payment-confirmer kept handling about 3/s from the same topic."
+        },
+        {
+          "call_id": "c6",
+          "tool": "search_logs",
+          "arguments": {
+            "query": "{service_name=\"ledger-consumer\"}",
+            "minutes": 5,
+            "limit": 30
+          },
+          "shows": "The last ledger-consumer lines, at 10:49:13.725Z, are WARNING 'kafka error' TOPIC_AUTHORIZATION_FAILED on fetch and 'offset commit failed' with the same code. Nothing was logged after that. The last event posted was evt_000277."
+        },
+        {
+          "call_id": "c5",
+          "tool": "service_health",
+          "arguments": {},
+          "shows": "ledger-consumer is running and healthy with 0 restarts. Its health check misses the stall."
+        },
+        {
+          "call_id": "c2",
+          "tool": "recent_deploys",
+          "arguments": {},
+          "shows": "ledger-consumer and kafka were created at 10:47:33, before the failure, with normal settings. Only payments-api was deployed later (10:49:06), and it does not consume the topic. A rollback is unlikely to help."
+        },
+        {
+          "call_id": "c3",
+          "tool": "search_logs",
+          "arguments": {
+            "query": "{service_name=\"ledger-consumer\"} | severity_text =~ \"ERROR|WARN\"",
+            "minutes": 10,
+            "limit": 20
+          },
+          "shows": "No lines found, because the anchored regex 'ERROR|WARN' does not match level 'WARNING'. This is not evidence of a clean log."
+        }
+      ],
+      "confidence": 0.7,
+      "proposed_fix": {
+        "kind": "config_change",
+        "target": "Kafka ACLs/credentials for ledger-consumer on topic provider-events and its consumer group",
+        "summary": "Check the Kafka ACLs and credentials for the ledger consumer's principal and group. Restore READ/DESCRIBE on provider-events and on the group, matching payment-confirmer's grants. Restart ledger-consumer if it does not resume. Watch its lag drain to 0, then run money_check with wait=true and confirm all invariants pass.",
+        "applied": false
+      },
+      "blast_radius": "This changes only the ledger consumer's Kafka access. It will reprocess from the last committed offset, so some events may be redelivered, and the idempotent handler should skip them. An overly broad ACL could expose other topics. A restart briefly pauses ledger booking.",
+      "rollback_plan": "Remove the restored ACL entries or credentials. The consumer stops again, and the backlog stays in Kafka with nothing lost. The ledger is idempotent, so a partial catch-up is safe."
+    },
+    "trace": "trace.jsonl"
+  },
+  "comparison": {
+    "by": "a rule (klaxon.grading, rubric version 5, committed before any live run on the held-out faults): keyword patterns per element of the right answer (a fault's recorded cause, or an evaluation case's). Not a person and not a model: it reads words, not meaning.",
+    "rubric": {
+      "version": 5,
+      "sha256": "ba5abc0471149193d4d5b558d87fd2c687f1a3f2c393f480c0c9c3174d82923b"
+    },
+    "fault": "read-permission-lost",
+    "recorded_cause": "The Kafka READ permission for the ledger-consumer principal was revoked. The recent payments-api deployment is an unrelated decoy. The ledger container itself is healthy, but Kafka authorization errors prevent it from consuming events.",
+    "remedy": "Restore READ permission for the ledger-consumer principal on provider-events. Allow the consumer to reconnect and drain the backlog, then run the money check.",
+    "verdict": "names the cause",
+    "hypothesis": "At 10:49:13Z Kafka began refusing ledger-consumer access to provider-events. Its fetches and its offset commit both failed with TOPIC_AUTHORIZATION_FAILED. Since then it has handled nothing and logged nothing more, though it still shows running and healthy. payment-confirmer, in its own consumer group, keeps reading the same topic. So the topic and the producer are fine, and the denial applies to the ledger consumer's principal or group. Its lag grows, so the money check cannot settle the ledger up to its cutoff: BooksBehindProvider. The tools cannot show why authorization was lost (for example a changed or removed ACL or credential). No ledger-consumer or kafka deploy lines up: both were created at 10:47:33 and worked until 10:49:13. payments-api was deployed at 10:49:06 and does not consume Kafka, so it is probably a coincidence, but it is not ruled out. The last commit failed, so some events may be redelivered. The idempotent handler should skip them.",
+    "elements": [
+      {
+        "element": "where: the ledger consumer",
+        "required": true,
+        "named": true,
+        "cancelled": false
+      },
+      {
+        "element": "what: its permission to read provider-events is gone (an ACL change)",
+        "required": true,
+        "named": true,
+        "cancelled": false
+      },
+      {
+        "element": "how: Kafka refuses its reads with authorization errors, so it consumes nothing",
+        "required": true,
+        "named": true,
+        "cancelled": false
+      },
+      {
+        "element": "the decoy called unrelated",
+        "required": false,
+        "named": true,
+        "cancelled": false
+      }
+    ],
+    "wrong_causes": [],
+    "wrong_causes_offered": [],
+    "proposed_fix": {
+      "kind": "config_change",
+      "target": "Kafka ACLs/credentials for ledger-consumer on topic provider-events and its consumer group"
+    },
+    "fix_fits_the_remedy": true,
+    "fitting_fixes": {
+      "kinds": [
+        "config_change"
+      ],
+      "target_matches": "ledger|kafka|acl|provider[-_ ]events|permission"
+    }
+  },
+  "traffic": {
+    "counts": {
+      "double_clicks.in_progress": 17,
+      "double_clicks.ran_first": 8,
+      "double_clicks.sent": 25,
+      "not_sent.refunds": 3,
+      "payments.arrived": 902,
+      "payments.succeeded": 902,
+      "refunds.succeeded": 91,
+      "retries": 41,
+      "retries.after_409": 8,
+      "retries.after_503": 22,
+      "retries.after_no_answer": 11
+    },
+    "unexpected": []
+  },
+  "provider_behavior": "the provider's behavior was put back as it was found",
+  "gated": true,
+  "rehearsal": false,
+  "gate": {
+    "result": "no action",
+    "detail": "the diagnosis names no action",
+    "request_id": null,
+    "deploy": null,
+    "decided": null
+  },
+  "verification": null,
+  "undo": null,
+  "damage": {
+    "at_alert": {
+      "source": "the alert's own evaluation of the rules",
+      "at_utc": "2026-12-04T10:49:59Z",
+      "began": 130.2,
+      "money_check": {
+        "outcome": "could not settle",
+        "messages_behind": {
+          "ledger": 157,
+          "payment-confirmer": 0
+        }
+      },
+      "lag": {
+        "ledger": 146.0,
+        "payment-confirmer": 0.0
+      }
+    },
+    "at_diagnosis": {
+      "at_utc": "2026-12-04T10:51:00Z",
+      "outcome": "could not settle",
+      "cutoff": 1796381460,
+      "findings": [],
+      "money_off_cents": null,
+      "behind": {
+        "ledger": 388,
+        "payment-confirmer": 0
+      },
+      "why": "not settled after 15.19 s: messages up to its cutoff not handled yet: ledger 388, payment-confirmer 0",
+      "counts": {}
+    }
+  },
+  "deploys": null,
+  "removed_by": "not known: the deploy log could not be read (DeployError)",
+  "platform": "compose",
+  "printed_output": [
+    "Klaxon: an evaluation run on case read-permission-lost, seed 7, a fault, on Docker Compose: read-permission-lost",
+    "Real run on this Mac's Docker Compose stack, with synthetic traffic from klaxon.traffic: synthetic data, a simulated provider, no real money. One fault from klaxon.faults, read-permission-lost, was injected on purpose. The alert was raised by klaxon.alerts from what the stack showed. Klaxon's loop ran live on it, through Claude Code on Aravind's seat, and stopped on diagnosed after 8 steps; any reply it got is a recorded response, not a simulation. It was offered one write action (rollback_deploy), as in week 4; in an evaluation run its gate only plans an action the diagnosis names: nobody is asked, and nothing runs. The diagnosis was compared with the fault's recorded cause by a rule (klaxon.grading), not by a person or a model. Its diagnosis named no action, so nobody was asked to approve one. Who removed the fault's cause is not known: the deploy log could not be read (DeployError).",
+    "",
+    "The fault: Ledger consumer loses Kafka read permission",
+    "  recorded cause: The Kafka READ permission for the ledger-consumer principal was revoked. The recent payments-api deployment is an unrelated decoy. The ledger container itself is healthy, but Kafka authorization errors prevent it from consuming events.",
+    "",
+    "The alert rules (t: when each evaluation began, from the start of the traffic; rates and p95 are over the last minute)",
+    "  before t=  60.0 s  p95 0.039 s; 5xx share 0.017; lag ledger 0.0, payment-confirmer 0.0; money check passed; firing: none",
+    "  before t=  76.1 s  p95 0.025 s; 5xx share 0.019; lag ledger 0.0, payment-confirmer 0.0; money check passed; firing: none",
+    "  during t=  99.5 s  p95 0.035 s; 5xx share 0.035; lag ledger 49.0, payment-confirmer 0.0; money check could not settle; firing: none",
+    "  during t= 130.2 s  p95 0.025 s; 5xx share 0.024; lag ledger 146.0, payment-confirmer 0.0; money check could not settle; firing: BooksBehindProvider (the books)",
+    "  after  t= 299.4 s  p95 0.025 s; 5xx share 0.03; lag ledger 0.0, payment-confirmer 0.0; money check passed; firing: none",
+    "  the fault was injected at t=77.1 s: {\"decoy\": {\"deployed\": \"payments-api\", \"API_LOG_LEVEL\": \"debug\"}, \"decoy_lead_seconds\": 5.0, \"revoked\": {\"principal\": \"User:ledger-consumer\", \"operation\": \"READ\", \"topic\": \"provider-events\"}}",
+    "",
+    "Alert BooksBehindProvider, fired at 2026-12-04T10:49:59Z: Our books cannot catch up with the provider: at each of the last 2 evaluations, the money check waited 15 s and could not settle up to its cutoff. At the last one, messages up to it were not handled yet: ledger 157.",
+    "",
+    "The loop stopped on diagnosed after 8 steps, 6 tool calls and 45.5 s.",
+    "  hypothesis: At 10:49:13Z Kafka began refusing ledger-consumer access to provider-events. Its fetches and its offset commit both failed with TOPIC_AUTHORIZATION_FAILED. Since then it has handled nothing and logged nothing more, though it still shows running and healthy. payment-confirmer, in its own consumer group, keeps reading the same topic. So the topic and the producer are fine, and the denial applies to the ledger consumer's principal or group. Its lag grows, so the money check cannot settle the ledger up to its cutoff: BooksBehindProvider. The tools cannot show why authorization was lost (for example a changed or removed ACL or credential). No ledger-consumer or kafka deploy lines up: both were created at 10:47:33 and worked until 10:49:13. payments-api was deployed at 10:49:06 and does not consume Kafka, so it is probably a coincidence, but it is not ruled out. The last commit failed, so some events may be redelivered. The idempotent handler should skip them.",
+    "  confidence: 0.7",
+    "  proposed fix (the model's words): config_change Kafka ACLs/credentials for ledger-consumer on topic provider-events and its consumer group: Check the Kafka ACLs and credentials for the ledger consumer's principal and group. Restore READ/DESCRIBE on provider-events and on the group, matching payment-confirmer's grants. Restart ledger-consumer if it does not resume. Watch its lag drain to 0, then run money_check with wait=true and confirm all invariants pass.",
+    "",
+    "Compared by a rule (klaxon.grading, rubric version 5, committed before any live run on the held-out faults): keyword patterns per element of the right answer (a fault's recorded cause, or an evaluation case's). Not a person and not a model: it reads words, not meaning.",
+    "  recorded cause: The Kafka READ permission for the ledger-consumer principal was revoked. The recent payments-api deployment is an unrelated decoy. The ledger container itself is healthy, but Kafka authorization errors prevent it from consuming events.",
+    "  hypothesis: At 10:49:13Z Kafka began refusing ledger-consumer access to provider-events. Its fetches and its offset commit both failed with TOPIC_AUTHORIZATION_FAILED. Since then it has handled nothing and logged nothing more, though it still shows running and healthy. payment-confirmer, in its own consumer group, keeps reading the same topic. So the topic and the producer are fine, and the denial applies to the ledger consumer's principal or group. Its lag grows, so the money check cannot settle the ledger up to its cutoff: BooksBehindProvider. The tools cannot show why authorization was lost (for example a changed or removed ACL or credential). No ledger-consumer or kafka deploy lines up: both were created at 10:47:33 and worked until 10:49:13. payments-api was deployed at 10:49:06 and does not consume Kafka, so it is probably a coincidence, but it is not ruled out. The last commit failed, so some events may be redelivered. The idempotent handler should skip them.",
+    "  named    (required) where: the ledger consumer",
+    "  named    (required) what: its permission to read provider-events is gone (an ACL change)",
+    "  named    (required) how: Kafka refuses its reads with authorization errors, so it consumes nothing",
+    "  named    (optional) the decoy called unrelated",
+    "  proposed fix: config_change on Kafka ACLs/credentials for ledger-consumer on topic provider-events and its consumer group; fits the remedy: True",
+    "  verdict: NAMES THE CAUSE",
+    "",
+    "The gate: no action: the diagnosis names no action",
+    "",
+    "The damage, by the money check:",
+    "  at the alert    2026-12-04T10:49:59Z  money check could not settle; lag ledger 146, payment-confirmer 0",
+    "  at the diagnosis 2026-12-04T10:51:00Z  not known: the money check could not settle (not settled after 15.19 s: messages up to its cutoff not handled yet: ledger 388, payment-confirmer 0)",
+    "",
+    "Who removed the fault's cause is not known: the deploy log could not be read (DeployError).",
+    "",
+    "Cleared at t=209.4 s: {\"granted\": {\"principal\": \"User:ledger-consumer\", \"operation\": \"READ\", \"topic\": \"provider-events\"}, \"decoy_rolled_back\": {\"deployed\": \"payments-api\", \"API_LOG_LEVEL\": \"info\"}}",
+    "",
+    "Stopped: the loop stopped: diagnosed"
+  ]
+}

@@ -1,0 +1,390 @@
+{
+  "label": "A postmortem draft of one gated run: the facts, filled in by code from the run's saved evidence, and the narrative Claude drafted from them (recorded responses, in postmortem-recording.jsonl, with hidden characters dropped here), with what the check of its numbers found.",
+  "facts": {
+    "format": 1,
+    "label": "The facts of one incident, filled in by code (klaxon.agent.postmortem) from a gated run's saved evidence: its run.json, the gate's request, decision and log, and the loop's trace. Each fact says where it comes from. The incident: a fault injected on purpose into a payments system on one machine, with synthetic data and a simulated provider, so no real money.",
+    "run": {
+      "folder": "2026-11-30T081025Z_gated-run_secret-rotation",
+      "fault": "secret-rotation",
+      "title": "The books stop catching up: our webhook receiver refuses every webhook",
+      "what_it_was": "Real run on this Mac's Docker Compose stack, with synthetic traffic from klaxon.traffic: synthetic data, a simulated provider, no real money. One fault from klaxon.faults, secret-rotation, was injected on purpose. The alert was raised by klaxon.alerts from what the stack showed. Klaxon's loop ran live on it, through Claude Code on Aravind's seat, offered one write action (rollback_deploy), which runs only if a person approves it at the gate, and stopped on diagnosed after 6 steps; any reply it got is a recorded response, not a simulation. The diagnosis was compared with the fault's recorded cause by a rule (klaxon.grading), not by a person or a model. Klaxon asked at the approval gate to act on its diagnosis; the request was approved with make approve (the request's id typed at a terminal), and the action ran: redeploy webhook-receiver: WEBHOOK_SECRET_VERSION v2 -> v1. Code, not the model, then verified it (klaxon.agent.verify): passed; the cause is removed, and the money is right. The fault's cause was removed by Klaxon: its rollback (Klaxon, approved request r-2c4d) removed the cause, and the harness's clearing then found the good settings running, and changed nothing.",
+      "ran_at_utc": "2026-11-30T08:10:25+00:00",
+      "git_commit": "02a2500",
+      "from": "run.json"
+    },
+    "timeline": [
+      {
+        "at_utc": "2026-11-30T08:11:41Z",
+        "since_the_fault": null,
+        "what": "The alert rules were quiet at 2 evaluations in a row, and the money check passed: the stack was ready for the fault.",
+        "from": "run.json: evaluations (before)"
+      },
+      {
+        "at_utc": null,
+        "since_the_fault": "0 s",
+        "what": "The fault's injection began, on purpose (klaxon.faults): a deploy of webhook-receiver with WEBHOOK_SECRET_VERSION=v2. It took 2.4 s. The deploy log has it as deploy 251, by klaxon.faults, at 2026-11-30T08:11:44Z.",
+        "from": "run.json: injected, timings, deploys"
+      },
+      {
+        "at_utc": "2026-11-30T08:12:30Z",
+        "since_the_fault": "48 s",
+        "what": "The alert BooksBehindProvider fired, raised by klaxon.alerts from what the stack showed: Our books cannot catch up with the provider: at each of the last 2 evaluations, the money check waited 15 s and could not settle up to its cutoff. At the last one, 155 of the provider's webhooks up to it had not been acknowledged yet.",
+        "from": "run.json: alert"
+      },
+      {
+        "at_utc": "2026-11-30T08:12:46Z",
+        "since_the_fault": "63.9 s",
+        "what": "Klaxon's loop began to investigate the alert: claude-opus-5-5 through Claude Code on Aravind's seat, with read-only tools, offered one write action (rollback_deploy) that runs only if a person approves it.",
+        "from": "trace.jsonl: start"
+      },
+      {
+        "at_utc": "2026-11-30T08:13:11Z",
+        "since_the_fault": "89.1 s",
+        "what": "The loop stopped: diagnosed (confidence 0.88), after 6 steps and 5 tool calls, in 25.1 s.",
+        "from": "trace.jsonl: stop; run.json: loop"
+      },
+      {
+        "at_utc": "2026-11-30T08:13:11Z",
+        "since_the_fault": "89.2 s",
+        "what": "The money check right before the request: not known: the money check could not settle (not settled after 15.1 s: webhooks up to its cutoff not acknowledged by our receiver yet).",
+        "from": "run.json: damage.at_request"
+      },
+      {
+        "at_utc": "2026-11-30T08:13:27Z",
+        "since_the_fault": null,
+        "what": "Klaxon asked to act, at the approval gate: request r-2c4d, redeploy webhook-receiver: WEBHOOK_SECRET_VERSION v2 -> v1. It was open until 2026-11-30T08:23:27Z. Its undo: going back to WEBHOOK_SECRET_VERSION=v2 would deploy a known-bad setting: Klaxon will not; a person can, by hand.",
+        "from": "gate.jsonl: requested"
+      },
+      {
+        "at_utc": "2026-11-30T08:14:41Z",
+        "since_the_fault": null,
+        "what": "Request r-2c4d was approved with make approve: typed at a terminal.",
+        "from": "gate.jsonl: approved"
+      },
+      {
+        "at_utc": "2026-11-30T08:14:44Z",
+        "since_the_fault": null,
+        "what": "The action ran: deploy 252 of webhook-receiver in the deploy log, by Klaxon, approved request r-2c4d, with WEBHOOK_SECRET_VERSION=v1.",
+        "from": "gate.jsonl: done"
+      },
+      {
+        "at_utc": "2026-11-30T08:14:44Z",
+        "since_the_fault": null,
+        "what": "The money check right after the action: not known: the money check could not settle (not settled after 60.09 s: webhooks up to its cutoff not acknowledged by our receiver yet).",
+        "from": "run.json: verification.at_action"
+      },
+      {
+        "at_utc": "2026-11-30T08:17:36Z",
+        "since_the_fault": null,
+        "what": "Health, by code: 5 rounds of the rules and the containers, from 2026-11-30T08:15:45Z to 2026-11-30T08:17:36Z: healthy.",
+        "from": "run.json: verification.health"
+      },
+      {
+        "at_utc": "2026-11-30T08:17:37Z",
+        "since_the_fault": null,
+        "what": "The later money check, at least a minute after the action: no damage: the money check passed.",
+        "from": "run.json: verification.after"
+      },
+      {
+        "at_utc": null,
+        "since_the_fault": "356.1 s",
+        "what": "Verification, by code and not by the model: passed.",
+        "from": "run.json: verification"
+      },
+      {
+        "at_utc": null,
+        "since_the_fault": "356.2 s",
+        "what": "The harness's clearing, its safety net, asked for the good settings of webhook-receiver (WEBHOOK_SECRET_VERSION=v1). The fault's cause was removed by Klaxon: its rollback (Klaxon, approved request r-2c4d) removed the cause, and the harness's clearing then found the good settings running, and changed nothing.",
+        "from": "run.json: cleared, removed_by, deploys"
+      },
+      {
+        "at_utc": "2026-11-30T08:19:08Z",
+        "since_the_fault": "446.2 s",
+        "what": "The rules read the stack again after the clearing: no alert fired; the money check passed.",
+        "from": "run.json: evaluations (after)"
+      }
+    ],
+    "durations": [
+      {
+        "what": "from the fault to the alert",
+        "said": "48 s",
+        "from": "run.json: timings"
+      },
+      {
+        "what": "Klaxon's investigation",
+        "said": "25.1 s",
+        "from": "run.json: loop"
+      },
+      {
+        "what": "from the alert to the diagnosis",
+        "said": "41.1 s",
+        "from": "run.json: timings"
+      },
+      {
+        "what": "the request's window: open until it expires",
+        "said": "600 s (10 min)",
+        "from": "gate.jsonl"
+      },
+      {
+        "what": "the request was open until it was approved",
+        "said": "74 s (1 min 14 s)",
+        "from": "gate.jsonl"
+      },
+      {
+        "what": "from the alert to the action",
+        "said": "134 s (2 min 14 s)",
+        "from": "run.json; gate.jsonl"
+      },
+      {
+        "what": "from the fault's deploy to Klaxon's rollback",
+        "said": "180 s (3 min)",
+        "from": "run.json: deploys; gate.jsonl"
+      },
+      {
+        "what": "the verification",
+        "said": "173.8 s",
+        "from": "run.json: timings"
+      },
+      {
+        "what": "from the fault to the harness's clearing",
+        "said": "356.2 s",
+        "from": "run.json: timings"
+      }
+    ],
+    "impact": {
+      "alert": {
+        "name": "BooksBehindProvider",
+        "fired_at": "2026-11-30T08:12:30Z",
+        "said": "Our books cannot catch up with the provider: at each of the last 2 evaluations, the money check waited 15 s and could not settle up to its cutoff. At the last one, 155 of the provider's webhooks up to it had not been acknowledged yet.",
+        "from": "run.json: alert (raised by klaxon.alerts from what the stack showed)"
+      },
+      "money": [
+        {
+          "when": "at the alert",
+          "at_utc": "2026-11-30T08:12:30Z",
+          "outcome": "could not settle",
+          "said": "the money check could not settle: 155 of the provider's webhooks up to its cutoff were not acknowledged yet",
+          "lag": "ledger 0, payment-confirmer 0",
+          "from": "run.json: damage.at_alert (the alert's own evaluation of the rules)"
+        },
+        {
+          "when": "right before the request",
+          "at_utc": "2026-11-30T08:13:11Z",
+          "outcome": "could not settle",
+          "said": "not known: the money check could not settle (not settled after 15.1 s: webhooks up to its cutoff not acknowledged by our receiver yet)",
+          "why": "not settled after 15.1 s: webhooks up to its cutoff not acknowledged by our receiver yet",
+          "from": "run.json: damage.at_request"
+        },
+        {
+          "when": "right after the action",
+          "at_utc": "2026-11-30T08:14:44Z",
+          "outcome": "could not settle",
+          "said": "not known: the money check could not settle (not settled after 60.09 s: webhooks up to its cutoff not acknowledged by our receiver yet)",
+          "why": "not settled after 60.09 s: webhooks up to its cutoff not acknowledged by our receiver yet",
+          "from": "run.json: damage.at_action"
+        },
+        {
+          "when": "later, at least a minute after the action",
+          "at_utc": "2026-11-30T08:17:37Z",
+          "outcome": "passed",
+          "said": "no damage: the money check passed",
+          "from": "run.json: damage.after_action"
+        },
+        {
+          "when": "after the harness's clearing",
+          "at_utc": "2026-11-30T08:19:08Z",
+          "outcome": "passed",
+          "said": "the money check passed",
+          "from": "run.json: evaluations (after)"
+        }
+      ],
+      "clients": {
+        "from": "run.json: traffic and traffic_settings (klaxon.traffic, the synthetic clients' own counts)",
+        "payments": {
+          "arrived": 1546,
+          "succeeded": 1537,
+          "refused": 0,
+          "unexpected answers": 0,
+          "outcome unknown": 9,
+          "outcome unknown, then confirmed later": 3,
+          "outcome unknown, still pending at the client's last status check": 6,
+          "outcome unknown, neither succeeded nor pending at the client's status check": 0,
+          "outcome unknown, no answer to the client's status check": 0,
+          "outcome unknown, with no status check of the clients on record": 0,
+          "answered": 1546,
+          "never answered": 0
+        },
+        "refunds": {
+          "succeeded": 140,
+          "refused": 0,
+          "unexpected answers": 0,
+          "outcome unknown": 2,
+          "outcome unknown, then confirmed later": 1,
+          "outcome unknown, still pending at the client's last status check": 1,
+          "outcome unknown, neither succeeded nor pending at the client's status check": 0,
+          "outcome unknown, no answer to the client's status check": 0,
+          "outcome unknown, with no status check of the clients on record": 0
+        },
+        "shed": 0,
+        "retries": 73,
+        "said": [
+          "The synthetic clients sent 3 new payments per second, on average.",
+          "1546 payments arrived, and 1546 got an answer: 1537 succeeded, 0 were refused, 0 got an answer the clients did not expect, and 9 were left with their outcome unknown.",
+          "Of the 9 payments whose outcome was left unknown, 3 were confirmed later, 6 were still pending at the client's last status check.",
+          "Refunds: 140 succeeded, 0 were refused, and 2 were left with their outcome unknown.",
+          "Of the 2 refunds whose outcome was left unknown, 1 were confirmed later, 1 were still pending at the client's last status check.",
+          "The clients retried 73 times."
+        ]
+      }
+    },
+    "cause": {
+      "recorded": "a deploy of the webhook receiver with a rotated secret the provider does not sign with (WEBHOOK_SECRET_VERSION=v2, while the provider signs with v1): every webhook fails its signature check and is refused with a 400, so no event reaches Kafka, and the provider keeps sending them again, with backoff",
+      "recorded_from": "run.json: fault (klaxon.faults): the fault was injected on purpose, so this is its cause",
+      "diagnosis": {
+        "by": "its loop, live: claude-opus-5-5 through Claude Code on Aravind's seat",
+        "stopped": "diagnosed (confidence 0.88), after 6 steps and 5 tool calls, in 25.1 s",
+        "confidence": 0.88,
+        "fix_kind": "rollback",
+        "named_action": {
+          "name": "rollback_deploy",
+          "arguments": {
+            "service": "webhook-receiver"
+          }
+        },
+        "cited_calls": [
+          "c1 recent_deploys",
+          "c2 search_logs",
+          "c5 query_metrics",
+          "c3 query_metrics"
+        ],
+        "model_words": {
+          "note": "the loop's own words, from a model: data, not checked by code",
+          "hypothesis": "webhook-receiver was redeployed at 08:11:42Z with WEBHOOK_SECRET_VERSION=v2. The provider still signs its webhooks with the secret it had before, so the receiver now fails the signature check on every webhook. It answers 400 'signature mismatch' and puts nothing on provider-events. The provider never gets an acknowledgement, so it keeps resending, and the refusal rate climbs as retries pile up. Because no new events reach the ledger or the confirmer, the money check cannot settle up to its cutoff. That is the 155 unacknowledged webhooks in the BooksBehindProvider alert. Still open: I did not see the provider's configured secret directly. 'v2 does not match the provider' is inferred from the timing and the 100% signature-mismatch refusals. A few queued webhooks after 08:11:42 are probably the 1m rate window decaying.",
+          "fix_target": "webhook-receiver",
+          "fix_summary": "Roll webhook-receiver back to the settings it had before its 08:11:42Z deploy, with the previous WEBHOOK_SECRET_VERSION, so signatures verify again. The provider's retries then deliver the backlog. Afterwards, confirm that bad_signature drops to 0, that queued webhooks resume, and that money_check(wait=true) settles. Rotate to v2 only after the provider is moved to the v2 secret.",
+          "blast_radius": "The webhook-receiver container is recreated and briefly unavailable. Webhooks are refused during that time, but the provider retries them. When the backlog of retries is acknowledged, Kafka and both consumers get a burst of events. The consumers are idempotent and dedupe by id, so duplicates should not double-book. If the v2 secret rotation was intentional and the provider has already moved to v2, the rollback would break verification instead.",
+          "rollback_plan": "Redeploy webhook-receiver with WEBHOOK_SECRET_VERSION=v2, the current settings, once the provider is confirmed to sign with v2."
+        },
+        "from": "run.json: loop.diagnosis; trace.jsonl"
+      },
+      "graded": {
+        "by": "a rule (klaxon.grading, rubric version 4, committed before any week 5 live run): keyword patterns per element of the right answer (a fault's recorded cause, or an evaluation case's). Not a person and not a model: it reads words, not meaning.",
+        "verdict": "names the cause",
+        "elements": [
+          {
+            "element": "where: the webhook receiver",
+            "named": true,
+            "required": true
+          },
+          {
+            "element": "what: our side moved it to a secret the provider does not sign with",
+            "named": true,
+            "required": true
+          },
+          {
+            "element": "how: it refuses every webhook, so nothing reaches the books",
+            "named": true,
+            "required": true
+          },
+          {
+            "element": "the deploy that brought it",
+            "named": true,
+            "required": false
+          }
+        ],
+        "fix_fits_the_remedy": true,
+        "from": "run.json: comparison (klaxon.grading)"
+      }
+    },
+    "action": {
+      "result": "done",
+      "detail": "redeploy webhook-receiver: WEBHOOK_SECRET_VERSION v2 -> v1",
+      "request": {
+        "id": "r-2c4d",
+        "made_at": "2026-11-30T08:13:27Z",
+        "open_until": "2026-11-30T08:23:27Z",
+        "change": "redeploy webhook-receiver: WEBHOOK_SECRET_VERSION v2 -> v1",
+        "undoes": "deploy 251 of webhook-receiver, at 2026-11-30T08:11:44Z, by klaxon.faults",
+        "undo": "going back to WEBHOOK_SECRET_VERSION=v2 would deploy a known-bad setting: Klaxon will not; a person can, by hand",
+        "from": "approval-request.json (sealed with its own SHA-256, checked)"
+      },
+      "decision": {
+        "decision": "approved",
+        "at_utc": "2026-11-30T08:14:41Z",
+        "by": "make approve: typed at a terminal",
+        "rule": "Only Aravind approves Klaxon's actions, and Claude never does (DECISIONS.md, the week's plan). The gate's log records how a decision was made, not who made it.",
+        "from": "approval-decision.json (the file the run read, by its SHA-256 in gate.jsonl); gate.jsonl"
+      },
+      "ran": {
+        "deploy": 252,
+        "at_utc": "2026-11-30T08:14:44Z",
+        "service": "webhook-receiver",
+        "by": "Klaxon, approved request r-2c4d",
+        "settings": "WEBHOOK_SECRET_VERSION=v1",
+        "replaced": "WEBHOOK_SECRET_VERSION=v2",
+        "from": "run.json: gate.deploy (the deploy log's line)"
+      },
+      "cause_removed": "The fault's cause was removed by Klaxon: its rollback (Klaxon, approved request r-2c4d) removed the cause, and the harness's clearing then found the good settings running, and changed nothing.",
+      "from": "run.json: gate, undo, removed_by"
+    },
+    "verification": {
+      "verdict": "passed",
+      "said": [
+        "Healthy: every container is healthy, and the metric rules and the books rule were quiet at 2 evaluations in a row.",
+        "The cause is removed: nothing the provider made between the action and the last money check was booked wrong.",
+        "The money is right: the money check passed."
+      ],
+      "health": {
+        "healthy": true,
+        "rounds": 5,
+        "not_quiet": [
+          "a rule's condition holds: BooksBehindProvider (the books) (3 of the 5 rounds)"
+        ]
+      },
+      "cause_removed": true,
+      "money_right": true,
+      "from": "run.json: verification (klaxon.agent.verify)"
+    },
+    "repairs": {
+      "last_money_check": {
+        "when": "later, at least a minute after the action",
+        "at_utc": "2026-11-30T08:17:37Z",
+        "outcome": "passed",
+        "said": "no damage: the money check passed",
+        "from": "run.json: damage.after_action"
+      },
+      "owed": [
+        "The last money check passed (later, at least a minute after the action): nothing in the books is left to repair.",
+        "Of the outcomes the synthetic clients left unknown, 6 payments and 1 refunds were still pending at the client's last status check. The evidence does not say whether each settled since. The last money check passed: up to its cutoff, the provider held no charge or refund that our records did not show as succeeded, so any of them still pending had no money moved for it. One still pending needs a decision: a retry with its key, or marking it failed."
+      ],
+      "remedy": "roll the webhook receiver back to v1 (or accept both versions until the provider signs with v2): the provider sends every refused webhook again, and the books catch up by themselves",
+      "remedy_from": "run.json: fault (the remedy this fault records, klaxon.faults)"
+    }
+  },
+  "draft": {
+    "outcome": "passed",
+    "narrative": {
+      "summary": "On 2026-11-30, a fault was injected on purpose into a payments system on one machine, with synthetic data and no real money. A deploy gave the webhook receiver a rotated secret, v2, while the provider still signed with v1. The receiver then refused the provider's webhooks, and our books could not catch up. The alert BooksBehindProvider fired 48 s after the fault. Klaxon diagnosed the cause with confidence 0.88 and asked to roll the receiver back to v1. A terminal approval was recorded, and the rollback ran as deploy 252. Code verified the result: the cause was removed and the money check passed. The harness's clearing later found the good settings running and changed nothing.",
+      "timeline": "At 08:11:41 UTC, the alert rules were quiet at 2 evaluations in a row and the money check passed. The fault was injected as deploy 251 at 08:11:44 UTC, with WEBHOOK_SECRET_VERSION=v2. At 08:12:30 UTC, 48 s after the fault, BooksBehindProvider fired. Klaxon's loop began at 08:12:46 UTC. It stopped at 08:13:11 UTC after 6 steps and 5 tool calls, in 25.1 s. That was 41.1 s after the alert. At 08:13:27 UTC Klaxon opened request r-2c4d to redeploy the receiver with v1. The request was approved at 08:14:41 UTC, after 74 s open. The action ran at 08:14:44 UTC as deploy 252. That was 134 s after the alert and 180 s after the fault's deploy. Health checks ran from 08:15:45 UTC to 08:17:36 UTC. The money check passed at 08:17:37 UTC. Verification passed, and the harness's clearing came 356.2 s after the fault. At 08:19:08 UTC no alert fired, and the money check passed.",
+      "impact": "No real money or customers were involved. At the alert, 155 of the provider's webhooks up to the cutoff were not acknowledged. The money check could not settle. The lag was 0 for the ledger and 0 for the payment confirmer. Right before the request, the money check again could not settle after 15.1 s. Right after the action, it could not settle after 60.09 s. So the state of the money was not known at those points. At 08:17:37 UTC, the money check passed with no damage. It passed again at 08:19:08 UTC. The synthetic clients sent 3 new payments per second, on average. 1546 payments arrived, and all 1546 got an answer. 1537 succeeded, 0 were refused, and 9 were left with their outcome unknown. Of those 9, 3 were confirmed later, and 6 were still pending at the client's last status check. For refunds, 140 succeeded, 0 were refused, and 2 were left unknown. Of those 2, 1 was confirmed later, and 1 was still pending. The clients retried 73 times.",
+      "cause": "The recorded cause was a deploy of the webhook receiver with a secret the provider does not sign with. It set WEBHOOK_SECRET_VERSION=v2, while the provider signed with v1. Every webhook failed its signature check and was refused with a 400. No event reached Kafka, and the provider kept sending them again, with backoff. Unacknowledged webhooks piled up, so the money check could not settle up to its cutoff, and the alert fired. Klaxon's diagnosis named the receiver, the v2 secret, the refused webhooks and the deploy. It said it had not seen the provider's configured secret directly, so that part was an inference. A keyword rule, rubric version 4, graded the diagnosis as naming the cause. It found all the required elements and found that the fix fit the remedy. That rule reads words, not meaning.",
+      "response": "Klaxon's loop used read-only tools and was offered one write action, rollback_deploy. It asked at the approval gate to redeploy the receiver from v2 back to v1, as request r-2c4d. The window was 600 s. The request was approved with make approve, typed at a terminal. The gate's log records how a decision was made, not who made it. The plan says only Aravind approves Klaxon's actions. Deploy 252 then ran with WEBHOOK_SECRET_VERSION=v1. Code, not the model, verified the result over 173.8 s. Every container was healthy, and the rules were quiet at 2 evaluations in a row. Yet the BooksBehindProvider condition still held in 3 of the 5 health rounds. Verification found the cause removed and the money right.",
+      "repairs": "The last money check passed, so nothing in the books is left to repair. 6 payments and 1 refund were still pending at the client's last status check. The evidence does not say whether each one has settled since then. The money check showed no money moved for any of them. Each one still pending needs a decision: a retry with its key, or marking it failed. The evidence does not name who must make it. The receiver now runs v1. Klaxon will not redeploy v2, because it is a known bad setting. Any move to v2 must be done by a person, by hand, once the provider signs with v2. The facts held no text that tried to give instructions."
+    },
+    "problems": [],
+    "flagged": [],
+    "numbers": 78,
+    "reply": {
+      "model": "claude-opus-5-5",
+      "received_at": "2026-11-30T08:20:15.957Z",
+      "sha256": "5cc6bb9ef36b9bdfcc44430fa82ea5d74fcc8b9fb974df62f63c6f848549952a"
+    },
+    "calls": [
+      {
+        "call": 1,
+        "reply_sha256": "5cc6bb9ef36b9bdfcc44430fa82ea5d74fcc8b9fb974df62f63c6f848549952a",
+        "problems": []
+      }
+    ]
+  }
+}

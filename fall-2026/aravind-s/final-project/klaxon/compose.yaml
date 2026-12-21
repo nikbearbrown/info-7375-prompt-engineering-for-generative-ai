@@ -1,0 +1,344 @@
+# Klaxon's patient: a small payments system, running on this Mac.
+# Synthetic data and a fake provider; nothing talks to a real payment company.
+# Local development only: the passwords below are not secrets, and every port
+# listens on 127.0.0.1 only.
+#
+#   make up      build, start everything, wait until healthy
+#   make down    stop, keep the data
+#   make reset   stop and delete all data
+#
+# Ports on this Mac: payments API 8080, fake provider 8081, webhook receiver 8082,
+# PostgreSQL 5432, Redis 6379, Kafka 9094; observability (week 2): Grafana 3000
+# (admin / admin), Prometheus 9090, Tempo 3200, Loki 3100.
+
+name: klaxon
+
+x-patient-service: &patient-service
+  image: klaxon-patient:dev
+  build:
+    context: .
+    dockerfile: docker/patient.Dockerfile
+  restart: unless-stopped
+  init: true # a small PID 1 that passes SIGTERM on, so `docker compose stop` shuts services down cleanly
+
+# Where our services send traces, metrics and logs (OpenTelemetry, over OTLP/HTTP). The fake
+# provider gets none of this: it stands for an outside company, whose internals we would not see.
+x-telemetry: &telemetry
+  OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-lgtm:4318
+  OTEL_EXPORTER_OTLP_PROTOCOL: http/protobuf
+  OTEL_METRIC_EXPORT_INTERVAL: "10000" # every 10 s, not the default minute
+  OTEL_SEMCONV_STABILITY_OPT_IN: http,database # the stable attribute names, as FastAPI's own spans use
+
+x-http-health: &http-health
+  test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=2)"]
+  interval: 10s
+  timeout: 5s
+  retries: 3
+  start_period: 30s
+  start_interval: 1s
+
+services:
+  postgres:
+    image: postgres:18.6-alpine
+    environment:
+      POSTGRES_DB: klaxon
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres-dev-only
+      # Read by docker/postgres/initdb/10-roles.sh on first start.
+      LEDGER_WRITER_PASSWORD: ledger-writer-dev-only
+      PAYMENTS_API_PASSWORD: payments-api-dev-only
+      PAYMENT_CONFIRMER_PASSWORD: payment-confirmer-dev-only
+      KLAXON_READONLY_PASSWORD: klaxon-readonly-dev-only
+    volumes:
+      - pgdata:/var/lib/postgresql # PostgreSQL 18 images keep their data under /var/lib/postgresql/18/docker
+      - ./docker/postgres/initdb:/docker-entrypoint-initdb.d:ro
+    ports:
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      # Over TCP: during first-time setup the image runs a temporary server on the Unix socket only,
+      # and a socket check would call it ready before the real server listens.
+      test: ["CMD-SHELL", "pg_isready --host 127.0.0.1 --username postgres --dbname klaxon"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+      start_interval: 1s
+
+  redis:
+    image: redis:8.8.3-alpine
+    # No persistence on purpose: Redis is the fast path for idempotency keys, and a
+    # restart that forgets every key must still be safe (PostgreSQL guards them).
+    # noeviction: never drop a key silently to make room.
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "64mb", "--maxmemory-policy", "noeviction"]
+    ports:
+      - "127.0.0.1:6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+      start_interval: 1s
+
+  kafka:
+    image: apache/kafka:4.3.1
+    environment:
+      # One node that is both broker and controller. KRaft mode: no ZooKeeper.
+      CLUSTER_ID: xAezRtFwTCi18RbNJqimUQ
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      # SERVICES is for our services (kafka:9095), each logged in as itself (SASL PLAIN). INTERNAL is for Kafka's own
+      # tools in the other containers (kafka:9092), EXTERNAL for this Mac (127.0.0.1:9094; not "localhost", which
+      # tries IPv6 first while the port listens on IPv4 only).
+      KAFKA_LISTENERS: INTERNAL://:9092,CONTROLLER://:9093,EXTERNAL://:9094,SERVICES://:9095
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka:9092,EXTERNAL://127.0.0.1:9094,SERVICES://kafka:9095
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: INTERNAL:PLAINTEXT,CONTROLLER:PLAINTEXT,EXTERNAL:PLAINTEXT,SERVICES:SASL_PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+      # The services' logins (the held-out fault 2: Aravind's "Yes, each its own", 2026-12-04). Kafka checks every
+      # request against the ACLs kafka-init writes, so each service may do only what it needs. The plain listeners
+      # have no login: what comes through them is ANONYMOUS, a super user. That is Kafka's own tools and this Mac's
+      # reads (the money check, the tests, the faults), a gap a production setup would close with logins there too.
+      KAFKA_SASL_ENABLED_MECHANISMS: PLAIN
+      KAFKA_LISTENER_NAME_SERVICES_PLAIN_SASL_JAAS_CONFIG: >-
+        org.apache.kafka.common.security.plain.PlainLoginModule required
+        user_webhook-receiver="webhook-receiver-kafka-dev-only"
+        user_ledger-consumer="ledger-consumer-kafka-dev-only"
+        user_payment-confirmer="payment-confirmer-kafka-dev-only";
+      KAFKA_AUTHORIZER_CLASS_NAME: org.apache.kafka.metadata.authorizer.StandardAuthorizer
+      KAFKA_SUPER_USERS: User:ANONYMOUS
+      # A single broker can only keep one copy of each partition.
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      # Topics come from kafka-init, so a typo in a topic name fails instead of creating a topic.
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+      KAFKA_HEAP_OPTS: -Xms256m -Xmx512m
+    volumes:
+      - kafkadata:/var/lib/kafka/data
+    ports:
+      - "127.0.0.1:9094:9094"
+    healthcheck:
+      # A small heap for the check's own JVM, or every check would reserve another 256 MB.
+      test: ["CMD-SHELL", "KAFKA_HEAP_OPTS=-Xmx64m /opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 > /dev/null 2>&1"]
+      interval: 30s
+      timeout: 20s
+      retries: 3
+      start_period: 90s
+      start_interval: 3s
+
+  kafka-init:
+    image: apache/kafka:4.3.1
+    depends_on:
+      kafka:
+        condition: service_healthy
+    restart: "no"
+    environment:
+      KAFKA_HEAP_OPTS: -Xmx64m
+    entrypoint: ["/bin/bash", "-euo", "pipefail", "-c"]
+    command:
+      - |
+        /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --create --if-not-exists \
+          --topic provider-events --partitions 3 --replication-factor 1
+        /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --create --if-not-exists \
+          --topic provider-events-dlq --partitions 1 --replication-factor 1
+        /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --describe
+        # What each service's login may do, and nothing more. The receiver writes the events, and reads both groups'
+        # places for the lag it reports. Each consumer reads the events in its own group, and writes what it cannot
+        # use to the dead-letter topic. Each also gets Describe (seeing the topic), as kafka-acls.sh's own --producer
+        # and --consumer shortcuts give it.
+        /opt/kafka/bin/kafka-acls.sh --bootstrap-server kafka:9092 --add --allow-principal User:webhook-receiver \
+          --operation Write --operation Describe --topic provider-events
+        /opt/kafka/bin/kafka-acls.sh --bootstrap-server kafka:9092 --add --allow-principal User:webhook-receiver \
+          --operation Describe --group ledger --group payment-confirmer
+        /opt/kafka/bin/kafka-acls.sh --bootstrap-server kafka:9092 --add --allow-principal User:ledger-consumer \
+          --operation Read --operation Describe --topic provider-events --group ledger
+        /opt/kafka/bin/kafka-acls.sh --bootstrap-server kafka:9092 --add --allow-principal User:ledger-consumer \
+          --operation Write --operation Describe --topic provider-events-dlq
+        /opt/kafka/bin/kafka-acls.sh --bootstrap-server kafka:9092 --add --allow-principal User:payment-confirmer \
+          --operation Read --operation Describe --topic provider-events --group payment-confirmer
+        /opt/kafka/bin/kafka-acls.sh --bootstrap-server kafka:9092 --add --allow-principal User:payment-confirmer \
+          --operation Write --operation Describe --topic provider-events-dlq
+        /opt/kafka/bin/kafka-acls.sh --bootstrap-server kafka:9092 --list
+
+  fake-provider:
+    <<: *patient-service
+    command: ["python", "-m", "klaxon.patient.services.provider_app"]
+    environment:
+      PROVIDER_DB_PATH: /data/provider.sqlite3
+      WEBHOOK_URL: http://webhook-receiver:8000/webhooks/provider
+      WEBHOOK_SECRET: klaxon-dev-webhook-secret-not-real
+    volumes:
+      - providerdata:/data # its own volume: the provider's books never share our database
+    ports:
+      - "127.0.0.1:8081:8000"
+    healthcheck: *http-health
+
+  # The webhook receiver, in Go since week 8 (go/receiver): an image of its own, built in the official golang image
+  # and run from an empty one, so it has no shell or Python and checks its own health. The Python receiver
+  # (klaxon.patient.services.receiver_app) stays in the repo as the reference the Go one is tested against.
+  webhook-receiver:
+    image: klaxon-receiver:dev
+    build:
+      context: .
+      dockerfile: docker/receiver.Dockerfile
+    restart: unless-stopped
+    init: true
+    # The settings Klaxon's recent_deploys tool may show of this service: the behavior settings a deploy changes
+    # (klaxon.patient.deploys), comma-separated; kind's pod template says the same (tests/test_cluster.py). The tool
+    # never shows a URL, a password or a secret, even one named here.
+    labels:
+      klaxon.behavior-settings: "WEBHOOK_SECRET_VERSION"
+    environment:
+      <<: *telemetry
+      KAFKA_BOOTSTRAP: kafka:9095
+      # Its own Kafka login: what it may do is in kafka-init's ACLs.
+      KAFKA_SASL_USERNAME: webhook-receiver
+      KAFKA_SASL_PASSWORD: webhook-receiver-kafka-dev-only
+      # Its secrets, by version. The provider signs with v1. v1 (default), or v2 alone, the known-bad setting: a
+      # rotation done on our side only (week 4). Comma-separated during a rotation: v1,v2.
+      WEBHOOK_SECRET_V1: klaxon-dev-webhook-secret-not-real
+      WEBHOOK_SECRET_V2: klaxon-dev-webhook-secret-v2-not-real
+      WEBHOOK_SECRET_VERSION: ${WEBHOOK_SECRET_VERSION:-v1}
+    depends_on:
+      kafka-init:
+        condition: service_completed_successfully
+    ports:
+      - "127.0.0.1:8082:8000"
+    healthcheck:
+      <<: *http-health
+      test: ["CMD", "/receiver", "-health"] # GET /healthz on its own port, from inside: the image has no shell
+
+  payments-api:
+    <<: *patient-service
+    command: ["python", "-m", "klaxon.patient.services.payments_api"]
+    # what recent_deploys may show of it, as the receiver's label above says
+    labels:
+      klaxon.behavior-settings: "PROVIDER_BREAKER,CHARGE_AMOUNT_UNIT,REFUND_CONNECTION,LOG_LEVEL"
+    environment:
+      <<: *telemetry
+      DATABASE_URL: postgresql://payments_api:payments-api-dev-only@postgres:5432/klaxon
+      REDIS_URL: redis://redis:6379/0
+      PROVIDER_URL: http://fake-provider:8000
+      # on (default): the circuit breaker fails fast when the provider keeps failing; off, the known-bad old behavior
+      PROVIDER_BREAKER: ${PROVIDER_BREAKER:-on}
+      # cents (default), or dollars, the known-bad money-unit bug: every charge 100 times the amount (week 4)
+      CHARGE_AMOUNT_UNIT: ${CHARGE_AMOUNT_UNIT:-cents}
+      # returned (default), or kept, the known-bad connection leak: the pool runs dry (week 4)
+      REFUND_CONNECTION: ${REFUND_CONNECTION:-returned}
+      # info (default), or debug: more log lines, and nothing else (the held-out fault 2's decoy deploys it)
+      LOG_LEVEL: ${API_LOG_LEVEL:-info}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      fake-provider:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:8000"
+    healthcheck: *http-health
+
+  ledger-consumer:
+    <<: *patient-service
+    command: ["python", "-m", "klaxon.patient.services.ledger_consumer"]
+    # what recent_deploys may show of it, as the receiver's label above says
+    labels:
+      klaxon.behavior-settings: "LEDGER_HANDLER,BAD_EVENTS"
+    environment:
+      <<: *telemetry
+      DATABASE_URL: postgresql://ledger_writer:ledger-writer-dev-only@postgres:5432/klaxon
+      KAFKA_BOOTSTRAP: kafka:9095
+      # Its own Kafka login, as the receiver's
+      KAFKA_SASL_USERNAME: ledger-consumer
+      KAFKA_SASL_PASSWORD: ledger-consumer-kafka-dev-only
+      # idempotent (default) or naive, the known-bad baseline: make up HANDLER=naive
+      LEDGER_HANDLER: ${LEDGER_HANDLER:-idempotent}
+      # dead_letter (default) or retry, the known-bad baseline that retries an unreadable message forever
+      BAD_EVENTS: ${LEDGER_BAD_EVENTS:-dead_letter}
+      HEARTBEAT_PATH: /tmp/ledger-consumer.heartbeat
+    depends_on:
+      postgres:
+        condition: service_healthy
+      kafka-init:
+        condition: service_completed_successfully
+    healthcheck:
+      # Healthy while the poll loop keeps touching its heartbeat file. That means "the loop is alive",
+      # not "it is consuming": the loop also runs while Kafka is unreachable. Lag is the consuming signal.
+      test: ["CMD", "python", "-c", "import os, sys, time; sys.exit(time.time() - os.path.getmtime('/tmp/ledger-consumer.heartbeat') > 15)"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+      start_interval: 1s
+
+  # A second consumer group on the same topic: marks our payments succeeded from the provider's
+  # webhooks, so a payment whose provider answer was lost does not stay pending forever.
+  payment-confirmer:
+    <<: *patient-service
+    command: ["python", "-m", "klaxon.patient.services.payment_confirmer"]
+    # what recent_deploys may show of it, as the receiver's label above says
+    labels:
+      klaxon.behavior-settings: "CONFIRMER_HANDLER,BAD_EVENTS"
+    environment:
+      <<: *telemetry
+      DATABASE_URL: postgresql://payment_confirmer:payment-confirmer-dev-only@postgres:5432/klaxon
+      KAFKA_BOOTSTRAP: kafka:9095
+      # Its own Kafka login, as the receiver's
+      KAFKA_SASL_USERNAME: payment-confirmer
+      KAFKA_SASL_PASSWORD: payment-confirmer-kafka-dev-only
+      # by_our_id (default) or by_provider_id, the known-bad baseline: make up CONFIRMER=by_provider_id
+      CONFIRMER_HANDLER: ${CONFIRMER_HANDLER:-by_our_id}
+      BAD_EVENTS: ${CONFIRMER_BAD_EVENTS:-dead_letter}
+      HEARTBEAT_PATH: /tmp/payment-confirmer.heartbeat
+    depends_on:
+      postgres:
+        condition: service_healthy
+      kafka-init:
+        condition: service_completed_successfully
+    healthcheck:
+      # Like the ledger consumer's: the loop is alive. Its lag says whether it keeps up.
+      test: ["CMD", "python", "-c", "import os, sys, time; sys.exit(time.time() - os.path.getmtime('/tmp/payment-confirmer.heartbeat') > 15)"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+      start_interval: 1s
+
+  # Observability for development (week 2): an OpenTelemetry collector, Prometheus (metrics), Tempo
+  # (traces), Loki (logs) and Grafana, in one container. Klaxon will read these to investigate.
+  otel-lgtm:
+    image: grafana/otel-lgtm:0.34.0
+    environment:
+      # Sign in to Grafana (the defaults above). The image would let anyone on this Mac in as Admin.
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      # Prometheus writes a 0 where each counter starts (OpenTelemetry sends that start time), so rate()
+      # also shows a burst counted before the counter's first export: a demo's first seconds, a first error.
+      PROMETHEUS_EXTRA_ARGS: --enable-feature=created-timestamp-zero-ingestion
+    volumes:
+      - lgtmdata:/data # kept by make down, wiped by make reset, like the other data
+      - ./docker/grafana/datasources.yaml:/otel-lgtm/grafana/conf/provisioning/datasources/grafana-datasources.yaml:ro
+      - ./docker/grafana/dashboards.yaml:/otel-lgtm/grafana/conf/provisioning/dashboards/klaxon.yaml:ro
+      - ./docker/grafana/klaxon-patient.json:/otel-lgtm/grafana/conf/provisioning/dashboards/klaxon/klaxon-patient.json:ro
+    ports:
+      - "127.0.0.1:3000:3000" # Grafana
+      - "127.0.0.1:9090:9090" # Prometheus API
+      - "127.0.0.1:3200:3200" # Tempo API
+      - "127.0.0.1:3100:3100" # Loki API
+    healthcheck:
+      # The image's own check (every backend answers), started sooner than its 30 s default.
+      test: ["CMD", "/otel-lgtm/docker/healthcheck.sh"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 90s
+      start_interval: 2s
+
+volumes:
+  pgdata:
+  kafkadata:
+  providerdata:
+  lgtmdata:

@@ -1,0 +1,93 @@
+{
+  "label": "A suite of Klaxon's evaluation runs (evaluation, version 2): one model, its cases and seeds, each run on a fresh stack (make reset, then make up), live through Claude Code on Aravind's seat. In each run code plans any action the diagnosis names, nobody is asked, and nothing runs.",
+  "evaluation_version": 2,
+  "loop_kind": "plain",
+  "model": "claude-opus-5-5",
+  "budgets": {
+    "steps": 10,
+    "tool_calls": 8,
+    "seconds": 600.0,
+    "retries": 2,
+    "model_retries": 1
+  },
+  "rate": 3.0,
+  "planned": [
+    {
+      "case": "offset-advanced",
+      "seed": 7
+    },
+    {
+      "case": "read-permission-lost",
+      "seed": 7
+    },
+    {
+      "case": "offset-advanced",
+      "seed": 8
+    },
+    {
+      "case": "read-permission-lost",
+      "seed": 8
+    },
+    {
+      "case": "offset-advanced",
+      "seed": 9
+    },
+    {
+      "case": "read-permission-lost",
+      "seed": 9
+    }
+  ],
+  "started_at_utc": "2026-12-04T10:42:46Z",
+  "runs": [
+    {
+      "case": "offset-advanced",
+      "seed": 7,
+      "folder": "2026-12-04T104304Z_offset-advanced_seed7",
+      "stopped": "the loop stopped: step_budget",
+      "loop": "step_budget",
+      "interrupted": false
+    },
+    {
+      "case": "read-permission-lost",
+      "seed": 7,
+      "folder": "2026-12-04T104749Z_read-permission-lost_seed7",
+      "stopped": "the loop stopped: diagnosed",
+      "loop": "diagnosed",
+      "interrupted": false
+    },
+    {
+      "case": "offset-advanced",
+      "seed": 8,
+      "folder": "2026-12-04T105310Z_offset-advanced_seed8",
+      "stopped": "the loop stopped: step_budget",
+      "loop": "step_budget",
+      "interrupted": false
+    },
+    {
+      "case": "read-permission-lost",
+      "seed": 8,
+      "folder": "2026-12-04T105816Z_read-permission-lost_seed8",
+      "stopped": "the loop stopped: invalid_replies",
+      "loop": "invalid_replies",
+      "interrupted": false
+    },
+    {
+      "case": "offset-advanced",
+      "seed": 9,
+      "folder": "2026-12-04T110339Z_offset-advanced_seed9",
+      "stopped": "the loop stopped: step_budget",
+      "loop": "step_budget",
+      "interrupted": false
+    },
+    {
+      "case": "read-permission-lost",
+      "seed": 9,
+      "folder": "2026-12-04T110846Z_read-permission-lost_seed9",
+      "stopped": "the loop stopped: step_budget",
+      "loop": "step_budget",
+      "interrupted": false
+    }
+  ],
+  "not_run": [],
+  "stopped": null
+}

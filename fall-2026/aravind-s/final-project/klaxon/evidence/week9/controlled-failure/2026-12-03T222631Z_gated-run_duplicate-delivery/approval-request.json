@@ -1,0 +1,76 @@
+{
+  "label": "An approval request from Klaxon: a write action that runs only if a person approves it.",
+  "id": "r-14a9",
+  "created_at": "2026-12-03T22:28:43Z",
+  "expires_at": "2026-12-03T22:38:43Z",
+  "run": "2026-12-03T222631Z_gated-run_duplicate-delivery",
+  "alert": {
+    "name": "MoneyCheckFailed",
+    "summary": "The money check failed 2 of its 5 invariants: posted_exactly_once (7 findings), matches_provider (8 findings). By its count, our ledger is $493.23 ahead of the provider's balance.",
+    "fired_at": "2026-12-03T22:28:05Z"
+  },
+  "action": {
+    "name": "rollback_deploy",
+    "arguments": {
+      "service": "ledger-consumer"
+    }
+  },
+  "plan": {
+    "action": "rollback_deploy",
+    "arguments": {
+      "service": "ledger-consumer"
+    },
+    "service": "ledger-consumer",
+    "container": "9de1ab164f36394e40c4ec64cb4e20a9dc7d4e2a2f72da329bb1cdbb019c3448",
+    "from_settings": {
+      "LEDGER_HANDLER": "naive",
+      "LEDGER_BAD_EVENTS": "dead_letter"
+    },
+    "to_settings": {
+      "LEDGER_HANDLER": "idempotent",
+      "LEDGER_BAD_EVENTS": "dead_letter"
+    },
+    "undoes": {
+      "seq": 321,
+      "at": "2026-12-03T22:27:50Z",
+      "by": "klaxon.faults",
+      "container": "9de1ab164f36"
+    },
+    "change": "redeploy ledger-consumer: LEDGER_HANDLER naive -> idempotent, LEDGER_BAD_EVENTS dead_letter (unchanged)",
+    "undo": "going back to LEDGER_HANDLER=naive would deploy a known-bad setting: Klaxon will not; a person can, by hand"
+  },
+  "diagnosis": {
+    "hypothesis": "The ledger-consumer deploy at 22:27:48Z set LEDGER_HANDLER=naive. That handler books every Kafka message it reads without checking whether the event_id is already in the ledger. The provider resends webhooks until they are acknowledged, so one event can land on provider-events several times, at different offsets. The naive handler posts each copy as a new transaction. That gives 7 events posted 2 or 3 times and puts provider_clearing $493.23 above the provider. The ledger stays balanced, because each duplicate is a complete double-entry transaction. Payments and refunds agree with the provider, so only the ledger is wrong. Left open: why the copies reached Kafka (provider retries or receiver re-publishing), and what the handler setting was before the deploy.",
+    "confidence": 0.8,
+    "evidence": [
+      {
+        "call_id": "c1",
+        "tool": "money_check",
+        "shows": "posted_exactly_once fails for 7 events (evt_000308 posted 3 times) and matches_provider is off by +$493.23. The ledger is balanced, and payments and refunds agree with the provider, so only ledger bookings are wrong."
+      },
+      {
+        "call_id": "c2",
+        "tool": "recent_deploys",
+        "shows": "ledger-consumer was redeployed at 22:27:48Z with LEDGER_HANDLER=naive, 17 seconds before the alert. The other services were deployed at 22:25:57."
+      },
+      {
+        "call_id": "c3",
+        "tool": "search_logs",
+        "shows": "evt_000308 was booked as 'posted' three times between 22:28:02 and 22:28:03, from partition 0 offsets 100, 101 and 103, each with a different trace."
+      },
+      {
+        "call_id": "c4",
+        "tool": "search_logs",
+        "shows": "evt_000251 was booked twice, from offsets 2@73 and 2@76, at 22:27:48.674 and 22:27:49.301. Both postings came right after the deploy."
+      }
+    ],
+    "proposed_fix": {
+      "kind": "rollback",
+      "target": "ledger-consumer",
+      "summary": "Roll ledger-consumer back to the settings it ran before the 22:27:48 deploy, so it again dedups by event_id. Then repair the ledger by reversing the duplicate transactions the money check listed (for example 255, 265, 272, 273, 297, plus the extra postings for evt_000298 and evt_000308). Re-run money_check to confirm."
+    },
+    "blast_radius": "ledger-consumer pauses while its container is recreated, so ledger postings lag until it catches up from Kafka. No events are lost. Payments, refunds and confirmations are not affected. The rollback repairs nothing already booked: the duplicate transactions need a separate data repair.",
+    "rollback_plan": "If the previous handler misbehaves, redeploy ledger-consumer with the current settings (LEDGER_HANDLER=naive). That brings back the duplicate posting. Watch money_check and the consumer lag after the rollback."
+  },
+  "sha256": "3a730cbba00d5de6db3edc814ae9aa4f7cd707c4b0ce56c00698174bfe392fa3"
+}

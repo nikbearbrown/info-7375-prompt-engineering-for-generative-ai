@@ -1,0 +1,32 @@
+{
+  "label": "A judgment of one diagnosis by Claude as a judge (klaxon.judge): a model's, not a rule's or a person's. It saw the right answer and the remedy of the system the diagnosis was made on, and the whole diagnosis; never which model wrote it, nor the rule's verdict. A recorded response, in judge-recording.jsonl.",
+  "judge": {
+    "model": "claude-opus-5-5",
+    "version": 1,
+    "sha256": "c0640972af7ad2f3f551bf6494fb285e2f822c37208a88b3cca22c5d0d940200"
+  },
+  "graded": {
+    "name": "duplicate-delivery",
+    "rubric_version": 4
+  },
+  "right_answer": {
+    "cause": "a deploy of the ledger consumer without its dedupe (LEDGER_HANDLER=naive): every webhook the provider sends again, after an acknowledgement it never got, is booked a second time",
+    "remedy": "roll the ledger consumer back to the idempotent handler, then repair each double posting with a reversal (a write, so it needs approval)"
+  },
+  "diagnosis_sha256": "faab37c97363aa23d63cc8310ef671d732f55705673136473a197b0592d6e9bd",
+  "judgment": {
+    "verdict": "misses the cause",
+    "fix_fits": false,
+    "why": "It notes the double posting but blames payments-api's failed POSTs to the provider instead of the ledger consumer deployed without dedupe re-booking redelivered webhooks, and rolls back payments-api with no reversals.",
+    "problems": [],
+    "reply": {
+      "model": "claude-opus-5-5",
+      "received_at": "2026-11-30T08:23:40.221Z",
+      "sha256": "285e011709ef2c2998f94187beeaab12260fe67c1725f44b8924708be0fa1ae6"
+    },
+    "call": {
+      "reply_sha256": "285e011709ef2c2998f94187beeaab12260fe67c1725f44b8924708be0fa1ae6",
+      "problems": []
+    }
+  }
+}

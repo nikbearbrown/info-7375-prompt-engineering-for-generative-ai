@@ -1,0 +1,93 @@
+{
+  "label": "A suite of Klaxon's evaluation runs (evaluation, version 2): one model, its cases and seeds, each run on a fresh stack (make reset, then make up), live through Claude Code on Aravind's seat. In each run code plans any action the diagnosis names, nobody is asked, and nothing runs.",
+  "evaluation_version": 2,
+  "loop_kind": "plain",
+  "model": "claude-opus-5-5",
+  "budgets": {
+    "steps": 10,
+    "tool_calls": 8,
+    "seconds": 600.0,
+    "retries": 2,
+    "model_retries": 1
+  },
+  "rate": 3.0,
+  "planned": [
+    {
+      "case": "duplicate-delivery",
+      "seed": 7
+    },
+    {
+      "case": "pool-exhaustion",
+      "seed": 7
+    },
+    {
+      "case": "duplicate-delivery",
+      "seed": 8
+    },
+    {
+      "case": "pool-exhaustion",
+      "seed": 8
+    },
+    {
+      "case": "duplicate-delivery",
+      "seed": 9
+    },
+    {
+      "case": "pool-exhaustion",
+      "seed": 9
+    }
+  ],
+  "started_at_utc": "2026-12-01T05:06:52Z",
+  "runs": [
+    {
+      "case": "duplicate-delivery",
+      "seed": 7,
+      "folder": "2026-12-01T050702Z_duplicate-delivery_seed7",
+      "stopped": "the loop stopped: diagnosed",
+      "loop": "diagnosed",
+      "interrupted": false
+    },
+    {
+      "case": "pool-exhaustion",
+      "seed": 7,
+      "folder": "2026-12-01T051052Z_pool-exhaustion_seed7",
+      "stopped": "the loop stopped: diagnosed",
+      "loop": "diagnosed",
+      "interrupted": false
+    },
+    {
+      "case": "duplicate-delivery",
+      "seed": 8,
+      "folder": "2026-12-01T051524Z_duplicate-delivery_seed8",
+      "stopped": "the loop stopped: diagnosed",
+      "loop": "diagnosed",
+      "interrupted": false
+    },
+    {
+      "case": "pool-exhaustion",
+      "seed": 8,
+      "folder": "2026-12-01T051912Z_pool-exhaustion_seed8",
+      "stopped": "the loop stopped: diagnosed",
+      "loop": "diagnosed",
+      "interrupted": false
+    },
+    {
+      "case": "duplicate-delivery",
+      "seed": 9,
+      "folder": "2026-12-01T052409Z_duplicate-delivery_seed9",
+      "stopped": "the loop stopped: diagnosed",
+      "loop": "diagnosed",
+      "interrupted": false
+    },
+    {
+      "case": "pool-exhaustion",
+      "seed": 9,
+      "folder": "2026-12-01T052757Z_pool-exhaustion_seed9",
+      "stopped": "the loop stopped: diagnosed",
+      "loop": "diagnosed",
+      "interrupted": false
+    }
+  ],
+  "not_run": [],
+  "stopped": null
+}

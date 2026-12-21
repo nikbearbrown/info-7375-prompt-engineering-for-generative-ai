@@ -1,0 +1,14 @@
+{
+  "label": "A person's verdict on one run's diagnosis (klaxon.labels), typed at a terminal by make label: a person's, not a rule's or a model's. Shown the right answer and the remedy of the system the run was made on, and the whole diagnosis; never a grader's verdict, nor which model wrote it.",
+  "graded": {
+    "name": "duplicate-delivery",
+    "rubric_version": 4
+  },
+  "right_answer_sha256": "987733571627b3be203e519902168a46080dd52e36c639aef09bdecfbd2d5725",
+  "diagnosis_sha256": "b861d8613ddd61c383c3db3063174f989b58683efd8bbabc3cc13c6d4eddbce0",
+  "verdict": "names the cause",
+  "fix_fits": true,
+  "why": "It proposes rolling back the ledger consumer and reversing transaction 275, followed by the money check. One correction: use an approved compensating reversal, not deletion of the original transaction.",
+  "at": "2026-12-02T03:30:45Z",
+  "how": "typed at a terminal"
+}

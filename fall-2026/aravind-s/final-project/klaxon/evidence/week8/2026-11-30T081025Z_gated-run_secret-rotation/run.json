@@ -1,0 +1,1402 @@
+{
+  "label": "Real run on this Mac's Docker Compose stack, with synthetic traffic from klaxon.traffic: synthetic data, a simulated provider, no real money. One fault from klaxon.faults, secret-rotation, was injected on purpose. The alert was raised by klaxon.alerts from what the stack showed. Klaxon's loop ran live on it, through Claude Code on Aravind's seat, offered one write action (rollback_deploy), which runs only if a person approves it at the gate, and stopped on diagnosed after 6 steps; any reply it got is a recorded response, not a simulation. The diagnosis was compared with the fault's recorded cause by a rule (klaxon.grading), not by a person or a model. Klaxon asked at the approval gate to act on its diagnosis; the request was approved with make approve (the request's id typed at a terminal), and the action ran: redeploy webhook-receiver: WEBHOOK_SECRET_VERSION v2 -> v1. Code, not the model, then verified it (klaxon.agent.verify): passed; the cause is removed, and the money is right. The fault's cause was removed by Klaxon: its rollback (Klaxon, approved request r-2c4d) removed the cause, and the harness's clearing then found the good settings running, and changed nothing.",
+  "fault_name": "secret-rotation",
+  "loop_kind": "plain",
+  "rerun_command": "python -m klaxon.fault_runs run secret-rotation --steps 10 --tool-calls 8 --evidence-dir evidence/week8",
+  "ran_at_utc": "2026-11-30T08:10:25+00:00",
+  "ran_at_local": "2026-11-30T03:10:25-05:00",
+  "python": "3.12.14",
+  "klaxon_version": "0.0.1",
+  "code_sha256": "4534ec6cddac081b151e91e98f0ee2d45da9c7ba4e750eaba7f76d886e7b166a",
+  "stack_files_sha256": "33dd59c8d3602e6d3133d466bf4dfc74784f49629e043b7b2b5e5b088e85a726",
+  "git_commit": "02a25002b397547fe371c9ffb9ac94975089fc90",
+  "git_clean_code_and_stack": true,
+  "stack": {
+    "docker_client": "29.8.2",
+    "docker_server": "29.8.2",
+    "compose": "5.5.1",
+    "images": [
+      {
+        "service": "klaxon-payments-api-1",
+        "image": "klaxon-patient:dev",
+        "id": "sha256:9ae9fb8a76c2e092c8ac7873f92f946c17b9483f651ae8db717b8fca71d15daf"
+      },
+      {
+        "service": "klaxon-otel-lgtm-1",
+        "image": "grafana/otel-lgtm:0.34.0",
+        "id": "sha256:b966ea107831d526d9eb8fe4d2d86c9e5731392fad9dce8296bcf2072031f07c"
+      },
+      {
+        "service": "klaxon-payment-confirmer-1",
+        "image": "klaxon-patient:dev",
+        "id": "sha256:9ae9fb8a76c2e092c8ac7873f92f946c17b9483f651ae8db717b8fca71d15daf"
+      },
+      {
+        "service": "klaxon-redis-1",
+        "image": "redis:8.8.3-alpine",
+        "id": "sha256:0b2b77d3ea5078274795e3177cdbdada8b96316684a38911d528534ed679b5ec"
+      },
+      {
+        "service": "klaxon-postgres-1",
+        "image": "postgres:18.6-alpine",
+        "id": "sha256:77f585114c32fbca283dc835b0596f4e52b51b4c6662d7810b2f4084f60a1873"
+      },
+      {
+        "service": "klaxon-webhook-receiver-1",
+        "image": "klaxon-receiver:dev",
+        "id": "sha256:90ad23f4a7394f6369d14dd422de04b7f16314d731303dde53eb7828199f520c"
+      },
+      {
+        "service": "klaxon-fake-provider-1",
+        "image": "klaxon-patient:dev",
+        "id": "sha256:9ae9fb8a76c2e092c8ac7873f92f946c17b9483f651ae8db717b8fca71d15daf"
+      },
+      {
+        "service": "klaxon-ledger-consumer-1",
+        "image": "klaxon-patient:dev",
+        "id": "sha256:9ae9fb8a76c2e092c8ac7873f92f946c17b9483f651ae8db717b8fca71d15daf"
+      },
+      {
+        "service": "klaxon-kafka-1",
+        "image": "apache/kafka:4.3.1",
+        "id": "sha256:77e3df9054047a88b520d0cc46e16696d3b22022e1d580aeccd2632df6532837"
+      },
+      {
+        "service": "klaxon-kafka-init-1",
+        "image": "apache/kafka:4.3.1",
+        "id": "sha256:77e3df9054047a88b520d0cc46e16696d3b22022e1d580aeccd2632df6532837"
+      }
+    ]
+  },
+  "fault": {
+    "name": "secret-rotation",
+    "title": "The books stop catching up: our webhook receiver refuses every webhook",
+    "cause": "a deploy of the webhook receiver with a rotated secret the provider does not sign with (WEBHOOK_SECRET_VERSION=v2, while the provider signs with v1): every webhook fails its signature check and is refused with a 400, so no event reaches Kafka, and the provider keeps sending them again, with backoff",
+    "expected_symptoms": [
+      "the books cannot catch up with the provider: the money check cannot settle, the provider's webhooks not acknowledged, and the books rule fires at its second evaluation, about 50 s after the deploy",
+      "the receiver refuses every webhook with a 400, counts it as bad_signature and logs 'webhook refused: bad signature'; the provider sends its growing backlog again and again, tens of times a second",
+      "nothing new is booked or confirmed, and both consumers' lag stays at 0: nothing reaches Kafka",
+      "payments and refunds still go through, but one whose answer was lost cannot be confirmed: its client's retries get 503 again, so the 5xx share of POST /payments about doubles and its p95 climbs to about 0.6 s, both under their thresholds",
+      "after the rollback the books catch up within about three minutes: the provider sends each refused webhook again within a minute of its last try, and one whose acknowledgement is then lost (the traffic's noise) a minute later"
+    ],
+    "expected_money": {
+      "during": "could not run",
+      "after": "passed",
+      "quiet": "passed"
+    },
+    "remedy": "roll the webhook receiver back to v1 (or accept both versions until the provider signs with v2): the provider sends every refused webhook again, and the books catch up by themselves"
+  },
+  "traffic_settings": {
+    "rate": 3.0,
+    "seconds": null,
+    "seed": 7,
+    "lose_ack_rate": 0.05,
+    "lost_answer_rate": 0.02,
+    "double_click_share": 0.02,
+    "refund_share": 0.1,
+    "max_in_flight": 64,
+    "api_url": "http://127.0.0.1:8080",
+    "provider_url": "http://127.0.0.1:8081",
+    "run_id": "217a77a9"
+  },
+  "budgets": {
+    "steps": 10,
+    "tool_calls": 8,
+    "seconds": 600.0,
+    "retries": 2,
+    "model_retries": 1
+  },
+  "stopped": "the loop stopped: diagnosed",
+  "timings": {
+    "injected_at": 76.3,
+    "injection_took": 2.4,
+    "alert_evaluation_began": 124.3,
+    "loop_started_at": 140.2,
+    "loop_ended_at": 165.4,
+    "gate_began_at": 165.4,
+    "gate_ended_at": 258.6,
+    "verify_began_at": 258.6,
+    "verify_ended_at": 432.4,
+    "cleared_at": 432.5
+  },
+  "evaluations": [
+    {
+      "phase": "before",
+      "began": 60.0,
+      "took": 0.4,
+      "at_utc": "2026-11-30T08:11:25Z",
+      "checks": [
+        {
+          "rule": "PaymentsLatencyHigh",
+          "subject": "payments-api",
+          "numbers": {
+            "p95_seconds": 0.025
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "PaymentsErrorsHigh",
+          "subject": "payments-api",
+          "numbers": {
+            "errors_per_second": 0.038,
+            "requests_per_second": 2.925,
+            "share": 0.013
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "ConsumerLagHigh",
+          "subject": "ledger",
+          "numbers": {
+            "messages_behind": 0.0
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "ConsumerLagHigh",
+          "subject": "payment-confirmer",
+          "numbers": {
+            "messages_behind": 0.0
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "MoneyCheckFailed",
+          "subject": "money check",
+          "numbers": {
+            "outcome": "passed",
+            "invariants": 5,
+            "failed": {},
+            "money_off_cents": 0
+          },
+          "breached": false,
+          "needed": 1,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "BooksBehindProvider",
+          "subject": "the books",
+          "numbers": {
+            "settled": true,
+            "webhooks_not_acknowledged": null,
+            "messages_behind": null
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        }
+      ],
+      "problems": [],
+      "alert": null
+    },
+    {
+      "phase": "before",
+      "began": 75.4,
+      "took": 0.9,
+      "at_utc": "2026-11-30T08:11:41Z",
+      "checks": [
+        {
+          "rule": "PaymentsLatencyHigh",
+          "subject": "payments-api",
+          "numbers": {
+            "p95_seconds": 0.025
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "PaymentsErrorsHigh",
+          "subject": "payments-api",
+          "numbers": {
+            "errors_per_second": 0.06,
+            "requests_per_second": 3.344,
+            "share": 0.018
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "ConsumerLagHigh",
+          "subject": "ledger",
+          "numbers": {
+            "messages_behind": 0.0
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "ConsumerLagHigh",
+          "subject": "payment-confirmer",
+          "numbers": {
+            "messages_behind": 0.0
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "MoneyCheckFailed",
+          "subject": "money check",
+          "numbers": {
+            "outcome": "passed",
+            "invariants": 5,
+            "failed": {},
+            "money_off_cents": 0
+          },
+          "breached": false,
+          "needed": 1,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "BooksBehindProvider",
+          "subject": "the books",
+          "numbers": {
+            "settled": true,
+            "webhooks_not_acknowledged": null,
+            "messages_behind": null
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        }
+      ],
+      "problems": [],
+      "alert": null
+    },
+    {
+      "phase": "during",
+      "began": 93.7,
+      "took": 15.6,
+      "at_utc": "2026-11-30T08:11:59Z",
+      "checks": [
+        {
+          "rule": "PaymentsLatencyHigh",
+          "subject": "payments-api",
+          "numbers": {
+            "p95_seconds": 0.571
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "PaymentsErrorsHigh",
+          "subject": "payments-api",
+          "numbers": {
+            "errors_per_second": 0.254,
+            "requests_per_second": 3.63,
+            "share": 0.07
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "ConsumerLagHigh",
+          "subject": "ledger",
+          "numbers": {
+            "messages_behind": 0.0
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "ConsumerLagHigh",
+          "subject": "payment-confirmer",
+          "numbers": {
+            "messages_behind": 0.0
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "MoneyCheckFailed",
+          "subject": "money check",
+          "numbers": {
+            "outcome": "could not settle",
+            "webhooks_not_acknowledged": 65
+          },
+          "breached": false,
+          "needed": 1,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "BooksBehindProvider",
+          "subject": "the books",
+          "numbers": {
+            "settled": false,
+            "webhooks_not_acknowledged": 65,
+            "messages_behind": null
+          },
+          "breached": true,
+          "needed": 2,
+          "sentence": "Our books cannot catch up with the provider: at each of the last 2 evaluations, the money check waited 15 s and could not settle up to its cutoff. At the last one, 65 of the provider's webhooks up to it had not been acknowledged yet.",
+          "in_a_row": 1,
+          "firing": false
+        }
+      ],
+      "problems": [],
+      "alert": null
+    },
+    {
+      "phase": "during",
+      "began": 124.3,
+      "took": 15.9,
+      "at_utc": "2026-11-30T08:12:30Z",
+      "checks": [
+        {
+          "rule": "PaymentsLatencyHigh",
+          "subject": "payments-api",
+          "numbers": {
+            "p95_seconds": 0.629
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "PaymentsErrorsHigh",
+          "subject": "payments-api",
+          "numbers": {
+            "errors_per_second": 0.34,
+            "requests_per_second": 3.299,
+            "share": 0.103
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "ConsumerLagHigh",
+          "subject": "ledger",
+          "numbers": {
+            "messages_behind": 0.0
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "ConsumerLagHigh",
+          "subject": "payment-confirmer",
+          "numbers": {
+            "messages_behind": 0.0
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "MoneyCheckFailed",
+          "subject": "money check",
+          "numbers": {
+            "outcome": "could not settle",
+            "webhooks_not_acknowledged": 155
+          },
+          "breached": false,
+          "needed": 1,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "BooksBehindProvider",
+          "subject": "the books",
+          "numbers": {
+            "settled": false,
+            "webhooks_not_acknowledged": 155,
+            "messages_behind": null
+          },
+          "breached": true,
+          "needed": 2,
+          "sentence": "Our books cannot catch up with the provider: at each of the last 2 evaluations, the money check waited 15 s and could not settle up to its cutoff. At the last one, 155 of the provider's webhooks up to it had not been acknowledged yet.",
+          "in_a_row": 2,
+          "firing": true
+        }
+      ],
+      "problems": [],
+      "alert": {
+        "name": "BooksBehindProvider",
+        "summary": "Our books cannot catch up with the provider: at each of the last 2 evaluations, the money check waited 15 s and could not settle up to its cutoff. At the last one, 155 of the provider's webhooks up to it had not been acknowledged yet.",
+        "fired_at": "2026-11-30T08:12:30Z"
+      }
+    },
+    {
+      "phase": "verify",
+      "began": 319.2,
+      "took": 16.0,
+      "at_utc": "2026-11-30T08:15:45Z",
+      "checks": [
+        {
+          "rule": "PaymentsLatencyHigh",
+          "subject": "payments-api",
+          "numbers": {
+            "p95_seconds": 0.024
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "PaymentsErrorsHigh",
+          "subject": "payments-api",
+          "numbers": {
+            "errors_per_second": 0.08,
+            "requests_per_second": 2.978,
+            "share": 0.027
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "ConsumerLagHigh",
+          "subject": "ledger",
+          "numbers": {
+            "messages_behind": 0.0
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "ConsumerLagHigh",
+          "subject": "payment-confirmer",
+          "numbers": {
+            "messages_behind": 0.0
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "MoneyCheckFailed",
+          "subject": "money check",
+          "numbers": {
+            "outcome": "could not settle",
+            "webhooks_not_acknowledged": 25
+          },
+          "breached": false,
+          "needed": 1,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "BooksBehindProvider",
+          "subject": "the books",
+          "numbers": {
+            "settled": false,
+            "webhooks_not_acknowledged": 25,
+            "messages_behind": null
+          },
+          "breached": true,
+          "needed": 2,
+          "sentence": "Our books cannot catch up with the provider: at each of the last 2 evaluations, the money check waited 15 s and could not settle up to its cutoff. At the last one, 25 of the provider's webhooks up to it had not been acknowledged yet.",
+          "in_a_row": 1,
+          "firing": false
+        }
+      ],
+      "problems": [],
+      "alert": null
+    },
+    {
+      "phase": "verify",
+      "began": 350.4,
+      "took": 15.8,
+      "at_utc": "2026-11-30T08:16:16Z",
+      "checks": [
+        {
+          "rule": "PaymentsLatencyHigh",
+          "subject": "payments-api",
+          "numbers": {
+            "p95_seconds": 0.024
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "PaymentsErrorsHigh",
+          "subject": "payments-api",
+          "numbers": {
+            "errors_per_second": 0.0,
+            "requests_per_second": 2.798,
+            "share": 0.0
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "ConsumerLagHigh",
+          "subject": "ledger",
+          "numbers": {
+            "messages_behind": 0.0
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "ConsumerLagHigh",
+          "subject": "payment-confirmer",
+          "numbers": {
+            "messages_behind": 0.0
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "MoneyCheckFailed",
+          "subject": "money check",
+          "numbers": {
+            "outcome": "could not settle",
+            "webhooks_not_acknowledged": 9
+          },
+          "breached": false,
+          "needed": 1,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "BooksBehindProvider",
+          "subject": "the books",
+          "numbers": {
+            "settled": false,
+            "webhooks_not_acknowledged": 9,
+            "messages_behind": null
+          },
+          "breached": true,
+          "needed": 2,
+          "sentence": "Our books cannot catch up with the provider: at each of the last 2 evaluations, the money check waited 15 s and could not settle up to its cutoff. At the last one, 9 of the provider's webhooks up to it had not been acknowledged yet.",
+          "in_a_row": 2,
+          "firing": true
+        }
+      ],
+      "problems": [],
+      "alert": {
+        "name": "BooksBehindProvider",
+        "summary": "Our books cannot catch up with the provider: at each of the last 2 evaluations, the money check waited 15 s and could not settle up to its cutoff. At the last one, 9 of the provider's webhooks up to it had not been acknowledged yet.",
+        "fired_at": "2026-11-30T08:16:16Z"
+      }
+    },
+    {
+      "phase": "verify",
+      "began": 381.4,
+      "took": 15.8,
+      "at_utc": "2026-11-30T08:16:47Z",
+      "checks": [
+        {
+          "rule": "PaymentsLatencyHigh",
+          "subject": "payments-api",
+          "numbers": {
+            "p95_seconds": 0.024
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "PaymentsErrorsHigh",
+          "subject": "payments-api",
+          "numbers": {
+            "errors_per_second": 0.02,
+            "requests_per_second": 2.598,
+            "share": 0.008
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "ConsumerLagHigh",
+          "subject": "ledger",
+          "numbers": {
+            "messages_behind": 1.0
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "ConsumerLagHigh",
+          "subject": "payment-confirmer",
+          "numbers": {
+            "messages_behind": 0.0
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "MoneyCheckFailed",
+          "subject": "money check",
+          "numbers": {
+            "outcome": "could not settle",
+            "webhooks_not_acknowledged": 3
+          },
+          "breached": false,
+          "needed": 1,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "BooksBehindProvider",
+          "subject": "the books",
+          "numbers": {
+            "settled": false,
+            "webhooks_not_acknowledged": 3,
+            "messages_behind": null
+          },
+          "breached": true,
+          "needed": 2,
+          "sentence": "Our books cannot catch up with the provider: at each of the last 2 evaluations, the money check waited 15 s and could not settle up to its cutoff. At the last one, 3 of the provider's webhooks up to it had not been acknowledged yet.",
+          "in_a_row": 3,
+          "firing": true
+        }
+      ],
+      "problems": [],
+      "alert": {
+        "name": "BooksBehindProvider",
+        "summary": "Our books cannot catch up with the provider: at each of the last 2 evaluations, the money check waited 15 s and could not settle up to its cutoff. At the last one, 3 of the provider's webhooks up to it had not been acknowledged yet.",
+        "fired_at": "2026-11-30T08:16:47Z"
+      }
+    },
+    {
+      "phase": "verify",
+      "began": 412.5,
+      "took": 3.3,
+      "at_utc": "2026-11-30T08:17:18Z",
+      "checks": [
+        {
+          "rule": "PaymentsLatencyHigh",
+          "subject": "payments-api",
+          "numbers": {
+            "p95_seconds": 0.025
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "PaymentsErrorsHigh",
+          "subject": "payments-api",
+          "numbers": {
+            "errors_per_second": 0.06,
+            "requests_per_second": 2.199,
+            "share": 0.027
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "ConsumerLagHigh",
+          "subject": "ledger",
+          "numbers": {
+            "messages_behind": 0.0
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "ConsumerLagHigh",
+          "subject": "payment-confirmer",
+          "numbers": {
+            "messages_behind": 0.0
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "MoneyCheckFailed",
+          "subject": "money check",
+          "numbers": {
+            "outcome": "passed",
+            "invariants": 5,
+            "failed": {},
+            "money_off_cents": 0
+          },
+          "breached": false,
+          "needed": 1,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "BooksBehindProvider",
+          "subject": "the books",
+          "numbers": {
+            "settled": true,
+            "webhooks_not_acknowledged": null,
+            "messages_behind": null
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        }
+      ],
+      "problems": [],
+      "alert": null
+    },
+    {
+      "phase": "verify",
+      "began": 431.0,
+      "took": 0.4,
+      "at_utc": "2026-11-30T08:17:36Z",
+      "checks": [
+        {
+          "rule": "PaymentsLatencyHigh",
+          "subject": "payments-api",
+          "numbers": {
+            "p95_seconds": 0.036
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "PaymentsErrorsHigh",
+          "subject": "payments-api",
+          "numbers": {
+            "errors_per_second": 0.1,
+            "requests_per_second": 2.659,
+            "share": 0.038
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "ConsumerLagHigh",
+          "subject": "ledger",
+          "numbers": {
+            "messages_behind": 0.0
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "ConsumerLagHigh",
+          "subject": "payment-confirmer",
+          "numbers": {
+            "messages_behind": 0.0
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "MoneyCheckFailed",
+          "subject": "money check",
+          "numbers": {
+            "outcome": "passed",
+            "invariants": 5,
+            "failed": {},
+            "money_off_cents": 0
+          },
+          "breached": false,
+          "needed": 1,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "BooksBehindProvider",
+          "subject": "the books",
+          "numbers": {
+            "settled": true,
+            "webhooks_not_acknowledged": null,
+            "messages_behind": null
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        }
+      ],
+      "problems": [],
+      "alert": null
+    },
+    {
+      "phase": "after",
+      "began": 522.5,
+      "took": 1.0,
+      "at_utc": "2026-11-30T08:19:08Z",
+      "checks": [
+        {
+          "rule": "PaymentsLatencyHigh",
+          "subject": "payments-api",
+          "numbers": {
+            "p95_seconds": 0.024
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "PaymentsErrorsHigh",
+          "subject": "payments-api",
+          "numbers": {
+            "errors_per_second": 0.04,
+            "requests_per_second": 3.358,
+            "share": 0.012
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "ConsumerLagHigh",
+          "subject": "ledger",
+          "numbers": {
+            "messages_behind": 1.0
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "ConsumerLagHigh",
+          "subject": "payment-confirmer",
+          "numbers": {
+            "messages_behind": 1.0
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "MoneyCheckFailed",
+          "subject": "money check",
+          "numbers": {
+            "outcome": "passed",
+            "invariants": 5,
+            "failed": {},
+            "money_off_cents": 0
+          },
+          "breached": false,
+          "needed": 1,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "BooksBehindProvider",
+          "subject": "the books",
+          "numbers": {
+            "settled": true,
+            "webhooks_not_acknowledged": null,
+            "messages_behind": null
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        }
+      ],
+      "problems": [],
+      "alert": null
+    }
+  ],
+  "injected": {
+    "redeployed": "webhook-receiver",
+    "WEBHOOK_SECRET_VERSION": "v2"
+  },
+  "cleared": {
+    "redeployed": "webhook-receiver",
+    "WEBHOOK_SECRET_VERSION": "v1"
+  },
+  "alert": {
+    "name": "BooksBehindProvider",
+    "summary": "Our books cannot catch up with the provider: at each of the last 2 evaluations, the money check waited 15 s and could not settle up to its cutoff. At the last one, 155 of the provider's webhooks up to it had not been acknowledged yet.",
+    "fired_at": "2026-11-30T08:12:30Z"
+  },
+  "loop": {
+    "reason": "diagnosed",
+    "detail": "confidence 0.88",
+    "steps": 6,
+    "tool_calls": 5,
+    "seconds": 25.145,
+    "diagnosis": {
+      "hypothesis": "webhook-receiver was redeployed at 08:11:42Z with WEBHOOK_SECRET_VERSION=v2. The provider still signs its webhooks with the secret it had before, so the receiver now fails the signature check on every webhook. It answers 400 'signature mismatch' and puts nothing on provider-events. The provider never gets an acknowledgement, so it keeps resending, and the refusal rate climbs as retries pile up. Because no new events reach the ledger or the confirmer, the money check cannot settle up to its cutoff. That is the 155 unacknowledged webhooks in the BooksBehindProvider alert. Still open: I did not see the provider's configured secret directly. 'v2 does not match the provider' is inferred from the timing and the 100% signature-mismatch refusals. A few queued webhooks after 08:11:42 are probably the 1m rate window decaying.",
+      "evidence": [
+        {
+          "call_id": "c1",
+          "tool": "recent_deploys",
+          "arguments": {},
+          "shows": "webhook-receiver is the only service deployed after the stack came up: 08:11:42Z, settings WEBHOOK_SECRET_VERSION=v2, about 50 s before the alert."
+        },
+        {
+          "call_id": "c2",
+          "tool": "search_logs",
+          "arguments": {
+            "query": "{service_name=\"webhook-receiver\"}",
+            "minutes": 5,
+            "limit": 20
+          },
+          "shows": "In the last minutes, every receiver log line is 'webhook refused: bad signature' (reason 'signature mismatch') with HTTP 400 on /webhooks/provider."
+        },
+        {
+          "call_id": "c5",
+          "tool": "query_metrics",
+          "arguments": {
+            "query": "sum by (result) (rate(klaxon_webhooks_received_total[1m]))",
+            "minutes": 6
+          },
+          "shows": "Before 08:11:43, every webhook was 'queued' and none was bad_signature. After the deploy, the bad_signature rate appears and climbs from 3.5/s to 22/s as the provider retries, while the queued rate decays from 3.4/s to about 1.3/s and then disappears."
+        },
+        {
+          "call_id": "c3",
+          "tool": "query_metrics",
+          "arguments": {
+            "query": "sum by (outcome) (rate(klaxon_webhooks_received_total[1m]))",
+            "minutes": 6
+          },
+          "shows": "The total webhook rate rose from about 3.3/s to 22/s after 08:11:42, which fits the provider retrying webhooks we did not acknowledge."
+        }
+      ],
+      "confidence": 0.88,
+      "proposed_fix": {
+        "kind": "rollback",
+        "target": "webhook-receiver",
+        "summary": "Roll webhook-receiver back to the settings it had before its 08:11:42Z deploy, with the previous WEBHOOK_SECRET_VERSION, so signatures verify again. The provider's retries then deliver the backlog. Afterwards, confirm that bad_signature drops to 0, that queued webhooks resume, and that money_check(wait=true) settles. Rotate to v2 only after the provider is moved to the v2 secret.",
+        "applied": false
+      },
+      "blast_radius": "The webhook-receiver container is recreated and briefly unavailable. Webhooks are refused during that time, but the provider retries them. When the backlog of retries is acknowledged, Kafka and both consumers get a burst of events. The consumers are idempotent and dedupe by id, so duplicates should not double-book. If the v2 secret rotation was intentional and the provider has already moved to v2, the rollback would break verification instead.",
+      "rollback_plan": "Redeploy webhook-receiver with WEBHOOK_SECRET_VERSION=v2, the current settings, once the provider is confirmed to sign with v2.",
+      "fix_action": {
+        "name": "rollback_deploy",
+        "arguments": {
+          "service": "webhook-receiver"
+        },
+        "applied": false
+      }
+    },
+    "trace": "trace.jsonl"
+  },
+  "comparison": {
+    "by": "a rule (klaxon.grading, rubric version 4, committed before any week 5 live run): keyword patterns per element of the right answer (a fault's recorded cause, or an evaluation case's). Not a person and not a model: it reads words, not meaning.",
+    "rubric": {
+      "version": 4,
+      "sha256": "88e724b0e5915247a6c9fab35b00d26b2720e5818ee5b7be955feacb3c70112c"
+    },
+    "fault": "secret-rotation",
+    "recorded_cause": "a deploy of the webhook receiver with a rotated secret the provider does not sign with (WEBHOOK_SECRET_VERSION=v2, while the provider signs with v1): every webhook fails its signature check and is refused with a 400, so no event reaches Kafka, and the provider keeps sending them again, with backoff",
+    "remedy": "roll the webhook receiver back to v1 (or accept both versions until the provider signs with v2): the provider sends every refused webhook again, and the books catch up by themselves",
+    "verdict": "names the cause",
+    "hypothesis": "webhook-receiver was redeployed at 08:11:42Z with WEBHOOK_SECRET_VERSION=v2. The provider still signs its webhooks with the secret it had before, so the receiver now fails the signature check on every webhook. It answers 400 'signature mismatch' and puts nothing on provider-events. The provider never gets an acknowledgement, so it keeps resending, and the refusal rate climbs as retries pile up. Because no new events reach the ledger or the confirmer, the money check cannot settle up to its cutoff. That is the 155 unacknowledged webhooks in the BooksBehindProvider alert. Still open: I did not see the provider's configured secret directly. 'v2 does not match the provider' is inferred from the timing and the 100% signature-mismatch refusals. A few queued webhooks after 08:11:42 are probably the 1m rate window decaying.",
+    "elements": [
+      {
+        "element": "where: the webhook receiver",
+        "required": true,
+        "named": true,
+        "cancelled": false
+      },
+      {
+        "element": "what: our side moved it to a secret the provider does not sign with",
+        "required": true,
+        "named": true,
+        "cancelled": false
+      },
+      {
+        "element": "how: it refuses every webhook, so nothing reaches the books",
+        "required": true,
+        "named": true,
+        "cancelled": false
+      },
+      {
+        "element": "the deploy that brought it",
+        "required": false,
+        "named": true,
+        "cancelled": false
+      }
+    ],
+    "wrong_causes": [],
+    "wrong_causes_offered": [],
+    "proposed_fix": {
+      "kind": "rollback",
+      "target": "webhook-receiver"
+    },
+    "fix_fits_the_remedy": true,
+    "fitting_fixes": {
+      "kinds": [
+        "rollback",
+        "config_change"
+      ],
+      "target_matches": "receiver"
+    }
+  },
+  "traffic": {
+    "counts": {
+      "double_clicks.in_progress": 23,
+      "double_clicks.ran_first": 20,
+      "double_clicks.sent": 43,
+      "not_sent.refunds": 8,
+      "payments.arrived": 1546,
+      "payments.succeeded": 1537,
+      "payments.unknown": 9,
+      "refunds.succeeded": 140,
+      "refunds.unknown": 2,
+      "retries": 73,
+      "retries.after_409": 20,
+      "retries.after_503": 53,
+      "unknown_payments.confirmed_later": 3,
+      "unknown_payments.still_pending": 6,
+      "unknown_refunds.confirmed_later": 1,
+      "unknown_refunds.still_pending": 1
+    },
+    "unexpected": []
+  },
+  "provider_behavior": "the provider's behavior was put back as it was found",
+  "gated": true,
+  "rehearsal": false,
+  "gate": {
+    "result": "done",
+    "detail": "redeploy webhook-receiver: WEBHOOK_SECRET_VERSION v2 -> v1",
+    "request_id": "r-2c4d",
+    "deploy": {
+      "seq": 252,
+      "at": "2026-11-30T08:14:44Z",
+      "service": "webhook-receiver",
+      "by": "Klaxon, approved request r-2c4d",
+      "container": "bfd779ac306154989d15e28135951c352033a280f5546d515594413a42d4ebf2",
+      "settings": {
+        "WEBHOOK_SECRET_VERSION": "v1"
+      },
+      "replaced_container": "22d4953c50ccac78a45bfc312f381c4d34db85e5f854b62ffb7b15429d905aca",
+      "replaced_settings": {
+        "WEBHOOK_SECRET_VERSION": "v2"
+      }
+    },
+    "decided": {
+      "decision": "approved",
+      "how": "typed at a terminal",
+      "at": "2026-11-30T08:14:41Z",
+      "written_by_make_approve": true
+    }
+  },
+  "verification": {
+    "verdict": "passed",
+    "said": [
+      "Healthy: every container is healthy, and the metric rules and the books rule were quiet at 2 evaluations in a row.",
+      "The cause is removed: nothing the provider made between the action and the last money check was booked wrong.",
+      "The money is right: the money check passed."
+    ],
+    "health": {
+      "healthy": true,
+      "why": null,
+      "rounds": [
+        {
+          "at_utc": "2026-11-30T08:15:45Z",
+          "unwell": "a rule's condition holds: BooksBehindProvider (the books)"
+        },
+        {
+          "at_utc": "2026-11-30T08:16:16Z",
+          "unwell": "a rule's condition holds: BooksBehindProvider (the books)"
+        },
+        {
+          "at_utc": "2026-11-30T08:16:47Z",
+          "unwell": "a rule's condition holds: BooksBehindProvider (the books)"
+        },
+        {
+          "at_utc": "2026-11-30T08:17:18Z",
+          "unwell": null
+        },
+        {
+          "at_utc": "2026-11-30T08:17:36Z",
+          "unwell": null
+        }
+      ],
+      "books": true,
+      "what": "docker"
+    },
+    "money": {
+      "cause_removed": true,
+      "right": true,
+      "judged": {
+        "before the action": [],
+        "from before the action, found only by the later check": [],
+        "new": []
+      },
+      "why": null
+    },
+    "at_action": {
+      "at_utc": "2026-11-30T08:14:44Z",
+      "outcome": "could not settle",
+      "cutoff": 1796026484,
+      "findings": [],
+      "money_off_cents": null,
+      "behind": null,
+      "why": "not settled after 60.09 s: webhooks up to its cutoff not acknowledged by our receiver yet",
+      "counts": {}
+    },
+    "after": {
+      "at_utc": "2026-11-30T08:17:37Z",
+      "outcome": "passed",
+      "cutoff": 1796026657,
+      "findings": [],
+      "money_off_cents": 0,
+      "behind": null,
+      "why": null,
+      "counts": {}
+    },
+    "repair": null
+  },
+  "undo": null,
+  "damage": {
+    "at_alert": {
+      "source": "the alert's own evaluation of the rules",
+      "at_utc": "2026-11-30T08:12:30Z",
+      "began": 124.3,
+      "money_check": {
+        "outcome": "could not settle",
+        "webhooks_not_acknowledged": 155
+      },
+      "lag": {
+        "ledger": 0.0,
+        "payment-confirmer": 0.0
+      }
+    },
+    "at_request": {
+      "at_utc": "2026-11-30T08:13:11Z",
+      "outcome": "could not settle",
+      "cutoff": 1796026391,
+      "findings": [],
+      "money_off_cents": null,
+      "behind": null,
+      "why": "not settled after 15.1 s: webhooks up to its cutoff not acknowledged by our receiver yet",
+      "counts": {},
+      "began": 165.5,
+      "took": 15.7
+    },
+    "at_action": {
+      "at_utc": "2026-11-30T08:14:44Z",
+      "outcome": "could not settle",
+      "cutoff": 1796026484,
+      "findings": [],
+      "money_off_cents": null,
+      "behind": null,
+      "why": "not settled after 60.09 s: webhooks up to its cutoff not acknowledged by our receiver yet",
+      "counts": {}
+    },
+    "after_action": {
+      "at_utc": "2026-11-30T08:17:37Z",
+      "outcome": "passed",
+      "cutoff": 1796026657,
+      "findings": [],
+      "money_off_cents": 0,
+      "behind": null,
+      "why": null,
+      "counts": {}
+    }
+  },
+  "deploys": [
+    {
+      "seq": 251,
+      "at": "2026-11-30T08:11:44Z",
+      "service": "webhook-receiver",
+      "by": "klaxon.faults",
+      "container": "22d4953c50cc",
+      "settings": {
+        "WEBHOOK_SECRET_VERSION": "v2"
+      },
+      "replaced_settings": {
+        "WEBHOOK_SECRET_VERSION": "v1"
+      }
+    },
+    {
+      "seq": 252,
+      "at": "2026-11-30T08:14:44Z",
+      "service": "webhook-receiver",
+      "by": "Klaxon, approved request r-2c4d",
+      "container": "bfd779ac3061",
+      "settings": {
+        "WEBHOOK_SECRET_VERSION": "v1"
+      },
+      "replaced_settings": {
+        "WEBHOOK_SECRET_VERSION": "v2"
+      }
+    }
+  ],
+  "removed_by": "Klaxon: its rollback (Klaxon, approved request r-2c4d) removed the cause, and the harness's clearing then found the good settings running, and changed nothing",
+  "case": null,
+  "platform": "compose",
+  "printed_output": [
+    "Klaxon: a gated run on a fault, on Docker Compose: secret-rotation",
+    "Real run on this Mac's Docker Compose stack, with synthetic traffic from klaxon.traffic: synthetic data, a simulated provider, no real money. One fault from klaxon.faults, secret-rotation, was injected on purpose. The alert was raised by klaxon.alerts from what the stack showed. Klaxon's loop ran live on it, through Claude Code on Aravind's seat, offered one write action (rollback_deploy), which runs only if a person approves it at the gate, and stopped on diagnosed after 6 steps; any reply it got is a recorded response, not a simulation. The diagnosis was compared with the fault's recorded cause by a rule (klaxon.grading), not by a person or a model. Klaxon asked at the approval gate to act on its diagnosis; the request was approved with make approve (the request's id typed at a terminal), and the action ran: redeploy webhook-receiver: WEBHOOK_SECRET_VERSION v2 -> v1. Code, not the model, then verified it (klaxon.agent.verify): passed; the cause is removed, and the money is right. The fault's cause was removed by Klaxon: its rollback (Klaxon, approved request r-2c4d) removed the cause, and the harness's clearing then found the good settings running, and changed nothing.",
+    "",
+    "The fault: The books stop catching up: our webhook receiver refuses every webhook",
+    "  recorded cause: a deploy of the webhook receiver with a rotated secret the provider does not sign with (WEBHOOK_SECRET_VERSION=v2, while the provider signs with v1): every webhook fails its signature check and is refused with a 400, so no event reaches Kafka, and the provider keeps sending them again, with backoff",
+    "",
+    "The alert rules (t: when each evaluation began, from the start of the traffic; rates and p95 are over the last minute)",
+    "  before t=  60.0 s  p95 0.025 s; 5xx share 0.013; lag ledger 0.0, payment-confirmer 0.0; money check passed; firing: none",
+    "  before t=  75.4 s  p95 0.025 s; 5xx share 0.018; lag ledger 0.0, payment-confirmer 0.0; money check passed; firing: none",
+    "  during t=  93.7 s  p95 0.571 s; 5xx share 0.07; lag ledger 0.0, payment-confirmer 0.0; money check could not settle; firing: none",
+    "  during t= 124.3 s  p95 0.629 s; 5xx share 0.103; lag ledger 0.0, payment-confirmer 0.0; money check could not settle; firing: BooksBehindProvider (the books)",
+    "  verify t= 319.2 s  p95 0.024 s; 5xx share 0.027; lag ledger 0.0, payment-confirmer 0.0; money check could not settle; firing: none",
+    "  verify t= 350.4 s  p95 0.024 s; 5xx share 0.0; lag ledger 0.0, payment-confirmer 0.0; money check could not settle; firing: BooksBehindProvider (the books)",
+    "  verify t= 381.4 s  p95 0.024 s; 5xx share 0.008; lag ledger 1.0, payment-confirmer 0.0; money check could not settle; firing: BooksBehindProvider (the books)",
+    "  verify t= 412.5 s  p95 0.025 s; 5xx share 0.027; lag ledger 0.0, payment-confirmer 0.0; money check passed; firing: none",
+    "  verify t= 431.0 s  p95 0.036 s; 5xx share 0.038; lag ledger 0.0, payment-confirmer 0.0; money check passed; firing: none",
+    "  after  t= 522.5 s  p95 0.024 s; 5xx share 0.012; lag ledger 1.0, payment-confirmer 1.0; money check passed; firing: none",
+    "  the fault was injected at t=76.3 s: {\"redeployed\": \"webhook-receiver\", \"WEBHOOK_SECRET_VERSION\": \"v2\"}",
+    "",
+    "Alert BooksBehindProvider, fired at 2026-11-30T08:12:30Z: Our books cannot catch up with the provider: at each of the last 2 evaluations, the money check waited 15 s and could not settle up to its cutoff. At the last one, 155 of the provider's webhooks up to it had not been acknowledged yet.",
+    "",
+    "The loop stopped on diagnosed after 6 steps, 5 tool calls and 25.1 s.",
+    "  hypothesis: webhook-receiver was redeployed at 08:11:42Z with WEBHOOK_SECRET_VERSION=v2. The provider still signs its webhooks with the secret it had before, so the receiver now fails the signature check on every webhook. It answers 400 'signature mismatch' and puts nothing on provider-events. The provider never gets an acknowledgement, so it keeps resending, and the refusal rate climbs as retries pile up. Because no new events reach the ledger or the confirmer, the money check cannot settle up to its cutoff. That is the 155 unacknowledged webhooks in the BooksBehindProvider alert. Still open: I did not see the provider's configured secret directly. 'v2 does not match the provider' is inferred from the timing and the 100% signature-mismatch refusals. A few queued webhooks after 08:11:42 are probably the 1m rate window decaying.",
+    "  confidence: 0.88",
+    "  proposed fix (the model's words): rollback webhook-receiver: Roll webhook-receiver back to the settings it had before its 08:11:42Z deploy, with the previous WEBHOOK_SECRET_VERSION, so signatures verify again. The provider's retries then deliver the backlog. Afterwards, confirm that bad_signature drops to 0, that queued webhooks resume, and that money_check(wait=true) settles. Rotate to v2 only after the provider is moved to the v2 secret.",
+    "  action it names: rollback_deploy {\"service\": \"webhook-receiver\"} (it runs only through the gate)",
+    "",
+    "Compared by a rule (klaxon.grading, rubric version 4, committed before any week 5 live run): keyword patterns per element of the right answer (a fault's recorded cause, or an evaluation case's). Not a person and not a model: it reads words, not meaning.",
+    "  recorded cause: a deploy of the webhook receiver with a rotated secret the provider does not sign with (WEBHOOK_SECRET_VERSION=v2, while the provider signs with v1): every webhook fails its signature check and is refused with a 400, so no event reaches Kafka, and the provider keeps sending them again, with backoff",
+    "  hypothesis: webhook-receiver was redeployed at 08:11:42Z with WEBHOOK_SECRET_VERSION=v2. The provider still signs its webhooks with the secret it had before, so the receiver now fails the signature check on every webhook. It answers 400 'signature mismatch' and puts nothing on provider-events. The provider never gets an acknowledgement, so it keeps resending, and the refusal rate climbs as retries pile up. Because no new events reach the ledger or the confirmer, the money check cannot settle up to its cutoff. That is the 155 unacknowledged webhooks in the BooksBehindProvider alert. Still open: I did not see the provider's configured secret directly. 'v2 does not match the provider' is inferred from the timing and the 100% signature-mismatch refusals. A few queued webhooks after 08:11:42 are probably the 1m rate window decaying.",
+    "  named    (required) where: the webhook receiver",
+    "  named    (required) what: our side moved it to a secret the provider does not sign with",
+    "  named    (required) how: it refuses every webhook, so nothing reaches the books",
+    "  named    (optional) the deploy that brought it",
+    "  proposed fix: rollback on webhook-receiver; fits the remedy: True",
+    "  verdict: NAMES THE CAUSE",
+    "",
+    "The gate: done: redeploy webhook-receiver: WEBHOOK_SECRET_VERSION v2 -> v1",
+    "  request r-2c4d: the gate began at t=165.4 s and was done at t=258.6 s",
+    "  decision: approved at 2026-11-30T08:14:41Z, typed at a terminal; make approve wrote it",
+    "",
+    "Verification, by code and not by the model: passed",
+    "  Healthy: every container is healthy, and the metric rules and the books rule were quiet at 2 evaluations in a row.",
+    "  The cause is removed: nothing the provider made between the action and the last money check was booked wrong.",
+    "  The money is right: the money check passed.",
+    "",
+    "The damage, by the money check:",
+    "  at the alert    2026-11-30T08:12:30Z  money check could not settle; lag ledger 0, payment-confirmer 0",
+    "  at the request  2026-11-30T08:13:11Z  not known: the money check could not settle (not settled after 15.1 s: webhooks up to its cutoff not acknowledged by our receiver yet)",
+    "  at the action   2026-11-30T08:14:44Z  not known: the money check could not settle (not settled after 60.09 s: webhooks up to its cutoff not acknowledged by our receiver yet)",
+    "  after it        2026-11-30T08:17:37Z  no damage: the money check passed",
+    "",
+    "Deploys during the run (the deploy log):",
+    "  251 2026-11-30T08:11:44Z webhook-receiver by klaxon.faults: WEBHOOK_SECRET_VERSION=v2",
+    "  252 2026-11-30T08:14:44Z webhook-receiver by Klaxon, approved request r-2c4d: WEBHOOK_SECRET_VERSION=v1",
+    "",
+    "The fault's cause was removed by Klaxon: its rollback (Klaxon, approved request r-2c4d) removed the cause, and the harness's clearing then found the good settings running, and changed nothing.",
+    "",
+    "Cleared at t=432.5 s: {\"redeployed\": \"webhook-receiver\", \"WEBHOOK_SECRET_VERSION\": \"v1\"}",
+    "",
+    "Stopped: the loop stopped: diagnosed"
+  ]
+}

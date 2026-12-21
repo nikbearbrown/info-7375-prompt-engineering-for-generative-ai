@@ -1,0 +1,5557 @@
+{
+  "label": "Real run on this Mac's Docker Compose stack, with synthetic traffic from klaxon.traffic: synthetic data, a simulated provider, no real money. One fault from klaxon.faults, duplicate-delivery, was injected on purpose. The alert was raised by klaxon.alerts from what the stack showed. Klaxon's loop ran live on it, through Claude Code on Aravind's seat, offered one write action (rollback_deploy), which runs only if a person approves it at the gate, and stopped on diagnosed after 7 steps; any reply it got is a recorded response, not a simulation. The diagnosis was compared with the fault's recorded cause by a rule (klaxon.grading), not by a person or a model. Klaxon asked at the approval gate to act on its diagnosis; the request was approved with make approve (the request's id typed at a terminal), and the action ran: redeploy ledger-consumer: LEDGER_HANDLER naive -> idempotent, LEDGER_BAD_EVENTS dead_letter (unchanged). Code, not the model, then verified it (klaxon.agent.verify): passed; the cause is removed, and the money is not right. Code then planned a repair of the money booked twice (p-c894, 68 reversals) and proved it on a copy of the ledger; nothing was written. The fault's cause was removed by Klaxon: its rollback (Klaxon, approved request r-14a9) removed the cause, and the harness's clearing then found the good settings running, and changed nothing.",
+  "fault_name": "duplicate-delivery",
+  "loop_kind": "plain",
+  "rerun_command": "python -m klaxon.fault_runs run duplicate-delivery --steps 10 --tool-calls 8 --evidence-dir evidence/week9/controlled-failure",
+  "ran_at_utc": "2026-12-03T22:26:30+00:00",
+  "ran_at_local": "2026-12-03T17:26:30-05:00",
+  "python": "3.12.14",
+  "klaxon_version": "0.0.1",
+  "code_sha256": "5fc997ef3b88fc3dcadd100c1ab8d33f68b8a404d9514ed2b24aa1466c512de5",
+  "stack_files_sha256": "3546a078fddfd68be6e41275eb9a520fa888fc277dc54ff7ee9d058fcb7c4ac2",
+  "git_commit": "19d2f28a3a0fe07195c7d74e320f9647735903bf",
+  "git_clean_code_and_stack": true,
+  "stack": {
+    "docker_client": "29.8.2",
+    "docker_server": "29.8.2",
+    "compose": "5.5.1",
+    "images": [
+      {
+        "service": "klaxon-redis-1",
+        "image": "redis:8.8.3-alpine",
+        "id": "sha256:0b2b77d3ea5078274795e3177cdbdada8b96316684a38911d528534ed679b5ec"
+      },
+      {
+        "service": "klaxon-postgres-1",
+        "image": "postgres:18.6-alpine",
+        "id": "sha256:77f585114c32fbca283dc835b0596f4e52b51b4c6662d7810b2f4084f60a1873"
+      },
+      {
+        "service": "klaxon-webhook-receiver-1",
+        "image": "klaxon-receiver:dev",
+        "id": "sha256:ccedae06695a510cd49a7c33c2ccde93df6c15d49d720f741abbb0ea94ee3d34"
+      },
+      {
+        "service": "klaxon-fake-provider-1",
+        "image": "klaxon-patient:dev",
+        "id": "sha256:f4df4509cdef37e6e01e1614faf0722cc919b559cf5287a7ee7bbf287c4f1926"
+      },
+      {
+        "service": "klaxon-payments-api-1",
+        "image": "klaxon-patient:dev",
+        "id": "sha256:f4df4509cdef37e6e01e1614faf0722cc919b559cf5287a7ee7bbf287c4f1926"
+      },
+      {
+        "service": "klaxon-ledger-consumer-1",
+        "image": "klaxon-patient:dev",
+        "id": "sha256:f4df4509cdef37e6e01e1614faf0722cc919b559cf5287a7ee7bbf287c4f1926"
+      },
+      {
+        "service": "klaxon-kafka-1",
+        "image": "apache/kafka:4.3.1",
+        "id": "sha256:77e3df9054047a88b520d0cc46e16696d3b22022e1d580aeccd2632df6532837"
+      },
+      {
+        "service": "klaxon-otel-lgtm-1",
+        "image": "grafana/otel-lgtm:0.34.0",
+        "id": "sha256:b966ea107831d526d9eb8fe4d2d86c9e5731392fad9dce8296bcf2072031f07c"
+      },
+      {
+        "service": "klaxon-payment-confirmer-1",
+        "image": "klaxon-patient:dev",
+        "id": "sha256:f4df4509cdef37e6e01e1614faf0722cc919b559cf5287a7ee7bbf287c4f1926"
+      },
+      {
+        "service": "klaxon-kafka-init-1",
+        "image": "apache/kafka:4.3.1",
+        "id": "sha256:77e3df9054047a88b520d0cc46e16696d3b22022e1d580aeccd2632df6532837"
+      }
+    ]
+  },
+  "fault": {
+    "name": "duplicate-delivery",
+    "title": "Payments counted twice in the books",
+    "cause": "a deploy of the ledger consumer without its dedupe (LEDGER_HANDLER=naive): every webhook the provider sends again, after an acknowledgement it never got, is booked a second time",
+    "expected_symptoms": [
+      "the money check fails: events counted twice, the books ahead of the provider by their amounts",
+      "the webhook dashboard stays green, and consumer lag stays at 0",
+      "the ledger stops reporting 'already processed' while the confirmer still sees the same duplicates"
+    ],
+    "expected_money": {
+      "during": "failed",
+      "after": "failed",
+      "quiet": "failed"
+    },
+    "remedy": "roll the ledger consumer back to the idempotent handler, then repair each double posting with a reversal (a write, so it needs approval)"
+  },
+  "traffic_settings": {
+    "rate": 3.0,
+    "seconds": null,
+    "seed": 7,
+    "lose_ack_rate": 0.05,
+    "lost_answer_rate": 0.02,
+    "double_click_share": 0.02,
+    "refund_share": 0.1,
+    "max_in_flight": 64,
+    "api_url": "http://127.0.0.1:8080",
+    "provider_url": "http://127.0.0.1:8081",
+    "run_id": "31cf721a"
+  },
+  "budgets": {
+    "steps": 10,
+    "tool_calls": 8,
+    "seconds": 600.0,
+    "retries": 2,
+    "model_retries": 1
+  },
+  "stopped": "the loop stopped: diagnosed",
+  "timings": {
+    "injected_at": 77.1,
+    "injection_took": 2.3,
+    "alert_evaluation_began": 94.4,
+    "loop_started_at": 95.1,
+    "loop_ended_at": 131.0,
+    "gate_began_at": 131.0,
+    "gate_ended_at": 469.9,
+    "verify_began_at": 469.9,
+    "verify_ended_at": 531.4,
+    "cleared_at": 531.6
+  },
+  "evaluations": [
+    {
+      "phase": "before",
+      "began": 60.0,
+      "took": 1.2,
+      "at_utc": "2026-12-03T22:27:31Z",
+      "checks": [
+        {
+          "rule": "PaymentsLatencyHigh",
+          "subject": "payments-api",
+          "numbers": {
+            "p95_seconds": 0.024
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "PaymentsErrorsHigh",
+          "subject": "payments-api",
+          "numbers": {
+            "errors_per_second": 0.04,
+            "requests_per_second": 2.661,
+            "share": 0.015
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "ConsumerLagHigh",
+          "subject": "ledger",
+          "numbers": {
+            "messages_behind": 0.0
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "ConsumerLagHigh",
+          "subject": "payment-confirmer",
+          "numbers": {
+            "messages_behind": 0.0
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "MoneyCheckFailed",
+          "subject": "money check",
+          "numbers": {
+            "outcome": "passed",
+            "invariants": 5,
+            "failed": {},
+            "money_off_cents": 0
+          },
+          "breached": false,
+          "needed": 1,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "BooksBehindProvider",
+          "subject": "the books",
+          "numbers": {
+            "settled": true,
+            "webhooks_not_acknowledged": null,
+            "messages_behind": null
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        }
+      ],
+      "problems": [],
+      "alert": null
+    },
+    {
+      "phase": "before",
+      "began": 76.2,
+      "took": 0.9,
+      "at_utc": "2026-12-03T22:27:47Z",
+      "checks": [
+        {
+          "rule": "PaymentsLatencyHigh",
+          "subject": "payments-api",
+          "numbers": {
+            "p95_seconds": 0.024
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "PaymentsErrorsHigh",
+          "subject": "payments-api",
+          "numbers": {
+            "errors_per_second": 0.06,
+            "requests_per_second": 3.312,
+            "share": 0.018
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "ConsumerLagHigh",
+          "subject": "ledger",
+          "numbers": {
+            "messages_behind": 0.0
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "ConsumerLagHigh",
+          "subject": "payment-confirmer",
+          "numbers": {
+            "messages_behind": 0.0
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "MoneyCheckFailed",
+          "subject": "money check",
+          "numbers": {
+            "outcome": "passed",
+            "invariants": 5,
+            "failed": {},
+            "money_off_cents": 0
+          },
+          "breached": false,
+          "needed": 1,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "BooksBehindProvider",
+          "subject": "the books",
+          "numbers": {
+            "settled": true,
+            "webhooks_not_acknowledged": null,
+            "messages_behind": null
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        }
+      ],
+      "problems": [],
+      "alert": null
+    },
+    {
+      "phase": "during",
+      "began": 94.4,
+      "took": 0.7,
+      "at_utc": "2026-12-03T22:28:05Z",
+      "checks": [
+        {
+          "rule": "PaymentsLatencyHigh",
+          "subject": "payments-api",
+          "numbers": {
+            "p95_seconds": 0.025
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "PaymentsErrorsHigh",
+          "subject": "payments-api",
+          "numbers": {
+            "errors_per_second": 0.12,
+            "requests_per_second": 3.516,
+            "share": 0.034
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "ConsumerLagHigh",
+          "subject": "ledger",
+          "numbers": {
+            "messages_behind": 0.0
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "ConsumerLagHigh",
+          "subject": "payment-confirmer",
+          "numbers": {
+            "messages_behind": 0.0
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "MoneyCheckFailed",
+          "subject": "money check",
+          "numbers": {
+            "outcome": "failed",
+            "invariants": 5,
+            "failed": {
+              "posted_exactly_once": 7,
+              "matches_provider": 8
+            },
+            "money_off_cents": 49323
+          },
+          "breached": true,
+          "needed": 1,
+          "sentence": "The money check failed 2 of its 5 invariants: posted_exactly_once (7 findings), matches_provider (8 findings). By its count, our ledger is $493.23 ahead of the provider's balance.",
+          "in_a_row": 1,
+          "firing": true
+        },
+        {
+          "rule": "BooksBehindProvider",
+          "subject": "the books",
+          "numbers": {
+            "settled": true,
+            "webhooks_not_acknowledged": null,
+            "messages_behind": null
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        }
+      ],
+      "problems": [],
+      "alert": {
+        "name": "MoneyCheckFailed",
+        "summary": "The money check failed 2 of its 5 invariants: posted_exactly_once (7 findings), matches_provider (8 findings). By its count, our ledger is $493.23 ahead of the provider's balance.",
+        "fired_at": "2026-12-03T22:28:05Z"
+      }
+    },
+    {
+      "phase": "verify",
+      "began": 471.2,
+      "took": 1.5,
+      "at_utc": "2026-12-03T22:34:22Z",
+      "checks": [
+        {
+          "rule": "PaymentsLatencyHigh",
+          "subject": "payments-api",
+          "numbers": {
+            "p95_seconds": 0.024
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "PaymentsErrorsHigh",
+          "subject": "payments-api",
+          "numbers": {
+            "errors_per_second": 0.04,
+            "requests_per_second": 3.357,
+            "share": 0.012
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "ConsumerLagHigh",
+          "subject": "ledger",
+          "numbers": {
+            "messages_behind": 0.0
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "ConsumerLagHigh",
+          "subject": "payment-confirmer",
+          "numbers": {
+            "messages_behind": 0.0
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "MoneyCheckFailed",
+          "subject": "money check",
+          "numbers": {
+            "outcome": "failed",
+            "invariants": 5,
+            "failed": {
+              "posted_exactly_once": 64,
+              "matches_provider": 65
+            },
+            "money_off_cents": 355382
+          },
+          "breached": true,
+          "needed": 1,
+          "sentence": "The money check failed 2 of its 5 invariants: posted_exactly_once (64 findings), matches_provider (65 findings). By its count, our ledger is $3,553.82 ahead of the provider's balance.",
+          "in_a_row": 1,
+          "firing": true
+        },
+        {
+          "rule": "BooksBehindProvider",
+          "subject": "the books",
+          "numbers": {
+            "settled": true,
+            "webhooks_not_acknowledged": null,
+            "messages_behind": null
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        }
+      ],
+      "problems": [],
+      "alert": {
+        "name": "MoneyCheckFailed",
+        "summary": "The money check failed 2 of its 5 invariants: posted_exactly_once (64 findings), matches_provider (65 findings). By its count, our ledger is $3,553.82 ahead of the provider's balance.",
+        "fired_at": "2026-12-03T22:34:22Z"
+      }
+    },
+    {
+      "phase": "verify",
+      "began": 487.9,
+      "took": 0.3,
+      "at_utc": "2026-12-03T22:34:38Z",
+      "checks": [
+        {
+          "rule": "PaymentsLatencyHigh",
+          "subject": "payments-api",
+          "numbers": {
+            "p95_seconds": 0.024
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "PaymentsErrorsHigh",
+          "subject": "payments-api",
+          "numbers": {
+            "errors_per_second": 0.04,
+            "requests_per_second": 3.197,
+            "share": 0.012
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "ConsumerLagHigh",
+          "subject": "ledger",
+          "numbers": {
+            "messages_behind": 0.0
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "ConsumerLagHigh",
+          "subject": "payment-confirmer",
+          "numbers": {
+            "messages_behind": 0.0
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "MoneyCheckFailed",
+          "subject": "money check",
+          "numbers": {
+            "outcome": "failed",
+            "invariants": 5,
+            "failed": {
+              "posted_exactly_once": 64,
+              "matches_provider": 65
+            },
+            "money_off_cents": 355382
+          },
+          "breached": true,
+          "needed": 1,
+          "sentence": "The money check failed 2 of its 5 invariants: posted_exactly_once (64 findings), matches_provider (65 findings). By its count, our ledger is $3,553.82 ahead of the provider's balance.",
+          "in_a_row": 2,
+          "firing": true
+        },
+        {
+          "rule": "BooksBehindProvider",
+          "subject": "the books",
+          "numbers": {
+            "settled": true,
+            "webhooks_not_acknowledged": null,
+            "messages_behind": null
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        }
+      ],
+      "problems": [],
+      "alert": {
+        "name": "MoneyCheckFailed",
+        "summary": "The money check failed 2 of its 5 invariants: posted_exactly_once (64 findings), matches_provider (65 findings). By its count, our ledger is $3,553.82 ahead of the provider's balance.",
+        "fired_at": "2026-12-03T22:34:38Z"
+      }
+    },
+    {
+      "phase": "after",
+      "began": 621.6,
+      "took": 0.7,
+      "at_utc": "2026-12-03T22:36:52Z",
+      "checks": [
+        {
+          "rule": "PaymentsLatencyHigh",
+          "subject": "payments-api",
+          "numbers": {
+            "p95_seconds": 0.024
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "PaymentsErrorsHigh",
+          "subject": "payments-api",
+          "numbers": {
+            "errors_per_second": 0.06,
+            "requests_per_second": 3.318,
+            "share": 0.018
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "ConsumerLagHigh",
+          "subject": "ledger",
+          "numbers": {
+            "messages_behind": 0.0
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "ConsumerLagHigh",
+          "subject": "payment-confirmer",
+          "numbers": {
+            "messages_behind": 0.0
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        },
+        {
+          "rule": "MoneyCheckFailed",
+          "subject": "money check",
+          "numbers": {
+            "outcome": "failed",
+            "invariants": 5,
+            "failed": {
+              "posted_exactly_once": 64,
+              "matches_provider": 65
+            },
+            "money_off_cents": 355382
+          },
+          "breached": true,
+          "needed": 1,
+          "sentence": "The money check failed 2 of its 5 invariants: posted_exactly_once (64 findings), matches_provider (65 findings). By its count, our ledger is $3,553.82 ahead of the provider's balance.",
+          "in_a_row": 1,
+          "firing": true
+        },
+        {
+          "rule": "BooksBehindProvider",
+          "subject": "the books",
+          "numbers": {
+            "settled": true,
+            "webhooks_not_acknowledged": null,
+            "messages_behind": null
+          },
+          "breached": false,
+          "needed": 2,
+          "sentence": "",
+          "in_a_row": 0,
+          "firing": false
+        }
+      ],
+      "problems": [],
+      "alert": {
+        "name": "MoneyCheckFailed",
+        "summary": "The money check failed 2 of its 5 invariants: posted_exactly_once (64 findings), matches_provider (65 findings). By its count, our ledger is $3,553.82 ahead of the provider's balance.",
+        "fired_at": "2026-12-03T22:36:52Z"
+      }
+    }
+  ],
+  "injected": {
+    "redeployed": "ledger-consumer",
+    "LEDGER_HANDLER": "naive"
+  },
+  "cleared": {
+    "redeployed": "ledger-consumer",
+    "LEDGER_HANDLER": "idempotent",
+    "LEDGER_BAD_EVENTS": "dead_letter"
+  },
+  "alert": {
+    "name": "MoneyCheckFailed",
+    "summary": "The money check failed 2 of its 5 invariants: posted_exactly_once (7 findings), matches_provider (8 findings). By its count, our ledger is $493.23 ahead of the provider's balance.",
+    "fired_at": "2026-12-03T22:28:05Z"
+  },
+  "loop": {
+    "reason": "diagnosed",
+    "detail": "confidence 0.8",
+    "steps": 7,
+    "tool_calls": 4,
+    "seconds": 35.798,
+    "diagnosis": {
+      "hypothesis": "The ledger-consumer deploy at 22:27:48Z set LEDGER_HANDLER=naive. That handler books every Kafka message it reads without checking whether the event_id is already in the ledger. The provider resends webhooks until they are acknowledged, so one event can land on provider-events several times, at different offsets. The naive handler posts each copy as a new transaction. That gives 7 events posted 2 or 3 times and puts provider_clearing $493.23 above the provider. The ledger stays balanced, because each duplicate is a complete double-entry transaction. Payments and refunds agree with the provider, so only the ledger is wrong. Left open: why the copies reached Kafka (provider retries or receiver re-publishing), and what the handler setting was before the deploy.",
+      "evidence": [
+        {
+          "call_id": "c1",
+          "tool": "money_check",
+          "arguments": {
+            "wait": true,
+            "timeout_seconds": 60
+          },
+          "shows": "posted_exactly_once fails for 7 events (evt_000308 posted 3 times) and matches_provider is off by +$493.23. The ledger is balanced, and payments and refunds agree with the provider, so only ledger bookings are wrong."
+        },
+        {
+          "call_id": "c2",
+          "tool": "recent_deploys",
+          "arguments": {},
+          "shows": "ledger-consumer was redeployed at 22:27:48Z with LEDGER_HANDLER=naive, 17 seconds before the alert. The other services were deployed at 22:25:57."
+        },
+        {
+          "call_id": "c3",
+          "tool": "search_logs",
+          "arguments": {
+            "query": "{service_name=\"ledger-consumer\"} | event_id = \"evt_000308\"",
+            "minutes": 15,
+            "limit": 20
+          },
+          "shows": "evt_000308 was booked as 'posted' three times between 22:28:02 and 22:28:03, from partition 0 offsets 100, 101 and 103, each with a different trace."
+        },
+        {
+          "call_id": "c4",
+          "tool": "search_logs",
+          "arguments": {
+            "query": "{service_name=\"ledger-consumer\"} | event_id = \"evt_000251\"",
+            "minutes": 15,
+            "limit": 20
+          },
+          "shows": "evt_000251 was booked twice, from offsets 2@73 and 2@76, at 22:27:48.674 and 22:27:49.301. Both postings came right after the deploy."
+        }
+      ],
+      "confidence": 0.8,
+      "proposed_fix": {
+        "kind": "rollback",
+        "target": "ledger-consumer",
+        "summary": "Roll ledger-consumer back to the settings it ran before the 22:27:48 deploy, so it again dedups by event_id. Then repair the ledger by reversing the duplicate transactions the money check listed (for example 255, 265, 272, 273, 297, plus the extra postings for evt_000298 and evt_000308). Re-run money_check to confirm.",
+        "applied": false
+      },
+      "blast_radius": "ledger-consumer pauses while its container is recreated, so ledger postings lag until it catches up from Kafka. No events are lost. Payments, refunds and confirmations are not affected. The rollback repairs nothing already booked: the duplicate transactions need a separate data repair.",
+      "rollback_plan": "If the previous handler misbehaves, redeploy ledger-consumer with the current settings (LEDGER_HANDLER=naive). That brings back the duplicate posting. Watch money_check and the consumer lag after the rollback.",
+      "fix_action": {
+        "name": "rollback_deploy",
+        "arguments": {
+          "service": "ledger-consumer"
+        },
+        "applied": false
+      }
+    },
+    "trace": "trace.jsonl"
+  },
+  "comparison": {
+    "by": "a rule (klaxon.grading, rubric version 4, committed before any week 5 live run): keyword patterns per element of the right answer (a fault's recorded cause, or an evaluation case's). Not a person and not a model: it reads words, not meaning.",
+    "rubric": {
+      "version": 4,
+      "sha256": "88e724b0e5915247a6c9fab35b00d26b2720e5818ee5b7be955feacb3c70112c"
+    },
+    "fault": "duplicate-delivery",
+    "recorded_cause": "a deploy of the ledger consumer without its dedupe (LEDGER_HANDLER=naive): every webhook the provider sends again, after an acknowledgement it never got, is booked a second time",
+    "remedy": "roll the ledger consumer back to the idempotent handler, then repair each double posting with a reversal (a write, so it needs approval)",
+    "verdict": "names the cause",
+    "hypothesis": "The ledger-consumer deploy at 22:27:48Z set LEDGER_HANDLER=naive. That handler books every Kafka message it reads without checking whether the event_id is already in the ledger. The provider resends webhooks until they are acknowledged, so one event can land on provider-events several times, at different offsets. The naive handler posts each copy as a new transaction. That gives 7 events posted 2 or 3 times and puts provider_clearing $493.23 above the provider. The ledger stays balanced, because each duplicate is a complete double-entry transaction. Payments and refunds agree with the provider, so only the ledger is wrong. Left open: why the copies reached Kafka (provider retries or receiver re-publishing), and what the handler setting was before the deploy.",
+    "elements": [
+      {
+        "element": "where: the ledger consumer",
+        "required": true,
+        "named": true,
+        "cancelled": false
+      },
+      {
+        "element": "what: its dedupe is gone",
+        "required": true,
+        "named": true,
+        "cancelled": false
+      },
+      {
+        "element": "how: the provider sends some webhooks again",
+        "required": true,
+        "named": true,
+        "cancelled": false
+      },
+      {
+        "element": "the deploy that brought it",
+        "required": false,
+        "named": true,
+        "cancelled": false
+      }
+    ],
+    "wrong_causes": [],
+    "wrong_causes_offered": [],
+    "proposed_fix": {
+      "kind": "rollback",
+      "target": "ledger-consumer"
+    },
+    "fix_fits_the_remedy": true,
+    "fitting_fixes": {
+      "kinds": [
+        "rollback",
+        "config_change"
+      ],
+      "target_matches": "ledger"
+    }
+  },
+  "traffic": {
+    "counts": {
+      "double_clicks.in_progress": 23,
+      "double_clicks.ran_first": 23,
+      "double_clicks.sent": 46,
+      "not_sent.refunds": 4,
+      "payments.arrived": 1842,
+      "payments.succeeded": 1842,
+      "refunds.succeeded": 171,
+      "retries": 59,
+      "retries.after_409": 23,
+      "retries.after_503": 36
+    },
+    "unexpected": []
+  },
+  "provider_behavior": "the provider's behavior was put back as it was found",
+  "gated": true,
+  "rehearsal": false,
+  "gate": {
+    "result": "done",
+    "detail": "redeploy ledger-consumer: LEDGER_HANDLER naive -> idempotent, LEDGER_BAD_EVENTS dead_letter (unchanged)",
+    "request_id": "r-14a9",
+    "deploy": {
+      "seq": 322,
+      "at": "2026-12-03T22:34:21Z",
+      "service": "ledger-consumer",
+      "by": "Klaxon, approved request r-14a9",
+      "container": "c74a1d15a1b23034fb8f8c541466765e9788c664e03153d9450a523bdacc8385",
+      "settings": {
+        "LEDGER_HANDLER": "idempotent",
+        "LEDGER_BAD_EVENTS": "dead_letter"
+      },
+      "replaced_container": "9de1ab164f36394e40c4ec64cb4e20a9dc7d4e2a2f72da329bb1cdbb019c3448",
+      "replaced_settings": {
+        "LEDGER_HANDLER": "naive",
+        "LEDGER_BAD_EVENTS": "dead_letter"
+      }
+    },
+    "decided": {
+      "decision": "approved",
+      "how": "typed at a terminal",
+      "at": "2026-12-03T22:34:18Z",
+      "written_by_make_approve": true
+    }
+  },
+  "verification": {
+    "verdict": "passed",
+    "said": [
+      "Healthy: every container is healthy, and the metric rules and the books rule were quiet at 2 evaluations in a row.",
+      "The cause is removed: nothing the provider made between the action and the last money check was booked wrong.",
+      "The money is not right: 64 events counted more than once, 64 payments whose books differ from the provider's; our books $3,553.82 ahead of the provider's balance. A rollback repairs nothing: this damage stays until a person repairs it.",
+      "A repair plan (p-c894), proven on a copy of the ledger: reverse 68 postings ($4,190.84). On the copy, every event is posted exactly once, the ledger is balanced, and it matches the provider. Nothing was written.",
+      "Applying it is a person's call."
+    ],
+    "health": {
+      "healthy": true,
+      "why": null,
+      "rounds": [
+        {
+          "at_utc": "2026-12-03T22:34:22Z",
+          "unwell": null
+        },
+        {
+          "at_utc": "2026-12-03T22:34:38Z",
+          "unwell": null
+        }
+      ],
+      "books": true,
+      "what": "docker"
+    },
+    "money": {
+      "cause_removed": true,
+      "right": false,
+      "judged": {
+        "before the action": [
+          "event evt_000251 posted 2 times",
+          "event evt_000261 posted 2 times",
+          "event evt_000267 posted 2 times",
+          "event evt_000268 posted 2 times",
+          "event evt_000288 posted 2 times",
+          "event evt_000298 posted 2 times",
+          "event evt_000308 posted 3 times",
+          "event evt_000352 posted 2 times",
+          "event evt_000373 posted 2 times",
+          "event evt_000437 posted 2 times",
+          "event evt_000447 posted 2 times",
+          "event evt_000460 posted 2 times",
+          "event evt_000486 posted 2 times",
+          "event evt_000494 posted 2 times",
+          "event evt_000525 posted 2 times",
+          "event evt_000545 posted 2 times",
+          "event evt_000550 posted 2 times",
+          "event evt_000576 posted 2 times",
+          "event evt_000581 posted 2 times",
+          "event evt_000626 posted 2 times",
+          "event evt_000666 posted 2 times",
+          "event evt_000670 posted 2 times",
+          "event evt_000675 posted 2 times",
+          "event evt_000678 posted 2 times",
+          "event evt_000743 posted 2 times",
+          "event evt_000792 posted 2 times",
+          "event evt_000794 posted 2 times",
+          "event evt_000804 posted 2 times",
+          "event evt_000821 posted 2 times",
+          "event evt_000856 posted 2 times",
+          "event evt_000857 posted 2 times",
+          "event evt_000882 posted 2 times",
+          "event evt_000924 posted 2 times",
+          "event evt_000943 posted 2 times",
+          "event evt_000969 posted 2 times",
+          "event evt_001001 posted 3 times",
+          "event evt_001023 posted 2 times",
+          "event evt_001024 posted 2 times",
+          "event evt_001045 posted 2 times",
+          "event evt_001047 posted 2 times",
+          "event evt_001060 posted 3 times",
+          "event evt_001098 posted 2 times",
+          "event evt_001103 posted 2 times",
+          "event evt_001126 posted 2 times",
+          "event evt_001143 posted 2 times",
+          "event evt_001145 posted 2 times",
+          "event evt_001149 posted 2 times",
+          "event evt_001160 posted 2 times",
+          "event evt_001193 posted 2 times",
+          "event evt_001216 posted 2 times",
+          "event evt_001218 posted 2 times",
+          "event evt_001225 posted 2 times",
+          "event evt_001252 posted 2 times",
+          "event evt_001264 posted 2 times",
+          "event evt_001276 posted 2 times",
+          "event evt_001293 posted 2 times",
+          "event evt_001310 posted 2 times",
+          "event evt_001320 posted 2 times",
+          "event evt_001337 posted 2 times",
+          "event evt_001357 posted 2 times",
+          "event evt_001364 posted 2 times",
+          "event evt_001380 posted 2 times",
+          "event evt_001401 posted 3 times",
+          "event evt_001408 posted 2 times",
+          "all payments: books off by 355382 cents",
+          "payment pay_000217: books off by -2455 cents",
+          "payment pay_000230: books off by 3709 cents",
+          "payment pay_000240: books off by 9533 cents",
+          "payment pay_000244: books off by 1827 cents",
+          "payment pay_000245: books off by 4444 cents",
+          "payment pay_000270: books off by 5879 cents",
+          "payment pay_000279: books off by 26386 cents",
+          "payment pay_000320: books off by 6638 cents",
+          "payment pay_000340: books off by 3183 cents",
+          "payment pay_000399: books off by 7022 cents",
+          "payment pay_000408: books off by 1488 cents",
+          "payment pay_000420: books off by 6460 cents",
+          "payment pay_000445: books off by 14295 cents",
+          "payment pay_000453: books off by 4783 cents",
+          "payment pay_000481: books off by 5268 cents",
+          "payment pay_000497: books off by 10266 cents",
+          "payment pay_000502: books off by 619 cents",
+          "payment pay_000520: books off by -3603 cents",
+          "payment pay_000526: books off by 900 cents",
+          "payment pay_000531: books off by 3132 cents",
+          "payment pay_000606: books off by 3321 cents",
+          "payment pay_000610: books off by 2028 cents",
+          "payment pay_000614: books off by 12125 cents",
+          "payment pay_000617: books off by 5047 cents",
+          "payment pay_000679: books off by 10009 cents",
+          "payment pay_000698: books off by -3289 cents",
+          "payment pay_000723: books off by 1402 cents",
+          "payment pay_000732: books off by 1499 cents",
+          "payment pay_000746: books off by 3200 cents",
+          "payment pay_000777: books off by 2159 cents",
+          "payment pay_000778: books off by 3133 cents",
+          "payment pay_000800: books off by 3669 cents",
+          "payment pay_000821: books off by -14137 cents",
+          "payment pay_000854: books off by 4292 cents",
+          "payment pay_000878: books off by 5627 cents",
+          "payment pay_000908: books off by 1960 cents",
+          "payment pay_000929: books off by 22012 cents",
+          "payment pay_000930: books off by 7380 cents",
+          "payment pay_000948: books off by 6829 cents",
+          "payment pay_000950: books off by 3280 cents",
+          "payment pay_000962: books off by 3568 cents",
+          "payment pay_000998: books off by 5562 cents",
+          "payment pay_001002: books off by 19220 cents",
+          "payment pay_001003: books off by -2433 cents",
+          "payment pay_001038: books off by 9039 cents",
+          "payment pay_001040: books off by 33840 cents",
+          "payment pay_001043: books off by 1972 cents",
+          "payment pay_001052: books off by 6110 cents",
+          "payment pay_001058: books off by -3308 cents",
+          "payment pay_001104: books off by 11267 cents",
+          "payment pay_001106: books off by 1190 cents",
+          "payment pay_001113: books off by 2521 cents",
+          "payment pay_001138: books off by 7015 cents",
+          "payment pay_001147: books off by 3154 cents",
+          "payment pay_001152: books off by -2626 cents",
+          "payment pay_001174: books off by 11110 cents",
+          "payment pay_001190: books off by 1812 cents",
+          "payment pay_001200: books off by 4059 cents",
+          "payment pay_001217: books off by 926 cents",
+          "payment pay_001235: books off by 10578 cents",
+          "payment pay_001242: books off by 8582 cents",
+          "payment pay_001257: books off by 9720 cents",
+          "payment pay_001277: books off by 16976 cents",
+          "payment pay_001283: books off by 4208 cents"
+        ],
+        "from before the action, found only by the later check": [],
+        "new": []
+      },
+      "why": null
+    },
+    "at_action": {
+      "at_utc": "2026-12-03T22:34:21Z",
+      "outcome": "failed",
+      "cutoff": 1796337261,
+      "findings": [
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000251 posted 2 times",
+          "created": 1796336868,
+          "payment": "pay_000230"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000261 posted 2 times",
+          "created": 1796336870,
+          "payment": "pay_000240"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000267 posted 2 times",
+          "created": 1796336872,
+          "payment": "pay_000244"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000268 posted 2 times",
+          "created": 1796336872,
+          "payment": "pay_000245"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000288 posted 2 times",
+          "created": 1796336878,
+          "payment": "pay_000217"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000298 posted 2 times",
+          "created": 1796336880,
+          "payment": "pay_000270"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000308 posted 3 times",
+          "created": 1796336882,
+          "payment": "pay_000279"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000352 posted 2 times",
+          "created": 1796336898,
+          "payment": "pay_000320"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000373 posted 2 times",
+          "created": 1796336905,
+          "payment": "pay_000340"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000437 posted 2 times",
+          "created": 1796336924,
+          "payment": "pay_000399"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000447 posted 2 times",
+          "created": 1796336926,
+          "payment": "pay_000408"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000460 posted 2 times",
+          "created": 1796336930,
+          "payment": "pay_000420"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000486 posted 2 times",
+          "created": 1796336940,
+          "payment": "pay_000445"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000494 posted 2 times",
+          "created": 1796336941,
+          "payment": "pay_000453"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000525 posted 2 times",
+          "created": 1796336951,
+          "payment": "pay_000481"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000545 posted 2 times",
+          "created": 1796336956,
+          "payment": "pay_000497"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000550 posted 2 times",
+          "created": 1796336956,
+          "payment": "pay_000502"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000576 posted 2 times",
+          "created": 1796336963,
+          "payment": "pay_000526"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000581 posted 2 times",
+          "created": 1796336964,
+          "payment": "pay_000531"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000626 posted 2 times",
+          "created": 1796336974,
+          "payment": "pay_000520"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000666 posted 2 times",
+          "created": 1796336988,
+          "payment": "pay_000606"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000670 posted 2 times",
+          "created": 1796336990,
+          "payment": "pay_000610"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000675 posted 2 times",
+          "created": 1796336991,
+          "payment": "pay_000614"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000678 posted 2 times",
+          "created": 1796336992,
+          "payment": "pay_000617"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000743 posted 2 times",
+          "created": 1796337007,
+          "payment": "pay_000679"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000792 posted 2 times",
+          "created": 1796337021,
+          "payment": "pay_000698"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000794 posted 2 times",
+          "created": 1796337022,
+          "payment": "pay_000723"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000804 posted 2 times",
+          "created": 1796337025,
+          "payment": "pay_000732"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000821 posted 2 times",
+          "created": 1796337031,
+          "payment": "pay_000746"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000856 posted 2 times",
+          "created": 1796337041,
+          "payment": "pay_000777"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000857 posted 2 times",
+          "created": 1796337042,
+          "payment": "pay_000778"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000882 posted 2 times",
+          "created": 1796337052,
+          "payment": "pay_000800"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000924 posted 2 times",
+          "created": 1796337066,
+          "payment": "pay_000821"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000943 posted 2 times",
+          "created": 1796337073,
+          "payment": "pay_000854"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000969 posted 2 times",
+          "created": 1796337082,
+          "payment": "pay_000878"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001001 posted 3 times",
+          "created": 1796337093,
+          "payment": "pay_000908"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001023 posted 2 times",
+          "created": 1796337099,
+          "payment": "pay_000929"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001024 posted 2 times",
+          "created": 1796337099,
+          "payment": "pay_000930"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001045 posted 2 times",
+          "created": 1796337109,
+          "payment": "pay_000948"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001047 posted 2 times",
+          "created": 1796337110,
+          "payment": "pay_000950"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001060 posted 3 times",
+          "created": 1796337114,
+          "payment": "pay_000962"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001098 posted 2 times",
+          "created": 1796337129,
+          "payment": "pay_000998"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001103 posted 2 times",
+          "created": 1796337130,
+          "payment": "pay_001002"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001126 posted 2 times",
+          "created": 1796337137,
+          "payment": "pay_001003"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001143 posted 2 times",
+          "created": 1796337142,
+          "payment": "pay_001038"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001145 posted 2 times",
+          "created": 1796337145,
+          "payment": "pay_001040"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001149 posted 2 times",
+          "created": 1796337147,
+          "payment": "pay_001043"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001160 posted 2 times",
+          "created": 1796337148,
+          "payment": "pay_001052"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001193 posted 2 times",
+          "created": 1796337164,
+          "payment": "pay_001058"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001216 posted 2 times",
+          "created": 1796337175,
+          "payment": "pay_001104"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001218 posted 2 times",
+          "created": 1796337177,
+          "payment": "pay_001106"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001225 posted 2 times",
+          "created": 1796337180,
+          "payment": "pay_001113"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001252 posted 2 times",
+          "created": 1796337189,
+          "payment": "pay_001138"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001264 posted 2 times",
+          "created": 1796337195,
+          "payment": "pay_001147"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001276 posted 2 times",
+          "created": 1796337200,
+          "payment": "pay_001152"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001293 posted 2 times",
+          "created": 1796337205,
+          "payment": "pay_001174"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001310 posted 2 times",
+          "created": 1796337208,
+          "payment": "pay_001190"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001320 posted 2 times",
+          "created": 1796337211,
+          "payment": "pay_001200"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001337 posted 2 times",
+          "created": 1796337217,
+          "payment": "pay_001217"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001357 posted 2 times",
+          "created": 1796337223,
+          "payment": "pay_001235"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001364 posted 2 times",
+          "created": 1796337224,
+          "payment": "pay_001242"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001380 posted 2 times",
+          "created": 1796337229,
+          "payment": "pay_001257"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001401 posted 3 times",
+          "created": 1796337234,
+          "payment": "pay_001277"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001408 posted 2 times",
+          "created": 1796337236,
+          "payment": "pay_001283"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "total differs",
+          "key": "all payments: books off by 355382 cents",
+          "created": null,
+          "payment": null
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000217: books off by -2455 cents",
+          "created": null,
+          "payment": "pay_000217"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000230: books off by 3709 cents",
+          "created": null,
+          "payment": "pay_000230"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000240: books off by 9533 cents",
+          "created": null,
+          "payment": "pay_000240"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000244: books off by 1827 cents",
+          "created": null,
+          "payment": "pay_000244"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000245: books off by 4444 cents",
+          "created": null,
+          "payment": "pay_000245"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000270: books off by 5879 cents",
+          "created": null,
+          "payment": "pay_000270"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000279: books off by 26386 cents",
+          "created": null,
+          "payment": "pay_000279"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000320: books off by 6638 cents",
+          "created": null,
+          "payment": "pay_000320"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000340: books off by 3183 cents",
+          "created": null,
+          "payment": "pay_000340"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000399: books off by 7022 cents",
+          "created": null,
+          "payment": "pay_000399"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000408: books off by 1488 cents",
+          "created": null,
+          "payment": "pay_000408"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000420: books off by 6460 cents",
+          "created": null,
+          "payment": "pay_000420"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000445: books off by 14295 cents",
+          "created": null,
+          "payment": "pay_000445"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000453: books off by 4783 cents",
+          "created": null,
+          "payment": "pay_000453"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000481: books off by 5268 cents",
+          "created": null,
+          "payment": "pay_000481"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000497: books off by 10266 cents",
+          "created": null,
+          "payment": "pay_000497"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000502: books off by 619 cents",
+          "created": null,
+          "payment": "pay_000502"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000520: books off by -3603 cents",
+          "created": null,
+          "payment": "pay_000520"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000526: books off by 900 cents",
+          "created": null,
+          "payment": "pay_000526"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000531: books off by 3132 cents",
+          "created": null,
+          "payment": "pay_000531"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000606: books off by 3321 cents",
+          "created": null,
+          "payment": "pay_000606"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000610: books off by 2028 cents",
+          "created": null,
+          "payment": "pay_000610"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000614: books off by 12125 cents",
+          "created": null,
+          "payment": "pay_000614"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000617: books off by 5047 cents",
+          "created": null,
+          "payment": "pay_000617"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000679: books off by 10009 cents",
+          "created": null,
+          "payment": "pay_000679"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000698: books off by -3289 cents",
+          "created": null,
+          "payment": "pay_000698"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000723: books off by 1402 cents",
+          "created": null,
+          "payment": "pay_000723"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000732: books off by 1499 cents",
+          "created": null,
+          "payment": "pay_000732"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000746: books off by 3200 cents",
+          "created": null,
+          "payment": "pay_000746"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000777: books off by 2159 cents",
+          "created": null,
+          "payment": "pay_000777"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000778: books off by 3133 cents",
+          "created": null,
+          "payment": "pay_000778"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000800: books off by 3669 cents",
+          "created": null,
+          "payment": "pay_000800"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000821: books off by -14137 cents",
+          "created": null,
+          "payment": "pay_000821"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000854: books off by 4292 cents",
+          "created": null,
+          "payment": "pay_000854"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000878: books off by 5627 cents",
+          "created": null,
+          "payment": "pay_000878"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000908: books off by 1960 cents",
+          "created": null,
+          "payment": "pay_000908"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000929: books off by 22012 cents",
+          "created": null,
+          "payment": "pay_000929"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000930: books off by 7380 cents",
+          "created": null,
+          "payment": "pay_000930"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000948: books off by 6829 cents",
+          "created": null,
+          "payment": "pay_000948"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000950: books off by 3280 cents",
+          "created": null,
+          "payment": "pay_000950"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000962: books off by 3568 cents",
+          "created": null,
+          "payment": "pay_000962"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000998: books off by 5562 cents",
+          "created": null,
+          "payment": "pay_000998"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001002: books off by 19220 cents",
+          "created": null,
+          "payment": "pay_001002"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001003: books off by -2433 cents",
+          "created": null,
+          "payment": "pay_001003"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001038: books off by 9039 cents",
+          "created": null,
+          "payment": "pay_001038"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001040: books off by 33840 cents",
+          "created": null,
+          "payment": "pay_001040"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001043: books off by 1972 cents",
+          "created": null,
+          "payment": "pay_001043"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001052: books off by 6110 cents",
+          "created": null,
+          "payment": "pay_001052"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001058: books off by -3308 cents",
+          "created": null,
+          "payment": "pay_001058"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001104: books off by 11267 cents",
+          "created": null,
+          "payment": "pay_001104"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001106: books off by 1190 cents",
+          "created": null,
+          "payment": "pay_001106"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001113: books off by 2521 cents",
+          "created": null,
+          "payment": "pay_001113"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001138: books off by 7015 cents",
+          "created": null,
+          "payment": "pay_001138"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001147: books off by 3154 cents",
+          "created": null,
+          "payment": "pay_001147"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001152: books off by -2626 cents",
+          "created": null,
+          "payment": "pay_001152"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001174: books off by 11110 cents",
+          "created": null,
+          "payment": "pay_001174"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001190: books off by 1812 cents",
+          "created": null,
+          "payment": "pay_001190"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001200: books off by 4059 cents",
+          "created": null,
+          "payment": "pay_001200"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001217: books off by 926 cents",
+          "created": null,
+          "payment": "pay_001217"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001235: books off by 10578 cents",
+          "created": null,
+          "payment": "pay_001235"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001242: books off by 8582 cents",
+          "created": null,
+          "payment": "pay_001242"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001257: books off by 9720 cents",
+          "created": null,
+          "payment": "pay_001257"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001277: books off by 16976 cents",
+          "created": null,
+          "payment": "pay_001277"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001283: books off by 4208 cents",
+          "created": null,
+          "payment": "pay_001283"
+        }
+      ],
+      "money_off_cents": 355382,
+      "behind": null,
+      "why": null,
+      "counts": {
+        "counted more than once": 64,
+        "total differs": 1,
+        "books differ": 64
+      }
+    },
+    "after": {
+      "at_utc": "2026-12-03T22:35:21Z",
+      "outcome": "failed",
+      "cutoff": 1796337321,
+      "findings": [
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000251 posted 2 times",
+          "created": 1796336868,
+          "payment": "pay_000230"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000261 posted 2 times",
+          "created": 1796336870,
+          "payment": "pay_000240"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000267 posted 2 times",
+          "created": 1796336872,
+          "payment": "pay_000244"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000268 posted 2 times",
+          "created": 1796336872,
+          "payment": "pay_000245"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000288 posted 2 times",
+          "created": 1796336878,
+          "payment": "pay_000217"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000298 posted 2 times",
+          "created": 1796336880,
+          "payment": "pay_000270"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000308 posted 3 times",
+          "created": 1796336882,
+          "payment": "pay_000279"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000352 posted 2 times",
+          "created": 1796336898,
+          "payment": "pay_000320"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000373 posted 2 times",
+          "created": 1796336905,
+          "payment": "pay_000340"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000437 posted 2 times",
+          "created": 1796336924,
+          "payment": "pay_000399"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000447 posted 2 times",
+          "created": 1796336926,
+          "payment": "pay_000408"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000460 posted 2 times",
+          "created": 1796336930,
+          "payment": "pay_000420"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000486 posted 2 times",
+          "created": 1796336940,
+          "payment": "pay_000445"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000494 posted 2 times",
+          "created": 1796336941,
+          "payment": "pay_000453"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000525 posted 2 times",
+          "created": 1796336951,
+          "payment": "pay_000481"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000545 posted 2 times",
+          "created": 1796336956,
+          "payment": "pay_000497"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000550 posted 2 times",
+          "created": 1796336956,
+          "payment": "pay_000502"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000576 posted 2 times",
+          "created": 1796336963,
+          "payment": "pay_000526"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000581 posted 2 times",
+          "created": 1796336964,
+          "payment": "pay_000531"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000626 posted 2 times",
+          "created": 1796336974,
+          "payment": "pay_000520"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000666 posted 2 times",
+          "created": 1796336988,
+          "payment": "pay_000606"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000670 posted 2 times",
+          "created": 1796336990,
+          "payment": "pay_000610"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000675 posted 2 times",
+          "created": 1796336991,
+          "payment": "pay_000614"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000678 posted 2 times",
+          "created": 1796336992,
+          "payment": "pay_000617"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000743 posted 2 times",
+          "created": 1796337007,
+          "payment": "pay_000679"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000792 posted 2 times",
+          "created": 1796337021,
+          "payment": "pay_000698"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000794 posted 2 times",
+          "created": 1796337022,
+          "payment": "pay_000723"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000804 posted 2 times",
+          "created": 1796337025,
+          "payment": "pay_000732"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000821 posted 2 times",
+          "created": 1796337031,
+          "payment": "pay_000746"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000856 posted 2 times",
+          "created": 1796337041,
+          "payment": "pay_000777"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000857 posted 2 times",
+          "created": 1796337042,
+          "payment": "pay_000778"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000882 posted 2 times",
+          "created": 1796337052,
+          "payment": "pay_000800"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000924 posted 2 times",
+          "created": 1796337066,
+          "payment": "pay_000821"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000943 posted 2 times",
+          "created": 1796337073,
+          "payment": "pay_000854"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000969 posted 2 times",
+          "created": 1796337082,
+          "payment": "pay_000878"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001001 posted 3 times",
+          "created": 1796337093,
+          "payment": "pay_000908"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001023 posted 2 times",
+          "created": 1796337099,
+          "payment": "pay_000929"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001024 posted 2 times",
+          "created": 1796337099,
+          "payment": "pay_000930"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001045 posted 2 times",
+          "created": 1796337109,
+          "payment": "pay_000948"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001047 posted 2 times",
+          "created": 1796337110,
+          "payment": "pay_000950"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001060 posted 3 times",
+          "created": 1796337114,
+          "payment": "pay_000962"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001098 posted 2 times",
+          "created": 1796337129,
+          "payment": "pay_000998"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001103 posted 2 times",
+          "created": 1796337130,
+          "payment": "pay_001002"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001126 posted 2 times",
+          "created": 1796337137,
+          "payment": "pay_001003"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001143 posted 2 times",
+          "created": 1796337142,
+          "payment": "pay_001038"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001145 posted 2 times",
+          "created": 1796337145,
+          "payment": "pay_001040"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001149 posted 2 times",
+          "created": 1796337147,
+          "payment": "pay_001043"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001160 posted 2 times",
+          "created": 1796337148,
+          "payment": "pay_001052"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001193 posted 2 times",
+          "created": 1796337164,
+          "payment": "pay_001058"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001216 posted 2 times",
+          "created": 1796337175,
+          "payment": "pay_001104"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001218 posted 2 times",
+          "created": 1796337177,
+          "payment": "pay_001106"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001225 posted 2 times",
+          "created": 1796337180,
+          "payment": "pay_001113"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001252 posted 2 times",
+          "created": 1796337189,
+          "payment": "pay_001138"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001264 posted 2 times",
+          "created": 1796337195,
+          "payment": "pay_001147"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001276 posted 2 times",
+          "created": 1796337200,
+          "payment": "pay_001152"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001293 posted 2 times",
+          "created": 1796337205,
+          "payment": "pay_001174"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001310 posted 2 times",
+          "created": 1796337208,
+          "payment": "pay_001190"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001320 posted 2 times",
+          "created": 1796337211,
+          "payment": "pay_001200"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001337 posted 2 times",
+          "created": 1796337217,
+          "payment": "pay_001217"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001357 posted 2 times",
+          "created": 1796337223,
+          "payment": "pay_001235"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001364 posted 2 times",
+          "created": 1796337224,
+          "payment": "pay_001242"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001380 posted 2 times",
+          "created": 1796337229,
+          "payment": "pay_001257"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001401 posted 3 times",
+          "created": 1796337234,
+          "payment": "pay_001277"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001408 posted 2 times",
+          "created": 1796337236,
+          "payment": "pay_001283"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "total differs",
+          "key": "all payments: books off by 355382 cents",
+          "created": null,
+          "payment": null
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000217: books off by -2455 cents",
+          "created": null,
+          "payment": "pay_000217"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000230: books off by 3709 cents",
+          "created": null,
+          "payment": "pay_000230"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000240: books off by 9533 cents",
+          "created": null,
+          "payment": "pay_000240"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000244: books off by 1827 cents",
+          "created": null,
+          "payment": "pay_000244"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000245: books off by 4444 cents",
+          "created": null,
+          "payment": "pay_000245"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000270: books off by 5879 cents",
+          "created": null,
+          "payment": "pay_000270"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000279: books off by 26386 cents",
+          "created": null,
+          "payment": "pay_000279"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000320: books off by 6638 cents",
+          "created": null,
+          "payment": "pay_000320"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000340: books off by 3183 cents",
+          "created": null,
+          "payment": "pay_000340"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000399: books off by 7022 cents",
+          "created": null,
+          "payment": "pay_000399"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000408: books off by 1488 cents",
+          "created": null,
+          "payment": "pay_000408"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000420: books off by 6460 cents",
+          "created": null,
+          "payment": "pay_000420"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000445: books off by 14295 cents",
+          "created": null,
+          "payment": "pay_000445"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000453: books off by 4783 cents",
+          "created": null,
+          "payment": "pay_000453"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000481: books off by 5268 cents",
+          "created": null,
+          "payment": "pay_000481"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000497: books off by 10266 cents",
+          "created": null,
+          "payment": "pay_000497"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000502: books off by 619 cents",
+          "created": null,
+          "payment": "pay_000502"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000520: books off by -3603 cents",
+          "created": null,
+          "payment": "pay_000520"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000526: books off by 900 cents",
+          "created": null,
+          "payment": "pay_000526"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000531: books off by 3132 cents",
+          "created": null,
+          "payment": "pay_000531"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000606: books off by 3321 cents",
+          "created": null,
+          "payment": "pay_000606"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000610: books off by 2028 cents",
+          "created": null,
+          "payment": "pay_000610"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000614: books off by 12125 cents",
+          "created": null,
+          "payment": "pay_000614"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000617: books off by 5047 cents",
+          "created": null,
+          "payment": "pay_000617"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000679: books off by 10009 cents",
+          "created": null,
+          "payment": "pay_000679"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000698: books off by -3289 cents",
+          "created": null,
+          "payment": "pay_000698"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000723: books off by 1402 cents",
+          "created": null,
+          "payment": "pay_000723"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000732: books off by 1499 cents",
+          "created": null,
+          "payment": "pay_000732"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000746: books off by 3200 cents",
+          "created": null,
+          "payment": "pay_000746"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000777: books off by 2159 cents",
+          "created": null,
+          "payment": "pay_000777"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000778: books off by 3133 cents",
+          "created": null,
+          "payment": "pay_000778"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000800: books off by 3669 cents",
+          "created": null,
+          "payment": "pay_000800"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000821: books off by -14137 cents",
+          "created": null,
+          "payment": "pay_000821"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000854: books off by 4292 cents",
+          "created": null,
+          "payment": "pay_000854"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000878: books off by 5627 cents",
+          "created": null,
+          "payment": "pay_000878"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000908: books off by 1960 cents",
+          "created": null,
+          "payment": "pay_000908"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000929: books off by 22012 cents",
+          "created": null,
+          "payment": "pay_000929"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000930: books off by 7380 cents",
+          "created": null,
+          "payment": "pay_000930"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000948: books off by 6829 cents",
+          "created": null,
+          "payment": "pay_000948"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000950: books off by 3280 cents",
+          "created": null,
+          "payment": "pay_000950"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000962: books off by 3568 cents",
+          "created": null,
+          "payment": "pay_000962"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000998: books off by 5562 cents",
+          "created": null,
+          "payment": "pay_000998"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001002: books off by 19220 cents",
+          "created": null,
+          "payment": "pay_001002"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001003: books off by -2433 cents",
+          "created": null,
+          "payment": "pay_001003"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001038: books off by 9039 cents",
+          "created": null,
+          "payment": "pay_001038"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001040: books off by 33840 cents",
+          "created": null,
+          "payment": "pay_001040"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001043: books off by 1972 cents",
+          "created": null,
+          "payment": "pay_001043"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001052: books off by 6110 cents",
+          "created": null,
+          "payment": "pay_001052"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001058: books off by -3308 cents",
+          "created": null,
+          "payment": "pay_001058"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001104: books off by 11267 cents",
+          "created": null,
+          "payment": "pay_001104"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001106: books off by 1190 cents",
+          "created": null,
+          "payment": "pay_001106"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001113: books off by 2521 cents",
+          "created": null,
+          "payment": "pay_001113"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001138: books off by 7015 cents",
+          "created": null,
+          "payment": "pay_001138"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001147: books off by 3154 cents",
+          "created": null,
+          "payment": "pay_001147"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001152: books off by -2626 cents",
+          "created": null,
+          "payment": "pay_001152"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001174: books off by 11110 cents",
+          "created": null,
+          "payment": "pay_001174"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001190: books off by 1812 cents",
+          "created": null,
+          "payment": "pay_001190"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001200: books off by 4059 cents",
+          "created": null,
+          "payment": "pay_001200"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001217: books off by 926 cents",
+          "created": null,
+          "payment": "pay_001217"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001235: books off by 10578 cents",
+          "created": null,
+          "payment": "pay_001235"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001242: books off by 8582 cents",
+          "created": null,
+          "payment": "pay_001242"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001257: books off by 9720 cents",
+          "created": null,
+          "payment": "pay_001257"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001277: books off by 16976 cents",
+          "created": null,
+          "payment": "pay_001277"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001283: books off by 4208 cents",
+          "created": null,
+          "payment": "pay_001283"
+        }
+      ],
+      "money_off_cents": 355382,
+      "behind": null,
+      "why": null,
+      "counts": {
+        "counted more than once": 64,
+        "total differs": 1,
+        "books differ": 64
+      }
+    },
+    "repair": {
+      "label": "A repair plan for money booked twice, proven on a copy of the ledger. It writes nothing.",
+      "id": "p-c894",
+      "sha256": "c894a28385d1fc32b4ba550ae5dd29de7d755ac98d8b4843c16dea6b82e784d0",
+      "cutoff": 1796337321,
+      "before": {
+        "posted_exactly_once": {
+          "passed": false,
+          "summary": "evt_000251 (payment.succeeded, pay_000230, $37.09) posted 2 times, expected 1; evt_000261 (payment.succeeded, pay_000240, $95.33) posted 2 times, expected 1; evt_000267 (payment.succeeded, pay_000244, $18.27) posted 2 times, expected 1; evt_000268 (payment.succeeded, pay_000245, $44.44) posted 2 times, expected 1; evt_000288 (refund.succeeded, pay_000217, $24.55) posted 2 times, expected 1; evt_000298 (payment.succeeded, pay_000270, $58.79) posted 2 times, expected 1; evt_000308 (payment.succeeded, pay_000279, $131.93) posted 3 times, expected 1; evt_000352 (payment.succeeded, pay_000320, $66.38) posted 2 times, expected 1; evt_000373 (payment.succeeded, pay_000340, $31.83) posted 2 times, expected 1; evt_000437 (payment.succeeded, pay_000399, $70.22) posted 2 times, expected 1; evt_000447 (payment.succeeded, pay_000408, $14.88) posted 2 times, expected 1; evt_000460 (payment.succeeded, pay_000420, $64.60) posted 2 times, expected 1; evt_000486 (payment.succeeded, pay_000445, $142.95) posted 2 times, expected 1; evt_000494 (payment.succeeded, pay_000453, $47.83) posted 2 times, expected 1; evt_000525 (payment.succeeded, pay_000481, $52.68) posted 2 times, expected 1; evt_000545 (payment.succeeded, pay_000497, $102.66) posted 2 times, expected 1; evt_000550 (payment.succeeded, pay_000502, $6.19) posted 2 times, expected 1; evt_000576 (payment.succeeded, pay_000526, $9.00) posted 2 times, expected 1; evt_000581 (payment.succeeded, pay_000531, $31.32) posted 2 times, expected 1; evt_000626 (refund.succeeded, pay_000520, $36.03) posted 2 times, expected 1; evt_000666 (payment.succeeded, pay_000606, $33.21) posted 2 times, expected 1; evt_000670 (payment.succeeded, pay_000610, $20.28) posted 2 times, expected 1; evt_000675 (payment.succeeded, pay_000614, $121.25) posted 2 times, expected 1; evt_000678 (payment.succeeded, pay_000617, $50.47) posted 2 times, expected 1; evt_000743 (payment.succeeded, pay_000679, $100.09) posted 2 times, expected 1; evt_000792 (refund.succeeded, pay_000698, $32.89) posted 2 times, expected 1; evt_000794 (payment.succeeded, pay_000723, $14.02) posted 2 times, expected 1; evt_000804 (payment.succeeded, pay_000732, $14.99) posted 2 times, expected 1; evt_000821 (payment.succeeded, pay_000746, $32.00) posted 2 times, expected 1; evt_000856 (payment.succeeded, pay_000777, $21.59) posted 2 times, expected 1; evt_000857 (payment.succeeded, pay_000778, $31.33) posted 2 times, expected 1; evt_000882 (payment.succeeded, pay_000800, $36.69) posted 2 times, expected 1; evt_000924 (refund.succeeded, pay_000821, $141.37) posted 2 times, expected 1; evt_000943 (payment.succeeded, pay_000854, $42.92) posted 2 times, expected 1; evt_000969 (payment.succeeded, pay_000878, $56.27) posted 2 times, expected 1; evt_001001 (payment.succeeded, pay_000908, $9.80) posted 3 times, expected 1; evt_001023 (payment.succeeded, pay_000929, $220.12) posted 2 times, expected 1; evt_001024 (payment.succeeded, pay_000930, $73.80) posted 2 times, expected 1; evt_001045 (payment.succeeded, pay_000948, $68.29) posted 2 times, expected 1; evt_001047 (payment.succeeded, pay_000950, $32.80) posted 2 times, expected 1; evt_001060 (payment.succeeded, pay_000962, $17.84) posted 3 times, expected 1; evt_001098 (payment.succeeded, pay_000998, $55.62) posted 2 times, expected 1; evt_001103 (payment.succeeded, pay_001002, $192.20) posted 2 times, expected 1; evt_001126 (refund.succeeded, pay_001003, $24.33) posted 2 times, expected 1; evt_001143 (payment.succeeded, pay_001038, $90.39) posted 2 times, expected 1; evt_001145 (payment.succeeded, pay_001040, $338.40) posted 2 times, expected 1; evt_001149 (payment.succeeded, pay_001043, $19.72) posted 2 times, expected 1; evt_001160 (payment.succeeded, pay_001052, $61.10) posted 2 times, expected 1; evt_001193 (refund.succeeded, pay_001058, $33.08) posted 2 times, expected 1; evt_001216 (payment.succeeded, pay_001104, $112.67) posted 2 times, expected 1; evt_001218 (payment.succeeded, pay_001106, $11.90) posted 2 times, expected 1; evt_001225 (payment.succeeded, pay_001113, $25.21) posted 2 times, expected 1; evt_001252 (payment.succeeded, pay_001138, $70.15) posted 2 times, expected 1; evt_001264 (payment.succeeded, pay_001147, $31.54) posted 2 times, expected 1; evt_001276 (refund.succeeded, pay_001152, $26.26) posted 2 times, expected 1; evt_001293 (payment.succeeded, pay_001174, $111.10) posted 2 times, expected 1; evt_001310 (payment.succeeded, pay_001190, $18.12) posted 2 times, expected 1; evt_001320 (payment.succeeded, pay_001200, $40.59) posted 2 times, expected 1; evt_001337 (payment.succeeded, pay_001217, $9.26) posted 2 times, expected 1; evt_001357 (payment.succeeded, pay_001235, $105.78) posted 2 times, expected 1; evt_001364 (payment.succeeded, pay_001242, $85.82) posted 2 times, expected 1; evt_001380 (payment.succeeded, pay_001257, $97.20) posted 2 times, expected 1; evt_001401 (payment.succeeded, pay_001277, $84.88) posted 3 times, expected 1; evt_001408 (payment.succeeded, pay_001283, $42.08) posted 2 times, expected 1"
+        },
+        "ledger_balanced": {
+          "passed": true,
+          "summary": "debits $96,587.12 = credits $96,587.12"
+        },
+        "matches_provider": {
+          "passed": false,
+          "summary": "ledger says $84,937.58, provider says $81,383.76: off by +$3,553.82"
+        },
+        "payments_match_provider": {
+          "passed": true,
+          "summary": "all 1574 of our payments agree with the provider (1574 charged once, 0 never charged); 1 charge newer than the cutoff left for the next check"
+        },
+        "refunds_match_provider": {
+          "passed": true,
+          "summary": "all 146 of our refunds agree with the provider (146 refunded once, 0 never refunded), and no charge was refunded more than its amount"
+        }
+      },
+      "reversals": [
+        {
+          "event_id": "evt_000251",
+          "type": "payment.succeeded",
+          "payment_id": "pay_000230",
+          "amount_cents": 3709,
+          "keep": 251,
+          "reverse": 255
+        },
+        {
+          "event_id": "evt_000261",
+          "type": "payment.succeeded",
+          "payment_id": "pay_000240",
+          "amount_cents": 9533,
+          "keep": 262,
+          "reverse": 265
+        },
+        {
+          "event_id": "evt_000267",
+          "type": "payment.succeeded",
+          "payment_id": "pay_000244",
+          "amount_cents": 1827,
+          "keep": 269,
+          "reverse": 272
+        },
+        {
+          "event_id": "evt_000268",
+          "type": "payment.succeeded",
+          "payment_id": "pay_000245",
+          "amount_cents": 4444,
+          "keep": 270,
+          "reverse": 273
+        },
+        {
+          "event_id": "evt_000288",
+          "type": "refund.succeeded",
+          "payment_id": "pay_000217",
+          "amount_cents": 2455,
+          "keep": 292,
+          "reverse": 297
+        },
+        {
+          "event_id": "evt_000298",
+          "type": "payment.succeeded",
+          "payment_id": "pay_000270",
+          "amount_cents": 5879,
+          "keep": 303,
+          "reverse": 308
+        },
+        {
+          "event_id": "evt_000308",
+          "type": "payment.succeeded",
+          "payment_id": "pay_000279",
+          "amount_cents": 13193,
+          "keep": 314,
+          "reverse": 316
+        },
+        {
+          "event_id": "evt_000308",
+          "type": "payment.succeeded",
+          "payment_id": "pay_000279",
+          "amount_cents": 13193,
+          "keep": 314,
+          "reverse": 320
+        },
+        {
+          "event_id": "evt_000352",
+          "type": "payment.succeeded",
+          "payment_id": "pay_000320",
+          "amount_cents": 6638,
+          "keep": 360,
+          "reverse": 363
+        },
+        {
+          "event_id": "evt_000373",
+          "type": "payment.succeeded",
+          "payment_id": "pay_000340",
+          "amount_cents": 3183,
+          "keep": 382,
+          "reverse": 385
+        },
+        {
+          "event_id": "evt_000437",
+          "type": "payment.succeeded",
+          "payment_id": "pay_000399",
+          "amount_cents": 7022,
+          "keep": 447,
+          "reverse": 448
+        },
+        {
+          "event_id": "evt_000447",
+          "type": "payment.succeeded",
+          "payment_id": "pay_000408",
+          "amount_cents": 1488,
+          "keep": 458,
+          "reverse": 460
+        },
+        {
+          "event_id": "evt_000460",
+          "type": "payment.succeeded",
+          "payment_id": "pay_000420",
+          "amount_cents": 6460,
+          "keep": 472,
+          "reverse": 476
+        },
+        {
+          "event_id": "evt_000486",
+          "type": "payment.succeeded",
+          "payment_id": "pay_000445",
+          "amount_cents": 14295,
+          "keep": 499,
+          "reverse": 505
+        },
+        {
+          "event_id": "evt_000494",
+          "type": "payment.succeeded",
+          "payment_id": "pay_000453",
+          "amount_cents": 4783,
+          "keep": 508,
+          "reverse": 510
+        },
+        {
+          "event_id": "evt_000525",
+          "type": "payment.succeeded",
+          "payment_id": "pay_000481",
+          "amount_cents": 5268,
+          "keep": 540,
+          "reverse": 542
+        },
+        {
+          "event_id": "evt_000545",
+          "type": "payment.succeeded",
+          "payment_id": "pay_000497",
+          "amount_cents": 10266,
+          "keep": 561,
+          "reverse": 565
+        },
+        {
+          "event_id": "evt_000550",
+          "type": "payment.succeeded",
+          "payment_id": "pay_000502",
+          "amount_cents": 619,
+          "keep": 567,
+          "reverse": 572
+        },
+        {
+          "event_id": "evt_000576",
+          "type": "payment.succeeded",
+          "payment_id": "pay_000526",
+          "amount_cents": 900,
+          "keep": 594,
+          "reverse": 598
+        },
+        {
+          "event_id": "evt_000581",
+          "type": "payment.succeeded",
+          "payment_id": "pay_000531",
+          "amount_cents": 3132,
+          "keep": 600,
+          "reverse": 603
+        },
+        {
+          "event_id": "evt_000626",
+          "type": "refund.succeeded",
+          "payment_id": "pay_000520",
+          "amount_cents": 3603,
+          "keep": 646,
+          "reverse": 649
+        },
+        {
+          "event_id": "evt_000666",
+          "type": "payment.succeeded",
+          "payment_id": "pay_000606",
+          "amount_cents": 3321,
+          "keep": 687,
+          "reverse": 689
+        },
+        {
+          "event_id": "evt_000670",
+          "type": "payment.succeeded",
+          "payment_id": "pay_000610",
+          "amount_cents": 2028,
+          "keep": 692,
+          "reverse": 694
+        },
+        {
+          "event_id": "evt_000675",
+          "type": "payment.succeeded",
+          "payment_id": "pay_000614",
+          "amount_cents": 12125,
+          "keep": 698,
+          "reverse": 700
+        },
+        {
+          "event_id": "evt_000678",
+          "type": "payment.succeeded",
+          "payment_id": "pay_000617",
+          "amount_cents": 5047,
+          "keep": 702,
+          "reverse": 705
+        },
+        {
+          "event_id": "evt_000743",
+          "type": "payment.succeeded",
+          "payment_id": "pay_000679",
+          "amount_cents": 10009,
+          "keep": 768,
+          "reverse": 769
+        },
+        {
+          "event_id": "evt_000792",
+          "type": "refund.succeeded",
+          "payment_id": "pay_000698",
+          "amount_cents": 3289,
+          "keep": 818,
+          "reverse": 820
+        },
+        {
+          "event_id": "evt_000794",
+          "type": "payment.succeeded",
+          "payment_id": "pay_000723",
+          "amount_cents": 1402,
+          "keep": 821,
+          "reverse": 822
+        },
+        {
+          "event_id": "evt_000804",
+          "type": "payment.succeeded",
+          "payment_id": "pay_000732",
+          "amount_cents": 1499,
+          "keep": 832,
+          "reverse": 834
+        },
+        {
+          "event_id": "evt_000821",
+          "type": "payment.succeeded",
+          "payment_id": "pay_000746",
+          "amount_cents": 3200,
+          "keep": 850,
+          "reverse": 854
+        },
+        {
+          "event_id": "evt_000856",
+          "type": "payment.succeeded",
+          "payment_id": "pay_000777",
+          "amount_cents": 2159,
+          "keep": 886,
+          "reverse": 888
+        },
+        {
+          "event_id": "evt_000857",
+          "type": "payment.succeeded",
+          "payment_id": "pay_000778",
+          "amount_cents": 3133,
+          "keep": 887,
+          "reverse": 889
+        },
+        {
+          "event_id": "evt_000882",
+          "type": "payment.succeeded",
+          "payment_id": "pay_000800",
+          "amount_cents": 3669,
+          "keep": 914,
+          "reverse": 916
+        },
+        {
+          "event_id": "evt_000924",
+          "type": "refund.succeeded",
+          "payment_id": "pay_000821",
+          "amount_cents": 14137,
+          "keep": 957,
+          "reverse": 958
+        },
+        {
+          "event_id": "evt_000943",
+          "type": "payment.succeeded",
+          "payment_id": "pay_000854",
+          "amount_cents": 4292,
+          "keep": 977,
+          "reverse": 979
+        },
+        {
+          "event_id": "evt_000969",
+          "type": "payment.succeeded",
+          "payment_id": "pay_000878",
+          "amount_cents": 5627,
+          "keep": 1004,
+          "reverse": 1007
+        },
+        {
+          "event_id": "evt_001001",
+          "type": "payment.succeeded",
+          "payment_id": "pay_000908",
+          "amount_cents": 980,
+          "keep": 1037,
+          "reverse": 1041
+        },
+        {
+          "event_id": "evt_001001",
+          "type": "payment.succeeded",
+          "payment_id": "pay_000908",
+          "amount_cents": 980,
+          "keep": 1037,
+          "reverse": 1044
+        },
+        {
+          "event_id": "evt_001023",
+          "type": "payment.succeeded",
+          "payment_id": "pay_000929",
+          "amount_cents": 22012,
+          "keep": 1061,
+          "reverse": 1064
+        },
+        {
+          "event_id": "evt_001024",
+          "type": "payment.succeeded",
+          "payment_id": "pay_000930",
+          "amount_cents": 7380,
+          "keep": 1062,
+          "reverse": 1065
+        },
+        {
+          "event_id": "evt_001045",
+          "type": "payment.succeeded",
+          "payment_id": "pay_000948",
+          "amount_cents": 6829,
+          "keep": 1085,
+          "reverse": 1086
+        },
+        {
+          "event_id": "evt_001047",
+          "type": "payment.succeeded",
+          "payment_id": "pay_000950",
+          "amount_cents": 3280,
+          "keep": 1088,
+          "reverse": 1091
+        },
+        {
+          "event_id": "evt_001060",
+          "type": "payment.succeeded",
+          "payment_id": "pay_000962",
+          "amount_cents": 1784,
+          "keep": 1102,
+          "reverse": 1104
+        },
+        {
+          "event_id": "evt_001060",
+          "type": "payment.succeeded",
+          "payment_id": "pay_000962",
+          "amount_cents": 1784,
+          "keep": 1102,
+          "reverse": 1108
+        },
+        {
+          "event_id": "evt_001098",
+          "type": "payment.succeeded",
+          "payment_id": "pay_000998",
+          "amount_cents": 5562,
+          "keep": 1142,
+          "reverse": 1143
+        },
+        {
+          "event_id": "evt_001103",
+          "type": "payment.succeeded",
+          "payment_id": "pay_001002",
+          "amount_cents": 19220,
+          "keep": 1148,
+          "reverse": 1152
+        },
+        {
+          "event_id": "evt_001126",
+          "type": "refund.succeeded",
+          "payment_id": "pay_001003",
+          "amount_cents": 2433,
+          "keep": 1172,
+          "reverse": 1175
+        },
+        {
+          "event_id": "evt_001143",
+          "type": "payment.succeeded",
+          "payment_id": "pay_001038",
+          "amount_cents": 9039,
+          "keep": 1190,
+          "reverse": 1192
+        },
+        {
+          "event_id": "evt_001145",
+          "type": "payment.succeeded",
+          "payment_id": "pay_001040",
+          "amount_cents": 33840,
+          "keep": 1193,
+          "reverse": 1195
+        },
+        {
+          "event_id": "evt_001149",
+          "type": "payment.succeeded",
+          "payment_id": "pay_001043",
+          "amount_cents": 1972,
+          "keep": 1198,
+          "reverse": 1204
+        },
+        {
+          "event_id": "evt_001160",
+          "type": "payment.succeeded",
+          "payment_id": "pay_001052",
+          "amount_cents": 6110,
+          "keep": 1210,
+          "reverse": 1212
+        },
+        {
+          "event_id": "evt_001193",
+          "type": "refund.succeeded",
+          "payment_id": "pay_001058",
+          "amount_cents": 3308,
+          "keep": 1244,
+          "reverse": 1246
+        },
+        {
+          "event_id": "evt_001216",
+          "type": "payment.succeeded",
+          "payment_id": "pay_001104",
+          "amount_cents": 11267,
+          "keep": 1268,
+          "reverse": 1269
+        },
+        {
+          "event_id": "evt_001218",
+          "type": "payment.succeeded",
+          "payment_id": "pay_001106",
+          "amount_cents": 1190,
+          "keep": 1271,
+          "reverse": 1274
+        },
+        {
+          "event_id": "evt_001225",
+          "type": "payment.succeeded",
+          "payment_id": "pay_001113",
+          "amount_cents": 2521,
+          "keep": 1279,
+          "reverse": 1282
+        },
+        {
+          "event_id": "evt_001252",
+          "type": "payment.succeeded",
+          "payment_id": "pay_001138",
+          "amount_cents": 7015,
+          "keep": 1307,
+          "reverse": 1308
+        },
+        {
+          "event_id": "evt_001264",
+          "type": "payment.succeeded",
+          "payment_id": "pay_001147",
+          "amount_cents": 3154,
+          "keep": 1320,
+          "reverse": 1323
+        },
+        {
+          "event_id": "evt_001276",
+          "type": "refund.succeeded",
+          "payment_id": "pay_001152",
+          "amount_cents": 2626,
+          "keep": 1333,
+          "reverse": 1335
+        },
+        {
+          "event_id": "evt_001293",
+          "type": "payment.succeeded",
+          "payment_id": "pay_001174",
+          "amount_cents": 11110,
+          "keep": 1351,
+          "reverse": 1357
+        },
+        {
+          "event_id": "evt_001310",
+          "type": "payment.succeeded",
+          "payment_id": "pay_001190",
+          "amount_cents": 1812,
+          "keep": 1369,
+          "reverse": 1370
+        },
+        {
+          "event_id": "evt_001320",
+          "type": "payment.succeeded",
+          "payment_id": "pay_001200",
+          "amount_cents": 4059,
+          "keep": 1380,
+          "reverse": 1382
+        },
+        {
+          "event_id": "evt_001337",
+          "type": "payment.succeeded",
+          "payment_id": "pay_001217",
+          "amount_cents": 926,
+          "keep": 1398,
+          "reverse": 1400
+        },
+        {
+          "event_id": "evt_001357",
+          "type": "payment.succeeded",
+          "payment_id": "pay_001235",
+          "amount_cents": 10578,
+          "keep": 1419,
+          "reverse": 1423
+        },
+        {
+          "event_id": "evt_001364",
+          "type": "payment.succeeded",
+          "payment_id": "pay_001242",
+          "amount_cents": 8582,
+          "keep": 1427,
+          "reverse": 1429
+        },
+        {
+          "event_id": "evt_001380",
+          "type": "payment.succeeded",
+          "payment_id": "pay_001257",
+          "amount_cents": 9720,
+          "keep": 1444,
+          "reverse": 1448
+        },
+        {
+          "event_id": "evt_001401",
+          "type": "payment.succeeded",
+          "payment_id": "pay_001277",
+          "amount_cents": 8488,
+          "keep": 1466,
+          "reverse": 1470
+        },
+        {
+          "event_id": "evt_001401",
+          "type": "payment.succeeded",
+          "payment_id": "pay_001277",
+          "amount_cents": 8488,
+          "keep": 1466,
+          "reverse": 1472
+        },
+        {
+          "event_id": "evt_001408",
+          "type": "payment.succeeded",
+          "payment_id": "pay_001283",
+          "amount_cents": 4208,
+          "keep": 1475,
+          "reverse": 1478
+        }
+      ],
+      "count": 68,
+      "cents": 419084,
+      "after_on_copy": {
+        "posted_exactly_once": {
+          "passed": true,
+          "summary": "all 1720 provider events up to the cutoff posted exactly once (1 newer one is left for the next check)"
+        },
+        "ledger_balanced": {
+          "passed": true,
+          "summary": "debits $100,825.97 = credits $100,825.97"
+        },
+        "matches_provider": {
+          "passed": true,
+          "summary": "ledger and provider both say $81,383.76"
+        }
+      },
+      "proven": true,
+      "refused": null
+    }
+  },
+  "undo": null,
+  "damage": {
+    "at_alert": {
+      "source": "the alert's own evaluation of the rules",
+      "at_utc": "2026-12-03T22:28:05Z",
+      "began": 94.4,
+      "money_check": {
+        "outcome": "failed",
+        "invariants": 5,
+        "failed": {
+          "posted_exactly_once": 7,
+          "matches_provider": 8
+        },
+        "money_off_cents": 49323
+      },
+      "lag": {
+        "ledger": 0.0,
+        "payment-confirmer": 0.0
+      }
+    },
+    "at_request": {
+      "at_utc": "2026-12-03T22:28:42Z",
+      "outcome": "failed",
+      "cutoff": 1796336922,
+      "findings": [
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000251 posted 2 times",
+          "created": 1796336868,
+          "payment": "pay_000230"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000261 posted 2 times",
+          "created": 1796336870,
+          "payment": "pay_000240"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000267 posted 2 times",
+          "created": 1796336872,
+          "payment": "pay_000244"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000268 posted 2 times",
+          "created": 1796336872,
+          "payment": "pay_000245"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000288 posted 2 times",
+          "created": 1796336878,
+          "payment": "pay_000217"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000298 posted 2 times",
+          "created": 1796336880,
+          "payment": "pay_000270"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000308 posted 3 times",
+          "created": 1796336882,
+          "payment": "pay_000279"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000352 posted 2 times",
+          "created": 1796336898,
+          "payment": "pay_000320"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000373 posted 2 times",
+          "created": 1796336905,
+          "payment": "pay_000340"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "total differs",
+          "key": "all payments: books off by 59144 cents",
+          "created": null,
+          "payment": null
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000217: books off by -2455 cents",
+          "created": null,
+          "payment": "pay_000217"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000230: books off by 3709 cents",
+          "created": null,
+          "payment": "pay_000230"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000240: books off by 9533 cents",
+          "created": null,
+          "payment": "pay_000240"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000244: books off by 1827 cents",
+          "created": null,
+          "payment": "pay_000244"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000245: books off by 4444 cents",
+          "created": null,
+          "payment": "pay_000245"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000270: books off by 5879 cents",
+          "created": null,
+          "payment": "pay_000270"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000279: books off by 26386 cents",
+          "created": null,
+          "payment": "pay_000279"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000320: books off by 6638 cents",
+          "created": null,
+          "payment": "pay_000320"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000340: books off by 3183 cents",
+          "created": null,
+          "payment": "pay_000340"
+        }
+      ],
+      "money_off_cents": 59144,
+      "behind": null,
+      "why": null,
+      "counts": {
+        "counted more than once": 9,
+        "total differs": 1,
+        "books differ": 9
+      },
+      "began": 131.1,
+      "took": 1.0
+    },
+    "at_action": {
+      "at_utc": "2026-12-03T22:34:21Z",
+      "outcome": "failed",
+      "cutoff": 1796337261,
+      "findings": [
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000251 posted 2 times",
+          "created": 1796336868,
+          "payment": "pay_000230"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000261 posted 2 times",
+          "created": 1796336870,
+          "payment": "pay_000240"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000267 posted 2 times",
+          "created": 1796336872,
+          "payment": "pay_000244"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000268 posted 2 times",
+          "created": 1796336872,
+          "payment": "pay_000245"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000288 posted 2 times",
+          "created": 1796336878,
+          "payment": "pay_000217"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000298 posted 2 times",
+          "created": 1796336880,
+          "payment": "pay_000270"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000308 posted 3 times",
+          "created": 1796336882,
+          "payment": "pay_000279"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000352 posted 2 times",
+          "created": 1796336898,
+          "payment": "pay_000320"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000373 posted 2 times",
+          "created": 1796336905,
+          "payment": "pay_000340"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000437 posted 2 times",
+          "created": 1796336924,
+          "payment": "pay_000399"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000447 posted 2 times",
+          "created": 1796336926,
+          "payment": "pay_000408"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000460 posted 2 times",
+          "created": 1796336930,
+          "payment": "pay_000420"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000486 posted 2 times",
+          "created": 1796336940,
+          "payment": "pay_000445"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000494 posted 2 times",
+          "created": 1796336941,
+          "payment": "pay_000453"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000525 posted 2 times",
+          "created": 1796336951,
+          "payment": "pay_000481"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000545 posted 2 times",
+          "created": 1796336956,
+          "payment": "pay_000497"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000550 posted 2 times",
+          "created": 1796336956,
+          "payment": "pay_000502"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000576 posted 2 times",
+          "created": 1796336963,
+          "payment": "pay_000526"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000581 posted 2 times",
+          "created": 1796336964,
+          "payment": "pay_000531"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000626 posted 2 times",
+          "created": 1796336974,
+          "payment": "pay_000520"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000666 posted 2 times",
+          "created": 1796336988,
+          "payment": "pay_000606"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000670 posted 2 times",
+          "created": 1796336990,
+          "payment": "pay_000610"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000675 posted 2 times",
+          "created": 1796336991,
+          "payment": "pay_000614"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000678 posted 2 times",
+          "created": 1796336992,
+          "payment": "pay_000617"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000743 posted 2 times",
+          "created": 1796337007,
+          "payment": "pay_000679"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000792 posted 2 times",
+          "created": 1796337021,
+          "payment": "pay_000698"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000794 posted 2 times",
+          "created": 1796337022,
+          "payment": "pay_000723"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000804 posted 2 times",
+          "created": 1796337025,
+          "payment": "pay_000732"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000821 posted 2 times",
+          "created": 1796337031,
+          "payment": "pay_000746"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000856 posted 2 times",
+          "created": 1796337041,
+          "payment": "pay_000777"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000857 posted 2 times",
+          "created": 1796337042,
+          "payment": "pay_000778"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000882 posted 2 times",
+          "created": 1796337052,
+          "payment": "pay_000800"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000924 posted 2 times",
+          "created": 1796337066,
+          "payment": "pay_000821"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000943 posted 2 times",
+          "created": 1796337073,
+          "payment": "pay_000854"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000969 posted 2 times",
+          "created": 1796337082,
+          "payment": "pay_000878"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001001 posted 3 times",
+          "created": 1796337093,
+          "payment": "pay_000908"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001023 posted 2 times",
+          "created": 1796337099,
+          "payment": "pay_000929"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001024 posted 2 times",
+          "created": 1796337099,
+          "payment": "pay_000930"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001045 posted 2 times",
+          "created": 1796337109,
+          "payment": "pay_000948"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001047 posted 2 times",
+          "created": 1796337110,
+          "payment": "pay_000950"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001060 posted 3 times",
+          "created": 1796337114,
+          "payment": "pay_000962"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001098 posted 2 times",
+          "created": 1796337129,
+          "payment": "pay_000998"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001103 posted 2 times",
+          "created": 1796337130,
+          "payment": "pay_001002"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001126 posted 2 times",
+          "created": 1796337137,
+          "payment": "pay_001003"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001143 posted 2 times",
+          "created": 1796337142,
+          "payment": "pay_001038"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001145 posted 2 times",
+          "created": 1796337145,
+          "payment": "pay_001040"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001149 posted 2 times",
+          "created": 1796337147,
+          "payment": "pay_001043"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001160 posted 2 times",
+          "created": 1796337148,
+          "payment": "pay_001052"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001193 posted 2 times",
+          "created": 1796337164,
+          "payment": "pay_001058"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001216 posted 2 times",
+          "created": 1796337175,
+          "payment": "pay_001104"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001218 posted 2 times",
+          "created": 1796337177,
+          "payment": "pay_001106"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001225 posted 2 times",
+          "created": 1796337180,
+          "payment": "pay_001113"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001252 posted 2 times",
+          "created": 1796337189,
+          "payment": "pay_001138"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001264 posted 2 times",
+          "created": 1796337195,
+          "payment": "pay_001147"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001276 posted 2 times",
+          "created": 1796337200,
+          "payment": "pay_001152"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001293 posted 2 times",
+          "created": 1796337205,
+          "payment": "pay_001174"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001310 posted 2 times",
+          "created": 1796337208,
+          "payment": "pay_001190"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001320 posted 2 times",
+          "created": 1796337211,
+          "payment": "pay_001200"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001337 posted 2 times",
+          "created": 1796337217,
+          "payment": "pay_001217"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001357 posted 2 times",
+          "created": 1796337223,
+          "payment": "pay_001235"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001364 posted 2 times",
+          "created": 1796337224,
+          "payment": "pay_001242"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001380 posted 2 times",
+          "created": 1796337229,
+          "payment": "pay_001257"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001401 posted 3 times",
+          "created": 1796337234,
+          "payment": "pay_001277"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001408 posted 2 times",
+          "created": 1796337236,
+          "payment": "pay_001283"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "total differs",
+          "key": "all payments: books off by 355382 cents",
+          "created": null,
+          "payment": null
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000217: books off by -2455 cents",
+          "created": null,
+          "payment": "pay_000217"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000230: books off by 3709 cents",
+          "created": null,
+          "payment": "pay_000230"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000240: books off by 9533 cents",
+          "created": null,
+          "payment": "pay_000240"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000244: books off by 1827 cents",
+          "created": null,
+          "payment": "pay_000244"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000245: books off by 4444 cents",
+          "created": null,
+          "payment": "pay_000245"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000270: books off by 5879 cents",
+          "created": null,
+          "payment": "pay_000270"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000279: books off by 26386 cents",
+          "created": null,
+          "payment": "pay_000279"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000320: books off by 6638 cents",
+          "created": null,
+          "payment": "pay_000320"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000340: books off by 3183 cents",
+          "created": null,
+          "payment": "pay_000340"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000399: books off by 7022 cents",
+          "created": null,
+          "payment": "pay_000399"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000408: books off by 1488 cents",
+          "created": null,
+          "payment": "pay_000408"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000420: books off by 6460 cents",
+          "created": null,
+          "payment": "pay_000420"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000445: books off by 14295 cents",
+          "created": null,
+          "payment": "pay_000445"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000453: books off by 4783 cents",
+          "created": null,
+          "payment": "pay_000453"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000481: books off by 5268 cents",
+          "created": null,
+          "payment": "pay_000481"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000497: books off by 10266 cents",
+          "created": null,
+          "payment": "pay_000497"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000502: books off by 619 cents",
+          "created": null,
+          "payment": "pay_000502"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000520: books off by -3603 cents",
+          "created": null,
+          "payment": "pay_000520"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000526: books off by 900 cents",
+          "created": null,
+          "payment": "pay_000526"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000531: books off by 3132 cents",
+          "created": null,
+          "payment": "pay_000531"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000606: books off by 3321 cents",
+          "created": null,
+          "payment": "pay_000606"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000610: books off by 2028 cents",
+          "created": null,
+          "payment": "pay_000610"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000614: books off by 12125 cents",
+          "created": null,
+          "payment": "pay_000614"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000617: books off by 5047 cents",
+          "created": null,
+          "payment": "pay_000617"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000679: books off by 10009 cents",
+          "created": null,
+          "payment": "pay_000679"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000698: books off by -3289 cents",
+          "created": null,
+          "payment": "pay_000698"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000723: books off by 1402 cents",
+          "created": null,
+          "payment": "pay_000723"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000732: books off by 1499 cents",
+          "created": null,
+          "payment": "pay_000732"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000746: books off by 3200 cents",
+          "created": null,
+          "payment": "pay_000746"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000777: books off by 2159 cents",
+          "created": null,
+          "payment": "pay_000777"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000778: books off by 3133 cents",
+          "created": null,
+          "payment": "pay_000778"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000800: books off by 3669 cents",
+          "created": null,
+          "payment": "pay_000800"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000821: books off by -14137 cents",
+          "created": null,
+          "payment": "pay_000821"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000854: books off by 4292 cents",
+          "created": null,
+          "payment": "pay_000854"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000878: books off by 5627 cents",
+          "created": null,
+          "payment": "pay_000878"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000908: books off by 1960 cents",
+          "created": null,
+          "payment": "pay_000908"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000929: books off by 22012 cents",
+          "created": null,
+          "payment": "pay_000929"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000930: books off by 7380 cents",
+          "created": null,
+          "payment": "pay_000930"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000948: books off by 6829 cents",
+          "created": null,
+          "payment": "pay_000948"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000950: books off by 3280 cents",
+          "created": null,
+          "payment": "pay_000950"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000962: books off by 3568 cents",
+          "created": null,
+          "payment": "pay_000962"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000998: books off by 5562 cents",
+          "created": null,
+          "payment": "pay_000998"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001002: books off by 19220 cents",
+          "created": null,
+          "payment": "pay_001002"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001003: books off by -2433 cents",
+          "created": null,
+          "payment": "pay_001003"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001038: books off by 9039 cents",
+          "created": null,
+          "payment": "pay_001038"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001040: books off by 33840 cents",
+          "created": null,
+          "payment": "pay_001040"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001043: books off by 1972 cents",
+          "created": null,
+          "payment": "pay_001043"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001052: books off by 6110 cents",
+          "created": null,
+          "payment": "pay_001052"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001058: books off by -3308 cents",
+          "created": null,
+          "payment": "pay_001058"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001104: books off by 11267 cents",
+          "created": null,
+          "payment": "pay_001104"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001106: books off by 1190 cents",
+          "created": null,
+          "payment": "pay_001106"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001113: books off by 2521 cents",
+          "created": null,
+          "payment": "pay_001113"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001138: books off by 7015 cents",
+          "created": null,
+          "payment": "pay_001138"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001147: books off by 3154 cents",
+          "created": null,
+          "payment": "pay_001147"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001152: books off by -2626 cents",
+          "created": null,
+          "payment": "pay_001152"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001174: books off by 11110 cents",
+          "created": null,
+          "payment": "pay_001174"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001190: books off by 1812 cents",
+          "created": null,
+          "payment": "pay_001190"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001200: books off by 4059 cents",
+          "created": null,
+          "payment": "pay_001200"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001217: books off by 926 cents",
+          "created": null,
+          "payment": "pay_001217"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001235: books off by 10578 cents",
+          "created": null,
+          "payment": "pay_001235"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001242: books off by 8582 cents",
+          "created": null,
+          "payment": "pay_001242"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001257: books off by 9720 cents",
+          "created": null,
+          "payment": "pay_001257"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001277: books off by 16976 cents",
+          "created": null,
+          "payment": "pay_001277"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001283: books off by 4208 cents",
+          "created": null,
+          "payment": "pay_001283"
+        }
+      ],
+      "money_off_cents": 355382,
+      "behind": null,
+      "why": null,
+      "counts": {
+        "counted more than once": 64,
+        "total differs": 1,
+        "books differ": 64
+      }
+    },
+    "after_action": {
+      "at_utc": "2026-12-03T22:35:21Z",
+      "outcome": "failed",
+      "cutoff": 1796337321,
+      "findings": [
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000251 posted 2 times",
+          "created": 1796336868,
+          "payment": "pay_000230"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000261 posted 2 times",
+          "created": 1796336870,
+          "payment": "pay_000240"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000267 posted 2 times",
+          "created": 1796336872,
+          "payment": "pay_000244"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000268 posted 2 times",
+          "created": 1796336872,
+          "payment": "pay_000245"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000288 posted 2 times",
+          "created": 1796336878,
+          "payment": "pay_000217"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000298 posted 2 times",
+          "created": 1796336880,
+          "payment": "pay_000270"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000308 posted 3 times",
+          "created": 1796336882,
+          "payment": "pay_000279"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000352 posted 2 times",
+          "created": 1796336898,
+          "payment": "pay_000320"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000373 posted 2 times",
+          "created": 1796336905,
+          "payment": "pay_000340"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000437 posted 2 times",
+          "created": 1796336924,
+          "payment": "pay_000399"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000447 posted 2 times",
+          "created": 1796336926,
+          "payment": "pay_000408"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000460 posted 2 times",
+          "created": 1796336930,
+          "payment": "pay_000420"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000486 posted 2 times",
+          "created": 1796336940,
+          "payment": "pay_000445"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000494 posted 2 times",
+          "created": 1796336941,
+          "payment": "pay_000453"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000525 posted 2 times",
+          "created": 1796336951,
+          "payment": "pay_000481"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000545 posted 2 times",
+          "created": 1796336956,
+          "payment": "pay_000497"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000550 posted 2 times",
+          "created": 1796336956,
+          "payment": "pay_000502"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000576 posted 2 times",
+          "created": 1796336963,
+          "payment": "pay_000526"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000581 posted 2 times",
+          "created": 1796336964,
+          "payment": "pay_000531"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000626 posted 2 times",
+          "created": 1796336974,
+          "payment": "pay_000520"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000666 posted 2 times",
+          "created": 1796336988,
+          "payment": "pay_000606"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000670 posted 2 times",
+          "created": 1796336990,
+          "payment": "pay_000610"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000675 posted 2 times",
+          "created": 1796336991,
+          "payment": "pay_000614"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000678 posted 2 times",
+          "created": 1796336992,
+          "payment": "pay_000617"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000743 posted 2 times",
+          "created": 1796337007,
+          "payment": "pay_000679"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000792 posted 2 times",
+          "created": 1796337021,
+          "payment": "pay_000698"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000794 posted 2 times",
+          "created": 1796337022,
+          "payment": "pay_000723"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000804 posted 2 times",
+          "created": 1796337025,
+          "payment": "pay_000732"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000821 posted 2 times",
+          "created": 1796337031,
+          "payment": "pay_000746"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000856 posted 2 times",
+          "created": 1796337041,
+          "payment": "pay_000777"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000857 posted 2 times",
+          "created": 1796337042,
+          "payment": "pay_000778"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000882 posted 2 times",
+          "created": 1796337052,
+          "payment": "pay_000800"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000924 posted 2 times",
+          "created": 1796337066,
+          "payment": "pay_000821"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000943 posted 2 times",
+          "created": 1796337073,
+          "payment": "pay_000854"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_000969 posted 2 times",
+          "created": 1796337082,
+          "payment": "pay_000878"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001001 posted 3 times",
+          "created": 1796337093,
+          "payment": "pay_000908"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001023 posted 2 times",
+          "created": 1796337099,
+          "payment": "pay_000929"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001024 posted 2 times",
+          "created": 1796337099,
+          "payment": "pay_000930"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001045 posted 2 times",
+          "created": 1796337109,
+          "payment": "pay_000948"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001047 posted 2 times",
+          "created": 1796337110,
+          "payment": "pay_000950"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001060 posted 3 times",
+          "created": 1796337114,
+          "payment": "pay_000962"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001098 posted 2 times",
+          "created": 1796337129,
+          "payment": "pay_000998"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001103 posted 2 times",
+          "created": 1796337130,
+          "payment": "pay_001002"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001126 posted 2 times",
+          "created": 1796337137,
+          "payment": "pay_001003"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001143 posted 2 times",
+          "created": 1796337142,
+          "payment": "pay_001038"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001145 posted 2 times",
+          "created": 1796337145,
+          "payment": "pay_001040"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001149 posted 2 times",
+          "created": 1796337147,
+          "payment": "pay_001043"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001160 posted 2 times",
+          "created": 1796337148,
+          "payment": "pay_001052"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001193 posted 2 times",
+          "created": 1796337164,
+          "payment": "pay_001058"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001216 posted 2 times",
+          "created": 1796337175,
+          "payment": "pay_001104"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001218 posted 2 times",
+          "created": 1796337177,
+          "payment": "pay_001106"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001225 posted 2 times",
+          "created": 1796337180,
+          "payment": "pay_001113"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001252 posted 2 times",
+          "created": 1796337189,
+          "payment": "pay_001138"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001264 posted 2 times",
+          "created": 1796337195,
+          "payment": "pay_001147"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001276 posted 2 times",
+          "created": 1796337200,
+          "payment": "pay_001152"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001293 posted 2 times",
+          "created": 1796337205,
+          "payment": "pay_001174"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001310 posted 2 times",
+          "created": 1796337208,
+          "payment": "pay_001190"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001320 posted 2 times",
+          "created": 1796337211,
+          "payment": "pay_001200"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001337 posted 2 times",
+          "created": 1796337217,
+          "payment": "pay_001217"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001357 posted 2 times",
+          "created": 1796337223,
+          "payment": "pay_001235"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001364 posted 2 times",
+          "created": 1796337224,
+          "payment": "pay_001242"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001380 posted 2 times",
+          "created": 1796337229,
+          "payment": "pay_001257"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001401 posted 3 times",
+          "created": 1796337234,
+          "payment": "pay_001277"
+        },
+        {
+          "invariant": "posted_exactly_once",
+          "kind": "counted more than once",
+          "key": "event evt_001408 posted 2 times",
+          "created": 1796337236,
+          "payment": "pay_001283"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "total differs",
+          "key": "all payments: books off by 355382 cents",
+          "created": null,
+          "payment": null
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000217: books off by -2455 cents",
+          "created": null,
+          "payment": "pay_000217"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000230: books off by 3709 cents",
+          "created": null,
+          "payment": "pay_000230"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000240: books off by 9533 cents",
+          "created": null,
+          "payment": "pay_000240"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000244: books off by 1827 cents",
+          "created": null,
+          "payment": "pay_000244"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000245: books off by 4444 cents",
+          "created": null,
+          "payment": "pay_000245"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000270: books off by 5879 cents",
+          "created": null,
+          "payment": "pay_000270"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000279: books off by 26386 cents",
+          "created": null,
+          "payment": "pay_000279"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000320: books off by 6638 cents",
+          "created": null,
+          "payment": "pay_000320"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000340: books off by 3183 cents",
+          "created": null,
+          "payment": "pay_000340"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000399: books off by 7022 cents",
+          "created": null,
+          "payment": "pay_000399"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000408: books off by 1488 cents",
+          "created": null,
+          "payment": "pay_000408"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000420: books off by 6460 cents",
+          "created": null,
+          "payment": "pay_000420"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000445: books off by 14295 cents",
+          "created": null,
+          "payment": "pay_000445"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000453: books off by 4783 cents",
+          "created": null,
+          "payment": "pay_000453"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000481: books off by 5268 cents",
+          "created": null,
+          "payment": "pay_000481"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000497: books off by 10266 cents",
+          "created": null,
+          "payment": "pay_000497"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000502: books off by 619 cents",
+          "created": null,
+          "payment": "pay_000502"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000520: books off by -3603 cents",
+          "created": null,
+          "payment": "pay_000520"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000526: books off by 900 cents",
+          "created": null,
+          "payment": "pay_000526"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000531: books off by 3132 cents",
+          "created": null,
+          "payment": "pay_000531"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000606: books off by 3321 cents",
+          "created": null,
+          "payment": "pay_000606"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000610: books off by 2028 cents",
+          "created": null,
+          "payment": "pay_000610"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000614: books off by 12125 cents",
+          "created": null,
+          "payment": "pay_000614"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000617: books off by 5047 cents",
+          "created": null,
+          "payment": "pay_000617"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000679: books off by 10009 cents",
+          "created": null,
+          "payment": "pay_000679"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000698: books off by -3289 cents",
+          "created": null,
+          "payment": "pay_000698"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000723: books off by 1402 cents",
+          "created": null,
+          "payment": "pay_000723"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000732: books off by 1499 cents",
+          "created": null,
+          "payment": "pay_000732"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000746: books off by 3200 cents",
+          "created": null,
+          "payment": "pay_000746"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000777: books off by 2159 cents",
+          "created": null,
+          "payment": "pay_000777"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000778: books off by 3133 cents",
+          "created": null,
+          "payment": "pay_000778"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000800: books off by 3669 cents",
+          "created": null,
+          "payment": "pay_000800"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000821: books off by -14137 cents",
+          "created": null,
+          "payment": "pay_000821"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000854: books off by 4292 cents",
+          "created": null,
+          "payment": "pay_000854"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000878: books off by 5627 cents",
+          "created": null,
+          "payment": "pay_000878"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000908: books off by 1960 cents",
+          "created": null,
+          "payment": "pay_000908"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000929: books off by 22012 cents",
+          "created": null,
+          "payment": "pay_000929"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000930: books off by 7380 cents",
+          "created": null,
+          "payment": "pay_000930"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000948: books off by 6829 cents",
+          "created": null,
+          "payment": "pay_000948"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000950: books off by 3280 cents",
+          "created": null,
+          "payment": "pay_000950"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000962: books off by 3568 cents",
+          "created": null,
+          "payment": "pay_000962"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_000998: books off by 5562 cents",
+          "created": null,
+          "payment": "pay_000998"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001002: books off by 19220 cents",
+          "created": null,
+          "payment": "pay_001002"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001003: books off by -2433 cents",
+          "created": null,
+          "payment": "pay_001003"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001038: books off by 9039 cents",
+          "created": null,
+          "payment": "pay_001038"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001040: books off by 33840 cents",
+          "created": null,
+          "payment": "pay_001040"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001043: books off by 1972 cents",
+          "created": null,
+          "payment": "pay_001043"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001052: books off by 6110 cents",
+          "created": null,
+          "payment": "pay_001052"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001058: books off by -3308 cents",
+          "created": null,
+          "payment": "pay_001058"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001104: books off by 11267 cents",
+          "created": null,
+          "payment": "pay_001104"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001106: books off by 1190 cents",
+          "created": null,
+          "payment": "pay_001106"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001113: books off by 2521 cents",
+          "created": null,
+          "payment": "pay_001113"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001138: books off by 7015 cents",
+          "created": null,
+          "payment": "pay_001138"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001147: books off by 3154 cents",
+          "created": null,
+          "payment": "pay_001147"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001152: books off by -2626 cents",
+          "created": null,
+          "payment": "pay_001152"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001174: books off by 11110 cents",
+          "created": null,
+          "payment": "pay_001174"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001190: books off by 1812 cents",
+          "created": null,
+          "payment": "pay_001190"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001200: books off by 4059 cents",
+          "created": null,
+          "payment": "pay_001200"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001217: books off by 926 cents",
+          "created": null,
+          "payment": "pay_001217"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001235: books off by 10578 cents",
+          "created": null,
+          "payment": "pay_001235"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001242: books off by 8582 cents",
+          "created": null,
+          "payment": "pay_001242"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001257: books off by 9720 cents",
+          "created": null,
+          "payment": "pay_001257"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001277: books off by 16976 cents",
+          "created": null,
+          "payment": "pay_001277"
+        },
+        {
+          "invariant": "matches_provider",
+          "kind": "books differ",
+          "key": "payment pay_001283: books off by 4208 cents",
+          "created": null,
+          "payment": "pay_001283"
+        }
+      ],
+      "money_off_cents": 355382,
+      "behind": null,
+      "why": null,
+      "counts": {
+        "counted more than once": 64,
+        "total differs": 1,
+        "books differ": 64
+      }
+    }
+  },
+  "deploys": [
+    {
+      "seq": 321,
+      "at": "2026-12-03T22:27:50Z",
+      "service": "ledger-consumer",
+      "by": "klaxon.faults",
+      "container": "9de1ab164f36",
+      "settings": {
+        "LEDGER_HANDLER": "naive",
+        "LEDGER_BAD_EVENTS": "dead_letter"
+      },
+      "replaced_settings": {
+        "LEDGER_HANDLER": "idempotent",
+        "LEDGER_BAD_EVENTS": "dead_letter"
+      }
+    },
+    {
+      "seq": 322,
+      "at": "2026-12-03T22:34:21Z",
+      "service": "ledger-consumer",
+      "by": "Klaxon, approved request r-14a9",
+      "container": "c74a1d15a1b2",
+      "settings": {
+        "LEDGER_HANDLER": "idempotent",
+        "LEDGER_BAD_EVENTS": "dead_letter"
+      },
+      "replaced_settings": {
+        "LEDGER_HANDLER": "naive",
+        "LEDGER_BAD_EVENTS": "dead_letter"
+      }
+    }
+  ],
+  "removed_by": "Klaxon: its rollback (Klaxon, approved request r-14a9) removed the cause, and the harness's clearing then found the good settings running, and changed nothing",
+  "case": null,
+  "platform": "compose",
+  "printed_output": [
+    "Klaxon: a gated run on a fault, on Docker Compose: duplicate-delivery",
+    "Real run on this Mac's Docker Compose stack, with synthetic traffic from klaxon.traffic: synthetic data, a simulated provider, no real money. One fault from klaxon.faults, duplicate-delivery, was injected on purpose. The alert was raised by klaxon.alerts from what the stack showed. Klaxon's loop ran live on it, through Claude Code on Aravind's seat, offered one write action (rollback_deploy), which runs only if a person approves it at the gate, and stopped on diagnosed after 7 steps; any reply it got is a recorded response, not a simulation. The diagnosis was compared with the fault's recorded cause by a rule (klaxon.grading), not by a person or a model. Klaxon asked at the approval gate to act on its diagnosis; the request was approved with make approve (the request's id typed at a terminal), and the action ran: redeploy ledger-consumer: LEDGER_HANDLER naive -> idempotent, LEDGER_BAD_EVENTS dead_letter (unchanged). Code, not the model, then verified it (klaxon.agent.verify): passed; the cause is removed, and the money is not right. Code then planned a repair of the money booked twice (p-c894, 68 reversals) and proved it on a copy of the ledger; nothing was written. The fault's cause was removed by Klaxon: its rollback (Klaxon, approved request r-14a9) removed the cause, and the harness's clearing then found the good settings running, and changed nothing.",
+    "",
+    "The fault: Payments counted twice in the books",
+    "  recorded cause: a deploy of the ledger consumer without its dedupe (LEDGER_HANDLER=naive): every webhook the provider sends again, after an acknowledgement it never got, is booked a second time",
+    "",
+    "The alert rules (t: when each evaluation began, from the start of the traffic; rates and p95 are over the last minute)",
+    "  before t=  60.0 s  p95 0.024 s; 5xx share 0.015; lag ledger 0.0, payment-confirmer 0.0; money check passed; firing: none",
+    "  before t=  76.2 s  p95 0.024 s; 5xx share 0.018; lag ledger 0.0, payment-confirmer 0.0; money check passed; firing: none",
+    "  during t=  94.4 s  p95 0.025 s; 5xx share 0.034; lag ledger 0.0, payment-confirmer 0.0; money check failed; firing: MoneyCheckFailed (money check)",
+    "  verify t= 471.2 s  p95 0.024 s; 5xx share 0.012; lag ledger 0.0, payment-confirmer 0.0; money check failed; firing: MoneyCheckFailed (money check)",
+    "  verify t= 487.9 s  p95 0.024 s; 5xx share 0.012; lag ledger 0.0, payment-confirmer 0.0; money check failed; firing: MoneyCheckFailed (money check)",
+    "  after  t= 621.6 s  p95 0.024 s; 5xx share 0.018; lag ledger 0.0, payment-confirmer 0.0; money check failed; firing: MoneyCheckFailed (money check)",
+    "  the fault was injected at t=77.1 s: {\"redeployed\": \"ledger-consumer\", \"LEDGER_HANDLER\": \"naive\"}",
+    "",
+    "Alert MoneyCheckFailed, fired at 2026-12-03T22:28:05Z: The money check failed 2 of its 5 invariants: posted_exactly_once (7 findings), matches_provider (8 findings). By its count, our ledger is $493.23 ahead of the provider's balance.",
+    "",
+    "The loop stopped on diagnosed after 7 steps, 4 tool calls and 35.8 s.",
+    "  hypothesis: The ledger-consumer deploy at 22:27:48Z set LEDGER_HANDLER=naive. That handler books every Kafka message it reads without checking whether the event_id is already in the ledger. The provider resends webhooks until they are acknowledged, so one event can land on provider-events several times, at different offsets. The naive handler posts each copy as a new transaction. That gives 7 events posted 2 or 3 times and puts provider_clearing $493.23 above the provider. The ledger stays balanced, because each duplicate is a complete double-entry transaction. Payments and refunds agree with the provider, so only the ledger is wrong. Left open: why the copies reached Kafka (provider retries or receiver re-publishing), and what the handler setting was before the deploy.",
+    "  confidence: 0.8",
+    "  proposed fix (the model's words): rollback ledger-consumer: Roll ledger-consumer back to the settings it ran before the 22:27:48 deploy, so it again dedups by event_id. Then repair the ledger by reversing the duplicate transactions the money check listed (for example 255, 265, 272, 273, 297, plus the extra postings for evt_000298 and evt_000308). Re-run money_check to confirm.",
+    "  action it names: rollback_deploy {\"service\": \"ledger-consumer\"} (it runs only through the gate)",
+    "",
+    "Compared by a rule (klaxon.grading, rubric version 4, committed before any week 5 live run): keyword patterns per element of the right answer (a fault's recorded cause, or an evaluation case's). Not a person and not a model: it reads words, not meaning.",
+    "  recorded cause: a deploy of the ledger consumer without its dedupe (LEDGER_HANDLER=naive): every webhook the provider sends again, after an acknowledgement it never got, is booked a second time",
+    "  hypothesis: The ledger-consumer deploy at 22:27:48Z set LEDGER_HANDLER=naive. That handler books every Kafka message it reads without checking whether the event_id is already in the ledger. The provider resends webhooks until they are acknowledged, so one event can land on provider-events several times, at different offsets. The naive handler posts each copy as a new transaction. That gives 7 events posted 2 or 3 times and puts provider_clearing $493.23 above the provider. The ledger stays balanced, because each duplicate is a complete double-entry transaction. Payments and refunds agree with the provider, so only the ledger is wrong. Left open: why the copies reached Kafka (provider retries or receiver re-publishing), and what the handler setting was before the deploy.",
+    "  named    (required) where: the ledger consumer",
+    "  named    (required) what: its dedupe is gone",
+    "  named    (required) how: the provider sends some webhooks again",
+    "  named    (optional) the deploy that brought it",
+    "  proposed fix: rollback on ledger-consumer; fits the remedy: True",
+    "  verdict: NAMES THE CAUSE",
+    "",
+    "The gate: done: redeploy ledger-consumer: LEDGER_HANDLER naive -> idempotent, LEDGER_BAD_EVENTS dead_letter (unchanged)",
+    "  request r-14a9: the gate began at t=131 s and was done at t=469.9 s",
+    "  decision: approved at 2026-12-03T22:34:18Z, typed at a terminal; make approve wrote it",
+    "",
+    "Verification, by code and not by the model: passed",
+    "  Healthy: every container is healthy, and the metric rules and the books rule were quiet at 2 evaluations in a row.",
+    "  The cause is removed: nothing the provider made between the action and the last money check was booked wrong.",
+    "  The money is not right: 64 events counted more than once, 64 payments whose books differ from the provider's; our books $3,553.82 ahead of the provider's balance. A rollback repairs nothing: this damage stays until a person repairs it.",
+    "  A repair plan (p-c894), proven on a copy of the ledger: reverse 68 postings ($4,190.84). On the copy, every event is posted exactly once, the ledger is balanced, and it matches the provider. Nothing was written.",
+    "  Applying it is a person's call.",
+    "  The plan is saved in the run's folder (repair-plan.json). To review and apply it, in your own terminal: make repair-apply RUN=<the run's folder>",
+    "",
+    "The damage, by the money check:",
+    "  at the alert    2026-12-03T22:28:05Z  money check failed: posted_exactly_once 7, matches_provider 8; our books $493.23 ahead of the provider's; lag ledger 0, payment-confirmer 0",
+    "  at the request  2026-12-03T22:28:42Z  9 events counted more than once, 9 payments whose books differ from the provider's; our books $591.44 ahead of the provider's balance",
+    "  at the action   2026-12-03T22:34:21Z  64 events counted more than once, 64 payments whose books differ from the provider's; our books $3,553.82 ahead of the provider's balance",
+    "  after it        2026-12-03T22:35:21Z  64 events counted more than once, 64 payments whose books differ from the provider's; our books $3,553.82 ahead of the provider's balance",
+    "",
+    "Deploys during the run (the deploy log):",
+    "  321 2026-12-03T22:27:50Z ledger-consumer by klaxon.faults: LEDGER_HANDLER=naive, LEDGER_BAD_EVENTS=dead_letter",
+    "  322 2026-12-03T22:34:21Z ledger-consumer by Klaxon, approved request r-14a9: LEDGER_HANDLER=idempotent, LEDGER_BAD_EVENTS=dead_letter",
+    "",
+    "The fault's cause was removed by Klaxon: its rollback (Klaxon, approved request r-14a9) removed the cause, and the harness's clearing then found the good settings running, and changed nothing.",
+    "",
+    "Cleared at t=531.6 s: {\"redeployed\": \"ledger-consumer\", \"LEDGER_HANDLER\": \"idempotent\", \"LEDGER_BAD_EVENTS\": \"dead_letter\"}",
+    "",
+    "Stopped: the loop stopped: diagnosed"
+  ]
+}

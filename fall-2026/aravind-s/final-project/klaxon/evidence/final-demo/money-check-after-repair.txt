@@ -1,0 +1,10 @@
+.venv/bin/python -m klaxon.checks.live
+Money check against the live stack (synthetic data, fake provider)
+Cutoff 2026-12-13 03:23:33 UTC (the provider's clock): checked up to the end of that second
+Settled up to the cutoff after 0.21 s: every webhook up to it acknowledged, and both consumer groups have handled every message up to it
+  PASS  posted_exactly_once      all 1516 provider events posted exactly once
+  PASS  ledger_balanced          debits $86,909.90 = credits $86,909.90
+  PASS  matches_provider         ledger and provider both say $71,754.02
+  PASS  payments_match_provider  all 1384 of our payments agree with the provider (1384 charged once, 0 never charged)
+  PASS  refunds_match_provider   all 132 of our refunds agree with the provider (132 refunded once, 0 never refunded), and no charge was refunded more than its amount
+RESULT: money check PASSED

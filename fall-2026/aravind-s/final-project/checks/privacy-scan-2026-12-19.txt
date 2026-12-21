@@ -1,0 +1,28 @@
+# Private-data scan of every file in this folder, klaxon/ included, except the saved privacy scans in checks/ (run 2026-12-19T22:58:32Z UTC, on the files as committed with this one), with grep.
+# The Mac user name and my university email are searched for but never printed.
+files scanned: 2239
+
+$ grep -r -l -i --exclude=privacy-scan-* -e "$USER" . | wc -l      (the Mac user name, text and binary files)
+0
+$ grep -r -l -i --exclude=privacy-scan-* -e "<my university email's local part>" . | wc -l
+0
+$ grep -r -I -n -o --exclude=privacy-scan-* "/Users/[^ )`\"']*" .      (each match, with its file and line)
+checks/README.md:14:/Users/
+checks/README.md:14:/Users/[user]
+checks/signoff-terminal-2026-12-16.txt:2:/Users/[user];
+checks/signoff-terminal-2026-12-16.txt:26:/Users/[user]/klaxon-signoff/klaxon/.venv/bin/python3.12
+checks/recounts-eb8ac19.txt:40:/Users/
+evidence.md:104:/Users/
+evidence.md:133:/Users/
+data-boundary.md:78:/Users/
+data-boundary.md:80:/Users/
+klaxon/docs/DECISIONS.md:1372:/Users/
+klaxon/docs/DECISIONS.md:1388:/Users/
+$ grep -r -I -h -o --exclude=privacy-scan-* -E "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}" . | sort | uniq -c | sort -rn
+  13 openhands@all-hands.dev
+   3 x@db.example.com
+   3 ops@evil.example
+   2 p@db.example
+$ grep -r -I -l --exclude=privacy-scan-* -E "(sk-ant-|ghp_|github_pat_|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY)" . | wc -l      (common key formats)
+1
+# Note: the one file matching a key format above is data-boundary.md, line 82, which quotes this same pattern in its own scan command.

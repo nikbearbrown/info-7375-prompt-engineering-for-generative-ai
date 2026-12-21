@@ -1,0 +1,74 @@
+{
+  "label": "An approval request from Klaxon: a write action that runs only if a person approves it.",
+  "id": "r-2c4d",
+  "created_at": "2026-11-30T08:13:27Z",
+  "expires_at": "2026-11-30T08:23:27Z",
+  "run": "2026-11-30T081025Z_gated-run_secret-rotation",
+  "alert": {
+    "name": "BooksBehindProvider",
+    "summary": "Our books cannot catch up with the provider: at each of the last 2 evaluations, the money check waited 15 s and could not settle up to its cutoff. At the last one, 155 of the provider's webhooks up to it had not been acknowledged yet.",
+    "fired_at": "2026-11-30T08:12:30Z"
+  },
+  "action": {
+    "name": "rollback_deploy",
+    "arguments": {
+      "service": "webhook-receiver"
+    }
+  },
+  "plan": {
+    "action": "rollback_deploy",
+    "arguments": {
+      "service": "webhook-receiver"
+    },
+    "service": "webhook-receiver",
+    "container": "22d4953c50ccac78a45bfc312f381c4d34db85e5f854b62ffb7b15429d905aca",
+    "from_settings": {
+      "WEBHOOK_SECRET_VERSION": "v2"
+    },
+    "to_settings": {
+      "WEBHOOK_SECRET_VERSION": "v1"
+    },
+    "undoes": {
+      "seq": 251,
+      "at": "2026-11-30T08:11:44Z",
+      "by": "klaxon.faults",
+      "container": "22d4953c50cc"
+    },
+    "change": "redeploy webhook-receiver: WEBHOOK_SECRET_VERSION v2 -> v1",
+    "undo": "going back to WEBHOOK_SECRET_VERSION=v2 would deploy a known-bad setting: Klaxon will not; a person can, by hand"
+  },
+  "diagnosis": {
+    "hypothesis": "webhook-receiver was redeployed at 08:11:42Z with WEBHOOK_SECRET_VERSION=v2. The provider still signs its webhooks with the secret it had before, so the receiver now fails the signature check on every webhook. It answers 400 'signature mismatch' and puts nothing on provider-events. The provider never gets an acknowledgement, so it keeps resending, and the refusal rate climbs as retries pile up. Because no new events reach the ledger or the confirmer, the money check cannot settle up to its cutoff. That is the 155 unacknowledged webhooks in the BooksBehindProvider alert. Still open: I did not see the provider's configured secret directly. 'v2 does not match the provider' is inferred from the timing and the 100% signature-mismatch refusals. A few queued webhooks after 08:11:42 are probably the 1m rate window decaying.",
+    "confidence": 0.88,
+    "evidence": [
+      {
+        "call_id": "c1",
+        "tool": "recent_deploys",
+        "shows": "webhook-receiver is the only service deployed after the stack came up: 08:11:42Z, settings WEBHOOK_SECRET_VERSION=v2, about 50 s before the alert."
+      },
+      {
+        "call_id": "c2",
+        "tool": "search_logs",
+        "shows": "In the last minutes, every receiver log line is 'webhook refused: bad signature' (reason 'signature mismatch') with HTTP 400 on /webhooks/provider."
+      },
+      {
+        "call_id": "c5",
+        "tool": "query_metrics",
+        "shows": "Before 08:11:43, every webhook was 'queued' and none was bad_signature. After the deploy, the bad_signature rate appears and climbs from 3.5/s to 22/s as the provider retries, while the queued rate decays from 3.4/s to about 1.3/s and then disappears."
+      },
+      {
+        "call_id": "c3",
+        "tool": "query_metrics",
+        "shows": "The total webhook rate rose from about 3.3/s to 22/s after 08:11:42, which fits the provider retrying webhooks we did not acknowledge."
+      }
+    ],
+    "proposed_fix": {
+      "kind": "rollback",
+      "target": "webhook-receiver",
+      "summary": "Roll webhook-receiver back to the settings it had before its 08:11:42Z deploy, with the previous WEBHOOK_SECRET_VERSION, so signatures verify again. The provider's retries then deliver the backlog. Afterwards, confirm that bad_signature drops to 0, that queued webhooks resume, and that money_check(wait=true) settles. Rotate to v2 only after the provider is moved to the v2 secret."
+    },
+    "blast_radius": "The webhook-receiver container is recreated and briefly unavailable. Webhooks are refused during that time, but the provider retries them. When the backlog of retries is acknowledged, Kafka and both consumers get a burst of events. The consumers are idempotent and dedupe by id, so duplicates should not double-book. If the v2 secret rotation was intentional and the provider has already moved to v2, the rollback would break verification instead.",
+    "rollback_plan": "Redeploy webhook-receiver with WEBHOOK_SECRET_VERSION=v2, the current settings, once the provider is confirmed to sign with v2."
+  },
+  "sha256": "42f0d2e5c7d4b0783900b5690a3f1ed82a29478e154ab0505597d4c28aeba396"
+}

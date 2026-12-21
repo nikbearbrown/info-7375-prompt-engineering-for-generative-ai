@@ -1,0 +1,411 @@
+# History note
+
+On 2026-10-11, before this repository was first pushed to GitHub, its history was rewritten to take out three things. Nothing else changed.
+
+- **`docs/RESEARCH.md`, in every commit:** one line named a company Aravind is applying to and the folder where he keeps job postings. It now gives the same skill counts without either.
+- **`docs/STATUS.md`, in the first commit only:** an open question that tied another GitHub user name to Aravind now asks only which public commit to cite.
+- **`docs/DECISIONS.md`, from the commit that recorded it on:** the decision not to post the pitch film for recruiters no longer lists the film's drawing problems. The decision itself is unchanged.
+
+**What did not change:** every other file, and every author, date and commit message. This was checked commit by commit against the original history (`git diff --name-only <before> <after>` lists only those files).
+
+**Why the commit IDs differ:** changing a line in the first commit changes the ID of every commit after it. Docs, commit messages and evidence files written before the rewrite quote the old IDs; use the table below. The evidence files also record SHA-256 fingerprints of the code (`code_sha256`) and of the stack's files (`stack_files_sha256`), which do not depend on git and still match the code at the new IDs.
+
+| Before | After | Commit |
+|---|---|---|
+| `801a0bf` | `2a793e5` | Add the first piece: a money check for a duplicate-webhook demo |
+| `178a2d7` | `4918e61` | Update status after the pitch film was posted |
+| `7c8e4a4` | `c6c0140` | Record that the pitch film stays with its submission |
+| `5409c3d` | `1edfe1d` | Status: pitch submitted; plan week 1 |
+| `23104b5` | `fce5931` | Status: Aravind ran the tests himself |
+| `1131d39` | `d4da1b0` | Add Aravind's own run of the naive demo (2026-10-09) |
+| `dfc4f0b` | `bfd8bf7` | Add Aravind's own run of the idempotent demo (2026-10-09) |
+| `9a3c56b` | `cb6d761` | Study notes: the project explained simply, and why providers send duplicates |
+| `009ef8c` | `75dcf11` | Study notes: where the idea applies, and real incidents |
+| `938dc2a` | `ab846aa` | Add the four live patient services (not run yet) |
+| `2cac077` | `855fffb` | Run the patient in Docker Compose |
+| `3c03971` | `afd316d` | Harden the services after an independent review |
+| `746d687` | `f0c2984` | Run the money check against the live stack |
+| `7e57cba` | `0d47941` | Test the services offline, against PostgreSQL and Kafka, and end to end |
+| `408670a` | `fc99883` | Evidence: call a run clean when its code and stack files match the commit |
+| `ce634fe` | `4cfde80` | Add the mutation check: break the code on purpose, check the tests notice |
+| `4ebf351` | `05d6961` | Record the live demo runs (2026-10-09, commit 408670a, seed 7) |
+| `bba2168` | `34cfcce` | Docs: week 1 status, decisions and study notes |
+| `6869e21` | `c3b8fe2` | Add Aravind's own runs of the live demos (2026-10-11) |
+| `3c381bc` | `6e78d3b` | Docs: Aravind's week 1 review and his payment-confirmation decision |
+
+## 2026-12-15: commit messages reworded
+
+On 2026-12-15, at Aravind's decision of 2026-12-12, the wording of 65 commit messages was changed. Nothing else changed: every commit keeps its files, its author and its dates, and the `heldout-freeze` tag keeps its message and date. This was checked commit by commit against the original history. Every commit after the first two has a new ID. The docs now cite the new IDs, and so does the After column of the 2026-10-11 table above; saved runs (their `git_commit` fields), the rubric's provenance lines in `klaxon.grading` and older messages quote the old ones. This table maps each old ID to its new one, oldest first (370 commits).
+
+| Before 2026-12-15 | Now |
+|---|---|
+| `33cc1c4` | `c6c0140` |
+| `9defba9` | `1edfe1d` |
+| `7c15c9e` | `fce5931` |
+| `c00b7c2` | `d4da1b0` |
+| `05b9b80` | `bfd8bf7` |
+| `36fe35d` | `cb6d761` |
+| `d2e332b` | `75dcf11` |
+| `1583145` | `ab846aa` |
+| `ea595a1` | `855fffb` |
+| `a4004cc` | `afd316d` |
+| `070fb42` | `f0c2984` |
+| `f70e30a` | `0d47941` |
+| `1758991` | `fc99883` |
+| `96b860b` | `4cfde80` |
+| `32a4679` | `05d6961` |
+| `01055e2` | `34cfcce` |
+| `4bb5568` | `c3b8fe2` |
+| `4558cc9` | `6e78d3b` |
+| `0fa2581` | `25852f2` |
+| `bdf6613` | `fcc27dd` |
+| `500a8d9` | `598f7a7` |
+| `0babb86` | `ee366db` |
+| `0b9d5c1` | `c36f538` |
+| `cc6fad7` | `69ab392` |
+| `7bc0151` | `56e3057` |
+| `70e0cee` | `b382e5a` |
+| `61f72b8` | `8891438` |
+| `b33f9ed` | `faaf51f` |
+| `7ea4998` | `a444f82` |
+| `95ef6d3` | `ad8d547` |
+| `5b5fa13` | `7485e46` |
+| `c298696` | `b3b16d0` |
+| `2735793` | `a1e2939` |
+| `5548d7f` | `d6f9d55` |
+| `b8ad3c0` | `2bd8df2` |
+| `1300fef` | `b384d4e` |
+| `c6a94db` | `56fcf4d` |
+| `8195074` | `96ae7fc` |
+| `6c3b708` | `f171a8f` |
+| `4162abf` | `e75712c` |
+| `db27524` | `7445aa0` |
+| `766ff90` | `ed05d4e` |
+| `d285151` | `c1e67cd` |
+| `05f262a` | `d555fa0` |
+| `f4bc6c1` | `4e5e4f3` |
+| `e1afc6d` | `aadbf6b` |
+| `66f5afd` | `e46c36a` |
+| `65d7d3f` | `60aaade` |
+| `4c414e8` | `bc783a0` |
+| `fc4b80a` | `3660c70` |
+| `94067d7` | `0daf67b` |
+| `63abd7f` | `88967c3` |
+| `065c9f0` | `35d0afe` |
+| `a433044` | `3abb14f` |
+| `4c3c3e5` | `2c05696` |
+| `2c020f8` | `38d3c2a` |
+| `ec5daa0` | `2205b14` |
+| `58c7a5e` | `22dfe13` |
+| `34107e3` | `ee7d9b6` |
+| `1b2178c` | `ed2b70f` |
+| `5fe1d89` | `560dee7` |
+| `18dc5e2` | `c459465` |
+| `c3df2ec` | `2072ed3` |
+| `eb1c414` | `ac68dc2` |
+| `0c6f510` | `e133846` |
+| `58aee11` | `000fc7a` |
+| `3885cda` | `4b33434` |
+| `3cd17ec` | `dddfee0` |
+| `31d2f36` | `c4591f1` |
+| `f5f8f83` | `1763237` |
+| `df7df8f` | `6668cfa` |
+| `210e552` | `6cf923c` |
+| `129182c` | `6bf7b32` |
+| `d166e3d` | `07551cc` |
+| `ad37f1d` | `ecb7d08` |
+| `f2c41c2` | `194a0e1` |
+| `23860a1` | `980e4e4` |
+| `7717bfe` | `9cbf9ca` |
+| `5d5066b` | `efb49ab` |
+| `2804ebf` | `048993d` |
+| `0e75357` | `caacf8a` |
+| `7c6eb0b` | `37e4dbe` |
+| `87a2215` | `efd9b9c` |
+| `95a64ab` | `03ed1d2` |
+| `853feda` | `407a9ce` |
+| `6c7be79` | `c7b5cd0` |
+| `56ad201` | `701fabd` |
+| `cdde1b6` | `2fcd822` |
+| `2ff2358` | `bd9b27f` |
+| `b47d55b` | `01e2edd` |
+| `8fa5094` | `1f65409` |
+| `f394aeb` | `d4d976b` |
+| `89f0695` | `9003f14` |
+| `85cf80c` | `cc4951a` |
+| `4bc38e3` | `c606082` |
+| `3f09acb` | `335d04b` |
+| `6ead9ee` | `727926d` |
+| `7bb8c15` | `d771479` |
+| `be25bc0` | `6b1d674` |
+| `a8c42c2` | `32e56b9` |
+| `86429ab` | `e10d508` |
+| `1f50ee6` | `f1b8ac7` |
+| `b0a3d0b` | `dac6bfe` |
+| `d2b48d6` | `8c5a9e9` |
+| `bbdc063` | `7705867` |
+| `22942cc` | `2e46331` |
+| `6ac3fb9` | `52e1b52` |
+| `b572dbc` | `5839242` |
+| `584cead` | `4b27532` |
+| `8e58e7f` | `0ffb5f0` |
+| `cdece4e` | `ac79e0f` |
+| `e738311` | `4992c94` |
+| `411d703` | `4451904` |
+| `f948809` | `c5b91b4` |
+| `30f0006` | `0dae932` |
+| `cedb2a5` | `edeb1c4` |
+| `8cf4390` | `4f4460c` |
+| `868f577` | `e97223f` |
+| `8b6331f` | `1e82c84` |
+| `75fedf1` | `51b0525` |
+| `8dd2477` | `2f04263` |
+| `006534b` | `2cac998` |
+| `79f8303` | `4aca91e` |
+| `dac6fb0` | `416fcd4` |
+| `210fdaa` | `6883d61` |
+| `a301e78` | `ef46768` |
+| `af833ea` | `d340e3b` |
+| `382d395` | `e3f0f1f` |
+| `480e593` | `489c16c` |
+| `759d87e` | `6d1babb` |
+| `820e5be` | `d844164` |
+| `6178c95` | `f518f78` |
+| `d712602` | `7acf7a4` |
+| `c9057b8` | `903a264` |
+| `0c07566` | `fb8dce7` |
+| `cefaa4a` | `3a9e80f` |
+| `fe954fe` | `d363fcc` |
+| `e3534f1` | `c183d6d` |
+| `adf26fa` | `c146646` |
+| `3f113a6` | `1ded417` |
+| `e4fefcf` | `91df16b` |
+| `3837f1a` | `849d03a` |
+| `bec1afb` | `034f7ce` |
+| `f92b3f5` | `3f0eb46` |
+| `5c2acbf` | `5f5c1fd` |
+| `a8e82a2` | `91d5030` |
+| `c5e5fb7` | `a26933e` |
+| `c3cc309` | `64fd827` |
+| `80ff8aa` | `df39b77` |
+| `73d042e` | `4e795d4` |
+| `75c9ca7` | `cfe1a1e` |
+| `5e15dae` | `1c63984` |
+| `ae7adc4` | `df2749b` |
+| `0d9657a` | `f00cf48` |
+| `e34174d` | `335af99` |
+| `4b974ae` | `063d0de` |
+| `9feccd3` | `a17f813` |
+| `6faaa19` | `d04277a` |
+| `8fb318a` | `e821e53` |
+| `cf64721` | `d1bb4ba` |
+| `61c54fe` | `6ad0a5c` |
+| `33f65cb` | `057beee` |
+| `086daf8` | `11184b5` |
+| `ef399d7` | `50c0234` |
+| `51810ad` | `cea85a6` |
+| `e98adea` | `ccb331d` |
+| `d3e36f3` | `ca61a6e` |
+| `0fb6125` | `1d995af` |
+| `4661ae6` | `f2c07ae` |
+| `121b552` | `d9a07de` |
+| `7d2eec1` | `598562e` |
+| `09aa867` | `a5cc6f9` |
+| `c4eb16e` | `7b42f19` |
+| `a9aa126` | `66db6ac` |
+| `02fd9c4` | `410fdfe` |
+| `9505163` | `82619f6` |
+| `9d8f989` | `333da74` |
+| `32ab94d` | `bd8a1b5` |
+| `f6a7226` | `626c594` |
+| `986af1a` | `c51bbc2` |
+| `3a03d43` | `19217ac` |
+| `e33bf26` | `55b5760` |
+| `53d392a` | `b3d2a05` |
+| `6280631` | `a8fa0cc` |
+| `07c6d0b` | `8db9edc` |
+| `50417ce` | `146385f` |
+| `72489ff` | `c18f7b9` |
+| `1040f19` | `c40dce7` |
+| `80886e1` | `50bd851` |
+| `6d34704` | `3438f83` |
+| `cb7f623` | `f0587b7` |
+| `4cc13ba` | `1791ae0` |
+| `3eeb78c` | `97021f2` |
+| `5cd7b15` | `9821c3f` |
+| `0ac69c4` | `b9a29be` |
+| `1ec2d50` | `a7e1036` |
+| `9716b2d` | `3d3bf17` |
+| `f5d7032` | `3d955b2` |
+| `0e3003a` | `b498062` |
+| `60c2520` | `e35f823` |
+| `3a0ab37` | `7b1f878` |
+| `6081d64` | `5267f41` |
+| `c9c1a6d` | `cb0c7d6` |
+| `cdacf9e` | `a8b0fd5` |
+| `1b14a05` | `be338ac` |
+| `22b2c24` | `c55c781` |
+| `9d6fa13` | `813c968` |
+| `d3249d8` | `456c7cb` |
+| `e789e9a` | `a34cc28` |
+| `a87e1cc` | `ef4f7e9` |
+| `13d56fd` | `62b885b` |
+| `4b78a49` | `4158ced` |
+| `1b89cf9` | `bc6b92a` |
+| `16243fa` | `f555826` |
+| `540f2cc` | `a7af5b2` |
+| `16b092a` | `a5c554a` |
+| `84d3fbc` | `12ce148` |
+| `dced03c` | `ee3da0f` |
+| `5fc096e` | `88a4aff` |
+| `9401ef5` | `750ac4c` |
+| `fef450b` | `cb59a7d` |
+| `9cfc249` | `6ebfe56` |
+| `731e670` | `7ab45e5` |
+| `e4376e9` | `be34e8d` |
+| `b76c960` | `fbed3ab` |
+| `e918ed6` | `f3f4c54` |
+| `365819d` | `2f5e57d` |
+| `ab32d53` | `8d38276` |
+| `bdcc056` | `16e7922` |
+| `7202843` | `891e0eb` |
+| `011be65` | `42934e6` |
+| `8e0d5d7` | `a74c1d1` |
+| `2ee82c5` | `a90fdb0` |
+| `ed67603` | `7be313d` |
+| `b508d44` | `d50dda8` |
+| `4ad8dd1` | `9e15549` |
+| `2d6f41a` | `0d19f15` |
+| `3ac0403` | `f8f4150` |
+| `50c716e` | `4ed0a99` |
+| `e1c4a55` | `53dff1c` |
+| `77318a6` | `1aec4cb` |
+| `9b97951` | `17be760` |
+| `bc910de` | `9dc8ab0` |
+| `69c4aec` | `90fa510` |
+| `4814fe0` | `be7428b` |
+| `d862afe` | `fb35aa3` |
+| `5959ff8` | `dc06691` |
+| `88419dc` | `7e1b9e2` |
+| `51ae861` | `0b39a4e` |
+| `0c21e79` | `fffa33a` |
+| `142f217` | `f5519c3` |
+| `29668cd` | `4372cb5` |
+| `afbdc97` | `bfa17fc` |
+| `90a9a7d` | `be00a08` |
+| `7191693` | `0092316` |
+| `233ae41` | `8c832b3` |
+| `6248b74` | `c5def2b` |
+| `9afdaa5` | `2c8a302` |
+| `4dcd7b1` | `05de69e` |
+| `2de198f` | `3bda4e0` |
+| `2edd598` | `8124a9e` |
+| `8f7146c` | `c575366` |
+| `e7cbc15` | `94737b1` |
+| `3cb0015` | `23ac32a` |
+| `af8de20` | `d98b211` |
+| `76795a2` | `4c34cc8` |
+| `b4fc6ef` | `566399e` |
+| `414515e` | `42ff07f` |
+| `b2b905d` | `b5341f1` |
+| `d91584c` | `015459b` |
+| `2cae166` | `0ad68cd` |
+| `1eb0087` | `a8ca5d8` |
+| `2e34062` | `c2df5d4` |
+| `f93c4c2` | `d1e95c1` |
+| `2ceee31` | `d966827` |
+| `b856fe0` | `67ae0ce` |
+| `d4090b2` | `f57af7a` |
+| `3251351` | `666053d` |
+| `5d10754` | `45814d1` |
+| `50ffa85` | `3cab8b7` |
+| `af63205` | `a27cf74` |
+| `a8181a5` | `966b446` |
+| `cf5480b` | `e1ed8e0` |
+| `7a370e2` | `1b245ef` |
+| `eda6298` | `691e5b2` |
+| `54bf1a9` | `cbee87e` |
+| `b763138` | `3adebb5` |
+| `7a1c2cf` | `6853190` |
+| `27eec14` | `4f16009` |
+| `344b71d` | `08644b7` |
+| `3f11a93` | `57fc265` |
+| `f4f3c39` | `2c172e8` |
+| `0675d8b` | `17b3b66` |
+| `48e4fac` | `40a1e0a` |
+| `c1fe4a8` | `f797e13` |
+| `02a2500` | `493ccf9` |
+| `3112ef8` | `2c2e95c` |
+| `f84874d` | `f3c4dab` |
+| `4277b6b` | `b3e5273` |
+| `d0d656d` | `a6085b9` |
+| `77f7bde` | `b417fa7` |
+| `9ddb57f` | `42cca93` |
+| `98d9c88` | `643f8b5` |
+| `1d238ac` | `2249adc` |
+| `a5348f0` | `8016c1d` |
+| `885b4a6` | `be721aa` |
+| `42cb45f` | `025bc21` |
+| `f6e53b6` | `ab55ba7` |
+| `06f78a7` | `1283284` |
+| `f50553d` | `d54ac21` |
+| `4774f3e` | `843e8f1` |
+| `983844d` | `e2c52ae` |
+| `c08c47c` | `0c79743` |
+| `99f28cf` | `72000b5` |
+| `76ff441` | `31c2e97` |
+| `6011792` | `7b8f10f` |
+| `6eca644` | `555727e` |
+| `19c72b9` | `7f2aa60` |
+| `7e8befb` | `61545b5` |
+| `e6f957e` | `3a7c8b8` |
+| `67f9900` | `4fcda71` |
+| `6dae49a` | `aac3b32` |
+| `dbcd87e` | `0c70500` |
+| `5497de3` | `6103eca` |
+| `e0058fd` | `2f621d4` |
+| `afed1b5` | `8b45204` |
+| `01ee06e` | `fc04db7` |
+| `9094ea6` | `fc7479c` |
+| `7e94718` | `095c179` |
+| `c1db451` | `7febc9e` |
+| `676ba6d` | `a8e064b` |
+| `8a9d760` | `d3725c6` |
+| `732c592` | `492670c` |
+| `12b7b38` | `97eb31e` |
+| `051c5ff` | `3605210` |
+| `19d2f28` | `628d026` |
+| `c1f5e27` | `3e934ba` |
+| `e86e312` | `3b34234` |
+| `120d327` | `2456d59` |
+| `6b8b031` | `28a83cb` |
+| `b3708f0` | `8ecd9e0` |
+| `0aa5fce` | `ae066fa` |
+| `f1c571b` | `97c6cc4` |
+| `09f5049` | `81b5f94` |
+| `d9e95d6` | `8486299` |
+| `7b4a255` | `6059751` |
+| `37aab4c` | `a37c0a3` |
+| `839ffb3` | `89a5384` |
+| `2381277` | `d3e7a43` |
+| `a561916` | `0bf8480` |
+| `53deb49` | `0cd0ecc` |
+| `15e6823` | `6d05850` |
+| `03f8185` | `960b067` |
+| `212ffbf` | `f951aa1` |
+| `ed97276` | `fc3bc10` |
+| `f9dc194` | `dec9a58` |
+| `75ec1f7` | `922e11e` |
+| `0deea72` | `2c203c3` |
+| `50ff5df` | `68e5f97` |
+| `06f95af` | `f2c1281` |
+| `72c4421` | `cc860e3` |
+| `0e9a687` | `7f02ad0` |
+| `1377e84` | `2b8606b` |
+| `63bafd7` | `f7f39a4` |
+| `cd6bbe2` | `26cdfcd` |
+| `9509980` | `803fe5f` |
+| `9ce6d80` | `78d8bff` |
+| `cb74464` | `2e41816` |
+| `d38a9c5` | `3aebdcb` |
+| `6d81596` | `3ee192d` |

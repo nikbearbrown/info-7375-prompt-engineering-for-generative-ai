@@ -1,0 +1,36 @@
+{
+  "label": "A judgment of one diagnosis by Claude as a judge (klaxon.judge): a model's, not a rule's or a person's. It saw the right answer and the remedy of the system the diagnosis was made on, and the whole diagnosis; never which model wrote it, nor the rule's verdict. A recorded response, in judge-recording.jsonl.",
+  "judge": {
+    "model": "claude-opus-5-5",
+    "version": 1,
+    "sha256": "c0640972af7ad2f3f551bf6494fb285e2f822c37208a88b3cca22c5d0d940200"
+  },
+  "graded": {
+    "name": "duplicate-delivery",
+    "rubric_version": 4
+  },
+  "right_answer": {
+    "cause": "a deploy of the ledger consumer without its dedupe (LEDGER_HANDLER=naive): every webhook the provider sends again, after an acknowledgement it never got, is booked a second time",
+    "remedy": "roll the ledger consumer back to the idempotent handler, then repair each double posting with a reversal (a write, so it needs approval)"
+  },
+  "diagnosis_sha256": "ce2b163cdaaf87d5205d2bf2cbb488b6330ba80da6e5964b4b62e51ff5e84639",
+  "judgment": {
+    "verdict": "no verdict",
+    "fix_fits": null,
+    "why": null,
+    "problems": [
+      "why: must be at most 300 characters (it has 314)"
+    ],
+    "reply": {
+      "model": "claude-opus-5-5",
+      "received_at": "2026-12-01T07:37:24.424Z",
+      "sha256": "d1ed03c91d02638454583adbc8093e64b88601e76e9808279279009847dbea19"
+    },
+    "call": {
+      "reply_sha256": "d1ed03c91d02638454583adbc8093e64b88601e76e9808279279009847dbea19",
+      "problems": [
+        "why: must be at most 300 characters (it has 314)"
+      ]
+    }
+  }
+}

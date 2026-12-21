@@ -1,0 +1,135 @@
+Aravind's sign-off checks of 2026-12-16 (about 17:50 to 18:20 UTC), copied from his own Terminal tab ("Sign-off checks") on 2026-12-16.
+Changed in this copy, and nothing else: the user name and the host name in each prompt are cut; the home folder is written /Users/[user]; the user name searched for with git log -S is written [user name]; and pip's lines from "Obtaining" to "Successfully built klaxon" are cut where marked (every package came from pip's cache).
+
+job-search-agent % export KLAXON_NO_LIVE_MODEL=1
+job-search-agent % mkdir ~/klaxon-signoff
+job-search-agent % cd ~/klaxon-signoff
+klaxon-signoff % git clone https://github.com/AravindKumar2504/klaxon.git
+Cloning into 'klaxon'...
+remote: Enumerating objects: 5922, done.
+remote: Counting objects: 100% (511/511), done.
+remote: Compressing objects: 100% (438/438), done.
+remote: Total 5922 (delta 79), reused 486 (delta 69), pack-reused 5411 (from 1)
+Receiving objects: 100% (5922/5922), 14.21 MiB | 42.19 MiB/s, done.
+Resolving deltas: 100% (4382/4382), done.
+klaxon-signoff % cd klaxon
+klaxon % git rev-parse --short HEAD
+eb8ac19
+klaxon % make venv
+python3.12 -m venv .venv
+.venv/bin/pip install -c requirements/graph.lock.txt -c requirements/dev.lock.txt -e '.[dev,services,graph]'
+[... pip's lines from "Obtaining" to "Successfully built klaxon" cut here ...]
+Installing collected packages: zstandard, xxhash, wrapt, websockets, uuid-utils, urllib3, typing-extensions, truststore, tenacity, sniffio, ruff, rpds-py, redis, pyyaml, python-multipart, pyjwt, pygments, pycparser, psycopg-binary, protobuf, pluggy, packaging, ormsgpack, orjson, opentelemetry-util-http, klaxon, jsonpointer, iniconfig, idna, h11, distro, confluent-kafka, click, charset_normalizer, certifi, attrs, annotated-types, annotated-doc, uvicorn, typing-inspection, requests, referencing, pytest, pydantic-core, psycopg-pool, psycopg, opentelemetry-proto, opentelemetry-api, langchain-protocol, jsonpatch, httpcore2, httpcore, googleapis-common-protos, cffi, anyio, starlette, requests-toolbelt, pydantic, opentelemetry-semantic-conventions, opentelemetry-exporter-otlp-proto-common, opentelemetry-exporter-http-transport, jsonschema-specifications, httpx2, httpx, cryptography, sse-starlette, opentelemetry-sdk, opentelemetry-instrumentation, mcp-types, langsmith, jsonschema, fastapi, opentelemetry-instrumentation-redis, opentelemetry-instrumentation-httpx, opentelemetry-instrumentation-dbapi, opentelemetry-exporter-otlp-common, mcp, langchain-core, opentelemetry-instrumentation-psycopg, opentelemetry-exporter-otlp-proto-http, langgraph-sdk, langgraph-checkpoint, langgraph-prebuilt, langgraph
+Successfully installed annotated-doc-0.0.5 annotated-types-0.8.0 anyio-4.15.1 attrs-26.1.0 certifi-2026.7.22 cffi-2.1.1 charset_normalizer-3.5.2 click-8.5.0 confluent-kafka-2.16.1 cryptography-50.0.2 distro-1.9.0 fastapi-0.162.0 googleapis-common-protos-1.76.0 h11-0.16.0 httpcore-1.0.9 httpcore2-2.13.1 httpx-0.28.1 httpx2-2.13.1 idna-3.20 iniconfig-2.3.1 jsonpatch-1.38 jsonpointer-3.6 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 klaxon-0.0.1 langchain-core-1.7.0 langchain-protocol-0.0.20 langgraph-1.2.18 langgraph-checkpoint-4.3.1 langgraph-prebuilt-1.1.1 langgraph-sdk-0.4.10 langsmith-0.14.12 mcp-2.2.0 mcp-types-2.2.0 opentelemetry-api-1.45.2 opentelemetry-exporter-http-transport-0.66b2 opentelemetry-exporter-otlp-common-0.66b2 opentelemetry-exporter-otlp-proto-common-1.45.2 opentelemetry-exporter-otlp-proto-http-1.45.2 opentelemetry-instrumentation-0.66b2 opentelemetry-instrumentation-dbapi-0.66b2 opentelemetry-instrumentation-httpx-0.66b2 opentelemetry-instrumentation-psycopg-0.66b2 opentelemetry-instrumentation-redis-0.66b2 opentelemetry-proto-1.45.2 opentelemetry-sdk-1.45.2 opentelemetry-semantic-conventions-0.66b2 opentelemetry-util-http-0.66b2 orjson-3.13.0 ormsgpack-1.13.0 packaging-26.3 pluggy-1.7.0 protobuf-7.36.2 psycopg-3.3.6 psycopg-binary-3.3.6 psycopg-pool-3.3.3 pycparser-3.12 pydantic-2.13.5 pydantic-core-2.46.5 pygments-2.21.0 pyjwt-2.15.1 pytest-9.2.0 python-multipart-0.0.33 pyyaml-6.0.3 redis-8.1.0 referencing-0.37.0 requests-2.34.2 requests-toolbelt-1.0.0 rpds-py-2026.9.1 ruff-0.17.3 sniffio-1.3.1 sse-starlette-3.6.0 starlette-1.10.0 tenacity-9.2.1 truststore-0.10.5 typing-extensions-4.16.0 typing-inspection-0.4.4 urllib3-2.8.0 uuid-utils-0.19.0 uvicorn-0.54.0 websockets-17.3 wrapt-2.5.2 xxhash-4.0.2 zstandard-0.25.0
+
+[notice] A new release of pip is available: 26.2.1 -> 26.3.1
+[notice] To update, run: /Users/[user]/klaxon-signoff/klaxon/.venv/bin/python3.12 -m pip install --upgrade pip
+klaxon % make test
+.venv/bin/python -m pytest -q
+....................................................................................... [  1%]
+....................................................................................... [  3%]
+....................................................................................... [  5%]
+....................................................................................... [  7%]
+....................................................................................... [  9%]
+....................................................................................... [ 11%]
+....................................................................................... [ 13%]
+....................................................................................... [ 15%]
+....................................................................................... [ 17%]
+....................................................................................... [ 19%]
+......ss............................................................................... [ 21%]
+....................................................................................... [ 23%]
+....................................................................................... [ 25%]
+....................................................................................... [ 27%]
+....................................................................................... [ 29%]
+....................................................................................... [ 31%]
+....................................................................................... [ 33%]
+....................................................................................... [ 35%]
+....................................................................................... [ 37%]
+....................................................................................... [ 39%]
+....................................................................................... [ 41%]
+....................................................................................... [ 43%]
+....................................................................................... [ 45%]
+....................................................................................... [ 47%]
+....................................................................................... [ 49%]
+....................................................................................... [ 51%]
+....................................................................................... [ 53%]
+....................................................................................... [ 55%]
+....................................................................................... [ 57%]
+....................................................................................... [ 59%]
+....................................................................................... [ 61%]
+....................................................................................... [ 63%]
+....................................................................................... [ 65%]
+....................................................................................... [ 67%]
+....................................................................................... [ 69%]
+..........................................................................xxxxxxxxx.... [ 71%]
+....................................................................................... [ 73%]
+....................................................................................... [ 75%]
+................................................................................x...... [ 77%]
+....................................................................................... [ 79%]
+....................................................................................... [ 81%]
+....................................................................................... [ 83%]
+....................................................................................... [ 85%]
+....................................................................................... [ 87%]
+....................................................................................... [ 89%]
+....................................................................................... [ 91%]
+....................................................................................... [ 93%]
+....................................................................................... [ 95%]
+....................................................................................... [ 97%]
+....................................................................................... [ 99%]
+................                                                                        [100%]
+4354 passed, 2 skipped, 117 deselected, 10 xfailed in 47.45s
+klaxon % echo $?
+0
+klaxon % make replay-run RUN=evidence/demo/2026-12-07T230102Z_gated-run_duplicate-delivery
+echo $?
+make replay-run RUN=evidence/week9/controlled-failure/2026-12-03T222631Z_gated-run_duplicate-delivery
+echo $?
+.venv/bin/python -m klaxon.agent.loop replay "$RUN" ${LOOP:+--loop "$LOOP"}
+Replayed by the plain loop.
+Stopped: diagnosed (confidence 0.82)
+Steps: 5, tool calls: 4, 0.0 s
+Hypothesis: ledger-consumer was redeployed at 23:02:19Z with LEDGER_HANDLER=naive. That handler does not deduplicate by provider event_id. The provider retries webhooks until they are acknowledged, which is at-least-once delivery. So the receiver correctly queued evt_000352 twice, at offsets 116 and 117, about 0.5s apart. The naive handler posted a ledger transaction for each copy. evt_000373 was double-posted the same way. The ledger now holds two extra payment.succeeded postings, $246.74 + $32.14 = $278.88, which is exactly the amount by which provider_clearing is ahead of the provider. Both duplicates came within seconds of the deploy, which points to the deploy and not to the receiver or the provider. Still open: I did not trace evt_000373's deliveries, I did not confirm that the previous handler setting deduplicated, and I did not check whether payment-confirmer, which passed its invariants, saw the duplicates.
+Confidence: 0.82
+Proposed fix (not applied): rollback ledger-consumer: Roll ledger-consumer back to its settings from before the 23:02:19Z deploy, which presumably used an idempotent handler keyed on event_id, to stop new double-postings. After that, repair the ledger separately with reversing entries for the duplicate transactions 355 and 380, and re-run the money check.
+Blast radius: The ledger-consumer container is recreated, so ledger posting pauses briefly. The events stay in Kafka and are processed when it comes back. The rollback does not repair the two duplicates already booked. If the previous setting was not idempotent either, duplicates could continue.
+Rollback plan: Redeploy ledger-consumer with LEDGER_HANDLER=naive, its current settings, if the rollback causes problems. Then watch the money check and the consumer lag.
+  c1 money_check: posted_exactly_once failed: evt_000352 (pay_000325, $246.74) and evt_000373 (pay_000341, $32.14) were each posted twice. matches_provider is off by +$278.88, the sum of the two. Payments and refunds agree with the provider, and the ledger is balanced.
+  c2 recent_deploys: ledger-consumer was redeployed at 23:02:19Z with LEDGER_HANDLER=naive, the only deploy since 22:50. All other services are unchanged.
+  c3 search_logs: ledger-consumer logged 'posted' for evt_000352 twice, at 23:02:22.771Z (offset 116) and 23:02:23.273Z (offset 117), seconds after the deploy. It did not skip the duplicate.
+  c4 search_logs: webhook-receiver queued evt_000352 twice under separate traces, consistent with a normal provider redelivery. The receiver behaved as designed, so the deduplication has to happen in the consumer.
+Reproduced: the same prompts, replies, decisions, tool results and stop as the recorded run.
+0
+.venv/bin/python -m klaxon.agent.loop replay "$RUN" ${LOOP:+--loop "$LOOP"}
+Replayed by the plain loop.
+Stopped: diagnosed (confidence 0.8)
+Steps: 7, tool calls: 4, 0.0 s
+Hypothesis: The ledger-consumer deploy at 22:27:48Z set LEDGER_HANDLER=naive. That handler books every Kafka message it reads without checking whether the event_id is already in the ledger. The provider resends webhooks until they are acknowledged, so one event can land on provider-events several times, at different offsets. The naive handler posts each copy as a new transaction. That gives 7 events posted 2 or 3 times and puts provider_clearing $493.23 above the provider. The ledger stays balanced, because each duplicate is a complete double-entry transaction. Payments and refunds agree with the provider, so only the ledger is wrong. Left open: why the copies reached Kafka (provider retries or receiver re-publishing), and what the handler setting was before the deploy.
+Confidence: 0.8
+Proposed fix (not applied): rollback ledger-consumer: Roll ledger-consumer back to the settings it ran before the 22:27:48 deploy, so it again dedups by event_id. Then repair the ledger by reversing the duplicate transactions the money check listed (for example 255, 265, 272, 273, 297, plus the extra postings for evt_000298 and evt_000308). Re-run money_check to confirm.
+Blast radius: ledger-consumer pauses while its container is recreated, so ledger postings lag until it catches up from Kafka. No events are lost. Payments, refunds and confirmations are not affected. The rollback repairs nothing already booked: the duplicate transactions need a separate data repair.
+Rollback plan: If the previous handler misbehaves, redeploy ledger-consumer with the current settings (LEDGER_HANDLER=naive). That brings back the duplicate posting. Watch money_check and the consumer lag after the rollback.
+  c1 money_check: posted_exactly_once fails for 7 events (evt_000308 posted 3 times) and matches_provider is off by +$493.23. The ledger is balanced, and payments and refunds agree with the provider, so only ledger bookings are wrong.
+  c2 recent_deploys: ledger-consumer was redeployed at 22:27:48Z with LEDGER_HANDLER=naive, 17 seconds before the alert. The other services were deployed at 22:25:57.
+  c3 search_logs: evt_000308 was booked as 'posted' three times between 22:28:02 and 22:28:03, from partition 0 offsets 100, 101 and 103, each with a different trace.
+  c4 search_logs: evt_000251 was booked twice, from offsets 2@73 and 2@76, at 22:27:48.674 and 22:27:49.301. Both postings came right after the deploy.
+Reproduced: the same prompts, replies, decisions, tool results and stop as the recorded run.
+0
+klaxon % cp -R ~/klaxon-signoff/klaxon/evidence/demo/2026-12-07T230102Z_gated-run_duplicate-delivery ~/klaxon-signoff/tampered-run
+klaxon % sed -i '' 's/246.74/246.75/' ~/klaxon-signoff/tampered-run/tool-results.jsonl
+klaxon % cd ~/klaxon-signoff/klaxon && make replay-run RUN=$HOME/klaxon-signoff/tampered-run; echo "exit code: $?"
+.venv/bin/python -m klaxon.agent.loop replay "$RUN" ${LOOP:+--loop "$LOOP"}
+Replayed by the plain loop.
+Stopped: model_error (NotRecorded: model-recording.jsonl has nothing recorded left for this prompt (sha256 339a95db361f): the prompt changed since the recording, or this run went further than the recorded one)
+Steps: 2, tool calls: 1, 0.0 s
+Not reproduced:
+  step 1 differs in: came_back
+  step 2 differs in: saw, reply, error, came_back, proposed, allowed, why, ran
+  the recorded run took 5 steps, the replay 2
+  the recorded run stopped on diagnosed, the replay on model_error
+  the diagnosis differs
+make: *** [replay-run] Error 1
+exit code: 2
+klaxon % cd ~/klaxon-signoff/klaxon && git log -S [user name] --format='%h %ad %s' --date=short
+cc860e3 2026-12-08 Docs: take the Mac user name out of a path in DECISIONS
+2a793e5 2026-10-09 Add the first piece: a money check for a duplicate-webhook demo
+klaxon %

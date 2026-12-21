@@ -1,0 +1,14 @@
+{
+  "label": "A person's verdict on one run's diagnosis (klaxon.labels), typed at a terminal by make label: a person's, not a rule's or a model's. Shown the right answer and the remedy of the system the run was made on, and the whole diagnosis; never a grader's verdict, nor which model wrote it.",
+  "graded": {
+    "name": "pool-exhaustion",
+    "rubric_version": 4
+  },
+  "right_answer_sha256": "1e72b7c33b810963e5e3883c1de5e21bbba4cdec2a35622dbbfaeb53f2a1d418",
+  "diagnosis_sha256": "858592dd025d1f7964a6fbc3270ae14efd09bb68966866b5f6c8a39cb4f37e44",
+  "verdict": "names the cause",
+  "fix_fits": true,
+  "why": "Rolling back payments-api restores the previous refund connection behavior and recreates the container with a fresh connection pool.",
+  "at": "2026-12-02T03:30:01Z",
+  "how": "typed at a terminal"
+}

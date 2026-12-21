@@ -1,0 +1,24 @@
+# Run by the assistant on Aravind's Mac, 2026-12-17 (UTC). Cut from this copy: pip's list of installed packages, and the copy's temporary path.
+# Klaxon at eb8ac19, copied with: git archive eb8ac19 | tar -x   (no .git folder: absent)
+# Machine: macOS 26.6.2, arm64; Python 3.12.14; GNU Make 3.81
+# No Docker, no Claude, no key. KLAXON_NO_LIVE_MODEL is not set.
+
+$ make venv      # started 2026-12-17T02:07:06Z
+Successfully installed annotated-doc-0.0.5 annotated-types-0.8.0 anyio-4.15.1 attrs-26.1.0 certifi-2026.7.22 cffi-2.1.1 charset_normalizer-3.5.2 click-8.5.0 con
+  (1 pip install step(s) completed; the package list is cut here)
+# exit code 0, ended 2026-12-17T02:07:13Z
+
+$ make test      # started 2026-12-17T02:07:13Z
+........................................................................ [ 97%]
+........................................................................ [ 98%]
+..............................................                           [100%]
+4354 passed, 2 skipped, 117 deselected, 10 xfailed in 48.09s
+# exit code 0, ended 2026-12-17T02:08:05Z
+
+$ make replay-run RUN=evidence/demo/2026-12-07T230102Z_gated-run_duplicate-delivery      # started 2026-12-17T02:08:05Z
+  c2 recent_deploys: ledger-consumer was redeployed at 23:02:19Z with LEDGER_HANDLER=naive, the only deploy since 22:50. All other services are unchanged.
+  c3 search_logs: ledger-consumer logged 'posted' for evt_000352 twice, at 23:02:22.771Z (offset 116) and 23:02:23.273Z (offset 117), seconds after the deploy. It did not skip the duplicate.
+  c4 search_logs: webhook-receiver queued evt_000352 twice under separate traces, consistent with a normal provider redelivery. The receiver behaved as designed, so the deduplication has to happen in the consumer.
+Reproduced: the same prompts, replies, decisions, tool results and stop as the recorded run.
+# exit code 0, ended 2026-12-17T02:08:05Z
+

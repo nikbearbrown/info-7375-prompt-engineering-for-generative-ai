@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.venv-openhands/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Large or generated media (keep the repo light)
+*.mp4
+*.wav
+*.mp3
+media/
+
+# The kind cluster's own kubeconfig (make kind-up writes it; ~/.kube/config is never touched)
+.kind/

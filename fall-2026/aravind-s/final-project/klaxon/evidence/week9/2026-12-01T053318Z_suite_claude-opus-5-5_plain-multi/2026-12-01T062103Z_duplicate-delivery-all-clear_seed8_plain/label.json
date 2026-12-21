@@ -1,0 +1,14 @@
+{
+  "label": "A person's verdict on one run's diagnosis (klaxon.labels), typed at a terminal by make label: a person's, not a rule's or a model's. Shown the right answer and the remedy of the system the run was made on, and the whole diagnosis; never a grader's verdict, nor which model wrote it.",
+  "graded": {
+    "name": "duplicate-delivery",
+    "rubric_version": 4
+  },
+  "right_answer_sha256": "987733571627b3be203e519902168a46080dd52e36c639aef09bdecfbd2d5725",
+  "diagnosis_sha256": "1a24abaea7f79b1373db40e8938843f2f75189cca269a88531687c26ac6c2803",
+  "verdict": "names the cause",
+  "fix_fits": true,
+  "why": "It rolls back the ledger consumer to the presumed idempotent handler and proposes a human-reviewed compensating reversal for transaction 282, followed by the money check.",
+  "at": "2026-12-02T03:33:32Z",
+  "how": "typed at a terminal"
+}

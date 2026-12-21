@@ -1,0 +1,69 @@
+{
+  "cutoff": 1796337619,
+  "settling": {
+    "settled": true,
+    "waited_seconds": 0.23,
+    "cutoff": 1796337619,
+    "pending_deliveries": 0,
+    "behind": {
+      "ledger": 0,
+      "payment-confirmer": 0
+    },
+    "behind_by_partition": {
+      "ledger": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "payment-confirmer": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      }
+    }
+  },
+  "money_check": {
+    "passed": true,
+    "ledger_clearing_cents": 9366043,
+    "provider_balance_cents": 9366043,
+    "money_off_cents": 0,
+    "invariants": [
+      {
+        "name": "posted_exactly_once",
+        "passed": true,
+        "summary": "all 2013 provider events posted exactly once",
+        "evidence": []
+      },
+      {
+        "name": "ledger_balanced",
+        "passed": true,
+        "summary": "debits $115,241.85 = credits $115,241.85",
+        "evidence": []
+      },
+      {
+        "name": "matches_provider",
+        "passed": true,
+        "summary": "ledger and provider both say $93,660.43",
+        "evidence": []
+      },
+      {
+        "name": "payments_match_provider",
+        "passed": true,
+        "summary": "all 1842 of our payments agree with the provider (1842 charged once, 0 never charged)",
+        "evidence": []
+      },
+      {
+        "name": "refunds_match_provider",
+        "passed": true,
+        "summary": "all 171 of our refunds agree with the provider (171 refunded once, 0 never refunded), and no charge was refunded more than its amount",
+        "evidence": []
+      }
+    ],
+    "cutoff": 1796337619,
+    "left_for_next_check": {
+      "provider_events": 0,
+      "provider_charges": 0,
+      "provider_refunds": 0
+    }
+  }
+}
