@@ -851,3 +851,68 @@ Claude. Aditya has not reviewed it.
 **Reviewer or automated checker:** automated commands run by Claude.
 
 **What would falsify the claim:** a Drive download whose SHA-256 differs from `bb754f46…0c45`.
+
+---
+
+## V-21 — R3: the final Frictional self-audit of the submission candidate, and the submission checks (2026-12-20)
+
+**Claim:** On the submission candidate, Frictional 0.2.0 reports no next step in Git-history mode, and only the expected no-history P2 on a standalone extraction. All 125 tests pass. The frozen evaluation artifacts are unchanged since the held-out run. The Drive links work, and their files match the documented checksums. The recording's real length is disclosed. The tracked submission contains no credentials, private datasets, model weights, video or caches.
+
+**Candidate revision or content identifier:** reviewed commit `182bcfbc4b1094980ac41e59792db97eb0999ffc`. Frictional `ad1df6f110f1aa4a0853dd769cd9fefd281c1be4`, version 0.2.0. Its checkout is clean, and that commit is also the upstream HEAD of `https://github.com/nikbearbrown/frictional` (checked with `git ls-remote`).
+
+**Input sources / fixtures:** the project folder in this clone (Git-history mode), and `git archive 182bcfbc:fall-2026/aditya-r/final-project` extracted to an empty private folder (standalone mode; 203 files). The raw reports are kept privately, under `_private/R3-20261220-182bcfbc/`, as data-boundary D9 requires.
+
+**Environment and exact commands:**
+- **Audit:** `/usr/local/bin/python3 frictional_cli.py audit <target> --out <dir> --mode student --deadline 2026-12-20T23:59:00-05:00` for each mode, then `frictional_cli.py validate <dir>/report.json`.
+- **Tests:** `.venv/bin/python -B -m unittest discover -s tests/<suite> -t .` for the five suites.
+- **Frozen files:** `scripts/model_package.py verify`, and `git diff --quiet 25b6c787 HEAD --` on the evaluation results, `eval/FREEZE.json`, `eval/final.py`, the baseline freeze, the seal and the training and development data.
+- **Drive:** `curl` without credentials on the folder and on the video's view link; `uvx gdown` of the video and the model archive into scratch folders; `shasum -a 256`; `ffprobe` for the duration.
+- **Hygiene:** `git ls-files` on the folder, checked for media, weight, archive, database, cache and environment paths, and for the largest files; `git grep` for key and token patterns, and for held-out or practice text.
+- **Links and validator:** the stdlib link check on an extraction of the working tree; `python3 scripts/validate_course.py`.
+
+**Acceptance criteria:**
+- both reports valid, with no P0 or P1;
+- 19/67/28/8 OK plus 3 supplementary;
+- frozen files unchanged;
+- links HTTP 200, and checksums equal to `bb754f46…0c45` (video) and `e0ef44ca…53f1` (model);
+- the documented duration equal to the measured one;
+- no forbidden tracked content;
+- 0 inaccessible links;
+- the validator at its known 32 findings.
+
+**Expected result:** all met.
+
+**Observed result:**
+- **Frictional, Git mode** (run at 2026-12-21T01:51:58Z): exit 0, valid. **Next steps: none.**
+  - FRICTIONAL.md: 22 entries, all dated, 3 marked retrospective, every template row filled 22/22. 13 commit references, of which 11 are in this folder's history (the other 2 are the course base and the Frictional revision, both external).
+  - Log dates near commits 5/5; commit days near log entries 6/6.
+  - CONTRIBUTIONS 7 of 7; prediction outcomes marked 3 of 3 (mean squared error 0.142); VERIFICATION 11 of 11.
+  - README: every heading cue recognised.
+  - 68 first-parent commits, all under one author identity; Claude's work is marked by trailers.
+  - One file of 5 MB or more in the *worktree*: the untracked, Git-ignored `models/` weights. None is tracked.
+- **Frictional, standalone** (same minute): exit 0, valid. Next steps: P2 commit-history only, because an extraction has no `.git`. The other counts are the same as in Git mode.
+- **Tests:** acceptance 19, reference 67, unit 28 and server 8 (122) OK, plus supplementary 3 OK; 0 skipped. The model matches FREEZE.json. All frozen evaluation paths are unchanged since `25b6c787`, and FREEZE.json since `c1149c92`. The demonstration database is unchanged (`c8226cba…`).
+- **Drive:** the folder and the video view both return HTTP 200 without sign-in.
+  - Video: SHA-256 `bb754f46…0c45`, 126,056,152 bytes, 344.5 s, matching the README's "5:44.5, over the brief's 5:00 limit".
+  - Model archive: SHA-256 `e0ef44ca…53f1`, 332,062,720 bytes.
+- **Hygiene:** 203 tracked files. None is a media, weight, archive, database, cache, environment or `_private` file; the largest is a 1.4 MB stranger-run screenshot. No key or token patterns. The only held-out-schema match is the placeholder row `"text": "..."` in GENERATION-PROMPT.md. The result JSON files hold ids and scores, with no text field.
+- **Consistency:** the headline numbers (F2 0.891 vs 0.510, 18/20, FPR 3/20, 16 of 20 reaching review against 17 required) agree across the README, the packet, PREDICTIONS and the REPORT. No other values conflict.
+- **Links:** 431 links, 0 inaccessible. **Validator:** exit 1, with only the 32 known "Non-Python implementation" findings.
+
+**Checks that failed and subsequent revision:** none. The README's stale "Still to come: … R3" line was updated in this commit.
+
+**Shared assumptions:** Frictional's checks are heuristics. A filled field is not necessarily a good one, and its counts are descriptive, not a grade.
+
+**Remaining limits, unchanged and disclosed:**
+- the recording runs 5:44.5, over the brief's 5:00;
+- the course validator flags the TypeScript dashboard (32 findings);
+- D6 failed (16/20);
+- Day 2 retrieval was not built;
+- the loop has no runtime tool selection;
+- the held-out data come from the same model family and number only 40 rows;
+- no by-hand install on a clean machine;
+- Frictional's optional container run (`--run`) was not performed, because the Docker daemon was not running.
+
+**Reviewer or automated checker:** automated commands run by Claude at Aditya's instruction. The confirmation rerun on the commit that records this entry is reported outside this file, since a commit cannot contain its own result.
+
+**What would falsify the claim:** a Frictional P0/P1 on the submission commit, a failing suite, a changed frozen file, a checksum mismatch, or a forbidden tracked file.

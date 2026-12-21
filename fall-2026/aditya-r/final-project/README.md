@@ -25,7 +25,9 @@
   5:00 limit (Aditya's decision to submit it as recorded). See "Demo recording" below.
 - **Decision and sign-off (2026-12-20):** Aditya chose **narrow** (transfer reflection 10.4) and signed
   the academic evidence while withholding approval for real-world deployment (audit note 9.6).
-- **Still to come:** the final Frictional self-audit (R3) and the push.
+- **Final self-audit (R3, 2026-12-20):** Frictional 0.2.0 on the submission candidate. Git-history mode:
+  no next steps; standalone: only the expected no-history note (VERIFICATION V-21).
+- **Still to come:** the push to GitHub and the Canvas submission.
 
 Everything here is local and synthetic. Nothing is sent anywhere.
 

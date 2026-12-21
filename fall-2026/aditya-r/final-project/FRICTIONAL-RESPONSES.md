@@ -7,9 +7,9 @@
   - The report validated against the tool's schema. It is kept privately and not published, per
     the tool's guidance.
 - **Rechecks (not the final review):** the same command at `9ccbfbb2` and at `5635241a`. Two next steps remain, both Aditya's: the CONTRIBUTIONS "can explain / remains unclear" field and the "Prediction held" marks.
-- **Final submitted revision:** not yet. At Aditya's instruction (2026-12-18), the final self-audit
-  runs on the actual submission candidate, after his recording, the stranger run and his sign-off.
-  The held-out evaluation and the packet drafts are done (2026-12-18).
+- **Final submitted revision (R3, 2026-12-20):** run on the submission candidate `182bcfbc`, after the
+  recording, the stranger run and Aditya's sign-off. Git-history mode reported no next steps, and the
+  standalone extraction only the expected P2 commit-history ([VERIFICATION.md](VERIFICATION.md) V-21).
 - **Who answers what:**
   - Claude made the documentation and code changes below and labelled them.
   - Design rationales that are Aditya's decisions stay **open** until he writes them.
