@@ -1381,3 +1381,16 @@ would show.
   tried on a Mac). It also says that 3.12.10 passed (`df79371a`).
 - **Siddi's own account** of both attempts is still to come in STRANGER-RUN.md
   §1.
+
+## 52 · 19:35–19:38 ET (clock) · final verification (D29)
+
+- **What Siddi asked:** Siddi withheld the final sign-off and asked for one last check against every requirement
+  (D29). The check covers exact test counts, the privacy boundaries, every evidence reference, and any remaining
+  discrepancies.
+- **Tests:**
+  - Git's ssh-keygen: 218 run, 218 passed.
+  - Windows' ssh-keygen: 218 run, 216 passed, 2 skipped (the two ssh-agent tests, which need Git for Windows).
+- **Links:** 178, 0 not OK. **Claims:** 22 SUPPORTED.
+- **References:** every hash, evidence number, ISSUES entry and decision number cited in the documents resolves.
+- **Saved as** evidence 69. The clean-extraction check of the submission zip is reported to Siddi, not committed,
+  because it tests the commit that contains this entry.
