@@ -1,5 +1,5 @@
 """Step 1 evaluation: what the AGENT does with my 20 blind candidates, against MY frozen labels. No network.
-Usage: python3 -m js5.evaluate --run dec13   ->  out/eval/result.json, out/eval/result.md"""
+Usage: python3 -m js5.evaluate --run dec13 --set dev | --run dec21 --set heldout  ->  out/eval/<set>/result.json, result.md"""
 import argparse, gzip, json, sys
 from pathlib import Path
 from js4.filter import load_filter, evaluate
@@ -25,8 +25,8 @@ def agent_decisions(run, rows):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(); ap.add_argument("--run", required=True); a = ap.parse_args(argv)
-    rows, h = labels.load()
+    ap = argparse.ArgumentParser(); ap.add_argument("--run", required=True); ap.add_argument("--set", default="dev", choices=["dev", "heldout"]); a = ap.parse_args(argv)
+    rows, h = labels.load(which=a.set); od = f"out/eval/{a.set}"
     ag = agent_decisions(a.run, rows)
     n = len(rows); agent_skip = sum(1 for r in rows if ag[r["id"]]["agent"] == "skip"); my_skip = sum(r["must_skip"] for r in rows)
     agree = [r for r in rows if (ag[r["id"]]["agent"] == "skip") == r["must_skip"]]
@@ -37,9 +37,9 @@ def main(argv=None):
            "agent_kept_but_I_must_skip": [{"n": r["n"], "id": r["id"], "title": r["title"], "my_reason": r["my_reason"], "agent": ag[r["id"]]["why"]} for r in fooled],
            "agent_skipped_but_I_would_keep": [{"n": r["n"], "id": r["id"], "title": r["title"], "my_reason": r["my_reason"], "agent": ag[r["id"]]["why"]} for r in missed],
            "rows": [{**r, **ag[r["id"]]} for r in rows]}
-    Path("out/eval").mkdir(parents=True, exist_ok=True)
-    io.write("out/eval/result.json", json.dumps(res, indent=1, ensure_ascii=False))
-    md = [f"# Evaluation result ({a.run}): the agent vs my blind labels", f"My labels: `eval/candidates.md`, sha256 `{h[:16]}…` (unchanged since frozen).", "",
+    Path(od).mkdir(parents=True, exist_ok=True)
+    io.write(f"{od}/result.json", json.dumps(res, indent=1, ensure_ascii=False))
+    md = [f"# Evaluation result, {a.set.upper()} set ({a.run}): the agent vs my blind labels", f"My labels: `eval/{a.set}/candidates.md`, sha256 `{h[:16]}…` (unchanged since frozen).", "",
           f"- **Agent skip rate:** {agent_skip}/{n} = {agent_skip/n:.0%}", f"- **My skip rate:** {my_skip}/{n} = {my_skip/n:.0%}",
           f"- **Agreement:** {len(agree)}/{n}", f"- **The agent KEPT postings I said it must skip** (it was fooled): {len(fooled)}",
           *[f"  - #{r['n']} {r['title']} (`{r['id']}`): my reason \"{r['my_reason']}\"; agent: {ag[r['id']]['why']}" for r in fooled],
@@ -47,7 +47,7 @@ def main(argv=None):
           *[f"  - #{r['n']} {r['title']} (`{r['id']}`): my reason \"{r['my_reason']}\"; agent: {ag[r['id']]['why']}" for r in missed],
           "", "| # | Title | Me | Agent | Agent's reason |", "|---|---|---|---|---|",
           *[f"| {r['n']} | {r['title']} | {'skip' if r['must_skip'] else 'keep'} | {ag[r['id']]['agent']} | {ag[r['id']]['why']} |" for r in rows]]
-    io.write("out/eval/result.md", "\n".join(md) + "\n")
+    io.write(f"{od}/result.md", "\n".join(md) + "\n")
     print("\n".join(md[:2] + md[3:3 + 6 + len(fooled) + len(missed)]))
     return 0
 

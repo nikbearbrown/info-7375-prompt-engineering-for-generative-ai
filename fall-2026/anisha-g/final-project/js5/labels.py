@@ -3,11 +3,12 @@ import hashlib, re
 from pathlib import Path
 
 
-def load(root="."):
-    root = Path(root); md = root / "eval/candidates.md"
-    want = (root / "eval/candidates.frozen.sha256").read_text().split()[0]
+def load(root=".", which="dev"):
+    """FINAL: which = 'dev' (my 20 JS5 labels, run dec13) or 'heldout' (set aside 2026-12-21, run dec21)."""
+    root = Path(root); md = root / f"eval/{which}/candidates.md"
+    want = (root / f"eval/{which}/candidates.frozen.sha256").read_text().split()[0]
     got = hashlib.sha256(md.read_bytes()).hexdigest()
-    if got != want: raise SystemExit(f"eval/candidates.md changed since it was frozen ({got[:12]} != {want[:12]}): refusing to use it")
+    if got != want: raise SystemExit(f"eval/{which}/candidates.md changed since it was frozen ({got[:12]} != {want[:12]}): refusing to use it")
     rows = []
     for line in md.read_text().splitlines():
         m = re.match(r"^\|\s*(\d+)\s*\|\s*`([^`]+)`\s*\|(.*?)\|(.*?)\|(.*?)\|(.*?)\|(.*?)\|(.*?)\|\s*$", line)

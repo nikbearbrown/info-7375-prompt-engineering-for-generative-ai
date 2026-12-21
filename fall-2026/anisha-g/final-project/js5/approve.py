@@ -49,9 +49,10 @@ def main(argv=None):
     now = datetime.now().astimezone().isoformat(timespec="seconds")
     appr = gate.approve(prop, a.approver, now)
     io.append("state/approvals.jsonl", json.dumps({**appr, "proposal_file": f"out/{a.run}/proposal{tag}.json"}) + "\n")
-    rows, h = labels.load(); must_skip = {r["id"] for r in rows if r["must_skip"]}
+    rows, h = labels.load(which="dev"); rows2, h2 = labels.load(which="heldout")          # FINAL: both sets
+    must_skip = {r["id"] for r in rows + rows2 if r["must_skip"]}; h = f"dev {h}, heldout {h2}"
     dec = gate.decide(prop, appr, live, must_skip, now)
-    dec.update({"approval": appr, "must_skip_source": f"eval/candidates.md sha256 {h}"})
+    dec.update({"approval": appr, "must_skip_source": f"eval/dev + eval/heldout candidates.md sha256 {h}"})
     io.write(f"out/{a.run}/gate_decision{tag}.json", json.dumps(dec, indent=1, ensure_ascii=False))
     print(f"APPROVAL recorded: approver '{a.approver}' at {now}, expires {appr['expires_at']}")
     print(f"GATE DECISION: {dec['decision']}")
