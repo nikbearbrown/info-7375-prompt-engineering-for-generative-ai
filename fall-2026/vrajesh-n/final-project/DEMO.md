@@ -1,14 +1,16 @@
 # Demo
 
-The recording is Vrajesh's: narrated by him, five minutes or less. The video file is not in git.
+The recording is Vrajesh's, narrated by him, 5:41 long. The video file is not in git.
 
 | | |
 |---|---|
-| Link | _(to add)_ |
-| File name | _(to add)_ |
-| SHA-256 | _(to add: PowerShell `Get-FileHash <file> -Algorithm SHA256`)_ |
-| Recorded | _(date)_ |
-| Model in the recording | _(the real model through the connector, or local test mode with the seeded Replay model; say which on screen)_ |
+| Link | [Google Drive folder](https://drive.google.com/drive/folders/1B7ysQ9Shi-tTFYpPpkT6YEut2-C7Wmdc?usp=sharing) |
+| File name | `Proxa demo - edited.mp4` (1920x1080, 73,781,184 bytes) |
+| SHA-256 | `93b8c731a0aca1fbbb7763cbdf9c9f9cc2b0501af7f98977588105e2dc5c1fca` |
+| Recorded | 2026-12-21 |
+| Model in the recording | The real Claude (Claude Code) through the connector, on the live site proxafor.me, not test mode. The side bar shows "Claude, Default model". |
+
+The plan and script below were written before the recording, as a guide.
 
 ## A plan that shows the loop, the tools and the gate (drafted by Claude, Vrajesh adapts it)
 
