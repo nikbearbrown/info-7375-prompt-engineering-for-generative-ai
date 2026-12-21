@@ -1,7 +1,7 @@
 # How the demo video was made (2026-12-20)
 
 **The video:** `Yadav_Shreyash_INFO7375_FinalProject_Demo.mp4`, 3 min 16 s (196.4 s), 1920x1080 at 30 fps,
-SHA-256 `58e8488fb6cf04647a46ce318f492316a3137c1753b123a0e9f9ade60be9df19`. It is not in git; its link is in
+SHA-256 `58e8488fb6cf04647a46ce318f492316a3137c1753b123a0e9f9ade60be9df19`. It is not in git. It is on YouTube at https://youtu.be/eCmsIbHVLKo, uploaded by Shreyash; the link is also in
 [../../packet/artifact.md](../../packet/artifact.md#the-demo-recording).
 
 **What is in it, and whose it is:**

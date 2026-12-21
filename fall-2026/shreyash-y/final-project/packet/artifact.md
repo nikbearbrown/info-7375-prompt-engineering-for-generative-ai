@@ -36,7 +36,7 @@ The recording shows the system running, and where its loop, its tools and its hu
 
 | | |
 |---|---|
-| Link | **pending**: Shreyash uploads the video, unlisted, and the link goes here |
+| Link | https://youtu.be/eCmsIbHVLKo (YouTube, uploaded by Shreyash on 2026-12-20 as "Yadav Shreyash INFO7375 FinalProject Demo"; Claude Code checked at 22:38 EST that it opens from the link) |
 | Filename | `Yadav_Shreyash_INFO7375_FinalProject_Demo.mp4` |
 | SHA-256 | `58e8488fb6cf04647a46ce318f492316a3137c1753b123a0e9f9ade60be9df19` (computed with `shasum -a 256 FILE`) |
 | Length | 3 min 16 s (196.4 s); 1920x1080, 30 fps |

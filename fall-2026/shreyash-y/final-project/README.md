@@ -262,7 +262,7 @@ python3 -m agent.run --config /tmp/mcpfw-manual/run.json --task "Read notes/stan
 - [SOURCES.md](SOURCES.md): what was used, what Shreyash wrote, what Claude contributed, licenses
 - [FRICTIONAL.md](FRICTIONAL.md): Shreyash's own log
 - [CLAUDE-CODE-LOG.md](CLAUDE-CODE-LOG.md): Claude's log, kept apart from his
-- The demo recording: `Yadav_Shreyash_INFO7375_FinalProject_Demo.mp4`, 3 min 16 s, SHA-256 `58e8488fb6cf04647a46ce318f492316a3137c1753b123a0e9f9ade60be9df19`. Its link and what it shows are in [packet/artifact.md](packet/artifact.md#the-demo-recording), and how it was made in [evidence/demo-video/](evidence/demo-video/README.md). The MP4 is not in git.
+- The demo recording: https://youtu.be/eCmsIbHVLKo (file `Yadav_Shreyash_INFO7375_FinalProject_Demo.mp4`, 3 min 16 s, SHA-256 `58e8488fb6cf04647a46ce318f492316a3137c1753b123a0e9f9ade60be9df19`). What it shows is in [packet/artifact.md](packet/artifact.md#the-demo-recording), and how it was made in [evidence/demo-video/](evidence/demo-video/README.md). The MP4 is not in git.
 
 ## What ran, and what did not
 
