@@ -164,13 +164,15 @@ python3 -m checker.score eval/answer-key.json out/dev-run --label checker
 - 2026-12-20: dev and failure rerun after tuning (`out/dev-2026-12-19-c/`): dev 3 of 3, failure 4 of 4, 0 false alarms.
 - 2026-12-20: held-out batch, run once after tuning was frozen (`out/heldout-2026-12-20/`): 5 of 5, 0 false alarms.
 - 2026-12-20: baseline on both sets (`out/baseline-*-2026-12-20/`): held-out 5 of 5, dev 2 of 3, failure 1 of 4.
-- Test runs are saved in `evidence/test-runs/` with their dates; latest: 126 tests OK on 2026-12-19.
+- 2026-12-20: Windows partial stranger run by a friend (tests, seal check, replay, scoring; no Docker, no Claude Code); three README/code fixes followed ([STRANGER-RUN.md](STRANGER-RUN.md)).
+- 2026-12-20: the demo run shown in the film, gated and approved by Lavanya R (`out/demo/`, [DEMO.md](DEMO.md)).
+- Test runs are saved in `evidence/test-runs/` with their dates; latest: 130 tests OK on 2026-12-20 ([output](evidence/test-runs/2026-12-20-tests-after-seal-windows-fix.txt)).
 
 ## What did not run, or is not shown
 
 - Any real README (all fixtures are synthetic Python projects), any other language or installer, any README that needs the internet.
 - A README written to manipulate Claude (prompt injection): no such fixture was run.
-- Any system other than macOS on Apple silicon; a machine where the Docker image is not already pulled was not tried by the author (see [STRANGER-RUN.md](STRANGER-RUN.md)).
+- A full run (Docker sandbox, Claude steps, gate) on any system other than macOS on Apple silicon. On Windows only the partial stranger run happened, without Docker or Claude Code ([STRANGER-RUN.md](STRANGER-RUN.md)).
 - Claude's verdicts were sampled once per held-out fixture; no rate is claimed.
 
 ## The packet
