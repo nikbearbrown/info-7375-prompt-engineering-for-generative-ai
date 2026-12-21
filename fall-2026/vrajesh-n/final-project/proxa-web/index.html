@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Proxa: a resume for every job, built only from your own</title>
+<meta name="description" content="Upload your resume once. Proxa finds jobs that match your criteria and writes a tailored resume for each, using only facts from your resume. Code checks every line, and you approve every one. Your data stays in your browser.">
+<meta property="og:title" content="Proxa: a resume for every job, built only from yours"><meta property="og:description" content="Tailored resumes built only from your own facts, checked line by line, approved by you. Never submits for you.">
+<meta name="theme-color" content="#F7F6F3">
+<script src="js/boot.js" data-motion></script>
+<link rel="icon" href="brand/favicon.ico" sizes="48x48">
+<link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
+<link rel="manifest" href="brand/site.webmanifest">
+<link rel="preload" href="fonts/InterDisplay-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/landing.css">
+<link rel="stylesheet" href="vendor/lenis-1.3.32/lenis.css">
+</head><body class="lp">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top" id="top"><div class="wrap top-in">
+  <a class="brand" href="./" aria-label="Proxa home"><svg class="mk lockup" viewBox="0 65 864.28 183" aria-hidden="true"><g transform="translate(-32.81 -10) scale(1.1719)"><path class="ring" d="M110.88 66.85A64 64 0 1 0 110.88 189.15A76 76 0 0 1 95.41 173.87A46 46 0 1 1 95.41 82.13A76 76 0 0 1 110.88 66.85Z"/><circle class="disc" cx="156" cy="128" r="64"/></g><path class="wm" transform="translate(277 0)" d="M0 80H24V248H0ZM0 140.0A60 60 0 1 1 120 140.0A60 60 0 1 1 0 140.0ZM24 140.0A36 36 0 1 0 96 140.0A36 36 0 1 0 24 140.0ZM140 80H164V200H140ZM140 140.0A60 60 0 0 1 200 80V104A36 36 0 0 0 164 140.0ZM218 140.0A60 60 0 1 1 338 140.0A60 60 0 1 1 218 140.0ZM242 140.0A36 36 0 1 0 314 140.0A36 36 0 1 0 242 140.0ZM352 80H384L453.28 200H421.28ZM421.28 80H453.28L384 200H352ZM467.28 140.0A60 60 0 1 1 587.28 140.0A60 60 0 1 1 467.28 140.0ZM491.28 140.0A36 36 0 1 0 563.28 140.0A36 36 0 1 0 491.28 140.0ZM563.28 80H587.28V200H563.28Z"/></svg></a>
+  <nav class="links" aria-label="Sections"><a href="#loop">How it works</a><a href="#check">The check</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a></nav>
+  <div class="top-act">
+    <button class="btn ghost icon" id="theme" type="button" aria-label="Switch between light and dark"><i data-i="moon"></i></button>
+    <a class="btn pri" href="app/">Open Proxa</a>
+    <details class="mnav"><summary class="btn icon" aria-label="Menu"><i data-i="menu"></i></summary>
+      <nav class="mnav-panel" aria-label="Sections"><a href="#loop">How it works</a><a href="#check">The check</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a><a href="app/">Open Proxa</a></nav></details>
+  </div>
+</div></header>
+
+<main id="main">
+<section class="hero" aria-labelledby="hero-h">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="kicker" data-rise>Free. No Proxa server. Runs on the AI plan you already have.</p>
+      <h1 id="hero-h" class="display" data-split>A resume for every job, built only from yours<span class="stop" aria-hidden="true"></span></h1>
+      <p class="lede" data-rise>Upload your resume once. Proxa finds jobs that match what you want and writes a resume for each one from your facts only. Code checks every line. Nothing is used until you approve it.</p>
+      <div class="ctas" data-rise><a class="btn pri lg" href="app/">Open Proxa <i data-i="right"></i></a><a class="btn lg" href="#start">How to set it up</a></div>
+      <p class="note" data-rise>Sign in with Google. Proxa runs in your browser with your own Claude or ChatGPT; there is no Proxa server.</p>
+    </div>
+    <div class="hero-stage">
+      <svg class="mk stage-mark" viewBox="28 64 192 128" aria-hidden="true"><path class="ring" d="M110.88 66.85A64 64 0 1 0 110.88 189.15A76 76 0 0 1 95.41 173.87A46 46 0 1 1 95.41 82.13A76 76 0 0 1 110.88 66.85Z"/><g class="lean"><circle class="disc" id="hero-disc" cx="156" cy="128" r="64"/></g></svg>
+      <figure class="trace" data-trace>
+        <div class="tr-row"><span class="lbl">Tailored for a backend role</span><p>Built a FastAPI service that streams answers to 300 internal users</p></div>
+        <div class="tr-row src"><span class="lbl">From your master</span><p>Built a FastAPI service that streams answers to 300 internal users</p></div>
+        <div class="tr-foot"><span class="chip c-offer">Passed</span><span>No new numbers, tools, skills or employers</span></div>
+        <figcaption>One line from a sample resume. The resume is fictional; the posting was real.</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="wrap facts" data-rise>
+    <dl>
+      <div><dt>0</dt><dd>Proxa servers. Your data stays in this browser</dd></div>
+      <div><dt>1</dt><dd>repair at most, then the run moves on</dd></div>
+      <div><dt>24&#8202;h</dt><dd>until an approval stops counting</dd></div>
+      <div><dt>0</dt><dd>applications sent for you, ever</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="loop" id="loop" aria-labelledby="loop-h">
+  <div class="wrap">
+    <header class="sec-h"><h2 id="loop-h" class="display" data-split>Four steps. The last one is yours.</h2></header>
+    <div class="loop-body">
+      <div class="rail" aria-hidden="true"><span class="rail-line"></span><span class="rail-disc"></span></div>
+      <ol class="steps-l">
+        <li class="st" data-step="0">
+          <div class="st-text"><span class="st-n">01</span><h3>Your master resume</h3><p>Upload a PDF, a Word file or text. Your model copies the facts into a structured master. Proxa flags anything it cannot find in your file, and you confirm every line.</p></div>
+          <figure class="st-fig"><img src="media/app-master.jpg" width="1920" height="1200" alt="The Master resume page in Proxa: a confirmed master with two roles, a project and fifteen skills." loading="lazy" decoding="async"></figure>
+        </li>
+        <li class="st" data-step="1">
+          <div class="st-text"><span class="st-n">02</span><h3>The jobs you want</h3><p>Titles, words that rule a job out, location, how recent, years asked and limits for each run. Proxa reads public Greenhouse, Lever and Ashby boards and keeps the jobs that share enough skills with your master.</p></div>
+          <figure class="st-fig"><img src="media/app-run.jpg" width="1920" height="1200" alt="The Find and tailor page: criteria on the left, and the run log listing the jobs it skipped and the ones it tailored." loading="lazy" decoding="async"></figure>
+        </li>
+        <li class="st" data-step="2">
+          <div class="st-text"><span class="st-n">03</span><h3>Tailored, then checked</h3><p>Your model writes a resume for each job from your master only. Code then checks every line against it. A line that fails gets one repair, and every line shows where it came from.</p></div>
+          <figure class="st-fig"><img src="media/app-sources.jpg" width="1920" height="1200" alt="A job page in Proxa showing each tailored bullet next to the master line it was written from, each with a passed check." loading="lazy" decoding="async"></figure>
+        </li>
+        <li class="st st-you" data-step="3">
+          <div class="st-text"><span class="st-n">04</span><h3>You decide</h3><p>Approve, refuse or defer. Apply with autofill turns on only for the exact resume you approved: the extension fills the form, and you press Submit.</p></div>
+          <figure class="st-fig"><img src="media/app-approved.jpg" width="1920" height="1200" alt="The same job after approval: the decision card shows when it was approved, Download PDF is enabled, and a notice confirms it." loading="lazy" decoding="async"></figure>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="vcheck" id="check" aria-labelledby="check-h">
+  <div class="wrap check-grid">
+    <div class="check-copy">
+      <h2 id="check-h" class="display" data-split>Code reads every line. Not the model.</h2>
+      <p>Before you see a resume, Proxa compares it with your master. A line that adds a number, a tool, a skill or an employer you do not have fails. Proxa asks for one repair, shows you what failed, and moves on.</p>
+    </div>
+    <figure class="specimen" data-specimen>
+      <div class="sp-row"><span class="lbl">Your master</span><p>Built a FastAPI service that streams answers to 300 internal users</p></div>
+      <div class="sp-row bad"><span class="lbl">First draft</span><p>Built a FastAPI service that streams answers to 300 internal users <del>on Kubernetes</del></p><span class="flag"><i data-i="x"></i>New term: Kubernetes is not in your master</span></div>
+      <div class="sp-row good"><span class="lbl">After one repair</span><p>Built a FastAPI service that streams answers to 300 internal users</p><span class="flag ok"><i data-i="check"></i>Passed</span></div>
+      <figcaption>What the check does when a first draft adds a tool your master does not have.</figcaption>
+    </figure>
+  </div>
+  <div class="wrap limits">
+    <div><h3>It refuses</h3><ul><li>New numbers</li><li>New tools and skills</li><li>New employers</li><li>Dashes and your banned words</li></ul></div>
+    <div><h3>It cannot see</h3><ul><li>A change of meaning, such as “helped” becoming “led”</li><li>A number moved to a different noun</li></ul><p>That is why every resume waits for you.</p></div>
+  </div>
+</section>
+
+<section class="gate" id="gate" aria-labelledby="gate-h">
+  <div class="wrap">
+    <h2 id="gate-h" class="display" data-split>Nothing leaves without you.</h2>
+    <div class="gate-track" aria-hidden="true"><span class="gt-line"></span><span class="gt-disc"></span><span class="gt-bar"></span><span class="gt-lbl">Your approval</span></div>
+    <div class="gate-cols">
+      <div><h3>Bound to what you read</h3><p>An approval is tied by SHA-256 to this exact resume, your master resume and the job posting.</p><p class="mono">resume · master · posting</p></div>
+      <div><h3>Voided by any change</h3><p>Edit your master, the posting changes, or 24 hours pass, and the approval stops counting. Download turns off until you approve again.</p></div>
+      <div><h3>Never submits</h3><p>When you click Fill, the extension fills the form's contact fields and attaches the approved PDF. You check every field and press Submit yourself.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="privacy" id="privacy" aria-labelledby="privacy-h">
+  <div class="wrap">
+    <header class="sec-h"><h2 id="privacy-h" class="display" data-split>No Proxa server. Nothing to leak.</h2></header>
+    <ol class="arch">
+      <li><span class="node"><i data-i="laptop"></i></span><h3>This browser</h3><p>Your master resume, jobs and decisions, stored here only.</p></li>
+      <li><span class="node"><i data-i="plug"></i></span><h3>Proxa extension</h3><p>Passes requests to your model, and fills a form when you click Fill.</p></li>
+      <li><span class="node"><i data-i="terminal"></i></span><h3>Your own model</h3><p>Claude Code or Codex CLI on your computer, signed in with your plan, locked down.</p></li>
+    </ol>
+    <p class="caveat"><b>The honest caveat.</b> The model runs under your own account and its maker's terms. Turning your upload into a master sends the whole resume text once. Each tailored resume then sends your work history and the job text, without your name, email, phone or location.</p>
+  </div>
+</section>
+
+<section class="start" id="start" aria-labelledby="start-h">
+  <div class="wrap">
+    <header class="sec-h"><h2 id="start-h" class="display" data-split>Set it up once. Then one job at a time.</h2></header>
+    <div class="start-grid">
+      <article class="sc">
+        <h3>How it works</h3>
+        <ol class="howto">
+          <li><b>Find jobs.</b> Proxa reads public company boards and ranks what matches your master resume.</li>
+          <li><b>Create resume.</b> Pick a job. An agent session writes the resume and logs every step.</li>
+          <li><b>Approve and apply.</b> Apply with autofill opens the form and the extension fills it. You press Submit.</li>
+          <li><b>Track it.</b> The tracker shows where each application stands and which resume went with it.</li>
+        </ol>
+      </article>
+      <article class="sc">
+        <h3>Your own resume</h3>
+        <ol class="howto">
+          <li><b>Add the extension.</b> <code>chrome://extensions</code>, Developer mode, Load unpacked, then the <code>proxa-extension</code> folder.</li>
+          <li><b>Install the connector.</b> On Windows, <a href="https://github.com/Vrajesh-works/agent-proxa/releases/latest/download/ProxaConnector.exe">download it</a> and open it; on a Mac, run <code>install.sh</code>. Then restart Chrome.</li>
+          <li><b>Connect a model.</b> Sign in to Claude Code or Codex CLI once, then pick a default and a backup in Profile, Models.</li>
+        </ol>
+        <a class="btn lg" href="app/">Open Proxa <i data-i="right"></i></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq" aria-labelledby="faq-h">
+  <div class="wrap faq-grid">
+    <header class="sec-h"><h2 id="faq-h" class="display">Questions</h2></header>
+    <div class="faq-list">
+      <details><summary>Why sign in with Google?</summary><p>To know whose data to open in this browser. Google gives Proxa your name, email and picture. There is no Proxa account or server behind it.</p></details>
+      <details><summary>Does Proxa make things up?</summary><p>It is built not to, and a check refuses new numbers, tools, skills and employers. The check reads words, not meaning, so a line that changes what you did ("helped" to "led") can pass. That is why you approve every resume.</p></details>
+      <details><summary>Where is my data stored?</summary><p>In your browser (IndexedDB). The uploaded file itself is not kept, only its text. Settings has a button that deletes everything.</p></details>
+      <details><summary>Does it apply to jobs for me?</summary><p>No. Proxa finds jobs and writes resumes. When you click Fill, it fills the form's contact fields and attaches your approved resume. Submitting stays with you.</p></details>
+      <details><summary>What is the Replay model?</summary><p>A stand-in for a real model that copies your master lines without rewording them. It lets you try every step on your own computer without an AI plan, and it is labeled on every screen.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final" aria-labelledby="final-h">
+  <div class="wrap final-in">
+    <svg class="mk final-mark" viewBox="28 64 192 128" aria-hidden="true"><path class="ring" d="M110.88 66.85A64 64 0 1 0 110.88 189.15A76 76 0 0 1 95.41 173.87A46 46 0 1 1 95.41 82.13A76 76 0 0 1 110.88 66.85Z"/><circle class="disc" cx="156" cy="128" r="64"/></svg>
+    <h2 id="final-h" class="display" data-split>Your next application deserves its own resume.</h2>
+    <p>Free. Private. Uses the AI plan you already have.</p>
+    <div class="ctas"><a class="btn lg on-ink" href="app/">Open Proxa <i data-i="right"></i></a><a class="btn lg ghost-ink" href="#start">How to set it up</a></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap foot-in">
+  <div class="foot-brand"><svg class="mk lockup" viewBox="0 65 864.28 183" aria-hidden="true"><g transform="translate(-32.81 -10) scale(1.1719)"><path class="ring" d="M110.88 66.85A64 64 0 1 0 110.88 189.15A76 76 0 0 1 95.41 173.87A46 46 0 1 1 95.41 82.13A76 76 0 0 1 110.88 66.85Z"/><circle class="disc" cx="156" cy="128" r="64"/></g><path class="wm" transform="translate(277 0)" d="M0 80H24V248H0ZM0 140.0A60 60 0 1 1 120 140.0A60 60 0 1 1 0 140.0ZM24 140.0A36 36 0 1 0 96 140.0A36 36 0 1 0 24 140.0ZM140 80H164V200H140ZM140 140.0A60 60 0 0 1 200 80V104A36 36 0 0 0 164 140.0ZM218 140.0A60 60 0 1 1 338 140.0A60 60 0 1 1 218 140.0ZM242 140.0A36 36 0 1 0 314 140.0A36 36 0 1 0 242 140.0ZM352 80H384L453.28 200H421.28ZM421.28 80H453.28L384 200H352ZM467.28 140.0A60 60 0 1 1 587.28 140.0A60 60 0 1 1 467.28 140.0ZM491.28 140.0A36 36 0 1 0 563.28 140.0A36 36 0 1 0 491.28 140.0ZM563.28 80H587.28V200H563.28Z"/></svg><span class="sr-only">Proxa</span><p>A resume for every job, built only from yours.</p></div>
+  <nav class="foot-links" aria-label="Footer"><a href="app/">Open Proxa</a><a href="privacy.html">Privacy policy</a><a href="https://github.com/Vrajesh-works/agent-proxa">Source on GitHub</a></nav>
+  <p class="fine">Proxa is an independent project, not affiliated with Anthropic, OpenAI or Google. Job listings come from each company's public job board. Type: Inter (SIL Open Font License). Icons: Solar by 480 Design (CC BY 4.0). Screens use a fictional sample resume.</p>
+</div></footer>
+
+<script src="vendor/gsap-3.15.1/gsap.min.js" defer></script>
+<script src="vendor/gsap-3.15.1/ScrollTrigger.min.js" defer></script>
+<script src="vendor/lenis-1.3.32/lenis.min.js" defer></script>
+<script type="module" src="js/landing.js"></script>
+</body></html>

@@ -1,0 +1,25 @@
+extension 0.11.0
+PASS Claude: installed, not signed in, with Sign in with Claude
+PASS the card says the sign-in is Anthropic's own page and keeps the terminal line as a fallback
+PASS the side panel offers Sign in with Claude
+PASS and it opens Profile, Models in the app
+PASS connecting ChatGPT goes straight into its sign-in: the two steps and the code
+PASS the code expires note and a way to cancel
+PASS Open sign-in page is OpenAI's own device page
+PASS Copy puts the code on the clipboard
+PASS it opens in a new tab
+PASS once the tool finishes, ChatGPT is Ready without a reload
+PASS and a toast says so
+PASS Claude: sign in on Anthropic's page, and a field for a code if the page shows one
+PASS the link is the full one Claude handed its browser (it finishes on this computer), not the printed one
+PASS leaving Profile, Models and coming back shows the same sign-in, still waiting
+PASS a wrong code: the card says why, in Claude's own words, and offers Try again
+PASS Cancel: back to Sign in with Claude, and the tool is stopped
+PASS a good code: Claude is Ready without a reload
+PASS nothing to sign in to is left on either card
+PASS the Models page shows no email
+PASS no sign-in process is left running
+PASS no console or page errors
+Chromium connector key restored: old value
+both stand-ins signed in
+ALL PASSED

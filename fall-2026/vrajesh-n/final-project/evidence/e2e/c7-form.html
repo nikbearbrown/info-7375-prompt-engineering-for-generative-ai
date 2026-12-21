@@ -1,0 +1,84 @@
+<!doctype html>
+<!-- C7 E2E fixture: a generic, invented careers form (not any real site) for "Acme". Served by autofill-everywhere-e2e.mjs
+     at https://careers.acme-fixture.test/apply through a Playwright route. Native controls only, plus one click-only picker. -->
+<html lang="en"><head><meta charset="utf-8"><title>Software Engineer, New Grad - Careers at Acme</title>
+<style>
+  body{font:14px/1.5 system-ui,sans-serif;max-width:720px;margin:24px auto;padding:0 16px;color:#1d1d1b}
+  fieldset,section{border:1px solid #ddd;border-radius:8px;padding:12px 16px;margin:14px 0}
+  .field{margin:10px 0}.field label{display:block;font-weight:600;font-size:13px}
+  input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;padding:6px 8px;box-sizing:border-box;font:inherit}
+  .block{border-top:1px dashed #ccc;padding-top:8px;margin-top:8px}.row{display:flex;gap:8px}.row .field{flex:1}
+</style></head>
+<body>
+<h1>Software Engineer, New Grad</h1>
+<p>Acme, Boston, MA</p>
+<form id="apply" onsubmit="window.__submitted = true; return false;">
+  <section aria-label="Contact">
+    <div class="field"><label for="fn">First name *</label><input id="fn" name="first_name" type="text" required></div>
+    <div class="field"><label for="ln">Last name *</label><input id="ln" name="last_name" type="text" required></div>
+    <div class="field"><label for="em">Email *</label><input id="em" name="email" type="email" required></div>
+    <div class="field"><label for="ph">Phone</label><input id="ph" name="phone" type="tel" value="617 555 0000"></div>
+    <div class="field"><label for="gh">GitHub URL</label><input id="gh" name="github" type="text"></div>
+    <div class="field"><label for="cv">Resume/CV *</label><input id="cv" name="resume" type="file" required></div>
+  </section>
+
+  <section id="workExperience"><h2>Work Experience</h2>
+    <div class="block">
+      <div class="field"><label for="t0">Job Title</label><input id="t0" type="text"></div>
+      <div class="field"><label for="c0">Company</label><input id="c0" type="text"></div>
+      <div class="field"><label for="l0">Location</label><input id="l0" type="text"></div>
+      <div class="row"><div class="field"><label for="f0">From</label><input id="f0" type="text" placeholder="MM/YYYY"></div>
+        <div class="field"><label for="u0">To</label><input id="u0" type="text" placeholder="MM/YYYY"></div></div>
+      <label><input type="checkbox" id="cur0"> I currently work here</label>
+    </div>
+    <div class="block">
+      <div class="field"><label for="t1">Job Title</label><input id="t1" type="text"></div>
+      <div class="field"><label for="c1">Company</label><input id="c1" type="text"></div>
+      <div class="field"><label for="l1">Location</label><input id="l1" type="text"></div>
+      <div class="row"><div class="field"><label for="f1">From</label><input id="f1" type="text" placeholder="MM/YYYY"></div>
+        <div class="field"><label for="u1">To</label><input id="u1" type="text" placeholder="MM/YYYY"></div></div>
+    </div>
+  </section>
+
+  <section id="education"><h2>Education</h2>
+    <div class="block">
+      <div class="field"><label for="s0">School</label><input id="s0" type="text"></div>
+      <div class="field"><label for="d0">Degree</label><select id="d0"><option value="">Select...</option><option>High School</option><option>Bachelor's Degree</option><option>Master's Degree</option><option>Doctorate</option></select></div>
+      <div class="row">
+        <div class="field"><label for="sm0">Start month</label><select id="sm0"><option value="">Month</option><option>January</option><option>February</option><option>March</option><option>April</option><option>May</option><option>June</option><option>July</option><option>August</option><option>September</option><option>October</option><option>November</option><option>December</option></select></div>
+        <div class="field"><label for="sy0">Start year</label><select id="sy0"><option value="">Year</option><option>2020</option><option>2021</option><option>2022</option><option>2023</option><option>2024</option><option>2025</option><option>2026</option></select></div>
+        <div class="field"><label for="em0">End month</label><select id="em0"><option value="">Month</option><option>January</option><option>February</option><option>March</option><option>April</option><option>May</option><option>June</option><option>July</option><option>August</option><option>September</option><option>October</option><option>November</option><option>December</option></select></div>
+        <div class="field"><label for="ey0">End year</label><select id="ey0"><option value="">Year</option><option>2024</option><option>2025</option><option>2026</option><option>2027</option></select></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="Questions">
+    <fieldset><legend>Are you legally authorized to work in the United States? *</legend>
+      <label><input type="radio" name="auth" value="1" required> Yes</label> <label><input type="radio" name="auth" value="0"> No</label></fieldset>
+    <div class="field"><label for="sp">Will you now or in the future require sponsorship for employment visa status? *</label>
+      <select id="sp" required><option value="">Select...</option><option>Yes</option><option>No</option></select></div>
+    <div class="field"><label for="rl">Are you willing to relocate?</label><select id="rl"><option value="">Select...</option><option>Yes</option><option>No</option></select></div>
+    <div class="field"><label for="sal">Desired salary</label><input id="sal" type="text"></div>
+    <div class="field"><label for="av">When can you start?</label><input id="av" type="text"></div>
+    <div class="field"><label for="hear">How did you hear about us?</label><input id="hear" type="text"></div>
+    <div class="field"><label for="ref">Referrer name</label><input id="ref" type="text"></div>
+    <div class="field"><label id="office-l">Office location</label><input role="combobox" aria-autocomplete="list" aria-labelledby="office-l" type="text"></div>
+    <div class="field"><label for="q1">Why do you want to work at Acme? *</label><textarea id="q1" rows="3" required></textarea></div>
+    <div class="field"><label for="q2">Tell us about a project you are proud of.</label><textarea id="q2" rows="3"></textarea></div>
+  </section>
+
+  <section aria-label="Voluntary self-identification">
+    <div class="field"><label for="gd">Gender</label><select id="gd"><option value="">Select...</option><option>Male</option><option>Female</option><option>Decline To Self Identify</option></select></div>
+    <div class="field"><label for="hs">Are you Hispanic/Latino?</label><select id="hs"><option value="">Select...</option><option>Yes</option><option>No</option><option>Decline To Self Identify</option></select></div>
+    <div class="field"><label for="vt">Veteran Status</label><select id="vt"><option value="">Select...</option><option>I am not a protected veteran</option><option>I identify as one or more of the classifications of protected veteran</option><option>I don't wish to answer</option></select></div>
+    <fieldset><legend>Disability Status</legend>
+      <label><input type="radio" name="dis" value="y"> Yes, I have a disability</label>
+      <label><input type="radio" name="dis" value="n"> No, I do not have a disability</label>
+      <label><input type="radio" name="dis" value="d"> I do not want to answer</label></fieldset>
+  </section>
+
+  <label><input type="checkbox" id="agree" required> I agree to the privacy notice *</label>
+  <p><button type="submit" onclick="window.__clicked = true">Submit application</button></p>
+</form>
+</body></html>

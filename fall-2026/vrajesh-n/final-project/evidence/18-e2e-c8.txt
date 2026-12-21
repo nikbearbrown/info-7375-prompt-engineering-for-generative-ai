@@ -1,0 +1,29 @@
+extension 0.9.0
+PASS no master synced: the panel says to confirm one in Proxa
+PASS the app synced the master, criteria and banned words
+PASS the synced criteria keep known fields only
+panel job card: Software Engineer, New Grad Acme · Boston, MA, US · careers.acme-fixture.test 73% skill overlap 8 of the 11 skills this posting names are in your master. Not a chance of getting the job. Notes 1+ yrs No sponsorship In your master (8) Python FastAPI React TypeScript PostgreSQL Redis Docker AWS Asked for, not in your master (3) Kafka Kubernetes Terraform Gaps are for you to judge. Proxa never adds them to a resume. Tailor in Proxa Read again
+PASS title, company, location and host from the JobPosting
+PASS matched skills are the master's
+PASS missing skills are the listed ones the master lacks
+PASS overlap score 8 of 11 = 73%
+PASS screen flags shown
+PASS no guess note for a JobPosting
+PASS nothing stored by reading
+saved job: {"id":"pg:ac4b7f2a3846f816082826cf","status":"ready","source":"page","from":"jsonld","matched":["Python","FastAPI","React","TypeScript","PostgreSQL","Redis","Docker","AWS"],"provider":"replay"}
+PASS the job opened at #/inbox and was saved as pg: plus a hash of its address
+PASS tailored through the loop's path and ready for review
+PASS the description came without markup
+PASS the pending job was taken and cleared
+PASS the panel says it was sent
+PASS Approve is enabled: the C2 gate decides
+PASS sending the same posting again opens the same job
+PASS no JSON-LD: read from the page text, and the panel says so
+PASS the screen reason is shown
+PASS saved as skipped with its reason, no resume written
+PASS Tailor this job writes the resume on request
+PASS a page that is not a job is refused with a reason
+PASS sign out forgets the synced master
+PASS the panel goes back to asking for a master
+PASS no console errors
+ALL PASSED

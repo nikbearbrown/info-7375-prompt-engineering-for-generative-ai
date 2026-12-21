@@ -1,0 +1,1059 @@
+
+> test
+> node --test "tests/*.test.js"
+
+TAP version 13
+# Subtest: C7a splitDates reads month and year, and "Present" as current
+ok 1 - C7a splitDates reads month and year, and "Present" as current
+  ---
+  duration_ms: 3.2061
+  type: 'test'
+  ...
+# Subtest: C7a profileFields takes facts from the master only, and self-identification defaults to decline
+ok 2 - C7a profileFields takes facts from the master only, and self-identification defaults to decline
+  ---
+  duration_ms: 1.7712
+  type: 'test'
+  ...
+# Subtest: C7a profileFields passes the user's own answers through, and only known keys
+ok 3 - C7a profileFields passes the user's own answers through, and only known keys
+  ---
+  duration_ms: 0.559
+  type: 'test'
+  ...
+# Subtest: C7c classify reads the user's own history fields, and profile questions on selects and radios
+ok 4 - C7c classify reads the user's own history fields, and profile questions on selects and radios
+  ---
+  duration_ms: 3.2238
+  type: 'test'
+  ...
+# Subtest: C7c classify: free-text questions are "question"; other people's details, checkboxes and unknown selects stay refused
+ok 5 - C7c classify: free-text questions are "question"; other people's details, checkboxes and unknown selects stay refused
+  ---
+  duration_ms: 0.5325
+  type: 'test'
+  ...
+# Subtest: C7c choose picks the one option that matches the answer, in common wordings, or none
+ok 6 - C7c choose picks the one option that matches the answer, in common wordings, or none
+  ---
+  duration_ms: 3.0047
+  type: 'test'
+  ...
+# Subtest: C7c plan fills repeating blocks in master order, and never more blocks than the page has
+ok 7 - C7c plan fills repeating blocks in master order, and never more blocks than the page has
+  ---
+  duration_ms: 2.1419
+  type: 'test'
+  ...
+# Subtest: C7c plan answers profile questions once per radio group, leaves unanswered questions, and fills a question only from a kept draft
+ok 8 - C7c plan answers profile questions once per radio group, leaves unanswered questions, and fills a question only from a kept draft
+  ---
+  duration_ms: 1.4311
+  type: 'test'
+  ...
+# Subtest: C7c plan keeps C6c: contact fields, one resume, only empty fields
+ok 9 - C7c plan keeps C6c: contact fields, one resume, only empty fields
+  ---
+  duration_ms: 0.9372
+  type: 'test'
+  ...
+# Subtest: C7c questionKey ignores case, spacing, asterisks and trailing punctuation
+ok 10 - C7c questionKey ignores case, spacing, asterisks and trailing punctuation
+  ---
+  duration_ms: 0.7777
+  type: 'test'
+  ...
+# Subtest: C7b sameCompany: the page must name the job's company
+ok 11 - C7b sameCompany: the page must name the job's company
+  ---
+  duration_ms: 0.8293
+  type: 'test'
+  ...
+# Subtest: C7c checkAnswer passes master facts and the job's own name, and fails invented numbers, tools and dashes
+ok 12 - C7c checkAnswer passes master facts and the job's own name, and fails invented numbers, tools and dashes
+  ---
+  duration_ms: 5.7819
+  type: 'test'
+  ...
+# Subtest: C7 handoff carries the profile, the facts for drafting and the banned words
+ok 13 - C7 handoff carries the profile, the facts for drafting and the banned words
+  ---
+  duration_ms: 20.9189
+  type: 'test'
+  ...
+# Subtest: C7 the extension's check is byte for byte the app's
+ok 14 - C7 the extension's check is byte for byte the app's
+  ---
+  duration_ms: 1.3491
+  type: 'test'
+  ...
+# Subtest: C7d the fill script never clicks, submits, focuses or presses keys
+ok 15 - C7d the fill script never clicks, submits, focuses or presses keys
+  ---
+  duration_ms: 0.6849
+  type: 'test'
+  ...
+# Warning: Please use the `legacy` build in Node.js environments.
+# Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.
+# Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.
+# Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.
+# Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.
+# Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.
+# Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.
+# Subtest: C6a the PDF says exactly what the approved HTML says, in the same order
+ok 16 - C6a the PDF says exactly what the approved HTML says, in the same order
+  ---
+  duration_ms: 136.9489
+  type: 'test'
+  ...
+# Subtest: C6a a long resume flows onto a second page without losing a word
+ok 17 - C6a a long resume flows onto a second page without losing a word
+  ---
+  duration_ms: 47.8639
+  type: 'test'
+  ...
+# Subtest: C6a PDF syntax characters and Latin accents survive; a character the fonts cannot show throws
+ok 18 - C6a PDF syntax characters and Latin accents survive; a character the fonts cannot show throws
+  ---
+  duration_ms: 25.9428
+  type: 'test'
+  ...
+# Subtest: C6b fillFields takes contact details only from the master
+ok 19 - C6b fillFields takes contact details only from the master
+  ---
+  duration_ms: 1.4103
+  type: 'test'
+  ...
+# Subtest: C6b formUrl points at the hosted application form for Greenhouse, Lever and Ashby only
+ok 20 - C6b formUrl points at the hosted application form for Greenhouse, Lever and Ashby only
+  ---
+  duration_ms: 0.7585
+  type: 'test'
+  ...
+# Subtest: C6b handoff only for a valid approval, bound to the approved resume and its expiry
+ok 21 - C6b handoff only for a valid approval, bound to the approved resume and its expiry
+  ---
+  duration_ms: 16.5976
+  type: 'test'
+  ...
+# Subtest: C6c classify reads Greenhouse, Lever and Ashby fields
+ok 22 - C6c classify reads Greenhouse, Lever and Ashby fields
+  ---
+  duration_ms: 3.2634
+  type: 'test'
+  ...
+# Subtest: C6c classify never fills referral, reference, manager, preferred-name or cover-letter fields, checkboxes or unknown selects
+ok 23 - C6c classify never fills referral, reference, manager, preferred-name or cover-letter fields, checkboxes or unknown selects
+  ---
+  duration_ms: 0.2607
+  type: 'test'
+  ...
+# Subtest: C6c plan fills only empty fields, attaches one resume, and keeps what the user typed
+ok 24 - C6c plan fills only empty fields, attaches one resume, and keeps what the user typed
+  ---
+  duration_ms: 1.3111
+  type: 'test'
+  ...
+# Subtest: C6c sameForm: a resume approved for one job is never filled into another job's form
+ok 25 - C6c sameForm: a resume approved for one job is never filled into another job's form
+  ---
+  duration_ms: 0.9275
+  type: 'test'
+  ...
+# Subtest: C6c the fill script never submits, clicks or presses keys
+ok 26 - C6c the fill script never submits, clicks or presses keys
+  ---
+  duration_ms: 0.2721
+  type: 'test'
+  ...
+# Subtest: C15a the connector knows the Proxa extension ids, and only those
+ok 27 - C15a the connector knows the Proxa extension ids, and only those
+  ---
+  duration_ms: 1.382
+  type: 'test'
+  ...
+# Subtest: C15a started by Chrome it is the host; opened by the user it installs; --uninstall removes
+ok 28 - C15a started by Chrome it is the host; opened by the user it installs; --uninstall removes
+  ---
+  duration_ms: 0.4851
+  type: 'test'
+  ...
+# Subtest: C15a the install plan: one folder under LocalAppData, a manifest that allows only Proxa, four browsers, current user
+ok 29 - C15a the install plan: one folder under LocalAppData, a manifest that allows only Proxa, four browsers, current user
+  ---
+  duration_ms: 1.5642
+  type: 'test'
+  ...
+# Subtest: C15c the app and the extension point to the same download
+ok 30 - C15c the app and the extension point to the same download
+  ---
+  duration_ms: 11.6923
+  type: 'test'
+  ...
+# Subtest: C15d a store install trusts only proxafor.me; the unpacked one also the local run
+ok 31 - C15d a store install trusts only proxafor.me; the unpacked one also the local run
+  ---
+  duration_ms: 6.4902
+  type: 'test'
+  ...
+# Subtest: C15d the Web Store package is the extension without the development key or the local app page
+ok 32 - C15d the Web Store package is the extension without the development key or the local app page
+  ---
+  duration_ms: 64.7141
+  type: 'test'
+  ...
+# Subtest: C11a the prompt carries the master without contact details, the job, its overlap and the question
+ok 33 - C11a the prompt carries the master without contact details, the job, its overlap and the question
+  ---
+  duration_ms: 2.1972
+  type: 'test'
+  ...
+# Subtest: C11a without a job there is no job block; history keeps the last turns; untrusted text cannot form tags
+ok 34 - C11a without a job there is no job block; history keeps the last turns; untrusted text cannot form tags
+  ---
+  duration_ms: 0.6201
+  type: 'test'
+  ...
+# Subtest: C11b the check flags facts the master lacks and names missing skills the reply mentions
+ok 35 - C11b the check flags facts the master lacks and names missing skills the reply mentions
+  ---
+  duration_ms: 6.3604
+  type: 'test'
+  ...
+# Subtest: C11 the Replay model answers a copilot prompt from master lines only, and names the gaps
+ok 36 - C11 the Replay model answers a copilot prompt from master lines only, and names the gaps
+  ---
+  duration_ms: 3.4262
+  type: 'test'
+  ...
+# Subtest: C1 good tailored resume passes
+ok 37 - C1 good tailored resume passes
+  ---
+  duration_ms: 7.2385
+  type: 'test'
+  ...
+# Subtest: C1.1 unknown source bullet fails
+ok 38 - C1.1 unknown source bullet fails
+  ---
+  duration_ms: 2.4319
+  type: 'test'
+  ...
+# Subtest: C1.1 source from another entry fails
+ok 39 - C1.1 source from another entry fails
+  ---
+  duration_ms: 1.2372
+  type: 'test'
+  ...
+# Subtest: C1.2 invented number fails (300 -> 3000)
+ok 40 - C1.2 invented number fails (300 -> 3000)
+  ---
+  duration_ms: 1.8554
+  type: 'test'
+  ...
+# Subtest: C1.2 number moved from another bullet fails
+ok 41 - C1.2 number moved from another bullet fails
+  ---
+  duration_ms: 1.055
+  type: 'test'
+  ...
+# Subtest: C1.2 summary may use numbers from anywhere in the master, not new ones
+ok 42 - C1.2 summary may use numbers from anywhere in the master, not new ones
+  ---
+  duration_ms: 1.0608
+  type: 'test'
+  ...
+# Subtest: C1.3 invented technical term fails
+ok 43 - C1.3 invented technical term fails
+  ---
+  duration_ms: 2.2437
+  type: 'test'
+  ...
+# Subtest: C1.3 sentence-start capital is not a term
+ok 44 - C1.3 sentence-start capital is not a term
+  ---
+  duration_ms: 0.7378
+  type: 'test'
+  ...
+# Subtest: C1.4 dashes fail
+ok 45 - C1.4 dashes fail
+  ---
+  duration_ms: 1.9508
+  type: 'test'
+  ...
+# Subtest: C1.5 banned word fails
+ok 46 - C1.5 banned word fails
+  ---
+  duration_ms: 1.4016
+  type: 'test'
+  ...
+# Subtest: C1.6 invented skill fails
+ok 47 - C1.6 invented skill fails
+  ---
+  duration_ms: 0.783
+  type: 'test'
+  ...
+# Subtest: C1.7 unknown entry fails
+ok 48 - C1.7 unknown entry fails
+  ---
+  duration_ms: 0.6253
+  type: 'test'
+  ...
+# Subtest: C1 malformed output fails instead of throwing
+ok 49 - C1 malformed output fails instead of throwing
+  ---
+  duration_ms: 2.9971
+  type: 'test'
+  ...
+# Subtest: render copies company, title, dates, education from the master
+ok 50 - render copies company, title, dates, education from the master
+  ---
+  duration_ms: 0.5338
+  type: 'test'
+  ...
+# Subtest: render escapes HTML in bullet text
+ok 51 - render escapes HTML in bullet text
+  ---
+  duration_ms: 0.7118
+  type: 'test'
+  ...
+# Subtest: C2 approval is valid for what was seen
+ok 52 - C2 approval is valid for what was seen
+  ---
+  duration_ms: 27.9075
+  type: 'test'
+  ...
+# Subtest: C2 each change invalidates the approval with its reason
+ok 53 - C2 each change invalidates the approval with its reason
+  ---
+  duration_ms: 6.6638
+  type: 'test'
+  ...
+# Subtest: C2 refuse and defer are never valid; unknown decision throws
+ok 54 - C2 refuse and defer are never valid; unknown decision throws
+  ---
+  duration_ms: 1.9202
+  type: 'test'
+  ...
+# Subtest: C3 allowed tool runs and is logged
+ok 55 - C3 allowed tool runs and is logged
+  ---
+  duration_ms: 1.0037
+  type: 'test'
+  ...
+# Subtest: C3 tool not in allow list is denied and logged
+ok 56 - C3 tool not in allow list is denied and logged
+  ---
+  duration_ms: 1.4689
+  type: 'test'
+  ...
+# Subtest: C3 never-list wins over the allow list
+ok 57 - C3 never-list wins over the allow list
+  ---
+  duration_ms: 0.8124
+  type: 'test'
+  ...
+# Subtest: C5 match counts master skills, deterministic
+ok 58 - C5 match counts master skills, deterministic
+  ---
+  duration_ms: 16.1328
+  type: 'test'
+  ...
+# Subtest: C5 low overlap and finder screens reject
+ok 59 - C5 low overlap and finder screens reject
+  ---
+  duration_ms: 0.651
+  type: 'test'
+  ...
+# Subtest: master: ids assigned, strings trimmed, skills deduped, bullets from strings or objects
+ok 60 - master: ids assigned, strings trimmed, skills deduped, bullets from strings or objects
+  ---
+  duration_ms: 0.8555
+  type: 'test'
+  ...
+# Subtest: master: missing name or experience is refused
+ok 61 - master: missing name or experience is refused
+  ---
+  duration_ms: 0.4605
+  type: 'test'
+  ...
+# Subtest: master: the fixture survives normalization unchanged
+ok 62 - master: the fixture survives normalization unchanged
+  ---
+  duration_ms: 0.6145
+  type: 'test'
+  ...
+# Subtest: prompt sent to the model leaves out contact details
+ok 63 - prompt sent to the model leaves out contact details
+  ---
+  duration_ms: 0.4799
+  type: 'test'
+  ...
+# Subtest: R1 single-capital tech word mid-sentence is a new term
+ok 64 - R1 single-capital tech word mid-sentence is a new term
+  ---
+  duration_ms: 1.8289
+  type: 'test'
+  ...
+# Subtest: R1 lowercase well-known tech word not in the master is a new term
+ok 65 - R1 lowercase well-known tech word not in the master is a new term
+  ---
+  duration_ms: 0.9907
+  type: 'test'
+  ...
+# Subtest: R2 fullwidth digits and letters are normalized, number words are new numbers
+ok 66 - R2 fullwidth digits and letters are normalized, number words are new numbers
+  ---
+  duration_ms: 1.4162
+  type: 'test'
+  ...
+# Subtest: R3 inflation qualifiers not in the source fail
+ok 67 - R3 inflation qualifiers not in the source fail
+  ---
+  duration_ms: 1.8344
+  type: 'test'
+  ...
+# Subtest: R6 empty output or a dropped experience entry fails
+ok 68 - R6 empty output or a dropped experience entry fails
+  ---
+  duration_ms: 0.7859
+  type: 'test'
+  ...
+# Subtest: R7 zero-width and inflected banned words fail; R12 banned word is whole-word
+ok 69 - R7 zero-width and inflected banned words fail; R12 banned word is whole-word
+  ---
+  duration_ms: 1.4959
+  type: 'test'
+  ...
+# Subtest: R8 other dash characters fail
+ok 70 - R8 other dash characters fail
+  ---
+  duration_ms: 1.4794
+  type: 'test'
+  ...
+# Subtest: R10 truthful rewrites with hyphens, slashes, curly quotes and generic acronyms pass
+ok 71 - R10 truthful rewrites with hyphens, slashes, curly quotes and generic acronyms pass
+  ---
+  duration_ms: 1.5598
+  type: 'test'
+  ...
+# Subtest: R11 thousands separators and trailing zeros compare as numbers
+ok 72 - R11 thousands separators and trailing zeros compare as numbers
+  ---
+  duration_ms: 0.6008
+  type: 'test'
+  ...
+# Subtest: R15 approval with a future time, or from an old proposal, is not valid
+ok 73 - R15 approval with a future time, or from an old proposal, is not valid
+  ---
+  duration_ms: 9.4437
+  type: 'test'
+  ...
+# Subtest: R16 approval is bound to the job identity; empty html or description is refused
+ok 74 - R16 approval is bound to the job identity; empty html or description is refused
+  ---
+  duration_ms: 2.3982
+  type: 'test'
+  ...
+# Subtest: R17 malformed decision returns a reason instead of throwing
+ok 75 - R17 malformed decision returns a reason instead of throwing
+  ---
+  duration_ms: 0.37
+  type: 'test'
+  ...
+# Subtest: R19 never-list catches camelCase, kebab-case and joined verbs
+ok 76 - R19 never-list catches camelCase, kebab-case and joined verbs
+  ---
+  duration_ms: 1.0732
+  type: 'test'
+  ...
+# Subtest: R27 short skills match case-sensitively; NaN minSkills falls back to 2
+ok 77 - R27 short skills match case-sensitively; NaN minSkills falls back to 2
+  ---
+  duration_ms: 0.9161
+  type: 'test'
+  ...
+# Subtest: R34 the model prompt leaves out name and location too
+ok 78 - R34 the model prompt leaves out name and location too
+  ---
+  duration_ms: 0.248
+  type: 'test'
+  ...
+# Subtest: R38 a job description cannot close the job data block
+ok 79 - R38 a job description cannot close the job data block
+  ---
+  duration_ms: 0.3287
+  type: 'test'
+  ...
+# Subtest: S9 a nested tag cannot rebuild a closing tag after stripping
+ok 80 - S9 a nested tag cannot rebuild a closing tag after stripping
+  ---
+  duration_ms: 0.1881
+  type: 'test'
+  ...
+# Subtest: R40 master facts are traced back to the uploaded text
+ok 81 - R40 master facts are traced back to the uploaded text
+  ---
+  duration_ms: 0.9565
+  type: 'test'
+  ...
+# Subtest: C4 tailors each match, records it ready, never approves
+ok 82 - C4 tailors each match, records it ready, never approves
+  ---
+  duration_ms: 8.0221
+  type: 'test'
+  ...
+# Subtest: C4 max-jobs stops the loop
+ok 83 - C4 max-jobs stops the loop
+  ---
+  duration_ms: 2.7371
+  type: 'test'
+  ...
+# Subtest: C4 max-calls stops the loop
+ok 84 - C4 max-calls stops the loop
+  ---
+  duration_ms: 1.607
+  type: 'test'
+  ...
+# Subtest: C4 deadline stops the loop
+ok 85 - C4 deadline stops the loop
+  ---
+  duration_ms: 2.6787
+  type: 'test'
+  ...
+# Subtest: C4 seen jobs cost no model call
+ok 86 - C4 seen jobs cost no model call
+  ---
+  duration_ms: 0.7682
+  type: 'test'
+  ...
+# Subtest: C4 failed check gets one repair, then check-failed
+ok 87 - C4 failed check gets one repair, then check-failed
+  ---
+  duration_ms: 3.1307
+  type: 'test'
+  ...
+# Subtest: C4 repair that fixes the problem becomes ready
+ok 88 - C4 repair that fixes the problem becomes ready
+  ---
+  duration_ms: 1.9863
+  type: 'test'
+  ...
+# Subtest: C4 model text saying done does not stop the loop
+ok 89 - C4 model text saying done does not stop the loop
+  ---
+  duration_ms: 3.4304
+  type: 'test'
+  ...
+# Subtest: R21 undefined or NaN budget fields fall back to the defaults
+ok 90 - R21 undefined or NaN budget fields fall back to the defaults
+  ---
+  duration_ms: 4.1002
+  type: 'test'
+  ...
+# Subtest: R22 a failed save does not mark the job seen and ends with a stop reason
+ok 91 - R22 a failed save does not mark the job seen and ends with a stop reason
+  ---
+  duration_ms: 2.1011
+  type: 'test'
+  ...
+# Subtest: R23 a failed repair call still records the first result as check-failed
+ok 92 - R23 a failed repair call still records the first result as check-failed
+  ---
+  duration_ms: 1.9635
+  type: 'test'
+  ...
+# Subtest: R24 cheap screens run before read_job, and reads have a budget
+ok 93 - R24 cheap screens run before read_job, and reads have a budget
+  ---
+  duration_ms: 3.4484
+  type: 'test'
+  ...
+# Subtest: R25 a hung model call is cut off at the deadline
+ok 94 - R25 a hung model call is cut off at the deadline
+  ---
+  duration_ms: 202.8587
+  type: 'test'
+  ...
+# Subtest: R26 search is retried, bad search output and keyless jobs are handled
+ok 95 - R26 search is retried, bad search output and keyless jobs are handled
+  ---
+  duration_ms: 2.3329
+  type: 'test'
+  ...
+# Subtest: R26 skipped jobs are not remembered, so they are screened again next run
+ok 96 - R26 skipped jobs are not remembered, so they are screened again next run
+  ---
+  duration_ms: 0.8928
+  type: 'test'
+  ...
+# Subtest: R30 the loop has no path to an approval: records carry no decision, and agent.js does not import the gate
+ok 97 - R30 the loop has no path to an approval: records carry no decision, and agent.js does not import the gate
+  ---
+  duration_ms: 2.5183
+  type: 'test'
+  ...
+# Subtest: C4 three tool errors in a row stop the loop
+ok 98 - C4 three tool errors in a row stop the loop
+  ---
+  duration_ms: 1.7849
+  type: 'test'
+  ...
+# Subtest: S1 only the Proxa app origins may call page ops
+ok 99 - S1 only the Proxa app origins may call page ops
+  ---
+  duration_ms: 2.5202
+  type: 'test'
+  ...
+# Subtest: C8e every op from the extension's own pages; page ops only from the app; nothing else
+ok 100 - C8e every op from the extension's own pages; page ops only from the app; nothing else
+  ---
+  duration_ms: 0.5578
+  type: 'test'
+  ...
+# Subtest: C7b the extension has no standing host access; job sites only through optional permissions
+ok 101 - C7b the extension has no standing host access; job sites only through optional permissions
+  ---
+  duration_ms: 3.1895
+  type: 'test'
+  ...
+# Subtest: C6c the extension accepts only a fresh, bounded PDF handoff
+ok 102 - C6c the extension accepts only a fresh, bounded PDF handoff
+  ---
+  duration_ms: 1.9981
+  type: 'test'
+  ...
+# Subtest: C6c the extension refuses a handoff whose PDF does not match its SHA-256
+ok 103 - C6c the extension refuses a handoff whose PDF does not match its SHA-256
+  ---
+  duration_ms: 13.9092
+  type: 'test'
+  ...
+# Subtest: C7c the stored profile and facts keep known fields only, capped
+ok 104 - C7c the stored profile and facts keep known fields only, capped
+  ---
+  duration_ms: 4.1091
+  type: 'test'
+  ...
+# Subtest: C8c the synced master, criteria and banned words keep known fields only
+ok 105 - C8c the synced master, criteria and banned words keep known fields only
+  ---
+  duration_ms: 2.3075
+  type: 'test'
+  ...
+# Subtest: C8d the pending job keeps known fields, an https address and a real description only
+ok 106 - C8d the pending job keeps known fields, an https address and a real description only
+  ---
+  duration_ms: 1.7996
+  type: 'test'
+  ...
+# Subtest: C10a ranked by skill overlap, then matched skills, then newest; no score last
+ok 107 - C10a ranked by skill overlap, then matched skills, then newest; no score last
+  ---
+  duration_ms: 38.1815
+  type: 'test'
+  ...
+# Subtest: C10a a job with a screen reason is dropped, and at most 100 are kept
+ok 108 - C10a a job with a screen reason is dropped, and at most 100 are kept
+  ---
+  duration_ms: 52.5554
+  type: 'test'
+  ...
+# Subtest: C8a readJob prefers a schema.org JobPosting, with the HTML removed
+ok 109 - C8a readJob prefers a schema.org JobPosting, with the HTML removed
+  ---
+  duration_ms: 5.4549
+  type: 'test'
+  ...
+# Subtest: C8a readJob finds a JobPosting inside @graph or a list, and skips other or broken JSON-LD
+ok 110 - C8a readJob finds a JobPosting inside @graph or a list, and skips other or broken JSON-LD
+  ---
+  duration_ms: 1.4078
+  type: 'test'
+  ...
+# Subtest: C8a readJob falls back to the page itself and says so
+ok 111 - C8a readJob falls back to the page itself and says so
+  ---
+  duration_ms: 0.5838
+  type: 'test'
+  ...
+# Subtest: C8a readJob: a short description, no title, or a non-https page is not a job
+ok 112 - C8a readJob: a short description, no title, or a non-https page is not a job
+  ---
+  duration_ms: 0.7714
+  type: 'test'
+  ...
+# Subtest: C8a readJob caps what it keeps
+ok 113 - C8a readJob caps what it keeps
+  ---
+  duration_ms: 4.0767
+  type: 'test'
+  ...
+# Subtest: C8b fit: matched master skills, missing listed skills, and the overlap score
+ok 114 - C8b fit: matched master skills, missing listed skills, and the overlap score
+  ---
+  duration_ms: 19.2616
+  type: 'test'
+  ...
+# Subtest: C8b fit: a skill anywhere in the master text is not missing, and aliases count
+ok 115 - C8b fit: a skill anywhere in the master text is not missing, and aliases count
+  ---
+  duration_ms: 16.1213
+  type: 'test'
+  ...
+# Subtest: C8b fit: short skills match only in their exact case; no listed skill means no score
+ok 116 - C8b fit: short skills match only in their exact case; no listed skill means no score
+  ---
+  duration_ms: 2.2477
+  type: 'test'
+  ...
+# Subtest: C8b fit: the C5 screens explain a drop; age is not a reason on a page the user opened
+ok 117 - C8b fit: the C5 screens explain a drop; age is not a reason on a page the user opened
+  ---
+  duration_ms: 5.2115
+  type: 'test'
+  ...
+# Subtest: C8b the skills list has no duplicate names or aliases
+ok 118 - C8b the skills list has no duplicate names or aliases
+  ---
+  duration_ms: 1.4558
+  type: 'test'
+  ...
+# Subtest: C8b the extension's copies of the matching code are byte for byte the app's
+ok 119 - C8b the extension's copies of the matching code are byte for byte the app's
+  ---
+  duration_ms: 4.7193
+  type: 'test'
+  ...
+# Subtest: C8d tailorOne: one call, the C1 check, and one repair when the first draft fails
+ok 120 - C8d tailorOne: one call, the C1 check, and one repair when the first draft fails
+  ---
+  duration_ms: 7.4421
+  type: 'test'
+  ...
+# Subtest: C8d tailorOne keeps the first draft when the repair call fails, and reports the error
+ok 121 - C8d tailorOne keeps the first draft when the repair call fails, and reports the error
+  ---
+  duration_ms: 0.9532
+  type: 'test'
+  ...
+# Subtest: C8d the loop still tailors through the same path
+ok 122 - C8d the loop still tailors through the same path
+  ---
+  duration_ms: 2.5368
+  type: 'test'
+  ...
+# Subtest: C14a filter defaults match the finder defaults the loop and the extension use
+ok 123 - C14a filter defaults match the finder defaults the loop and the extension use
+  ---
+  duration_ms: 3.3276
+  type: 'test'
+  ...
+# Subtest: C14a fetchBoards keeps every title match whatever its age or place, and reads no Greenhouse description
+ok 124 - C14a fetchBoards keeps every title match whatever its age or place, and reads no Greenhouse description
+  ---
+  duration_ms: 3.5093
+  type: 'test'
+  ...
+# Subtest: C14a date posted: within the hours chosen; a job with no date only with any time
+ok 125 - C14a date posted: within the hours chosen; a job with no date only with any time
+  ---
+  duration_ms: 24.0569
+  type: 'test'
+  ...
+# Subtest: C14a location, remote, defense, sponsorship, agencies
+ok 126 - C14a location, remote, defense, sponsorship, agencies
+  ---
+  duration_ms: 28.129
+  type: 'test'
+  ...
+# Subtest: C14a United States only: foreign places out, US ones in, whatever the capitals
+ok 127 - C14a United States only: foreign places out, US ones in, whatever the capitals
+  ---
+  duration_ms: 3.9994
+  type: 'test'
+  ...
+# Subtest: C14b experience applies once a description is read; an unread job is kept, unscored and last
+ok 128 - C14b experience applies once a description is read; an unread job is kept, unscored and last
+  ---
+  duration_ms: 2.9391
+  type: 'test'
+  ...
+# Subtest: C14b at most 80 unread jobs are asked for at a time, newest first, only among those shown
+ok 129 - C14b at most 80 unread jobs are asked for at a time, newest first, only among those shown
+  ---
+  duration_ms: 40.9781
+  type: 'test'
+  ...
+# Subtest: C14a text search over title, company, location and matched skills; order by match or newest
+ok 130 - C14a text search over title, company, location and matched skills; order by match or newest
+  ---
+  duration_ms: 5.7154
+  type: 'test'
+  ...
+# Subtest: C14c the Jobs page has no board list; Settings has the background rules
+ok 131 - C14c the Jobs page has no board list; Settings has the background rules
+  ---
+  duration_ms: 1.5761
+  type: 'test'
+  ...
+# Subtest: C13a three local tools, each with fixed model names
+ok 132 - C13a three local tools, each with fixed model names
+  ---
+  duration_ms: 3.9414
+  type: 'test'
+  ...
+# Subtest: C13a every tool is locked down and the prompt is never on the command line
+ok 133 - C13a every tool is locked down and the prompt is never on the command line
+  ---
+  duration_ms: 2.0646
+  type: 'test'
+  ...
+# Subtest: C13a on Windows the real program is picked and its arguments are quoted for cmd
+ok 134 - C13a on Windows the real program is picked and its arguments are quoted for cmd
+  ---
+  duration_ms: 1.213
+  type: 'test'
+  ...
+# Subtest: C13a Gemini is coming soon: it cannot be connected and the connector refuses to run it
+ok 135 - C13a Gemini is coming soon: it cannot be connected and the connector refuses to run it
+  ---
+  duration_ms: 1.5837
+  type: 'test'
+  ...
+# Subtest: C13b prefs: connected tools, one default, at most one backup, a known model each
+ok 136 - C13b prefs: connected tools, one default, at most one backup, a known model each
+  ---
+  duration_ms: 0.9056
+  type: 'test'
+  ...
+# Subtest: C13b a failed call goes once to the backup; a good reply never does
+ok 137 - C13b a failed call goes once to the backup; a good reply never does
+  ---
+  duration_ms: 1.5228
+  type: 'test'
+  ...
+# Subtest: C13c sync carries the account (name and email only) and the model choice
+ok 138 - C13c sync carries the account (name and email only) and the model choice
+  ---
+  duration_ms: 1.4622
+  type: 'test'
+  ...
+# Subtest: C13c the ask op is rebuilt from known fields, capped, and refuses an unknown tool
+ok 139 - C13c the ask op is rebuilt from known fields, capped, and refuses an unknown tool
+  ---
+  duration_ms: 1.6104
+  type: 'test'
+  ...
+# Subtest: C13c the extension keeps a byte-for-byte copy of core/models.js and no API key path
+ok 140 - C13c the extension keeps a byte-for-byte copy of core/models.js and no API key path
+  ---
+  duration_ms: 2.291
+  type: 'test'
+  ...
+# Subtest: C13d events: known kinds, capped, latest applied per job, gone after 30 days
+ok 141 - C13d events: known kinds, capped, latest applied per job, gone after 30 days
+  ---
+  duration_ms: 21.4098
+  type: 'test'
+  ...
+# Subtest: C13d the app appends each event to its session, or the job's latest
+ok 142 - C13d the app appends each event to its session, or the job's latest
+  ---
+  duration_ms: 4.0045
+  type: 'test'
+  ...
+# Subtest: the demo master traces to the sample resume text
+ok 143 - the demo master traces to the sample resume text
+  ---
+  duration_ms: 9.7661
+  type: 'test'
+  ...
+# Subtest: replay reads only the sample resume
+ok 144 - replay reads only the sample resume
+  ---
+  duration_ms: 2.1077
+  type: 'test'
+  ...
+# Subtest: replay accepts the sample resume as text extracted from a PDF (spacing differs)
+ok 145 - replay accepts the sample resume as text extracted from a PDF (spacing differs)
+  ---
+  duration_ms: 0.8397
+  type: 'test'
+  ...
+# Subtest: the shipped sample PDF is the sample resume, read by pdf.js-like text extraction
+ok 146 - the shipped sample PDF is the sample resume, read by pdf.js-like text extraction
+  ---
+  duration_ms: 2.4081
+  type: 'test'
+  ...
+# Subtest: replay tailoring passes C1 and reaches ready in one call
+ok 147 - replay tailoring passes C1 and reaches ready in one call
+  ---
+  duration_ms: 17.9593
+  type: 'test'
+  ...
+# Subtest: seeded fabrication is caught by C1 and repaired with one more call
+ok 148 - seeded fabrication is caught by C1 and repaired with one more call
+  ---
+  duration_ms: 7.8518
+  type: 'test'
+  ...
+# Subtest: C12c steps are appended in order, never edited, and capped
+ok 149 - C12c steps are appended in order, never edited, and capped
+  ---
+  duration_ms: 9.4796
+  type: 'test'
+  ...
+# Subtest: C12c the chat keeps capped turns; a job keeps its last sessions
+ok 150 - C12c the chat keeps capped turns; a job keeps its last sessions
+  ---
+  duration_ms: 1.3445
+  type: 'test'
+  ...
+# Subtest: C12c the Agent list holds jobs with a session or a resume, latest activity first
+ok 151 - C12c the Agent list holds jobs with a session or a resume, latest activity first
+  ---
+  duration_ms: 0.6686
+  type: 'test'
+  ...
+# Subtest: C12d Home lists what needs you: review, apply, follow up, interview
+ok 152 - C12d Home lists what needs you: review, apply, follow up, interview
+  ---
+  duration_ms: 1.5334
+  type: 'test'
+  ...
+# Subtest: C16a the connector reads the link and the code from what each tool prints
+ok 153 - C16a the connector reads the link and the code from what each tool prints
+  ---
+  duration_ms: 3.6022
+  type: 'test'
+  ...
+# Subtest: C16a, C16b one rule for links and pasted codes, in the connector and in the extension
+ok 154 - C16a, C16b one rule for links and pasted codes, in the connector and in the extension
+  ---
+  duration_ms: 1.2494
+  type: 'test'
+  ...
+# Subtest: C16a a failure is told in the tool's last words
+ok 155 - C16a a failure is told in the tool's last words
+  ---
+  duration_ms: 0.7817
+  type: 'test'
+  ...
+# Subtest: C16a fixed arguments for each tool; Gemini refused; the terminal login op is gone
+ok 156 - C16a fixed arguments for each tool; Gemini refused; the terminal login op is gone
+  ---
+  duration_ms: 0.9201
+  type: 'test'
+  ...
+# Subtest: C16b a web page may only open the sign-in tab, read how it ended and cancel; never see the link or code
+ok 157 - C16b a web page may only open the sign-in tab, read how it ended and cancel; never see the link or code
+  ---
+  duration_ms: 2.1335
+  type: 'test'
+  ...
+# Subtest: C16b the extension's own sign-in tab takes only known actions and providers
+ok 158 - C16b the extension's own sign-in tab takes only known actions and providers
+  ---
+  duration_ms: 0.5379
+  type: 'test'
+  ...
+# Subtest: C16a Codex: the link and code come back at once; the event says signed in when the tool finishes
+ok 159 - C16a Codex: the link and code come back at once; the event says signed in when the tool finishes
+  ---
+  duration_ms: 298.0441
+  type: 'test'
+  ...
+# Subtest: C16a Claude: the relayed link that finishes by itself, then a pasted code; a bad code fails with the tool's words
+ok 160 - C16a Claude: the relayed link that finishes by itself, then a pasted code; a bad code fails with the tool's words
+  ---
+  duration_ms: 402.7241
+  type: 'test'
+  ...
+# Subtest: C16a a relayed link cut short (handed over unquoted) is not used: the link Claude prints is
+ok 161 - C16a a relayed link cut short (handed over unquoted) is not used: the link Claude prints is
+  ---
+  duration_ms: 2135.2671
+  type: 'test'
+  ...
+# Subtest: C16a a tool that is already signed in is refused: no page can replace the user's account
+ok 162 - C16a a tool that is already signed in is refused: no page can replace the user's account
+  ---
+  duration_ms: 90.4289
+  type: 'test'
+  ...
+# Subtest: C16a cancel stops the tool and everything it started; a second start replaces the first
+ok 163 - C16a cancel stops the tool and everything it started; a second start replaces the first
+  ---
+  duration_ms: 1433.5633
+  type: 'test'
+  ...
+# Subtest: C9a the stages, and approved is derived from the decision
+ok 164 - C9a the stages, and approved is derived from the decision
+  ---
+  duration_ms: 2.5998
+  type: 'test'
+  ...
+# Subtest: C9a moveTo records each move in order; only approved jobs; unknown stages throw; the same stage changes nothing
+ok 165 - C9a moveTo records each move in order; only approved jobs; unknown stages throw; the same stage changes nothing
+  ---
+  duration_ms: 2.4327
+  type: 'test'
+  ...
+# Subtest: C9a history is capped at 50 moves and notes at 2000 characters
+ok 166 - C9a history is capped at 50 moves and notes at 2000 characters
+  ---
+  duration_ms: 0.9081
+  type: 'test'
+  ...
+# Subtest: C9b board: five columns, newest move first, days since the last move, follow up after 14 days applied
+ok 167 - C9b board: five columns, newest move first, days since the last move, follow up after 14 days applied
+  ---
+  duration_ms: 1.1946
+  type: 'test'
+  ...
+# Subtest: C9b summary counts each stage and the applications of the last 7 days
+ok 168 - C9b summary counts each stage and the applications of the last 7 days
+  ---
+  duration_ms: 0.584
+  type: 'test'
+  ...
+# Subtest: C9d CSV of every tracked job, quoted, with spreadsheet formulas neutralized
+ok 169 - C9d CSV of every tracked job, quoted, with spreadsheet formulas neutralized
+  ---
+  duration_ms: 2.9871
+  type: 'test'
+  ...
+# Subtest: C9c the app moves known, approved jobs to applied at the mark's time, and ignores the rest
+ok 170 - C9c the app moves known, approved jobs to applied at the mark's time, and ignores the rest
+  ---
+  duration_ms: 0.5733
+  type: 'test'
+  ...
+# Subtest: a Google ID token is decoded, including non-ASCII names
+ok 171 - a Google ID token is decoded, including non-ASCII names
+  ---
+  duration_ms: 2.0613
+  type: 'test'
+  ...
+# Subtest: token claims are checked: client id, issuer, expiry, account id, verified email
+ok 172 - token claims are checked: client id, issuer, expiry, account id, verified email
+  ---
+  duration_ms: 0.6364
+  type: 'test'
+  ...
+# Subtest: DOCX text is read with the browser's own DecompressionStream: paragraphs, tabs and entities
+ok 173 - DOCX text is read with the browser's own DecompressionStream: paragraphs, tabs and entities
+  ---
+  duration_ms: 35.1587
+  type: 'test'
+  ...
+1..173
+# tests 173
+# suites 0
+# pass 173
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5134.7206

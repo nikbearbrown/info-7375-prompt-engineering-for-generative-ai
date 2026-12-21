@@ -1,0 +1,109 @@
+TAP version 13
+# Subtest: C15a the connector knows the Proxa extension ids, and only those
+not ok 1 - C15a the connector knows the Proxa extension ids, and only those
+  ---
+  duration_ms: 1.4968
+  type: 'test'
+  location: '<repo>\\tests\\connector-setup.test.js:13:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'includes')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///<repo>/tests/connector-setup.test.js:14:32)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: C15a started by Chrome it is the host; opened by the user it installs; --uninstall removes
+not ok 2 - C15a started by Chrome it is the host; opened by the user it installs; --uninstall removes
+  ---
+  duration_ms: 0.3762
+  type: 'test'
+  location: '<repo>\\tests\\connector-setup.test.js:18:1'
+  failureType: 'testCodeFailure'
+  error: 'host.modeOf is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///<repo>/tests/connector-setup.test.js:19:21)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: C15a the install plan: one folder under LocalAppData, a manifest that allows only Proxa, four browsers, current user
+not ok 3 - C15a the install plan: one folder under LocalAppData, a manifest that allows only Proxa, four browsers, current user
+  ---
+  duration_ms: 0.4274
+  type: 'test'
+  location: '<repo>\\tests\\connector-setup.test.js:27:1'
+  failureType: 'testCodeFailure'
+  error: 'host.setupPlan is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///<repo>/tests/connector-setup.test.js:28:18)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: C15c the app and the extension point to the same download
+not ok 4 - C15c the app and the extension point to the same download
+  ---
+  duration_ms: 17.1781
+  type: 'test'
+  location: '<repo>\\tests\\connector-setup.test.js:40:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - 'https://github.com/Vrajesh-works/agent-proxa/releases/latest/download/ProxaConnector.exe'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'https://github.com/Vrajesh-works/agent-proxa/releases/latest/download/ProxaConnector.exe'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///<repo>/tests/connector-setup.test.js:42:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: C15d the Web Store package is the extension without the development key
+not ok 5 - C15d the Web Store package is the extension without the development key
+  ---
+  duration_ms: 3.3608
+  type: 'test'
+  location: '<repo>\\tests\\connector-setup.test.js:52:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot find module '<repo>\\scripts\\package-extension.mjs' imported from <repo>\\tests\\connector-setup.test.js"
+  code: 'ERR_MODULE_NOT_FOUND'
+  stack: |-
+    finalizeResolution (node:internal/modules/esm/resolve:275:11)
+    moduleResolve (node:internal/modules/esm/resolve:860:10)
+    defaultResolve (node:internal/modules/esm/resolve:984:11)
+    ModuleLoader.defaultResolve (node:internal/modules/esm/loader:780:12)
+    #cachedDefaultResolve (node:internal/modules/esm/loader:704:25)
+    ModuleLoader.resolve (node:internal/modules/esm/loader:687:38)
+    ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:305:38)
+    onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:643:36)
+    TracingChannel.tracePromise (node:diagnostics_channel:344:14)
+    ModuleLoader.import (node:internal/modules/esm/loader:642:21)
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 0
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 176.6164

@@ -1,0 +1,178 @@
+/* Proxa side panel. Same brand system as the web app (proxa-web/css/style.css): Ink #1D1D1B, Vermilion #E8492A,
+   Vermilion Deep #C43B1C for small text, Paper #F7F6F3, Inter (self-hosted, SIL OFL). Follows the browser's light or
+   dark theme. Vermilion marks the stand-in disc and the chosen connection only; it is never body text. */
+@font-face{font-family:"Inter";src:url("fonts/InterVariable.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+:root{
+  color-scheme:light dark;
+  --font:"Inter",system-ui,"Segoe UI",sans-serif;--mono:ui-monospace,"Cascadia Code","SF Mono",Consolas,monospace;
+  --ink:#1d1d1b;--vermilion:#e8492a;--vermilion-deep:#c43b1c;
+  --bg:#f7f6f3;--surface:#fff;--subtle:#efede8;--border:#e3e0d9;--border-strong:#cfcbc1;
+  --text:var(--ink);--text-2:#4e4b45;--text-3:#6b675f;
+  --link:var(--vermilion-deep);--pri:var(--ink);--pri-hover:#3a3935;--on-pri:#fff;
+  --good:#22704a;--good-bg:#e2f0e7;--bad:#b0263d;--bad-bg:#f8e3e6;--wait:#8a5a00;--wait-bg:#f7ecd3;
+  --shadow:0 1px 2px rgba(29,29,27,.05),0 6px 20px -12px rgba(29,29,27,.16);
+  --focus:0 0 0 2px var(--bg),0 0 0 4px var(--vermilion-deep);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#141413;--surface:#1d1d1b;--subtle:#252523;--border:#31302c;--border-strong:#47453f;
+  --text:#f5f4f0;--text-2:#c9c6bd;--text-3:#a19d93;
+  --link:#ff8a6b;--pri:#f5f4f0;--pri-hover:#dcd9d1;--on-pri:#1d1d1b;
+  --good:#7fd19c;--good-bg:#17301f;--bad:#f38c9b;--bad-bg:#3a1820;--wait:#f0b951;--wait-bg:#33280f;
+  --shadow:0 1px 2px rgba(0,0,0,.5),0 10px 24px -12px rgba(0,0,0,.7);
+  --focus:0 0 0 2px var(--bg),0 0 0 4px #ff8a6b;
+}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:13.5px/1.5 var(--font);background:var(--bg);color:var(--text);padding:0 16px 20px;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01";min-width:300px}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.015em;line-height:1.25}
+h2{font-size:14.5px}
+p{margin:0}
+a{color:var(--link);text-underline-offset:3px}
+code{font:12px var(--mono);background:var(--subtle);border:1px solid var(--border);padding:1px 5px;border-radius:5px;white-space:nowrap}
+b{font-weight:600}
+:focus-visible{outline:0;box-shadow:var(--focus)}
+svg.i{width:16px;height:16px;flex:none}
+
+/* Mark: ring in the text colour, disc always vermilion. */
+.mk .ring,.mk .wm{fill:currentColor}.mk .disc{fill:var(--vermilion)}
+
+.top{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;height:56px;margin:0 -16px 6px;padding:0 16px;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.top .lockup{height:22px;width:auto;display:block}
+.top .tag{font-size:12px;font-weight:600;color:var(--text-3);letter-spacing:.02em}
+
+.k{display:flex;align-items:center;gap:8px;margin:22px 0 10px;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--text-3)}
+.k::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--vermilion)}
+
+.box,.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+.box h2{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.box h2 .i{width:18px;height:18px;color:var(--text-2)}
+.mut{color:var(--text-3);font-size:12.5px}
+.card p,.box p{color:var(--text-2);margin:4px 0 0}
+.box p.mut,.card p.mut{color:var(--text-3)}
+
+/* Account and models (C13c): mirrored from the Proxa app, never chosen here. */
+.who{display:flex;align-items:center;gap:10px;margin-top:4px}
+.who .av{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--subtle);color:var(--text-2);font-weight:650;font-size:13px}
+.who b{display:block;color:var(--text);font-size:13.5px;line-height:1.3}
+.who .mut{display:block;line-height:1.3;overflow-wrap:anywhere}
+.mdl{list-style:none;margin:12px 0 0;padding:0;border-top:1px solid var(--border)}
+.mdl li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:10px 0;border-bottom:1px solid var(--border)}
+.mdl .nm{font-weight:600;color:var(--text)}
+.mdl .via{color:var(--text-3);font-size:12.5px}
+.mdl .role{margin-left:auto;font-size:11.5px;font-weight:600;color:var(--text-2);background:var(--subtle);border-radius:99px;padding:2px 9px}
+.mdl .role.def{background:var(--text);color:var(--bg)}
+.mdl .st{flex-basis:100%;font-size:12.5px}
+.mdl .st button{height:28px;padding:0 12px;margin:6px 6px 0 0;font-size:12.5px}
+#ac > p.mut:last-child{margin-top:10px}
+
+label.mut{display:block;margin:12px 0 4px;font-weight:600;color:var(--text-2)}
+input,select{width:100%;height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--border-strong);background:var(--bg);color:inherit;font:inherit;margin:12px 0 0}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%238a867c' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m19 9l-7 6l-7-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;background-size:16px;padding-right:34px;margin-top:0}
+input:focus,select:focus{outline:0;border-color:var(--text);box-shadow:none}
+input::placeholder{color:var(--text-3)}
+
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:34px;padding:0 15px;border-radius:999px;border:1px solid var(--pri);background:var(--pri);color:var(--on-pri);font:600 13px var(--font);cursor:pointer;margin:10px 6px 0 0;transition:background .15s,border-color .15s}
+button:hover{background:var(--pri-hover);border-color:var(--pri-hover)}
+button.sec{background:transparent;color:var(--text);border-color:var(--border-strong)}
+button.sec:hover{background:var(--subtle);border-color:var(--border-strong)}
+button:disabled{opacity:.5;cursor:not-allowed}
+
+/* Status words written by sidepanel.js. */
+.ok,.bad,.warn{display:inline-flex;align-items:baseline;gap:7px;font-weight:600}
+.ok{color:var(--good)}.bad{color:var(--bad)}.warn{color:var(--wait)}
+.ok::before,.bad::before,.warn::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 0 3px var(--good-bg)}
+.bad::before{box-shadow:0 0 0 3px var(--bad-bg)}
+.warn::before{box-shadow:0 0 0 3px var(--wait-bg)}
+
+/* Approved resumes waiting to be filled. */
+#fl{margin-top:2px}
+.job{padding:12px 0;border-top:1px solid var(--border)}
+.job:first-child{border-top:0;padding-top:6px}
+.job b{display:block;color:var(--text);font-size:14px;letter-spacing:-.01em}
+.job .mut{display:block;margin:2px 0 0}
+.job .row{display:flex;flex-wrap:wrap}
+#fl > p.mut{margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
+/* Draft answers (C7c): one question, its draft, the check's verdict, and Keep. */
+.drafts:not(:empty){margin-top:4px}
+.drafts > p.mut{margin-top:10px}
+.draft{margin-top:14px}
+.draft > label:first-child{display:block;margin-bottom:6px;font-size:12.5px;font-weight:600;color:var(--text-2);line-height:1.4}
+textarea{display:block;width:100%;min-height:96px;padding:9px 12px;border-radius:10px;border:1px solid var(--border-strong);background:var(--bg);color:inherit;font:inherit;line-height:1.5;resize:vertical}
+textarea:focus{outline:0;border-color:var(--text)}
+.chk{margin:6px 0 0;font-size:12.5px;line-height:1.45}
+.chk:empty{display:none}
+.chk .ok::before,.chk .bad::before,.chk .warn::before{transform:translateY(-1px)}
+.keep{display:inline-flex;align-items:center;gap:8px;margin-top:8px;font-size:13px;font-weight:600;color:var(--text);cursor:pointer}
+.keep input{width:16px;height:16px;margin:0;padding:0;accent-color:var(--pri);cursor:inherit}
+.keep input:focus-visible{outline:0;box-shadow:var(--focus)}
+.keep:has(input:disabled){color:var(--text-3);cursor:not-allowed}
+
+/* This job (C8): the posting, its skill overlap, and the skills on each side. */
+#jb .row{display:flex;flex-wrap:wrap}
+#jb .jt{margin:2px 0 0;font-size:15px;font-weight:600;letter-spacing:-.01em;line-height:1.3;color:var(--text)}
+#jb .jt + .mut{margin-top:2px}
+#jb .guess{margin-top:8px}
+.fit{margin-top:12px;padding:12px;border-radius:12px;background:var(--subtle)}
+.fit .fit-num{display:flex;align-items:baseline;gap:8px;margin:0;color:var(--text)}
+.fit-num b{font-size:28px;font-weight:650;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.fit-num span{font-size:12.5px;font-weight:600;color:var(--text-2)}
+.meter{height:6px;margin-top:10px;border-radius:99px;background:var(--border-strong);overflow:hidden}
+.meter span{display:block;height:100%;border-radius:inherit;background:var(--text)}
+.fit .mut{margin-top:8px}
+.fit .mut:first-child{margin-top:0}
+#jb .screen{margin-top:12px;font-size:12.5px;line-height:1.45}
+#jb .screen .warn::before{transform:translateY(-1px)}
+#jb .sub{margin-top:14px;font-size:12.5px;font-weight:600;color:var(--text-2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0;padding:0;list-style:none}
+.chips li{font-size:12px;font-weight:600;line-height:1;padding:6px 9px;border-radius:99px;border:1px solid var(--border-strong);color:var(--text-2)}
+.chips li.have{background:var(--good-bg);border-color:transparent;color:var(--good)}
+.chips li.gap{border-style:dashed}
+.chips + p.mut{margin-top:6px}
+#job-st:not(:empty){margin-top:12px;font-size:12.5px;line-height:1.45;color:var(--text-2)}
+#job-st .ok::before,#job-st .bad::before{transform:translateY(-1px)}
+
+/* Fill report (C7e). */
+#fill-st p + p,#fill-st ul + p,#fill-st details + p{margin-top:8px}
+#fill-st .sub{margin-top:10px;font-size:12.5px;font-weight:600;color:var(--text-2)}
+#fill-st ul.rep{margin:4px 0 0;padding-left:18px;color:var(--text-2);font-size:12.5px}
+#fill-st details{margin-top:8px}
+#fill-st summary{cursor:pointer;font-size:12.5px;font-weight:600;color:var(--text-2)}
+#fill-st:not(:empty){margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--subtle);color:var(--text);font-size:13px}
+
+.open{display:flex;align-items:center;justify-content:center;gap:8px;height:42px;margin-top:20px;border-radius:999px;background:var(--pri);color:var(--on-pri);font-weight:600;text-decoration:none;transition:background .15s}
+.open:hover{background:var(--pri-hover);text-decoration:none}
+.fine{margin-top:12px;text-align:center;font-size:12.5px;color:var(--text-3)}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+
+/* C16b: the extension's own sign-in tab (signin.html). The only place the link and the code are shown. */
+body.signin{padding:0 24px 40px}
+.signin .top{margin:0 -24px 0;padding:0 24px}
+.si{max-width:460px;margin:48px auto 0}
+.si h1{font-size:26px;letter-spacing:-.03em}
+.si>.mut{margin:6px 0 18px;font-size:13.5px}
+.si .fine{margin-top:16px}
+.si-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:18px}
+.si-steps li{display:flex;gap:12px;align-items:flex-start}
+.si-steps .n{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:12px;font-weight:700;border:1.5px solid var(--border-strong);color:var(--text-2)}
+.si-steps li>div{flex:1;min-width:0}
+.si-steps b{display:block;line-height:24px}
+.si-steps .mut{display:block;margin-top:6px}
+.si-open{display:inline-flex;align-items:center;gap:7px;height:34px;margin-top:8px;padding:0 15px;border-radius:999px;background:var(--pri);color:var(--on-pri);font-weight:600;font-size:13px;text-decoration:none}
+.si-open:hover{background:var(--pri-hover)}
+.si-code{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.si-code code{font:600 22px/1 var(--mono);letter-spacing:.08em;padding:11px 14px;border-radius:10px;user-select:all;white-space:nowrap}
+.si-code button{margin:0}
+.si-paste{display:flex;gap:8px;margin-top:8px}
+.si-paste input{margin:0;font:13px var(--mono)}
+.si-paste button{margin:0;flex:none;height:38px}
+.si-wait{display:flex;align-items:center;gap:8px;margin-top:18px;padding-top:14px;border-top:1px solid var(--border);font-size:12.5px;color:var(--text-2)}
+.si-wait .linkish{margin-left:auto}
+.linkish{border:0;background:none;padding:0;height:auto;margin:0;color:var(--link);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.linkish:hover{background:none}
+.spin{width:12px;height:12px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite;display:inline-block;flex:none;color:var(--text-3)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.si-end{display:flex;flex-direction:column;gap:6px}
+.si-end p.ok,.si-end p.bad,.si-end p.warn{align-items:center;margin:0;font-size:14.5px}
+.si-end p.ok{color:var(--good)}.si-end p.bad{color:var(--bad)}.si-end p.warn{color:var(--wait)}
+.si-end p.mut{margin:0}

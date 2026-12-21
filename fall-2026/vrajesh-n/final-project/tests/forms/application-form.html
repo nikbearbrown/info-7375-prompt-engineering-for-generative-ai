@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Fixture application form (imitates Greenhouse and Lever markup; not a real site)</title>
+<style>body{font:14px/1.4 system-ui,sans-serif;max-width:640px;margin:24px auto;color:#222}label{display:block;font-weight:600;margin:12px 0 4px}input,textarea{width:100%;box-sizing:border-box;padding:7px;font:inherit}.field{margin-bottom:6px}button{margin-top:16px;padding:8px 16px}</style></head>
+<body>
+<h1>Software Engineer, New Grad</h1>
+<p>Fixture form for testing <code>proxa-extension/fill.js</code>. Imitates common Greenhouse and Lever field markup. It is not a real job site and sends nothing.</p>
+<form id="application_form" onsubmit="document.body.dataset.submitted = 'yes'; return false">
+  <div class="field"><label for="first_name">First Name *</label><input id="first_name" name="job_application[first_name]" type="text" required></div>
+  <div class="field"><label for="last_name">Last Name *</label><input id="last_name" name="job_application[last_name]" type="text" required></div>
+  <div class="field"><label for="email">Email *</label><input id="email" name="job_application[email]" type="email" required value="typed-by-user@example.com"></div>
+  <div class="field"><label for="phone">Phone</label><input id="phone" name="job_application[phone]" type="tel"></div>
+  <div class="field"><label for="candidate-location">Location (City)</label><input id="candidate-location" type="text"></div>
+  <div class="field"><label for="resume">Resume/CV *</label><input id="resume" name="resume" type="file" required></div>
+  <div class="field"><label for="cover_letter">Cover Letter</label><input id="cover_letter" name="cover_letter" type="file"></div>
+  <div class="field"><label>LinkedIn URL<input name="urls[LinkedIn]" type="text"></label></div>
+  <div class="field"><label>GitHub URL<input name="urls[GitHub]" type="text"></label></div>
+  <div class="field"><label>Portfolio URL<input name="urls[Portfolio]" type="text"></label></div>
+  <div class="field"><label for="org">Current company</label><input id="org" name="org" type="text"></div>
+  <div class="field"><label for="referrer">Referrer email</label><input id="referrer" type="email"></div>
+  <div class="field"><label for="hear">How did you hear about us? *</label><input id="hear" type="text" required></div>
+  <div class="field"><label for="why">Why do you want to work here? *</label><textarea id="why" required></textarea></div>
+  <div class="field"><label>Are you authorized to work in the US? *</label>
+    <label style="font-weight:400"><input type="radio" name="auth" value="yes" required style="width:auto"> Yes</label>
+    <label style="font-weight:400"><input type="radio" name="auth" value="no" style="width:auto"> No</label></div>
+  <button type="submit">Submit application</button>
+</form>
+<script>
+  // Records input events, as a React-controlled field would see them.
+  document.addEventListener('input', e => { e.target.dataset.sawInput = 'yes'; }, true);
+</script>
+</body></html>

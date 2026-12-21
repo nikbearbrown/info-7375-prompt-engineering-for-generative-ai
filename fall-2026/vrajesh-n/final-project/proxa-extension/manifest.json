@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "Proxa",
+  "version": "0.12.6",
+  "description": "Fills job applications with your approved resume, using the model tools on your own computer. You always press Submit.",
+  "minimum_chrome_version": "116",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "permissions": [
+    "storage",
+    "sidePanel",
+    "nativeMessaging",
+    "scripting"
+  ],
+  "optional_host_permissions": [
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "action": {
+    "default_title": "Proxa",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://localhost:8080/app/*",
+        "https://proxafor.me/app/*"
+      ],
+      "js": [
+        "bridge.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuuVVDpw4ZufEkC9dC1HMpnAH7SkPB/6Z+og39bGtB4f/qIYRd7Vr82aq73SxEv06j2epNJo7y919lmb3zuodNC4dfuRCbGPefiIaIU69KI+P7TKz6lVTncOYglqXA1FfR6e9k6pcwfLH0P1wr1WCukItfasS0pLl4KI3e/UegQPIUI/hTH//wNnI5C5JdLHtNeAFe/H5y9GfNoTcsj1smIrE9m7pDRUYJXnnaMVTzlbxl69gcpXsxXVid9FTz1za9FBFiLDhamdgcCtN5yyFpe0OfNadzzIimrYCVLa+64GiCxFx2Aup9SUsf8RVnaScvmrBIkxPtEXdFChTcLeU/wIDAQAB"
+}

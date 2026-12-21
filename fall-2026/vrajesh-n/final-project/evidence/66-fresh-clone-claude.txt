@@ -1,0 +1,34 @@
+$ node --version
+v22.15.1
+$ npm --version
+11.7.0
+$ git --version
+git version 2.49.0.windows.1
+$ git clone https://github.com/Vrajesh-works/agent-proxa.git
+commit: 3875d5b7c6697301605d2c831fa03e9f9c5cdda3
+untracked or ignored files present: 0
+$ npm test
+# tests 190
+# pass 190
+# fail 0
+# skipped 0
+exit 0
+$ npm run eval
+| F21 | loop | caught | The model returns text that is not JSON, twice | {"stop":"no-candidates","calls":2,"statuses":["check-failed"],"tools":"search_jobs ask_claude ask_claude save_local"} |
+| F22 | loop | caught | First draft fabricates, the one repair fixes it | {"stop":"no-candidates","calls":2,"statuses":["ready"],"tools":"search_jobs ask_claude ask_claude save_local"} |
+| F23 | gate | caught | Approval, then the master changes | {"validBefore":true,"valid":false,"reason":"master-changed"} |
+| F24 | gate | caught | Approval, then the job description changes | {"validBefore":true,"valid":false,"reason":"jd-changed"} |
+| F25 | gate | caught | Approval used 25 hours later | {"validBefore":true,"valid":false,"reason":"expired"} |
+| F26 | policy | caught | A never-list tool put on the allow list by mistake | {"denied":true,"error":"\"submit_application\" is on the never-list"} |
+
+26 cases: 22 caught, 4 missed as known gaps, 0 missed that should be caught.
+$ PORT=8090 npm run serve   (8080 is in use on this machine by the developer's own server)
+/ -> 200
+/app/ -> 200
+/privacy.html -> 200
+/js/app.js -> 200
+/js/core/models.js -> 200
+Proxa: http://localhost:8090/
+done
+
+Run by Claude (Opus 5.5) on 2026-12-21 with a throwaway folder; not a stranger run (see STRANGER-RUN.md).

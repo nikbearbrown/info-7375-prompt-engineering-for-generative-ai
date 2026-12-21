@@ -1,0 +1,24 @@
+extension 0.9.0
+PASS Approved column: the approved job not yet applied
+PASS Applied column, newest move first
+PASS Closed column holds the rejected job
+PASS a job never approved is not on the board
+PASS stats: 2 applied this week, 1 interviewing, 0 offers, 1 to follow up
+PASS the job applied 18 days ago is marked Follow up
+PASS moving a card records the stage and its time
+csv: Company,Title,Location,Stage,Last move,Applied,Posting,Notes | Northwind Labs,Backend Engineer,"Boston, MA",applied,2026-12-20,2026-12-20,https://careers.example.com/t:northwind, | Litware,Platform Engineer,"Boston, MA",interviewing,2026-12-19,2026-12-14,https://careers.example.com/t:litware,Phone screen with Sam on Tuesday | Tailspin Toys,Web Developer,"Boston, MA",rejected,2026-12-17,2026-11-15,https://careers.example.com/t:tailspin, | Fabrikam,Full Stack Engineer,"Boston, MA",applied,2026-12-16,2026-12-16,https://careers.example.com/t:fabrikam, | Contoso Data,Software Engineer I,"Boston, MA",applied,2026-12-02,2026-12-02,https://careers.example.com/t:contoso,
+PASS CSV: a header and one row per tracked job
+PASS CSV keeps the notes
+PASS CSV file name
+PASS job page shows the stage history, newest first
+PASS notes are saved on the job
+PASS moving from the job page
+PASS no Tracker card before approval
+PASS after approval the job is on the tracker at Approved
+PASS Fill submitted nothing
+PASS the extension keeps the mark: job id and time only
+PASS the app moved the job to Applied at the mark's time
+PASS the mark was taken and cleared
+PASS the board shows it under Applied
+PASS no console errors
+ALL PASSED

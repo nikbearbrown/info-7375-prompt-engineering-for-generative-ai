@@ -1,0 +1,22 @@
+extension 0.12.6
+PASS the app page reaches the extension (V9)
+PASS the landing page does not (V9)
+PASS handoff staged with the Profile answers
+PASS Apply with autofill opened the job page
+PASS the panel lists the Profile answers Fill may pick (V4)
+PASS the panel says the site can see a filled field before Submit (V4)
+report: Filled 3 fields. No empty resume upload was found. What Proxa filled Left for you Are you legally authorized to work in the US without visa sponsorship? Filled fields are outlined in orange. Check the form, then submit it yourself. On a form with several pages, press Next and click Fill again. After you submit I submitted it: mark as applied
+filled items: What Proxa filledFirst nameEmailWill you now or in the future require visa sponsorship?
+form values: {"fn":"Alex","em":"alex.rivera@example.com","auth":"Select...","sp":"No","sal":"","ln":"","vt":"Select...","ph":"","li":"","gh":"","submitted":false}
+PASS visible contact fields filled
+PASS authorization-without-sponsorship question left for the user (V2)
+PASS the plain sponsorship question answered from the Profile
+PASS hidden salary, off-page last name and aria-hidden veteran fields untouched (V4)
+PASS a transparent box, a zero-size clipped box and a 1-pixel field are untouched (V4)
+PASS the left question is named in the report
+PASS the form was not submitted
+PASS after the master edit the resume is check-failed with its approval dropped (V1)
+PASS Approve is off for it
+PASS the check card shows problems, not Passed
+PASS no page errors
+ALL PASSED

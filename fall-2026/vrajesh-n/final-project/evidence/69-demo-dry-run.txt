@@ -1,0 +1,22 @@
+Run by Claude (Opus 5.5), 2026-12-21T06:15Z: the demo's clicks on the real app, real unpacked extension and the real job boards (no mocks), local test mode with the seeded Replay model.
+ 1 Home, test mode banner: "Test mode. The Replay model is on: answers come from a seeded stand-in, not a real model."  (+0.3 s)
+ 2 Profile, sample resume pasted  (+0.9 s)
+ 3 Master review screen  (+0.5 s)
+ 4 Master confirmed  (+0.6 s)
+ 5 Jobs page before search  (+0.6 s)
+ 6 Jobs searched on the real boards: 3 rows; top: Software Engineer, Data Platform  (+2.1 s)
+   filter controls found: 1
+ 7 Jobs after reading: 22% overlap Intermediate Backend Engineer (Python), AI Platform: Evaluations GitLab · Remo | - overlap Software Engineer, Data Platform Benchling · San Francisco, CA · posted 2d ago 1  (+0.7 s)
+   first row with an overlap score: 0
+ 8 Agent session, resume ready  (+0.6 s)
+   log: Started for Intermediate Backend Engineer (Python), AI Platform: Evaluations at GitLab Dec 21, 1:15 AM Skill overlap 22%: Python, pytest in your master. Ruby, Ruby on Rails, GraphQL, gRPC, GCP, Kubernetes, LLM not in your master, so they stay out of the resume. Dec 21, 1:15 AM Asked the Replay model
+ 9 Agent Log tab  (+0.5 s)
+10 Exact prompt opened  (+0.5 s)
+11 Approved  (+0.6 s)
+   Apply with autofill: enabled; text near it: Your decision Approved Approved Dec 21, 1:15 AM. Valid until Dec 22, 1:15 AM. Approve Refuse Defer Apply with autofill Download PDF Opens the application form. In the Proxa side panel click Fill: it f
+   Apply with autofill opened: https://job-boards.greenhouse.io/gitlab/jobs/8973357002
+12 After Apply with autofill  (+2.3 s)
+   side panel (as a page): Never submits THIS JOB Job on this tab Open a job posting in this window, then read it here. Proxa compares it with your master resume: the skills you have, and the ones it asks for that you do not. No model call. Read this job AUTOFILL Approved resumes Intermediate Backend Engineer (Python), AI Platform: Evaluations GitLab · Approval valid until Dec 22, 1:15 AM Will fill: Alex Rivera · alex.rivera@example.com · (555) 010-0142 · Boston, MA · https://github.com/alexrivera-demo · 2 roles, 2 school
+13 Tracker  (+3.4 s)
+total 14 s of clicking
+no page errors

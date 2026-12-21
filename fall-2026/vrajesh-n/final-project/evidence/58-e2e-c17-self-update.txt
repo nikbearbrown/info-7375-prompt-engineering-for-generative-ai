@@ -1,0 +1,25 @@
+built test programs 0.8.0 and 0.8.1
+PASS the installer of 0.8.0 says it keeps itself up to date
+PASS it installed into LocalAppData\Proxa\Connector
+PASS installing is not a check: nothing asked the releases page yet
+PASS the first start answers at once as 0.8.0: the check does not delay it
+  first answer in 2429 ms
+PASS a hidden copy found 0.8.1, checked it and swapped it in, with no click
+PASS it read latest.json, then that version's own program
+PASS no update file is left half written
+PASS the next start is 0.8.1
+PASS and it does not check again within 6 hours
+PASS the old program it moved aside is removed once nothing runs it
+PASS Profile, Models has no setup or update card: there is nothing to do
+PASS the Models page shows no email
+PASS a later release signed with another key is refused
+PASS without downloading its program, and the installed one is unchanged
+PASS the connector still answers as 0.8.1
+connector log:
+  | 2026-12-21T05:10:17.771Z update 0.8.0: updated to 0.8.1
+  | 2026-12-21T05:10:26.656Z update 0.8.1: refused (The release signature is not valid)
+PASS each outcome is one line in the connector log
+PASS no page errors
+PASS the updated program still uninstalls
+browser keys restored: yes, exactly as before
+ALL PASSED
