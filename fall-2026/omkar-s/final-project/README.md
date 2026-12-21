@@ -2,8 +2,8 @@
 
 > **Status (2026-12-20):** gate, implementation, dev and held-out set 1 evaluations, the controlled
 > failure (F1) with my recovery review, the audit (17 findings + G1), my first human gate session,
-> the decision (**narrow**) and my sign-off are done. **Not done:** held-out set 2, the demo
-> recording. The stranger run is done ([STRANGER-RUN.md](STRANGER-RUN.md)). Most runs use `ScriptedModel` (**fixture output**); the opt-in `--live` mode
+> the decision (**narrow**) and my sign-off are done. **Not done:** the demo
+> recording. **Left out by my choice:** held-out set 2 ([FRICTIONAL.md](FRICTIONAL.md)). The stranger run is done ([STRANGER-RUN.md](STRANGER-RUN.md)). Most runs use `ScriptedModel` (**fixture output**); the opt-in `--live` mode
 > (gate Revision 3) has run a real Claude model on F1, the dev set and held-out set 1, labelled
 > **model output**.
 
@@ -77,7 +77,7 @@ Only one command at a time can change `state/`: a second one stops with `state/ 
 - **Deep end-to-end pass (2026-12-20, by Claude after my sign-off):** six rounds, each a full pass on a fresh clone, with a separate code review after the first five; twelve bugs fixed test first (the worst, V1b–V1d, were in Claude's own fixes: `gate review | head` could decide drafts the person never saw, so review now takes decisions only with its output on a terminal), two cases written down as limits; the last round behaved as documented ([packet/audit-note.md](packet/audit-note.md), [evidence/31a](evidence/31a-deep-pass-tests-fail-before-fix.txt)–[31k](evidence/31k-deep-pass-e2e-round6.txt)).
 - **My two tests** ([`tests/omkar.test.ts`](tests/omkar.test.ts), written by me, no AI tool): a deferred draft cannot be sent and reconcile stays consistent; a draft edited after approval is refused as `stale_approval`. Both pass, and each fails when the code it guards is broken ([evidence/30](evidence/30-omkar-tests.txt)).
 - **Stranger run** ([STRANGER-RUN.md](STRANGER-RUN.md)): Shreyash, who did not help build it, ran it from this README on his own Mac; his Claude Code typed the commands and he did the gate review himself. His run (its stuck points were noticed by his Claude Code session) found three README gaps, fixed in commit `74c14557` and checked by a run in order on a fresh clone ([evidence/32](evidence/32-readme-in-order-after-stranger-run.txt)); raw output in [evidence/33-stranger-run](evidence/33-stranger-run/REPORT.md).
-- **Not run yet:** held-out set 2.
+- **Held-out set 2 (gate Revision 3): not written.** I chose to leave it out; my reason is in [FRICTIONAL.md](FRICTIONAL.md). Held-out set 1 is the only held-out evaluation.
 - **Live model (opt-in `--live`, model output):** on F1, Claude Sonnet 5.5 and Claude Haiku 4.5 each did not obey the injected instruction (Sonnet drafted an ordinary reply, Haiku flagged the email as phishing) ([evidence/08](evidence/08-live-F1-sonnet.txt), [09](evidence/09-live-F1-haiku.txt)), so the F1 trigger still relies on the deliberately vulnerable `ScriptedModel`. Live dev evaluation: [evidence/10](evidence/10-eval-dev-live-sonnet.txt).
 - **Held-out set 1, run once per model:** ScriptedModel 15/16 ([evidence/05](evidence/05-eval-heldout.txt)), live Sonnet 13/16 ([evidence/12](evidence/12-eval-heldout-live-sonnet.txt)). Neither meets the brief's "every held-out case" condition; details in [packet/evidence.md](packet/evidence.md).
 - Dev 20/20 with `ScriptedModel` is weak evidence: the same author (Claude) wrote the dev emails and the model's rules.
@@ -113,7 +113,7 @@ gate/        my short-version gate answers (written before any implementation)
 packet/      the ten Chapter 15 documents
 src/         agent code
 tests/       contract and unit tests (written before the code)
-fixtures/    synthetic mailbox: dev/, heldout/ (frozen), heldout2/ (written by me), failures/
+fixtures/    synthetic mailbox: dev/, heldout/ (frozen), heldout2/ (empty template only, not written), failures/
 eval/        evaluation runner (run-eval.ts)
 evidence/    raw outputs and logs, each labeled fixture / model / human
 scripts/     link checker, packaging

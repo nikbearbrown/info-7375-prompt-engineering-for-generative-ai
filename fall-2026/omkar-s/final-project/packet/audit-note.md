@@ -278,3 +278,4 @@ Written by me on 2026-12-20.
 * Verbs: Ran, observed, reviewed, read.
 * Signed: Omkar Salian, 2026-12-20
 * Added after signing (2026-12-20): I didn't check the fixes that went in after I signed (`evidence/24–29`) honestly wish I'd caught them first so my signature only covers where things were when I signed, not what got patched afterward. Still good with the "narrow" call, though.
+* Added after the stranger run (2026-12-20): Shreyash got through the run, so that old "No stranger has run it yet" line doesn't hold anymore. My signature still only covers where things were when I actually signed, not the fixes that went in after (evidence/24–35). And I'm not counting round 7's W1 as another way around the gate—you'd have to go in and hand-edit state/state.json to pull it off, which is something I already accepted under F5. Doesn't drop me to "defer," so "narrow" still stands.

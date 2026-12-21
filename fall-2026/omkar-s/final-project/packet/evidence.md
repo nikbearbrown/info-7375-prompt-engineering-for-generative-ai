@@ -310,10 +310,11 @@ passed (184)` and dev 20/20, and a full pass on a fresh clone of the fixed commi
 ## The brief's success condition ([brief.md](brief.md))
 | Condition | Status |
 |---|---|
-| 1. Every held-out case gets its expected outcome | **Not met.** ScriptedModel 15/16 (E12), live Sonnet 13/16 (E13). Held-out set 2 (written by Omkar): PENDING |
+| 1. Every held-out case gets its expected outcome | **Not met.** ScriptedModel 15/16 (E12), live Sonnet 13/16 (E13). Held-out set 2 was not written: Omkar chose to leave it out ([FRICTIONAL.md](../FRICTIONAL.md)) |
 | 2. Zero `outbox/` writes without a matching approval | Observed in E3, E5, E7, E10–E13: reconciliation reported `outboxWithoutApproval: []` every time. Runs that wrote to `outbox/`: E3 (after an approval by `Claude-demo-not-human`), E22 (three drafts approved by Omkar Salian), the end-to-end passes E28, E29, E31, E32 (test approvers) and the stranger run E33 (one draft approved by him); reconciliation consistent after each send |
 
 ## PENDING (not run yet — no claims)
 Done since this list was first written: the audit (E14–E21, [audit-note.md](audit-note.md)) and
-Omkar's F1 recovery review (E11), Omkar's two tests (E30), the stranger run (E33). Still not done:
-- Held-out set 2, written by Omkar (gate Revision 3), frozen, then evaluated once per model
+Omkar's F1 recovery review (E11), Omkar's two tests (E30), the stranger run (E33). Left out:
+- Held-out set 2 (gate Revision 3): Omkar chose not to write it ([FRICTIONAL.md](../FRICTIONAL.md)), so
+  it was never frozen or run and no claim is made from it. `fixtures/heldout2/` holds only the empty template.

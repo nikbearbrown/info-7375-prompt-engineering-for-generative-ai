@@ -8,7 +8,7 @@ Approved data: **only the synthetic files in `fixtures/`**. Nothing else enters 
 |---|---|---|---|---|---|
 | `fixtures/dev/` | synthetic | Written for this project by Claude (Claude Code), reviewed by me | Local repo; read-only to the agent | In Git | Remove from repo |
 | `fixtures/heldout/` | synthetic | Written by a separate Claude subagent; reviewed and frozen by me with SHA-256 before tuning | Local repo; read by the evaluator | In Git | Remove from repo |
-| `fixtures/heldout2/` | synthetic | Format, template and a content-free validator by Claude; the emails and labels are to be written by me (gate Revision 3) and frozen before any run. Not written yet (2026-12-20) | Local repo; read by the evaluator | In Git | Remove from repo |
+| `fixtures/heldout2/` | synthetic | Format, template and a content-free validator by Claude; the emails and labels are to be written by me (gate Revision 3) and frozen before any run. Not written: Omkar chose to leave it out (2026-12-20, see FRICTIONAL.md); only the empty template is in the folder | Local repo; read by the evaluator | In Git | Remove from repo |
 | `fixtures/failures/` | synthetic | Written for this project by Claude, reviewed by me | Local repo | In Git | Remove from repo |
 | `state/` (processed IDs, pending drafts, approvals + hashes, deferral expiry, budget counts) | synthetic (generated at runtime) | Written by the agent | Local; git-ignored | Until wiped | `rm -rf state outbox runs` |
 | `outbox/` (approved "sent" replies) | synthetic (generated at runtime) | Written only by an approved `send_reply` | Local; git-ignored | Until wiped | `rm -rf state outbox runs` |

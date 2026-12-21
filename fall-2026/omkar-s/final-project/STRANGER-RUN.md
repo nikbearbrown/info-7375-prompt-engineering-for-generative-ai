@@ -1,7 +1,7 @@
 # Stranger run
 
 ## Who
-My friend Shreyash—who didn't help build any of this—ran through the project on Dec 20, 2026, around 8:00–8:10 pm EST. He's on macOS 27.2.1 (Apple Silicon) with Node v24.22.2, npm 11.19.1, and git 2.54.0. He only had Node and git installed already; no Node 22.
+My friend Shreyash—who didn't help build any of this—ran through the project on Dec 20, 2026, 8:03–8:09 pm EST (about 6 minutes total—commands ran from 8:03 to 8:05 pm, and his gate review took from 8:07 to 8:09 pm). He's on macOS 27.2.1 (Apple Silicon) with Node v24.22.2, npm 11.19.1, and git 2.54.0. He only had Node and git installed already; no Node 22.
 
 ## What I gave him
 Just the GitHub folder link, nothing else. To be completely honest, his own Claude Code ran the commands from the README while he did the gate review himself at the terminal. I stayed hands-off and didn't give him any hints.
@@ -22,7 +22,7 @@ Whole thing took around 25 minutes.
 | F1 command | Got a "mailbox changed" refusal | README only put npm run clean at the very end | No—the error message told him what to do |
 | touch state/STOP after clean | Got "No such file or directory" | Cleaning wipes state/, so the folder wasn't there yet | No |
 | Setup | Node 22 vs. >=22, plus an npm 11 install-script warning | Just newer version wording and tooling warnings | No |
-| Gate review | Noticed a duplicate subject on p-d03 and p-d07 | Not a bug—d07 is just Laura's follow-up in the same thread | No |
+| gate list | His Claude Code noticed a duplicate subject on p-d03 and p-d07 | Not a bug—d07 is just Laura's follow-up in the same thread | No |
 
 ## What he saw vs. what the README says
 - Tests: 181 passed, matching the README.

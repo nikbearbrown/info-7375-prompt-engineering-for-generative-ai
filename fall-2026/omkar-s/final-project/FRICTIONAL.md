@@ -334,4 +334,9 @@ three audit predictions before any review; run the held-out evaluation once.
   round of review then found two more bugs (extra draft fields reaching `outbox/`, the eval not resuming
   after a token-budget stop), fixed test first (`evidence/34`).
 
+- Me: 2026-12-20: Skipped held-out set 2. Between getting the audit packet cleaned up, fixing the tests, and fitting in the stranger run, I'd rather just leave it out than throw together a rushed second mailbox.
+- Me: Honestly, the stranger run went better than I expected. Even with his Claude Code driving the commands, everything held up for someone walking in cold—the only snags were README order things (npm run clean before F1, mkdir -p state before STOP).
+- Me: Still bugs me a little that fixes went in after I signed (evidence/24–35) because I like reading everything before putting my name on it. Even so, I'm good with the "narrow" call.
+- Me: Fine with my username staying in the GitHub history. It's my repo and my audit trail, no real reason to wipe it.
+
 **Next step:** demo recording, then the final push and the Canvas zip.
