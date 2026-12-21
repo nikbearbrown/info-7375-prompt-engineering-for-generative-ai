@@ -23,7 +23,7 @@ import { closeBrowser } from '../adapters/browser-common';
 import { assertSecretFileSafe } from '../adapters/secure-file';
 import { RandomIds, checkRunConfig, executeRun } from '../run';
 import type { Clock } from '../types';
-import { runThenClose, summaryLine } from './finish';
+import { reportRun, runThenClose } from './finish';
 
 const clock: Clock = { now: () => new Date() };
 
@@ -94,7 +94,8 @@ const ports = composeRealPorts({
     installationId: env['A11YPROOF_GITHUB_INSTALLATION_ID']!,
     privateKeyPem: readFileSync(keyFile, 'utf8'),
   },
-  agent: new ClaudeAgent({ client: new Anthropic() as never, ids, ...(a.model ? { model: a.model } : {}) }),
+  // One act may take several model turns after one budget check: once they have spent the reserve, no further turn starts (CONTRACT 5.1).
+  agent: new ClaudeAgent({ client: new Anthropic() as never, ids, maxUsdMicrosPerCall: config.budget.reserveUsdMicrosPerModelCall, ...(a.model ? { model: a.model } : {}) }),
   gate: new RemoteHumanGate({
     gateUrl: a['gate-url']!,
     submitToken: env['A11YPROOF_GATE_SUBMIT_TOKEN']!,
@@ -107,6 +108,8 @@ const ports = composeRealPorts({
 });
 
 // The scanner's shared browser would otherwise keep this process alive after the run ends, also after an error.
-const result = await runThenClose(() => executeRun(ports, config), closeBrowser, (m) => console.error(m));
-console.log(`\n${summaryLine(result)}`);
-if (result.pullRequest) console.log(`pull request: ${result.pullRequest.url}`);
+// A run that throws (a model API 401, a bug) is reported in one line with exit status 1, not as a stack trace.
+process.exitCode = await reportRun(runThenClose(() => executeRun(ports, config), closeBrowser, (m) => console.error(m)), console, [
+  env['ANTHROPIC_API_KEY'],
+  env['A11YPROOF_GATE_SUBMIT_TOKEN'],
+]);

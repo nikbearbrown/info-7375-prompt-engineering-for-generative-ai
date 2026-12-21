@@ -30,7 +30,12 @@ export function resolveSitePath(root: string, pathname: string): string | null {
     if (!full.startsWith(real + sep)) continue;
     try {
       const st = lstatSync(full);
-      if (st.isFile() && !st.isSymbolicLink()) return full;
+      if (!st.isFile() || st.isSymbolicLink()) continue;
+      // lstat sees only the last component: a committed directory symlink (site/link -> /elsewhere) still leads out.
+      // Serve the resolved path itself, so what was checked is what is read.
+      const resolved = realpathSync(full);
+      const inside = resolved.startsWith(real + sep) ? resolved.slice(real.length + 1).split(sep) : null;
+      if (inside && !inside.some((s) => s.toLowerCase() === '.git')) return resolved;
     } catch {
       /* try the next candidate */
     }

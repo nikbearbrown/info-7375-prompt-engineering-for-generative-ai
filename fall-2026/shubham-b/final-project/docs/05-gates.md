@@ -1,18 +1,18 @@
 # 05 · Gates
 
-> **State: drafted by Claude Code from [CONTRACT.md](CONTRACT.md) section 6, ADR-0003, ADR-0009, ADR-0010 and ADR-0011, on 2026-12-18.** Every row below was tested with fakes and a local gate server. **No real approval has been made by a real person through this gate**: no run has reached it outside the tests.
+> **State: drafted by Claude Code from [CONTRACT.md](CONTRACT.md) section 6, ADR-0003, ADR-0009, ADR-0010 and ADR-0011, on 2026-12-18.** Every row below was tested with fakes and a local gate server. **No real approval has been made by a real person through this gate**: no run has reached it outside the tests. (As written on 2026-12-18. On 2026-12-20 three real-model runs reached the fixed gate and I made a signed decision in each: two refusals (`run_b916442092dd`, `run_da85439dbfcc`) and one approval (`run_ece612c152a2`), after which the GitHub App opened pull request #1 into a fixture branch of the private throwaway repository. An earlier run, `run_00707753f5c2`, reached the gate before the ADR-0022 fix; my Refuse was rejected and nothing was recorded. See [07-evidence.md](07-evidence.md#the-human-gate-experiments-2026-12-20-one-refusal-one-approval). No real deferral has been made.)
 
 ## Gate 1: approve, refuse or defer the exact diff (before any pull request)
 
 | | |
 |---|---|
-| Who decides | the approver, fixed by the gate's configuration (`approverId`), never taken from a request. In this project: the author. |
+| Who decides | the approver, fixed by the gate's configuration (`approverId`), never taken from a request. In this project: me. |
 | What the approver sees | the **exact diff** and its SHA-256, the violations fixed, how many remain, before and after screenshots with their SHA-256, the layout diff images, the re-scan ids, what was **not** verified, and the budget used ([CONTRACT.md](CONTRACT.md) 6 and 6.4; `src/gate/render.ts`) |
 | What the approval is bound to | the run, repository, head and base branch, the diff hash, the decision time, an expiry and a single-use nonce, signed with Ed25519 over a fixed-order array ([CONTRACT.md](CONTRACT.md) 6.1). Change one line of the diff and the approval no longer counts. It does **not** bind the screenshots; the gate therefore refuses `approve` unless a before and an after screenshot are present and match their recorded hashes |
 | Who holds the key | the gate process only. The agent holds public keys and cannot sign; its submit token cannot decide |
 | Evidence required to approve | at least one verified before screenshot and one after screenshot |
 | What it can authorise | one push to `a11yproof/<runId>` and one pull request into the base branch. Not a merge. Never anything else |
-| Effects and rollback limits | a pull request exists on the target repository until someone closes it; the pushed branch stays until someone deletes it. The agent cannot close or delete either. A maintainer's merge is a separate human act, backed by branch protection on the base branch (which the repository owner must set up; **not set up**) |
+| Effects and rollback limits | a pull request exists on the target repository until someone closes it; the pushed branch stays until someone deletes it. The agent cannot close or delete either. A maintainer's merge is a separate human act, backed by branch protection on the base branch (which the repository owner must set up; **not set up**). (As written on 2026-12-18. On 2026-12-20, before the real-model runs, a push to `main` of the private throwaway repository with the GitHub App's token was refused by a repository ruleset requiring changes through a pull request. That is a repository ruleset, not evidence that classic branch protection was configured. No other write to `main` was attempted. The evidence is kept outside this repository.) |
 | Expiry | 10 minutes by default, 60 at most. An approval used after its expiry is refused |
 | While review is pending | nothing leaves the sandbox. A timeout, an unreachable gate and a refused package all reach the loop as `timeout`, which is never an approval |
 | Replay | a nonce opens at most one pull request; the opener marks it used only after the pull request exists |

@@ -127,6 +127,40 @@ describe.skipIf(!BROWSER_TESTS)('Playwright adapters (local fixtures only)', () 
     expect(after.layout.horizontalOverflowIntroduced).toBe(true);
   });
 
+  // A-4 (2026-12-20): a whole-page rule (html-has-lang, document-title) names html or body. Their box is the page's
+  // content, so masking it hid layout changes inside the content; only the area outside it was compared.
+  it.each([[['html']], [['body']], [['html > body']]])('does not mask a whole-page target %j: a layout change is still measured (A-4)', async (target) => {
+    const { live, store, sandbox, editor } = await world();
+    const url = `${live.origin}/index.html`;
+    const baseline = await new PlaywrightScanner(store).scan({ url, viewport: DESKTOP, wcagTags: tags }, allowAll(live.origin));
+    const applied = await editor.apply({
+      sandboxId: 'sbx_1', branch: sandbox.branch, summary: 'lang plus a layout break',
+      edits: [
+        { path: 'index.html', find: '<html lang="en">', replace: '<html lang="en-US">' },
+        { path: 'index.html', find: '<p>Hello</p>', replace: '<div style="height:200px;background:#000"></div><p>Hello</p>' },
+      ],
+    });
+    const after = await new PlaywrightRescanner(sandbox, store).rescan({
+      sandboxId: 'sbx_1', branch: sandbox.branch, commit: applied.commit, pageUrl: url, viewport: DESKTOP, wcagTags: tags,
+      baselineScreenshot: baseline.screenshot, changedTargets: [target],
+    });
+    expect(after.layout.diffRatioOutsideChanged).toBeGreaterThan(0.005); // the default maxLayoutDiffRatio
+  });
+
+  it('a whole-page target whose fix changes nothing visible stays under the layout threshold (A-4)', async () => {
+    const { live, store, sandbox, editor } = await world();
+    const url = `${live.origin}/index.html`;
+    const baseline = await new PlaywrightScanner(store).scan({ url, viewport: DESKTOP, wcagTags: tags }, allowAll(live.origin));
+    const applied = await editor.apply({ sandboxId: 'sbx_1', branch: sandbox.branch, summary: 'title', edits: [{ path: 'index.html', find: '<title>Acme</title>', replace: '<title>Acme home</title>' }] });
+    const after = await new PlaywrightRescanner(sandbox, store).rescan({
+      sandboxId: 'sbx_1', branch: sandbox.branch, commit: applied.commit, pageUrl: url, viewport: DESKTOP, wcagTags: tags,
+      baselineScreenshot: baseline.screenshot, changedTargets: [['html']],
+    });
+    // Unmasked, this fixture measures 0.0015625 with no visible edit: exactly the 40x40 logo, blank in the baseline and drawn
+    // in the re-scan, because allowAll() has no allowsRequest and the baseline scan refuses the logo. Well under 0.005.
+    expect(after.layout.diffRatioOutsideChanged).toBeLessThan(0.005);
+  });
+
   it('refuses to re-scan a commit the sandbox is not at', async () => {
     const { live, store, sandbox } = await world();
     const baseline = await new PlaywrightScanner(store).scan({ url: `${live.origin}/index.html`, viewport: DESKTOP, wcagTags: tags }, allowAll(live.origin));

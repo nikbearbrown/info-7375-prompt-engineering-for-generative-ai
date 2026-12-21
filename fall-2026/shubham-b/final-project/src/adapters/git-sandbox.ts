@@ -33,7 +33,7 @@ const SAFE_GIT = [
 const MAX_READ_BYTES = 200_000;
 
 /** The diff flags. One definition, so the editor and the PR opener produce byte-identical diffs. */
-export const DIFF_FLAGS = ['--no-color', '--no-ext-diff', '--no-textconv', '--no-renames', '--src-prefix=a/', '--dst-prefix=b/'] as const;
+export const DIFF_FLAGS = ['--text', '--no-color', '--no-ext-diff', '--no-textconv', '--no-renames', '--src-prefix=a/', '--dst-prefix=b/'] as const;
 
 /** The diff of a commit against the base commit, exactly as the editor produces it. */
 export function diffAgainstBase(dir: string, baseCommit: string, commit: string): Promise<string> {

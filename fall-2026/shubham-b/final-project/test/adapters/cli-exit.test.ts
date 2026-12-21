@@ -24,7 +24,9 @@ function child(body: string) {
     file,
     [
       `const { launchBrowser, closeBrowser } = await import(${src('src/adapters/browser-common.ts')});`,
-      `const { runThenClose } = await import(${src('src/cli/finish.ts')});`,
+      `const { reportRun, runThenClose } = await import(${src('src/cli/finish.ts')});`,
+      // the SDK's ESM entry, the one finish.ts resolves to, so instanceof sees the same class
+      `const { AuthenticationError } = await import(${src('node_modules/@anthropic-ai/sdk/index.mjs')});`,
       `setTimeout(() => { console.log('STILL ALIVE'); closeBrowser().finally(() => process.exit(7)); }, 4000).unref();`,
       `await launchBrowser({});`,
       `console.log('browser launched');`,
@@ -58,6 +60,24 @@ describe.skipIf(!BROWSER_TESTS)('the entry point exits when the run ends', () =>
     expect(r.stdout).not.toContain('STILL ALIVE');
     expect(r.status).toBe(1);
     expect(r.stderr).toContain('run failed on purpose');
+    expect(r.stderr).not.toContain('could not close the browser');
+  });
+
+  // Stranger run, 2026-12-20: an Anthropic 401 ended in an uncaught stack trace. The entry point now reports it
+  // through reportRun, as here: one line, exit status 1, browser closed, no watchdog needed.
+  it('a run that throws an Anthropic 401: one line on stderr, no stack trace, no key, exit status 1, browser closed', () => {
+    const r = child(
+      [
+        `const key = 'sk-ant-api03-SENTINEL';`,
+        `const e = new AuthenticationError(401, { type: 'error', error: { type: 'authentication_error', message: 'invalid x-api-key' } }, undefined, new Headers({ 'x-api-key': key }));`,
+        `process.exitCode = await reportRun(runThenClose(async () => { throw e; }, closeBrowser, (m) => console.error(m)), console, [key]);`,
+      ].join('\n'),
+    );
+    expect(r.stdout).not.toContain('STILL ALIVE');
+    expect(r.status).toBe(1);
+    expect(r.stderr).toContain('run failed: the model API refused the credentials (HTTP 401, authentication_error)');
+    expect(r.stderr).not.toMatch(/^\s+at /m);
+    expect(r.stderr).not.toContain('SENTINEL');
     expect(r.stderr).not.toContain('could not close the browser');
   });
 });

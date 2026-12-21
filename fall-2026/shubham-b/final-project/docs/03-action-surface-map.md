@@ -1,6 +1,6 @@
 # 03 · Action-surface map
 
-> **State: drafted by Claude Code from the source on 2026-12-18 (code inspection; each row names the test that exercises it). The author must check it against the code.** Capability (what a part *can* do) is kept apart from authority (what it needs before it *may*). External or hard-to-undo effects are marked **EXTERNAL**.
+> **State: drafted by Claude Code from the source on 2026-12-18 (code inspection; each row names the test that exercises it). The author, as project owner, is responsible for checking it against the code.** Capability (what a part *can* do) is kept apart from authority (what it needs before it *may*). External or hard-to-undo effects are marked **EXTERNAL**.
 
 ## The four tools and the model
 
