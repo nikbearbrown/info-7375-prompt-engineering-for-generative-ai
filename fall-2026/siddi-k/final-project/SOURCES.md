@@ -17,6 +17,11 @@ Siddi's decisions are saved in [DECISIONS.md](DECISIONS.md).
 For D9–D23, Siddi's standing statement of 2026-12-17, 20:18:42 ET applies. Each decision's provenance line in
 DECISIONS.md says whether it was typed or pasted.
 
+In [FRICTIONAL.md](FRICTIONAL.md "expects: AI assistance: ChatGPT helped me"), sent on 2026-12-20 at 18:44 ET,
+Siddi describes the same help (verbatim):
+
+> AI assistance: ChatGPT helped me initially with D1 where it helped me draft some answers, however those answers were included with my words, I needed AI assitance to draft it in a neat, concise way, so whenever I was checking with claude code I only used chatgpt to help me frame the message I intended to send.
+
 ChatGPT, and the assistant Siddi mentions for D7–D8, were used by Siddi
 outside this repository and this Claude Code session. Neither is part of the
 agent, and nothing in this folder calls either one.

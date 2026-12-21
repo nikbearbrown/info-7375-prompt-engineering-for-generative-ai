@@ -354,3 +354,5 @@ Full record: [CONTROLLED-FAILURE.md](../CONTROLLED-FAILURE.md "expects: ## 4. Wh
 
 The evaluation results are in [evidence/evalset/](../evidence/evalset/). The issue log is
 [evidence/implementation/ISSUES.md](../evidence/implementation/ISSUES.md "expects: before any implementation").
+
+Next: [transfer-reflection.md](transfer-reflection.md "expects: # transfer-reflection").

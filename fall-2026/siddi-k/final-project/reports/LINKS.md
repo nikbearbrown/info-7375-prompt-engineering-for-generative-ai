@@ -47,6 +47,7 @@ Documents: 19 (packet/action-surface-map.md, packet/artifact.md, packet/audit-no
 | packet/audit-note.md | R3-claude-judge-stripe-8144196.json | `../evidence/controlled-failure/R3-claude-judge-stripe-8144196.json` | OK | target contains the expected text |
 | packet/audit-note.md | evidence/evalset/ | `../evidence/evalset/` | OK | folder exists |
 | packet/audit-note.md | evidence/implementation/ISSUES.md | `../evidence/implementation/ISSUES.md` | OK | target contains the expected text |
+| packet/audit-note.md | transfer-reflection.md | `transfer-reflection.md` | OK | target contains the expected text |
 | packet/brief.md | DECISIONS.md D1 | `../DECISIONS.md` | OK | target contains the expected text |
 | packet/brief.md | persona | `../data/persona_resume.json` | OK | target contains the expected text |
 | packet/brief.md | DECISIONS.md D25 | `../DECISIONS.md` | OK | target contains the expected text |
@@ -128,6 +129,24 @@ Documents: 19 (packet/action-surface-map.md, packet/artifact.md, packet/audit-no
 | README.md | transfer-reflection.md | `packet/transfer-reflection.md` | OK | target contains the expected text |
 | README.md | STRANGER-RUN.md | `STRANGER-RUN.md` | OK | target contains the expected text |
 | README.md | FRICTIONAL.md | `FRICTIONAL.md` | OK | target contains the expected text |
+| README.md | brief | `packet/brief.md` | OK | target contains the expected text |
+| README.md | data-boundary | `packet/data-boundary.md` | OK | target contains the expected text |
+| README.md | action-surface map | `packet/action-surface-map.md` | OK | target contains the expected text |
+| README.md | plan | `packet/plan.md` | OK | target contains the expected text |
+| README.md | gates | `packet/gates.md` | OK | target contains the expected text |
+| README.md | premortem | `packet/premortem.md` | OK | target contains the expected text |
+| README.md | evidence | `packet/evidence.md` | OK | target contains the expected text |
+| README.md | artifact | `packet/artifact.md` | OK | target contains the expected text |
+| README.md | audit-note | `packet/audit-note.md` | OK | target contains the expected text |
+| README.md | transfer-reflection | `packet/transfer-reflection.md` | OK | target contains the expected text |
+| README.md | CONTRACT.md | `CONTRACT.md` | OK | target contains the expected text |
+| README.md | DECISIONS.md | `DECISIONS.md` | OK | target contains the expected text |
+| README.md | CONTROLLED-FAILURE.md | `CONTROLLED-FAILURE.md` | OK | target contains the expected text |
+| README.md | STRANGER-RUN.md | `STRANGER-RUN.md` | OK | target contains the expected text |
+| README.md | SOURCES.md | `SOURCES.md` | OK | target contains the expected text |
+| README.md | FRICTIONAL.md | `FRICTIONAL.md` | OK | target contains the expected text |
+| README.md | eval/README.md | `eval/README.md` | OK | target contains the expected text |
+| README.md | ISSUES.md | `evidence/implementation/ISSUES.md` | OK | target contains the expected text |
 | README.md | config/budgets.json | `config/budgets.json` | OK | target contains the expected text |
 | README.md | js4/policy.py | `js4/policy.py` | OK | target contains the expected text |
 | README.md | js5/gate.py | `js5/gate.py` | OK | target contains the expected text |
@@ -155,9 +174,10 @@ Documents: 19 (packet/action-surface-map.md, packet/artifact.md, packet/audit-no
 | CONTRACT.md | eval/README.md | `eval/README.md` | EXISTS | target exists |
 | CONTRACT.md | eval/README.md | `eval/README.md` | EXISTS | target exists |
 | SOURCES.md | DECISIONS.md | `DECISIONS.md` | EXISTS | target exists |
+| SOURCES.md | FRICTIONAL.md | `FRICTIONAL.md` | OK | target contains the expected text |
 | SOURCES.md | CONTRACT.md | `CONTRACT.md` | EXISTS | target exists |
 | SOURCES.md | DECISIONS.md | `DECISIONS.md` | OK | target contains the expected text |
 | eval/README.md | DECISIONS.md | `../DECISIONS.md` | EXISTS | target exists |
 | evidence/controlled-failure/README.md | CONTROLLED-FAILURE.md | `../../CONTROLLED-FAILURE.md` | EXISTS | target exists |
 
-Totals: EXISTS 13, OK 140
+Totals: EXISTS 13, OK 160

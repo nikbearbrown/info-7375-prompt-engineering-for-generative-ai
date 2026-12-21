@@ -38,6 +38,47 @@ recording and has not opened the link. To check a downloaded copy:
 The brief asks for five minutes or less; this recording is 6:34. Siddi (D27, 2026-12-20 15:58 ET): "I've already
 discussed the duration with my instructor, so I'm keeping the current recording."
 
+## What's in this folder
+
+**The ten-document packet**, in its evidence order, each linking to the next:
+[brief](packet/brief.md "expects: # brief") ·
+[data-boundary](packet/data-boundary.md "expects: # data-boundary") ·
+[action-surface map](packet/action-surface-map.md "expects: # action-surface map") ·
+[plan](packet/plan.md "expects: # plan") ·
+[gates](packet/gates.md "expects: # gates") ·
+[premortem](packet/premortem.md "expects: # premortem") ·
+[evidence](packet/evidence.md "expects: # evidence") ·
+[artifact](packet/artifact.md "expects: # artifact") ·
+[audit-note](packet/audit-note.md "expects: # Audit note") ·
+[transfer-reflection](packet/transfer-reflection.md "expects: # transfer-reflection").
+
+**The records**
+
+| File | What it holds |
+|---|---|
+| [CONTRACT.md](CONTRACT.md "expects: # The contract and its tests (written before implementation)") | the contract from Siddi's D3–D8, written before the implementation, and an inventory of every test |
+| [DECISIONS.md](DECISIONS.md "expects: # Siddi's decisions") | Siddi's decisions D1–D28, verbatim, each with its time |
+| [CONTROLLED-FAILURE.md](CONTROLLED-FAILURE.md "expects: # Controlled failure") | the predicted failure, the trigger, the independent check that caught it, and the recovery |
+| [STRANGER-RUN.md](STRANGER-RUN.md "expects: # STRANGER-RUN") | the stranger run, Siddi's own clean-clone test, and Claude's pre-release checks, kept apart |
+| [SOURCES.md](SOURCES.md "expects: # Sources and AI assistance") | what was used, who wrote what, Claude's part, licences |
+| [FRICTIONAL.md](FRICTIONAL.md "expects: Why I changed my mind about the same job") | Siddi's log |
+
+**The code and its evidence**
+
+| Folder | What is in it |
+|---|---|
+| `js4/` | the watch run (S0–S9), the permission policy, memory and the versioned store |
+| `js5/` | the gate: proposal, signing, checks, release, reconsidering deferred postings, earlier decisions, evaluation |
+| `check/` | the independent check |
+| `tests/` | the contract tests, the JS5 baseline, and the tests added for each fix |
+| `tools/` | `review_sheet.py`, which lays a proposal's claims beside their saved sources for review |
+| `config/`, `prompts/`, `data/` | budgets, filter, gate and board settings; the judge prompt; the persona and collections |
+| `eval/` | the frozen development and held-out sets ([eval/README.md](eval/README.md "expects: # Evaluation sets")) |
+| `runs/`, `state/`, `notes/` | each run's evidence; memory and notes with their versions |
+| `evidence/` | approvals, the controlled failure, the review, the evaluations, and the implementation log ([ISSUES.md](evidence/implementation/ISSUES.md "expects: # Implementation record")) |
+| `inherited/` | JS3–JS5 records the code cites, copied with provenance |
+| `reports/` | the generated link and claim reports |
+
 ## Where each agentic part lives
 
 | Part the brief asks for | Where |
