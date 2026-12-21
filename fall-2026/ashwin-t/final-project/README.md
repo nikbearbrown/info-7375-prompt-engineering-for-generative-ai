@@ -10,12 +10,17 @@ is refused and a fresh approval is required.
 
 The packet is in **[packet/](packet/README.md)** -- **all ten documents written and complete.**
 The four judgements that were Ashwin's to make were made on 2026-12-19: the brief's framing, the
-premortem's reasoning, the Gap Account sign-off and the transfer decision (**NARROW**). What is
+premortem's reasoning, the Gap Account sign-off and the transfer decision (**NARROW**).
+
 **The stranger run happened on 2026-12-20** -- Pavithra Prasad ran this project from this README
 on her own Mac, and four of her findings changed the repository, including a test that stopped and
 waited for a human. [STRANGER-RUN.md](STRANGER-RUN.md) section 4 is her account and section 5 is
-what changed. What is still open is the recording, its six values and the push --
-[docs/SUBMISSION-CHECKLIST.md](docs/SUBMISSION-CHECKLIST.md) tracks them. The recording (R8) was made on 2026-12-20; what is left is the link in [docs/RECORDING.md](docs/RECORDING.md) and the push (R10).
+what changed.
+
+**The recording was made on 2026-12-20** -- 3:21, narrated by Ashwin -- and all six of its values,
+the link included, are final in [docs/RECORDING.md](docs/RECORDING.md). The project is **pushed**;
+the commit it was submitted at is named in the Canvas text. What is still open is the Canvas
+upload itself, and [docs/SUBMISSION-CHECKLIST.md](docs/SUBMISSION-CHECKLIST.md) tracks it.
 
 ---
 
@@ -481,10 +486,11 @@ directory.
   the quoted historical text below, which is why it is written down here rather than done
   quietly. `§` and `·` are kept: they are Latin-1 and they did not box.
 - What is still open is listed in [docs/SUBMISSION-CHECKLIST.md](docs/SUBMISSION-CHECKLIST.md):
-  **the recording link** in [docs/RECORDING.md](docs/RECORDING.md), and the push and Canvas upload
-  (R10). The recording itself (R8) was made on 2026-12-20 -- 3:21, narrated by Ashwin -- and the
-  other five of R7's six values are measured from it and filled in. The stranger run (R9) was
-  performed on 2026-12-20 and is written up in [STRANGER-RUN.md](STRANGER-RUN.md) §4 and §5.
+  **the Canvas upload (R10)**, and nothing else. The recording (R8) was made on 2026-12-20 -- 3:21,
+  narrated by Ashwin -- and all six of R7's values, the link included, are filled in and were
+  checked against the file on disk by `scripts/package_canvas.py`. The stranger run (R9) was
+  performed on 2026-12-20 and is written up in [STRANGER-RUN.md](STRANGER-RUN.md) §4 and §5. The
+  project was pushed on 2026-12-20.
 
 > **Preserved, because an honesty section that quietly rewrites itself is worth less than one that
 > does not.** Until 2026-12-19 the three bullets above read:

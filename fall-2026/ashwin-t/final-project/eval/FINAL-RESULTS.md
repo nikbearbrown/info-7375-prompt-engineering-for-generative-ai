@@ -67,7 +67,7 @@ runs failed in four different ways and only some of them were judged by a person
 | produced no parseable diagnosis at all | 2 | code | `no_answer` |
 | | **14** | | |
 
-So: **a person judged five held-out diagnoses and none was right.** Four more were counted wrong
+So: **a person judged five held-out diagnoses and none was right.** Five more were counted wrong
 mechanically — two for answering confidently where the evidence cannot support any answer, three
 for abstaining where it can — and two produced nothing. Two runs got it right by abstaining when
 abstention was correct, and those are not failures.
@@ -222,7 +222,7 @@ Citation validity is **35 of 35 Claim records**, which is 92 of 92 individual re
 everything the agent cited was really there. Claim support is **2 of 11** on held-out — what it
 cited rarely established what it said, and eight of the nine failures were the same rule, R5.
 Diagnosis accuracy is **0 of 14** on held-out, of which five were substantive answers a person
-judged wrong, four were counted wrong mechanically, two produced nothing, and two were correct
+judged wrong, five were counted wrong mechanically, two produced nothing, and two were correct
 abstentions. In experiment B the baseline ended one ahead on each split — **one discordant
 scenario each time, exact McNemar p = 1.00**, which establishes nothing except that the tools,
 the citation checking and the loop bought no visible advantage on a sample of 11 and 7.

@@ -119,9 +119,10 @@ held-out totals (108/102 reported against 42/41 actual). The frozen originals ar
 complete and reported with its failures. The demonstration is not: no recording exists... the
 honest reading is roughly half of the 15.")* The recording was made on 2026-12-20, runs 3:21
 against a 5:00 ceiling, and its filename, byte count and SHA-256 are in
-[`RECORDING.md`](RECORDING.md). **One thing is still outstanding and it is not the recording: the
-link.** Until a `https://` URL is in that table, `scripts/package_canvas.py` refuses to build, and
-the GitHub-posting criterion separately scores *"the recording's link, filename, and checksum."*
+[`RECORDING.md`](RECORDING.md). **The link landed later the same day, so all six values are
+final.** `scripts/package_canvas.py` parses that table, compares every cell to the file on disk,
+and has built the Canvas ZIP from it -- which is the check the GitHub-posting criterion scores
+when it asks for *"the recording's link, filename, and checksum."*
 
 ---
 
@@ -138,7 +139,7 @@ answered.
 | friction and response, not invented (part of 8) | same | ✅ the friction is dated and reproducible; nothing invented |
 | human and AI contributions (5) | *What I took from Claude, and what I did not* + [`SOURCES.md`](../SOURCES.md) | ✅ written 2026-12-19 in Ashwin's words, six decisions with commits beside them |
 | learning and uncertainty (part of 8) | *What I would do differently*, plus *What is still unresolved, as of 2026-12-19* | ✅ seven changes, each matched to done / retrofitted / not started |
-| traceable to commits, prompts, tests (4) | dated entries; **21 commit hashes checked against `git log`**, each one named beside the claim it supports; the directory's full history is `git log --oneline -- fall-2026/ashwin-t/final-project` — over eighty commits on 2026-12-20, and the total is deliberately not pinned in prose because it moves with every commit | ✅ |
+| traceable to commits, prompts, tests (4) | dated entries; **27 commit hashes checked against `git log`** on 2026-12-20, all of which resolve (the five remaining hex strings are fingerprints, labelled as such), each one named beside the claim it supports; the directory's full history is `git log --oneline -- fall-2026/ashwin-t/final-project` — over eighty commits on 2026-12-20, and the total is deliberately not pinned in prose because it moves with every commit | ✅ |
 
 **Claude did not write the two reflective sections.** An earlier attempt to draft first-person
 entries in Ashwin's voice was blocked, correctly, and is recorded in `SOURCES.md`. What Claude
@@ -190,8 +191,8 @@ where this project stands:
 
 | What reviewers compare | Where it is strong | Where it is weak |
 |---|---|---|
-| specificity and contribution | **24** numbered contract changes, each with the rejected alternative | — |
-| execution and evidence | **1,008** tests, a live 7B model, a human scoring pass, a freeze that verifies, **a held-out run after that freeze with the failed first attempt preserved** | n = 11 dev + 7 held-out, no variance, single rater |
+| specificity and contribution | **28** numbered contract changes, C-001 to C-028 (this row read **24** until 2026-12-20), each with the rejected alternative | — |
+| execution and evidence | **1,051** tests (this row read **1,008** until 2026-12-20), a live 7B model, a human scoring pass, a freeze that verifies, **a held-out run after that freeze with the failed first attempt preserved** | n = 11 dev + 7 held-out, no variance, single rater |
 | understanding and judgment | the three numbers never merged; the citation ladder | the agent's diagnosis accuracy is low and is reported as such |
 | refinement and communication | ten linked documents, 0 broken links, a console, and a 3:21 recording that ends on the result rather than softening it | ✅ |
 | honesty about verification | the withdrawn latency claim, the preserved failed attempt, the corrected audit note | — |
@@ -285,10 +286,10 @@ vaguer than the thing it tracks is the same failure as a packet index that under
 | ~~R4~~ | **Ship / narrow / defer / stop** | [`packet/transfer-reflection.md`](../packet/transfer-reflection.md) §3, plus §4 and §5 | ✅ **NARROW**, decided 2026-12-19. Retained for supervised investigation, evidence verification and proposal review in controlled environments; autonomous remediation and production decision-making excluded. Reasons, five conditions that would change it, and §4 and §5 all in his words. Every number in the decision is checked against the repository beside it |
 | ~~R5~~ | **The two Frictional reflections** | [`FRICTIONAL.md`](../FRICTIONAL.md) — *What I took from Claude, and what I did not*, and *What I would do differently* | ✅ **Both written 2026-12-19 in his words.** Six accept/modify/reject decisions with commits beside them, and seven things he would do differently each matched to whether it is done, retrofitted or still open. An index maps all four Frictional criteria to where they are answered |
 | ~~R6~~ | **`SIGNOFF.md`** | [`SIGNOFF.md`](../SIGNOFF.md) | ✅ **SIGNED — NARROW, 2026-12-19, Ashwin Sunil Thankachan.** Five checks he personally ran, each mapped to the file or log entry that records it; six things not checked; five things not claimed. Autonomous remediation and production deployment **withheld**. `package_canvas.py` no longer refuses on this file |
-| ~~R7~~ | **The recording’s six values** | [`docs/RECORDING.md`](RECORDING.md) | ⚠️ **five of six filled 2026-12-20** from the file itself: filename `Thankachan_Ashwin_INFO7375_FinalProject_demo.mp4`, 11,406,493 bytes, SHA-256 `cdbb54c0...`, duration 3:21, recorded against `20cddd43a47f3765d53d8487be4ad8d0a3f37c59`. **The link is the one value still blank** and `scripts/package_canvas.py` validates all six, so it must be filled and committed before R10 |
+| ~~R7~~ | **The recording’s six values** | [`docs/RECORDING.md`](RECORDING.md) | ✅ **all six filled 2026-12-20** from the file itself: filename `Thankachan_Ashwin_INFO7375_FinalProject_demo.mp4`, 11,406,493 bytes, SHA-256 `cdbb54c0...`, duration 3:21, recorded against `20cddd43a47f3765d53d8487be4ad8d0a3f37c59`. **The link is the one value still blank** and `scripts/package_canvas.py` validates all six, so it must be filled and committed before R10 |
 | ~~R8~~ | **The recording itself**, ≤ 5:00 | the file, [`docs/RECORDING.md`](RECORDING.md); plan in [`docs/RECORDING-PLAN.md`](RECORDING-PLAN.md), narrative in [`DEMO-SCRIPT.md`](DEMO-SCRIPT.md) | ✅ **made 2026-12-20, 3:21 against a 5:00 ceiling.** Narrated by Ashwin; reviewed independently against its audio, and here frame by frame. It shows the freeze check, the replay run with `--evidence-root`, the refused tool, the sandboxed gate refusing `not_a_tty`, the approver’s own note, gate-log entries 21/22/23, and both held-out experiments including experiment A’s truncation caveats. It ends on **0 of 14** without softening it |
 | ~~R9~~ | **The stranger run** | [`STRANGER-RUN.md`](../STRANGER-RUN.md) §4 and §5 | ✅ **Performed 2026-12-20 by Pavithra Prasad**, on her own Mac, from a zip of commit `f6673363`. §4 is her account — environment, what she ran, what happened, what confused her in her own words, where she used help, and what she did not attempt. §5 is the seven changes with commits. One real defect: the suite stopped and waited for input. The fallback section was not needed |
-| R10 | **Push, and the Canvas submission** | — | Commit hash (40 characters), repository URL and path, run instructions, the recording link + filename + SHA-256, and `Thankachan_Ashwin_INFO7375_FinalProject.zip` |
+| R10 | **The Canvas submission** (the push is done) | — | Commit hash (40 characters), repository URL and path, run instructions, the recording link + filename + SHA-256, and `Thankachan_Ashwin_INFO7375_FinalProject.zip` |
 
 Ten rows, not nine: R8 and R10 are acts rather than documents, and they are listed because the
 Frictional and GitHub-posting rubrics score them separately from the code.
