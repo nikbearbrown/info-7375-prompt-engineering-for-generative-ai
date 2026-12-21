@@ -13,3 +13,12 @@ I will compare the report with the saved live-check records. If the report says 
 
 ## What I will do if it happens
 I will remove the closed job, correct the report and run the checker again. I will also check whether the approval is still valid before accepting the recovered shortlist.
+
+
+---
+## Evidence links
+*Added by Claude Code (facts only; my words above are unchanged). Each link names a phrase its target must contain; `python3 tools/check_links.py` confirms it.*
+- Committed before the build: git commit `3ae1d65` (06:20 IST).
+- The controlled failure built from it: [../FAILURE_PREDICTION.md](../FAILURE_PREDICTION.md), which says: "The failure I expect"
+- The check caught it: [../out/failure/claims/graph.md](../out/failure/claims/graph.md), which says: "CONTRADICTED"
+- The recovery refused the revoked approval: [../out/failure/recovered_gate.json](../out/failure/recovered_gate.json), which says: "was revoked at"

@@ -246,3 +246,13 @@ Passing tests does not guarantee that the agent will handle every future job pos
 Final decision: NARROW
 Decision owner: Anisha Gaikar
 Date: December 21, 2026
+
+
+---
+## Evidence links
+*Added by Claude Code (facts only; my words above are unchanged). Each link names a phrase its target must contain; `python3 tools/check_links.py` confirms it.*
+- My prediction was committed before the review: git commit `0bb613d` (06:35:33 IST); the review followed in `e42e8aa`.
+- The reviewer's raw output: [../review/claude-review-2026-12-21.md](../review/claude-review-2026-12-21.md), which says: "The approval is not bound to anything the approver saw"
+- The exact prompt it was given: [../review/prompt.txt](../review/prompt.txt), which says: "Be a hard, specific reviewer"
+- My judgments, then the tests for #1 and #2 failing before the fix: [../logs/review_fixes_before.txt](../logs/review_fixes_before.txt), which says: "FAILED (errors=7)"; and passing after: [../logs/review_fixes_after.txt](../logs/review_fixes_after.txt), which says: "Ran 7 tests"
+- The held-out result behind finding #5: [../out/eval/heldout/result.md](../out/eval/heldout/result.md), which says: "**Agreement:** 10/12"

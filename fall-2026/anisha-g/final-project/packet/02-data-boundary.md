@@ -38,3 +38,11 @@ I remain responsible for deciding what information the agent may access, retain 
 
 Decision owner: Anisha Gaikar
 Date: December 20, 2026
+
+
+---
+## Evidence links
+*Added by Claude Code (facts only; my words above are unchanged). Each link names a phrase its target must contain; `python3 tools/check_links.py` confirms it.*
+- Raw responses are not committed: [../.gitignore](../.gitignore), which says: "data/*/raw/"
+- What the agent may read and write: [03-action-surface-map.md](03-action-surface-map.md), which says: "known bypasses"
+- My approval records, as committed: [../state/approvals.jsonl](../state/approvals.jsonl), which says: "\"approver\": \"Anisha\""

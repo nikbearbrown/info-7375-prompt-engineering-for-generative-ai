@@ -15,7 +15,7 @@
 |---|---|---|---|
 | `python3 -m js5.evaluate --run dec13 --set dev` | Claude Code | dev set: agree 17/20; agent kept 2 I must skip | [out/eval/dev/result.md](../out/eval/dev/result.md), which says: "**Agreement:** 17/20" |
 | `python3 -m js5.evaluate --run dec21 --set heldout` | **Anisha** | held-out set: agree 10/12; agent kept 1 I must skip, skipped 1 I would keep | [out/eval/heldout/result.md](../out/eval/heldout/result.md), which says: "**Agreement:** 10/12" |
-| `python3 -m unittest discover -s tests -t .` and `python3 tools/run_wrong_versions.py` | Claude Code | 30 tests OK (14 gate, 4 claim check, 5 my failure cases, 7 for review fixes #1/#2, which failed 7/7 before the fix); 10/10 wrong gate versions caught, each named | [logs/review_fixes_after.txt](../logs/review_fixes_after.txt), which says: "10 of 10 wrong versions caught" and "must-skip list ignored"; [logs/review_fixes_before.txt](../logs/review_fixes_before.txt), which says: "FAILED (errors=7)" |
+| `python3 -m unittest discover -s tests -t .` and `python3 tools/run_wrong_versions.py` | Claude Code | 30 tests OK (14 gate, 4 claim check, 5 my failure cases, 7 for review fixes #1/#2, which failed 7/7 before the fix); 10/10 wrong gate versions caught, each named | [logs/final_tests_after_fixes.txt](../logs/final_tests_after_fixes.txt), which says: "Ran 30 tests" and "10 of 10 wrong versions caught" and "must-skip list ignored"; [logs/review_fixes_before.txt](../logs/review_fixes_before.txt), which says: "FAILED (errors=7)" |
 | `python3 tools/final_trigger.py` (constructed; run at 06:28 before the fixes, and again at 06:43:17 after) | **Anisha** | checker: 1 CONTRADICTED; gate on the changed copy: REFUSE; my 06:43:08 approval revoked | [out/failure/claims/graph.md](../out/failure/claims/graph.md), which says: "CONTRADICTED"; [out/failure/gate_on_constructed.json](../out/failure/gate_on_constructed.json), which says: "\"decision\": \"REFUSE\"" |
 | `python3 tools/final_recover.py` (06:29 before the fixes: the gate said APPROVE and only a printed line asked for a fresh yes, review finding #2; again after) | **Anisha** | checker: 1 SUPPORTED, 0 contradicted; gate **REFUSE**: approval revoked | [out/failure/recovered_claims/graph.md](../out/failure/recovered_claims/graph.md), which says: "SUPPORTED"; [out/failure/recovered_gate.json](../out/failure/recovered_gate.json), which says: "was revoked at" |
 
@@ -25,6 +25,9 @@
 ## D. Code inspection (what the code says, not what it did)
 - The policy refuses anything but GET on 2 hosts: [js4/policy.py](../js4/policy.py), which says: "only GET (read-only) is allowed".
 - The claim checker imports nothing from the report writer: [js5/claimcheck.py](../js5/claimcheck.py), which says: "separate code from js5/report.py".
+
+## D2. Clean clone (Anisha, about 07:03–07:04 IST)
+- From a fresh sparse clone of GitHub: 30 tests OK, 10/10 wrong versions caught, held-out 10/12, recovery REFUSE (revoked): [logs/clean_clone_0703_IST.txt](../logs/clean_clone_0703_IST.txt), which says: "Ran 30 tests in 0.025s" and "GATE on the recovered shortlist: REFUSE".
 
 ## E. Human observation
 - My blind labels: [eval/heldout/candidates.md](../eval/heldout/candidates.md), which says: "Customer Success Operations Analyst"; frozen in [eval/heldout/candidates.frozen.sha256](../eval/heldout/candidates.frozen.sha256), which says: "candidates.md".

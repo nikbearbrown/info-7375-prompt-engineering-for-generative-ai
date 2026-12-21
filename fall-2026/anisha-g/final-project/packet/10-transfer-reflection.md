@@ -56,3 +56,13 @@ My biggest learning from this project is that human oversight is not simply clic
 Final decision: NARROW
 Decision owner: Anisha Gaikar
 Date: December 21, 2026
+
+
+---
+## Evidence links
+*Added by Claude Code (facts only; my words above are unchanged). Each link names a phrase its target must contain; `python3 tools/check_links.py` confirms it.*
+- Held-out result: [../out/eval/heldout/result.md](../out/eval/heldout/result.md), which says: "**Agreement:** 10/12" and "Finance & Strategy Analyst Rotational Program"
+- Development result: [../out/eval/dev/result.md](../out/eval/dev/result.md), which says: "**Agreement:** 17/20"
+- My 4-job approval refused: [../out/dec21/gate_decision.json](../out/dec21/gate_decision.json), which says: "is on my must-skip list"
+- The revoked approval refused after recovery: [../out/failure/recovered_gate.json](../out/failure/recovered_gate.json), which says: "was revoked at"
+- My fresh approval: [../out/dec21/gate_decision_narrowed.json](../out/dec21/gate_decision_narrowed.json), which says: "2026-12-21T06:44:47+05:30"

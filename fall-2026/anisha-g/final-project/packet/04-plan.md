@@ -89,3 +89,12 @@ This plan describes the intended supervised workflow. The independent audit iden
 The December 21 recovery run demonstrated that interactive fingerprint confirmation and approval revocation work in the tested sequence. The gate refused the revoked approval even when the recovered fingerprint matched, and it accepted a fresh approval at 06:44:47 IST.
 
 These results support my decision to NARROW the agent's responsibilities. I will delegate collection, filtering and organization, but retain human control over final decisions and approvals.
+
+
+---
+## Evidence links
+*Added by Claude Code (facts only; my words above are unchanged). Each link names a phrase its target must contain; `python3 tools/check_links.py` confirms it.*
+- The loop as built, with its exits: [../js4/run.py](../js4/run.py), which says: "no board ok: STOP, memory not written"
+- The gate as built: [../js5/gate.py](../js5/gate.py), which says: "decide() returns APPROVE / REFUSE / DEFER / ESCALATE"
+- The approval after seeing the proposal: [../js5/approve.py](../js5/approve.py), which says: "first 8 characters of the shown fingerprint"
+- What actually ran, step by step: [07-evidence.md](07-evidence.md), which says: "exact commands and observed results"
