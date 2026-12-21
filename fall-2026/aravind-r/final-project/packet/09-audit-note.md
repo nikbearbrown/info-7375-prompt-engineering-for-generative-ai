@@ -27,7 +27,7 @@ I did not predict five of the review's findings: the duplicate irrelevant citati
 
 ## Findings and fixes
 
-The table gives the current evidence assessment. An open item is not a completed check or a final personal sign-off.
+The table gives my assessment of each finding and what I changed.
 
 | Audit finding | Assessment and response |
 |---|---|
@@ -52,11 +52,31 @@ The table gives the current evidence assessment. An open item is not a completed
 
 [Run 1](../evidence/audit/frictional-run1/report.md) (Claude Code, 11:43 EST) asked for dated log entries, a project licence and an Install section. I converted [FRICTIONAL.md](../FRICTIONAL.md) to dated template entries, added [LICENSE](../LICENSE) and added the README sections. [Run 2](../evidence/audit/frictional-run2/report.md) (Codex, 11:53 EST, working tree) cleared those three steps and listed blank optional log fields. Both runs flagged `PREDICTIONS.md` as having no filled prediction. I judge that a false positive caused by the tool's expected format: the frozen forecast contains expected results and confidence ratings, and I did not edit it after commit `2cf3b5f3a`.
 
+[Run 3](../evidence/audit/frictional-run3/README.md) (Claude Code, Dec 21 02:42 UTC, audited `5ed184b45`) left only optional blank-field steps in the Frictional log.
+
+## Second review
+
+A [second independent review](../evidence/audit/review-2-2026-12-20.md) of `0c5a1155` found prior findings 1, 2, 3, 4, 9, 11 and 13 closed, finding 16 still holding, findings 5, 6, 12 and 15 partly closed, and findings 7, 8, 10 and 14 open but disclosed.
+
+| New finding | My judgment | What I changed |
+|---|---|---|
+| 1. Contribution record rewritten without explanation | Genuine | Added a dated correction note to [Sources](../SOURCES.md) explaining the earlier record and how I corrected it; restored the "drafts not used" statement. |
+| 2. Frictional log said attribution was still open | Genuine | Updated the Frictional log. |
+| 3. Codex's 08:22:38 check not named beside my 10:26 review | Genuine | Named it wherever the 10:26 review appears, with one label, "relevance check". |
+| 4. Handoff file, contract header and no-trailer rule | Genuine | Sources now attributes `HANDOFF.md` and discloses the no-trailers instruction. |
+| 5. Stale demo row | Genuine | Fixed in the [data boundary](02-data-boundary.md). |
+| 6. Frictional run 3 runner | Genuine | Named Claude Code in Sources and above. |
+| 7. Unlinked "Sign-off." | Genuine | Linked in [Evidence](07-evidence.md). |
+| 8. Stranger commit inferred; reconstructed `open` line | Genuine | Noted both in the [stranger run](../STRANGER-RUN.md). |
+| 9. Four minutes between contract and step 2 | Genuine question | The ordering claim rests on commit order; not changed. |
+| 10. Pre-submission check undated; review-file voice | Genuine | Dated the check in Sources; neutral footers on both review files. |
+| 11. Test paragraph in the README hard to follow | Genuine, minor | Not changed; code is unchanged since `822afae8` and both suites pass at the final commit. |
+
 ## Gap Account
 
 - A green suite can miss an intent mismatch. The older gate could write reading A even after a B answer. I required a provenance check after reviewing that behavior. [Gate tests](../tests/unit/test_step8.py).
 - The CLI verifies the bytes and digest, but it cannot tell whether I read the card. A script that extracts a digest and submits approval can skip the meaningful human review. The fixture quick start uses this shortcut for convenience. My live C2 approval also read the digest from the file. The ledger proves a matching approval, but cannot show what I read.
-- A grounded citation only proves presence. The FIXTURE card cites a greeting and cannot substantiate either reading. On Dec 20, 2026, at 10:26 EST, I compared the scripted retry with the ES2007a transcript. “Could you s take it off?.” occurs at 00:00:44, but the opening remark does not support C2. I rejected the recovered pass and left the pair incomplete for review. The fixture ledger still records the automatic pass. The P1 distinction matters: the deterministic check rejected fabrication, but only the relevance review rejected the scripted retry. [Sign-off](../SIGN-OFF.md) · [Injected sequence map](../evidence/controlled-failure/seqs.json).
+- A grounded citation only proves presence. The FIXTURE card cites a greeting and cannot substantiate either reading. On Dec 20, 2026, at 10:26 EST, I compared the scripted retry with the ES2007a transcript. “Could you s take it off?.” occurs at 00:00:44, but the opening remark does not support C2. I rejected the recovered pass and left the pair incomplete for review. This was separate from Codex's earlier relevance check of the same retry at 08:22:38 EST. The fixture ledger still records the automatic pass. The P1 distinction matters: the deterministic check rejected fabrication, but only the relevance review rejected the scripted retry. [Sign-off](../SIGN-OFF.md) · [Injected sequence map](../evidence/controlled-failure/seqs.json).
 - The controlled-failure ledger has no event for a person rejecting a verdict. B’s scripted retry still counts in the saved fixture, and A's pass at seq 33–34 cites the same unrelated line. The relevance judgment is in the sign-off, and no score was recomputed. [Controlled-failure ledger](../evidence/controlled-failure/injected/ledger.jsonl).
 - The packet and device files first appear together in `552abec4`. Git establishes the order of committed snapshots. A timestamp in a retrospective note is not independently established by Git. The ledger can establish event order and recorded event times.
 - A stop label computed in code contradicted the saved scores: the held-out ledger records `all_clauses_agree` while v1 has 4/6 agreement. Only reading the label and the scores side by side caught it. [Held-out ledger, seq 76](../out/heldout-eval/ledger.jsonl).

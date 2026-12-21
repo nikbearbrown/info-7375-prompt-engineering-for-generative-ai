@@ -99,7 +99,7 @@ I am recording these episodes retrospectively on December 20, 2026, from the com
 
 - **I tried / expected:** I checked whether the retry's real quote actually supported C2.
 - **What happened:** The INJECTED FIXTURE check caught and quarantined the fabricated quote at seq 36–37. The scripted B retry cited a real opening remark at 00:00:44. It did not support the C2 pass.
-- **What I did:** I rejected the recovered pass and left the pair incomplete for review. The saved ledger still records the automatic pass.
+- **What I did:** I rejected the recovered pass and left the pair incomplete for review. This was separate from Codex's earlier relevance check of the same retry at 08:22:38 EST. The saved ledger still records the automatic pass.
 - **What I understand now / still do not understand:** The independent audit also found that A cites the same opening remark at seq 33–34. After the stranger run I checked seq 33–34 myself and reached the same conclusion: it is grounded but does not support C2. A source match cannot establish relevance.
 - **Evidence and next step:** [My sign-off](SIGN-OFF.md) · [Controlled-failure ledger](evidence/controlled-failure/injected/ledger.jsonl) · [Audit finding 5](evidence/audit/review-2026-12-20.md).
 
@@ -113,7 +113,7 @@ I am recording these episodes retrospectively on December 20, 2026, from the com
 
 - **I tried / expected:** I expected the review to flag evaluation scope, the gate's human-review gap and the held-out stop label.
 - **What happened:** I had not predicted the duplicate irrelevant citation and the missing human-rejection event (#5), the conflicting accounts of contributions (#6), the limits of retrospective timestamps (#7), scratch-only evidence (#10), or the missing map of the five agentic requirements (#12).
-- **What I did:** I documented the recovery and timestamp limits, separated saved fixture evidence from scratch checks, and added the requirements map. The contribution finding and packaging the scratch evidence are still open.
+- **What I did:** I documented the recovery and timestamp limits, separated saved fixture evidence from scratch checks, and added the requirements map. After the second review I corrected the contribution record in Sources; my scratch ledgers stayed local, as disclosed.
 - **Evidence and next step:** [Review](evidence/audit/review-2026-12-20.md) · [Findings and fixes](packet/09-audit-note.md) · [Requirements map](packet/08-artifact.md).
 
 ### 2026-12-20 11:43 EST — Ran the first Frictional audit

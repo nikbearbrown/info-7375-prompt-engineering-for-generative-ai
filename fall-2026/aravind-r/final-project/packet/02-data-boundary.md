@@ -12,7 +12,7 @@ I use public meeting data and constructed examples for live evaluation. I keep p
 | Cache and live-call state | Internal operational files | Local and ignored via `out/`. Clear the cache locally when no longer needed. Preserve the state for an active evaluation so the budget and one-shot record remain meaningful. |
 | Private chat context and session transcripts | Personal | I keep these outside the project submission and do not publish them with the packet. |
 | Stranger notes | Personal | Atharva Kadhe consented to his name, two browser screenshots and a redacted terminal transcript. Raw logs and identifying screenshots stay out of the repository. |
-| Demo recording | Personal voice and screen plus project evidence | I will publish it by link once ready. Host and retention have not been recorded. I will keep the recording out of GitHub. |
+| Demo recording | Personal voice and screen plus project evidence | Published unlisted on YouTube ([https://youtu.be/tgfhNJm-b7c](https://youtu.be/tgfhNJm-b7c)); the file stays local and out of GitHub. |
 | Authentication material | Personal or internal | Auth stays with the configured provider tooling. No credentials belong in the repository or in saved evidence. |
 
 If I delete local output, tracked copies and remote history still remain. The original dev ledger is hash-chained, so editing its path in place would invalidate verification. [Dev ledger, seq 1](../out/dev-live-1/ledger.jsonl) · [Permissions](03-action-surface.md).

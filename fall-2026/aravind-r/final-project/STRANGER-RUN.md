@@ -1,6 +1,6 @@
 # Stranger run
 
-**December 20, 2026, approximately 17:00–17:20 EST.** Atharva Kadhe, a friend who was new to Readback, tested commit `64c62b90a` on his own MacBook Air. His terminal log records macOS 27.2.1, Python 3.9.6 and Git 2.54.0. He completed the offline FIXTURE workflow with one intervention.
+**December 20, 2026, approximately 17:00–17:20 EST.** Atharva Kadhe, a friend who was new to Readback, tested commit `64c62b90a` on his own MacBook Air. His terminal log records macOS 27.2.1, Python 3.9.6 and Git 2.54.0. He completed the offline FIXTURE workflow with one intervention. The tested commit is inferred from the branch tip at the time; the transcript's `open` line was reconstructed from its recorded backspaces.
 
 ## What I observed
 
