@@ -93,7 +93,7 @@ wrote it.)
   the files; I chose which suggestions to take.
 - 2026-12-20 — Demo video: Claude drafted the narration script, captured the terminal output on a
   fresh clone, and rendered the video with Brutalist (Remotion, external checkout). I recorded the
-  narration in my own voice.
+  narration in my own voice, and screen-recorded a live run that Claude joined to it with ffmpeg.
 
 ## Other AI tools
 - 2026-12-18 — ChatGPT helped reword my three audit predictions (`packet/audit-note.md`) after

@@ -104,25 +104,25 @@ from my own [transfer reflection](packet/transfer-reflection.md).)*
   targets ([evidence/30](evidence/30-omkar-tests.txt)).
 
 ## Demo recording
-- **Link:** https://youtu.be/tOAwI_FfB-s (YouTube, unlisted)
-- **File:** `Salian_Omkar_INFO7375_FinalProject_demo.mp4` (3 min 4 s, 1920×1080). It is not committed
+- **Link:** https://drive.google.com/file/d/1n5_UP7Z1ZdbYTSAYbSpAcXLjpQ6-3XW1/view?usp=sharing (Google Drive, anyone with the link)
+- **File:** `Salian_Omkar_INFO7375_FinalProject_demo-final.mp4` (4 min 59 s, 1920×1080). It is not committed
   to GitHub.
-- **SHA-256:** `7459b5edc289068dd2e3e3e0198d20bc1dd41075a8570a2396c8a02ad254a025`
-- **What it shows:** the tests, the loop and its budget stops, the human gate, send and its refusals,
-  reconcile, controlled failure F1, my decision and sign-off, and the held-out results. Every terminal
-  screen is real output: from a fresh clone of the pushed commit `3c68ddfc` (captured 2026-12-20), or
-  from my own gate session ([evidence/22](evidence/22-human-gate-session.txt)). The raw captures are in
-  [evidence/46](evidence/46-demo-captures.txt). The duplicate-send
-  screen uses the test approver `Claude-demo-not-human`, labelled on screen; it is not a human
-  approval.
-- **How it was made:** I narrated it myself, recorded on 2026-12-20. Claude drafted the narration
-  script (section 1 is in my words) and rendered the video with Brutalist's Remotion runtime from an
-  external checkout, which is not part of this folder.
-- **Second clip, a live screen recording (no narration):** `Salian_Omkar_INFO7375_FinalProject_live-run.mp4`
-  (2 min 41 s, no audio track; recorded 2026-12-20 at 23:26 on my Mac), SHA-256
-  `f80684a8d2d95f2e2072a610e77d81bee90d7a2e67a5cc331e24d23ac03e4bfc`. It shows me typing the README
-  commands live: the tests (227 passed), the agent runs on `fixtures/dev`, the gate, reconcile and
-  F1 quarantined with nothing in `outbox/`. It is in the Canvas zip only (no online link).
+- **SHA-256:** `045f92eca8f5138079ddeeea046370e7b6abe7fc5a815eedb06f5548e1e55e6c`
+- **Part 1 (0:00–2:58):** narrated scenes of the tests, the loop and its budget stops, the human gate,
+  send and its refusals, reconcile, controlled failure F1, my decision and sign-off, and the held-out
+  results. Every terminal screen is real output: from a fresh clone of the pushed commit `3c68ddfc`
+  (captured 2026-12-20), or from my own gate session ([evidence/22](evidence/22-human-gate-session.txt)).
+  The raw captures are in [evidence/46](evidence/46-demo-captures.txt). The duplicate-send screen uses
+  the test approver `Claude-demo-not-human`, labelled on screen; it is not a human approval.
+- **Part 2 (2:58–4:59):** my own screen recording of a live run on my Mac (2026-12-20, 23:26), shown
+  at 1.5× speed, narrated afterwards; the frame holds still where my narration runs longer. It shows
+  227 tests passing, an agent run stopping at 20 steps, my gate review (p-d01 approved, p-d02
+  refused), the sends (written, refused, duplicate), reconcile, and F1 quarantined with nothing in
+  `outbox/`.
+- **How it was made:** I narrated both parts myself (2026-12-20). Claude drafted the narration script
+  (some lines are in my words), rendered part 1 with Brutalist's Remotion runtime from an external
+  checkout (not part of this folder), and joined the two parts with ffmpeg, cutting 1 s of silent
+  reading time from six part-1 scenes to stay under 5 minutes.
 
 ## Layout
 ```
