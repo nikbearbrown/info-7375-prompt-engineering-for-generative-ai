@@ -1,6 +1,6 @@
 # Packet link check
 
-50 links, 1 failing.
+57 links, 1 failing.
 
 | Document | Link | Phrase the target must contain | Result |
 |---|---|---|---|
@@ -11,20 +11,26 @@
 | 03-action-surface-map.md | [js5/io.py](../js5/io.py) | Every JS5 write goes through the same policy | OK: says it |
 | 03-action-surface-map.md | [js4/memory.py](../js4/memory.py) | StaleWrite | OK: says it |
 | 03-action-surface-map.md | [budgets.json](../budgets.json) | claude_max_cost_usd_per_run | OK: says it |
-| 03-action-surface-map.md | [js5/approve.py](../js5/approve.py) | the typed name must match the | OK: says it |
+| 03-action-surface-map.md | [js5/approve.py](../js5/approve.py) | the typed name must match the; first 8 characters of the shown fingerprint | OK: says it |
 | 03-action-surface-map.md | [js5/gate.py](../js5/gate.py) | APPROVERS = {"Anisha"} | OK: says it |
 | 03-action-surface-map.md | [js5/gate.py](../js5/gate.py) | EXPIRY = timedelta(hours=24); LIVE_MAX_AGE = timedelta(hours=2); BUDGET = 5 | OK: says it |
-| 03-action-surface-map.md | [tools/final_recover.py](../tools/final_recover.py) | my earlier approval is NOT reused | OK: says it |
+| 03-action-surface-map.md | [js5/gate.py](../js5/gate.py) | was revoked at | OK: says it |
+| 03-action-surface-map.md | [tools/final_trigger.py](../tools/final_trigger.py) | it can never be reused | OK: says it |
 | 03-action-surface-map.md | [js4/policy.py](../js4/policy.py) | path {u.path} refused: the agent never applies | OK: says it |
 | 05-gates.md | [APPROVAL.md](../APPROVAL.md) | Only I should be allowed to approve the shortlist | OK: says it |
 | 05-gates.md | [js5/gate.py](../js5/gate.py) | decide() returns APPROVE / REFUSE / DEFER / ESCALATE; §3: id, title, location, text (description, requirements, pay), run date and board scope | OK: says it |
+| 05-gates.md | [js5/approve.py](../js5/approve.py) | first 8 characters of the shown fingerprint | OK: says it |
+| 05-gates.md | [tests/test_review_fixes.py](../tests/test_review_fixes.py) | Written BEFORE the fix | OK: says it |
+| 05-gates.md | [logs/review_fixes_before.txt](../logs/review_fixes_before.txt) | FAILED (errors=7) | OK: says it |
+| 05-gates.md | [logs/review_fixes_after.txt](../logs/review_fixes_after.txt) | Ran 7 tests | OK: says it |
 | 05-gates.md | [js5/approve.py](../js5/approve.py) | APPROVAL REFUSED: approver | OK: says it |
-| 05-gates.md | [out/dec21/proposal.json](../out/dec21/proposal.json) | FP&A Analyst, Cloud Finance | OK: says it |
 | 05-gates.md | [out/dec21/gate_decision.json](../out/dec21/gate_decision.json) | is on my must-skip list | OK: says it |
-| 05-gates.md | [state/approvals.jsonl](../state/approvals.jsonl) | 2026-12-21T06:27:34+05:30 | OK: says it |
+| 05-gates.md | [state/approvals.jsonl](../state/approvals.jsonl) | 2026-12-21T06:27:34+05:30; 2026-12-21T06:31:30+05:30 | OK: says it |
+| 05-gates.md | [state/approvals.jsonl](../state/approvals.jsonl) | 2026-12-21T06:43:08+05:30 | OK: says it |
 | 05-gates.md | [out/failure/gate_on_constructed.json](../out/failure/gate_on_constructed.json) | the shortlist changed: fingerprint does not match the approved one | OK: says it |
-| 05-gates.md | [out/failure/recovered_gate.json](../out/failure/recovered_gate.json) | "fresh_approval_required": true | OK: says it |
-| 05-gates.md | [out/dec21/gate_decision_narrowed.json](../out/dec21/gate_decision_narrowed.json) | 2026-12-21T06:31:30+05:30; "decision": "APPROVE" | OK: says it |
+| 05-gates.md | [state/revoked.jsonl](../state/revoked.jsonl) | 2026-12-21T06:43:08+05:30 | OK: says it |
+| 05-gates.md | [out/failure/recovered_gate.json](../out/failure/recovered_gate.json) | was revoked at | OK: says it |
+| 05-gates.md | [out/dec21/gate_decision_narrowed.json](../out/dec21/gate_decision_narrowed.json) | 2026-12-21T06:44:47+05:30; "decision": "APPROVE" | OK: says it |
 | 05-gates.md | [tests/test_gate.py](../tests/test_gate.py) | tested against MY expected answers | OK: says it |
 | 05-gates.md | [tests/test_failure_cases.py](../tests/test_failure_cases.py) | my 5 deliberate failure cases | OK: says it |
 | 05-gates.md | [logs/final_tests.txt](../logs/final_tests.txt) | OK; 10 of 10 wrong versions caught | OK: says it |
@@ -36,11 +42,12 @@
 | 07-evidence.md | [out/dec21/gate_decision_narrowed.json](../out/dec21/gate_decision_narrowed.json) | "decision": "APPROVE" | OK: says it |
 | 07-evidence.md | [out/eval/dev/result.md](../out/eval/dev/result.md) | **Agreement:** 17/20 | OK: says it |
 | 07-evidence.md | [out/eval/heldout/result.md](../out/eval/heldout/result.md) | **Agreement:** 10/12 | OK: says it |
-| 07-evidence.md | [logs/final_tests.txt](../logs/final_tests.txt) | Ran 23 tests | OK: says it |
+| 07-evidence.md | [logs/review_fixes_after.txt](../logs/review_fixes_after.txt) | 10 of 10 wrong versions caught; must-skip list ignored | OK: says it |
+| 07-evidence.md | [logs/review_fixes_before.txt](../logs/review_fixes_before.txt) | FAILED (errors=7) | OK: says it |
 | 07-evidence.md | [out/failure/claims/graph.md](../out/failure/claims/graph.md) | CONTRADICTED | OK: says it |
 | 07-evidence.md | [out/failure/gate_on_constructed.json](../out/failure/gate_on_constructed.json) | "decision": "REFUSE" | OK: says it |
 | 07-evidence.md | [out/failure/recovered_claims/graph.md](../out/failure/recovered_claims/graph.md) | SUPPORTED | OK: says it |
-| 07-evidence.md | [out/failure/recovered_gate.json](../out/failure/recovered_gate.json) | fresh_approval_required | OK: says it |
+| 07-evidence.md | [out/failure/recovered_gate.json](../out/failure/recovered_gate.json) | was revoked at | OK: says it |
 | 07-evidence.md | [js4/policy.py](../js4/policy.py) | only GET (read-only) is allowed | OK: says it |
 | 07-evidence.md | [js5/claimcheck.py](../js5/claimcheck.py) | separate code from js5/report.py | OK: says it |
 | 07-evidence.md | [eval/heldout/candidates.md](../eval/heldout/candidates.md) | Customer Success Operations Analyst | OK: says it |
