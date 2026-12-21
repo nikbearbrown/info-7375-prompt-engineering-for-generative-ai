@@ -321,6 +321,7 @@ three audit predictions before any review; run the held-out evaluation once.
   three of them were in Claude's own earlier fixes (`gate review | head` could still decide a draft
   the person never saw), so `gate review` now takes decisions only when its output is on a terminal.
   Two cases are written down as limits instead (`packet/audit-note.md`, `evidence/31a`–`31k`):
-  181 tests pass.
+  181 tests pass. Commits: `099922a9`, `a29c75a8`, `05069da8`, `39a8bfc8`, `bf021a27`, and the one that
+  added this line.
 
 **Next step:** stranger run, demo recording, then the final push and the Canvas zip.
