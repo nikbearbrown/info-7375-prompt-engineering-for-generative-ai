@@ -69,6 +69,7 @@ There are **two model calls**: reading the bill, and the wording. Everything els
 | Practice fix D (Dec 19) | a garbled Massachusetts utility name (P140) stops with "can't read the utility, please check it", not "out of scope" | Hemanth, Dec 19 ("for D fair rate say cant read the utility, please check it") | not given |
 | Switch-back step 4 (Dec 20) | fix the timing to match mass.gov: through the supplier, the next meter reading (if asked 2+ business days before it); through the utility, within 2 business days | Hemanth, Dec 20 ("yes change step 4 to that wording") | the old sentence was true only for the supplier route (SOURCES.md 2) |
 | Closed-window bill delete (Dec 20) | a run stopped by closing the window, Ctrl-C, or lost input ends `stopped` and deletes its copy of the bill (D8); found in sign-off check 6, when two closed windows left `bill.jpg` and `bill.pdf` in `runs/` | Hemanth, Dec 20 ("yes fix the closed window bill delete") | not given |
+| Web page, brought back (Dec 20) | a basic local **Streamlit** page in front of the same controller, gates and records; the demo is recorded there; built under a time box: if it isn't working by 8:45 PM ET, record in the terminal | Hemanth, Dec 20 ("no, I want a basic streamlit webapp ui and record it there"; "yes build it, keep the 8:45 cut-off") | not given |
 
 ## Decisions: Hemanth decides, one at a time, in your words
 
