@@ -44,6 +44,15 @@ only these headings and links.*
 >
 > My operational decision remains NARROW.
 
+**The final submission sign-off, signed** (Siddi, [DECISIONS.md D33](../DECISIONS.md "expects: ## D33 · 2026-12-20, 20:54 ET"), 2026-12-20 20:54 ET, verbatim). The D24, D29 and D30 records above stay as written:
+
+> 1. Final submission sign-off — SIGNED
+> I'm satisfied with the implementation, evaluation, supporting evidence, independent review and documented corrections.
+> I've reviewed the development and held-out evaluation results, personally signed the supervised refusal and controlled-failure approvals, completed my clean-extraction verification, reviewed the stranger run and confirmed the recording's accessibility.
+> I acknowledge the documented limitations, including the evaluation sample size, inconsistent model judgments, shared classification errors, board-specific restrictions and recording duration.
+> My final operational decision remains NARROW. I consider the project complete for academic submission and suitable for supervised decision support.
+> I am signing off on the final submission.
+
 ## The driver's seat (item 5)
 
 > I delegated implementation, test generation, evidence collection and repetitive verification to you. I retained responsibility for defining the requirements, reviewing evaluation labels, approving or refusing proposals, judging audit findings and deciding which risks were acceptable.

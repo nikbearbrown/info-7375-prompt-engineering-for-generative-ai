@@ -58,8 +58,17 @@ verbatim):
 
 - **Done:** the first is implemented test-first (`tests/test_d26_missing_fields_deferred.py`, evidence 64 and 65).
   The other three keep the code as it was, and the same test file guards them.
-- **Placement, Claude's choice:** the missing-field check comes after "confirmed gone", so a closed posting is still
-  refused when a field is missing too. Siddi has not confirmed this placement.
+- **Placement:** the missing-field check comes after "confirmed gone", so a closed posting is still refused when a
+  field is missing too. Claude chose this placement; Siddi confirmed it and gave the reasons
+  ([DECISIONS.md D33](../DECISIONS.md "expects: ## D33 · 2026-12-20, 20:54 ET"), 20:54 ET, verbatim):
+
+  > I confirm the current placement of the missing-title/location check at step 2 of 8.
+  >
+  > A posting confirmed as gone should always be refused, regardless of missing information. For live or unconfirmed postings, I prefer deferral when essential information is missing because an incomplete posting could lead to an inaccurate judgment.
+  >
+  > I understand that this takes precedence over disagreements, matching rejection decisions and work-authorization wording. Any applicable escalation requirements should still be evaluated when the missing information becomes available.
+  >
+  > Please retain the existing order and document my reasoning. No implementation changes are necessary.
 
 ## Other gates Siddi held
 

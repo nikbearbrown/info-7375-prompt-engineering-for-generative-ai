@@ -797,3 +797,62 @@ Pasted:
 > e. Independent review — Confirmed
 >
 > I agree with classifying the independent review as internally generated project and audit data. The existing redactions should remain in place.
+
+## D33 · 2026-12-20, 20:54 ET · the missing-field placement confirmed; the final submission sign-off SIGNED; approval to push
+
+*Provenance: one message from Siddi at 20:54:55 ET on 2026-12-20: two pasted blocks, then one typed line. They are
+quoted separately below. On assistant help, Siddi's standing statement (2026-12-17, 20:18:42 ET) and Siddi's
+FRICTIONAL.md note apply. As the typed line asked, Claude checked the GitHub posting rubric before acting (LOG only).*
+
+Pasted, block 1:
+
+> I confirm the current placement of the missing-title/location check at step 2 of 8.
+>
+> A posting confirmed as gone should always be refused, regardless of missing information. For live or unconfirmed postings, I prefer deferral when essential information is missing because an incomplete posting could lead to an inaccurate judgment.
+>
+> I understand that this takes precedence over disagreements, matching rejection decisions and work-authorization wording. Any applicable escalation requirements should still be evaluated when the missing information becomes available.
+>
+> Please retain the existing order and document my reasoning. No implementation changes are necessary.
+
+Pasted, block 2:
+
+> 1. Final submission sign-off — SIGNED
+> I'm satisfied with the implementation, evaluation, supporting evidence, independent review and documented corrections.
+> I've reviewed the development and held-out evaluation results, personally signed the supervised refusal and controlled-failure approvals, completed my clean-extraction verification, reviewed the stranger run and confirmed the recording's accessibility.
+> I acknowledge the documented limitations, including the evaluation sample size, inconsistent model judgments, shared classification errors, board-specific restrictions and recording duration.
+> My final operational decision remains NARROW. I consider the project complete for academic submission and suitable for supervised decision support.
+> I am signing off on the final submission.
+> 2. Explicit approval to push
+> I authorize you to commit the remaining documentation, integrate the latest main branch and push the completed final project to the course repository under `fall-2026/siddi-k/final-project/`.
+> Preserve the existing evidence, commit history and other students' work. Do not force-push.
+> 3. Final submission package
+> Please prepare and provide me with the following:
+>
+> * `Kommuri_Siddi_INFO7375_FinalProject.zip`
+> * Final ZIP SHA-256 checksum
+> * GitHub folder link
+> * Final pushed commit hash
+> * Recording link, filename and SHA-256
+> * Exact run instructions
+> * A ready-to-paste Canvas submission message
+>
+> Ensure the ZIP matches the final pushed project, with the recording kept outside GitHub. Confirm the remote repository contains the correct files after pushing.
+
+Typed:
+
+> But just before you do any of this, check the github posting rubric for grading and let me know if we are on par with it
+
+## D34 · 2026-12-20, 20:58 ET · go-ahead after the posting-rubric check
+
+*Provenance: one message from Siddi at 20:58:53 ET on 2026-12-20, all pasted text with no typed words around it. It
+answers Claude's report on the GitHub posting rubric and its question whether to proceed.*
+
+> Yes, please proceed. You have my explicit approval to push.
+>
+> Record my gate confirmation, final submission sign-off and push authorization. Retain my D31 decision and its documented limitation.
+>
+> Merge the latest main branch, complete the final checks and push only my project folder without force-pushing or modifying anyone else's work.
+>
+> After pushing, verify that the remote files match the submitted version and provide me with the complete Canvas submission package, including the ZIP, checksums, GitHub folder link, final commit hash, recording details, exact run instructions and ready-to-paste Canvas message.
+>
+> Please confirm once everything is successfully completed.
