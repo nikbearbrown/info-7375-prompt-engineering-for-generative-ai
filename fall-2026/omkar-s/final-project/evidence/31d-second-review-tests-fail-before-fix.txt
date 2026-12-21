@@ -1,0 +1,78 @@
+# Evidence 31d: second-reviewer findings V1b and V4b, tests failing before the fix
+
+Label: deterministic test output. Captured 2026-12-20 with `npx vitest run tests/e2e-deep-findings.test.ts`,
+after the V1b and V4b tests were written and before src/cli.ts and src/gate.ts were changed.
+
+```text
+
+ RUN  v5.1.2 .
+
+ ❯ tests/e2e-deep-findings.test.ts (16 tests | 3 failed) 7590ms
+   ❯ V1b: once its output is gone, gate review decides nothing more (2)
+     × answers that arrive after the output was lost approve nothing 2002ms
+   ❯ V4b: very long message ids (2)
+     × a 260-character id is refused when the mailbox is loaded 153ms
+     × sendReply refuses a very long item id instead of crashing 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/e2e-deep-findings.test.ts > V1b: once its output is gone, gate review decides nothing more > answers that arrive after the output was lost approve nothing
+AssertionError: expected +0 not to be +0 // Object.is equality
+ ❯ tests/e2e-deep-findings.test.ts:210:24
+    208|       c.on('close', (code) => resolve({ code }));
+    209|     });
+    210|     expect(r.code).not.toBe(0);
+       |                        ^
+    211|     expect(cli(cwd, 'gate', 'list').out).not.toContain('approved');
+    212|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/e2e-deep-findings.test.ts > V4b: very long message ids > a 260-character id is refused when the mailbox is loaded
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/e2e-deep-findings.test.ts:234:20
+    232|     writeFileSync(join(cwd, 'mb.json'), JSON.stringify(mb));
+    233|     const r = cli(cwd, 'run', '--mailbox', 'mb.json');
+    234|     expect(r.code).toBe(1);
+       |                    ^
+    235|     expect(r.out).toContain('at most 100 characters');
+    236|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/e2e-deep-findings.test.ts > V4b: very long message ids > sendReply refuses a very long item id instead of crashing
+AssertionError: expected { ok: false, refusal: 'unknown_item' } to deeply equal { ok: false, refusal: 'bad_item_id' }
+
+- Expected
++ Received
+
+  {
+    "ok": false,
+-   "refusal": "bad_item_id",
++   "refusal": "unknown_item",
+  }
+
+ ❯ tests/e2e-deep-findings.test.ts:240:88
+    238|     const t = tmp();
+    239|     const state = newState(devSubset('d01'));
+    240|     expect(sendReply(state, 'p-' + 'a'.repeat(300), { outboxDir: t.out…
+       |                                                                                        ^
+    241|       ok: false,
+    242|       refusal: 'bad_item_id',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 13 passed (16)
+   Start at  18:53:28
+   Duration  7.71s (tests 99%)
+
+```

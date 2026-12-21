@@ -24,3 +24,4 @@ committed again. Nothing else in these files was changed. Occurrences replaced p
 - `evidence/test-runs/2026-12-19-signal-additions-tests-before-code.txt`: username → USER (7)
 
 - 2026-12-20: Mac username replaced with `USER` in `evidence/test-runs/2026-12-20-seal-windows-test-before-fix.txt` and `evidence/test-runs/2026-12-20-tests-after-seal-windows-fix.txt` (Python traceback paths), by decision 6c.
+- 2026-12-20: the stranger tester's Windows username replaced with `TESTER` in `evidence/stranger-run/2026-12-20-windows-terminal.txt` (PowerShell prompt paths).

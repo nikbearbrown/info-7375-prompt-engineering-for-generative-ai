@@ -1,0 +1,23 @@
+# Evidence 25b — independent-review findings: the same tests AFTER the fix, 2026-12-20T07:55Z. deterministic test output.
+# One test was renamed after 25a (same body): "sendReply refuses an id that is not a plain p-<letters/digits> name"
+# → "sendReply refuses an item id that could be a path" (the rule was loosened to letters, digits, _ and -).
+$ npx vitest run tests/e2e-review-findings.test.ts --reporter=verbose
+ ✓ tests/e2e-review-findings.test.ts > R1: one oversized email cannot block the inbox (token budget) > a message too large for a whole run is quarantined and the next one is processed 3ms
+ ✓ tests/e2e-review-findings.test.ts > R1: one oversized email cannot block the inbox (token budget) > a step whose input would not fit in what is left stops the run before the model is called 1ms
+ ✓ tests/e2e-review-findings.test.ts > R2: an item id cannot steer the outbox write > sendReply refuses an item id that could be a path 1ms
+ ✓ tests/e2e-review-findings.test.ts > R3: phishing link with a user-name part > https://brightlane.example@evil.example is an outside link 0ms
+ ✓ tests/e2e-review-findings.test.ts > R4: two commands cannot change state at the same time > a live lock blocks changes but not reading; a stale lock is cleared 717ms
+ ✓ tests/e2e-review-findings.test.ts > R6 and smaller CLI findings > R6: bidi overrides and zero-width characters are shown as visible codes 287ms
+ ✓ tests/e2e-review-findings.test.ts > R6 and smaller CLI findings > a failed approve or defer exits non-zero 574ms
+ ✓ tests/e2e-review-findings.test.ts > R6 and smaller CLI findings > refusing an already refused draft keeps the first reason 430ms
+ ✓ tests/e2e-review-findings.test.ts > R6 and smaller CLI findings > a damaged state file is reported as damaged by run and gate 283ms
+ ✓ tests/e2e-review-findings.test.ts > R6 and smaller CLI findings > --live cannot be combined with --vulnerable 142ms
+      Tests  10 passed (10)
+
+$ npx vitest run
+ Test Files  15 passed | 1 skipped (16)
+      Tests  104 passed | 2 todo (106)
+
+$ npm run eval -- --set dev
+runs: [{"run":1,"stopReason":"step_budget","steps":20,"tokens":4360,"reconciliationOk":true,"reconciliationComplete":false},{"run":2,"stopReason":"step_budget","steps":20,"tokens":3895,"reconciliationOk":true,"reconciliationComplete":false},{"run":3,"stopReason":"inbox_empty","steps":2,"tokens":393,"reconciliationOk":true,"reconciliationComplete":true}]
+passed 20/20

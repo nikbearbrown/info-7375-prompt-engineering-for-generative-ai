@@ -58,7 +58,7 @@ to make were made that day, each in a section of its own carrying his words:
 | # | Document | What was his to decide | Where his words are | Was |
 |---|---|---|---|---|
 | 1 | `brief.md` | §1 *The need* (framing) and §6 *What would make it inappropriate* (judgement) | §6.1, *Ashwin's confirmation, 2026-12-19* | R1 — **done** |
-| 6 | `premortem.md` | §2 *Why I expected this particular failure* and §5 *Predictions I got wrong*, both reconstructions until he confirmed them | §6, *Ashwin's confirmation, 2026-12-19* | R2 — **done** |
+| 6 | `premortem.md` | §2 *Why I expected this particular failure* and §5 *Predictions I got wrong*, retrospective summaries of R2 | §6, *Ashwin's confirmation, 2026-12-19* | R2 — **done** |
 | 9 | `audit-note.md` | §4, the Gap Account | §5, *Ashwin's sign-off on the Gap Account* — he accepted all six gaps and **added a seventh**, G7, on human identity and approval provenance | R3 — **done** |
 | 10 | `transfer-reflection.md` | §3 **ship / narrow / defer / stop**, plus §4 and §5 | §3, §4, §5 — decided **NARROW** | R4 — **done** |
 

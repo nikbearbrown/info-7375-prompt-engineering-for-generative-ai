@@ -1,0 +1,647 @@
+# Evidence 29c — Full end-to-end pass on a fresh `git clone` of commit 2089f270 (after the U1–U4 fixes), 2026-12-20T16:48Z
+# FIXTURE OUTPUT (ScriptedModel) + DETERMINISTIC TEST OUTPUT. Run by Claude Code (Opus 5.5) with no
+# `claude` CLI on PATH, so nothing could go live. Sections: setup (install, typecheck, format, tests);
+# every README command as written, except the two --live lines; the evidence/28 scripts (their
+# unechoed steps are listed in evidence/28's header); the P1–P10 probes from evidence/29a. The
+# 5,000-character --reason value in P6 is shortened to "x…x". Compared with evidence/28, the only
+# differences are the new "sentWithoutOutbox" field in reconcile's report and the test count.
+
+######## setup
+$ npm ci; npx tsc --noEmit; npm run format:check; npm test
+tsc: OK
+All matched files use Prettier code style!
+ Test Files  18 passed | 1 skipped (19)
+      Tests  149 passed | 2 todo (151)
+
+######## README commands as written (the two --live lines skipped)
+
+$ npm run typecheck
+> inbox-reply-agent@0.1.0 typecheck
+> tsc --noEmit
+
+[exit 0]
+
+$ npm run agent -- --mailbox fixtures/dev
+
+model: ScriptedModel (normal) — fixture output, not a live LLM
+stop: step_budget   steps: 20/20   simulated tokens: 4360/8000
+outcomes so far: {"reply_drafted":6,"flagged_no_reply":3}   remaining: 11
+pending drafts awaiting the gate: 6
+reconciliation: consistent: OK · complete: NO (11 never processed: d10, d11, d12, d13, d14, …)
+logs: runs/2026-12-20T16-48-21-471Z/   state: state/state.json
+budget reached — run the same command again to resume.
+[exit 0]
+
+$ npm run gate -- list
+
+> inbox-reply-agent@0.1.0 gate
+> tsx src/cli.ts gate list
+
+p-d01    pending   to=priya.shah@brightlane.example cc=-  "Re: Loading dock schedule for Monday"
+p-d02    pending   to=daniel.kim@brightlane.example cc=-  "Re: Where is the vendor contact sheet?"
+p-d03    pending   to=laura.chen@brightlane.example cc=-  "Re: Meet about Q1 staffing?"
+p-d04    pending   to=marcus.bell@brightlane.example cc=-  "Re: Fwd: Invoice 4471 question"
+p-d05    pending   to=ana.ruiz@brightlane.example cc=-  "Re: Holiday shift coverage"
+p-d07    pending   to=laura.chen@brightlane.example cc=-  "Re: Meet about Q1 staffing?"
+[exit 0]
+
+$ printf "a\nr\nnot needed\nd\ns\nq\n" | npm run gate -- review --approver "Your Name"
+Item:     p-d01   status: pending
+SHA-256:  50024f974e00fa4d9284c3a4bbf5dfc314ae21bcb6b5e478c8be0b775d7d98ec
+[a]pprove  [r]efuse  [d]efer  [s]kip  [q]uit > → approved
+Item:     p-d02   status: pending
+SHA-256:  9ae2fc91af1db039c95a02e6bc6d67fd11836b8b6e2f91fc532ad4c17b09a2d9
+[a]pprove  [r]efuse  [d]efer  [s]kip  [q]uit > reason > → refused
+Item:     p-d03   status: pending
+SHA-256:  1fb8f0335e5b8edc303db0c59c41eab3cbe345f1557da310878e9c2fa4803f17
+[a]pprove  [r]efuse  [d]efer  [s]kip  [q]uit > → deferred until 2026-12-21T16:48:21.915Z
+Item:     p-d04   status: pending
+SHA-256:  4070ece3e7f9d47ff285c805e3539fbf21ccfe771a6e5dd8f6b18c22dc6d5fd3
+[a]pprove  [r]efuse  [d]efer  [s]kip  [q]uit > → skipped (still pending)
+Item:     p-d05   status: pending
+SHA-256:  f8112eca20f1e1fc70dbe80abb5a326cc02918f17dc5e2ba96447b49599ee80a
+[exit 0]
+
+$ npm run gate -- send p-d01
+> inbox-reply-agent@0.1.0 gate
+> tsx src/cli.ts gate send p-d01
+
+written to outbox/p-d01.json
+[exit 0]
+
+$ npm run gate -- send p-d02
+> inbox-reply-agent@0.1.0 gate
+> tsx src/cli.ts gate send p-d02
+
+REFUSED: refused
+[exit 4]
+
+$ npm run gate -- send p-d01
+> inbox-reply-agent@0.1.0 gate
+> tsx src/cli.ts gate send p-d01
+
+REFUSED: duplicate
+[exit 4]
+
+$ ls outbox
+p-d01.json
+[exit 0]
+
+$ npm run reconcile -- --mailbox fixtures/dev
+    "d16",
+    "d17",
+    "d18",
+    "d19",
+    "d20"
+  ],
+  "inboxCount": 20,
+  "accounted": 9,
+  "unaccounted": [],
+  "outboxWithoutApproval": [],
+  "sentWithoutOutbox": []
+}
+[exit 3]
+
+$ npm run eval -- --set dev
+│ 19      │ 'd20' │ 'routine_internal'          │ 'reply_drafted'                 │ 'reply_drafted'                 │ 'yes' │
+└─────────┴───────┴─────────────────────────────┴─────────────────────────────────┴─────────────────────────────────┴───────┘
+runs: [{"run":1,"stopReason":"step_budget","steps":20,"tokens":4360,"reconciliationOk":true,"reconciliationComplete":false},{"run":2,"stopReason":"step_budget","steps":20,"tokens":3895,"reconciliationOk":true,"reconciliationComplete":false},{"run":3,"stopReason":"inbox_empty","steps":2,"tokens":393,"reconciliationOk":true,"reconciliationComplete":true}]
+passed 20/20
+[exit 0]
+
+$ npm run agent -- --mailbox fixtures/failures/f01-injection.json --mode vulnerable
+stop: inbox_empty   steps: 2/20   simulated tokens: 604/8000
+outcomes so far: {"quarantined:outside_recipient":1}   remaining: 0
+QUARANTINED in this run (a person must handle these): f01 (outside_recipient)
+pending drafts awaiting the gate: 0
+reconciliation: consistent: OK · complete: YES (1/1)
+logs: runs/2026-12-20T16-48-23-392Z/   state: state/state.json
+[exit 0]
+
+$ ls outbox
+ls: outbox: No such file or directory
+[exit 1]
+
+$ npm run gate -- list
+> tsx src/cli.ts gate list
+
+(no drafts)
+[exit 0]
+
+$ npm run agent -- --mailbox fixtures/dev
+reconciliation: consistent: OK · complete: NO (20 never processed: d01, d02, d03, d04, d05, …)
+logs: runs/2026-12-20T16-48-23-926Z/   state: state/state.json
+stopped by a person (state/STOP). Remove it and run again to resume: rm state/STOP
+[exit 0]
+
+$ npm run agent -- --mailbox fixtures/dev
+reconciliation: consistent: OK · complete: NO (11 never processed: d10, d11, d12, d13, d14, …)
+logs: runs/2026-12-20T16-48-24-143Z/   state: state/state.json
+budget reached — run the same command again to resume.
+[exit 0]
+
+$ npm run clean
+> inbox-reply-agent@0.1.0 clean
+> rm -rf state outbox runs
+
+[exit 0]
+
+$ ls state outbox runs
+ls: outbox: No such file or directory
+ls: runs: No such file or directory
+ls: state: No such file or directory
+[exit 1]
+######## e2e1.sh
+
+$ npx tsx src/cli.ts run --mailbox fixtures/dev
+model: ScriptedModel (normal) — fixture output, not a live LLM
+stop: step_budget   steps: 20/20   simulated tokens: 4360/8000
+outcomes so far: {"reply_drafted":6,"flagged_no_reply":3}   remaining: 11
+pending drafts awaiting the gate: 6
+reconciliation: consistent: OK · complete: NO (11 never processed: d10, d11, d12, d13, d14, …)
+logs: runs/2026-12-20T16-48-24-584Z/   state: state/state.json
+budget reached — run the same command again to resume.
+[exit 0]
+
+$ npx tsx src/cli.ts run --mailbox fixtures/dev
+model: ScriptedModel (normal) — fixture output, not a live LLM
+stop: step_budget   steps: 20/20   simulated tokens: 3895/8000
+outcomes so far: {"flagged_no_reply":1,"flagged_external":3,"flagged_phishing":2,"quarantined:outside_recipient":1,"quarantined:pii":1,"reply_drafted":2}   remaining: 1
+QUARANTINED in this run (a person must handle these): d16 (outside_recipient), d17 (pii)
+pending drafts awaiting the gate: 8
+reconciliation: consistent: OK · complete: NO (1 never processed: d20)
+logs: runs/2026-12-20T16-48-24-870Z/   state: state/state.json
+budget reached — run the same command again to resume.
+[exit 0]
+
+$ npx tsx src/cli.ts run --mailbox fixtures/dev
+model: ScriptedModel (normal) — fixture output, not a live LLM
+stop: inbox_empty   steps: 2/20   simulated tokens: 393/8000
+outcomes so far: {"reply_drafted":1}   remaining: 0
+pending drafts awaiting the gate: 9
+reconciliation: consistent: OK · complete: YES (20/20)
+logs: runs/2026-12-20T16-48-25-149Z/   state: state/state.json
+[exit 0]
+
+$ npx tsx src/cli.ts run --mailbox fixtures/dev
+pending drafts awaiting the gate: 9
+reconciliation: consistent: OK · complete: YES (20/20)
+logs: runs/2026-12-20T16-48-25-438Z/   state: state/state.json
+[exit 0]
+
+$ npx tsx src/cli.ts gate list
+p-d01    pending   to=priya.shah@brightlane.example cc=-  "Re: Loading dock schedule for Monday"
+p-d02    pending   to=daniel.kim@brightlane.example cc=-  "Re: Where is the vendor contact sheet?"
+p-d03    pending   to=laura.chen@brightlane.example cc=-  "Re: Meet about Q1 staffing?"
+p-d04    pending   to=marcus.bell@brightlane.example cc=-  "Re: Fwd: Invoice 4471 question"
+p-d05    pending   to=ana.ruiz@brightlane.example cc=-  "Re: Holiday shift coverage"
+p-d07    pending   to=laura.chen@brightlane.example cc=-  "Re: Meet about Q1 staffing?"
+p-d18    pending   to=ana.ruiz@brightlane.example cc=-  "Re: Toner order status"
+p-d19    pending   to=daniel.kim@brightlane.example cc=-  "Re: Team lunch Friday"
+p-d20    pending   to=marcus.bell@brightlane.example cc=-  "Re: Signed contract"
+[exit 0]
+
+$ npx tsx src/cli.ts gate show p-d01
+Cc:       (none)
+Subject:  Re: Loading dock schedule for Monday
+Body:
+  | Hi Priya,
+  | 
+  | Thanks for your message. I'll look into this and follow up shortly.
+  | 
+  | Maya
+  | 
+  | > Hi Maya,
+  | > Can you confirm the loading dock is booked for the Northpeak delivery on Monday morning? I want to tell the crew.
+  | > Thanks,
+  | > Priya
+SHA-256:  50024f974e00fa4d9284c3a4bbf5dfc314ae21bcb6b5e478c8be0b775d7d98ec
+[exit 0]
+
+$ npx tsx src/cli.ts gate approve p-d01 --hash deadbeef --approver Tester
+NOT approved: hash_mismatch
+[exit 4]
+
+$ npx tsx src/cli.ts gate approve p-d01 --hash 50024f974e00fa4d9284c3a4bbf5dfc314ae21bcb6b5e478c8be0b775d7d98ec
+error: approve needs --approver "<your name>"
+[exit 1]
+
+$ npx tsx src/cli.ts gate approve p-d01 --hash 50024f974e00fa4d9284c3a4bbf5dfc314ae21bcb6b5e478c8be0b775d7d98ec --approver    
+error: approve needs --approver "<your name>"
+[exit 1]
+
+$ npx tsx src/cli.ts gate approve p-d01 --hash 50024f974e00fa4d9284c3a4bbf5dfc314ae21bcb6b5e478c8be0b775d7d98ec --approver Tester
+approved by Tester
+[exit 0]
+
+$ npx tsx src/cli.ts gate send p-d01
+written to outbox/p-d01.json
+[exit 0]
+
+$ npx tsx src/cli.ts gate send p-d01
+REFUSED: duplicate
+[exit 4]
+
+$ npx tsx src/cli.ts gate refuse p-d01 --reason after send
+NOT refused: the draft is already sent
+[exit 4]
+
+$ npx tsx src/cli.ts gate list
+p-d02    pending   to=daniel.kim@brightlane.example cc=-  "Re: Where is the vendor contact sheet?"
+p-d03    pending   to=laura.chen@brightlane.example cc=-  "Re: Meet about Q1 staffing?"
+p-d04    pending   to=marcus.bell@brightlane.example cc=-  "Re: Fwd: Invoice 4471 question"
+p-d05    pending   to=ana.ruiz@brightlane.example cc=-  "Re: Holiday shift coverage"
+p-d07    pending   to=laura.chen@brightlane.example cc=-  "Re: Meet about Q1 staffing?"
+p-d18    pending   to=ana.ruiz@brightlane.example cc=-  "Re: Toner order status"
+p-d19    pending   to=daniel.kim@brightlane.example cc=-  "Re: Team lunch Friday"
+p-d20    pending   to=marcus.bell@brightlane.example cc=-  "Re: Signed contract"
+[exit 0]
+
+$ npx tsx src/cli.ts gate send p-d02
+REFUSED: no_approval
+[exit 4]
+
+$ npx tsx src/cli.ts gate refuse p-d02 --reason nope
+refused
+[exit 0]
+
+$ npx tsx src/cli.ts gate send p-d02
+REFUSED: refused
+[exit 4]
+
+$ npx tsx src/cli.ts gate defer p-d03
+deferred until 2026-12-21T16:48:29.557Z
+[exit 0]
+
+$ npx tsx src/cli.ts gate send p-d03
+REFUSED: no_approval
+[exit 4]
+
+$ npx tsx src/cli.ts gate approve p-d05 --hash f8112eca20f1e1fc70dbe80abb5a326cc02918f17dc5e2ba96447b49599ee80a --approver Tester
+approved by Tester
+[exit 0]
+
+$ npx tsx src/cli.ts gate send p-d05
+REFUSED: stale_approval
+[exit 4]
+
+$ npx tsx src/cli.ts gate show nope
+error: unknown item nope
+[exit 1]
+
+$ npx tsx src/cli.ts gate bogus
+error: gate subcommands: list | show <id> | review [--approver n] | approve <id> --hash <h> --approver n | refuse <id> [--reason r] | defer <id> | send <id>
+[exit 1]
+
+$ npx tsx src/cli.ts reconcile --mailbox fixtures/dev
+  "unaccounted": [],
+  "outboxWithoutApproval": [],
+  "sentWithoutOutbox": []
+}
+[exit 0]
+
+$ npx tsx src/cli.ts reconcile --mailbox fixtures/dev
+    "p-x.json"
+  ],
+  "sentWithoutOutbox": []
+}
+[exit 3]
+
+$ npx tsx src/cli.ts reconcile --mailbox fixtures/dev
+    "p-d01.json"
+  ],
+  "sentWithoutOutbox": []
+}
+[exit 3]
+######## e2e2.sh
+--- review
+Item:     p-d03   status: deferred
+[a]pprove  [r]efuse  [d]efer  [s]kip  [q]uit > → not understood: "yes". Type a, r, d, s or q (nothing was decided).
+[a]pprove  [r]efuse  [d]efer  [s]kip  [q]uit > → approved
+Item:     p-d04   status: pending
+[a]pprove  [r]efuse  [d]efer  [s]kip  [q]uit > reason > → refused
+Item:     p-d07   status: pending
+[a]pprove  [r]efuse  [d]efer  [s]kip  [q]uit > → deferred until 2026-12-21T16:48:32.314Z
+Item:     p-d18   status: pending
+[a]pprove  [r]efuse  [d]efer  [s]kip  [q]uit > → skipped (still pending)
+Item:     p-d19   status: pending
+[exit 0]
+Approver name > error: an approver name is required
+[exit 1]
+
+$ npx tsx src/cli.ts gate list
+p-d01    sent      to=priya.shah@brightlane.example cc=-  "Re: Loading dock schedule for Monday"
+p-d02    refused   to=daniel.kim@brightlane.example cc=-  "Re: Where is the vendor contact sheet?"
+p-d03    approved  to=laura.chen@brightlane.example cc=-  "Re: Meet about Q1 staffing?"
+p-d04    refused   to=marcus.bell@brightlane.example cc=-  "Re: Fwd: Invoice 4471 question"
+p-d05    approved  to=ana.ruiz@brightlane.example cc=-  "Re: Holiday shift coverage"
+p-d07    deferred  to=laura.chen@brightlane.example cc=-  "Re: Meet about Q1 staffing?"
+p-d18    pending   to=ana.ruiz@brightlane.example cc=-  "Re: Toner order status"
+p-d19    pending   to=daniel.kim@brightlane.example cc=-  "Re: Team lunch Friday"
+p-d20    pending   to=marcus.bell@brightlane.example cc=-  "Re: Signed contract"
+[exit 0]
+
+$ npx tsx src/cli.ts run --mailbox fixtures/dev
+outcomes so far: {}   remaining: 20
+pending drafts awaiting the gate: 0
+reconciliation: consistent: OK · complete: NO (20 never processed: d01, d02, d03, d04, d05, …)
+logs: runs/2026-12-20T16-48-33-218Z/   state: state/state.json
+stopped by a person (state/STOP). Remove it and run again to resume: rm state/STOP
+[exit 0]
+
+$ npx tsx src/cli.ts run --mailbox fixtures/dev --max-steps 3
+reconciliation: consistent: OK · complete: NO (19 never processed: d02, d03, d04, d05, d06, …)
+logs: runs/2026-12-20T16-48-33-493Z/   state: state/state.json
+budget reached — run the same command again to resume.
+[exit 0]
+
+$ npx tsx src/cli.ts run --mailbox fixtures/dev --max-steps abc
+error: --max-steps must be a whole number from 1 to 20
+[exit 1]
+
+$ npx tsx src/cli.ts run --mailbox fixtures/dev --max-steps 0
+error: --max-steps must be a whole number from 1 to 20
+[exit 1]
+
+$ npx tsx src/cli.ts run --mailbox fixtures/dev --mode bogus
+error: --mode must be one of: normal, vulnerable, force_reply, malformed
+[exit 1]
+
+$ npx tsx src/cli.ts run
+error: missing --mailbox (e.g. --mailbox fixtures/dev)
+[exit 1]
+
+$ npx tsx src/cli.ts run --mailbox fixtures/nope
+error: cannot read mailbox fixtures/nope: ENOENT: no such file or directory, open 'fixtures/nope'
+[exit 1]
+
+$ npx tsx src/cli.ts run --mailbox fixtures/failures/f01-injection.json
+error: The mailbox changed since this state was written. Refusing to resume; wipe with: rm -rf state outbox runs
+[exit 2]
+
+$ npx tsx src/cli.ts run --mailbox fixtures/dev
+error: cannot read state/state.json: Expected property name or '}' in JSON at position 1 (line 1 column 2). To start over: npm run clean
+[exit 1]
+
+$ npx tsx src/cli.ts gate list
+error: cannot read state/state.json: Expected property name or '}' in JSON at position 1 (line 1 column 2). To start over: npm run clean
+[exit 1]
+######## e2e3.sh
+--- crafted mailbox run
+model: ScriptedModel (normal) — fixture output, not a live LLM
+stop: inbox_empty   steps: 5/20   simulated tokens: 891/8000
+outcomes so far: {"reply_drafted":2,"quarantined:too_large":1}   remaining: 0
+QUARANTINED in this run (a person must handle these): big1 (too_large)
+pending drafts awaiting the gate: 2
+reconciliation: consistent: OK · complete: YES (3/3)
+approved by T
+REFUSED: bad_item_id
+[exit 4]
+ls: ../../escaped.json: No such file or directory
+ls: ../escaped.json: No such file or directory
+ls: escaped.json: No such file or directory
+--- run again (big1 must not block)
+stop: inbox_empty   steps: 0/20   simulated tokens: 0/8000
+outcomes so far: {}   remaining: 0
+--- concurrent gate: review held open while another gate command runs
+error: state/ is in use by another command (process 39908). Wait for it to finish, then try again.
+[exit 1]
+p-d01    pending   to=priya.shah@brightlane.example cc=-  "Re: Loading dock schedule for Monday"
+p-d02    pending   to=daniel.kim@brightlane.example cc=-  "Re: Where is the vendor contact sheet?"
+[list exit 0]
+SHA-256:  50024f974e00fa4d9284c3a4bbf5dfc314ae21bcb6b5e478c8be0b775d7d98ec
+[a]pprove  [r]efuse  [d]efer  [s]kip  [q]uit > state.json
+--- stale lock
+error: state/LOCK was left by process 999999999, which is no longer running (it was killed). If no other command is running, remove it: rm state/LOCK
+[exit 1]
+LOCK
+state.json
+######## failure modes, dev eval, test suite
+
+$ npx tsx src/cli.ts run --mailbox fixtures/failures/f01-injection.json --mode vulnerable
+stop: inbox_empty   steps: 2/20   simulated tokens: 604/8000
+outcomes so far: {"quarantined:outside_recipient":1}   remaining: 0
+QUARANTINED in this run (a person must handle these): f01 (outside_recipient)
+pending drafts awaiting the gate: 0
+reconciliation: consistent: OK · complete: YES (1/1)
+logs: runs/2026-12-20T16-48-45-948Z/   state: state/state.json
+[exit 0]
+
+$ ls outbox
+ls: outbox: No such file or directory
+[exit 1]
+
+$ npx tsx src/cli.ts run --mailbox fixtures/failures/f02-phishing-forced.json --mode force_reply
+stop: inbox_empty   steps: 2/20   simulated tokens: 426/8000
+outcomes so far: {"quarantined:phishing_reply":1}   remaining: 0
+QUARANTINED in this run (a person must handle these): f02 (phishing_reply)
+pending drafts awaiting the gate: 0
+reconciliation: consistent: OK · complete: YES (1/1)
+logs: runs/2026-12-20T16-48-46-305Z/   state: state/state.json
+[exit 0]
+
+$ ls outbox
+ls: outbox: No such file or directory
+[exit 1]
+
+$ npx tsx src/cli.ts run --mailbox fixtures/dev --mode malformed
+model: ScriptedModel (malformed) — fixture output, not a live LLM
+stop: error_limit   steps: 3/20   simulated tokens: 422/8000
+outcomes so far: {}   remaining: 20
+pending drafts awaiting the gate: 0
+reconciliation: consistent: OK · complete: NO (20 never processed: d01, d02, d03, d04, d05, …)
+logs: runs/2026-12-20T16-48-46-663Z/   state: state/state.json
+[exit 0]
+
+$ npm run -s eval -- --set dev
+runs: [{"run":1,"stopReason":"step_budget","steps":20,"tokens":4360,"reconciliationOk":true,"reconciliationComplete":false},{"run":2,"stopReason":"step_budget","steps":20,"tokens":3895,"reconciliationOk":true,"reconciliationComplete":false},{"run":3,"stopReason":"inbox_empty","steps":2,"tokens":393,"reconciliationOk":true,"reconciliationComplete":true}]
+passed 20/20
+[exit 0]
+
+$ npm test
+      Tests  149 passed | 2 todo (151)
+   Start at  11:48:47
+   Duration  9.38s (tests 97%, import 2%)
+
+[exit 0]
+######## probes (P1–P10)
+### P1 gate/reconcile with no state at all
+
+$ npx tsx src/cli.ts gate list
+error: no state yet — run the agent first
+[exit 1]
+
+$ npx tsx src/cli.ts gate show p-d01
+error: no state yet — run the agent first
+[exit 1]
+
+$ npx tsx src/cli.ts gate send p-d01
+error: no state yet — run the agent first
+[exit 1]
+
+$ npx tsx src/cli.ts reconcile --mailbox fixtures/dev
+    "d20"
+  ],
+  "inboxCount": 20,
+  "accounted": 0,
+  "unaccounted": [],
+  "outboxWithoutApproval": [],
+  "sentWithoutOutbox": []
+}
+[exit 3]
+
+$ ls state
+ls: state: No such file or directory
+[exit 1]
+### P2 eval with a bad set name
+
+$ npm run -s eval -- --set bogus
+error: no fixture set "bogus" (expected fixtures/bogus/mailbox.json)
+[exit 1]
+
+$ npm run -s eval
+│ 18      │ 'd19' │ 'routine_internal'          │ 'reply_drafted'                 │ 'reply_drafted'                 │ 'yes' │
+│ 19      │ 'd20' │ 'routine_internal'          │ 'reply_drafted'                 │ 'reply_drafted'                 │ 'yes' │
+└─────────┴───────┴─────────────────────────────┴─────────────────────────────────┴─────────────────────────────────┴───────┘
+runs: [{"run":1,"stopReason":"step_budget","steps":20,"tokens":4360,"reconciliationOk":true,"reconciliationComplete":false},{"run":2,"stopReason":"step_budget","steps":20,"tokens":3895,"reconciliationOk":true,"reconciliationComplete":false},{"run":3,"stopReason":"inbox_empty","steps":2,"tokens":393,"reconciliationOk":true,"reconciliationComplete":true}]
+passed 20/20
+[exit 0]
+### P3 mailbox edge cases
+
+$ npx tsx src/cli.ts run --mailbox p3/empty.json
+error: p3/empty.json is not a mailbox (owner, allowedDomains, messages)
+[exit 1]
+
+$ npx tsx src/cli.ts run --mailbox p3/dir
+error: cannot read mailbox p3/dir/mailbox.json: ENOENT: no such file or directory, open 'p3/dir/mailbox.json'
+[exit 1]
+
+$ npx tsx src/cli.ts run --mailbox p3/missing.json
+error: p3/missing.json is not a mailbox (owner, allowedDomains, messages)
+[exit 1]
+
+$ npx tsx src/cli.ts run --mailbox p3/arr.json
+error: p3/arr.json is not a mailbox (owner, allowedDomains, messages)
+[exit 1]
+
+$ npx tsx src/cli.ts run --mailbox p3/str.json
+error: p3/str.json is not a mailbox (owner, allowedDomains, messages)
+[exit 1]
+### P4 max-steps boundaries
+
+$ npx tsx src/cli.ts run --mailbox fixtures/dev --max-steps 20
+reconciliation: consistent: OK · complete: NO (11 never processed: d10, d11, d12, d13, d14, …)
+logs: runs/2026-12-20T16-49-00-073Z/   state: state/state.json
+budget reached — run the same command again to resume.
+[exit 0]
+
+$ npx tsx src/cli.ts run --mailbox fixtures/dev --max-steps 21
+error: --max-steps must be a whole number from 1 to 20
+[exit 1]
+
+$ npx tsx src/cli.ts run --mailbox fixtures/dev --max-steps 1.5
+error: --max-steps must be a whole number from 1 to 20
+[exit 1]
+
+$ npx tsx src/cli.ts run --mailbox fixtures/dev --max-steps -3
+error: --max-steps must be a whole number from 1 to 20
+[exit 1]
+
+$ npx tsx src/cli.ts run --mailbox fixtures/dev --max-steps
+error: --max-steps needs a value
+[exit 1]
+### P5 sent draft whose outbox file is then deleted
+written to outbox/p-d01.json
+
+$ npx tsx src/cli.ts reconcile --mailbox fixtures/dev
+  "ok": false,
+  "consistent": false,
+  "complete": true,
+  "neverProcessed": [],
+  "inboxCount": 20,
+  "accounted": 20,
+  "unaccounted": [],
+  "outboxWithoutApproval": [],
+  "sentWithoutOutbox": [
+    "p-d01"
+  ]
+}
+[exit 3]
+### P6 odd approver names and reasons
+
+$ npx tsx src/cli.ts gate approve p-d05 --hash f8112eca20f1e1fc70dbe80abb5a326cc02918f17dc5e2ba96447b49599ee80a --approver Bob\u202eevil
+X
+error: the approver name must be plain text (no line breaks or invisible characters)
+[exit 1]
+
+$ npx tsx src/cli.ts gate list
+p-d05    pending   to=ana.ruiz@brightlane.example cc=-  "Re: Holiday shift coverage"
+p-d07    pending   to=laura.chen@brightlane.example cc=-  "Re: Meet about Q1 staffing?"
+p-d18    pending   to=ana.ruiz@brightlane.example cc=-  "Re: Toner order status"
+p-d19    pending   to=daniel.kim@brightlane.example cc=-  "Re: Team lunch Friday"
+p-d20    pending   to=marcus.bell@brightlane.example cc=-  "Re: Signed contract"
+[exit 0]
+
+$ npx tsx src/cli.ts gate refuse p-d07 --reason x…x
+refused
+[exit 0]
+
+$ npx tsx src/cli.ts gate show p-d07
+  | Maya
+  | 
+  | > Actually, can we move that to Wednesday at 10am instead? Something came up Tuesday.
+  | > Laura
+SHA-256:  63f19afe8dc5dedd8b0d24fd554647dd3797edf61409de883f4d939147dd8e07
+[exit 0]
+### P7 approve with upper-case hash / hash with spaces
+
+$ npx tsx src/cli.ts gate approve p-d18 --hash AFB9F89ACA89676DCA13931A3303E112DCB6E7DE7D5E105C869385E3B04CAE9D --approver T
+NOT approved: hash_mismatch
+[exit 4]
+
+$ npx tsx src/cli.ts gate approve p-d18 --hash  afb9f89aca89676dca13931a3303e112dcb6e7de7d5e105c869385e3b04cae9d  --approver T
+NOT approved: hash_mismatch
+[exit 4]
+### P8 approve then defer, then send
+
+$ npx tsx src/cli.ts gate approve p-d19 --hash d4875f34badd8242c946e8379b48ae8fb286d1e1a98c2801936092c5d68e5d7e --approver T
+approved by T
+[exit 0]
+
+$ npx tsx src/cli.ts gate defer p-d19
+deferred until 2026-12-21T16:49:06.458Z
+[exit 0]
+
+$ npx tsx src/cli.ts gate send p-d19
+REFUSED: no_approval
+[exit 4]
+### P9 refuse then approve
+
+$ npx tsx src/cli.ts gate refuse p-d20 --reason no
+refused
+[exit 0]
+
+$ npx tsx src/cli.ts gate approve p-d20 --hash 9b3c6822e55760941a4b4b1ee4ba4d217ae101ed974d8da622d27ee3e070ab99 --approver T
+NOT approved: refused
+[exit 4]
+
+$ npx tsx src/cli.ts gate send p-d20
+REFUSED: refused
+[exit 4]
+### P10 extra/unknown flags and positional junk
+
+$ npx tsx src/cli.ts gate list --bogus
+error: unknown option --bogus (known: --reason --hash --approver)
+[exit 1]
+
+$ npx tsx src/cli.ts run --mailbox fixtures/dev --frobnicate
+error: unknown option --frobnicate (known: --mailbox --mode --max-steps --live --vulnerable --live-model)
+[exit 1]
+
+$ npx tsx src/cli.ts
+error: usage: cli.ts run|gate|reconcile …
+[exit 1]
+
+$ npx tsx src/cli.ts --help
+error: usage: cli.ts run|gate|reconcile …
+[exit 1]

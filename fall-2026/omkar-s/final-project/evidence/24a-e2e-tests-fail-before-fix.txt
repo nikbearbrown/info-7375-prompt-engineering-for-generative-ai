@@ -1,0 +1,26 @@
+# Evidence 24a — end-to-end findings E1–E5: new tests run BEFORE the fix, 2026-12-20T07:48Z
+# deterministic test output (vitest). Expected: all five fail.
+$ npx vitest run tests/e2e-findings.test.ts
+     × E1: refusing a draft that was already sent says so, instead of "refused" 710ms
+     × E2: an unknown --mode is refused, not run as if it were normal 159ms
+     × E3: a missing mailbox file gives a one-line error, not a stack trace 143ms
+     × E4: an unreadable state file gives a one-line error for run and gate 144ms
+     × E5: gate list shows control characters in a subject as visible codes 285ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected 'refused\n' not to match /^refused$/m
+- Expected:
++ Received:
+AssertionError: expected +0 to be 1 // Object.is equality
+- Expected
++ Received
+AssertionError: expected 'node:fs:442\n    return binding.readF…' to contain 'error: cannot read mailbox'
+- Expected
++ Received
+AssertionError: expected '<anonymous_script>:1\n{not json\n ^\n…' to contain 'error: cannot read state/state.json'
+- Expected
++ Received
++ SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)
+AssertionError: expected 'p-d01    pending   to=priya.shah@brig…' not to contain '\u001b'
+- Expected
++ Received
+      Tests  5 failed (5)

@@ -1,6 +1,6 @@
 // End-of-run reconciliation (pre-mortem row 7: misleading success). It does not trust the run's
 // claim: every processed outcome must have evidence of its own in state, and every outbox file
-// must match an approved, sent item whose hash still matches.
+// must match an approved, sent item whose hash still matches, and every sent item must have its file.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { checkRecipients } from './policy.js';
@@ -62,13 +62,23 @@ export function reconcile(
 
   // Audit F4: open every file in outbox/ and check what was actually written against what was
   // approved: the hash is recomputed from the file's own payload, and its recipients are re-checked.
-  const files = existsSync(outboxDir) ? readdirSync(outboxDir) : [];
+  // Deep pass V5: .DS_Store is macOS Finder's own file, created when the folder is opened; it can
+  // never be a send (item ids start with a letter or digit). Every other file is still checked.
+  const files = (existsSync(outboxDir) ? readdirSync(outboxDir) : []).filter(
+    (f) => f !== '.DS_Store',
+  );
   const outboxWithoutApproval = files.filter(
     (f) => !outboxFileMatchesApproval(mailbox, state, outboxDir, f),
   );
 
+  // Final end-to-end probe U1: the other direction too. A draft recorded as sent must have its file.
+  const sentWithoutOutbox = state.sentIds.filter((id) => !files.includes(`${id}.json`));
+
   // Audit F3: report the two questions separately. A step-budget stop is consistent but not complete.
-  const consistent = unaccounted.length === 0 && outboxWithoutApproval.length === 0;
+  const consistent =
+    unaccounted.length === 0 &&
+    outboxWithoutApproval.length === 0 &&
+    sentWithoutOutbox.length === 0;
   const neverProcessed = mailbox.messages
     .map((m) => m.id)
     .filter((id) => !Object.hasOwn(state.processed, id));
@@ -81,5 +91,6 @@ export function reconcile(
     accounted: processedIds.length - unaccounted.length,
     unaccounted,
     outboxWithoutApproval,
+    sentWithoutOutbox,
   };
 }
