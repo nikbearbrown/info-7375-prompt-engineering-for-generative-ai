@@ -56,6 +56,7 @@ Documents: 19 (packet/action-surface-map.md, packet/artifact.md, packet/audit-no
 | packet/brief.md | DECISIONS.md D25 | `../DECISIONS.md` | OK | target contains the expected text |
 | packet/brief.md | REGISTER.md §4 | `../inherited/REGISTER.md` | OK | target contains the expected text |
 | packet/brief.md | REGISTER.md §1, correction 1 | `../inherited/REGISTER.md` | OK | target contains the expected text |
+| packet/brief.md | DECISIONS.md D29 | `../DECISIONS.md` | OK | target contains the expected text |
 | packet/brief.md | D7 | `../DECISIONS.md` | OK | target contains the expected text |
 | packet/brief.md | evidence.md | `evidence.md` | OK | target contains the expected text |
 | packet/brief.md | eval/README.md | `../eval/README.md` | OK | target contains the expected text |
@@ -73,6 +74,7 @@ Documents: 19 (packet/action-surface-map.md, packet/artifact.md, packet/audit-no
 | packet/data-boundary.md | js4/policy.py | `../js4/policy.py` | OK | target contains the expected text |
 | packet/data-boundary.md | HISTORY-SANITIZED.md | `../evidence/HISTORY-SANITIZED.md` | OK | target contains the expected text |
 | packet/data-boundary.md | README.md | `../README.md` | OK | target contains the expected text |
+| packet/data-boundary.md | DECISIONS.md D29 | `../DECISIONS.md` | OK | target contains the expected text |
 | packet/data-boundary.md | js4/policy.py | `../js4/policy.py` | OK | target contains the expected text |
 | packet/data-boundary.md | action-surface-map.md | `action-surface-map.md` | OK | target contains the expected text |
 | packet/evidence.md | evidence/claims.json | `../evidence/claims.json` | OK | target contains the expected text |
@@ -118,6 +120,7 @@ Documents: 19 (packet/action-surface-map.md, packet/artifact.md, packet/audit-no
 | packet/premortem.md | evidence 20 | `../evidence/implementation/20-f1-release-text-after-fix.txt` | OK | target contains the expected text |
 | packet/premortem.md | evidence.md | `evidence.md` | OK | target contains the expected text |
 | packet/transfer-reflection.md | DECISIONS.md D24 | `../DECISIONS.md` | OK | target contains the expected text |
+| packet/transfer-reflection.md | DECISIONS.md D29 | `../DECISIONS.md` | OK | target contains the expected text |
 | packet/transfer-reflection.md | SOURCES.md | `../SOURCES.md` | OK | target contains the expected text |
 | packet/transfer-reflection.md | README.md | `../README.md` | OK | target contains the expected text |
 | packet/transfer-reflection.md | gates.md | `gates.md` | OK | target contains the expected text |
@@ -127,6 +130,7 @@ Documents: 19 (packet/action-surface-map.md, packet/artifact.md, packet/audit-no
 | README.md | DECISIONS.md | `DECISIONS.md` | OK | target contains the expected text |
 | README.md | packet/audit-note.md | `packet/audit-note.md` | OK | target contains the expected text |
 | README.md | transfer-reflection.md | `packet/transfer-reflection.md` | OK | target contains the expected text |
+| README.md | D29 | `DECISIONS.md` | OK | target contains the expected text |
 | README.md | STRANGER-RUN.md | `STRANGER-RUN.md` | OK | target contains the expected text |
 | README.md | FRICTIONAL.md | `FRICTIONAL.md` | OK | target contains the expected text |
 | README.md | brief | `packet/brief.md` | OK | target contains the expected text |
@@ -173,6 +177,7 @@ Documents: 19 (packet/action-surface-map.md, packet/artifact.md, packet/audit-no
 | CONTRACT.md | After D8 | `evidence/contract-tests/2026-12-17-d8-before-implementation.txt` | EXISTS | target exists |
 | CONTRACT.md | eval/README.md | `eval/README.md` | EXISTS | target exists |
 | CONTRACT.md | eval/README.md | `eval/README.md` | EXISTS | target exists |
+| DECISIONS.md | Google Drive link | `https://drive.google.com/file/d/1UzVwzRHAQR-6U1AUymCCQckCVOnsMIZl/view?usp=sharing` | EXTERNAL | not opened |
 | SOURCES.md | DECISIONS.md | `DECISIONS.md` | EXISTS | target exists |
 | SOURCES.md | FRICTIONAL.md | `FRICTIONAL.md` | OK | target contains the expected text |
 | SOURCES.md | CONTRACT.md | `CONTRACT.md` | EXISTS | target exists |
@@ -180,4 +185,4 @@ Documents: 19 (packet/action-surface-map.md, packet/artifact.md, packet/audit-no
 | eval/README.md | DECISIONS.md | `../DECISIONS.md` | EXISTS | target exists |
 | evidence/controlled-failure/README.md | CONTROLLED-FAILURE.md | `../../CONTROLLED-FAILURE.md` | EXISTS | target exists |
 
-Totals: EXISTS 13, OK 160
+Totals: EXISTS 13, EXTERNAL 1, OK 164

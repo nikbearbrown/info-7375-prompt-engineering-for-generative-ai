@@ -28,6 +28,12 @@ only these headings and links.*
 > My decision
 > I sign off on the documented supervised experiment within its demonstrated limitations. I'm withholding final submission sign-off until the remaining verification and submission tasks are complete.
 
+**The final submission sign-off** (Siddi, [DECISIONS.md D29](../DECISIONS.md "expects: ## D29 · 2026-12-20, 19:34 ET"), 2026-12-20 19:34 ET, verbatim). The D24 sign-off above is kept as it was written:
+
+> I'm withholding my final submission sign-off until I verify the recording's accessibility and review the final submission checklist.
+>
+> My decision regarding the system remains NARROW. I'm comfortable using it as a supervised decision-support tool, with human approval required before release.
+
 ## The driver's seat (item 5)
 
 > I delegated implementation, test generation, evidence collection and repetitive verification to you. I retained responsibility for defining the requirements, reviewing evaluation labels, approving or refusing proposals, judging audit findings and deciding which risks were acceptable.

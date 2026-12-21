@@ -12,8 +12,9 @@ more interested in how an agent makes decisions, handles uncertainty, and earns 
 
 **Status (2026-12-20).** Claude wrote this README during the review fixes (D22–D26). All ten packet documents now
 exist ([packet/audit-note.md](packet/audit-note.md "expects: written before the reviewer looked") and the nine
-others). Siddi's decision is NARROW, and Siddi withholds the final submission sign-off until the remaining tasks are
-done ([transfer-reflection.md](packet/transfer-reflection.md "expects: My final decision is NARROW")). Siddi's own
+others). Siddi's decision is NARROW ([transfer-reflection.md](packet/transfer-reflection.md "expects: My final decision is NARROW")).
+Siddi withholds the final submission sign-off "until I verify the recording's accessibility and review the final
+submission checklist" ([D29](DECISIONS.md "expects: ## D29 · 2026-12-20, 19:34 ET")). Siddi's own
 clean-clone verification is recorded in STRANGER-RUN.md §2, the demo is recorded (below), and a stranger's run is
 recorded in [STRANGER-RUN.md](STRANGER-RUN.md "expects: ## 1. The stranger run") §1 with Siddi's account of it. Siddi's
 [FRICTIONAL.md](FRICTIONAL.md "expects: Why I changed my mind about the same job") is saved as Siddi wrote it.

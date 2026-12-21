@@ -29,6 +29,10 @@ wording stays as it was in [REGISTER.md §2](../inherited/REGISTER.md "expects: 
 JS5's wording: [REGISTER.md §4](../inherited/REGISTER.md "expects: ## 4. People"); the data sent to Anthropic:
 [REGISTER.md §1, correction 1](../inherited/REGISTER.md "expects: I will include Anthropic as an external data recipient").
 
+**How someone affected can contest a result.** Siddi ([DECISIONS.md D29](../DECISIONS.md "expects: ## D29 · 2026-12-20, 19:34 ET"), verbatim):
+
+> Anyone affected by an inaccurate result can report it directly to me using the posting ID and supporting evidence. I'll review the original evidence, investigate the discrepancy, and correct the result through a fresh supervised evaluation while preserving the original record for accountability.
+
 **What success looks like.** Siddi, D7: "This time, I want to measure how well the agent identifies suitable
 opportunities and how often it incorrectly rejects them"
 ([D7](../DECISIONS.md "expects: how often it incorrectly rejects them")). What was measured, and what the sample can

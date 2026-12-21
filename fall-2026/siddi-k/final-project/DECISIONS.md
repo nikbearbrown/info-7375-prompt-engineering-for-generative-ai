@@ -680,3 +680,30 @@ ET) applies. At 18:10:37 ET Siddi answered Claude's question whether the roommat
 > I agree with the README clarification regarding the Mac command, provided it remains explicitly marked as untested on macOS. I also agree with updating the supported environment documentation to include the successful Windows run using Python 3.12.10.
 > I want to retain the explanation of the historical fingerprint differences because seeing two different fingerprints without context could confuse someone reviewing the project for the first time.
 > This experience helped me understand that passing tests on my own machine doesn't guarantee that someone else can reproduce my results. The stranger run gave me an opportunity to evaluate the usability of my instructions alongside the functionality of the system.
+
+## D29 · 2026-12-20, 19:34 ET · how a result can be contested; final sign-off withheld; push on hold; a final verification
+
+*Provenance: one typed message from Siddi at 19:34:09 ET on 2026-12-20 (the prompt log shows no paste markers). It
+answers Claude's four requests: how someone affected could contest a result, the Drive link check, the final
+submission sign-off, and push approval. On assistant help, Siddi's standing statement (2026-12-17, 20:18:42 ET) and
+Siddi's FRICTIONAL.md note apply.*
+
+> 1. How someone affected could contest a result
+>
+> Anyone affected by an inaccurate result can report it directly to me using the posting ID and supporting evidence. I'll review the original evidence, investigate the discrepancy, and correct the result through a fresh supervised evaluation while preserving the original record for accountability.
+>
+> 2. [Google Drive link](https://drive.google.com/file/d/1UzVwzRHAQR-6U1AUymCCQckCVOnsMIZl/view?usp=sharing)
+>
+>
+>
+> 3. Final submission sign-off
+>
+> I'm withholding my final submission sign-off until I verify the recording's accessibility and review the final submission checklist.
+>
+> My decision regarding the system remains NARROW. I'm comfortable using it as a supervised decision-support tool, with human approval required before release.
+>
+> 4. Approval to push
+>
+> Please hold off on pushing until I explicitly approve it after reviewing the final checklist.
+>
+> Before that, I want you to perform one final verification against every assignment requirement and grading criterion. Confirm the exact number of tests passed and skipped, check the privacy boundaries, validate all evidence references, and identify any remaining discrepancies or potential deductions. Include the recording duration and its documented circumstances in the checklist.

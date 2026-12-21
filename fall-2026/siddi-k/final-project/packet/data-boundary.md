@@ -33,6 +33,12 @@
   `F3885AE3D304BE1D4275A9DB22ABB1796FF39CC1B6209A27F9A442709DA781E3`; its link is in
   [README.md](../README.md "expects: ## The demo recording").
 
+## Contesting a result
+
+Siddi ([DECISIONS.md D29](../DECISIONS.md "expects: ## D29 · 2026-12-20, 19:34 ET"), verbatim):
+
+> Anyone affected by an inaccurate result can report it directly to me using the posting ID and supporting evidence. I'll review the original evidence, investigate the discrepancy, and correct the result through a fresh supervised evaluation while preserving the original record for accountability.
+
 ## Retention and deletion
 
 - **Siddi (REGISTER correction 4):** "For files committed to GitHub, I understand that deleting them from the latest
