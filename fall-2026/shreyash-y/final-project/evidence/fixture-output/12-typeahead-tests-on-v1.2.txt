@@ -1,0 +1,46 @@
+# The two tests for known limit L11 (a line typed ahead answers the next request), run on firewall v1.2 before any fix (fixture output)
+# Written by Claude Code on 2026-12-20 20:21 EST, Python 3.14.6, macOS, commit 23b79caa plus the new tests (uncommitted at the time of the run).
+# Firewall code: v1.2 (91fb5531); mcpfw/ differs from it only in docstrings (evidence/known-limits/same_code_as_v12.py).
+# Tests: tests/test_contract.py, class TypedAhead. The review's answers are the tests' keystrokes in a pseudo-terminal, recorded as "test-typeahead", not a person's.
+# The project's folder path is shown as <project>.
+
+## python3 -m unittest tests.test_contract.TypedAhead -v
+test_l11_a_line_typed_before_the_review_starts_does_not_answer (tests.test_contract.TypedAhead.test_l11_a_line_typed_before_the_review_starts_does_not_answer) ... FAIL
+test_l11_a_line_typed_while_the_review_waits_does_not_answer_the_next_request (tests.test_contract.TypedAhead.test_l11_a_line_typed_while_the_review_waits_does_not_answer_the_next_request) ... FAIL
+
+======================================================================
+FAIL: test_l11_a_line_typed_before_the_review_starts_does_not_answer (tests.test_contract.TypedAhead.test_l11_a_line_typed_before_the_review_starts_does_not_answer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_contract.py", line 869, in test_l11_a_line_typed_before_the_review_starts_does_not_answer
+    self.assert_unanswered_then_refused(fp)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^
+  File "<project>/tests/test_contract.py", line 857, in assert_unanswered_then_refused
+    self.assertIsNone(answer, f"a line typed before the request was on screen answered it: {answer}")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'answer': 'approve', 'answered': 1797816108.324023, 'answered_at': '2026-12-21T01:21:48Z', 'by': 'test-typeahead', 'method': 'tty-review', 'view_sha256': '6df0c59fce617b403ead9bf4779a23ed370f5dc485a9288c8b96407f53f9a433'} is not None : a line typed before the request was on screen answered it: {'answer': 'approve', 'answered': 1797816108.324023, 'answered_at': '2026-12-21T01:21:48Z', 'by': 'test-typeahead', 'method': 'tty-review', 'view_sha256': '6df0c59fce617b403ead9bf4779a23ed370f5dc485a9288c8b96407f53f9a433'}
+
+======================================================================
+FAIL: test_l11_a_line_typed_while_the_review_waits_does_not_answer_the_next_request (tests.test_contract.TypedAhead.test_l11_a_line_typed_while_the_review_waits_does_not_answer_the_next_request)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_contract.py", line 878, in test_l11_a_line_typed_while_the_review_waits_does_not_answer_the_next_request
+    self.assert_unanswered_then_refused(fp)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^
+  File "<project>/tests/test_contract.py", line 857, in assert_unanswered_then_refused
+    self.assertIsNone(answer, f"a line typed before the request was on screen answered it: {answer}")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'answer': 'approve', 'answered': 1797816111.44017, 'answered_at': '2026-12-21T01:21:51Z', 'by': 'test-typeahead', 'method': 'tty-review', 'view_sha256': '6df0c59fce617b403ead9bf4779a23ed370f5dc485a9288c8b96407f53f9a433'} is not None : a line typed before the request was on screen answered it: {'answer': 'approve', 'answered': 1797816111.44017, 'answered_at': '2026-12-21T01:21:51Z', 'by': 'test-typeahead', 'method': 'tty-review', 'view_sha256': '6df0c59fce617b403ead9bf4779a23ed370f5dc485a9288c8b96407f53f9a433'}
+
+----------------------------------------------------------------------
+Ran 2 tests in 4.186s
+
+FAILED (failures=2)
+(exit status 1)
+
+## python3 -m unittest discover -s tests   (the whole suite; only its FAIL/ERROR and summary lines are kept)
+FAIL: test_l11_a_line_typed_before_the_review_starts_does_not_answer (test_contract.TypedAhead.test_l11_a_line_typed_before_the_review_starts_does_not_answer)
+FAIL: test_l11_a_line_typed_while_the_review_waits_does_not_answer_the_next_request (test_contract.TypedAhead.test_l11_a_line_typed_while_the_review_waits_does_not_answer_the_next_request)
+Ran 143 tests in 11.946s
+FAILED (failures=2)
+(exit status 1)

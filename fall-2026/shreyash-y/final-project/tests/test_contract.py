@@ -9,6 +9,12 @@ Shreyash has not confirmed yet.
 The class ReviewFindings was added on 2026-12-19: one test or more for each code-review finding
 Shreyash marked "revise", written before the fixes and committed while each failed on v1.1.
 
+The class TypedAhead was added on 2026-12-20, after the stranger run found that a line typed ahead
+answered the next request unseen (known limit L11). Shreyash chose to fix it ("Fix it now (v1.3)",
+inputs/stranger-run-2026-12-20.md). Its two tests were written before the fix and committed while
+both failed on v1.2. They run the real review command in a pseudo-terminal; its answers are the
+tests' keystrokes, recorded as "test-typeahead", not a person's.
+
 Every approval in this file is made by the test itself and recorded as "scripted, not a person".
 """
 
@@ -19,8 +25,11 @@ import copy
 import io
 import json
 import os
+import subprocess
+import sys
 import tempfile
 import threading
+import time
 import unittest
 import urllib.parse
 from unittest import mock
@@ -780,6 +789,93 @@ class ReviewFindings(ContractTest):
                 contextlib.redirect_stdout(io.StringIO()):
             cli.review_request(self.state, request, 1, 1)
         self.assertEqual(self.engine.gate.lookup(asked.fingerprint)[0], "pending")
+
+
+@unittest.skipIf(sys.platform == "win32" or not hasattr(os, "openpty"),
+                 "needs a pseudo-terminal (macOS or Linux)")
+class TypedAhead(ContractTest):
+    """L11, found by the stranger run on 2026-12-20: a line typed before a request is on screen must
+    not answer it. Rule B3 says only Shreyash approves, and the gate's promise is a yes bound to what
+    he saw. The review runs for real, in a pseudo-terminal; nothing here is a person."""
+
+    def setUp(self):
+        super().setUp()
+        self.clock = time.time          # the review command reads the real clock
+        self.engine = self.make_engine()
+        self.master, self.slave = os.openpty()
+        self.out = []
+        self.review = None
+        self.reader = threading.Thread(target=self._pump, daemon=True)
+        self.reader.start()
+        self.addCleanup(self._stop)
+
+    def _pump(self):
+        while True:
+            try:
+                data = os.read(self.master, 4096)
+            except OSError:
+                return
+            if not data:
+                return
+            self.out.append(data.decode(errors="replace"))
+
+    def _stop(self):
+        if self.review is not None:
+            if self.review.poll() is None:
+                self.review.terminate()
+            self.review.wait(5)
+        os.close(self.slave)    # the reader then stops; on macOS, closing the master while it is
+        self.reader.join(5)     # being read can hang, so the master is closed last
+        os.close(self.master)
+
+    def type(self, text):
+        os.write(self.master, text.encode())
+
+    def start_review(self, *extra):
+        env = dict(os.environ, LOGNAME="test-typeahead", USER="test-typeahead")
+        self.review = subprocess.Popen(
+            [sys.executable, "-m", "mcpfw", "review", "--state", self.state, *extra],
+            stdin=self.slave, stdout=self.slave, stderr=self.slave, cwd=ROOT, env=env)
+
+    def wait_for(self, text, seconds=15):
+        end = time.time() + seconds
+        while time.time() < end:
+            if text in "".join(self.out):
+                return
+            time.sleep(0.05)
+        self.fail(f"the review never printed {text!r}; it printed:\n{''.join(self.out)[-2000:]}")
+
+    def ask_to_send(self):
+        asked = self.check("outbox__send_message", MESSAGE)
+        self.assertEqual(asked.outcome, "ASK")
+        return asked.fingerprint
+
+    def assert_unanswered_then_refused(self, fp):
+        self.wait_for("[a]pprove once")         # the request and its prompt are on screen
+        time.sleep(1.0)
+        state, _, answer = self.engine.gate.lookup(fp)
+        self.assertIsNone(answer, f"a line typed before the request was on screen answered it: {answer}")
+        self.assertEqual(state, "pending")
+        self.type("r\n")                        # typed once the request is on screen: it counts
+        self.wait_for("refuse recorded")
+        state, _, answer = self.engine.gate.lookup(fp)
+        self.assertEqual((state, answer["answer"], answer["by"], answer["method"]),
+                         ("refused", "refuse", "test-typeahead", "tty-review"))
+
+    def test_l11_a_line_typed_before_the_review_starts_does_not_answer(self):
+        fp = self.ask_to_send()
+        self.type("a\n")                        # typed before the review has shown anything
+        self.start_review()
+        self.assert_unanswered_then_refused(fp)
+
+    def test_l11_a_line_typed_while_the_review_waits_does_not_answer_the_next_request(self):
+        self.start_review("--watch")
+        self.wait_for("answering as test-typeahead")
+        time.sleep(0.5)
+        self.type("a\n")                        # typed while nothing waits: Omkar's case
+        time.sleep(0.5)
+        fp = self.ask_to_send()
+        self.assert_unanswered_then_refused(fp)
 
 
 if __name__ == "__main__":
