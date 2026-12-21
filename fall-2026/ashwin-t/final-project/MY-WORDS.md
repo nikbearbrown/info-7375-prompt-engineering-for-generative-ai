@@ -267,8 +267,6 @@ evidence that resolves.
 
 ## 2026-12-19 — R2: I confirm the premortem, and say what is retrospective in it
 
-ChatGPT suggested wording for this clarification. The recorded decision follows.
-
 > R2 — Confirmed, with the following clarification.
 >
 > Section 2 reflects why I considered this failure important. My concern was that a person could

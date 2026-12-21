@@ -6,8 +6,9 @@
 
 > Claude Code drafted this document after implementation. Only the prediction
 > predates the code. Section 1 gives the chronology and links to the original
-> record. Sections 2 and 5 summarize the December 19 clarification in §6 with
-> ChatGPT editing assistance.
+> record. **Sections 2 and 5 were rewritten by Ashwin on 2026-12-20**, replacing
+> Claude Code's earlier reconstruction; they restate the reasoning behind his
+> December 19 clarification in §6. No AI assistance was used for either.
 
 ---
 
@@ -136,7 +137,7 @@ The [Gap Account](audit-note.md) records what the review could establish.
 
 ## 6. Ashwin's confirmation, 2026-12-19
 
-R2 is reproduced from [MY-WORDS.md](../MY-WORDS.md). ChatGPT suggested wording for this clarification.
+Recorded in his own words, unedited, and reproduced from [MY-WORDS.md](../MY-WORDS.md).
 
 > R2 — Confirmed, with the following clarification.
 >

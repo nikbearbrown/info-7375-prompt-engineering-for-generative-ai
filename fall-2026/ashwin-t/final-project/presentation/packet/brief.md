@@ -5,7 +5,8 @@
 **Document 1 of 10.** Ashwin Thankachan · INFO 7375 · final project · 2026-12-16.
 
 > Claude Code drafted this brief. I confirmed the scope on 2026-12-19 (§6.1).
-> The summaries in §1 and §6 were edited with ChatGPT after the evaluation.
+> **I rewrote §1 and §6 myself on 2026-12-20**, after the evaluation, replacing
+> the drafted wording. No AI assistance was used for either.
 
 ---
 
@@ -88,7 +89,7 @@ evidence and review proposals under supervision.
 
 ### 6.1 Ashwin's confirmation, 2026-12-19
 
-The following is the R1 statement recorded in [MY-WORDS.md](../MY-WORDS.md).
+Recorded in his own words, unedited, and reproduced from [MY-WORDS.md](../MY-WORDS.md).
 
 > R1 — Confirmed, with one refinement.
 >

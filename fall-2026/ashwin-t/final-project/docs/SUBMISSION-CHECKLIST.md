@@ -110,7 +110,7 @@ held-out totals (108/102 reported against 42/41 actual). The frozen originals ar
 |---|---|---|
 | **recording, ≤ 5 minutes**, narrated as yourself | **3:21**, recorded 2026-12-20 against `20cddd43`, narrated by Ashwin -- [`docs/RECORDING.md`](RECORDING.md) | ✅ |
 | recording **shows what it claims** | checked frame by frame and, separately, against its audio. On screen: `verify_freeze` UNCHANGED; the replay run with `--evidence-root` so no 62nd folder is written on camera; `rm_rf` refused as not in the allow-list; the sandbox printing *“the real gate log is NOT the one being written”*; `approve` refused `not_a_tty`; the approver's own note calling `dp-0002` a temporary mitigation; gate-log entries 21/22/23; and the held-out reports including experiment A's *“NOT A CLEAN RESULT”* truncation caveats | ✅ |
-| filename + SHA-256 in the repo, MP4 kept out of git | — | ❌ 👤 |
+| filename + SHA-256 in the repo, MP4 kept out of git | `Thankachan_Ashwin_INFO7375_FinalProject_demo.mp4`, 11,406,493 bytes, SHA-256 `cdbb54c054d63485393d323809daaaf36d5bfcab71e9bd1be2ca4f1381054ad8`, all three recorded in [`docs/RECORDING.md`](RECORDING.md). `.gitignore` excludes `*.mp4` and `*.mov`; `git ls-files` lists neither | ✅ |
 | **`STRANGER-RUN.md`** | **performed 2026-12-20** — [`STRANGER-RUN.md`](../STRANGER-RUN.md) §4: Pavithra Prasad, her own Mac (macOS 26.5.2, Python 3.13.1, Node 22.23.5), commit `f6673363` from a zip. Who, what she ran, what happened, what confused her, where she used help, what she did not attempt. §5 is the seven changes with commits, §3b keeps the earlier automated review separate, and the appendix keeps the clean-clone self-check separate from both | ✅ |
 | a README that **survives** a stranger | **tested, and it did not — then it was fixed.** She needed help at four points: which folder, what order, what to do at an unexpected `Your name:` prompt, and `./scripts/dev-ui.sh`. The README gained a Quick start; the prompt was a real defect (`162f529e`) | ✅ tested, honestly reported |
 | the prediction, scored against the run | **P-R3 was wrong on the half it covered.** It predicted the offline parts would be straightforward and Docker would be the problem; the offline parts are where she got stuck, and she never reached Docker. [`STRANGER-RUN.md`](../STRANGER-RUN.md) §2 | ✅ compared, not quietly dropped |
@@ -152,12 +152,12 @@ not his words.
 | Criterion | Evidence | Status |
 |---|---|---|
 | correct location | `fall-2026/ashwin-t/final-project/` | ✅ |
-| complete, organised; caches omitted | **1,225 tracked files** as of 2026-12-20 (**1,185** at commit `8f2379ff`); **0 tracked caches, `.pyc`, `node_modules` or `.DS_Store`** | ✅ |
+| complete, organised; caches omitted | **1,227 tracked files** as of 2026-12-20 (**1,185** at commit `8f2379ff`); **0 tracked caches, `.pyc`, `node_modules` or `.DS_Store`** | ✅ |
 | usable README | [`README.md`](../README.md) | ✅ **since 2026-12-19.** The gate walkthrough is `gate_sandbox.py show dev-stale-cache-01-live-06`; `demo-integration` appears only as a preserved refusal. The whole *Running it* block was executed top to bottom from a fresh extraction on 2026-12-20 |
-| identifiable submitted revision, **pushed** | **over eighty commits local, 0 pushed** as of 2026-12-20 (`git rev-list --count origin/main..main`). `origin/main` is **351 commits ahead** on paths belonging to other students; a dry-run merge is clean with **0 conflicts** and upstream touches **0 files** under `fall-2026/ashwin-t/` | ❌ 👤 push is yours to authorise |
+| identifiable submitted revision, **pushed** | **pushed 2026-12-20** with his authorisation. `origin/main` was merged with an ordinary `--no-ff` merge -- 0 conflicts, upstream touching 0 files under `fall-2026/ashwin-t/` and his commits touching 0 files outside it -- and the merged project tree hashed identically to the pre-merge tree. Merge commit `1a87dfc11d7ca1a5d9d82841a5357c2468cb3794`; all 93 prior commits verified as ancestors. A later documentation commit is local pending his review | ✅ pushed, further corrections pending |
 | Canvas names the exact commit + run instructions | not yet submitted | ❌ 👤 |
-| recording link, filename, checksum | filename, byte count and SHA-256 final in [`docs/RECORDING.md`](RECORDING.md); the MP4 stays out of git (`.gitignore` excludes `*.mp4` and `*.mov`) and ships in the Canvas ZIP | ⚠️ 👤 **the link is the one value still blank** |
-| no credentials, restricted data, private conversations | [`scripts/privacy_check.py`](../scripts/privacy_check.py) scans **`git ls-files` — what actually goes to GitHub — and the Canvas ZIP with `--zip`**: CLEAN over 1,185 tracked files. Sanitising `presentation/` copies alone would not have prevented publishing the originals. | ✅ |
+| recording link, filename, checksum | **all six values final** in [`docs/RECORDING.md`](RECORDING.md), link included, and the machine validator passes 11 of 11 checks against the file on disk; the MP4 stays out of git (`.gitignore` excludes `*.mp4` and `*.mov`) and ships in the Canvas ZIP | ✅ |
+| no credentials, restricted data, private conversations | [`scripts/privacy_check.py`](../scripts/privacy_check.py) scans **`git ls-files` — what actually goes to GitHub — and the Canvas ZIP with `--zip`**: CLEAN over 1,227 tracked files as of 2026-12-20. Sanitising `presentation/` copies alone would not have prevented publishing the originals. | ✅ |
 | machine-specific paths | deliberate per C-017.3; `presentation/` copies are clean | ✅ see below |
 
 **The absolute-path finding, corrected.** My first reading of this called it an open issue. It
@@ -324,10 +324,15 @@ held privately and are **not** published; publishing them would need her explici
 personal-data check first (see [`STRANGER-RUN.md`](../STRANGER-RUN.md) §4). The default is that
 they stay private, which costs nothing -- every claim that cites them is independently supported.
 
-**Everything remaining is 👤** -- the recording link in `docs/RECORDING.md`, then R10. R1 to R6 closed 2026-12-19; **R8, the recording, was made 2026-12-20** and R7 is five-sixths filled from it; **R9, the stranger
-run, closed 2026-12-20**. What is left is the recording, its six values and the push. R7 takes two
-minutes and it has to happen *before* R10, or the Canvas ZIP and the GitHub folder disagree about
-the recording — which the GitHub-posting rubric scores directly.
+**R1 to R9 are closed.** R1 to R6 closed 2026-12-19; **R8, the recording, was made 2026-12-20**,
+**R7, its six values, was completed from it the same day**, and **R9, the stranger run, closed
+2026-12-20**. The merge and push happened on 2026-12-20 with his authorisation, and the Canvas ZIP
+was built from the pushed commit.
+
+**What is left is 👤 R10, the Canvas submission, which is his alone** -- plus one documentation
+commit held locally for his review, after which the push and the ZIP are regenerated so the Canvas
+ZIP and the GitHub folder agree about the recording, which the GitHub-posting rubric scores
+directly.
 
 **The push also has to cross 351 upstream commits.** `origin/main` has moved on with other
 students' folders since the merge base `5a2d1cb1`. Upstream touches **0 files** under
