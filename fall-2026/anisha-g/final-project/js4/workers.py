@@ -78,6 +78,7 @@ def main(argv=None):
     while not q.empty(): events.append(q.get())
     events.sort(key=lambda e: (e["at"], e.get("worker", "")))
     out = Policy(ROOT).check_write(ROOT / "logs" / f"workers_{a.run}{'_naive' if a.unsafe_naive_write else ''}{'_' + a.tag if a.tag else ''}_events.json")
+    out.parent.mkdir(parents=True, exist_ok=True)   # FINAL: a fresh clone has no logs/ (bug 2026-12-21)
     out.write_text(json.dumps(events, indent=1))
     for e in events: print(json.dumps(e))
     try:
