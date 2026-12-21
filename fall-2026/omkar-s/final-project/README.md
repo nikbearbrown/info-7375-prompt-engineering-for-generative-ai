@@ -111,7 +111,8 @@ from my own [transfer reflection](packet/transfer-reflection.md).)*
 - **What it shows:** the tests, the loop and its budget stops, the human gate, send and its refusals,
   reconcile, controlled failure F1, my decision and sign-off, and the held-out results. Every terminal
   screen is real output: from a fresh clone of the pushed commit `3c68ddfc` (captured 2026-12-20), or
-  from my own gate session ([evidence/22](evidence/22-human-gate-session.txt)). The duplicate-send
+  from my own gate session ([evidence/22](evidence/22-human-gate-session.txt)). The raw captures are in
+  [evidence/46](evidence/46-demo-captures.txt). The duplicate-send
   screen uses the test approver `Claude-demo-not-human`, labelled on screen; it is not a human
   approval.
 - **How it was made:** I narrated it myself, recorded on 2026-12-20. Claude drafted the narration
