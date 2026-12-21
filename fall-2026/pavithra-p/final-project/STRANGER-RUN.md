@@ -4,9 +4,11 @@ Pavithra Prasad · INFO 7375 · Final Project (DryRun)
 
 ## Who ran it
 
-Ashwin Sunil Thankachan, a classmate who did not help build DryRun. On 2026-12-20 he ran it on his own MacBook Pro (macOS 26.6.2, Python 3.15.3, Docker 29.10.2) from a fresh clone of commit `089598e4`, following the README. He typed the commands himself and used an AI assistant from setup. He did not record how long it took.
+Ashwin Sunil Thankachan, a classmate who did not help build DryRun. On 2026-12-20 he ran it on his own MacBook Pro (macOS 26.6.2, Python 3.15.3, Docker 29.10.2) from a fresh clone of commit `089598e4`, following the README. He typed the commands himself and used an AI assistant from setup; his notes say the assistant made the clone and checked the zip. He did not time the run; his notes estimate about 4 minutes from setup to cleanup, from timestamps. (Corrected 2026-12-20: this said "He did not record how long it took", written before his notes came.)
 
 His report, saved as he sent it: [evidence/stranger-run/ashwin-report-2026-12-20.md](evidence/stranger-run/ashwin-report-2026-12-20.md)
+
+His own notes, written after the run and saved as he sent them: [evidence/stranger-run/ashwin-notes-2026-12-20.md](evidence/stranger-run/ashwin-notes-2026-12-20.md). In them he agreed to be named and quoted. (Added 2026-12-20.)
 
 ## What he did
 
@@ -29,6 +31,7 @@ His report, saved as he sent it: [evidence/stranger-run/ashwin-report-2026-12-20
 | 4 | Two review tests failed where the terminal could not be opened | those tests now skip and say why |
 | 5 | "wrong" in the eval lines looked like DryRun had failed | eval now prints the 13 of 13 count and what "wrong" means |
 | 6 | The README did not say to check `list` first | README step 3 now says what to do if `list` prints nothing |
+| 7 | His tip in his notes: run `docker info` in the same terminal before the Docker step | README step 2 now says to run `docker info` first and what "permission denied" means (added 2026-12-20 after his notes; README only, not part of A37) |
 
 The tests were written first and failed ([evidence/37](evidence/37-stranger-run-tests-before.txt)). After the changes all 203 pass ([evidence/38](evidence/38-tests-after-stranger-run-fixes.txt)). The new tests are in `tests/test_stranger_run_fixes.py`. No case, label, prompt, rule or saved result changed.
 
@@ -36,3 +39,4 @@ The tests were written first and failed ([evidence/37](evidence/37-stranger-run-
 
 - Findings 2 and 4 did not happen on my Mac. They are fixed against copied error messages, not tested in his setup.
 - Nobody but me has approved a READY attempt. He typed approve only on a BLOCKED one.
+- He kept no screenshots of the run. What he saw comes from his report and his notes.

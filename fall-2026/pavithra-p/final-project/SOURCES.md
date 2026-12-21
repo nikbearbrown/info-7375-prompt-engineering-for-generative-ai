@@ -10,7 +10,9 @@ What I used, what I wrote, what Claude contributed, and third-party licenses. Dr
 | A fresh Claude Code subagent | review 1 of the plan, before any code ([review/review-1-claude.md](review/review-1-claude.md)) | the same |
 | ChatGPT | review 2 of the plan, before any code ([review/review-2-chatgpt.md](review/review-2-chatgpt.md)); reviews 4 and 5 of the whole project on 2026-12-19 ([review/review-4-chatgpt.md](review/review-4-chatgpt.md), [review/review-5-chatgpt.md](review/review-5-chatgpt.md)); earlier, suggested answers to the gate questions (see below) | my own account |
 | Ollama 0.40.13, `qwen2.5:3b` | the local model in the dev and held-out runs | local, no account |
-| Ashwin Sunil Thankachan, a classmate | the stranger run on 2026-12-20 and its report ([evidence/stranger-run/](evidence/stranger-run/ashwin-report-2026-12-20.md)); his report says AI assistance was used from setup | his own Mac |
+| Ashwin Sunil Thankachan, a classmate | the stranger run on 2026-12-20, its report and his own notes ([evidence/stranger-run/](evidence/stranger-run/ashwin-report-2026-12-20.md), [his notes](evidence/stranger-run/ashwin-notes-2026-12-20.md)); both say AI assistance was used from setup | his own Mac |
+| Codex | listened to the finished demo recording on 2026-12-20 (Claude Code cannot hear audio) and found the "seventy days" slip that the on-screen note covers | - |
+| macOS screen recording, ffmpeg 9.0.2 | recording the demo; the pauses, volume, trim and on-screen note | local |
 
 ChatGPT and the gate: review 2 says the `GATE.md` it read had the answers it suggested earlier, in the same wording. I had changed my answers before pasting them into `GATE.md`; [review/responses.md](review/responses.md) records the point as disputed. The six answers in `GATE.md` are the ones I chose.
 
@@ -29,6 +31,7 @@ ChatGPT and the gate: review 2 says the `GATE.md` it read had the answers it sug
 - My prediction before the strict review, my verdict on each of its 20 findings, and my Gap Account ([packet/audit-note.md](packet/audit-note.md)).
 - My three answers and my decision in [packet/transfer-reflection.md](packet/transfer-reflection.md).
 - In [SIGNOFF.md](SIGNOFF.md): the signature and my line in the driver's seat. Claude Code drafted the rest of that file from what ran.
+- The demo recording (2026-12-20): I recorded it, typed approve both times at my own terminal, and narrated it in my own voice.
 
 ## What Claude Code contributed
 
@@ -42,6 +45,7 @@ ChatGPT and the gate: review 2 says the `GATE.md` it read had the answers it sug
 - Removing my Mac's project path and username from saved evidence (replaced with `<project>`).
 - This file, the README and the link checks.
 - [STRANGER-RUN.md](STRANGER-RUN.md), from Ashwin's report and its own check of each of his six findings, and the A37 changes and tests that followed (2026-12-20). In return, Claude Code ran the offline checks of Ashwin's project for him, at my request, and wrote that report; it is not part of this project.
+- For the demo (2026-12-20): the step-through script that ran the commands with pauses, the narration script, which I asked it to change in several places and then read aloud, and the editing (pauses, volume, trim and the on-screen note).
 - In FRICTIONAL.md every entry is in my own words, pasted as I sent them (spelling fixed only). Claude Code added the date headings where I had not written a date, the Refs lines (commit and file pointers), and the two lists "What I expected before each run" and "Where to find it": in those, my Expected lines and my prompts are copied word for word from the commits and my chat, and the results and pointers come from the saved files.
 - On 2026-12-18 Claude Code read the posted final-project folders of four classmates on the course repository, to compare scope. Nothing was copied from them, and their code was not run. On 2026-12-19 it read the six posted folders again, and two README ideas came from them: the sparse clone (pavan-m's stranger run found the full clone slow; yash-s's README uses a sparse clone) and a "where each required part lives" table like the one in tushar-p's README. The text and the table's contents are ours.
 

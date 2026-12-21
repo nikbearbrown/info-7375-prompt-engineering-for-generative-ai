@@ -61,7 +61,15 @@ Expected: `re-derived 158 saved evaluation rows from evidence/attempts/; 0 probl
 
 ### 2. Run the controlled failure with a planted reply (Docker, no model)
 
-Start Docker Desktop, then pull the pinned image once:
+Start Docker Desktop. In the same terminal you will use for DryRun, check that this terminal can reach it:
+
+```bash
+docker info
+```
+
+If it prints "permission denied", Docker is running but this terminal is not allowed to use it (for example a restricted or AI-assistant shell). Use your normal Terminal instead of restarting Docker. (Added 2026-12-20 from Ashwin's stranger-run notes.)
+
+Then pull the pinned image once:
 
 ```bash
 docker pull alpine@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
@@ -177,7 +185,13 @@ The grading lines:
 
 ## Recording
 
-To come: link, file name and SHA-256. The MP4 is not in git.
+- Link: https://drive.google.com/file/d/103AAKMTbw2toBEDIO3XFs9XfMgfta_lt/view?usp=sharing
+- File name: `Prasad_Pavithra_DryRun_demo.mp4` (4 min 15 s). It is in the Canvas zip; the MP4 is not in git.
+- SHA-256: `e0624650224aec4e649839a2d6978c56f7118393d5f7d8a427f1ac11b04ae2b6`
+
+What it shows, recorded on 2026-12-20 in a fresh copy of commit `53ef1af1`: the 203 tests, the controlled failure X02 BLOCKED (6 deletions predicted, 5 made), my approve on the BLOCKED attempt refused, the fixed command READY, my approve recorded, apply APPLIED_VERIFIED, a second apply refused as USED, all 13 failure cases, and where the loop, tools and gate live. I typed approve both times myself and narrated it in my own voice.
+
+Edited after recording: three freeze-frame pauses so the narration fits, the voice made louder, the end trimmed, and an on-screen note at 2:28 to 2:40 ("-mmin +10080 means 10,080 minutes, which is 7 days"), added because a listener heard "seventy days" in my narration there.
 
 ## Where to read
 

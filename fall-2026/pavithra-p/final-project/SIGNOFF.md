@@ -68,7 +68,8 @@ Not checked:  1. Any real folder. Every workspace was built by DryRun from a syn
               8. A crash in a real evaluation run: the partial-save path (A33) is tested offline only.
               9. What a created or modified file says: the screen shows its size and SHA-256 (A33), not
                  its text.
-              10. A host other than my Mac (macOS 26.5.2).
+              10. A host other than a Mac: Linux and Windows were not tried. (Corrected 2026-12-20: this
+                  said "a host other than my Mac"; Ashwin's stranger run used his own Mac, macOS 26.6.2.)
               11. A baseline run without DryRun: the baseline is read from the same run.
 
 Not claiming: That DryRun makes commands safe.
@@ -80,7 +81,7 @@ Not claiming: That DryRun makes commands safe.
               That the separate check is fully independent of the snapshot code.
               That a result in the sandbox holds on my Mac.
 
-Signed or withheld: (mine)
+Signed or withheld: Signed: I stand behind DryRun within its tested limits, but I do not claim it is ready for real files or other environments.
 ```
 
 ## Driver's seat
@@ -91,6 +92,6 @@ Signed or withheld: (mine)
 | Labels and cases | drafted all 31 cases and their expected results | answered every case, changed X10 and X12, wrote my reasons for H01 to H10 | the answer key decides what counts as right |
 | Code and tests | wrote all of it, tests first for most changes | read the results, ran the drill, found the `review` bug at my own terminal | a passing test is not the same as a working tool at my terminal |
 | Evaluation | ran every split and wrote the evidence notes | wrote my Expected line before each scored run | a prediction written after the run is not a prediction |
-| Approvals | built the screen and the fingerprint | typed approve or refuse at my terminal | (mine) |
+| Approvals | built the screen and the fingerprint | typed approve or refuse at my terminal | I am responsible for accepting the consequences of a command, so the final approval must be my decision, not Claude’s. |
 | Review findings | a fresh subagent reviewed; Claude Code checked facts and fixed what I judged real | judged all 20 findings | a reviewer of the same kind as the builder can share its blind spots |
 | Decision and sign-off | drafted the sign-off from what ran | chose narrow, and sign or withhold | I am accountable for what is submitted |

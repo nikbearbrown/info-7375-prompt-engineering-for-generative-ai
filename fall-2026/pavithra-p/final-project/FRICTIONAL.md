@@ -47,6 +47,15 @@ Refs: drill casebook (1c52d126), held-out evidence/18 (27aa1d41), Ollama evidenc
 
 Refs: X10 label and A24 (f9a10c80, e46d0a6c), Ollama kept in review/responses.md row 16 and run in A29 (8db72985), review fix A28 (fed90238), H10 in evidence/18 H2 (27aa1d41) and A30 (73e82b18), hook finding in review 3 and A32 (6f550af8)
 
+## 2026-12-20
+
+* Ashwin finding six issues made me realize that something working on my Mac does not mean it will work smoothly for everyone.
+* I wanted his actual experience documented separately from the AI-generated report so the evidence remained honest.
+* I asked Claude to name the specific rules in the demo rather than using vague explanations.
+* I chose an on-screen clarification instead of recording everything again because I was sick.
+
+Refs: STRANGER-RUN.md and evidence/stranger-run/ (his report, and his own notes saved separately), A37 fixes and tests (53ef1af1), the rules named in the demo come from dryrun/policy.py, the on-screen note in README "Recording"
+
 ## Where to find it
 
 * Commits:
@@ -60,6 +69,7 @@ Refs: X10 label and A24 (f9a10c80, e46d0a6c), Ollama kept in review/responses.md
   * 6f550af8 my verdicts on the strict review (A32);
   * 59d9e34d my decision and Gap Account (A33 to A35);
   * 089598e4 A36; d250cbc0 the merge pushed to main;
+  * 53ef1af1 A37, the fixes from Ashwin's stranger run, tests first;
   * the final commit is in the Canvas submission.
 * My key prompts, as typed: "Yes, commit as is" (76a494d3), "Yes, pull alpine" (the pinned image in dryrun/sandbox.py), "yes start the X10 fix" (A24, e46d0a6c), "I reread all 31 cases today and still agree with the expected results, including the revised X10 and X12. No further changes are needed." (dd1838d9), "Yes, fix it" (A27, da363b89), "first can u make all the required code fixes and later we can see abt sign off n github" (A33 to A35, 59d9e34d).
 * The prompt DryRun sends to the model: dryrun/prompt.py; the folder rule was added in A27. My review note for X02 is in evidence/controlled-failure/casebook.md.

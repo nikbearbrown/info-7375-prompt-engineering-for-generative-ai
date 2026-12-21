@@ -21,7 +21,7 @@ SKIP_DIRS = {"work", "state", "__pycache__", ".git"}
 # Copies kept byte for byte as a reviewer read or wrote them; they are not edited, so not checked.
 VERBATIM = {"review/review-1-claude.md", "review/review-2-chatgpt.md", "review/review-3-strict.md", "review/review-4-chatgpt.md", "review/review-5-chatgpt.md",
             "review/PLAN-v0.1-as-reviewed-by-claude.md", "review/PLAN-as-reviewed-by-chatgpt.md",
-            "evidence/stranger-run/ashwin-report-2026-12-20.md"}
+            "evidence/stranger-run/ashwin-report-2026-12-20.md", "evidence/stranger-run/ashwin-notes-2026-12-20.md"}
 
 LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
 TEST_REF = re.compile(r"`(?:tests/)?(test_\w+\.py)((?:::\w+)*)`")
