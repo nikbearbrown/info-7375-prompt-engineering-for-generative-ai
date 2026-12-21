@@ -111,7 +111,7 @@ Use whatever command starts Python 3.12 on your machine in the first line (for e
 | 4 | `python -m sponsorscout approvals --run live-3` | every G1 decision still bound to its evidence | `84 board(s): 84 valid, 0 invalid, 0 pending` |
 | 5 | `python -m sponsorscout scan --run live-3` | no email or phone number in SponsorScout's own outputs | `scan: clean` |
 | 6 | `python -B scripts/evaluate.py --run live-3` | the evaluation against the committed held-out labels | rewrites `out/eval/live-3/report.md` byte for byte |
-| 7 | `python -B scripts/check_links.py` | every link in the packet and these top-level files says what it claims | `110/110 links ok (report: out/checks/links.md)` |
+| 7 | `python -B scripts/check_links.py` | every link in the packet and these top-level files says what it claims | `115/115 links ok (report: out/checks/links.md)` |
 
 After step 6, `git status --short .` prints nothing: the evaluation rebuilt the committed report exactly.
 

@@ -174,7 +174,9 @@ Both of Ethan's README points were fixed after his run, in the README's "Run it 
 
 - **Python version:** the section now says the checks were also run on Python 3.13.7 on macOS, in this stranger
   run, so 3.13 is known to work.
-- **Command 7:** its result column now gives the line it prints, `110/110 links ok (report: out/checks/links.md)`.
+- **Command 7:** its result column now gives the line it prints, `115/115 links ok (report: out/checks/links.md)`.
+  Ethan's run printed 110. The five extra links were added after his run: this file's link to the README, and the
+  README's new links to SIGNOFF, FRICTIONAL and this file (two).
 
 No code changed. The bundle problem was in Akshit's message to Ethan, not in the README.
 
