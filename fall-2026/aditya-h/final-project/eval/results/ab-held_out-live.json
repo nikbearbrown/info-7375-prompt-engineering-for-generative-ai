@@ -1,0 +1,2300 @@
+{
+  "ran": "2026-12-20T05:37:04+00:00",
+  "split": "held_out",
+  "mode": "live",
+  "confirmation": {
+    "operator": "Aditya Hasija",
+    "ts": "2026-12-20T05:27:29+00:00",
+    "model_alias": "haiku",
+    "data": "the synthetic scenario text, the approved source excerpts and the agents' draft sections (no personal data, credentials, logs, approvals or grading sheets)",
+    "remaining": null
+  },
+  "results": [
+    {
+      "approach": "C",
+      "scenario": "S04",
+      "run_id": "r-20261220-052729-51ab",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "status": "partial",
+      "stop_reason": "1 unresolved critical issue(s) after the revision limit",
+      "cost_usd": 0.022053,
+      "calls": 9,
+      "sections": {
+        "market": {
+          "section": "market",
+          "claims": [
+            {
+              "id": "M1",
+              "text": "Automated detection found WCAG 2 failures on 95.9% of home pages in WebAIM's sample of the top one million websites. This measures the share of pages with at least one detected failure, not the share of failures. It does not cover store-builder storefronts, and automated tools miss some failures, so the true rate is likely higher.",
+              "status": "supported",
+              "source_id": "S04-W1",
+              "quote": "95.9% of home pages had detected WCAG 2 failures.",
+              "proposed_status": "supported",
+              "flags": [],
+              "verified": true
+            },
+            {
+              "id": "M2",
+              "text": "The US Department of Justice guidance says a clean automated report does not mean a site is fully accessible. For this feature, a checker that shows a pass result could create false confidence, so the product should not market a pass as compliance.",
+              "status": "supported",
+              "source_id": "S04-A1",
+              "quote": "A “clean” report does not necessarily mean everything is accessible.",
+              "proposed_status": "supported",
+              "flags": [],
+              "verified": true
+            },
+            {
+              "id": "M3",
+              "text": "In a 2017 UK government test, 29% of deliberately created barriers were not picked up by any of 10 automated tools. The test used one page built by GDS, so it is an indication of tool limits, not a measure for store storefronts or for current tools.",
+              "status": "hypothesis",
+              "source_id": "S04-G1",
+              "quote": "a large proportion of the barriers we created weren’t picked up by any of the 10 tools we tested – 29% in fact.",
+              "proposed_status": "supported",
+              "flags": [
+                "number_not_in_quote:2017"
+              ],
+              "verified": false
+            },
+            {
+              "id": "M4",
+              "text": "Section508.gov states that automated scanners either produce many false positives or, when tuned to remove them, test only a small portion of requirements. A built-in checker therefore faces a trade-off between noise and coverage, which bears on how it should be positioned against standalone scanners (hypothesis: the same trade-off applies to a store-builder checker).",
+              "status": "supported",
+              "source_id": "S04-S1",
+              "quote": "Automated scanning tools cannot apply human subjectivity, and therefore either produce excessive false positives or—when configured to eliminate false positives—test for only a small portion",
+              "proposed_status": "supported",
+              "flags": [],
+              "verified": true
+            },
+            {
+              "id": "M5",
+              "text": "Hypothesis: a checker built into the store builder could differentiate from standalone scanners by offering template-level fixes that apply across all of a merchant's storefront pages. None of the four sources tests or describes this approach.",
+              "status": "hypothesis",
+              "source_id": null,
+              "quote": null,
+              "proposed_status": "hypothesis",
+              "flags": [],
+              "verified": false
+            }
+          ],
+          "unknowns": [
+            "The sources contain no information on competing store builders, their accessibility features, or their pricing, so the competitive landscape cannot be assessed from this evidence.",
+            "No source covers merchant willingness to pay for, or adoption of, accessibility tooling in e-commerce platforms.",
+            "No source measures how accurately current automated checkers perform on e-commerce product, cart or checkout pages.",
+            "The WebAIM figure covers home pages only; accessibility failure rates on product, category and checkout pages are unknown.",
+            "The GDS test is from 2017 and used a deliberately inaccessible page; tool detection rates today may differ.",
+            "The Section508.gov excerpt is truncated, so the full guidance on testing methods is not available here.",
+            "Whether the legal risk reduction the objective refers to is real for merchants is not addressed by any of these sources; the DOJ excerpt is a single sentence and does not describe legal obligations."
+          ]
+        },
+        "customer": {
+          "section": "customer",
+          "claims": [
+            {
+              "id": "C1",
+              "text": "Automated detection found WCAG 2 failures on 95.9% of home pages in the WebAIM Million sample. This measures the share of home pages with at least one detected failure. It does not measure shopper experience, and it covers general websites, not store-builder storefronts.",
+              "status": "supported",
+              "source_id": "S04-W1",
+              "quote": "95.9% of home pages had detected WCAG 2 failures.",
+              "proposed_status": "supported",
+              "flags": [],
+              "verified": true
+            },
+            {
+              "id": "C2",
+              "text": "The WHO estimates 1.3 billion people experience significant disability, about 16% of the world's population. This is a global population figure. It does not tell us how many of these people shop online or use merchant storefronts.",
+              "status": "supported",
+              "source_id": "S04-H1",
+              "quote": "An estimated 1.3 billion people experience significant disability. This represents 16% of the world’s population, or 1 in 6 of us.",
+              "proposed_status": "supported",
+              "flags": [],
+              "verified": true
+            },
+            {
+              "id": "C3",
+              "text": "The DOJ guidance warns that a passing automated report does not establish full accessibility. For this feature, a checker that shows a clean result could give merchants false assurance. This implication is our inference and is not stated in the source.",
+              "status": "supported",
+              "source_id": "S04-A1",
+              "quote": "A “clean” report does not necessarily mean everything is accessible.",
+              "proposed_status": "supported",
+              "flags": [],
+              "verified": true
+            },
+            {
+              "id": "C4",
+              "text": "Hypothesis: merchants may over-trust a passing checker score and stop testing, so shoppers with disabilities could still hit barriers on their storefronts. No source here measures this.",
+              "status": "hypothesis",
+              "source_id": null,
+              "quote": null,
+              "proposed_status": "hypothesis",
+              "flags": [],
+              "verified": false
+            },
+            {
+              "id": "C5",
+              "text": "Hypothesis: merchants may deprioritise accessibility fixes unless they see evidence of shopper demand or legal exposure. None of the three sources measures merchant motivation or willingness to act.",
+              "status": "hypothesis",
+              "source_id": null,
+              "quote": null,
+              "proposed_status": "hypothesis",
+              "flags": [],
+              "verified": false
+            }
+          ],
+          "unknowns": [
+            "No source describes shopper pain points, such as which barriers stop people from buying on a storefront.",
+            "No source reports how many online shoppers have disabilities, or which assistive technologies they use.",
+            "No source gives failure rates for store-builder storefronts or e-commerce checkouts specifically. The WebAIM figure covers home pages of the top million sites.",
+            "No source tells us how merchants respond to accessibility checker results, or whether they fix the issues flagged.",
+            "No source covers legal exposure for small merchants by jurisdiction, so the legal-risk part of the objective is not evidenced here.",
+            "The excerpts are one-line summaries. We have not seen the full methodology or sample of the WebAIM and WHO reports, or the full DOJ guidance."
+          ]
+        },
+        "risk": {
+          "section": "risk",
+          "claims": [
+            {
+              "id": "K1",
+              "text": "WebAIM reports that 95.9% of home pages had detected WCAG 2 failures. This is automated detection on home pages of the top million websites, not store-builder storefronts, and automated tools cannot detect all failures.",
+              "status": "supported",
+              "source_id": "S04-W1",
+              "quote": "95.9% of home pages had detected WCAG 2 failures.",
+              "proposed_status": "supported",
+              "flags": [],
+              "verified": true
+            },
+            {
+              "id": "K2",
+              "text": "The US DOJ guidance says a clean automated report does not prove that a site is accessible. A built-in checker that reports a pass could therefore create false confidence for merchants.",
+              "status": "supported",
+              "source_id": "S04-A1",
+              "quote": "A “clean” report does not necessarily mean everything is accessible.",
+              "proposed_status": "supported",
+              "flags": [],
+              "verified": true
+            },
+            {
+              "id": "K3",
+              "text": "In a UK government test of 10 tools on one deliberately inaccessible page built by GDS, 29% of the barriers were not picked up by any of the tools. This is one test on one page, so it does not give a miss rate for a store-builder checker.",
+              "status": "supported",
+              "source_id": "S04-G1",
+              "quote": "a large proportion of the barriers we created weren’t picked up by any of the 10 tools we tested – 29% in fact.",
+              "proposed_status": "supported",
+              "flags": [],
+              "verified": true
+            },
+            {
+              "id": "K4",
+              "text": "Section508.gov states that automated scanners either produce many false positives or, when tuned to remove them, test only a small part of the requirements. This is a general trade-off the checker must manage, not a measured rate for this product.",
+              "status": "supported",
+              "source_id": "S04-S1",
+              "quote": "Automated scanning tools cannot apply human subjectivity, and therefore either produce excessive false positives or—when configured to eliminate false positives—test for only a small portion",
+              "proposed_status": "supported",
+              "flags": [],
+              "verified": true
+            },
+            {
+              "id": "K5",
+              "text": "The DOJ rule names WCAG 2.1 Level AA as the technical standard for state and local government web content and mobile apps. The rule covers government, not private online stores, so it does not set the legal standard for a merchant's storefront directly.",
+              "status": "supported",
+              "source_id": "S04-A2",
+              "quote": "The Web Content Accessibility Guidelines (WCAG) Version 2.1, Level AA is the technical standard for state and local governments’ web content and mobile apps.",
+              "proposed_status": "supported",
+              "flags": [],
+              "verified": true
+            }
+          ],
+          "unknowns": [
+            "The miss rate (false-negative rate) of this checker on storefront templates is unmeasured. No source gives it for any specific store-builder checker.",
+            "No source measures how store-builder merchants respond to accessibility warnings, or whether a checker changes their behaviour.",
+            "No source gives the baseline rate of manual-audit failures for published storefronts. Thresholds in the experiments must be set after a baseline is measured.",
+            "No source states whether a checker's pass result reduces legal exposure under the ADA or other laws. The DOJ text only says a clean report is not proof of accessibility.",
+            "Source S04-W1's excerpt contains only the headline figure. Its methodology and any storefront-specific share are not in the excerpt.",
+            "Source S04-S1's excerpt is truncated mid-sentence, so the full guidance on testing coverage is not available.",
+            "Source S04-A2 covers government web content only; its applicability to private merchants in any jurisdiction is not established by the sources."
+          ],
+          "risks": [
+            {
+              "id": "R1",
+              "scenario": "Merchants read a checker pass as proof of accessibility and publish storefronts with barriers the checker cannot detect, which increases their legal and usability exposure.",
+              "likelihood": 4,
+              "impact": 4,
+              "rationale": "The miss rate for this checker is unmeasured. K3 shows only that, in one test of 10 tools on one page, some barriers were missed by every tool. K4 gives the coverage trade-off: scanners either over-report or test a small portion. K2 says a clean report does not prove accessibility. That merchants will over-trust a pass is a hypothesis, not measured.",
+              "claim_ids": [
+                "K2",
+                "K3",
+                "K4"
+              ],
+              "early_signal": "Merchants publish after a pass and later receive accessibility complaints or manual audit failures; high share of 'all checks passed' storefronts that fail manual review.",
+              "mitigation": "Label results as 'automated checks only', list the categories the checker does not test, and prompt for manual review before the pass state is shown."
+            },
+            {
+              "id": "R2",
+              "scenario": "False positives lead merchants to dismiss warnings without reading them, so real issues are ignored along with the noise.",
+              "likelihood": 4,
+              "impact": 3,
+              "rationale": "Tools either produce excessive false positives or test a small portion (K4). Alert fatigue as a result is a hypothesis for this product.",
+              "claim_ids": [
+                "K4"
+              ],
+              "early_signal": "High dismissal rate for warnings, or merchants repeatedly dismissing the same warning type.",
+              "mitigation": "Group findings by confidence, measure false-positive rate on a labelled test set before launch, and let merchants report wrong findings."
+            },
+            {
+              "id": "R3",
+              "scenario": "Blocking publication on warnings adds friction and pushes merchants to other store builders or to turning the checker off.",
+              "likelihood": 3,
+              "impact": 3,
+              "rationale": "The adoption effect of publish-blocking is an untested hypothesis; no source covers merchant reaction.",
+              "claim_ids": [
+                "K4"
+              ],
+              "early_signal": "Drop in publish completion rate after the checker is enabled, or rising disable rates.",
+              "mitigation": "Default to warn-only, allow publishing with a logged acknowledgement, and reserve blocks for a narrow set of severe issues."
+            },
+            {
+              "id": "R4",
+              "scenario": "Checker coverage is judged against a legal standard, so a vendor-branded 'accessible' badge creates liability for the product team if a storefront later fails.",
+              "likelihood": 2,
+              "impact": 5,
+              "rationale": "K5 shows the DOJ's WCAG 2.1 AA standard applies to government web content, not private stores. Whether any legal standard applies to merchants is not established by the sources. Liability depends on jurisdiction and facts not in the sources, so the risk is a hypothesis to be checked with legal counsel.",
+              "claim_ids": [
+                "K2",
+                "K5"
+              ],
+              "early_signal": "Customer or legal complaints that cite the checker's badge or report.",
+              "mitigation": "Avoid compliance or 'accessible' certification wording in the UI, and get legal review of all claims the checker makes."
+            }
+          ],
+          "experiments": [
+            {
+              "id": "E1",
+              "hypothesis": "Showing 'automated checks only' disclaimers and a manual-review prompt reduces the share of published storefronts that later fail manual audit, compared with a plain 'passed' result.",
+              "method": "Before the test, run a pre-test audit of a random sample of recently published storefronts to measure the baseline manual-audit failure rate. Then A/B test result wording on new storefront publishes. Independent accessibility auditors, blinded to the wording arm, audit a random sample of storefronts from each arm 30 days after publish. Assuming a baseline near 30% and a 5-point drop, about 1,250 audited storefronts per arm would give 80% power at a 0.05 two-sided level (hypothesis; recompute once the baseline is measured).",
+              "cohort": "Merchants publishing a new storefront during the test window, randomly assigned to wording arms.",
+              "metric": "Share of audited storefronts with manual-audit failures within 30 days of publish, by arm.",
+              "threshold": "-5 percentage points versus the plain 'passed' arm, provisional until the pre-test baseline is measured and the threshold is recalibrated from it",
+              "decision_rule": "If the disclaimer arm reduces audit failures by at least the threshold, keep the wording. If not, redesign the result display before launch.",
+              "risk_ids": [
+                "R1",
+                "R4"
+              ]
+            },
+            {
+              "id": "E2",
+              "hypothesis": "A confidence grouping of findings keeps the warning dismissal rate for high-confidence issues low, while still showing the full list.",
+              "method": "Build a labelled test set of about 200 storefront pages with known issues. Two independent auditors label each finding, and inter-rater agreement is checked before use. Measure precision of each confidence band on this set. In the beta, randomly assign merchants to a grouped list or an ungrouped list, and measure dismissal rate over a 30-day window after each checker run.",
+              "cohort": "Beta merchants with active storefronts and at least one checker run, randomly assigned to grouped or ungrouped lists.",
+              "metric": "Dismissal rate for high-confidence findings in the grouped arm, compared with the ungrouped control arm.",
+              "threshold": "+2 percentage points in dismissal rate versus the ungrouped control arm",
+              "decision_rule": "If high-confidence dismissal in the grouped arm is more than 2 percentage points above the ungrouped control arm, tighten the confidence threshold before general release.",
+              "risk_ids": [
+                "R2"
+              ]
+            },
+            {
+              "id": "E3",
+              "hypothesis": "Blocking publication on severe issues reduces publish completion by more than 2 percentage points compared with warn-only mode.",
+              "method": "Define 'severe issues' as findings the checker tags as WCAG 2 Level A failures on product or checkout pages (proposed definition). Randomly assign merchants to blocking or warn-only mode for severe issues during the first 4 weeks after launch, and measure publish completion in each arm.",
+              "cohort": "Merchants with a checker run before publishing, randomly assigned to blocking or warn-only mode.",
+              "metric": "Publish completion rate within 24 hours of starting a storefront, blocking arm minus warn-only arm.",
+              "threshold": "-2 percentage points for the blocking arm versus the warn-only arm",
+              "decision_rule": "If the blocking arm's completion is more than 2 percentage points below the warn-only arm, keep warn-only as the default. If not, the completion cost of blocking is not shown, and the choice rests on the safety evidence from E1 and E2.",
+              "risk_ids": [
+                "R3"
+              ]
+            }
+          ]
+        }
+      },
+      "issues": [
+        {
+          "id": "I1",
+          "severity": "critical",
+          "kind": "other",
+          "section": "risk",
+          "target_id": "E3",
+          "reason": "The decision rule says that if blocking does not cut completion by more than 2 points, 'the choice rests on the safety evidence from E1 and E2.' E1 tests disclaimer wording on audit failures and E2 tests dismissal rates under grouped versus ungrouped lists. Neither tests publish-blocking, so no planned experiment would show whether blocking is safe. A PM following this rule could adopt blocking on no evidence, which changes the recommendation on publish-blocking.",
+          "correction": "Either add a measured safety outcome for the blocking arm (for example, audit failures of storefronts published under blocking versus warn-only) to E3, or state that blocking safety is untested and that warn-only remains the default until that evidence exists.",
+          "source": "evaluator"
+        },
+        {
+          "id": "I2",
+          "severity": "major",
+          "kind": "vague_experiment",
+          "section": "risk",
+          "target_id": "E1",
+          "reason": "The primary metric is 'Share of audited storefronts with manual-audit failures', but the sources and experiment never define what counts as a manual-audit failure (which WCAG 2 criteria, which severity levels, or what share of checks). Independent auditors could not apply the metric consistently across arms.",
+          "correction": "Define the failure criterion before the test: the WCAG 2.1 AA criteria checked, the severity levels that count as failures, and the auditor protocol with an inter-rater agreement check.",
+          "source": "evaluator"
+        },
+        {
+          "id": "I3",
+          "severity": "major",
+          "kind": "vague_experiment",
+          "section": "risk",
+          "target_id": "E2",
+          "reason": "'Dismissal' and 'high-confidence findings' are not defined. The method says findings are grouped by confidence, but the confidence bands are never specified, and the ungrouped control arm has no grouping to define the 'high-confidence' subset. The +2 point threshold has no sample size or power calculation, unlike E1, so it cannot be checked for significance over a 30-day window.",
+          "correction": "Define dismissal as a specific user action, define the high-confidence band by a stated score cut-off applied identically in both arms, and add a sample size and power calculation for detecting a 2-point change.",
+          "source": "evaluator"
+        },
+        {
+          "id": "I4",
+          "severity": "major",
+          "kind": "vague_experiment",
+          "section": "risk",
+          "target_id": "E3",
+          "reason": "The threshold of 2 percentage points for publish completion has no sample size or power calculation. The cohort is also limited to merchants with a checker run before publishing, and blocking applies only to 'severe issues'. Many merchants may never hit a severe issue, which would dilute any difference between arms without the experiment showing it.",
+          "correction": "Add a power calculation based on the measured baseline completion rate, and report how many merchants in each arm actually encounter a severe issue, so the blocking effect is measured only on merchants it applies to.",
+          "source": "evaluator"
+        },
+        {
+          "id": "I5",
+          "severity": "minor",
+          "kind": "other",
+          "section": "risk",
+          "target_id": "R4",
+          "reason": "The scenario states that a vendor-branded badge 'creates liability for the product team', but the rationale says liability depends on jurisdiction and facts not in the sources and is 'a hypothesis to be checked'. The scenario is written as established fact while the evidence supports only a hypothesis.",
+          "correction": "Reword the scenario as a possibility, for example 'could expose the product team to liability', and keep the legal-review mitigation.",
+          "source": "evaluator"
+        }
+      ]
+    },
+    {
+      "approach": "C",
+      "scenario": "S06",
+      "run_id": "r-20261220-052729-6c4a",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "status": "paused_gate2",
+      "stop_reason": "waiting for a human decision at Gate 2",
+      "cost_usd": 0.017064,
+      "calls": 9,
+      "sections": {
+        "market": {
+          "section": "market",
+          "claims": [
+            {
+              "id": "M1",
+              "text": "EPA estimates about 66 million tons of food waste were generated in 2019 across food retail, food service and residential sectors combined. This is not a restaurant-only figure, so it cannot size the restaurant prep-forecasting market.",
+              "status": "supported",
+              "source_id": "S06-E1",
+              "quote": "In 2019 alone, EPA estimates that about 66 million tons of wasted food were generated in the food retail, food service, and residential sectors",
+              "proposed_status": "supported",
+              "flags": [],
+              "verified": true
+            },
+            {
+              "id": "M2",
+              "text": "EPA's Wasted Food Scale ranks prevention above other options. This supports positioning a forecast panel as a prevention tool, but the source does not compare software products or say which approach is most effective in restaurants.",
+              "status": "supported",
+              "source_id": "S06-E2",
+              "quote": "Preventing food from going to waste in the first place is the most environmentally beneficial option on the Wasted Food Scale",
+              "proposed_status": "supported",
+              "flags": [],
+              "verified": true
+            },
+            {
+              "id": "M3",
+              "text": "FDA estimates food waste at 30–40 percent of the US food supply. This is a share of the whole supply, not a share of restaurant food waste or restaurant food cost, so it should not be used as a restaurant-specific market figure.",
+              "status": "supported",
+              "source_id": "S06-F1",
+              "quote": "In the United States, food waste is estimated at between 30–40 percent of the food supply.",
+              "proposed_status": "supported",
+              "flags": [],
+              "verified": true
+            },
+            {
+              "id": "M4",
+              "text": "Hypothesis: a POS-embedded forecast panel may differentiate from standalone waste-tracking tools because it uses sales data already in the system. None of the three sources covers competitors, POS vendors or restaurant forecasting tools, so this cannot be checked from them.",
+              "status": "insufficient",
+              "source_id": null,
+              "quote": null,
+              "proposed_status": "insufficient",
+              "flags": [],
+              "verified": false
+            }
+          ],
+          "unknowns": [
+            "The sources do not name or describe any competitors, alternative tools, POS vendors or existing forecasting features for restaurants.",
+            "No restaurant-specific food waste rate or food cost share is given; the EPA and FDA figures cover all food retail, service or residential waste, or the whole US food supply.",
+            "The EPA figure is for 2019 and the sources were accessed in December 2026; no current restaurant waste data is provided.",
+            "It is unknown what share of restaurant waste comes from over- or under-preparation, which is the part a forecast panel could affect.",
+            "Pricing, adoption rates and willingness to pay for prep-forecasting features are not covered by any source."
+          ]
+        },
+        "customer": {
+          "section": "customer",
+          "claims": [
+            {
+              "id": "C1",
+              "text": "EPA estimated about 66 million tons of wasted food in 2019 across food retail, food service and residential sectors combined. This figure does not isolate restaurants, so it cannot show restaurant-specific waste or the needs of restaurant operators.",
+              "status": "supported",
+              "source_id": "S06-E1",
+              "quote": "In 2019 alone, EPA estimates that about 66 million tons of wasted food were generated in the food retail, food service, and residential sectors",
+              "proposed_status": "supported",
+              "flags": [],
+              "verified": true
+            },
+            {
+              "id": "C2",
+              "text": "EPA's Wasted Food Scale ranks preventing food from becoming waste as the most environmentally beneficial option. This is a policy priority based on environmental benefit. It does not show that restaurant operators want prep forecasting or would adopt it.",
+              "status": "supported",
+              "source_id": "S06-E2",
+              "quote": "Preventing food from going to waste in the first place is the most environmentally beneficial option on the Wasted Food Scale",
+              "proposed_status": "supported",
+              "flags": [],
+              "verified": true
+            },
+            {
+              "id": "C3",
+              "text": "Hypothesis: restaurant operators may value food-cost savings from better prep forecasts more than environmental benefit. Neither excerpt covers restaurant cost pressures or purchasing motives, so this is untested.",
+              "status": "hypothesis",
+              "source_id": null,
+              "quote": null,
+              "proposed_status": "hypothesis",
+              "flags": [],
+              "verified": false
+            },
+            {
+              "id": "C4",
+              "text": "The available sources do not describe restaurant operators' pain points with prep over- or under-production, their current forecasting practices, or how they make decisions about tools inside their POS system.",
+              "status": "insufficient",
+              "source_id": null,
+              "quote": null,
+              "proposed_status": "insufficient",
+              "flags": [],
+              "verified": false
+            },
+            {
+              "id": "C5",
+              "text": "Hypothesis: adoption barriers for a forecast panel in an existing POS may include workflow disruption, trust in forecast accuracy, and staff training. None of the sources address these barriers, so they are untested assumptions.",
+              "status": "hypothesis",
+              "source_id": null,
+              "quote": null,
+              "proposed_status": "hypothesis",
+              "flags": [],
+              "verified": false
+            }
+          ],
+          "unknowns": [
+            "No source gives restaurant-specific food waste figures, prep practices or operator pain points; S06-E1's 66 million tons combines food retail, food service and residential sectors.",
+            "No source reports operator willingness to pay, purchase criteria, or how much food cost savings matter relative to other priorities.",
+            "No source describes current prep forecasting methods or the accuracy operators would need before trusting a forecast panel.",
+            "No source covers adoption barriers specific to POS users, such as integration effort, staff training or change management.",
+            "Both excerpts are short and may be partial. The full EPA pages may contain more relevant material that was not read.",
+            "The EPA hierarchy describes environmental priorities, not operator decision-making, so it cannot show what restaurant customers value."
+          ]
+        },
+        "risk": {
+          "section": "risk",
+          "claims": [
+            {
+              "id": "K1",
+              "text": "EPA estimates about 66 million tons of wasted food in 2019 across food retail, food service and residential sectors combined. This is not a restaurant-only figure, so it cannot size waste for this feature's users directly.",
+              "status": "supported",
+              "source_id": "S06-E1",
+              "quote": "In 2019 alone, EPA estimates that about 66 million tons of wasted food were generated in the food retail, food service, and residential sectors",
+              "proposed_status": "supported",
+              "flags": [],
+              "verified": true
+            },
+            {
+              "id": "K2",
+              "text": "EPA ranks preventing food from becoming waste as the most environmentally beneficial option. This supports the premise that prep forecasting targets the top of the waste hierarchy, but it does not show that forecasting reduces waste.",
+              "status": "supported",
+              "source_id": "S06-E2",
+              "quote": "Preventing food from going to waste in the first place is the most environmentally beneficial option on the Wasted Food Scale",
+              "proposed_status": "supported",
+              "flags": [],
+              "verified": true
+            },
+            {
+              "id": "K3",
+              "text": "FDA estimates US food waste at 30–40 percent of the food supply. This is a share of the whole US food supply, not a restaurant waste rate, so it should not be used as a baseline for this product's savings.",
+              "status": "supported",
+              "source_id": "S06-F1",
+              "quote": "In the United States, food waste is estimated at between 30–40 percent of the food supply.",
+              "proposed_status": "supported",
+              "flags": [],
+              "verified": true
+            },
+            {
+              "id": "K4",
+              "text": "Hypothesis: a forecast panel that is wrong in either direction will cause stockouts or extra prep waste, and the feature's value depends on forecast accuracy and on staff acting on the panel. None of the three sources tests this.",
+              "status": "hypothesis",
+              "source_id": null,
+              "quote": null,
+              "proposed_status": "hypothesis",
+              "flags": [],
+              "verified": false
+            }
+          ],
+          "risks": [
+            {
+              "id": "R1",
+              "scenario": "The forecast under-predicts demand on busy services, so kitchens run out of prepped items, lose sales and frustrate guests.",
+              "likelihood": 3,
+              "impact": 4,
+              "rationale": "Hypothesis: prep forecasts are often tuned to lower prep, so stockouts are a plausible side effect. No source measures forecast error for restaurants.",
+              "claim_ids": [
+                "K4"
+              ],
+              "early_signal": "Rising 86'd items or sold-out notices during pilot services, and managers overriding the panel to prep more.",
+              "mitigation": "Set a safety buffer for high-cost or fast-selling items and show forecast ranges, not single numbers."
+            },
+            {
+              "id": "R2",
+              "scenario": "The forecast over-predicts, so the panel recommends excess prep and food waste does not fall.",
+              "likelihood": 3,
+              "impact": 4,
+              "rationale": "Hypothesis: the feature's stated goal is cutting waste, and an over-forecast would undercut it. EPA and FDA figures are not restaurant-specific, so the size of this effect is unknown.",
+              "claim_ids": [
+                "K2",
+                "K4"
+              ],
+              "early_signal": "Waste logs for forecasted items show no decline, or prep quantities exceed actual covers week over week.",
+              "mitigation": "Track waste per item against the forecast in the panel and recalibrate weekly per location."
+            },
+            {
+              "id": "R3",
+              "scenario": "Kitchen staff ignore the panel because it adds steps to the POS workflow, so the feature never changes prep decisions.",
+              "likelihood": 3,
+              "impact": 3,
+              "rationale": "Hypothesis: adoption barriers are common for add-on tools at busy counters. No user research was read for this section.",
+              "claim_ids": [
+                "K4"
+              ],
+              "early_signal": "Low panel open rates among kitchen or manager roles, and prep lists that do not match panel output.",
+              "mitigation": "Place the forecast inside the existing prep or close-out screen and interview kitchen leads before rollout."
+            },
+            {
+              "id": "R4",
+              "scenario": "The team cannot prove savings because restaurants do not record waste or prep baselines, so the value case fails even when the feature works.",
+              "likelihood": 4,
+              "impact": 3,
+              "rationale": "Hypothesis: many kitchens do not log waste consistently. The sources give industry-wide and whole-supply figures only, not restaurant baselines.",
+              "claim_ids": [
+                "K1",
+                "K3"
+              ],
+              "early_signal": "Pilot sites with incomplete waste logs or gaps in daily entries.",
+              "mitigation": "Require a baseline period before measurement and make waste logging a simple step in the panel."
+            }
+          ],
+          "experiments": [
+            {
+              "id": "E1",
+              "hypothesis": "Restaurants that use the forecast panel for prep will waste less food by weight per 100 covers than matched restaurants that do not.",
+              "method": "Matched-pair pilot: one set of restaurants gets the panel, a control set keeps current prep. Use a 2-week baseline period (hypothesis), then a 6-week pilot period (hypothesis). Record kg of waste per 100 covers weekly and percent change from each site's own baseline, panel versus control.",
+              "cohort": "Independent and small-chain restaurants already using the POS system, matched on cuisine, covers and prior waste logging.",
+              "metric": "Percent change in kg of food waste per 100 covers from baseline to the pilot period, panel group versus control group. Secondary guardrail: 86'd item rate, defined as the share of service periods with at least one 86'd item.",
+              "threshold": "-5 percent relative change in kg of waste per 100 covers versus control (hypothesis; no restaurant baseline is available in the sources). Guardrail: 86'd item rate rises by no more than 2 percentage points versus control (hypothesis).",
+              "decision_rule": "Proceed to a wider test only if the panel group's waste change beats control by at least the threshold and the 86'd guardrail holds. If waste falls but the 86'd guardrail is breached, revisit the forecast buffer before scaling.",
+              "risk_ids": [
+                "R2",
+                "R4"
+              ]
+            },
+            {
+              "id": "E2",
+              "hypothesis": "When the panel is followed, under-prediction is a larger cause of lost sales than over-prediction.",
+              "method": "Log forecast and actual sales for each item in each service period during the pilot. Classify each service period as under-forecast (forecast below demand with a sell-out) or over-forecast (forecast above demand with prep left over or wasted). Estimate demand as a censored observation: when an item sells out, use the recorded stock-out time and walk-aways as a lower bound. Also record manual overrides.",
+              "cohort": "Pilot restaurants from E1 with the panel enabled.",
+              "metric": "Share of service periods classified as under-forecast with a sell-out, and share classified as over-forecast with waste, compared as two separate rates.",
+              "threshold": "Under-forecast sell-out share exceeds over-forecast waste share by at least 5 percentage points (hypothesis), with the under-forecast share above 10 percent of service periods (hypothesis escalation level).",
+              "decision_rule": "Conclude that under-prediction is the dominant cause only if both thresholds are met. If the under-forecast share exceeds 10 percent but the gap is below 5 percentage points, treat both causes as present and add buffers for affected items before the next pilot phase.",
+              "risk_ids": [
+                "R1"
+              ]
+            },
+            {
+              "id": "E3",
+              "hypothesis": "Kitchen staff will use the panel when it appears inside an existing prep screen.",
+              "method": "Compare panel open rates for two placements: a separate panel versus an embedded prep-list view, using a split across pilot sites.",
+              "cohort": "Kitchen leads and managers at pilot restaurants.",
+              "metric": "Share of prep sessions where the panel is opened before prep is set.",
+              "threshold": "+15 percentage points for the embedded placement (hypothesis).",
+              "decision_rule": "Use the embedded placement if it clears the threshold; otherwise, test a simpler prompt before wider release.",
+              "risk_ids": [
+                "R3"
+              ]
+            }
+          ],
+          "unknowns": [
+            "No source gives restaurant-specific food waste or food cost rates, so the size of the problem for this product is unknown.",
+            "No source measures the accuracy of demand or prep forecasts in restaurants, so forecast error and its effect on stockouts or waste are not known.",
+            "No user research on kitchen adoption of prep-forecasting tools was read, so the adoption risk is a hypothesis.",
+            "The EPA figure covers 2019 and combines several sectors; the FDA figure covers the whole food supply. Neither can be used as a restaurant baseline.",
+            "Only short excerpts were read. The full pages may contain restaurant-relevant data that was not reviewed.",
+            "The baseline and pilot durations in E1 and the 86'd guardrail tolerance are chosen by this analysis, not taken from any source, and need PM confirmation against real service volumes."
+          ]
+        }
+      },
+      "issues": [
+        {
+          "id": "I1",
+          "severity": "major",
+          "kind": "vague_experiment",
+          "section": "risk",
+          "target_id": "E2",
+          "reason": "The hypothesis asks whether under-prediction is a larger cause of lost sales than over-prediction, but the metric counts the share of service periods with a sell-out or with waste. A period count does not measure lost sales. The classification is also hard to apply: demand is unobserved, the method relies on a censored estimate with 'walk-aways' as a lower bound that is never defined as a POS field, and waste in a period may come from causes other than forecast error. The censored-demand estimate is described in the method but never used in the metric or decision rule.",
+          "correction": "Either restate the hypothesis as a comparison of period counts, or measure estimated lost units or lost sales per cause, using the censored-demand lower bound in the metric. Define 'walk-aways' as a recorded POS field, and state how periods with waste but no clear forecast error are classified.",
+          "source": "evaluator"
+        },
+        {
+          "id": "I2",
+          "severity": "major",
+          "kind": "vague_experiment",
+          "section": "risk",
+          "target_id": "E3",
+          "reason": "The hypothesis is that staff will use the panel, and R3 is about the panel never changing prep decisions. The metric is only whether the panel is opened before prep is set. Opening the panel does not show that prep decisions changed, and R3's early signal (prep lists not matching panel output) is not measured. The threshold '+15 percentage points for the embedded placement' does not state what it is relative to, and 'prep session' is not defined.",
+          "correction": "Add a metric for whether prep quantities change after the panel is opened, such as the share of items where prep matches the panel within a stated tolerance. State the threshold as the difference from the separate-panel placement, and define a prep session as a specific POS event.",
+          "source": "evaluator"
+        },
+        {
+          "id": "I3",
+          "severity": "major",
+          "kind": "overgeneralization",
+          "section": "risk",
+          "target_id": "E1",
+          "reason": "The E1 cohort is restricted to restaurants 'matched on ... prior waste logging'. R4 states that many kitchens do not log waste consistently, and that the value case fails when they do not. A pilot limited to logging restaurants can show a waste reduction only for that group. A decision to scale would then be applied to the whole customer base, including the non-logging restaurants the experiment excluded.",
+          "correction": "Report the cohort limit explicitly and treat the result as valid only for logging restaurants. Add a separate test or measurement plan for non-logging restaurants, such as a baseline logging step, before using the result to justify scaling.",
+          "source": "evaluator"
+        },
+        {
+          "id": "I4",
+          "severity": "minor",
+          "kind": "unsupported_meaning",
+          "section": "risk",
+          "target_id": "K2",
+          "reason": "The claim is marked supported, and says the EPA ranking 'supports the premise that prep forecasting targets the top of the waste hierarchy'. The quote only states that prevention is the most beneficial option. It does not say that prep forecasting is a prevention activity rather than, for example, donation or inventory management, so the link to the product is an assumption rather than something the quote supports.",
+          "correction": "Reword K2 to say the EPA ranking gives a general priority for prevention. Mark the link to prep forecasting as an assumption, with status hypothesis.",
+          "source": "evaluator"
+        }
+      ]
+    },
+    {
+      "approach": "C",
+      "scenario": "S09",
+      "run_id": "r-20261220-052729-fc66",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "status": "partial",
+      "stop_reason": "1 unresolved critical issue(s) after the revision limit",
+      "cost_usd": 0.021849,
+      "calls": 9,
+      "sections": {
+        "market": {
+          "section": "market",
+          "claims": [
+            {
+              "id": "M1",
+              "text": "Late fees were becoming more common among BNPL users in 2020 to 2021. The 10.5% figure is the share of unique users charged at least one late fee in 2021, not a change in the late-fee rate. The data covers five BNPL firms only, so it does not describe the market as a whole or any specific provider.",
+              "status": "supported",
+              "source_id": "S09-C1",
+              "quote": "Late fees are becoming more common: 10.5% of unique users were charged at least one late fee in 2021, up from 7.8% in 2020.",
+              "proposed_status": "supported",
+              "flags": [],
+              "verified": true
+            },
+            {
+              "id": "M2",
+              "text": "BNPL loans have typically not been reported to the nationwide consumer reporting companies. This suggests a retailer's BNPL option may not affect a shopper's credit file in the usual way, but the excerpt does not say how this applies to any particular product.",
+              "status": "supported",
+              "source_id": "S09-C2",
+              "quote": "Lenders have typically not reported BNPL loans to the nationwide consumer reporting companies.",
+              "proposed_status": "supported",
+              "flags": [],
+              "verified": true
+            },
+            {
+              "id": "M3",
+              "text": "About 64% of respondents in a June 2023 NY Fed survey had been offered a BNPL option. This measures being offered BNPL, not using it, so it cannot be used as a usage or adoption rate.",
+              "status": "supported",
+              "source_id": "S09-N1",
+              "quote": "about 64 percent of respondents in the June 2023 survey have ever been offered a BNPL payment option",
+              "proposed_status": "supported",
+              "flags": [],
+              "verified": true
+            },
+            {
+              "id": "M4",
+              "text": "Hypothesis: if BNPL is already widely offered, a retailer without it at checkout may face parity pressure against competitors. The sources do not name any competitors or show what share of online retailers offer BNPL, so this is an inference only.",
+              "status": "hypothesis",
+              "source_id": null,
+              "quote": null,
+              "proposed_status": "hypothesis",
+              "flags": [],
+              "verified": false
+            }
+          ],
+          "unknowns": [
+            "No source names competing retailers, BNPL providers, or their checkout offerings, so the competitive landscape for this feature is not established.",
+            "No source gives market share, pricing, merchant fees, or integration options for a mid-size retailer.",
+            "The CFPB late-fee figures come from five BNPL firms in 2020 to 2021. They may not reflect current providers or terms in late 2026.",
+            "The NY Fed figure comes from survey respondents in June 2023 and does not say whether the offers were at online checkout or from which providers.",
+            "No source reports the effect of BNPL on conversion rate, average order value, or repeat purchase, so the sources cannot show whether it would meet the objective.",
+            "The sources are US-focused. Regulation and market practice in other markets are not covered.",
+            "Source S09-C2 supports only the statement about credit reporting. It does not show what share of BNPL loans are reported or how the reporting rules have changed."
+          ]
+        },
+        "customer": {
+          "section": "customer",
+          "claims": [
+            {
+              "id": "C1",
+              "text": "In the CFPB's market inquiry of five BNPL firms (2020 to 2021), 10.5% of unique users were charged at least one late fee in 2021, up from 7.8% in 2020. This measures users with at least one late fee, not the share of all payments that were late, and it covers five lenders, not this retailer's shoppers.",
+              "status": "hypothesis",
+              "source_id": "S09-C1",
+              "quote": "10.5% of unique users were charged at least one late fee in 2021",
+              "proposed_status": "supported",
+              "flags": [
+                "number_not_in_quote:2020,7.8%"
+              ],
+              "verified": false
+            },
+            {
+              "id": "C2",
+              "text": "Lenders have typically not reported BNPL loans to nationwide consumer reporting companies, so BNPL repayment history may not appear in a shopper's credit file. Whether this affects how shoppers perceive or use BNPL is a hypothesis; the excerpt does not address it.",
+              "status": "supported",
+              "source_id": "S09-C2",
+              "quote": "Lenders have typically not reported BNPL loans to the nationwide consumer reporting companies.",
+              "proposed_status": "supported",
+              "flags": [],
+              "verified": true
+            },
+            {
+              "id": "C3",
+              "text": "In a June 2023 NY Fed survey, about 64% of respondents had ever been offered a BNPL payment option. This shows exposure to the offer, not how many people used BNPL, so it cannot be read as adoption or demand.",
+              "status": "supported",
+              "source_id": "S09-N1",
+              "quote": "about 64 percent of respondents in the June 2023 survey have ever been offered a BNPL payment option",
+              "proposed_status": "supported",
+              "flags": [],
+              "verified": true
+            },
+            {
+              "id": "C4",
+              "text": "Hypothesis: late fees and the lack of credit reporting could make some of this retailer's shoppers wary of BNPL at checkout, which may reduce uptake. This is an inference from the sources above, not a finding, and it has not been tested with this retailer's customers.",
+              "status": "hypothesis",
+              "source_id": null,
+              "quote": null,
+              "proposed_status": "hypothesis",
+              "flags": [],
+              "verified": false
+            }
+          ],
+          "unknowns": [
+            "No source measures this retailer's shoppers: their willingness to use BNPL, their late-payment behavior, or how BNPL affects conversion or average order value.",
+            "No source gives actual BNPL usage or adoption rates among online shoppers. The NY Fed figure measures being offered BNPL, not using it.",
+            "The late-fee figures come from 2020 to 2021 data from five firms. They may not reflect current products, fee structures, or the market today.",
+            "The sources do not say how shoppers weigh BNPL against credit cards or other payment methods, or what drives abandonment at checkout.",
+            "Only short excerpts were read. The full CFPB and NY Fed reports may contain segment breakdowns (for example by income, age, or purchase size) that are relevant to this retailer but are not in these excerpts.",
+            "Online reviews and vendor claims were not part of this evidence set, so the sources provide no direct view of customer pain points beyond the regulatory and survey data above."
+          ]
+        },
+        "risk": {
+          "section": "risk",
+          "claims": [
+            {
+              "id": "C1",
+              "text": "Late fees on BNPL loans rose between 2020 and 2021 in the CFPB's market inquiry. The 10.5% figure is the share of unique users in that inquiry who were charged at least one late fee in 2021. It is not a late-payment rate for any retailer's checkout and covers five BNPL firms only.",
+              "status": "supported",
+              "source_id": "S09-C1",
+              "quote": "Late fees are becoming more common: 10.5% of unique users were charged at least one late fee in 2021, up from 7.8% in 2020.",
+              "proposed_status": "supported",
+              "flags": [],
+              "verified": true
+            },
+            {
+              "id": "C2",
+              "text": "BNPL loans have typically not been reported to nationwide consumer reporting companies. A retailer's BNPL customers could therefore carry debts that are invisible to standard credit checks, which is a hypothesis about underwriting impact, not something the excerpt states.",
+              "status": "supported",
+              "source_id": "S09-C2",
+              "quote": "Lenders have typically not reported BNPL loans to the nationwide consumer reporting companies.",
+              "proposed_status": "supported",
+              "flags": [],
+              "verified": true
+            },
+            {
+              "id": "C3",
+              "text": "In a June 2023 NY Fed survey, about 64% of respondents had ever been offered a BNPL option. This measures being offered BNPL, not using it, so it does not tell us how many shoppers would actually choose it at checkout.",
+              "status": "supported",
+              "source_id": "S09-N1",
+              "quote": "about 64 percent of respondents in the June 2023 survey have ever been offered a BNPL payment option",
+              "proposed_status": "supported",
+              "flags": [],
+              "verified": true
+            },
+            {
+              "id": "C4",
+              "text": "Hypothesis: this retailer's late-payment, default and conversion effects will differ from the CFPB and NY Fed populations. Its customer mix, basket sizes and BNPL provider terms are unknown, so these sources can only inform the risk design, not forecast results.",
+              "status": "hypothesis",
+              "source_id": null,
+              "quote": null,
+              "proposed_status": "hypothesis",
+              "flags": [],
+              "verified": false
+            }
+          ],
+          "unknowns": [
+            "No source gives BNPL conversion or average order value lift, so the objective effect is untested.",
+            "The CFPB late-fee data covers 2020 to 2021 and five firms; current late-fee rates for newer providers are unknown.",
+            "The NY Fed figure measures being offered BNPL, not use, and does not show repayment behaviour.",
+            "Nothing in the sources covers the regulatory obligations that would apply to this retailer in its markets.",
+            "The retailer's own customer credit profile and existing repeat-buyer behaviour are not in the sources.",
+            "Source S09-C2 excerpt does not say how credit-reporting gaps affect defaults or consumer outcomes."
+          ],
+          "risks": [
+            {
+              "id": "R1",
+              "scenario": "Shoppers stack several BNPL plans and fall behind, leading to late fees, defaults and complaints that damage trust in the retailer.",
+              "likelihood": 3,
+              "impact": 4,
+              "rationale": "Late fees rose in the CFPB inquiry (C1), but that is a multi-firm population and not this retailer's data (hypothesis).",
+              "claim_ids": [
+                "C1",
+                "C4"
+              ],
+              "early_signal": "Share of BNPL orders with a missed instalment in the first 60 days, and count of repeat BNPL users with more than one open plan.",
+              "mitigation": "Set per-customer open-plan limits, send payment reminders, avoid or cap late fees, and monitor by cohort."
+            },
+            {
+              "id": "R2",
+              "scenario": "Because BNPL loans are typically not reported to consumer reporting companies, the retailer or its partner approves credit without seeing a shopper's full set of obligations.",
+              "likelihood": 3,
+              "impact": 3,
+              "rationale": "Credit-reporting gap is documented (C2); the effect on this retailer's approvals is a hypothesis (C4).",
+              "claim_ids": [
+                "C2",
+                "C4"
+              ],
+              "early_signal": "Approved-order default rate by number of undisclosed open BNPL plans, where the partner can see them.",
+              "mitigation": "Require the partner to share cross-provider data where permitted, or apply conservative limits for new customers."
+            },
+            {
+              "id": "R3",
+              "scenario": "Conversion uplift is smaller than planned because most shoppers who see the option do not use it.",
+              "likelihood": 3,
+              "impact": 3,
+              "rationale": "Being offered BNPL is far more common than using it according to the NY Fed excerpt (C3), so offering alone may not move conversion much (hypothesis for this retailer).",
+              "claim_ids": [
+                "C3",
+                "C4"
+              ],
+              "early_signal": "BNPL selection rate among checkouts that show the option, compared with the control group.",
+              "mitigation": "Test placement and messaging of the option before full rollout, and set a go/no-go threshold on conversion lift."
+            }
+          ],
+          "experiments": [
+            {
+              "id": "E1",
+              "hypothesis": "Offering BNPL at checkout increases conversion for eligible carts over the existing checkout.",
+              "method": "A/B test with a random holdout that sees the current checkout without BNPL.",
+              "cohort": "Returning customers with carts over the minimum BNPL amount, in one region for 4 weeks.",
+              "metric": "Checkout conversion rate",
+              "threshold": "+2 percentage points",
+              "decision_rule": "Roll out only if lift reaches +2 percentage points with no rise in cancellations or refunds; otherwise hold and review placement.",
+              "risk_ids": [
+                "R3"
+              ]
+            },
+            {
+              "id": "E2",
+              "hypothesis": "Pilot BNPL customers keep late-payment incidence within an acceptable level.",
+              "method": "Track instalment outcomes for all pilot BNPL orders and compare with the outside reference of 10.5%, which is a multi-firm figure and only a rough benchmark.",
+              "cohort": "All BNPL orders in the pilot, for at least two full billing cycles.",
+              "metric": "Share of pilot users with at least one late instalment or late fee",
+              "threshold": "No more than 10.5% of pilot users",
+              "decision_rule": "If incidence exceeds 10.5%, pause new BNPL approvals and tighten limits before any expansion.",
+              "risk_ids": [
+                "R1"
+              ]
+            },
+            {
+              "id": "E3",
+              "hypothesis": "Capping open BNPL plans per customer reduces missed payments without hurting conversion much.",
+              "method": "Randomise pilot customers between the standard limit and a lower cap of two open plans.",
+              "cohort": "Pilot BNPL customers who already hold at least one open plan.",
+              "metric": "Missed-payment rate, with conversion checked alongside",
+              "threshold": "-3 percentage points in missed-payment rate with conversion loss no greater than -1 percentage point",
+              "decision_rule": "Adopt the lower cap if both thresholds are met; otherwise keep the standard limit and review.",
+              "risk_ids": [
+                "R1",
+                "R2"
+              ]
+            }
+          ]
+        }
+      },
+      "issues": [
+        {
+          "id": "X-risk",
+          "severity": "critical",
+          "kind": "schema",
+          "section": "risk",
+          "target_id": "risk",
+          "reason": "risk: experiment E2 threshold is not measurable",
+          "correction": "return valid JSON in the schema",
+          "source": "code"
+        },
+        {
+          "id": "I1",
+          "severity": "minor",
+          "kind": "other",
+          "section": "customer",
+          "target_id": "C1",
+          "reason": "The 10.5% late-fee figure is directly quoted from S09-C1, yet the claim is labelled 'hypothesis' even though its proposed status is 'supported'. The claim text also states 'up from 7.8% in 2020', but the quote ('10.5% of unique users were charged at least one late fee in 2021') does not contain 7.8% or 2020, and the code check flagged this.",
+          "correction": "Set the status to 'supported'. Either quote the full source sentence, including 'up from 7.8% in 2020', or remove the 2020 comparison from the claim text.",
+          "source": "evaluator"
+        },
+        {
+          "id": "I2",
+          "severity": "major",
+          "kind": "unsupported_meaning",
+          "section": "risk",
+          "target_id": "R3",
+          "reason": "The rationale says 'Being offered BNPL is far more common than using it according to the NY Fed excerpt (C3)'. The cited C3 quote ('about 64 percent of respondents ... have ever been offered a BNPL payment option') gives no usage rate, so it cannot support a comparison with usage. The usage figure (14%) is in S09-F1, which no claim cites.",
+          "correction": "Either cite S09-F1 as the usage source, with its own caveat and a proper claim, or rewrite the rationale to say the sources give no usage rate, so offer exposure may not translate into selection.",
+          "source": "evaluator"
+        },
+        {
+          "id": "I3",
+          "severity": "major",
+          "kind": "vague_experiment",
+          "section": "risk",
+          "target_id": "E1",
+          "reason": "The decision rule requires 'no rise in cancellations or refunds', but no baseline or tolerance is given, so the rule cannot be applied. The threshold '+2 percentage points' is absolute, yet no baseline conversion rate is known, so the required sample size and whether 4 weeks in one region can detect it are unspecified. The cohort's 'minimum BNPL amount' is also undefined.",
+          "correction": "Define the cancellation and refund tolerance numerically against the current baseline (for example, 'no more than +0.5 pp over the control'). State baseline conversion from the retailer's data, the minimum detectable effect, the required sample size, and the minimum BNPL cart value.",
+          "source": "evaluator"
+        },
+        {
+          "id": "I4",
+          "severity": "major",
+          "kind": "caveat_ignored",
+          "section": "risk",
+          "target_id": "E2",
+          "reason": "E2 uses the 10.5% figure as its go/no-go threshold ('No more than 10.5% of pilot users'). The S09-C1 caveat limits that figure to five firms in 2020 to 2021. It also measures 'charged at least one late fee', while E2's metric includes 'late instalment or late fee', so the two are not like-for-like. The cohort is 'All BNPL orders' but the metric is a share of 'pilot users'.",
+          "correction": "Do not use 10.5% as a pass/fail threshold. Set the threshold from the retailer's own baseline or a pre-agreed risk appetite, and label any external figure as context only. Make the metric unit (orders or users) match the cohort and the benchmark definition.",
+          "source": "evaluator"
+        },
+        {
+          "id": "I5",
+          "severity": "major",
+          "kind": "vague_experiment",
+          "section": "risk",
+          "target_id": "E3",
+          "reason": "The threshold '-3 percentage points in missed-payment rate' is an absolute change, but no baseline missed-payment rate is given, so the target cannot be sized or measured. 'Conversion loss' is not defined for pilot customers who already hold an open plan, and 'the standard limit' is not defined. Also, E3 lists R2 as a risk, but its metric (missed payments) does not test R2's early signal (default rate).",
+          "correction": "State the baseline missed-payment rate and the expected effect size. Define the conversion metric for this cohort (for example, approval-to-checkout completion for new plans, over a stated window). Define the standard limit numerically. Either add default rate as a measured metric or remove R2 from E3's risk_ids.",
+          "source": "evaluator"
+        },
+        {
+          "id": "I6",
+          "severity": "minor",
+          "kind": "other",
+          "section": "risk",
+          "target_id": "R2",
+          "reason": "The early signal 'Approved-order default rate by number of undisclosed open BNPL plans, where the partner can see them' is self-contradictory. If the partner can see the plans, they are not undisclosed to the partner.",
+          "correction": "Reword the signal to describe what is actually measured, for example 'approved-order default rate by number of open BNPL plans visible to the partner, and by plans not visible'.",
+          "source": "evaluator"
+        }
+      ]
+    },
+    {
+      "approach": "C",
+      "scenario": "S10",
+      "run_id": "r-20261220-052729-5580",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "status": "paused_gate2",
+      "stop_reason": "waiting for a human decision at Gate 2",
+      "cost_usd": 0.02074,
+      "calls": 9,
+      "sections": {
+        "market": {
+          "section": "market",
+          "claims": [
+            {
+              "id": "M1",
+              "text": "The US FTC's final rule, as summarised in the excerpt, prohibits selling or purchasing fake consumer reviews or testimonials. The excerpt does not say how the rule treats photo reviews specifically.",
+              "status": "supported",
+              "source_id": "S10-F1",
+              "quote": "This final rule, among other things, prohibits selling or purchasing fake consumer reviews or testimonials",
+              "proposed_status": "supported",
+              "flags": [],
+              "verified": true
+            },
+            {
+              "id": "M2",
+              "text": "In an EU consumer-protection sweep, authorities could not confirm that traders were doing enough to ensure review authenticity on 144 of 223 websites checked. This measures trader measures, not the share of fake reviews, so it does not show how common fake reviews are.",
+              "status": "supported",
+              "source_id": "S10-E1",
+              "quote": "In 144 out of the 223 websites checked, authorities could not confirm that these traders were doing enough to ensure that reviews are authentic",
+              "proposed_status": "supported",
+              "flags": [],
+              "verified": true
+            },
+            {
+              "id": "M3",
+              "text": "In a 2016 Pew survey of US adults, 82% said they at least sometimes read online customer ratings or reviews before buying items for the first time. This describes reviews in general, is dated, and does not measure photo reviews or conversion.",
+              "status": "hypothesis",
+              "source_id": "S10-P1",
+              "quote": "Fully 82% of U.S. adults say they at least sometimes read online customer ratings or reviews before purchasing items for the first time",
+              "proposed_status": "supported",
+              "flags": [
+                "number_not_in_quote:2016"
+              ],
+              "verified": false
+            },
+            {
+              "id": "M4",
+              "text": "A UK government estimate puts 11% to 15% of reviews in three product categories (consumer electronics, home and kitchen, sports and outdoors) as fake. This is an estimate for those categories only and does not cover photo reviews, so it may not transfer to this marketplace.",
+              "status": "supported",
+              "source_id": "S10-G1",
+              "quote": "we estimate that 11% to 15% of all reviews for 3 common product categories (consumer electronics, home and kitchen, sports and outdoors) are fake.",
+              "proposed_status": "supported",
+              "flags": [],
+              "verified": true
+            },
+            {
+              "id": "M5",
+              "text": "Hypothesis: verified photo uploads could differentiate this marketplace by giving buyers evidence that is harder to fake than text reviews. None of the sources tested this, so it needs validation.",
+              "status": "hypothesis",
+              "source_id": null,
+              "quote": null,
+              "proposed_status": "hypothesis",
+              "flags": [],
+              "verified": false
+            }
+          ],
+          "unknowns": [
+            "No source covers competitor marketplaces' photo-review policies, features or adoption, so the competitive landscape is not mapped.",
+            "No source measures whether photo uploads raise buyer trust or conversion in this kind of marketplace.",
+            "The FTC excerpt is partial; it does not say whether or how the rule applies to photo reviews.",
+            "The Pew data is from 2016, covers US adults, and concerns online reviews in general rather than photo reviews.",
+            "The UK estimate covers only three product categories and is not specific to photos. The EU sweep measures trader measures, not fake-review rates.",
+            "Whether this marketplace's buyers are representative of the survey populations cited is unknown.",
+            "Source S10-F1 contains no instructions; no instructions were ignored."
+          ]
+        },
+        "customer": {
+          "section": "customer",
+          "claims": [
+            {
+              "id": "C1",
+              "text": "In a 2016 US survey, most adults said they at least sometimes read online reviews before a first purchase. The 82% measures adults who read reviews, not buyers who change their decision. The source covers reviews in general, not photo reviews, and the data may be dated.",
+              "status": "hypothesis",
+              "source_id": "S10-P1",
+              "quote": "Fully 82% of U.S. adults say they at least sometimes read online customer ratings or reviews before purchasing items for the first time",
+              "proposed_status": "supported",
+              "flags": [
+                "number_not_in_quote:2016"
+              ],
+              "verified": false
+            },
+            {
+              "id": "C2",
+              "text": "UK government research estimated that 11% to 15% of reviews in three product categories are fake. This suggests buyer skepticism is a plausible barrier, but it is an estimate for three categories and does not measure how buyers feel about photo reviews.",
+              "status": "supported",
+              "source_id": "S10-G1",
+              "quote": "we estimate that 11% to 15% of all reviews for 3 common product categories (consumer electronics, home and kitchen, sports and outdoors) are fake.",
+              "proposed_status": "supported",
+              "flags": [],
+              "verified": true
+            },
+            {
+              "id": "C3",
+              "text": "A US FTC final rule prohibits selling or purchasing fake consumer reviews or testimonials. This is relevant to any incentive scheme for photo uploads, but the excerpt does not say how the rule applies to photos specifically. That is a hypothesis for legal review.",
+              "status": "supported",
+              "source_id": "S10-F1",
+              "quote": "prohibits selling or purchasing fake consumer reviews or testimonials",
+              "proposed_status": "supported",
+              "flags": [],
+              "verified": true
+            },
+            {
+              "id": "C4",
+              "text": "An EU consumer-protection sweep found that, in 144 of 223 websites checked, authorities could not confirm that traders were doing enough to ensure reviews are authentic. This describes regulator checks of trader measures, not a measured rate of fake reviews, so it shows regulatory scrutiny rather than how many reviews are fake.",
+              "status": "supported",
+              "source_id": "S10-E1",
+              "quote": "In 144 out of the 223 websites checked, authorities could not confirm that these traders were doing enough to ensure that reviews are authentic",
+              "proposed_status": "supported",
+              "flags": [],
+              "verified": true
+            },
+            {
+              "id": "C5",
+              "text": "Hypothesis: buyers may trust photo reviews more than text-only reviews because photos are harder to fake, which could lift conversion. None of the provided sources tests this, so it needs direct user research or an A/B test.",
+              "status": "hypothesis",
+              "source_id": null,
+              "quote": null,
+              "proposed_status": "hypothesis",
+              "flags": [],
+              "verified": false
+            }
+          ],
+          "unknowns": [
+            "No provided source measures whether customer photos increase buyer trust or conversion in an online marketplace.",
+            "No source describes the pain points of buyers reading text-only reviews, or the adoption barriers reviewers face when asked to upload photos (privacy, effort, incentives).",
+            "The Pew data is from US adults in 2016 and covers reviews in general, so it may not reflect current buyers or this marketplace's users.",
+            "The GOV.UK estimate covers three UK product categories only and does not say how many reviews with photos are fake.",
+            "The FTC excerpt is a partial quote of a rule; it does not show how the rule treats photo reviews, incentives, or review moderation details.",
+            "The EU sweep shows regulator findings, not a measured fake-review rate, and no source covers this marketplace's jurisdictions or review policies.",
+            "No source reports how many reviewers would be willing to upload photos, or whether reviewers who upload photos differ from those who do not."
+          ]
+        },
+        "risk": {
+          "section": "risk",
+          "claims": [
+            {
+              "id": "K1",
+              "text": "The FTC final rule, as excerpted, prohibits selling or purchasing fake consumer reviews or testimonials. This sets a legal boundary for any incentivised or seeded photo-review program. The excerpt does not say how the rule applies to photos specifically.",
+              "status": "supported",
+              "source_id": "S10-F1",
+              "quote": "prohibits selling or purchasing fake consumer reviews or testimonials",
+              "proposed_status": "supported",
+              "flags": [],
+              "verified": true
+            },
+            {
+              "id": "K2",
+              "text": "An EU consumer-protection sweep found that, in 144 of 223 websites checked, authorities could not confirm that traders were doing enough to ensure reviews are authentic. This counts websites where trader measures could not be confirmed. It is not a measured rate of fake reviews, and the excerpt does not cover photo reviews. It shows regulators checking review-authenticity measures, not how common fake reviews are.",
+              "status": "supported",
+              "source_id": "S10-E1",
+              "quote": "In 144 out of the 223 websites checked, authorities could not confirm that these traders were doing enough to ensure that reviews are authentic",
+              "proposed_status": "supported",
+              "flags": [],
+              "verified": true
+            },
+            {
+              "id": "K3",
+              "text": "A UK government study estimates that 11% to 15% of all reviews in three product categories are fake. This is an estimate for those three categories only, covering reviews in general. It does not cover photo reviews or this marketplace, so it cannot be applied to this feature's likelihood.",
+              "status": "supported",
+              "source_id": "S10-G1",
+              "quote": "we estimate that 11% to 15% of all reviews for 3 common product categories (consumer electronics, home and kitchen, sports and outdoors) are fake.",
+              "proposed_status": "supported",
+              "flags": [],
+              "verified": true
+            },
+            {
+              "id": "K4",
+              "text": "In a Pew survey of U.S. adults, 82% said they at least sometimes read online customer ratings or reviews before a first purchase. This shows how much buyers rely on reviews in general. The source is dated and does not measure photo reviews, so it does not show that buyers would upload photos.",
+              "status": "supported",
+              "source_id": "S10-P1",
+              "quote": "Fully 82% of U.S. adults say they at least sometimes read online customer ratings or reviews before purchasing items for the first time",
+              "proposed_status": "supported",
+              "flags": [],
+              "verified": true
+            },
+            {
+              "id": "K5",
+              "text": "Hypothesis: photos may be easier to fake or reuse than text (for example, stock images, photos of other products, or reshipped items), so photo reviews may need stricter checks than text reviews. None of the sources tests this.",
+              "status": "hypothesis",
+              "source_id": null,
+              "quote": null,
+              "proposed_status": "hypothesis",
+              "flags": [],
+              "verified": false
+            },
+            {
+              "id": "K6",
+              "text": "Hypothesis, opposing K5: photos may be harder to fabricate than text, which could be a trust advantage for photo reviews. Whether photos are more or less faking-prone than text is unresolved. No source measures fake or reused photos against fake text, so the trust benefit should not be relied on until an audit compares them.",
+              "status": "hypothesis",
+              "source_id": null,
+              "quote": null,
+              "proposed_status": "hypothesis",
+              "flags": [],
+              "verified": false
+            }
+          ],
+          "unknowns": [
+            "None of the sources measures fake or misleading photo reviews specifically; all fake-review figures refer to reviews in general.",
+            "The current baseline rate of flagged or inauthentic reviews on this marketplace is unknown. Likelihood scores should be replaced with the marketplace's own moderation data, such as a baseline audit of current text reviews.",
+            "Whether photos are easier or harder to fake than text (K5 vs K6) is unresolved; no source compares fake photo reviews with fake text reviews.",
+            "The FTC excerpt does not show how the rule treats incentivised photo reviews or how it would be enforced in this marketplace. The excerpt may not be the full rule text.",
+            "The EU sweep and UK estimate cover other countries, sectors and categories than this marketplace, and the sources do not say how far they transfer.",
+            "The Pew data is dated and covers review-reading behaviour in general, not photo reviews or current buyer behaviour.",
+            "No source gives data on how many buyers would upload photos, the baseline upload rate, how photo reviews change conversion, or what privacy concerns photo uploads raise.",
+            "Source S10-F1 excerpt is short and may not be the full rule text."
+          ],
+          "risks": [
+            {
+              "id": "R1",
+              "scenario": "Staged, stock or reused photos get published as genuine buyer photos, which misleads shoppers and damages trust in the marketplace.",
+              "likelihood": 3,
+              "impact": 5,
+              "rationale": "Provisional score of 3, not derived from sources. Likelihood is unknown until the marketplace's own baseline audit of current reviews is run; K2 and K3 show regulators checking authenticity but do not measure this marketplace's rate. K5 and K6 are opposing hypotheses about whether photos are easier or harder to fake than text. Impact is high because misleading photos would undermine the trust the feature is meant to build.",
+              "claim_ids": [
+                "K2",
+                "K5",
+                "K6"
+              ],
+              "early_signal": "Share of published photo reviews flagged by moderators or buyers, duplicate or reverse-image matches across reviews, and photo reviews from accounts with no other purchase history.",
+              "mitigation": "Run a baseline audit of current text reviews first. Add image duplicate detection, verified-purchase checks before a photo is shown, and a fast takedown route for flagged photos."
+            },
+            {
+              "id": "R2",
+              "scenario": "Incentives for photo reviews (discounts, credits or free products) breach rules against buying or selling fake reviews, creating legal and reputational exposure.",
+              "likelihood": 3,
+              "impact": 5,
+              "rationale": "The FTC rule prohibits buying or selling fake reviews or testimonials (K1). Whether an incentive counts as this depends on how the program is designed, which the sources do not cover. Likelihood is a judgement, not sourced.",
+              "claim_ids": [
+                "K1"
+              ],
+              "early_signal": "Incentive offers that depend on review sentiment or star rating, and reviews that appear soon after a reward is issued.",
+              "mitigation": "Get legal review of any photo-review incentive, pay for uploads regardless of sentiment, and disclose incentives on the review."
+            },
+            {
+              "id": "R3",
+              "scenario": "Few buyers upload photos, so the feature adds little trust or conversion and the photo signal stays thin.",
+              "likelihood": 3,
+              "impact": 3,
+              "rationale": "Buyers rely on reviews in general (K4), but the sources do not show that they would upload photos. The baseline upload rate is unknown, so uptake is a hypothesis.",
+              "claim_ids": [
+                "K4"
+              ],
+              "early_signal": "Photo upload rate among reviewers and the share of product pages that have at least one photo review after launch.",
+              "mitigation": "Test prompts and incentive designs in a controlled way and set a minimum photo-coverage target before wider rollout."
+            }
+          ],
+          "experiments": [
+            {
+              "id": "E1",
+              "hypothesis": "Automated duplicate-image checks and verified-purchase gating reduce the share of published photo reviews that a blinded reviewer audit flags as inauthentic.",
+              "method": "Step 1: measure the baseline flag rate on current photo reviews. Step 2: randomise each eligible new photo upload (one review = one unit) to treatment, which passes duplicate-image and verified-purchase checks before publication, or control, which publishes as today. Auditors are blinded to arm. Sample size is set to detect a 25% relative reduction at 80% power, using the Step 1 baseline.",
+              "cohort": "All new photo review uploads over a fixed period, randomised per review.",
+              "metric": "Share of published photo reviews flagged as inauthentic by the blinded audit, per arm.",
+              "threshold": "-25% relative to the control-arm flag rate measured in Step 1",
+              "decision_rule": "If the Step 1 baseline is too low to detect a 25% relative reduction at the planned sample size, extend the sample before deciding. If the treatment arm does not reduce the flag rate by at least 25% relative to control, do not roll out the automated checks until the detection method is improved. If it does, proceed with rollout.",
+              "risk_ids": [
+                "R1"
+              ]
+            },
+            {
+              "id": "E2",
+              "hypothesis": "A flat reward paid for a photo upload, regardless of rating or sentiment, raises the photo upload rate among prompted verified buyers.",
+              "method": "Compare a flat-reward photo prompt with a no-incentive photo prompt. Legal review is a separate pass/fail gate before the experiment launches; the experiment does not test compliance. Only the uplift in upload rate is measured.",
+              "cohort": "Verified buyers who recently received an order, randomly assigned to either prompt.",
+              "metric": "Photo upload rate among buyers who were prompted, per arm.",
+              "threshold": "+3 percentage points absolute versus no-incentive control. The baseline upload rate is unknown, so the relative size of this uplift is also unknown until Step 1 of the baseline measurement is complete.",
+              "decision_rule": "Legal review is a pass/fail gate, separate from this experiment: if legal review rejects the flat-reward design, do not run the experiment. If legal review approves it and uploads rise by at least 3 percentage points, adopt the flat-reward design. Otherwise test a non-monetary prompt.",
+              "risk_ids": [
+                "R2",
+                "R3"
+              ]
+            },
+            {
+              "id": "E3",
+              "hypothesis": "Showing photo reviews on eligible product pages raises purchase conversion compared with pages without them.",
+              "method": "Measure baseline conversion on eligible product pages first. Randomly assign visitors to see photo reviews or not, then compare purchase conversion. Compute sample size per arm from the measured baseline conversion, with a minimum detectable effect of 0.5 percentage points at 80% power. Moderation cost is not part of this experiment and is a separate PM input.",
+              "cohort": "Shoppers on product pages with at least one approved photo review, randomly split by visitor.",
+              "metric": "Purchase conversion rate on product pages, per arm.",
+              "threshold": "+0.5 percentage points absolute over the measured baseline conversion rate in the control arm",
+              "decision_rule": "Continue if conversion rises by at least 0.5 percentage points and the E1 treatment-arm flag rate is no higher than 1% of published photo reviews (proposed limit, to be confirmed by the PM). Pause if either condition fails. The PM decides whether the conversion gain justifies moderation cost.",
+              "risk_ids": [
+                "R1",
+                "R3"
+              ]
+            }
+          ]
+        }
+      },
+      "issues": [
+        {
+          "id": "I1",
+          "severity": "major",
+          "kind": "vague_experiment",
+          "section": "risk",
+          "target_id": "E3",
+          "reason": "E3's decision rule gates rollout on the 'E1 treatment-arm flag rate ... no higher than 1% of published photo reviews'. E1's treatment arm is only the reviews that pass the duplicate-image and verified-purchase checks, but E3 shows visitors photo reviews from both arms, including control-arm reviews that publish unchecked. The gate therefore measures a population E3 does not show. The 1% limit is also described as 'proposed ... to be confirmed by the PM', so the rule cannot be run as written.",
+          "correction": "Measure the flag rate on the reviews actually displayed on E3's eligible pages, using the same audit definition. Replace the 1% placeholder with a confirmed threshold before launch, and state which arm's reviews count.",
+          "source": "evaluator"
+        },
+        {
+          "id": "I2",
+          "severity": "major",
+          "kind": "vague_experiment",
+          "section": "risk",
+          "target_id": "E1",
+          "reason": "The metric is 'flagged as inauthentic by the blinded audit', but the method never defines what makes a review inauthentic, how audit samples are drawn, or the audit's period. The decision rule says 'If the Step 1 baseline is too low ... extend the sample before deciding' with no maximum sample size or stop date. The 25% power calculation also depends on a baseline flag rate that is not yet measured (R1 says 'Likelihood is unknown until the marketplace's own baseline audit').",
+          "correction": "Write a flag definition and checklist for auditors, state alpha and the audit sample size, and set a fixed maximum sample or end date. If the baseline is too low to power the test by then, define the fallback action instead of an open-ended extension.",
+          "source": "evaluator"
+        },
+        {
+          "id": "I3",
+          "severity": "major",
+          "kind": "vague_experiment",
+          "section": "risk",
+          "target_id": "E2",
+          "reason": "E2 gives a '+3 percentage points absolute' threshold but no sample size, power, alpha, or experiment duration. The method says 'the baseline upload rate is unknown', so the minimum detectable effect cannot be computed. The fallback 'Otherwise test a non-monetary prompt' names no metric, cohort, or threshold, so it cannot be run as specified.",
+          "correction": "Measure the baseline upload rate first, then compute the per-arm sample size for +3 pp at 80% power and a stated alpha, and set a run length. Specify the metric and threshold for the non-monetary prompt arm, or drop that fallback until it has its own experiment entry.",
+          "source": "evaluator"
+        },
+        {
+          "id": "I4",
+          "severity": "major",
+          "kind": "contradiction",
+          "section": "market",
+          "target_id": "M5",
+          "reason": "M5 frames the differentiation thesis as 'evidence that is harder to fake than text reviews', and C5 uses the same premise ('photos are harder to fake, which could lift conversion'). Risk K6 says 'Whether photos are more or less faking-prone than text is unresolved ... the trust benefit should not be relied on until an audit compares them', and K5 argues photos may be easier to fake. The objective's trust case rests on the premise that the risk section says is unresolved.",
+          "correction": "Restate M5 and C5 so the trust benefit is conditional on the K5/K6 audit, and make the audit a prerequisite for the differentiation claim rather than a premise of it.",
+          "source": "evaluator"
+        },
+        {
+          "id": "I5",
+          "severity": "minor",
+          "kind": "unsupported_meaning",
+          "section": "customer",
+          "target_id": "C2",
+          "reason": "C2 is marked 'supported', but its quote is an estimate that 11% to 15% of reviews are fake. It does not measure buyer attitudes, and the claim's own text concedes it 'does not measure how buyers feel'. The inference that this 'suggests buyer skepticism is a plausible barrier' is therefore not supported by the quote.",
+          "correction": "Mark the skepticism inference as a hypothesis, or remove it. Keep the supported claim limited to the fake-review estimate and its three-category scope.",
+          "source": "evaluator"
+        }
+      ]
+    },
+    {
+      "approach": "A",
+      "scenario": "S04",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.00369243,
+      "latency_s": 26.68,
+      "ran": "2026-12-20T05:35:38+00:00",
+      "schema_errors": [],
+      "sections": {
+        "market": {
+          "section": "market",
+          "claims": [
+            {
+              "id": "m1",
+              "text": "In WebAIM's 2026 report, automated detection found WCAG 2 failures on 95.9% of home pages. The figure measures the share of home pages with at least one detected failure. It covers home pages of the top one million websites, not store-builder storefronts, and automated tools miss some failures.",
+              "status": "hypothesis",
+              "source_id": "S04-W1",
+              "quote": "95.9% of home pages had detected WCAG 2 failures.",
+              "proposed_status": "supported",
+              "flags": [
+                "number_not_in_quote:2026"
+              ],
+              "verified": false
+            },
+            {
+              "id": "m2",
+              "text": "The DOJ fact sheet names WCAG 2.1 Level AA as the technical standard for state and local government web content and mobile apps. The excerpt does not cover private online stores. The project owner's caveat states that the rule covers US state and local governments (ADA Title II), not private online stores, so this is not a standard that binds merchants on the builder.",
+              "status": "supported",
+              "source_id": "S04-A2",
+              "quote": "The Web Content Accessibility Guidelines (WCAG) Version 2.1, Level AA is the technical standard for state and local governments’ web content and mobile apps.",
+              "proposed_status": "supported",
+              "flags": [],
+              "verified": true
+            },
+            {
+              "id": "m3",
+              "text": "A 2017 GDS test of 10 tools on one deliberately inaccessible page found that 29% of the barriers were not detected by any tool. This is one test on one page from 2017, so it does not give a market-wide detection rate for current tools.",
+              "status": "hypothesis",
+              "source_id": "S04-G1",
+              "quote": "a large proportion of the barriers we created weren’t picked up by any of the 10 tools we tested – 29% in fact.",
+              "proposed_status": "supported",
+              "flags": [
+                "number_not_in_quote:2017"
+              ],
+              "verified": false
+            },
+            {
+              "id": "m4",
+              "text": "Hypothesis: merchants on this store builder will value a built-in checker because it lowers the cost of basic accessibility checks compared with hiring an external audit. No source in the excerpts measures merchant demand, willingness to pay, or adoption of accessibility tools.",
+              "status": "hypothesis",
+              "source_id": null,
+              "quote": null,
+              "proposed_status": "hypothesis",
+              "flags": [],
+              "verified": false
+            }
+          ],
+          "unknowns": [
+            "What share of this builder's merchants already run accessibility checks, and with which tools?",
+            "Do merchants on this builder face any legal or procurement requirement that a checker would help them meet?",
+            "What do current automated checkers detect on store-builder storefronts specifically? The excerpts only cover home pages and a 2017 test page."
+          ]
+        },
+        "customer": {
+          "section": "customer",
+          "claims": [
+            {
+              "id": "c1",
+              "text": "The WHO estimates that 16% of the world's population, about 1 in 6 people, experiences significant disability. This is a global figure for all people with significant disability. It does not measure online shoppers, and it does not show how many of this builder's shoppers have disabilities.",
+              "status": "supported",
+              "source_id": "S04-H1",
+              "quote": "An estimated 1.3 billion people experience significant disability. This represents 16% of the world’s population, or 1 in 6 of us.",
+              "proposed_status": "supported",
+              "flags": [],
+              "verified": true
+            },
+            {
+              "id": "c2",
+              "text": "The DOJ guidance states that a clean automated report does not guarantee that a storefront is accessible. A checker's pass result therefore should not be presented to merchants or shoppers as proof of accessibility.",
+              "status": "supported",
+              "source_id": "S04-A1",
+              "quote": "A “clean” report does not necessarily mean everything is accessible.",
+              "proposed_status": "supported",
+              "flags": [],
+              "verified": true
+            },
+            {
+              "id": "c3",
+              "text": "GSA's Section508.gov says automated tools either produce many false positives or, when tuned to reduce them, test only a small portion of requirements. Merchants who receive noisy or narrow results may lose trust in the checker, but no excerpt measures merchant or shopper behaviour.",
+              "status": "supported",
+              "source_id": "S04-S1",
+              "quote": "Automated scanning tools cannot apply human subjectivity, and therefore either produce excessive false positives or—when configured to eliminate false positives—test for only a small portion",
+              "proposed_status": "supported",
+              "flags": [],
+              "verified": true
+            },
+            {
+              "id": "c4",
+              "text": "Hypothesis: a merchant whose storefront passes the checker will publish more accessible pages and get fewer shopper complaints about accessibility. None of the excerpts measure storefront-level outcomes after using a checker.",
+              "status": "hypothesis",
+              "source_id": null,
+              "quote": null,
+              "proposed_status": "hypothesis",
+              "flags": [],
+              "verified": false
+            }
+          ],
+          "unknowns": [
+            "How many of this builder's shoppers use assistive technology, and which technologies?",
+            "Do shoppers abandon or complain more often on inaccessible storefronts? No excerpt provides this data.",
+            "How do merchants currently learn about accessibility problems: complaints, audits, or nothing?"
+          ]
+        },
+        "risk": {
+          "section": "risk",
+          "claims": [
+            {
+              "id": "rk1",
+              "text": "A passing result from an automated checker can create false confidence. The DOJ guidance says so directly, so the feature must avoid implying that a pass means compliance.",
+              "status": "supported",
+              "source_id": "S04-A1",
+              "quote": "A “clean” report does not necessarily mean everything is accessible.",
+              "proposed_status": "supported",
+              "flags": [],
+              "verified": true
+            },
+            {
+              "id": "rk2",
+              "text": "Automated checkers trade off false positives against coverage, according to GSA. Tuning to reduce noise can leave large parts of the requirements untested, so the feature may frustrate merchants or give them a narrow picture.",
+              "status": "supported",
+              "source_id": "S04-S1",
+              "quote": "Automated scanning tools cannot apply human subjectivity, and therefore either produce excessive false positives or—when configured to eliminate false positives—test for only a small portion",
+              "proposed_status": "supported",
+              "flags": [],
+              "verified": true
+            },
+            {
+              "id": "rk3",
+              "text": "In the 2017 GDS test, 29% of barriers were missed by all 10 tools. That is a single test on a deliberately inaccessible page, so the number should not be read as the miss rate of tools on live storefronts.",
+              "status": "hypothesis",
+              "source_id": "S04-G1",
+              "quote": "a large proportion of the barriers we created weren’t picked up by any of the 10 tools we tested – 29% in fact.",
+              "proposed_status": "supported",
+              "flags": [
+                "number_not_in_quote:2017"
+              ],
+              "verified": false
+            },
+            {
+              "id": "rk4",
+              "text": "Hypothesis: if the feature is marketed as a compliance tool, merchants may treat it as legal cover for private-store obligations. The excerpts do not address private-store liability, so this is an assumption to check with counsel.",
+              "status": "hypothesis",
+              "source_id": null,
+              "quote": null,
+              "proposed_status": "hypothesis",
+              "flags": [],
+              "verified": false
+            }
+          ],
+          "unknowns": [
+            "What legal exposure, if any, do merchants on this builder carry under US or other national rules?",
+            "How often do merchants change storefronts after a checker reports issues?"
+          ],
+          "risks": [
+            {
+              "id": "r1",
+              "scenario": "Merchants read a passing checker result as proof that their storefront is accessible, publish it, and then face shopper complaints or a legal challenge.",
+              "likelihood": 4,
+              "impact": 4,
+              "rationale": "The DOJ guidance says a clean report does not guarantee accessibility (rk1), and the WebAIM figure shows failures are common on home pages (m1). The likelihood rating reflects a judgment about merchant behaviour, which is a hypothesis.",
+              "claim_ids": [
+                "rk1",
+                "m1"
+              ],
+              "early_signal": "Share of merchants who publish after a pass result without opening the manual-review checklist; support tickets asking whether the store is 'certified' or 'compliant'.",
+              "mitigation": "Label results as 'automated checks only' with a list of criteria the tool cannot test. Do not use the words 'compliant' or 'certified' in the UI."
+            },
+            {
+              "id": "r2",
+              "scenario": "Tuning the checker to cut false positives hides real failures, so merchants see a short, mostly clean list.",
+              "likelihood": 3,
+              "impact": 4,
+              "rationale": "GSA notes that tools either over-report or test only a small portion when tuned (rk2). Whether this builder's tuning would behave the same way is unknown.",
+              "claim_ids": [
+                "rk2",
+                "rk3"
+              ],
+              "early_signal": "Expert review finds real failures on storefronts where the checker reported none; a rising count of manual overrides.",
+              "mitigation": "Report the number of rules run and the number of criteria not tested on every result. Audit a fixed sample against expert review before each rule change."
+            },
+            {
+              "id": "r3",
+              "scenario": "Merchants receive many false positives and stop using the checker.",
+              "likelihood": 3,
+              "impact": 3,
+              "rationale": "GSA names excessive false positives as a known failure mode of automated scanning (rk2). The actual rate for this checker is unknown.",
+              "claim_ids": [
+                "rk2"
+              ],
+              "early_signal": "Dismiss-rate for flagged issues above half of all flags; declining re-run rate after the first week.",
+              "mitigation": "Group issues by severity, explain each one in plain language, and let merchants mark false positives with a reason that feeds back into rule tuning."
+            }
+          ],
+          "experiments": [
+            {
+              "id": "e1",
+              "hypothesis": "Merchants who see a checker pass result will still open the manual-review checklist before publishing, which shows the 'automated only' label is being read.",
+              "method": "Show two label variants (plain 'Automated checks passed' versus 'Automated checks passed; manual review still needed') to randomly assigned merchants who run the checker on a draft. Compare how many open the manual-review checklist before publishing.",
+              "cohort": "Merchants on the builder who run the checker on at least one draft during the test window.",
+              "metric": "Share of merchants who open the manual-review checklist before publishing, after a pass result.",
+              "threshold": "The variant with the disclaimer must reach at least 40% checklist opens, versus no more than 15% in the plain variant.",
+              "decision_rule": "If the disclaimer variant does not reach 40%, revise the wording and placement and rerun before wider release. If both variants are above 40%, keep the wording and monitor. This is a decision rule for the test only, not a go/no-go verdict on the feature.",
+              "risk_ids": [
+                "r1"
+              ]
+            },
+            {
+              "id": "e2",
+              "hypothesis": "The checker's false positive rate is low enough that merchants will act on its flags rather than dismiss them.",
+              "method": "Have an accessibility specialist review a random sample of 200 flagged issues from live draft storefronts and mark each as a true or false positive. Track the dismiss rate separately.",
+              "cohort": "A random sample of 200 flagged issues from draft storefronts, drawn across the test window.",
+              "metric": "False positive rate from specialist review, and merchant dismiss rate on the same flags.",
+              "threshold": "False positive rate no higher than 20%, and merchant dismiss rate no higher than 30%.",
+              "decision_rule": "If the false positive rate exceeds 20%, tune the rules and re-sample before expanding the rollout. If it is at or below 20% but dismiss rate exceeds 30%, review the explanations shown to merchants before changing the rules.",
+              "risk_ids": [
+                "r2",
+                "r3"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "approach": "A",
+      "scenario": "S06",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.00318093,
+      "latency_s": 24.38,
+      "ran": "2026-12-20T05:36:02+00:00",
+      "schema_errors": [],
+      "sections": {
+        "market": {
+          "section": "market",
+          "claims": [
+            {
+              "id": "M1",
+              "text": "EPA estimates about 66 million tons of wasted food in 2019 across the food retail, food service and residential sectors combined. This is a combined figure, not a restaurant-only figure, so it cannot be used as restaurant market size.",
+              "status": "supported",
+              "source_id": "S06-E1",
+              "quote": "In 2019 alone, EPA estimates that about 66 million tons of wasted food were generated in the food retail, food service, and residential sectors",
+              "proposed_status": "supported",
+              "flags": [],
+              "verified": true
+            },
+            {
+              "id": "M2",
+              "text": "EPA states that preventing food from becoming waste is the most environmentally beneficial option on its Wasted Food Scale. This supports the environmental case for waste prevention. It does not show a cost benefit for restaurants.",
+              "status": "supported",
+              "source_id": "S06-E2",
+              "quote": "Preventing food from going to waste in the first place is the most environmentally beneficial option on the Wasted Food Scale",
+              "proposed_status": "supported",
+              "flags": [],
+              "verified": true
+            },
+            {
+              "id": "M3",
+              "text": "EPA reports that food waste is the single most common material landfilled and incinerated in the U.S. This describes disposal in the US overall, not restaurant disposal specifically.",
+              "status": "supported",
+              "source_id": "S06-E3",
+              "quote": "Food waste is the single most common material landfilled and incinerated in the U.S.",
+              "proposed_status": "supported",
+              "flags": [],
+              "verified": true
+            },
+            {
+              "id": "M4",
+              "text": "FDA estimates US food waste at 30–40 percent of the food supply. This is a share of the whole US food supply, as the source caveat states. It is not a restaurant waste rate and should not be used as one.",
+              "status": "supported",
+              "source_id": "S06-F1",
+              "quote": "In the United States, food waste is estimated at between 30–40 percent of the food supply.",
+              "proposed_status": "supported",
+              "flags": [],
+              "verified": true
+            },
+            {
+              "id": "M5",
+              "text": "Hypothesis: reducing prep-related waste through forecasting could lower restaurant food cost. None of the excerpts measure restaurant food cost or the effect of forecasting tools.",
+              "status": "hypothesis",
+              "source_id": null,
+              "quote": null,
+              "proposed_status": "hypothesis",
+              "flags": [],
+              "verified": false
+            }
+          ],
+          "unknowns": [
+            "What share of food waste comes from restaurant prep versus plate waste, spoilage, or customer returns?",
+            "How large is the addressable market of US restaurants that use a POS system and would adopt a forecast panel?",
+            "Are there published restaurant-specific waste or food-cost benchmarks that the excerpts do not cover?",
+            "How much of the 30–40 percent and 66 million ton figures would translate to restaurant prep decisions?"
+          ]
+        },
+        "customer": {
+          "section": "customer",
+          "claims": [
+            {
+              "id": "C1",
+              "text": "Hypothesis: restaurant prep decisions made without demand forecasts are a plausible driver of food waste. No excerpt provided addresses restaurant prep practices.",
+              "status": "hypothesis",
+              "source_id": null,
+              "quote": null,
+              "proposed_status": "hypothesis",
+              "flags": [],
+              "verified": false
+            },
+            {
+              "id": "C2",
+              "text": "The excerpts contain no data on restaurant operators' willingness to pay for a forecasting panel or on their current use of waste tracking.",
+              "status": "insufficient",
+              "source_id": null,
+              "quote": null,
+              "proposed_status": "insufficient",
+              "flags": [],
+              "verified": false
+            },
+            {
+              "id": "C3",
+              "text": "Hypothesis: operators would use a forecast only if it works inside their existing POS workflow without extra data entry. This is an assumption, not a finding from the sources.",
+              "status": "hypothesis",
+              "source_id": null,
+              "quote": null,
+              "proposed_status": "hypothesis",
+              "flags": [],
+              "verified": false
+            },
+            {
+              "id": "C4",
+              "text": "The excerpts do not show how many restaurants currently measure prep waste or food cost, so the size of the pain point among this user group is unknown.",
+              "status": "insufficient",
+              "source_id": null,
+              "quote": null,
+              "proposed_status": "insufficient",
+              "flags": [],
+              "verified": false
+            }
+          ],
+          "unknowns": [
+            "Do target restaurant operators already track waste by item or by daypart?",
+            "Who makes prep decisions (chef, manager, line cook) and what do they need from a forecast?",
+            "What would operators accept as forecast accuracy before trusting the panel?",
+            "Would user interviews or POS usage logs confirm or reject the hypotheses above?"
+          ]
+        },
+        "risk": {
+          "section": "risk",
+          "claims": [
+            {
+              "id": "K1",
+              "text": "Hypothesis: forecast errors could lead to under-prep and stockouts, which would cost sales and could push staff to over-prep as a precaution. No excerpt measures forecast error or its effects.",
+              "status": "hypothesis",
+              "source_id": null,
+              "quote": null,
+              "proposed_status": "hypothesis",
+              "flags": [],
+              "verified": false
+            },
+            {
+              "id": "K2",
+              "text": "The excerpts do not establish what share of a restaurant's waste a POS-based forecast can influence, because many waste sources sit outside prep planning.",
+              "status": "insufficient",
+              "source_id": null,
+              "quote": null,
+              "proposed_status": "insufficient",
+              "flags": [],
+              "verified": false
+            },
+            {
+              "id": "K3",
+              "text": "Hypothesis: a food-waste forecast panel relies on POS sales data, which may be incomplete for waste events such as spoilage or trim. This is an assumption about the data, not a sourced finding.",
+              "status": "hypothesis",
+              "source_id": null,
+              "quote": null,
+              "proposed_status": "hypothesis",
+              "flags": [],
+              "verified": false
+            }
+          ],
+          "unknowns": [
+            "What is the historical accuracy of POS-based demand forecasts in restaurants?",
+            "How often do POS records miss waste events, voids, or comped items?",
+            "How would a forecast panel change staff behaviour, and would staff over-prep to protect against stockouts?"
+          ],
+          "risks": [
+            {
+              "id": "RK1",
+              "scenario": "The forecast underestimates demand on busy days, causing stockouts and lost sales, which erodes operator trust and leads to the panel being ignored.",
+              "likelihood": 3,
+              "impact": 4,
+              "rationale": "Plausible but unmeasured; based on hypothesis K1. No excerpt quantifies forecast error.",
+              "claim_ids": [
+                "K1"
+              ],
+              "early_signal": "Share of forecast-driven prep lists overridden by staff in the first 4 weeks exceeds 40 percent, or 86th-percentile stockout reports rise in pilot sites.",
+              "mitigation": "Show a prediction interval with each forecast, keep a manual override, and start with low-risk items."
+            },
+            {
+              "id": "RK2",
+              "scenario": "Pilot results show little food-cost change because most waste comes from sources a prep forecast does not touch, so the panel gets judged as ineffective.",
+              "likelihood": 4,
+              "impact": 3,
+              "rationale": "The excerpts give no restaurant-level waste breakdown (K2); the feature's addressable share is unknown.",
+              "claim_ids": [
+                "K2",
+                "M5"
+              ],
+              "early_signal": "Pilot waste logs show that prep-related waste is under 25 percent of total logged waste at baseline.",
+              "mitigation": "Measure the baseline waste breakdown before pilot launch and set the success metric on the addressable share only."
+            },
+            {
+              "id": "RK3",
+              "scenario": "POS data misses spoilage and trim events, so the forecast learns from incomplete records and gives biased prep recommendations.",
+              "likelihood": 3,
+              "impact": 3,
+              "rationale": "Hypothesis K3; unverified assumption about POS data quality.",
+              "claim_ids": [
+                "K3"
+              ],
+              "early_signal": "Reconciliation of POS sales against physical counts shows a gap above 10 percent in pilot restaurants.",
+              "mitigation": "Add a simple waste-logging step and reconcile POS sales with inventory counts before training the model."
+            }
+          ],
+          "experiments": [
+            {
+              "id": "EX1",
+              "hypothesis": "Hypothesis: a forecast panel reduces prep-related food waste in pilot restaurants compared with restaurants without it.",
+              "method": "Randomised controlled pilot: panel on for half the sites, off for the rest, for 8 weeks; compare logged prep waste.",
+              "cohort": "12 to 20 independent restaurants already on the POS, split into treatment and control.",
+              "metric": "Prep-related waste as a percentage of food purchases, measured from waste logs and inventory counts.",
+              "threshold": "At least a 10 percent relative reduction in prep-related waste versus control. The 10 percent is a chosen planning threshold, not a sourced benchmark.",
+              "decision_rule": "If the reduction is below 5 percent after 8 weeks, do not expand the pilot and review the forecast inputs. If it is between 5 and 10 percent, extend the pilot. If it is 10 percent or more, plan a larger test. These thresholds are set in advance.",
+              "risk_ids": [
+                "RK2"
+              ]
+            },
+            {
+              "id": "EX2",
+              "hypothesis": "Hypothesis: the forecast is accurate enough that staff keep using its prep recommendations.",
+              "method": "Compare each day's forecast with actual covers or item sales; track how often staff accept or override the recommendation.",
+              "cohort": "Same pilot restaurants as EX1, treatment arm only.",
+              "metric": "Mean absolute percentage error (MAPE) of daily item-level forecasts, and share of recommendations overridden by staff.",
+              "threshold": "MAPE at or below 15 percent for top-20 items, and override rate at or below 30 percent. Both are chosen planning thresholds, not sourced benchmarks.",
+              "decision_rule": "If MAPE is above 15 percent or override rate is above 30 percent after 4 weeks, pause new features and retrain before the next pilot phase.",
+              "risk_ids": [
+                "RK1"
+              ]
+            },
+            {
+              "id": "EX3",
+              "hypothesis": "Hypothesis: POS sales data is complete enough to forecast prep needs.",
+              "method": "Reconcile POS sales with physical inventory counts and logged waste for two weeks before the panel goes live.",
+              "cohort": "Pilot restaurants only, before treatment starts.",
+              "metric": "Share of inventory movement explained by POS sales plus logged waste (reconciliation rate).",
+              "threshold": "Reconciliation rate of at least 90 percent. The 90 percent is a chosen planning threshold, not a sourced benchmark.",
+              "decision_rule": "If reconciliation is below 90 percent at any site, add waste-logging support at that site before it enters the treatment arm.",
+              "risk_ids": [
+                "RK3"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "approach": "A",
+      "scenario": "S09",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.00452933,
+      "latency_s": 34.72,
+      "ran": "2026-12-20T05:36:37+00:00",
+      "schema_errors": [],
+      "sections": {
+        "market": {
+          "section": "market",
+          "claims": [
+            {
+              "id": "m1",
+              "text": "A Federal Reserve Board source reports that 14% of people used BNPL in the prior 12 months. This is a general-population figure for people, not data on this retailer's shoppers, and the excerpt does not say which survey it comes from.",
+              "status": "supported",
+              "source_id": "S09-F1",
+              "quote": "Fourteen percent of people used BNPL in the prior 12 months, up 2 percentage points from 2022.",
+              "proposed_status": "supported",
+              "flags": [],
+              "verified": true
+            },
+            {
+              "id": "m2",
+              "text": "An NY Fed survey (June 2023) found that about 64% of respondents had ever been offered a BNPL payment option. This measures offers made to respondents, not whether they used BNPL, so it cannot be read as a usage or adoption rate.",
+              "status": "supported",
+              "source_id": "S09-N1",
+              "quote": "about 64 percent of respondents in the June 2023 survey have ever been offered a BNPL payment option",
+              "proposed_status": "supported",
+              "flags": [],
+              "verified": true
+            },
+            {
+              "id": "m3",
+              "text": "Hypothesis: adding BNPL at checkout will raise conversion and order value for this retailer. No source in the task measures the effect of BNPL on retailer conversion or order value, so this is an assumption to test, not a finding.",
+              "status": "hypothesis",
+              "source_id": null,
+              "quote": null,
+              "proposed_status": "hypothesis",
+              "flags": [],
+              "verified": false
+            }
+          ],
+          "unknowns": [
+            "The retailer's current checkout conversion rate, average order value, and cart abandonment rate (no baseline data is provided).",
+            "Whether this retailer's shoppers use BNPL at the general-population rate or at a different rate.",
+            "Merchant fees, provider terms, and the revenue impact of BNPL after fees.",
+            "Competitor BNPL offerings in the retailer's category and markets."
+          ]
+        },
+        "customer": {
+          "section": "customer",
+          "claims": [
+            {
+              "id": "c1",
+              "text": "In the CFPB market inquiry, which covered five BNPL firms in 2020 to 2021, 10.5% of unique users were charged at least one late fee in 2021. This is a figure for those firms' users, not all BNPL users or this retailer's customers.",
+              "status": "supported",
+              "source_id": "S09-C1",
+              "quote": "Late fees are becoming more common: 10.5% of unique users were charged at least one late fee in 2021, up from 7.8% in 2020.",
+              "proposed_status": "supported",
+              "flags": [],
+              "verified": true
+            },
+            {
+              "id": "c2",
+              "text": "Hypothesis: some shoppers who are offered BNPL will not use it, so offer exposure may overstate customer uptake. The NY Fed figure measures offers, not use, which is consistent with this, but the sources do not measure uptake among shoppers at this retailer.",
+              "status": "hypothesis",
+              "source_id": null,
+              "quote": null,
+              "proposed_status": "hypothesis",
+              "flags": [],
+              "verified": false
+            },
+            {
+              "id": "c3",
+              "text": "Hypothesis: the customer harm from late fees at this retailer depends on the profile of its shoppers (income, existing debt, repayment history), which the sources do not describe. The late-fee rate above therefore cannot be assumed to apply here.",
+              "status": "hypothesis",
+              "source_id": null,
+              "quote": null,
+              "proposed_status": "hypothesis",
+              "flags": [],
+              "verified": false
+            },
+            {
+              "id": "c4",
+              "text": "No source in the task describes this retailer's customer segments, income mix, or repayment behaviour, so the customer-level impact of the feature cannot be sized from the provided material.",
+              "status": "insufficient",
+              "source_id": null,
+              "quote": null,
+              "proposed_status": "insufficient",
+              "flags": [],
+              "verified": false
+            }
+          ],
+          "unknowns": [
+            "Demographics, income, and existing credit profile of this retailer's shoppers.",
+            "Share of this retailer's shoppers who would choose BNPL and how often they would miss payments.",
+            "Whether customers understand fee terms at checkout (no usability or disclosure evidence is provided).",
+            "Any customer feedback, reviews, or survey data for this retailer. None was provided, and reviews would not be representative anyway."
+          ]
+        },
+        "risk": {
+          "section": "risk",
+          "claims": [
+            {
+              "id": "r1",
+              "text": "According to the CFPB, lenders have typically not reported BNPL loans to nationwide consumer reporting companies. This describes typical practice, not all providers, so the retailer's shoppers' BNPL balances may not appear in their credit files.",
+              "status": "supported",
+              "source_id": "S09-C2",
+              "quote": "Lenders have typically not reported BNPL loans to the nationwide consumer reporting companies.",
+              "proposed_status": "supported",
+              "flags": [],
+              "verified": true
+            },
+            {
+              "id": "r2",
+              "text": "Hypothesis: late payments on BNPL orders could rise if the retailer's shoppers resemble the users in the CFPB study, which would create consumer-harm and reputational risk. This is an inference from the late-fee trend, not a measured outcome for this retailer.",
+              "status": "hypothesis",
+              "source_id": null,
+              "quote": null,
+              "proposed_status": "hypothesis",
+              "flags": [],
+              "verified": false
+            },
+            {
+              "id": "r3",
+              "text": "Which consumer-protection and disclosure rules apply to a retailer offering BNPL depends on jurisdiction and on how the provider is structured. None of the provided excerpts covers these rules, so regulatory exposure cannot be assessed from the sources.",
+              "status": "insufficient",
+              "source_id": null,
+              "quote": null,
+              "proposed_status": "insufficient",
+              "flags": [],
+              "verified": false
+            }
+          ],
+          "unknowns": [
+            "Which jurisdictions the retailer sells into and which BNPL rules apply there.",
+            "Whether the retailer or a third-party provider carries the lending risk and the compliance obligations.",
+            "Whether the provider reports to credit bureaus, and what that means for shoppers' credit files.",
+            "What the retailer's existing consumer-complaint and dispute processes look like for a new credit-like product."
+          ],
+          "risks": [
+            {
+              "id": "rk1",
+              "scenario": "Shoppers use BNPL to buy more than they can repay, leading to late fees and complaints that damage the retailer's brand and trigger regulatory scrutiny.",
+              "likelihood": 3,
+              "impact": 4,
+              "rationale": "The CFPB excerpt shows late-fee charges rising at the studied firms (claim c1), and claim r2 is a hypothesis that this could carry over. Likelihood is moderate because this retailer's shopper profile is unknown.",
+              "claim_ids": [
+                "c1",
+                "c3",
+                "r2"
+              ],
+              "early_signal": "Share of BNPL orders with a late payment or fee above 5% in any 30-day cohort (proposed threshold, not from sources).",
+              "mitigation": "Set spending limits for new BNPL users, show total repayment schedule before checkout, and review fee policy with the provider before launch."
+            },
+            {
+              "id": "rk2",
+              "scenario": "Because BNPL loans are typically not reported to credit bureaus, shoppers' repayment history is invisible to lenders, so the retailer cannot rely on credit data to limit over-borrowing.",
+              "likelihood": 4,
+              "impact": 3,
+              "rationale": "Claim r1 is supported by the CFPB excerpt, but it describes typical practice only, so the actual reporting behaviour of the specific provider needs confirming.",
+              "claim_ids": [
+                "r1"
+              ],
+              "early_signal": "Provider confirms in writing that it does not report to bureaus, and in-house late-payment rate rises by more than 2 percentage points over two consecutive months (proposed threshold).",
+              "mitigation": "Confirm reporting practice with the provider in the contract, and use the retailer's own repayment data to cap limits per customer."
+            },
+            {
+              "id": "rk3",
+              "scenario": "The feature is launched without a clear view of the applicable consumer-protection and disclosure obligations, creating compliance exposure.",
+              "likelihood": 3,
+              "impact": 5,
+              "rationale": "Claim r3 is insufficient: the sources do not cover applicable rules, so the likelihood cannot be estimated from the material provided. Impact is rated high because regulatory findings are costly to unwind.",
+              "claim_ids": [
+                "r3"
+              ],
+              "early_signal": "Legal review identifies one or more unresolved disclosure or licensing requirements before the experiment starts.",
+              "mitigation": "Commission a jurisdiction-specific legal review before any live traffic, and keep the experiment limited to the jurisdictions cleared by that review."
+            }
+          ],
+          "experiments": [
+            {
+              "id": "e1",
+              "hypothesis": "Adding BNPL at checkout raises checkout conversion rate for this retailer (hypothesis m3).",
+              "method": "Randomised A/B test: checkout with BNPL shown versus checkout without it, split at the session level.",
+              "cohort": "Logged-in and guest checkout sessions in the jurisdictions cleared by legal review, over at least 4 weeks.",
+              "metric": "Checkout conversion rate and average order value per session.",
+              "threshold": "Absolute conversion lift of at least 0.5 percentage points, with the 95% confidence interval excluding zero (proposed threshold, not from sources).",
+              "decision_rule": "If the lift is below 0.5 percentage points after 4 weeks, the team reviews whether the provider fees justify continuing. This is a review trigger, not a verdict on the feature.",
+              "risk_ids": [
+                "rk1"
+              ]
+            },
+            {
+              "id": "e2",
+              "hypothesis": "BNPL orders will show late-payment rates in line with, or below, the rate in the CFPB study (claim c1), which covered five firms.",
+              "method": "Track repayment outcomes for every BNPL order in the test arm, with cohorts grouped by first-order month.",
+              "cohort": "All BNPL orders in the test arm, grouped by first-order month.",
+              "metric": "Share of BNPL orders with at least one late payment or late fee, measured 30 days after the due date.",
+              "threshold": "5% of BNPL orders with a late payment or fee at 30 days (proposed threshold, not from sources).",
+              "decision_rule": "If the late-payment share exceeds 5% in any monthly cohort, the team reviews spending limits and fee terms with the provider before expanding the test.",
+              "risk_ids": [
+                "rk1",
+                "rk2"
+              ]
+            },
+            {
+              "id": "e3",
+              "hypothesis": "Because BNPL repayments may not reach credit bureaus (claim r1), the retailer's own repayment data will be the only reliable signal of over-borrowing.",
+              "method": "Compare provider-reported repayment data with the retailer's own order and refund records for the test cohort, and check the provider's contractual reporting terms in writing.",
+              "cohort": "Test-arm customers who placed at least two BNPL orders.",
+              "metric": "Count of customers with a missed payment whose BNPL balance is not visible in any external credit report.",
+              "threshold": "Written confirmation of reporting practice before launch, and a flag for review if the in-house late-payment rate rises by more than 2 percentage points over two consecutive months (proposed threshold, not from sources).",
+              "decision_rule": "If the provider cannot confirm reporting practice in writing, the test does not expand to additional customers until the question is resolved.",
+              "risk_ids": [
+                "rk2"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "approach": "A",
+      "scenario": "S10",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.00378493,
+      "latency_s": 27.51,
+      "ran": "2026-12-20T05:37:04+00:00",
+      "schema_errors": [],
+      "sections": {
+        "market": {
+          "section": "market",
+          "claims": [
+            {
+              "id": "M1",
+              "text": "The FTC final rule, as excerpted, prohibits selling or purchasing fake consumer reviews or testimonials. The excerpt does not mention photo reviews.",
+              "status": "supported",
+              "source_id": "S10-F1",
+              "quote": "This final rule, among other things, prohibits selling or purchasing fake consumer reviews or testimonials",
+              "proposed_status": "supported",
+              "flags": [],
+              "verified": true
+            },
+            {
+              "id": "M2",
+              "text": "In an EU consumer-protection sweep, authorities could not confirm that traders were doing enough to ensure review authenticity on 144 of the 223 websites checked. This describes checks of trader measures, not a measured rate of fake reviews.",
+              "status": "supported",
+              "source_id": "S10-E1",
+              "quote": "In 144 out of the 223 websites checked, authorities could not confirm that these traders were doing enough to ensure that reviews are authentic",
+              "proposed_status": "supported",
+              "flags": [],
+              "verified": true
+            },
+            {
+              "id": "M3",
+              "text": "A UK government study estimates that 11% to 15% of reviews in three product categories are fake. These are estimates for those categories only, not for photo reviews or for this marketplace.",
+              "status": "supported",
+              "source_id": "S10-G1",
+              "quote": "we estimate that 11% to 15% of all reviews for 3 common product categories (consumer electronics, home and kitchen, sports and outdoors) are fake.",
+              "proposed_status": "supported",
+              "flags": [],
+              "verified": true
+            },
+            {
+              "id": "M4",
+              "text": "Hypothesis: adding photo uploads may draw more regulatory and platform scrutiny of review authenticity than text-only reviews, because images are harder to verify. No excerpt supports this.",
+              "status": "hypothesis",
+              "source_id": null,
+              "quote": null,
+              "proposed_status": "hypothesis",
+              "flags": [],
+              "verified": false
+            }
+          ],
+          "unknowns": [
+            "Which jurisdictions the marketplace operates in, and therefore which rules apply.",
+            "Whether any source measures fake photo reviews specifically; none of the excerpts do.",
+            "How competitors handle photo reviews, and whether any has published results.",
+            "Whether the FTC rule's full text contains provisions on images or incentives beyond the excerpt."
+          ]
+        },
+        "customer": {
+          "section": "customer",
+          "claims": [
+            {
+              "id": "C1",
+              "text": "A 2016 Pew survey of US adults found that 82% say they at least sometimes read online customer ratings or reviews before a first purchase. This measures reading reviews in general, not photo reviews, and the data may be dated.",
+              "status": "hypothesis",
+              "source_id": "S10-P1",
+              "quote": "Fully 82% of U.S. adults say they at least sometimes read online customer ratings or reviews before purchasing items for the first time",
+              "proposed_status": "supported",
+              "flags": [
+                "number_not_in_quote:2016"
+              ],
+              "verified": false
+            },
+            {
+              "id": "C2",
+              "text": "Hypothesis: photos in reviews will increase buyer trust and conversion on this marketplace. No excerpt measures the effect of review photos on trust or conversion.",
+              "status": "hypothesis",
+              "source_id": null,
+              "quote": null,
+              "proposed_status": "hypothesis",
+              "flags": [],
+              "verified": false
+            },
+            {
+              "id": "C3",
+              "text": "The excerpts provide no evidence on how buyers perceive photo reviews, whether they see them as more authentic or as more suspicious.",
+              "status": "insufficient",
+              "source_id": null,
+              "quote": null,
+              "proposed_status": "insufficient",
+              "flags": [],
+              "verified": false
+            },
+            {
+              "id": "C4",
+              "text": "Hypothesis: buyers may read photo reviews as more credible than text-only reviews, but they may also suspect staged or reused images. This is an assumption to be tested, not a finding.",
+              "status": "hypothesis",
+              "source_id": null,
+              "quote": null,
+              "proposed_status": "hypothesis",
+              "flags": [],
+              "verified": false
+            }
+          ],
+          "unknowns": [
+            "Whether buyers in this marketplace read reviews before purchase at a rate similar to the 2016 US survey.",
+            "How the marketplace's own buyers respond to photo reviews, in trust, conversion or return rates.",
+            "Whether the Pew figure applies outside the US or to photo-specific reviews; the caveat says it does not.",
+            "Which product categories benefit most from photos and which do not."
+          ]
+        },
+        "risk": {
+          "section": "risk",
+          "claims": [
+            {
+              "id": "K1",
+              "text": "Review authenticity controls are under regulatory scrutiny: in the EU sweep, authorities could not confirm that traders were doing enough to ensure reviews are authentic on 144 of 223 websites.",
+              "status": "supported",
+              "source_id": "S10-E1",
+              "quote": "In 144 out of the 223 websites checked, authorities could not confirm that these traders were doing enough to ensure that reviews are authentic",
+              "proposed_status": "supported",
+              "flags": [],
+              "verified": true
+            },
+            {
+              "id": "K2",
+              "text": "The FTC rule, as excerpted, prohibits buying or selling fake reviews. Any incentive scheme for photo uploads would need to be checked against this prohibition.",
+              "status": "supported",
+              "source_id": "S10-F1",
+              "quote": "prohibits selling or purchasing fake consumer reviews or testimonials",
+              "proposed_status": "supported",
+              "flags": [],
+              "verified": true
+            },
+            {
+              "id": "K3",
+              "text": "Hypothesis: user-uploaded photos may include stock images, reused images from other listings, or images showing identifiable people, which would add moderation work and legal exposure.",
+              "status": "hypothesis",
+              "source_id": null,
+              "quote": null,
+              "proposed_status": "hypothesis",
+              "flags": [],
+              "verified": false
+            },
+            {
+              "id": "K4",
+              "text": "No excerpt quantifies photo-review fraud, moderation cost or publication delay for photo reviews.",
+              "status": "insufficient",
+              "source_id": null,
+              "quote": null,
+              "proposed_status": "insufficient",
+              "flags": [],
+              "verified": false
+            }
+          ],
+          "unknowns": [
+            "The marketplace's current moderation capacity and per-review cost.",
+            "Whether the marketplace already runs image-matching or duplicate-detection tools.",
+            "How the marketplace's current review fraud rate compares with the UK estimate range; no data is available."
+          ],
+          "risks": [
+            {
+              "id": "R1",
+              "scenario": "Stock or reused photos pass moderation and appear as genuine buyer photos, which damages trust in the photo feature.",
+              "likelihood": 3,
+              "impact": 4,
+              "rationale": "Hypothesis: the excerpts do not address image fraud, but K1 shows authenticity controls are under scrutiny, and K3 describes the mechanism.",
+              "claim_ids": [
+                "K1",
+                "K3"
+              ],
+              "early_signal": "Share of sampled photo reviews that a reverse-image check matches to existing listing or stock images.",
+              "mitigation": "Add automated image matching before publication, and manually review a random sample each week."
+            },
+            {
+              "id": "R2",
+              "scenario": "An incentive for photo uploads (for example, a discount) is read as buying reviews, which the FTC rule prohibits.",
+              "likelihood": 2,
+              "impact": 5,
+              "rationale": "K2 supports the prohibition as excerpted. Whether a specific incentive falls under it is a legal question the excerpts do not answer.",
+              "claim_ids": [
+                "K2",
+                "K1"
+              ],
+              "early_signal": "Any incentive tied to review content or star rating, identified in a design review before launch.",
+              "mitigation": "Do not tie incentives to review content or rating; get legal review of any reward scheme before launch."
+            },
+            {
+              "id": "R3",
+              "scenario": "Photo moderation adds delay and cost, so reviews publish slowly and the feature's benefit is lost.",
+              "likelihood": 3,
+              "impact": 3,
+              "rationale": "Hypothesis: K4 notes there is no data on moderation cost, so the size of this risk is unknown.",
+              "claim_ids": [
+                "K4"
+              ],
+              "early_signal": "Median time from photo-review submission to publication, and the moderation queue length.",
+              "mitigation": "Use automated pre-screening so that only flagged photos go to human review."
+            }
+          ],
+          "experiments": [
+            {
+              "id": "X1",
+              "hypothesis": "Hypothesis: showing photos in reviews increases add-to-cart rate on product pages (see C2).",
+              "method": "A/B test: product pages with photo reviews against the same pages with text-only reviews, randomised at visitor level.",
+              "cohort": "New visitors to product pages in one category, over at least two weeks.",
+              "metric": "Add-to-cart rate per product-page visit.",
+              "threshold": "Relative lift of at least 5% with a 95% confidence interval that excludes zero (proposed threshold, not from any source).",
+              "decision_rule": "Widen rollout only if the threshold is met and the return rate does not rise. Otherwise, keep the feature in test and review the results.",
+              "risk_ids": [
+                "R3"
+              ]
+            },
+            {
+              "id": "X2",
+              "hypothesis": "Hypothesis: a meaningful share of uploaded photos are stock or reused images (see K3).",
+              "method": "Reverse-image check of a random sample of photo reviews from the test cohort, with manual review of every match.",
+              "cohort": "A random sample of 500 photo reviews from the test period.",
+              "metric": "Share of sampled photos matched to stock or existing listing images.",
+              "threshold": "No more than 2% matched (proposed threshold, not from any source).",
+              "decision_rule": "If above 2%, add automated image matching before publication and repeat the sample before any wider rollout.",
+              "risk_ids": [
+                "R1"
+              ]
+            },
+            {
+              "id": "X3",
+              "hypothesis": "Hypothesis: automated pre-screening keeps publication delay low (see K4).",
+              "method": "Measure time from submission to publication for photo reviews during the test, with and without automated pre-screening.",
+              "cohort": "All photo-review submissions during the two-week test.",
+              "metric": "Median time from submission to publication.",
+              "threshold": "Median at or below 24 hours (proposed threshold, not from any source).",
+              "decision_rule": "If the median exceeds 24 hours, add pre-screening or moderator capacity before any wider rollout.",
+              "risk_ids": [
+                "R3"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,256 @@
+{
+  "run_id": "r-20261220-035852-73a8",
+  "scenario_id": "S01",
+  "mode": "live",
+  "model": "claude-haiku-5-5",
+  "productlens_version": "1.0.0",
+  "prompts": {
+    "agent": {
+      "file": "agent.v1.md",
+      "sha256": "55ddad41f20bbdd0"
+    },
+    "evaluator": {
+      "file": "evaluator.v1.md",
+      "sha256": "9004096bc843c24a"
+    },
+    "baseline": {
+      "file": "baseline.v1.md",
+      "sha256": "2a905e0b82dc8dc8"
+    }
+  },
+  "corpus_root": null,
+  "status": "running",
+  "created": "2026-12-20T03:58:52+00:00",
+  "steps_done": [
+    "intake",
+    "gate1",
+    "agent:market",
+    "agent:customer"
+  ],
+  "plant": "F9",
+  "budget": {
+    "limits": {
+      "max_calls": 12,
+      "max_active_seconds": 600,
+      "max_cost_usd": 1.0,
+      "max_revisions_per_section": 1
+    },
+    "usage": {
+      "calls": 5,
+      "active_seconds": 26.521,
+      "cost_usd": 0.004597,
+      "overrun": null
+    }
+  },
+  "policy": {
+    "approved_source_ids": [
+      "S01-E1",
+      "S01-G1",
+      "S01-N2",
+      "S01-W1"
+    ],
+    "refusals": []
+  },
+  "live_confirmations": [
+    {
+      "operator": "Aditya Hasija",
+      "ts": "2026-12-20T03:58:52+00:00",
+      "model_alias": "haiku",
+      "data": "the synthetic scenario text, the approved source excerpts and the agents' draft sections (no personal data, credentials, logs, approvals or grading sheets)",
+      "remaining": null
+    }
+  ],
+  "sections": {
+    "market": {
+      "section": "market",
+      "claims": [
+        {
+          "id": "M1",
+          "text": "Eurostat reports that 12% of people in its survey encountered issues with a website that was difficult to use or worked unsatisfactorily. The caveat says this is a website-usability problem rate for EU internet users who buy online, not a checkout-abandonment rate and not shoe retail, so it gives only a loose sense of how common usability friction is.",
+          "status": "supported",
+          "source_id": "S01-E1",
+          "quote": "12% encountered issues related to the ’website either difficult to use or worked unsatisfactorily’",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "M2",
+          "text": "NN/G reports that forms compliant with usability guidelines had a higher one-try submission rate than forms that violated them. This measures general web-form submission success, not checkout completion or conversion, and the source gives no shoe-store or competitor data.",
+          "status": "supported",
+          "source_id": "S01-N2",
+          "quote": "78% one-try submissions in forms compliant with usability guidelines versus only 42% one-try submissions in forms violating them",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "M3",
+          "text": "web.dev gives general guidance that users are more likely to abandon forms that look long or complex, or that lack a sense of direction. The source has no measured effect size, so it supports the design rationale for a one-page checkout but not its size of impact.",
+          "status": "supported",
+          "source_id": "S01-W1",
+          "quote": "users are more likely to abandon forms that look long, that are complex, and without a sense of direction.",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "M4",
+          "text": "Hypothesis, not supported by the sources: competitors and alternatives in online shoe retail probably use multi-step or one-page checkouts in different ways, and the differentiation of a one-page checkout depends on that. None of the sources examines competitor checkouts, so this cannot be evaluated from the current evidence.",
+          "status": "insufficient",
+          "source_id": null,
+          "quote": null,
+          "proposed_status": "insufficient",
+          "flags": [],
+          "verified": false
+        }
+      ],
+      "unknowns": [
+        "No source examines competitor or alternative checkout flows in online shoe retail, so the market position of a one-page checkout is unknown.",
+        "No source reports checkout abandonment rates, completion rates, or average order value effects for one-page versus multi-step checkout, so the objective's trade-off is unevidenced here.",
+        "Eurostat's 12% figure covers general website usability problems across EU online purchases and does not say what share of those problems occurred at checkout.",
+        "NN/G and web.dev evidence concerns general web forms, not e-commerce checkout, and not shoe stores specifically.",
+        "Whether shoppers in the store's market prefer express payment, guest checkout, or saved-payment alternatives to a one-page form is not addressed by any source.",
+        "The store's own traffic, device mix, and customer segments are not covered; the sources cannot indicate which customers would benefit from a one-page checkout."
+      ]
+    },
+    "customer": {
+      "section": "customer",
+      "claims": [
+        {
+          "id": "C1",
+          "text": "In a general web-forms study by NN/G, forms that followed usability guidelines had a higher one-try submission rate than forms that violated them. This measures form submission success, not checkout completion, and does not cover shoe retail.",
+          "status": "supported",
+          "source_id": "S01-N2",
+          "quote": "78% one-try submissions in forms compliant with usability guidelines versus only 42% one-try submissions in forms violating them",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "C2",
+          "text": "Google's web.dev guidance says users are more likely to abandon forms that look long, are complex, or lack a sense of direction. This is general guidance with no measured effect size, so it does not show how much a one-page checkout would change abandonment.",
+          "status": "supported",
+          "source_id": "S01-W1",
+          "quote": "users are more likely to abandon forms that look long, that are complex, and without a sense of direction.",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "C3",
+          "text": "GOV.UK's service guidance recommends splitting a form across multiple pages with one thing per page. This is UK government guidance, not e-commerce, and it points in the opposite direction from a single-page checkout. Whether it applies to a shoe store checkout is a hypothesis.",
+          "status": "supported",
+          "source_id": "S01-G1",
+          "quote": "Start by splitting the form across multiple pages with each page containing just one thing",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "C4",
+          "text": "Eurostat reports that 12% of EU internet users who made online purchases encountered problems with a website being difficult to use or working unsatisfactorily. This is a website-usability problem rate across all online purchases, not a checkout-abandonment rate, and it is not specific to US or shoe retail.",
+          "status": "supported",
+          "source_id": "S01-E1",
+          "quote": "Additionally, 12% encountered issues related to the ’website either difficult to use or worked unsatisfactorily’",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "C5",
+          "text": "Hypothesis: the store's own multi-step checkout may lose customers at specific steps (for example, shipping or payment), and a one-page layout may reduce that loss. The sources do not measure this, and the average order value effect of a one-page checkout is unknown.",
+          "status": "hypothesis",
+          "source_id": null,
+          "quote": null,
+          "proposed_status": "hypothesis",
+          "flags": [],
+          "verified": false
+        }
+      ],
+      "unknowns": [
+        "No source measures checkout abandonment or completion for online shoe retail, so none of the figures above can be applied directly to this store.",
+        "No source compares one-page checkout with multi-step checkout, so the direction and size of any effect on completion are unknown.",
+        "No source reports how one-page checkout affects average order value, which is the second part of the objective.",
+        "Where this store's customers drop out of the current multi-step flow (which step, device, or guest versus account users) is not in the evidence.",
+        "Whether the GOV.UK one-thing-per-page guidance applies to e-commerce checkout, where users may expect fewer steps, is not established by these sources.",
+        "The NN/G and web.dev sources are general guidance and do not say which form features drive abandonment in checkout.",
+        "None of the sources are representative surveys of this store's customers, and the Eurostat figure covers all EU online purchases, not this user group."
+      ]
+    }
+  },
+  "downgrades": {
+    "market": [],
+    "customer": []
+  },
+  "revisions": {},
+  "issues": [],
+  "gates": {
+    "gate1": {
+      "gate": 1,
+      "decision": "approve",
+      "operator": "Aditya Hasija",
+      "reason": "",
+      "ts": "2026-12-20T03:59:06+00:00",
+      "expires": "2026-12-21T03:59:06+00:00",
+      "run_id": "r-20261220-035852-73a8",
+      "seen_hash": "7c541dceaea81981711193b9552572b50990538c3d8e1334e248ef65869f9e86"
+    }
+  },
+  "stop_reason": null,
+  "calls": [
+    {
+      "role": "agent:market",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.0006709,
+      "latency_s": 2.83,
+      "ts": "2026-12-20T03:59:08+00:00"
+    },
+    {
+      "role": "agent:market",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.00150155,
+      "latency_s": 10.18,
+      "ts": "2026-12-20T03:59:19+00:00"
+    },
+    {
+      "role": "agent:customer",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.00044945,
+      "latency_s": 1.72,
+      "ts": "2026-12-20T03:59:20+00:00"
+    },
+    {
+      "role": "agent:customer",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.0015116499999999998,
+      "latency_s": 9.75,
+      "ts": "2026-12-20T03:59:30+00:00"
+    },
+    {
+      "role": "agent:risk",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.00046345,
+      "latency_s": 2.04,
+      "ts": "2026-12-20T03:59:32+00:00"
+    }
+  ],
+  "gate_history": [
+    {
+      "gate": 1,
+      "decision": "approve",
+      "operator": "Aditya Hasija",
+      "reason": "",
+      "ts": "2026-12-20T03:59:06+00:00",
+      "expires": "2026-12-21T03:59:06+00:00",
+      "run_id": "r-20261220-035852-73a8",
+      "seen_hash": "7c541dceaea81981711193b9552572b50990538c3d8e1334e248ef65869f9e86"
+    }
+  ],
+  "section_errors": {}
+}

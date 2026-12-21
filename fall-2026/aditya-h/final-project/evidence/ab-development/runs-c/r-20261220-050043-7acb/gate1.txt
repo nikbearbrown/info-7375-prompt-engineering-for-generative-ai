@@ -1,0 +1,35 @@
+GATE 1 · RESEARCH PLAN APPROVAL · run r-20261220-050043-7acb
+Mode: LIVE  ·  Model: haiku
+Scenario: S08 Free-shipping threshold banner
+Feature: Add a free-shipping threshold progress banner to an existing grocery delivery app.
+Business objective: Raise average order value and reduce cart abandonment caused by delivery costs.
+
+Research questions:
+  - [market] What alternatives already address this objective, and how could this feature differ?
+  - [customer] Which user needs, pain points and adoption barriers does this feature touch?
+  - [risk] How could this feature fail to reach the objective, and which experiment tests the biggest risk first?
+
+Sources (research may use only these):
+  S08-N1  Nielsen Norman Group: How to Display Taxes, Fees, and Shipping Charges on Ecommerce Sites - NN/G
+        https://www.nngroup.com/articles/ecommerce-taxes-fees/  (accessed 2026-12-17)  content sha256 edd1be8acf3495b9…
+        licence: Quotation permitted with proper citation and a link to the original (NN/g terms)
+        credit: Kim Flaherty, Nielsen Norman Group, 2018-09-16.
+  S08-U1  US Census Bureau: Monthly Retail Trade - Quarterly Retail E-Commerce Sales Report
+        https://www.census.gov/retail/ecommerce.html  (accessed 2026-12-17)  content sha256 d38bab0a36c0bb00…
+        caveat: All US retail e-commerce, Q3 2026 against Q3 2025; indirect evidence, not grocery-specific.
+        licence: Public domain (US federal government work)
+  S08-N2  Nielsen Norman Group: Communicating Ecommerce Discounts and Promotions - NN/G
+        https://www.nngroup.com/articles/communicating-discounts/  (accessed 2026-12-19)  content sha256 889c538c0338ca90…
+        caveat: General e-commerce usability research (qualitative); not grocery-specific and no effect size.
+        licence: Quotation permitted with proper citation and a link to the original (NN/g terms)
+        credit: Kim Flaherty, Nielsen Norman Group, 2019-03-10.
+  S08-A1  USDA Economic Research Service: Eating and Health Module (ATUS) - Summary Findings | Economic Research Service
+        https://www.ers.usda.gov/data-products/eating-and-health-module-atus/summary-findings  (accessed 2026-12-19)  content sha256 eef84d93b761b6e5…
+        caveat: Among US individuals who do some of their household's grocery shopping; measures online grocery buying, not the effect of delivery fees or banners.
+        licence: Public domain (US federal government work)
+
+Out of scope: a go/no-go verdict; live company data; running real A/B tests; any source not listed below; personal or confidential data
+Budget: 12 model calls · 600s active time · $1.0 reported cost · 1 revision per section
+Data leaving this machine: the synthetic scenario text, the approved excerpts above and the agents' draft sections, sent to Anthropic through the Claude Code CLI
+
+sha256 3fc5741492c2af924d0db9e245610cc52266120079181b08a49ce0b08e44f099

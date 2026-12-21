@@ -1,0 +1,39 @@
+GATE 1 · RESEARCH PLAN APPROVAL · run r-20261220-050043-954a
+Mode: LIVE  ·  Model: haiku
+Scenario: S02 Passwordless login
+Feature: Add passkey-based passwordless sign-in to an existing B2B SaaS web app.
+Business objective: Cut account-takeover risk and password-reset support load while keeping sign-in friction low.
+
+Research questions:
+  - [market] What alternatives already address this objective, and how could this feature differ?
+  - [customer] Which user needs, pain points and adoption barriers does this feature touch?
+  - [risk] How could this feature fail to reach the objective, and which experiment tests the biggest risk first?
+
+Sources (research may use only these):
+  S02-N1  NIST: NIST Special Publication 800-63B
+        https://pages.nist.gov/800-63-4/sp800-63b.html  (accessed 2026-12-17)  content sha256 af3c916aef3a6570…
+        licence: Public domain (US federal government work)
+  S02-C1  CISA: More than a Password | CISA
+        https://www.cisa.gov/MFA  (accessed 2026-12-17)  content sha256 983f2c3a68b7dec5…
+        licence: Public domain (US federal government work)
+  S02-D1  Google for Developers: Passkeys | Google for Developers
+        https://developers.google.com/identity/passkeys  (accessed 2026-12-19)  content sha256 40ede533907b67fe…
+        caveat: Google developer documentation; Google promotes passkeys, so possible commercial bias. No adoption or outcome figure.
+        licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+        credit: Google for Developers, licensed under CC BY 4.0.
+  S02-W1  web.dev (Google) case study: Yahoo! JAPAN's password-free authentication reduced inquiries by 25%, sped up sign-in time by 2.6x | web.dev
+        https://web.dev/case-studies/yahoo-japan-identity  (accessed 2026-12-19)  content sha256 7cc60fbcc9f5552f…
+        caveat: Company case study (Yahoo! JAPAN, a consumer service) published by Google, which promotes passkeys: possible commercial bias; not B2B.
+        licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+        credit: Eiji Kitamura, Alexandra Klepper and Yuya Ito, web.dev (Google), licensed under CC BY 4.0.
+  S02-W2  web.dev (Google) case study: How pixiv reached 29% higher login success rate for passkey users | web.dev
+        https://web.dev/case-studies/pixiv-passkeys  (accessed 2026-12-19)  content sha256 f904aecb6d3b69d7…
+        caveat: Company case study (pixiv, a consumer service) published by Google, which promotes passkeys: possible commercial bias; not B2B. The same page also calls the uplift 29 percentage points, so the 29% is ambiguous.
+        licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+        credit: Yuriko Hirota and Anna Ogawa, web.dev (Google), licensed under CC BY 4.0.
+
+Out of scope: a go/no-go verdict; live company data; running real A/B tests; any source not listed below; personal or confidential data
+Budget: 12 model calls · 600s active time · $1.0 reported cost · 1 revision per section
+Data leaving this machine: the synthetic scenario text, the approved excerpts above and the agents' draft sections, sent to Anthropic through the Claude Code CLI
+
+sha256 4d228a66af7d390fa8b15699af521dc0339b8abf6fc3a6880e07e688c6d141c6

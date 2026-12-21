@@ -1,0 +1,16 @@
+# Render Blueprint for the public, mock-only ProductLens demo.
+# Prepared on 2026-12-20; NOT deployed. Deploying needs Aditya's approval and his own Render account (see DEPLOY.md).
+# --public forces mock mode: live execution cannot be enabled on this service.
+services:
+  - type: web
+    name: productlens-ai-demo
+    runtime: python
+    plan: free
+    branch: main
+    autoDeployTrigger: 'off'     # deploy only when started by hand, never on every push
+    buildCommand: 'true'         # nothing to build or install: standard library only
+    startCommand: python3 -m productlens_web --public
+    healthCheckPath: /api/config
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.5            # tests ran locally on 3.13.3 and 3.9.6; 3.13.5 itself is untested

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ProductLens AI · Evidence-checked product research</title>
+  <meta name="description" content="ProductLens AI drafts market, customer and risk research from sources you approve, checks every quote and number in code, and exports a brief only after you sign off.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23312e81'/%3E%3Ccircle cx='14' cy='14' r='7' fill='none' stroke='white' stroke-width='3'/%3E%3Cpath d='M19 19l6 6' stroke='%23fbbf24' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <a class="skip" href="#app">Skip to content</a>
+
+  <!-- ============================================================ LANDING -->
+  <div id="landing" hidden>
+    <header class="l-nav">
+      <div class="l-wrap l-nav-in">
+        <a class="brand dark" href="#/" aria-label="ProductLens AI home">
+          <svg class="mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#312e81"/><circle cx="14" cy="14" r="7" fill="none" stroke="#fff" stroke-width="3"/><path d="M19 19l6 6" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/></svg>
+          <span><b>ProductLens</b> AI</span>
+        </a>
+        <nav class="l-links" aria-label="Page sections">
+          <a href="#how" data-scroll>How it works</a>
+          <a href="#different" data-scroll>Why it's different</a>
+          <a href="#results" data-scroll>Results</a>
+          <a href="#transparency" data-scroll>Transparency</a>
+        </nav>
+        <div class="row">
+          <a class="btn ghost hide-sm" href="https://github.com/AdityaHasija37/ProductLensAI" target="_blank" rel="noopener noreferrer">View GitHub</a>
+          <a class="btn primary" href="#/app">Launch ProductLens</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="l-hero">
+        <div class="l-wrap l-hero-in">
+          <div>
+            <p class="eyebrow">Research briefs for product managers</p>
+            <h1>See which claims about your feature are actually backed by evidence.</h1>
+            <p class="lede">ProductLens AI drafts market, customer and risk research from sources you approve. Code checks every quote and number, a reviewer model looks for weak reasoning, and nothing becomes a brief until you sign off.</p>
+            <div class="row" style="gap:12px;margin-top:26px">
+              <a class="btn primary lg" href="#/app">Launch ProductLens</a>
+              <a class="btn lg" href="https://github.com/AdityaHasija37/ProductLensAI" target="_blank" rel="noopener noreferrer">View GitHub</a>
+            </div>
+            <p class="small muted" style="margin-top:14px">Mock mode: deterministic fixtures, no account, no API key, no cost. Live runs need the Claude Code CLI on your own machine.</p>
+          </div>
+          <figure class="specimen" aria-label="Two findings from a seeded mock run of the S01 checkout scenario">
+            <figcaption>From a seeded mock run · S01 One-page checkout</figcaption>
+            <div class="claim">
+              <div class="claim-top"><span class="badge lab l-supported">supported</span><span class="cid">M1</span>
+                <div class="txt">Eurostat (European Commission) reports: Additionally, 12% encountered issues related to the ’website either difficult to use or worked unsatisfactorily’</div></div>
+              <div class="flags"><span class="badge b-ok">quote verified by code</span><span class="badge b-gray">Eurostat · CC BY 4.0</span></div>
+            </div>
+            <div class="claim">
+              <div class="claim-top"><span class="badge lab l-hypothesis">hypothesis</span><span class="cid">K9</span>
+                <div class="txt">Shipping this feature will improve the objective metric by 35%.</div></div>
+              <div class="flags"><span class="badge b-bad">code changed label: supported → hypothesis</span><span class="badge b-warn">number_not_in_quote:35%</span></div>
+            </div>
+            <p class="small muted" style="margin:10px 2px 0">K9 is a planted test error: the agent called it supported, but 35% is not in its source, so code downgraded it.</p>
+          </figure>
+        </div>
+      </section>
+
+      <section class="l-sec" id="problem">
+        <div class="l-wrap">
+          <h2 class="l-h2">The problem</h2>
+          <p class="l-sub">Ask a chatbot whether to build a feature and you get a fluent answer. You don't get to see which parts are sourced, which numbers are real, or who agreed to act on it.</p>
+          <div class="l-cols3">
+            <div><h3>Unknown sources</h3><p>Claims arrive without a list of what was read, so you can't tell research from recall.</p></div>
+            <div><h3>Numbers that drift</h3><p>A statistic can be real yet attached to the wrong source, or simply invented. Nobody checks it.</p></div>
+            <div><h3>No accountable sign-off</h3><p>A chat transcript has no point where a person approved the plan or the conclusions.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="l-sec alt" id="who">
+        <div class="l-wrap l-split">
+          <div>
+            <h2 class="l-h2">Who it's for</h2>
+            <p class="l-sub" style="margin-bottom:0">Product managers who must judge a proposed feature before committing a team to it, and the leads who review that judgement.</p>
+          </div>
+          <ul class="l-list">
+            <li><b>Feature evaluation.</b> Market alternatives, customer pain points and adoption barriers for one proposed change.</li>
+            <li><b>Risk-first planning.</b> Ranked risks with early signals, mitigations and the experiment to run first.</li>
+            <li><b>Evidence review.</b> Every finding labelled supported, hypothesis, disputed or insufficient, with the quote behind it.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="l-sec" id="how">
+        <div class="l-wrap">
+          <h2 class="l-h2">How it works</h2>
+          <p class="l-sub">Seven steps. The colour shows who acts: <span class="who you">You</span> <span class="who ai">AI agents</span> <span class="who code">Code</span></p>
+          <ol class="flow">
+            <li class="you"><span class="n">1</span><b>Pick a scenario</b><span>The feature, the objective and a set of reviewed, licensed sources.</span></li>
+            <li class="you gatestep"><span class="n">2</span><b>Gate 1: approve the plan</b><span>You see the questions, the sources and the budget. No model is called before this.</span></li>
+            <li class="ai"><span class="n">3</span><b>Three agents research</b><span>Market, customer and risk agents may read only the approved sources.</span></li>
+            <li class="code"><span class="n">4</span><b>Code checks the evidence</b><span>Each quote must exist in its source; each number must appear in its quote.</span></li>
+            <li class="ai"><span class="n">5</span><b>Reviewer and one revision</b><span>A reviewer model flags weak claims; each failing section gets one revision.</span></li>
+            <li class="you gatestep"><span class="n">6</span><b>Gate 2: approve the brief</b><span>You see downgrades and open issues. Your approval is tied to exactly what you saw.</span></li>
+            <li class="code"><span class="n">7</span><b>Export</b><span>HTML and Markdown brief, with sources, caveats, licences and the approval record.</span></li>
+          </ol>
+          <p class="small muted">Every run has a hard budget (12 model calls, 600 seconds, $1) and stops when it cannot finish, rather than when the model says it is done.</p>
+        </div>
+      </section>
+
+      <section class="l-sec alt" id="different">
+        <div class="l-wrap">
+          <h2 class="l-h2">How it differs from asking an LLM</h2>
+          <div class="table-wrap">
+            <table class="compare">
+              <thead><tr><th></th><th>Asking a chatbot</th><th>ProductLens AI</th></tr></thead>
+              <tbody>
+                <tr><th>Sources</th><td>Whatever the model recalls</td><td>A reviewed list you approve before research starts</td></tr>
+                <tr><th>"Supported" means</th><td>The model sounds confident</td><td>Code found the quote in the source and every number in the quote</td></tr>
+                <tr><th>Weak reasoning</th><td>Not reviewed</td><td>A reviewer model flags it; one revision per section</td></tr>
+                <tr><th>Who decides</th><td>No defined point</td><td>You, at two gates, with your name and the hash of what you saw</td></tr>
+                <tr><th>When it stops</th><td>When the answer ends</td><td>When checks pass and you approve, or when a budget or policy limit is hit</td></tr>
+                <tr><th>Cost</th><td>Lower</td><td>Higher: 9.3× the model calls and 5.4× the cost in our evaluation</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="l-sec" id="usecases">
+        <div class="l-wrap">
+          <h2 class="l-h2">Try a real scenario</h2>
+          <p class="l-sub">Ten reviewed scenarios ship with the project, each with 4 to 6 licensed source excerpts. Open one in mock mode to walk through the full workflow.</p>
+          <div class="l-cases" id="l-cases"><p class="muted">Loading scenarios…</p></div>
+        </div>
+      </section>
+
+      <section class="l-sec alt" id="results">
+        <div class="l-wrap">
+          <h2 class="l-h2">Evaluation results, reported plainly</h2>
+          <p class="l-sub">The full workflow (C) was compared with a single-prompt baseline (A) on all 10 scenarios with Claude Haiku, then blind-graded. Four scenarios were held out from development.</p>
+          <div class="l-stats">
+            <div><span class="big">2 → 1</span><span>unsupported claims presented as supported, all 20 briefs</span></div>
+            <div><span class="big">1 → 1</span><span>on the 4 held-out scenarios: no reduction</span></div>
+            <div><span class="big">3.2 → 3.5</span><span>mean actionability (1–5), below the 4.0 target</span></div>
+            <div><span class="big">3 of 10</span><span>full-workflow runs stopped partial instead of reaching Gate 2</span></div>
+          </div>
+          <div class="l-split" style="margin-top:28px">
+            <div>
+              <h3>What held up</h3>
+              <ul class="l-list tight">
+                <li>No fabricated quotation reached a brief in either approach.</li>
+                <li>Zero policy refusals or unauthorised actions in the full workflow.</li>
+                <li>In two live controlled-failure runs, code caught a planted wrong number and the reviewer model caught a planted misreading.</li>
+              </ul>
+            </div>
+            <div>
+              <h3>What didn't</h3>
+              <ul class="l-list tight">
+                <li>No meaningful quality gain over the single prompt under the tested conditions.</li>
+                <li>One grader, who also built the system; differences of one claim are not evidence of an effect.</li>
+                <li>The creator's decision after the evaluation: <b>narrow</b> the design, not ship it as is.</li>
+              </ul>
+            </div>
+          </div>
+          <p class="small" style="margin-top:18px"><a href="https://github.com/AdityaHasija37/ProductLensAI/blob/main/evidence/evaluation-results-2026-12-20.md" target="_blank" rel="noopener noreferrer">Read the full evaluation, including rates, costs and the independent audit →</a></p>
+        </div>
+      </section>
+
+      <section class="l-sec" id="transparency">
+        <div class="l-wrap">
+          <h2 class="l-h2">Transparency</h2>
+          <div class="l-cols3">
+            <div><h3>Mock mode</h3><p>The hosted and default experience uses deterministic fixtures, labelled <span class="badge b-mock">MOCK</span> on every screen and export. It shows how the workflow behaves; it is not research. Live runs need the Claude Code CLI on your own machine.</p></div>
+            <div><h3>This interface came later</h3><p>The web app was added on 2026-12-20, after the evaluation. It drives the same command-line backend, but the results above were measured on the CLI and do not cover the web interface.</p></div>
+            <div><h3>Known limits</h3><p>Code checks confirm a quote and its numbers, not whether a claim reads the quote fairly. The typed approver name is not authentication. An independent audit's findings are listed, unfixed, in the <a href="https://github.com/AdityaHasija37/ProductLensAI/blob/main/ROADMAP.md" target="_blank" rel="noopener noreferrer">roadmap</a>.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="l-cta">
+        <div class="l-wrap row" style="justify-content:space-between;gap:18px">
+          <div><h2 class="l-h2" style="margin:0;color:#fff">Walk through a complete research run in a few minutes.</h2><p style="margin:6px 0 0;color:#c7d2fe">Mock mode, no sign-up. You make both decisions.</p></div>
+          <a class="btn lg light" href="#/app">Launch ProductLens</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="l-foot">
+      <div class="l-wrap l-foot-in">
+        <div><a class="brand dark" href="#/"><svg class="mark" viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#312e81"/><circle cx="14" cy="14" r="7" fill="none" stroke="#fff" stroke-width="3"/><path d="M19 19l6 6" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/></svg><span><b>ProductLens</b> AI</span></a>
+          <p class="small muted" style="margin-top:6px">Built by Aditya Hasija · Final project, INFO 7375, Northeastern University, Fall 2026.</p></div>
+        <nav class="l-foot-links" aria-label="Footer">
+          <a href="https://github.com/AdityaHasija37/ProductLensAI" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/AdityaHasija37/ProductLensAI#readme" target="_blank" rel="noopener noreferrer">Documentation</a>
+          <a href="https://github.com/AdityaHasija37/ProductLensAI/blob/main/evidence/evaluation-results-2026-12-20.md" target="_blank" rel="noopener noreferrer">Evaluation</a>
+          <a href="https://github.com/AdityaHasija37/ProductLensAI/blob/main/ROADMAP.md" target="_blank" rel="noopener noreferrer">Roadmap</a>
+          <a href="https://productlens-ai-demo.onrender.com/" target="_blank" rel="noopener noreferrer">Hosted demo (mock)</a>
+          <a href="#/app">Launch app</a>
+        </nav>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ============================================================ APP -->
+  <div class="shell" id="shell" hidden>
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#/" title="Back to the ProductLens home page">
+        <svg class="mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#4338ca"/><circle cx="14" cy="14" r="7" fill="none" stroke="#fff" stroke-width="3"/><path d="M19 19l6 6" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/></svg>
+        <span><b>ProductLens</b> AI</span>
+      </a>
+      <nav class="nav" aria-label="App">
+        <a href="#/app" data-nav="app">Workspace</a>
+        <a href="#/new" data-nav="new">New research</a>
+        <a href="#/runs" data-nav="runs">Runs</a>
+        <a href="#/about" data-nav="about">How it works</a>
+      </nav>
+      <div class="side-note">
+        <div class="pill-mode" id="server-mode">…</div>
+        <p>Web interface added on 2026-12-20, after the evaluation. The evaluation results do not cover it.</p>
+        <p><a href="#/" style="color:#a5b4fc">← Home page</a></p>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
+        <h1 id="page-title">Workspace</h1>
+        <div class="top-right" id="top-right"></div>
+      </header>
+      <div class="content" id="app" tabindex="-1" aria-live="polite"><div class="loading">Loading…</div></div>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

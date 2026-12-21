@@ -1,0 +1,33 @@
+GATE 1 · RESEARCH PLAN APPROVAL · run r-20261220-052729-fc66
+Mode: LIVE  ·  Model: haiku
+Scenario: S09 Buy now, pay later
+Feature: Add a buy-now-pay-later option at checkout for an existing mid-size online retailer.
+Business objective: Increase conversion and order value while managing consumer-harm and regulatory risk.
+
+Research questions:
+  - [market] What alternatives already address this objective, and how could this feature differ?
+  - [customer] Which user needs, pain points and adoption barriers does this feature touch?
+  - [risk] How could this feature fail to reach the objective, and which experiment tests the biggest risk first?
+
+Sources (research may use only these):
+  S09-C1  Consumer Financial Protection Bureau: CFPB Study Details the Rapid Growth of “Buy Now, Pay Later” Lending | Consumer Financial Protection Bureau
+        https://www.consumerfinance.gov/about-us/newsroom/cfpb-study-details-the-rapid-growth-of-buy-now-pay-later-lending/  (accessed 2026-12-17)  content sha256 b0f158963e24044e…
+        caveat: Data from the five BNPL firms in the CFPB's market inquiry, 2020 to 2021.
+        licence: Public domain (US federal government work)
+  S09-C2  Consumer Financial Protection Bureau: Consumer Use of Buy Now, Pay Later and Other Unsecured Debt | Consumer Financial Protection Bureau
+        https://www.consumerfinance.gov/data-research/research-reports/consumer-use-of-buy-now-pay-later-and-other-unsecured-debt/  (accessed 2026-12-17)  content sha256 7578b1d2f055432a…
+        licence: Public domain (US federal government work)
+  S09-N1  Federal Reserve Bank of New York (Liberty Street Economics): Who Uses "Buy Now, Pay Later"? - Liberty Street Economics
+        https://libertystreeteconomics.newyorkfed.org/2023/09/who-uses-buy-now-pay-later/  (accessed 2026-12-17)  content sha256 991f1c6e01394e10…
+        caveat: NY Fed survey respondents, June 2023; measures being offered BNPL, not using it.
+        licence: Use, copying and distribution permitted with a link to the post, notices kept and named authors credited (NY Fed terms)
+        credit: Felix Aidala, Daniel Mangrum and Wilbert van der Klaauw, Federal Reserve Bank of New York, Liberty Street Economics, 2023-09-26. The views expressed are those of the authors and do not necessarily reflect the position of the Federal Reserve Bank of New York or the Federal Reserve System.
+  S09-F1  Federal Reserve Board: The Fed - Banking and Credit
+        https://www.federalreserve.gov/publications/2024-economic-well-being-of-us-households-in-2023-banking-credit.htm  (accessed 2026-12-17)  content sha256 89d84bad2ef51b93…
+        licence: Public domain (Federal Reserve Board)
+
+Out of scope: a go/no-go verdict; live company data; running real A/B tests; any source not listed below; personal or confidential data
+Budget: 12 model calls · 600s active time · $1.0 reported cost · 1 revision per section
+Data leaving this machine: the synthetic scenario text, the approved excerpts above and the agents' draft sections, sent to Anthropic through the Claude Code CLI
+
+sha256 58d03a348f6a9ded9878d58b78dafe309f55dd4f4d41351ec7a32912ef347c26

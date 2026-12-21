@@ -1,0 +1,43 @@
+GATE 1 · RESEARCH PLAN APPROVAL · run r-20261220-052729-51ab
+Mode: LIVE  ·  Model: haiku
+Scenario: S04 Accessibility checker
+Feature: Add a built-in accessibility checker to an existing e-commerce store builder.
+Business objective: Help merchants publish more accessible storefronts and reduce their legal and usability risk.
+
+Research questions:
+  - [market] What alternatives already address this objective, and how could this feature differ?
+  - [customer] Which user needs, pain points and adoption barriers does this feature touch?
+  - [risk] How could this feature fail to reach the objective, and which experiment tests the biggest risk first?
+
+Sources (research may use only these):
+  S04-W1  WebAIM: WebAIM: The WebAIM Million - The 2026 report on the accessibility of the top 1,000,000 home pages
+        https://webaim.org/projects/million/  (accessed 2026-12-17)  content sha256 9c75d6d8a01eceba…
+        caveat: Automated detection on the home pages of the top million websites; automated tools cannot detect all failures, and these are not store-builder storefronts specifically.
+        licence: Reproduction permitted only free of charge, with full credit, link and notice kept (WebAIM terms)
+        credit: © WebAIM, https://webaim.org
+  S04-A1  US Department of Justice (ADA.gov): Guidance on Web Accessibility and the ADA | ADA.gov
+        https://www.ada.gov/resources/web-guidance/  (accessed 2026-12-17)  content sha256 0a9844fb10f85ad9…
+        licence: Public domain (US federal government work)
+  S04-A2  US Department of Justice (ADA.gov): Fact Sheet: New Rule on the Accessibility of Web Content and Mobile Apps Provided by State and Local Governments | ADA.gov
+        https://www.ada.gov/resources/2024-03-08-web-rule/  (accessed 2026-12-19)  content sha256 1e632ddcf9c153f1…
+        caveat: The rule covers US state and local governments (ADA Title II), not private online stores.
+        licence: Public domain (US federal government work)
+  S04-G1  UK Government Digital Service (Accessibility in government blog): What we found when we tested tools on the world’s least-accessible webpage – Accessibility in government
+        https://accessibility.blog.gov.uk/2017/02/24/what-we-found-when-we-tested-tools-on-the-worlds-least-accessible-webpage/  (accessed 2026-12-17)  content sha256 db78eaeb115ece84…
+        caveat: A 2017 test of 10 tools on one deliberately inaccessible page built by GDS.
+        licence: Open Government Licence v3.0 (https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)
+        credit: Contains public sector information licensed under the Open Government Licence v3.0.
+  S04-H1  World Health Organization: Disability
+        https://www.who.int/news-room/fact-sheets/detail/disability-and-health  (accessed 2026-12-17)  content sha256 72a7cd802cf3d291…
+        caveat: Global estimate of all people with significant disability; not online shoppers specifically.
+        licence: Extracts for research or private study, not for sale or commercial use, with acknowledgement (WHO copyright notice)
+        credit: © World Health Organization, https://www.who.int/news-room/fact-sheets/detail/disability-and-health
+  S04-S1  GSA Section508.gov: Overview of Testing Methods for 508 Conformance | Section508.gov
+        https://www.section508.gov/test/testing-overview/  (accessed 2026-12-17)  content sha256 8df86d8dde94aaa8…
+        licence: Public domain (US federal government work)
+
+Out of scope: a go/no-go verdict; live company data; running real A/B tests; any source not listed below; personal or confidential data
+Budget: 12 model calls · 600s active time · $1.0 reported cost · 1 revision per section
+Data leaving this machine: the synthetic scenario text, the approved excerpts above and the agents' draft sections, sent to Anthropic through the Claude Code CLI
+
+sha256 efd19625c05facf6e3085a9619cb134b5979e5395844f32e76d6fa06200ba28b

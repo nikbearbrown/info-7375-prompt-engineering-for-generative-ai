@@ -1,0 +1,826 @@
+{
+  "run_id": "r-20261220-050043-7acb",
+  "scenario_id": "S08",
+  "mode": "live",
+  "model": "claude-haiku-5-5",
+  "productlens_version": "1.0.0",
+  "prompts": {
+    "agent": {
+      "file": "agent.v1.md",
+      "sha256": "55ddad41f20bbdd0"
+    },
+    "evaluator": {
+      "file": "evaluator.v1.md",
+      "sha256": "9004096bc843c24a"
+    },
+    "baseline": {
+      "file": "baseline.v1.md",
+      "sha256": "2a905e0b82dc8dc8"
+    }
+  },
+  "corpus_root": null,
+  "status": "paused_gate2",
+  "created": "2026-12-20T05:00:43+00:00",
+  "steps_done": [
+    "intake",
+    "gate1",
+    "agent:market",
+    "agent:customer",
+    "agent:risk",
+    "evaluate",
+    "revise",
+    "assemble"
+  ],
+  "plant": null,
+  "budget": {
+    "limits": {
+      "max_calls": 12,
+      "max_active_seconds": 600,
+      "max_cost_usd": 1.0,
+      "max_revisions_per_section": 1
+    },
+    "usage": {
+      "calls": 9,
+      "active_seconds": 86.042,
+      "cost_usd": 0.016143,
+      "overrun": null
+    }
+  },
+  "policy": {
+    "approved_source_ids": [
+      "S08-A1",
+      "S08-N1",
+      "S08-N2",
+      "S08-U1"
+    ],
+    "refusals": []
+  },
+  "live_confirmations": [
+    {
+      "operator": "Aditya Hasija",
+      "ts": "2026-12-20T05:00:42+00:00",
+      "model_alias": "haiku",
+      "data": "the synthetic scenario text, the approved source excerpts and the agents' draft sections (no personal data, credentials, logs, approvals or grading sheets)",
+      "remaining": null
+    },
+    {
+      "operator": "Aditya Hasija",
+      "ts": "2026-12-20T05:00:42+00:00",
+      "model_alias": "haiku",
+      "data": "the synthetic scenario text, the approved source excerpts and the agents' draft sections (no personal data, credentials, logs, approvals or grading sheets)",
+      "remaining": null
+    }
+  ],
+  "sections": {
+    "market": {
+      "section": "market",
+      "claims": [
+        {
+          "id": "M1",
+          "text": "NN/G's general e-commerce guidance is that significant delivery charges should be acknowledged and estimated early, on the product page. This is general guidance, not grocery-specific evidence, and the excerpt does not show it reduces abandonment.",
+          "status": "supported",
+          "source_id": "S08-N1",
+          "quote": "all additional fees and significant delivery charges should at least be acknowledged and estimated on the product page.",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "M2",
+          "text": "NN/G reports that a free-shipping promise frequently led shoppers to add more items to their carts. The caveat says this is qualitative general e-commerce research, not grocery-specific, with no effect size, so it cannot size the AOV lift for this feature.",
+          "status": "supported",
+          "source_id": "S08-N2",
+          "quote": "The promise of free shipping frequently made shoppers add more items to their carts.",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "M3",
+          "text": "US retail e-commerce sales grew 10.4% in Q3 2026 versus Q3 2025, per the Census Bureau. This covers all US retail e-commerce, not grocery delivery, and says nothing about shipping thresholds, so it is context only.",
+          "status": "supported",
+          "source_id": "S08-U1",
+          "quote": "The third quarter 2026 e-commerce estimate increased 10.4 percent (±0.9 percent) from the third quarter of 2025",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "M4",
+          "text": "Hypothesis: a progress banner that shows how far a cart is from the free-delivery threshold may push customers to add items, but this is an inference from the general free-shipping finding in M2, not something the sources test for grocery apps.",
+          "status": "hypothesis",
+          "source_id": null,
+          "quote": null,
+          "proposed_status": "hypothesis",
+          "flags": [],
+          "verified": false
+        }
+      ],
+      "unknowns": [
+        "No competitor or alternative grocery apps are covered, so differentiation cannot be assessed.",
+        "No evidence on typical grocery free-delivery threshold levels or how customers react to them.",
+        "No effect size for threshold progress banners on average order value or cart abandonment, in grocery or elsewhere.",
+        "No evidence that delivery costs are a major cause of cart abandonment in grocery specifically.",
+        "The NN/G excerpts are short and the full articles were not read, so the scope of their recommendations is uncertain.",
+        "The Census figure covers all US retail e-commerce and cannot be used as a grocery or shipping-specific market size."
+      ]
+    },
+    "customer": {
+      "section": "customer",
+      "claims": [
+        {
+          "id": "C1",
+          "text": "NN/G guidance says significant delivery charges should be acknowledged and estimated early, on the product page. This is design guidance from general e-commerce usability research, not evidence from grocery shoppers or a measure of how delivery costs affect abandonment.",
+          "status": "supported",
+          "source_id": "S08-N1",
+          "quote": "all additional fees and significant delivery charges should at least be acknowledged and estimated on the product page.",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "C2",
+          "text": "In NN/G's general e-commerce research, a free-shipping promise frequently led shoppers to add more items to their carts. The source is qualitative, not grocery-specific, and gives no effect size, so 'frequently' is not a measured rate.",
+          "status": "supported",
+          "source_id": "S08-N2",
+          "quote": "The promise of free shipping frequently made shoppers add more items to their carts.",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "C3",
+          "text": "Hypothesis: a free-shipping threshold progress banner may raise basket size in this grocery app by showing shoppers how close they are to the threshold. This is an inference from the general e-commerce finding in C2 and has not been tested for this product.",
+          "status": "hypothesis",
+          "source_id": null,
+          "quote": null,
+          "proposed_status": "hypothesis",
+          "flags": [],
+          "verified": false
+        },
+        {
+          "id": "C4",
+          "text": "The sources read do not show how much delivery cost drives cart abandonment among this app's grocery shoppers, so the link between delivery costs and abandonment for this product is unverified.",
+          "status": "insufficient",
+          "source_id": null,
+          "quote": null,
+          "proposed_status": "insufficient",
+          "flags": [],
+          "verified": false
+        }
+      ],
+      "unknowns": [
+        "No grocery-specific evidence was read. Both sources cover general e-commerce.",
+        "S08-N2 gives no effect size, so the size of any basket increase from free-shipping promises is unknown.",
+        "No data on this app's cart abandonment rate, average order value, or the share of abandonment caused by delivery fees.",
+        "No evidence on whether a progress banner works better than showing delivery fees earlier, for example on the product page or at checkout.",
+        "No data on how grocery shoppers respond to free-shipping thresholds, such as whether they add items or switch to a different retailer instead.",
+        "Only short excerpts were read, not the full NN/G articles. Their methods, sample sizes and conditions are not known from the excerpts.",
+        "No user interviews, surveys or reviews on delivery cost pain points for this app were read."
+      ]
+    },
+    "risk": {
+      "section": "risk",
+      "claims": [
+        {
+          "id": "K1",
+          "text": "NN/G general guidance says significant delivery charges should be acknowledged and estimated early, on the product page. This is general e-commerce guidance, not grocery-specific evidence, and it does not test a progress banner.",
+          "status": "supported",
+          "source_id": "S08-N1",
+          "quote": "all additional fees and significant delivery charges should at least be acknowledged and estimated on the product page.",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "K2",
+          "text": "NN/G reports that a free-shipping promise frequently led shoppers to add more items to their carts. This is qualitative general e-commerce research with no effect size, so it does not show how large the add-on effect would be for grocery.",
+          "status": "supported",
+          "source_id": "S08-N2",
+          "quote": "The promise of free shipping frequently made shoppers add more items to their carts.",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "K3",
+          "text": "Hypothesis: a threshold progress banner could increase add-on purchases, but if the remaining amount looks hard to reach, it could also add friction and increase abandonment.",
+          "status": "hypothesis",
+          "source_id": null,
+          "quote": null,
+          "proposed_status": "hypothesis",
+          "flags": [],
+          "verified": false
+        },
+        {
+          "id": "K4",
+          "text": "The sources do not provide grocery-specific or quantified evidence on how much a threshold banner changes average order value or abandonment.",
+          "status": "insufficient",
+          "source_id": null,
+          "quote": null,
+          "proposed_status": "insufficient",
+          "flags": [],
+          "verified": false
+        }
+      ],
+      "unknowns": [
+        "The sources give no effect size for free-shipping thresholds or progress banners on average order value or cart abandonment.",
+        "NN/G research is general e-commerce and qualitative; it does not cover grocery delivery customers or basket sizes.",
+        "We do not know the current delivery fee, the threshold level, or how often carts are abandoned at checkout because of delivery cost.",
+        "We do not know whether shoppers who add items to reach the threshold keep them, return them, or stop ordering.",
+        "Source S08-N1 gives no data on banner placement; it only covers showing fees early on product pages.",
+        "No baseline AOV, checkout abandonment, return rate or repeat-order rate has been provided, so the sample sizes and the mapping of the +3%, +0.5pp, +1pp and -1pp thresholds to real effects cannot be computed yet. The 24-hour abandonment window and 90-day prior-purchase lookback below are proposed assumptions, not sourced values.",
+        "AOV measured only on completed orders may be affected if the banner changes which carts complete; abandonment is the guardrail for this, but the two metrics are not independent."
+      ],
+      "risks": [
+        {
+          "id": "R1",
+          "scenario": "The threshold is set above what most carts typically reach, so the banner shows a gap that feels unreachable and users abandon carts instead of adding items.",
+          "likelihood": 3,
+          "impact": 4,
+          "rationale": "Hypothesis based on K3. No source quantifies this effect, and typical grocery basket sizes are not in the evidence.",
+          "claim_ids": [
+            "K3",
+            "K4"
+          ],
+          "early_signal": "Rising checkout exits in carts below the threshold after the banner launches, or falling conversion in the banner group.",
+          "mitigation": "Set the threshold from observed cart-size distribution, and test more than one threshold level before a full rollout."
+        },
+        {
+          "id": "R2",
+          "scenario": "Shoppers add low-value or unwanted items just to reach the threshold, which increases returns, substitutions and complaints, and lowers satisfaction and repeat orders.",
+          "likelihood": 3,
+          "impact": 3,
+          "rationale": "K2 shows free-shipping promises led shoppers to add more items in general e-commerce, but the source does not say whether those items were kept or regretted.",
+          "claim_ids": [
+            "K2"
+          ],
+          "early_signal": "Higher return or refund rate on threshold-driven add-on items, or lower repeat-order rate among users who crossed the threshold.",
+          "mitigation": "Track return and repeat-order rates for threshold-driven orders, and suggest in-stock items the user already buys."
+        },
+        {
+          "id": "R3",
+          "scenario": "The banner is shown so often or so pushily that it feels manipulative, eroding trust in delivery pricing.",
+          "likelihood": 2,
+          "impact": 3,
+          "rationale": "K1 supports showing delivery charges clearly, which suggests transparency is valued, but no source measures how banner intensity affects trust.",
+          "claim_ids": [
+            "K1"
+          ],
+          "early_signal": "Increased support contacts about delivery fees, or negative feedback that mentions the banner.",
+          "mitigation": "Show the banner factually with the exact remaining amount and the fee that applies below the threshold, and cap how often it appears in one session."
+        }
+      ],
+      "experiments": [
+        {
+          "id": "E1",
+          "hypothesis": "For carts below the free-shipping threshold at banner exposure, a threshold progress banner raises average order value of completed orders without raising checkout abandonment.",
+          "method": "Randomised A/B test at the cart level. Control sees current checkout; treatment sees a progress banner with the remaining amount to the threshold. Banner exposure is logged when the cart is below the threshold. Abandonment = checkout started but no order placed within 24 hours (proposed window). Before launch, pull baseline AOV and abandonment for the last 8 weeks of carts below the threshold, compute the minimum detectable effect and the required sample size per arm, and set a 50/50 split. Run until the sample size is reached and for at least 2 full weeks to cover weekday and weekend patterns.",
+          "cohort": "Active grocery customers whose cart is below the free-shipping threshold at the moment the banner would be shown. Carts at or above the threshold are excluded from the analysis.",
+          "metric": "Primary: AOV on completed orders, per cart. Guardrail: checkout abandonment rate (carts that started checkout with no order within 24 hours), per cart.",
+          "threshold": "Primary: at least +3% relative AOV change versus control, to be confirmed against the baseline-derived minimum detectable effect. Guardrail: no more than +0.5 percentage points absolute increase in abandonment rate versus control. Both numbers are placeholders until baseline data is pulled.",
+          "decision_rule": "Roll out only if AOV rises by at least 3% relative and abandonment rises by no more than 0.5 percentage points, both with the pre-computed sample size reached. If AOV rises but abandonment breaches the guardrail, do not roll out; revise the banner or the threshold level and retest. If neither metric clears its threshold, keep control.",
+          "risk_ids": [
+            "R1",
+            "R3"
+          ]
+        },
+        {
+          "id": "E2",
+          "hypothesis": "Add-on items that customers add after seeing the banner are kept at a similar rate to comparable items, so they do not increase returns or lower repeat orders.",
+          "method": "Define add-on items as items added to a cart after the banner was shown, that the user has not bought in the prior 90 days (proposed lookback). For each treatment add-on, compare return/refund rate with the same product type added in control carts over the same period. Matching variables for control users: prior order frequency, basket size, store, and week. Before launch, pull baseline return and repeat rates for these matched groups and compute the sample size needed to detect a 1 percentage point change.",
+          "cohort": "Treatment users whose add-on items were added after banner exposure in carts that crossed the threshold, and matched control users with the same item types and matching variables.",
+          "metric": "Primary: return/refund rate on add-on items only, per item. Secondary: 30-day repeat-order rate, per user, for treatment users versus matched control users.",
+          "threshold": "No more than +1 percentage point increase in add-on return rate versus matched control, and no more than -1 percentage point decrease in 30-day repeat-order rate versus matched control. Both are placeholders until baseline rates are pulled.",
+          "decision_rule": "If add-on return rate or repeat-order rate crosses its threshold, cap the banner's push or limit it to in-stock staples before any wider rollout. If both stay within thresholds and the sample size is reached, the E1 decision rule governs the rollout.",
+          "risk_ids": [
+            "R2"
+          ]
+        }
+      ]
+    }
+  },
+  "downgrades": {
+    "market": [],
+    "customer": [],
+    "risk": []
+  },
+  "revisions": {
+    "risk": 1
+  },
+  "issues": [
+    {
+      "id": "I1",
+      "severity": "major",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E1",
+      "reason": "The decision rule covers only two cases: roll out if AOV rises at least 3% and abandonment rises no more than 0.5 pp, or keep control if neither metric clears its threshold. It does not say what to do when one metric clears and the other does not. For example, AOV rises 2% while abandonment stays within the guardrail, or AOV clears 3% while the guardrail is breached. The second case is covered by the 'do not roll out' sentence, but the first is not. The primary threshold is also a placeholder that is 'to be confirmed against the baseline-derived minimum detectable effect', so if the MDE is above 3%, the 'at least +3%' condition may be impossible to confirm.",
+      "correction": "Write the full decision matrix: roll out only when both pass; do not roll out and revise when the guardrail fails; keep control when the guardrail passes but AOV does not reach the threshold. Set the AOV threshold to max(3%, pre-computed MDE) before launch, and state what happens if the test cannot reach that MDE within the planned run time.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I2",
+      "severity": "major",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E2",
+      "reason": "Add-on items are defined as 'items added to a cart after the banner was shown', but control users never see the banner, so the control side has no equivalent 'after banner exposure' timing. The control comparison is 'the same product type added in control carts over the same period', which does not define when a control item counts as an add-on. Add-ons are also selected by the treatment itself, so comparing their return rates with generic same-type items in control mixes the banner's effect on what gets bought with any effect on returns. The metric cannot be computed as written.",
+      "correction": "Define a control add-on by the same rule: items added in control carts that were below the threshold at the moment the banner would have been shown, using counterfactual eligibility logging. Specify the matching step exactly (for example, exact product match within the same store and week, with a stated minimum count per cell), and state the baseline return rate and sample size before launch.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I3",
+      "severity": "minor",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E1",
+      "reason": "The cohort is defined as carts below the threshold 'at the moment the banner would be shown', and the method says 'Banner exposure is logged when the cart is below the threshold'. Control users never see the banner, so exposure logging cannot define the control cohort. The eligibility event for control carts is not defined, so control and treatment carts cannot be matched at the same point in the cart flow.",
+      "correction": "Log eligibility (cart below threshold, with cart value and timestamp) for both arms at the same point in the cart flow, and define the control cohort using that eligibility event rather than banner exposure.",
+      "source": "evaluator"
+    }
+  ],
+  "gates": {
+    "gate1": {
+      "gate": 1,
+      "decision": "approve",
+      "operator": "Aditya Hasija",
+      "reason": "batch approval of gate1-batch-development-live.txt sha256 9fd1a91f5c12d4489a024d2dc976a60da4aaf3493eb8c7d3fda9d09580e5101a",
+      "ts": "2026-12-20T05:10:56+00:00",
+      "expires": "2026-12-21T05:10:56+00:00",
+      "run_id": "r-20261220-050043-7acb",
+      "seen_hash": "3fc5741492c2af924d0db9e245610cc52266120079181b08a49ce0b08e44f099"
+    }
+  },
+  "stop_reason": "waiting for a human decision at Gate 2",
+  "calls": [
+    {
+      "role": "agent:market",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.00048475000000000005,
+      "latency_s": 2.21,
+      "ts": "2026-12-20T05:10:58+00:00"
+    },
+    {
+      "role": "agent:market",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.00125905,
+      "latency_s": 7.78,
+      "ts": "2026-12-20T05:11:06+00:00"
+    },
+    {
+      "role": "agent:customer",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.00045905,
+      "latency_s": 1.93,
+      "ts": "2026-12-20T05:11:08+00:00"
+    },
+    {
+      "role": "agent:customer",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.0011619500000000001,
+      "latency_s": 7.43,
+      "ts": "2026-12-20T05:11:15+00:00"
+    },
+    {
+      "role": "agent:risk",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.00044005,
+      "latency_s": 1.89,
+      "ts": "2026-12-20T05:11:17+00:00"
+    },
+    {
+      "role": "agent:risk",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.0018004499999999999,
+      "latency_s": 13.23,
+      "ts": "2026-12-20T05:11:31+00:00"
+    },
+    {
+      "role": "evaluator",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.00359506,
+      "latency_s": 17.87,
+      "ts": "2026-12-20T05:11:49+00:00"
+    },
+    {
+      "role": "agent:risk",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.00325405,
+      "latency_s": 15.61,
+      "ts": "2026-12-20T05:12:04+00:00"
+    },
+    {
+      "role": "evaluator",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.00368876,
+      "latency_s": 18.08,
+      "ts": "2026-12-20T05:12:22+00:00"
+    }
+  ],
+  "finished": "2026-12-20T05:12:22+00:00",
+  "gate_history": [
+    {
+      "gate": 1,
+      "decision": "approve",
+      "operator": "Aditya Hasija",
+      "reason": "batch approval of gate1-batch-development-live.txt sha256 9fd1a91f5c12d4489a024d2dc976a60da4aaf3493eb8c7d3fda9d09580e5101a",
+      "ts": "2026-12-20T05:10:56+00:00",
+      "expires": "2026-12-21T05:10:56+00:00",
+      "run_id": "r-20261220-050043-7acb",
+      "seen_hash": "3fc5741492c2af924d0db9e245610cc52266120079181b08a49ce0b08e44f099"
+    }
+  ],
+  "section_errors": {},
+  "issues_history": [
+    {
+      "id": "I1",
+      "severity": "major",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E1",
+      "reason": "The hypothesis says the banner should raise AOV 'without raising checkout abandonment for carts below the threshold', but the cohort is 'randomised active grocery customers at checkout' and the metric is 'average order value and checkout abandonment rate, per user'. Carts below the threshold are never selected, so the measured population does not match the hypothesis. 'Per user' versus per cart is also undefined for abandonment, the holdout is described only as 'at least 2 weeks' (unclear whether this is duration or control share), and there is no sample size, power, or baseline AOV/abandonment, so the +3% and +0.5pp thresholds cannot be checked.",
+      "correction": "Define the unit (cart or user), restrict the analysis population to carts below the threshold at banner exposure, and state the abandonment definition (checkout started but no order within X hours). Add the baseline AOV and abandonment rate from recent data, the minimum detectable effect, the required sample size, the control split, and the run length. Then state how the +3% and +0.5pp thresholds map to that baseline.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I2",
+      "severity": "major",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E2",
+      "reason": "The hypothesis concerns 'threshold-driven add-on items', but the method compares 'return rate and 30-day repeat-order rate for orders that crossed the threshold' and the metric is 'return/refund rate on items'. This counts returns on all items in those orders, not only the add-ons. 'Matched control users' and 'matched orders' are not defined, so the comparison cannot be run as written. No baseline return or repeat rate is given for the +1pp and -1pp thresholds.",
+      "correction": "Define add-on items as items added after the banner was shown and not in the user's prior purchase history. Measure return rate on those items only, versus the same item type in control. Specify the matching variables (e.g., prior order frequency, basket size, store, week). Add baseline return and repeat rates and the sample size needed to detect a 1pp change.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I3",
+      "severity": "minor",
+      "kind": "other",
+      "section": "risk",
+      "target_id": "R1",
+      "reason": "The mitigation says to 'test more than one threshold level before a full rollout', but E1 tests a single treatment, 'a progress banner showing the remaining amount to the free-shipping threshold', with no threshold levels. The risk's mitigation is therefore not covered by any experiment.",
+      "correction": "Either add a multi-threshold arm to E1 (for example, two or three threshold levels set from the observed cart-size distribution) with a decision rule for choosing among them, or change the R1 mitigation to a single-threshold test and state how the threshold level is chosen.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I4",
+      "severity": "minor",
+      "kind": "unsupported_meaning",
+      "section": "market",
+      "target_id": "M1",
+      "reason": "The claim says NN/G advises that delivery charges 'should be acknowledged and estimated early, on the product page'. The quote says fees 'should at least be acknowledged and estimated on the product page'. The word 'early' is not in the quote, and the excerpt gives a minimum placement, not a timing rule.",
+      "correction": "Remove 'early' and state the quoted guidance: delivery charges should at least be acknowledged and estimated on the product page.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I5",
+      "severity": "minor",
+      "kind": "unsupported_meaning",
+      "section": "customer",
+      "target_id": "C1",
+      "reason": "The claim says delivery charges 'should be acknowledged and estimated early, on the product page'. The quote says fees 'should at least be acknowledged and estimated on the product page'. 'Early' is added and is not in the source.",
+      "correction": "Replace 'early, on the product page' with 'at least on the product page', as in the quote.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I6",
+      "severity": "minor",
+      "kind": "unsupported_meaning",
+      "section": "risk",
+      "target_id": "K1",
+      "reason": "The claim says NN/G advises that delivery charges 'should be acknowledged and estimated early, on the product page'. The quote says fees 'should at least be acknowledged and estimated on the product page'. 'Early' is not in the quote.",
+      "correction": "Remove 'early' so the claim matches the quote: delivery charges should at least be acknowledged and estimated on the product page.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I1",
+      "severity": "major",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E1",
+      "reason": "The decision rule covers only two cases: roll out if AOV rises at least 3% and abandonment rises no more than 0.5 pp, or keep control if neither metric clears its threshold. It does not say what to do when one metric clears and the other does not. For example, AOV rises 2% while abandonment stays within the guardrail, or AOV clears 3% while the guardrail is breached. The second case is covered by the 'do not roll out' sentence, but the first is not. The primary threshold is also a placeholder that is 'to be confirmed against the baseline-derived minimum detectable effect', so if the MDE is above 3%, the 'at least +3%' condition may be impossible to confirm.",
+      "correction": "Write the full decision matrix: roll out only when both pass; do not roll out and revise when the guardrail fails; keep control when the guardrail passes but AOV does not reach the threshold. Set the AOV threshold to max(3%, pre-computed MDE) before launch, and state what happens if the test cannot reach that MDE within the planned run time.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I2",
+      "severity": "major",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E2",
+      "reason": "Add-on items are defined as 'items added to a cart after the banner was shown', but control users never see the banner, so the control side has no equivalent 'after banner exposure' timing. The control comparison is 'the same product type added in control carts over the same period', which does not define when a control item counts as an add-on. Add-ons are also selected by the treatment itself, so comparing their return rates with generic same-type items in control mixes the banner's effect on what gets bought with any effect on returns. The metric cannot be computed as written.",
+      "correction": "Define a control add-on by the same rule: items added in control carts that were below the threshold at the moment the banner would have been shown, using counterfactual eligibility logging. Specify the matching step exactly (for example, exact product match within the same store and week, with a stated minimum count per cell), and state the baseline return rate and sample size before launch.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I3",
+      "severity": "minor",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E1",
+      "reason": "The cohort is defined as carts below the threshold 'at the moment the banner would be shown', and the method says 'Banner exposure is logged when the cart is below the threshold'. Control users never see the banner, so exposure logging cannot define the control cohort. The eligibility event for control carts is not defined, so control and treatment carts cannot be matched at the same point in the cart flow.",
+      "correction": "Log eligibility (cart below threshold, with cart value and timestamp) for both arms at the same point in the cart flow, and define the control cohort using that eligibility event rather than banner exposure.",
+      "source": "evaluator"
+    }
+  ],
+  "incomplete": [],
+  "brief": {
+    "scenario_id": "S08",
+    "name": "Free-shipping threshold banner",
+    "feature": "Add a free-shipping threshold progress banner to an existing grocery delivery app.",
+    "objective": "Raise average order value and reduce cart abandonment caused by delivery costs.",
+    "mode": "live",
+    "model": "claude-haiku-5-5",
+    "seeded": false,
+    "summary": [
+      "12 findings: 7 supported by a verified quote, 5 labelled as hypotheses or unverified.",
+      "Top risk R1 (score 12): The threshold is set above what most carts typically reach, so the banner shows a gap that feels unreachable and users abandon carts instead of adding items.",
+      "Top risk R2 (score 9): Shoppers add low-value or unwanted items just to reach the threshold, which increases returns, substitutions and complaints, and lowers satisfaction and repeat orders.",
+      "Top risk R3 (score 6): The banner is shown so often or so pushily that it feels manipulative, eroding trust in delivery pricing.",
+      "Test first (E1): For carts below the free-shipping threshold at banner exposure, a threshold progress banner raises average order value of completed orders without raising checkout abandonment. — metric Primary: AOV on completed orders, per cart. Guardrail: checkout abandonment rate (carts that started checkout with no order within 24 hours), per cart., threshold Primary: at least +3% relative AOV change versus control, to be confirmed against the baseline-derived minimum detectable effect. Guardrail: no more than +0.5 percentage points absolute increase in abandonment rate versus control. Both numbers are placeholders until baseline data is pulled.."
+    ],
+    "sections": {
+      "market": {
+        "section": "market",
+        "claims": [
+          {
+            "id": "M1",
+            "text": "NN/G's general e-commerce guidance is that significant delivery charges should be acknowledged and estimated early, on the product page. This is general guidance, not grocery-specific evidence, and the excerpt does not show it reduces abandonment.",
+            "status": "supported",
+            "source_id": "S08-N1",
+            "quote": "all additional fees and significant delivery charges should at least be acknowledged and estimated on the product page.",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "M2",
+            "text": "NN/G reports that a free-shipping promise frequently led shoppers to add more items to their carts. The caveat says this is qualitative general e-commerce research, not grocery-specific, with no effect size, so it cannot size the AOV lift for this feature.",
+            "status": "supported",
+            "source_id": "S08-N2",
+            "quote": "The promise of free shipping frequently made shoppers add more items to their carts.",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "M3",
+            "text": "US retail e-commerce sales grew 10.4% in Q3 2026 versus Q3 2025, per the Census Bureau. This covers all US retail e-commerce, not grocery delivery, and says nothing about shipping thresholds, so it is context only.",
+            "status": "supported",
+            "source_id": "S08-U1",
+            "quote": "The third quarter 2026 e-commerce estimate increased 10.4 percent (±0.9 percent) from the third quarter of 2025",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "M4",
+            "text": "Hypothesis: a progress banner that shows how far a cart is from the free-delivery threshold may push customers to add items, but this is an inference from the general free-shipping finding in M2, not something the sources test for grocery apps.",
+            "status": "hypothesis",
+            "source_id": null,
+            "quote": null,
+            "proposed_status": "hypothesis",
+            "flags": [],
+            "verified": false
+          }
+        ],
+        "unknowns": [
+          "No competitor or alternative grocery apps are covered, so differentiation cannot be assessed.",
+          "No evidence on typical grocery free-delivery threshold levels or how customers react to them.",
+          "No effect size for threshold progress banners on average order value or cart abandonment, in grocery or elsewhere.",
+          "No evidence that delivery costs are a major cause of cart abandonment in grocery specifically.",
+          "The NN/G excerpts are short and the full articles were not read, so the scope of their recommendations is uncertain.",
+          "The Census figure covers all US retail e-commerce and cannot be used as a grocery or shipping-specific market size."
+        ]
+      },
+      "customer": {
+        "section": "customer",
+        "claims": [
+          {
+            "id": "C1",
+            "text": "NN/G guidance says significant delivery charges should be acknowledged and estimated early, on the product page. This is design guidance from general e-commerce usability research, not evidence from grocery shoppers or a measure of how delivery costs affect abandonment.",
+            "status": "supported",
+            "source_id": "S08-N1",
+            "quote": "all additional fees and significant delivery charges should at least be acknowledged and estimated on the product page.",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "C2",
+            "text": "In NN/G's general e-commerce research, a free-shipping promise frequently led shoppers to add more items to their carts. The source is qualitative, not grocery-specific, and gives no effect size, so 'frequently' is not a measured rate.",
+            "status": "supported",
+            "source_id": "S08-N2",
+            "quote": "The promise of free shipping frequently made shoppers add more items to their carts.",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "C3",
+            "text": "Hypothesis: a free-shipping threshold progress banner may raise basket size in this grocery app by showing shoppers how close they are to the threshold. This is an inference from the general e-commerce finding in C2 and has not been tested for this product.",
+            "status": "hypothesis",
+            "source_id": null,
+            "quote": null,
+            "proposed_status": "hypothesis",
+            "flags": [],
+            "verified": false
+          },
+          {
+            "id": "C4",
+            "text": "The sources read do not show how much delivery cost drives cart abandonment among this app's grocery shoppers, so the link between delivery costs and abandonment for this product is unverified.",
+            "status": "insufficient",
+            "source_id": null,
+            "quote": null,
+            "proposed_status": "insufficient",
+            "flags": [],
+            "verified": false
+          }
+        ],
+        "unknowns": [
+          "No grocery-specific evidence was read. Both sources cover general e-commerce.",
+          "S08-N2 gives no effect size, so the size of any basket increase from free-shipping promises is unknown.",
+          "No data on this app's cart abandonment rate, average order value, or the share of abandonment caused by delivery fees.",
+          "No evidence on whether a progress banner works better than showing delivery fees earlier, for example on the product page or at checkout.",
+          "No data on how grocery shoppers respond to free-shipping thresholds, such as whether they add items or switch to a different retailer instead.",
+          "Only short excerpts were read, not the full NN/G articles. Their methods, sample sizes and conditions are not known from the excerpts.",
+          "No user interviews, surveys or reviews on delivery cost pain points for this app were read."
+        ]
+      },
+      "risk": {
+        "section": "risk",
+        "claims": [
+          {
+            "id": "K1",
+            "text": "NN/G general guidance says significant delivery charges should be acknowledged and estimated early, on the product page. This is general e-commerce guidance, not grocery-specific evidence, and it does not test a progress banner.",
+            "status": "supported",
+            "source_id": "S08-N1",
+            "quote": "all additional fees and significant delivery charges should at least be acknowledged and estimated on the product page.",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "K2",
+            "text": "NN/G reports that a free-shipping promise frequently led shoppers to add more items to their carts. This is qualitative general e-commerce research with no effect size, so it does not show how large the add-on effect would be for grocery.",
+            "status": "supported",
+            "source_id": "S08-N2",
+            "quote": "The promise of free shipping frequently made shoppers add more items to their carts.",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "K3",
+            "text": "Hypothesis: a threshold progress banner could increase add-on purchases, but if the remaining amount looks hard to reach, it could also add friction and increase abandonment.",
+            "status": "hypothesis",
+            "source_id": null,
+            "quote": null,
+            "proposed_status": "hypothesis",
+            "flags": [],
+            "verified": false
+          },
+          {
+            "id": "K4",
+            "text": "The sources do not provide grocery-specific or quantified evidence on how much a threshold banner changes average order value or abandonment.",
+            "status": "insufficient",
+            "source_id": null,
+            "quote": null,
+            "proposed_status": "insufficient",
+            "flags": [],
+            "verified": false
+          }
+        ],
+        "unknowns": [
+          "The sources give no effect size for free-shipping thresholds or progress banners on average order value or cart abandonment.",
+          "NN/G research is general e-commerce and qualitative; it does not cover grocery delivery customers or basket sizes.",
+          "We do not know the current delivery fee, the threshold level, or how often carts are abandoned at checkout because of delivery cost.",
+          "We do not know whether shoppers who add items to reach the threshold keep them, return them, or stop ordering.",
+          "Source S08-N1 gives no data on banner placement; it only covers showing fees early on product pages.",
+          "No baseline AOV, checkout abandonment, return rate or repeat-order rate has been provided, so the sample sizes and the mapping of the +3%, +0.5pp, +1pp and -1pp thresholds to real effects cannot be computed yet. The 24-hour abandonment window and 90-day prior-purchase lookback below are proposed assumptions, not sourced values.",
+          "AOV measured only on completed orders may be affected if the banner changes which carts complete; abandonment is the guardrail for this, but the two metrics are not independent."
+        ],
+        "risks": [
+          {
+            "id": "R1",
+            "scenario": "The threshold is set above what most carts typically reach, so the banner shows a gap that feels unreachable and users abandon carts instead of adding items.",
+            "likelihood": 3,
+            "impact": 4,
+            "rationale": "Hypothesis based on K3. No source quantifies this effect, and typical grocery basket sizes are not in the evidence.",
+            "claim_ids": [
+              "K3",
+              "K4"
+            ],
+            "early_signal": "Rising checkout exits in carts below the threshold after the banner launches, or falling conversion in the banner group.",
+            "mitigation": "Set the threshold from observed cart-size distribution, and test more than one threshold level before a full rollout."
+          },
+          {
+            "id": "R2",
+            "scenario": "Shoppers add low-value or unwanted items just to reach the threshold, which increases returns, substitutions and complaints, and lowers satisfaction and repeat orders.",
+            "likelihood": 3,
+            "impact": 3,
+            "rationale": "K2 shows free-shipping promises led shoppers to add more items in general e-commerce, but the source does not say whether those items were kept or regretted.",
+            "claim_ids": [
+              "K2"
+            ],
+            "early_signal": "Higher return or refund rate on threshold-driven add-on items, or lower repeat-order rate among users who crossed the threshold.",
+            "mitigation": "Track return and repeat-order rates for threshold-driven orders, and suggest in-stock items the user already buys."
+          },
+          {
+            "id": "R3",
+            "scenario": "The banner is shown so often or so pushily that it feels manipulative, eroding trust in delivery pricing.",
+            "likelihood": 2,
+            "impact": 3,
+            "rationale": "K1 supports showing delivery charges clearly, which suggests transparency is valued, but no source measures how banner intensity affects trust.",
+            "claim_ids": [
+              "K1"
+            ],
+            "early_signal": "Increased support contacts about delivery fees, or negative feedback that mentions the banner.",
+            "mitigation": "Show the banner factually with the exact remaining amount and the fee that applies below the threshold, and cap how often it appears in one session."
+          }
+        ],
+        "experiments": [
+          {
+            "id": "E1",
+            "hypothesis": "For carts below the free-shipping threshold at banner exposure, a threshold progress banner raises average order value of completed orders without raising checkout abandonment.",
+            "method": "Randomised A/B test at the cart level. Control sees current checkout; treatment sees a progress banner with the remaining amount to the threshold. Banner exposure is logged when the cart is below the threshold. Abandonment = checkout started but no order placed within 24 hours (proposed window). Before launch, pull baseline AOV and abandonment for the last 8 weeks of carts below the threshold, compute the minimum detectable effect and the required sample size per arm, and set a 50/50 split. Run until the sample size is reached and for at least 2 full weeks to cover weekday and weekend patterns.",
+            "cohort": "Active grocery customers whose cart is below the free-shipping threshold at the moment the banner would be shown. Carts at or above the threshold are excluded from the analysis.",
+            "metric": "Primary: AOV on completed orders, per cart. Guardrail: checkout abandonment rate (carts that started checkout with no order within 24 hours), per cart.",
+            "threshold": "Primary: at least +3% relative AOV change versus control, to be confirmed against the baseline-derived minimum detectable effect. Guardrail: no more than +0.5 percentage points absolute increase in abandonment rate versus control. Both numbers are placeholders until baseline data is pulled.",
+            "decision_rule": "Roll out only if AOV rises by at least 3% relative and abandonment rises by no more than 0.5 percentage points, both with the pre-computed sample size reached. If AOV rises but abandonment breaches the guardrail, do not roll out; revise the banner or the threshold level and retest. If neither metric clears its threshold, keep control.",
+            "risk_ids": [
+              "R1",
+              "R3"
+            ]
+          },
+          {
+            "id": "E2",
+            "hypothesis": "Add-on items that customers add after seeing the banner are kept at a similar rate to comparable items, so they do not increase returns or lower repeat orders.",
+            "method": "Define add-on items as items added to a cart after the banner was shown, that the user has not bought in the prior 90 days (proposed lookback). For each treatment add-on, compare return/refund rate with the same product type added in control carts over the same period. Matching variables for control users: prior order frequency, basket size, store, and week. Before launch, pull baseline return and repeat rates for these matched groups and compute the sample size needed to detect a 1 percentage point change.",
+            "cohort": "Treatment users whose add-on items were added after banner exposure in carts that crossed the threshold, and matched control users with the same item types and matching variables.",
+            "metric": "Primary: return/refund rate on add-on items only, per item. Secondary: 30-day repeat-order rate, per user, for treatment users versus matched control users.",
+            "threshold": "No more than +1 percentage point increase in add-on return rate versus matched control, and no more than -1 percentage point decrease in 30-day repeat-order rate versus matched control. Both are placeholders until baseline rates are pulled.",
+            "decision_rule": "If add-on return rate or repeat-order rate crosses its threshold, cap the banner's push or limit it to in-stock staples before any wider rollout. If both stay within thresholds and the sample size is reached, the E1 decision rule governs the rollout.",
+            "risk_ids": [
+              "R2"
+            ]
+          }
+        ]
+      }
+    },
+    "grounding": 1.0,
+    "sources": [
+      {
+        "id": "S08-N1",
+        "publisher": "Nielsen Norman Group",
+        "title": "How to Display Taxes, Fees, and Shipping Charges on Ecommerce Sites - NN/G",
+        "url": "https://www.nngroup.com/articles/ecommerce-taxes-fees/",
+        "accessed": "2026-12-17",
+        "excerpt": "all additional fees and significant delivery charges should at least be acknowledged and estimated on the product page.",
+        "license": "Quotation permitted with proper citation and a link to the original (NN/g terms)",
+        "attribution": "Kim Flaherty, Nielsen Norman Group, 2018-09-16."
+      },
+      {
+        "id": "S08-U1",
+        "publisher": "US Census Bureau",
+        "title": "Monthly Retail Trade - Quarterly Retail E-Commerce Sales Report",
+        "url": "https://www.census.gov/retail/ecommerce.html",
+        "accessed": "2026-12-17",
+        "excerpt": "The third quarter 2026 e-commerce estimate increased 10.4 percent (±0.9 percent) from the third quarter of 2025",
+        "caveat": "All US retail e-commerce, Q3 2026 against Q3 2025; indirect evidence, not grocery-specific.",
+        "license": "Public domain (US federal government work)"
+      },
+      {
+        "id": "S08-N2",
+        "publisher": "Nielsen Norman Group",
+        "title": "Communicating Ecommerce Discounts and Promotions - NN/G",
+        "url": "https://www.nngroup.com/articles/communicating-discounts/",
+        "accessed": "2026-12-19",
+        "excerpt": "The promise of free shipping frequently made shoppers add more items to their carts.",
+        "caveat": "General e-commerce usability research (qualitative); not grocery-specific and no effect size.",
+        "license": "Quotation permitted with proper citation and a link to the original (NN/g terms)",
+        "attribution": "Kim Flaherty, Nielsen Norman Group, 2019-03-10."
+      },
+      {
+        "id": "S08-A1",
+        "publisher": "USDA Economic Research Service",
+        "title": "Eating and Health Module (ATUS) - Summary Findings | Economic Research Service",
+        "url": "https://www.ers.usda.gov/data-products/eating-and-health-module-atus/summary-findings",
+        "accessed": "2026-12-19",
+        "excerpt": "almost 2 in 10 (19.5 percent) reported buying groceries online at least once in the last 30 days.",
+        "caveat": "Among US individuals who do some of their household's grocery shopping; measures online grocery buying, not the effect of delivery fees or banners.",
+        "license": "Public domain (US federal government work)"
+      }
+    ]
+  }
+}

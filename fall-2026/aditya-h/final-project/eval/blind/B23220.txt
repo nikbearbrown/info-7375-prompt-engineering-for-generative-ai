@@ -1,0 +1,25 @@
+Scenario S01
+
+MARKET
+  (supported) M1: Eurostat reports that 12% encountered issues where a website was difficult to use or worked unsatisfactorily. Per the project owner's caveat, the base is all online purchases by EU internet users. This is a website-usability problem rate, not a checkout-abandonment rate, and it is not shoe-retail data. [quote S01-E1: "Additionally, 12% encountered issues related to the ’website either difficult to use or worked unsatisfactorily’"]
+  (insufficient) M2: No excerpt provides checkout-abandonment or checkout-completion data for shoe retail, online stores in general, or US e-commerce. Any market-level claim about this store's category is unsupported.
+  (hypothesis) M3: Hypothesis: competing shoe stores may already use one-page checkouts, which would make the change a parity move rather than a differentiator. No excerpt covers competitor checkout designs.
+  (insufficient) M4: No excerpt reports how one-page checkout affects average order value in any market. The objective's AOV constraint therefore has no market evidence behind it.
+
+CUSTOMER
+  (supported) C1: Web.dev (Google) guidance says users are more likely to abandon forms that look long, are complex, or lack a sense of direction. This is general form-design guidance with no measured effect size, so it is not a measured result for this store's shoppers. [quote S01-W1: "users are more likely to abandon forms that look long, that are complex, and without a sense of direction."]
+  (supported) C2: Nielsen Norman Group reports 78% one-try submissions for forms compliant with usability guidelines versus 42% for forms violating them. Per the caveat, this covers web forms in general and measures one-try submission success, not checkout completion or conversion. [quote S01-N2: "78% one-try submissions in forms compliant with usability guidelines versus only 42% one-try submissions in forms violating them"]
+  (disputed) C3: GOV.UK guidance recommends splitting a form across multiple pages with one thing per page. This conflicts with the proposed one-page checkout. It is UK government service guidance, not e-commerce, so the conflict is disputed rather than resolved.
+  (hypothesis) C4: Hypothesis: this store's shoppers abandon the multi-step checkout mainly because the form feels long or complex. No store-specific data in the excerpts tests this.
+  (insufficient) C5: No excerpt reports why this store's shoppers abandon checkout or how sensitive they are to order value when using a one-page form.
+
+RISK
+  (supported) K1: Web.dev says abandonment is more likely when a form looks long. A one-page checkout shows every field at once, so the risk that it looks long is a plausible hypothesis, not something the excerpt tests. [quote S01-W1: "users are more likely to abandon forms that look long, that are complex, and without a sense of direction."]
+  (disputed) K2: GOV.UK's advice to split forms across pages conflicts with the proposed design. Whether it applies to e-commerce checkout is disputed.
+  (hypothesis) K3: Hypothesis: removing the multi-step flow may remove add-on or cross-sell steps that currently lift order value, so AOV could fall even if completion rises. No excerpt measures this.
+  (insufficient) K4: No excerpt provides evidence on how one-page checkout changes AOV, so the objective's constraint cannot be checked from these sources.
+  RISK R1: The one-page checkout displays every field at once, so it looks long and completion does not rise, or falls. (L3 x I4)
+  RISK R2: Average order value falls because the multi-step flow's add-on or cross-sell steps are removed. (L3 x I4)
+  RISK R3: The evidence base does not transfer to this store, so the test shows no improvement or a misleading one. (L4 x I3)
+  EXPERIMENT E1: A one-page checkout raises checkout completion compared with the current multi-step checkout for this store's shoppers. | metric Checkout completion rate = completed orders divided by sessions that begin checkout. | threshold At least +2 percentage points absolute difference versus control, at 95% confidence, over at least 2 weeks and 1,000 checkout starts per arm. | rule If completion improves by at least 2 percentage points and the E2 guardrail holds, the result supports a rollout decision. If completion is flat or lower, do not roll out. Results that fall between these cases go to the product manager for review.
+  EXPERIMENT E2: The one-page checkout does not reduce average order value per completed order. | metric Average order value per completed order, in the store's currency. | threshold Treatment AOV no more than 2% below control AOV, with a 95% confidence interval that excludes a drop larger than 2%. | rule If AOV falls more than 2% below control, treat this as a failed guardrail regardless of E1's completion result, and do not roll out until an add-on offer is tested on the one-page checkout.

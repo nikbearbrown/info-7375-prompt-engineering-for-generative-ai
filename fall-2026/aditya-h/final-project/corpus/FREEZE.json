@@ -1,0 +1,31 @@
+{
+  "frozen_at": "2026-12-20T03:44:32+00:00",
+  "approved_by": "Aditya Hasija, in chat on 2026-12-19: approved the revised reference facts and the corpus freeze, subject to corrections (decisions 1-8 in DECISIONS.md)",
+  "recorded_by": "Claude Code, after applying the corrections and re-running the checks listed in evidence/corpus-freeze-checks-2026-12-19.md",
+  "commit": "2771a2dcd07408c68c73a74fd50656229a2c77b2 (tag corpus-freeze-2026-12-19). Originally 2913ebf; re-hashed by the 2026-12-19 history remediation with identical files (evidence/history-remediation-record.md)",
+  "counts": {
+    "scenarios": 10,
+    "sources": 44,
+    "reference_facts": 44,
+    "tests": 67,
+    "mutations_caught": "12/12"
+  },
+  "note": "eval/split.json, packet/plan.md, packet/pre-mortem.md and CONTRACT.md were frozen earlier (bc8232c, b18f001, a484362) and are included so any later change is detected. Prompts and configuration are frozen separately after the development A vs C run.",
+  "files": {
+    "corpus/S01/sources.json": "2f87e46d375a84cc238c640f4326eaf4f5ee0115ab49229d70c5c584045f30e2",
+    "corpus/S02/sources.json": "25bfb773eecc5bd5924967b7feb7f8b0a5ed475f9ed6b7e30b9521a906d7d653",
+    "corpus/S03/sources.json": "4597d864128fcac2ede39f837429332a18983fc2dc1f412eb2fddf1970dcff1c",
+    "corpus/S04/sources.json": "9257feff98afd92661ee18396032caf79a5b87a6f27ca36bd8d41649cad1966e",
+    "corpus/S05/sources.json": "4eeb55f15e12be0c4a8b58a1f91622b6e3a4420a7b1e7324a16bb027a78ac3a7",
+    "corpus/S06/sources.json": "efba71bf1e8a0c3422a700f9009a02f360610c7ff4ebfd7f6b11ffa7b9aa1e77",
+    "corpus/S07/sources.json": "c3619d3b50a6b9310346edafdcffca30f5d7781201185e349bf874584b28019d",
+    "corpus/S08/sources.json": "3117880097acf6835331cce4fbbf85ed1072c5d22cdca2acac93ec841b599b67",
+    "corpus/S09/sources.json": "5d6588d3a432feab3ceac4916d193fc52d2736f5d5b893cb7d5942cfd57718dd",
+    "corpus/S10/sources.json": "a624f7eb3478cc4c1afd3071e97a9e71968c1114188919f1127ab7489b7a990a",
+    "corpus/REFERENCE-FACTS.md": "63db4872f2ba5880cd4e564b43164ee439d9c3a9ea6d2267b2677b990eb78da5",
+    "eval/split.json": "dee906652806be641fc47478be7b8cbffea8bd5bd87c7ec35aab639f0b104bf1",
+    "packet/plan.md": "2f15fed08444d6f35cb8b82444f0d4d815e825087cf2939a2de2223048e8aaf8",
+    "packet/pre-mortem.md": "530e9b0f60185726410ac9759fdd9166bb6c35d51c3c8d8c538e317266c6105f",
+    "CONTRACT.md": "a118420ca8566de8a7e513be704326b1fcdf1b21bc2734234d5eac4c84568b11"
+  }
+}
