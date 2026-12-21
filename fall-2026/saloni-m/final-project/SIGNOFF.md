@@ -1,15 +1,12 @@
-# SIGNOFF: the three devices
+# SIGNOFF: The Three Devices
 
-## 1. The gate: the contract and the tests, before the implementation
+## 1. The gate: the contract and tests, before the implementation
 
-- `CONTRACT.md` and `tests/test_contract.py` were committed in `a362a8ba` (2026-12-20). At that point the tests
-  could not run: 49 of 56 errored, because `optc/rules.py`, `loop.py`, `memory.py`, `gate.py`, `check.py` and
-  `evaluate.py` did not exist ([raw output](evidence/raw/01-contract-tests-before-implementation.txt)). The
-  implementation came after, in `c61790cb`.
-- **Honest limit:** Claude drafted both the contract and the tests, from my pitch, my film brief and my JS5 gate.
-  I directed it and accepted them. A test suite written by the same agent that then implements the code is a weaker
-  gate than one written by me. At the implementation commit (`c61790cb`, 4 tests added), the commit message records 60/60 passing, which is consistent with that weakness.
-- I did not write an independent test of my own.
+- `CONTRACT.md` and `tests/test_contract.py` were committed in `a362a8ba` (2026-12-20). At that point, the tests could not run: 49 of 56 tests errored because `optc/rules.py`, `loop.py`, `memory.py`, `gate.py`, `check.py`, and `evaluate.py` did not yet exist ([raw output](evidence/raw/01-contract-tests-before-implementation.txt)). The implementation came later, in `c61790cb`.
+
+- **Honest limit:** Claude drafted both the contract and the tests from my pitch, my film brief, and my JS5 gate. I directed the work and accepted the resulting documents. A test suite written by the same agent that subsequently implements the code is a weaker gate than one written independently by me. At the implementation commit (`c61790cb`), four tests were added, and the commit message records 60/60 passing. This is consistent with that limitation.
+
+- I did not write an independent test suite of my own.
 
 ## 2. The sign-off
 
@@ -17,54 +14,45 @@
 
 **Checked by me:**
 
-- **Labels.** I reviewed and corrected the labels file, which was drafted with AI assistance
-  ([SOURCES](SOURCES.md#what-i-did-saloni), commit `cfeb8531`).
-- **PathAI.** I opened PathAI postings 8696752002 and 8696764002 in a normal browser; both were open, and I
-  corrected them to open=yes (commit `67a7d098`). No screenshot or saved page was kept.
-- **The live proposal.** I read it with `gate show` and checked its fingerprint (`5259a61c…`, shown 2026-12-20T23:28:42Z,
-  [shown.jsonl](evidence/gate/shown.jsonl)), and opened all five network-first postings before approving it. My approval
-  reason says "I verified that all five postings are accessible"
-  ([record](evidence/gate/P-20261220T231802Z-live--approve--20261220T233040Z.json)).
-- **My two formal gate decisions.** I refused the controlled-failure proposal at 2026-12-20T23:28:27Z (6:28:27 PM EST) and approved
-  the live proposal as leads only at 23:30:40Z (6:30:40 PM EST) ([decisions.jsonl](evidence/gate/decisions.jsonl)).
-- **The recorded refusal.** I checked that my formal refusal decision was recorded in `out/decisions.jsonl` at 6:28:27 PM EST
-  (committed copy: [evidence/gate/decisions.jsonl](evidence/gate/decisions.jsonl)). I did not verify that the earlier [A5] gate
-  refusal was logged; it was not ([CONTROLLED-FAILURE.md](CONTROLLED-FAILURE.md)).
+- **Labels.** I reviewed and corrected the labels file, which was initially drafted with AI assistance ([SOURCES](SOURCES.md#what-i-did-saloni), commit `cfeb8531`).
 
-**Run and checked by Claude, not by me:** the unit tests, the deliberate failure cases, the dev and held-out evaluations,
-the live run, the independent check, `gate verify` and `gate export` on my approval, the controlled-failure trigger and
-recovery scripts, the clean-clone script, the packet check and the audit reviewer. Their outputs are saved in `evidence/`
-and `review/`. I did not run those commands myself.
+- **PathAI.** I opened PathAI postings `8696752002` and `8696764002` in a normal browser. Both were open, and I corrected their labels to `open=yes` (commit `67a7d098`). I did not save screenshots or copies of the pages.
+
+- **The live proposal.** I read the proposal using `gate show`, checked its fingerprint (`5259a61c…`, shown at `2026-12-20T23:28:42Z` in [shown.jsonl](evidence/gate/shown.jsonl)), and opened all five Network First postings before approving the proposal. My approval reason states: "I verified that all five postings are accessible" ([approval record](evidence/gate/P-20261220T231802Z-live--approve--20261220T233040Z.json)).
+
+- **My two formal gate decisions.** I formally refused the controlled-failure proposal at `2026-12-20T23:28:27Z` (6:28:27 PM EST) and approved the live proposal as leads for further human review only at `2026-12-20T23:30:40Z` (6:30:40 PM EST) ([decisions.jsonl](evidence/gate/decisions.jsonl)).
+
+- **The recorded refusal.** I checked that my formal refusal was recorded in `out/decisions.jsonl` at 6:28:27 PM EST. The committed copy is [evidence/gate/decisions.jsonl](evidence/gate/decisions.jsonl). I did not verify that the earlier A5 gate refusal was logged; it was not ([CONTROLLED-FAILURE.md](CONTROLLED-FAILURE.md)).
+
+**Run and checked by Claude, not by me:** the unit tests, deliberate failure cases, development and held-out evaluations, live run, independent check, `gate verify` and `gate export` on my approval, controlled-failure trigger and recovery scripts, clean-clone checks, packet checks, and audit reviewer. Their outputs are saved in `evidence/` and `review/`. I did not run those commands myself.
 
 ### Not checked
 
-These are true today. Keep the ones you did not check, and delete only those you did:
-
 - I have not read the implementation files in `optc/`.
-- I did not check the H-1B extract against USCIS records. A wrong row would give a wrong tier.
-- I did not check that the regex years extraction is right on every posting. On 8 of 31 open postings the saved key sentences lost the years phrase, so years come from the first full-text extraction.
-- There is no independent second labeller. The labels were drafted with AI assistance and reviewed and corrected by me, on one day.
-- The hiring-lag guesses are not checked against anything. No data exists in this project.
-- I did not test on any operating system other than macOS, or on a Python older than 3.13.
-- The policy guards the agent's tools only. I did not check what another script on this machine could do.
+- I did not check the H-1B extract against USCIS records. An incorrect row could produce an incorrect sponsorship tier.
+- I did not verify that the regex years extraction is correct for every posting. On 8 of 31 open postings, the saved key sentences lost the years phrase, so the years information comes from the first full-text extraction.
+- There was no independent second labeller. The labels were drafted with AI assistance and reviewed and corrected by me, on one day.
+- The hiring-lag estimates are not validated against data. The project contains no data establishing their accuracy.
+- I did not test on an operating system other than macOS or on a Python version older than 3.13.
+- The policy guards the agent's tools only. I did not check what another script running on this machine could do.
 
 ### What I am not claiming
 
-- Not that the tool helps anyone get hired. It measures screening accuracy on 20 held-out postings from 11 Massachusetts Greenhouse boards on one day.
-- Not that "no refusal phrase" means a company will sponsor.
-- Not immigration advice.
-- Not that the independent check is independent of the extractor. It reads the same facts ([Gap Account](packet/audit-note.md#4-gap-account)).
+- I am not claiming that this tool helps anyone get hired. The evaluation covers 20 held-out postings from 11 Massachusetts Greenhouse boards on one day; it does not establish real-world employment outcomes.
+- I am not claiming that the absence of a sponsorship-refusal phrase means a company will sponsor an applicant.
+- I am not presenting this project as immigration advice.
+- I am not claiming that the independent check is independent of the extractor. It reads the same underlying facts ([Gap Account](packet/audit-note.md#4-gap-account)).
 
 ### Signed or withheld
 
-**WITHHELD.** Not signed yet: the final commit does not exist, and I have not reviewed the final packet.
+**WITHHELD.** I have not completed my review of the final submission packet. The final signed commit has not been created.
 
 ## 3. The driver's seat
 
-| who                                                                                                             | what                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| --------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Claude                                                                                                          | Wrote the code, the tests, the collection and split, the failure cases, the scripts and the first drafts of the docs, including CONTRACT.md. It ran the offline and live commands, `gate verify` and `gate export`, the clean-clone check and the audit reviewer. It found the Ginkgo regex miss, proposed the I3 change and proposed the second liveness check (v1.2). At my request it drafted the FRICTIONAL Evidence and Next step lines and the STRANGER-RUN section.                                                                                                                                                                                                                                                                                                                                                                   |
-| AI-assisted drafting | Helped draft the initial labels file, which I subsequently reviewed and corrected ([SOURCES.md](SOURCES.md#what-i-did-saloni)). |
-| me                                                                                                              | **Labels:** reviewed and corrected the draft; the PathAI browser check. **Choices put to me:** Python over Node 20; approving Claude's proposal of the second liveness check after the dev FAIL ([CONTRACT changes](CONTRACT.md#changes-after-the-contract-was-committed)). **Predictions, committed before each run:** held-out ([premortem](packet/premortem.md#predicted-on-2026-12-20-before-the-held-out-run)), controlled failure (`9bec433f`), audit (`9be7fde8`). **Gate:** the approval attempt the check refused [A5]; the refusal of the controlled-failure proposal; the approval of the live proposal as leads only. **Review and writing:** the 12 audit verdicts and the §5 controlled-failure review, the Narrow decision and the transfer reflection, the audit gap sentence, SOURCES "What I did", the FRICTIONAL entries. |
+| Who                  | What                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Claude               | Wrote the code, tests, collection and split, failure cases, scripts, and first drafts of the documentation, including `CONTRACT.md`. Ran the offline and live commands, `gate verify`, `gate export`, clean-clone checks, and audit reviewer. Found the Ginkgo regex miss, proposed the I3 change, and proposed the second liveness check (v1.2). At my request, drafted the FRICTIONAL Evidence and Next step lines and the STRANGER-RUN section.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| AI-assisted drafting | Helped draft the initial labels file, which I subsequently reviewed and corrected ([SOURCES.md](SOURCES.md#what-i-did-saloni)).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| Me                   | **Labels:** reviewed and corrected the draft; performed the PathAI browser check. **Choices put to me:** Python over Node 20; approving Claude's proposal for the second liveness check after the development evaluation failed ([CONTRACT changes](CONTRACT.md#changes-after-the-contract-was-committed)). **Predictions, committed before each run:** held-out evaluation ([premortem](packet/premortem.md#predicted-on-2026-12-20-before-the-held-out-run)), controlled failure (`9bec433f`), and audit (`9be7fde8`). **Gate:** attempted to approve the controlled-failure proposal, but the gate refused it under A5; formal refusal of the controlled-failure proposal; approval of the live proposal as leads for further human review only. **Review and writing:** the 12 audit verdicts, the §5 controlled-failure review, the Narrow decision and transfer reflection, the audit gap sentence, SOURCES "What I did", and the FRICTIONAL entries. |
 
-**Why my parts stay mine:** The decisions and judgments that are mine are the ones I made throughout this project: reviewing and correcting the labels, making the gate decisions, evaluating the audit findings, and deciding to narrow the system rather than treat it as ready for autonomous use. I personally checked the recommended job postings, reviewed the evidence, and took responsibility for the final decisions and reflections recorded under my name. I received assistance with implementation, testing, execution and documentation, but I have made sure to distinguish that work from the decisions, reviews and contributions that were my own.
+**Why my parts stay mine:** The decisions and judgments that are mine are the ones I made throughout this project: reviewing and correcting the labels, making the gate decisions, evaluating the audit findings, and deciding to narrow the system rather than treat it as ready for autonomous use. I personally checked the recommended job postings, reviewed the evidence, and took responsibility for the final decisions and reflections recorded under my name. I received assistance with implementation, testing, execution, and documentation, but I have distinguished that work from the decisions, reviews, and contributions that were my own.

@@ -14,7 +14,7 @@ is tagged with its kind: **[code inspection]** (reading or testing code), **[fix
   that passed were policy tests for `optc/policy.py`, which existed already.
 - **[code inspection]** 2026-12-20 22:29Z, after v1.1: `Ran 61 tests … OK` ([raw](../evidence/raw/03-tests-final.txt)). Then v1.2 added
   6 page-check tests, and the controlled-failure recovery added 1 audit-log test: **68 tests, OK** (re-run in the
-  clean-clone record, [STRANGER-RUN.md](../STRANGER-RUN.md)). Every test was written by Claude ([SIGNOFF §1](../SIGNOFF.md#1-the-gate-the-contract-and-the-tests-before-the-implementation)).
+  clean-clone record, [STRANGER-RUN.md](../STRANGER-RUN.md)). Every test was written by Claude ([SIGNOFF §1](../SIGNOFF.md#1-the-gate-the-contract-and-tests-before-the-implementation)).
 
 ## 2. Labels
 

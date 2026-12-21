@@ -1,7 +1,7 @@
 # DEMO: the recording
 
-**File:** `OPT_Countdown_Demo.mp4` · **length:** 4:31 (≤ 5:00) · **size:** 47 MB (48,870,683 bytes) ·
-**SHA-256:** `dc0ff01359129404f3786a3f1eeecbac2a11f69e5855adccf65f8e0d4933cc77` · **link:** not yet provided ·
+**File:** `OPT_Countdown_Demo.mp4` · **length:** 4:31.37 (≤ 5:00) · **size:** 47 MB (48,870,683 bytes) ·
+**SHA-256:** `dc0ff01359129404f3786a3f1eeecbac2a11f69e5855adccf65f8e0d4933cc77` · **link:** [Google Drive](https://drive.google.com/file/d/1b5u8fjXbz6qyzgZB1doVi0wjVA0XU4ph/view?usp=sharing) ·
 **recorded:** 2026-12-20 (file last modified 20:20 EST). The MP4 is not in GitHub (`*.mp4` is in `.gitignore`).
 
 Check a copy against this record:
@@ -11,7 +11,7 @@ shasum -a 256 OPT_Countdown_Demo.mp4
 ```
 
 The SHA-256 and byte size were re-computed from the file by Claude on 2026-12-20 and match the values I gave.
-The length is as I gave it; the file's metadata did not report a duration, so it was not re-checked.
+The length, 4:31.37, was read by Claude from the duration in the MP4's own header (`mvhd`) and matches the 4:31 I gave.
 
 ## Shot list (what the recording shows, ≤ 5 minutes, narrated by me)
 

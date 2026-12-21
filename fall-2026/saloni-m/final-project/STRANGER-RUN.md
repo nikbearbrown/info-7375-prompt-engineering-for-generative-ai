@@ -21,19 +21,19 @@ Output: [evidence/raw/12-clean-clone-run.txt](evidence/raw/12-clean-clone-run.tx
 **Run 1 (2026-12-20T23:44:56Z), started by Claude on my machine at my request, cloning commit `e5d8b519` from GitHub.**
 macOS (Darwin 25.5.0), Python 3.13.5, git 2.41.0.
 
-| step | result |
-|---|---|
-| `python3 -m unittest discover -s tests -t .` | 68 tests, OK |
-| `python3 -m optc.evaluate --set failures` | 13/15 caught; 2 known gaps (F13, F14) as documented |
-| `python3 -m optc.loop --snapshot … --set dev` | `stop_reason=done`, 20/20 decided, rules 1.2 |
-| `python3 scripts/worked_example.py …` | ran, exit 0 |
-| `python3 -m optc.packet_check` | 113 links resolve; exit 1 only because 14 places for my own writing were still open at that commit |
+| step                                          | result                                                                                             |
+| --------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `python3 -m unittest discover -s tests -t .`  | 68 tests, OK                                                                                       |
+| `python3 -m optc.evaluate --set failures`     | 13/15 caught; 2 known gaps (F13, F14) as documented                                                |
+| `python3 -m optc.loop --snapshot … --set dev` | `stop_reason=done`, 20/20 decided, rules 1.2                                                       |
+| `python3 scripts/worked_example.py …`         | ran, exit 0                                                                                        |
+| `python3 -m optc.packet_check`                | 113 links resolve; exit 1 only because 14 places for my own writing were still open at that commit |
 
 **Run 2 (2026-12-21T01:39:32Z), started by Claude on my machine at my request, cloning commit `fb10a228` from GitHub after the README fixes.** Same machine and versions as Run 1. Unit tests 68 OK; failure cases 13/15 with F13 and F14 as documented gaps; dev loop `stop_reason=done`, 20/20; worked example exit 0; packet check exit 0 (153 links, no open writing places). Output: [evidence/raw/13-clean-clone-run-2.txt](evidence/raw/13-clean-clone-run-2.txt). Like Run 1, this is a clean-clone run, not a stranger test.
 
-**Found by reading the code, not by this run.** The once-only guard in `optc/evaluate.py` looks only for
+**Found by reading the code, not by either run.** The once-only guard in `optc/evaluate.py` looks only for
 `out/eval/heldout-ledger.jsonl`. `out/` is not committed, so a fresh clone starts without that file, and the
-guard would not refuse a held-out run there on that ground. This run did not try a held-out run, so that is
+guard would not refuse a held-out run there on that ground. Neither clean-clone run attempted a held-out evaluation, so that is
 read from the code, not observed.
 
 The committed [evidence/raw/heldout-ledger.jsonl](evidence/raw/heldout-ledger.jsonl) is a record of the one
@@ -43,13 +43,14 @@ This is the weakness in audit finding 4 (the ledger lives in deletable `out/`).
 
 ### What this run was, and what it was not
 
-*Drafted by Claude at my request from the files named below.*
+_Drafted by Claude at my request from the files named below._
 
 **This was a clean-clone run, not a stranger usability test.** No one outside the project has run or
 read this README. Everything below comes from the README, `scripts/clean_clone_check.sh` and its saved
 output ([evidence/raw/12-clean-clone-run.txt](evidence/raw/12-clean-clone-run.txt)).
 
 **Who did what.**
+
 - Claude wrote `scripts/clean_clone_check.sh`, started it on my machine at 2026-12-20T23:44:56Z, saved
   its output to the evidence folder and committed it (`2677e108`).
 - I asked for the run and authorized the push it cloned from (`e5d8b519`).

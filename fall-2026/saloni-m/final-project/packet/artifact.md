@@ -15,7 +15,7 @@ key. Exact commands, the toolchain and what ran: [README](../README.md).
 | permission policy, in code | `optc/policy.py` + `config/policy.json` | `TestPolicy` (7 tests); F10–F12 |
 | memory / state | `optc/memory.py` (dated evidence, reused only if ≤ 2 days old); `out/decisions.jsonl` (gate history) | `TestMemory` |
 | stop condition that is not "the model said so" | there is no model at run time; every stop is one of the six above | `TestLoop` |
-| human gate bound to what was seen | `optc/gate.py` (fingerprint = SHA-256 of the rendered report) | `TestGate` (9 tests); [gates](gates.md) |
+| human gate bound to what was seen | `optc/gate.py` (fingerprint = SHA-256 of the rendered report) | `TestGate` (12 tests); [gates](gates.md) |
 | independent check | `optc/check.py` (does not import the rules) | `TestIndependentCheck`; the controlled failure |
 | evaluation that can say no | `optc/evaluate.py` + `eval/` | [evidence §2–4](evidence.md) |
 
