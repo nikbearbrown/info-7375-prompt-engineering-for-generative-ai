@@ -7,6 +7,12 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const args = process.argv.slice(2);
+// Round 9 N6: a misspelled option (e.g. --freze) is an error, not silently ignored.
+for (const a of args)
+  if (a.startsWith('--') && a !== '--freeze') {
+    console.log(`error: unknown option ${a} (known: --freeze)`);
+    process.exit(1);
+  }
 const dir = args.find((a) => !a.startsWith('--')) ?? 'fixtures/heldout2';
 const freeze = args.includes('--freeze');
 const OUTCOMES = [
@@ -45,6 +51,14 @@ if (mailbox) {
     const at = str(m?.id) ? m.id : `#${i + 1}`;
     if (!str(m?.id)) err(`${at}: id missing`);
     else if (ids.has(m.id)) err(`${at}: duplicate id`);
+    // Round 9 N6: the same id rules as the CLI's loadMailbox (src/cli.ts), so a set that passes
+    // here can also be run.
+    else if (!/^[A-Za-z0-9][A-Za-z0-9_-]*$/.test(m.id) || m.id.length > 100)
+      err(
+        `${JSON.stringify(m.id)}: id must be letters, digits, _ or - only, at most 100 characters`,
+      );
+    else if ([...ids].some((x) => x.toLowerCase() === m.id.toLowerCase()))
+      err(`${m.id}: id differs from another id only in upper/lower case`);
     else ids.add(m.id);
     for (const f of ['threadId', 'subject', 'body', 'receivedAt'])
       if (!str(m?.[f])) err(`${at}: ${f} missing or empty`);

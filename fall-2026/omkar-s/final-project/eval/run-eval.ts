@@ -48,7 +48,15 @@ for (let i = 0; i < args.length; i++) {
     console.error(`error: unknown option ${a} (known: ${KNOWN.map((k) => '--' + k).join(' ')})`);
     process.exit(1);
   }
-  if (a !== '--live') i++;
+  if (a !== '--live') {
+    // Round 9 N5a: an option that needs a value no longer silently takes nothing (or the next option).
+    const v = args[i + 1];
+    if (v === undefined || v.startsWith('--')) {
+      console.error(`error: ${a} needs a value`);
+      process.exit(1);
+    }
+    i++;
+  }
 }
 const set = opt('set') ?? 'dev';
 const dir = join('fixtures', set);
@@ -59,6 +67,13 @@ if (!/^[a-z0-9-]+$/.test(set) || !existsSync(join(dir, 'mailbox.json'))) {
 }
 
 if (set.startsWith('heldout')) {
+  // Round 9 N5b: a held-out set that was never frozen is refused in one line, not a stack trace.
+  if (!existsSync(join(dir, 'SHA256SUMS'))) {
+    console.error(
+      `error: held-out set "${set}" is not frozen (no SHA256SUMS) — refusing to evaluate`,
+    );
+    process.exit(1);
+  }
   // Refuse to evaluate if the frozen held-out files changed since their hashes were committed.
   for (const line of readFileSync(join(dir, 'SHA256SUMS'), 'utf8').trim().split('\n')) {
     const [hash, file] = line.split(/\s+/);
@@ -89,7 +104,11 @@ const model = live
   : new ScriptedModel('normal');
 const startedAt = new Date().toISOString();
 const runs = [];
-for (let i = 1; i <= 10; i++) {
+// Round 9 N5c: resume while each run makes progress (a fixed 10 runs could leave long emails
+// unprocessed without a word); stop and say so if a run makes none or 100 runs are not enough.
+const MAX_RUNS = 100;
+for (let i = 1; i <= MAX_RUNS; i++) {
+  const before = Object.keys(state.processed).length;
   const r = runAgent({
     mailbox,
     state,
@@ -107,6 +126,12 @@ for (let i = 1; i <= 10; i++) {
   });
   // Resume only after a budget stop, as a user would (round 7 W2: token_budget too, not only steps).
   if (r.stopReason !== 'step_budget' && r.stopReason !== 'token_budget') break;
+  if (Object.keys(state.processed).length === before || i === MAX_RUNS) {
+    console.error(
+      `warning: stopped resuming after run ${i} (${r.stopReason}${Object.keys(state.processed).length === before ? ', no progress' : `, ${MAX_RUNS} runs`}); unprocessed messages are scored as failures`,
+    );
+    break;
+  }
 }
 
 const rows = cases.map((c) => {

@@ -87,7 +87,7 @@ function onlyOptions(args: string[], known: string[]): void {
     if (!a.startsWith('--')) continue;
     const name = a.slice(2);
     if (!known.includes(name))
-      fail(`unknown option ${visible(a)} (known: ${known.map((k) => '--' + k).join(' ')})`);
+      fail(`unknown option ${oneLine(a)} (known: ${known.map((k) => '--' + k).join(' ')})`);
     if (VALUED.includes(name)) i++; // skip its value, which may itself start with --
   }
 }
@@ -151,12 +151,12 @@ function loadMailbox(arg: string | undefined): Mailbox {
   const seen = new Set<string>();
   for (const { id } of data.messages) {
     if (!/^[A-Za-z0-9][A-Za-z0-9_-]*$/.test(id))
-      fail(`${file}: message id "${visible(id)}" must be letters, digits, _ or - only`);
+      fail(`${file}: message id "${oneLine(id)}" must be letters, digits, _ or - only`);
     // Deep pass V4b: a very long id made `gate send` crash (file name too long).
     if (id.length > 100)
-      fail(`${file}: message id "${visible(id.slice(0, 20))}…" must be at most 100 characters`);
+      fail(`${file}: message id "${oneLine(id.slice(0, 20))}…" must be at most 100 characters`);
     if (seen.has(id.toLowerCase()))
-      fail(`${file}: message id "${visible(id)}" differs from another id only in upper/lower case`);
+      fail(`${file}: message id "${oneLine(id)}" differs from another id only in upper/lower case`);
     seen.add(id.toLowerCase());
   }
   return data;
@@ -208,6 +208,12 @@ function visible(text: string): string {
   });
 }
 
+/** Round 9 N1: a one-line field (id, To, Cc, subject) shows line breaks and tabs as codes too, so
+ * it cannot print lines that look like the gate's own (a fake "SHA-256:" or list row). */
+function oneLine(text: string): string {
+  return visible(text).replace(/\n/g, '\\n').replace(/\t/g, '\\t');
+}
+
 /** Independent review R4: one command at a time may change state/. */
 function lockState(): void {
   const r = acquireLock(dirname(STATE_PATH));
@@ -223,11 +229,11 @@ function showItem(item: PendingItem, now: Date): void {
   const p = item.payload;
   const expired = isDeferralExpired(item, now) ? ' (deferral EXPIRED - needs a new decision)' : '';
   console.log('─'.repeat(72));
-  console.log(`Item:     ${visible(item.id)}   status: ${item.status}${expired}`);
-  console.log(`Message:  ${visible(p.messageId)}`);
-  console.log(`To:       ${visible(p.to.join(', '))}`);
-  console.log(`Cc:       ${p.cc.length ? visible(p.cc.join(', ')) : '(none)'}`);
-  console.log(`Subject:  ${visible(p.subject)}`);
+  console.log(`Item:     ${oneLine(item.id)}   status: ${item.status}${expired}`);
+  console.log(`Message:  ${oneLine(p.messageId)}`);
+  console.log(`To:       ${oneLine(p.to.join(', '))}`);
+  console.log(`Cc:       ${p.cc.length ? oneLine(p.cc.join(', ')) : '(none)'}`);
+  console.log(`Subject:  ${oneLine(p.subject)}`);
   console.log('Body:');
   console.log(visible(p.body).replace(/^/gm, '  | '));
   console.log(`SHA-256:  ${hashPayload(p)}`);
@@ -237,7 +243,7 @@ function showItem(item: PendingItem, now: Date): void {
 function reconLine(r: ReconciliationReport): string {
   const c = r.consistent
     ? 'consistent: OK'
-    : `consistent: FAILED (unaccounted: ${visible(r.unaccounted.join(', ')) || '-'}; outbox without approval: ${visible(r.outboxWithoutApproval.join(', ')) || '-'}; sent without outbox file: ${visible(r.sentWithoutOutbox.join(', ')) || '-'})`;
+    : `consistent: FAILED (unaccounted: ${oneLine(r.unaccounted.join(', ')) || '-'}; outbox without approval: ${oneLine(r.outboxWithoutApproval.join(', ')) || '-'}; sent without outbox file: ${oneLine(r.sentWithoutOutbox.join(', ')) || '-'})`;
   const n = r.neverProcessed.map(visible);
   const shown = n.slice(0, 5).join(', ') + (n.length > 5 ? ', …' : '');
   const k = r.complete
@@ -315,7 +321,7 @@ async function cmdRun(args: string[]) {
   if (quarantinedNow.length)
     console.log(
       `QUARANTINED in this run (a person must handle these): ${quarantinedNow
-        .map(([id, rec]) => `${visible(id)} (${rec.reason})`)
+        .map(([id, rec]) => `${oneLine(id)} (${rec.reason})`)
         .join(', ')}`,
     );
   console.log(
@@ -349,14 +355,14 @@ async function cmdGate(args: string[]) {
   const now = new Date();
   const item = id ? state.pending.find((p) => p.id === id) : undefined;
   const need = () =>
-    item ?? fail(`unknown item ${id === undefined ? '(none given)' : visible(id)}`);
+    item ?? fail(`unknown item ${id === undefined ? '(none given)' : oneLine(id)}`);
 
   switch (sub) {
     case 'list':
       for (const p of state.pending) {
         console.log(
           // End-to-end finding E5: the list shows control characters visibly too, like `show`.
-          `${visible(p.id).padEnd(8)} ${p.status.padEnd(9)} to=${visible(p.payload.to.join(','))} cc=${visible(p.payload.cc.join(',')) || '-'}  "${visible(p.payload.subject)}"`,
+          `${oneLine(p.id).padEnd(8)} ${p.status.padEnd(9)} to=${oneLine(p.payload.to.join(','))} cc=${oneLine(p.payload.cc.join(',')) || '-'}  "${oneLine(p.payload.subject)}"`,
         );
       }
       if (!state.pending.length) console.log('(no drafts)');

@@ -333,6 +333,10 @@ three audit predictions before any review; run the held-out evaluation once.
   in order on a fresh clone (`evidence/32`); his raw output is in `evidence/33-stranger-run`. A seventh
   round of review then found two more bugs (extra draft fields reaching `outbox/`, the eval not resuming
   after a token-budget stop), fixed test first (`evidence/34`).
+- (Fact added by Claude, 2026-12-20.) On my request for one more round, a ninth round found six more
+  small bugs (N1–N6: fake lines at the gate through a line break in a subject, two reconcile gaps, eval
+  option gaps, the held-out validator's id rules), fixed test first (`evidence/36`, `evidence/37`):
+  199 tests pass. Its claims check also fixed eight stale sentences in Claude's text.
 
 - Me: 2026-12-20: Skipped held-out set 2. Between getting the audit packet cleaned up, fixing the tests, and fitting in the stranger run, I'd rather just leave it out than throw together a rushed second mailbox.
 - Me: Honestly, the stranger run went better than I expected. Even with his Claude Code driving the commands, everything held up for someone walking in cold—the only snags were README order things (npm run clean before F1, mkdir -p state before STOP).

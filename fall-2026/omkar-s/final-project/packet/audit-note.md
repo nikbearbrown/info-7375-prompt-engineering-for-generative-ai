@@ -202,7 +202,10 @@ Each round of fixes was followed by a full pass on a fresh clone of the fixed co
 [31g](../evidence/31g-deep-pass-e2e-round4.txt), [31i](../evidence/31i-deep-pass-e2e-round5.txt), [31k](../evidence/31k-deep-pass-e2e-round6.txt)); the sixth behaved as documented:
 181 tests pass, dev evaluation 20/20. After the stranger run, a seventh round found W1 and W2 (below);
 after their fixes a full pass on a fresh clone behaved as documented: 184 tests pass, dev evaluation
-20/20 ([evidence/35](../evidence/35-e2e-round8.txt)). Held-out set 1 was not re-run.
+20/20 ([evidence/35](../evidence/35-e2e-round8.txt)). On the student's request for one more round, a
+ninth round (full pass, separate code reviewer, separate claims check) found N1–N6 (below; tests
+before the fix: [evidence/36](../evidence/36-round9-tests-fail-before-fix.txt)); after the fixes 199 tests pass, dev evaluation 20/20, and a full pass on a
+fresh clone behaved as documented ([evidence/37](../evidence/37-e2e-round10.txt)). Held-out set 1 was not re-run.
 
 | # | Severity (Claude's) | Problem | Claude's action |
 |---|---|---|---|
@@ -214,6 +217,12 @@ after their fixes a full pass on a fresh clone behaved as documented: 184 tests 
 | V7b | low | `--output-not-terminal` was silently accepted by gate subcommands where it does nothing | **Fixed:** refused outside `gate review` |
 | W1 | med | Round 7 (after the stranger run): extra fields in a draft's payload (e.g. `"bcc"`), not shown, not hashed and not policy-checked, were still written to `outbox/`, and reconcile called it consistent; needs write access to `state/state.json` | **Fixed:** only the five fields the approver sees and the hash covers are written; reconcile rejects an outbox file with any other payload field (tests fail before: [evidence/34](../evidence/34-round7-tests-fail-before-fix.txt); pass after, full pass: [evidence/35](../evidence/35-e2e-round8.txt)) |
 | W2 | low | The eval stopped after a `token_budget` stop instead of resuming as a user would, scoring unfinished messages as failures (the dev set never hits this) | **Fixed:** the eval resumes after either budget stop (same evidence as W1) |
+| N1 | low | Round 9: a line break in a one-line field (subject, To, Cc) printed fake lines at the gate, such as a fake `SHA-256:` line or a fake list row (approving with the fake hash still failed) | **Fixed:** one-line fields show line breaks and tabs as `\n` / `\t` in `gate list`, `show` and `review`, and in error lines ([evidence/36](../evidence/36-round9-tests-fail-before-fix.txt)) |
+| N2 | low | `reconcile` (and the end of every run) crashed with a stack trace on an outbox file holding `null`, or an outbox that is a file | **Fixed:** reported as an outbox file without approval |
+| N3 | low | Reconcile ignored the outbox file's top-level fields (a top-level `"to"`, a changed `approvedBy`, `payloadHash` or `messageId` passed); needs write access to `outbox/` | **Fixed:** the record must have exactly the fields `sendReply` writes, matching the approval |
+| N4 | low | `--max-steps 2` is accepted but quarantines thread replies, which need 3 steps (read, read the thread, act) | **Acknowledged:** a small step budget is meant to stop long work; the tests use 2 on purpose. The default is 20 |
+| N5 | low | Eval: `--set` / `--out` without a value were ignored; an unfrozen `heldout*` set crashed with a stack trace; a fixed cap of 10 runs could leave long emails unprocessed without a warning | **Fixed:** "needs a value" and "not frozen" errors; the eval resumes while runs make progress and warns when it stops early |
+| N6 | low | The held-out validator accepted ids the CLI refuses, and ignored a misspelled option | **Fixed:** same id rules as the CLI; unknown options are errors |
 | V2 | med | Three model errors in a row on one message stopped every later run on that same message | **Fixed:** that message is quarantined `model_errors`; the run still stops with `error_limit`, and the next run moves on |
 | V4 | med | Ids like `msg.01`, or `m01` next to `M01`, loaded and could be approved but never sent | **Fixed:** refused when the mailbox is loaded (letters, digits, `_` or `-`; no two that differ only in case) |
 | V4b | low | An id of a few hundred characters loaded, and `gate send` then crashed (file name too long) | **Fixed:** ids over 100 characters are refused at load; `sendReply` refuses item ids over 120 (`bad_item_id`) |
