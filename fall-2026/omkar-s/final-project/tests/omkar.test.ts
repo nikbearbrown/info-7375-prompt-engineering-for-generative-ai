@@ -1,4 +1,4 @@
-// Two tests written by Omkar Salian (gate Revision 3, #3).
+// Tests written by Omkar Salian (gate Revision 3, #3); the third was added on 2026-12-20.
 // Claude set up this empty file and the imports only; the test ideas and code below are mine.
 //
 // Test 1 — a meaningful success OUTSIDE the demo path (not d01 approve → send).
@@ -80,6 +80,36 @@ describe('Omkar — my own tests', () => {
 
     const res = sendReply(state, item.id, { outboxDir: dir.outbox, now: hoursLater(1) });
     expect(res).toEqual({ ok: false, refusal: 'stale_approval' });
+    expect(outboxFiles(dir.outbox)).toHaveLength(0);
+  });
+
+  it('rejects sending a draft with an outside cc address', () => {
+    const dir = tmp();
+    const mailbox = devSubset('d01');
+    const email = mailbox.messages[0];
+    if (!email) throw new Error('expected d01 message in devSubset');
+    const state = newState(mailbox);
+
+    const payload = {
+      messageId: email.id,
+      to: [email.from.email],
+      cc: ['external-leak@outside.example'],
+      subject: `Re: ${email.subject}`,
+      body: 'Checking cc isolation.',
+    };
+    const item = {
+      id: 'p-cc-outside',
+      messageId: email.id,
+      payload,
+      payloadHash: hashPayload(payload),
+      status: 'pending' as const,
+    };
+    state.pending.push(item);
+
+    approve(state, item.id, 'omkar', item.payloadHash, T0);
+    const res = sendReply(state, item.id, { outboxDir: dir.outbox, now: hoursLater(1) });
+
+    expect(res.ok).toBe(false);
     expect(outboxFiles(dir.outbox)).toHaveLength(0);
   });
 });

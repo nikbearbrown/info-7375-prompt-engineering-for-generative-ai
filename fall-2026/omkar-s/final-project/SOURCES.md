@@ -22,7 +22,8 @@ wrote it.)
 - The lines starting with `Me:` in `FRICTIONAL.md`.
 - My two tests in `tests/omkar.test.ts` (no AI tool wrote them; Claude ran each draft and explained
   the type errors and the real function signatures, and checked that each test fails when the code
-  it guards is broken, `evidence/30`).
+  it guards is broken, `evidence/30`). A third test (outside cc refused), added on 2026-12-20; Claude
+  ran it (`evidence/47`) but did not mutation-check it.
 
 ## What Claude contributed
 - 2026-12-18 — Claude Code (model: Claude Opus 5.5): summarized the assignment and course
