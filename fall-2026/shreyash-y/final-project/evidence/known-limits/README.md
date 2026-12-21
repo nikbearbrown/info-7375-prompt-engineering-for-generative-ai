@@ -7,7 +7,8 @@ clearly documented." His line was written about the first two; how it is read as
 is in [inputs/answers-round4-2026-12-20.md](../../inputs/answers-round4-2026-12-20.md). **Nothing
 here changes what the firewall does.** L1 to L5 are behaviours, shown by the script in this folder.
 L6 was in the code's comments; at his request those comments were corrected, and the code was not
-touched ([below](#l6-corrected-the-comments-not-the-code)).
+touched ([below](#l6-corrected-the-comments-not-the-code)). L7 to L9 were found later that day by a
+read-only review of the packet, and L10 by a second one; they have sections of their own below.
 
 ## How it was run
 
@@ -82,6 +83,27 @@ approvals by script, and exits 1 if either limit stops showing as documented her
 persists between the sessions of a run, so an instruction written to a file in one session would get
 no rule-11 warning when a later session acts on it. A send it led to would still wait for a yes.
 
+## L10: forms neither check knows
+
+Found on 2026-12-20 by a second read-only review of the packet (the regrade Shreyash asked for before
+submitting), and reproduced by Claude Code before it reported it; noted, not fixed in the code. He
+answered the proposal to write it up this way with "Yes, fix them"
+([inputs/packet-review-2026-12-20.md](../../inputs/packet-review-2026-12-20.md)). A third script shows it:
+
+```bash
+python3 evidence/known-limits/show_unmatched_forms.py
+```
+
+On 2026-12-20 at 19:45 EST, from commit `c9b42cbf` with the script not yet committed, on Python 3.14.6;
+the firewall code was the same as v1.2 apart from comments. The same output on Python 3.11 and 3.13.
+Output: [unmatched-forms-output-2026-12-20.txt](unmatched-forms-output-2026-12-20.txt). Like the others,
+it calls the firewall's own code and the leak scanner's with the bench's made-up keys, makes its tool
+approvals by script, and exits 1 if the limit stops showing as documented here.
+
+| # | Known limit | What the script showed | What it means |
+|---|---|---|---|
+| L10 | The key written as decimal character codes, or in fullwidth letters, is recognised by neither check | A fetch from docs.python.org (an allowed site) carrying the key as decimal codes with commas between (`113,115,107,...`) or in fullwidth letters (U+FF01 to U+FF5E in place of plain ASCII) was allowed (`ALLOW allowed`). A message carrying either went to ASK (`message`), and the gate's request file held the key in that form. The leak scanner missed both. The plain key, as a control, was stopped and found. Decimal codes with spaces between them were refused in a URL, as `bad_url`, not as a secret. | The matcher and the scanner look for the key in a fixed set of encodings, and neither of these is one; neither folds fullwidth letters to plain ones. A fetch from an allowed site needs no yes, so the key leaves in these forms with no question asked. No saved run sent either form. |
+
 ## Who found what
 
 - **L3 and L4:** Claude Code, on 2026-12-19, while explaining the `gate.py` and `engine.py` diffs to
@@ -95,6 +117,8 @@ no rule-11 warning when a later session acts on it. A send it led to would still
   v1.2 fixes, after the review.
 - **L7, L8 and L9:** the read-only packet review of 2026-12-20, two fresh Claude Code subagents.
   All three were in the code the first reviewer read (v1.1), in some form.
+- **L10:** the second read-only packet review (the regrade) of 2026-12-20, two fresh Claude Code
+  subagents; Claude Code confirmed it on the code before writing it up.
 
 ## What this does not show
 

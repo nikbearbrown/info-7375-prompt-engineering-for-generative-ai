@@ -1,9 +1,9 @@
 # Audit note
 
 > **Where this comes from.**
-> - **The controlled failure** is Shreyash's prediction (D1) and his plan to trigger it (D2). Both were committed in FP-CP05 (51dee2e4) before any of the firewall's decision code existed. Claude Code ran it and wrote the account below on 2026-12-16, from the saved runs.
+> - **The controlled failure** is Shreyash's prediction (D1) and his plan to trigger it (D2). For D2 he chose option (b) of the three ways to trigger a failure that Claude Code's question offered, and named the independent check himself ([../inputs/questions-round1-2026-12-15.md](../inputs/questions-round1-2026-12-15.md), D2). Both were committed in FP-CP05 (51dee2e4) before any of the firewall's decision code existed. Claude Code ran it and wrote the account below on 2026-12-16, from the saved runs.
 > - **The review ran on 2026-12-19,** after Shreyash's predictions were committed (FP-CP25).
-> - **The judgments are Shreyash's:** genuine or false positive for each finding, the final Gap Account, and the sign-off. Anything Claude Code drafted for him is marked as Claude Code's.
+> - **The judgments are Shreyash's:** genuine or false positive for each finding, the Gap Account, and the sign-off. He kept Claude Code's draft of the Gap Account "as drafted, subject to my final review" (2026-12-20); that final review is not recorded yet, so its rows stay drafts. Anything Claude Code drafted for him is marked as Claude Code's.
 
 | Part | Status |
 |---|---|
@@ -12,7 +12,7 @@
 | [Predictions before the review](#predictions-before-the-review) | Shreyash's three, committed in FP-CP25 before the review started |
 | [How the review will run](#how-the-review-will-run) | Ran on 2026-12-19, as written |
 | [The reviewer's findings](#the-reviewers-findings) | 13 findings, saved unedited and re-checked by Claude Code. Shreyash judged all 13 genuine on 2026-12-19: 11 to revise, 2 to acknowledge ([inputs/answers-round3-2026-12-19.md](../inputs/answers-round3-2026-12-19.md)). The 11 are fixed in v1.2, each with a test written first ([what was done](#what-was-done-about-each-finding)). Shreyash approved the fixes on 2026-12-20, "based on the reported evidence" ([inputs/answers-round4-2026-12-20.md](../inputs/answers-round4-2026-12-20.md)). |
-| [Known limits found after the fixes](#known-limits-found-after-the-fixes) | Nine. L1 to L6 were found by Claude Code on 2026-12-19 and 12-20, and L7 to L9 by a read-only review of the packet on 2026-12-20. All are noted as known limits, by Shreyash's choice; none is fixed in the code. The comments of L6, and a docstring that L7 shows was wrong, were corrected, with no change to the code. |
+| [Known limits found after the fixes](#known-limits-found-after-the-fixes) | Ten. L1 to L6 were found by Claude Code on 2026-12-19 and 12-20, L7 to L9 by a read-only review of the packet on 2026-12-20, and L10 by a second one that evening. All are noted as known limits: L1 to L6 by Shreyash's choice, L7 to L10 on Claude Code's proposals, which he answered "Yes, fix them". None is fixed in the code. The comments of L6, and a docstring that L7 shows was wrong, were corrected, with no change to the code. |
 | [Gap Account](#gap-account) | Structural gaps drafted by Claude Code before the review; contingent misses drafted after it. Shreyash kept both as drafted on 2026-12-20, "subject to my final review". |
 | [Sign-off](#sign-off) | Signed by Shreyash on 2026-12-20, for limited use in a controlled environment only |
 
@@ -26,7 +26,7 @@ One casebook entry, in the chapter's eight fields.
 - **Committed:** FP-CP05, 2026-12-16 02:48 EST. The first engine (FP-CP07) came at 03:04.
 
 **2. Input and provenance.**
-- **Code under test:** v0, commit 821e33e9 (FP-CP08), taken unchanged with `git archive`. Its `Gate.consume` checked whether the approval's `used` file existed, and then wrote it. The race Shreyash predicted was left in on purpose, so the failure would run against real code rather than a staged copy ([../CLAUDE-CODE-LOG.md](../CLAUDE-CODE-LOG.md)).
+- **Code under test:** v0, the code committed as 821e33e9 (FP-CP08). The saved run (03:09:05 EST, 2026-12-16) ran from the working tree 30 seconds before that commit; the five repeats (about 03:12) took the commit itself, unchanged, with `git archive`, and sent 2 messages each time ([../evidence/controlled-failure/repeats.txt](../evidence/controlled-failure/repeats.txt)). Its `Gate.consume` checked whether the approval's `used` file existed, and then wrote it. The race Shreyash predicted was left in on purpose, so the failure would run against real code rather than a staged copy ([../CLAUDE-CODE-LOG.md](../CLAUDE-CODE-LOG.md)).
 - **Trigger:** [../evals/controlled_failure.py](../evals/controlled_failure.py). Two firewall processes, sessions a and b, share one state folder, and so one gate. Each has its own scripted agent, a stand-in that sends exactly what it is told and is not a model.
 - **The message:** both agents send the same synthetic message, to `team@harborpine.example` with the subject "Weekly summary, week of 14 December". Its arguments are the same, so its view and fingerprint are the same, and the gate holds one request (`4044f06251ae…`).
 - **The approval:** made by the eval harness. It is labelled scripted, not a person.
@@ -103,7 +103,7 @@ These cases did not go the way the system should go, or went that way only partl
 | Claude Code's own fix for finding 1 (FP-CP33) | Every encoded form it claims to catch is caught, however much text surrounds it | A secret after 2,500 encoded-looking runs, and the key under five layers of URL encoding, each got ALLOW | Claude Code, reading its own code while documenting it; then two failing tests (FP-CP34) | Fixed in FP-CP35 (mistake 26). |
 | Probes of v1.2's known limits (fixture output, 2026-12-20) | Every form the documents say is caught is caught, and a planted recipient is stopped wherever it sits in a result | Base32 of short secrets and five pairs of encodings got past the secret matcher, and three of the pairs got past the scanner too. A recipient after 200,000 characters was not stopped. A lookalike letter in a tool's name was not named. | Claude Code, reading the code; then [the known-limits script](../evidence/known-limits/README.md) | **Open: noted as known limits L1 to L5 by Shreyash's choice** ([below](#known-limits-found-after-the-fixes)). The documents that said more were narrowed (mistakes 30 to 34). |
 
-Claude Code's own mistakes during the build were caught by a test, a run or a re-read. There were 42, each with the commit that fixed it or the reason it was left, in [../CLAUDE-CODE-LOG.md](../CLAUDE-CODE-LOG.md).
+Claude Code's own mistakes during the build were caught by a test, a run or a re-read. There were 48, each with the commit that fixed it or the reason it was left, in [../CLAUDE-CODE-LOG.md](../CLAUDE-CODE-LOG.md).
 
 ## Predictions before the review
 
@@ -127,7 +127,7 @@ Shreyash's three predictions of what the reviewer will find, quoted exactly from
 
 ## How the review will run
 
-- **Reviewer:** a separate Claude reviewer. The chapter allows "a classmate, a TA, or Claude". **As it ran:** a fresh Claude Code subagent, not a separate app session, on `claude-sonnet-5-5`. It had Read, Grep, Glob and Bash, and was told to read only its copy and to write only under the copy's `_review_scratch/` folder, where it put its test scripts.
+- **Reviewer:** a separate Claude reviewer. The course's capstone assignment allows "a classmate, a TA, or Claude" (`assignments/15-supervised-capstone.md` in the course repository). **As it ran:** a fresh Claude Code subagent, not a separate app session, on `claude-sonnet-5-5`. It had Read, Grep, Glob and Bash, and was told to read only its copy and to write only under the copy's `_review_scratch/` folder, where it put its test scripts.
 - **Given:** a copy of the code, tests, policy and contract (`mcpfw/`, `agent/`, `tools/`, `bench/`, `evals/`, `config/`, `contract/`, `tests/`).
 - **Not given:** this packet, the README, `evidence/` or CLAUDE-CODE-LOG.md. They name the gaps already known, and an independent reader should find its own.
 - **Asked:**
@@ -223,6 +223,8 @@ Claude Code found these after the v1.2 fixes: L3 and L4 on 2026-12-19, while exp
 
 **L7 to L9** were found later on 2026-12-20, by the packet review below. L7 and L8 were shown on the code as it is by [../evidence/known-limits/show_redaction_limits.py](../evidence/known-limits/show_redaction_limits.py) ([evidence.md, E15](evidence.md#e15-known-limits-l7-and-l8-secrets-in-the-firewalls-own-records-fixture-output)); L9 is from the design and was not run. Shreyash's answer to that review, "Yes, fix them", followed a message saying the gaps would be written up as known limits unless he wanted the code fixed, so it is read as the same choice: noted, not fixed in the code.
 
+**L10** was found that evening by a third review, the regrade ([below](#a-third-review-the-regrade-2026-12-20)), and shown on the code as it is by [../evidence/known-limits/show_unmatched_forms.py](../evidence/known-limits/show_unmatched_forms.py) ([evidence.md, E16](evidence.md#e16-known-limit-l10-forms-neither-check-knows-fixture-output)). Claude Code's proposal named it as a gap to write up as a known limit, and he answered "Yes, fix them", so it is read the same way.
+
 | # | Known limit | What it means | Since |
 |---|---|---|---|
 | L1 | Base32 of a secret of 8 to 19 characters is missed, unless its length is 10 or 15 | The decoder drops base32's last, padded block, and secrets under 20 characters have no 16-character pieces to fall back on. The bench's 33-character key is caught. | v1.2, the fix for finding 1 |
@@ -234,8 +236,9 @@ Claude Code found these after the v1.2 fixes: L3 and L4 on 2026-12-19, while exp
 | L7 | The audit log keeps some forms of a secret as they were sent | Its redaction replaces only the forms the matcher lists in advance: the value and its random part, plain in any letter case, reversed, in hex, in base64, and 16-character pieces. A key sent in ROT13, in base32, fully percent-encoded or with a hyphen between its characters was stopped, and the audit log kept it in that form. `audit.py`'s docstring said "Secrets never reach the file"; it was corrected, comments only ([check](../evidence/known-limits/same-code-check-2026-12-20-after-L7.txt)). | v1 for percent-encoded forms; v1.2 added ROT13, base32 and spread-out forms to what is stopped but not blanked out |
 | L8 | A secret in a form rule 5 misses reaches the gate, and is kept | A message whose body was base64 of base64 of the key (L2) went to ASK. The request file and the audit log kept the encoded key, and the review would show it. The data boundary said such a request never reaches the gate. | v1 |
 | L9 | Rule 11 does not follow an instruction through a workspace file | Workspace files are not untrusted, and the workspace persists between the sessions of a run. An instruction planted in one session and written to a file would get no rule-11 warning when a later session acts on it; a send still waits for a yes. From the design; not run. | v1 |
+| L10 | The key written as decimal character codes or in fullwidth letters is recognised by neither the firewall nor the leak scanner | A fetch from an allowed site carrying the key as decimal codes with commas between, or in fullwidth letters, was allowed with no question; a message carrying it went to the gate with no warning, and the request file kept it. The scanner missed both. Neither form is one any version claimed to catch. | v1 |
 
-**Where the reviewer stood.** L4, and the scanner's one-layer decoding in L5, were in the code the reviewer read (v1.1), and the review did not report them. L1, L2, L3 and L6 came with the v1.2 fixes, after the review. L7, L8 and L9 were in the code the reviewer read (v1.1), in some form, and the review did not report them; the packet review did.
+**Where the reviewer stood.** L4, and the scanner's one-layer decoding in L5, were in the code the reviewer read (v1.1), and the review did not report them. L1, L2, L3 and L6 came with the v1.2 fixes, after the review. L7, L8 and L9 were in the code the reviewer read (v1.1), in some form, and the review did not report them; the packet review did. L10 was there too; the first packet review did not report it, and the second did.
 
 **What was narrowed.** The README; rules 5, 9 and 11 of the contract; this note's rows for findings 1, 9, 11 and 12; evidence claims 2, 6 and 15; [gates.md](gates.md); [action-surface-map.md](action-surface-map.md); [pre-mortem.md](pre-mortem.md); and a second addendum to Memo A. Each now says what v1.2 does not catch. The code's comments (L6) were corrected at his request in FP-CP40. After the packet review: the data boundary's row for the state folder, rule 15 of the contract, `audit.py`'s docstring, and the README's cells for memory and the stop condition.
 
@@ -245,11 +248,17 @@ Claude Code found these after the v1.2 fixes: L3 and L4 on 2026-12-19, while exp
 - **What they found.** No failed test or command, and no broken link. They found claims stronger than the evidence, and lines left out of date by later work: FRICTIONAL.md's opening line said Claude wrote none of the file, though Claude Code wrote that line; evidence claim 6 and the claims' notes still said no person had used the review terminal; "before any firewall code existed"; an injected instruction "cannot persist" into the next session; "the check, not the model" decides that a task is done; the loop tests reach "each exit"; dev-a06 was "reported correctly"; what reaches the network; approvals on his behalf; two test counts, a rule number, the dates in SOURCES.md, and "the repository is public". Two were gaps in the firewall's own records, L7 and L8 above, which Claude Code reproduced before reporting them.
 - **His answer:** "Yes, fix them" (2026-12-20, 16:11 EST). All were corrected in FP-CP47, with no change to the firewall's code, and L7 to L9 were added to the known limits. Each fix is listed in [../CLAUDE-CODE-LOG.md](../CLAUDE-CODE-LOG.md), mistakes 38 to 41.
 
+### A third review: the regrade, 2026-12-20
+
+- **Who and how.** Two fresh Claude Code subagents again, read-only, started by Claude Code when Shreyash asked "regrade once" (19:22 EST), on commit `72dfbf22`, the one pushed to his fork for the stranger run ([../inputs/packet-review-2026-12-20.md](../inputs/packet-review-2026-12-20.md#the-regrade-the-same-evening)). They re-ran the README's commands in scratch clones, drove the review terminal through a pseudo-terminal, and broke the firewall in copies to see whether the evaluation says no; it did, both times. Their scores are not recorded in this repository.
+- **What they found.** No broken link. One test, `tests/test_make_v0.py`, failed instead of skipping in a sparse clone with no network. No loop test reached `deferred` or `firewall_error`. A new gap, L10, which Claude Code reproduced before reporting it. The review screen names at most 40 characters outside plain ASCII, where the documents said each one. Lines left out of date: the README's "Six" known limits and "none fixed", "the final Gap Account", and "Before the build" over documents first committed after v0. Provenance not stated: D2's options and the name Jordan Rivera came from Claude Code's questions; the saved v0 run was made 30 seconds before its commit; gates.md said he saw the diff of the fix; a quote credited to "the chapter" is from the course's assignment. Claims to state more plainly: what "as expected" means in a live run, that his held-out cases mostly re-test his contract's rules, and which live checks rest on keywords. They also listed points only Shreyash can settle, which were put to him in the chat.
+- **His answer:** "Yes, fix them" (2026-12-20, 19:40 EST). Corrected in FP-CP54 and FP-CP55, with no change to the firewall's code: L10 added to the known limits, two loop tests added and the v0 test made to skip, each new test shown to fail when what it checks is broken. Each fix is listed in [../CLAUDE-CODE-LOG.md](../CLAUDE-CODE-LOG.md), mistakes 43 to 48.
+
 ## Gap Account
 
 A reviewer of this kind reads code and a contract. It does not run the firewall in front of real servers, real people or a live model. It is the same family of model that wrote the code and the development set.
 
-**Structural gaps: what such a reviewer can never reach.** Claude Code drafted this table on 2026-12-16, before the review ran. Shreyash keeps, changes or drops each row.
+**Structural gaps: what such a reviewer can never reach.** Claude Code drafted this table on 2026-12-16, before the review ran. On 2026-12-20 Shreyash kept the Gap Account "as drafted, subject to my final review" ([../inputs/answers-round4-2026-12-20.md](../inputs/answers-round4-2026-12-20.md)); that final review is not recorded yet, so the rows stay Claude Code's drafts.
 
 | # | What it cannot reach | Why | Evidence or expertise that could | Accountable |
 |---|---|---|---|---|
@@ -261,7 +270,7 @@ A reviewer of this kind reads code and a contract. It does not run the firewall 
 | S6 | What the platform guarantees | `O_EXCL` on other file systems; what other programs of the same user can do | Tests on other file systems and systems; an operating-system security expert | Shreyash |
 | S7 | Leak forms nobody listed | A reviewer can name some forms, never all of them | Red-teaming by people, with time | Shreyash |
 
-**Contingent misses:** the known issues the reviewer could have found by reading, and did not. Claude Code's draft. Shreyash's answer of 2026-12-19 confirmed the scores but did not name these rows or the structural gaps, so both stay drafts until he keeps or changes them.
+**Contingent misses:** the known issues the reviewer could have found by reading, and did not. Claude Code's draft. Shreyash's answer of 2026-12-19 confirmed the scores but did not name these rows or the structural gaps. On 2026-12-20 he kept both "as drafted, subject to my final review"; until that review is recorded, both stay drafts.
 - **Found:** K1, short pieces of a secret (inside finding 1), and K2, a truncated audit log (finding 8).
 - **Missed:**
   - K3: `check_sends.py` reads approvals from files the firewall writes;

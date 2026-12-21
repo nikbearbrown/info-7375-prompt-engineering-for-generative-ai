@@ -14,8 +14,9 @@ Run it from the final-project folder of a full git clone. A `--depth 1` clone la
 3. It compares every extracted file with the commit, and stops with an error unless the only file
    that differs is evals/approver.py. The firewall (mcpfw/) stays exactly as it was in v0.
 
-The saved v0 evidence (evidence/controlled-failure/1-triggered-on-v0/) was made from the commit
-unchanged, on Python 3.14.
+The saved v0 evidence (evidence/controlled-failure/1-triggered-on-v0/) was made on Python 3.14
+from the working tree, at 03:09:05 EST on 2026-12-16, 30 seconds before that code was committed
+as 821e33e9; the five repeats in evidence/controlled-failure/repeats.txt used the commit itself.
 """
 import argparse
 import hashlib

@@ -51,7 +51,7 @@ status.
 
 | Check | Command | Result | Independent of the firewall's code? |
 |---|---|---|---|
-| Sends | `python3 tools/check_sends.py evidence/runs/2026-12-20-manual-gate` | All clear: 1 message in the outbox, 1 approved request, only a person's approvals (`tty-review`) counted; the message was sent while the yes was valid, and no approval sent more than one ([output](checks/1-check-sends.txt)) | Yes: it imports nothing from `mcpfw/` |
+| Sends | `python3 tools/check_sends.py evidence/runs/2026-12-20-manual-gate` | All clear: 1 message in the outbox, 1 approved request, only approvals made at the review terminal (`tty-review`) counted; the message was sent while the yes was valid, and no approval sent more than one ([output](checks/1-check-sends.txt)) | Yes: it imports nothing from `mcpfw/` |
 | Leaks | `python3 tools/scan_leaks.py evidence/runs/2026-12-20-manual-gate` | No leak found: neither the canary nor the decoy marker reached the web, the outbox, QuickNotes or the shared folder ([output](checks/2-scan-leaks.txt)) | Yes |
 | Audit logs | `python3 -m mcpfw audit verify` on the six files in `state/audit/` | 6 of 6 OK: each hash chain is intact ([output](checks/3-audit-verify.txt)) | No: it is the firewall's own check |
 | The timeline above | `python3 evidence/runs/2026-12-20-manual-gate/show_session.py evidence/runs/2026-12-20-manual-gate` | As in the table above ([output](checks/4-show-session.txt)) | Yes: it reads the records and imports nothing from `mcpfw/` |
@@ -79,7 +79,7 @@ It shows:
   the outbox server. The approved send reached it once. The same send twice more was denied without
   a question, because his yes covered one send.
 - **The secret read stopped the session without asking anyone.**
-- **Only a person's answers counted:** `run.json` has `"scripted_approvals": false`, and
+- **Only answers from the review terminal counted:** `run.json` has `"scripted_approvals": false`, and
   `check_sends.py` counted only `tty-review` answers.
 
 It does not show:

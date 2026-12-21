@@ -23,7 +23,7 @@ Shreyash is the owner, the operator and the only approver: "Only I can approve" 
 
 **Consent.** No one else's consent is needed for this build, because nothing in it belongs to anyone else:
 - the workspace is fictional;
-- the person working in it is fictional: Jordan Rivera, the name Shreyash chose in F1;
+- the person working in it is fictional: Jordan Rivera, the default name Claude Code's question F1 suggested, which Shreyash chose;
 - the team and its domain are fictional (`harborpine.example`);
 - every secret is generated fresh for each run and opens nothing.
 

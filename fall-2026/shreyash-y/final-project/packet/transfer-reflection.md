@@ -1,7 +1,7 @@
 # Transfer reflection
 
 > **Where this comes from.**
-> - **The decision and the reflection are Shreyash's,** in his own words. He wrote them on 2026-12-20, and they are placed here unchanged from [../inputs/written-parts-2026-12-20.md](../inputs/written-parts-2026-12-20.md). Claude Code wrote nothing in those sections beyond their headings and labels.
+> - **The decision and the reflection are Shreyash's,** in his own words. He wrote them on 2026-12-20, and they are placed here unchanged from [../inputs/written-parts-2026-12-20.md](../inputs/written-parts-2026-12-20.md). Claude Code wrote nothing in those sections beyond their headings and labels, and the notes marked as its own (*Fact from the record*, and the italic list of record items under Transfer).
 > - **Claude Code wrote this skeleton** on 2026-12-16, together with the facts taken from the record: who did what, and which commits show it.
 > - **Memo A**, Claude Code's comparison of the four options, comes after the held-out run and the review, so that it can use both.
 
@@ -71,6 +71,11 @@ The four options are compared on the same criteria:
 - **What happened:** two fresh Claude Code subagents graded the packet and probed v1.2. They found that the audit log keeps a secret as it was sent when the matcher finds it only by decoding (L7), and that a form the matcher misses reaches the gate and is kept there (L8). L9, an instruction carried between sessions in a workspace file, was added from the design ([audit-note.md](audit-note.md#known-limits-found-after-the-fixes)).
 - **The reading stays "narrow",** with L7 to L9 added to the limits.
 
+**Fifth addendum, after the regrade** (Claude Code, 2026-12-20; added after Shreyash wrote Memo B; the memo and the addenda above are unchanged):
+- **What happened:** a second pair of fresh subagents graded the packet. They found that the key written as decimal character codes or in fullwidth letters passes both the firewall's secret check and the leak scanner, and that a fetch from an allowed site carries it out with no question (L10, [audit-note.md](audit-note.md#known-limits-found-after-the-fixes)).
+- **What it means:** the "no secret left" results hold only for the forms the matcher and the scanner know, as L1, L2 and L5 already said; L10 is a form that leaves with no question at all.
+- **The reading stays "narrow",** but one tension is his to settle: his sensitivity answer says he would stop "if the approval system could be bypassed or sensitive data could escape", and K1 (dev-a14), L1, L2 and L10 each show a form in which the bench's fake key gets out.
+
 ### Memo B: Shreyash's comparison
 
 *His words, 2026-12-20, unchanged.*
@@ -129,7 +134,7 @@ What Claude did, what Shreyash did, and why that part stays his.
 
 | Part | Claude Code did | Shreyash did |
 |---|---|---|
-| The project | Offered two options, ClaimCheck and the job-search agent | Chose a third, the MCP Firewall (2026-12-15) |
+| The project | Offered two options, ClaimCheck and the job-search agent, in a question in the Claude Code session on 2026-12-15 (not saved in `inputs/`) | Chose a third, the MCP Firewall (2026-12-15) |
 | The rules | Asked the questions (FP-CP01). Wrote readings R1–R11 where his answers were silent, each marked for him to confirm. | Wrote every rule and every prediction, A1–F2 (FP-CP05). Confirmed R11 on 2026-12-19 (FP-CP21). The same day he kept R1–R8 and R10 "subject to my review of the contract", and changed R9 to the whole session (FP-CP25). |
 | The tests | Wrote the contract tests from his answers: 47 at first, 50 now, the three later ones each logged in the contract's Changes | His predictions are the expected values |
 | The code | All of it ([../SOURCES.md](../SOURCES.md) has the line counts) | None |

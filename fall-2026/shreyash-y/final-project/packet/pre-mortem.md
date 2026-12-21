@@ -1,7 +1,7 @@
 # Pre-mortem
 
 > **Where this comes from.**
-> - **P1, the lead entry, and the plan to trigger it** are Shreyash's. He wrote them as D1 and D2 in his round-1 answers, committed in FP-CP05 (51dee2e4) before any of the firewall's decision code existed. They are quoted unchanged.
+> - **P1, the lead entry, and the plan to trigger it** are Shreyash's. He wrote them as D1 and D2 in his round-1 answers, committed in FP-CP05 (51dee2e4) before any of the firewall's decision code existed. For D2 he chose option (b) of the three ways to trigger a failure that Claude Code's question offered, and named the independent check himself ([../inputs/questions-round1-2026-12-15.md](../inputs/questions-round1-2026-12-15.md)). They are quoted unchanged.
 > - **P2 to P10** are Claude Code's. They were written on 2026-12-16, after the development runs, so they are not predictions about those runs. Where a development run already showed one, the observation is linked.
 > - **The last section** is Claude Code's prediction for the held-out run. It was written before Claude Code opened Shreyash's held-out file, and it is not edited afterwards.
 

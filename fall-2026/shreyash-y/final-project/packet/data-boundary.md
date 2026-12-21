@@ -1,6 +1,6 @@
 # Data boundary
 
-> **Where this comes from.** The rule behind it is the assignment's own privacy rule: real data stays on the machine, and synthetic data and a fictional persona stand in for any person. Shreyash chose the persona (F1, Jordan Rivera). The secret, key and shared paths come from his B1 and B2 answers, as the contract states them.
+> **Where this comes from.** The rule behind it is the assignment's own privacy rule: real data stays on the machine, and synthetic data and a fictional persona stand in for any person. Shreyash chose the persona's name (F1, Jordan Rivera, the default Claude Code's question suggested). The secret, key and shared paths come from his B1 and B2 answers, as the contract states them.
 >
 > Claude Code wrote this inventory on 2026-12-16, after the build, by listing the repository and the run folders. Every label is the one the real situation earns, not the one most likely to pass.
 

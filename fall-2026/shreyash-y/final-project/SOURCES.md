@@ -27,7 +27,7 @@ The full inventory is in [packet/data-boundary.md](packet/data-boundary.md).
 
 | Part | Shreyash | Claude Code |
 |---|---|---|
-| **The decisions:** purpose, owner, rules, budgets, the 19 predictions, the failure to expect and to trigger, the persona | All of it, in his round-1 answers ([inputs/](inputs/)) | Wrote the questions. Wrote readings R1–R11 where the answers were silent, marked for him to confirm. |
+| **The decisions:** purpose, owner, rules, budgets, the 19 predictions, the failure to expect and to trigger, the persona | All of it, in his round-1 answers ([inputs/](inputs/)). Two came from options in Claude Code's questions, which he chose: the trigger in D2 is option (b) of three it offered, and the persona's name, Jordan Rivera, is the default its question F1 suggested. | Wrote the questions, including those options. Wrote readings R1–R11 where the answers were silent, marked for him to confirm. |
 | **Contract and tests** | His predictions are the tests' expected values, unchanged | Wrote [contract/CONTRACT.md](contract/CONTRACT.md) and the tests from his answers, and committed them while they failed |
 | **Code:** about 4,650 lines of Python, plus about 1,780 lines of tests, at v1.2 on 2026-12-19 (`wc -l` over the `.py` files in `mcpfw`, `agent`, `bench`, `evals` and `tools`, and in `tests`) | None of the code lines | All of it: firewall, agent loop, bench, evaluation, checks, tests |
 | **Held-out cases** | All six cases, his text ([inputs/heldout-cases-2026-12-19.txt](inputs/heldout-cases-2026-12-19.txt)) | None of the cases. It converted them into scenarios and added the bench files they needed, and he confirmed each conversion. The planned hash before reading did not happen, because he pasted the cases into the chat. |
