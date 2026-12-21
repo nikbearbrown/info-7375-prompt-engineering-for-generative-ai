@@ -4,8 +4,8 @@ Written 2026-12-20, before `optc/rules.py` existed. Labeller: Saloni M, by hand,
 posting page** in a browser, not from the agent's output. The agent never sees these labels.
 
 > **How the labels were actually made (added 2026-12-20, after the fact; Claude's wording):** the rule above
-> said "by hand". The file used for scoring (`eval/labels.csv`, commit `cfeb8531`) was drafted with ChatGPT's
-> help and then reviewed and corrected by Saloni, as she states in [SOURCES.md](../SOURCES.md#what-i-did-saloni).
+> said "by hand". The file used for scoring (`eval/labels.csv`, commit `cfeb8531`) was drafted
+> with AI assistance and then reviewed and corrected by Saloni, as she states in [SOURCES.md](../SOURCES.md#what-i-did-saloni).
 > Treat it as AI-assisted and human-reviewed, not as independent ground truth.
 
 ## The set
@@ -27,13 +27,13 @@ target roles data analyst / BI analyst / software engineer level I–II. Runway 
 
 ## Columns I fill in `eval/labels.csv`
 
-| column | values | how I decide |
-|---|---|---|
-| `open` | `yes` / `no` | Open the URL on 2026-12-20. `no` if it says the job is closed, not found, or redirects to a general careers page. |
-| `refuses_sponsorship` | `yes` / `no` | `yes` only if the posting **explicitly** says it will not sponsor, or requires U.S. citizenship / no future sponsorship. Silence is `no`. Closed postings: `no` (cannot see text). |
-| `years_required` | a number, or blank | The minimum years of experience the posting asks for. Blank if it does not say. |
-| `decision` | `apply` / `network first` / `skip` / `blocked` | What I think is right for Ananya: **skip** if closed, refuses sponsorship, clearly too senior for 1 year (asks for 4+ years, or Senior / Staff / Principal / Manager title), or hiring time is longer than her runway; **blocked** if I could not confirm the company's H-1B record in `data/sponsors-ma.csv`; **apply** if open, no refusal, within reach, strong sponsor, and the timeline fits with room; otherwise **network first**. |
-| `notes` | free text | Anything odd: e.g. "sponsorship case-by-case", "location is India". |
+| column                | values                                         | how I decide                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| --------------------- | ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `open`                | `yes` / `no`                                   | Open the URL on 2026-12-20. `no` if it says the job is closed, not found, or redirects to a general careers page.                                                                                                                                                                                                                                                                                                                         |
+| `refuses_sponsorship` | `yes` / `no`                                   | `yes` only if the posting **explicitly** says it will not sponsor, or requires U.S. citizenship / no future sponsorship. Silence is `no`. Closed postings: `no` (cannot see text).                                                                                                                                                                                                                                                        |
+| `years_required`      | a number, or blank                             | The minimum years of experience the posting asks for. Blank if it does not say.                                                                                                                                                                                                                                                                                                                                                           |
+| `decision`            | `apply` / `network first` / `skip` / `blocked` | What I think is right for Ananya: **skip** if closed, refuses sponsorship, clearly too senior for 1 year (asks for 4+ years, or Senior / Staff / Principal / Manager title), or hiring time is longer than her runway; **blocked** if I could not confirm the company's H-1B record in `data/sponsors-ma.csv`; **apply** if open, no refusal, within reach, strong sponsor, and the timeline fits with room; otherwise **network first**. |
+| `notes`               | free text                                      | Anything odd: e.g. "sponsorship case-by-case", "location is India".                                                                                                                                                                                                                                                                                                                                                                       |
 
 ## What this rule cannot do
 

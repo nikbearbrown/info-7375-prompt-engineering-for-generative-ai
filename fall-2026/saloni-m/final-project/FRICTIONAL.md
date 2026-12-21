@@ -30,7 +30,8 @@ The initial labels needed more scrutiny than I expected. I reviewed the CSV, che
 
 **Evidence:** `bb842fa2` (first labels file set aside, [eval/LABELS-V0-NOTE.md](eval/LABELS-V0-NOTE.md), its unused dev result
 [raw](evidence/raw/02-dev-evaluation-v0-labels-snapshot-derived.txt)); `cfeb8531` (reviewed and corrected labels,
-[eval/labels.csv](eval/labels.csv)); [packet/evidence.md §2](packet/evidence.md#2-labels). **Missing:** the ChatGPT draft as it was
+[eval/labels.csv](eval/labels.csv)); [packet/evidence.md §2](packet/evidence.md#2-labels). **Missing:** the AI-assisted draft as it was
+before my corrections is not committed, so my corrections cannot be shown as a diff.
 before my corrections is not committed, so my corrections cannot be shown as a diff.
 
 **Next step:** commit the uncorrected draft next to `eval/labels.csv` so the corrections are visible, and have a second
