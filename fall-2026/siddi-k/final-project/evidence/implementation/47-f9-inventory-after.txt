@@ -1,0 +1,22 @@
+# Review finding 9 AFTER: the inventory block written, CONTRACT.md update note, SOURCES.md completed
+# at: 2026-12-20 06:58:57 EST ; commit a5e7fe1f plus the uncommitted docs ; command: python -m unittest discover -s tests -p "test_contract_inventory.py" -v
+test_every_test_file_and_every_added_test_is_in_the_inventory (test_contract_inventory.TheContractInventoryMatchesTheTestFiles.test_every_test_file_and_every_added_test_is_in_the_inventory) ... ok
+test_the_83_contract_tests_from_before_implementation_are_counted_apart (test_contract_inventory.TheContractInventoryMatchesTheTestFiles.test_the_83_contract_tests_from_before_implementation_are_counted_apart) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.036s
+
+OK
+exit: 0
+
+# python tests/contract_inventory.py --check
+inventory matches the test files
+exit: 0
+
+# whole suite
+Ran 193 tests in 49.314s
+OK
+
+# python -m js5 links
+8 documents, 42 links, 0 not OK
+exit: 0

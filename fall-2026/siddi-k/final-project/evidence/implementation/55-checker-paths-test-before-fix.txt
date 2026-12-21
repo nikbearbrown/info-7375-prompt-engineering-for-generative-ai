@@ -1,0 +1,18 @@
+# The checker prints no home-folder path: run BEFORE the fix
+# at: 2026-12-20 07:08:43 EST ; commit 475eef89 plus this test ; command: python -m unittest discover -s tests -p "test_checker_prints_no_home_path.py" -v
+test_default_paths_are_printed_relative_to_the_project (test_checker_prints_no_home_path.TheCheckerPrintsNoHomeFolder.test_default_paths_are_printed_relative_to_the_project) ... FAIL
+
+======================================================================
+FAIL: test_default_paths_are_printed_relative_to_the_project (test_checker_prints_no_home_path.TheCheckerPrintsNoHomeFolder.test_default_paths_are_printed_relative_to_the_project)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_checker_prints_no_home_path.py", line 24, in test_default_paths_are_printed_relative_to_the_project
+    self.assertNotIn(spelling, text)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: 'C:\\Users\\<USER>' unexpectedly found in 'proposal file:            runs/2026-12-20T02-52-00Z/js5/proposal.json\napprovals:                C:\\Users\\<USER>\\Documents\\GitHub\\course\\fall-2026\\siddi-k\\final-project\\evidence\\approvals\\approvals.jsonl (1 records); snapshots: 1; allowed signers: C:\\Users\\<USER>\\Documents\\GitHub\\course\\fall-2026\\siddi-k\\final-project\\config\\allowed_signers\nproposal:                 run 2026-12-20T02-52-00Z, created 2026-12-20T02:54:34+00:00, real\nfingerprint stored in it: 7174258a4019e13815a8ad79c5f6db3f92aa5ea3aae1002d80afa7b5dd92bf75\nfingerprint recomputed:   f8764b622cfad43e21269d2ef5e5c0e70c98df94a19c120de5e846adcacdc749\nNO APPROVAL names this proposal (run 2026-12-20T02-52-00Z, created 2026-12-20T02:54:34+00:00): nothing authorizes it\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.007s
+
+FAILED (failures=1)
+exit: 1

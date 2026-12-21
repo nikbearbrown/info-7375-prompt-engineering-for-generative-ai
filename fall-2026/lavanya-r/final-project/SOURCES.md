@@ -10,6 +10,9 @@
 | Docker Desktop | 29.1.2 | runs the sandbox containers and the local index | Docker subscription terms (a tool on the build machine; nothing redistributed) |
 | Docker image `python:3.11-slim` | pip 24.0 inside | base of every container | Python under the PSF License, Debian packages under their own licenses; pulled from Docker Hub, not redistributed in this repo |
 | Claude Code CLI with model `claude-opus-5-5` | CLI 2.1.312 | lists README steps and judges failed steps at run time (`checker/claude_call.py`) | used under the university's Claude access |
+| Brutalist (course video tool) | commit 519fcbb | assembled the demo film; not part of the checker | course-provided; no license file in the copy used; not redistributed |
+| Kokoro voice model via `kokoro-onnx` | model v1.0, package 0.6.1 | generated voice reading Lavanya R's demo script | upstream license not checked here; not redistributed |
+| ffmpeg, Pillow, Manim | 9.0.1, 12.3.0, 0.20.1 | cut and framed the capture, drew the callouts and animated scenes | LGPL/GPL, HPND and MIT; tools on the build machine, not redistributed |
 | Course materials | INFO 7375, Fall 2026 | Chapter 15 packet structure; the final-project assignment | course repository |
 
 No third-party code is copied into this project.
@@ -31,7 +34,9 @@ Rules, cases and decisions are saved unchanged, with dates, in [`notes/`](notes/
 - every gate approval, typed in Lavanya R's own terminal (2026-12-15, 12-19, 12-20 ×2)
 - the packet sections in Lavanya R's own words (2026-12-20): the brief; the pre-mortem's residual-risk column; the retention commitments in the data boundary; the audit note's judgments, responses, predictions paragraph, Gap Account and sign-off; the transfer reflection, including the narrow decision and the driver's seat
 - the check of the Claude-drafted documents (action-surface map, artifact, evidence, gates, plan, this file) (2026-12-20)
-- **[Lavanya R adds]** FRICTIONAL.md entries, the README's two sections, STRANGER-RUN.md, the demo narration
+- FRICTIONAL.md's seven entries and the README's two sections (2026-12-20)
+- the demo: the narration script and the screen capture of the real demo run (2026-12-20)
+- STRANGER-RUN.md (2026-12-20)
 
 ## What Claude contributed (Claude Code, model Claude Opus 5.5, 2026-12-13 onward)
 
@@ -51,6 +56,7 @@ Rules, cases and decisions are saved unchanged, with dates, in [`notes/`](notes/
   plan and evidence, the FRICTIONAL facts table, the demo shot list, and the templates (headings and
   questions only) for the sections Lavanya R writes.
 - On 2026-12-20: checking each of Lavanya R's packet sections against the code and evidence and reporting mismatches; fixing facts in its own drafts (data boundary rows 3, 7, 8; evidence rows); adding evidence links and correcting two links in Lavanya R's sections; replacing pronouns it had wrongly used for Lavanya R in comments and notes.
+- The demo film's assembly (2026-12-20): the animated scenes (intro, October story, results, decision, outro), framing the capture segments with step labels and callouts, the SEEDED banner, the Brutalist beat sheet and its fact-check, and rendering. The narration text is Lavanya R's, unchanged except that file paths are spelled out for the voice.
 - The reviewer in the audit note was a separate Claude Code subagent (same model), given read-only access
   to this folder and not shown Lavanya R's predictions (2026-12-20).
 

@@ -1,0 +1,46 @@
+# Review finding 10a regression test, run BEFORE the fix (D22). Expected: the junk-file, .pub and sign tests fail; protected/unprotected pass.
+# when: 2026-12-20 04:21:42 Eastern Standard Time   commit before: 231f54e7
+# command: python -m unittest discover -s tests -p test_review_f10a_key_check.py -v
+# exit code: 1
+
+test_a_file_that_is_not_a_key_is_refused (test_review_f10a_key_check.OnlyARealPassphraseAnswerCounts.test_a_file_that_is_not_a_key_is_refused) ... FAIL
+test_a_protected_key_is_protected (test_review_f10a_key_check.OnlyARealPassphraseAnswerCounts.test_a_protected_key_is_protected) ... ok
+test_a_public_key_file_is_refused (test_review_f10a_key_check.OnlyARealPassphraseAnswerCounts.test_a_public_key_file_is_refused) ... FAIL
+test_an_unprotected_key_is_not (test_review_f10a_key_check.OnlyARealPassphraseAnswerCounts.test_an_unprotected_key_is_not) ... ok
+test_sign_with_a_key_it_cannot_judge_refuses_and_never_signs (test_review_f10a_key_check.SignRefusesWithAClearReason.test_sign_with_a_key_it_cannot_judge_refuses_and_never_signs) ... FAIL
+
+======================================================================
+FAIL: test_a_file_that_is_not_a_key_is_refused (test_review_f10a_key_check.OnlyARealPassphraseAnswerCounts.test_a_file_that_is_not_a_key_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f10a_key_check.py", line 50, in test_a_file_that_is_not_a_key_is_refused
+    with self.assertRaises(signing.SigningRefused):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: SigningRefused not raised
+
+======================================================================
+FAIL: test_a_public_key_file_is_refused (test_review_f10a_key_check.OnlyARealPassphraseAnswerCounts.test_a_public_key_file_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f10a_key_check.py", line 55, in test_a_public_key_file_is_refused
+    with self.assertRaises(signing.SigningRefused):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: SigningRefused not raised
+
+======================================================================
+FAIL: test_sign_with_a_key_it_cannot_judge_refuses_and_never_signs (test_review_f10a_key_check.SignRefusesWithAClearReason.test_sign_with_a_key_it_cannot_judge_refuses_and_never_signs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f10a_key_check.py", line 84, in test_sign_with_a_key_it_cannot_judge_refuses_and_never_signs
+    code = cli.main(["sign", "R", "approve", "--key", str(self.root / "junk-key")])
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\js5\__main__.py", line 226, in main
+    rec["signature"] = signing.sign(signing.payload(rec), a.key)
+                       ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f10a_key_check.py", line 81, in must_not_sign
+    raise AssertionError("sign() was called with a key whose protection could not be established")
+AssertionError: sign() was called with a key whose protection could not be established
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.898s
+
+FAILED (failures=3)

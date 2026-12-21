@@ -32,12 +32,12 @@ up in a tool's output rather than being hidden by an omission. **All ten now exi
 
 | # | Document | What it contains | Present |
 |---|---|---|---|
-| 1 | [brief.md](brief.md) | The problem, who it is for, and what counts as success — the statement the rest of the packet is held against. | yes (**§1 and §6 confirmed by Ashwin 2026-12-19**; his words are §6.1) |
+| 1 | [brief.md](brief.md) | The problem, who it is for, and what counts as success — the statement the rest of the packet is held against. | yes (**§1 and §6 confirmed by Ashwin 2026-12-19**, and **rewritten by him on 2026-12-20**; his words are §6.1) |
 | 2 | [data-boundary.md](data-boundary.md) | Every class of data the system reads and writes, where those bytes live, how each is labelled, and the fact that no code enforces those labels. | yes |
 | 3 | [action-surface-map.md](action-surface-map.md) | Everything the system can read, write or send, and the authority each needs — three read-only tools, a write surface confined to `evidence/` and `results/`, and the local and hosted model endpoints. | yes |
 | 4 | [plan.md](plan.md) | The plan of operation: the steps from a run folder to an authorised action, the evidence on each edge, every stop path, every refusal path, and where the plan has not been exercised. | yes |
 | 5 | [gates.md](gates.md) | The single human gate: `show` / `approve` / `release`, the three versions the fingerprint is taken over, the two 30-minute windows, and the gap the fingerprint does not cover. | yes |
-| 6 | [premortem.md](premortem.md) | The failure predicted before the code existed — a person approves one thing and the system runs another — and how it would be caught. The **prediction** predates the code by 62 days; **this document does not**, and §1 and §6 say which is which. | yes (**confirmed by Ashwin 2026-12-19**; his words are §6) |
+| 6 | [premortem.md](premortem.md) | The failure predicted before the code existed — a person approves one thing and the system runs another — and how it would be caught. The **prediction** predates the code by 62 days; **this document does not**, and §1 and §6 say which is which. | yes (**confirmed by Ashwin 2026-12-19**, with **§2 and §5 rewritten by him on 2026-12-20**; his words are §6) |
 | 7 | [evidence.md](evidence.md) | For each claim the project makes about itself: the command that demonstrates it and what that command actually printed on 2026-12-16, failures included. | yes |
 | 8 | [artifact.md](artifact.md) | The thing built and how to run it, with real pasted output — what works without an API key, what works without Docker, and a dated comparison of the initial checks with the later live run. | yes |
 | 9 | [audit-note.md](audit-note.md) | The adversarial read of this project: findings, Ashwin's ruling on each, the failed cases, and the Gap Account of what this kind of review could never reach — now seven gaps, not six. | yes (**complete**: six rulings and the Gap Account signed off 2026-12-19, §5) |
@@ -60,7 +60,7 @@ to make were made that day, each in a section of its own carrying his words:
 | # | Document | What was his to decide | Where his words are | Was |
 |---|---|---|---|---|
 | 1 | `brief.md` | §1 *The need* (framing) and §6 *What would make it inappropriate* (judgement) | §6.1, *Ashwin's confirmation, 2026-12-19* | R1 — **done** |
-| 6 | `premortem.md` | §2 *Why I expected this particular failure* and §5 *Predictions I got wrong*, both reconstructions until he confirmed them | §6, *Ashwin's confirmation, 2026-12-19* | R2 — **done** |
+| 6 | `premortem.md` | §2 *Why I expected this particular failure* and §5 *Predictions I got wrong*, retrospective summaries of R2 | §6, *Ashwin's confirmation, 2026-12-19* | R2 — **done** |
 | 9 | `audit-note.md` | §4, the Gap Account | §5, *Ashwin's sign-off on the Gap Account* — he accepted all six gaps and **added a seventh**, G7, on human identity and approval provenance | R3 — **done** |
 | 10 | `transfer-reflection.md` | §3 **ship / narrow / defer / stop**, plus §4 and §5 | §3, §4, §5 — decided **NARROW** | R4 — **done** |
 

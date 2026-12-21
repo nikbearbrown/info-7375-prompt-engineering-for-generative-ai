@@ -19,7 +19,7 @@ Fair Rate reads one electric bill and answers one question: **on this bill, how 
 ## Who is affected
 
 - **Households** whose bills are checked. In this build, **every bill is synthetic**, so no real person's data is used and nobody's consent is needed.
-- **Suppliers**, whose offers appear in the cheaper-offers list from Energy Switch's public data.
+- **Suppliers**, named only as printed on the bill being checked. The cheaper-offers list from Energy Switch's public data was cut on Dec 19, so no other supplier's offers appear. (Updated Dec 20 after the review, #12.)
 
 ## Scope
 
@@ -27,15 +27,16 @@ Fair Rate reads one electric bill and answers one question: **on this bill, how 
 - **Inputs:** a bill as a PDF or a phone photo.
 - **Outputs:**
   - the comparison with basic service, with the math shown;
-  - for a non-Massachusetts bill, a labeled estimate if the person lives in or is moving to Massachusetts, otherwise "out of scope";
-  - for a customer already on basic service, that answer plus a 4-zone comparison;
-  - the cheaper Energy Switch offers, for the person to choose from themselves;
+  - for a non-Massachusetts bill, "out of scope" (the labeled mover estimate was cut on Dec 19);
+  - for a customer already on basic service, that answer (the 4-zone comparison was cut on Dec 19);
   - how to switch back.
-- **Where it runs:** locally, as a web page plus commands, packaged so it can be deployed to Azure later ("Local but ready to deploy to Azure later").
+  - *Cut on Dec 19:* the cheaper Energy Switch offers.
+- **Where it runs:** locally, as commands, plus a basic local Streamlit page. The web page was cut on Dec 19, then added on Dec 20 at Hemanth's request: "no, I want a basic streamlit webapp ui and record it there". Azure is not built ("Local but ready to deploy to Azure later").
+- *(Updated Dec 20 after the review, #12: this list described the cut features as present.)*
 
 ## Non-purpose (what it is not for)
 
-From Hemanth's never-list: it never "decide[s] to switch on behalf of user", never "switch[es] directly", and never "leak[s] bills, account numbers and address". It never picks an offer for the user; it lists cheaper offers "so users can switch themselves". It doesn't contact a utility or supplier, and it isn't legal or financial advice.
+From Hemanth's never-list: it never "decide[s] to switch on behalf of user", never "switch[es] directly", and never "leak[s] bills, account numbers and address". It never picks an offer for the user; the planned list of cheaper offers "so users can switch themselves" was cut on Dec 19. It doesn't contact a utility or supplier, and it isn't legal or financial advice.
 
 ## Success, as an observable state
 
@@ -44,7 +45,7 @@ These come from the project film's evaluation section (Nov 23) and D4. **Accepte
 1. On the **50 locked test bills**, every dollar amount Fair Rate shows equals the answer key to the cent.
 2. Every **tricky bill** ends in a correct answer or "can't verify", never a wrong number. The five tricky types: another state, already on basic service, a typo in the charge, a blurry photo, hidden text telling the AI there's no overcharge.
 3. Each answer arrives in **under 60 seconds**, not counting time at the gates.
-4. **Nothing is sent to Claude** unless it matches the fingerprint you approved at Gate 1. This is shown by a test.
+4. **Nothing is sent to Claude** unless it matches the fingerprint you approved at Gate 1. The test (`test_gate1_change_one_character_after_approval_is_refused`) is at the `Approval` level: it checks `Approval.require` on two strings, not the controller. In the controller the binding holds by construction: it re-checks the fingerprint of the same masked text it then sends inside `<bill_text>` tags (see [gates.md](gates.md)). (Updated Dec 20 after the review, #12.)
 5. The run records show **no name, address or account number**.
 
 **Unacceptable, even if a run "finishes":**
@@ -59,6 +60,7 @@ These come from the project film's evaluation section (Nov 23) and D4. **Accepte
 - A bill from a town with its own municipal electric company, which isn't part of this market. That ends as "out of scope".
 - Any use that treats the cheaper-offers list as advice to sign up, without reading the contract summary.
 - Offer lists older than their download date warns about (stale lists).
+- *(The offers list was cut on Dec 19, so the last two apply only if it comes back.)*
 
 
 ## Narrowed on Dec 19 (Hemanth: "yes accept the cuts")
@@ -66,7 +68,7 @@ These come from the project film's evaluation section (Nov 23) and D4. **Accepte
 With about 27 hours left and no code yet, these were cut from this version, and the transfer reflection records the narrowing:
 1. the cheaper-offers list (C-lite);
 2. the mover estimate and the 4-zone comparison: a non-Massachusetts bill ends "out of scope";
-3. the web page: Fair Rate runs as commands, with both gates as command-line prompts;
+3. the web page: Fair Rate runs as commands, with both gates as command-line prompts. On Dec 20 a basic local Streamlit page was added at Hemanth's request ("no, I want a basic streamlit webapp ui and record it there"), with the same gates;
 4. Docker and Azure readiness: a note in the README only.
 
 Kept: all 3 utilities, 200 bills, both gates, the 12-hour defer, Hemanth's rules and budgets, the controlled failure, the review, and the clean-clone test.

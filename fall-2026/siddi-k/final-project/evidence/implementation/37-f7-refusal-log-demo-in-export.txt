@@ -1,0 +1,19 @@
+# Scratch export of 4923eb23 (outside the repository). The real proposal of run A, released without an approval,
+# to show the refusal reaching the refusal log. Run by Claude in this export only, so the project's real log is untouched.
+# at: 2026-12-20 06:41:11 EST
+
+$ python -m js5 release 2026-12-20T02-52-00Z
+NO VALID APPROVAL: no approve decision for this run
+release refused: the shortlist is not released without a counting approval
+exit: 1
+
+$ cat evidence/refusals.jsonl
+{"at": "2026-12-20T11:41:11+00:00", "action": "release", "target": "runs/2026-12-20T02-52-00Z/js5/proposal.json", "reason": "the shortlist is not released without a counting approval: no approve decision for this run"}
+
+$ python -m js5 sign 2026-12-20T02-52-00Z approve --key does-not-exist_key   (no such key: refused before any signing)
+refused: does-not-exist_key: no such key file
+exit: 1
+
+$ cat evidence/refusals.jsonl
+{"at": "2026-12-20T11:41:11+00:00", "action": "release", "target": "runs/2026-12-20T02-52-00Z/js5/proposal.json", "reason": "the shortlist is not released without a counting approval: no approve decision for this run"}
+{"at": "2026-12-20T11:41:11+00:00", "action": "sign", "target": "runs/2026-12-20T02-52-00Z/js5/proposal.json (approve, key does-not-exist_key)", "reason": "does-not-exist_key: no such key file"}

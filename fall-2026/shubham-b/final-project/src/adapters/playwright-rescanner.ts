@@ -20,7 +20,7 @@ import type { RescanRequest, RescanResult, RescannerTool } from '../types';
 import { ArtifactStore } from './artifact-store';
 import { assertHasContent, blockWebSockets, closePopups, launchBrowser, mapNavigationError, newContext, newId, runAxe, type BrowserOptions } from './browser-common';
 import { responseProblem } from './page-content';
-import { comparePngs, type Box } from './pixel-diff';
+import { comparePngs, isWholePageTarget, type Box } from './pixel-diff';
 import type { SandboxInfo } from './git-sandbox';
 import { serveDirectory } from './static-server';
 
@@ -123,7 +123,7 @@ async function measureBoxes(page: Page, targets: readonly (readonly string[])[])
   const boxes: Box[] = [];
   const scroll = (await page.evaluate('({ x: window.scrollX, y: window.scrollY })')) as { x: number; y: number };
   for (const target of targets) {
-    if (target.length === 0) continue;
+    if (target.length === 0 || isWholePageTarget(target)) continue;
     try {
       let scope: Page | ReturnType<Page['frameLocator']> = page;
       for (const sel of target.slice(0, -1)) scope = scope.frameLocator(sel);

@@ -616,6 +616,10 @@ async function runLoopBody(deps: LoopDeps, rawConfig: RunConfig, live: LiveRun):
             keyId: d.keyId,
             signature: d.signature,
             decidedAt: d.decidedAt,
+            // The signed values, not the run's: for refuse and defer they are not checked against the run.
+            headBranch: d.headBranch,
+            baseBranch: d.baseBranch,
+            expiresAt: d.expiresAt,
           });
           if (d.decision === 'refuse') {
             gateOutcome = 'refused';

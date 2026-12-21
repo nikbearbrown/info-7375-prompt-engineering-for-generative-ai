@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f8fafc" />
+    <script>
+      // Apply the theme before first paint (no flash): an explicit choice in localStorage wins,
+      // otherwise the operating system's preference. Mirrors src/lib/theme.tsx.
+      (function () {
+        var t = null
+        try { t = localStorage.getItem("daythread-theme") } catch (e) {}
+        if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"
+        var r = document.documentElement
+        if (t === "dark") r.classList.add("dark")
+        r.style.colorScheme = t
+        document.querySelector('meta[name="theme-color"]').setAttribute("content", t === "dark" ? "#111419" : "#f8fafc")
+      })()
+    </script>
+    <title>DayThread — local dashboard</title>
+    <script type="module" crossorigin src="/assets/index-DJm_AQup.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-Chb2371y.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

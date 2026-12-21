@@ -1,8 +1,11 @@
 import { mkdirSync, symlinkSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { execFileSync } from 'node:child_process';
 import { hashDiff } from '../../src/approval';
-import { GitSandboxEditor, provisionSandbox } from '../../src/adapters/git-sandbox';
+import { DIFF_FLAGS, diffAgainstBase, GitSandboxEditor, provisionSandbox } from '../../src/adapters/git-sandbox';
+import { escapeHtml, renderReviewHtml } from '../../src/gate/render';
+import { makePackage, PRESENT } from '../support/gate';
 import { gitIn, makeRepo, tempDir } from './helpers';
 
 const HTML = '<html><body>\n<img src="logo.png">\n</body></html>\n';
@@ -96,5 +99,49 @@ describe('GitSandboxEditor', () => {
     const sandbox = await provisionSandbox({ source, baseBranch: 'main', runId: 'run_2', branchPrefix: 'a11yproof/', root: tempDir('sbx') });
     const editor = new GitSandboxEditor(sandbox);
     await expect(editor.apply(req(sandbox))).resolves.toMatchObject({ files: ['index.html'] });
+  });
+});
+
+/**
+ * Audit finding A-2 (2026-12-20): a repository's own `.gitattributes` (`*.html -diff`) made git print
+ * "Binary files a/index.html and b/index.html differ", so the gate showed no content for the person to approve,
+ * and the per-fix line count was 0. `--text` in DIFF_FLAGS makes git show the real lines.
+ */
+describe('a repository that marks HTML as binary cannot hide the diff (A-2)', () => {
+  const ATTR = '*.html -diff\n';
+
+  it('the editor, the opener and the gate all show the real text change', async () => {
+    const source = makeRepo({ '.gitattributes': ATTR, 'index.html': HTML });
+    const sandbox = await provisionSandbox({ source, baseBranch: 'main', runId: 'run_1', branchPrefix: 'a11yproof/', root: tempDir('sbx') });
+    const result = await new GitSandboxEditor(sandbox).apply(req(sandbox));
+    for (const d of [result.diff, result.fixDiff]) {
+      expect(d).not.toMatch(/Binary files/);
+      expect(d).toContain('-<img src="logo.png">');
+      expect(d).toContain('+<img src="logo.png" alt="Acme logo">');
+    }
+    expect(result.changedLines).toBe(2);
+    // the opener re-derives the same bytes, so the hash the person signs is the hash that is published
+    expect(await diffAgainstBase(sandbox.dir, sandbox.baseCommit, result.commit)).toBe(result.diff);
+    const page = renderReviewHtml({ ...PRESENT, pkg: makePackage({ diff: result.diff }), evidence: [], approveAllowed: true });
+    expect(page).toContain(escapeHtml('+<img src="logo.png" alt="Acme logo">'));
+    expect(page).not.toContain('Binary files');
+  });
+
+  it('control: without --text, git really does hide the change in that repository', async () => {
+    const source = makeRepo({ '.gitattributes': ATTR, 'index.html': HTML });
+    const sandbox = await provisionSandbox({ source, baseBranch: 'main', runId: 'run_1', branchPrefix: 'a11yproof/', root: tempDir('sbx') });
+    const result = await new GitSandboxEditor(sandbox).apply(req(sandbox));
+    const without = DIFF_FLAGS.filter((f) => f !== '--text');
+    const hidden = execFileSync('git', ['diff', ...without, sandbox.baseCommit, result.commit], { cwd: sandbox.dir }).toString();
+    expect(hidden).toContain('Binary files a/index.html and b/index.html differ');
+  });
+
+  it('a normal text repository gets byte-identical diffs with and without --text, so existing diff hashes are unchanged', async () => {
+    const { sandbox, editor } = await setup();
+    const result = await editor.apply(req(sandbox));
+    const without = DIFF_FLAGS.filter((f) => f !== '--text');
+    const old = execFileSync('git', ['diff', ...without, sandbox.baseCommit, result.commit], { cwd: sandbox.dir }).toString();
+    expect(result.diff).toBe(old);
+    expect(result.diffHash).toBe(hashDiff(old));
   });
 });

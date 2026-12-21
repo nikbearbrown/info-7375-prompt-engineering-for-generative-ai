@@ -20,6 +20,17 @@ export interface Box {
   readonly height: number;
 }
 
+/**
+ * True when an axe target names the whole document (`html`, `:root` or `body`, in the page or in a frame). Its box is
+ * the page's whole content, so masking it hid every layout change inside the content; only the canvas outside the box
+ * (below a short page) was still compared (audit finding A-4). Such a target is never masked; element-level targets
+ * still are.
+ */
+export function isWholePageTarget(target: readonly string[]): boolean {
+  const last = (target[target.length - 1] ?? '').trim().toLowerCase();
+  return /^(?:(?:html|:root)(?:\s*>\s*body)?|body)$/.test(last);
+}
+
 export interface PixelDiff {
   readonly ratio: number;
   readonly differentPixels: number;

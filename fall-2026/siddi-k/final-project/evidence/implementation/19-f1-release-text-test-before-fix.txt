@@ -1,0 +1,60 @@
+# Review finding 1 regression test, run BEFORE the fix (D22). Expected: the hash and blocking tests fail; 'unchanged text still releases' passes.
+# when: 2026-12-20 04:09:39 Eastern Standard Time   commit before: 9b18908b
+# command: python -m unittest discover -s tests -p test_review_f1_release_text.py -v
+# exit code: 1
+
+APPROVAL COUNTS: approved (test fixture)
+  re-checked stripe:1: on list None, lookup None -> live
+released 1 postings -> runs/R/js5/released-c28f19f6f5b2-20261220T090939Z.json
+APPROVAL COUNTS: approved (test fixture)
+  re-checked stripe:1: on list None, lookup None -> live
+released 1 postings -> runs/R/js5/released-c28f19f6f5b2-20261220T090939Z.json
+APPROVAL COUNTS: approved (test fixture)
+  re-checked stripe:1: on list None, lookup None -> live
+released 1 postings -> runs/R/js5/released-c28f19f6f5b2-20261220T090939Z.json
+test_no_text_on_the_board_list_means_no_current_hash (test_review_f1_release_text.RecheckComparesTheText.test_no_text_on_the_board_list_means_no_current_hash) ... FAIL
+test_the_record_carries_the_approved_and_the_current_hash (test_review_f1_release_text.RecheckComparesTheText.test_the_record_carries_the_approved_and_the_current_hash) ... FAIL
+test_changed_text_blocks_the_release (test_review_f1_release_text.ReleaseIsBlocked.test_changed_text_blocks_the_release) ... FAIL
+test_text_that_cannot_be_compared_blocks_the_release (test_review_f1_release_text.ReleaseIsBlocked.test_text_that_cannot_be_compared_blocks_the_release) ... FAIL
+test_unchanged_text_still_releases (test_review_f1_release_text.ReleaseIsBlocked.test_unchanged_text_still_releases) ... ok
+
+======================================================================
+FAIL: test_no_text_on_the_board_list_means_no_current_hash (test_review_f1_release_text.RecheckComparesTheText.test_no_text_on_the_board_list_means_no_current_hash)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f1_release_text.py", line 60, in test_no_text_on_the_board_list_means_no_current_hash
+    self.assertIsNone(self.run_recheck(None).get("content_sha256_now", "missing"))
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'missing' is not None
+
+======================================================================
+FAIL: test_the_record_carries_the_approved_and_the_current_hash (test_review_f1_release_text.RecheckComparesTheText.test_the_record_carries_the_approved_and_the_current_hash)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f1_release_text.py", line 56, in test_the_record_carries_the_approved_and_the_current_hash
+    self.assertEqual(r.get("content_sha256_approved"), h(APPROVED_TEXT))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != '5e0ee33348edf0736ae500f5c06b370e0da48dfe1fd91f5792d5cce16128c06f'
+
+======================================================================
+FAIL: test_changed_text_blocks_the_release (test_review_f1_release_text.ReleaseIsBlocked.test_changed_text_blocks_the_release)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f1_release_text.py", line 94, in test_changed_text_blocks_the_release
+    self.assertEqual(code, 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_text_that_cannot_be_compared_blocks_the_release (test_review_f1_release_text.ReleaseIsBlocked.test_text_that_cannot_be_compared_blocks_the_release)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f1_release_text.py", line 99, in test_text_that_cannot_be_compared_blocks_the_release
+    self.assertEqual(code, 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: 0 != 1
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.070s
+
+FAILED (failures=4)

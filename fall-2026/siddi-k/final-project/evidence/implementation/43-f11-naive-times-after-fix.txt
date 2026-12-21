@@ -1,0 +1,17 @@
+# Review finding 11 tests AFTER the fix, then the whole suite
+# at: 2026-12-20 06:49:05 EST ; commit 5988ddfc plus the uncommitted fix ; command: python -m unittest discover -s tests -p "test_review_f11_naive_times.py" -v
+test_a_proposal_created_without_a_timezone_says_so (test_review_f11_naive_times.ATimeWithoutATimezoneIsRefusedWithAReason.test_a_proposal_created_without_a_timezone_says_so) ... ok
+test_a_signed_approval_without_a_timezone_does_not_count_and_says_why (test_review_f11_naive_times.ATimeWithoutATimezoneIsRefusedWithAReason.test_a_signed_approval_without_a_timezone_does_not_count_and_says_why) ... ok
+test_an_unsigned_hold_without_a_timezone_holds_with_a_reason (test_review_f11_naive_times.ATimeWithoutATimezoneIsRefusedWithAReason.test_an_unsigned_hold_without_a_timezone_holds_with_a_reason) ... ok
+test_check_refuses_instead_of_crashing (test_review_f11_naive_times.ATimeWithoutATimezoneIsRefusedWithAReason.test_check_refuses_instead_of_crashing) ... ok
+test_the_checker_does_not_crash_either (test_review_f11_naive_times.ATimeWithoutATimezoneIsRefusedWithAReason.test_the_checker_does_not_crash_either) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.404s
+
+OK
+exit: 0
+
+# whole suite: python -m unittest discover -s tests
+Ran 191 tests in 44.751s
+OK

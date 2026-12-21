@@ -132,6 +132,16 @@ What Claude or another person contributed: My friend ran everything and reported
 What I understand now / still do not understand: "Works on my machine" includes the operating system. A stranger also tests the instructions around the code: their `git pull` failing silently cost more time than the bug.
 Evidence, commit, and next step: `STRANGER-RUN.md`, fix in `1f401fef`. Run 2 on the same Windows computer: 78/78 tests and every evaluation as on my Mac. Getting the fix there was its own lesson: `git pull` had failed silently twice, so they had been testing old code; a fresh copy of only my folder solved it, and that is now the README's Install step.
 
+## 2026-12-20 — the demo video, and the last Frictional audit
+
+Date (mark retrospective entries): 2026-12-20
+What I tried and expected: Recorded the demo from a script, one segment at a time, and expected the edited video to fit in 5 minutes on the first cut.
+What happened / what I found difficult or checked: The first cut was 5:15. Reading the narration out loud showed that sentences with colons sounded wrong, and I needed to know exactly what to point at on screen for each sentence. Two checks while recording: the evaluation numbers on screen had to match the saved results, and segment 7 had said "everything failed" on Windows, which was not true (install, demo and G2 had passed).
+What I did next: Rewrote the narration as spoken sentences with an on-screen cue before each one, changed the Windows line to "most of the tests failed", cut waits and pauses to 4:58, uploaded it unlisted and recorded the file name, link and SHA-256 in the README. Then ran the Frictional audit a third time (`evidence/frictional/report-3.md`): no next steps.
+What Claude or another person contributed: Claude drafted the script and the cues and checked each command's output against the code and the saved results; I recorded, narrated and edited the video and chose what to cut.
+What I understand now / still do not understand: Showing the work forces me to say exactly what each number means; the saved Claude result in segment 6 is one earlier run, not a live one.
+Evidence, commit, and next step: README "Demo recording" (commit `64918857`), `evidence/frictional/report-3.md`. Next: the Canvas zip.
+
 ## Unresolved
 Still open:
 - `Animator.StringToHash` used for state names, and shaders or input actions defined in

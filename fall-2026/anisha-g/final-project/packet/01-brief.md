@@ -31,3 +31,11 @@ It would be inappropriate if the agent collected private personal data, bypassed
 My initial goal was to reduce the manual work involved in searching for jobs. During JS4 and JS5, I learned that finding jobs is only one part of the problem. The agent also needs reliable evidence, memory, approval rules and human supervision.
 
 In JS5, the agent kept two FP&A Analyst jobs that I considered unsuitable, and the gate refused the original three-job shortlist. This showed me that the filter can still make mistakes. I decided to narrow the final project to collecting, filtering and organizing jobs with human review instead of allowing autonomous decisions.
+
+
+---
+## Evidence links
+*Added by Claude Code (facts only; my words above are unchanged). Each link names a phrase its target must contain; `python3 tools/check_links.py` confirms it.*
+- What it may and may not do: [03-action-surface-map.md](03-action-surface-map.md), which says: "the agent never applies"
+- The persona is fictional: [../persona/resume.json](../persona/resume.json), which says: "Nadia Okafor"
+- My JS5 approval rules, carried over: [../APPROVAL.md](../APPROVAL.md), which says: "Only I should be allowed to approve the shortlist"

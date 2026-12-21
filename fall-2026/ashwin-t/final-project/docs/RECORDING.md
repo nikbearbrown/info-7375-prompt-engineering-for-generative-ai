@@ -10,9 +10,9 @@ and `*.mov`. GitHub carries this record. The Canvas ZIP also includes the actual
 
 ## The record
 
-**Recorded 2026-12-20.** Five of the six values below are measured from the file itself and are
-final. The sixth, the link, is the only one still outstanding and is the last thing that has to be
-filled in before `scripts/package_canvas.py` will build the Canvas ZIP.
+**Recorded 2026-12-20.** All six values below are final: five are measured from the file itself
+and the sixth is the link. `scripts/package_canvas.py` parses this table and checks it against the
+file on disk before it will build the Canvas ZIP, and it has done so.
 
 **The table below is parsed by `scripts/package_canvas.py`, not just read.** Its regex is
 `^\| ([^|]+?) \| ([^|]+?) \|$` and it compares each cell to the file byte for byte -- so no

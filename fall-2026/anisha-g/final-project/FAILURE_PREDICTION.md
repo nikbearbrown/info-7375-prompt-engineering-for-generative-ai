@@ -23,3 +23,11 @@ I expect the checker to report one mismatch because the closed job has an HTTP 4
 I will remove the closed job, correct the report and run the checker again. I expect zero mismatches after recovery. I will check the fingerprint, approval expiry and live-check age before accepting the recovered shortlist. If there is no valid approval for the recovered shortlist, I will ask for fresh approval.
 
 ## 6. My review of the recovery (after it ran)
+
+The trigger and recovery went as I predicted in sections 4 and 5. The checker detected one contradiction in the stale report, and the gate refused the changed shortlist.
+
+When the recovery tried to reuse my old approval, the gate refused it even though the fingerprint matched because the approval had been revoked.
+
+Before accepting the recovery, I checked that the closed posting was removed, the corrected report had zero contradictions, and the remaining posting returned HTTP 200. I then provided fresh approval and confirmed that the gate returned APPROVE.
+
+I accepted the recovery because the fresh approval requirement was actually enforced, not just displayed as a warning.

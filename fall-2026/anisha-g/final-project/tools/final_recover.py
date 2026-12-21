@@ -23,15 +23,17 @@ print(f"removed: {closed}\ncorrected report: {report[0]['text']}\n")
 print("$ python3 -m js5.claimcheck --report out/failure/recovered_report.json --out out/failure/recovered_claims")
 r = subprocess.run([sys.executable, "-m", "js5.claimcheck", "--report", str(out / "recovered_report.json"), "--out", str(out / "recovered_claims")], capture_output=True, text=True)
 print(r.stdout.strip())
-tag = "_narrowed" if Path("out/dec21/gate_decision_narrowed.json").exists() else ""
-appr = J(f"out/dec21/gate_decision{tag}.json")["approval"]
+appr = J(out / "approval_used.json")     # the approval the trigger found in force (and revoked), not a later fresh one
 rows = labels.load(which="dev")[0] + labels.load(which="heldout")[0]
 now = datetime.now().astimezone().isoformat(timespec="seconds")
-g = gate.decide(prop, appr, recs, {r_["id"] for r_ in rows if r_["must_skip"]}, now)
+from js5.approve import revoked_list
+g = gate.decide(prop, appr, recs, {r_["id"] for r_ in rows if r_["must_skip"]}, now, revoked=revoked_list())   # finding #2
 io.write(out / "recovered_gate.json", json.dumps(g, indent=1, ensure_ascii=False))
 print(f"\nfingerprint now {g['fingerprint_now'][:16]}…, approved {g['fingerprint_approved'][:16]}… -> {'MATCH' if g['fingerprint_now'] == g['fingerprint_approved'] else 'DIFFERENT'}")
 print(f"approval expires {appr['expires_at']}; now {now}")
 print(f"GATE on the recovered shortlist: {g['decision']}")
 for k, v in g["reasons"].items():
     for x in v: print(f"  {k}: {x}")
-if g["decision"] != "APPROVE": print("-> no valid approval for the recovered shortlist: ASK FOR FRESH APPROVAL (python3 -m js5.approve --run dec21 --approver Anisha ...)")
+# Review finding #2: the refusal now comes from the GATE (the approval was revoked by the trigger), not from a print.
+if g["decision"] != "APPROVE": print("-> the gate refuses my earlier approval. FRESH APPROVAL REQUIRED:")
+print(f"   python3 -m js5.approve --run dec21 --approver Anisha --only {' '.join(p['id'] for p in prop['postings'])}")

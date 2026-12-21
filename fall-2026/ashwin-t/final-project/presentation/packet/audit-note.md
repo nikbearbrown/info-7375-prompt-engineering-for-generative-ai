@@ -6,8 +6,7 @@
 
 > **All six rulings recorded, 2026-12-19.** Claude Code drafted the findings in §2 from the project
 > record; **the rulings on them are mine, not Claude's**, and F1 to F6 are now each ruled genuine or
-> false positive in my own words, dated 2026-12-19. One thing in this document is still open: the Gap
-> Account in §4 needs my sign-off on what I am claiming not to know.
+> false positive in my own words, dated 2026-12-19. The Gap Account was signed on 2026-12-19 (§5).
 
 ---
 
@@ -321,12 +320,6 @@ sits beside each, in the same shape as his F1–F6 rulings in §2.
 > directory establishes some portability, but independent execution on another person's machine
 > remains unverified.
 >
-*Not his words — a dated note, 2026-12-20.* The last clause of his G6 ruling was **correct and is
-now out of date**: independent execution on another person's machine happened the next day and
-found a blocking defect. What he wrote is left exactly as he wrote it; the update is in the G6
-entry above and in [../STRANGER-RUN.md](../STRANGER-RUN.md) §4. Whether this changes his
-qualification is his to say.
->
 > **G7 — Human identity and approval provenance.**
 >
 > An interactive terminal check alone cannot establish that a particular human personally made a
@@ -340,6 +333,12 @@ qualification is his to say.
 >
 > I accept these seven limitations as the boundaries of what this review establishes. My sign-off on
 > the Gap Account does not authorize production deployment or autonomous remediation.
+
+*Not his words — a dated note, 2026-12-20.* The last clause of his G6 ruling was **correct and is
+now out of date**: independent execution on another person's machine happened the next day and
+found a blocking defect. What he wrote is left exactly as he wrote it; the update is in the G6
+entry above and in [../STRANGER-RUN.md](../STRANGER-RUN.md) §4. Whether this changes his
+qualification is his to say.
 
 ### G7 — the gap he added, stated against the record
 

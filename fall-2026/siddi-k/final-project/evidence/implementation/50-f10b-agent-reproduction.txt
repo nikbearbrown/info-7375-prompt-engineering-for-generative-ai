@@ -1,0 +1,62 @@
+# Review finding 10b reproduced with a THROWAWAY key and THROWAWAY ssh-agent (D22: "unless you can safely reproduce it using a temporary key").
+# Run by Claude in a scratch folder outside the repository. Siddi's key, Siddi's agents and Windows' ssh-agent service were not used. Both agents were stopped by their own pid.
+# Account name redacted as <USER> (and its 8.3 short form as <USER8.3>).
+
+# Review finding 10b: does a passphrase-protected key sign WITHOUT the passphrase when ssh-agent holds it?
+# Throwaway key and throwaway agent only, in a scratch folder; Siddi's key and agents are not used. at: 2026-12-20 07:02:39 EST
+# ssh-keygen: /usr/bin/ssh-keygen (OpenSSH_9.8p1)
+made tmp_key (passphrase-protected)
+
+## 1. No agent: ssh-keygen -Y sign -f tmp_key (stdin closed, no passphrase given)
+Enter passphrase: Load key "tmp_key": incorrect passphrase supplied to decrypt private key
+exit: 255
+
+## 2. Start a throwaway agent on its own socket and add tmp_key (passphrase given by SSH_ASKPASS)
+/usr/bin/bash: line 28: Kommuri/AppData/Local/Temp/claude/s/167465731909/scratchpad/10b/agent.sock: No such file or directory
+agent pid 1151, socket set: 
+Could not open a connection to your authentication agent.
+ssh-add exit: 2
+Could not open a connection to your authentication agent.
+
+## 3. With the agent: ssh-keygen -Y sign -f tmp_key (stdin closed, no passphrase given)
+Enter passphrase: Load key "tmp_key": incorrect passphrase supplied to decrypt private key
+exit: 255
+
+## 4. With the agent: ssh-keygen -Y sign -f tmp_key.pub (the reviewer's case)
+Enter passphrase: Load key "tmp_key": incorrect passphrase supplied to decrypt private key
+exit: 255
+
+## 5. Stop the throwaway agent by its pid
+ssh-agent -k exit: 0
+
+==================================================================
+
+# Review finding 10b, attempt 2 (attempt 1 could not reach its agent: the agent's settings were read with an unquoted path containing a space).
+# Same throwaway key (tmp_key); a new throwaway agent; Siddi's key and agents are not used. at: 2026-12-20 07:02:59 EST
+throwaway agent pid 1858; SSH_AUTH_SOCK is the scratch socket: yes
+Identity added: tmp_key (throwaway-10b)
+ssh-add exit: 0
+256 SHA256:4ru1zC+T8ZOauxfRMLTWsLtT8sTvqxuBBI9LKWLPA3E throwaway-10b (ED25519)
+
+## A. With the agent: ssh-keygen -Y sign -f tmp_key (stdin closed, no passphrase given)
+Signing file msg
+Write signature to msg.sig
+exit: 0
+msg.sig written
+Good "info7375-js5-approval" signature with ED25519 key SHA256:4ru1zC+T8ZOauxfRMLTWsLtT8sTvqxuBBI9LKWLPA3E
+
+## B. With the agent: ssh-keygen -Y sign -f tmp_key.pub (the reviewer's case)
+Signing file msg
+Write signature to msg.sig
+exit: 0
+msg.sig written
+
+## C. The project's own checks on the same files (js5/signing.py at db6d1ffe), with the agent still holding the key
+Signing file C:\Users\<USER8.3>\AppData\Local\Temp\tmpvn_7o8l4\approval-payload
+Write signature to C:\Users\<USER8.3>\AppData\Local\Temp\tmpvn_7o8l4\approval-payload.sig
+key_is_encrypted(tmp_key) -> True
+key_is_encrypted(tmp_key.pub) -> refused: cannot tell whether tmp_key.pub is a passphrase-protected private key, so nothing is signed (ssh-keygen said: Load key "C:\\Users\\<USER>\\AppData\\Local\\Temp\\claude\\s\\167465731909\\scratchpad\\10b\\tmp_key.pub": error in libcrypto)
+signing.sign(tmp_key) -> returned a signature without any passphrase being typed: -----BEGIN SSH SIGNATURE-----
+
+## D. Stop the throwaway agent by its pid
+ssh-agent -k exit: 0 (pid 1858)

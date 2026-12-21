@@ -1,0 +1,21 @@
+# Review finding 4, AFTER the fix (D22)
+
+## 1. python -m unittest discover -s tests -p test_review_f4_expiry.py -v
+
+
+test_sign_refuses_and_never_reaches_the_key (test_review_f4_expiry.SigningRefusesAnExpiredProposal.test_sign_refuses_and_never_reaches_the_key) ... ok
+test_a_recent_approval_of_an_expired_proposal_does_not_count (test_review_f4_expiry.TheGateEnforcesTheProposalWindow.test_a_recent_approval_of_an_expired_proposal_does_not_count)
+Signed 20 h after the proposal was built, checked at 25 h: the approval is 5 h old, the proposal expired. ... ok
+test_an_approval_inside_the_window_counts (test_review_f4_expiry.TheGateEnforcesTheProposalWindow.test_an_approval_inside_the_window_counts) ... ok
+test_an_approval_signed_after_the_proposal_expired_does_not_count (test_review_f4_expiry.TheGateEnforcesTheProposalWindow.test_an_approval_signed_after_the_proposal_expired_does_not_count) ... ok
+test_an_edited_expires_at_cannot_extend_the_window (test_review_f4_expiry.TheGateEnforcesTheProposalWindow.test_an_edited_expires_at_cannot_extend_the_window) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.257s
+
+OK
+
+## 2. Full suite: python -m unittest discover -s tests
+
+Ran 144 tests in 33.421s
+OK

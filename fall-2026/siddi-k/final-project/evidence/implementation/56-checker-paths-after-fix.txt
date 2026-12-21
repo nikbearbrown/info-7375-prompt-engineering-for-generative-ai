@@ -1,0 +1,22 @@
+# The checker prints no home-folder path: AFTER the fix, then the whole suite
+# at: 2026-12-20 07:09:13 EST ; commit 9c8164a9 plus the uncommitted fix
+test_default_paths_are_printed_relative_to_the_project (test_checker_prints_no_home_path.TheCheckerPrintsNoHomeFolder.test_default_paths_are_printed_relative_to_the_project) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+OK
+exit: 0
+
+$ python check/fingerprint_check.py runs/2026-12-20T02-52-00Z/js5/proposal.json
+proposal file:            runs/2026-12-20T02-52-00Z/js5/proposal.json
+approvals:                evidence/approvals/approvals.jsonl (1 records); snapshots: 1; allowed signers: config/allowed_signers
+proposal:                 run 2026-12-20T02-52-00Z, created 2026-12-20T02:54:34+00:00, real
+fingerprint stored in it: 7174258a4019e13815a8ad79c5f6db3f92aa5ea3aae1002d80afa7b5dd92bf75
+fingerprint recomputed:   f8764b622cfad43e21269d2ef5e5c0e70c98df94a19c120de5e846adcacdc749
+NO APPROVAL names this proposal (run 2026-12-20T02-52-00Z, created 2026-12-20T02:54:34+00:00): nothing authorizes it
+exit: 1
+
+# whole suite
+Ran 207 tests in 45.686s
+OK

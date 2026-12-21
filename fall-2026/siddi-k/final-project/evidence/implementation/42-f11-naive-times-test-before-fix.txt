@@ -1,0 +1,60 @@
+# Review finding 11 tests, run BEFORE the fix (D22, D23)
+# at: 2026-12-20 06:48:34 EST ; commit 26ce3468 plus this test ; command: python -m unittest discover -s tests -p "test_review_f11_naive_times.py" -v
+test_a_proposal_created_without_a_timezone_says_so (test_review_f11_naive_times.ATimeWithoutATimezoneIsRefusedWithAReason.test_a_proposal_created_without_a_timezone_says_so) ... FAIL
+test_a_signed_approval_without_a_timezone_does_not_count_and_says_why (test_review_f11_naive_times.ATimeWithoutATimezoneIsRefusedWithAReason.test_a_signed_approval_without_a_timezone_does_not_count_and_says_why) ... ERROR
+test_an_unsigned_hold_without_a_timezone_holds_with_a_reason (test_review_f11_naive_times.ATimeWithoutATimezoneIsRefusedWithAReason.test_an_unsigned_hold_without_a_timezone_holds_with_a_reason) ... ERROR
+test_check_refuses_instead_of_crashing (test_review_f11_naive_times.ATimeWithoutATimezoneIsRefusedWithAReason.test_check_refuses_instead_of_crashing) ... ERROR
+test_the_checker_does_not_crash_either (test_review_f11_naive_times.ATimeWithoutATimezoneIsRefusedWithAReason.test_the_checker_does_not_crash_either) ... ok
+
+======================================================================
+ERROR: test_a_signed_approval_without_a_timezone_does_not_count_and_says_why (test_review_f11_naive_times.ATimeWithoutATimezoneIsRefusedWithAReason.test_a_signed_approval_without_a_timezone_does_not_count_and_says_why)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f11_naive_times.py", line 79, in test_a_signed_approval_without_a_timezone_does_not_count_and_says_why
+    counts, why = gate.approval_counts([self.record("approve", NAIVE)], self.p, self.cfg)
+                  ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\js5\gate.py", line 271, in approval_counts
+    if when > now:
+       ^^^^^^^^^^
+TypeError: can't compare offset-naive and offset-aware datetimes
+
+======================================================================
+ERROR: test_an_unsigned_hold_without_a_timezone_holds_with_a_reason (test_review_f11_naive_times.ATimeWithoutATimezoneIsRefusedWithAReason.test_an_unsigned_hold_without_a_timezone_holds_with_a_reason)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f11_naive_times.py", line 74, in test_an_unsigned_hold_without_a_timezone_holds_with_a_reason
+    counts, why = gate.approval_counts(records, self.p, self.cfg)
+                  ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\js5\gate.py", line 275, in approval_counts
+    if hold_at is not None and when <= hold_at:
+                               ^^^^^^^^^^^^^^^
+TypeError: can't compare offset-naive and offset-aware datetimes
+
+======================================================================
+ERROR: test_check_refuses_instead_of_crashing (test_review_f11_naive_times.ATimeWithoutATimezoneIsRefusedWithAReason.test_check_refuses_instead_of_crashing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f11_naive_times.py", line 93, in test_check_refuses_instead_of_crashing
+    code = cli.main(["check", "R"])
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\js5\__main__.py", line 328, in main
+    counts, why = gate.approval_counts(_records(prop), prop, _gate_cfg(cfg), boards_in_scope=in_scope)
+                  ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\js5\gate.py", line 275, in approval_counts
+    if hold_at is not None and when <= hold_at:
+                               ^^^^^^^^^^^^^^^
+TypeError: can't compare offset-naive and offset-aware datetimes
+
+======================================================================
+FAIL: test_a_proposal_created_without_a_timezone_says_so (test_review_f11_naive_times.ATimeWithoutATimezoneIsRefusedWithAReason.test_a_proposal_created_without_a_timezone_says_so)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f11_naive_times.py", line 86, in test_a_proposal_created_without_a_timezone_says_so
+    self.assertIn("timezone", reason)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'timezone' not found in 'the proposal has no valid creation time, so its 24-hour review window cannot be checked'
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.324s
+
+FAILED (failures=1, errors=3)
+exit: 1

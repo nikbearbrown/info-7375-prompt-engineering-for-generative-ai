@@ -32,6 +32,7 @@ import type {
   ScanRequest,
   ScanResult,
   ScannerTool,
+  SignedDecision,
   VerifiedOpenPrRequest,
 } from '../../src/types';
 import { LedgerEntrySchema } from '../../src/schemas';
@@ -264,10 +265,14 @@ export interface GateOptions {
   signDiffInstead?: string;
   /** Sign a different proposal id than the one shown. */
   signProposalId?: string;
+  /** Sign other branches than the ones shown. */
+  signBranches?: { headBranch: string; baseBranch: string };
 }
 
 export class FakeGate implements HumanGate {
   readonly reviews: { pkg: ReviewPackage; timeoutMs: number }[] = [];
+  /** Every decision this gate signed, in order. */
+  readonly decisions: SignedDecision[] = [];
   constructor(private readonly clock: Clock, private opts: GateOptions = {}) {}
 
   setMode(mode: GateMode): void {
@@ -286,8 +291,8 @@ export class FakeGate implements HumanGate {
         runId: pkg.runId,
         proposalId: this.opts.signProposalId ?? pkg.proposalId,
         repo: pkg.repo,
-        headBranch: pkg.headBranch,
-        baseBranch: pkg.baseBranch,
+        headBranch: this.opts.signBranches?.headBranch ?? pkg.headBranch,
+        baseBranch: this.opts.signBranches?.baseBranch ?? pkg.baseBranch,
         diffHash: this.opts.signDiffInstead ? oracleHashDiff(this.opts.signDiffInstead) : pkg.diffHash,
         decidedAt: now.toISOString(),
         expiresAt: new Date(now.getTime() + 10 * 60_000).toISOString(),
@@ -296,6 +301,7 @@ export class FakeGate implements HumanGate {
       },
       this.opts.keys ?? GATE_KEYS,
     );
+    this.decisions.push(decision);
     return { kind: 'decision', decision };
   }
 }

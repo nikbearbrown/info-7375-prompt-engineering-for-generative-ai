@@ -1,0 +1,109 @@
+# Review finding 5 tests, run before the fix
+# at: 2026-12-20 06:26:26 EST ; commit e9e8ecb8 ; command: python -m unittest discover -s tests -p "test_review_f5_self_contained.py" -v
+test_day1_collection_is_read_from_inside_this_folder (test_review_f5_self_contained.TheJS3CollectionIsInsideThisFolder.test_day1_collection_is_read_from_inside_this_folder) ... FAIL
+test_reads_outside_this_folder_are_refused (test_review_f5_self_contained.TheJS3CollectionIsInsideThisFolder.test_reads_outside_this_folder_are_refused) ... FAIL
+test_the_copy_is_byte_for_byte_what_js3_recorded (test_review_f5_self_contained.TheJS3CollectionIsInsideThisFolder.test_the_copy_is_byte_for_byte_what_js3_recorded) ... FAIL
+test_claims_with_no_claims_is_a_failure_not_a_pass (test_review_f5_self_contained.TheLinkAndClaimChecksCheckSomething.test_claims_with_no_claims_is_a_failure_not_a_pass) ... FAIL
+test_claims_without_a_claims_file_refuses_with_a_reason (test_review_f5_self_contained.TheLinkAndClaimChecksCheckSomething.test_claims_without_a_claims_file_refuses_with_a_reason) ... ERROR
+test_links_opens_the_readme_too (test_review_f5_self_contained.TheLinkAndClaimChecksCheckSomething.test_links_opens_the_readme_too) ... FAIL
+test_links_with_no_documents_is_a_failure_not_a_pass (test_review_f5_self_contained.TheLinkAndClaimChecksCheckSomething.test_links_with_no_documents_is_a_failure_not_a_pass) ... FAIL
+test_readme_names_the_test_command_the_claude_binary_and_the_toolchain (test_review_f5_self_contained.TheReadmeGivesTheCommands.test_readme_names_the_test_command_the_claude_binary_and_the_toolchain) ... FAIL
+
+======================================================================
+ERROR: test_claims_without_a_claims_file_refuses_with_a_reason (test_review_f5_self_contained.TheLinkAndClaimChecksCheckSomething.test_claims_without_a_claims_file_refuses_with_a_reason)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f5_self_contained.py", line 96, in test_claims_without_a_claims_file_refuses_with_a_reason
+    code, out = self._main("claims")
+                ~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f5_self_contained.py", line 81, in _main
+    code = cli.main(list(argv))
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\js5\__main__.py", line 171, in main
+    rows = claims.build()
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\js5\claims.py", line 55, in build
+    spec = json.loads(policy.check_read(path).read_text(encoding="utf-8"))
+                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<USER>\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 546, in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<USER>\AppData\Local\Programs\Python\Python313\Lib\pathlib\_abc.py", line 632, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<USER>\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpq15u2m5y\\evidence\\claims.json'
+
+======================================================================
+FAIL: test_day1_collection_is_read_from_inside_this_folder (test_review_f5_self_contained.TheJS3CollectionIsInsideThisFolder.test_day1_collection_is_read_from_inside_this_folder)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f5_self_contained.py", line 48, in test_day1_collection_is_read_from_inside_this_folder
+    self.assertTrue(memory.DAY1_DIR.resolve().is_relative_to(policy.ROOT.resolve()), memory.DAY1_DIR)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\js3-filter-tool-score\data\collections\2026-11-26T02-59-56Z
+
+======================================================================
+FAIL: test_reads_outside_this_folder_are_refused (test_review_f5_self_contained.TheJS3CollectionIsInsideThisFolder.test_reads_outside_this_folder_are_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f5_self_contained.py", line 61, in test_reads_outside_this_folder_are_refused
+    with self.assertRaises(policy.Refused):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: Refused not raised
+
+======================================================================
+FAIL: test_the_copy_is_byte_for_byte_what_js3_recorded (test_review_f5_self_contained.TheJS3CollectionIsInsideThisFolder.test_the_copy_is_byte_for_byte_what_js3_recorded)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f5_self_contained.py", line 56, in test_the_copy_is_byte_for_byte_what_js3_recorded
+    self.assertEqual(_sha((memory.DAY1_DIR / rel).read_bytes()), want, rel)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'd447e2fa8985f0e4b41aa3c3277927e3304394bd482605f4d8e6483bfec10d7b' != '233e149959e8ea6998fb5337b5969d2f572520c711e72b843da61ed95949eaf9'
+- d447e2fa8985f0e4b41aa3c3277927e3304394bd482605f4d8e6483bfec10d7b
++ 233e149959e8ea6998fb5337b5969d2f572520c711e72b843da61ed95949eaf9
+ : raw/stripe-list.json.gz
+
+======================================================================
+FAIL: test_claims_with_no_claims_is_a_failure_not_a_pass (test_review_f5_self_contained.TheLinkAndClaimChecksCheckSomething.test_claims_with_no_claims_is_a_failure_not_a_pass)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f5_self_contained.py", line 104, in test_claims_with_no_claims_is_a_failure_not_a_pass
+    self.assertEqual(code, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : 
+
+======================================================================
+FAIL: test_links_opens_the_readme_too (test_review_f5_self_contained.TheLinkAndClaimChecksCheckSomething.test_links_opens_the_readme_too)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f5_self_contained.py", line 91, in test_links_opens_the_readme_too
+    self.assertEqual(code, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : 0 links, 0 not OK
+
+
+======================================================================
+FAIL: test_links_with_no_documents_is_a_failure_not_a_pass (test_review_f5_self_contained.TheLinkAndClaimChecksCheckSomething.test_links_with_no_documents_is_a_failure_not_a_pass)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f5_self_contained.py", line 86, in test_links_with_no_documents_is_a_failure_not_a_pass
+    self.assertEqual(code, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : 0 links, 0 not OK
+
+
+======================================================================
+FAIL: test_readme_names_the_test_command_the_claude_binary_and_the_toolchain (test_review_f5_self_contained.TheReadmeGivesTheCommands.test_readme_names_the_test_command_the_claude_binary_and_the_toolchain)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f5_self_contained.py", line 113, in test_readme_names_the_test_command_the_claude_binary_and_the_toolchain
+    self.assertTrue(readme.is_file(), "README.md is missing")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : README.md is missing
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.113s
+
+FAILED (failures=7, errors=1)
+exit: 1

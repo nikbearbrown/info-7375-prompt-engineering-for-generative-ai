@@ -72,6 +72,7 @@ The gate service signs decisions with an Ed25519 private key. The agent is confi
 
 - Key custody is a step 3 concern (the GitHub App side). Step 1 fixes the message format, the verification order and the failure codes, and tests them with throwaway keys.
 - An approval is valid for one diff, one run, one repo, one branch pair, one use, until it expires.
+- **Update (2026-12-20, R3, after the stranger run):** the ledger's `human_decision` entry now also records the signed `headBranch`, `baseBranch` and `expiresAt`, copied from the signed decision, so the signature can be checked from the entry alone with its `runId`. The fields are optional so that older entries stay readable; they are never filled in afterwards. Older versions of the code reject a ledger holding a new entry. The message format and the verification order are unchanged. Tests: `test/human-decision-record.test.ts`.
 
 ---
 
@@ -121,6 +122,7 @@ The editor must write only to `a11yproof/<runId>` in a sandbox, never to main, a
 - A sandbox is a full clone: slow for very large repositories. Sparse or shallow clones are a later optimisation.
 - Commits carry a configurable identity that defaults to `A11yProof <a11yproof@invalid>`. Deciding whose name the real pull request commits carry is step 3.
 - The sandbox is a directory, not a container. It is not isolation from a hostile build step; the agent runs no build or repo scripts, only reads and rewrites files.
+- **Update (2026-12-20, audit finding A-2):** every diff (the branch diff, the fix diff, the changed-line count and the publisher's diff against base, all from `DIFF_FLAGS`) is now made with `--text`. Before, a repository could set `*.html -diff` in `.gitattributes`, and the gate showed and signed `Binary files … differ` instead of the edited lines. For a repository without such an attribute the diff and its hash are byte-identical to before.
 
 ---
 
@@ -146,6 +148,8 @@ The scanner has to obey the URL allow-list on every hop, the re-scanner has to p
 - Boxes are measured on the re-scanned page only. A fix that moves the changed node itself shows up as a difference at its old position.
 - Open shadow roots work; closed shadow roots, and elements that need interaction to appear, are not covered. axe covers only part of accessibility; the gate and a person with a screen reader stay necessary.
 - Iframes are scanned as part of the page. Pages that load third-party frames from other origins also load them in the re-scan only if they are served from the repo.
+- **Update (2026-12-20, audit finding A-1):** "no symlinks" was checked only on the last part of the path, so a committed directory symlink led out of the sandbox. The static server now resolves the real path and serves it only if it is a regular file inside the sandbox root and outside `.git`; it reads the path it checked. Left open: a check-then-read window if something else writes the sandbox while the re-scan runs (the agent does not).
+- **Update (2026-12-20, audit finding A-4):** for a whole-page rule (`html-has-lang`, `document-title` and others name `html` or `body`), the "boxes of `changedTargets`" rule masked that element's whole box, which is the page's content: 1280 × 247 (316,160 pixels) of the 1280 × 800 screenshot on the approval run's page. Only the area outside the box, below the content, was compared. The check had a large blind spot for those rules, but it did not mask the whole page, and its ratio was not necessarily 0. Whole-page targets are no longer masked; element targets still are. For such a rule any difference between the live baseline and the offline re-scan now counts in full; a page whose offline copy renders differently fails closed, as above. On the browser-test fixture this is 0.0015625 of the page with no visible edit: exactly its 40×40 logo, blank in the baseline screenshot and drawn in the re-scan. That difference predates these fixes (the previous static server gives the same value) and comes from the test's own scan hooks: they allow no subresource (`allowsRequest`), so the baseline scan refused the logo; with hooks that allow it the value is 0. The test was kept as it is. Earlier runs, including `run_ece612c152a2`, are not re-judged.
 
 ---
 
@@ -166,6 +170,7 @@ Cost: `usageUsdMicros` = input, output, cache-write (1.25x input, an overestimat
 ### Consequences
 
 - The loop's dollar cap works on real numbers, and the pre-flight reserve plus the overshoot rule (CONTRACT section 5.1) cover a call that costs more than expected. `maxUsdMicrosPerCall` additionally stops `act` from starting another turn.
+- **Update (2026-12-20, audit finding A-3):** the line above held for the adapter but not for the entry point, which did not pass `maxUsdMicrosPerCall`. It now passes `reserveUsdMicrosPerModelCall`, so the turns of one act share the reserve the loop checked before it, and the overshoot rule of CONTRACT section 5.1 holds as written.
 - Server-side refusal fallbacks are not enabled: a fallback model may be priced differently inside one reply, and a refusal is already handled safely (it becomes an ignored claim and the step is spent). Revisit if refusals turn out to be common in the pilot.
 - No call is made unless a real client is passed in. The adapter tests use a stub; no API key is stored or needed by the repo.
 
@@ -251,7 +256,7 @@ The gate has to show a person the exact diff, its hash, the before and after scr
 
 ## ADR-0011: GitHub App authentication, the PR opener, and branch protection
 
-**Status:** accepted, 2026-12-10 (build step 3). The App itself has not been created: a person has to do that (STEP-3.md).
+**Status:** accepted, 2026-12-10 (build step 3). The App itself had not been created then: a person has to do that (STEP-3.md). **Update (2026-12-20):** a GitHub App now exists, installed only on the author's private throwaway repository, where it opened one pull request into a fixture branch after a signed approval ([07-evidence.md](07-evidence.md#the-human-gate-experiments-2026-12-20-one-refusal-one-approval)). This does not authorize production use or any other repository (the Narrow decision, [10-transfer-reflection.md](10-transfer-reflection.md) section 4).
 
 ### Context
 
@@ -334,7 +339,7 @@ ADR-0013 to ADR-0018 were written **after** steps 1 to 3 were built and merged, 
 ### Decision
 
 - `src/adapters/network-policy.ts` (pure): `isPrivateAddress` (Node's `isIP` and `BlockList`, with IPv4 carried inside IPv6 judged as that IPv4), `isPrivateHostname` (trailing dots, `*.localhost`, `.local`, `.localdomain`, `.internal`, `.home.arpa`, single labels), `decideSubresource` (origin-aware; optional resolver; fail closed on a failed or empty lookup), `systemResolver`.
-- A request to the scanned page's origin, or to an origin the allow-list accepted during the scan, is allowed even if private, **but only at URLs the allow-list covers** (amended 2026-12-18 after review finding R-02: the first version allowed any path of that origin). The scanner asks the guard through the optional `ScanHooks.allowsRequest`, which uses the same matcher as navigation and records nothing; without it, or if it throws, the exception is not granted. A public allow-listed origin's own assets are not narrowed by the prefix. Any other private destination is refused. Origins the scan may load from are collected as navigations are accepted.
+- A request to the scanned page's origin, or to an origin the allow-list accepted during the scan, is allowed even if private, **but only at URLs the allow-list covers** (amended 2026-12-18 after review finding R-02: the first version allowed any path of that origin). The scanner asks the guard through the optional `ScanHooks.allowsRequest`, which uses the same matcher as navigation and records nothing; without it, or if it throws, the exception is not granted. A public allow-listed origin's own assets are not narrowed by the prefix. Any other private destination is refused. Clarification (2026-12-20): This statement was broader than the implemented classifier supports. Refusal applies to destinations the classifier recognises as private; the A-R07 limitations documented in CONTRACT.md section 8 remain. This ADR does not establish complete private-network protection. Origins the scan may load from are collected as navigations are accepted.
 - Both adapters use a **context-level** route, close any popup that has an opener (pages with no opener are left alone because axe-core opens its own helper page; a regression test caught this), refuse requests from any page other than the scanned one, and call `context.routeWebSocket` to close every WebSocket.
 - Iframe navigations go through `hooks.checkNavigation` and the same redirect-hop check as top-level ones. A frame on a non-accepted origin ends the scan, like any off-list navigation.
 - `isPrivateHost` is removed so two classifiers cannot diverge.
@@ -366,7 +371,7 @@ Both adapters rejected only HTTP 400 and above, and skipped the check when `page
 
 ## ADR-0015: A violation in an opened pull request is not proposed again until a person releases it
 
-**Status:** accepted, 2026-12-18 (premortem findings A4 and D2). Decision 1 of the author's approval.
+**Status:** accepted, 2026-12-18 (premortem findings A4 and D2). Decision 1 of my approval.
 
 ### Context
 
@@ -403,7 +408,7 @@ The eligible set removed only refused and abandoned violations. The opener's dup
 
 ## ADR-0017: `run_aborted`: an unexpected exception is recorded, then rethrown
 
-**Status:** accepted, 2026-12-18 (premortem finding A2). Decision 2 of the author's approval. Partly supersedes ADR-0008.
+**Status:** accepted, 2026-12-18 (premortem finding A2). Decision 2 of my approval. Partly supersedes ADR-0008.
 
 ### Context
 
@@ -418,10 +423,11 @@ A separate ledger entry, `run_aborted` (error name, message clipped to 500 chara
 - Section 1 now reads "last, exactly once, on every normal end", and section 2.6 describes the new behavior.
 - The entry carries the loop's own error text. A message that quotes untrusted text is clipped but not filtered.
 - Tests: `test/loop.test.ts` ("an unexpected exception is recorded in the ledger, then propagates"), `test/ledger.test.ts` (the sample for the new entry type).
+- **Update (2026-12-20, R3, after the stranger run):** the `a11yproof` entry point no longer lets the rethrown error end in a Node stack trace. After `runThenClose` has closed the browser, it prints one sanitized `run failed: …` line and exits with status 1 (`src/cli/finish.ts`; CONTRACT section 2.6). The `run_aborted` entry is unchanged, and its message is still stored clipped but not redacted. Tests: `test/cli-finish.test.ts`, `test/adapters/cli-exit.test.ts`.
 
 ## ADR-0018: A conservative content lint, and a layout tolerance that cannot be switched off
 
-**Status:** accepted, 2026-12-18 (premortem finding P2 and `maxLayoutDiffRatio`). Decision 3 of the author's approval, with its conditions.
+**Status:** accepted, 2026-12-18 (premortem finding P2 and `maxLayoutDiffRatio`). Decision 3 of my approval, with its conditions.
 
 ### Context
 
@@ -518,6 +524,7 @@ At the act step, a `declare_done` for the chosen violation still writes `agent_c
 - The stop for a run that abandoned everything is `refusal / nothing_eligible`. The `refusal` kind means the run refuses to go on. Only the cause `human_refused` means a person refused something. The CLI's summary line prints only the kind (`stopped (refusal)`), which can read as a human refusal. The ledger's `run_stopped` entry has the cause.
 - **Update (2026-12-20, after ADR-0022):** the summary line now says why the run stopped in words, and keeps the kind and cause in brackets (`src/cli/finish.ts`). For `nothing_eligible` it says no violation is left to try and that no person refused anything in the run; only `human_refused` speaks of a person. Tests: `test/cli-finish.test.ts`. No real run has printed the new line.
 - **Not shown by any real run.** `run_4807edbdbc8c` ran the code before this change. No real-model run has been made since. The change is covered by fixture tests only.
+- **Update (2026-12-20, later):** the line above was true when written. Later real-model runs used this change: `run_00707753f5c2` counted its two selections as attempts 1 and 2, and in `run_d9d4a5203e48` the model declined both attempts and the run stopped as `refusal / nothing_eligible` ([07-evidence.md](07-evidence.md)). The post-fix run `run_da85439dbfcc` did not exercise it: the model edited at its first attempt.
 - Tests (`test/loop.test.ts`, the "model said it is done" group): repeated declines are abandoned at the cap and the run stops `nothing_eligible` with no edit, gate request or human decision; a declined violation is set aside while another one is fixed and reaches the gate with one violation remaining; a decline plus a failed edit reach the cap together; a decide-step claim abandons nothing.
 
 ## ADR-0022: The review page sends its origin with the decision form, and a decision POST must carry the gate's origin
@@ -526,7 +533,7 @@ At the act step, a `declare_done` for the chosen violation still writes `agent_c
 
 ### Context
 
-In `run_00707753f5c2` a proposal reached the gate for the first time with a real person at the browser. The author opened the review page in Chrome and clicked Refuse. The gate answered "The request did not come from the gate page." Nothing was signed, no `human_decision` was written, and the gate timed out after 600 s (`gate_timeout`, never an approval). No pull request was opened, and `main` did not change.
+In `run_00707753f5c2` a proposal reached the gate for the first time with a real person at the browser. I opened the review page in Chrome and clicked Refuse. The gate answered "The request did not come from the gate page." Nothing was signed, no `human_decision` was written, and the gate timed out after 600 s (`gate_timeout`, never an approval). No pull request was opened, and `main` did not change.
 
 Root cause, confirmed in the code and in Chromium:
 - Every gate response carried `Referrer-Policy: no-referrer`, the review page included.
@@ -567,3 +574,4 @@ A second gap found while checking the code: the handler accepted a POST with **n
 - A missing Origin cannot be produced by a browser, so that case is tested at the handler level only.
 - **Not covered:** browsers other than Chromium (the behaviour comes from the Fetch standard, but only Chromium was run); a person deciding through an SSH tunnel or another host name. The separate CLI shutdown issue seen in the same run (the agent process does not exit because the browser is not closed) is not part of this change.
 - **Update (2026-12-20, after this ADR):** that shutdown issue was fixed separately. The entry point runs `executeRun` inside `runThenClose` (`src/cli/finish.ts`), which closes the shared browser when the run returns or throws, and reports a failure to close without hiding the run's result or error. Tests: `test/cli-finish.test.ts` (close runs on both paths; a close failure hides nothing; the entry point calls `executeRun` only this way, a check of the source text) and the opt-in `test/adapters/cli-exit.test.ts` (a child process holding the shared Chromium stays alive without the close and exits with status 0 with it). No real `--run` has been made since the fix.
+- **Update (2026-12-20, later):** the fixed gate has since received three real-model proposals, each with a signed decision by me: a refusal (`run_b916442092dd`) and an approval (`run_ece612c152a2`) in the human-gate experiments of [07-evidence.md](07-evidence.md#the-human-gate-experiments-2026-12-20-one-refusal-one-approval), and a later planned refusal (`run_da85439dbfcc`) after R3 and A-1 to A-4 ([07-evidence.md](07-evidence.md#the-post-fix-real-model-run-2026-12-20-after-r3-and-a-1-to-a-4)). The status line above was true when this ADR was written. A real deferral has still not been made.

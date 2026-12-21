@@ -111,7 +111,7 @@ Use whatever command starts Python 3.12 on your machine in the first line (for e
 | 4 | `python -m sponsorscout approvals --run live-3` | every G1 decision still bound to its evidence | `84 board(s): 84 valid, 0 invalid, 0 pending` |
 | 5 | `python -m sponsorscout scan --run live-3` | no email or phone number in SponsorScout's own outputs | `scan: clean` |
 | 6 | `python -B scripts/evaluate.py --run live-3` | the evaluation against the committed held-out labels | rewrites `out/eval/live-3/report.md` byte for byte |
-| 7 | `python -B scripts/check_links.py` | every link in the packet and these top-level files says what it claims | `110/110 links ok (report: out/checks/links.md)` |
+| 7 | `python -B scripts/check_links.py` | every link in the packet and these top-level files says what it claims | `115/115 links ok (report: out/checks/links.md)` |
 
 After step 6, `git status --short .` prints nothing: the evaluation rebuilt the committed report exactly.
 
@@ -219,4 +219,14 @@ claude mcp add sponsorscout -- python -m sponsorscout.mcp_server
 
 ## Demo recording
 
-Recorded after this README was drafted; the link, filename and SHA-256 are added here before submission.
+Narrated by Akshit Verma, recorded on 2026-12-20. The MP4 is kept out of git.
+
+| | |
+|---|---|
+| Link | https://drive.google.com/file/d/1DX9f_XSVA-_4oCMMP066cmTQQ8xuNO81/view?usp=drive_link |
+| Filename | `SponsorScout_Demo.mp4` |
+| Length | 4:59.7 |
+| Size | 144,723,091 bytes |
+| SHA-256 | `8fc558d87ff1d7294197c546c0efdc840f46f723e9ff227812bded52da1971f5` |
+
+To check a downloaded copy: `Get-FileHash SponsorScout_Demo.mp4` (PowerShell) or `shasum -a 256 SponsorScout_Demo.mp4` (macOS).

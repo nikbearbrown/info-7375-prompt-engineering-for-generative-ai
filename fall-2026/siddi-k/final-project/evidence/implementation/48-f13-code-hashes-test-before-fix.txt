@@ -1,0 +1,47 @@
+# Review finding 13 tests, run BEFORE the fix (temporary folder; the real held-out set is not loaded)
+# at: 2026-12-20 07:00:43 EST ; commit c0b7422d plus this test ; command: python -m unittest discover -s tests -p "test_review_f13_code_hashes.py" -v
+test_a_final_run_records_every_python_source_file_of_the_agent (test_review_f13_code_hashes.FinalRunsRecordTheAgentsCode.test_a_final_run_records_every_python_source_file_of_the_agent) ... FAIL
+test_a_run_after_a_code_change_is_flagged_and_names_the_file (test_review_f13_code_hashes.FinalRunsRecordTheAgentsCode.test_a_run_after_a_code_change_is_flagged_and_names_the_file) ... FAIL
+test_an_unchanged_agent_is_still_clean (test_review_f13_code_hashes.FinalRunsRecordTheAgentsCode.test_an_unchanged_agent_is_still_clean) ... ok
+test_if_the_first_run_recorded_no_code_a_later_run_is_not_clean (test_review_f13_code_hashes.FinalRunsRecordTheAgentsCode.test_if_the_first_run_recorded_no_code_a_later_run_is_not_clean) ... FAIL
+test_the_real_log_still_has_its_single_final_run (test_review_f13_code_hashes.TheRealHeldOutRecordIsUntouched.test_the_real_log_still_has_its_single_final_run) ... ok
+
+======================================================================
+FAIL: test_a_final_run_records_every_python_source_file_of_the_agent (test_review_f13_code_hashes.FinalRunsRecordTheAgentsCode.test_a_final_run_records_every_python_source_file_of_the_agent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f13_code_hashes.py", line 69, in test_a_final_run_records_every_python_source_file_of_the_agent
+    self.assertEqual(sorted(code), ["check/fingerprint_check.py", "js4/run.py", "js5/gate.py"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['check/fingerprint_check.py', 'js4/run.py', 'js5/gate.py']
+
+Second list contains 3 additional elements.
+First extra element 0:
+'check/fingerprint_check.py'
+
+- []
++ ['check/fingerprint_check.py', 'js4/run.py', 'js5/gate.py']
+
+======================================================================
+FAIL: test_a_run_after_a_code_change_is_flagged_and_names_the_file (test_review_f13_code_hashes.FinalRunsRecordTheAgentsCode.test_a_run_after_a_code_change_is_flagged_and_names_the_file)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f13_code_hashes.py", line 77, in test_a_run_after_a_code_change_is_flagged_and_names_the_file
+    self.assertTrue(second["agent_changed_since_first_final_run"])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_if_the_first_run_recorded_no_code_a_later_run_is_not_clean (test_review_f13_code_hashes.FinalRunsRecordTheAgentsCode.test_if_the_first_run_recorded_no_code_a_later_run_is_not_clean)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f13_code_hashes.py", line 87, in test_if_the_first_run_recorded_no_code_a_later_run_is_not_clean
+    self.assertTrue(second["agent_changed_since_first_final_run"])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.122s
+
+FAILED (failures=3)
+exit: 1

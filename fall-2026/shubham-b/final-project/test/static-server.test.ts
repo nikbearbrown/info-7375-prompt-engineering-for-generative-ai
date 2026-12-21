@@ -3,11 +3,11 @@
  * way of climbing out of the root or reaching `.git`, including the encoded separators that the allow-list prefix
  * check also refuses (automated review finding 2). Pure file-system logic, no browser.
  */
-import { mkdirSync, mkdtempSync, symlinkSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, realpathSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { resolveSitePath } from '../src/adapters/static-server';
+import { resolveSitePath, serveDirectory } from '../src/adapters/static-server';
 
 function site(): string {
   const root = mkdtempSync(join(tmpdir(), 'a11yproof-static-'));
@@ -57,5 +57,81 @@ describe('resolveSitePath', () => {
     writeFileSync(join(outside, 'x.txt'), 'x');
     symlinkSync(join(outside, 'x.txt'), join(r, 'link.txt'));
     expect(resolveSitePath(r, '/link.txt')).toBeNull();
+  });
+
+  it('serves a normal file by its real path, inside the root', () => {
+    const r = site();
+    expect(resolveSitePath(r, '/demo/index.html')).toBe(join(realpathSync(r), 'demo', 'index.html'));
+  });
+});
+
+/**
+ * Audit finding A-1 (2026-12-20): lstat checked only the last path component, so a committed DIRECTORY symlink
+ * (site/link -> a folder outside the clone) let the re-scan server read files outside the sandbox. The resolved
+ * real path must now stay inside the root, and is what gets read.
+ */
+describe('resolveSitePath: directory symlinks cannot lead out of the root (A-1)', () => {
+  function withOutside() {
+    const r = site();
+    mkdirSync(join(r, 'docs', 'guide', 'deep'), { recursive: true });
+    writeFileSync(join(r, 'docs', 'guide', 'deep', 'page.html'), '<p>deep</p>');
+    const outside = mkdtempSync(join(tmpdir(), 'a11yproof-outside-'));
+    writeFileSync(join(outside, 'key.txt'), 'SECRET');
+    writeFileSync(join(outside, 'id_ed25519.pub'), 'ssh-ed25519 AAAA');
+    writeFileSync(join(outside, '.env.production'), 'API_KEY=x');
+    writeFileSync(join(outside, 'index.html'), '<p>outside</p>');
+    symlinkSync(outside, join(r, 'link'));
+    symlinkSync(join(outside, '..'), join(r, 'demo', 'up'));
+    return { r, outside };
+  }
+
+  it.each(['/link/key.txt', '/link/id_ed25519.pub', '/link/.env.production', '/link/index.html', '/link/', '/link', '/demo/up/' ])(
+    'refuses %s, which resolves outside the root through a directory symlink',
+    (path) => {
+      const { r } = withOutside();
+      expect(resolveSitePath(r, path)).toBeNull();
+    },
+  );
+
+  it('still serves normal files and nested directories inside the root', () => {
+    const { r } = withOutside();
+    expect(resolveSitePath(r, '/docs/guide/deep/page.html')).toBe(join(realpathSync(r), 'docs', 'guide', 'deep', 'page.html'));
+    expect(resolveSitePath(r, '/docs/guide/deep/page')).toBe(join(realpathSync(r), 'docs', 'guide', 'deep', 'page.html'));
+    expect(resolveSitePath(r, '/demo/')).toBe(join(realpathSync(r), 'demo', 'index.html'));
+  });
+
+  it('a directory symlink that stays inside the root is followed, but never into .git', () => {
+    const r = site();
+    symlinkSync(join(r, 'demo'), join(r, 'alias'));
+    symlinkSync(join(r, '.git'), join(r, 'g'));
+    expect(resolveSitePath(r, '/alias/index.html')).toBe(join(realpathSync(r), 'demo', 'index.html'));
+    expect(resolveSitePath(r, '/g/config')).toBeNull();
+  });
+
+  it('traversal through a symlink combined with dot segments or encoded separators is refused', () => {
+    const { r } = withOutside();
+    for (const p of ['/link/../link/key.txt', '/link/..%2fkey.txt', '/demo/up/..%2f..%2fetc/hosts', '/%2e%2e/link/key.txt']) {
+      const found = resolveSitePath(r, p);
+      expect(found === null || found.startsWith(realpathSync(r) + '/')).toBe(true);
+    }
+  });
+
+  it('over HTTP: the outside files are 404 and the inside page is 200 with its own bytes', async () => {
+    const { r } = withOutside();
+    const server = await serveDirectory(r);
+    try {
+      const get = async (p: string) => {
+        const res = await fetch(server.origin + p);
+        return { status: res.status, text: await res.text() };
+      };
+      for (const p of ['/link/key.txt', '/link/id_ed25519.pub', '/link/.env.production', '/demo/up/']) {
+        const res = await get(p);
+        expect(res.status).toBe(404);
+        expect(res.text).not.toContain('SECRET');
+      }
+      expect(await get('/demo/index.html')).toEqual({ status: 200, text: readFileSync(join(r, 'demo', 'index.html'), 'utf8') });
+    } finally {
+      await server.close();
+    }
   });
 });

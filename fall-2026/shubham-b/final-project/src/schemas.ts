@@ -215,7 +215,18 @@ export const LedgerEntrySchema = z.discriminatedUnion('type', [
     keyId: z.string().min(1),
     signature: z.string().min(1),
     decidedAt: IsoTimestampSchema,
-  }),
+    /**
+     * Copied from the signed decision, so the entry alone holds every signed field but `runId` (taken from the
+     * entry's own `runId`). Optional only because entries written before 2026-12-20 lack them; new entries carry
+     * all three. Never back-filled into old entries.
+     */
+    headBranch: SignedDecisionSchema.shape.headBranch.optional(),
+    baseBranch: SignedDecisionSchema.shape.baseBranch.optional(),
+    expiresAt: SignedDecisionSchema.shape.expiresAt.optional(),
+  }).refine(
+    (e) => [e.headBranch, e.baseBranch, e.expiresAt].every((v) => v === undefined) || [e.headBranch, e.baseBranch, e.expiresAt].every((v) => v !== undefined),
+    { message: 'headBranch, baseBranch and expiresAt are recorded together or not at all' },
+  ),
   z.strictObject({
     ...base,
     type: z.literal('approval_rejected'),

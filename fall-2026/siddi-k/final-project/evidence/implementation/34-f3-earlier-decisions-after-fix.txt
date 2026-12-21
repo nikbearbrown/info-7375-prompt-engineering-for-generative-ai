@@ -1,0 +1,40 @@
+# Review finding 3 tests AFTER the fix, the whole suite, and run B's real proposal shown
+# at: 2026-12-20 06:37:14 EST ; commit a22b8184 plus the uncommitted fix ; command: python -m unittest discover -s tests -p "test_review_f3_earlier_decisions.py" -v
+test_a_field_the_earlier_snapshot_lacks_is_not_recorded_not_a_change (test_review_f3_earlier_decisions.AnEarlierSignedDecisionIsShownWhenThePostingReturns.test_a_field_the_earlier_snapshot_lacks_is_not_recorded_not_a_change) ... ok
+test_a_record_whose_signature_does_not_verify_is_not_shown_as_a_decision (test_review_f3_earlier_decisions.AnEarlierSignedDecisionIsShownWhenThePostingReturns.test_a_record_whose_signature_does_not_verify_is_not_shown_as_a_decision) ... ok
+test_it_is_not_a_permanent_rejection (test_review_f3_earlier_decisions.AnEarlierSignedDecisionIsShownWhenThePostingReturns.test_it_is_not_a_permanent_rejection) ... ok
+test_show_names_the_earlier_refusal_its_time_and_the_reason (test_review_f3_earlier_decisions.AnEarlierSignedDecisionIsShownWhenThePostingReturns.test_show_names_the_earlier_refusal_its_time_and_the_reason) ... ok
+test_show_says_what_changed_since_that_decision (test_review_f3_earlier_decisions.AnEarlierSignedDecisionIsShownWhenThePostingReturns.test_show_says_what_changed_since_that_decision) ... ok
+test_show_says_when_nothing_changed (test_review_f3_earlier_decisions.AnEarlierSignedDecisionIsShownWhenThePostingReturns.test_show_says_when_nothing_changed) ... ok
+test_sign_shows_the_earlier_refusal_before_signing (test_review_f3_earlier_decisions.AnEarlierSignedDecisionIsShownWhenThePostingReturns.test_sign_shows_the_earlier_refusal_before_signing) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 4.472s
+
+OK
+exit: 0
+
+# whole suite: python -m unittest discover -s tests
+Ran 169 tests in 34.517s
+OK
+
+# python -m js5 show 2026-12-20T04-34-57Z   (run B, real, unsigned; first 12 lines)
+run 2026-12-20T04-34-57Z  fingerprint 2ef30b5e7db283c54e67fac02b3ae6f42b2ad330db5326b99ad7085541d803c5  created 2026-12-20T04:36:40+00:00  expires 2026-12-21T04:36:40+00:00
+evaluated 15: propose 1, refuse 3, defer 11, escalate 0
+
+EARLIER SIGNED DECISIONS on 1 posting(s) in this proposal (shown for review; nothing is blocked by them)
+  stripe:8379544             refuse, signed 2026-12-20T03:59:31+00:00 by siddi-kommuri, in run 2026-12-20T02-52-00Z
+                               note: Although both judges classified the posting as relevant, I don't think the actual responsibilities align closely enough with Jordan's career objectives. The role primarily focuses on billing, pricing and operational efficiency. Matching three technical skills alone isn't sufficient for me to consider it a suitable opportunity. I'm also concerned that the model described the position as remote-friendly without supporting evidence, especially since it made the same claim in JS5. I previously approved this posting in JS5, but after examining its responsibilities more closely, I've reconsidered my decision. This reinforces why I want to retain human supervision even when both judges agree.
+                               nothing changed since that decision
+
+PROPOSE (1)
+  stripe:8379544             Technical Operations Engineer, Revenue           | US                                 | rules keep claude relevant | live live @ 2026-12-20T04:35:26+00:00
+                             -> both judges agree, live, fields present
+
+exit: 0
+
+# python -m js5 show 2026-12-20T02-52-00Z   (run A itself: its own refusal is not listed as an earlier decision; first 4 lines)
+run 2026-12-20T02-52-00Z  fingerprint 7174258a4019e13815a8ad79c5f6db3f92aa5ea3aae1002d80afa7b5dd92bf75  created 2026-12-20T02:54:34+00:00  expires 2026-12-21T02:54:34+00:00
+evaluated 15: propose 1, refuse 3, defer 11, escalate 0
+
+PROPOSE (1)

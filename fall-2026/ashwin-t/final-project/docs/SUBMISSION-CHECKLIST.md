@@ -110,7 +110,7 @@ held-out totals (108/102 reported against 42/41 actual). The frozen originals ar
 |---|---|---|
 | **recording, ≤ 5 minutes**, narrated as yourself | **3:21**, recorded 2026-12-20 against `20cddd43`, narrated by Ashwin -- [`docs/RECORDING.md`](RECORDING.md) | ✅ |
 | recording **shows what it claims** | checked frame by frame and, separately, against its audio. On screen: `verify_freeze` UNCHANGED; the replay run with `--evidence-root` so no 62nd folder is written on camera; `rm_rf` refused as not in the allow-list; the sandbox printing *“the real gate log is NOT the one being written”*; `approve` refused `not_a_tty`; the approver's own note calling `dp-0002` a temporary mitigation; gate-log entries 21/22/23; and the held-out reports including experiment A's *“NOT A CLEAN RESULT”* truncation caveats | ✅ |
-| filename + SHA-256 in the repo, MP4 kept out of git | — | ❌ 👤 |
+| filename + SHA-256 in the repo, MP4 kept out of git | `Thankachan_Ashwin_INFO7375_FinalProject_demo.mp4`, 11,406,493 bytes, SHA-256 `cdbb54c054d63485393d323809daaaf36d5bfcab71e9bd1be2ca4f1381054ad8`, all three recorded in [`docs/RECORDING.md`](RECORDING.md). `.gitignore` excludes `*.mp4` and `*.mov`; `git ls-files` lists neither | ✅ |
 | **`STRANGER-RUN.md`** | **performed 2026-12-20** — [`STRANGER-RUN.md`](../STRANGER-RUN.md) §4: Pavithra Prasad, her own Mac (macOS 26.5.2, Python 3.13.1, Node 22.23.5), commit `f6673363` from a zip. Who, what she ran, what happened, what confused her, where she used help, what she did not attempt. §5 is the seven changes with commits, §3b keeps the earlier automated review separate, and the appendix keeps the clean-clone self-check separate from both | ✅ |
 | a README that **survives** a stranger | **tested, and it did not — then it was fixed.** She needed help at four points: which folder, what order, what to do at an unexpected `Your name:` prompt, and `./scripts/dev-ui.sh`. The README gained a Quick start; the prompt was a real defect (`162f529e`) | ✅ tested, honestly reported |
 | the prediction, scored against the run | **P-R3 was wrong on the half it covered.** It predicted the offline parts would be straightforward and Docker would be the problem; the offline parts are where she got stuck, and she never reached Docker. [`STRANGER-RUN.md`](../STRANGER-RUN.md) §2 | ✅ compared, not quietly dropped |
@@ -119,9 +119,10 @@ held-out totals (108/102 reported against 42/41 actual). The frozen originals ar
 complete and reported with its failures. The demonstration is not: no recording exists... the
 honest reading is roughly half of the 15.")* The recording was made on 2026-12-20, runs 3:21
 against a 5:00 ceiling, and its filename, byte count and SHA-256 are in
-[`RECORDING.md`](RECORDING.md). **One thing is still outstanding and it is not the recording: the
-link.** Until a `https://` URL is in that table, `scripts/package_canvas.py` refuses to build, and
-the GitHub-posting criterion separately scores *"the recording's link, filename, and checksum."*
+[`RECORDING.md`](RECORDING.md). **The link landed later the same day, so all six values are
+final.** `scripts/package_canvas.py` parses that table, compares every cell to the file on disk,
+and has built the Canvas ZIP from it -- which is the check the GitHub-posting criterion scores
+when it asks for *"the recording's link, filename, and checksum."*
 
 ---
 
@@ -138,7 +139,7 @@ answered.
 | friction and response, not invented (part of 8) | same | ✅ the friction is dated and reproducible; nothing invented |
 | human and AI contributions (5) | *What I took from Claude, and what I did not* + [`SOURCES.md`](../SOURCES.md) | ✅ written 2026-12-19 in Ashwin's words, six decisions with commits beside them |
 | learning and uncertainty (part of 8) | *What I would do differently*, plus *What is still unresolved, as of 2026-12-19* | ✅ seven changes, each matched to done / retrofitted / not started |
-| traceable to commits, prompts, tests (4) | dated entries; **21 commit hashes checked against `git log`**, each one named beside the claim it supports; the directory's full history is `git log --oneline -- fall-2026/ashwin-t/final-project` — over eighty commits on 2026-12-20, and the total is deliberately not pinned in prose because it moves with every commit | ✅ |
+| traceable to commits, prompts, tests (4) | dated entries; **27 commit hashes checked against `git log`** on 2026-12-20, all of which resolve (the five remaining hex strings are fingerprints, labelled as such), each one named beside the claim it supports; the directory's full history is `git log --oneline -- fall-2026/ashwin-t/final-project` — over eighty commits on 2026-12-20, and the total is deliberately not pinned in prose because it moves with every commit | ✅ |
 
 **Claude did not write the two reflective sections.** An earlier attempt to draft first-person
 entries in Ashwin's voice was blocked, correctly, and is recorded in `SOURCES.md`. What Claude
@@ -152,12 +153,12 @@ not his words.
 | Criterion | Evidence | Status |
 |---|---|---|
 | correct location | `fall-2026/ashwin-t/final-project/` | ✅ |
-| complete, organised; caches omitted | **1,225 tracked files** as of 2026-12-20 (**1,185** at commit `8f2379ff`); **0 tracked caches, `.pyc`, `node_modules` or `.DS_Store`** | ✅ |
+| complete, organised; caches omitted | **1,227 tracked files** as of 2026-12-20 (**1,185** at commit `8f2379ff`); **0 tracked caches, `.pyc`, `node_modules` or `.DS_Store`** | ✅ |
 | usable README | [`README.md`](../README.md) | ✅ **since 2026-12-19.** The gate walkthrough is `gate_sandbox.py show dev-stale-cache-01-live-06`; `demo-integration` appears only as a preserved refusal. The whole *Running it* block was executed top to bottom from a fresh extraction on 2026-12-20 |
-| identifiable submitted revision, **pushed** | **over eighty commits local, 0 pushed** as of 2026-12-20 (`git rev-list --count origin/main..main`). `origin/main` is **351 commits ahead** on paths belonging to other students; a dry-run merge is clean with **0 conflicts** and upstream touches **0 files** under `fall-2026/ashwin-t/` | ❌ 👤 push is yours to authorise |
+| identifiable submitted revision, **pushed** | **pushed 2026-12-20** with his authorisation. `origin/main` was merged with an ordinary `--no-ff` merge -- 0 conflicts, upstream touching 0 files under `fall-2026/ashwin-t/` and his commits touching 0 files outside it -- and the merged project tree hashed identically to the pre-merge tree. First merge commit `1a87dfc11d7ca1a5d9d82841a5357c2468cb3794`; classmates pushed again twice while this was in flight, so the sequence was repeated -- each time re-checking that upstream touched 0 files under `fall-2026/ashwin-t/`, that the project tree hashed identically before and after, and that every prior commit stayed an ancestor. The documentation corrections of 2026-12-20 are pushed. The exact submitted revision is named in the Canvas text, not here, so this row cannot go stale against it | ✅ |
 | Canvas names the exact commit + run instructions | not yet submitted | ❌ 👤 |
-| recording link, filename, checksum | filename, byte count and SHA-256 final in [`docs/RECORDING.md`](RECORDING.md); the MP4 stays out of git (`.gitignore` excludes `*.mp4` and `*.mov`) and ships in the Canvas ZIP | ⚠️ 👤 **the link is the one value still blank** |
-| no credentials, restricted data, private conversations | [`scripts/privacy_check.py`](../scripts/privacy_check.py) scans **`git ls-files` — what actually goes to GitHub — and the Canvas ZIP with `--zip`**: CLEAN over 1,185 tracked files. Sanitising `presentation/` copies alone would not have prevented publishing the originals. | ✅ |
+| recording link, filename, checksum | **all six values final** in [`docs/RECORDING.md`](RECORDING.md), link included, and the machine validator passes 11 of 11 checks against the file on disk; the MP4 stays out of git (`.gitignore` excludes `*.mp4` and `*.mov`) and ships in the Canvas ZIP | ✅ |
+| no credentials, restricted data, private conversations | [`scripts/privacy_check.py`](../scripts/privacy_check.py) scans **`git ls-files` — what actually goes to GitHub — and the Canvas ZIP with `--zip`**: CLEAN over 1,227 tracked files as of 2026-12-20. Sanitising `presentation/` copies alone would not have prevented publishing the originals. | ✅ |
 | machine-specific paths | deliberate per C-017.3; `presentation/` copies are clean | ✅ see below |
 
 **The absolute-path finding, corrected.** My first reading of this called it an open issue. It
@@ -190,8 +191,8 @@ where this project stands:
 
 | What reviewers compare | Where it is strong | Where it is weak |
 |---|---|---|
-| specificity and contribution | **24** numbered contract changes, each with the rejected alternative | — |
-| execution and evidence | **1,008** tests, a live 7B model, a human scoring pass, a freeze that verifies, **a held-out run after that freeze with the failed first attempt preserved** | n = 11 dev + 7 held-out, no variance, single rater |
+| specificity and contribution | **28** numbered contract changes, C-001 to C-028 (this row read **24** until 2026-12-20), each with the rejected alternative | — |
+| execution and evidence | **1,051** tests (this row read **1,008** until 2026-12-20), a live 7B model, a human scoring pass, a freeze that verifies, **a held-out run after that freeze with the failed first attempt preserved** | n = 11 dev + 7 held-out, no variance, single rater |
 | understanding and judgment | the three numbers never merged; the citation ladder | the agent's diagnosis accuracy is low and is reported as such |
 | refinement and communication | ten linked documents, 0 broken links, a console, and a 3:21 recording that ends on the result rather than softening it | ✅ |
 | honesty about verification | the withdrawn latency claim, the preserved failed attempt, the corrected audit note | — |
@@ -285,10 +286,10 @@ vaguer than the thing it tracks is the same failure as a packet index that under
 | ~~R4~~ | **Ship / narrow / defer / stop** | [`packet/transfer-reflection.md`](../packet/transfer-reflection.md) §3, plus §4 and §5 | ✅ **NARROW**, decided 2026-12-19. Retained for supervised investigation, evidence verification and proposal review in controlled environments; autonomous remediation and production decision-making excluded. Reasons, five conditions that would change it, and §4 and §5 all in his words. Every number in the decision is checked against the repository beside it |
 | ~~R5~~ | **The two Frictional reflections** | [`FRICTIONAL.md`](../FRICTIONAL.md) — *What I took from Claude, and what I did not*, and *What I would do differently* | ✅ **Both written 2026-12-19 in his words.** Six accept/modify/reject decisions with commits beside them, and seven things he would do differently each matched to whether it is done, retrofitted or still open. An index maps all four Frictional criteria to where they are answered |
 | ~~R6~~ | **`SIGNOFF.md`** | [`SIGNOFF.md`](../SIGNOFF.md) | ✅ **SIGNED — NARROW, 2026-12-19, Ashwin Sunil Thankachan.** Five checks he personally ran, each mapped to the file or log entry that records it; six things not checked; five things not claimed. Autonomous remediation and production deployment **withheld**. `package_canvas.py` no longer refuses on this file |
-| ~~R7~~ | **The recording’s six values** | [`docs/RECORDING.md`](RECORDING.md) | ⚠️ **five of six filled 2026-12-20** from the file itself: filename `Thankachan_Ashwin_INFO7375_FinalProject_demo.mp4`, 11,406,493 bytes, SHA-256 `cdbb54c0...`, duration 3:21, recorded against `20cddd43a47f3765d53d8487be4ad8d0a3f37c59`. **The link is the one value still blank** and `scripts/package_canvas.py` validates all six, so it must be filled and committed before R10 |
+| ~~R7~~ | **The recording’s six values** | [`docs/RECORDING.md`](RECORDING.md) | ✅ **all six filled 2026-12-20** from the file itself: filename `Thankachan_Ashwin_INFO7375_FinalProject_demo.mp4`, 11,406,493 bytes, SHA-256 `cdbb54c0...`, duration 3:21, recorded against `20cddd43a47f3765d53d8487be4ad8d0a3f37c59`. **The link is the one value still blank** and `scripts/package_canvas.py` validates all six, so it must be filled and committed before R10 |
 | ~~R8~~ | **The recording itself**, ≤ 5:00 | the file, [`docs/RECORDING.md`](RECORDING.md); plan in [`docs/RECORDING-PLAN.md`](RECORDING-PLAN.md), narrative in [`DEMO-SCRIPT.md`](DEMO-SCRIPT.md) | ✅ **made 2026-12-20, 3:21 against a 5:00 ceiling.** Narrated by Ashwin; reviewed independently against its audio, and here frame by frame. It shows the freeze check, the replay run with `--evidence-root`, the refused tool, the sandboxed gate refusing `not_a_tty`, the approver’s own note, gate-log entries 21/22/23, and both held-out experiments including experiment A’s truncation caveats. It ends on **0 of 14** without softening it |
 | ~~R9~~ | **The stranger run** | [`STRANGER-RUN.md`](../STRANGER-RUN.md) §4 and §5 | ✅ **Performed 2026-12-20 by Pavithra Prasad**, on her own Mac, from a zip of commit `f6673363`. §4 is her account — environment, what she ran, what happened, what confused her in her own words, where she used help, and what she did not attempt. §5 is the seven changes with commits. One real defect: the suite stopped and waited for input. The fallback section was not needed |
-| R10 | **Push, and the Canvas submission** | — | Commit hash (40 characters), repository URL and path, run instructions, the recording link + filename + SHA-256, and `Thankachan_Ashwin_INFO7375_FinalProject.zip` |
+| R10 | **The Canvas submission** (the push is done) | — | Commit hash (40 characters), repository URL and path, run instructions, the recording link + filename + SHA-256, and `Thankachan_Ashwin_INFO7375_FinalProject.zip` |
 
 Ten rows, not nine: R8 and R10 are acts rather than documents, and they are listed because the
 Frictional and GitHub-posting rubrics score them separately from the code.
@@ -324,10 +325,15 @@ held privately and are **not** published; publishing them would need her explici
 personal-data check first (see [`STRANGER-RUN.md`](../STRANGER-RUN.md) §4). The default is that
 they stay private, which costs nothing -- every claim that cites them is independently supported.
 
-**Everything remaining is 👤** -- the recording link in `docs/RECORDING.md`, then R10. R1 to R6 closed 2026-12-19; **R8, the recording, was made 2026-12-20** and R7 is five-sixths filled from it; **R9, the stranger
-run, closed 2026-12-20**. What is left is the recording, its six values and the push. R7 takes two
-minutes and it has to happen *before* R10, or the Canvas ZIP and the GitHub folder disagree about
-the recording — which the GitHub-posting rubric scores directly.
+**R1 to R9 are closed.** R1 to R6 closed 2026-12-19; **R8, the recording, was made 2026-12-20**,
+**R7, its six values, was completed from it the same day**, and **R9, the stranger run, closed
+2026-12-20**. The merge and push happened on 2026-12-20 with his authorisation, and the Canvas ZIP
+was built from the pushed commit.
+
+**What is left is 👤 R10, the Canvas submission, which is his alone** -- plus one documentation
+commit held locally for his review, after which the push and the ZIP are regenerated so the Canvas
+ZIP and the GitHub folder agree about the recording, which the GitHub-posting rubric scores
+directly.
 
 **The push also has to cross 351 upstream commits.** `origin/main` has moved on with other
 students' folders since the merge base `5a2d1cb1`. Upstream touches **0 files** under

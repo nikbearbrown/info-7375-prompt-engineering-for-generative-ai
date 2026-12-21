@@ -101,7 +101,11 @@ def run_checks(fields: dict, ocr_text: str) -> tuple[Parsed, list[str]]:
         else:
             failed.append("4_utility_not_massachusetts")
         return p, failed
-    p.on_basic = fields.get("on_basic_service", {}).get("value", "").strip().lower() == "yes" or (
+    said_basic = fields.get("on_basic_service", {}).get("value", "").strip().lower() == "yes"
+    # review #3 (Dec 20): "yes" on a bill that names a supplier is a conflict for the person, not "already on basic".
+    # Keyed on the name only: on basic bills the model often puts the utility's basic price in supplier_price.
+    conflict = said_basic and not is_blank(fields, "supplier_name")
+    p.on_basic = (said_basic and not conflict) or (
         is_blank(fields, "supplier_name") and is_blank(fields, "supplier_price"))
     required = ["billing_start", "billing_end", "kwh", "supply_charge"] + ([] if p.on_basic else ["supplier_price"])
     missing = [f for f in required if is_blank(fields, f)]
@@ -112,6 +116,9 @@ def run_checks(fields: dict, ocr_text: str) -> tuple[Parsed, list[str]]:
     if p.on_basic:                                                       # check 6
         failed.append("6_no_supplier")
         return p, failed
+    if conflict:                                                         # check 6, the conflict (review #3)
+        p.problems["basic_service"] = "the model said basic service, but the bill names a supplier"
+        failed.append("6_basic_service_conflict")
 
     text = normalize(ocr_text)
     text_dates = join_digits(text)
@@ -163,6 +170,7 @@ def decide(failed: list[str], rereads_used: int, reread_cap: int = 1,
     4 garbled Massachusetts name -> "fair rate say cant read the utility, please check it" (Dec 19)
     5 required field missing -> "tell the user the field is missing and cannot do it"
     6 no supplier -> "already on basic service"
+    6 "yes, basic" but a supplier is named -> flag it at Gate 2 (review #3, Dec 20)
     """
     if not failed:
         return "gate2", []
@@ -184,4 +192,6 @@ def decide(failed: list[str], rereads_used: int, reread_cap: int = 1,
         flags += ["kwh", "supplier_price", "supply_charge"]
     if "3_date_problem" in failed:
         flags += ["billing_start", "billing_end"]
+    if "6_basic_service_conflict" in failed:   # review #3: no re-read of its own; the person decides at Gate 2
+        flags += ["on_basic_service", "supplier_name", "supplier_price"]
     return "gate2", list(dict.fromkeys(flags))

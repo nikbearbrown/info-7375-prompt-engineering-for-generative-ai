@@ -1,0 +1,69 @@
+# Review finding 3 tests, run BEFORE the fix (D22, D23)
+# at: 2026-12-20 06:36:04 EST ; commit a55672ec plus this test ; command: python -m unittest discover -s tests -p "test_review_f3_earlier_decisions.py" -v
+test_a_field_the_earlier_snapshot_lacks_is_not_recorded_not_a_change (test_review_f3_earlier_decisions.AnEarlierSignedDecisionIsShownWhenThePostingReturns.test_a_field_the_earlier_snapshot_lacks_is_not_recorded_not_a_change) ... FAIL
+test_a_record_whose_signature_does_not_verify_is_not_shown_as_a_decision (test_review_f3_earlier_decisions.AnEarlierSignedDecisionIsShownWhenThePostingReturns.test_a_record_whose_signature_does_not_verify_is_not_shown_as_a_decision) ... FAIL
+test_it_is_not_a_permanent_rejection (test_review_f3_earlier_decisions.AnEarlierSignedDecisionIsShownWhenThePostingReturns.test_it_is_not_a_permanent_rejection) ... ok
+test_show_names_the_earlier_refusal_its_time_and_the_reason (test_review_f3_earlier_decisions.AnEarlierSignedDecisionIsShownWhenThePostingReturns.test_show_names_the_earlier_refusal_its_time_and_the_reason) ... FAIL
+test_show_says_what_changed_since_that_decision (test_review_f3_earlier_decisions.AnEarlierSignedDecisionIsShownWhenThePostingReturns.test_show_says_what_changed_since_that_decision) ... FAIL
+test_show_says_when_nothing_changed (test_review_f3_earlier_decisions.AnEarlierSignedDecisionIsShownWhenThePostingReturns.test_show_says_when_nothing_changed) ... FAIL
+test_sign_shows_the_earlier_refusal_before_signing (test_review_f3_earlier_decisions.AnEarlierSignedDecisionIsShownWhenThePostingReturns.test_sign_shows_the_earlier_refusal_before_signing) ... FAIL
+
+======================================================================
+FAIL: test_a_field_the_earlier_snapshot_lacks_is_not_recorded_not_a_change (test_review_f3_earlier_decisions.AnEarlierSignedDecisionIsShownWhenThePostingReturns.test_a_field_the_earlier_snapshot_lacks_is_not_recorded_not_a_change)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f3_earlier_decisions.py", line 137, in test_a_field_the_earlier_snapshot_lacks_is_not_recorded_not_a_change
+    self.assertIn("url: not recorded", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'url: not recorded' not found in 'run RB  fingerprint 246f2d00323fc9d9bf01992be2592da819f55845edf98e367419b5635dda9821  created 2026-12-20T09:36:05+00:00  expires 2026-12-21T09:36:05+00:00\nevaluated 1: propose 1, refuse 0, defer 0, escalate 0\n\nPROPOSE (1)\n  stripe:1                   Data Engineer                                    | Remote (US)                        | rules keep claude relevant | live live @ 2026-12-18T14:55:00+00:00\n                             -> both judges agree, live, fields present\n'
+
+======================================================================
+FAIL: test_a_record_whose_signature_does_not_verify_is_not_shown_as_a_decision (test_review_f3_earlier_decisions.AnEarlierSignedDecisionIsShownWhenThePostingReturns.test_a_record_whose_signature_does_not_verify_is_not_shown_as_a_decision)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f3_earlier_decisions.py", line 126, in test_a_record_whose_signature_does_not_verify_is_not_shown_as_a_decision
+    self.assertIn(NOTE, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'SYNTHETIC: the location does not fit Jordan' not found in 'run RB  fingerprint 246f2d00323fc9d9bf01992be2592da819f55845edf98e367419b5635dda9821  created 2026-12-20T09:36:06+00:00  expires 2026-12-21T09:36:06+00:00\nevaluated 1: propose 1, refuse 0, defer 0, escalate 0\n\nPROPOSE (1)\n  stripe:1                   Data Engineer                                    | Remote (US)                        | rules keep claude relevant | live live @ 2026-12-18T14:55:00+00:00\n                             -> both judges agree, live, fields present\n'
+
+======================================================================
+FAIL: test_show_names_the_earlier_refusal_its_time_and_the_reason (test_review_f3_earlier_decisions.AnEarlierSignedDecisionIsShownWhenThePostingReturns.test_show_names_the_earlier_refusal_its_time_and_the_reason)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f3_earlier_decisions.py", line 82, in test_show_names_the_earlier_refusal_its_time_and_the_reason
+    self.assertIn(self.refusal["signed_at"], out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '2026-12-20T09:06:07+00:00' not found in 'run RB  fingerprint 72acea69dbaa50c35a3ce31f23faf082d95d043a72eec1e9a0fd27802b736d7e  created 2026-12-20T09:36:07+00:00  expires 2026-12-21T09:36:07+00:00\nevaluated 1: propose 1, refuse 0, defer 0, escalate 0\n\nPROPOSE (1)\n  stripe:1                   Data Engineer                                    | Remote (US)                        | rules keep claude relevant | live live @ 2026-12-18T14:55:00+00:00\n                             -> both judges agree, live, fields present\n'
+
+======================================================================
+FAIL: test_show_says_what_changed_since_that_decision (test_review_f3_earlier_decisions.AnEarlierSignedDecisionIsShownWhenThePostingReturns.test_show_says_what_changed_since_that_decision)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f3_earlier_decisions.py", line 90, in test_show_says_what_changed_since_that_decision
+    self.assertIn("content_sha256", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'content_sha256' not found in 'run RB  fingerprint d953b1d72e5b4fb80dbe6e5b711f6ecd37feede6cfae9ae0308c7050ba12a290  created 2026-12-20T09:36:08+00:00  expires 2026-12-21T09:36:08+00:00\nevaluated 1: propose 1, refuse 0, defer 0, escalate 0\n\nPROPOSE (1)\n  stripe:1                   Data Engineer II                                 | Remote (US)                        | rules keep claude relevant | live live @ 2026-12-18T14:55:00+00:00\n                             -> both judges agree, live, fields present\n'
+
+======================================================================
+FAIL: test_show_says_when_nothing_changed (test_review_f3_earlier_decisions.AnEarlierSignedDecisionIsShownWhenThePostingReturns.test_show_says_when_nothing_changed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f3_earlier_decisions.py", line 96, in test_show_says_when_nothing_changed
+    self.assertIn(NOTE, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'SYNTHETIC: the location does not fit Jordan' not found in 'run RB  fingerprint 246f2d00323fc9d9bf01992be2592da819f55845edf98e367419b5635dda9821  created 2026-12-20T09:36:08+00:00  expires 2026-12-21T09:36:08+00:00\nevaluated 1: propose 1, refuse 0, defer 0, escalate 0\n\nPROPOSE (1)\n  stripe:1                   Data Engineer                                    | Remote (US)                        | rules keep claude relevant | live live @ 2026-12-18T14:55:00+00:00\n                             -> both judges agree, live, fields present\n'
+
+======================================================================
+FAIL: test_sign_shows_the_earlier_refusal_before_signing (test_review_f3_earlier_decisions.AnEarlierSignedDecisionIsShownWhenThePostingReturns.test_sign_shows_the_earlier_refusal_before_signing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f3_earlier_decisions.py", line 119, in test_sign_shows_the_earlier_refusal_before_signing
+    self.assertIn(NOTE, seen.get("before_signing", ""))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'SYNTHETIC: the location does not fit Jordan' not found in "signing as siddi-kommuri: approve for run RB, fingerprint 72acea69dbaa50c3…, at 2026-12-20T11:36:09+00:00; ssh-keygen will ask for your key's passphrase\n"
+
+----------------------------------------------------------------------
+Ran 7 tests in 4.085s
+
+FAILED (failures=6)
+exit: 1

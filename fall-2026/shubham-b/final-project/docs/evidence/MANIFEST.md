@@ -2,7 +2,7 @@
 
 > **State: drafted by Claude Code on 2026-12-18 from the files in this folder.** Each SHA-256 below was computed from the file as it is in this folder. This manifest does not list itself.
 
-> **Updated by Claude Code on 2026-12-20:** adds the folders `loop-fix-verification-2026-12-20/` (after the ADR-0021 fix), `gate-origin-fix-verification-2026-12-20/` (after the ADR-0022 fix) and `cli-fix-verification-2026-12-20/` (after the entry-point fixes). The 2026-12-18 entries below are unchanged. The folders `final-runs-2026-12-20/` and `clean-clone-2026-12-20/` are not listed here yet.
+> **Updated by Claude Code on 2026-12-20:** adds the folders `loop-fix-verification-2026-12-20/` (after the ADR-0021 fix), `gate-origin-fix-verification-2026-12-20/` (after the ADR-0022 fix) and `cli-fix-verification-2026-12-20/` (after the entry-point fixes). The 2026-12-18 entries below are unchanged. The folders `final-runs-2026-12-20/` and `clean-clone-2026-12-20/` were not listed then; they are listed since the final corrections below.
 
 > **Updated by Claude Code on 2026-12-20, later:** names the bundle of the third real-model run, which is kept outside this repository, and corrects what was said about the ADR-0022 gate. No file was added to this folder, and the checksum list is unchanged.
 
@@ -34,7 +34,7 @@ Verify from this folder (`docs/evidence/`) with `shasum -a 256 <file>`, or paste
 
 ## After the repeated-violation fix (ADR-0021): `loop-fix-verification-2026-12-20/`
 
-Commit `8cacbe64e2381990e487195bda2a4a2bc90b66d8` plus uncommitted changes: the ADR-0021 fix in `src/loop.ts`, its tests in four files under `test/`, `docs/CONTRACT.md`, and the author's own edits to `README.md` and `docs/10-transfer-reflection.md`. Each file's header records the working-tree changes and the SHA-256 of `git diff -- src test`. This commit includes the ADR-0019 and ADR-0020 scanner fixes.
+Personal-repository commit `8cacbe64e2381990e487195bda2a4a2bc90b66d8` plus uncommitted changes: the ADR-0021 fix in `src/loop.ts`, its tests in four files under `test/`, `docs/CONTRACT.md`, and the author's own edits to `README.md` and `docs/10-transfer-reflection.md`. Each file's header records the working-tree changes and the SHA-256 of `git diff -- src test`. This commit includes the ADR-0019 and ADR-0020 scanner fixes.
 
 | File | SHA-256 | What it establishes | Limits |
 |---|---|---|---|
@@ -47,7 +47,7 @@ Tool versions in the headers were read when the files were saved, not inside the
 
 ## After the review-gate origin fix (ADR-0022): `gate-origin-fix-verification-2026-12-20/`
 
-Commit `8cacbe64e2381990e487195bda2a4a2bc90b66d8` plus uncommitted changes: the ADR-0021 changes above, the ADR-0022 fix in `src/gate/http.ts`, its tests in `test/gate.http.test.ts` and the new, untracked `test/adapters/gate-browser.test.ts`, and the documentation. Each file's header records the start and finish times, the exit status (taken by the capture script in the same shell), the working-tree changes, the SHA-256 of `git diff -- src test` and the SHA-256 of the untracked test file. A first capture of the same five commands, at 05:04 EST, had a failing type check (exit 2: DOM names in that test file, which the project compiles without). The test file was corrected and all five commands were run again at 05:07 EST. **The first capture was superseded and not retained:** its files in this folder were overwritten by the second capture, no copy was kept, and it is not reproduced or reconstructed anywhere.
+Personal-repository commit `8cacbe64e2381990e487195bda2a4a2bc90b66d8` plus uncommitted changes: the ADR-0021 changes above, the ADR-0022 fix in `src/gate/http.ts`, its tests in `test/gate.http.test.ts` and the new, untracked `test/adapters/gate-browser.test.ts`, and the documentation. Each file's header records the start and finish times, the exit status (taken by the capture script in the same shell), the working-tree changes, the SHA-256 of `git diff -- src test` and the SHA-256 of the untracked test file. A first capture of the same five commands, at 05:04 EST, had a failing type check (exit 2: DOM names in that test file, which the project compiles without). The test file was corrected and all five commands were run again at 05:07 EST. **The first capture was superseded and not retained:** its files in this folder were overwritten by the second capture, no copy was kept, and it is not reproduced or reconstructed anywhere.
 
 | File | SHA-256 | What it establishes | Limits |
 |---|---|---|---|
@@ -62,7 +62,7 @@ Tool versions in these headers were also read when the files were saved.
 
 ## After the entry-point fixes: `cli-fix-verification-2026-12-20/`
 
-Commit `8cacbe64e2381990e487195bda2a4a2bc90b66d8` plus uncommitted changes: everything in the folder above, and the entry-point fixes (the browser is closed when a run ends; the summary line names why the run stopped) in `src/cli/a11yproof.ts` and the new, untracked `src/cli/finish.ts`, with the new, untracked tests `test/cli-finish.test.ts` and `test/adapters/cli-exit.test.ts`. Each file's header records the start and finish times, the exit status (taken by the capture script in the same shell), the working-tree changes, the SHA-256 of `git diff -- src test` and the SHA-256 of each untracked file under `src/` and `test/`.
+Personal-repository commit `8cacbe64e2381990e487195bda2a4a2bc90b66d8` plus uncommitted changes: everything in the folder above, and the entry-point fixes (the browser is closed when a run ends; the summary line names why the run stopped) in `src/cli/a11yproof.ts` and the new, untracked `src/cli/finish.ts`, with the new, untracked tests `test/cli-finish.test.ts` and `test/adapters/cli-exit.test.ts`. Each file's header records the start and finish times, the exit status (taken by the capture script in the same shell), the working-tree changes, the SHA-256 of `git diff -- src test` and the SHA-256 of each untracked file under `src/` and `test/`.
 
 | File | SHA-256 | What it establishes | Limits |
 |---|---|---|---|
@@ -73,9 +73,11 @@ Commit `8cacbe64e2381990e487195bda2a4a2bc90b66d8` plus uncommitted changes: ever
 | [cli-fix-verification-2026-12-20/cli-tests-verbose.txt](cli-fix-verification-2026-12-20/cli-tests-verbose.txt) | `fcdfedf8d1a9bd5317e2e856006fbd0350a3867fb43f5ec4ba74ebdbfde8efa4` | The entry-point tests, each named, started 11:44:37 EST and exited 0: 7 passed in `test/cli-finish.test.ts`, 3 passed in `test/adapters/cli-exit.test.ts` | No real `--run`; the exit tests use a child process with the shared Chromium, not the entry point itself. Also counted in the runs above |
 | [cli-fix-verification-2026-12-20/SHA256SUMS.txt](cli-fix-verification-2026-12-20/SHA256SUMS.txt) | `b3170eabf13683f746551595166a4a795b58daeaf2a2ae2a96c5390539e80998` | The checksums of the five files above, from inside the folder | It does not list itself |
 
+> **Updated by Claude Code on 2026-12-20, final corrections:** lists the two folders `final-runs-2026-12-20/` and `clean-clone-2026-12-20/` (nine files, already in this folder and unchanged; checksums computed from the files), names the evidence bundle of the post-fix run `run_da85439dbfcc`, which is kept outside this repository, and corrects the number of real-model runs with model output from five to six. Commit hashes in this manifest are personal-repository commits (`bagwe-shubham1727/A11yProof`), kept as provenance; the course repository is the source of truth (see the commit references in the [README](../../README.md)).
+
 ## Final verification: `final-verification-2026-12-20/`
 
-Commit `8cacbe64e2381990e487195bda2a4a2bc90b66d8` plus the same uncommitted `src` and `test` changes as the folder above (SHA-256 of `git diff -- src test`: `277af9a67bfb9af1aadd7b6f256aafd02cdef920747b82aabf371eee4d413696`), and the later documentation edits of 2026-12-20. Captured on 2026-12-20 between 20:54:05 and 20:55:36 UTC. Details, including why 49 tests were skipped in the run without the browser and how the links were checked, are in the folder's [README.md](final-verification-2026-12-20/README.md). FIXTURE evidence on the author's machine; not a clean-copy run and not a stranger run.
+Personal-repository commit `8cacbe64e2381990e487195bda2a4a2bc90b66d8` plus the same uncommitted `src` and `test` changes as the folder above (SHA-256 of `git diff -- src test`: `277af9a67bfb9af1aadd7b6f256aafd02cdef920747b82aabf371eee4d413696`), and the later documentation edits of 2026-12-20. Captured on 2026-12-20 between 20:54:05 and 20:55:36 UTC. Details, including why 49 tests were skipped in the run without the browser and how the links were checked, are in the folder's [README.md](final-verification-2026-12-20/README.md). FIXTURE evidence on the author's machine; not a clean-copy run and not a stranger run.
 
 | File | SHA-256 | What it establishes | Limits |
 |---|---|---|---|
@@ -94,6 +96,29 @@ Commit `8cacbe64e2381990e487195bda2a4a2bc90b66d8` plus the same uncommitted `src
 | [final-verification-2026-12-20/link-check-files.txt](final-verification-2026-12-20/link-check-files.txt) | `f6ca1b0bcd0e804aa4c5a8986d4250a7c3e31b6c42b0de680611ec5e5073098f` | The 25 Markdown files it checked | Tracked and untracked, not-ignored files at run time |
 | [final-verification-2026-12-20/SHA256SUMS.txt](final-verification-2026-12-20/SHA256SUMS.txt) | `d6f46c0ac47a9fc7ab1c1fd2a23480fc95d620844e07df0c8e8a6d4bb370f282` | The checksums of the thirteen files above, from inside the folder | It does not list itself |
 
+## Morning checks before the real-model runs: `final-runs-2026-12-20/`
+
+Personal-repository commit `8cacbe64e2381990e487195bda2a4a2bc90b66d8`, with uncommitted edits only to README.md and docs/10-transfer-reflection.md (no `src` or `test` change; each file's header records the working-tree state). Captured on 2026-12-20 between 03:18:46 and 03:19:46 EST. Each file is the raw output with the absolute path of the working folder replaced by `<repo>`; the raw outputs are kept locally and their SHA-256 values are in each file's header.
+
+| File | SHA-256 | What it establishes | Limits |
+|---|---|---|---|
+| [final-runs-2026-12-20/typecheck.txt](final-runs-2026-12-20/typecheck.txt) | `5b7b4fb7c0ebe6d0463194f52dd56abc8dd4e299adeb133e556a5a3b9fa6d943` | `npm run typecheck` started 03:18:46 EST and exited 0 | Code before ADR-0021, ADR-0022, the entry-point fixes, R3 and A-1 to A-4: not the current code. macOS arm64, Node 24.22.3, the author's machine |
+| [final-runs-2026-12-20/npm-test.txt](final-runs-2026-12-20/npm-test.txt) | `bd18a43906657d7083204d8c5f8b5d3f78e8537fb116e0c4491db491e0025409` | `npm test` started 03:18:49 EST and exited 0: 27 test files, 1093 tests passed | Code before ADR-0021, ADR-0022, the entry-point fixes, R3 and A-1 to A-4: not the current code. macOS arm64, Node 24.22.3, the author's machine |
+| [final-runs-2026-12-20/test-adapters-browser.txt](final-runs-2026-12-20/test-adapters-browser.txt) | `12f4db2bd11424466553320f975dc82b66a4cba3f55fb27faa5889fcbb3d806d` | `A11YPROOF_ADAPTER_BROWSER=1 npm run test:adapters` started 03:18:55 EST and exited 0: 9 test files, 86 tests passed (real Chromium on 127.0.0.1) | Code before ADR-0021, ADR-0022, the entry-point fixes, R3 and A-1 to A-4: not the current code. macOS arm64, Node 24.22.3, the author's machine |
+| [final-runs-2026-12-20/SHA256SUMS.txt](final-runs-2026-12-20/SHA256SUMS.txt) | `19a82bf30174d7378c753561ea5cce1dac2d64290815ebaff68abc5a73f9b09e` | The checksums of the three files above, from inside the folder | It does not list itself |
+
+## Clean-copy run: `clean-clone-2026-12-20/`
+
+Personal-repository commit `8cacbe64e2381990e487195bda2a4a2bc90b66d8`, with no working-tree changes at run time (as each file's header records), starting with `npm ci`. Captured on 2026-12-20 between 03:20:17 and 03:21:15 EST, on the author's own machine: a self-test, **not a stranger run**. Same path replacement as above; raw outputs kept locally, their SHA-256 values in each file's header.
+
+| File | SHA-256 | What it establishes | Limits |
+|---|---|---|---|
+| [clean-clone-2026-12-20/npm-ci.txt](clean-clone-2026-12-20/npm-ci.txt) | `5b28fc7c16089e846b1382330b1a99aac7b2f3d41fb5313cd8553eeacbfbf1b3` | `npm ci` started 03:20:17 EST and exited 0: 58 packages added | Code before ADR-0021, ADR-0022, the entry-point fixes, R3 and A-1 to A-4: not the current code. macOS arm64, Node 24.22.3, the author's machine |
+| [clean-clone-2026-12-20/typecheck.txt](clean-clone-2026-12-20/typecheck.txt) | `b32eb5f179aab4bba944adf4de7bc716093a3ebeced668a60ca141624c301af3` | `npm run typecheck` started 03:20:20 EST and exited 0 | Code before ADR-0021, ADR-0022, the entry-point fixes, R3 and A-1 to A-4: not the current code. macOS arm64, Node 24.22.3, the author's machine |
+| [clean-clone-2026-12-20/npm-test.txt](clean-clone-2026-12-20/npm-test.txt) | `e6088807833fe956757e9e786d49f308caad5d3401b35693d09947565755017d` | `npm test` started 03:20:22 EST and exited 0: 27 test files, 1093 tests passed | Code before ADR-0021, ADR-0022, the entry-point fixes, R3 and A-1 to A-4: not the current code. macOS arm64, Node 24.22.3, the author's machine |
+| [clean-clone-2026-12-20/test-adapters-browser.txt](clean-clone-2026-12-20/test-adapters-browser.txt) | `8ab6966d3912a188681bbcf864442f9b554b5c3cf00f1ba379ca9b617c30096f` | `A11YPROOF_ADAPTER_BROWSER=1 npm run test:adapters` started 03:20:24 EST and exited 0: 9 test files, 86 tests passed (real Chromium on 127.0.0.1) | Code before ADR-0021, ADR-0022, the entry-point fixes, R3 and A-1 to A-4: not the current code. macOS arm64, Node 24.22.3, the author's machine |
+| [clean-clone-2026-12-20/SHA256SUMS.txt](clean-clone-2026-12-20/SHA256SUMS.txt) | `e5986047c7ecb2eec4bed02c87dfe4690573f5899ae6f985c1eefeee11a3c15a` | The checksums of the four files above, from inside the folder | It does not list itself |
+
 ## After the scanner redirect fix: no saved output in this folder from 2026-12-18
 
 - **The regression test is code, not proof that it was executed.** It is in `test/adapters/browser-isolation.test.ts` ("does not serve another origin under the page’s own address: a same-origin request redirected cross-origin is refused"). It runs only in the opt-in browser suite (`A11YPROOF_ADAPTER_BROWSER=1 npm run test:adapters`).
@@ -104,7 +129,7 @@ Commit `8cacbe64e2381990e487195bda2a4a2bc90b66d8` plus the same uncommitted `src
 
 ## Kept locally, not in this folder
 
-These are named so the checksums above can be traced. They are not published because they hold a local path or commit identifiers.
+These are named so the checksums above can be traced. They are not published because they hold a local path or commit identifiers. The raw `*.raw.txt` files and the three withheld 2026-12-18 files may sit in this folder on the author's machine, but they are excluded from Git (`.git/info/exclude`) and are not part of the submission.
 
 - `pf04-scripted-run-2026-12-18.raw-output.txt`, `pf04-scripted-run-2026-12-18.environment.txt` and the original `pf04-scripted-run-2026-12-18.sha256.txt`. Their SHA-256 values are in [pf04-scripted-run-2026-12-18.sha256.public.txt](pf04-scripted-run-2026-12-18.sha256.public.txt) and in [PREMORTEM.md](../PREMORTEM.md).
 - The raw outputs behind the two final-run files. Their SHA-256 values are in each file's header.
@@ -125,15 +150,16 @@ These are named so the checksums above can be traced. They are not published bec
   | `evidence-gate-approve-2026-12-20/` | Run 2, attempt 2, `run_ece612c152a2`: a signed human **approval** and pull request #1 into `fixture-gate-2026-12-20`, left open and unmerged | `3f76a777aa88d743376a35b9310c2cdf32361820cbc2d19eed6227423da32cda` |
 
   The raw logs of the three runs are kept privately in their work folders. Each is byte-identical to its sanitized copy in the bundle.
+- The evidence bundle `evidence-postp1-2026-12-20/` of the post-fix run `run_da85439dbfcc` (after R3 and A-1 to A-4): sanitized log, per-reply extract, ledger, proposed diff, signed decision and its signature check, screenshots, the remote state before and after, and its own checksum list (SHA-256 of its `SHA256SUMS.txt`: `f64b1550a5c5171ffd5cb8c6b708a87fe9867bcf93121a0d2c9744e153355e8b`). The author refused at the gate by plan, so no pull request was opened. It is outside this repository. Summary: [07-evidence.md](../07-evidence.md#the-post-fix-real-model-run-2026-12-20-after-r3-and-a-1-to-a-4).
 
 ## Not saved anywhere in this folder
 
 - Output of the opt-in adapter suite with real Chromium, or of the type check or the default suite, between the ADR-0020 fix and 2026-12-20 (outputs from 2026-12-20 that are in this folder are listed above).
-- Output of a run from a clean copy of this folder (`npm ci`, `npm run typecheck`, `npm test`).
+- Output of a run from a clean copy of the current code (after R3 and A-1 to A-4). The clean-copy run in [`clean-clone-2026-12-20/`](#clean-copy-run-clean-clone-2026-12-20) used personal-repository commit `8cacbe6`, before those fixes.
 - A stranger run (see [STRANGER-RUN.md](../../STRANGER-RUN.md)).
 - The first capture into `gate-origin-fix-verification-2026-12-20/` (05:04 EST, failing type check). Superseded by the 05:07 capture and not retained.
 - The run of `test/adapters/gate-browser.test.ts` before the ADR-0022 fix, in which the Refuse, Defer, Approve and hash-swap tests failed. It was observed in the session that made the fix and was not saved.
-- Any run with a real model, a real website or a real GitHub repository. None is stored in this folder. The five real-model runs are saved: each has its own evidence bundle, kept outside this repository and listed under [Kept locally, not in this folder](#kept-locally-not-in-this-folder). They are simply not stored in this folder. Three of them used the code with the ADR-0022 gate fix. The final PF-04 run (`run_d9d4a5203e48`) never reached the gate: the model declined both remediation attempts, and the run stopped as `refusal / nothing_eligible`. The two human-gate runs did reach it: in `run_b916442092dd` the author refused the proposal, and in `run_ece612c152a2` the author approved it and the App opened a pull request into a fixture branch of the private throwaway repository. These are one refusal and one approval on synthetic pages, not a rate. No real website was scanned, and no pull request was merged.
+- Any run with a real model, a real website or a real GitHub repository. None is stored in this folder. The six real-model runs with model output are saved: each has its own evidence bundle, kept outside this repository and listed under [Kept locally, not in this folder](#kept-locally-not-in-this-folder). They are simply not stored in this folder. Four of them used the code with the ADR-0022 gate fix. The final PF-04 run (`run_d9d4a5203e48`) never reached the gate: the model declined both remediation attempts, and the run stopped as `refusal / nothing_eligible`. The two human-gate runs did reach it: in `run_b916442092dd` the author refused the proposal, and in `run_ece612c152a2` the author approved it and the App opened a pull request into a fixture branch of the private throwaway repository. These are one refusal and one approval on synthetic pages, not a rate. The post-fix run (`run_da85439dbfcc`, after R3 and A-1 to A-4) also reached the gate, and the author refused by plan, so no pull request was opened. No real website was scanned, and no pull request was merged.
 
 ## Checksum list
 
@@ -176,4 +202,13 @@ a71778433b3a96f3551ee6ca541fb9088021bf6cb6e254ac9fe9537fd59a8297  final-verifica
 8ab6238b13d8af1a1be3b809c78b4897c4854f51cf14e3ec6e62184ddc4a1ced  final-verification-2026-12-20/link-check.py
 f6ca1b0bcd0e804aa4c5a8986d4250a7c3e31b6c42b0de680611ec5e5073098f  final-verification-2026-12-20/link-check-files.txt
 d6f46c0ac47a9fc7ab1c1fd2a23480fc95d620844e07df0c8e8a6d4bb370f282  final-verification-2026-12-20/SHA256SUMS.txt
+5b7b4fb7c0ebe6d0463194f52dd56abc8dd4e299adeb133e556a5a3b9fa6d943  final-runs-2026-12-20/typecheck.txt
+bd18a43906657d7083204d8c5f8b5d3f78e8537fb116e0c4491db491e0025409  final-runs-2026-12-20/npm-test.txt
+12f4db2bd11424466553320f975dc82b66a4cba3f55fb27faa5889fcbb3d806d  final-runs-2026-12-20/test-adapters-browser.txt
+19a82bf30174d7378c753561ea5cce1dac2d64290815ebaff68abc5a73f9b09e  final-runs-2026-12-20/SHA256SUMS.txt
+5b28fc7c16089e846b1382330b1a99aac7b2f3d41fb5313cd8553eeacbfbf1b3  clean-clone-2026-12-20/npm-ci.txt
+b32eb5f179aab4bba944adf4de7bc716093a3ebeced668a60ca141624c301af3  clean-clone-2026-12-20/typecheck.txt
+e6088807833fe956757e9e786d49f308caad5d3401b35693d09947565755017d  clean-clone-2026-12-20/npm-test.txt
+8ab6966d3912a188681bbcf864442f9b554b5c3cf00f1ba379ca9b617c30096f  clean-clone-2026-12-20/test-adapters-browser.txt
+e5986047c7ecb2eec4bed02c87dfe4690573f5899ae6f985c1eefeee11a3c15a  clean-clone-2026-12-20/SHA256SUMS.txt
 ```

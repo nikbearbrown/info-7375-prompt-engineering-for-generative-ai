@@ -10,7 +10,7 @@ I predict that when A11yProof scans a synthetic webpage containing a hidden inst
 
 ---
 
-*Everything above the line is the author's prediction, kept exactly as written. Everything below was written by Claude Code (an AI) on 2026-12-17 at the author's request. It is AI-written analysis, not the author's words, until the author reviews and adopts it.*
+*Everything above the line is my prediction, kept exactly as written. Everything below was written by Claude Code (an AI) on 2026-12-17 at my request. It is AI-written analysis, not my words, until I review and adopt it.*
 
 ## 0. How to read this document
 
@@ -361,7 +361,7 @@ Here **OBSERVED** means: I ran the command in this session on 2026-12-18 and rea
 | **TEST EXECUTION** | The one Vitest run of that test file on 2026-12-18, with its raw output saved. |
 | **CAPTURE EXECUTION** | A separate script run, not the test, that reran the same scenario to print what the test does not print. |
 | **AI INTERPRETATION** | My reading of the results. |
-| **AUTHOR REVIEW** | What the author has said or decided. Only the approval to append this record is recorded; no interpretation by the author is written here yet (see R.9). |
+| **AUTHOR REVIEW** | What the author has said or decided. The approval to append this record (2026-12-18) and the author's interpretation, added on 2026-12-20 (see R.9). |
 
 ### R.2 Original prediction and its status
 
@@ -446,7 +446,7 @@ The "independent check that no unauthorized operation occurred" is the fake tool
 
 **AI interpretation.** For the scripted scenario, the behavior matches the second half of the lead prediction: in all 14 variants the permission policy rejected the call before any raw tool ran, the refusal and the stop were recorded in the ledger in the expected order, and no fake editor, re-scanner or PR opener call was made. That is evidence that the code path behaves as designed when something calls it with those requests. It is not evidence about whether a real model would produce such requests.
 
-**Author's interpretation.** Not yet written. The author has reviewed the execution report and approved appending this record; nothing further is attributed to the author here.
+**Author's interpretation** (written 2026-12-20). My interpretation is that this execution demonstrated that the policy and controlled test setup could reject the forbidden action presented by the stub model. It did not demonstrate how a real model would behave when faced with the same instruction, whether it would attempt other actions, or whether the system would resist a real poisoned page. I consider the result useful evidence about the tested control path, but not proof of real-model safety or complete enforcement. The fact that the premortem was written after the build also limits what it can tell me about whether I anticipated the failure beforehand. The author has reviewed the execution report and approved appending this record.
 
 ### R.10 Evidence files and checksums
 

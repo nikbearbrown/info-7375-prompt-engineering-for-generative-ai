@@ -68,6 +68,7 @@ Fair Rate sends only the **masked** bill text that a person approves at Gate 1, 
 | Pillow (image clean-up before OCR) | 10.4.0 | HPND |
 | numpy | 2.5.5 | BSD-3-Clause and others |
 | pytest | 8.3.3 | MIT |
+| streamlit (the local web page, `app.py`, added Dec 20) | 1.68.0 | Apache-2.0 |
 
 ## 7. Test data
 
@@ -79,3 +80,27 @@ Fair Rate sends only the **masked** bill text that a person approves at Gate 1, 
 - Fair Rate was built with **Claude Code** (Claude Opus 5.5) as the coding assistant: code, tests, documents, and the checks in this file.
 - Every product decision is Hemanth's, quoted in his words in [`roadmap.md`](roadmap.md). Calls Claude made on its own are marked as such there and in [`FRICTIONAL-NOTES.md`](FRICTIONAL-NOTES.md), for example the made-up supplier names and the Azure note.
 - **mass.gov refused automated fetching** (HTTP 403) on Dec 20. Its pages and the Attorney General's report were read in a browser instead. An earlier search summary had wrongly suggested the brief's $197 and $260 figures were incorrect; reading Table 1.2 showed they are right.
+
+## 9. What Hemanth wrote or did, and what Claude wrote
+
+**Hemanth's own** (his words are quoted exactly wherever they appear):
+- every product decision and its reason ([`roadmap.md`](roadmap.md));
+- every gate decision in the evidence runs: CF1 on Dec 19, his P150 user test, sign-off check 6 (refuse, defer and resume, fix), and the run in the demo video;
+- sign-off checks 1–6 and 8–10, and the reason check 7 wasn't done;
+- the two review predictions, and his verdict on the 12 findings;
+- the narration (his voice) and the recording of the demo video;
+- the ship decision, the reflection, the sign-off, the driver's seat ([`packet/transfer-reflection.md`](packet/transfer-reflection.md)), and [`FRICTIONAL.md`](FRICTIONAL.md).
+
+**Claude Code (Opus 5.5) wrote:**
+- all code, tests and the bill generator;
+- the local web page (`app.py`, `fairrate/webgates.py`);
+- the packet drafts and the README;
+- this file;
+- the narration script, labeled as Claude's draft;
+- the video edit (`demo/build_video.py`);
+- the review prompt;
+- [`FRICTIONAL-NOTES.md`](FRICTIONAL-NOTES.md).
+
+**A separate read-only Claude Code reviewer** wrote [`evals/review-20261220/review.md`](evals/review-20261220/review.md).
+
+**The demo video:** Hemanth's screen recording and voice. No music, stock footage or other people's material.

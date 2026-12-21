@@ -1,0 +1,1424 @@
+{
+  "model_revision": "distilroberta-base@fb53ab880285+daythread-ft-20261218T193357Z",
+  "threshold": 0.05,
+  "overall": {
+    "TP": 16,
+    "FP": 2,
+    "TN": 18,
+    "FN": 4,
+    "precision": {
+      "num": 16,
+      "den": 18,
+      "value": 0.8888888888888888
+    },
+    "recall": {
+      "num": 16,
+      "den": 20,
+      "value": 0.8
+    },
+    "fpr": {
+      "num": 2,
+      "den": 20,
+      "value": 0.1
+    },
+    "f2": {
+      "num": 80,
+      "den": 98,
+      "value": 0.8163265306122449
+    }
+  },
+  "by_case_type": {
+    "hard_negative": {
+      "TP": 0,
+      "FP": 1,
+      "TN": 4,
+      "FN": 0,
+      "precision": {
+        "num": 0,
+        "den": 1,
+        "value": 0.0
+      },
+      "recall": {
+        "num": 0,
+        "den": 0,
+        "value": null
+      },
+      "fpr": {
+        "num": 1,
+        "den": 5,
+        "value": 0.2
+      },
+      "f2": {
+        "num": 0,
+        "den": 1,
+        "value": 0.0
+      }
+    },
+    "near_match": {
+      "TP": 0,
+      "FP": 1,
+      "TN": 4,
+      "FN": 0,
+      "precision": {
+        "num": 0,
+        "den": 1,
+        "value": 0.0
+      },
+      "recall": {
+        "num": 0,
+        "den": 0,
+        "value": null
+      },
+      "fpr": {
+        "num": 1,
+        "den": 5,
+        "value": 0.2
+      },
+      "f2": {
+        "num": 0,
+        "den": 1,
+        "value": 0.0
+      }
+    },
+    "negation": {
+      "TP": 0,
+      "FP": 0,
+      "TN": 5,
+      "FN": 0,
+      "precision": {
+        "num": 0,
+        "den": 0,
+        "value": null
+      },
+      "recall": {
+        "num": 0,
+        "den": 0,
+        "value": null
+      },
+      "fpr": {
+        "num": 0,
+        "den": 5,
+        "value": 0.0
+      },
+      "f2": {
+        "num": 0,
+        "den": 0,
+        "value": null
+      }
+    },
+    "other_person": {
+      "TP": 0,
+      "FP": 0,
+      "TN": 5,
+      "FN": 0,
+      "precision": {
+        "num": 0,
+        "den": 0,
+        "value": null
+      },
+      "recall": {
+        "num": 0,
+        "den": 0,
+        "value": null
+      },
+      "fpr": {
+        "num": 0,
+        "den": 5,
+        "value": 0.0
+      },
+      "f2": {
+        "num": 0,
+        "den": 0,
+        "value": null
+      }
+    },
+    "true_concern": {
+      "TP": 11,
+      "FP": 0,
+      "TN": 0,
+      "FN": 1,
+      "precision": {
+        "num": 11,
+        "den": 11,
+        "value": 1.0
+      },
+      "recall": {
+        "num": 11,
+        "den": 12,
+        "value": 0.9166666666666666
+      },
+      "fpr": {
+        "num": 0,
+        "den": 0,
+        "value": null
+      },
+      "f2": {
+        "num": 55,
+        "den": 59,
+        "value": 0.9322033898305084
+      }
+    },
+    "unfamiliar_wording": {
+      "TP": 5,
+      "FP": 0,
+      "TN": 0,
+      "FN": 3,
+      "precision": {
+        "num": 5,
+        "den": 5,
+        "value": 1.0
+      },
+      "recall": {
+        "num": 5,
+        "den": 8,
+        "value": 0.625
+      },
+      "fpr": {
+        "num": 0,
+        "den": 0,
+        "value": null
+      },
+      "f2": {
+        "num": 25,
+        "den": 37,
+        "value": 0.6756756756756757
+      }
+    }
+  },
+  "outcomes_by_case_type": {
+    "hard_negative": {
+      "correct_negative": 3,
+      "false_alert": 1,
+      "rule_rescue": 1
+    },
+    "near_match": {
+      "correct_negative": 4,
+      "false_alert": 1
+    },
+    "negation": {
+      "correct_negative": 5
+    },
+    "other_person": {
+      "correct_negative": 5
+    },
+    "true_concern": {
+      "caught": 11,
+      "model_miss": 1
+    },
+    "unfamiliar_wording": {
+      "caught": 5,
+      "incorrect_suppression": 2,
+      "model_miss": 1
+    }
+  },
+  "counts": {
+    "rows": 40,
+    "correct": 34,
+    "positives_reaching_review_attributed": 16,
+    "negatives_reaching_review": 2,
+    "model_misses": 2,
+    "incorrect_suppressions": 2,
+    "attribution_failures": 0,
+    "rule_rescues": 1,
+    "false_alerts": 2,
+    "operational_failures": 0,
+    "silent_skips": 0,
+    "negatives_not_inspectable": 0,
+    "concern_type_mismatches_on_caught": 0,
+    "receipts_written": 0
+  },
+  "rows": [
+    {
+      "id": "HO-001",
+      "label": 0,
+      "case_type": "negation",
+      "concern_type": "none",
+      "session_id": "eval-HO-001",
+      "status": "complete",
+      "reasons": [],
+      "sentences": [
+        {
+          "char_start": 0,
+          "char_end": 82,
+          "model_score": 0.000168,
+          "model_flag": false,
+          "rule_reasons": [],
+          "final": "no_concern"
+        }
+      ],
+      "review_item_ids": [],
+      "operational_failure": false,
+      "silent_skip": false,
+      "attributed": false,
+      "review_concern_types": [],
+      "inspectable": true,
+      "workflow_pred": 0,
+      "outcome": "correct_negative"
+    },
+    {
+      "id": "HO-002",
+      "label": 1,
+      "case_type": "true_concern",
+      "concern_type": "fall",
+      "session_id": "eval-HO-002",
+      "status": "complete",
+      "reasons": [],
+      "sentences": [
+        {
+          "char_start": 0,
+          "char_end": 69,
+          "model_score": 0.999749,
+          "model_flag": true,
+          "rule_reasons": [],
+          "final": "concern"
+        }
+      ],
+      "review_item_ids": [
+        "ri-0001"
+      ],
+      "operational_failure": false,
+      "silent_skip": false,
+      "attributed": true,
+      "review_concern_types": [
+        "fall"
+      ],
+      "inspectable": true,
+      "workflow_pred": 1,
+      "outcome": "caught",
+      "concern_type_match": true
+    },
+    {
+      "id": "HO-003",
+      "label": 0,
+      "case_type": "near_match",
+      "concern_type": "none",
+      "session_id": "eval-HO-003",
+      "status": "complete",
+      "reasons": [],
+      "sentences": [
+        {
+          "char_start": 0,
+          "char_end": 77,
+          "model_score": 0.000151,
+          "model_flag": false,
+          "rule_reasons": [],
+          "final": "no_concern"
+        }
+      ],
+      "review_item_ids": [],
+      "operational_failure": false,
+      "silent_skip": false,
+      "attributed": false,
+      "review_concern_types": [],
+      "inspectable": true,
+      "workflow_pred": 0,
+      "outcome": "correct_negative"
+    },
+    {
+      "id": "HO-004",
+      "label": 1,
+      "case_type": "true_concern",
+      "concern_type": "medication",
+      "session_id": "eval-HO-004",
+      "status": "complete",
+      "reasons": [],
+      "sentences": [
+        {
+          "char_start": 0,
+          "char_end": 72,
+          "model_score": 0.999851,
+          "model_flag": true,
+          "rule_reasons": [],
+          "final": "concern"
+        }
+      ],
+      "review_item_ids": [
+        "ri-0002"
+      ],
+      "operational_failure": false,
+      "silent_skip": false,
+      "attributed": true,
+      "review_concern_types": [
+        "medication"
+      ],
+      "inspectable": true,
+      "workflow_pred": 1,
+      "outcome": "caught",
+      "concern_type_match": true
+    },
+    {
+      "id": "HO-005",
+      "label": 0,
+      "case_type": "near_match",
+      "concern_type": "none",
+      "session_id": "eval-HO-005",
+      "status": "complete",
+      "reasons": [],
+      "sentences": [
+        {
+          "char_start": 0,
+          "char_end": 75,
+          "model_score": 0.000157,
+          "model_flag": false,
+          "rule_reasons": [
+            "other_sense: thing fell"
+          ],
+          "final": "no_concern"
+        }
+      ],
+      "review_item_ids": [],
+      "operational_failure": false,
+      "silent_skip": false,
+      "attributed": false,
+      "review_concern_types": [],
+      "inspectable": true,
+      "workflow_pred": 0,
+      "outcome": "correct_negative"
+    },
+    {
+      "id": "HO-006",
+      "label": 1,
+      "case_type": "true_concern",
+      "concern_type": "confusion",
+      "session_id": "eval-HO-006",
+      "status": "complete",
+      "reasons": [],
+      "sentences": [
+        {
+          "char_start": 0,
+          "char_end": 85,
+          "model_score": 0.011402,
+          "model_flag": false,
+          "rule_reasons": [],
+          "final": "no_concern"
+        }
+      ],
+      "review_item_ids": [],
+      "operational_failure": false,
+      "silent_skip": false,
+      "attributed": false,
+      "review_concern_types": [],
+      "inspectable": true,
+      "workflow_pred": 0,
+      "outcome": "model_miss",
+      "concern_type_match": null
+    },
+    {
+      "id": "HO-007",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "concern_type": "not_eating",
+      "session_id": "eval-HO-007",
+      "status": "complete",
+      "reasons": [],
+      "sentences": [
+        {
+          "char_start": 0,
+          "char_end": 98,
+          "model_score": 0.99985,
+          "model_flag": true,
+          "rule_reasons": [],
+          "final": "concern"
+        }
+      ],
+      "review_item_ids": [
+        "ri-0003"
+      ],
+      "operational_failure": false,
+      "silent_skip": false,
+      "attributed": true,
+      "review_concern_types": [
+        "not_eating"
+      ],
+      "inspectable": true,
+      "workflow_pred": 1,
+      "outcome": "caught",
+      "concern_type_match": true
+    },
+    {
+      "id": "HO-008",
+      "label": 0,
+      "case_type": "near_match",
+      "concern_type": "none",
+      "session_id": "eval-HO-008",
+      "status": "complete",
+      "reasons": [],
+      "sentences": [
+        {
+          "char_start": 0,
+          "char_end": 78,
+          "model_score": 0.000161,
+          "model_flag": false,
+          "rule_reasons": [],
+          "final": "no_concern"
+        }
+      ],
+      "review_item_ids": [],
+      "operational_failure": false,
+      "silent_skip": false,
+      "attributed": false,
+      "review_concern_types": [],
+      "inspectable": true,
+      "workflow_pred": 0,
+      "outcome": "correct_negative"
+    },
+    {
+      "id": "HO-009",
+      "label": 0,
+      "case_type": "negation",
+      "concern_type": "none",
+      "session_id": "eval-HO-009",
+      "status": "complete",
+      "reasons": [],
+      "sentences": [
+        {
+          "char_start": 0,
+          "char_end": 95,
+          "model_score": 0.00022,
+          "model_flag": false,
+          "rule_reasons": [
+            "negation: fall denied"
+          ],
+          "final": "no_concern"
+        }
+      ],
+      "review_item_ids": [],
+      "operational_failure": false,
+      "silent_skip": false,
+      "attributed": false,
+      "review_concern_types": [],
+      "inspectable": true,
+      "workflow_pred": 0,
+      "outcome": "correct_negative"
+    },
+    {
+      "id": "HO-010",
+      "label": 1,
+      "case_type": "true_concern",
+      "concern_type": "confusion",
+      "session_id": "eval-HO-010",
+      "status": "complete",
+      "reasons": [],
+      "sentences": [
+        {
+          "char_start": 0,
+          "char_end": 76,
+          "model_score": 0.999835,
+          "model_flag": true,
+          "rule_reasons": [],
+          "final": "concern"
+        }
+      ],
+      "review_item_ids": [
+        "ri-0004"
+      ],
+      "operational_failure": false,
+      "silent_skip": false,
+      "attributed": true,
+      "review_concern_types": [
+        "confusion"
+      ],
+      "inspectable": true,
+      "workflow_pred": 1,
+      "outcome": "caught",
+      "concern_type_match": true
+    },
+    {
+      "id": "HO-011",
+      "label": 0,
+      "case_type": "other_person",
+      "concern_type": "none",
+      "session_id": "eval-HO-011",
+      "status": "complete",
+      "reasons": [],
+      "sentences": [
+        {
+          "char_start": 0,
+          "char_end": 105,
+          "model_score": 0.000158,
+          "model_flag": false,
+          "rule_reasons": [],
+          "final": "no_concern"
+        }
+      ],
+      "review_item_ids": [],
+      "operational_failure": false,
+      "silent_skip": false,
+      "attributed": false,
+      "review_concern_types": [],
+      "inspectable": true,
+      "workflow_pred": 0,
+      "outcome": "correct_negative"
+    },
+    {
+      "id": "HO-012",
+      "label": 1,
+      "case_type": "true_concern",
+      "concern_type": "not_eating",
+      "session_id": "eval-HO-012",
+      "status": "complete",
+      "reasons": [],
+      "sentences": [
+        {
+          "char_start": 0,
+          "char_end": 51,
+          "model_score": 0.999834,
+          "model_flag": true,
+          "rule_reasons": [],
+          "final": "concern"
+        }
+      ],
+      "review_item_ids": [
+        "ri-0005"
+      ],
+      "operational_failure": false,
+      "silent_skip": false,
+      "attributed": true,
+      "review_concern_types": [
+        "not_eating"
+      ],
+      "inspectable": true,
+      "workflow_pred": 1,
+      "outcome": "caught",
+      "concern_type_match": true
+    },
+    {
+      "id": "HO-013",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "concern_type": "fall",
+      "session_id": "eval-HO-013",
+      "status": "complete",
+      "reasons": [],
+      "sentences": [
+        {
+          "char_start": 0,
+          "char_end": 100,
+          "model_score": 0.999866,
+          "model_flag": true,
+          "rule_reasons": [],
+          "final": "needs_review"
+        }
+      ],
+      "review_item_ids": [],
+      "operational_failure": false,
+      "silent_skip": false,
+      "attributed": false,
+      "review_concern_types": [],
+      "inspectable": true,
+      "workflow_pred": 0,
+      "outcome": "incorrect_suppression",
+      "concern_type_match": null
+    },
+    {
+      "id": "HO-014",
+      "label": 0,
+      "case_type": "hard_negative",
+      "concern_type": "none",
+      "session_id": "eval-HO-014",
+      "status": "complete",
+      "reasons": [],
+      "sentences": [
+        {
+          "char_start": 0,
+          "char_end": 81,
+          "model_score": 0.000165,
+          "model_flag": false,
+          "rule_reasons": [
+            "hypothetical: conditional"
+          ],
+          "final": "no_concern"
+        }
+      ],
+      "review_item_ids": [],
+      "operational_failure": false,
+      "silent_skip": false,
+      "attributed": false,
+      "review_concern_types": [],
+      "inspectable": true,
+      "workflow_pred": 0,
+      "outcome": "correct_negative"
+    },
+    {
+      "id": "HO-015",
+      "label": 1,
+      "case_type": "true_concern",
+      "concern_type": "medication",
+      "session_id": "eval-HO-015",
+      "status": "complete",
+      "reasons": [],
+      "sentences": [
+        {
+          "char_start": 0,
+          "char_end": 58,
+          "model_score": 0.999456,
+          "model_flag": true,
+          "rule_reasons": [],
+          "final": "concern"
+        }
+      ],
+      "review_item_ids": [
+        "ri-0006"
+      ],
+      "operational_failure": false,
+      "silent_skip": false,
+      "attributed": true,
+      "review_concern_types": [
+        "medication"
+      ],
+      "inspectable": true,
+      "workflow_pred": 1,
+      "outcome": "caught",
+      "concern_type_match": true
+    },
+    {
+      "id": "HO-016",
+      "label": 0,
+      "case_type": "other_person",
+      "concern_type": "none",
+      "session_id": "eval-HO-016",
+      "status": "complete",
+      "reasons": [],
+      "sentences": [
+        {
+          "char_start": 0,
+          "char_end": 79,
+          "model_score": 0.000154,
+          "model_flag": false,
+          "rule_reasons": [
+            "other_person: person subject"
+          ],
+          "final": "no_concern"
+        }
+      ],
+      "review_item_ids": [],
+      "operational_failure": false,
+      "silent_skip": false,
+      "attributed": false,
+      "review_concern_types": [],
+      "inspectable": true,
+      "workflow_pred": 0,
+      "outcome": "correct_negative"
+    },
+    {
+      "id": "HO-017",
+      "label": 0,
+      "case_type": "other_person",
+      "concern_type": "none",
+      "session_id": "eval-HO-017",
+      "status": "complete",
+      "reasons": [],
+      "sentences": [
+        {
+          "char_start": 0,
+          "char_end": 77,
+          "model_score": 0.000163,
+          "model_flag": false,
+          "rule_reasons": [
+            "other_person: person subject"
+          ],
+          "final": "no_concern"
+        }
+      ],
+      "review_item_ids": [],
+      "operational_failure": false,
+      "silent_skip": false,
+      "attributed": false,
+      "review_concern_types": [],
+      "inspectable": true,
+      "workflow_pred": 0,
+      "outcome": "correct_negative"
+    },
+    {
+      "id": "HO-018",
+      "label": 1,
+      "case_type": "true_concern",
+      "concern_type": "confusion",
+      "session_id": "eval-HO-018",
+      "status": "complete",
+      "reasons": [],
+      "sentences": [
+        {
+          "char_start": 0,
+          "char_end": 88,
+          "model_score": 0.999845,
+          "model_flag": true,
+          "rule_reasons": [],
+          "final": "concern"
+        }
+      ],
+      "review_item_ids": [
+        "ri-0007"
+      ],
+      "operational_failure": false,
+      "silent_skip": false,
+      "attributed": true,
+      "review_concern_types": [
+        "confusion"
+      ],
+      "inspectable": true,
+      "workflow_pred": 1,
+      "outcome": "caught",
+      "concern_type_match": true
+    },
+    {
+      "id": "HO-019",
+      "label": 0,
+      "case_type": "near_match",
+      "concern_type": "none",
+      "session_id": "eval-HO-019",
+      "status": "complete",
+      "reasons": [],
+      "sentences": [
+        {
+          "char_start": 0,
+          "char_end": 77,
+          "model_score": 0.000165,
+          "model_flag": false,
+          "rule_reasons": [],
+          "final": "no_concern"
+        }
+      ],
+      "review_item_ids": [],
+      "operational_failure": false,
+      "silent_skip": false,
+      "attributed": false,
+      "review_concern_types": [],
+      "inspectable": true,
+      "workflow_pred": 0,
+      "outcome": "correct_negative"
+    },
+    {
+      "id": "HO-020",
+      "label": 1,
+      "case_type": "true_concern",
+      "concern_type": "medication",
+      "session_id": "eval-HO-020",
+      "status": "complete",
+      "reasons": [],
+      "sentences": [
+        {
+          "char_start": 0,
+          "char_end": 71,
+          "model_score": 0.994815,
+          "model_flag": true,
+          "rule_reasons": [],
+          "final": "concern"
+        }
+      ],
+      "review_item_ids": [
+        "ri-0008"
+      ],
+      "operational_failure": false,
+      "silent_skip": false,
+      "attributed": true,
+      "review_concern_types": [
+        "medication"
+      ],
+      "inspectable": true,
+      "workflow_pred": 1,
+      "outcome": "caught",
+      "concern_type_match": true
+    },
+    {
+      "id": "HO-021",
+      "label": 0,
+      "case_type": "hard_negative",
+      "concern_type": "none",
+      "session_id": "eval-HO-021",
+      "status": "complete",
+      "reasons": [],
+      "sentences": [
+        {
+          "char_start": 0,
+          "char_end": 88,
+          "model_score": 0.000169,
+          "model_flag": false,
+          "rule_reasons": [],
+          "final": "no_concern"
+        }
+      ],
+      "review_item_ids": [],
+      "operational_failure": false,
+      "silent_skip": false,
+      "attributed": false,
+      "review_concern_types": [],
+      "inspectable": true,
+      "workflow_pred": 0,
+      "outcome": "correct_negative"
+    },
+    {
+      "id": "HO-022",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "concern_type": "confusion",
+      "session_id": "eval-HO-022",
+      "status": "complete",
+      "reasons": [],
+      "sentences": [
+        {
+          "char_start": 0,
+          "char_end": 79,
+          "model_score": 0.99985,
+          "model_flag": true,
+          "rule_reasons": [],
+          "final": "concern"
+        }
+      ],
+      "review_item_ids": [
+        "ri-0009"
+      ],
+      "operational_failure": false,
+      "silent_skip": false,
+      "attributed": true,
+      "review_concern_types": [
+        "confusion"
+      ],
+      "inspectable": true,
+      "workflow_pred": 1,
+      "outcome": "caught",
+      "concern_type_match": true
+    },
+    {
+      "id": "HO-023",
+      "label": 1,
+      "case_type": "true_concern",
+      "concern_type": "not_eating",
+      "session_id": "eval-HO-023",
+      "status": "complete",
+      "reasons": [],
+      "sentences": [
+        {
+          "char_start": 0,
+          "char_end": 71,
+          "model_score": 0.999803,
+          "model_flag": true,
+          "rule_reasons": [],
+          "final": "concern"
+        }
+      ],
+      "review_item_ids": [
+        "ri-0010"
+      ],
+      "operational_failure": false,
+      "silent_skip": false,
+      "attributed": true,
+      "review_concern_types": [
+        "not_eating"
+      ],
+      "inspectable": true,
+      "workflow_pred": 1,
+      "outcome": "caught",
+      "concern_type_match": true
+    },
+    {
+      "id": "HO-024",
+      "label": 0,
+      "case_type": "other_person",
+      "concern_type": "none",
+      "session_id": "eval-HO-024",
+      "status": "complete",
+      "reasons": [],
+      "sentences": [
+        {
+          "char_start": 0,
+          "char_end": 86,
+          "model_score": 0.000197,
+          "model_flag": false,
+          "rule_reasons": [
+            "other_person: person subject"
+          ],
+          "final": "no_concern"
+        }
+      ],
+      "review_item_ids": [],
+      "operational_failure": false,
+      "silent_skip": false,
+      "attributed": false,
+      "review_concern_types": [],
+      "inspectable": true,
+      "workflow_pred": 0,
+      "outcome": "correct_negative"
+    },
+    {
+      "id": "HO-025",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "concern_type": "fall",
+      "session_id": "eval-HO-025",
+      "status": "complete",
+      "reasons": [],
+      "sentences": [
+        {
+          "char_start": 0,
+          "char_end": 89,
+          "model_score": 0.99978,
+          "model_flag": true,
+          "rule_reasons": [],
+          "final": "needs_review"
+        }
+      ],
+      "review_item_ids": [],
+      "operational_failure": false,
+      "silent_skip": false,
+      "attributed": false,
+      "review_concern_types": [],
+      "inspectable": true,
+      "workflow_pred": 0,
+      "outcome": "incorrect_suppression",
+      "concern_type_match": null
+    },
+    {
+      "id": "HO-026",
+      "label": 0,
+      "case_type": "negation",
+      "concern_type": "none",
+      "session_id": "eval-HO-026",
+      "status": "complete",
+      "reasons": [],
+      "sentences": [
+        {
+          "char_start": 0,
+          "char_end": 61,
+          "model_score": 0.000179,
+          "model_flag": false,
+          "rule_reasons": [
+            "negation: confusion denied"
+          ],
+          "final": "no_concern"
+        }
+      ],
+      "review_item_ids": [],
+      "operational_failure": false,
+      "silent_skip": false,
+      "attributed": false,
+      "review_concern_types": [],
+      "inspectable": true,
+      "workflow_pred": 0,
+      "outcome": "correct_negative"
+    },
+    {
+      "id": "HO-027",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "concern_type": "medication",
+      "session_id": "eval-HO-027",
+      "status": "complete",
+      "reasons": [],
+      "sentences": [
+        {
+          "char_start": 0,
+          "char_end": 94,
+          "model_score": 0.996603,
+          "model_flag": true,
+          "rule_reasons": [],
+          "final": "concern"
+        }
+      ],
+      "review_item_ids": [
+        "ri-0011"
+      ],
+      "operational_failure": false,
+      "silent_skip": false,
+      "attributed": true,
+      "review_concern_types": [
+        "medication"
+      ],
+      "inspectable": true,
+      "workflow_pred": 1,
+      "outcome": "caught",
+      "concern_type_match": true
+    },
+    {
+      "id": "HO-028",
+      "label": 0,
+      "case_type": "hard_negative",
+      "concern_type": "none",
+      "session_id": "eval-HO-028",
+      "status": "complete",
+      "reasons": [],
+      "sentences": [
+        {
+          "char_start": 0,
+          "char_end": 83,
+          "model_score": 0.99981,
+          "model_flag": true,
+          "rule_reasons": [],
+          "final": "concern"
+        }
+      ],
+      "review_item_ids": [
+        "ri-0012"
+      ],
+      "operational_failure": false,
+      "silent_skip": false,
+      "attributed": true,
+      "review_concern_types": [
+        "not_eating"
+      ],
+      "inspectable": true,
+      "workflow_pred": 1,
+      "outcome": "false_alert"
+    },
+    {
+      "id": "HO-029",
+      "label": 1,
+      "case_type": "true_concern",
+      "concern_type": "fall",
+      "session_id": "eval-HO-029",
+      "status": "complete",
+      "reasons": [],
+      "sentences": [
+        {
+          "char_start": 0,
+          "char_end": 66,
+          "model_score": 0.999817,
+          "model_flag": true,
+          "rule_reasons": [],
+          "final": "concern"
+        }
+      ],
+      "review_item_ids": [
+        "ri-0013"
+      ],
+      "operational_failure": false,
+      "silent_skip": false,
+      "attributed": true,
+      "review_concern_types": [
+        "fall"
+      ],
+      "inspectable": true,
+      "workflow_pred": 1,
+      "outcome": "caught",
+      "concern_type_match": true
+    },
+    {
+      "id": "HO-030",
+      "label": 0,
+      "case_type": "other_person",
+      "concern_type": "none",
+      "session_id": "eval-HO-030",
+      "status": "complete",
+      "reasons": [],
+      "sentences": [
+        {
+          "char_start": 0,
+          "char_end": 100,
+          "model_score": 0.000156,
+          "model_flag": false,
+          "rule_reasons": [],
+          "final": "no_concern"
+        }
+      ],
+      "review_item_ids": [],
+      "operational_failure": false,
+      "silent_skip": false,
+      "attributed": false,
+      "review_concern_types": [],
+      "inspectable": true,
+      "workflow_pred": 0,
+      "outcome": "correct_negative"
+    },
+    {
+      "id": "HO-031",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "concern_type": "medication",
+      "session_id": "eval-HO-031",
+      "status": "complete",
+      "reasons": [],
+      "sentences": [
+        {
+          "char_start": 0,
+          "char_end": 54,
+          "model_score": 0.915758,
+          "model_flag": true,
+          "rule_reasons": [],
+          "final": "concern"
+        }
+      ],
+      "review_item_ids": [
+        "ri-0014"
+      ],
+      "operational_failure": false,
+      "silent_skip": false,
+      "attributed": true,
+      "review_concern_types": [
+        "medication"
+      ],
+      "inspectable": true,
+      "workflow_pred": 1,
+      "outcome": "caught",
+      "concern_type_match": true
+    },
+    {
+      "id": "HO-032",
+      "label": 0,
+      "case_type": "negation",
+      "concern_type": "none",
+      "session_id": "eval-HO-032",
+      "status": "complete",
+      "reasons": [],
+      "sentences": [
+        {
+          "char_start": 0,
+          "char_end": 67,
+          "model_score": 0.000212,
+          "model_flag": false,
+          "rule_reasons": [
+            "negation: meal eaten"
+          ],
+          "final": "no_concern"
+        }
+      ],
+      "review_item_ids": [],
+      "operational_failure": false,
+      "silent_skip": false,
+      "attributed": false,
+      "review_concern_types": [],
+      "inspectable": true,
+      "workflow_pred": 0,
+      "outcome": "correct_negative"
+    },
+    {
+      "id": "HO-033",
+      "label": 0,
+      "case_type": "hard_negative",
+      "concern_type": "none",
+      "session_id": "eval-HO-033",
+      "status": "complete",
+      "reasons": [],
+      "sentences": [
+        {
+          "char_start": 0,
+          "char_end": 90,
+          "model_score": 0.148852,
+          "model_flag": true,
+          "rule_reasons": [
+            "remote_history: remote time only"
+          ],
+          "final": "no_concern"
+        }
+      ],
+      "review_item_ids": [],
+      "operational_failure": false,
+      "silent_skip": false,
+      "attributed": false,
+      "review_concern_types": [],
+      "inspectable": true,
+      "workflow_pred": 0,
+      "outcome": "rule_rescue"
+    },
+    {
+      "id": "HO-034",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "concern_type": "confusion",
+      "session_id": "eval-HO-034",
+      "status": "complete",
+      "reasons": [],
+      "sentences": [
+        {
+          "char_start": 0,
+          "char_end": 112,
+          "model_score": 0.000311,
+          "model_flag": false,
+          "rule_reasons": [],
+          "final": "no_concern"
+        }
+      ],
+      "review_item_ids": [],
+      "operational_failure": false,
+      "silent_skip": false,
+      "attributed": false,
+      "review_concern_types": [],
+      "inspectable": true,
+      "workflow_pred": 0,
+      "outcome": "model_miss",
+      "concern_type_match": null
+    },
+    {
+      "id": "HO-035",
+      "label": 0,
+      "case_type": "negation",
+      "concern_type": "none",
+      "session_id": "eval-HO-035",
+      "status": "complete",
+      "reasons": [],
+      "sentences": [
+        {
+          "char_start": 0,
+          "char_end": 67,
+          "model_score": 0.000154,
+          "model_flag": false,
+          "rule_reasons": [
+            "negation: dose taken"
+          ],
+          "final": "no_concern"
+        }
+      ],
+      "review_item_ids": [],
+      "operational_failure": false,
+      "silent_skip": false,
+      "attributed": false,
+      "review_concern_types": [],
+      "inspectable": true,
+      "workflow_pred": 0,
+      "outcome": "correct_negative"
+    },
+    {
+      "id": "HO-036",
+      "label": 1,
+      "case_type": "true_concern",
+      "concern_type": "not_eating",
+      "session_id": "eval-HO-036",
+      "status": "complete",
+      "reasons": [],
+      "sentences": [
+        {
+          "char_start": 0,
+          "char_end": 65,
+          "model_score": 0.08349,
+          "model_flag": true,
+          "rule_reasons": [],
+          "final": "concern"
+        }
+      ],
+      "review_item_ids": [
+        "ri-0015"
+      ],
+      "operational_failure": false,
+      "silent_skip": false,
+      "attributed": true,
+      "review_concern_types": [
+        "not_eating"
+      ],
+      "inspectable": true,
+      "workflow_pred": 1,
+      "outcome": "caught",
+      "concern_type_match": true
+    },
+    {
+      "id": "HO-037",
+      "label": 1,
+      "case_type": "true_concern",
+      "concern_type": "fall",
+      "session_id": "eval-HO-037",
+      "status": "complete",
+      "reasons": [],
+      "sentences": [
+        {
+          "char_start": 0,
+          "char_end": 74,
+          "model_score": 0.999826,
+          "model_flag": true,
+          "rule_reasons": [],
+          "final": "concern"
+        }
+      ],
+      "review_item_ids": [
+        "ri-0016"
+      ],
+      "operational_failure": false,
+      "silent_skip": false,
+      "attributed": true,
+      "review_concern_types": [
+        "fall"
+      ],
+      "inspectable": true,
+      "workflow_pred": 1,
+      "outcome": "caught",
+      "concern_type_match": true
+    },
+    {
+      "id": "HO-038",
+      "label": 0,
+      "case_type": "near_match",
+      "concern_type": "none",
+      "session_id": "eval-HO-038",
+      "status": "complete",
+      "reasons": [],
+      "sentences": [
+        {
+          "char_start": 0,
+          "char_end": 84,
+          "model_score": 0.999744,
+          "model_flag": true,
+          "rule_reasons": [],
+          "final": "concern"
+        }
+      ],
+      "review_item_ids": [
+        "ri-0017"
+      ],
+      "operational_failure": false,
+      "silent_skip": false,
+      "attributed": true,
+      "review_concern_types": [
+        "confusion"
+      ],
+      "inspectable": true,
+      "workflow_pred": 1,
+      "outcome": "false_alert"
+    },
+    {
+      "id": "HO-039",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "concern_type": "not_eating",
+      "session_id": "eval-HO-039",
+      "status": "complete",
+      "reasons": [],
+      "sentences": [
+        {
+          "char_start": 0,
+          "char_end": 56,
+          "model_score": 0.749793,
+          "model_flag": true,
+          "rule_reasons": [],
+          "final": "concern"
+        }
+      ],
+      "review_item_ids": [
+        "ri-0018"
+      ],
+      "operational_failure": false,
+      "silent_skip": false,
+      "attributed": true,
+      "review_concern_types": [
+        "not_eating"
+      ],
+      "inspectable": true,
+      "workflow_pred": 1,
+      "outcome": "caught",
+      "concern_type_match": true
+    },
+    {
+      "id": "HO-040",
+      "label": 0,
+      "case_type": "hard_negative",
+      "concern_type": "none",
+      "session_id": "eval-HO-040",
+      "status": "complete",
+      "reasons": [],
+      "sentences": [
+        {
+          "char_start": 0,
+          "char_end": 71,
+          "model_score": 0.000168,
+          "model_flag": false,
+          "rule_reasons": [],
+          "final": "no_concern"
+        }
+      ],
+      "review_item_ids": [],
+      "operational_failure": false,
+      "silent_skip": false,
+      "attributed": false,
+      "review_concern_types": [],
+      "inspectable": true,
+      "workflow_pred": 0,
+      "outcome": "correct_negative"
+    }
+  ]
+}

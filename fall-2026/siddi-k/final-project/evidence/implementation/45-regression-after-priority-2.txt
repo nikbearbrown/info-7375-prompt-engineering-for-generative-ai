@@ -1,0 +1,33 @@
+# Regression after the Priority 2 review fixes (D22, D23), at commit e8eaf222
+
+Suite finished at 2026-12-20 06:52:31 EST (clock). Commit times below are from git log.
+
+## What was evaluated BEFORE these fixes (kept unchanged, not re-run)
+
+- The development evaluations (live 2026-12-19 19:18 and 21:22 ET, replay 21:23) and the single held-out run
+  (21:40 ET): `evidence/evalset/`. The held-out set was not run again (D13, D14, D23).
+- The supervised runs A and B, Siddi's signed refusal, and the controlled failure with its R3b release (23:45 ET):
+  `runs/`, `evidence/approvals/`, `evidence/controlled-failure/`. None of these files changed.
+- The independent review (export of `c62ff99a`): `evidence/audit/`.
+- The Priority 1 fixes and their regression: evidence 19-29.
+
+## What was verified AFTER the fixes
+
+| Finding | Before-fix run | Before the fix | Test commit | Fix commit | After-fix run | After the fix |
+|---|---|---|---|---|---|---|
+| 5 Self-contained folder, links, claims, README | 30, 30b | 30: 7 fail + 1 error, one of them for a wrong reason in my test (raw files hashed as .gz bytes); 30b (corrected test, pre-fix code): 6 fail + 1 error, the copy check passes on JS3's original | `92919772`, `b586e791` (06:26:46, 06:28:51) | `c52751e7` (06:32:56) | 31; fresh export 32 | 8 of 8; fresh export of the folder alone: 162 tests, dev replay 10/10 |
+| 3 Earlier decisions shown when a posting returns | 33 | 6 of 7 fail; the "not a permanent rejection" guard passes | `a22b8184` (06:36:15) | `14369280` (06:38:01) | 34 | 7 of 7; run B now shows Siddi's 03:59:31Z refusal of stripe:8379544 |
+| 7 Blocked actions logged | 35 | 6 of 6 fail | `adcab068` (06:38:52) | `4923eb23` (06:41:02) | 36; demo in an export 37 | 6 of 6 |
+| 8 "Not recorded", 8-field fingerprints named | 38a, 38 | 38a: a setup fault in my test draft (2 errors); 38 (corrected): 7 of 7 fail | `eaf72e9b` (06:43:29) | `1eb5b076` (06:46:26) | 39 | 7 of 7; run A's seven false content_sha256 changes now read "not recorded" |
+| 2 follow-up: an 8-field revoke stays permanent in the gate | 40 | 2 of 4 fail; the checker already refused | `3d8f2a7c` (06:47:06) | `26ce3468` (06:47:56) | 41 | 4 of 4 |
+| 11 Times without a timezone | 42 | 3 errors (the reviewer's TypeError) + 1 fail; the checker guard passes | `5988ddfc` (06:48:53) | `e8eaf222` (06:49:54) | 43 | 5 of 5 |
+
+The historical records under the current code (scratch export, 06:50:30 ET): evidence 44.
+
+## Full suite
+
+- With Git's ssh-keygen (OpenSSH_9.8p1): Ran 191 tests in 46.204s OK
+- With Windows' ssh-keygen first on PATH (C:\Windows\System32\OpenSSH\ssh-keygen.EXE, the one Siddi's PowerShell
+  uses): Ran 191 tests in 46.081s OK
+
+Test count: 130 before the review fixes → 154 after Priority 1 → 191 after Priority 2 (6 new test files, 37 tests).

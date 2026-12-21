@@ -4,7 +4,7 @@ and runs the gate with my must-skip list (eval/candidates.md, frozen).
 Usage: python3 -m js5.approve --run dec13 --approver <name> [--only ID ID ...]
   --only narrows the proposal to the listed ids (a new proposal, so a new fingerprint).
 Writes out/<run>/proposal*.json, out/<run>/live_at_approval*.json, out/<run>/gate_decision*.json; appends state/approvals.jsonl."""
-import argparse, gzip, json, sys
+import argparse, getpass, gzip, json, sys
 from datetime import datetime
 from zoneinfo import ZoneInfo
 from pathlib import Path
@@ -33,9 +33,29 @@ def build(run, only=None):
             "postings": [{k: today[i].get(k) for k in ("id", "title", "location", "text", "url")} for i in ids]}
 
 
+def confirm(fp, answer):
+    """Review finding #1 (Anisha, fcbaa11): the approval comes AFTER the proposal is shown, and binds to it: only
+    "APPROVE <first 8 characters of the shown fingerprint>" counts. REFUSE and DEFER are recorded as my decision."""
+    a = (answer or "").strip().split()
+    if not a: return None
+    if a[0].upper() in ("REFUSE", "DEFER") and len(a) == 1: return a[0].upper()
+    if a[0].upper() == "APPROVE" and len(a) == 2 and a[1].lower() == fp[:8]: return "APPROVE"
+    return None
+
+
+def revoked_list():
+    p = Path("state/revoked.jsonl")
+    return [json.loads(l) for l in p.read_text().splitlines() if l.strip()] if p.exists() else []
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(); ap.add_argument("--run", required=True); ap.add_argument("--approver", required=True)
     ap.add_argument("--only", nargs="*"); a = ap.parse_args(argv)
+    # FINAL (JS5 grader: "the approver is a typed name with no check of who typed it"): the typed name must match the
+    # macOS login it belongs to. Still weak (anyone at my unlocked laptop passes); see the sign-off's "Not checked".
+    ACCOUNTS = {"Anisha": "anishagaikar"}
+    if ACCOUNTS.get(a.approver) != getpass.getuser():
+        print(f"APPROVAL REFUSED: approver '{a.approver}' is not the person logged in ('{getpass.getuser()}'); nothing recorded"); return 2
     tag = "_narrowed" if a.only else ""
     prop = build(a.run, a.only); prop["fingerprint"] = gate.fingerprint(prop)
     Path(f"out/{a.run}").mkdir(parents=True, exist_ok=True)
@@ -46,12 +66,20 @@ def main(argv=None):
     live = {x["id"]: x for x in lc}
     io.write(f"out/{a.run}/live_at_approval{tag}.json", json.dumps(lc, indent=1))
     for x in lc: print(f"  live check {x['id']}: HTTP {x['http']} -> {x['result']} at {x['at']}")
+    print(f"\nYou are deciding on EXACTLY the {len(prop['postings'])} posting(s) above, fingerprint {prop['fingerprint'][:8]}.")
+    ans = input(f"Type  APPROVE {prop['fingerprint'][:8]}  or  REFUSE  or  DEFER : ")
+    choice = confirm(prop["fingerprint"], ans)
     now = datetime.now().astimezone().isoformat(timespec="seconds")
+    if choice is None:
+        print(f"NOT AN APPROVAL: '{ans.strip()}' does not confirm fingerprint {prop['fingerprint'][:8]}; nothing recorded"); return 2
+    if choice != "APPROVE":
+        io.append("state/human_decisions.jsonl", json.dumps({"approver": a.approver, "decision": choice, "at": now, "fingerprint": prop["fingerprint"], "run": a.run}) + "\n")
+        print(f"MY DECISION recorded: {choice} at {now}; no approval, the gate is not asked"); return 0
     appr = gate.approve(prop, a.approver, now)
     io.append("state/approvals.jsonl", json.dumps({**appr, "proposal_file": f"out/{a.run}/proposal{tag}.json"}) + "\n")
     rows, h = labels.load(which="dev"); rows2, h2 = labels.load(which="heldout")          # FINAL: both sets
     must_skip = {r["id"] for r in rows + rows2 if r["must_skip"]}; h = f"dev {h}, heldout {h2}"
-    dec = gate.decide(prop, appr, live, must_skip, now)
+    dec = gate.decide(prop, appr, live, must_skip, now, revoked=revoked_list())
     dec.update({"approval": appr, "must_skip_source": f"eval/dev + eval/heldout candidates.md sha256 {h}"})
     io.write(f"out/{a.run}/gate_decision{tag}.json", json.dumps(dec, indent=1, ensure_ascii=False))
     print(f"APPROVAL recorded: approver '{a.approver}' at {now}, expires {appr['expires_at']}")

@@ -46,13 +46,25 @@ def approve(proposal, approver, at):
             "fingerprint": fingerprint(proposal), "run": proposal["run"]}
 
 
-def decide(proposal, approval, live, must_skip, now, budget=BUDGET):
+def _key(a): return (a.get("approver"), a.get("approved_at"), a.get("fingerprint"))
+
+
+def revoke(approval, reason, at):
+    """Review finding #2 (Anisha, fcbaa11): after a failure the approval that was in force is revoked for good, so it can
+    never be reused, even on a recovered proposal with the same fingerprint. Stored in state/revoked.jsonl."""
+    return {"approver": approval.get("approver"), "approved_at": approval.get("approved_at"),
+            "fingerprint": approval.get("fingerprint"), "reason": reason, "revoked_at": at}
+
+
+def decide(proposal, approval, live, must_skip, now, budget=BUDGET, revoked=()):
     now_t = datetime.fromisoformat(now)
     ids = [p["id"] for p in proposal["postings"]]
     reviewed, pending = ids[:budget], ids[budget:]                       # §6: the rest waits, never auto-approved
     refuse, escalate, defer = [], [], []
     if approval.get("approver") not in APPROVERS: refuse.append(f"approver '{approval.get('approver')}' is not allowed (only {sorted(APPROVERS)})")
     if now_t > datetime.fromisoformat(approval["expires_at"]): refuse.append(f"approval expired at {approval['expires_at']}")
+    for r in revoked:
+        if _key(r) == _key(approval): refuse.append(f"this approval ({approval.get('approved_at')}) was revoked at {r['revoked_at']}: {r['reason']}; a fresh approval is required")
     if fingerprint(proposal) != approval.get("fingerprint"): refuse.append("the shortlist changed: fingerprint does not match the approved one")
     by_id = {p["id"]: p for p in proposal["postings"]}
     for pid in reviewed:
