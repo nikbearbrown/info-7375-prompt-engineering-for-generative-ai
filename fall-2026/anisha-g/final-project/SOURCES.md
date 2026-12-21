@@ -18,6 +18,11 @@ Premortem; 5 deliberate failure cases and their expected answers; controlled-fai
 - **Documents:** packet 03, 05, 07, 08 (facts, each link checked), `tools/check_links.py` (from JS5), this file, the README.
 - **Steering, disclosed:** the questions and section headings in my blank files were written by Claude Code. In chat, Claude Code summarised the review's findings in one line each before I judged them, and named which two it could fix quickly (#1 and #2); I chose to fix those two. Claude Code also suggested the narrowed approval command with the one id not on my must-skip list; I chose to run it.
 
+## The demo recording
+- **Screen:** recorded by me with macOS screen recording (microphone off), 2026-12-21 08:08 IST; I ran every command and typed both approvals.
+- **Narration:** written by me ([demo/NARRATION.md](demo/NARRATION.md)); read by the macOS `say` voice "Samantha" because I had a cough; attached by Claude Code with `ffmpeg`, with a 10-second on-screen notice saying so.
+- **Claude Code provided** the step list, the commands and one-line talking-point cues for each step, and the step timings; it did not write the narration sentences. My first take (08:00) did not match the narration (I typed REFUSE at the gate and did not complete the fresh approval); its records are kept (commit `0838a74`) and I recorded a second take.
+
 ## Other checks Claude Code ran (disclosed)
 - **A strict pre-submission audit** (2026-12-21, about 07:09–07:14 IST) by a separate Claude Code agent, read-only, grading the folder against the assignment rubric. Claude Code made the factual fixes it listed; the fixes that need my words were left to me.
 - **Structure-only comparisons**, at my request: the file and folder list of a friend's final-project zip (a different topic), and the folder structure of classmates' public final-project folders in the class repo. No content was copied; ideas taken: a "Review in 5 minutes" section, an environment file, a saved clean-clone log, a `requirements.txt`.

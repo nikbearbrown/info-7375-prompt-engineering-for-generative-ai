@@ -10,6 +10,8 @@
 | `python3 -m js5.approve --run dec21 --approver Anisha` | **Anisha** | 4 postings, all live; my approval → gate **REFUSE** | [out/dec21/gate_decision.json](../out/dec21/gate_decision.json), which says: "\"decision\": \"REFUSE\"" |
 | `... --only greenhouse:stripe:8194291` (06:27 and 06:31 before the fixes; 06:43:08 and fresh 06:44:47 after, each confirmed by typing the shown fingerprint) | **Anisha** | gate **APPROVE** each time | [out/dec21/gate_decision_narrowed.json](../out/dec21/gate_decision_narrowed.json), which says: "\"decision\": \"APPROVE\"" |
 
+| The demo, take 1 (08:02–08:04) and take 2 (08:10–08:12, the recording): `js5.approve`, `tools/final_trigger.py`, `tools/final_recover.py`, `js5.approve` | **Anisha** | take 1: I typed REFUSE, my 06:44:47 approval was revoked, recovery REFUSE, fresh approval not entered; take 2: APPROVE 08:10:15 → revoked → REFUSE → fresh APPROVE 08:11:35 | [../demo/DEMO.md](../demo/DEMO.md), which says: "take 2"; [state/revoked.jsonl](../state/revoked.jsonl), which says: "2026-12-21T08:10:15+05:30" |
+
 ## B. Fixture and saved-file output (no network)
 | Command | Who ran it | Observed | Saved in |
 |---|---|---|---|

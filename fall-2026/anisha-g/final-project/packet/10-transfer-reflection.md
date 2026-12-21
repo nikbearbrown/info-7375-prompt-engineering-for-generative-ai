@@ -65,4 +65,4 @@ Date: December 21, 2026
 - Development result: [../out/eval/dev/result.md](../out/eval/dev/result.md), which says: "**Agreement:** 17/20"
 - My 4-job approval refused: [../out/dec21/gate_decision.json](../out/dec21/gate_decision.json), which says: "is on my must-skip list"
 - The revoked approval refused after recovery: [../out/failure/recovered_gate.json](../out/failure/recovered_gate.json), which says: "was revoked at"
-- My fresh approval: [../out/dec21/gate_decision_narrowed.json](../out/dec21/gate_decision_narrowed.json), which says: "2026-12-21T06:44:47+05:30"
+- My fresh approval: [../state/approvals.jsonl](../state/approvals.jsonl), which says: "2026-12-21T06:44:47+05:30"

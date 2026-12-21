@@ -1,6 +1,6 @@
 # Packet link check
 
-81 links, 0 failing.
+87 links, 0 failing.
 
 | Document | Link | Phrase the target must contain | Result |
 |---|---|---|---|
@@ -40,7 +40,11 @@
 | 05-gates.md | [out/failure/gate_on_constructed.json](../out/failure/gate_on_constructed.json) | the shortlist changed: fingerprint does not match the approved one | OK: says it |
 | 05-gates.md | [state/revoked.jsonl](../state/revoked.jsonl) | 2026-12-21T06:43:08+05:30 | OK: says it |
 | 05-gates.md | [out/failure/recovered_gate.json](../out/failure/recovered_gate.json) | was revoked at | OK: says it |
-| 05-gates.md | [out/dec21/gate_decision_narrowed.json](../out/dec21/gate_decision_narrowed.json) | 2026-12-21T06:44:47+05:30; "decision": "APPROVE" | OK: says it |
+| 05-gates.md | [state/approvals.jsonl](../state/approvals.jsonl) | 2026-12-21T06:44:47+05:30 | OK: says it |
+| 05-gates.md | [state/human_decisions.jsonl](../state/human_decisions.jsonl) | "decision": "REFUSE" | OK: says it |
+| 05-gates.md | [state/revoked.jsonl](../state/revoked.jsonl) | 2026-12-21T06:44:47+05:30 | OK: says it |
+| 05-gates.md | [state/revoked.jsonl](../state/revoked.jsonl) | 2026-12-21T08:10:15+05:30 | OK: says it |
+| 05-gates.md | [out/dec21/gate_decision_narrowed.json](../out/dec21/gate_decision_narrowed.json) | 2026-12-21T08:11:35+05:30; "decision": "APPROVE" | OK: says it |
 | 05-gates.md | [tests/test_gate.py](../tests/test_gate.py) | tested against MY expected answers | OK: says it |
 | 05-gates.md | [tests/test_failure_cases.py](../tests/test_failure_cases.py) | my 5 deliberate failure cases | OK: says it |
 | 05-gates.md | [logs/final_tests_after_fixes.txt](../logs/final_tests_after_fixes.txt) | Ran 30 tests; 10 of 10 wrong versions caught | OK: says it |
@@ -53,6 +57,8 @@
 | 07-evidence.md | [out/dec21/digest_check_v13.json](../out/dec21/digest_check_v13.json) | mismatches | OK: says it |
 | 07-evidence.md | [out/dec21/gate_decision.json](../out/dec21/gate_decision.json) | "decision": "REFUSE" | OK: says it |
 | 07-evidence.md | [out/dec21/gate_decision_narrowed.json](../out/dec21/gate_decision_narrowed.json) | "decision": "APPROVE" | OK: says it |
+| 07-evidence.md | [../demo/DEMO.md](../demo/DEMO.md) | take 2 | OK: says it |
+| 07-evidence.md | [state/revoked.jsonl](../state/revoked.jsonl) | 2026-12-21T08:10:15+05:30 | OK: says it |
 | 07-evidence.md | [out/eval/dev/result.md](../out/eval/dev/result.md) | **Agreement:** 17/20 | OK: says it |
 | 07-evidence.md | [out/eval/heldout/result.md](../out/eval/heldout/result.md) | **Agreement:** 10/12 | OK: says it |
 | 07-evidence.md | [logs/final_tests_after_fixes.txt](../logs/final_tests_after_fixes.txt) | Ran 30 tests; 10 of 10 wrong versions caught; must-skip list ignored | OK: says it |
@@ -84,4 +90,4 @@
 | 10-transfer-reflection.md | [../out/eval/dev/result.md](../out/eval/dev/result.md) | **Agreement:** 17/20 | OK: says it |
 | 10-transfer-reflection.md | [../out/dec21/gate_decision.json](../out/dec21/gate_decision.json) | is on my must-skip list | OK: says it |
 | 10-transfer-reflection.md | [../out/failure/recovered_gate.json](../out/failure/recovered_gate.json) | was revoked at | OK: says it |
-| 10-transfer-reflection.md | [../out/dec21/gate_decision_narrowed.json](../out/dec21/gate_decision_narrowed.json) | 2026-12-21T06:44:47+05:30 | OK: says it |
+| 10-transfer-reflection.md | [../state/approvals.jsonl](../state/approvals.jsonl) | 2026-12-21T06:44:47+05:30 | OK: says it |

@@ -91,6 +91,8 @@ python3 tools/final_trigger.py                               # my controlled fai
 | 06:56–07:08 | **my documents:** failed cases and Gap Account, plan (labelled retrospective), data-boundary labels and retention, transfer reflection (NARROW), sign-off and driver's seat, §6, FRICTIONAL, stranger run |
 | 07:03–07:04 | **my clean-clone run from GitHub:** 30 tests OK, 10/10 wrong versions, held-out 10/12, recovery REFUSE ([logs/clean_clone_0703_IST.txt](logs/clean_clone_0703_IST.txt)) |
 | 07:09–07:30 | a strict pre-submission audit by a separate Claude Code agent (read-only); Claude Code's factual fixes from it (evidence links in every packet document, write-policy bypasses stated, full test log, commit map); **my FRICTIONAL commit references** |
+| 08:02–08:04 | **demo take 1** (not used): I typed REFUSE at the gate; the trigger revoked my 06:44:47 approval; recovery REFUSE |
+| 08:08–08:13 | **demo take 2, the recording:** APPROVE 08:10:15 → revoked → REFUSE → fresh APPROVE 08:11:35; narration attached |
 
 ## What did not run, or is not claimed
 - No Claude call was made in any agent run (`--no-claude`): the claims step was not exercised.
@@ -111,7 +113,11 @@ python3 tools/final_trigger.py                               # my controlled fai
 | Demo recording | filename, link and SHA-256 below |
 
 ## Demo recording
-- **File:** *(added after recording)* · **Link:** *(added after upload)* · **SHA-256:** *(added after recording)*. The MP4 is in the Canvas zip, not in GitHub.
+- **File:** `Gaikar_Anisha_INFO7375_FinalProject_Demo.mp4` (4:50, 1686×1400, H.264/AAC), in the Canvas zip, not in GitHub.
+- **Link:** *(to be added after upload)*
+- **SHA-256:** `e6ebdf54b9679b4910b8861f6b5f59f606fb9b217a99f62f32b8aec8ee7b03bd`
+- **What it shows:** the loop's STOP exits and budget, the permission policy, then **live** (2026-12-21, 08:10–08:12 IST): my approval by typed fingerprint (08:10:15) → the controlled failure caught and my approval revoked → the gate refusing the revoked approval → my fresh approval (08:11:35) → APPROVE; then the held-out result and my decision. Details: [demo/DEMO.md](demo/DEMO.md).
+- **Narration:** my own words ([demo/NARRATION.md](demo/NARRATION.md)), read by the synthetic macOS voice "Samantha" because I had a cough on recording day; this is stated on screen for the first 10 seconds. The screen was recorded silently and the narration added afterwards with `ffmpeg`.
 
 ## Honesty notes
 - **Constructed, labelled:** the controlled failure (a copy of my approved shortlist with one closed job added, and a stale report writer). Nothing was planted in a real report.
