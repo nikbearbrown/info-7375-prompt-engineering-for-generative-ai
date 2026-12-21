@@ -18,6 +18,11 @@ Premortem; 5 deliberate failure cases and their expected answers; controlled-fai
 - **Documents:** packet 03, 05, 07, 08 (facts, each link checked), `tools/check_links.py` (from JS5), this file, the README.
 - **Steering, disclosed:** the questions and section headings in my blank files were written by Claude Code. In chat, Claude Code summarised the review's findings in one line each before I judged them, and named which two it could fix quickly (#1 and #2); I chose to fix those two. Claude Code also suggested the narrowed approval command with the one id not on my must-skip list; I chose to run it.
 
+## Other checks Claude Code ran (disclosed)
+- **A strict pre-submission audit** (2026-12-21, about 07:09–07:14 IST) by a separate Claude Code agent, read-only, grading the folder against the assignment rubric. Claude Code made the factual fixes it listed; the fixes that need my words were left to me.
+- **Structure-only comparisons**, at my request: the file and folder list of a friend's final-project zip (a different topic), and the folder structure of classmates' public final-project folders in the class repo. No content was copied; ideas taken: a "Review in 5 minutes" section, an environment file, a saved clean-clone log, a `requirements.txt`.
+
 ## Third-party licenses
 - No third-party code or packages. Python standard library (PSF License).
-- Job-posting text remains the property of the posting companies; it is used read-only for a non-commercial course project and not redistributed beyond the corpus files needed to reproduce the evaluation.
+- Job-posting text remains the property of the posting companies. It is used read-only for a non-commercial course project. **The collected corpus files (`data/*/corpus_*.jsonl.gz`), which hold full posting texts, are committed to the public class repository** so the evaluation can be reproduced; the raw responses are not.
+- The two job-board APIs used are the public, unauthenticated Greenhouse Job Board API and Lever Postings API. Their terms of use were **not reviewed** for this project (stated as a limitation).
