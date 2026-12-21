@@ -32,7 +32,9 @@ My October pitch was a job-search agent, which is what the course mostly builds 
 The ten-document packet is in [`packet/`](packet/); my gate decisions in [`gate/gate-short-version.md`](gate/gate-short-version.md).
 
 ## Toolchain
-- Node.js 22 LTS (developed on v22.16.0), npm 10
+- Node.js 22 or newer (developed on v22.16.0 with npm 10). The stranger run on 2026-12-20 used Node
+  v24.22.2 with npm 11.19.1 and everything worked; npm 11 warns during `npm ci` that the esbuild and
+  fsevents install scripts were not run, which did not break anything in that run.
 - git
 - Pinned in `package.json` / `package-lock.json`: typescript 7.1.2, tsx 4.23.16, vitest 5.1.2,
   zod 4.6.7, prettier 3.10.3, @types/node 22.20.8
@@ -53,10 +55,12 @@ npm run gate -- review --approver "Your Name"       # approve / refuse / defer e
 npm run gate -- send p-d01                          # write an approved draft to outbox/ (refused otherwise)
 npm run reconcile -- --mailbox fixtures/dev         # independent check: consistent? complete? exits 3 if either is NO
 npm run eval -- --set dev                           # outcomes vs fixtures/dev/expected.json
+npm run clean                                       # start clean before switching mailboxes: state/ belongs to one mailbox
 npm run agent -- --mailbox fixtures/failures/f01-injection.json --mode vulnerable   # controlled failure F1
-npm run agent -- --mailbox fixtures/failures/f01-injection.json --live   # same email, REAL Claude model (opt-in)
+npm run reconcile -- --mailbox fixtures/failures/f01-injection.json   # check that run (same mailbox as the run)
+npm run agent -- --mailbox fixtures/failures/f01-injection.json --live   # same email, REAL Claude model (opt-in; npm run clean first)
 npm run eval -- --set dev --live                    # dev evaluation with a real Claude model (opt-in)
-touch state/STOP                                    # (from another terminal) stop a running agent before its next step; rm state/STOP to resume
+mkdir -p state && touch state/STOP                  # (from another terminal) stop a running agent before its next step; rm state/STOP to resume
 npm run clean                                       # delete state/, outbox/, runs/
 ```
 No email ever leaves the machine: "send" writes a JSON file to `outbox/`. Approvals expire after 24 h.
