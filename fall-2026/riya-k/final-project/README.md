@@ -83,5 +83,5 @@ Also: [CONTRACT.md](CONTRACT.md) · [FINDINGS.md](FINDINGS.md) · [CLAIMS.md](CL
 
 Recorded 2026-12-20 by me, narrated in my own voice, while `bash tools/demo.sh` ran the real commands: the live
 loop on one question (real Claude), the SEEDED policy run, the SEEDED controlled failure with the independent check
-and the v1.1 recovery, and the gate refusing a reused approval. It uses fresh run ids (`runs/demo-*`), which are
-committed with the other runs.
+and the v1.1 recovery, and the gate refusing a reused approval. It uses fresh run ids (`runs/demo-*`), all committed: `211424` a dry run by Claude, `212053` an
+accidental start before recording (stopped), `212317` a first take, `212849` the recorded take.

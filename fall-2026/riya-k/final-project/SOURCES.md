@@ -23,7 +23,7 @@
 | Packet, README, findings | drafted them from the records | decisions, predictions, FRICTIONAL, transfer reflection and signature are mine (see those files) |
 | Review | a separate read-only Claude session reviewed the packet ([packet/09-audit-note.md](packet/09-audit-note.md)) | **predicted findings first and judged each one** |
 
-**Why those parts stay mine:** RIYA_DRIVER_SEAT
+**Why those parts stay mine:** so that it has human interference and human in the loop checking what is right and what is wrong (my words, 2026-12-20)
 
 All Claude responses shown in this folder (run logs, probe records, the review) are ones actually received, with dates
 in the files. SEEDED and scripted outputs are labeled "not Claude" in their logs.
