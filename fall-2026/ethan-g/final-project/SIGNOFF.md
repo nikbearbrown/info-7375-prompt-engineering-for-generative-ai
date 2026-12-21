@@ -29,7 +29,7 @@ Ethan Gomes · INFO 7375 final project · DataSentry
 
 - **The independent review:** a fresh Claude Code session, given a copy of the repository without my audit predictions. It reported 12 findings ([audit note](packet/09-audit-note.md)).
 - **The stranger run:** Akshit, a classmate who didn't help build DataSentry, on Windows 11 with WSL 2. He ran setup, matched 15 of 15 hashes, passed all 353 tests and ran the demo. He also did his own live run, which met the pass line, and made his own decision at the gate ([STRANGER-RUN.md](STRANGER-RUN.md)).
-- **The demo:** [filename, link and SHA-256, once recorded.]
+- **The demo:** `Gomes_Ethan_INFO7375_FinalProject_demo.mp4`, 4 min 17 s, recorded by me in a throwaway clone: a live run that met the pass line, my approval at the gate, and the scorer refusing a second score of June ([link](https://drive.google.com/file/d/1El2x7qA42elGTCq-sdoT3tI-hoXejBCg/view?usp=sharing); SHA-256 `3bc6aaca18866305822b34d3116cbd0402d19bd277fde647a95e20a2ed75fbe4`).
 
 ## What I did not check
 
@@ -61,4 +61,4 @@ Ethan Gomes · INFO 7375 final project · DataSentry
 
 **Signed, for the narrow use only.** That means testing AI-written data checks on NYC taxi tables, with a person reading the full gate view before anything is approved, as set out in my [transfer reflection](packet/10-transfer-reflection.md). I'm not signing for any wider use. The limits above, and the known limits in the [README](README.md#known-limits), are part of what I'm signing.
 
-*[Signature and date: added last, after the demo is recorded and everything above is final.]*
+Signature and date: Ethan Gomes, 2026-12-20
