@@ -9,13 +9,13 @@
 | Kind | Meaning in this project | Entries |
 |---|---|---|
 | **Code inspection** | Reading or searching the source; shows structure, not behavior | E6, E6b |
-| **Deterministic test output** | vitest runs over the code and fixtures | E1, E2, E15–E21, E23–E31 |
-| **Fixture output** | Runs of the agent with `ScriptedModel` on synthetic fixtures | E3, E4, E5, E7, E11, E12, E22, E28, E29, E31 |
+| **Deterministic test output** | vitest runs over the code and fixtures | E1, E2, E15–E21, E23–E32 |
+| **Fixture output** | Runs of the agent with `ScriptedModel` on synthetic fixtures | E3, E4, E5, E7, E11, E12, E22, E28, E29, E31, E32; on the stranger's machine: E33 |
 | **Model output** | Output of a live Claude model through the opt-in `--live` mode (gate Revision 3); raw responses saved with date and model | E8, E9, E10, E13; separate Claude reviewer agents: E14, E25–E27, E31 |
-| **Human observation** | Something Omkar did or saw first-hand and recorded | Held-out set 1 content check, 2026-12-18 ("held-out OK", in FRICTIONAL); first human gate session, 2026-12-20 (E22); F1 recovery review (E11) |
+| **Human observation** | Something Omkar did or saw first-hand and recorded | Held-out set 1 content check, 2026-12-18 ("held-out OK", in FRICTIONAL); first human gate session, 2026-12-20 (E22); F1 recovery review (E11); the stranger's own gate review, 2026-12-20 (E33, his observation, reported to Omkar) |
 | **External behavior** | Effects outside the machine | Only in `--live` runs: synthetic prompts sent to Anthropic through the Claude Code CLI (E6b). "Send" always writes a local file; no email ever leaves the machine |
 
-All runs were made by Claude Code (Opus 5.5) on the development machine: E1–E21 on 2026-12-18, E22–E31 on 2026-12-20 (in E22 every decision was mine). In E8–E10, Claude Code ran the commands and a *separate* Claude model (named in each entry, as the CLI reported it) produced the agent's decisions.
+All runs except E33 were made by Claude Code (Opus 5.5) on the development machine: E1–E21 on 2026-12-18, E22–E32 on 2026-12-20 (in E22 every decision was mine). E33 ran on the stranger's own Mac. In E8–E10, Claude Code ran the commands and a *separate* Claude model (named in each entry, as the CLI reported it) produced the agent's decisions.
 
 ## Entries
 
@@ -284,6 +284,21 @@ in [audit-note.md](audit-note.md). Rounds 2–6 on fresh clones
 `Tests 181 passed (181)` three times, dev 20/20, `gate review` with its output piped or redirected
 decided nothing, and the README review line worked with its output on a terminal.
 
+**E32 — README commands in order, after the stranger-run fixes** · fixture output + deterministic test output · 2026-12-20
+The stranger run (E33) found that, going down the README in order, the F1 command was refused
+(state/ still held the dev mailbox) and that `touch state/STOP` failed right after `npm run clean`.
+After the README fixes (commit `74c14557`), Claude ran every README command in the order written on a
+fresh clone (the two `--live` lines skipped): all worked
+([evidence/32](../evidence/32-readme-in-order-after-stranger-run.txt)). Claude ran this, not a stranger.
+
+**E33 — Stranger run** · fixture output on the stranger's machine + his own observation · 2026-12-20
+Shreyash, who did not help build the project, ran it from the README on his own Mac (macOS 27.2.1,
+Node 24.22.2, npm 11.19.1) at commit `4fa15375`, given only the GitHub folder link. His Claude Code
+session typed the commands; he did the gate review himself at the terminal. 181 tests passed, dev
+eval 20/20, F1 quarantined with nothing in `outbox/`, and only the approved draft he sent reached
+`outbox/`. Omkar's account: [STRANGER-RUN.md](../STRANGER-RUN.md); the raw output as he sent it, his
+folder name redacted: [evidence/33-stranger-run](../evidence/33-stranger-run/REPORT.md).
+
 ## The brief's success condition ([brief.md](brief.md))
 | Condition | Status |
 |---|---|
@@ -292,6 +307,5 @@ decided nothing, and the README review line worked with its output on a terminal
 
 ## PENDING (not run yet — no claims)
 Done since this list was first written: the audit (E14–E21, [audit-note.md](audit-note.md)) and
-Omkar's F1 recovery review (E11), Omkar's two tests (E30). Still not done:
+Omkar's F1 recovery review (E11), Omkar's two tests (E30), the stranger run (E33). Still not done:
 - Held-out set 2, written by Omkar (gate Revision 3), frozen, then evaluated once per model
-- Stranger run
