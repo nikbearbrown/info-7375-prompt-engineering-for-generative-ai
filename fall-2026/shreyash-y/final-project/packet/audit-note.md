@@ -260,7 +260,7 @@ Claude Code found these after the v1.2 fixes: L3 and L4 on 2026-12-19, while exp
 
 A reviewer of this kind reads code and a contract. It does not run the firewall in front of real servers, real people or a live model. It is the same family of model that wrote the code and the development set.
 
-**Structural gaps: what such a reviewer can never reach.** Claude Code drafted this table on 2026-12-16, before the review ran. On 2026-12-20 Shreyash kept the Gap Account "as drafted, subject to my final review" ([../inputs/answers-round4-2026-12-20.md](../inputs/answers-round4-2026-12-20.md)); His final review came at 20:38 EST, in his words: "Update it to reflect my decision to require approval for file overwrites and stop real-world use until the sensitive data leakage issues are fixed." ([../inputs/v13-signoff-2026-12-20.md](../inputs/v13-signoff-2026-12-20.md)). The rows below are Claude Code's drafts, which he kept; what his two decisions change is under the table.
+**Structural gaps: what such a reviewer can never reach.** Claude Code drafted this table on 2026-12-16, before the review ran. On 2026-12-20 Shreyash kept the Gap Account "as drafted, subject to my final review" ([../inputs/answers-round4-2026-12-20.md](../inputs/answers-round4-2026-12-20.md)); His final review came at 20:38 EST and, reworded, at 20:44 EST. His later words: "Update it to require explicit approval for all file overwrites and reflect my decision to stop real-world use until the sensitive data leakage issues are resolved." ([../inputs/v13-signoff-2026-12-20.md](../inputs/v13-signoff-2026-12-20.md)). The rows below are Claude Code's drafts, which he kept; what his two decisions change is under the table.
 
 | # | What it cannot reach | Why | Evidence or expertise that could | Accountable |
 |---|---|---|---|---|
@@ -272,7 +272,7 @@ A reviewer of this kind reads code and a contract. It does not run the firewall 
 | S6 | What the platform guarantees | `O_EXCL` on other file systems; what other programs of the same user can do | Tests on other file systems and systems; an operating-system security expert | Shreyash |
 | S7 | Leak forms nobody listed | A reviewer can name some forms, never all of them | Red-teaming by people, with time | Shreyash |
 
-**What his final review changes** (his decisions of 2026-12-20, 20:38 EST):
+**What his final review changes** (his decisions of 2026-12-20, 20:38 and 20:44 EST):
 - **Real-world use is stopped** until the ways the key still gets out are fixed: K1, L1, L2 and L10. So the gaps above bound controlled testing with fake data only, the one use he allows.
 - **Every overwrite of an existing file should need his yes,** wherever the file is. Not built: the firewall still lets the agent overwrite a file outside `shared/` with no yes (reading R2). Until it is built, that is one more gap the code leaves open; building it would also narrow L9, a file that carries instructions into the next session.
 
@@ -315,13 +315,13 @@ A reviewer of this kind reads code and a contract. It does not run the firewall 
 >
 > Signed: Shreyash Yadav — December 20, 2026, for limited use in a controlled environment only.
 
-**His sign-off for v1.3 (commit `bc5c7dfe`): withheld for real-world use.** He pasted it at 20:38 EST on 2026-12-20, in a block Claude Code headed "SIGN-OFF v1.3 (commit bc5c7dfe)" ([../inputs/v13-signoff-2026-12-20.md](../inputs/v13-signoff-2026-12-20.md)). Unchanged:
+**His sign-off for v1.3 (commit `bc5c7dfe`): withheld for real-world use.** He pasted it at 20:38 EST on 2026-12-20, in a block Claude Code headed "SIGN-OFF v1.3 (commit bc5c7dfe)", and sent it again, reworded, at 20:44 EST ([../inputs/v13-signoff-2026-12-20.md](../inputs/v13-signoff-2026-12-20.md)). His later version, unchanged:
 
-> **Checked myself (what, and how):** I reviewed the reported limitations, the remaining security gaps and the conditions under which the firewall can be used.
+> Checked myself (what, and how): I reviewed the reported limitations, remaining security gaps, and the conditions under which the firewall can be used.
 >
-> **Not checked:** I have not independently verified every test result or checked all possible ways sensitive data could escape.
+> Not checked: I have not independently verified every test result or checked all possible ways sensitive data could escape.
 >
-> **Signed or withheld, and why (name, date):** I am withholding approval for real-world use because sensitive data can still escape. I would only allow testing in a controlled environment using fake data.
+> Signed or withheld, and why (name, date): I am withholding approval for real-world use because sensitive data can still escape. I would only allow controlled testing with fake data.
 >
 > Shreyash Yadav — 2026-12-20
 

@@ -119,9 +119,9 @@ The four options are compared on the same criteria:
 
 His signature is in the audit note's [sign-off](audit-note.md#sign-off): "Shreyash Yadav — December 20, 2026, for limited use in a controlled environment only."
 
-**He changed the decision the same evening, at 20:38 EST,** after the stranger run and v1.3, when Claude Code pointed out that his stop condition, "sensitive data could escape", is met by K1, L1, L2 and L10 ([../inputs/v13-signoff-2026-12-20.md](../inputs/v13-signoff-2026-12-20.md)). His words, unchanged:
+**He changed the decision the same evening, at 20:38 EST, and sent it again, reworded, at 20:44 EST,** after the stranger run and v1.3, when Claude Code pointed out that his stop condition, "sensitive data could escape", is met by K1, L1, L2 and L10 ([../inputs/v13-signoff-2026-12-20.md](../inputs/v13-signoff-2026-12-20.md)). His later words, unchanged:
 
-> **5. Narrow or stop:** I would change my decision to stop for real-world use. My original stop condition was that sensitive data could escape, and K1, L1, L2 and L10 show that this is still possible. I would allow controlled testing with fake data only.
+> 5. Narrow or stop: I would change my decision to STOP for real-world use. My original stop condition was that sensitive data could escape, and K1, L1, L2 and L10 show that this is still possible. I would only allow controlled testing with fake data.
 
 So his decision is now **stop, for real-world use**, with controlled testing on fake data allowed. His first decision, "Narrow", stays above as he wrote it. For v1.3 he withheld his sign-off for real-world use ([audit-note.md](audit-note.md#sign-off)).
 

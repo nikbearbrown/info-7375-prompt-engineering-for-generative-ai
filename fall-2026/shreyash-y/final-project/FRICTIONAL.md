@@ -24,4 +24,4 @@ Pointer: Evidence E14 and FP-CP42.
 
 ## Entry 5 — December 20, 2026
 
-I would change the rule that allows files outside shared/ to be overwritten without approval. I think the user should have control over any file overwrite. What is still unresolved is how to prevent sensitive data from escaping through the remaining gaps.
+I reject Claude's rule that allows files outside shared/ to be overwritten without approval. I believe the user should have control over every file overwrite. What is still unresolved is how to prevent sensitive data from escaping through the remaining security gaps.
