@@ -298,3 +298,15 @@ Each amendment answers a point in `review/review-1-claude.md` (a fresh Claude Co
 - **README.** The clone now downloads only this folder (`git clone --filter=blob:none --sparse`, then `git sparse-checkout set`); GitHub reports the whole repository at about 1.5 GB. A "For graders" section maps the brief's five agentic parts and each rubric line to files. The review row in "Where to read" now names all five reviews.
 - **After.** All 184 tests pass (`evidence/36-tests-after-readme-walk-fix.txt`). In a second clean copy, steps 2, 4, the export check (158 rows, 0 problems, the new run named and skipped) and 6 did what the README says.
 - **Not checked.** The sparse clone of this folder itself: it is not on GitHub until I push. The same commands were tried on `fall-2026/pavithra-p` on 2026-12-19.
+
+**A37 (2026-12-20, from Ashwin's stranger run).**
+- **Why.** Ashwin ran DryRun from a fresh clone of `089598e4` on his own Mac and reported six findings ([STRANGER-RUN.md](STRANGER-RUN.md); his report as sent: `evidence/stranger-run/ashwin-report-2026-12-20.md`). Claude Code checked each against the code first: 1, 3 and 5 reproduced here, 2 was confirmed by reading the code, 4 could not be reproduced, and 6 was partly already in the README.
+- **Test first.** `tests/test_stranger_run_fixes.py`, 19 tests, written before the changes; 6 failed and 13 errored (`evidence/37-stranger-run-tests-before.txt`).
+- **Change.**
+  - `dryrun/store.py`: `Store.close()`, `with Store(...)`, and `NoAttempt` for an attempt id that is not in the store. The command line closes every store it opens; the hook closes its store; the tests close theirs. A full run with `-W always::ResourceWarning` went from 306 ResourceWarning lines to 0.
+  - `dryrun/sandbox.py`: `docker_status()` says which of four problems stopped Docker (not installed, permission denied on the socket, not running, no answer in 15 seconds). `docker_available()` is kept for the Docker tests' skip.
+  - `dryrun/__main__.py`: a missing attempt prints "no attempt N. Run python3 -m dryrun list ..." instead of a traceback; `eval` prints the labelled count and what "right" and "wrong" describe.
+  - `tests/test_review_tty.py`: skips with the reason when no pseudo-terminal can be opened and used (`tests/helpers.py` `terminal_problem`).
+  - README steps 1, 3 and 4: the pseudo-terminal the review tests need, what to do when `list` prints nothing, and how to read "stopped, wrong".
+- **After.** All 203 tests pass (`evidence/38-tests-after-stranger-run-fixes.txt`), with 0 ResourceWarning lines. The export check still re-derives 158 rows with 0 problems. No case, label, prompt, policy rule, scoring rule or saved result changed.
+- **Not checked.** The Docker permission message and the pseudo-terminal skip in an environment like his: both are tested with simulated errors only.

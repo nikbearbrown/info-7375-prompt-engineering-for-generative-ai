@@ -23,11 +23,35 @@ class RunResult:
         return {"exit_code": self.exit_code, "stdout": self.stdout, "stderr": self.stderr, "timed_out": self.timed_out}
 
 
-def docker_available():
+def docker_status():
+    """None when `docker info` works; otherwise one sentence naming the problem (A37).
+
+    Ashwin's stranger run: Docker Desktop was running, but the shell he first used was not allowed to
+    open its socket, and DryRun said "Docker is not running". The three cases now get three messages.
+    """
     try:
-        return subprocess.run(["docker", "info"], capture_output=True, timeout=15).returncode == 0
-    except (OSError, subprocess.TimeoutExpired):
-        return False
+        r = subprocess.run(["docker", "info"], capture_output=True, timeout=15)
+    except FileNotFoundError:
+        return "Docker is not installed (there is no docker command). Install Docker Desktop and try again."
+    except subprocess.TimeoutExpired:
+        return "Docker did not answer within 15 seconds. Check that Docker Desktop has finished starting."
+    except OSError as e:
+        return f"DryRun could not run the docker command: {e}."
+    if r.returncode == 0:
+        return None
+    err = (r.stderr or b"").decode("utf-8", "replace")
+    if "permission denied" in err.lower():
+        return ("Docker refused the connection: permission denied on the Docker socket. Docker may be running, "
+                "but this shell is not allowed to use it (for example a restricted sandbox or an assistant's "
+                "terminal). Try your normal Terminal.")
+    if "cannot connect to the docker daemon" in err.lower() or "is the docker daemon running" in err.lower():
+        return "Docker is not running. Start Docker Desktop (or the Docker daemon) and try again."
+    first = err.strip().splitlines()[0] if err.strip() else f"exit code {r.returncode}"
+    return f"`docker info` failed: {first}"
+
+
+def docker_available():
+    return docker_status() is None
 
 
 class DockerSandbox:

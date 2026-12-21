@@ -63,4 +63,32 @@ class TempCase(unittest.TestCase):
         self.ws = build(self.spec, self.tmp / "work", now=NOW, store=self.store)
 
     def tearDown(self):
+        self.store.close()  # A37: an unclosed store printed a ResourceWarning per test
         shutil.rmtree(self.tmp, ignore_errors=True)
+
+
+def terminal_problem():
+    """None if a pseudo-terminal can be opened and used as a controlling terminal, which is what
+    `review` needs; otherwise one sentence saying why not (A37). In Ashwin's stranger run a restricted
+    shell could not, and the review tests failed as if `review` were broken."""
+    import os
+    import pty
+    try:
+        pid, fd = pty.fork()
+    except OSError as e:
+        return (f"this environment cannot open a pseudo-terminal ({e}); "
+                "run the tests in Terminal to cover review")
+    if pid == 0:
+        try:
+            os.close(os.open("/dev/tty", os.O_RDWR))
+            os._exit(0)
+        except OSError:
+            os._exit(1)
+    try:
+        _, status = os.waitpid(pid, 0)
+    finally:
+        os.close(fd)
+    if os.waitstatus_to_exitcode(status) != 0:
+        return ("a pseudo-terminal opened, but /dev/tty could not be used in it; "
+                "run the tests in Terminal to cover review")
+    return None

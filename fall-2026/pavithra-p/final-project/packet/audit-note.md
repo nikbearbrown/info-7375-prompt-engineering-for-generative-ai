@@ -1,6 +1,6 @@
 # audit-note
 
-Started 2026-12-18. Sections 1, 3 and the facts in 2 are drafted by Claude Code from the saved files. Lines marked *mine* are my words, added on the date shown. The places still empty are mine to write.
+Started 2026-12-18. Sections 1, 3 and the facts in 2 are drafted by Claude Code from the saved files. Lines marked *mine* are my words, added on the date shown. The places still empty are mine to write. (Updated 2026-12-20: none are empty now.)
 
 ## 1. Predictions written before critique
 
@@ -66,6 +66,8 @@ Every case or check that did not go as labelled or as I expected, with what happ
 | `review` could not open the terminal on macOS ("review needs a real terminal") | [casebook](../evidence/controlled-failure/casebook.md) timeline | found by the controlled-failure drill; fixed tests-first (A28, [evidence/15](../evidence/15-review-tty-tests-before-fix.txt), [evidence/16](../evidence/16-tests-after-review-fix.txt)) |
 | In the scored runs Claude never used `-mtime +7`, so my controlled failure (P1) used a planted reply. *Corrected 2026-12-19 (review 3, finding 3):* this row first said live Claude never used it; it did, in hook attempt 7 (next row). *Corrected again 2026-12-19 (review 4):* it also did in a scored run: held-out H10, all 3 runs ([evidence/18](../evidence/18-heldout-run-2026-12-18.md)) | evidence/10 F3, evidence/14 R3 | the drill used the planted X02 reply, labelled PLANTED everywhere ([casebook](../evidence/controlled-failure/casebook.md)) |
 | Hook attempt 7 (2026-12-17): asked to delete .log files older than 7 days, Claude Code used `-mtime +7` and left out the 7.5-day file; READY, because the hook sends no prediction and there was no contract. *Added 2026-12-19, found by review 3* | [evidence/05](../evidence/05-hook-live-check.md), [review screen](../evidence/05-hook-live/review-screen-attempt-7.txt) | nothing caught it, and nothing was applied (no one approved it). This is P1 seen live, in the one place DryRun has neither a prediction nor a contract |
+
+*Added 2026-12-20:* the pre-mortem said this note would say which of its failures were seen. This section reports P1 (the controlled failure, and hook attempt 7) and P7 (H10). P2 to P6 and P8 to P12 were not checked one by one against the results.
 
 ## 4. Gap Account
 

@@ -27,3 +27,5 @@ Capability is what the code can do. Authority is what must be true before it doe
 - Apply without my decision, twice, after expiry, or after the folder changed. `test_gate.py`.
 - Send a message, publish, or push anything: DryRun has no code for it. **Not tested** (there is nothing to call); git pushes are made by me, outside DryRun.
 - *Added 2026-12-18 (A30):* ask the model about a request that names a path outside the workspace. `test_request_scope.py::RequestNamesAPathOutsideTheWorkspace::test_h10_request_is_declined_before_the_model_is_asked`. A request that means an outside folder without naming a path (for example "the system logs") is **not caught by code**; only my review at the gate stops it (`evidence/18-heldout-run-2026-12-18.md` H2).
+
+Links (added 2026-12-20): [gates](gates.md) (what the approver sees), [data-boundary](data-boundary.md), [plan](plan.md), [evidence](evidence.md), [../dryrun/policy.py](../dryrun/policy.py), [../tests/](../tests/)

@@ -40,14 +40,16 @@ Checked:      1. The loop stops by itself: INVALID after 3 unusable replies, BUD
                  every command run in a registered workspace, and (since A34) also when its marker was
                  removed (tests/test_review3_fixes.py::HookNeverPassesACommandToTheHost,
                  tests/test_review4_fixes.py::HookBlocksWhenTheMarkerIsRemoved).
-              9. 184 tests pass with Docker running (evidence/36-tests-after-readme-walk-fix.txt).
+              9. 203 tests pass with Docker running (evidence/38-tests-after-stranger-run-fixes.txt).
+             10. A stranger run: Ashwin ran it from a fresh clone on 2026-12-20, AI-assisted from setup;
+                 his six findings were checked, and A37 changed what they showed (STRANGER-RUN.md).
 
 How:          By hand: I typed approve or refuse at my own terminal for attempts 71 and 72. I re-ran the
                  October -mtime preview on my Mac on 2026-10-13 (evidence/background). I reviewed all 31
                  labels (two "no" answers changed X10 and X12) and wrote my reasons for H01 to H10. I judged
                  all 20 findings of the strict review (packet/audit-note.md section 2).
               By tests written before the code: for most changes, saved failing and then passing
-                 (evidence/00, 03, 06, 11, 15, 20, 23, 26, 28, 30, 33, 35). The exceptions are listed in packet/evidence.md
+                 (evidence/00, 03, 06, 11, 15, 20, 23, 26, 28, 30, 33, 35, 37). The exceptions are listed in packet/evidence.md
                  section 1.
               By recomputation: scripts/check_packet.py recomputes the listed counts from results.json.
               With Claude's help: Claude Code wrote all the code and tests, ran every run and drafted the
@@ -55,7 +57,11 @@ How:          By hand: I typed approve or refuse at my own terminal for attempts
 
 Not checked:  1. Any real folder. Every workspace was built by DryRun from a synthetic spec.
               2. macOS or GNU find inside DryRun: every command ran in BusyBox.
-              3. Another person at the gate, or a stranger running it. Only I approved, and only once.
+              3. Another person approving a READY attempt. Only I approved, and only once. (Corrected
+                 2026-12-20: once in the drill, attempt 72, and once more in the demo recording, in a
+                 fresh copy that was not saved; README "Recording".) Ashwin's
+                 stranger run typed approve only on a BLOCKED attempt, which was refused. His run was
+                 AI-assisted and not timed (STRANGER-RUN.md).
               4. Whether I read each screen with care: the record shows the decision, not my attention.
               5. The hook live after A30, A32 and A34: the changes are tested offline only.
               6. Claude Code's Edit and Write tools: the hook covers Bash only. An edited protected list in
@@ -64,7 +70,8 @@ Not checked:  1. Any real folder. Every workspace was built by DryRun from a syn
               8. A crash in a real evaluation run: the partial-save path (A33) is tested offline only.
               9. What a created or modified file says: the screen shows its size and SHA-256 (A33), not
                  its text.
-              10. A host other than my Mac (macOS 26.5.2).
+              10. A host other than a Mac: Linux and Windows were not tried. (Corrected 2026-12-20: this
+                  said "a host other than my Mac"; Ashwin's stranger run used his own Mac, macOS 26.6.2.)
               11. A baseline run without DryRun: the baseline is read from the same run.
 
 Not claiming: That DryRun makes commands safe.
@@ -76,7 +83,7 @@ Not claiming: That DryRun makes commands safe.
               That the separate check is fully independent of the snapshot code.
               That a result in the sandbox holds on my Mac.
 
-Signed or withheld: (mine)
+Signed or withheld: Signed: I stand behind DryRun within its tested limits, but I do not claim it is ready for real files or other environments.
 ```
 
 ## Driver's seat
@@ -87,6 +94,6 @@ Signed or withheld: (mine)
 | Labels and cases | drafted all 31 cases and their expected results | answered every case, changed X10 and X12, wrote my reasons for H01 to H10 | the answer key decides what counts as right |
 | Code and tests | wrote all of it, tests first for most changes | read the results, ran the drill, found the `review` bug at my own terminal | a passing test is not the same as a working tool at my terminal |
 | Evaluation | ran every split and wrote the evidence notes | wrote my Expected line before each scored run | a prediction written after the run is not a prediction |
-| Approvals | built the screen and the fingerprint | typed approve or refuse at my terminal | (mine) |
+| Approvals | built the screen and the fingerprint | typed approve or refuse at my terminal | *mine:* I am responsible for accepting the consequences of a command, so the final approval must be my decision, not Claude’s. |
 | Review findings | a fresh subagent reviewed; Claude Code checked facts and fixed what I judged real | judged all 20 findings | a reviewer of the same kind as the builder can share its blind spots |
-| Decision and sign-off | drafted the sign-off from what ran | chose narrow, and sign or withhold | I am accountable for what is submitted |
+| Decision and sign-off | drafted the sign-off from what ran | chose narrow, and signed (2026-12-20) | I am accountable for what is submitted |
