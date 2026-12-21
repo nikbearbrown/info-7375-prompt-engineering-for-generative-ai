@@ -22,7 +22,7 @@ My October pitch was a job-search agent, which is what the course mostly builds 
 | Requirement | Location |
 |---|---|
 | Loop: observe → decide → act → record → stop | [`src/loop.ts:22`](src/loop.ts) (stop checks :70, observe :106, token check before the model call :120, decide :138, act :148 (incl. message binding, audit F1), record :163) |
-| Budget (20 steps / 8,000 simulated tokens / 3 consecutive errors) | [`src/contract.ts:149`](src/contract.ts) |
+| Budget (20 steps / 8,000 simulated tokens / 3 consecutive errors) | [`src/contract.ts:153`](src/contract.ts) |
 | Tools + permission policy enforced in code | allowlist and levels [`src/policy.ts:7`](src/policy.ts), zod validation `:42`, recipient check `:60`, ID check `:71`, phishing check `:100`; tool code [`src/tools.ts`](src/tools.ts) |
 | Memory / state | JSON state file `state/state.json`: [`src/state.ts`](src/state.ts) (atomic save `:33`, stale-state refusal `:76`); one command at a time: [`src/lock.ts`](src/lock.ts) |
 | Stop condition not "the model said done" | [`src/loop.ts:70`](src/loop.ts): `inbox_empty`, `step_budget`, `token_budget`, `error_limit`, `human_stop` (`touch state/STOP`, checked before every step: [`src/cli-stop.ts`](src/cli-stop.ts); audit F2). The model has no "done" tool. |
