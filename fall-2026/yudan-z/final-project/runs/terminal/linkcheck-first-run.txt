@@ -1,0 +1,49 @@
+OK  01-brief.md:8                [Mira, the persona] -> ../persona/resume.json
+OK  01-brief.md:10               [The four boards] -> ../config/workers.json
+OK  01-brief.md:11               [What JS3 built: the filter] -> ../JS3-README.md
+OK  01-brief.md:12               [What JS4 built: plan, evidence, memory] -> ../PLAN.md
+BAD 01-brief.md:13               [What JS5 adds: the gate] -> ../APPROVAL.md  !! quoted text not found in ../APPROVAL.md: "A yes must be a yes"
+OK  02-data-boundary.md:5        [Data, labelled public / synthetic / personal] -> ../REGISTER.md#1-data
+OK  02-data-boundary.md:6        [My real résumé and transcripts stay out] -> ../REGISTER.md#1-data
+OK  02-data-boundary.md:7        [The allow-list of hosts] -> ../config/allowlist.json
+OK  02-data-boundary.md:8        [Raw responses are not committed] -> ../.gitignore
+OK  02-data-boundary.md:9        [Other people's data in postings: 0 e-mail addresses] -> ../CLAIMS.md
+OK  03-action-surface.md:11      [The never-list in code] -> ../agent/policy.py
+OK  03-action-surface.md:12      [Its test] -> ../tests/test_gate.py
+OK  03-action-surface.md:13      [Who may approve] -> ../config/approvers.json
+OK  03-action-surface.md:14      [The agent cannot approve: test] -> ../tests/test_approval_gate.py
+OK  03-action-surface.md:15      [Never-list in the register] -> ../REGISTER.md#3-never
+OK  03-action-surface.md:16      [The open gap: older writes not policy-checked] -> ../PLAN.md
+OK  04-plan.md:5                 [Steps and permissions] -> ../PLAN.md#1-steps
+OK  04-plan.md:6                 [Dependency graph] -> ../PLAN.md#2-dependencies
+OK  04-plan.md:7                 [Budgets and who changes them] -> ../config/budget.json
+OK  04-plan.md:8                 [Gate budgets] -> ../config/gate.json
+OK  04-plan.md:9                 [The review counterexample that changed the plan] -> ../PLAN.md#7-review
+OK  04-plan.md:10                [The gate, written before its code] -> ../APPROVAL.md
+OK  05-gates.md:9                [The approval predicate] -> ../APPROVAL.md#3-the-approval-predicate
+OK  05-gates.md:10               [Refusal, deferral, escalation] -> ../APPROVAL.md#4-refusal-deferral-escalation
+OK  05-gates.md:11               [Attention budget] -> ../APPROVAL.md#6-attention-budget
+OK  05-gates.md:12               [The gate code] -> ../agent/gate.py
+OK  05-gates.md:13               [My decision record] -> ../runs/approvals/day3-live-20261213-a5243cb60dc5-2026-12-13T210234Z.json
+OK  05-gates.md:14               [What I reviewed] -> ../runs/day3-live-20261213/REVIEW-SHEET.md
+OK  05-gates.md:15               [A changed posting cannot ride on the old decision] -> ../runs/terminal/fingerprint-demo.txt
+OK  06-premortem.md:5            [JS4: lost update between the two workers, predicted] -> ../PREMORTEM.md#1-prediction
+OK  06-premortem.md:6            [JS4: what happened] -> ../PREMORTEM.md#4-what-happened
+OK  06-premortem.md:7            [JS5: a dead posting reaches an approved shortlist, predicted] -> ../FAILURE.md#1-the-failure-i-expect
+OK  06-premortem.md:8            [JS5: what happened] -> ../FAILURE.md#4-what-happened
+OK  06-premortem.md:9            [JS5: the raw terminal output] -> ../runs/terminal/controlled-failure.txt
+BAD 07-evidence.md:3             [JS4 check matrix] -> ../EVIDENCE.md#1-the-matrix  !! quoted text not found in ../EVIDENCE.md: "why it fails differently from what made the claim"
+OK  07-evidence.md:4             [JS4: a check that was wrong] -> ../EVIDENCE.md#3-a-check-that-was-wrong-r2--what-a-disagreement-means
+OK  07-evidence.md:5             [JS5 skip rate and the evaluation set] -> ../EVAL.md
+OK  07-evidence.md:6             [What fooled it] -> ../EVAL.md#2-the-evaluation-set
+OK  07-evidence.md:7             [Claim-to-evidence graph] -> ../CLAIMS.md
+OK  07-evidence.md:8             [The orphan claim removed] -> ../CLAIMS.md
+OK  08-artifact.md:5             [The proposal (machine-readable)] -> ../runs/day3-live-20261213/proposal.json
+OK  08-artifact.md:6             [The review sheet I read] -> ../runs/day3-live-20261213/REVIEW-SHEET.md
+OK  08-artifact.md:7             [The report, every number traced] -> ../REPORT.md
+OK  08-artifact.md:8             [Today's run summary] -> ../runs/day3-live-20261213/summary.md
+BAD 09-audit-note.md:3           [My prediction, the review, my judgement of each finding, and the Gap Account] -> ../AUDIT-NOTE.md  !! target missing: ../AUDIT-NOTE.md
+BAD 09-audit-note.md:4           [The reviewer's unedited answer] -> ../review/js5-review-claude-2026-12-13.md  !! target missing: ../review/js5-review-claude-2026-12-13.md
+BAD 10-transfer-reflection.md:3  [Ship, narrow, defer or stop — and why] -> ../DECISION.md  !! target missing: ../DECISION.md
+BAD 10-transfer-reflection.md:4  [What I will hand to an agent, and what I will keep practising] -> ../DECISION.md  !! target missing: ../DECISION.md
+48 links, 6 bad

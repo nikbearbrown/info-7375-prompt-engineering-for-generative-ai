@@ -1,0 +1,16 @@
+check:        folder-only-tests
+command:      /bin/sh -c mkdir /tmp/fp-folder-only && git -C ../../.. archive --format=tar 3cd00945:fall-2026/yash-s/final-project | tar -x -C /tmp/fp-folder-only && cd /tmp/fp-folder-only && echo "extracted: $(find . -type f | wc -l | tr -d " ") files of commit 3cd00945; JS1-JS5 folders beside it: $(ls -d ../js1-contract-and-watch ../js2-loop-tools-diff ../js3-filter-tool-score ../js4-plan-evidence-memory ../js5-gate-register-run 2>/dev/null | wc -l | tr -d " ")" && sandbox-exec -p "(version 1)(allow default)(deny network-outbound (remote ip \"*:*\"))" /usr/bin/python3 -B -m unittest discover -s tests
+run from:     the final-project folder
+recorder:     Python 3.9.6 (/Library/Developer/CommandLineTools/usr/bin/python3)
+started UTC:  2026-12-19T09:14:24Z
+ended UTC:    2026-12-19T09:14:32Z
+exit code:    0
+git HEAD:     3cd0094532aa62fed76302a74f1758db7abeeb37 2026-12-19 01:11:30 -0800
+uncommitted:  ?? fall-2026/yash-s/final-project/verification/results/
+------------------------------------------------------------------------
+extracted: 124 files of commit 3cd00945; JS1-JS5 folders beside it: 0
+...s................................................s...........................................ssssss...................................................................................................................
+----------------------------------------------------------------------
+Ran 217 tests in 7.635s
+
+OK (skipped=8)

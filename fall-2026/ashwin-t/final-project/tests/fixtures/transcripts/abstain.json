@@ -1,0 +1,14 @@
+{
+  "transcript_id": "abstain",
+  "scenario_id": "unanswerable-01",
+  "recorded_at": "2026-12-14T18:30:00Z",
+  "note": "Reads evidence, then declines. Used to prove abstention is recorded as insufficient_evidence and exits 1, not 0.",
+  "turns": [
+    {
+      "text": "{\n  \"thought\": \"Read the deploys.\",\n  \"action\": {\n    \"tool\": \"read_deploys\",\n    \"args\": {}\n  }\n}"
+    },
+    {
+      "text": "{\n  \"thought\": \"Nothing here identifies a cause.\",\n  \"abstain\": {\n    \"reason\": \"no log or trace links any deploy to the symptom\"\n  }\n}"
+    }
+  ]
+}

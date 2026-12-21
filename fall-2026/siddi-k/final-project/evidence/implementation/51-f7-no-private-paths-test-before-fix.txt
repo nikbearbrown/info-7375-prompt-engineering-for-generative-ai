@@ -1,0 +1,38 @@
+# Follow-up to findings 7 and 10a: no folder path in key-check refusals, run BEFORE the fix
+# at: 2026-12-20 07:04:01 EST ; commit 6aa541bf plus this test ; command: python -m unittest discover -s tests -p "test_review_f7_no_private_paths.py" -v
+test_the_key_check_message_names_the_file_only (test_review_f7_no_private_paths.NoFolderPathInRefusals.test_the_key_check_message_names_the_file_only) ... FAIL
+test_the_message_is_clean_when_given_a_path_in_another_spelling (test_review_f7_no_private_paths.NoFolderPathInRefusals.test_the_message_is_clean_when_given_a_path_in_another_spelling) ... FAIL
+test_the_refusal_log_has_no_folder_path (test_review_f7_no_private_paths.NoFolderPathInRefusals.test_the_refusal_log_has_no_folder_path) ... FAIL
+
+======================================================================
+FAIL: test_the_key_check_message_names_the_file_only (test_review_f7_no_private_paths.NoFolderPathInRefusals.test_the_key_check_message_names_the_file_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f7_no_private_paths.py", line 53, in test_the_key_check_message_names_the_file_only
+    self.assertNotIn(MARKER, str(ctx.exception))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'PRIVATE-FOLDER-MARKER' unexpectedly found in 'cannot tell whether junk_key is a passphrase-protected private key, so nothing is signed (ssh-keygen said: Load key "C:\\\\Users\\\\<USER8.3>\\\\AppData\\\\Local\\\\Temp\\\\tmp5rsyluij\\\\PRIVATE-FOLDER-MARKER\\\\junk_key": error in libcrypto)'
+
+======================================================================
+FAIL: test_the_message_is_clean_when_given_a_path_in_another_spelling (test_review_f7_no_private_paths.NoFolderPathInRefusals.test_the_message_is_clean_when_given_a_path_in_another_spelling)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f7_no_private_paths.py", line 59, in test_the_message_is_clean_when_given_a_path_in_another_spelling
+    self.assertNotIn(MARKER, str(ctx.exception), spelling)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'PRIVATE-FOLDER-MARKER' unexpectedly found in 'cannot tell whether junk_key is a passphrase-protected private key, so nothing is signed (ssh-keygen said: Load key "C:\\\\Users\\\\<USER8.3>\\\\AppData\\\\Local\\\\Temp\\\\tmpi9n557l4\\\\PRIVATE-FOLDER-MARKER\\\\junk_key": error in libcrypto)' : C:\Users\<USER8.3>\AppData\Local\Temp\tmpi9n557l4\PRIVATE-FOLDER-MARKER\junk_key
+
+======================================================================
+FAIL: test_the_refusal_log_has_no_folder_path (test_review_f7_no_private_paths.NoFolderPathInRefusals.test_the_refusal_log_has_no_folder_path)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f7_no_private_paths.py", line 78, in test_the_refusal_log_has_no_folder_path
+    self.assertNotIn(MARKER, text)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: 'PRIVATE-FOLDER-MARKER' unexpectedly found in '{"at": "2026-12-20T12:04:02+00:00", "action": "sign", "target": "runs/R/js5/proposal.json (approve, key junk_key)", "reason": "cannot tell whether junk_key is a passphrase-protected private key, so nothing is signed (ssh-keygen said: Load key \\"C:\\\\\\\\Users\\\\\\\\<USER8.3>\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\tmpjpa3q0ta\\\\\\\\PRIVATE-FOLDER-MARKER\\\\\\\\junk_key\\": error in libcrypto)"}\n'
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.302s
+
+FAILED (failures=3)
+exit: 1

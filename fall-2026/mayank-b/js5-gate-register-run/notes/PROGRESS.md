@@ -19,7 +19,11 @@ Due **Sun 2026-12-13 23:59 ET**. Folder `fall-2026/mayank-b/js5-gate-register-ru
 - CP8 **d043da90** = frozen review candidate: CLAIMS.md (12 claims, recompute.txt), packet/ (10 docs), README, SOURCES, SIGNOFF/FRICTIONAL drafts; 158 links + anchors OK.
 - CP9: review/review-prompt.md + review/run-review.sh (clean archive copy, option files removed, guards).
 
-## WAITING ON MAYANK
-1. Pick 3 audit predictions from notes/AUDIT-PREDICTION-OPTIONS.md (+ genuine/FP expectation) → record verbatim in notes/audit-predictions-mayank.md, commit, THEN `bash review/run-review.sh d043da90`.
-2. Optional browser check of https://job-boards.greenhouse.io/anthropic/jobs/5161402008 (CLAIMS row 2, evidence E11).
-3. After the review: he judges each finding (genuine/FP, Revise/Defend/Acknowledge); then D/T/F/S from notes/DECISION-OPTIONS.md; then Gap Account; then push OK → rebase, push, zip ~/Desktop/AgenticAI/Bhadrasen_Mayank_INFO7375_JS5.zip, Canvas text.
+## 2026-12-13: finished and SUBMITTED
+- TA feedback on JS3/JS4 (choosing from options ≠ deciding) → all human parts asked as open questions; answers verbatim in notes/answers-chat-2026-12-13.txt.
+- CP10 b3cd4803 ownership wording · CP11 375fac19 predictions (before review) · reviewer ran 03:09Z on d043da90 → 14 findings · CP12 0ed5847a FRICTIONAL + APPROVAL §13 · CP13 feae5121 verdicts (5 revise, 8 acknowledge, 1 defend), Gap Account, Defer, signed.
+- **PUSHED 2026-12-13 23:15 ET: 5256575fdafaf8eebd50271f39d8b50b8845509b** (rebased on origin/main). Zip ~/Desktop/AgenticAI/Bhadrasen_Mayank_INFO7375_JS5.zip (135 files). **Mayank submitted on Canvas** (confirmed in chat).
+
+## AFTER SUBMISSION: gap fixes (local only, do not push without Mayank; the graded commit is 5256575f)
+- 2026-12-14 ~04:28-04:40Z: tests first (notes/gapfix-tests-2026-12-14.txt), then fixes for findings 1, 5, 11, 12, Mayank's 62-request prediction, the pre-filled confirm (1-2); budget 50 (change 3); Recruiting title words (change 4, NOT confirmed by Mayank); eval v2 (9/12 → 11/12; skip-all baseline 4/12); F1 re-run under the final gate (0 changes on approved items); JS1 link fixed. 57 tests OK; WV1-3 caught.
+- STILL NEEDS MAYANK: (a) confirm or reject change 4 (Recruiting skips "Software Engineer, Recruiting Technology" too); (b) run `revoke` on a real decision himself (finding 8); (c) allow-list a second Notion host for an independent per-posting check? (finding 5); (d) should the unapproved queue bind an approval (CONTROLLED-FAILURE §10)? (e) finding 10 idea "remove the marker from commits" (not done: it breaks single use across clones); (f) push or not (the graded folder would change after the deadline).

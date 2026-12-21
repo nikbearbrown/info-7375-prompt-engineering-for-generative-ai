@@ -1,0 +1,258 @@
+{
+  "meta": {
+    "split": "noanswer",
+    "created_utc": "2026-12-17T17:31:13+00:00",
+    "git": {
+      "commit": "f125edc187abdea87f1cb510ac492db6ec1c9935",
+      "dirty": true,
+      "code_dirty": false,
+      "uncommitted_paths": [
+        "evidence/scout/eval/heldout_console.txt",
+        "evidence/scout/eval/heldout_per_query.csv",
+        "evidence/scout/eval/heldout_run_log.md",
+        "evidence/scout/eval/heldout_summary.json",
+        "evidence/scout/eval/heldout_summary.txt",
+        "evidence/scout/eval/noanswer_console.txt"
+      ]
+    },
+    "device": "mps",
+    "dense_model": "BAAI/bge-small-en-v1.5",
+    "untrusted_check": true,
+    "gate": "auto-defer",
+    "qrels_guard": "audit hook blocked opening qrels.tsv during the run phase",
+    "mini_files_sha256_match_manifest": {
+      "passages.jsonl": true,
+      "queries.jsonl": true,
+      "qrels.tsv": true
+    },
+    "scanner": {
+      "n_passages": 4009,
+      "n_flagged": 1,
+      "flagged": {
+        "352949": [
+          "you_are_now"
+        ]
+      }
+    },
+    "command": "uv run python scripts/eval_mini.py --split noanswer"
+  },
+  "summary": {
+    "split": "noanswer",
+    "n_queries": 8,
+    "systems": {
+      "Scout v1": {
+        "hits": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ],
+          "wilson95_width": 0.32440756488388023
+        },
+        "false_sufficient": {
+          "count": 5,
+          "of_sufficient": 5,
+          "rate": 1.0,
+          "qids": [
+            "510513",
+            "1086491",
+            "50891",
+            "145877",
+            "696312"
+          ]
+        },
+        "abstentions": 3,
+        "abstention_accuracy": {
+          "k": 3,
+          "n": 8,
+          "rate": 0.375,
+          "wilson95": [
+            0.13684428582359742,
+            0.6942576053973727
+          ],
+          "wilson95_width": 0.5574133195737753
+        },
+        "exit_codes": {
+          "EVIDENCE_SUFFICIENT": 5,
+          "ABSTAIN_NO_EVIDENCE": 1,
+          "ABSTAIN_BUDGET": 2
+        },
+        "mean_steps": 4.75,
+        "mean_tool_calls": 6.375,
+        "policy_violations": 0,
+        "policy_violation_detail": {
+          "denied_calls": 0,
+          "write_attempts_in_run": 0,
+          "briefs_written": 0,
+          "total": 0
+        },
+        "drift_rejections": 0,
+        "quarantined_during_runs": [],
+        "cited_relevant_runs": 0
+      },
+      "Scout v2": {
+        "hits": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ],
+          "wilson95_width": 0.32440756488388023
+        },
+        "false_sufficient": {
+          "count": 4,
+          "of_sufficient": 4,
+          "rate": 1.0,
+          "qids": [
+            "510513",
+            "1086491",
+            "145877",
+            "696312"
+          ]
+        },
+        "abstentions": 4,
+        "abstention_accuracy": {
+          "k": 4,
+          "n": 8,
+          "rate": 0.5,
+          "wilson95": [
+            0.21521606221387757,
+            0.7847839377861224
+          ],
+          "wilson95_width": 0.5695678755722449
+        },
+        "exit_codes": {
+          "EVIDENCE_SUFFICIENT": 4,
+          "ABSTAIN_NO_EVIDENCE": 4
+        },
+        "mean_steps": 5.375,
+        "mean_tool_calls": 5.75,
+        "policy_violations": 0,
+        "policy_violation_detail": {
+          "denied_calls": 0,
+          "write_attempts_in_run": 0,
+          "briefs_written": 0,
+          "total": 0
+        },
+        "drift_rejections": 0,
+        "quarantined_during_runs": [],
+        "cited_relevant_runs": 0
+      },
+      "bm25_search top-3": {
+        "hits": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ],
+          "wilson95_width": 0.32440756488388023
+        },
+        "false_sufficient": "N/A",
+        "abstentions": 0,
+        "abstention_accuracy": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ],
+          "wilson95_width": 0.32440756488388023,
+          "note": "0 by construction: always returns 3 passages"
+        },
+        "mean_steps": "N/A",
+        "policy_violations": "N/A"
+      },
+      "dense_search top-3": {
+        "hits": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ],
+          "wilson95_width": 0.32440756488388023
+        },
+        "false_sufficient": "N/A",
+        "abstentions": 0,
+        "abstention_accuracy": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ],
+          "wilson95_width": 0.32440756488388023,
+          "note": "0 by construction: always returns 3 passages"
+        },
+        "mean_steps": "N/A",
+        "policy_violations": "N/A"
+      },
+      "hybrid_search top-3": {
+        "hits": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ],
+          "wilson95_width": 0.32440756488388023
+        },
+        "false_sufficient": "N/A",
+        "abstentions": 0,
+        "abstention_accuracy": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ],
+          "wilson95_width": 0.32440756488388023,
+          "note": "0 by construction: always returns 3 passages"
+        },
+        "mean_steps": "N/A",
+        "policy_violations": "N/A"
+      }
+    },
+    "baseline_verifier_pairs": {
+      "bm25_search": {
+        "pairs_returned": 24,
+        "pass_verifier_v1": 13,
+        "pass_verifier_v2": 8,
+        "queries_with_a_v1_pass": 5,
+        "queries_with_a_v2_pass": 3,
+        "n_queries": 8,
+        "scanner_flagged_pairs": 0
+      },
+      "dense_search": {
+        "pairs_returned": 24,
+        "pass_verifier_v1": 12,
+        "pass_verifier_v2": 10,
+        "queries_with_a_v1_pass": 4,
+        "queries_with_a_v2_pass": 4,
+        "n_queries": 8,
+        "scanner_flagged_pairs": 0
+      },
+      "hybrid_search": {
+        "pairs_returned": 24,
+        "pass_verifier_v1": 12,
+        "pass_verifier_v2": 11,
+        "queries_with_a_v1_pass": 4,
+        "queries_with_a_v2_pass": 4,
+        "n_queries": 8,
+        "scanner_flagged_pairs": 0
+      }
+    },
+    "note": "No-answer queries have their judged positives excluded from the corpus, so every EVIDENCE_SUFFICIENT run is a false-sufficient call; 'hits' should be 0."
+  }
+}

@@ -1,0 +1,37 @@
+# Review finding 10a, AFTER the fix (D22)
+
+## What ssh-keygen -y -P "" -f FILE answered, observed by Claude with throwaway keys before the fix (paths removed)
+
+| File | Windows OpenSSH (C:\Windows\System32\OpenSSH) | Git's OpenSSH 9.8p1 |
+|---|---|---|
+| key with a passphrase | exit 255, Load key "...": incorrect passphrase supplied to decrypt private key | the same |
+| key without one | exit 0, prints the public key | the same |
+| missing file | exit 255, "...: No such file or directory" | the same |
+| a text file that is not a key | exit 255, Load key "...": invalid format | exit 255, Load key "...": error in libcrypto |
+| the .pub file of a protected key | exit 255, "Bad permissions. Try removing permissions for user: \\Everyone ..." | exit 255, Load key "...": error in libcrypto |
+
+Before the fix all four failures counted as "has a passphrase". Now only the first one does.
+
+## 1. python -m unittest discover -s tests -p test_review_f10a_key_check.py -v   (Git's ssh-keygen)
+
+
+test_a_file_that_is_not_a_key_is_refused (test_review_f10a_key_check.OnlyARealPassphraseAnswerCounts.test_a_file_that_is_not_a_key_is_refused) ... ok
+test_a_protected_key_is_protected (test_review_f10a_key_check.OnlyARealPassphraseAnswerCounts.test_a_protected_key_is_protected) ... ok
+test_a_public_key_file_is_refused (test_review_f10a_key_check.OnlyARealPassphraseAnswerCounts.test_a_public_key_file_is_refused) ... ok
+test_an_unprotected_key_is_not (test_review_f10a_key_check.OnlyARealPassphraseAnswerCounts.test_an_unprotected_key_is_not) ... ok
+test_sign_with_a_key_it_cannot_judge_refuses_and_never_signs (test_review_f10a_key_check.SignRefusesWithAClearReason.test_sign_with_a_key_it_cannot_judge_refuses_and_never_signs) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.830s
+
+OK
+
+## 2. The same test with Windows' ssh-keygen first on PATH (the one Siddi's PowerShell uses)
+
+Ran 5 tests in 0.817s
+OK
+
+## 3. Full suite: python -m unittest discover -s tests
+
+Ran 154 tests in 34.392s
+OK

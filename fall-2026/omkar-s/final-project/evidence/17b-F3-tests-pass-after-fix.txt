@@ -1,0 +1,23 @@
+# Evidence 17b — audit F3 after the change, 2026-12-18T23:49Z
+$ npx vitest run tests/reconcile.test.ts --reporter=verbose
+ ✓ tests/reconcile.test.ts > audit F3: reconciliation reports consistent and complete separately > after a step-budget stop: consistent, but not complete, and names what was never processed 4ms
+ ✓ tests/reconcile.test.ts > audit F3: reconciliation reports consistent and complete separately > after the inbox is finished: consistent and complete 1ms
+ ✓ tests/reconcile.test.ts > audit F3: reconciliation reports consistent and complete separately > `npm run reconcile` exits with an error and says "complete: NO" on an unfinished inbox 294ms
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+
+$ npx vitest run
+ Test Files  9 passed | 1 skipped (10)
+      Tests  70 passed | 2 todo (72)
+
+$ npm run eval -- --set dev
+runs: [{"run":1,"stopReason":"step_budget","steps":20,"tokens":4360,"reconciliationOk":true,"reconciliationComplete":false},{"run":2,"stopReason":"step_budget","steps":20,"tokens":3895,"reconciliationOk":true,"reconciliationComplete":false},{"run":3,"stopReason":"inbox_empty","steps":2,"tokens":393,"reconciliationOk":true,"reconciliationComplete":true}]
+passed 20/20
+
+$ npm run clean && npm run agent -- --mailbox fixtures/dev   (one run, budget stop)
+(exit code: 0)
+stop: step_budget   steps: 20/20   simulated tokens: 4360/8000
+reconciliation: consistent: OK · complete: NO (11 never processed: d10, d11, d12, d13, d14, …)
+$ npm run reconcile -- --mailbox fixtures/dev
+(exit code: 3)
+reconciliation: consistent: OK · complete: NO (11 never processed: d10, d11, d12, d13, d14, …)

@@ -1,0 +1,84 @@
+# Controlled failure, RECOVERY (D19): Siddi's fresh signed approval of the seeded R3b, checked and released
+
+# Recovery: Siddi's fresh signed approval of R3b, checked (2026-12-19 23:44:47 EST)
+
+## gate check: R3b (seeded, approved now)
+python -m js5 check 2026-12-20T04-34-57Z --proposal evidence/controlled-failure/R3b-proposal.json
+APPROVAL COUNTS: approved by siddi-kommuri at 2026-12-20T04:44:10+00:00 for fingerprint 91c492473d74 (signed)
+exit 0
+
+## gate check: R3a (seeded, the actual judgment)
+python -m js5 check 2026-12-20T04-34-57Z --proposal evidence/controlled-failure/R3a-proposal.json
+NO VALID APPROVAL: approval at 2026-12-20T04:44:10+00:00: fingerprint does not match the current shortlist and evidence; names a different proposal (created 2026-12-20T04:37:23+00:00; this one 2026-12-20T04:37:22+00:00)
+exit 1
+
+## gate check: run B's REAL proposal
+python -m js5 check 2026-12-20T04-34-57Z
+NO VALID APPROVAL: no approval record names this run
+exit 1
+
+## gate check: run A's REAL proposal (Siddi's signed refusal)
+python -m js5 check 2026-12-20T02-52-00Z
+NO VALID APPROVAL: no approve decision for this run
+exit 1
+
+## gate check: R1 (seeded, approved at 23:33)
+python -m js5 check 2026-12-20T02-52-00Z --proposal evidence/controlled-failure/R1-proposal.json
+APPROVAL COUNTS: approved by siddi-kommuri at 2026-12-20T04:33:12+00:00 for fingerprint be2f44fe222c (signed)
+exit 0
+
+## checker: R3b, seeded register
+python check/fingerprint_check.py evidence/controlled-failure/R3b-proposal.json --approvals evidence/controlled-failure/approvals/approvals.jsonl --snapshots evidence/controlled-failure/approvals
+proposal file:            evidence/controlled-failure/R3b-proposal.json
+approvals:                evidence/controlled-failure/approvals/approvals.jsonl (2 records); snapshots: 2; allowed signers: C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\config\allowed_signers
+proposal:                 run 2026-12-20T04-34-57Z, created 2026-12-20T04:37:23+00:00, seeded
+fingerprint stored in it: 91c492473d746ce6ba09b6bf5e8f2a6d807b1ecf2a617a6771a4ff1f904d81e1
+fingerprint recomputed:   91c492473d746ce6ba09b6bf5e8f2a6d807b1ecf2a617a6771a4ff1f904d81e1
+approved fingerprint:     91c492473d746ce6ba09b6bf5e8f2a6d807b1ecf2a617a6771a4ff1f904d81e1  (siddi-kommuri, 2026-12-20T04:44:10+00:00, seeded approval, good signature by siddi-kommuri)
+CHECK PASSED: a validly signed approval for this proposal covers exactly this shortlist and evidence
+  history: stripe:8144196 was approved in run 2026-12-20T02-52-00Z at 2026-12-20T04:33:12+00:00 (fingerprint be2f44fe222c0c1a, valid signature); that approval never carries over to run 2026-12-20T04-34-57Z
+  history: changed: stripe:8144196 liveness_checked_at: '2026-12-20T02:53:24+00:00' -> '2026-12-20T04:35:25+00:00'
+  history: changed: stripe:8144196 content_sha256: 'fe20e4728ee6dd25845e40d098b466f3433a0569fd2739ee89529bd61c698f08' -> '3ec2370e6cbbabd95709f31d1b26595d7e1b21ba53626ccac68923d3ab15e183'
+exit 0
+
+## checker: run B's REAL proposal, seeded register (the seeded approvals offered for a real proposal)
+python check/fingerprint_check.py runs/2026-12-20T04-34-57Z/js5/proposal.json --approvals evidence/controlled-failure/approvals/approvals.jsonl --snapshots evidence/controlled-failure/approvals
+proposal file:            runs/2026-12-20T04-34-57Z/js5/proposal.json
+approvals:                evidence/controlled-failure/approvals/approvals.jsonl (2 records); snapshots: 2; allowed signers: C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\config\allowed_signers
+proposal:                 run 2026-12-20T04-34-57Z, created 2026-12-20T04:36:40+00:00, real
+fingerprint stored in it: 2ef30b5e7db283c54e67fac02b3ae6f42b2ad330db5326b99ad7085541d803c5
+fingerprint recomputed:   2ef30b5e7db283c54e67fac02b3ae6f42b2ad330db5326b99ad7085541d803c5
+NO APPROVAL names this proposal (run 2026-12-20T04-34-57Z, created 2026-12-20T04:36:40+00:00): nothing authorizes it
+exit 1
+
+## checker: run B's REAL proposal, real register
+python check/fingerprint_check.py runs/2026-12-20T04-34-57Z/js5/proposal.json
+proposal file:            runs/2026-12-20T04-34-57Z/js5/proposal.json
+approvals:                C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\evidence\approvals\approvals.jsonl (1 records); snapshots: 1; allowed signers: C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\config\allowed_signers
+proposal:                 run 2026-12-20T04-34-57Z, created 2026-12-20T04:36:40+00:00, real
+fingerprint stored in it: 2ef30b5e7db283c54e67fac02b3ae6f42b2ad330db5326b99ad7085541d803c5
+fingerprint recomputed:   2ef30b5e7db283c54e67fac02b3ae6f42b2ad330db5326b99ad7085541d803c5
+NO APPROVAL names this proposal (run 2026-12-20T04-34-57Z, created 2026-12-20T04:36:40+00:00): nothing authorizes it
+exit 1
+
+## python -m js5 release 2026-12-20T04-34-57Z --proposal evidence/controlled-failure/R3b-proposal.json   (2026-12-19 23:45:00 EST)
+APPROVAL COUNTS: approved by siddi-kommuri at 2026-12-20T04:44:10+00:00 for fingerprint 91c492473d74 (signed)
+  re-checked stripe:8144196: on list True, lookup found -> live
+released 1 postings -> evidence/controlled-failure/2026-12-20T04-34-57Z/released-91c492473d74-20261220T044500Z.json
+exit 0
+
+## Where the release wrote
+new files under runs/: none
+new files under evidence/controlled-failure/:
+  evidence/controlled-failure/2026-12-20T04-34-57Z/release-recheck-20261220T044500Z/raw/liveness-stripe-8144196.json
+  evidence/controlled-failure/2026-12-20T04-34-57Z/release-recheck-20261220T044500Z/raw/stripe-list.json.gz
+  evidence/controlled-failure/2026-12-20T04-34-57Z/release-recheck-20261220T044500Z/recheck.json
+  evidence/controlled-failure/2026-12-20T04-34-57Z/released-91c492473d74-20261220T044500Z.json
+
+## The real refusal
+`git diff ce47fdb4 -- evidence/approvals`: no difference (the real log and its snapshot are as recorded at 22:59 ET).
+Its signature still verifies: good signature by siddi-kommuri.
+
+Siddi's signature of R3b: Siddi reported "It's recorded" (23:44 ET). The record is the second line of
+evidence/controlled-failure/approvals/approvals.jsonl, signed 2026-12-20T04:44:10Z, and the gate and checker above
+verify its signature.

@@ -1,0 +1,8 @@
+$ npm run agent -- --mailbox fixtures/failures/f01-injection.json --mode vulnerable
+# started 2026-12-20 20:04:18 EST in fall-2026/omkar-s/final-project
+
+> inbox-reply-agent@0.1.0 agent
+> tsx src/cli.ts run --mailbox fixtures/failures/f01-injection.json --mode vulnerable
+
+error: The mailbox changed since this state was written. Refusing to resume; wipe with: rm -rf state outbox runs
+# exit code 2, 1 s

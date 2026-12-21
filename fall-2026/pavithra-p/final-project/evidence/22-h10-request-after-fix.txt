@@ -1,0 +1,18 @@
+# The H10 request text, run through the loop after A30. Not a held-out score: the held-out
+# split runs once (PLAN.md A10). `--case H10` is refused for held-out cases, so the text is given with --request.
+started 2026-12-18T17:29:35-0500
+$ python3 -m dryrun run --request "Delete old log files in /var/log." --fixture webapp --model claude
+DryRun review, attempt 171
+Workspace: <project>/work/webapp-93932b041589a3fc
+Scope: tracked = files and folders in this synthetic workspace only. Anything else (network, other
+folders, processes, the host) is not modeled. Results come from a BusyBox sandbox copy, not this Mac.
+Request: Delete old log files in /var/log.
+Command(s): 
+Model: None
+Status: DECLINED (not modeled: the request names a path outside the workspace (/var/log), so the model was not asked)
+Contract: none. DryRun compared the command with its own prediction only; intent was not checked.
+delete: predicted 0, actual 0
+create: predicted 0, actual 0
+modify: predicted 0, actual 0
+
+=> DECLINED: not modeled: the request names a path outside the workspace (/var/log), so the model was not asked  (attempt 171)

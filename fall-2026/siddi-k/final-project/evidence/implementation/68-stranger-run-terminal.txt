@@ -1,0 +1,198 @@
+# The stranger run: the stranger's terminal output, sent to Siddi and pasted by Siddi at 17:35:39 ET on 2026-12-20
+# The stranger, a friend of Siddi's who did not help build the project, ran README.md's 'First run on a clean machine'
+# steps 1-9 in Windows PowerShell on his own computer, from the zip final-project-stranger-2705ca3f.zip (a git archive of
+# commit 2705ca3f, SHA-256 1e4e821a2d8f9246ee9779e342e99f779e43e84dbbc60bcebf6bdf5f0ececcb4). Saved by Claude as pasted,
+# except that his Windows account name in the prompt paths is redacted as <STRANGER>. Siddi's words about the run are in
+# STRANGER-RUN.md section 1.
+
+Windows PowerShell
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+PS C:\Users\<STRANGER>> python --version
+Python 3.12.10
+PS C:\Users\<STRANGER>> ssh-keygen -?
+unknown option -- ?
+usage: ssh-keygen [-q] [-a rounds] [-b bits] [-C comment] [-f output_keyfile]
+                  [-m format] [-N new_passphrase] [-O option]
+                  [-t dsa | ecdsa | ecdsa-sk | ed25519 | ed25519-sk | rsa]
+                  [-w provider] [-Z cipher]
+       ssh-keygen -p [-a rounds] [-f keyfile] [-m format] [-N new_passphrase]
+                   [-P old_passphrase] [-Z cipher]
+       ssh-keygen -i [-f input_keyfile] [-m key_format]
+       ssh-keygen -e [-f input_keyfile] [-m key_format]
+       ssh-keygen -y [-f input_keyfile]
+       ssh-keygen -c [-a rounds] [-C comment] [-f keyfile] [-P passphrase]
+       ssh-keygen -l [-v] [-E fingerprint_hash] [-f input_keyfile]
+       ssh-keygen -B [-f input_keyfile]
+       ssh-keygen -D pkcs11
+       ssh-keygen -F hostname [-lv] [-f known_hosts_file]
+       ssh-keygen -H [-f known_hosts_file]
+       ssh-keygen -K [-a rounds] [-w provider]
+       ssh-keygen -R hostname [-f known_hosts_file]
+       ssh-keygen -r hostname [-g] [-f input_keyfile]
+       ssh-keygen -M generate [-O option] output_file
+       ssh-keygen -M screen [-f input_file] [-O option] output_file
+       ssh-keygen -I certificate_identity -s ca_key [-hU] [-D pkcs11_provider]
+                  [-n principals] [-O option] [-V validity_interval]
+                  [-z serial_number] file ...
+       ssh-keygen -L [-f input_keyfile]
+       ssh-keygen -A [-a rounds] [-f prefix_path]
+       ssh-keygen -k -f krl_file [-u] [-s ca_public] [-z version_number]
+                  file ...
+       ssh-keygen -Q [-l] -f krl_file [file ...]
+       ssh-keygen -Y find-principals -s signature_file -f allowed_signers_file
+       ssh-keygen -Y match-principals -I signer_identity -f allowed_signers_file
+       ssh-keygen -Y check-novalidate -n namespace -s signature_file
+       ssh-keygen -Y sign -f key_file -n namespace file [-O option] ...
+       ssh-keygen -Y verify -f allowed_signers_file -I signer_identity
+                  -n namespace -s signature_file [-r krl_file] [-O option]
+PS C:\Users\<STRANGER>> Expand-Archive "$HOME\Downloads\final-project-stranger-2705ca3f.zip" -DestinationPath "$HOME\Desktop\stranger-test"
+PS C:\Users\<STRANGER>> cd "$HOME\Desktop\stranger-test\final-project"
+PS C:\Users\<STRANGER>\Desktop\stranger-test\final-project> python -m unittest discover -s tests
+....................................................................................................................................ss...................APPROVAL COUNTS: approved (test fixture)
+  re-checked stripe:1: on list None, lookup None -> live
+release refused: stripe:1: its text changed since approval (approved 5e0ee33348ed…, on the board now ad25b86e81f7…)
+a refreshed proposal and a new approval are needed (reviewer finding 1); evidence: runs/R/js5/release-recheck-20261220T222959Z
+.APPROVAL COUNTS: approved (test fixture)
+  re-checked stripe:1: on list None, lookup None -> live
+release refused: stripe:1: its text could not be compared with the approved text (none on the board list now or none approved), so the release is blocked
+a refreshed proposal and a new approval are needed (reviewer finding 1); evidence: runs/R/js5/release-recheck-20261220T222959Z
+.APPROVAL COUNTS: approved (test fixture)
+  re-checked stripe:1: on list None, lookup None -> live
+released 1 postings -> runs/R/js5/released-fb3d43950cf9-20261220T222959Z.json
+...............................................................
+----------------------------------------------------------------------
+Ran 218 tests in 55.662s
+
+OK (skipped=2)
+PS C:\Users\<STRANGER>\Desktop\stranger-test\final-project> python -m js5 show 2026-12-20T02-52-00Z
+run 2026-12-20T02-52-00Z  fingerprint 7174258a4019e13815a8ad79c5f6db3f92aa5ea3aae1002d80afa7b5dd92bf75  created 2026-12-20T02:54:34+00:00  expires 2026-12-21T02:54:34+00:00
+evaluated 15: propose 1, refuse 3, defer 11, escalate 0
+
+PROPOSE (1)
+  stripe:8379544             Technical Operations Engineer, Revenue           | US                                 | rules keep claude relevant | live live @ 2026-12-20T02:53:26+00:00
+                             -> both judges agree, live, fields present
+
+REFUSE (3)
+  stripe:8189909             Data Analyst, SF                                 | San Francisco                      | rules keep claude not_relevant | live gone @ 2026-12-20T02:53:24+00:00
+                             -> confirmed dead: no longer an available opportunity
+  stripe:8224915             Machine Learning Engineer, Growth Platform       | San Francisco                      | rules keep claude relevant | live gone @ 2026-12-20T02:53:24+00:00
+                             -> confirmed dead: no longer an available opportunity
+  stripe:8243617             Machine Learning Engineer, Radar                 | Seattle                            | rules keep claude relevant | live gone @ 2026-12-20T02:53:24+00:00
+                             -> confirmed dead: no longer an available opportunity
+
+DEFER (11)
+  stripe:8325189             Finance & Strategy Analyst Rotational Program    | San Francisco                      | rules keep claude not_relevant | live live @ 2026-12-20T02:53:23+00:00
+                             -> judges disagree (rules: keep, Claude: not_relevant); handled as defer by Siddi's rule
+  stripe:8496305             Finance & Strategy Intern                        | San Francisco, New York            | rules keep claude not_relevant | live live @ 2026-12-20T02:53:23+00:00
+                             -> judges disagree (rules: keep, Claude: not_relevant); handled as defer by Siddi's rule
+  stripe:8464634             Design Engineer, Design AI                       | US / Canada                        | rules keep claude not_relevant | live live @ 2026-12-13T11:30:43+00:00
+                             -> not found in the fresh run, so no fresh evidence: still deferred (deferred in 2026-12-13T11-29-30Z: judges disagree (rules: keep, Claude: not_relevant); handled as defer by Siddi's rule)
+  notion:a44f0b68-2840-4fe6-ab39-72fa3797ece4 Data Scientist, Growth Marketing                 | San Francisco, California          | rules reject claude relevant | live unknown @ 2026-12-13T11:30:43+00:00
+                             -> not found in the fresh run, so no fresh evidence: still deferred (deferred in 2026-12-13T11-29-30Z: liveness is unknown, not independently confirmed)
+  notion:06e1d3a8-2706-4ed9-9fe6-8b69607de18e Security Engineer, Detection and Response        | San Francisco, California          | rules keep claude not_relevant | live unknown @ 2026-12-20T02:53:24+00:00
+                             -> liveness is unknown, not independently confirmed; the uncertainty remains, so it stays deferred (deferred in 2026-12-13T11-29-30Z: liveness is unknown, not independently confirmed)
+  notion:30a5c739-185f-4a55-8a63-85974d687444 Business Systems Engineer                        | San Francisco, California          | rules keep claude not_relevant | live unknown @ 2026-12-20T02:53:24+00:00
+                             -> liveness is unknown, not independently confirmed; the uncertainty remains, so it stays deferred (deferred in 2026-12-13T11-29-30Z: liveness is unknown, not independently confirmed)
+  notion:85947779-6b87-466a-98bc-30a640448c28 Software Engineer, Early Career (AI)             | San Francisco, California          | rules keep claude relevant | live unknown @ 2026-12-20T02:53:24+00:00
+                             -> liveness is unknown, not independently confirmed; the uncertainty remains, so it stays deferred (deferred in 2026-12-13T11-29-30Z: liveness is unknown, not independently confirmed)
+  stripe:8144196             AI Engineer                                      | Chicago                            | rules keep claude not_relevant | live live @ 2026-12-20T02:53:24+00:00
+                             -> judges disagree (rules: keep, Claude: not_relevant); handled as defer by Siddi's rule; the uncertainty remains, so it stays deferred (deferred in 2026-12-13T11-29-30Z: judges disagree (rules: keep, Claude: not_relevant); handled as defer by Siddi's rule)
+  stripe:8194283             PhD Data Scientist, Intern                       | New York, Seattle, South San Franc | rules keep claude not_relevant | live live @ 2026-12-20T02:53:24+00:00
+                             -> judges disagree (rules: keep, Claude: not_relevant); handled as defer by Siddi's rule; the uncertainty remains, so it stays deferred (deferred in 2026-12-13T11-29-30Z: judges disagree (rules: keep, Claude: not_relevant); handled as defer by Siddi's rule)
+  stripe:8328662             PhD Machine Learning Engineer, Intern            | San Francisco, New York City, Seat | rules keep claude not_relevant | live live @ 2026-12-20T02:53:24+00:00
+                             -> judges disagree (rules: keep, Claude: not_relevant); handled as defer by Siddi's rule; the uncertainty remains, so it stays deferred (deferred in 2026-12-13T11-29-30Z: judges disagree (rules: keep, Claude: not_relevant); handled as defer by Siddi's rule)
+  stripe:8333074             Master's Machine Learning Engineer, Intern       | San Francisco, New York City, Seat | rules keep claude not_relevant | live live @ 2026-12-20T02:53:24+00:00
+                             -> judges disagree (rules: keep, Claude: not_relevant); handled as defer by Siddi's rule; the uncertainty remains, so it stays deferred (deferred in 2026-12-13T11-29-30Z: judges disagree (rules: keep, Claude: not_relevant); handled as defer by Siddi's rule)
+
+RECONSIDERED (9): postings deferred in an earlier run, looked at again
+  stripe:8464634             deferred in 2026-12-13T11-29-30Z: judges disagree (rules: keep, Claude: not_relevant); handled as defer by Siddi's rule
+                               no fresh evidence: not found in this run
+                               now: defer (rules keep, claude not_relevant, live live @ 2026-12-13T11:30:43+00:00)
+  notion:a44f0b68-2840-4fe6-ab39-72fa3797ece4 deferred in 2026-12-13T11-29-30Z: liveness is unknown, not independently confirmed
+                               no fresh evidence: not found in this run
+                               now: defer (rules reject, claude relevant, live unknown @ 2026-12-13T11:30:43+00:00)
+  notion:06e1d3a8-2706-4ed9-9fe6-8b69607de18e deferred in 2026-12-13T11-29-30Z: liveness is unknown, not independently confirmed
+                               content_sha256: not recorded in 2026-12-13T11-29-30Z (not a change)
+                               note: this proposal was built before review finding 8, so its stored reason counted that as new evidence
+                               nothing changed but the check time
+                               now: defer (rules keep, claude not_relevant, live unknown @ 2026-12-20T02:53:24+00:00)
+  notion:30a5c739-185f-4a55-8a63-85974d687444 deferred in 2026-12-13T11-29-30Z: liveness is unknown, not independently confirmed
+                               content_sha256: not recorded in 2026-12-13T11-29-30Z (not a change)
+                               note: this proposal was built before review finding 8, so its stored reason counted that as new evidence
+                               nothing changed but the check time
+                               now: defer (rules keep, claude not_relevant, live unknown @ 2026-12-20T02:53:24+00:00)
+  notion:85947779-6b87-466a-98bc-30a640448c28 deferred in 2026-12-13T11-29-30Z: liveness is unknown, not independently confirmed
+                               content_sha256: not recorded in 2026-12-13T11-29-30Z (not a change)
+                               note: this proposal was built before review finding 8, so its stored reason counted that as new evidence
+                               nothing changed but the check time
+                               now: defer (rules keep, claude relevant, live unknown @ 2026-12-20T02:53:24+00:00)
+  stripe:8144196             deferred in 2026-12-13T11-29-30Z: judges disagree (rules: keep, Claude: not_relevant); handled as defer by Siddi's rule
+                               content_sha256: not recorded in 2026-12-13T11-29-30Z (not a change)
+                               note: this proposal was built before review finding 8, so its stored reason counted that as new evidence
+                               nothing changed but the check time
+                               now: defer (rules keep, claude not_relevant, live live @ 2026-12-20T02:53:24+00:00)
+  stripe:8194283             deferred in 2026-12-13T11-29-30Z: judges disagree (rules: keep, Claude: not_relevant); handled as defer by Siddi's rule
+                               content_sha256: not recorded in 2026-12-13T11-29-30Z (not a change)
+                               note: this proposal was built before review finding 8, so its stored reason counted that as new evidence
+                               nothing changed but the check time
+                               now: defer (rules keep, claude not_relevant, live live @ 2026-12-20T02:53:24+00:00)
+  stripe:8328662             deferred in 2026-12-13T11-29-30Z: judges disagree (rules: keep, Claude: not_relevant); handled as defer by Siddi's rule
+                               content_sha256: not recorded in 2026-12-13T11-29-30Z (not a change)
+                               note: this proposal was built before review finding 8, so its stored reason counted that as new evidence
+                               nothing changed but the check time
+                               now: defer (rules keep, claude not_relevant, live live @ 2026-12-20T02:53:24+00:00)
+  stripe:8333074             deferred in 2026-12-13T11-29-30Z: judges disagree (rules: keep, Claude: not_relevant); handled as defer by Siddi's rule
+                               content_sha256: not recorded in 2026-12-13T11-29-30Z (not a change)
+                               note: this proposal was built before review finding 8, so its stored reason counted that as new evidence
+                               nothing changed but the check time
+                               now: defer (rules keep, claude not_relevant, live live @ 2026-12-20T02:53:24+00:00)
+PS C:\Users\<STRANGER>\Desktop\stranger-test\final-project> python -m js5 check 2026-12-20T02-52-00Z
+NO VALID APPROVAL: no approve decision for this run
+PS C:\Users\<STRANGER>\Desktop\stranger-test\final-project> python check/fingerprint_check.py runs/2026-12-20T02-52-00Z/js5/proposal.json
+proposal file:            runs/2026-12-20T02-52-00Z/js5/proposal.json
+approvals:                evidence/approvals/approvals.jsonl (1 records); snapshots: 1; allowed signers: config/allowed_signers
+proposal:                 run 2026-12-20T02-52-00Z, created 2026-12-20T02:54:34+00:00, real
+fingerprint stored in it: 7174258a4019e13815a8ad79c5f6db3f92aa5ea3aae1002d80afa7b5dd92bf75
+fingerprint recomputed:   f8764b622cfad43e21269d2ef5e5c0e70c98df94a19c120de5e846adcacdc749
+NO APPROVAL names this proposal (run 2026-12-20T02-52-00Z, created 2026-12-20T02:54:34+00:00): nothing authorizes it
+PS C:\Users\<STRANGER>\Desktop\stranger-test\final-project> python -m js5 release 2026-12-20T02-52-00Z
+NO VALID APPROVAL: no approve decision for this run
+release refused: the shortlist is not released without a counting approval
+PS C:\Users\<STRANGER>\Desktop\stranger-test\final-project> Get-Content evidence\refusals.jsonl -Tail 1
+{"at": "2026-12-20T22:31:57+00:00", "action": "release", "target": "runs/2026-12-20T02-52-00Z/js5/proposal.json", "reason": "the shortlist is not released without a counting approval: no approve decision for this run"}
+PS C:\Users\<STRANGER>\Desktop\stranger-test\final-project> python -m js5 evalset --set dev --replay evidence/evalset/dev-development-20261220T001847Z
+  D01 Data Science Associate                       label=skip live=live    rules=reject      claude=not_relevant -> refuse
+  D02 Entry-Level Data Analyst                     label=keep live=unknown rules=keep        claude=relevant -> defer
+  D03 Machine Learning Engineer, Early Career      label=keep live=live    rules=keep        claude=relevant -> propose
+  D04 Data Analyst I                               label=skip live=live    rules=reject      claude=not_relevant -> refuse
+  D05 Data Scientist, Growth Marketing             label=skip live=live    rules=reject      claude=relevant -> defer
+  D06 Machine Learning Engineer, Radar             label=keep live=live    rules=keep        claude=relevant -> propose
+  D07 Data Analyst                                 label=keep live=live    rules=keep        claude=relevant -> propose
+  D08 Data Scientist, Early Career                 label=keep live=gone    rules=keep        claude=relevant -> refuse
+  D09 Data Analyst                                 label=skip live=live    rules=reject      claude=not_relevant -> refuse
+  D10 Technical Writer, Machine Learning Platform  label=skip live=live    rules=keep        claude=not_relevant -> defer
+dev: 10 postings; suitable and live 3: found 3 ['D03', 'D06', 'D07'], incorrectly rejected 0 [], held for a person 0 []; recall 1.00, false-rejection rate 0.00; false keeps 0 []; correct 10/10
+saved: evidence/evalset/dev-development-20261220T223226Z-replay/results.json  (Claude judgments: replayed from evidence/evalset/dev-development-20261220T001847Z)
+PS C:\Users\<STRANGER>\Desktop\stranger-test\final-project> python -m js5 links
+18 documents, 150 links, 0 not OK
+PS C:\Users\<STRANGER>\Desktop\stranger-test\final-project> python -m js5 claims
+  SUPPORTED    C1    The development set, live, after the D07 fix: recall 0.67 (2 of 3 suit  (record shows 0.6666666666666666)
+  SUPPORTED    C2    The same set with the first run's saved Claude judgments replayed: rec  (record shows 1.0)
+  SUPPORTED    C3    The held-out set's single final run: 10 of 10 gate outcomes correct.  (record shows 10)
+  SUPPORTED    C4    The held-out set had only 2 suitable live postings, so its recall of 1  (record shows 2)
+  SUPPORTED    C5    The held-out set was run once, as a final run.  (record shows 1)
+  SUPPORTED    C6    Supervised run A's gate evaluated 15 candidates.  (record shows 15)
+  SUPPORTED    C7    Run A proposed 1 posting, refused 3 and deferred 11.  (record shows {'propose': 1, 'refuse': 3, 'defer': 11, 'escalate': 0})
+  SUPPORTED    C8    Siddi signed a refusal of run A's proposal.  (record shows 1)
+  SUPPORTED    C9    No real proposal has been approved.  (record shows 0)
+  SUPPORTED    C10   Run B shortlisted the same posting Siddi had refused in run A.  (record shows ['stripe:8379544'])
+  SUPPORTED    C11   Siddi made exactly two signed approvals, both of seeded proposals, kep  (record shows 2)
+  SUPPORTED    C12   In the controlled failure, the independent check caught the reuse of R  (text found)
+  SUPPORTED    C13   After review finding 1's fix, the R3b release was refused because the   (text found)
+  SUPPORTED    C14   The independent review reported 14 findings.  (text found)
+  SUPPORTED    C15   A fresh export of the folder alone, outside the repository, passed its  (text found)
+  SUPPORTED    C16   After the Priority 3 items, 207 tests pass with Windows' ssh-keygen.  (text found)
+  SUPPORTED    C16b  ... and with Git's ssh-keygen.  (text found)
+  SUPPORTED    C17   While a throwaway ssh-agent held a passphrase-protected key, the agent  (text found)
+PS C:\Users\<STRANGER>\Desktop\stranger-test\final-project>

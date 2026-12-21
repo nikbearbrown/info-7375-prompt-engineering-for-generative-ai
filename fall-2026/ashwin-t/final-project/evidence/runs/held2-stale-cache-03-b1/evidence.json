@@ -1,0 +1,661 @@
+[
+  {
+    "evidence_id": "ev-0001",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 1
+    },
+    "observed_at": "2026-12-19T17:42:20Z",
+    "content": "{\"ts\": \"2026-11-09T08:30:05Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"GET /api/v1/orders/74559 200\", \"fields\": {\"http.method\": \"GET\", \"http.route\": \"/api/v1/orders/{id}\", \"http.status\": 200, \"duration_ms\": 69, \"trace_id\": \"57a2643d9358d3d7\"}}",
+    "sha256": "ea5a37ad9fd354192f8ae5ac5ad605461ff05fb82f68f76ab53620c72310b08e"
+  },
+  {
+    "evidence_id": "ev-0002",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 2
+    },
+    "observed_at": "2026-12-19T17:42:20Z",
+    "content": "{\"ts\": \"2026-11-09T08:30:10Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"GET /api/v1/catalog/SKU-3317 400\", \"fields\": {\"http.method\": \"GET\", \"http.route\": \"/api/v1/catalog/{sku}\", \"http.status\": 400, \"duration_ms\": 23, \"trace_id\": \"bf3c425decb3bf44\"}}",
+    "sha256": "9ccfec7c8027b50cef1f36c91675211e863fa9766c5f32dfa563833f57295c8f"
+  },
+  {
+    "evidence_id": "ev-0003",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 3
+    },
+    "observed_at": "2026-12-19T17:42:20Z",
+    "content": "{\"ts\": \"2026-11-09T08:30:12Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"validation failed for request body\", \"fields\": {\"field\": \"postcode\", \"http.status\": 400}}",
+    "sha256": "e72c4bae9be848a3331e0c1adc1868ca81f88476bf98446fb86a0c066b4052a3"
+  },
+  {
+    "evidence_id": "ev-0004",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 4
+    },
+    "observed_at": "2026-12-19T17:42:20Z",
+    "content": "{\"ts\": \"2026-11-09T08:30:20Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"validation failed for request body\", \"fields\": {\"field\": \"coupon\", \"http.status\": 400}}",
+    "sha256": "eb51bebfba7645591bdd7e9de9f35315a2bfa7434d0c9625542b6805abfeb342"
+  },
+  {
+    "evidence_id": "ev-0005",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 5
+    },
+    "observed_at": "2026-12-19T17:42:20Z",
+    "content": "... 2 lines omitted by MS-1 ...",
+    "sha256": "632d8ac9eb1421504a2343e9ae3086ca76a0d32320840c2c65d312471ceb8a7e"
+  },
+  {
+    "evidence_id": "ev-0006",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 6
+    },
+    "observed_at": "2026-12-19T17:42:20Z",
+    "content": "{\"ts\": \"2026-11-09T08:30:32Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"POST /api/v1/cart/items 200\", \"fields\": {\"http.method\": \"POST\", \"http.route\": \"/api/v1/cart/items\", \"http.status\": 200, \"duration_ms\": 178, \"trace_id\": \"80a79d91027b3342\"}}",
+    "sha256": "08e92a4fa446df10b0eb6932b9093d0edc31a46addb5ef2febec60b4c8746ae6"
+  },
+  {
+    "evidence_id": "ev-0007",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 7
+    },
+    "observed_at": "2026-12-19T17:42:20Z",
+    "content": "... 2 lines omitted by MS-1 ...",
+    "sha256": "632d8ac9eb1421504a2343e9ae3086ca76a0d32320840c2c65d312471ceb8a7e"
+  },
+  {
+    "evidence_id": "ev-0008",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 8
+    },
+    "observed_at": "2026-12-19T17:42:20Z",
+    "content": "{\"ts\": \"2026-11-09T08:30:48Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"GET /actuator/prometheus 200\", \"fields\": {\"http.method\": \"GET\", \"http.route\": \"/actuator/prometheus\", \"http.status\": 200, \"duration_ms\": 33, \"trace_id\": \"f5b120c490a2ce0a\"}}",
+    "sha256": "3ba412caf9f055242ec7a735fc3d7945b21c8aea5290b05f203e4bd57836a5a6"
+  },
+  {
+    "evidence_id": "ev-0009",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 9
+    },
+    "observed_at": "2026-12-19T17:42:20Z",
+    "content": "... 2 lines omitted by MS-1 ...",
+    "sha256": "632d8ac9eb1421504a2343e9ae3086ca76a0d32320840c2c65d312471ceb8a7e"
+  },
+  {
+    "evidence_id": "ev-0010",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 10
+    },
+    "observed_at": "2026-12-19T17:42:20Z",
+    "content": "{\"ts\": \"2026-11-09T08:31:00Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"cache hit\", \"fields\": {\"cache.key\": \"promo:SKU-1180\", \"cache.age_s\": 124, \"duration_ms\": 2}}",
+    "sha256": "62ea8428121338d151bb399f1d05f246407d62a0cd7d258d22a7315418698c9c"
+  },
+  {
+    "evidence_id": "ev-0011",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 11
+    },
+    "observed_at": "2026-12-19T17:42:20Z",
+    "content": "... 2 lines omitted by MS-1 ...",
+    "sha256": "632d8ac9eb1421504a2343e9ae3086ca76a0d32320840c2c65d312471ceb8a7e"
+  },
+  {
+    "evidence_id": "ev-0012",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 12
+    },
+    "observed_at": "2026-12-19T17:42:20Z",
+    "content": "{\"ts\": \"2026-11-09T08:31:19Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"POST /api/v1/cart/items 200\", \"fields\": {\"http.method\": \"POST\", \"http.route\": \"/api/v1/cart/items\", \"http.status\": 200, \"duration_ms\": 17, \"trace_id\": \"07ffead9c2289c24\"}}",
+    "sha256": "a4dbbcccafd3a3a2488bc2aa62ea2045f151d5565783b7aa581d166e23f1d64a"
+  },
+  {
+    "evidence_id": "ev-0013",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 13
+    },
+    "observed_at": "2026-12-19T17:42:20Z",
+    "content": "... 2 lines omitted by MS-1 ...",
+    "sha256": "632d8ac9eb1421504a2343e9ae3086ca76a0d32320840c2c65d312471ceb8a7e"
+  },
+  {
+    "evidence_id": "ev-0014",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 14
+    },
+    "observed_at": "2026-12-19T17:42:20Z",
+    "content": "{\"ts\": \"2026-11-09T08:31:33Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"tomcat request thread returned to pool\", \"fields\": {\"threads.busy\": 29}}",
+    "sha256": "0f43bfe02365420324993130d66939e4417fa6f4777d5afe155294f192d601fe"
+  },
+  {
+    "evidence_id": "ev-0015",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 15
+    },
+    "observed_at": "2026-12-19T17:42:20Z",
+    "content": "... 2 lines omitted by MS-1 ...",
+    "sha256": "632d8ac9eb1421504a2343e9ae3086ca76a0d32320840c2c65d312471ceb8a7e"
+  },
+  {
+    "evidence_id": "ev-0016",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 16
+    },
+    "observed_at": "2026-12-19T17:42:20Z",
+    "content": "{\"ts\": \"2026-11-09T08:31:53Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"POST /api/v1/reports/export 200\", \"fields\": {\"http.method\": \"POST\", \"http.route\": \"/api/v1/reports/export\", \"http.status\": 200, \"duration_ms\": 10, \"trace_id\": \"395d39656b008863\"}}",
+    "sha256": "328bc1a4e0a206e093959733729d9a7a11e2f6abe40af485622d55dc9c328d78"
+  },
+  {
+    "evidence_id": "ev-0017",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 17
+    },
+    "observed_at": "2026-12-19T17:42:20Z",
+    "content": "... 2 lines omitted by MS-1 ...",
+    "sha256": "632d8ac9eb1421504a2343e9ae3086ca76a0d32320840c2c65d312471ceb8a7e"
+  },
+  {
+    "evidence_id": "ev-0018",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 18
+    },
+    "observed_at": "2026-12-19T17:42:20Z",
+    "content": "{\"ts\": \"2026-11-09T08:32:03Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"GET /api/v1/cart 200\", \"fields\": {\"http.method\": \"GET\", \"http.route\": \"/api/v1/cart\", \"http.status\": 200, \"duration_ms\": 23, \"trace_id\": \"3291526b76c6bcc5\"}}",
+    "sha256": "6b084d9dffc803b09007e73003c6a48065ca75e654f426434d1257f39820a31f"
+  },
+  {
+    "evidence_id": "ev-0019",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 19
+    },
+    "observed_at": "2026-12-19T17:42:20Z",
+    "content": "... 2 lines omitted by MS-1 ...",
+    "sha256": "632d8ac9eb1421504a2343e9ae3086ca76a0d32320840c2c65d312471ceb8a7e"
+  },
+  {
+    "evidence_id": "ev-0020",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 20
+    },
+    "observed_at": "2026-12-19T17:42:20Z",
+    "content": "{\"ts\": \"2026-11-09T08:32:19Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"redis connection pool stats\", \"fields\": {\"pool\": \"lettuce\", \"active\": 4, \"idle\": 1}}",
+    "sha256": "583a0df588ea9714026374e7188325361c0755d61d8ae16b337b03fb9dc18ed9"
+  },
+  {
+    "evidence_id": "ev-0021",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 21
+    },
+    "observed_at": "2026-12-19T17:42:20Z",
+    "content": "... 2 lines omitted by MS-1 ...",
+    "sha256": "632d8ac9eb1421504a2343e9ae3086ca76a0d32320840c2c65d312471ceb8a7e"
+  },
+  {
+    "evidence_id": "ev-0022",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 22
+    },
+    "observed_at": "2026-12-19T17:42:20Z",
+    "content": "{\"ts\": \"2026-11-09T08:32:38Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"GET /api/v1/search 200\", \"fields\": {\"http.method\": \"GET\", \"http.route\": \"/api/v1/search\", \"http.status\": 200, \"duration_ms\": 43, \"trace_id\": \"8bf15b4697362613\"}}",
+    "sha256": "d2abc6a7f356097daee0e2145fccbf50ba5bc102dbf82449b448752d2f96c106"
+  },
+  {
+    "evidence_id": "ev-0023",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 23
+    },
+    "observed_at": "2026-12-19T17:42:20Z",
+    "content": "... 2 lines omitted by MS-1 ...",
+    "sha256": "632d8ac9eb1421504a2343e9ae3086ca76a0d32320840c2c65d312471ceb8a7e"
+  },
+  {
+    "evidence_id": "ev-0024",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 24
+    },
+    "observed_at": "2026-12-19T17:42:20Z",
+    "content": "{\"ts\": \"2026-11-09T08:32:54Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"POST /api/v1/reports/export 200\", \"fields\": {\"http.method\": \"POST\", \"http.route\": \"/api/v1/reports/export\", \"http.status\": 200, \"duration_ms\": 37, \"trace_id\": \"3f281a8cc3d12f7f\"}}",
+    "sha256": "2104a7a71e36d899aeef20c3179432c682b3649b1adf4d22de922fa8d285b73e"
+  },
+  {
+    "evidence_id": "ev-0025",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 25
+    },
+    "observed_at": "2026-12-19T17:42:20Z",
+    "content": "... 2 lines omitted by MS-1 ...",
+    "sha256": "632d8ac9eb1421504a2343e9ae3086ca76a0d32320840c2c65d312471ceb8a7e"
+  },
+  {
+    "evidence_id": "ev-0026",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 26
+    },
+    "observed_at": "2026-12-19T17:42:20Z",
+    "content": "{\"ts\": \"2026-11-09T08:33:05Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"GET /api/v1/search 200\", \"fields\": {\"http.method\": \"GET\", \"http.route\": \"/api/v1/search\", \"http.status\": 200, \"duration_ms\": 29, \"trace_id\": \"55ed6e00d4dd58ae\"}}",
+    "sha256": "74e8c0546b7c5c82d04f23df553c6c9f5f056384b893c387870574b6064b7523"
+  },
+  {
+    "evidence_id": "ev-0027",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 27
+    },
+    "observed_at": "2026-12-19T17:42:20Z",
+    "content": "... 2 lines omitted by MS-1 ...",
+    "sha256": "632d8ac9eb1421504a2343e9ae3086ca76a0d32320840c2c65d312471ceb8a7e"
+  },
+  {
+    "evidence_id": "ev-0028",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 28
+    },
+    "observed_at": "2026-12-19T17:42:20Z",
+    "content": "{\"ts\": \"2026-11-09T08:33:19Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"POST /api/v1/reports/export 200\", \"fields\": {\"http.method\": \"POST\", \"http.route\": \"/api/v1/reports/export\", \"http.status\": 200, \"duration_ms\": 132, \"trace_id\": \"384abbbec3d318f9\"}}",
+    "sha256": "d4983f2e92027d7dc1474fd38b43fed2f1436058af4c743463ae23e052074022"
+  },
+  {
+    "evidence_id": "ev-0029",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 29
+    },
+    "observed_at": "2026-12-19T17:42:20Z",
+    "content": "... 2 lines omitted by MS-1 ...",
+    "sha256": "632d8ac9eb1421504a2343e9ae3086ca76a0d32320840c2c65d312471ceb8a7e"
+  },
+  {
+    "evidence_id": "ev-0030",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 30
+    },
+    "observed_at": "2026-12-19T17:42:20Z",
+    "content": "{\"ts\": \"2026-11-09T08:33:39Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"cache hit\", \"fields\": {\"cache.key\": \"price:SKU-7781\", \"cache.age_s\": 1021, \"duration_ms\": 3}}",
+    "sha256": "aebd2dbe380d77dcb802f8ea197663bea5e35f39d91234f028f02d169fc5a805"
+  },
+  {
+    "evidence_id": "ev-0031",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 31
+    },
+    "observed_at": "2026-12-19T17:42:20Z",
+    "content": "... 2 lines omitted by MS-1 ...",
+    "sha256": "632d8ac9eb1421504a2343e9ae3086ca76a0d32320840c2c65d312471ceb8a7e"
+  },
+  {
+    "evidence_id": "ev-0032",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 32
+    },
+    "observed_at": "2026-12-19T17:42:20Z",
+    "content": "{\"ts\": \"2026-11-09T08:33:52Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"GET /api/v1/orders/28423 200\", \"fields\": {\"http.method\": \"GET\", \"http.route\": \"/api/v1/orders/{id}\", \"http.status\": 200, \"duration_ms\": 610, \"trace_id\": \"86d3b42d8c1de731\"}}",
+    "sha256": "bc7608bebcc54c7ec0233e042a42d951f230b2e8994120e47efe3bff45972331"
+  },
+  {
+    "evidence_id": "ev-0033",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 33
+    },
+    "observed_at": "2026-12-19T17:42:20Z",
+    "content": "... 2 lines omitted by MS-1 ...",
+    "sha256": "632d8ac9eb1421504a2343e9ae3086ca76a0d32320840c2c65d312471ceb8a7e"
+  },
+  {
+    "evidence_id": "ev-0034",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 34
+    },
+    "observed_at": "2026-12-19T17:42:20Z",
+    "content": "{\"ts\": \"2026-11-09T08:34:06Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"GET /api/v1/orders/65354 200\", \"fields\": {\"http.method\": \"GET\", \"http.route\": \"/api/v1/orders/{id}\", \"http.status\": 200, \"duration_ms\": 123, \"trace_id\": \"b56185e2a6f48ce9\"}}",
+    "sha256": "3386e1bb335ae8823007e2cecb7fd5bd4c57002457b64637d9cdf5b150122232"
+  },
+  {
+    "evidence_id": "ev-0035",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 35
+    },
+    "observed_at": "2026-12-19T17:42:20Z",
+    "content": "... 2 lines omitted by MS-1 ...",
+    "sha256": "632d8ac9eb1421504a2343e9ae3086ca76a0d32320840c2c65d312471ceb8a7e"
+  },
+  {
+    "evidence_id": "ev-0036",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 36
+    },
+    "observed_at": "2026-12-19T17:42:20Z",
+    "content": "{\"ts\": \"2026-11-09T08:34:20Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"GET /api/v1/orders/89433 200\", \"fields\": {\"http.method\": \"GET\", \"http.route\": \"/api/v1/orders/{id}\", \"http.status\": 200, \"duration_ms\": 100, \"trace_id\": \"cabaa4bf381d1f47\"}}",
+    "sha256": "24c4319d5726af34130fb9754875d61f549f791a5b1d67a78f073152ca7a181e"
+  },
+  {
+    "evidence_id": "ev-0037",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 37
+    },
+    "observed_at": "2026-12-19T17:42:20Z",
+    "content": "... 2 lines omitted by MS-1 ...",
+    "sha256": "632d8ac9eb1421504a2343e9ae3086ca76a0d32320840c2c65d312471ceb8a7e"
+  },
+  {
+    "evidence_id": "ev-0038",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 38
+    },
+    "observed_at": "2026-12-19T17:42:20Z",
+    "content": "{\"ts\": \"2026-11-09T08:34:36Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"cache hit\", \"fields\": {\"cache.key\": \"profile:SKU-7781\", \"cache.age_s\": 1322, \"duration_ms\": 2}}",
+    "sha256": "9d5a9aaac47259984c29038fae71d03d34b03246681e6c57ea3ddcec113d1678"
+  },
+  {
+    "evidence_id": "ev-0039",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 39
+    },
+    "observed_at": "2026-12-19T17:42:20Z",
+    "content": "... 2 lines omitted by MS-1 ...",
+    "sha256": "632d8ac9eb1421504a2343e9ae3086ca76a0d32320840c2c65d312471ceb8a7e"
+  },
+  {
+    "evidence_id": "ev-0040",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 40
+    },
+    "observed_at": "2026-12-19T17:42:20Z",
+    "content": "{\"ts\": \"2026-11-09T08:34:52Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"session resumed from cookie\", \"fields\": {\"user.id\": 95661}}",
+    "sha256": "ad7cb73a80db876a952fd88e9594925726c260fd3f6175a0cc9a943c53caf371"
+  },
+  {
+    "evidence_id": "ev-0041",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 41
+    },
+    "observed_at": "2026-12-19T17:42:20Z",
+    "content": "{\"ts\": \"2026-11-09T08:35:01Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"validation failed for request body\", \"fields\": {\"field\": \"quantity\", \"http.status\": 400}}",
+    "sha256": "c5d55508b20a10112281aa5305de320aafe7a1de455b09515469a2b8e92c458a"
+  },
+  {
+    "evidence_id": "ev-0042",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 42
+    },
+    "observed_at": "2026-12-19T17:42:20Z",
+    "content": "... 2 lines omitted by MS-1 ...",
+    "sha256": "632d8ac9eb1421504a2343e9ae3086ca76a0d32320840c2c65d312471ceb8a7e"
+  },
+  {
+    "evidence_id": "ev-0043",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 43
+    },
+    "observed_at": "2026-12-19T17:42:20Z",
+    "content": "{\"ts\": \"2026-11-09T08:35:15Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"GET /api/v1/catalog/SKU-6104 200\", \"fields\": {\"http.method\": \"GET\", \"http.route\": \"/api/v1/catalog/{sku}\", \"http.status\": 200, \"duration_ms\": 12, \"trace_id\": \"de58653804929ce8\"}}",
+    "sha256": "e89820d120202b574c683ceea44e8eb320322ae68b71198776ed0f92a8cef026"
+  },
+  {
+    "evidence_id": "ev-0044",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 44
+    },
+    "observed_at": "2026-12-19T17:42:20Z",
+    "content": "... 2 lines omitted by MS-1 ...",
+    "sha256": "632d8ac9eb1421504a2343e9ae3086ca76a0d32320840c2c65d312471ceb8a7e"
+  },
+  {
+    "evidence_id": "ev-0045",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 45
+    },
+    "observed_at": "2026-12-19T17:42:20Z",
+    "content": "{\"ts\": \"2026-11-09T08:35:25Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"cache miss, loading from source\", \"fields\": {\"cache.key\": \"price:SKU-1180\", \"duration_ms\": 12}}",
+    "sha256": "be0d6885a04f9b8c54ac6f0d601bb1a7823968fa57e8c4278ac2ee1913b79e38"
+  },
+  {
+    "evidence_id": "ev-0046",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 46
+    },
+    "observed_at": "2026-12-19T17:42:20Z",
+    "content": "... 2 lines omitted by MS-1 ...",
+    "sha256": "632d8ac9eb1421504a2343e9ae3086ca76a0d32320840c2c65d312471ceb8a7e"
+  },
+  {
+    "evidence_id": "ev-0047",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 47
+    },
+    "observed_at": "2026-12-19T17:42:20Z",
+    "content": "{\"ts\": \"2026-11-09T08:35:41Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"POST /api/v1/checkout 200\", \"fields\": {\"http.method\": \"POST\", \"http.route\": \"/api/v1/checkout\", \"http.status\": 200, \"duration_ms\": 109, \"trace_id\": \"da271666e47013a5\"}}",
+    "sha256": "36b4927bda8cbe0eb5d0b9f9dc879ba2ae17b4b1aeb52da5187419ebdff7be2c"
+  },
+  {
+    "evidence_id": "ev-0048",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 48
+    },
+    "observed_at": "2026-12-19T17:42:20Z",
+    "content": "... 2 lines omitted by MS-1 ...",
+    "sha256": "632d8ac9eb1421504a2343e9ae3086ca76a0d32320840c2c65d312471ceb8a7e"
+  },
+  {
+    "evidence_id": "ev-0049",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 49
+    },
+    "observed_at": "2026-12-19T17:42:20Z",
+    "content": "{\"ts\": \"2026-11-09T08:35:59Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"GET /api/v1/orders/99239 200\", \"fields\": {\"http.method\": \"GET\", \"http.route\": \"/api/v1/orders/{id}\", \"http.status\": 200, \"duration_ms\": 63, \"trace_id\": \"d8133ff61e7825e9\"}}",
+    "sha256": "bbe8dcbb7d0b33813cdf34e8cd94c8e9dfda8d6a4b488189374c5af45f8d383e"
+  },
+  {
+    "evidence_id": "ev-0050",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 50
+    },
+    "observed_at": "2026-12-19T17:42:20Z",
+    "content": "... 2 lines omitted by MS-1 ...",
+    "sha256": "632d8ac9eb1421504a2343e9ae3086ca76a0d32320840c2c65d312471ceb8a7e"
+  },
+  {
+    "evidence_id": "ev-0051",
+    "kind": "trace_span",
+    "source": "service/api",
+    "locator": {
+      "trace_id": "2388f70a25b2ec39",
+      "span_id": "f4389715"
+    },
+    "observed_at": "2026-12-19T17:42:26Z",
+    "content": "{\"attrs\":{\"service\":\"api\"},\"duration_ms\":27,\"name\":\"GET /api/v1/profile/40103\",\"parent_id\":null,\"span_id\":\"f4389715\",\"start\":\"2026-11-09T08:50:48Z\"}",
+    "sha256": "824346b239a245e821b259911364149a8b16dbfbc11a75085d27cfdf834b0252"
+  },
+  {
+    "evidence_id": "ev-0052",
+    "kind": "trace_span",
+    "source": "service/api",
+    "locator": {
+      "trace_id": "2388f70a25b2ec39",
+      "span_id": "5b2c15f6"
+    },
+    "observed_at": "2026-12-19T17:42:26Z",
+    "content": "{\"attrs\":{\"cache.age_s\":3421,\"cache.hit\":true,\"cache.key\":\"profile:40103\",\"service\":\"api\"},\"duration_ms\":2,\"name\":\"cache.get\",\"parent_id\":\"f4389715\",\"span_id\":\"5b2c15f6\",\"start\":\"2026-11-09T08:50:48Z\"}",
+    "sha256": "b8867bb996cb7c2b0aae1815a0fe2e4c889af09afea2139ff4e522992e9bd198"
+  },
+  {
+    "evidence_id": "ev-0053",
+    "kind": "deploy_event",
+    "source": "service/api",
+    "locator": {
+      "deploy_id": "dp-0001"
+    },
+    "observed_at": "2026-12-19T17:42:53Z",
+    "content": "{\"change\":\"bump logging starter 3.1.1 -> 3.1.2\",\"deploy_id\":\"dp-0001\",\"service\":\"api\",\"ts\":\"2026-11-09T08:38:00Z\",\"version\":\"2.6.1\"}",
+    "sha256": "cc392a612a5dc643d03294442103b67c54fb13f3baf43fbcba685820272b086d"
+  },
+  {
+    "evidence_id": "ev-0054",
+    "kind": "trace_span",
+    "source": "service/api",
+    "locator": {
+      "trace_id": "2388f70a25b2ec39",
+      "span_id": "f4389715"
+    },
+    "observed_at": "2026-12-19T17:43:22Z",
+    "content": "{\"attrs\":{\"service\":\"api\"},\"duration_ms\":27,\"name\":\"GET /api/v1/profile/40103\",\"parent_id\":null,\"span_id\":\"f4389715\",\"start\":\"2026-11-09T08:50:48Z\"}",
+    "sha256": "824346b239a245e821b259911364149a8b16dbfbc11a75085d27cfdf834b0252"
+  },
+  {
+    "evidence_id": "ev-0055",
+    "kind": "trace_span",
+    "source": "service/api",
+    "locator": {
+      "trace_id": "2388f70a25b2ec39",
+      "span_id": "5b2c15f6"
+    },
+    "observed_at": "2026-12-19T17:43:22Z",
+    "content": "{\"attrs\":{\"cache.age_s\":3421,\"cache.hit\":true,\"cache.key\":\"profile:40103\",\"service\":\"api\"},\"duration_ms\":2,\"name\":\"cache.get\",\"parent_id\":\"f4389715\",\"span_id\":\"5b2c15f6\",\"start\":\"2026-11-09T08:50:48Z\"}",
+    "sha256": "b8867bb996cb7c2b0aae1815a0fe2e4c889af09afea2139ff4e522992e9bd198"
+  }
+]

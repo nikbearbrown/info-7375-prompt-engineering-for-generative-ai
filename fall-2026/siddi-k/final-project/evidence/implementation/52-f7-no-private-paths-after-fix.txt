@@ -1,0 +1,19 @@
+# Follow-up to findings 7 and 10a AFTER the fix, then the whole suite with both ssh-keygen builds
+# at: 2026-12-20 07:04:51 EST ; commit 7ed92024 plus the uncommitted fix ; command: python -m unittest discover -s tests -p "test_review_f7_no_private_paths.py" -v
+test_the_key_check_message_names_the_file_only (test_review_f7_no_private_paths.NoFolderPathInRefusals.test_the_key_check_message_names_the_file_only) ... ok
+test_the_message_is_clean_when_given_a_path_in_another_spelling (test_review_f7_no_private_paths.NoFolderPathInRefusals.test_the_message_is_clean_when_given_a_path_in_another_spelling) ... ok
+test_the_refusal_log_has_no_folder_path (test_review_f7_no_private_paths.NoFolderPathInRefusals.test_the_refusal_log_has_no_folder_path) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.296s
+
+OK
+exit: 0
+
+# same test with Windows' ssh-keygen first on PATH
+Ran 3 tests in 0.347s
+OK
+
+# whole suite (Git's ssh-keygen)
+Ran 201 tests in 46.667s
+OK

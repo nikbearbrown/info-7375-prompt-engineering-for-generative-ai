@@ -1,0 +1,104 @@
+{
+  "built_at": "2026-12-07T20:33:15Z",
+  "built_by": "python3 -m js5.bundle_inputs",
+  "spec_version": "0.3",
+  "note": "Subsets of JS2/JS3/JS4 files, read from the originals, which were not modified. Original paths are relative to the folder that holds eng_job_5 on the author's machine.",
+  "excluded": [
+    "persona contact details (name, email, phone, LinkedIn, GitHub, home location)",
+    "persona resume (priya-nair.resume.json) and visa dates",
+    "JS3 packet 'candidate' block",
+    "JS3 claims masters_ok, years_within_reach, asks_python",
+    "JS3 packet fields company, company_note, filter_matched_words",
+    "any file of the author's: resume, contacts, credentials, conversation transcripts"
+  ],
+  "files": [
+    {
+      "bundled": "inputs/js3/filter_results_passed.json",
+      "original": "eng_job_3/output/filter_results.json",
+      "original_bytes": 607067,
+      "original_sha256": "d29347ded722736f23b92278ee1fb1b60030684b2378814a2d08d9554a0fe3a3",
+      "provenance": "JS3 filter run (js3.run_filter), 2026-11-24; rules in eng_job_3/FILTER.md",
+      "derivation": "rows with passed = true, unchanged and in original order",
+      "records": 47,
+      "bundled_bytes": 18136,
+      "bundled_sha256": "f45519600a4526c2f6e5854148550a9c953b93eb528408c7235dbe940e87bf0c"
+    },
+    {
+      "bundled": "inputs/js3/scorer.py",
+      "original": "eng_job_3/js3/scorer.py",
+      "original_bytes": 2965,
+      "original_sha256": "6f069bc75be1d9ea3e15d305a691dc3c7f9348e529e8220140cc89cb6cbdffee",
+      "provenance": "JS3 scorer; weights 60/20/20 hand-set by the author in JS3",
+      "derivation": "byte-for-byte copy",
+      "records": null,
+      "bundled_bytes": 2965,
+      "bundled_sha256": "6f069bc75be1d9ea3e15d305a691dc3c7f9348e529e8220140cc89cb6cbdffee"
+    },
+    {
+      "bundled": "inputs/js3/claim_labels.json",
+      "original": "eng_job_3/output/shortlist_packet.json",
+      "original_bytes": 152289,
+      "original_sha256": "2dcc7b380df83d0f9d36042fb51c9e14c28fdfcb0ea590036d36f1c38dccc27c",
+      "provenance": "JS3 shortlist packet; proposed labels by Claude with text rules, my_label values are the author's final labels (packet status: reviewed 2026-11-24)",
+      "derivation": "per posting: n, board, id, title, source_url, filter_reason, evidence_available, missing_fields, and the six claims role_type, us_location, early_career_level, regular_role, offers_sponsorship, no_clearance with every claim field (proposed, field, quote, note, my_label) unchanged; packet status kept for attribution; candidate block and the other three claims left out",
+      "records": 47,
+      "bundled_bytes": 106869,
+      "bundled_sha256": "d7d442e0d8296c6629d2edc33abc1cea12cfe280217aa5b1141202d2f67d6d8f"
+    },
+    {
+      "bundled": "inputs/js2_raw/20261106T191045895303Z-greenhouse-databricks.json",
+      "original": "eng_job 2/output/raw/20261106T191045895303Z-greenhouse-databricks.json",
+      "original_bytes": 799293,
+      "original_sha256": "9d0adfcd3188b418efbc9aaadbfe820810a4e861eeeccd178109ec66d0135c57",
+      "provenance": "JS2 fetch of the public greenhouse board 'databricks', 2026-11-06",
+      "derivation": "records whose id is one of the passed databricks postings, unchanged and in original order; original meta kept",
+      "records": 14,
+      "bundled_bytes": 17375,
+      "bundled_sha256": "4ae5c5d53be864f7a192a13c0cefc9dfcee4a664144e982d9b2fb89a33d50ce5"
+    },
+    {
+      "bundled": "inputs/js2_raw/20261106T191046089299Z-greenhouse-stripe.json",
+      "original": "eng_job 2/output/raw/20261106T191046089299Z-greenhouse-stripe.json",
+      "original_bytes": 477307,
+      "original_sha256": "70f13f47ec1c26e8c9ca7454398382a20e3dd5060c448395b487dbb5e609bcf3",
+      "provenance": "JS2 fetch of the public greenhouse board 'stripe', 2026-11-06",
+      "derivation": "records whose id is one of the passed stripe postings, unchanged and in original order; original meta kept",
+      "records": 19,
+      "bundled_bytes": 16316,
+      "bundled_sha256": "7bf2ff42a899c897677b33e20a31a2e05e8dc28e224c7fc422a8c69ae6d3ea87"
+    },
+    {
+      "bundled": "inputs/js2_raw/20261106T191046946413Z-lever-spotify.json",
+      "original": "eng_job 2/output/raw/20261106T191046946413Z-lever-spotify.json",
+      "original_bytes": 808277,
+      "original_sha256": "96d8afe3047653bf271ea31fc8d6b7ecd47547faec7f7ca73a48386070c03ca6",
+      "provenance": "JS2 fetch of the public lever board 'spotify', 2026-11-06",
+      "derivation": "records whose id is one of the passed spotify postings, unchanged and in original order",
+      "records": 14,
+      "bundled_bytes": 148334,
+      "bundled_sha256": "0df5fc233d0ee0923b8e1a2a514be5fba0b45d2d062b89fcd574b5d6eac0fc80"
+    },
+    {
+      "bundled": "inputs/js4/liveness_results.json",
+      "original": "eng_job_4/output/liveness_results.json",
+      "original_bytes": 22160,
+      "original_sha256": "28cb4a759e0405d8c43cc1ce6faae77611e5e227e2041e196f7d33056c0987b5",
+      "provenance": "JS4 live liveness run, started 2026-11-30T16:59:42Z (js4.liveness)",
+      "derivation": "byte-for-byte copy",
+      "records": 47,
+      "bundled_bytes": 22160,
+      "bundled_sha256": "28cb4a759e0405d8c43cc1ce6faae77611e5e227e2041e196f7d33056c0987b5"
+    },
+    {
+      "bundled": "inputs/candidate_scope.json",
+      "original": "eng_job 2/persona/priya-nair.profile.json",
+      "original_bytes": 1229,
+      "original_sha256": "6cffc430db3ea3ea3e7d028c89679646d5bb066aacb60eb76518c5ddb2d4ff78",
+      "provenance": "Fictional persona Priya Nair (JS1 persona/, copied unchanged into JS2 on 2026-11-06 with a _js2_source field added)",
+      "derivation": "needs_sponsorship, visa.current_status, target_role.excluded and geography.open_to_remote only, under a fictional candidate_ref",
+      "records": null,
+      "bundled_bytes": 357,
+      "bundled_sha256": "24dcd7243867f4833d8367601e6f25eacefbacc305a23702543fdc84b9ea3d32"
+    }
+  ]
+}

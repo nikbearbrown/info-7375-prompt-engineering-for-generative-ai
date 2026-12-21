@@ -14,6 +14,10 @@ from jsagent.rule import find_words
 # "N years" / "N+ years" / "N or more years" (the same pattern as the second labeling view)
 YEARS = re.compile(r"\b(\d{1,2})\s*\+?\s*(?:\+\s*)?(?:or more\s+)?years?\b", re.I)
 # a range such as "2-6 years", "3 to 6 years", "6–10+ years": read by its lower bound
+NUMBERS = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve "
+                                      "thirteen fourteen fifteen".split())}
+NUMWORD = re.compile(r"\b(" + "|".join(NUMBERS) + r")\b(?=\s*(?:\+|plus\b|or more\b|\(\d+\))?\s*(?:\+\s*)?(?:or more\s+)?years?\b)", re.I)
+PAREN = re.compile(r"\s*\(\s*\d{1,2}\s*\+?\s*\)(?=\s*\+?\s*years?\b)", re.I)
 RANGE = re.compile(r"\b(\d{1,2})\s*(?:-|–|—|to)\s*(\d{1,2})(\s*\+?\s*years?\b)", re.I)
 
 KEPT, REJECTED, CANNOT_TELL = "kept", "rejected", "cannot tell"
@@ -54,6 +58,9 @@ def score(posting: dict, flt: dict) -> dict:
     location = (posting.get("location") or "").strip()
     non_us = bool(flt.get("us_location_words")) and bool(location) and not find(flt["us_location_words"], location)
     years_text = RANGE.sub(r"\1\3", text) if flt.get("experience_range_low") else text   # "2-6 years" -> "2 years"
+    if flt.get("experience_number_words"):                                    # v1.4: "four years" -> "4 years"
+        years_text = NUMWORD.sub(lambda m: str(NUMBERS[m.group(1).lower()]), years_text)
+        years_text = PAREN.sub(" ", years_text)                               # "4 (4) years" -> "4 years"
     years_asked = max([int(m.group(1)) for m in YEARS.finditer(years_text) if int(m.group(1)) < 30], default=None)
     too_experienced = flt.get("experience_years_min") is not None and years_asked is not None \
         and years_asked >= flt["experience_years_min"]

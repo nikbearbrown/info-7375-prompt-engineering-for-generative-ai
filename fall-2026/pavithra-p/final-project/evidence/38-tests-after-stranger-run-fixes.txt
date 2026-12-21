@@ -1,0 +1,10 @@
+# Full test run after the A37 changes. 2026-12-20 12:20 EST, Docker running.
+# Command: python3 -W error::SyntaxWarning -m unittest discover -s tests -t .
+# A second full run with -W always::ResourceWarning printed 0 ResourceWarning lines (306 before, evidence/37).
+
+.............................model-call cap for this run: 30
+..............................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 203 tests in 13.314s
+
+OK

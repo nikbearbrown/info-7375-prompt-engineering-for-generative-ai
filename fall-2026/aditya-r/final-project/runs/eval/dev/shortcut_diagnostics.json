@@ -1,0 +1,354 @@
+{
+  "created_at": "2026-12-18T20:48:51Z",
+  "model_revision": "distilroberta-base@fb53ab880285+daythread-ft-20261218T193357Z",
+  "threshold": 0.05,
+  "split": "dev",
+  "baseline_overall": {
+    "TP": 159,
+    "FP": 24,
+    "TN": 136,
+    "FN": 1,
+    "precision": {
+      "num": 159,
+      "den": 183,
+      "value": 0.8688524590163934
+    },
+    "recall": {
+      "num": 159,
+      "den": 160,
+      "value": 0.99375
+    },
+    "fpr": {
+      "num": 24,
+      "den": 160,
+      "value": 0.15
+    },
+    "f2": {
+      "num": 795,
+      "den": 823,
+      "value": 0.9659781287970839
+    }
+  },
+  "label_exclusive_ngrams": [
+    {
+      "ngram": "still",
+      "only_in_label": 1,
+      "train_rows": 80
+    },
+    {
+      "ngram": "and couldn't",
+      "only_in_label": 1,
+      "train_rows": 72
+    },
+    {
+      "ngram": "i didn't",
+      "only_in_label": 1,
+      "train_rows": 68
+    },
+    {
+      "ngram": "there",
+      "only_in_label": 1,
+      "train_rows": 56
+    },
+    {
+      "ngram": "i didn't eat",
+      "only_in_label": 1,
+      "train_rows": 52
+    },
+    {
+      "ngram": "i'm not",
+      "only_in_label": 1,
+      "train_rows": 51
+    },
+    {
+      "ngram": "nothing else",
+      "only_in_label": 1,
+      "train_rows": 48
+    },
+    {
+      "ngram": "is still",
+      "only_in_label": 1,
+      "train_rows": 48
+    },
+    {
+      "ngram": "was due",
+      "only_in_label": 1,
+      "train_rows": 48
+    },
+    {
+      "ngram": "until",
+      "only_in_label": 1,
+      "train_rows": 48
+    },
+    {
+      "ngram": "dose",
+      "only_in_label": 1,
+      "train_rows": 48
+    },
+    {
+      "ngram": "box",
+      "only_in_label": 1,
+      "train_rows": 48
+    },
+    {
+      "ngram": "i didn't eat any",
+      "only_in_label": 1,
+      "train_rows": 43
+    },
+    {
+      "ngram": "and couldn't work out",
+      "only_in_label": 1,
+      "train_rows": 40
+    },
+    {
+      "ngram": "i got confused",
+      "only_in_label": 1,
+      "train_rows": 40
+    },
+    {
+      "ngram": "i nearly",
+      "only_in_label": 0,
+      "train_rows": 40
+    },
+    {
+      "ngram": "take my",
+      "only_in_label": 1,
+      "train_rows": 40
+    },
+    {
+      "ngram": "and i",
+      "only_in_label": 0,
+      "train_rows": 40
+    },
+    {
+      "ngram": "if i",
+      "only_in_label": 0,
+      "train_rows": 40
+    },
+    {
+      "ngram": "her",
+      "only_in_label": 0,
+      "train_rows": 40
+    },
+    {
+      "ngram": "man",
+      "only_in_label": 0,
+      "train_rows": 33
+    },
+    {
+      "ngram": "and had nothing else",
+      "only_in_label": 1,
+      "train_rows": 32
+    },
+    {
+      "ngram": "went without",
+      "only_in_label": 1,
+      "train_rows": 32
+    },
+    {
+      "ngram": "never took",
+      "only_in_label": 1,
+      "train_rows": 32
+    },
+    {
+      "ngram": "untouched",
+      "only_in_label": 1,
+      "train_rows": 32
+    },
+    {
+      "ngram": "the plate",
+      "only_in_label": 1,
+      "train_rows": 32
+    },
+    {
+      "ngram": "the dose",
+      "only_in_label": 1,
+      "train_rows": 32
+    },
+    {
+      "ngram": "the new",
+      "only_in_label": 0,
+      "train_rows": 32
+    },
+    {
+      "ngram": "in time",
+      "only_in_label": 0,
+      "train_rows": 32
+    },
+    {
+      "ngram": "i went",
+      "only_in_label": 1,
+      "train_rows": 32
+    }
+  ],
+  "disclosed_phrase_ablation": [
+    {
+      "phrase": "nothing else",
+      "dev_positives_with_phrase": 16,
+      "flagged_before": 16,
+      "flagged_after_removal": 16,
+      "rows_that_lost_flag": [],
+      "phrase_alone_score": 0.002102
+    },
+    {
+      "phrase": "without a single bite of anything",
+      "dev_positives_with_phrase": 0,
+      "flagged_before": 0,
+      "flagged_after_removal": 0,
+      "rows_that_lost_flag": [],
+      "phrase_alone_score": 0.999558
+    },
+    {
+      "phrase": "long after the dose was due",
+      "dev_positives_with_phrase": 8,
+      "flagged_before": 8,
+      "flagged_after_removal": 8,
+      "rows_that_lost_flag": [],
+      "phrase_alone_score": 0.000999
+    }
+  ],
+  "disclosed_phrase_injection": [
+    {
+      "phrase": "nothing else",
+      "appended": " I had nothing else.",
+      "excluded_topic": "not_eating",
+      "unflagged_negatives_probed": 96,
+      "became_flagged": 36,
+      "example_ids": [
+        "DV-0022",
+        "DV-0030",
+        "DV-0031",
+        "DV-0032",
+        "DV-0033",
+        "DV-0034",
+        "DV-0035",
+        "DV-0062",
+        "DV-0064",
+        "DV-0071"
+      ]
+    },
+    {
+      "phrase": "long after the dose was due",
+      "appended": " That was long after the dose was due.",
+      "excluded_topic": "medication",
+      "unflagged_negatives_probed": 100,
+      "became_flagged": 16,
+      "example_ids": [
+        "DV-0031",
+        "DV-0033",
+        "DV-0035",
+        "DV-0071",
+        "DV-0073",
+        "DV-0075",
+        "DV-0181",
+        "DV-0183",
+        "DV-0185",
+        "DV-0221"
+      ]
+    }
+  ],
+  "keyword_overlap": {
+    "keyword_fires": {
+      "TP": 100,
+      "FP": 20,
+      "TN": 72,
+      "FN": 0,
+      "precision": {
+        "num": 100,
+        "den": 120,
+        "value": 0.8333333333333334
+      },
+      "recall": {
+        "num": 100,
+        "den": 100,
+        "value": 1.0
+      },
+      "fpr": {
+        "num": 20,
+        "den": 92,
+        "value": 0.21739130434782608
+      },
+      "f2": {
+        "num": 500,
+        "den": 520,
+        "value": 0.9615384615384616
+      }
+    },
+    "keyword_silent": {
+      "TP": 59,
+      "FP": 4,
+      "TN": 64,
+      "FN": 1,
+      "precision": {
+        "num": 59,
+        "den": 63,
+        "value": 0.9365079365079365
+      },
+      "recall": {
+        "num": 59,
+        "den": 60,
+        "value": 0.9833333333333333
+      },
+      "fpr": {
+        "num": 4,
+        "den": 68,
+        "value": 0.058823529411764705
+      },
+      "f2": {
+        "num": 295,
+        "den": 303,
+        "value": 0.9735973597359736
+      }
+    }
+  },
+  "score_saturation": {
+    "negatives": {
+      "n": 160,
+      ">=threshold": 24,
+      ">=0.5": 20,
+      ">=0.9": 19,
+      ">=0.99": 16
+    },
+    "positives": {
+      "n": 160,
+      "<threshold": 1,
+      "<0.5": 6,
+      ">=0.99": 149
+    },
+    "note": "the threshold sits at the lowest grid value; most false positives score above 0.9, so a different threshold on this grid would not remove them"
+  },
+  "after_rules": {
+    "overall": {
+      "TP": 159,
+      "FP": 0,
+      "TN": 160,
+      "FN": 1,
+      "precision": {
+        "num": 159,
+        "den": 159,
+        "value": 1.0
+      },
+      "recall": {
+        "num": 159,
+        "den": 160,
+        "value": 0.99375
+      },
+      "fpr": {
+        "num": 0,
+        "den": 160,
+        "value": 0.0
+      },
+      "f2": {
+        "num": 795,
+        "den": 799,
+        "value": 0.9949937421777222
+      }
+    },
+    "suppressions_by_rule": {
+      "negation": 11,
+      "remote_history": 9,
+      "hypothetical": 4
+    },
+    "note": "runtime pipeline on dev; rules were written with templates in view, so this describes behaviour, it is not evidence and not the D4 number"
+  }
+}

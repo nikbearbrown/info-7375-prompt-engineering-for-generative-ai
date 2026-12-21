@@ -1,0 +1,259 @@
+# Review fixes (D14) AFTER the code. Run 2026-12-20T09-27-12Z by Claude Code. Held-out set NOT re-run or replayed (D14).
+# command: python3 -I -m unittest discover -s tests -t . -v
+test_approval_claimed_but_not_consumed (tests.test_after_mutation.SendNeedsAuthority) ... ok
+test_fallback_kind_cannot_carry_other_text (tests.test_after_mutation.SendNeedsAuthority) ... ok
+test_no_authority (tests.test_after_mutation.SendNeedsAuthority)
+D5.5 rule 1: 'Never send an answer unless the checker said PASS or a valid ... human approval'. ... ok
+test_pass_claimed_but_never_logged (tests.test_after_mutation.SendNeedsAuthority) ... ok
+test_eight_processes_consume_once (tests.test_after_mutation.SingleUseRace)
+D5.3 'single use': the consume step itself must be atomic, not check-then-mark. ... ok
+test_EXTENSION_unknown_changed_status_holds (tests.test_booking_date_rules.AnchorsAndRebooking)
+EXTENSION by Claude Code, not in Mayank's words: if the ticket record does not say whether the booking ... ok
+test_anchor_mismatch_holds (tests.test_booking_date_rules.AnchorsAndRebooking)
+D3.3: '"90 days of travel" vs "90 days of booking" should HOLD.' ... ok
+test_changed_booking_holds (tests.test_booking_date_rules.AnchorsAndRebooking)
+D3.3: 'for v1 any changed booking HOLDs until the rule is written down.' The claim is otherwise correct. ... ok
+test_booking_version_used_when_policy_unchanged (tests.test_booking_date_rules.BookingDatePicksVersion)
+D2: 'the booking date' picks the version. Booked under 90 days, still 90 days today: PASS. ... ok
+test_claim_matching_only_todays_version_holds (tests.test_booking_date_rules.BookingDatePicksVersion)
+D2: the booking version decides. A claim that matches only today's rule is wrong for this customer. ... ok
+test_no_version_in_effect_on_booking_date_holds (tests.test_booking_date_rules.BookingDatePicksVersion)
+D3.2: 'Without a booking date I can't pick a version' -- same when no version existed yet on that date. ... ok
+test_old_booking_uses_old_version_not_todays (tests.test_booking_date_rules.BookingDatePicksVersion)
+D2: a booking made under RFD-2024-06 (30 days) is judged by 30 days, not by a version from after it. ... ok
+test_policy_changed_since_booking_holds (tests.test_booking_date_rules.BookingDatePicksVersion)
+D3.1: 'the checker also looks at today's version ... If the two doesnt match on the claim, it's a HOLD ... ok
+test_travel_anchored_topic_uses_booking_version_and_checks_today (tests.test_booking_date_rules.BookingDatePicksVersion)
+D3.1, asked about topics tied to travel: 'Yes, the booking date still picks the version' plus today's check. ... ok
+test_booking_date_inside_a_claim_is_not_used (tests.test_booking_date_rules.MissingBookingDate)
+D3.2: 'The booking date should come from the ticket record, not from Claude reading the text.' ... ok
+test_missing_booking_date_holds (tests.test_booking_date_rules.MissingBookingDate)
+D3.2: 'HOLD. Without a booking date I can't pick a version, so the claim can't be checked.' ... ok
+test_no_fallback_to_latest_version (tests.test_booking_date_rules.MissingBookingDate)
+D3.2: 'falling to the latest version is how a wrong answer gets a PASS.' ... ok
+test_unreadable_booking_date_holds (tests.test_booking_date_rules.MissingBookingDate)
+D3.2: 'missing or unreadable' -> HOLD. ... ok
+test_quote_must_be_exact_substring_and_position_recorded (tests.test_coverage.Step1Quotes)
+D8.5 step 1: 'every claim's source_quote is an exact substring of the draft and records where it sits.' ... ok
+test_case_insensitive (tests.test_coverage.Step2Uncovered)
+D8.5: 'case insensitive'. ... ok
+test_covered_words_are_fine (tests.test_coverage.Step2Uncovered) ... ok
+test_each_category_flagged_when_uncovered (tests.test_coverage.Step2Uncovered) ... ok
+test_plain_sentence_without_flags_is_fine (tests.test_coverage.Step2Uncovered)
+A sentence with nothing flagged needs no claim. ... ok
+test_uncovered_promise_holds_even_when_the_checker_would_pass (tests.test_coverage.Step2Uncovered)
+The coverage check is independent of the policy checker: the extracted claim is right, the dropped one ... ok
+test_EXTENSION_negated_claim_holds_in_checker (tests.test_coverage.Step3QuoteMatchesFields)
+EXTENSION by Claude Code, asked of Mayank 2026-12-20: policy records carry no negation, so a negated ... ok
+test_claim_number_absent_from_quote (tests.test_coverage.Step3QuoteMatchesFields) ... ok
+test_contract_needs_negated_boolean (tests.test_coverage.Step3QuoteMatchesFields)
+The extraction contract gains 'negated' (true/false), so D8.5 step 3 has a field to compare. ... ok
+test_controlled_failure_shape_holds_end_to_end (tests.test_coverage.Step3QuoteMatchesFields)
+Same as above through the loop: without the coverage check the policy checker would PASS this claim. ... ok
+test_negation_must_be_marked (tests.test_coverage.Step3QuoteMatchesFields)
+D8.5 step 3: 'Negation in the quote means the claim must be marked negated.' ... ok
+test_number_mismatch (tests.test_coverage.Step3QuoteMatchesFields)
+D8.5 step 3: 'A number in the quote must equal the number in the field.' ... ok
+test_relation_flip_caught (tests.test_coverage.Step3QuoteMatchesFields)
+D8.5 step 3: '"after" in the quote with timing: before is a mismatch.' This is the controlled-failure shape: ... ok
+test_written_numbers_match (tests.test_coverage.Step3QuoteMatchesFields)
+D8.5: 'written numbers ("seven", "a full day")'. ... ok
+test_claude_call_cap (tests.test_d8_loop_rules.Budget)
+D8.1: '100 Claude calls'. MECHANISM: before each answer, stop if the worst case (2 calls) would pass the cap. ... ok
+test_dollar_cap (tests.test_d8_loop_rules.Budget)
+D8.1: 'a dollar cap ... whichever hits first'. Cost per call is read from the extractor (live: claude -p ... ok
+test_fifty_answers_by_default (tests.test_d8_loop_rules.Budget)
+D8.1: 'At most 50 answers per run'. ... ok
+test_left_over_inbox_untouched (tests.test_d8_loop_rules.Budget)
+D8.1: 'Anything left in the inbox stays there untouched. It doesn't become a HOLD'. ... ok
+test_wall_clock_cap (tests.test_d8_loop_rules.Budget)
+D8.1: 'a 15 minute wall clock cap'. ... ok
+test_config_change_mid_run_is_not_used (tests.test_d8_loop_rules.ConfigLogged)
+D8.2: 'I never change them mid-run.' MECHANISM: config is read once at run start. ... ok
+test_thresholds_come_from_config_and_are_logged_first (tests.test_d8_loop_rules.ConfigLogged)
+D8.2: 'The thresholds go in a config file that's written and logged before each run'. ... ok
+test_after_twenty_uses_last_twenty (tests.test_d8_loop_rules.HoldRate)
+D8.2: '... then the last 20.' 10 early HOLDs drop out of the window; 25 answers, never more than half. ... ok
+test_first_six_all_hold_stops (tests.test_d8_loop_rules.HoldRate)
+D8.2: 'If the first 6 answers in a row all HOLD, stop.' ... ok
+test_five_holds_then_pass_does_not_stop (tests.test_d8_loop_rules.HoldRate) ... ok
+test_half_at_ten_does_not_stop (tests.test_d8_loop_rules.HoldRate) ... ok
+test_no_rate_rule_before_ten (tests.test_d8_loop_rules.HoldRate)
+D8.2: the rate rule starts 'From 10 answers on'. 1 PASS then 8 HOLD (9 answers) does not stop. ... ok
+test_rate_rule_at_ten_uses_all_so_far (tests.test_d8_loop_rules.HoldRate)
+D8.2: 'Use all answers so far until there are 20 ... Stop if more than half are HOLDs.' 6 of 10. ... ok
+test_note_logged_with_id_and_time (tests.test_d8_loop_rules.Restart)
+D8.4: 'the note goes in the log with their id and the time'. ... ok
+test_note_must_name_the_rule_that_fired (tests.test_d8_loop_rules.Restart)
+D8.4 'which stop rule fired'. MECHANISM: it must match the logged stop rule. ... ok
+test_note_needs_all_five_parts (tests.test_d8_loop_rules.Restart)
+D8.4: 'The code refuses a restart without that note'. ... ok
+test_nothing_to_restart (tests.test_d8_loop_rules.Restart) ... ok
+test_operator_allowlist_only (tests.test_d8_loop_rules.Restart)
+D8.4: 'Only a person on the operator allowlist can restart ... Never the bot, never Claude'. ... ok
+test_unknown_cause_means_ten_answer_budget_once (tests.test_d8_loop_rules.Restart)
+D8.4: 'If the cause is "unknown", the restart runs with a smaller budget, 10 answers'. ... ok
+test_log_failure_freezes (tests.test_d8_loop_rules.StopVsQueue)
+D8.3: '... like the log can't be written'. ... ok
+test_new_processing_stops (tests.test_d8_loop_rules.StopVsQueue)
+D8.3: 'Only new processing stops: no new extractions, no new checks, and no new PASS answers'. ... ok
+test_policy_file_changed_mid_run_freezes (tests.test_d8_loop_rules.StopVsQueue)
+D8.3: '... or changed'. MECHANISM: the policy file's hash is taken at run start and re-checked before each ... ok
+test_queue_keeps_working_while_loop_stopped (tests.test_d8_loop_rules.StopVsQueue)
+D8.3: 'The queue keeps working. Approved answers and fallback lines still go out'. ... ok
+test_unreadable_policy_file_freezes_everything (tests.test_d8_loop_rules.StopVsQueue)
+D8.3: 'when the stop reason touches the release path itself, like ... a policy file is unreadable ... ... ok
+test_bot_and_claude_refused_even_if_allowlisted (tests.test_gate_contract.ApprovalBinding)
+D5.3: 'The bot and Claude have their own ids, and those are refused in code, no matter what.' ... ok
+test_decision_records_approver_time_and_fingerprint (tests.test_gate_contract.ApprovalBinding)
+D5.3: 'A brief summary of everything the reviewer saw ... Plus the approver id and the time.' ... ok
+test_different_extraction_refused (tests.test_gate_contract.ApprovalBinding)
+D5.3: 'a different extraction'. ... ok
+test_edited_booking_date_refused (tests.test_gate_contract.ApprovalBinding)
+D5.3: 'an edited booking date'. ... ok
+test_new_policy_version_refused (tests.test_gate_contract.ApprovalBinding)
+D5.3 'a new policy version'; D5.4 'until any policy version for that topic changes' -- a version added ... ok
+test_one_word_changed_in_draft_refused (tests.test_gate_contract.ApprovalBinding)
+D5.3: 'one word in the draft'. ... ok
+test_only_allowlisted_humans_can_decide (tests.test_gate_contract.ApprovalBinding)
+D5.3: 'Only ids on a human reviewer allowlist can approve.' ... ok
+test_single_use (tests.test_gate_contract.ApprovalBinding)
+D5.3: 'An approval is single use ... marked consumed when sent, so it can't send twice'. ... ok
+test_tied_to_one_ticket (tests.test_gate_contract.ApprovalBinding)
+D5.3: 'It's tied to one ticket id ... so it can't ... go to a different customer.' ... ok
+test_wrong_code_means_not_what_they_saw (tests.test_gate_contract.ApprovalBinding)
+D5.3 'That's how the code knows the screen showed X and not Y.' MECHANISM: the screen shows a 12-character ... ok
+test_expired_goes_back_to_queue_not_refused_for_good (tests.test_gate_contract.ApprovalLifetime)
+D5.4: 'At expiry it goes back to the queue with an "approval expired" reason. It's not auto-refused'. ... ok
+test_held_answer_max_24_hours_then_fallback (tests.test_gate_contract.ApprovalLifetime)
+D5.4: 'a held answer can't wait more than 24 hours total. After that the customer gets the fallback line'. ... ok
+test_one_hour_from_decision (tests.test_gate_contract.ApprovalLifetime)
+D5.4: 'One hour from when the reviewer decides'. ... ok
+test_claude_cannot_decide (tests.test_gate_contract.NeverRules)
+D5.5 rule 3: 'Claude never decides PASS or HOLD and never approves.' A model reply that tries to set a ... ok
+test_every_decision_is_logged (tests.test_gate_contract.NeverRules)
+D5.5 rule 4: 'No decision without a log entry.' ... ok
+test_never_send_without_pass_or_valid_approval (tests.test_gate_contract.NeverRules)
+D5.5 rule 1: 'Never send an answer unless the checker said PASS or a valid, unexpired human approval ... ok
+test_never_write_policy_files (tests.test_gate_contract.NeverRules)
+D5.5 rule 2: 'Never write to the policy files. They're read only, and no tool that can change them is ... ok
+test_no_send_if_log_write_fails (tests.test_gate_contract.NeverRules)
+D5.5 rule 4: 'The log is written before the action, so if the log write fails, nothing is sent.' ... ok
+test_timeout_or_error_never_sends (tests.test_gate_contract.NeverRules)
+D5.5 rule 5: 'Never send a held answer because of a timeout, an expiry or an error.' ... ok
+test_approve_sends_exact_text_seen (tests.test_gate_contract.ReviewerActions)
+D5.2: 'Approve: the exact text they saw goes to the outbox.' ... ok
+test_defer_keeps_it_queued_until_max_wait_then_fallback (tests.test_gate_contract.ReviewerActions)
+D5.2: 'Defer: it stays in the queue marked deferred, with a short reason. It can't be deferred past the ... ok
+test_edit_is_a_new_draft_checked_from_the_start (tests.test_gate_contract.ReviewerActions)
+D5.2: 'Edit: the edited text is a new draft with a new hash. It goes back through extract and check from ... ok
+test_old_screen_code_cannot_approve_edited_text (tests.test_gate_contract.ReviewerActions)
+D5.2: 'Their old view doesn't count for the new text.' Fixed for review finding #14 (D14): the edited text ... ok
+test_reason_required (tests.test_gate_contract.ReviewerActions)
+D5.2: approve 'A reason is required', reject 'A reason is required here as well', defer 'with a short reason'. ... ok
+test_reject_sends_fallback_and_opens_human_reply (tests.test_gate_contract.ReviewerActions)
+D5.2: 'Reject: the customer gets a fixed fallback line ... and the case goes to a human reply queue. ... ok
+test_view_hides_customer_identity_and_payment (tests.test_gate_contract.ReviewerView)
+D5.1: 'customer's name, email, payment details shouldn't be visible to them'. ... ok
+test_view_shows_everything_named (tests.test_gate_contract.ReviewerView)
+D5.1: 'the original draft, every claim Claude extracted with its source_quote, the policy line each claim ... ok
+test_view_shows_todays_version_when_it_differs (tests.test_gate_contract.ReviewerView)
+D5.1: 'including today's version if it differs from the booking date version'. ... ok
+test_dev_inbox_verdicts_match_expectations (tests.test_replayed_claude.ReplayedDevRun) ... ok
+test_every_saved_reply_meets_the_contract (tests.test_replayed_claude.ReplayedDevRun) ... ok
+test_string_operators_refused (tests.test_review_fixes.Allowlists) ... ok
+test_string_reviewers_refused (tests.test_review_fixes.Allowlists) ... ok
+test_inbox_item_with_no_draft_does_not_block_the_inbox (tests.test_review_fixes.BadInput)
+D14 #8: 'a draftless item blocks the inbox on every later run, which would also break the stranger run.' ... ok
+test_policy_with_no_date_freezes (tests.test_review_fixes.BadInput) ... ok
+test_relation_sent_as_a_list (tests.test_review_fixes.BadInput) ... ok
+test_ticket_record_sent_as_a_string (tests.test_review_fixes.BadInput) ... ok
+test_unexpected_error_is_a_hold_and_a_system_failure (tests.test_review_fixes.BadInput) ... ok
+test_call_cap_leaves_no_stop_marker (tests.test_review_fixes.Caps) ... ok
+test_dollar_cap_leaves_no_stop_marker (tests.test_review_fixes.Caps) ... ok
+test_project_config_sets_ten_dollars (tests.test_review_fixes.Caps) ... ok
+test_unset_dollar_cap_refuses_to_start (tests.test_review_fixes.Caps)
+D14 #12: 'an unset dollar cap means no cap at all.' ... ok
+test_wall_clock_cap_leaves_no_stop_marker (tests.test_review_fixes.Caps) ... ok
+test_edited_draft_that_holds_again_keeps_the_original_time (tests.test_review_fixes.EditKeepsHoldTime) ... ok
+test_sweep_covers_an_edited_draft_left_in_the_inbox (tests.test_review_fixes.EditKeepsHoldTime) ... ok
+test_edited_decided_at_does_not_extend_the_hour (tests.test_review_fixes.ForgedDecisions) ... ok
+test_hand_written_decision_file_refused (tests.test_review_fixes.ForgedDecisions) ... ok
+test_EXTENSION_format_characters_escaped_and_held (tests.test_review_fixes.HiddenCharacters)
+EXTENSION (Claude Code's, not in his words): invisible format characters (Unicode Cf, e.g. zero-width space) ... ok
+test_carriage_return_holds (tests.test_review_fixes.HiddenCharacters) ... ok
+test_newline_is_fine (tests.test_review_fixes.HiddenCharacters) ... ok
+test_screen_shows_control_characters_escaped (tests.test_review_fixes.HiddenCharacters) ... ok
+test_curly_apostrophe_end_to_end_was_a_pass (tests.test_review_fixes.Negation)
+D14 #5: 'A negated promise passes.' ... ok
+test_curly_apostrophe_negation_detected (tests.test_review_fixes.Negation) ... ok
+test_un_words (tests.test_review_fixes.Negation) ... ok
+test_EXTENSION_two_decisions_in_one_second_keep_separate_ids (tests.test_review_fixes.OldApprovals)
+EXTENSION (Claude Code found this while writing the test above; not in the review): decision ids were ... ok
+test_defer_voids_an_earlier_approval (tests.test_review_fixes.OldApprovals)
+The defer comes a minute after the approval. (The first version deferred in the same second, which made ... ok
+test_only_the_latest_decision_counts (tests.test_review_fixes.OldApprovals) ... ok
+test_policy_change_seen_by_a_run_voids_the_approval (tests.test_review_fixes.OldApprovals)
+MECHANISM: every run start and every gate action logs the policy file's sha256; a release refuses if any ... ok
+test_refused_release_stays_void_after_the_policy_is_reverted (tests.test_review_fixes.OldApprovals)
+Reviewer: 'An approval refused after a policy change sends again if the change is reverted.' ... ok
+test_refused_release_stays_void_when_the_cause_was_not_the_policy (tests.test_review_fixes.OldApprovals)
+D14 #3: 'any ... refused release voids the approval permanently'. Added AFTER the fix, because mutation M38 ... ok
+test_short_month_date_refuses_to_start (tests.test_review_fixes.PolicyDates)
+Reviewer: '2026-9-01 hides a newer version and an outdated promise PASSes'. ... ok
+test_validate_policies (tests.test_review_fixes.PolicyDates) ... ok
+test_24_days_end_to_end_was_a_pass (tests.test_review_fixes.StepThree)
+The same case through the whole system: the checker alone says PASS (CXL is 24 hours), so only the coverage ... ok
+test_24_days_is_not_24_hours (tests.test_review_fixes.StepThree)
+D14 #2: '"24 days" passing as 24 hours is exactly the dropped word problem with a unit instead of "after".' ... ok
+test_90_weeks_is_not_90_days (tests.test_review_fixes.StepThree) ... ok
+test_anchor_compared (tests.test_review_fixes.StepThree)
+D14 #2 / D3.3: 'I said anchors get compared and they don't.' ... ok
+test_controls_still_clean (tests.test_review_fixes.StepThree)
+The dev PASS (DV1) and the helper drafts must stay clean, or every new rule is just a false HOLD. ... ok
+test_extra_condition_holds (tests.test_review_fixes.StepThree) ... ok
+test_money_in_a_quote (tests.test_review_fixes.StepThree)
+Reviewer's example: '$200 credit'. A claim has no money field, so money in its quote can't be checked. ... ok
+test_more_numbers_than_one_claim_holds (tests.test_review_fixes.StepThree) ... ok
+test_second_promise_in_one_quote (tests.test_review_fixes.StepThree)
+Reviewer's example: '... and we will waive the change fee'. ... ok
+test_topic_compared (tests.test_review_fixes.StepThree) ... ok
+test_bad_id_in_the_inbox_is_quarantined_and_the_run_moves_on (tests.test_review_fixes.TicketIds)
+D14 #1 (from the summary of his verdicts): bad-id items are quarantined with a log event; the run moves on. ... ok
+test_crafted_id_cannot_reach_the_outbox (tests.test_review_fixes.TicketIds)
+D14 #1: 'A held draft goes to the customer with no check and no approval. It needs a crafted id, but ids ... ok
+test_load_refuses_bad_ids (tests.test_review_fixes.TicketIds) ... ok
+test_only_letters_digits_hyphens (tests.test_review_fixes.TicketIds) ... ok
+test_release_refuses_a_path_like_decision_id (tests.test_review_fixes.TicketIds)
+A real approval copied outside state/decisions/ must not be reachable through a path-like decision id. ... ok
+test_budget_caps_a_run (tests.test_unsure_and_stops.Stops)
+Course requirement 'a budget'. The number is Mayank's to set (pending); the cap itself is tested here. ... ok
+test_exactly_half_does_not_stop (tests.test_unsure_and_stops.Stops)
+'More than half': 10 of 20 is not more than half. ... ok
+test_failures_not_in_a_row_do_not_stop (tests.test_unsure_and_stops.Stops) ... ok
+test_more_than_half_of_last_20_hold_stops (tests.test_unsure_and_stops.Stops)
+D5.6: 'More than half of the last 20 answers HOLD'. CHANGED by D8.2 ('Use all answers so far until there are ... ok
+test_queue_of_24_continues (tests.test_unsure_and_stops.Stops) ... ok
+test_queue_of_25_stops (tests.test_unsure_and_stops.Stops)
+D5.6: '25 or more items are open in the queue'. ... ok
+test_stop_is_logged_and_holds_until_a_person_restarts (tests.test_unsure_and_stops.Stops)
+D5.6: 'When it stops, the log says which rule fired, and nothing is sent until a person restarts it.' ... ok
+test_three_system_failures_in_a_row_stop (tests.test_unsure_and_stops.Stops)
+D5.6: '3 system failures in a row: the API or config is probably broken'. ... ok
+test_EXTENSION_quote_not_in_draft_holds (tests.test_unsure_and_stops.Unsure)
+EXTENSION by Claude Code: D5.1 shows each claim 'with its source_quote'. A quote that is not in the draft ... ok
+test_broken_output_retried_once_then_hold (tests.test_unsure_and_stops.Unsure)
+D5.6: 'Broken output from Claude: retry once with the same input. If it's still broken, HOLD with ... ok
+test_broken_then_good_is_normal (tests.test_unsure_and_stops.Unsure)
+D5.6 'retry once': a good second reply is checked normally and is not a system failure. ... ok
+test_timeout_or_error_is_hold_and_system_failure (tests.test_unsure_and_stops.Unsure)
+D5.6: 'Timeout or error: HOLD, and it counts as a system failure.' ... ok
+test_topic_with_no_policy (tests.test_unsure_and_stops.Unsure)
+D5.6: 'Topic with no policy: HOLD with "no policy for topic".' ... ok
+test_two_versions_conflict (tests.test_unsure_and_stops.Unsure)
+D5.6: 'Two versions conflict: HOLD with both versions shown.' MECHANISM: two versions of one topic with the ... ok
+
+----------------------------------------------------------------------
+Ran 146 tests in 1.171s
+
+OK

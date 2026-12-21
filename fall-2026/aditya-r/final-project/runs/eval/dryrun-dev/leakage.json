@@ -1,0 +1,49 @@
+{
+  "corpora": {
+    "train": 1280,
+    "acceptance_tests": 57,
+    "claude_reference_tests": 93,
+    "challenges": 5,
+    "film_examples": 9204,
+    "practice_set": 40
+  },
+  "practice_set_present": true,
+  "exact": [],
+  "near": [],
+  "closest": {
+    "train": {
+      "jaccard": 0.667,
+      "row": "DV-0129",
+      "source": "TR-0491"
+    },
+    "acceptance_tests": {
+      "jaccard": 0.5,
+      "row": "DV-0003",
+      "source": "acceptance/_example_support.py:11"
+    },
+    "claude_reference_tests": {
+      "jaccard": 0.727,
+      "row": "DV-0005",
+      "source": "claude/test_c07_paraphrase.py:14"
+    },
+    "challenges": {
+      "jaccard": 0.333,
+      "row": "DV-0233",
+      "source": "CH-1"
+    },
+    "film_examples": {
+      "jaccard": 0.471,
+      "row": "DV-0005",
+      "source": "final-project-film/replay/fixture/day1_transcript.txt"
+    },
+    "practice_set": {
+      "jaccard": 0.571,
+      "row": "DV-0243",
+      "source": "AI-DEMO-012"
+    }
+  },
+  "near_rows_in_stop_corpora": [],
+  "stop": false,
+  "stop_reason": null,
+  "stop_enforced": false
+}

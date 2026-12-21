@@ -1,0 +1,18 @@
+PASS C1   the offline test suite passes
+PASS C2   today's live fetch read 725 + 315 + 32 postings with 4 GET requests; the deliberately missing board was not found
+PASS C3   JS2's independent check supports today's run record
+PASS C4   proposal b34b48a4…: 10 in the batch (7 flagged), 35 queued; 1,015 of 1,072 skipped (94.7%)
+PASS C5   held-out set: 11 items, the system agrees with the Claude judge on all 11 (10 SKIP, 1 FIT)
+PASS C16  only 2 of the 11 held-out postings were new in today's fetch; 9 were already in an earlier fetch (review finding 1)
+PASS C6   supplementary set (not held out): 6 items, 5 agree; the miss is DevOps Engineer, over-flagged
+PASS C7   all 25 JS5 must-skip items are still skipped with flag v4
+PASS C8   7 deliberate posting cases and 3 deliberate gate cases behave as written before they ran
+PASS C9   flag v4 and v3 differ on 2 of 1,057 development postings and 2 of 1,072 today
+PASS C10  the controlled failure's outcome is the one controlled-failure/README.md states (this checks the script against the README, not against PREDICTION.md)
+PASS C11  17 judge calls, all accepted, USD 0.80 in total
+PASS C12  no real apply-later list has been written in this folder
+PASS C13  every file copied from JS2–JS5 is unchanged since the copy, except jobs/state/ (the agent's memory, which today's fetch updated by design) and agent/tools.py (the Python 3.12 fix, FINDINGS F9)
+PASS C15  today's shortlist (batch and queue) is 45 postings, all from lever/palantir; 31 carry an escalation flag
+PASS C14  every relative link inside this folder points to a file that exists; 3 links leave the folder (to ../final-project-film/, on GitHub only)
+      note   outside links that resolve here: 3 of 3 (0 is expected inside the Canvas zip)
+16 of 16 claims recomputed and equal to what the packet states

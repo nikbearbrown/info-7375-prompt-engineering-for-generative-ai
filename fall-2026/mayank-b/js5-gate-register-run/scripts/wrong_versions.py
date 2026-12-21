@@ -22,14 +22,15 @@ def wv1_named_fields(proposal):
     return canon.sha256_bytes(canon.canonical({k: proposal.get(k) for k in keep}))
 
 
-_real_predicate = gate.predicate
+_real_precheck = gate.precheck
 
 
-def wv2_truthy(decision, fresh_fp, now, *, revoked, used):
-    """WV2: `if decision['approved']:` instead of `is True`, so the string 'no' approves."""
+def wv2_truthy(decision, now, *, revoked, used, allow_simulated=False):
+    """WV2: `if decision['approved']:` instead of `is True`, so the string 'no' approves.
+    Planted into gate.precheck (since 2026-12-14 the predicate's network-free conditions live there)."""
     if decision is not None and decision.get("approved") and decision.get("outcome") == "approve":
         decision = {**decision, "approved": True}
-    return _real_predicate(decision, fresh_fp, now, revoked=revoked, used=used)
+    return _real_precheck(decision, now, revoked=revoked, used=used, allow_simulated=allow_simulated)
 
 
 def wv3_check_then_mark(root, decision_id, note):
@@ -44,7 +45,7 @@ def wv3_check_then_mark(root, decision_id, note):
 
 
 PLANTS = {"WV1 fingerprint over named fields": ("canon", "fingerprint", wv1_named_fields),
-          "WV2 truthiness on approved": ("gate", "predicate", wv2_truthy),
+          "WV2 truthiness on approved": ("gate", "precheck", wv2_truthy),
           "WV3 check-then-mark consumption": ("gate", "consume", wv3_check_then_mark)}
 
 

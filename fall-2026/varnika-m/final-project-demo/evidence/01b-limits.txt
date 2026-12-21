@@ -1,0 +1,8 @@
+LIMITS = {"boards": 5, "requests": 8, "seconds": 120, "seconds_per_request": 30, "bytes_per_response": 20000000}
+LOWERABLE = ("boards", "requests", "seconds")
+RETRY_WAITS = [2, 4]
+MAX_RETRY_AFTER = 10
+REPEAT_LIMIT = 3
+MAX_REDIRECTS = 2
+TRANSIENT_STATUS = {429, 500, 502, 503, 504}
+TRANSIENT_ERRORS = {"timeout", "connection"}

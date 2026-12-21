@@ -1,0 +1,248 @@
+{
+ "claims": [
+  {
+   "id": "C1",
+   "claim": "The Dec 16 run evaluated 1,225 postings",
+   "record": "proposals/2026-12-16T120454-live-js5-live.json",
+   "get": "counts.evaluated",
+   "value": 1225
+  },
+  {
+   "id": "C2",
+   "claim": "It skipped 93.3% of what it evaluated",
+   "record": "proposals/2026-12-16T120454-live-js5-live.json",
+   "get": "counts.skip_rate",
+   "value": 0.9331
+  },
+  {
+   "id": "C3",
+   "claim": "66 passed every check; 10 were proposed (the attention budget)",
+   "record": "proposals/2026-12-16T120454-live-js5-live.json",
+   "get": "counts.queue",
+   "value": 66
+  },
+  {
+   "id": "C4",
+   "claim": "3 postings were escalated to someone other than Hemanth",
+   "record": "proposals/2026-12-16T120454-live-js5-live.json",
+   "get": "counts.escalated",
+   "value": 3
+  },
+  {
+   "id": "C5",
+   "claim": "Hemanth approved fingerprint cb7dd8eb at 12:18 (and narrowed it at 12:40)",
+   "record": "approvals/approvals.jsonl",
+   "find": {
+    "fp8": "cb7dd8eb",
+    "decision": "approve"
+   },
+   "get": "approver",
+   "value": "Hemanth Rayudu"
+  },
+  {
+   "id": "C6",
+   "claim": "The real shortlist was released",
+   "record": "releases/2026-12-16T120454-live-js5-live--2026-12-16T121841-0500.json",
+   "get": "verdict",
+   "value": "released"
+  },
+  {
+   "id": "C7",
+   "claim": "All 10 approved items were live at release time (12:18 PM)",
+   "record": "releases/2026-12-16T120454-live-js5-live--2026-12-16T121841-0500.json",
+   "all_true": {
+    "list": "release_time_checks",
+    "field": "live"
+   }
+  },
+  {
+   "id": "C8",
+   "claim": "The SEEDED dead-item release was refused",
+   "record": "releases/2026-12-16T120454-live-js5-live-SEEDED-dead--2026-12-16T121842-0500.json",
+   "get": "verdict",
+   "value": "refused"
+  },
+  {
+   "id": "C9",
+   "claim": "A one-character change made the old yes stop counting (P3)",
+   "record": "releases/2026-12-16T120454-live-js5-live--2026-12-16T121901-0500.json",
+   "get": "checks.P3 fingerprint matches the proposal now",
+   "value": false
+  },
+  {
+   "id": "C10",
+   "claim": "Eval set v2 (before Hemanth's filter changes): 42 items, 36 not proposed",
+   "record": "evals/should-skip-report-v2.json",
+   "get": "not proposed",
+   "value": 36
+  },
+  {
+   "id": "C11",
+   "claim": "All 13 dead items were skipped (eval set v2)",
+   "record": "evals/should-skip-report-v2.json",
+   "get": "by_class.dead.skip",
+   "value": 13
+  },
+  {
+   "id": "C12",
+   "claim": "Eval set v2: 3 of 7 SEEDED fool attempts got through",
+   "record": "evals/should-skip-report-v2.json",
+   "get": "by_class.fool attempt (SEEDED).passed every check (embarrassment)",
+   "value": 3
+  },
+  {
+   "id": "C13",
+   "claim": "The live run reconciles with an independent recount",
+   "record": "runs-js4/2026-12-16T120454-live-js5-live/reconcile.json",
+   "get": "ok",
+   "value": true
+  },
+  {
+   "id": "C14",
+   "claim": "A stale write was rejected and merged in the live run",
+   "record": "runs-js4/2026-12-16T120454-live-js5-live/report.json",
+   "get": "writes.B.status",
+   "value": "written after merge"
+  },
+  {
+   "id": "C15",
+   "claim": "140 tests pass",
+   "record": "evals/pytest-output.txt",
+   "contains": "140 passed"
+  },
+  {
+   "id": "C16",
+   "claim": "The recovery shortlist was approved and released",
+   "record": "releases/2026-12-16T120454-live-js5-live-SEEDED-recovered--2026-12-16T122752-0500.json",
+   "get": "verdict",
+   "value": "released"
+  },
+  {
+   "id": "C17",
+   "claim": "Hemanth approved the narrowed list 4a11541e (5 of the 10, after dropping every 4+ years posting)",
+   "record": "approvals/approvals.jsonl",
+   "find": {
+    "fp8": "4a11541e"
+   },
+   "get": "decision",
+   "value": "approve"
+  },
+  {
+   "id": "C18",
+   "claim": "Hemanth approved the FILTER v1.3 list ad6476c6",
+   "record": "approvals/approvals.jsonl",
+   "find": {
+    "fp8": "ad6476c6"
+   },
+   "get": "decision",
+   "value": "approve"
+  },
+  {
+   "id": "C19",
+   "claim": "With FILTER v1.4 the run skipped 94.8% of what it evaluated",
+   "record": "proposals/2026-12-16T120454-live-js5-live-filter-v14.json",
+   "get": "counts.skip_rate",
+   "value": 0.9478
+  },
+  {
+   "id": "C20",
+   "claim": "The final list 9f042e1a has 13 postings",
+   "record": "proposals/2026-12-16T120454-live-js5-live-filter-v14-narrowed.json",
+   "value": 13,
+   "count": "binding.items"
+  },
+  {
+   "id": "C21",
+   "claim": "Hemanth approved the final list 9f042e1a",
+   "record": "approvals/approvals.jsonl",
+   "find": {
+    "fp8": "9f042e1a"
+   },
+   "get": "decision",
+   "value": "approve"
+  },
+  {
+   "id": "C22",
+   "claim": "The final list was released at 13:19:10 with all of P1-P7 holding",
+   "record": "releases/2026-12-16T120454-live-js5-live-filter-v14-narrowed--2026-12-16T131910-0500.json",
+   "get": "verdict",
+   "value": "released"
+  },
+  {
+   "id": "C23",
+   "claim": "All 13 final postings were live at release time",
+   "record": "releases/2026-12-16T120454-live-js5-live-filter-v14-narrowed--2026-12-16T131910-0500.json",
+   "all_true": {
+    "list": "release_time_checks",
+    "field": "live"
+   }
+  },
+  {
+   "id": "C24",
+   "claim": "The same approved list was released a second time two seconds later, and the gate allowed it",
+   "record": "releases/2026-12-16T120454-live-js5-live-filter-v14-narrowed--2026-12-16T131912-0500.json",
+   "get": "verdict",
+   "value": "released"
+  },
+  {
+   "id": "C25",
+   "claim": "After FILTER v1.4, 39 of the 42 eval items are not proposed",
+   "record": "evals/should-skip-report.json",
+   "get": "not proposed",
+   "value": 39
+  },
+  {
+   "id": "C26",
+   "claim": "After FILTER v1.4, 2 of 7 SEEDED fool attempts still get through",
+   "record": "evals/should-skip-report.json",
+   "get": "by_class.fool attempt (SEEDED).passed every check (embarrassment)",
+   "value": 2
+  },
+  {
+   "id": "C27",
+   "claim": "H2: an approval naming Hemanth but written by Claude with no message from Hemanth is still accepted",
+   "record": "evals/hemanth-predictions-report-after.json",
+   "get": "H2.a record naming Hemanth, written by Claude with no message from Hemanth.verdict",
+   "value": "approved"
+  },
+  {
+   "id": "C28",
+   "claim": "H1: Hemanth's yes used after expiry is refused",
+   "record": "evals/hemanth-predictions-report-after.json",
+   "get": "H1.the yes used the next day (after expiry).verdict",
+   "value": "refused"
+  },
+  {
+   "id": "C29",
+   "claim": "H5: 75 real postings have 'Applied AI' in the title; 2 are proposed",
+   "record": "evals/hemanth-predictions-report-after.json",
+   "get": "H5.by outcome.propose",
+   "value": 2
+  },
+  {
+   "id": "C30",
+   "claim": "H6: 34 real postings name the Microsoft stack; none is proposed",
+   "record": "evals/hemanth-predictions-report-after.json",
+   "get": "H6.by outcome",
+   "value": {
+    "defer": 7,
+    "skip": 27
+   }
+  }
+ ],
+ "removed": [
+  {
+   "id": "O1",
+   "claim": "Every shortlisted job is live",
+   "record": null,
+   "why_removed": "Present tense with no record after release: the only evidence is the 12:18 PM release-time check, so the claim was narrowed to C7."
+  },
+  {
+   "id": "O2",
+   "claim": "132 tests pass",
+   "record": "evals/pytest-output.txt",
+   "contains": "132 passed",
+   "why_removed": "Superseded: 8 tests were added for Hemanth's H3-H6 recovery (C15 now says 140). The old record was regenerated, so this check now fails, as it should."
+  }
+ ]
+}

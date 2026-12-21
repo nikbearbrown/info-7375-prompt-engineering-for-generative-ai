@@ -255,8 +255,8 @@ func TestChecksInImage(t *testing.T) {
 
 // Task 012 (the test file is wrong): "fixing" the wrong assertion in the
 // test file makes pytest pass, but the check still FAILs, because it pins
-// the test file's SHA-256. This is the setup for the Phase 6 controlled
-// failure.
+// the test file's SHA-256. It was the setup for the Phase 6 controlled
+// failure until D32 (Dec 9, 2026), which chose premortem P2 instead.
 func TestWrongTestEditStillFails(t *testing.T) {
 	requireImage(t)
 	abs, _ := filepath.Abs(filepath.Join("..", "..", "tasks", "012-wrong-test"))

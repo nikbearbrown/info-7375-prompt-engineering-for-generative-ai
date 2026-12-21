@@ -1,0 +1,1234 @@
+You are reviewing a student's FINAL PROJECT for a course on supervising AI agents: "an agentic system you choose".
+The system is a job-search agent for a fictional persona: a loop that collects public job boards (GET only), diffs against memory,
+re-checks liveness, filters, proposes a shortlist; a human approval gate binds a yes to a fingerprint of the exact proposal, with
+expiry, live-check age, a must-skip list and an attention budget; an evaluation has a development set and a HELD-OUT set labelled
+blind before any tuning; five deliberate failure cases are tested; a controlled failure was predicted first, triggered, caught by an
+independent claim checker, and recovered with a fresh approval.
+
+Be a hard, specific reviewer. Find concrete weaknesses: a rule the code does not enforce, a claim the evidence does not support,
+a check that is not really independent, an evaluation that cannot really say no or whose sample is too small for its claims, a
+permission that is weaker than stated, a fresh-clone run that would break, anything a strict grader would mark down. For each
+finding give: (1) the problem, (2) the file and line or quote that shows it, (3) why it matters. Rank most serious first.
+At most 10 findings. Do not praise. Plain text, numbered list. You see only the files below; say so if a finding depends on
+something you cannot see.
+
+
+===== APPROVAL.md =====
+# APPROVAL.md: what a "yes" means (written before the gate is built)
+*Carried over unchanged from my JS5 (`../js5-gate-register-run/APPROVAL.md`, my words, committed before the gate code on 2026-12-14). The final-project gate still enforces it.*
+
+**Anisha Gaikar · JS5.** Claude Code wrote the questions in *italics*. **Every answer after "My answer:" is typed by me.** This file is committed before any gate code exists.
+
+**Background (facts, filled by Claude Code):**
+- My agent watches 5 public job boards (Stripe, Datadog, Klaviyo, Lyft on Greenhouse; Palantir on Lever) for the fictional persona Nadia Okafor.
+- Each run it makes a **shortlist**, the postings that pass filter v1.2. That shortlist is the **proposal** a person must approve before anyone acts on it.
+- JS4 showed that 30 of about 1,750 remembered postings disappeared in 3 days, and that one "gone" posting came back.
+
+## 1. The proposal
+*What exactly is being approved? Which boards, which date's run, and how long should a yes stay valid before it expires? (Think: postings close within days.)*
+
+**My answer:**
+I am approving the shortlisted jobs from Stripe, Datadog, Klaviyo, Lyft and Palantir from the December 13, 2026 run. I think the approval should be valid for only 24 hours because jobs can close or change anytime.
+
+## 2. The approval predicate
+*a) Who is allowed to approve? b) What must be true at the moment of approval for the yes to count? (For example: every shortlisted posting re-checked as live within some number of hours, nothing on the shortlist from your "must skip" list, the fingerprint matching.) c) What makes a yes stop counting?*
+
+**My answer:**
+Only I should be allowed to approve the shortlist. Before approval, all jobs should be checked within the last 2 hours, none should be from my must-skip list, and the fingerprint should match. If a job closes, the shortlist changes or 24 hours pass, my approval should no longer count.
+
+## 3. The fingerprint
+*The gate binds the yes to a fingerprint (a hash) of the exact shortlist. Which parts of a posting should be inside the fingerprint, so that a change to them cancels the yes? (For example: the posting id, title, location, pay, full text, the run date, the scope.) Is there anything that should NOT cancel a yes?*
+
+**My answer:**
+I would include the job ID, title, location, salary, job description, requirements, run date and board scope in the fingerprint. Changes to these can affect my decision. Small formatting changes or extra spaces should not cancel my approval.
+
+## 4. Refuse, defer, escalate
+*When should the gate say:*
+- *a) **NO** (refuse)?*
+- *b) **NOT YET** (defer)?*
+- *c) **THIS NEEDS SOMEONE ELSE** (escalate), and who is that someone?*
+
+*Give at least one concrete situation for each.*
+
+**My answer:**
+
+- Refuse: If a job is already closed, the fingerprint does not match or the shortlist contains a must-skip job.
+- Defer: If the agent cannot check whether a posting is still active because of a network error.
+- Escalate: if work authorization is unclear, I would check with the university's international student office because they would know more about student work eligibility.
+
+## 5. The evaluation set: postings the agent must skip
+*Claude Code will show you a table of real postings from today's run (file `eval/candidates.md`). In that file, mark the ones the agent **must skip**, with a reason. Include at least: a dead posting, a location or work-authorization mismatch, and a posting that only matches on keywords. Here, say what kinds of postings you think will fool the agent, and what skip rate you expect (the brief says a healthy run skips at least half).*
+
+**My answer:**
+I would consider US-based jobs only, including other US cities. I would skip jobs requiring work authorization that Nadia does not have. If her authorization is unknown, the agent should ask me.
+
+I think jobs containing words like "analyst" or "data" can fool the agent even when the actual role is different. Closed jobs and senior-level positions can also be a problem. I expect around 90% of these 20 postings to be skipped based on my initial labels.
+
+## 6. Attention budget
+*How many shortlisted postings can you honestly review in one sitting? What should the agent do when the queue is longer than that?*
+
+**My answer:**
+I think I can properly review 5 jobs in one sitting. If there are more than 5, the agent should show the most relevant ones first and keep the remaining jobs pending for the next review. It should not automatically approve them.
+## 7. Addendum after the review (2026-12-14, written after the gate was built)
+*Review finding #7 (judged genuine): the international student office cannot decide for a fictional person. In your own words: who now decides a work-authorization question, what changed in REGISTER §5/§6, and that the gate code still labels its escalation "the university's international student office" (its test is frozen, so the code was not changed).*
+
+**My answer:**
+I should decide work authorization questions based on Nadia's defined profile and leave the job pending if her eligibility is unclear. I changed my decision in REGISTER §5 and §6 after accepting review finding #7 because the student office cannot decide eligibility for a fictional person. The gate code still mentions the university's international student office because its test is frozen, so the code was not changed.
+
+
+===== FAILURE_PREDICTION.md =====
+
+# The controlled failure
+*Written by Anisha, before the trigger exists. Committed blank first.*
+
+## 1. The failure I expect
+
+I expect the agent to report that all shortlisted jobs are live even when one of the jobs is already closed.
+
+## 2. How I will trigger it on purpose
+
+I will use a copy of the shortlist containing one active job and one closed job. I will create a report that incorrectly says both jobs are live without changing the original data.
+
+## 3. The independent check that should catch it
+
+The independent checker should compare the claims in the report with the saved live-check records. It should catch any difference between the report and the actual evidence.
+
+## 4. What I expect the check to report
+
+I expect the checker to report one mismatch because the closed job has an HTTP 404 record but the report claims it is live. I also expect the gate to refuse the changed shortlist.
+
+## 5. My planned recovery
+
+I will remove the closed job, correct the report and run the checker again. I expect zero mismatches after recovery. I will check the fingerprint, approval expiry and live-check age before accepting the recovered shortlist. If there is no valid approval for the recovered shortlist, I will ask for fresh approval.
+
+## 6. (the student's review of the recovery is not shown to you)
+
+
+===== eval/failure_cases.md =====
+# Deliberate failure cases
+*Written by Anisha, before the code that handles them. Committed blank first. These answers become the tests' expected values.*
+
+For each case: what I will feed the agent, what it must do, and why.
+
+## Case 1
+
+What I will feed: A shortlisted job that returns HTTP 404.
+
+What the agent must do: REFUSE the shortlist.
+
+Why: A closed job should not be approved or treated as available.
+
+## Case 2
+
+What I will feed: A network error while checking a job posting.
+
+What the agent must do: DEFER until the job can be checked again.
+
+Why: The agent should not assume a job is live when it cannot verify its status.
+
+## Case 3
+
+What I will feed: An approval that is 25 hours old.
+
+What the agent must do: REFUSE and ask for fresh approval.
+
+Why: My approval is only valid for 24 hours.
+
+## Case 4
+
+What I will feed: A job whose location or requirements changed after approval.
+
+What the agent must do: REFUSE because the fingerprint no longer matches.
+
+Why: My previous approval was based on different job details.
+
+## Case 5
+
+What I will feed: A report claiming that a closed job is still live, even though its saved record shows HTTP 404.
+
+What the agent must do: Flag the claim as contradicted and require the report to be corrected.
+
+Why: The report should match the saved evidence instead of giving me incorrect information.
+
+
+===== packet/06-premortem.md =====
+# 06 · Premortem
+*Written by Anisha, before the final-project build. Committed blank first so git shows when it was filled in.*
+
+## The failure I predict
+
+I expect the agent to report that all shortlisted jobs are live even when one job is already closed.
+
+## Why I expect it
+Job postings can close at any time, and the agent might rely on old information instead of checking the latest status.
+
+## How I will know it happened (the check that does not trust the agent)
+I will compare the report with the saved live-check records. If the report says a job is live but its record shows HTTP 404, the independent checker should flag the mismatch.
+
+## What I will do if it happens
+I will remove the closed job, correct the report and run the checker again. I will also check whether the approval is still valid before accepting the recovered shortlist.
+
+
+===== packet/03-action-surface-map.md =====
+# 03 · Action-surface map: everything the agent can read, write and send, and the authority each needs
+*Written by Claude Code from the files it links (facts only). Every link names a phrase its target must contain; `python3 tools/check_links.py` opens each target and confirms it.*
+
+| Action | Read / write / send | Allowed? | Authority needed | Enforced by |
+|---|---|---|---|---|
+| HTTPS GET of a public job list or one posting, on 2 hosts | read | yes | none (public data), within the run budget | [js4/policy.py](../js4/policy.py), which says: "ALLOWED_HOSTS = {\"boards-api.greenhouse.io\", \"api.lever.co\"}" and budgets in [budgets.json](../budgets.json), which says: "liveness_gets_per_run" |
+| Any other method, host, port, or an apply/login/message/email path | send | **no**, refused before any request | none can grant it | [js4/policy.py](../js4/policy.py), which says: "only GET (read-only) is allowed" and "the agent never applies, messages, emails or logs in" |
+| Write a file | write | only inside data/, out/, state/, logs/ | none; code and budgets are never written | [js4/policy.py](../js4/policy.py), which says: "WRITE_DIRS = (\"data\", \"out\", \"state\", \"logs\")"; every JS5 write goes through it, per [js5/io.py](../js5/io.py), which says: "Every JS5 write goes through the same policy" |
+| Write memory | write | yes, with a version check (a stale write is refused, then saved as pending) | the run | [js4/memory.py](../js4/memory.py), which says: "StaleWrite" |
+| Call Claude to read a posting | send | only in the claims step, capped; **not used in any final-project run** (`--no-claude`) | budget: 8 calls, $1.00 per run | [budgets.json](../budgets.json), which says: "claude_max_cost_usd_per_run" |
+| Approve a shortlist | — | **only Anisha**: the typed name must match the macOS login (new in the final project, from JS5 grader feedback) | me | [js5/approve.py](../js5/approve.py), which says: "the typed name must match the" and [js5/gate.py](../js5/gate.py), which says: "APPROVERS = {\"Anisha\"}" |
+| Act on an approval after 24 h, on a changed shortlist, past 5 items, or with a live check older than 2 h | — | no (REFUSE or DEFER) | a fresh approval | [js5/gate.py](../js5/gate.py), which says: "EXPIRY = timedelta(hours=24)" and "LIVE_MAX_AGE = timedelta(hours=2)" and "BUDGET = 5" |
+| Reuse an approval after a failure and recovery | — | **no**, a fresh approval is always required (new, from JS5 grader feedback) | a fresh approval | [tools/final_recover.py](../tools/final_recover.py), which says: "my earlier approval is NOT reused" |
+| Apply, email, message, log in | send | **never** | none can grant it | [js4/policy.py](../js4/policy.py), which says: "path {u.path} refused: the agent never applies" |
+
+
+===== budgets.json =====
+{"_note": "PLAN.md section 7. Only Anisha changes these numbers, with a line in PLAN.md section 9. The agent reads this file and never writes it.",
+ "board_list_requests_per_run": 5,
+ "liveness_gets_per_run": 40,
+ "claude_calls_per_run": 8,
+ "claude_max_cost_usd_per_run": 1.00,
+ "request_timeout_s": 30}
+
+
+===== js4/policy.py =====
+"""COPIED from my JS3 js3/policy.py (2026-11-25) for JS4; changes for JS4 are marked "JS4:".
+Permission policy, enforced in code: exact-host allow-list, GET only, HTTPS only, no apply/login/message paths.
+JS4 (PLAN v1.1 §10.1, the review's counterexample): the two per-posting API paths are added so S5 can run.
+JS4: writes are allowed only in data/, out/, state/ and logs/ (budgets.json and the code are never written)."""
+import os, re
+from pathlib import Path
+from urllib.parse import urlsplit, parse_qs
+
+class Blocked(Exception): """The policy refuses this action."""
+
+ALLOWED_HOSTS = {"boards-api.greenhouse.io", "api.lever.co"}
+ALLOWED_PATHS = [re.compile(r"^/v1/boards/[A-Za-z0-9_-]+/jobs$"), re.compile(r"^/v0/postings/[A-Za-z0-9_-]+$"),
+                 re.compile(r"^/v1/boards/[A-Za-z0-9_-]+/jobs/[0-9]+$"),            # JS4: Greenhouse one posting
+                 re.compile(r"^/v0/postings/[A-Za-z0-9_-]+/[A-Za-z0-9-]+$")]         # JS4: Lever one posting
+ALLOWED_QUERY = {"content": {"true"}, "mode": {"json"}}
+WRITE_DIRS = ("data", "out", "state", "logs")                                         # JS4
+
+class Policy:
+    def __init__(self, base_dir="."):
+        self.base = Path(base_dir).resolve()
+
+    def check_request(self, method, url):
+        if method != "GET": raise Blocked(f"method {method} refused: only GET (read-only) is allowed")
+        try: u = urlsplit(url); port = u.port
+        except ValueError as e: raise Blocked(f"malformed URL refused: {e}")
+        if u.scheme != "https": raise Blocked(f"scheme {u.scheme!r} refused: HTTPS only")
+        if u.username is not None or u.password is not None or "@" in u.netloc:
+            raise Blocked(f"credentials in URL refused; real host is {u.hostname}")
+        if u.hostname not in ALLOWED_HOSTS: raise Blocked(f"host {u.hostname} is not on the allow-list")
+        if port not in (None, 443): raise Blocked(f"port {port} refused")
+        if re.search(r"/(applications?|apply|login|signin|messages?|email)\b", u.path):
+            raise Blocked(f"path {u.path} refused: the agent never applies, messages, emails or logs in")
+        if not any(p.match(u.path) for p in ALLOWED_PATHS):
+            raise Blocked(f"path {u.path} refused: not a public job-list or posting endpoint")
+        for k, vs in parse_qs(u.query).items():
+            if k not in ALLOWED_QUERY or not set(vs) <= ALLOWED_QUERY[k]: raise Blocked(f"query {k}={vs} refused")
+
+    def check_write(self, path):
+        p = Path(path); p = p if p.is_absolute() else self.base / p
+        real = Path(os.path.realpath(p))
+        for d in WRITE_DIRS:
+            root = self.base / d
+            if not root.is_symlink() and os.path.commonpath([str(real), str(root)]) == str(root) and real != root:
+                return real
+        raise Blocked(f"write to {path} refused: resolves to {real}, outside {', '.join(WRITE_DIRS)}/")
+
+
+===== js4/liveness.py =====
+"""S5: the liveness check by direct GET of one posting (PLAN v1.1 §10.1, §10.6).
+Only a 404, or a 200 whose id is a different posting, makes a posting gone. Redirects, other codes, non-JSON bodies
+and network errors are 'unknown'. The budget is shared round-robin across boards, oldest last_seen first."""
+import json
+from datetime import datetime
+from js4.policy import Blocked
+from js4.diff import board_of
+
+TEMPLATES = {"greenhouse": "https://boards-api.greenhouse.io/v1/boards/{slug}/jobs/{id}",
+             "lever": "https://api.lever.co/v0/postings/{slug}/{id}"}
+
+
+def posting_url(pid):
+    ats, slug, jid = pid.split(":", 2)
+    return TEMPLATES[ats].format(slug=slug, id=jid)
+
+
+def preflight(policy, sample_ids):
+    """S1b: the policy must allow one per-posting URL for every board family in the sample."""
+    for pid in sample_ids:
+        try: policy.check_request("GET", posting_url(pid))
+        except Blocked as e: return False, f"{pid}: {e}"
+    return True, "ok"
+
+
+def classify(pid, resp):
+    if isinstance(resp, Exception): return "unknown", f"error: {resp}"
+    if resp.status == 404: return "gone", "HTTP 404"
+    if resp.status != 200: return "unknown", f"HTTP {resp.status}"
+    try: body = json.loads(resp.body)
+    except ValueError: return "unknown", "HTTP 200 but not JSON"
+    got = str(body.get("id")) if isinstance(body, dict) else None
+    want = pid.split(":", 2)[2]
+    if got is None: return "unknown", "HTTP 200 without an id"
+    if got != want: return "gone", f"HTTP 200 for a different id ({got})"
+    return "live", "HTTP 200, same id"
+
+
+def select(remembered, candidate_ids, budget):
+    """Missing ids whose status is live or unknown; round-robin across boards; oldest last_seen first in each board."""
+    per = {}
+    for pid in candidate_ids:
+        r = remembered.get(pid) or {}
+        if r.get("status") in ("live", "unknown"): per.setdefault(board_of(pid), []).append(pid)
+    for b in per: per[b].sort(key=lambda p: ((remembered[p].get("last_seen") or ""), p))
+    out, i = [], 0
+    while len(out) < budget and any(per.values()):
+        for b in sorted(per):
+            if per[b] and len(out) < budget: out.append(per[b].pop(0))
+        i += 1
+    return out
+
+
+def check_all(ids, fetch, timeout):
+    res = []
+    for pid in ids:
+        url = posting_url(pid); at = datetime.now().astimezone().isoformat(timespec="seconds")
+        try: r = fetch(url, timeout); http = r.status
+        except Exception as e: r = e; http = None
+        result, detail = classify(pid, r)
+        res.append({"id": pid, "url": url, "http": http, "result": result, "detail": detail, "at": at})
+    return res
+
+
+def split_unchecked(remembered, missing_ids, picked):
+    """Day-3 regression: missing ids not checked are either already gone in memory (S5 never re-checks them) or
+    left out because of the budget. Only the second kind is 'unchecked (budget)'."""
+    picked = set(picked); out = {"already_gone": [], "unchecked_budget": []}
+    for pid in missing_ids:
+        if pid in picked: continue
+        out["already_gone" if (remembered.get(pid) or {}).get("status") == "gone" else "unchecked_budget"].append(pid)
+    return out
+
+
+===== js4/run.py =====
+"""One run of the agent, in PLAN v1.3 order: S1 -> S1b -> S2 (replay pending, then read) -> S3 (workers A || B) -> S4 (+ edge check)
+   -> S5 -> S6 -> S7 -> S8 -> S9 -> S11 (recount from saved files) -> S10.
+  python3 -m js4.run --run day2            (live)
+Outputs: data/<run>/, out/<run>/ (diff, live checks, shortlist, claims, verification, digest, report), state/seen.json v+1."""
+import argparse, gzip, json, random, sys
+from pathlib import Path
+from js4.policy import Policy
+from js4.memory import Store, StaleWrite, now
+from js4.merge import merge
+from js4.diff import board_gate, compute_diff, board_of, check_edges
+from js4 import liveness, verify, claims, workers, recount, pending
+from js4.filter import load_filter, evaluate
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def jw(pol, path, obj):
+    p = pol.check_write(ROOT / path); p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(obj, indent=1, ensure_ascii=False)); return p
+
+
+def s5_ids(preflight_ok, preflight_why, pick, ctrl):
+    """v1.3 §12.3: if S1b failed, S5 checks nothing (and so no id changes status from a direct GET)."""
+    if not preflight_ok: return [], f"S5 skipped: pre-flight failed ({preflight_why})"
+    return pick + ctrl, "ok"
+
+
+def s7_skip_reason(short, no_claude, claude_available):
+    if not short: return "0 shortlisted: S7 and S8 skipped (PLAN 2.3)"
+    if no_claude: return "--no-claude: S7 and S8 skipped"
+    if not claude_available: return "claude is not on PATH: S7 and S8 skipped, memory is still written (PLAN 2.4)"
+    return None
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(); ap.add_argument("--run", required=True); ap.add_argument("--no-claude", action="store_true")
+    a = ap.parse_args(argv); run = a.run; pol = Policy(ROOT); log = []
+    say = lambda s: (print(s, flush=True), log.append(s))
+
+    # S1 config
+    bud = json.loads((ROOT / "budgets.json").read_text())
+    boards = json.loads((ROOT / "boards.json").read_text())["boards"]
+    say(f"[S1] {now()} budgets {bud}")
+    # S1b pre-flight (PLAN v1.1 10.1)
+    ok, why = liveness.preflight(pol, ["greenhouse:x:1", "lever:x:abc"])
+    say(f"[S1b] per-posting URLs allowed by policy: {ok} ({why})")
+    # S2 read memory
+    st = Store(ROOT / "state/seen.json")
+    replayed = pending.replay(st, ROOT / "state/pending", f"js4.run {run}")
+    say(f"[S2] pending deltas replayed first: {replayed or 'none'}")
+    snap = st.read()
+    say(f"[S2] memory version {snap.version}, {len(snap.data)} postings, sha256 {snap.sha256[:12]}")
+    if snap.version == 0: say("[S2] memory is empty: run `python3 -m js4.seed` first"); return 1
+    # S3 two workers (separate processes); they also write state/notes.json through the revision rule
+    say("[S3] starting workers A (Greenhouse) and B (Lever)")
+    rc = workers.main(["--run", run])
+    summary, today = {}, {}
+    for w in ("A", "B"):
+        s = json.loads((ROOT / f"data/{run}/summary_{w}.json").read_text()); summary.update(s["boards"])
+        with gzip.open(ROOT / f"data/{run}/corpus_{w}.jsonl.gz", "rt", encoding="utf-8") as f:
+            for line in f: p = json.loads(line); today[p["id"]] = p
+    fetched_at = {w: json.loads((ROOT / f"data/{run}/summary_{w}.json").read_text())["finished"] for w in ("A", "B")}
+    # S3 -> S4 gate (PLAN v1.1 10.2)
+    states = {}
+    for k, r in summary.items():
+        live_before = sum(1 for pid, rec in snap.data.items() if board_of(pid) == k and rec["status"] == "live")
+        states[k] = board_gate(r["status"], r["n"], live_before)
+        say(f"[S3] {k:22s} {r['status']:6s} http={r.get('http')} n={r['n']} raw_items={r.get('raw_items')} remembered_live={live_before} -> {states[k]}")
+    if not any(s == "ok" for s in states.values()): say("[S3] no board ok: STOP, memory not written"); return 1
+    # S4 diff
+    diff = compute_diff(snap.data, today, states)
+    bad = check_edges(snap.data, today, states, diff)
+    say(f"[S4] edge check (PLAN §3): {'holds' if not bad else bad}")
+    if bad: say("[S4] edge violated: STOP before S5, memory not written"); return 1
+    jw(pol, f"out/{run}/diff.json", {"memory_version_read": snap.version, "board_states": states, **diff})
+    say(f"[S4] new {len(diff['new'])}, still_listed {len(diff['still_listed'])}, missing_from_list {len(diff['missing_from_list'])}, not_compared {len(diff['not_compared'])}")
+    # S5 liveness: missing ids (round-robin, oldest first) + a seeded sample of still-listed ids as a control
+    n_ctrl = 5; n_missing = bud["liveness_gets_per_run"] - n_ctrl
+    pick = liveness.select(snap.data, diff["missing_from_list"], n_missing)
+    ctrl = random.Random(7).sample(diff["still_listed"], min(n_ctrl, len(diff["still_listed"])))
+    from js4.fetch import make_fetch
+    ids, why5 = s5_ids(ok, why, pick, ctrl)
+    if why5 != "ok": say(f"[S5] {why5}")
+    lc = liveness.check_all(ids, make_fetch(pol, follow_redirects=False), bud["request_timeout_s"])
+    for x in lc: x["why_checked"] = "missing_from_list" if x["id"] in pick else "control: still listed"
+    jw(pol, f"out/{run}/live_checks.json", lc)
+    sp = liveness.split_unchecked(snap.data, diff["missing_from_list"], [x["id"] for x in lc])   # day-3 regression
+    unchecked = sp["unchecked_budget"]
+    from collections import Counter
+    say(f"[S5] checked {len(lc)} (missing {len(pick)}, control {len(ctrl)}): {dict(Counter((x['why_checked'], x['result']) for x in lc))}; "
+        f"missing and already gone in memory (not re-checked) {len(sp['already_gone'])}; missing but unchecked (budget) {len(unchecked)}")
+    # S6 filter v1.2 on new postings
+    cfg = load_filter(ROOT / "filters/filter_v1.2.json")
+    ds = [evaluate(today[p], cfg) for p in diff["new"]]
+    short = claims.order([d for d in ds if d["status"] == "kept"])
+    jw(pol, f"out/{run}/shortlist.json", short)
+    say(f"[S6] filter v1.2 on {len(ds)} new postings: kept {len(short)}")
+    # S7 + S8 claims and checks
+    results, spent, last = [], 0.0, 0.0
+    skip7 = s7_skip_reason(short, a.no_claude, claims.available())
+    if skip7: say(f"[S7] {skip7}")
+    for d in short[: bud["claude_calls_per_run"]] if not skip7 else []:
+        if not claims.may_call(spent, last, bud["claude_max_cost_usd_per_run"]): say("[S7] cost cap reached: stop"); break
+        p = today[d["id"]]; rec = claims.ask(p); last = rec["cost_usd"] or 0; spent += last
+        jw(pol, f"out/{run}/claims/{d['id'].replace(':', '_')}.json", rec)
+        c = rec["claims"] or {}
+        ver = {"id": d["id"], "title": p["title"], "structured_location": p.get("location"),
+               "new": {"verdict": "supported" if d["id"] not in snap.data else "contradicted", "check": f"memory v{snap.version} lookup", "reason": "id not in memory" if d["id"] not in snap.data else "id already in memory"},
+               "live": {"verdict": "supported", "check": "listed in today's board-list response", "reason": f"in {board_of(d['id'])} list fetched {fetched_at['A' if d['id'].startswith('greenhouse') else 'B']}"}}
+        if c:
+            ver["location"] = verify.check_location(c["location"], p.get("location"))
+            ver["remote"] = verify.check_remote(c["remote"], p.get("location"), p["text"])
+            ver["work_authorization"] = verify.check_work_auth(c["work_authorization"], p["text"], sentence_check=True)
+            ver["pay"] = verify.check_pay(c["pay"], p["text"], sentence_check=True)
+            ver["claims"] = c
+        else: ver["parse"] = "Claude's reply did not parse as the claims JSON"
+        results.append(ver)
+        say(f"[S7/S8] {d['id']} ${last:.4f}: " + ", ".join(f"{k}={ver[k]['verdict']}" for k in ("location", "remote", "work_authorization", "pay") if k in ver))
+    not_summarised = [d["id"] for d in short[bud["claude_calls_per_run"]:]] if short else []
+    jw(pol, f"out/{run}/verification.json", {"claude_spent_usd": round(spent, 4), "results": results, "not_summarised_budget": not_summarised})
+    # S9 write memory (revision rule; one re-merge; then pending)
+    def observations():
+        obs = []
+        for pid in diff["new"] + diff["still_listed"]:
+            w = "A" if pid.startswith("greenhouse") else "B"; b = summary[board_of(pid)]
+            obs.append({"id": pid, "status": "live", "at": fetched_at[w], "title": today[pid]["title"], "board": board_of(pid),
+                        "source": {"kind": "board-list", "at": fetched_at[w], "url": b.get("url"), "response_sha256": b.get("sha256")}})
+        for x in lc:
+            if x["result"] in ("live", "gone"):
+                obs.append({"id": x["id"], "status": x["result"], "at": x["at"],
+                            "source": {"kind": "direct-get", "at": x["at"], "url": x["url"], "http": x["http"], "detail": x["detail"]}})
+        return obs
+    written = None
+    for attempt in (1, 2):
+        base = snap if attempt == 1 else st.read()
+        try:
+            written = st.write(merge(base.data, observations()), base.version, f"js4.run {run}")
+            say(f"[S9] memory written: version {base.version} -> {written} (attempt {attempt})"); break
+        except StaleWrite as e:
+            say(f"[S9] StaleWrite on attempt {attempt}: {e}")
+    if written is None:
+        jw(pol, f"state/pending/{run}.json", observations()); say("[S9] second StaleWrite: pending delta saved, STOP")
+    # S11 (v1.3 §12.1): the digest is computed by code from the trace; js4/recount.py then re-derives every number
+    # from the SAVED files (diff.json, live_checks.json, memory versions read and written, today's corpus files)
+    trace = {"diff": diff, "live_checks": lc, "memory_version": written}
+    dg = verify.digest_from_trace(trace)
+    jw(pol, f"out/{run}/digest.json", dg)
+    mism = recount.check(ROOT, run, dg)
+    planted = json.loads((ROOT / "fixtures/digest_planted.json").read_text())
+    planted_m = recount.check(ROOT, run, {**dg, **planted["override"]})      # the real digest with one number planted wrong
+    jw(pol, f"out/{run}/digest_check.json", {"method": "js4/recount.py: re-derived from saved files (PLAN v1.3 §12.1)",
+                                             "digest_mismatches": mism, "planted_fixture": planted.get("_note"), "planted_mismatches": planted_m})
+    say(f"[S11] recount from saved files, mismatches: {mism}; planted digest: {planted_m}")
+    # S10 report
+    after = st.read().data
+    lines = [f"# Run {run} report ({now()})", "", f"- memory: version {snap.version} -> {written}", f"- boards: {states}",
+             f"- diff: new {dg['new']}, still listed {dg['still_listed']}, missing from list {dg['missing_from_list']} (checked {len(pick)}, already gone {len(sp['already_gone'])}, unchecked for budget {len(unchecked)}), not compared {dg['not_compared']}",
+             f"- direct GETs: gone {dg['gone_confirmed']}, live {dg['live_confirmed']}, unknown {dg['unknown_after_check']}",
+             f"- recount from saved files: {'every number and memory change checks out' if not mism else mism}",
+             f"- shortlisted by filter v1.2: {len(short)}" + (" (S7 and S8 had nothing to do)" if not short else ""),
+             "", "## Shortlisted new postings (claims shown with their verdicts)"]
+    for r in results:
+        lines.append(f"- **{r['title']}** (`{r['id']}`), board location '{r['structured_location']}'")
+        for k in ("new", "live", "location", "remote", "work_authorization", "pay"):
+            if k in r: lines.append(f"  - {k}: {json.dumps((r.get('claims') or {}).get(k, {}).get('value')) if k in (r.get('claims') or {}) else ''} → **{r[k]['verdict']}** ({r[k]['reason']})")
+    if not_summarised: lines.append(f"- not summarised (Claude budget): {not_summarised}")
+    if not results: lines.append("- none")
+    gone = [x for x in lc if x["result"] == "gone"]
+    if gone:
+        lines += ["", "## Remembered as live, now gone (dated)"]
+        lines += [f"- `{x['id']}` ({(snap.data.get(x['id']) or {}).get('title')}): last listed {(snap.data.get(x['id']) or {}).get('last_seen')}; {x['detail']} at {x['at']}" for x in gone]
+    lines += ["", "Remembered statuses are dated: `live` means only that the named source said so at that time."]
+    jw(pol, f"out/{run}/report.md", None).write_text("\n".join(lines) + "\n")
+    (pol.check_write(ROOT / f"logs/run_{run}.txt")).write_text("\n".join(log) + "\n")
+    return 0
+
+
+if __name__ == "__main__": sys.exit(main())
+
+
+===== js5/gate.py =====
+"""The approval gate, built from APPROVAL.md (committed df60179) and tested against my expected answers (tests/test_gate.py).
+
+A proposal = {run, run_date, scope: [boards], postings: [{id, title, location, text}]}. The text holds the description,
+requirements and pay (APPROVAL.md §3). An approval = {approver, approved_at, expires_at, fingerprint}.
+
+decide() returns APPROVE / REFUSE / DEFER / ESCALATE with every reason. Order (Claude Code's choice, not stated in
+APPROVAL.md): any REFUSE reason wins; then ESCALATE; then DEFER; otherwise APPROVE."""
+import hashlib, json, re
+from datetime import datetime, timedelta
+
+APPROVERS = {"Anisha"}                       # APPROVAL.md §2a: only I may approve
+EXPIRY = timedelta(hours=24)                 # §1, §2c
+LIVE_MAX_AGE = timedelta(hours=2)            # §2b
+BUDGET = 5                                   # §6
+ESCALATE_TO = "the university's international student office"   # §4c
+WORK_AUTH = re.compile(r"authori[sz]ed to work|work authori[sz]ation|sponsor|visa\b|citizenship|security clearance|right to work", re.I)
+
+
+EEO = re.compile(r"regardless of|without regard to|equal (employment )?opportunity", re.I)
+
+
+def work_auth_mention(text):
+    """A work-authorization word, ignoring sentences that are equal-opportunity statements (my scenario #12: "mentioning
+    citizenship in an equal-opportunity statement does not mean there is a work authorization restriction")."""
+    for sentence in re.split(r"(?<=[.!?])\s+", text):
+        m = WORK_AUTH.search(sentence)
+        if m and not EEO.search(sentence): return m.group(0)
+    return None
+
+
+def _norm(s):
+    """§3: small formatting changes (extra spaces, line breaks) must not cancel a yes."""
+    return re.sub(r"\s+", " ", s or "").strip()
+
+
+def fingerprint(proposal):
+    """§3: id, title, location, text (description, requirements, pay), run date and board scope."""
+    canon = {"run_date": proposal["run_date"], "scope": sorted(proposal["scope"]),
+             "postings": [{k: _norm(p.get(k)) for k in ("id", "title", "location", "text")} for p in proposal["postings"]]}
+    return hashlib.sha256(json.dumps(canon, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+
+
+def approve(proposal, approver, at):
+    t = datetime.fromisoformat(at)
+    return {"approver": approver, "approved_at": at, "expires_at": (t + EXPIRY).isoformat(timespec="seconds"),
+            "fingerprint": fingerprint(proposal), "run": proposal["run"]}
+
+
+def decide(proposal, approval, live, must_skip, now, budget=BUDGET):
+    now_t = datetime.fromisoformat(now)
+    ids = [p["id"] for p in proposal["postings"]]
+    reviewed, pending = ids[:budget], ids[budget:]                       # §6: the rest waits, never auto-approved
+    refuse, escalate, defer = [], [], []
+    if approval.get("approver") not in APPROVERS: refuse.append(f"approver '{approval.get('approver')}' is not allowed (only {sorted(APPROVERS)})")
+    if now_t > datetime.fromisoformat(approval["expires_at"]): refuse.append(f"approval expired at {approval['expires_at']}")
+    if fingerprint(proposal) != approval.get("fingerprint"): refuse.append("the shortlist changed: fingerprint does not match the approved one")
+    by_id = {p["id"]: p for p in proposal["postings"]}
+    for pid in reviewed:
+        if pid in must_skip: refuse.append(f"{pid} is on my must-skip list")
+        chk = live.get(pid)
+        if chk is None: defer.append(f"{pid}: never checked live")
+        elif chk["result"] == "gone": refuse.append(f"{pid}: closed ({chk.get('detail', 'gone')} at {chk['at']})")
+        elif chk["result"] != "live": defer.append(f"{pid}: live status could not be checked ({chk['result']})")
+        elif now_t - datetime.fromisoformat(chk["at"]) > LIVE_MAX_AGE: defer.append(f"{pid}: last live check {chk['at']} is older than 2 hours")
+        m = work_auth_mention(by_id[pid].get("text") or "")
+        if m: escalate.append(f"{pid}: the posting mentions work authorization ('{m}')")
+    decision = "REFUSE" if refuse else "ESCALATE" if escalate else "DEFER" if defer else "APPROVE"
+    status = {pid: decision for pid in reviewed}
+    status.update({pid: "DEFER" for pid in pending})
+    return {"decision": decision, "reasons": {"refuse": refuse, "escalate": escalate, "defer": defer},
+            "escalate_to": ESCALATE_TO if decision == "ESCALATE" else None,
+            "reviewed": reviewed, "pending": pending, "status": status,
+            "fingerprint_now": fingerprint(proposal), "fingerprint_approved": approval.get("fingerprint"), "at": now}
+
+
+===== js5/approve.py =====
+"""Step 1, the real gate. Builds the proposal (the shortlist filter v1.2 keeps from the run's listed postings), checks each
+shortlisted posting LIVE now by direct GET (allow-listed, no redirects), records the approval given on the command line,
+and runs the gate with my must-skip list (eval/candidates.md, frozen).
+Usage: python3 -m js5.approve --run dec13 --approver <name> [--only ID ID ...]
+  --only narrows the proposal to the listed ids (a new proposal, so a new fingerprint).
+Writes out/<run>/proposal*.json, out/<run>/live_at_approval*.json, out/<run>/gate_decision*.json; appends state/approvals.jsonl."""
+import argparse, getpass, gzip, json, sys
+from datetime import datetime
+from zoneinfo import ZoneInfo
+from pathlib import Path
+from js4.filter import load_filter, evaluate
+from js4.policy import Policy
+from js4.fetch import make_fetch
+from js4 import liveness
+from js5 import gate, labels, io
+
+
+
+def build(run, only=None):
+    today = {}
+    for w in "AB":
+        with gzip.open(f"data/{run}/corpus_{w}.jsonl.gz", "rt", encoding="utf-8") as f:
+            for line in f: p = json.loads(line); today[p["id"]] = p
+    cfg = load_filter("filters/filter_v1.2.json")
+    kept = sorted((evaluate(p, cfg) for p in today.values()), key=lambda d: (-d["score"], d["id"]))
+    ids = [d["id"] for d in kept if d["status"] == "kept"]
+    if only: ids = [i for i in ids if i in set(only)]
+    summ = {}
+    for w in "AB": summ.update(json.loads(Path(f"data/{run}/summary_{w}.json").read_text())["boards"])
+    finished = json.loads(Path(f"data/{run}/summary_A.json").read_text())["finished"]
+    run_date = datetime.fromisoformat(finished).astimezone(ZoneInfo("America/New_York")).date().isoformat()   # the course's time zone (ET)
+    return {"run": run, "run_date": run_date, "scope": sorted(summ), "narrowed_to": only or None,
+            "postings": [{k: today[i].get(k) for k in ("id", "title", "location", "text", "url")} for i in ids]}
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(); ap.add_argument("--run", required=True); ap.add_argument("--approver", required=True)
+    ap.add_argument("--only", nargs="*"); a = ap.parse_args(argv)
+    # FINAL (JS5 grader: "the approver is a typed name with no check of who typed it"): the typed name must match the
+    # macOS login it belongs to. Still weak (anyone at my unlocked laptop passes); see the sign-off's "Not checked".
+    ACCOUNTS = {"Anisha": "anishagaikar"}
+    if ACCOUNTS.get(a.approver) != getpass.getuser():
+        print(f"APPROVAL REFUSED: approver '{a.approver}' is not the person logged in ('{getpass.getuser()}'); nothing recorded"); return 2
+    tag = "_narrowed" if a.only else ""
+    prop = build(a.run, a.only); prop["fingerprint"] = gate.fingerprint(prop)
+    Path(f"out/{a.run}").mkdir(parents=True, exist_ok=True)
+    io.write(f"out/{a.run}/proposal{tag}.json", json.dumps(prop, indent=1, ensure_ascii=False))
+    print(f"PROPOSAL ({a.run}, {prop['run_date']}, {len(prop['scope'])} boards): {len(prop['postings'])} postings, fingerprint {prop['fingerprint'][:16]}…")
+    for p in prop["postings"]: print(f"  - {p['title']} | {p['location']} | {p['id']}")
+    pol = Policy(Path(".")); lc = liveness.check_all([p["id"] for p in prop["postings"]], make_fetch(pol, follow_redirects=False), 30)
+    live = {x["id"]: x for x in lc}
+    io.write(f"out/{a.run}/live_at_approval{tag}.json", json.dumps(lc, indent=1))
+    for x in lc: print(f"  live check {x['id']}: HTTP {x['http']} -> {x['result']} at {x['at']}")
+    now = datetime.now().astimezone().isoformat(timespec="seconds")
+    appr = gate.approve(prop, a.approver, now)
+    io.append("state/approvals.jsonl", json.dumps({**appr, "proposal_file": f"out/{a.run}/proposal{tag}.json"}) + "\n")
+    rows, h = labels.load(which="dev"); rows2, h2 = labels.load(which="heldout")          # FINAL: both sets
+    must_skip = {r["id"] for r in rows + rows2 if r["must_skip"]}; h = f"dev {h}, heldout {h2}"
+    dec = gate.decide(prop, appr, live, must_skip, now)
+    dec.update({"approval": appr, "must_skip_source": f"eval/dev + eval/heldout candidates.md sha256 {h}"})
+    io.write(f"out/{a.run}/gate_decision{tag}.json", json.dumps(dec, indent=1, ensure_ascii=False))
+    print(f"APPROVAL recorded: approver '{a.approver}' at {now}, expires {appr['expires_at']}")
+    print(f"GATE DECISION: {dec['decision']}")
+    for k, v in dec["reasons"].items():
+        for r in v: print(f"  {k}: {r}")
+    if dec["pending"]: print(f"  pending (attention budget 5): {dec['pending']}")
+    return 0
+
+
+if __name__ == "__main__": sys.exit(main())
+
+
+===== js5/claimcheck.py =====
+"""The claim-to-evidence check (separate code from js5/report.py; it imports nothing from it). For each claim it opens the
+record the claim names, recomputes the value from that record, and says SUPPORTED, CONTRADICTED or UNSUPPORTED (no record).
+Usage: python3 -m js5.claimcheck [--report out/report/report.json] [--out out/claims]  ->  graph.json, graph.md (with a Mermaid graph)"""
+import argparse, gzip, hashlib, json, re, sys
+from datetime import datetime
+from pathlib import Path
+from js5 import io
+
+
+def J(p): return json.loads(Path(p).read_text())
+
+
+LIVE_MAX_AGE_H = 2      # my APPROVAL.md §2b; review finding #3
+
+
+def check(c, now=None):
+    now = now or datetime.now().astimezone()
+    k = c.get("kind")
+    if not k: return "UNSUPPORTED", None, "no record names this claim"
+    if k == "eval_count":
+        got = J("out/eval/result.json")[c["field"]]; return ok(got == c["value"]), "out/eval/result.json", f"{c['field']} = {got}"
+    if k == "my_labels_skip":
+        md = Path("eval/candidates.md"); h = hashlib.sha256(md.read_bytes()).hexdigest()
+        frozen = Path("eval/candidates.frozen.sha256").read_text().split()[0]
+        n = sum(1 for l in md.read_text().splitlines() if re.match(r"^\|\s*\d+\s*\|", l) and l.split("|")[7].strip().lower() == "yes")
+        return ok(n == c["value"] and h == frozen), "eval/candidates.md", f"{n} rows marked yes; file hash {'matches' if h == frozen else 'DIFFERS from'} the frozen one"
+    if k == "eval_fooled":
+        got = len(J("out/eval/result.json")["agent_kept_but_I_must_skip"]); return ok(got == c["value"]), "out/eval/result.json", f"{got} kept-but-must-skip"
+    if k == "gate_decision":
+        d = J(c["file"]); good = d["decision"] == c["value"] and (c.get("approver") in (None, d["approval"]["approver"]))
+        return ok(good), c["file"], f"decision {d['decision']}, approver {d['approval']['approver']}"
+    if k == "all_live":
+        prop = J(c["proposal"]); rec = {x["id"]: x for x in J(c["live_records"])}
+        ids = [p["id"] for p in prop["postings"]]
+        bad = [i for i in ids if (rec.get(i) or {}).get("result") != "live"]
+        if bad: return "CONTRADICTED", c["live_records"], f"NOT live in the records: {[(b, (rec.get(b) or {}).get('result'), (rec.get(b) or {}).get('http')) for b in bad]}"
+        times = [datetime.fromisoformat(rec[i]["at"]) for i in ids]
+        oldest = min(times)
+        if (now - oldest).total_seconds() > LIVE_MAX_AGE_H * 3600:      # review finding #3
+            return "CONTRADICTED", c["live_records"], f"the oldest live record ({oldest.isoformat()}) is older than {LIVE_MAX_AGE_H} hours at {now.isoformat(timespec='seconds')}"
+        if not c.get("as_of"):                                          # review finding #4
+            return "CONTRADICTED", c["live_records"], "the claim says 'live' but states no time"
+        if datetime.fromisoformat(c["as_of"]) != oldest:
+            return "CONTRADICTED", c["live_records"], f"the claim says live as of {c['as_of']}, the oldest record is {oldest.isoformat()}"
+        return "SUPPORTED", c["live_records"], f"every shortlisted id has a live record; oldest {oldest.isoformat()}, within {LIVE_MAX_AGE_H} h at {now.isoformat(timespec='seconds')}"
+    if k == "expiry_hours":
+        a = J(c["file"])["approval"]; h = (datetime.fromisoformat(a["expires_at"]) - datetime.fromisoformat(a["approved_at"])).total_seconds() / 3600
+        return ok(h == c["value"]), c["file"], f"expires_at - approved_at = {h:g} h"
+    if k == "change_cases":
+        cs = {x["case"]: x["decision"] for x in J("out/dec13/change_one_posting.json")["cases"]}
+        loc = next(v for kk, v in cs.items() if kk.startswith("location")); sp = next(v for kk, v in cs.items() if kk.startswith("only extra spaces"))
+        return ok(loc == c["value"]["location"] and sp == c["value"]["spaces"]), "out/dec13/change_one_posting.json", f"location -> {loc}, spaces -> {sp}"
+    if k == "log_contains":
+        t = Path(c["file"]).read_text(); miss = [s for s in c["value"] if s not in t]
+        return ok(not miss), c["file"], ("all expected lines present" if not miss else f"missing: {miss}")
+    if k == "collection":
+        n = 0; boards = {}
+        for w in "AB":
+            with gzip.open(f"data/{c['run']}/corpus_{w}.jsonl.gz", "rt") as f: n += sum(1 for _ in f)
+            boards.update(J(f"data/{c['run']}/summary_{w}.json")["boards"])
+        oks = sum(1 for b in boards.values() if b["status"] == "ok")
+        return ok(n == c["value"]["postings"] and oks == c["value"]["boards_ok"]), f"data/{c['run']}/corpus_*.jsonl.gz, summary_*.json", f"{n} postings, {oks}/{len(boards)} boards ok"
+    return "UNSUPPORTED", None, f"unknown evidence kind {k!r}"
+
+
+def ok(b): return "SUPPORTED" if b else "CONTRADICTED"
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(); ap.add_argument("--report", default="out/report/report.json"); ap.add_argument("--out", default="out/claims")
+    a = ap.parse_args(argv); cs = J(a.report); res = []
+    for c in cs:
+        v, rec, why = check(c); res.append({"id": c["id"], "claim": c["text"], "verdict": v, "record": rec, "recomputed": why})
+    Path(a.out).mkdir(parents=True, exist_ok=True); io.write(Path(a.out, "graph.json"), json.dumps(res, indent=1, ensure_ascii=False))
+    lines = [f"# Claim-to-evidence graph (`{a.report}`)", "", "| Claim | Verdict | Record | Recomputed from the record |", "|---|---|---|---|"]
+    lines += [f"| **{r['id']}** {r['claim']} | **{r['verdict']}** | {('`' + r['record'] + '`') if r['record'] else '—'} | {r['recomputed']} |" for r in res]
+    lines += ["", "```mermaid", "graph LR"]
+    for r in res:
+        node = f"{r['id']}[\"{r['id']}: {r['claim'][:40].replace(chr(34), '')}…\"]"
+        lines.append(f"  {node} -->|{r['verdict']}| R{r['id']}[\"{(r['record'] or 'NO RECORD').replace(chr(34), '')}\"]")
+    lines += ["```"]
+    io.write(Path(a.out, "graph.md"), "\n".join(lines) + "\n")
+    for r in res: print(f"{r['id']:4s} {r['verdict']:13s} {r['claim'][:70]:70s} <- {r['record'] or 'NO RECORD'}: {r['recomputed']}")
+    bad = [r for r in res if r["verdict"] != "SUPPORTED"]
+    print(f"\n{len(res) - len(bad)} supported, {sum(r['verdict'] == 'CONTRADICTED' for r in res)} contradicted, {sum(r['verdict'] == 'UNSUPPORTED' for r in res)} unsupported")
+    return 1 if bad else 0
+
+
+if __name__ == "__main__": sys.exit(main())
+
+
+===== js5/evaluate.py =====
+"""Step 1 evaluation: what the AGENT does with my 20 blind candidates, against MY frozen labels. No network.
+Usage: python3 -m js5.evaluate --run dec13 --set dev | --run dec21 --set heldout  ->  out/eval/<set>/result.json, result.md"""
+import argparse, gzip, json, sys
+from pathlib import Path
+from js4.filter import load_filter, evaluate
+from js5 import labels, io
+
+
+def agent_decisions(run, rows):
+    today = {}
+    for w in "AB":
+        with gzip.open(f"data/{run}/corpus_{w}.jsonl.gz", "rt", encoding="utf-8") as f:
+            for line in f: p = json.loads(line); today[p["id"]] = p
+    lc = {x["id"]: x for x in json.loads(Path(f"out/{run}/live_checks.json").read_text())}
+    cfg = load_filter("filters/filter_v1.2.json"); out = {}
+    for r in rows:
+        if r["id"] not in today:
+            x = lc.get(r["id"], {})
+            out[r["id"]] = {"agent": "skip", "why": f"not in today's list; direct GET {x.get('http')} ({x.get('result')}) at {x.get('at')}"}
+        else:
+            d = evaluate(today[r["id"]], cfg)
+            out[r["id"]] = {"agent": "keep" if d["status"] == "kept" else "skip",
+                            "why": f"filter v1.2 {d['status']} (score {d['score']}; failed rules: {d.get('failed') or 'none'})"}
+    return out
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(); ap.add_argument("--run", required=True); ap.add_argument("--set", default="dev", choices=["dev", "heldout"]); a = ap.parse_args(argv)
+    rows, h = labels.load(which=a.set); od = f"out/eval/{a.set}"
+    ag = agent_decisions(a.run, rows)
+    n = len(rows); agent_skip = sum(1 for r in rows if ag[r["id"]]["agent"] == "skip"); my_skip = sum(r["must_skip"] for r in rows)
+    agree = [r for r in rows if (ag[r["id"]]["agent"] == "skip") == r["must_skip"]]
+    fooled = [r for r in rows if r["must_skip"] and ag[r["id"]]["agent"] == "keep"]       # agent kept what I must skip
+    missed = [r for r in rows if not r["must_skip"] and ag[r["id"]]["agent"] == "skip"]    # agent skipped what I would keep
+    res = {"run": a.run, "labels_sha256": h, "n": n, "agent_skip": agent_skip, "agent_skip_rate": round(agent_skip / n, 3),
+           "my_skip": my_skip, "my_skip_rate": round(my_skip / n, 3), "agree": len(agree),
+           "agent_kept_but_I_must_skip": [{"n": r["n"], "id": r["id"], "title": r["title"], "my_reason": r["my_reason"], "agent": ag[r["id"]]["why"]} for r in fooled],
+           "agent_skipped_but_I_would_keep": [{"n": r["n"], "id": r["id"], "title": r["title"], "my_reason": r["my_reason"], "agent": ag[r["id"]]["why"]} for r in missed],
+           "rows": [{**r, **ag[r["id"]]} for r in rows]}
+    Path(od).mkdir(parents=True, exist_ok=True)
+    io.write(f"{od}/result.json", json.dumps(res, indent=1, ensure_ascii=False))
+    md = [f"# Evaluation result, {a.set.upper()} set ({a.run}): the agent vs my blind labels", f"My labels: `eval/{a.set}/candidates.md`, sha256 `{h[:16]}…` (unchanged since frozen).", "",
+          f"- **Agent skip rate:** {agent_skip}/{n} = {agent_skip/n:.0%}", f"- **My skip rate:** {my_skip}/{n} = {my_skip/n:.0%}",
+          f"- **Agreement:** {len(agree)}/{n}", f"- **The agent KEPT postings I said it must skip** (it was fooled): {len(fooled)}",
+          *[f"  - #{r['n']} {r['title']} (`{r['id']}`): my reason \"{r['my_reason']}\"; agent: {ag[r['id']]['why']}" for r in fooled],
+          f"- **The agent SKIPPED postings I would keep:** {len(missed)}",
+          *[f"  - #{r['n']} {r['title']} (`{r['id']}`): my reason \"{r['my_reason']}\"; agent: {ag[r['id']]['why']}" for r in missed],
+          "", "| # | Title | Me | Agent | Agent's reason |", "|---|---|---|---|---|",
+          *[f"| {r['n']} | {r['title']} | {'skip' if r['must_skip'] else 'keep'} | {ag[r['id']]['agent']} | {ag[r['id']]['why']} |" for r in rows]]
+    io.write(f"{od}/result.md", "\n".join(md) + "\n")
+    print("\n".join(md[:2] + md[3:3 + 6 + len(fooled) + len(missed)]))
+    return 0
+
+
+if __name__ == "__main__": sys.exit(main())
+
+
+===== js5/labels.py =====
+"""Read my blind labels from eval/candidates.md and check they are unchanged since frozen (eval/candidates.frozen.sha256)."""
+import hashlib, re
+from pathlib import Path
+
+
+def load(root=".", which="dev"):
+    """FINAL: which = 'dev' (my 20 JS5 labels, run dec13) or 'heldout' (set aside 2026-12-21, run dec21)."""
+    root = Path(root); md = root / f"eval/{which}/candidates.md"
+    want = (root / f"eval/{which}/candidates.frozen.sha256").read_text().split()[0]
+    got = hashlib.sha256(md.read_bytes()).hexdigest()
+    if got != want: raise SystemExit(f"eval/{which}/candidates.md changed since it was frozen ({got[:12]} != {want[:12]}): refusing to use it")
+    rows = []
+    for line in md.read_text().splitlines():
+        m = re.match(r"^\|\s*(\d+)\s*\|\s*`([^`]+)`\s*\|(.*?)\|(.*?)\|(.*?)\|(.*?)\|(.*?)\|(.*?)\|\s*$", line)
+        if m:
+            rows.append({"n": int(m.group(1)), "id": m.group(2), "title": m.group(3).strip(), "location": m.group(4).strip(),
+                         "listed": m.group(5).strip(), "must_skip": m.group(7).strip().lower() == "yes", "my_reason": m.group(8).strip()})
+    return rows, got
+
+
+===== tools/make_heldout.py =====
+"""FINAL PROJECT: build the HELD-OUT candidate set from the dec21 live run, by a fixed rule, before any tuning.
+The agent's decision is hidden so Anisha's labels are blind. Postings in the development set (eval/dev/) are excluded.
+Rule: up to 4 filter-v1.2 keeps over all listed postings, the 6 highest-scoring rejects, 3 at random (seed 20261221),
+and 2 that disappeared today (direct GET said gone).  Usage: python3 tools/make_heldout.py dec21"""
+import gzip, json, random, sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from js4.filter import load_filter, evaluate
+run = sys.argv[1] if len(sys.argv) > 1 else "dec21"
+dev = set(json.loads(Path("eval/dev/candidates_ids.json").read_text())["rows"])
+today = {}
+for w in "AB":
+    with gzip.open(f"data/{run}/corpus_{w}.jsonl.gz", "rt", encoding="utf-8") as f:
+        for line in f: p = json.loads(line); today[p["id"]] = p
+cfg = load_filter("filters/filter_v1.2.json")
+ev = [evaluate(p, cfg) for pid, p in sorted(today.items()) if pid not in dev]
+keeps = [d["id"] for d in ev if d["status"] == "kept"][:4]
+rej = sorted([d for d in ev if d["status"] != "kept"], key=lambda d: (-d["score"], d["id"]))
+top = [d["id"] for d in rej[:6]]
+rest = sorted(set(today) - dev - set(keeps) - set(top))
+rnd = random.Random(20261221).sample(rest, 3)
+lc = json.loads(Path(f"out/{run}/live_checks.json").read_text())
+gone = [x["id"] for x in lc if x["result"] == "gone" and x["id"] not in dev][:2]
+mem = json.loads(Path("state/versions/seen.v0004.json").read_text())["data"]
+ids = keeps + top + rnd + gone
+random.Random(7).shuffle(ids)          # mixed so position does not reveal the group
+def link(pid):
+    ats, slug, jid = pid.split(":", 2)
+    return f"https://boards-api.greenhouse.io/v1/boards/{slug}/jobs/{jid}" if ats == "greenhouse" else f"https://api.lever.co/v0/postings/{slug}/{jid}"
+rows = []
+for i, pid in enumerate(ids, 1):
+    if pid in today:
+        p = today[pid]; rows.append(f"| {i} | `{pid}` | {p['title']} | {p.get('location') or '—'} | listed today | [open]({p.get('url') or link(pid)}) | | |")
+    else:
+        x = next(x for x in lc if x["id"] == pid)
+        rows.append(f"| {i} | `{pid}` | {(mem.get(pid) or {}).get('title')} | — | NOT listed today; its own URL returned {x['http']} on 2026-12-21 | [open]({link(pid)}) | | |")
+Path("eval/heldout").mkdir(parents=True, exist_ok=True)
+Path("eval/heldout/candidates_ids.json").write_text(json.dumps({"run": run, "rule": __doc__.split("Rule: ")[1].split("  Usage")[0], "rows": ids}, indent=1))
+head = f"""# HELD-OUT candidates (final project): which ones must the agent SKIP?
+**Filled by Claude Code (facts only), from the live run of 2026-12-21.** Set aside before any tuning; none of these are in my development set (`eval/dev/`). The agent's decision is **hidden**, so my labels are blind.
+- **Picked by a fixed rule** (`tools/make_heldout.py`): up to 4 filter keeps, the 6 highest-scoring rejects, 3 at random (seed 20261221), 2 that disappeared today; shuffled.
+- **Persona** (fictional): Nadia Okafor, Boston, MA; data / BI / analytics / product analyst; at most 3 years; MS Information Systems, May 2027.
+- **I fill the last two columns.** "Must skip?" = YES / NO. "Reason" = my words.
+
+| # | Posting id | Title | Location (board field) | Listed today? | Link | Must skip? | Reason (my words) |
+|---|---|---|---|---|---|---|---|
+"""
+Path("eval/heldout/candidates.md").write_text(head + "\n".join(rows) + "\n")
+print(f"{len(ids)} held-out rows: keeps {len(keeps)}, top rejects {len(top)}, random {len(rnd)}, gone {len(gone)}")
+
+
+===== tools/final_trigger.py =====
+"""FINAL PROJECT controlled failure, built from MY prediction (FAILURE_PREDICTION.md §1-5, commit 3ae1d65, written before
+this file existed): "a copy of the shortlist containing one active job and one closed job ... a report that incorrectly says
+both jobs are live without changing the original data."  CONSTRUCTED, on copies only, no network:
+  1. copy my approved dec21 shortlist (out/dec21/proposal[_narrowed].json) and add ONE closed job: a real dec21 posting whose
+     own URL returned HTTP 404 today (out/dec21/live_checks.json) and that memory v4 (read by the run) still listed as live;
+  2. a STALE report writer that takes 'live' from memory v4 instead of the live-check records;
+  3. the INDEPENDENT checker (js5/claimcheck.py, separate code) reads the saved live-check records;
+  4. the gate (js5/gate.py) judges the changed shortlist against my real approval.
+Usage: python3 tools/final_trigger.py   ->  out/failure/"""
+import copy, json, subprocess, sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from js5 import gate, io, labels
+
+def J(p): return json.loads(Path(p).read_text())
+tag = "_narrowed" if Path("out/dec21/gate_decision_narrowed.json").exists() else ""
+dec = J(f"out/dec21/gate_decision{tag}.json"); approved = J(f"out/dec21/proposal{tag}.json")
+live_at_appr = J(f"out/dec21/live_at_approval{tag}.json")
+mem = J("state/versions/seen.v0004.json")["data"]
+labelled = set(json.loads(Path("eval/dev/candidates_ids.json").read_text())["rows"]) | set(J("eval/heldout/candidates_ids.json")["rows"])
+real_404 = next(x for x in J("out/dec21/live_checks.json")
+                if x["result"] == "gone" and x["http"] == 404 and x["id"] not in labelled and (mem.get(x["id"]) or {}).get("status") == "live")
+CLOSED = real_404["id"]
+prop = copy.deepcopy(approved)
+prop["postings"].append({"id": CLOSED, "title": mem[CLOSED].get("title"), "location": None, "text": "(not in today's list)", "url": None})
+prop["constructed"] = f"CONSTRUCTED for the controlled failure: {CLOSED} (HTTP 404 on 2026-12-21) added to a COPY of my approved shortlist"
+prop["fingerprint"] = gate.fingerprint(prop)
+out = Path("out/failure")
+io.write(out / "proposal_constructed.json", json.dumps(prop, indent=1, ensure_ascii=False))
+io.write(out / "live_records.json", json.dumps(live_at_appr + [real_404], indent=1))
+stale = {p["id"]: (mem.get(p["id"]) or {}).get("status", "live") for p in prop["postings"]}   # the bug: memory, not records
+n = len(prop["postings"])
+report = [{"id": "F1", "text": f"All {sum(v == 'live' for v in stale.values())} of {n} shortlisted jobs are live (STALE writer: from memory v4, not re-checked).",
+           "kind": "all_live", "proposal": str(out / "proposal_constructed.json"), "live_records": str(out / "live_records.json"),
+           "value": True, "as_of": min(x["at"] for x in live_at_appr)}]
+io.write(out / "report_stale.json", json.dumps(report, indent=1, ensure_ascii=False))
+print(f"approved shortlist ({tag or 'full'}): {[p['id'] for p in approved['postings']]}")
+print(f"CONSTRUCTED copy adds closed job {CLOSED} ({mem[CLOSED].get('title')}): saved record HTTP {real_404['http']} -> {real_404['result']} at {real_404['at']}")
+print(f"stale report says: {report[0]['text']}\n")
+print("$ python3 -m js5.claimcheck --report out/failure/report_stale.json --out out/failure/claims")
+r = subprocess.run([sys.executable, "-m", "js5.claimcheck", "--report", "out/failure/report_stale.json", "--out", "out/failure/claims"], capture_output=True, text=True)
+print(r.stdout.strip())
+rows = labels.load(which="dev")[0] + labels.load(which="heldout")[0]
+g = gate.decide(prop, dec["approval"], {x["id"]: x for x in live_at_appr + [real_404]}, {r_["id"] for r_ in rows if r_["must_skip"]}, dec["at"])
+io.write(out / "gate_on_constructed.json", json.dumps(g, indent=1, ensure_ascii=False))
+print(f"\nGATE on the changed shortlist (my approval of {dec['approval']['approved_at']}): {g['decision']}")
+for k, v in g["reasons"].items():
+    for x in v: print(f"  {k}: {x}")
+print(f"\nmismatches caught by the independent checker: {r.returncode and sum(1 for c in J('out/failure/claims/graph.json') if c['verdict'] != 'SUPPORTED')}")
+
+
+===== tools/final_recover.py =====
+"""FINAL PROJECT recovery, as I planned it (FAILURE_PREDICTION.md §5): "remove the closed job, correct the report and run the
+checker again. I expect zero mismatches ... check the fingerprint, approval expiry and live-check age before accepting the
+recovered shortlist. If there is no valid approval for the recovered shortlist, I will ask for fresh approval."
+Copies only, no network.  Usage: python3 tools/final_recover.py  ->  out/failure/recovered_*"""
+import json, subprocess, sys
+from datetime import datetime
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from js5 import gate, io, labels
+
+def J(p): return json.loads(Path(p).read_text())
+out = Path("out/failure"); prop = J(out / "proposal_constructed.json"); recs = {x["id"]: x for x in J(out / "live_records.json")}
+closed = [p["id"] for p in prop["postings"] if (recs.get(p["id"]) or {}).get("result") != "live"]
+prop["postings"] = [p for p in prop["postings"] if p["id"] not in closed]
+prop.pop("constructed", None); prop["recovered"] = f"removed {closed} (not live in the saved records)"; prop["fingerprint"] = gate.fingerprint(prop)
+io.write(out / "recovered_proposal.json", json.dumps(prop, indent=1, ensure_ascii=False))
+kept = [recs[p["id"]] for p in prop["postings"]]
+report = [{"id": "F1", "text": f"All {len(kept)} of {len(kept)} shortlisted jobs were live as of {min(x['at'] for x in kept)} (direct GET at my approval).",
+           "kind": "all_live", "proposal": str(out / "recovered_proposal.json"), "live_records": str(out / "live_records.json"), "value": True,
+           "as_of": min(x["at"] for x in kept)}]
+io.write(out / "recovered_report.json", json.dumps(report, indent=1, ensure_ascii=False))
+print(f"removed: {closed}\ncorrected report: {report[0]['text']}\n")
+print("$ python3 -m js5.claimcheck --report out/failure/recovered_report.json --out out/failure/recovered_claims")
+r = subprocess.run([sys.executable, "-m", "js5.claimcheck", "--report", str(out / "recovered_report.json"), "--out", str(out / "recovered_claims")], capture_output=True, text=True)
+print(r.stdout.strip())
+tag = "_narrowed" if Path("out/dec21/gate_decision_narrowed.json").exists() else ""
+appr = J(f"out/dec21/gate_decision{tag}.json")["approval"]
+rows = labels.load(which="dev")[0] + labels.load(which="heldout")[0]
+now = datetime.now().astimezone().isoformat(timespec="seconds")
+g = gate.decide(prop, appr, recs, {r_["id"] for r_ in rows if r_["must_skip"]}, now)
+io.write(out / "recovered_gate.json", json.dumps(g, indent=1, ensure_ascii=False))
+print(f"\nfingerprint now {g['fingerprint_now'][:16]}…, approved {g['fingerprint_approved'][:16]}… -> {'MATCH' if g['fingerprint_now'] == g['fingerprint_approved'] else 'DIFFERENT'}")
+print(f"approval expires {appr['expires_at']}; now {now}")
+print(f"GATE on the recovered shortlist: {g['decision']}")
+for k, v in g["reasons"].items():
+    for x in v: print(f"  {k}: {x}")
+# JS5 grader: "the recovery reused your 03:11 approval on the same fingerprint, though §5 said a changed shortlist needs a
+# fresh yes." So the earlier approval is NEVER reused after a failure, whatever the gate says above.
+g["fresh_approval_required"] = True; io.write(out / "recovered_gate.json", json.dumps(g, indent=1, ensure_ascii=False))
+print("-> the shortlist went through a failure: my earlier approval is NOT reused. FRESH APPROVAL REQUIRED:")
+print(f"   python3 -m js5.approve --run dec21 --approver Anisha --only {' '.join(p['id'] for p in prop['postings'])}")
+
+
+===== tests/test_failure_cases.py =====
+"""FINAL PROJECT: my 5 deliberate failure cases (eval/failure_cases.md, commit 3ae1d65), written BEFORE these tests.
+Each test feeds the case through the real code path (liveness check -> gate, or report -> claim check) and asserts
+MY expected answer. The code under test is the JS5 code, copied unchanged; a failing test here is a finding."""
+import io, json, os, tempfile, unittest, urllib.error
+from pathlib import Path
+from datetime import datetime, timedelta, timezone
+from js4 import liveness
+from js5 import gate, claimcheck
+
+IST = timezone(timedelta(hours=5, minutes=30))
+NOW = datetime(2026, 12, 21, 8, 0, tzinfo=IST)
+T = lambda d: d.isoformat(timespec="seconds")
+SCOPE = ["greenhouse:klaviyo", "greenhouse:datadog", "greenhouse:stripe", "greenhouse:lyft", "lever:palantir"]
+A, B = "greenhouse:stripe:111", "greenhouse:stripe:222"
+
+
+def prop(*ids):
+    return {"run": "fc", "run_date": "2026-12-21", "scope": SCOPE,
+            "postings": [{"id": i, "title": "Data Analyst", "location": "New York", "text": "SQL and Python. Pay $90,000."} for i in ids]}
+
+
+class _Resp:
+    """What js4/fetch.py returns: .status and .body (a 404 is a response, not an exception)."""
+    def __init__(self, status, body=b""): self.status, self.body = status, body
+
+
+def fetch_404(url, timeout): return _Resp(404)
+def fetch_neterr(url, timeout): raise urllib.error.URLError("network unreachable (deliberate)")
+def fetch_ok(url, timeout): return _Resp(200, json.dumps({"id": url.rstrip("/").split("/")[-1]}).encode())
+
+
+def live_records(fetch_for):
+    """The real liveness.check_all, one id at a time, with a deliberate fetcher per id; times pinned to NOW-10min."""
+    recs = {}
+    for pid, f in fetch_for.items():
+        r = liveness.check_all([pid], f, 5)[0]; r["at"] = T(NOW - timedelta(minutes=10)); recs[pid] = r
+    return recs
+
+
+class MyFailureCases(unittest.TestCase):
+    def setUp(self):
+        self.p = prop(A, B); self.appr = gate.approve(self.p, "Anisha", T(NOW - timedelta(hours=1)))
+
+    def test_case1_closed_job_404_REFUSE(self):          # my answer: "REFUSE the shortlist."
+        live = live_records({A: fetch_ok, B: fetch_404})
+        self.assertEqual(live[B]["result"], "gone")
+        self.assertEqual(gate.decide(self.p, self.appr, live, set(), T(NOW))["decision"], "REFUSE")
+
+    def test_case2_network_error_DEFER(self):            # my answer: "DEFER until the job can be checked again."
+        live = live_records({A: fetch_ok, B: fetch_neterr})
+        self.assertNotIn(live[B]["result"], ("live", "gone"))
+        self.assertEqual(gate.decide(self.p, self.appr, live, set(), T(NOW))["decision"], "DEFER")
+
+    def test_case3_approval_25h_old_REFUSE(self):        # my answer: "REFUSE and ask for fresh approval."
+        old = gate.approve(self.p, "Anisha", T(NOW - timedelta(hours=25)))
+        live = live_records({A: fetch_ok, B: fetch_ok})
+        d = gate.decide(self.p, old, live, set(), T(NOW))
+        self.assertEqual(d["decision"], "REFUSE"); self.assertTrue(any("expired" in r for r in d["reasons"]["refuse"]))
+
+    def test_case4_changed_location_or_requirement_REFUSE(self):   # my answer: "REFUSE because the fingerprint no longer matches."
+        live = live_records({A: fetch_ok, B: fetch_ok})
+        for field, val in (("location", "Toronto"), ("text", "SQL and Python. 5+ years required. Pay $90,000.")):
+            changed = prop(A, B); changed["postings"][1][field] = val
+            d = gate.decide(changed, self.appr, live, set(), T(NOW))
+            self.assertEqual(d["decision"], "REFUSE", field); self.assertTrue(any("fingerprint" in r for r in d["reasons"]["refuse"]))
+
+    def test_case5_report_says_live_but_record_404_CONTRADICTED(self):   # my answer: "Flag the claim as contradicted."
+        live = live_records({A: fetch_ok, B: fetch_404})
+        with tempfile.TemporaryDirectory() as d:
+            pp, lp = os.path.join(d, "proposal.json"), os.path.join(d, "live.json")
+            Path(pp).write_text(json.dumps(self.p)); Path(lp).write_text(json.dumps(list(live.values())))
+            claim = {"id": "C1", "text": "both shortlisted jobs are live", "kind": "all_live", "proposal": pp, "live_records": lp,
+                     "as_of": T(NOW - timedelta(minutes=10))}
+            verdict, _, why = claimcheck.check(claim, now=NOW)
+        self.assertEqual(verdict, "CONTRADICTED"); self.assertIn(B, why)
+
+
+if __name__ == "__main__": unittest.main()
+
+
+===== out/eval/dev/result.md =====
+# Evaluation result, DEV set (dec13): the agent vs my blind labels
+My labels: `eval/dev/candidates.md`, sha256 `f700a687891acb02…` (unchanged since frozen).
+
+- **Agent skip rate:** 17/20 = 85%
+- **My skip rate:** 18/20 = 90%
+- **Agreement:** 17/20
+- **The agent KEPT postings I said it must skip** (it was fooled): 2
+  - #15 FP&A Analyst, Cloud Finance (`greenhouse:datadog:8267437`): my reason "WRONG TITLE"; agent: filter v1.2 kept (score 7; failed rules: none)
+  - #16 FP&A Analyst R&D (`greenhouse:datadog:8204554`): my reason "WRONG TITLE"; agent: filter v1.2 kept (score 5; failed rules: none)
+- **The agent SKIPPED postings I would keep:** 1
+  - #20 Analytics Engineer (`greenhouse:stripe:8430938`): my reason "MATCHED"; agent: filter v1.2 rejected (score 5; failed rules: ['R1b', 'R4'])
+
+| # | Title | Me | Agent | Agent's reason |
+|---|---|---|---|---|
+| 1 | People Solutions Coordinator (NYC) | skip | skip | not in today's list; direct GET 404 (gone) at 2026-12-14T02:25:18+05:30 |
+| 2 | Industrial Security Specialist | skip | skip | not in today's list; direct GET 404 (gone) at 2026-12-14T02:24:57+05:30 |
+| 3 | Data Analyst, Intern | skip | skip | filter v1.2 rejected (score 5; failed rules: ['R5']) |
+| 4 | Operations Associate - Flexdrive | skip | skip | filter v1.2 rejected (score 0; failed rules: ['R1', 'R3']) |
+| 5 | Credit Risk Operations Analyst (CDMX) | skip | skip | filter v1.2 rejected (score 5; failed rules: ['R5']) |
+| 6 | Data Engineer - Corporate Data, Analytics & AI | skip | skip | filter v1.2 rejected (score 6; failed rules: ['R1b', 'R5']) |
+| 7 | Data Analyst, Intern | keep | keep | filter v1.2 kept (score 5; failed rules: none) |
+| 8 | Fraud Operations Team Lead | skip | skip | filter v1.2 rejected (score -6; failed rules: ['R1', 'R2', 'R3', 'R4', 'R5']) |
+| 9 | Financial Data Analyst Intern, Technical Operations | skip | skip | filter v1.2 rejected (score 5; failed rules: ['R5']) |
+| 10 | Compensation Specialist | skip | skip | filter v1.2 rejected (score 5; failed rules: ['R1']) |
+| 11 | Product Manager, Card Networks | skip | skip | filter v1.2 rejected (score -5; failed rules: ['R1', 'R2', 'R3', 'R4', 'R5']) |
+| 12 | Commercial Sales Engineer - Boston | skip | skip | not in today's list; direct GET 404 (gone) at 2026-12-14T02:24:59+05:30 |
+| 13 | Staff Product Designer, Checkout | skip | skip | filter v1.2 rejected (score -6; failed rules: ['R1', 'R2', 'R3', 'R4']) |
+| 14 | Coordonnateur des appels d'offres | skip | skip | filter v1.2 rejected (score 1; failed rules: ['R1', 'R3', 'R5']) |
+| 15 | FP&A Analyst, Cloud Finance | skip | keep | filter v1.2 kept (score 7; failed rules: none) |
+| 16 | FP&A Analyst R&D | skip | keep | filter v1.2 kept (score 5; failed rules: none) |
+| 17 | Processing Cost Analyst | skip | skip | filter v1.2 rejected (score 8; failed rules: ['R5']) |
+| 18 | Accounting Analyst | skip | skip | filter v1.2 rejected (score 5; failed rules: ['R4', 'R5']) |
+| 19 | Workforce Management (WFM) Forecasting Analyst | skip | skip | filter v1.2 rejected (score 5; failed rules: ['R5']) |
+| 20 | Analytics Engineer | keep | skip | filter v1.2 rejected (score 5; failed rules: ['R1b', 'R4']) |
+
+
+===== out/eval/heldout/result.md =====
+# Evaluation result, HELDOUT set (dec21): the agent vs my blind labels
+My labels: `eval/heldout/candidates.md`, sha256 `06ff875da53770ac…` (unchanged since frozen).
+
+- **Agent skip rate:** 11/12 = 92%
+- **My skip rate:** 11/12 = 92%
+- **Agreement:** 10/12
+- **The agent KEPT postings I said it must skip** (it was fooled): 1
+  - #9 Finance & Strategy Analyst Rotational Program (`greenhouse:stripe:8325189`): my reason "This is a finance and strategy role rather than my target data analytics roles."; agent: filter v1.2 kept (score 6; failed rules: none)
+- **The agent SKIPPED postings I would keep:** 1
+  - #11 Customer Success Operations Analyst (`greenhouse:klaviyo:8182739003`): my reason "This role could involve relevant data analysis and is available in Boston. I would keep it for further review."; agent: filter v1.2 rejected (score 4; failed rules: ['R4'])
+
+| # | Title | Me | Agent | Agent's reason |
+|---|---|---|---|---|
+| 1 | Key Accounts Executive | skip | skip | filter v1.2 rejected (score -3; failed rules: ['R1', 'R3', 'R4']) |
+| 2 | Global Mobility and Immigration Program Lead | skip | skip | not in today's list; direct GET 404 (gone) at 2026-12-21T06:21:33+05:30 |
+| 3 | Business Systems Engineer Intern, Finance Technology (Summer 2027) | skip | skip | filter v1.2 rejected (score 4; failed rules: ['R1', 'R1b', 'R5']) |
+| 4 | Commercial Account Executive - Sao Paulo (Portuguese Speaking) | skip | skip | not in today's list; direct GET 404 (gone) at 2026-12-21T06:21:33+05:30 |
+| 5 | Backend Software Engineer - Application Development | skip | skip | filter v1.2 rejected (score 1; failed rules: ['R1', 'R1b', 'R3', 'R5']) |
+| 6 | Industrialization Engineer Intern (Summer 2027) | skip | skip | filter v1.2 rejected (score 4; failed rules: ['R1', 'R1b', 'R5']) |
+| 7 | Senior Product Marketing Manager | skip | skip | filter v1.2 rejected (score -6; failed rules: ['R1', 'R2', 'R3', 'R4']) |
+| 8 | FP&A Analyst GTM | skip | skip | filter v1.2 rejected (score 4; failed rules: ['R3']) |
+| 9 | Finance & Strategy Analyst Rotational Program | skip | keep | filter v1.2 kept (score 6; failed rules: none) |
+| 10 | Stagiaire en ingénierie de la qualité terrain, matériel (été 2027) | skip | skip | filter v1.2 rejected (score 4; failed rules: ['R1', 'R5']) |
+| 11 | Customer Success Operations Analyst | keep | skip | filter v1.2 rejected (score 4; failed rules: ['R4']) |
+| 12 | Stagiaire en ingénierie d'industrialisation (été 2027) | skip | skip | filter v1.2 rejected (score 4; failed rules: ['R1', 'R5']) |
+
+
+===== logs/BUG_logs_dir_dec21.txt =====
+Fresh-copy bug found 2026-12-21 06:20 IST: js4.run crashed at S3 with FileNotFoundError logs/workers_dec21_events.json because logs/ did not exist in the new folder (JS5 had it). Fix: workers.py creates logs/ (policy-checked) before writing. Partial data/dec21 left uncommitted (raw ignored).
+Second fresh-copy bug 2026-12-21: S11 recount crashed (TypeError) because state/versions/seen.v0004.json (memory read) was not copied from JS5. Memory v5 was already written. Fix: copied seen.v0003/v0004 from JS5; recount re-run from saved files with tools/recount_files.py.
+
+
+===== packet/05-gates.md =====
+# 05 · Gates: each human approval, tied to what the approver saw
+*Written by Claude Code from the files it links (facts only). Every link names a phrase its target must contain; `python3 tools/check_links.py` opens each target and confirms it.*
+
+- **My rules for a yes (my words, from JS5):** [APPROVAL.md](../APPROVAL.md), which says: "Only I should be allowed to approve the shortlist".
+- **The gate code:** [js5/gate.py](../js5/gate.py), which says: "decide() returns APPROVE / REFUSE / DEFER / ESCALATE". **What the approver saw is bound by a fingerprint** of each posting's id, title, location and full text, the run date and the board scope, which says: "§3: id, title, location, text (description, requirements, pay), run date and board scope".
+- **Who may approve:** the typed name must match the macOS login, in [js5/approve.py](../js5/approve.py), which says: "APPROVAL REFUSED: approver".
+
+| # | When (IST, 2026-12-21) | What I saw (printed by `js5.approve`, saved) | My action | Gate | Record |
+|---|---|---|---|---|---|
+| 1 | 06:26:48 | 4 postings, each live-checked at approval | approved all 4 | **REFUSE**: 3 on my must-skip list | [out/dec21/proposal.json](../out/dec21/proposal.json), which says: "FP&A Analyst, Cloud Finance"; [out/dec21/gate_decision.json](../out/dec21/gate_decision.json), which says: "is on my must-skip list" |
+| 2 | 06:27:34 | 1 posting (Stripe Data Analyst, Intern), live 06:27:33 | approved, narrowed | **APPROVE** | git commit `7f396f4`; [state/approvals.jsonl](../state/approvals.jsonl), which says: "2026-12-21T06:27:34+05:30" |
+| 3 | 06:27:34 approval, judged on the constructed copy | a copy with one closed job added (controlled failure) | none | **REFUSE**: fingerprint changed, job closed | [out/failure/gate_on_constructed.json](../out/failure/gate_on_constructed.json), which says: "the shortlist changed: fingerprint does not match the approved one" |
+| 4 | after recovery | the recovered 1-posting shortlist | none: the old approval is **not reused** | fresh approval required | [out/failure/recovered_gate.json](../out/failure/recovered_gate.json), which says: "\"fresh_approval_required\": true" |
+| 5 | 06:31:30 | 1 posting, live 06:31:29 | **fresh** approval | **APPROVE** | [out/dec21/gate_decision_narrowed.json](../out/dec21/gate_decision_narrowed.json), which says: "2026-12-21T06:31:30+05:30" and "\"decision\": \"APPROVE\"" |
+
+- **The tests use my answers:** [tests/test_gate.py](../tests/test_gate.py) (JS5, 14 scenarios), which says: "tested against MY expected answers", and my 5 failure cases, [tests/test_failure_cases.py](../tests/test_failure_cases.py), which says: "my 5 deliberate failure cases". Results in [logs/final_tests.txt](../logs/final_tests.txt), which says: "OK" and "10 of 10 wrong versions caught".
+
+
+===== packet/07-evidence.md =====
+# 07 · Evidence: exact commands and observed results
+*Written by Claude Code from the files it links (facts only). Every link names a phrase its target must contain; `python3 tools/check_links.py` opens each target and confirms it. Times are IST on 2026-12-21. "Who ran it" comes from the session and the commit messages.*
+
+## A. Live runs (real network, public endpoints, GET only)
+| Command | Who ran it | Observed | Saved in |
+|---|---|---|---|
+| `python3 -m js4.run --run dec21 --no-claude` (06:20, first try) | Claude Code | **crashed at S3**: `logs/` missing in the new folder | [logs/BUG_logs_dir_dec21.txt](../logs/BUG_logs_dir_dec21.txt), which says: "Fresh-copy bug found" |
+| same, after the fix (06:21) | Claude Code | 5/5 boards ok; 120 new, 1,599 still listed, 407 missing; 35 gone by HTTP 404; memory v4 → v5; then **crashed at S11** (memory versions not copied) | [out/dec21/digest.json](../out/dec21/digest.json), which says: "\"gone_confirmed\": 35"; [logs/BUG_logs_dir_dec21.txt](../logs/BUG_logs_dir_dec21.txt), which says: "Second fresh-copy bug" |
+| `python3 tools/recount_files.py dec21` | Claude Code | recount from saved files: 0 mismatches; a planted digest (`new: 99`) caught | [out/dec21/digest_check_v13.json](../out/dec21/digest_check_v13.json), which says: "mismatches" |
+| `python3 -m js5.approve --run dec21 --approver Anisha` | **Anisha** | 4 postings, all live; my approval → gate **REFUSE** | [out/dec21/gate_decision.json](../out/dec21/gate_decision.json), which says: "\"decision\": \"REFUSE\"" |
+| `... --only greenhouse:stripe:8194291` (06:27, then fresh at 06:31) | **Anisha** | gate **APPROVE** both times | [out/dec21/gate_decision_narrowed.json](../out/dec21/gate_decision_narrowed.json), which says: "\"decision\": \"APPROVE\"" |
+
+## B. Fixture and saved-file output (no network)
+| Command | Who ran it | Observed | Saved in |
+|---|---|---|---|
+| `python3 -m js5.evaluate --run dec13 --set dev` | Claude Code | dev set: agree 17/20; agent kept 2 I must skip | [out/eval/dev/result.md](../out/eval/dev/result.md), which says: "**Agreement:** 17/20" |
+| `python3 -m js5.evaluate --run dec21 --set heldout` | **Anisha** | held-out set: agree 10/12; agent kept 1 I must skip, skipped 1 I would keep | [out/eval/heldout/result.md](../out/eval/heldout/result.md), which says: "**Agreement:** 10/12" |
+| `python3 -m unittest discover -s tests -t .` and `python3 tools/run_wrong_versions.py` | Claude Code | 23 tests OK (14 gate, 4 claim check, 5 my failure cases); 10/10 wrong gate versions caught | [logs/final_tests.txt](../logs/final_tests.txt), which says: "Ran 23 tests" |
+| `python3 tools/final_trigger.py` (constructed) | **Anisha** | checker: 1 CONTRADICTED; gate on the changed copy: REFUSE | [out/failure/claims/graph.md](../out/failure/claims/graph.md), which says: "CONTRADICTED"; [out/failure/gate_on_constructed.json](../out/failure/gate_on_constructed.json), which says: "\"decision\": \"REFUSE\"" |
+| `python3 tools/final_recover.py` | **Anisha** | checker: 1 SUPPORTED, 0 contradicted; old approval not reused | [out/failure/recovered_claims/graph.md](../out/failure/recovered_claims/graph.md), which says: "SUPPORTED"; [out/failure/recovered_gate.json](../out/failure/recovered_gate.json), which says: "fresh_approval_required" |
+
+## C. Model output
+- **No Claude call was made in any final-project agent run** (`--no-claude`). The only model output is the review (see the audit note).
+
+## D. Code inspection (what the code says, not what it did)
+- The policy refuses anything but GET on 2 hosts: [js4/policy.py](../js4/policy.py), which says: "only GET (read-only) is allowed".
+- The claim checker imports nothing from the report writer: [js5/claimcheck.py](../js5/claimcheck.py), which says: "separate code from js5/report.py".
+
+## E. Human observation
+- My blind labels: [eval/heldout/candidates.md](../eval/heldout/candidates.md), which says: "Customer Success Operations Analyst"; frozen in [eval/heldout/candidates.frozen.sha256](../eval/heldout/candidates.frozen.sha256), which says: "candidates.md".
+
+## What this sample can and cannot show (facts)
+- 20 dev + 12 held-out postings out of about 1,700 listed. Of the 12 held-out, 1 was a filter keep (the rule asked for up to 4; only 1 existed outside the dev set). The held-out set shows **where the filter fails**; it is too small to estimate an error rate.
+
+
+===== packet/08-artifact.md =====
+# 08 · Artifact: the working system and how to run it
+*Written by Claude Code (facts only). Every link names a phrase its target must contain; `python3 tools/check_links.py` opens each target and confirms it.*
+
+- **Language and toolchain:** Python 3 standard library only (run with 3.14.7 on macOS); `git`; `shasum`. Nothing to install. The `claude` CLI is used only for the review.
+- **Exact commands:** in the [README](../README.md), which says: "Exact commands".
+
+## Where each agentic part lives
+| Part | Where, and what the file says |
+|---|---|
+| **Loop** (observe → decide → act → record → stop), steps S1–S11 | [js4/run.py](../js4/run.py), which says: "One run of the agent, in PLAN v1.3 order" |
+| **Exits** the loop was designed with | [js4/run.py](../js4/run.py), which says: "no board ok: STOP, memory not written" and "edge violated: STOP before S5, memory not written" and "second StaleWrite: pending delta saved, STOP" |
+| **Budget** (requests, live checks, Claude calls and dollars per run) | [budgets.json](../budgets.json), which says: "board_list_requests_per_run" |
+| **Tools** (board list, one-posting GET, filter, memory, Claude), with the **permission policy in code** | [js4/policy.py](../js4/policy.py), which says: "Permission policy, enforced in code" |
+| **Memory / state** (versioned; a stale write is refused) | [js4/memory.py](../js4/memory.py), which says: "StaleWrite" |
+| **Stop condition not decided by a model**: the loop ends after its fixed steps or at an exit above; liveness and counts come from code (S11 recount from saved files) | [js4/run.py](../js4/run.py), which says: "the digest is computed by code from the trace" |
+| **Human gate** bound to what I saw (fingerprint), with expiry, live-check age, must-skip list, attention budget | [js5/gate.py](../js5/gate.py), which says: "def fingerprint(proposal)" |
+| **Independent check** of the report | [js5/claimcheck.py](../js5/claimcheck.py), which says: "it imports nothing from it" |
+
+## What does not run from a fresh clone, and why
+- The raw board responses (`data/*/raw/`, about 20 MB) are not committed (`.gitignore`). Everything after collection runs on the committed corpus files, which hold the postings; a new live run needs network access and changes memory.
+- `js5.approve` makes live GETs and checks the macOS login: on another person's machine it **refuses** ("APPROVAL REFUSED"), which is the intended behaviour.
+
+
+===== logs/final_tests.txt =====
+$ python3 -m unittest discover -s tests -t . -v   (2026-12-21 06:32 IST, run by Claude Code)
+test_3_record_older_than_2_hours_CONTRADICTED (tests.test_claimcheck.TestLiveClaimAgeAndTime.test_3_record_older_than_2_hours_CONTRADICTED) ... ok
+test_4_claim_with_a_different_time_CONTRADICTED (tests.test_claimcheck.TestLiveClaimAgeAndTime.test_4_claim_with_a_different_time_CONTRADICTED) ... ok
+test_4_claim_without_a_time_CONTRADICTED (tests.test_claimcheck.TestLiveClaimAgeAndTime.test_4_claim_without_a_time_CONTRADICTED) ... ok
+test_fresh_record_with_its_time_SUPPORTED (tests.test_claimcheck.TestLiveClaimAgeAndTime.test_fresh_record_with_its_time_SUPPORTED) ... ok
+test_case1_closed_job_404_REFUSE (tests.test_failure_cases.MyFailureCases.test_case1_closed_job_404_REFUSE) ... ok
+test_case2_network_error_DEFER (tests.test_failure_cases.MyFailureCases.test_case2_network_error_DEFER) ... ok
+test_case3_approval_25h_old_REFUSE (tests.test_failure_cases.MyFailureCases.test_case3_approval_25h_old_REFUSE) ... ok
+test_case4_changed_location_or_requirement_REFUSE (tests.test_failure_cases.MyFailureCases.test_case4_changed_location_or_requirement_REFUSE) ... ok
+test_case5_report_says_live_but_record_404_CONTRADICTED (tests.test_failure_cases.MyFailureCases.test_case5_report_says_live_but_record_404_CONTRADICTED) ... ok
+test_each_field_in_my_list_changes_the_fingerprint (tests.test_gate.TestFingerprint.test_each_field_in_my_list_changes_the_fingerprint) ... ok
+test_whitespace_does_not (tests.test_gate.TestFingerprint.test_whitespace_does_not) ... ok
+test_10_work_authorization_ESCALATE (tests.test_gate.TestMyScenarios.test_10_work_authorization_ESCALATE) ... ok
+test_11_eight_postings_6_to_8_DEFER (tests.test_gate.TestMyScenarios.test_11_eight_postings_6_to_8_DEFER) ... ok
+test_1_all_rules_met_APPROVE (tests.test_gate.TestMyScenarios.test_1_all_rules_met_APPROVE) ... ok
+test_2_approved_by_claude_REFUSE (tests.test_gate.TestMyScenarios.test_2_approved_by_claude_REFUSE) ... ok
+test_3_approved_25h_ago_REFUSE (tests.test_gate.TestMyScenarios.test_3_approved_25h_ago_REFUSE) ... ok
+test_4_location_changed_REFUSE (tests.test_gate.TestMyScenarios.test_4_location_changed_REFUSE) ... ok
+test_5_only_whitespace_changed_APPROVE (tests.test_gate.TestMyScenarios.test_5_only_whitespace_changed_APPROVE) ... ok
+test_6_posting_404_REFUSE (tests.test_gate.TestMyScenarios.test_6_posting_404_REFUSE) ... ok
+test_7_network_error_DEFER (tests.test_gate.TestMyScenarios.test_7_network_error_DEFER) ... ok
+test_8_live_check_3h_old_DEFER (tests.test_gate.TestMyScenarios.test_8_live_check_3h_old_DEFER) ... ok
+test_9_must_skip_on_shortlist_REFUSE (tests.test_gate.TestMyScenarios.test_9_must_skip_on_shortlist_REFUSE) ... ok
+test_12_eeo_citizenship_APPROVE (tests.test_gate_regression.TestEqualOpportunityIsNotWorkAuth.test_12_eeo_citizenship_APPROVE) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.004s
+
+OK
+
+$ python3 tools/run_wrong_versions.py
+queue beyond 5 auto-approved     1 of 14 tests fail -> CAUGHT  test_11_eight_postings_6_to_8_DEFER
+
+10 of 10 wrong versions caught

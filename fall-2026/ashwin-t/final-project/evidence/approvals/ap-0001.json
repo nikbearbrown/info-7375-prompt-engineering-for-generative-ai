@@ -1,0 +1,10 @@
+{
+  "approval_id": "ap-0001",
+  "proposal_id": "pr-0001",
+  "fingerprint": "1840cf232a7c30863acc20d3c03c0eafaf4c961589695a28832c8db414e21dfa",
+  "approver": "Reviewer-01",
+  "statement": "I approve reverting dp-0002 as a temporary mitigation within the sandbox. Reducing the TTL from 3600 seconds to 60 seconds limits how long stale prices can be served. The price discrepancy in ev-0057 supports intervention, but the underlying cache invalidation issue still requires investigation.",
+  "approved_at": "2026-12-17T17:10:24Z",
+  "window_expires_at": "2026-12-17T17:40:24Z",
+  "run_id": "dev-stale-cache-01-live-06"
+}

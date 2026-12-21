@@ -1,0 +1,18 @@
+{
+  "proposal_id": "pr-0001",
+  "run_id": "dev-gc-pause-01-a1",
+  "diagnosis": "The recent deploy to the API service might have introduced a memory issue leading to increased GC pauses.",
+  "claims": [
+    "cl-001",
+    "cl-002"
+  ],
+  "action": {
+    "name": "revert_deploy",
+    "target": "dp-0001",
+    "params": {}
+  },
+  "evidence_version": "61989671760cf66e495481cfb7a1764314cbaa04f17134ee8638d90d76f0815f",
+  "world_version": "ff214b269a89cc6eb4559091d7f72c5428bb9e0d4cb15af4bd711c1bb20409be",
+  "fingerprint": "78e1599c5ae78bf47612e73b0d25603c0e4d5218e332782033ff03ebcf272a64",
+  "built_at": "2026-12-17T15:57:45Z"
+}

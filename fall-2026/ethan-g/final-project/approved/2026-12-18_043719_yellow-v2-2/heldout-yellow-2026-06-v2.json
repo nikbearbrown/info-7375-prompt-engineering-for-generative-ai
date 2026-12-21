@@ -1,0 +1,91 @@
+{
+ "checks": "checks.py",
+ "checks_sha256": "01d00034cccb6d6ba4ba8de0ca0dcd22b59a34300f540e1fc6da0fb628b160b8",
+ "planted": "planted",
+ "seed": 3006,
+ "plantings": [
+  {
+   "id": "negative_fare",
+   "op": "negative_value",
+   "columns": [
+    "fare_amount"
+   ],
+   "planted": 25,
+   "caught": 25,
+   "verdict": "CAUGHT",
+   "error": null
+  },
+  {
+   "id": "dropoff_before_pickup",
+   "op": "order_violation",
+   "columns": [
+    "tpep_pickup_datetime",
+    "tpep_dropoff_datetime"
+   ],
+   "planted": 25,
+   "caught": 25,
+   "verdict": "CAUGHT",
+   "error": null
+  },
+  {
+   "id": "missing_value",
+   "op": "missing_value",
+   "columns": [
+    "trip_distance"
+   ],
+   "planted": 25,
+   "caught": 25,
+   "verdict": "CAUGHT",
+   "error": null
+  },
+  {
+   "id": "duplicate_rows",
+   "op": "duplicate_rows",
+   "columns": [],
+   "planted": 25,
+   "caught": 25,
+   "verdict": "CAUGHT",
+   "error": null
+  },
+  {
+   "id": "wrong_type",
+   "op": "wrong_type",
+   "columns": [
+    "fare_amount"
+   ],
+   "planted": 1,
+   "caught": 1,
+   "verdict": "CAUGHT",
+   "error": null
+  }
+ ],
+ "clean": {
+  "flagged_rows": 0,
+  "column_failures": [],
+  "crashed_checks": [],
+  "error": null,
+  "pass": true
+ },
+ "caught": 5,
+ "total": 5,
+ "all_caught": true,
+ "scored": "2026-12-18T04:47:22-05:00",
+ "set": {
+  "name": "yellow-2026-06-v2",
+  "sha256": {
+   "clean.parquet": "f628d4957c27b993c3bd2b2e7860c502e245f11bc3d4a796a3e35026602c8eb3",
+   "planted/answer_key.json": "0bc61ac48dd3970c4422fd37436c6c2d03704ca243fd0bd005e764c85f48a922",
+   "planted/dropoff_before_pickup.parquet": "e97321f226ef6f9ab75674478543769586ce41831873cab902e91e0ed4eaa2b4",
+   "planted/duplicate_rows.parquet": "b874cacce8d2d47341bc0d1dc19df47308da5f4ab6c47775850e26663661e16a",
+   "planted/missing_value.parquet": "6440eead0e254459d24d77fcf7f21a8c5049fd888aec2c57e0abd95a73f8bff4",
+   "planted/negative_fare.parquet": "db3e156f7db5a81053bd7f54862df17a85e2dfa2e6953a564b27b8a401e50b0b",
+   "planted/wrong_type.parquet": "5e410137e9a37f74f370830bef85dcfcfb7593c072c6aa252f6a3f052b17488f"
+  }
+ },
+ "approval": {
+  "run_id": "2026-12-18_043719_yellow-v2-2",
+  "time": "2026-12-18T04:41:52-05:00",
+  "view_sha256": "8afa65c5426315cdb8f4f65c5492f748f322b3d925cdb871f0da74ec1ebce997",
+  "checks_sha256": "01d00034cccb6d6ba4ba8de0ca0dcd22b59a34300f540e1fc6da0fb628b160b8"
+ }
+}

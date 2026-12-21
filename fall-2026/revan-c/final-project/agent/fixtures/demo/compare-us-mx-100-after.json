@@ -1,0 +1,37 @@
+{
+  "_fixture": "SEEDED DEMO: synthetic /v1/compare response after the price change. Not real data.",
+  "checked_at": "2026-12-19T13:00:00Z",
+  "corridor": "US-MX",
+  "amount": "100",
+  "stale_after_hours": 2,
+  "reference_window_hours": 2,
+  "results": [
+    {
+      "rank": 1,
+      "quote_id": 900001,
+      "effective_rate": "19.8",
+      "implied_cost_pct": "0.5",
+      "implied_cost": "0.5",
+      "flags": [],
+      "quote": {
+        "id": 900001,
+        "provider": "wise",
+        "provider_name": "Wise",
+        "corridor": "US-MX",
+        "receive_currency": "MXN",
+        "recipient_amount": "1995.50000000",
+        "quality_status": "ok",
+        "stale": false,
+        "pay_out": {
+          "code": "BANK_TRANSFER",
+          "category": "bank_deposit"
+        },
+        "observed_at": "2026-12-19T13:00:00Z"
+      }
+    }
+  ],
+  "excluded": [],
+  "notes": [
+    "SEEDED DEMO fixture. Not real data."
+  ]
+}

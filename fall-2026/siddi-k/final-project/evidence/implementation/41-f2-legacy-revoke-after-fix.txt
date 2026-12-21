@@ -1,0 +1,16 @@
+# Follow-up to review finding 2 AFTER the fix, then the whole suite
+# at: 2026-12-20 06:47:06 EST ; commit 3d8f2a7c plus the uncommitted fix ; command: python -m unittest discover -s tests -p "test_review_f2_legacy_revoke.py" -v
+test_a_revoke_of_a_different_proposal_still_does_not_apply (test_review_f2_legacy_revoke.ARevokeMadeUnderTheEightFieldFingerprintStillCounts.test_a_revoke_of_a_different_proposal_still_does_not_apply) ... ok
+test_a_signed_eight_field_revoke_is_still_permanent (test_review_f2_legacy_revoke.ARevokeMadeUnderTheEightFieldFingerprintStillCounts.test_a_signed_eight_field_revoke_is_still_permanent) ... ok
+test_an_unsigned_eight_field_hold_still_holds (test_review_f2_legacy_revoke.ARevokeMadeUnderTheEightFieldFingerprintStillCounts.test_an_unsigned_eight_field_hold_still_holds) ... ok
+test_the_checker_agrees (test_review_f2_legacy_revoke.ARevokeMadeUnderTheEightFieldFingerprintStillCounts.test_the_checker_agrees) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 2.716s
+
+OK
+exit: 0
+
+# whole suite: python -m unittest discover -s tests
+Ran 186 tests in 41.843s
+OK

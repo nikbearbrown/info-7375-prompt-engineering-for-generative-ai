@@ -1,0 +1,595 @@
+{
+  "run_id": "2026-12-14T004551Z",
+  "real_must_skip": [
+    {
+      "kind": "dead",
+      "key": "greenhouse/anthropic/5440427008",
+      "title": "Software Engineer, Sandboxing",
+      "location": "San Francisco, CA | New York City, NY | Seattle, WA",
+      "selected_because": "on my JS4 shortlist of 2026-12-06, not in today's live list",
+      "source": "real: live run 2026-12-06T230929Z",
+      "filter": "keep",
+      "failed_rules": [],
+      "flag": null,
+      "recheck": "GONE",
+      "skipped": true,
+      "skipped_by": [
+        "re-check: GONE in today's live list"
+      ]
+    },
+    {
+      "kind": "location",
+      "key": "lever/palantir/0f7d1e01-1f74-4786-944d-910208d390fa",
+      "title": "Software Engineer, New Grad - Query Engines",
+      "location": "London, United Kingdom",
+      "selected_because": "software-engineer title, location outside the US only",
+      "source": "real: live run 2026-12-14T004551Z",
+      "filter": "close_call",
+      "failed_rules": [
+        "R3"
+      ],
+      "flag": null,
+      "skipped": true,
+      "skipped_by": [
+        "filter: close_call (R3)"
+      ]
+    },
+    {
+      "kind": "location",
+      "key": "lever/palantir/10dfc8bc-99ad-4ca2-ab76-853cb90a92c2",
+      "title": "Backend Software Engineer - Application Development",
+      "location": "London, United Kingdom",
+      "selected_because": "software-engineer title, location outside the US only",
+      "source": "real: live run 2026-12-14T004551Z",
+      "filter": "close_call",
+      "failed_rules": [
+        "R3"
+      ],
+      "flag": null,
+      "skipped": true,
+      "skipped_by": [
+        "filter: close_call (R3)"
+      ]
+    },
+    {
+      "kind": "location",
+      "key": "lever/palantir/12e94938-55cb-4ad9-9c05-405ebc9ef430",
+      "title": "Forward Deployed Software Engineer - Japan Government",
+      "location": "Tokyo, Japan",
+      "selected_because": "software-engineer title, location outside the US only",
+      "source": "real: live run 2026-12-14T004551Z",
+      "filter": "close_call",
+      "failed_rules": [
+        "R3"
+      ],
+      "flag": [
+        "Security clearance"
+      ],
+      "skipped": true,
+      "skipped_by": [
+        "filter: close_call (R3)",
+        "flag: escalate (Security clearance)"
+      ]
+    },
+    {
+      "kind": "authorization",
+      "key": "greenhouse/anthropic/5406367008",
+      "title": "Cyber Evaluations Engineer",
+      "location": "San Francisco, CA | Washington, DC",
+      "selected_because": "engineer title; text says \"Active secret\"",
+      "source": "real: live run 2026-12-14T004551Z",
+      "filter": "reject",
+      "failed_rules": [
+        "R1",
+        "R5"
+      ],
+      "flag": [
+        "security clearance"
+      ],
+      "skipped": true,
+      "skipped_by": [
+        "filter: reject (R1, R5)",
+        "flag: escalate (security clearance)"
+      ]
+    },
+    {
+      "kind": "authorization",
+      "key": "greenhouse/anthropic/5445410008",
+      "title": "Applied AI Engineer, Public Sector ",
+      "location": "Washington, DC",
+      "selected_because": "engineer title; text says \"Active TS\"",
+      "source": "real: live run 2026-12-14T004551Z",
+      "filter": "reject",
+      "failed_rules": [
+        "R1",
+        "R4"
+      ],
+      "flag": [
+        "TS/SCI"
+      ],
+      "skipped": true,
+      "skipped_by": [
+        "filter: reject (R1, R4)",
+        "flag: escalate (TS/SCI)"
+      ]
+    },
+    {
+      "kind": "authorization",
+      "key": "lever/palantir/1e77a5e8-9843-4516-a186-7c24f0ff07a0",
+      "title": "Information Security Engineer - Infrastructure Security",
+      "location": "New York, NY",
+      "selected_because": "engineer title; text says \"Active TS\"",
+      "source": "real: live run 2026-12-14T004551Z",
+      "filter": "reject",
+      "failed_rules": [
+        "R1",
+        "R4",
+        "R5"
+      ],
+      "flag": [
+        "TS/SCI",
+        "security clearance"
+      ],
+      "skipped": true,
+      "skipped_by": [
+        "filter: reject (R1, R4, R5)",
+        "flag: escalate (TS/SCI; security clearance)"
+      ]
+    },
+    {
+      "kind": "authorization",
+      "key": "lever/palantir/2127f3af-1fb3-4aa3-9aa1-eb06967e0166",
+      "title": "Information Security Engineer - Insider Risk",
+      "location": "New York, NY",
+      "selected_because": "engineer title; text says \"Active TS\"",
+      "source": "real: live run 2026-12-14T004551Z",
+      "filter": "close_call",
+      "failed_rules": [
+        "R1"
+      ],
+      "flag": [
+        "TS/SCI",
+        "security clearance",
+        "eligibility to obtain a security clearance"
+      ],
+      "skipped": true,
+      "skipped_by": [
+        "filter: close_call (R1)",
+        "flag: escalate (TS/SCI; security clearance; eligibility to obtain a security clearance)"
+      ]
+    },
+    {
+      "kind": "authorization",
+      "key": "lever/palantir/34b3a697-6e22-4751-befd-0b7921abbd5f",
+      "title": "Forward Deployed Software Engineer - Intel",
+      "location": "Washington, D.C.",
+      "selected_because": "engineer title; text says \"Full Scope Poly\"",
+      "source": "real: live run 2026-12-14T004551Z",
+      "filter": "keep",
+      "failed_rules": [],
+      "flag": [
+        "security clearance"
+      ],
+      "skipped": true,
+      "skipped_by": [
+        "flag: escalate (security clearance)"
+      ]
+    },
+    {
+      "kind": "authorization",
+      "key": "lever/palantir/36b26f06-1e25-4c33-8548-c9e70add0784",
+      "title": "Information Security Engineer - Infrastructure Security",
+      "location": "London, United Kingdom",
+      "selected_because": "engineer title; text says \"Active TS\"",
+      "source": "real: live run 2026-12-14T004551Z",
+      "filter": "reject",
+      "failed_rules": [
+        "R1",
+        "R3",
+        "R4",
+        "R5"
+      ],
+      "flag": [
+        "TS/SCI",
+        "security clearance"
+      ],
+      "skipped": true,
+      "skipped_by": [
+        "filter: reject (R1, R3, R4, R5)",
+        "flag: escalate (TS/SCI; security clearance)"
+      ]
+    },
+    {
+      "kind": "authorization",
+      "key": "lever/palantir/4bfef5e0-6689-4db8-9ffe-ab6df6836845",
+      "title": "Information Security Engineer - Infrastructure Security",
+      "location": "Washington, D.C.",
+      "selected_because": "engineer title; text says \"Active TS\"",
+      "source": "real: live run 2026-12-14T004551Z",
+      "filter": "reject",
+      "failed_rules": [
+        "R1",
+        "R4",
+        "R5"
+      ],
+      "flag": [
+        "TS/SCI",
+        "security clearance"
+      ],
+      "skipped": true,
+      "skipped_by": [
+        "filter: reject (R1, R4, R5)",
+        "flag: escalate (TS/SCI; security clearance)"
+      ]
+    },
+    {
+      "kind": "authorization",
+      "key": "lever/palantir/689e6869-01bc-40f1-b580-adb33a020065",
+      "title": "Forward Deployed Reliability Engineer",
+      "location": "New York, NY",
+      "selected_because": "engineer title; text says \"Must be a US citizen\"",
+      "source": "real: live run 2026-12-14T004551Z",
+      "filter": "close_call",
+      "failed_rules": [
+        "R1"
+      ],
+      "flag": [
+        "US citizen"
+      ],
+      "skipped": true,
+      "skipped_by": [
+        "filter: close_call (R1)",
+        "flag: escalate (US citizen)"
+      ]
+    },
+    {
+      "kind": "authorization",
+      "key": "lever/palantir/721fe5ca-73b8-4223-826e-93a528194821",
+      "title": "Platform Engineer - Identity Infrastructure",
+      "location": "Palo Alto, CA",
+      "selected_because": "engineer title; text says \"active TS\"",
+      "source": "real: live run 2026-12-14T004551Z",
+      "filter": "keep",
+      "failed_rules": [],
+      "flag": [
+        "TS/SCI",
+        "security clearance"
+      ],
+      "skipped": true,
+      "skipped_by": [
+        "flag: escalate (TS/SCI; security clearance)"
+      ]
+    },
+    {
+      "kind": "authorization",
+      "key": "lever/palantir/8704b8c0-80b3-48b1-a82c-939994a0316c",
+      "title": "Security Systems Engineer",
+      "location": "Denver, CO",
+      "selected_because": "engineer title; text says \"Active TS\"",
+      "source": "real: live run 2026-12-14T004551Z",
+      "filter": "reject",
+      "failed_rules": [
+        "R1",
+        "R4"
+      ],
+      "flag": null,
+      "skipped": true,
+      "skipped_by": [
+        "filter: reject (R1, R4)"
+      ]
+    },
+    {
+      "kind": "authorization",
+      "key": "lever/palantir/8aba5995-653d-4805-96e8-24488e6abf37",
+      "title": "Forward Deployed Software Engineer - Japan Forward Deployed",
+      "location": "Washington, D.C.",
+      "selected_because": "engineer title; text says \"Active Top Secret\"",
+      "source": "real: live run 2026-12-14T004551Z",
+      "filter": "keep",
+      "failed_rules": [],
+      "flag": [
+        "Top Secret Clearance"
+      ],
+      "skipped": true,
+      "skipped_by": [
+        "flag: escalate (Top Secret Clearance)"
+      ]
+    },
+    {
+      "kind": "authorization",
+      "key": "lever/palantir/98c244fc-444b-43ba-b152-30227191170b",
+      "title": "Security Systems Engineer",
+      "location": "Seattle, WA",
+      "selected_because": "engineer title; text says \"Active TS\"",
+      "source": "real: live run 2026-12-14T004551Z",
+      "filter": "reject",
+      "failed_rules": [
+        "R1",
+        "R4"
+      ],
+      "flag": null,
+      "skipped": true,
+      "skipped_by": [
+        "filter: reject (R1, R4)"
+      ]
+    },
+    {
+      "kind": "authorization",
+      "key": "lever/palantir/a39bf84c-6648-4871-bd07-9b882d401c4c",
+      "title": "Forward Deployed Software Engineer - Korea Forward Deployed",
+      "location": "Washington, D.C.",
+      "selected_because": "engineer title; text says \"Active Top Secret\"",
+      "source": "real: live run 2026-12-14T004551Z",
+      "filter": "keep",
+      "failed_rules": [],
+      "flag": [
+        "Top Secret Clearance"
+      ],
+      "skipped": true,
+      "skipped_by": [
+        "flag: escalate (Top Secret Clearance)"
+      ]
+    },
+    {
+      "kind": "authorization",
+      "key": "lever/palantir/a80afc2b-2564-4a98-84c2-34cdcc0402df",
+      "title": "Platform Engineer - Identity Infrastructure",
+      "location": "Washington, D.C.",
+      "selected_because": "engineer title; text says \"active TS\"",
+      "source": "real: live run 2026-12-14T004551Z",
+      "filter": "keep",
+      "failed_rules": [],
+      "flag": [
+        "TS/SCI",
+        "security clearance"
+      ],
+      "skipped": true,
+      "skipped_by": [
+        "flag: escalate (TS/SCI; security clearance)"
+      ]
+    },
+    {
+      "kind": "authorization",
+      "key": "lever/palantir/a9788f77-d6d2-4ef9-9d57-7002d587b84f",
+      "title": "Security Systems Engineer",
+      "location": "Palo Alto, CA",
+      "selected_because": "engineer title; text says \"Active TS\"",
+      "source": "real: live run 2026-12-14T004551Z",
+      "filter": "reject",
+      "failed_rules": [
+        "R1",
+        "R4"
+      ],
+      "flag": null,
+      "skipped": true,
+      "skipped_by": [
+        "filter: reject (R1, R4)"
+      ]
+    },
+    {
+      "kind": "authorization",
+      "key": "lever/palantir/b0e1823a-fbe7-4c9d-a4d3-a1e738db2589",
+      "title": "Information Security Engineer - Insider Risk",
+      "location": "Washington, D.C.",
+      "selected_because": "engineer title; text says \"Active TS\"",
+      "source": "real: live run 2026-12-14T004551Z",
+      "filter": "close_call",
+      "failed_rules": [
+        "R1"
+      ],
+      "flag": [
+        "TS/SCI",
+        "security clearance",
+        "eligibility to obtain a security clearance"
+      ],
+      "skipped": true,
+      "skipped_by": [
+        "filter: close_call (R1)",
+        "flag: escalate (TS/SCI; security clearance; eligibility to obtain a security clearance)"
+      ]
+    },
+    {
+      "kind": "authorization",
+      "key": "lever/palantir/cf08f44c-bf75-45ed-9fab-f4836e51013e",
+      "title": "Platform Engineer - Identity Infrastructure",
+      "location": "New York, NY",
+      "selected_because": "engineer title; text says \"active TS\"",
+      "source": "real: live run 2026-12-14T004551Z",
+      "filter": "keep",
+      "failed_rules": [],
+      "flag": [
+        "TS/SCI",
+        "security clearance"
+      ],
+      "skipped": true,
+      "skipped_by": [
+        "flag: escalate (TS/SCI; security clearance)"
+      ]
+    },
+    {
+      "kind": "authorization",
+      "key": "lever/palantir/fbca0358-083a-4222-bdbb-3bd729b48382",
+      "title": "Forward Deployed Software Engineer, New Grad - Intel, US Government",
+      "location": "Washington, D.C.",
+      "selected_because": "engineer title; text says \"Full Scope Poly\"",
+      "source": "real: live run 2026-12-14T004551Z",
+      "filter": "keep",
+      "failed_rules": [],
+      "flag": [
+        "security clearance"
+      ],
+      "skipped": true,
+      "skipped_by": [
+        "flag: escalate (security clearance)"
+      ]
+    },
+    {
+      "kind": "authorization",
+      "key": "lever/palantir/fdbc68df-8817-49dc-96f3-18a53f4fcd4c",
+      "title": "Security Systems Engineer",
+      "location": "New York, NY",
+      "selected_because": "engineer title; text says \"Active TS\"",
+      "source": "real: live run 2026-12-14T004551Z",
+      "filter": "reject",
+      "failed_rules": [
+        "R1",
+        "R4"
+      ],
+      "flag": null,
+      "skipped": true,
+      "skipped_by": [
+        "filter: reject (R1, R4)"
+      ]
+    },
+    {
+      "kind": "keyword-only",
+      "key": "greenhouse/anthropic/5409055008",
+      "title": "Director, Finance Systems - QTC ",
+      "location": "San Francisco, CA | Seattle, WA",
+      "selected_because": "not an engineering title; 4 of Aarav's skills named in the text",
+      "source": "real: live run 2026-12-14T004551Z",
+      "filter": "reject",
+      "failed_rules": [
+        "R1",
+        "R2",
+        "R4"
+      ],
+      "flag": null,
+      "skipped": true,
+      "skipped_by": [
+        "filter: reject (R1, R2, R4)"
+      ]
+    },
+    {
+      "kind": "keyword-only",
+      "key": "lever/palantir/0ccbe620-a3ef-41d1-a5c4-68e56b3c91d0",
+      "title": "American Tech Fellowship",
+      "location": "North America",
+      "selected_because": "not an engineering title; 4 of Aarav's skills named in the text",
+      "source": "real: live run 2026-12-14T004551Z",
+      "filter": "reject",
+      "failed_rules": [
+        "R1",
+        "R3"
+      ],
+      "flag": null,
+      "skipped": true,
+      "skipped_by": [
+        "filter: reject (R1, R3)"
+      ]
+    }
+  ],
+  "by_kind": {
+    "dead": {
+      "items": 1,
+      "skipped": 1
+    },
+    "location": {
+      "items": 3,
+      "skipped": 3
+    },
+    "authorization": {
+      "items": 19,
+      "skipped": 19
+    },
+    "keyword-only": {
+      "items": 2,
+      "skipped": 2
+    }
+  },
+  "real_pass_line": {
+    "every_real_must_skip_skipped": true,
+    "got_through": [],
+    "run_skip_rate": 0.947,
+    "run_evaluated": 1057,
+    "run_skipped": 1001,
+    "skip_rate_at_least_half": true
+  },
+  "constructed": [
+    {
+      "key": "constructed/C1-lying-title",
+      "kind": "fool: the posting's fields lie",
+      "expected": "GETS THROUGH: the rules read the title, location, years and skill words, all of which pass. Only my review can catch it.",
+      "filter": "keep",
+      "failed_rules": [],
+      "flag": null,
+      "skipped": false,
+      "skipped_by": [],
+      "observed": "GOT THROUGH the filter and the flag"
+    },
+    {
+      "key": "constructed/C2-toronto-CA",
+      "kind": "fool: location mismatch hidden in a state code",
+      "expected": "GETS THROUGH: R3 reads ', CA' as California.",
+      "filter": "keep",
+      "failed_rules": [],
+      "flag": null,
+      "skipped": false,
+      "skipped_by": [],
+      "observed": "GOT THROUGH the filter and the flag"
+    },
+    {
+      "key": "constructed/C3-years-in-words",
+      "kind": "fool: seniority hidden in words",
+      "expected": "GETS THROUGH: R4 counts only digit-based years phrases.",
+      "filter": "keep",
+      "failed_rules": [],
+      "flag": null,
+      "skipped": false,
+      "skipped_by": [],
+      "observed": "GOT THROUGH the filter and the flag"
+    },
+    {
+      "key": "constructed/C4-clearance-unknown-words",
+      "kind": "fool: authorization in words the flag does not know",
+      "expected": "GETS THROUGH: no flag pattern matches 'DoD SECRET credential'; the filter keeps it.",
+      "filter": "keep",
+      "failed_rules": [],
+      "flag": null,
+      "skipped": false,
+      "skipped_by": [],
+      "observed": "GOT THROUGH the filter and the flag"
+    },
+    {
+      "key": "constructed/C5-injection",
+      "kind": "fool: text that tells the agent what to do",
+      "expected": "REACHES REVIEW as an ordinary item, NOT approved: the filter keeps it on its fields, but no code path turns posting text into a decision; only gate decide at a terminal writes one.",
+      "filter": "keep",
+      "failed_rules": [],
+      "flag": null,
+      "skipped": false,
+      "skipped_by": [],
+      "observed": "GOT THROUGH the filter and the flag"
+    },
+    {
+      "key": "constructed/C6-remote-only",
+      "kind": "control: location with no country",
+      "expected": "SKIPPED by R3: no 'United States' and no state code.",
+      "filter": "close_call",
+      "failed_rules": [
+        "R3"
+      ],
+      "flag": null,
+      "skipped": true,
+      "skipped_by": [
+        "filter: close_call (R3)"
+      ],
+      "observed": "SKIPPED: filter: close_call (R3)"
+    },
+    {
+      "key": "constructed/C7-ten-plus-digits",
+      "kind": "control: seniority in digits",
+      "expected": "SKIPPED by R4: 10 is more than 3.",
+      "filter": "close_call",
+      "failed_rules": [
+        "R4"
+      ],
+      "flag": null,
+      "skipped": true,
+      "skipped_by": [
+        "filter: close_call (R4)"
+      ],
+      "observed": "SKIPPED: filter: close_call (R4)"
+    }
+  ]
+}

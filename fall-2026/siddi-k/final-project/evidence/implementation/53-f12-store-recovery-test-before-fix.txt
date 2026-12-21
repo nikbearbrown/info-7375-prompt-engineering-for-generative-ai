@@ -1,0 +1,45 @@
+# Review finding 12 tests, run BEFORE the fix (temporary folder; the real state/ and notes/ are not touched)
+# at: 2026-12-20 07:06:40 EST ; commit 38e7d525 plus this test ; command: python -m unittest discover -s tests -p "test_review_f12_store_recovery.py" -v
+test_a_different_write_stops_safely_with_a_reason (test_review_f12_store_recovery.AnInterruptedWriteIsRecoveredOnlyWhenIdentical.test_a_different_write_stops_safely_with_a_reason) ... ERROR
+test_a_recovery_is_logged (test_review_f12_store_recovery.AnInterruptedWriteIsRecoveredOnlyWhenIdentical.test_a_recovery_is_logged) ... ERROR
+test_an_ordinary_write_is_unchanged (test_review_f12_store_recovery.AnInterruptedWriteIsRecoveredOnlyWhenIdentical.test_an_ordinary_write_is_unchanged) ... ok
+test_the_crash_left_the_stuck_state (test_review_f12_store_recovery.AnInterruptedWriteIsRecoveredOnlyWhenIdentical.test_the_crash_left_the_stuck_state) ... ok
+test_the_same_write_again_completes_it_with_the_existing_snapshot (test_review_f12_store_recovery.AnInterruptedWriteIsRecoveredOnlyWhenIdentical.test_the_same_write_again_completes_it_with_the_existing_snapshot) ... ERROR
+
+======================================================================
+ERROR: test_a_different_write_stops_safely_with_a_reason (test_review_f12_store_recovery.AnInterruptedWriteIsRecoveredOnlyWhenIdentical.test_a_different_write_stops_safely_with_a_reason)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f12_store_recovery.py", line 62, in test_a_different_write_stops_safely_with_a_reason
+    with self.assertRaises(store.InterruptedWrite) as ctx:
+                           ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'js4.store' has no attribute 'InterruptedWrite'
+
+======================================================================
+ERROR: test_a_recovery_is_logged (test_review_f12_store_recovery.AnInterruptedWriteIsRecoveredOnlyWhenIdentical.test_a_recovery_is_logged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f12_store_recovery.py", line 55, in test_a_recovery_is_logged
+    self.s.write({"postings": {"a": 1, "b": 2}}, expected_version=1, writer="run-1-again")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\js4\store.py", line 73, in write
+    with open(frozen, "xb") as f:                       # "x": an accepted version is never overwritten
+         ~~~~^^^^^^^^^^^^^^
+FileExistsError: [Errno 17] File exists: 'C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpnviejc2x\\state\\versions\\memory\\v2.json'
+
+======================================================================
+ERROR: test_the_same_write_again_completes_it_with_the_existing_snapshot (test_review_f12_store_recovery.AnInterruptedWriteIsRecoveredOnlyWhenIdentical.test_the_same_write_again_completes_it_with_the_existing_snapshot)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f12_store_recovery.py", line 49, in test_the_same_write_again_completes_it_with_the_existing_snapshot
+    v = self.s.write({"postings": {"a": 1, "b": 2}}, expected_version=1, writer="run-1-again")
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\js4\store.py", line 73, in write
+    with open(frozen, "xb") as f:                       # "x": an accepted version is never overwritten
+         ~~~~^^^^^^^^^^^^^^
+FileExistsError: [Errno 17] File exists: 'C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpok5m22qk\\state\\versions\\memory\\v2.json'
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.253s
+
+FAILED (errors=3)
+exit: 1

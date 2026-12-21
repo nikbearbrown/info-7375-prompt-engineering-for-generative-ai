@@ -1,0 +1,24 @@
+{
+  "step": {
+    "id": 1,
+    "readme_line": 12,
+    "text": "python app.py",
+    "command": "python app.py",
+    "promised_output": null,
+    "independent": false
+  },
+  "status": "ran",
+  "verdict": {
+    "label": "fail"
+  },
+  "receipt": {
+    "command": "python app.py",
+    "readme_line": 12,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/work/app.py\", line 1, in <module>\n    from greetlib import greet\nModuleNotFoundError: No module named 'greetlib'\n",
+    "duration_s": 0.07,
+    "timed_out": false,
+    "output_truncated": false
+  }
+}

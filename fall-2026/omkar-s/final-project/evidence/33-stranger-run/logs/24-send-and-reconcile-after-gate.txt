@@ -1,0 +1,29 @@
+$ npm run -s gate -- send p-d01
+written to outbox/p-d01.json
+# exit 0
+$ npm run -s gate -- send p-d07
+REFUSED: no_approval
+# exit 4
+$ npm run -s gate -- send p-d18
+REFUSED: no_approval
+# exit 4
+$ npm run -s gate -- send p-d01
+REFUSED: duplicate
+# exit 4
+$ npm run -s reconcile -- --mailbox fixtures/dev
+reconciliation: consistent: OK · complete: YES (20/20)
+{
+  "ok": true,
+  "consistent": true,
+  "complete": true,
+  "neverProcessed": [],
+  "inboxCount": 20,
+  "accounted": 20,
+  "unaccounted": [],
+  "outboxWithoutApproval": [],
+  "sentWithoutOutbox": []
+}
+# exit 0
+$ ls outbox
+p-d01.json
+# exit 0

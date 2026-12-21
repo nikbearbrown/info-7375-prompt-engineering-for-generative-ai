@@ -1,0 +1,17 @@
+# D15 $15 cap: test changed first, run before the config change. 2026-12-20T09-31-07Z, Claude Code.
+test_project_config_sets_fifteen_dollars (tests.test_review_fixes.Caps)
+D15 section 8: '$15 per run. ... This corrects the $10 I wrote in my verdict on finding #12.' ... FAIL
+
+======================================================================
+FAIL: test_project_config_sets_fifteen_dollars (tests.test_review_fixes.Caps)
+D15 section 8: '$15 per run. ... This corrects the $10 I wrote in my verdict on finding #12.'
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_review_fixes.py", line 483, in test_project_config_sets_fifteen_dollars
+    self.assertEqual(cfg["max_usd"], 15)
+AssertionError: 10 != 15
+
+----------------------------------------------------------------------
+Ran 1 test in 0.003s
+
+FAILED (failures=1)

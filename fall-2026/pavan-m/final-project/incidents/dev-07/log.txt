@@ -1,0 +1,70 @@
+15:18:13.155 api: INFO POST /checkout 201 in 50 ms
+15:18:13.155 api: INFO POST /checkout 201 in 50 ms
+15:18:13.159 gateway: INFO POST /checkout -> 201
+15:18:13.161 gateway: INFO POST /checkout -> 201
+15:18:13.181 api: INFO GET /orders 200 in 1 ms
+15:18:13.181 api: INFO GET /orders 200 in 1 ms
+15:18:13.182 gateway: INFO GET /orders -> 200
+15:18:13.182 gateway: INFO GET /orders -> 200
+15:18:13.197 api: INFO GET /orders 200 in 0 ms
+15:18:13.197 api: INFO GET /orders 200 in 0 ms
+15:18:13.198 gateway: INFO GET /orders -> 200
+15:18:13.198 gateway: INFO GET /orders -> 200
+15:18:13.690 api: INFO GET /orders 200 in 0 ms
+15:18:13.694 gateway: INFO GET /orders -> 200
+15:18:14.698 api: ERROR GET /orders 503 after 1000 ms: no db connection available: couldn't get a connection after 1.00 sec
+15:18:14.699 api: ERROR GET /report 503 after 1001 ms: no db connection available: couldn't get a connection after 1.00 sec
+15:18:14.699 api: ERROR GET /report 503 after 1002 ms: no db connection available: couldn't get a connection after 1.00 sec
+15:18:14.699 api: ERROR GET /report 503 after 1001 ms: no db connection available: couldn't get a connection after 1.00 sec
+15:18:14.700 api: ERROR GET /report 503 after 1004 ms: no db connection available: couldn't get a connection after 1.00 sec
+15:18:14.703 gateway: WARNING upstream api returned 503 for GET /orders (attempt 1/3)
+15:18:14.704 gateway: WARNING upstream api returned 503 for GET /report (attempt 1/3)
+15:18:14.705 gateway: WARNING upstream api returned 503 for GET /report (attempt 1/3)
+15:18:14.709 gateway: WARNING upstream api returned 503 for GET /report (attempt 1/3)
+15:18:14.713 gateway: WARNING upstream api returned 503 for GET /report (attempt 1/3)
+15:18:14.714 api: ERROR GET /orders 503 after 1002 ms: no db connection available: couldn't get a connection after 1.00 sec
+15:18:14.715 gateway: WARNING upstream api returned 503 for GET /orders (attempt 1/3)
+15:18:15.194 api: INFO GET /report 200 in 1505 ms
+15:18:15.197 api: INFO GET /orders 200 in 478 ms
+15:18:15.200 gateway: INFO GET /report -> 200
+15:18:15.201 gateway: INFO GET /orders -> 200
+15:18:15.206 api: INFO GET /report 200 in 1510 ms
+15:18:15.208 gateway: INFO GET /report -> 200
+15:18:15.727 api: ERROR GET /report 503 after 1005 ms: no db connection available: couldn't get a connection after 1.00 sec
+15:18:15.727 api: ERROR GET /orders 503 after 1002 ms: no db connection available: couldn't get a connection after 1.00 sec
+15:18:15.727 api: ERROR GET /report 503 after 1004 ms: no db connection available: couldn't get a connection after 1.00 sec
+15:18:15.730 gateway: WARNING upstream api returned 503 for GET /report (attempt 2/3)
+15:18:15.730 gateway: WARNING upstream api returned 503 for GET /orders (attempt 2/3)
+15:18:15.731 gateway: WARNING upstream api returned 503 for GET /report (attempt 2/3)
+15:18:16.228 api: ERROR GET /orders 503 after 1005 ms: no db connection available: couldn't get a connection after 1.00 sec
+15:18:16.228 api: ERROR GET /orders 503 after 1001 ms: no db connection available: couldn't get a connection after 1.00 sec
+15:18:16.228 api: ERROR GET /orders 503 after 1001 ms: no db connection available: couldn't get a connection after 1.00 sec
+15:18:16.230 gateway: WARNING upstream api returned 503 for GET /orders (attempt 1/3)
+15:18:16.231 gateway: WARNING upstream api returned 503 for GET /orders (attempt 1/3)
+15:18:16.231 gateway: WARNING upstream api returned 503 for GET /orders (attempt 1/3)
+15:18:16.702 api: INFO GET /report 200 in 1982 ms
+15:18:16.703 gateway: INFO GET /report -> 200
+15:18:16.703 api: WARNING slow query: SELECT orders took 963 ms
+15:18:16.703 api: INFO GET /orders 200 in 963 ms
+15:18:16.704 gateway: INFO GET /orders -> 200
+15:18:16.709 api: INFO GET /report 200 in 1988 ms
+15:18:16.710 gateway: INFO GET /report -> 200
+15:18:17.238 api: ERROR GET /orders 503 after 1000 ms: no db connection available: couldn't get a connection after 1.00 sec
+15:18:17.239 api: ERROR GET /orders 503 after 1000 ms: no db connection available: couldn't get a connection after 1.00 sec
+15:18:17.239 api: ERROR GET /orders 503 after 1000 ms: no db connection available: couldn't get a connection after 1.00 sec
+15:18:17.239 gateway: WARNING upstream api returned 503 for GET /orders (attempt 2/3)
+15:18:17.240 gateway: WARNING upstream api returned 503 for GET /orders (attempt 2/3)
+15:18:17.240 gateway: WARNING upstream api returned 503 for GET /orders (attempt 2/3)
+15:18:18.212 api: INFO GET /report 200 in 2470 ms
+15:18:18.219 gateway: INFO GET /report -> 200
+15:18:18.219 gateway: INFO GET /report -> 200
+15:18:18.219 api: INFO GET /report 200 in 2473 ms
+15:18:18.223 api: WARNING slow query: SELECT orders took 976 ms
+15:18:18.223 api: INFO GET /orders 200 in 976 ms
+15:18:18.226 gateway: INFO GET /orders -> 200
+15:18:18.227 api: WARNING slow query: SELECT orders took 980 ms
+15:18:18.227 api: INFO GET /orders 200 in 980 ms
+15:18:18.228 api: WARNING slow query: SELECT orders took 981 ms
+15:18:18.228 api: INFO GET /orders 200 in 981 ms
+15:18:18.229 gateway: INFO GET /orders -> 200
+15:18:18.230 gateway: INFO GET /orders -> 200

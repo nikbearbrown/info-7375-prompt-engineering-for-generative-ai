@@ -1,0 +1,41 @@
+# CLI smoke test in a throwaway copy of the project (scratchpad), 2026-12-19 18:36:54 EST
+# (the scratchpad folder's full path is shown as <scratchpad>; it contained the machine's account name)
+# SEEDED: synthetic proposal SMOKE (made-up postings), throwaway keys. Nothing here touched the real evidence/.
+
+built runs/SMOKE/js5/proposal.json (synthetic)
+
+$ python -m js5 check SMOKE        (no decision yet)
+NO VALID APPROVAL: no approval record names this run
+exit 1
+
+$ python -m js5 sign SMOKE approve --key no_pass   (a key WITHOUT a passphrase)
+signing as siddi-kommuri: approve for run SMOKE, fingerprint 925185f4b45e308b…, at 2026-12-19T23:36:54+00:00; ssh-keygen will ask for your key's passphrase
+exit 1
+
+$ python -m js5 hold SMOKE --note "smoke: precaution"
+recorded: UNSIGNED revoke at 2026-12-19T23:36:55+00:00: release of this proposal is held as a precaution until a signed approval made after it, or a signed revoke makes it permanent
+exit 0
+
+# a signed approval made AFTER the hold, signed with -P (test-only way; the real command lets ssh-keygen prompt)
+appended a signed approval at 2026-12-19T23:36:56+00:00
+
+$ python -m js5 check SMOKE
+APPROVAL COUNTS: approved by siddi-kommuri at 2026-12-19T23:36:56+00:00 for fingerprint 925185f4b45e (signed); signed after the unsigned hold, which it releases
+exit 0
+
+$ python check/fingerprint_check.py runs/SMOKE/js5/proposal.json   (defaults: evidence/approvals, config/allowed_signers)
+proposal file:            runs/SMOKE/js5/proposal.json
+approvals:                <scratchpad>\smoke\evidence\approvals\approvals.jsonl (2 records); snapshots: 1; allowed signers: <scratchpad>\smoke\config\allowed_signers
+proposal:                 run SMOKE, created 2026-12-19T23:36:54+00:00, real
+fingerprint stored in it: 925185f4b45e308b46b7e4c019c5973ea06f6f9b559796c69b62faafb187d7ef
+fingerprint recomputed:   925185f4b45e308b46b7e4c019c5973ea06f6f9b559796c69b62faafb187d7ef
+approved fingerprint:     925185f4b45e308b46b7e4c019c5973ea06f6f9b559796c69b62faafb187d7ef  (siddi-kommuri, 2026-12-19T23:36:56+00:00, real approval, good signature by siddi-kommuri)
+CHECK PASSED: a validly signed approval for this proposal covers exactly this shortlist and evidence
+exit 0
+
+$ python -m js5 evalset --set heldout     (no --final)
+refused: the held-out set is used only for a final run (--final); develop and tune on --set dev
+exit 1
+
+# refusal log written by the policy in this copy:
+(none)

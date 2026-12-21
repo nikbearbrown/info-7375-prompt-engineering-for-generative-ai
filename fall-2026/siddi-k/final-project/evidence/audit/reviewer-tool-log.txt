@@ -1,0 +1,78 @@
+# Reviewer tool log (72 calls). Paths relative to the export of c62ff99a; the one failed call was a Grep
+# pattern ripgrep could not parse (a lookahead). No call touched a path outside the export.
+# Redacted: 3 occurrences of this computer's account name inside the reviewer's own search patterns (calls 34, 40)
+# are shown as <USER>. The reviewer most likely took the name from its working-folder path. The export itself contained
+# no occurrence, and the search found none (finding 14).
+
+  1 Glob  {"pattern": "**/*"}
+  2 Glob  {"pattern": "**/*.{py,md,json,toml,txt,cfg,ini,yml,yaml,ps1,sh,bat}"}
+  3 Glob  {"pattern": "*"}
+  4 Glob  {"pattern": "*.*"}
+  5 Read  {"file_path": "CONTRACT.md"}
+  6 Read  {"file_path": ".gitignore"}
+  7 Read  {"file_path": "js5/gate.py"}
+  8 Read  {"file_path": "js5/signing.py"}
+  9 Read  {"file_path": "js4/policy.py"}
+ 10 Read  {"file_path": "js4/http.py"}
+ 11 Read  {"file_path": "js5/__main__.py"}
+ 12 Read  {"file_path": "js5/proposal.py"}
+ 13 Read  {"file_path": "js5/recheck.py"}
+ 14 Read  {"file_path": "js5/reconsider.py"}
+ 15 Read  {"file_path": "check/fingerprint_check.py"}
+ 16 Glob  {"pattern": "**/*.jsonl"}
+ 17 Read  {"file_path": "config/gate.json"}
+ 18 Read  {"file_path": "config/allowed_signers"}
+ 19 Read  {"file_path": ".gitattributes"}
+ 20 Read  {"file_path": "evidence/approvals/approvals.jsonl"}
+ 21 Read  {"file_path": "evidence/controlled-failure/approvals/approvals.jsonl"}
+ 22 Read  {"file_path": "CONTROLLED-FAILURE.md"}
+ 23 Read  {"file_path": "DECISIONS.md"}
+ 24 Glob  {"pattern": "**/*.{diff,txt,patch}"}
+ 25 Grep  {"pattern": "FRICTIONAL|AUDIT|audit note|APPROVAL\\.md|REGISTER\\.md|README\\.md|PLAN|reviewer-findings|LOG \\d+", "output_mode": "count"}
+ 26 Read  {"file_path": "js4/memory.py"}
+ 27 Read  {"file_path": "js4/collect.py"}
+ 28 Read  {"file_path": "js4/liveness.py"}
+ 29 Read  {"file_path": "js5/evalset.py"}
+ 30 Read  {"file_path": "eval/FROZEN.json"}
+ 31 Read  {"file_path": "eval/README.md"}
+ 32 Read  {"file_path": "evidence/evalset/heldout-runs.jsonl"}
+ 33 Grep  {"pattern": "\"(recall|found|correct|false_keeps|suitable_live|incorrectly_rejected|held_for_a_person)\"", "path": "evidence/evalset", "output_mode": "content"}
+ 34 Grep  {"pattern": "C:\\\\\\\\Users|C:/Users|\\\\Users\\\\|/home/|<USER>|Kommuri|@northeastern|@gmail|\\.edu", "-i": true, "output_mode": "count"}
+ 35 Grep  {"pattern": "[A-Za-z]:[\\\\/]+Users[\\\\/]+[^\\\\/\\s\"']+", "-i": true, "output_mode": "content", "-o": true, "head_limit": 60}
+ 36 Read  {"file_path": "evidence/HISTORY-SANITIZED.md"}
+ 37 Grep  {"pattern": "Users[\\\\/]+(?!<USER>)|AppData|OneDrive|PROGRA|~\\d", "-i": true, "output_mode": "content", "head_limit": 40}
+ 38 Grep  {"pattern": "Users[\\\\/]+[^<\\s]|AppData|OneDrive|[A-Z]{6}~\\d", "-i": true, "output_mode": "content", "head_limit": 40}
+ 39 Grep  {"pattern": "Users[\\\\/]+[^<\\s\\\\/]", "-i": true, "output_mode": "content", "head_limit": 40}
+ 40 Grep  {"pattern": "<USER>|<USER>|SIDDI~|siddi\\.|kommuri\\.|github\\.com/|\\b\\d{3}[-.]\\d{3}[-.]\\d{4}\\b", "output_mode": "content", "head_limit": 40}
+ 41 Read  {"file_path": "data/persona_resume.json"}
+ 42 Read  {"file_path": "js4/claude_cli.py"}
+ 43 Read  {"file_path": "js4/run.py"}
+ 44 Grep  {"pattern": "DAY1|js3-filter-tool-score|READ_ALSO|ROOT\\.parent", "output_mode": "content"}
+ 45 Read  {"file_path": "evidence/implementation/ISSUES.md"}
+ 46 Read  {"file_path": "evidence/controlled-failure/2026-12-20T04-34-57Z/released-91c492473d74-20261220T044500Z.json"}
+ 47 Read  {"file_path": "evidence/controlled-failure/2026-12-20T04-34-57Z/release-recheck-20261220T044500Z/recheck.json"}
+ 48 Read  {"file_path": "evidence/controlled-failure/R3-text-change.diff"}
+ 49 Grep  {"pattern": "[24]\\+ years of experience as an engineer", "path": "evidence/controlled-failure", "output_mode": "content", "-o": true}
+ 50 Grep  {"pattern": "\\.write_text\\(|\\.write_bytes\\(|open\\([^)]*[\"'][wax]|os\\.remove|os\\.replace|shutil\\.(rmtree|move|copy)|\\.unlink\\(|\\.rename\\(", "glob": "{js4,js5,tools,check}/**/*.py", "output_mode": "content"}
+ 51 Read  {"file_path": "js4/store.py"}
+ 52 Read  {"file_path": "js4/notes.py"}
+ 53 Grep  {"pattern": "^\\s+def test_", "path": "tests", "output_mode": "count"}
+ 54 Grep  {"pattern": "Ran \\d+ tests|^OK|FAILED", "path": "evidence/implementation", "output_mode": "content"}
+ 55 Read  {"file_path": "SOURCES.md"}
+ 56 Read  {"file_path": "evidence/controlled-failure/README.md"}
+ 57 Grep  {"pattern": "expires_at", "glob": "{js4,js5,check,tools}/**/*.py", "output_mode": "content"}
+ 58 Read  {"file_path": "tests/test_release_recheck.py"}
+ 59 Read  {"file_path": "tests/contract_helpers.py"}
+ 60 Read  {"file_path": "config/sources.json"}
+ 61 Read  {"file_path": "js4/__main__.py"}
+ 62 Read  {"file_path": "js4/judge.py"}
+ 63 Read  {"file_path": "js4/filter.py"}
+ 64 Grep  {"pattern": "years_cap|keep_threshold|\"version\"", "path": "config", "output_mode": "content"}
+ 65 Grep  {"pattern": "stripe:8144196", "path": "runs/2026-12-20T02-52-00Z", "output_mode": "content", "head_limit": 10}
+ 66 Grep  {"pattern": "\"(id|rules_verdict|claude_verdict|gate_status|liveness|label)\": ", "path": "evidence/evalset/heldout-final-20261220T024022Z/results.json", "output_mode": "content"}
+ 67 Grep  {"pattern": "starts_only_ssh_keygen_verify|test_location_gate|test_seeded_separation|test_years_gate|test_release_recheck", "glob": "*.md", "output_mode": "content"}
+ 68 Grep  {"pattern": "REFUSALS|ROOT\\s*=|policy\\.ROOT", "path": "tests", "output_mode": "content"}
+ 69 Read  {"file_path": "js5/links.py"}
+ 70 Read  {"file_path": "js5/claims.py"}
+ 71 Grep  {"pattern": "\"counts\"|\"evaluated\"|\"shortlist\"", "path": "runs", "output_mode": "content", "-A": 6, "glob": "**/js5/proposal.json"}
+ 72 Grep  {"pattern": "\"key\": \"stripe:8379544\"", "path": "runs/2026-12-20T04-34-57Z/js5/proposal.json", "output_mode": "content", "-A": 22}

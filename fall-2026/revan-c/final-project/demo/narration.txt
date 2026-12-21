@@ -1,0 +1,47 @@
+00:00:00,000    If you send a hundred dollars to Mexico, how much actually arrives?
+
+00:00:04,833    I built Reminx to compare three ways to send that money. A remittance provider, a bank, or an emerging approach called the stablecoin sandwich.
+
+00:00:13,700    Here’s how the sandwich works. Dollars become U S D C, a digital token designed to track the dollar. It travels over the Base network, then converts to Mexican pesos.
+
+00:00:24,433    To compare them, I look at how many pesos arrive per dollar paid. Wise supplies a direct quote. For the stablecoin route, Reminx uses exchange bids and fees.
+
+00:00:34,367    For banks like Citi, Reminx combines published fees with an estimated exchange rate markup. You see a range because the exact rate can vary.
+
+00:00:43,700    In this snapshot, the stablecoin route has the highest estimated payout. Here’s what each step costs.
+
+00:00:50,333    Switch to the weekly view. Now you can see how those payouts changed over time.
+
+00:00:55,633    Select Wise, and the tradeoff becomes clear. About eighteen pesos less, but the quoted delivery time drops from days to a minute.
+
+00:01:03,967    Let's change the destination to Indonesia, and the amount to fifty dollars.
+
+00:01:09,333    You can also ask in plain English. Which service gets the most rupiah to Jakarta for fifty dollars?
+
+00:01:16,300    The chat gives me a chance to review exactly what I'm sharing. Here, I entered a city. I'll add the country before I decide whether to send it.
+
+00:01:24,867    Here's how my Python agent handled the original question in a recorded Claude run. It checked the supported routes, checked freshness, then compared prices.
+
+00:01:34,467    Western Union came first at nine hundred ten thousand six hundred rupiah. The answer also explains how the recipient gets paid, and distinguishes a provider quote from a calculated estimate.
+
+00:01:46,200    I put limits on the loop. Each run has a budget of six model passes, eight tool calls, and sixty seconds.
+
+00:01:53,167    The model can read prices. In the command line app, it can also propose an alert. Only the application can save it or send a message.
+
+00:02:01,700    Here's the approval flow. I want one alert when Wise reaches one thousand nine hundred and ninety pesos for a hundred dollars. My approval applies to this exact proposal. Change the details, and the approval fails.
+
+00:02:14,233    I approve. The alert is saved. When the next price crosses the threshold, this dry run produces a local message preview.
+
+00:02:22,033    If I refuse, nothing gets saved. I can also defer and review a fresh proposal later.
+
+00:02:28,233    All two hundred sixty eight automated tests pass, including checks for runaway loops, unauthorized actions, and changes to a proposal.
+
+00:02:36,733    I also tested Claude on twenty one new scenarios, twice each. Thirty eight of the forty two answers passed on the first evaluation.
+
+00:02:44,933    One failure changed my design. On an India transfer, Claude calculated a percentage. I wanted every figure in the answer to come directly from the data.
+
+00:02:54,633    So I added a check. In this controlled replay, it catches both calculated values and asks for a revision before displaying the answer.
+
+00:03:03,067    The revised answer quotes the two payouts and says which way they moved. If the check still finds an unsupported number, the user sees a warning.
+
+00:03:11,933    That's the version I'd put in front of a small group of testers. Compare routes, ask questions, and see the evidence behind each answer. The money stays in your hands.

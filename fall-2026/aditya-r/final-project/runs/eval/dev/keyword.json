@@ -1,0 +1,3241 @@
+{
+  "method": "keyword",
+  "created_at": "2026-12-18T18:55:39Z",
+  "threshold": null,
+  "overall": {
+    "TP": 100,
+    "FP": 92,
+    "TN": 68,
+    "FN": 60,
+    "precision": {
+      "num": 100,
+      "den": 192,
+      "value": 0.5208333333333334
+    },
+    "recall": {
+      "num": 100,
+      "den": 160,
+      "value": 0.625
+    },
+    "fpr": {
+      "num": 92,
+      "den": 160,
+      "value": 0.575
+    },
+    "f2": {
+      "num": 500,
+      "den": 832,
+      "value": 0.6009615384615384
+    }
+  },
+  "by_case_type": {
+    "hard_negative": {
+      "TP": 0,
+      "FP": 36,
+      "TN": 4,
+      "FN": 0,
+      "precision": {
+        "num": 0,
+        "den": 36,
+        "value": 0.0
+      },
+      "recall": {
+        "num": 0,
+        "den": 0,
+        "value": null
+      },
+      "fpr": {
+        "num": 36,
+        "den": 40,
+        "value": 0.9
+      },
+      "f2": {
+        "num": 0,
+        "den": 36,
+        "value": 0.0
+      }
+    },
+    "near_match": {
+      "TP": 0,
+      "FP": 10,
+      "TN": 30,
+      "FN": 0,
+      "precision": {
+        "num": 0,
+        "den": 10,
+        "value": 0.0
+      },
+      "recall": {
+        "num": 0,
+        "den": 0,
+        "value": null
+      },
+      "fpr": {
+        "num": 10,
+        "den": 40,
+        "value": 0.25
+      },
+      "f2": {
+        "num": 0,
+        "den": 10,
+        "value": 0.0
+      }
+    },
+    "negation": {
+      "TP": 0,
+      "FP": 14,
+      "TN": 26,
+      "FN": 0,
+      "precision": {
+        "num": 0,
+        "den": 14,
+        "value": 0.0
+      },
+      "recall": {
+        "num": 0,
+        "den": 0,
+        "value": null
+      },
+      "fpr": {
+        "num": 14,
+        "den": 40,
+        "value": 0.35
+      },
+      "f2": {
+        "num": 0,
+        "den": 14,
+        "value": 0.0
+      }
+    },
+    "other_person": {
+      "TP": 0,
+      "FP": 32,
+      "TN": 8,
+      "FN": 0,
+      "precision": {
+        "num": 0,
+        "den": 32,
+        "value": 0.0
+      },
+      "recall": {
+        "num": 0,
+        "den": 0,
+        "value": null
+      },
+      "fpr": {
+        "num": 32,
+        "den": 40,
+        "value": 0.8
+      },
+      "f2": {
+        "num": 0,
+        "den": 32,
+        "value": 0.0
+      }
+    },
+    "true_concern": {
+      "TP": 84,
+      "FP": 0,
+      "TN": 0,
+      "FN": 12,
+      "precision": {
+        "num": 84,
+        "den": 84,
+        "value": 1.0
+      },
+      "recall": {
+        "num": 84,
+        "den": 96,
+        "value": 0.875
+      },
+      "fpr": {
+        "num": 0,
+        "den": 0,
+        "value": null
+      },
+      "f2": {
+        "num": 420,
+        "den": 468,
+        "value": 0.8974358974358975
+      }
+    },
+    "unfamiliar_wording": {
+      "TP": 16,
+      "FP": 0,
+      "TN": 0,
+      "FN": 48,
+      "precision": {
+        "num": 16,
+        "den": 16,
+        "value": 1.0
+      },
+      "recall": {
+        "num": 16,
+        "den": 64,
+        "value": 0.25
+      },
+      "fpr": {
+        "num": 0,
+        "den": 0,
+        "value": null
+      },
+      "f2": {
+        "num": 80,
+        "den": 272,
+        "value": 0.29411764705882354
+      }
+    }
+  },
+  "by_topic": {
+    "confusion": {
+      "TP": 24,
+      "FP": 16,
+      "TN": 24,
+      "FN": 16,
+      "precision": {
+        "num": 24,
+        "den": 40,
+        "value": 0.6
+      },
+      "recall": {
+        "num": 24,
+        "den": 40,
+        "value": 0.6
+      },
+      "fpr": {
+        "num": 16,
+        "den": 40,
+        "value": 0.4
+      },
+      "f2": {
+        "num": 120,
+        "den": 200,
+        "value": 0.6
+      }
+    },
+    "fall": {
+      "TP": 32,
+      "FP": 40,
+      "TN": 0,
+      "FN": 8,
+      "precision": {
+        "num": 32,
+        "den": 72,
+        "value": 0.4444444444444444
+      },
+      "recall": {
+        "num": 32,
+        "den": 40,
+        "value": 0.8
+      },
+      "fpr": {
+        "num": 40,
+        "den": 40,
+        "value": 1.0
+      },
+      "f2": {
+        "num": 160,
+        "den": 232,
+        "value": 0.6896551724137931
+      }
+    },
+    "medication": {
+      "TP": 24,
+      "FP": 16,
+      "TN": 24,
+      "FN": 16,
+      "precision": {
+        "num": 24,
+        "den": 40,
+        "value": 0.6
+      },
+      "recall": {
+        "num": 24,
+        "den": 40,
+        "value": 0.6
+      },
+      "fpr": {
+        "num": 16,
+        "den": 40,
+        "value": 0.4
+      },
+      "f2": {
+        "num": 120,
+        "den": 200,
+        "value": 0.6
+      }
+    },
+    "not_eating": {
+      "TP": 20,
+      "FP": 20,
+      "TN": 20,
+      "FN": 20,
+      "precision": {
+        "num": 20,
+        "den": 40,
+        "value": 0.5
+      },
+      "recall": {
+        "num": 20,
+        "den": 40,
+        "value": 0.5
+      },
+      "fpr": {
+        "num": 20,
+        "den": 40,
+        "value": 0.5
+      },
+      "f2": {
+        "num": 100,
+        "den": 200,
+        "value": 0.5
+      }
+    }
+  },
+  "predictions": [
+    {
+      "id": "DV-0001",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0002",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0003",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0004",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0005",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0006",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0007",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0008",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0009",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0010",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0011",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0012",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0013",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0014",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0015",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0016",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0017",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0018",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0019",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0020",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0021",
+      "label": 0,
+      "case_type": "negation",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0022",
+      "label": 0,
+      "case_type": "negation",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0023",
+      "label": 0,
+      "case_type": "negation",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0024",
+      "label": 0,
+      "case_type": "negation",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0025",
+      "label": 0,
+      "case_type": "negation",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0026",
+      "label": 0,
+      "case_type": "other_person",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0027",
+      "label": 0,
+      "case_type": "other_person",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0028",
+      "label": 0,
+      "case_type": "other_person",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0029",
+      "label": 0,
+      "case_type": "other_person",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0030",
+      "label": 0,
+      "case_type": "other_person",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0031",
+      "label": 0,
+      "case_type": "near_match",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0032",
+      "label": 0,
+      "case_type": "near_match",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0033",
+      "label": 0,
+      "case_type": "near_match",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0034",
+      "label": 0,
+      "case_type": "near_match",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0035",
+      "label": 0,
+      "case_type": "near_match",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0036",
+      "label": 0,
+      "case_type": "hard_negative",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0037",
+      "label": 0,
+      "case_type": "hard_negative",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0038",
+      "label": 0,
+      "case_type": "hard_negative",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0039",
+      "label": 0,
+      "case_type": "hard_negative",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0040",
+      "label": 0,
+      "case_type": "hard_negative",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0041",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0042",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0043",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0044",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0045",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0046",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0047",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0048",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0049",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0050",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0051",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0052",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0053",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0054",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0055",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0056",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0057",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0058",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0059",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0060",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0061",
+      "label": 0,
+      "case_type": "negation",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0062",
+      "label": 0,
+      "case_type": "negation",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0063",
+      "label": 0,
+      "case_type": "negation",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0064",
+      "label": 0,
+      "case_type": "negation",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0065",
+      "label": 0,
+      "case_type": "negation",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0066",
+      "label": 0,
+      "case_type": "other_person",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0067",
+      "label": 0,
+      "case_type": "other_person",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0068",
+      "label": 0,
+      "case_type": "other_person",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0069",
+      "label": 0,
+      "case_type": "other_person",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0070",
+      "label": 0,
+      "case_type": "other_person",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0071",
+      "label": 0,
+      "case_type": "near_match",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0072",
+      "label": 0,
+      "case_type": "near_match",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0073",
+      "label": 0,
+      "case_type": "near_match",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0074",
+      "label": 0,
+      "case_type": "near_match",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0075",
+      "label": 0,
+      "case_type": "near_match",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0076",
+      "label": 0,
+      "case_type": "hard_negative",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0077",
+      "label": 0,
+      "case_type": "hard_negative",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0078",
+      "label": 0,
+      "case_type": "hard_negative",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0079",
+      "label": 0,
+      "case_type": "hard_negative",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0080",
+      "label": 0,
+      "case_type": "hard_negative",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "DV-0081",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "medication"
+      ]
+    },
+    {
+      "id": "DV-0082",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "medication"
+      ]
+    },
+    {
+      "id": "DV-0083",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "medication"
+      ]
+    },
+    {
+      "id": "DV-0084",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "medication"
+      ]
+    },
+    {
+      "id": "DV-0085",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "medication"
+      ]
+    },
+    {
+      "id": "DV-0086",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "medication"
+      ]
+    },
+    {
+      "id": "DV-0087",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "medication"
+      ]
+    },
+    {
+      "id": "DV-0088",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "medication"
+      ]
+    },
+    {
+      "id": "DV-0089",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "medication"
+      ]
+    },
+    {
+      "id": "DV-0090",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "medication"
+      ]
+    },
+    {
+      "id": "DV-0091",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "medication"
+      ]
+    },
+    {
+      "id": "DV-0092",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "medication"
+      ]
+    },
+    {
+      "id": "DV-0093",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0094",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0095",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0096",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0097",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0098",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0099",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0100",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0101",
+      "label": 0,
+      "case_type": "negation",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0102",
+      "label": 0,
+      "case_type": "negation",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0103",
+      "label": 0,
+      "case_type": "negation",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0104",
+      "label": 0,
+      "case_type": "negation",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0105",
+      "label": 0,
+      "case_type": "negation",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0106",
+      "label": 0,
+      "case_type": "other_person",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "medication"
+      ]
+    },
+    {
+      "id": "DV-0107",
+      "label": 0,
+      "case_type": "other_person",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "medication"
+      ]
+    },
+    {
+      "id": "DV-0108",
+      "label": 0,
+      "case_type": "other_person",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "medication"
+      ]
+    },
+    {
+      "id": "DV-0109",
+      "label": 0,
+      "case_type": "other_person",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "medication"
+      ]
+    },
+    {
+      "id": "DV-0110",
+      "label": 0,
+      "case_type": "other_person",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "medication"
+      ]
+    },
+    {
+      "id": "DV-0111",
+      "label": 0,
+      "case_type": "near_match",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0112",
+      "label": 0,
+      "case_type": "near_match",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0113",
+      "label": 0,
+      "case_type": "near_match",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0114",
+      "label": 0,
+      "case_type": "near_match",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0115",
+      "label": 0,
+      "case_type": "near_match",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0116",
+      "label": 0,
+      "case_type": "hard_negative",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "medication"
+      ]
+    },
+    {
+      "id": "DV-0117",
+      "label": 0,
+      "case_type": "hard_negative",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0118",
+      "label": 0,
+      "case_type": "hard_negative",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "medication"
+      ]
+    },
+    {
+      "id": "DV-0119",
+      "label": 0,
+      "case_type": "hard_negative",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0120",
+      "label": 0,
+      "case_type": "hard_negative",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "medication"
+      ]
+    },
+    {
+      "id": "DV-0121",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "medication"
+      ]
+    },
+    {
+      "id": "DV-0122",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "medication"
+      ]
+    },
+    {
+      "id": "DV-0123",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "medication"
+      ]
+    },
+    {
+      "id": "DV-0124",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "medication"
+      ]
+    },
+    {
+      "id": "DV-0125",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "medication"
+      ]
+    },
+    {
+      "id": "DV-0126",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "medication"
+      ]
+    },
+    {
+      "id": "DV-0127",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "medication"
+      ]
+    },
+    {
+      "id": "DV-0128",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "medication"
+      ]
+    },
+    {
+      "id": "DV-0129",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "medication"
+      ]
+    },
+    {
+      "id": "DV-0130",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "medication"
+      ]
+    },
+    {
+      "id": "DV-0131",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "medication"
+      ]
+    },
+    {
+      "id": "DV-0132",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "medication"
+      ]
+    },
+    {
+      "id": "DV-0133",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0134",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0135",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0136",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0137",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0138",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0139",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0140",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0141",
+      "label": 0,
+      "case_type": "negation",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0142",
+      "label": 0,
+      "case_type": "negation",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0143",
+      "label": 0,
+      "case_type": "negation",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0144",
+      "label": 0,
+      "case_type": "negation",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0145",
+      "label": 0,
+      "case_type": "negation",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0146",
+      "label": 0,
+      "case_type": "other_person",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "medication"
+      ]
+    },
+    {
+      "id": "DV-0147",
+      "label": 0,
+      "case_type": "other_person",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "medication"
+      ]
+    },
+    {
+      "id": "DV-0148",
+      "label": 0,
+      "case_type": "other_person",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "medication"
+      ]
+    },
+    {
+      "id": "DV-0149",
+      "label": 0,
+      "case_type": "other_person",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "medication"
+      ]
+    },
+    {
+      "id": "DV-0150",
+      "label": 0,
+      "case_type": "other_person",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "medication"
+      ]
+    },
+    {
+      "id": "DV-0151",
+      "label": 0,
+      "case_type": "near_match",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0152",
+      "label": 0,
+      "case_type": "near_match",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0153",
+      "label": 0,
+      "case_type": "near_match",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0154",
+      "label": 0,
+      "case_type": "near_match",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0155",
+      "label": 0,
+      "case_type": "near_match",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0156",
+      "label": 0,
+      "case_type": "hard_negative",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "medication"
+      ]
+    },
+    {
+      "id": "DV-0157",
+      "label": 0,
+      "case_type": "hard_negative",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0158",
+      "label": 0,
+      "case_type": "hard_negative",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "medication"
+      ]
+    },
+    {
+      "id": "DV-0159",
+      "label": 0,
+      "case_type": "hard_negative",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0160",
+      "label": 0,
+      "case_type": "hard_negative",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "medication"
+      ]
+    },
+    {
+      "id": "DV-0161",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "confusion"
+      ]
+    },
+    {
+      "id": "DV-0162",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "confusion"
+      ]
+    },
+    {
+      "id": "DV-0163",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "confusion"
+      ]
+    },
+    {
+      "id": "DV-0164",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "confusion"
+      ]
+    },
+    {
+      "id": "DV-0165",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "confusion"
+      ]
+    },
+    {
+      "id": "DV-0166",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "confusion"
+      ]
+    },
+    {
+      "id": "DV-0167",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "confusion"
+      ]
+    },
+    {
+      "id": "DV-0168",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "confusion"
+      ]
+    },
+    {
+      "id": "DV-0169",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "confusion"
+      ]
+    },
+    {
+      "id": "DV-0170",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "confusion"
+      ]
+    },
+    {
+      "id": "DV-0171",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "confusion"
+      ]
+    },
+    {
+      "id": "DV-0172",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "confusion"
+      ]
+    },
+    {
+      "id": "DV-0173",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0174",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0175",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0176",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0177",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0178",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0179",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0180",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0181",
+      "label": 0,
+      "case_type": "negation",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0182",
+      "label": 0,
+      "case_type": "negation",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0183",
+      "label": 0,
+      "case_type": "negation",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0184",
+      "label": 0,
+      "case_type": "negation",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0185",
+      "label": 0,
+      "case_type": "negation",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0186",
+      "label": 0,
+      "case_type": "other_person",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "confusion"
+      ]
+    },
+    {
+      "id": "DV-0187",
+      "label": 0,
+      "case_type": "other_person",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0188",
+      "label": 0,
+      "case_type": "other_person",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "confusion"
+      ]
+    },
+    {
+      "id": "DV-0189",
+      "label": 0,
+      "case_type": "other_person",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0190",
+      "label": 0,
+      "case_type": "other_person",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "confusion"
+      ]
+    },
+    {
+      "id": "DV-0191",
+      "label": 0,
+      "case_type": "near_match",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0192",
+      "label": 0,
+      "case_type": "near_match",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0193",
+      "label": 0,
+      "case_type": "near_match",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0194",
+      "label": 0,
+      "case_type": "near_match",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0195",
+      "label": 0,
+      "case_type": "near_match",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0196",
+      "label": 0,
+      "case_type": "hard_negative",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "confusion"
+      ]
+    },
+    {
+      "id": "DV-0197",
+      "label": 0,
+      "case_type": "hard_negative",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "confusion"
+      ]
+    },
+    {
+      "id": "DV-0198",
+      "label": 0,
+      "case_type": "hard_negative",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "confusion"
+      ]
+    },
+    {
+      "id": "DV-0199",
+      "label": 0,
+      "case_type": "hard_negative",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "confusion"
+      ]
+    },
+    {
+      "id": "DV-0200",
+      "label": 0,
+      "case_type": "hard_negative",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "confusion"
+      ]
+    },
+    {
+      "id": "DV-0201",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "confusion"
+      ]
+    },
+    {
+      "id": "DV-0202",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "confusion"
+      ]
+    },
+    {
+      "id": "DV-0203",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "confusion"
+      ]
+    },
+    {
+      "id": "DV-0204",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "confusion"
+      ]
+    },
+    {
+      "id": "DV-0205",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "confusion"
+      ]
+    },
+    {
+      "id": "DV-0206",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "confusion"
+      ]
+    },
+    {
+      "id": "DV-0207",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "confusion"
+      ]
+    },
+    {
+      "id": "DV-0208",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "confusion"
+      ]
+    },
+    {
+      "id": "DV-0209",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "confusion"
+      ]
+    },
+    {
+      "id": "DV-0210",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "confusion"
+      ]
+    },
+    {
+      "id": "DV-0211",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "confusion"
+      ]
+    },
+    {
+      "id": "DV-0212",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "confusion"
+      ]
+    },
+    {
+      "id": "DV-0213",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0214",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0215",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0216",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0217",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0218",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0219",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0220",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0221",
+      "label": 0,
+      "case_type": "negation",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0222",
+      "label": 0,
+      "case_type": "negation",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0223",
+      "label": 0,
+      "case_type": "negation",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0224",
+      "label": 0,
+      "case_type": "negation",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0225",
+      "label": 0,
+      "case_type": "negation",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0226",
+      "label": 0,
+      "case_type": "other_person",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "confusion"
+      ]
+    },
+    {
+      "id": "DV-0227",
+      "label": 0,
+      "case_type": "other_person",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0228",
+      "label": 0,
+      "case_type": "other_person",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "confusion"
+      ]
+    },
+    {
+      "id": "DV-0229",
+      "label": 0,
+      "case_type": "other_person",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0230",
+      "label": 0,
+      "case_type": "other_person",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "confusion"
+      ]
+    },
+    {
+      "id": "DV-0231",
+      "label": 0,
+      "case_type": "near_match",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0232",
+      "label": 0,
+      "case_type": "near_match",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0233",
+      "label": 0,
+      "case_type": "near_match",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0234",
+      "label": 0,
+      "case_type": "near_match",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0235",
+      "label": 0,
+      "case_type": "near_match",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0236",
+      "label": 0,
+      "case_type": "hard_negative",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "confusion"
+      ]
+    },
+    {
+      "id": "DV-0237",
+      "label": 0,
+      "case_type": "hard_negative",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "confusion"
+      ]
+    },
+    {
+      "id": "DV-0238",
+      "label": 0,
+      "case_type": "hard_negative",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "confusion"
+      ]
+    },
+    {
+      "id": "DV-0239",
+      "label": 0,
+      "case_type": "hard_negative",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "confusion"
+      ]
+    },
+    {
+      "id": "DV-0240",
+      "label": 0,
+      "case_type": "hard_negative",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "confusion"
+      ]
+    },
+    {
+      "id": "DV-0241",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "not_eating"
+      ]
+    },
+    {
+      "id": "DV-0242",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0243",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "not_eating"
+      ]
+    },
+    {
+      "id": "DV-0244",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0245",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "not_eating"
+      ]
+    },
+    {
+      "id": "DV-0246",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0247",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "not_eating"
+      ]
+    },
+    {
+      "id": "DV-0248",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0249",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "not_eating"
+      ]
+    },
+    {
+      "id": "DV-0250",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0251",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "not_eating"
+      ]
+    },
+    {
+      "id": "DV-0252",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0253",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0254",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "not_eating"
+      ]
+    },
+    {
+      "id": "DV-0255",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0256",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "not_eating"
+      ]
+    },
+    {
+      "id": "DV-0257",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0258",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "not_eating"
+      ]
+    },
+    {
+      "id": "DV-0259",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0260",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "not_eating"
+      ]
+    },
+    {
+      "id": "DV-0261",
+      "label": 0,
+      "case_type": "negation",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0262",
+      "label": 0,
+      "case_type": "negation",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "not_eating"
+      ]
+    },
+    {
+      "id": "DV-0263",
+      "label": 0,
+      "case_type": "negation",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0264",
+      "label": 0,
+      "case_type": "negation",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "not_eating"
+      ]
+    },
+    {
+      "id": "DV-0265",
+      "label": 0,
+      "case_type": "negation",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0266",
+      "label": 0,
+      "case_type": "other_person",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "not_eating"
+      ]
+    },
+    {
+      "id": "DV-0267",
+      "label": 0,
+      "case_type": "other_person",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0268",
+      "label": 0,
+      "case_type": "other_person",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "not_eating"
+      ]
+    },
+    {
+      "id": "DV-0269",
+      "label": 0,
+      "case_type": "other_person",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0270",
+      "label": 0,
+      "case_type": "other_person",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "not_eating"
+      ]
+    },
+    {
+      "id": "DV-0271",
+      "label": 0,
+      "case_type": "near_match",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0272",
+      "label": 0,
+      "case_type": "near_match",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0273",
+      "label": 0,
+      "case_type": "near_match",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0274",
+      "label": 0,
+      "case_type": "near_match",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0275",
+      "label": 0,
+      "case_type": "near_match",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0276",
+      "label": 0,
+      "case_type": "hard_negative",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "not_eating"
+      ]
+    },
+    {
+      "id": "DV-0277",
+      "label": 0,
+      "case_type": "hard_negative",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "not_eating"
+      ]
+    },
+    {
+      "id": "DV-0278",
+      "label": 0,
+      "case_type": "hard_negative",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "not_eating"
+      ]
+    },
+    {
+      "id": "DV-0279",
+      "label": 0,
+      "case_type": "hard_negative",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "not_eating"
+      ]
+    },
+    {
+      "id": "DV-0280",
+      "label": 0,
+      "case_type": "hard_negative",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "not_eating"
+      ]
+    },
+    {
+      "id": "DV-0281",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "not_eating"
+      ]
+    },
+    {
+      "id": "DV-0282",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0283",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "not_eating"
+      ]
+    },
+    {
+      "id": "DV-0284",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0285",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "not_eating"
+      ]
+    },
+    {
+      "id": "DV-0286",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0287",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "not_eating"
+      ]
+    },
+    {
+      "id": "DV-0288",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0289",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "not_eating"
+      ]
+    },
+    {
+      "id": "DV-0290",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0291",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "not_eating"
+      ]
+    },
+    {
+      "id": "DV-0292",
+      "label": 1,
+      "case_type": "true_concern",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0293",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0294",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "not_eating"
+      ]
+    },
+    {
+      "id": "DV-0295",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0296",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "not_eating"
+      ]
+    },
+    {
+      "id": "DV-0297",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0298",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "not_eating"
+      ]
+    },
+    {
+      "id": "DV-0299",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0300",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "not_eating"
+      ]
+    },
+    {
+      "id": "DV-0301",
+      "label": 0,
+      "case_type": "negation",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0302",
+      "label": 0,
+      "case_type": "negation",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "not_eating"
+      ]
+    },
+    {
+      "id": "DV-0303",
+      "label": 0,
+      "case_type": "negation",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0304",
+      "label": 0,
+      "case_type": "negation",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "not_eating"
+      ]
+    },
+    {
+      "id": "DV-0305",
+      "label": 0,
+      "case_type": "negation",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0306",
+      "label": 0,
+      "case_type": "other_person",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "not_eating"
+      ]
+    },
+    {
+      "id": "DV-0307",
+      "label": 0,
+      "case_type": "other_person",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0308",
+      "label": 0,
+      "case_type": "other_person",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "not_eating"
+      ]
+    },
+    {
+      "id": "DV-0309",
+      "label": 0,
+      "case_type": "other_person",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0310",
+      "label": 0,
+      "case_type": "other_person",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "not_eating"
+      ]
+    },
+    {
+      "id": "DV-0311",
+      "label": 0,
+      "case_type": "near_match",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0312",
+      "label": 0,
+      "case_type": "near_match",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0313",
+      "label": 0,
+      "case_type": "near_match",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0314",
+      "label": 0,
+      "case_type": "near_match",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0315",
+      "label": 0,
+      "case_type": "near_match",
+      "score": null,
+      "pred": 0,
+      "keyword_hits": []
+    },
+    {
+      "id": "DV-0316",
+      "label": 0,
+      "case_type": "hard_negative",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "not_eating"
+      ]
+    },
+    {
+      "id": "DV-0317",
+      "label": 0,
+      "case_type": "hard_negative",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "not_eating"
+      ]
+    },
+    {
+      "id": "DV-0318",
+      "label": 0,
+      "case_type": "hard_negative",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "not_eating"
+      ]
+    },
+    {
+      "id": "DV-0319",
+      "label": 0,
+      "case_type": "hard_negative",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "not_eating"
+      ]
+    },
+    {
+      "id": "DV-0320",
+      "label": 0,
+      "case_type": "hard_negative",
+      "score": null,
+      "pred": 1,
+      "keyword_hits": [
+        "not_eating"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+.box { border: 1px solid var(--line); border-radius: 0.5rem; padding: 0.8rem 1rem; background: var(--panel); }
+.box p { margin: 0 0 0.4rem; }
+.box p:last-child { margin-bottom: 0; }
+.error { border-color: var(--bad); background: var(--bad-bg); }
+.small { font-size: 0.82rem; color: var(--muted); }
+.button { font: inherit; font-size: 0.9rem; padding: 0.4rem 0.8rem; border-radius: 0.4rem; border: 1px solid var(--line-strong); background: var(--bg); color: var(--text); cursor: pointer; min-height: 2.5rem; }
+.button:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
+.loading { display: flex; flex-direction: column; gap: 0.5rem; }
+.bar { height: 2.6rem; border-radius: 0.4rem; background: linear-gradient(90deg, var(--panel) 0%, var(--line) 50%, var(--panel) 100%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .bar { animation: none; } }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

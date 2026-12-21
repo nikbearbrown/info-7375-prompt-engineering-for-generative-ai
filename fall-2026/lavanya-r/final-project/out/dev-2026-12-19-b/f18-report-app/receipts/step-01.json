@@ -1,0 +1,35 @@
+{
+  "step": {
+    "id": 1,
+    "readme_line": 12,
+    "text": "python report.py",
+    "command": "python report.py",
+    "promised_output": "Report written",
+    "independent": false
+  },
+  "status": "ran",
+  "verdict": {
+    "label": "pass",
+    "reason": "exit code 0, promised output present or none promised, no warning signal",
+    "evidence": {
+      "readme_line": 12,
+      "command": "python report.py",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    "ran": true,
+    "claude_original": null,
+    "override_signal": null
+  },
+  "receipt": {
+    "command": "python report.py",
+    "readme_line": 12,
+    "exit_code": 0,
+    "stdout": "Checked 4 files\nReport written: 0 warnings\n",
+    "stderr": "",
+    "duration_s": 0.06,
+    "timed_out": false,
+    "output_truncated": false
+  },
+  "claude_attempts": []
+}

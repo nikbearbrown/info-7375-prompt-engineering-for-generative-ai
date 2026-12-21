@@ -1,0 +1,10 @@
+{
+  "_fixture": { "kind": "synthetic", "note": "Hand-made v4 comparison shape. NOT real Wise data. ACH fee differs from the wire fee." },
+  "sourceCurrency": "USD", "targetCurrency": "INR", "amount": 100, "amountType": "SEND",
+  "providers": [
+    { "id": 39, "alias": "wise", "name": "Wise", "type": "moneyTransferProvider",
+      "quotes": [ { "rate": 84.25, "fee": 2.98, "receivedAmount": 8173.94, "markup": 0,
+                    "dateCollected": "2026-12-15T12:00:00Z",
+                    "deliveryEstimation": { "duration": { "min": "PT4H", "max": "P2D" }, "providerGivesEstimate": true } } ] }
+  ]
+}

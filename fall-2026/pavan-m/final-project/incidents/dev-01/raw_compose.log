@@ -1,0 +1,60 @@
+api-1  | 2026-12-15T15:16:20.664426631Z INFO POST /checkout 201 in 32 ms
+api-1  | 2026-12-15T15:16:20.665690131Z INFO POST /checkout 201 in 27 ms
+api-1  | 2026-12-15T15:16:20.686084131Z INFO GET /orders 200 in 1 ms
+api-1  | 2026-12-15T15:16:20.686644923Z INFO GET /orders 200 in 2 ms
+api-1  | 2026-12-15T15:16:20.702181173Z INFO GET /orders 200 in 0 ms
+api-1  | 2026-12-15T15:16:20.702292006Z INFO GET /orders 200 in 0 ms
+api-1  | 2026-12-15T15:16:23.854215174Z ERROR GET /orders 503 after 2001 ms: db query canceled: canceling statement due to statement timeout
+api-1  | 2026-12-15T15:16:23.854731758Z ERROR GET /orders 503 after 2002 ms: db query canceled: canceling statement due to statement timeout
+api-1  | 2026-12-15T15:16:25.877748217Z ERROR GET /orders 503 after 2002 ms: db query canceled: canceling statement due to statement timeout
+api-1  | 2026-12-15T15:16:25.878529634Z ERROR GET /orders 503 after 2003 ms: db query canceled: canceling statement due to statement timeout
+api-1  | 2026-12-15T15:16:27.896544176Z ERROR GET /orders 503 after 2001 ms: db query canceled: canceling statement due to statement timeout
+api-1  | 2026-12-15T15:16:27.897324551Z ERROR GET /orders 503 after 2001 ms: db query canceled: canceling statement due to statement timeout
+db-1   | 2026-12-15T15:16:22.353127799Z 2026-12-15 15:16:22.352 UTC [75] LOG:  process 75 still waiting for AccessShareLock on relation 16386 of database 16384 after 500.543 ms at character 23
+db-1   | 2026-12-15T15:16:22.353181965Z 2026-12-15 15:16:22.352 UTC [75] DETAIL:  Process holding the lock: 133. Wait queue: 76, 75.
+db-1   | 2026-12-15T15:16:22.353186840Z 2026-12-15 15:16:22.352 UTC [75] STATEMENT:  SELECT id, total FROM orders ORDER BY id DESC LIMIT 20
+db-1   | 2026-12-15T15:16:22.353247549Z 2026-12-15 15:16:22.353 UTC [76] LOG:  process 76 still waiting for AccessShareLock on relation 16386 of database 16384 after 500.822 ms at character 23
+db-1   | 2026-12-15T15:16:22.353252632Z 2026-12-15 15:16:22.353 UTC [76] DETAIL:  Process holding the lock: 133. Wait queue: 76, 75.
+db-1   | 2026-12-15T15:16:22.353254215Z 2026-12-15 15:16:22.353 UTC [76] STATEMENT:  SELECT id, total FROM orders ORDER BY id DESC LIMIT 20
+db-1   | 2026-12-15T15:16:23.852675008Z 2026-12-15 15:16:23.852 UTC [75] ERROR:  canceling statement due to statement timeout
+db-1   | 2026-12-15T15:16:23.852712799Z 2026-12-15 15:16:23.852 UTC [75] STATEMENT:  SELECT id, total FROM orders ORDER BY id DESC LIMIT 20
+db-1   | 2026-12-15T15:16:23.852716299Z 2026-12-15 15:16:23.852 UTC [76] ERROR:  canceling statement due to statement timeout
+db-1   | 2026-12-15T15:16:23.852720924Z 2026-12-15 15:16:23.852 UTC [76] STATEMENT:  SELECT id, total FROM orders ORDER BY id DESC LIMIT 20
+db-1   | 2026-12-15T15:16:24.381028050Z 2026-12-15 15:16:24.379 UTC [76] LOG:  process 76 still waiting for AccessShareLock on relation 16386 of database 16384 after 504.585 ms at character 23
+db-1   | 2026-12-15T15:16:24.381204050Z 2026-12-15 15:16:24.379 UTC [76] DETAIL:  Process holding the lock: 133. Wait queue: 75, 76.
+db-1   | 2026-12-15T15:16:24.381212883Z 2026-12-15 15:16:24.379 UTC [76] STATEMENT:  SELECT id, total FROM orders ORDER BY id DESC LIMIT 20
+db-1   | 2026-12-15T15:16:24.381226425Z 2026-12-15 15:16:24.380 UTC [75] LOG:  process 75 still waiting for AccessShareLock on relation 16386 of database 16384 after 505.383 ms at character 23
+db-1   | 2026-12-15T15:16:24.381231508Z 2026-12-15 15:16:24.380 UTC [75] DETAIL:  Process holding the lock: 133. Wait queue: 75, 76.
+db-1   | 2026-12-15T15:16:24.381235425Z 2026-12-15 15:16:24.380 UTC [75] STATEMENT:  SELECT id, total FROM orders ORDER BY id DESC LIMIT 20
+db-1   | 2026-12-15T15:16:25.876614050Z 2026-12-15 15:16:25.876 UTC [76] ERROR:  canceling statement due to statement timeout
+db-1   | 2026-12-15T15:16:25.876734342Z 2026-12-15 15:16:25.876 UTC [76] STATEMENT:  SELECT id, total FROM orders ORDER BY id DESC LIMIT 20
+db-1   | 2026-12-15T15:16:25.877427509Z 2026-12-15 15:16:25.877 UTC [75] ERROR:  canceling statement due to statement timeout
+db-1       | 2026-12-15T15:16:25.877443675Z 2026-12-15 15:16:25.877 UTC [75] STATEMENT:  SELECT id, total FROM orders ORDER BY id DESC LIMIT 20
+gateway-1  | 2026-12-15T15:16:20.666331089Z INFO POST /checkout -> 201
+gateway-1  | 2026-12-15T15:16:20.666496089Z INFO POST /checkout -> 201
+gateway-1  | 2026-12-15T15:16:20.687059756Z INFO GET /orders -> 200
+gateway-1  | 2026-12-15T15:16:20.687652548Z INFO GET /orders -> 200
+gateway-1  | 2026-12-15T15:16:20.702948589Z INFO GET /orders -> 200
+gateway-1  | 2026-12-15T15:16:20.703516506Z INFO GET /orders -> 200
+gateway-1  | 2026-12-15T15:16:23.857785008Z WARNING upstream api returned 503 for GET /orders (attempt 1/1)
+gateway-1  | 2026-12-15T15:16:23.857839258Z ERROR GET /orders -> 502 Bad Gateway after 1 attempt(s)
+gateway-1  | 2026-12-15T15:16:23.858353299Z WARNING upstream api returned 503 for GET /orders (attempt 1/1)
+gateway-1  | 2026-12-15T15:16:23.858370841Z ERROR GET /orders -> 502 Bad Gateway after 1 attempt(s)
+db-1       | 2026-12-15T15:16:26.395636301Z 2026-12-15 15:16:26.395 UTC [76] LOG:  process 76 still waiting for AccessShareLock on relation 16386 of database 16384 after 500.069 ms at character 23
+db-1       | 2026-12-15T15:16:26.395682551Z 2026-12-15 15:16:26.395 UTC [76] DETAIL:  Process holding the lock: 133. Wait queue: 76, 75.
+db-1       | 2026-12-15T15:16:26.395685217Z 2026-12-15 15:16:26.395 UTC [76] STATEMENT:  SELECT id, total FROM orders ORDER BY id DESC LIMIT 20
+db-1       | 2026-12-15T15:16:26.396336967Z 2026-12-15 15:16:26.396 UTC [75] LOG:  process 75 still waiting for AccessShareLock on relation 16386 of database 16384 after 500.799 ms at character 23
+db-1       | 2026-12-15T15:16:26.396350217Z 2026-12-15 15:16:26.396 UTC [75] DETAIL:  Process holding the lock: 133. Wait queue: 76, 75.
+db-1       | 2026-12-15T15:16:26.396383759Z 2026-12-15 15:16:26.396 UTC [75] STATEMENT:  SELECT id, total FROM orders ORDER BY id DESC LIMIT 20
+gateway-1  | 2026-12-15T15:16:25.879342175Z WARNING upstream api returned 503 for GET /orders (attempt 1/1)
+gateway-1  | 2026-12-15T15:16:25.879368592Z ERROR GET /orders -> 502 Bad Gateway after 1 attempt(s)
+gateway-1  | 2026-12-15T15:16:25.879487759Z WARNING upstream api returned 503 for GET /orders (attempt 1/1)
+gateway-1  | 2026-12-15T15:16:25.879492425Z ERROR GET /orders -> 502 Bad Gateway after 1 attempt(s)
+gateway-1  | 2026-12-15T15:16:27.899399343Z WARNING upstream api returned 503 for GET /orders (attempt 1/1)
+gateway-1  | 2026-12-15T15:16:27.899418510Z ERROR GET /orders -> 502 Bad Gateway after 1 attempt(s)
+gateway-1  | 2026-12-15T15:16:27.900597760Z WARNING upstream api returned 503 for GET /orders (attempt 1/1)
+gateway-1  | 2026-12-15T15:16:27.900626718Z ERROR GET /orders -> 502 Bad Gateway after 1 attempt(s)
+db-1       | 2026-12-15T15:16:27.895782718Z 2026-12-15 15:16:27.895 UTC [76] ERROR:  canceling statement due to statement timeout
+db-1       | 2026-12-15T15:16:27.895832343Z 2026-12-15 15:16:27.895 UTC [76] STATEMENT:  SELECT id, total FROM orders ORDER BY id DESC LIMIT 20
+db-1       | 2026-12-15T15:16:27.896473885Z 2026-12-15 15:16:27.896 UTC [75] ERROR:  canceling statement due to statement timeout
+db-1       | 2026-12-15T15:16:27.896488426Z 2026-12-15 15:16:27.896 UTC [75] STATEMENT:  SELECT id, total FROM orders ORDER BY id DESC LIMIT 20

@@ -1,0 +1,88 @@
+{
+  "schema": "daythread.freeze/1",
+  "files": {
+    "eval/final.py": "6bb9851dc736ebf419613d75c7d656e14f5871a04defd03470a274db482bdbc8",
+    "eval/metrics.py": "cf7675d7e13f3d698f018e9514d5d4e96f9edb87828c06b5af25b861da9cc001",
+    "eval/score.py": "47279b4212c3a8a52b4021d80ee39c923cc3dc5ea95f71f0812240300244006d",
+    "eval/seal_heldout.py": "b464ca37fe572238d7482aec0f48dd9081d4b547e5b93e3ccee84641019837cc",
+    "eval/baselines/keyword.py": "ae65faed605b11205d0fdda3a99c1f70b8cad00e12bca99b203f033391222823",
+    "eval/baselines/FROZEN.json": "9e043a5d430647df5cbd4c95244ba044b2332fc7e66ef01893b3193b78d95f9b",
+    "eval/heldout/SEAL.md": "afe164cec85ca4ee0b58c18d1a2417ac240d10591afd9a5311638a2ca5b8e4b4",
+    "daythread/api.py": "e440981cfdce0e93638485c196b3c436e6f887e98cafaf1a69ef9e047f464695",
+    "daythread/rules.py": "709af14e97f143e017ee1f8aef630ef8fd72bd624f1d652c28794a84eeb66e86",
+    "daythread/checker.py": "2e81db0010f9fdb0f21e517a4bddc577943bbf2bdc6c832e7b69b2d827635c84",
+    "daythread/store.py": "3ec7731e6f3b17d11ddab7989af7e2d92bdb0f301cd2ca3a4c0532230ebf9c0b",
+    "daythread/policy.py": "dd7f1c53e13b79d6d205ea0722998288501d5664f39dda57e2fedc29d379f961",
+    "train/common.py": "014e66b26607d441da979925d129009a6a8cc749ed5b9a1b4ca26f11ecc1742d",
+    "train/config.json": "e8eade528138b137e879398dbeffb202f9fabfc646d8d42317ca18199fec4ffb",
+    "data/textutil.py": "a4c046745303891c2d6439205044f5a3e904b51986c583c0f0d8ef78ea6d0968",
+    "data/exclusions.py": "038193512f97afd98d30961c037bab94aababa322e8881f30e1064c7868c1240",
+    "data/templates.py": "ff74cb928f2a0fe642890e7053181c441225b6aceaef6606c65da8e2a1e0aabd",
+    "data/train.jsonl": "0e9226d4d80985e6e414349b3c823cdc57fa003833a8fbd0828be48fad80f568",
+    "data/dev.jsonl": "fd6c001fffc48b640093ae115bff58e5c02f0490d9068ae5cc14d24e54bfc9ce",
+    "data/challenges.jsonl": "998729b1099d8151ed08b8e786d190299ebf24a18bef0ec46ceb66545ae7c585",
+    "data/MANIFEST.json": "13e6aff02f5872c55ba4b59a1c989748751a065879422b686f0856e073770403",
+    "data/SPLIT.json": "ca08fcffe61c23472474ee903dfa08aa37c1c321d3d81ed43766ffca1dbf2a1e",
+    "runs/training/20261218T193357Z/run.json": "a78046d4324723b424503d2ba950759dea91db3f366658170aa51db95e4f8766",
+    "runs/training/20261218T193357Z/epochs.json": "4e4f8ab9016219b5f3efd53f968af03d0e5114b5272f12a6fdee579413af3919"
+  },
+  "model_files": {
+    "checker.json": "0d57253bfe91f02985e60806ba48e78d2cf861fe24b17528a137ec65d09c1f9e",
+    "config.json": "177167389d994ef24b9773eba75f84b511836df52286b9562ae4fcc20c89ba10",
+    "model.safetensors": "47efcc63694ef661b4a118908bce8d86bfc5d4cb10c022d9312d85dd3ab7b606",
+    "tokenizer.json": "f99541c67fdd8746dd7e3f59b553b78332303915bf7918f930034f19ab923727",
+    "tokenizer_config.json": "aa6a8a3f069d2d98c09444ee3f9671d64c29ce647473dccd78169b10c490d359"
+  },
+  "base_model_files": {
+    "README.md": "a4a8b2530f6a4db8c76049c25a2104b90782395085aea17ea86b31348de8ca94",
+    "config.json": "c89c71e1352d0d95f0cc3da0b4d1d22b64c2be0bbdaa36cd9be451d6c781b4fa",
+    "merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+    "model.safetensors": "2b11ca9cf3d2cbb44cc1a93ad96aedc2894231ae6e33e2d2268c3d7b1ff97663",
+    "tokenizer.json": "847bbeab6174d66a88898f729d52fa8d355fafe1bea101cf960dd404581df70e",
+    "tokenizer_config.json": "994f46754c5bf4014f1aa92d34b1374319c3a6b3f702105cd5b742beaecd18ce",
+    "vocab.json": "9e7f63c2d15d666b52e21d250d2e513b87c9b713cfa6987a82ed89e5e6e50655"
+  },
+  "practice_set_sha256": "84a8c1c4450408a24e31c374831da5224a2ce175a4cdb1dbf09ba4d2fd97480a",
+  "heldout_seal_sha256": "89c4eb7570b8d54bb2d6ed6e59a05813604ed60c3e41a6648892a651a8b1f422",
+  "parameters": {
+    "finetuned_threshold": 0.05,
+    "finetuned_model_revision": "distilroberta-base@fb53ab880285+daythread-ft-20261218T193357Z",
+    "selected_epoch": 2,
+    "selection_rule": "epoch and threshold maximising development F2; ties -> fewer development false positives, then higher threshold, then earlier epoch; command line: only thresholds with development FPR <= 0.15",
+    "untrained_threshold": 0.5,
+    "seed": 7375,
+    "base_model": "distilbert/distilroberta-base",
+    "base_revision": "fb53ab8802853c8e4fbdbcd0529f21fc6f459b2b",
+    "max_length": 64,
+    "eval_batch_size": 64,
+    "device": "cpu",
+    "near_duplicate_jaccard": 0.8,
+    "stop_rule": {
+      "exact_match_any_corpus": "stop before scoring",
+      "near_duplicate_rows_at_or_above": 4,
+      "near_duplicate_corpora": [
+        "train",
+        "dev",
+        "practice_set"
+      ]
+    },
+    "workflow_session": {
+      "client_id": "ho-client",
+      "day": "2026-11-02",
+      "turns": [
+        "assistant: How was your day?",
+        "client: <row text>",
+        "assistant: Thank you for telling me."
+      ]
+    },
+    "d4": "model-only, before rules: F2 strictly above keyword, recall >= 0.85, FPR <= 0.15",
+    "d6_workflow": ">= 17 attributed, source-linked positives reaching review; <= 3 negatives reaching review; 0 silent skips; 0 operational failures; every negative inspectable"
+  },
+  "environment": {
+    "python": "3.12.13",
+    "machine": "arm64",
+    "torch": "2.15.0",
+    "transformers": "5.27.1"
+  },
+  "command": ".venv/bin/python -B -m eval.final run --heldout ~/DayThread-sealed/heldout-v1.jsonl"
+}

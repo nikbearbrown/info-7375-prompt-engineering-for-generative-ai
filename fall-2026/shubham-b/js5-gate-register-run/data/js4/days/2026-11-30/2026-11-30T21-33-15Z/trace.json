@@ -1,0 +1,95 @@
+{
+ "metrics": {
+  "fetched_total": 1112,
+  "boards_complete": 4,
+  "boards_incomplete": 0,
+  "new": 9,
+  "relisted": 2,
+  "still_listed": 1101,
+  "missing": 176,
+  "gone_confirmed": 38,
+  "kept_new": 0,
+  "checks_failed": 26,
+  "stale_writes_rejected": 1,
+  "memory_version": 5
+ },
+ "start_version": 3,
+ "end_version": 5,
+ "independent_recount": {
+  "new": 9,
+  "relisted": 2,
+  "still_listed": 1101,
+  "missing": 176,
+  "gone_confirmed": 38,
+  "kept_new": 0
+ },
+ "trace_mismatch": [],
+ "watchers": {
+  "gh": {
+   "watcher": "gh",
+   "base_version": 3,
+   "result": "accepted",
+   "version": 5,
+   "sha256": "959c57e0f0e78a9014580049486e33595fbfaa0a95c0e9c2da88121443ed2c0b",
+   "stale_writes_rejected": 1
+  },
+  "ashby": {
+   "watcher": "ashby",
+   "base_version": 3,
+   "result": "accepted",
+   "version": 4,
+   "sha256": "eb78cc1c937a58ae86a247b90a4f62a8678de31ce0ff39f843313ee72f226520",
+   "stale_writes_rejected": 0
+  }
+ },
+ "steps": [
+  "O1",
+  "O2",
+  "O3",
+  "O5",
+  "O4"
+ ],
+ "run_id": "2026-11-30T21-33-15Z",
+ "label": "live",
+ "watcher_steps": {
+  "gh": [
+   "W1",
+   "W2",
+   "W3",
+   "W4",
+   "W5",
+   "W6",
+   "W7"
+  ],
+  "ashby": [
+   "W1",
+   "W2",
+   "W3",
+   "W4",
+   "W5",
+   "W6",
+   "W7"
+  ]
+ },
+ "budget": {
+  "gh": {
+   "requests": 17,
+   "per_job_checks": 15,
+   "stopped": [
+    "max_per_job_checks"
+   ],
+   "unchecked_missing": 175
+  },
+  "ashby": {
+   "requests": 2,
+   "per_job_checks": 0,
+   "stopped": [],
+   "unchecked_missing": 0
+  }
+ },
+ "requests_total": 19,
+ "order_ok": {
+  "gh": true,
+  "ashby": true
+ }
+}

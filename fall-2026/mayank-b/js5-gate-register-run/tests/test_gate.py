@@ -32,7 +32,7 @@ class GateTests(unittest.TestCase):
         self.run_dir = self.root / "runs" / "t"
 
     def run_exec(self, d, p=None, now=T0 + timedelta(hours=1), fetch=None):
-        return ex.execute(self.root, d, p or self.p, now, fetch or self.fetch, self.run_dir)
+        return ex.execute(self.root, d, p or self.p, now, fetch or self.fetch, self.run_dir, allow_simulated=True)
 
     # --- fingerprint -------------------------------------------------------------------------
     def test_reordered_keys_same_fingerprint(self):
@@ -133,7 +133,7 @@ class GateTests(unittest.TestCase):
         self.assertEqual(r["outcome"], "refused")
         self.assertTrue(any("fingerprint mismatch" in x for x in r["reasons"]))
         fields = {(c["id"], c["field"]) for c in r["changes"]}
-        self.assertEqual(fields, {("102", "text_sha256")})   # 'updated' no longer binds (APPROVAL.md §12 change 2)
+        self.assertEqual(fields, {("102", "text_sha256"), ("102", "raw_sha256")})   # raw_sha256 since 2026-12-14 (finding 5); 'updated' no longer binds (APPROVAL.md §12 change 2)
         self.assertFalse((self.root / "shortlist").exists())
 
     def test_dead_posting_refused(self):
@@ -144,7 +144,8 @@ class GateTests(unittest.TestCase):
 
     def test_scope_change_refused(self):
         d = approve(self.p)
-        f = self.root / "config/skip-rules.json"; f.write_text(f.read_text().replace('"budget_items_per_review": 10', '"budget_items_per_review": 50'))
+        f = self.root / "config/skip-rules.json"
+        cfg = json.loads(f.read_text()); cfg["budget_items_per_review"] += 1; f.write_text(json.dumps(cfg))   # any scope change
         r = self.run_exec(d)
         self.assertEqual(r["outcome"], "refused")
         self.assertIn("skip_rules_sha256", {c["field"] for c in r["changes"]})

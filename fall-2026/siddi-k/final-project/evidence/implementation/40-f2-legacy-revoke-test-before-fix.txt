@@ -1,0 +1,30 @@
+# Follow-up to review finding 2: revokes made under the 8-field fingerprint, run BEFORE the fix
+# at: 2026-12-20 06:46:53 EST ; commit 1eb5b076 plus this test ; command: python -m unittest discover -s tests -p "test_review_f2_legacy_revoke.py" -v
+test_a_revoke_of_a_different_proposal_still_does_not_apply (test_review_f2_legacy_revoke.ARevokeMadeUnderTheEightFieldFingerprintStillCounts.test_a_revoke_of_a_different_proposal_still_does_not_apply) ... ok
+test_a_signed_eight_field_revoke_is_still_permanent (test_review_f2_legacy_revoke.ARevokeMadeUnderTheEightFieldFingerprintStillCounts.test_a_signed_eight_field_revoke_is_still_permanent) ... FAIL
+test_an_unsigned_eight_field_hold_still_holds (test_review_f2_legacy_revoke.ARevokeMadeUnderTheEightFieldFingerprintStillCounts.test_an_unsigned_eight_field_hold_still_holds) ... FAIL
+test_the_checker_agrees (test_review_f2_legacy_revoke.ARevokeMadeUnderTheEightFieldFingerprintStillCounts.test_the_checker_agrees) ... ok
+
+======================================================================
+FAIL: test_a_signed_eight_field_revoke_is_still_permanent (test_review_f2_legacy_revoke.ARevokeMadeUnderTheEightFieldFingerprintStillCounts.test_a_signed_eight_field_revoke_is_still_permanent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f2_legacy_revoke.py", line 60, in test_a_signed_eight_field_revoke_is_still_permanent
+    self.assertFalse(counts, "an approval counted after a signed revoke made under the 8-field fingerprint")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false : an approval counted after a signed revoke made under the 8-field fingerprint
+
+======================================================================
+FAIL: test_an_unsigned_eight_field_hold_still_holds (test_review_f2_legacy_revoke.ARevokeMadeUnderTheEightFieldFingerprintStillCounts.test_an_unsigned_eight_field_hold_still_holds)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f2_legacy_revoke.py", line 68, in test_an_unsigned_eight_field_hold_still_holds
+    self.assertFalse(counts)
+    ~~~~~~~~~~~~~~~~^^^^^^^^
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 4 tests in 2.560s
+
+FAILED (failures=2)
+exit: 1

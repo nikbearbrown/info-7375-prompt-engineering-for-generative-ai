@@ -1,0 +1,68 @@
+{
+ "spec": {
+  "tpep_pickup_datetime": {
+   "meaning": "m",
+   "invalid": "i",
+   "reason": "r"
+  },
+  "tpep_dropoff_datetime": {
+   "meaning": "m",
+   "invalid": "i",
+   "reason": "r"
+  },
+  "passenger_count": {
+   "meaning": "m",
+   "invalid": "i",
+   "reason": "r"
+  },
+  "trip_distance": {
+   "meaning": "m",
+   "invalid": "i",
+   "reason": "r"
+  },
+  "fare_amount": {
+   "meaning": "m",
+   "invalid": "i",
+   "reason": "r"
+  }
+ },
+ "plantings": [
+  {
+   "op": "invalid_category",
+   "columns": [
+    "payment_type"
+   ],
+   "reason": "payment codes are 1-6"
+  },
+  {
+   "op": "missing_value",
+   "columns": [
+    "payment_type"
+   ],
+   "reason": "every trip has a payment type"
+  },
+  {
+   "op": "negative_value",
+   "columns": [
+    "tpep_pickup_datetime"
+   ],
+   "reason": "times cannot be negative"
+  },
+  {
+   "op": "missing_value",
+   "columns": [
+    "fare_amount"
+   ],
+   "reason": ""
+  }
+ ],
+ "not_applicable": [
+  {
+   "op": "wrong_type",
+   "columns": [
+    "fare_amount"
+   ],
+   "reason": ""
+  }
+ ]
+}

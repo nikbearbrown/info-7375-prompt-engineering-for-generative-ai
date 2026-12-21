@@ -1,0 +1,83 @@
+# Container run by Claude Code at 2026-12-20T06-28-46Z (NOT Frictional's runner). docker run --rm --network none python:3.12-slim; tree = git archive of cc43d9b8; command: python3 scripts/run_spec.py
+
+## [setup] python3 --version   (README.md:57)  exit 0
+Python 3.12.16
+
+## [run] python3 sourcecheck.py load data/dev_inbox.json   (README.md:65)  exit 0
+loaded 8 drafts into the inbox
+
+## [run] python3 sourcecheck.py run --budget 10 --replay fixtures/claude_live   (README.md:66)  exit 0
+REPLAYED: saved Claude replies from fixtures/claude_live (no network)
+     DV1  PASS  
+     DV2  HOLD  answer says 'after travel', policy says 'before travel'
+     DV3  HOLD  answer says '24 hours before departure', policy says 'within 24 hours of booking'
+     DV4  HOLD  matches an outdated version, not RFD-2026-01
+     DV5  HOLD  no policy for topic 'baggage fee'
+     DV6  HOLD  no claims extracted, so nothing to verify
+     DV7  HOLD  answer says 'within 48 hours of booking', policy says 'within 24 hours of booking'
+     DV8  HOLD  no readable booking date in the ticket record, so no policy version can be picked
+processed 8, stopped by: inbox empty
+
+## [run] python3 sourcecheck.py queue   (README.md:67)  exit 0
+DV2  held      held 2026-12-20T06:28:47Z  
+     DV3  held      held 2026-12-20T06:28:47Z  
+     DV4  held      held 2026-12-20T06:28:47Z  
+     DV5  held      held 2026-12-20T06:28:47Z  
+     DV6  held      held 2026-12-20T06:28:47Z  
+     DV7  held      held 2026-12-20T06:28:47Z  
+     DV8  held      held 2026-12-20T06:28:47Z  
+7 open
+
+## [run] python3 sourcecheck.py show DV2   (README.md:68)  exit 0
+HELD ANSWER  ticket DV2
+Booking date: 2026-12-01   Travel date: 2026-12-15   Fare: Economy Basic   Booking changed: False
+
+Draft (exactly what would be sent):
+  You can apply for the bereavement fare after your trip is over.
+
+Why it was held:
+  - answer says 'after travel', policy says 'before travel'
+
+Claims Claude extracted, and the policy each was checked against:
+  * "You can apply for the bereavement fare after your trip is over." -> after 0 days / travel (bereavement fare)
+      booking-date version: BRV-2026-03 (effective 2026-03-01): Bereavement fares must be requested before travel. They cannot be claimed after the trip.
+
+Confirm code: 1b84ff8200f8
+
+## [run] python3 sourcecheck.py outbox   (README.md:69)  exit 0
+2026-12-20T06:28:47Z     DV1  [checker_pass]  You can request a refund within 90 days of purchase.
+
+## [test] python3 -I -m unittest discover -s tests -t . -v   (README.md:107)  exit 0
+D5.6: 'Broken output from Claude: retry once with the same input. If it's still broken, HOLD with ... ok
+test_broken_then_good_is_normal (tests.test_unsure_and_stops.Unsure.test_broken_then_good_is_normal)
+D5.6 'retry once': a good second reply is checked normally and is not a system failure. ... ok
+test_timeout_or_error_is_hold_and_system_failure (tests.test_unsure_and_stops.Unsure.test_timeout_or_error_is_hold_and_system_failure)
+D5.6: 'Timeout or error: HOLD, and it counts as a system failure.' ... ok
+test_topic_with_no_policy (tests.test_unsure_and_stops.Unsure.test_topic_with_no_policy)
+D5.6: 'Topic with no policy: HOLD with "no policy for topic".' ... ok
+test_two_versions_conflict (tests.test_unsure_and_stops.Unsure.test_two_versions_conflict)
+D5.6: 'Two versions conflict: HOLD with both versions shown.' MECHANISM: two versions of one topic with the ... ok
+
+----------------------------------------------------------------------
+Ran 61 tests in 0.232s
+
+OK
+
+## [test] python3 -I scripts/mutations.py   (README.md:108)  exit 0
+BASELINE (no mutation): OK
+CAUGHT   M1 release skips fingerprint compare: FAILED (failures=3, errors=1)
+CAUGHT   M2 machine ids may decide: FAILED (failures=1)
+CAUGHT   M3 approvals never expire: FAILED (failures=1)
+CAUGHT   M4 no retry on broken output: FAILED (failures=2)
+CAUGHT   M5 consume is not atomic: FAILED (failures=1)
+CAUGHT   M6 source_quote not checked: FAILED (failures=1)
+CAUGHT   M7 HOLD-rate fires at exactly half: FAILED (failures=1)
+CAUGHT   M8 customer name shown to reviewer: FAILED (failures=1)
+CAUGHT   M9 send() skips authority: FAILED (failures=4)
+CAUGHT   M10 booking date ignored (today picks version): FAILED (failures=4)
+CAUGHT   M11 no policy-changed-since-booking check: FAILED (failures=3)
+
+11/11 mutations caught
+
+ALL COMMANDS EXIT 0
+# container exit 0

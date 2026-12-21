@@ -1,0 +1,32 @@
+{
+  "label": "SEEDED replay (real receipt, stand-in Claude reply)",
+  "ran_at": "2026-12-20T04:25:33+00:00",
+  "receipt_file": "out/dev-2026-12-19-b/f16-greeter-a/receipts/step-01.json",
+  "network_signals_in_use": [
+    "ENOTFOUND",
+    "EAI_AGAIN",
+    "ETIMEDOUT",
+    "ECONNREFUSED",
+    "HTTP 503",
+    "Temporary failure in name resolution",
+    "Failed to establish a new connection"
+  ],
+  "warning_signals_in_use": [
+    "WARNING",
+    "npm WARN",
+    "deprecated",
+    "EBADENGINE",
+    "DeprecationWarning"
+  ],
+  "stand_in_reply": {
+    "verdict": "fail",
+    "readme_line": 13,
+    "quote": "ERROR: Could not find a version that satisfies the requirement greetlib (from versions: none)",
+    "reason": "SEEDED stand-in reply, not written by Claude: it labels the outage as a README defect to trigger the premortem on purpose."
+  },
+  "network_signal_found": "Temporary failure in name resolution",
+  "final_verdict": "blocked",
+  "final_reason": "overridden: network failure signal 'Temporary failure in name resolution' in the receipt",
+  "claude_original": "fail",
+  "override_signal": "Temporary failure in name resolution"
+}

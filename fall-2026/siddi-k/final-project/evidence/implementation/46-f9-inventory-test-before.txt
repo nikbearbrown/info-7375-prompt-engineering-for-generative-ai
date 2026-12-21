@@ -1,0 +1,35 @@
+# Review finding 9: the inventory check, run BEFORE CONTRACT.md has an inventory block
+# at: 2026-12-20 06:56:24 EST ; commit 8a14ac39 plus this test ; command: python -m unittest discover -s tests -p "test_contract_inventory.py" -v
+test_every_test_file_and_every_added_test_is_in_the_inventory (test_contract_inventory.TheContractInventoryMatchesTheTestFiles.test_every_test_file_and_every_added_test_is_in_the_inventory) ... FAIL
+test_the_83_contract_tests_from_before_implementation_are_counted_apart (test_contract_inventory.TheContractInventoryMatchesTheTestFiles.test_the_83_contract_tests_from_before_implementation_are_counted_apart) ... FAIL
+
+======================================================================
+FAIL: test_every_test_file_and_every_added_test_is_in_the_inventory (test_contract_inventory.TheContractInventoryMatchesTheTestFiles.test_every_test_file_and_every_added_test_is_in_the_inventory)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_contract_inventory.py", line 21, in test_every_test_file_and_every_added_test_is_in_the_inventory
+    self.assertEqual(problems, [], "\n".join(problems))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['CONTRACT.md has no inventory block'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'CONTRACT.md has no inventory block'
+
+- ['CONTRACT.md has no inventory block']
++ [] : CONTRACT.md has no inventory block
+
+======================================================================
+FAIL: test_the_83_contract_tests_from_before_implementation_are_counted_apart (test_contract_inventory.TheContractInventoryMatchesTheTestFiles.test_the_83_contract_tests_from_before_implementation_are_counted_apart)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_contract_inventory.py", line 26, in test_the_83_contract_tests_from_before_implementation_are_counted_apart
+    self.assertIn("| **83** |", block)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '| **83** |' not found in ''
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.003s
+
+FAILED (failures=2)
+exit: 1

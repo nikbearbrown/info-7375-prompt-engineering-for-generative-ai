@@ -1,0 +1,33 @@
+# Review finding 10b fix: tests run BEFORE the fix (throwaway keys and a throwaway Git-for-Windows ssh-agent only)
+# at: 2026-12-20 07:26:06 EST ; commit 25a4c385 plus this test ; command: python -m unittest discover -s tests -p "test_review_f10b_no_agent_signing.py" -v
+test_with_the_passphrase_it_signs (test_review_f10b_no_agent_signing.AKeyHeldByAnAgentStillNeedsItsPassphrase.test_with_the_passphrase_it_signs) ... Signing file C:\Users\<USER8.3>\AppData\Local\Temp\tmp_1bmcjnr\approval-payload
+Write signature to C:\Users\<USER8.3>\AppData\Local\Temp\tmp_1bmcjnr\approval-payload.sig
+ok
+test_without_the_passphrase_nothing_is_signed (test_review_f10b_no_agent_signing.AKeyHeldByAnAgentStillNeedsItsPassphrase.test_without_the_passphrase_nothing_is_signed) ... Signing file C:\Users\<USER8.3>\AppData\Local\Temp\tmpp_9hfo_y\approval-payload
+Write signature to C:\Users\<USER8.3>\AppData\Local\Temp\tmpp_9hfo_y\approval-payload.sig
+FAIL
+test_ssh_keygen_sign_is_given_a_socket_that_does_not_exist (test_review_f10b_no_agent_signing.TheSigningCallReachesNoAgent.test_ssh_keygen_sign_is_given_a_socket_that_does_not_exist) ... FAIL
+
+======================================================================
+FAIL: test_without_the_passphrase_nothing_is_signed (test_review_f10b_no_agent_signing.AKeyHeldByAnAgentStillNeedsItsPassphrase.test_without_the_passphrase_nothing_is_signed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f10b_no_agent_signing.py", line 99, in test_without_the_passphrase_nothing_is_signed
+    with self.assertRaises(signing.SigningRefused):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: SigningRefused not raised
+
+======================================================================
+FAIL: test_ssh_keygen_sign_is_given_a_socket_that_does_not_exist (test_review_f10b_no_agent_signing.TheSigningCallReachesNoAgent.test_ssh_keygen_sign_is_given_a_socket_that_does_not_exist)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f10b_no_agent_signing.py", line 52, in test_ssh_keygen_sign_is_given_a_socket_that_does_not_exist
+    self.assertIsNotNone(env, "ssh-keygen -Y sign inherited the caller's environment, agent included")
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None : ssh-keygen -Y sign inherited the caller's environment, agent included
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.312s
+
+FAILED (failures=2)
+exit: 1

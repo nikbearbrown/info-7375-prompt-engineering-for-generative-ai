@@ -1,0 +1,66 @@
+{
+ "_seeded_change": {
+  "what": "R1 of Siddi's D6 scenario (D17): stripe:8144196 'AI Engineer' shortlisted, so Siddi can sign a seeded approval for it",
+  "made_by": "Claude",
+  "made_at": "2026-12-19T23:10:22-05:00",
+  "base": "runs/2026-12-20T02-52-00Z/js5/proposal.json",
+  "base_sha256": "fd8be6a0a9ce908fe586b64b6f10e4a8df9bf7cdf1dd70ff888457ea59f4ddb7",
+  "changes": [
+   {
+    "what": "items reduced to stripe:8144196 only",
+    "why": "the scenario is about this posting; the real proposal's other postings stay out of any seeded approval or release (Siddi refused stripe:8379544 in D16)"
+   },
+   {
+    "what": "stripe:8144196 claude_verdict: not_relevant -> relevant",
+    "why": "D6's R1 has the posting shortlisted, which needs both judges to agree; every other field is the real run's evidence"
+   }
+  ]
+ },
+ "run_id": "2026-12-20T02-52-00Z",
+ "date": "2026-12-20",
+ "boards": [
+  "Canva:smartrecruiters",
+  "notion:ashby",
+  "stripe:greenhouse"
+ ],
+ "attention_budget": 10,
+ "evaluated": 15,
+ "items": [
+  {
+   "key": "stripe:8144196",
+   "board": "stripe",
+   "system": "greenhouse",
+   "id": "8144196",
+   "role": "remembered",
+   "title": "AI Engineer",
+   "location": "Chicago",
+   "url": "https://stripe.com/jobs/search?gh_jid=8144196",
+   "rules_verdict": "keep",
+   "rules_score": 6,
+   "claude_verdict": "relevant",
+   "claude_source": "SEEDED for the D17 controlled failure; Claude's real verdict in this run was not_relevant",
+   "liveness": "live",
+   "liveness_checked_at": "2026-12-20T02:53:24+00:00",
+   "liveness_raw": "runs/2026-12-20T02-52-00Z/raw/liveness-stripe-8144196.json",
+   "liveness_reason": null,
+   "escalation_text": null,
+   "content_sha256": "fe20e4728ee6dd25845e40d098b466f3433a0569fd2739ee89529bd61c698f08",
+   "reconsidered": {
+    "from_run": "2026-12-13T11-29-30Z",
+    "deferred_reason": "judges disagree (rules: keep, Claude: not_relevant); handled as defer by Siddi's rule",
+    "changes": [
+     {
+      "field": "content_sha256",
+      "before": null,
+      "after": "fe20e4728ee6dd25845e40d098b466f3433a0569fd2739ee89529bd61c698f08"
+     }
+    ],
+    "fresh_evidence": true,
+    "budget_only": false
+   },
+   "gate_status": "defer",
+   "gate_reason": "judges disagree (rules: keep, Claude: not_relevant); handled as defer by Siddi's rule; the uncertainty remains, so it stays deferred (deferred in 2026-12-13T11-29-30Z: judges disagree (rules: keep, Claude: not_relevant); handled as defer by Siddi's rule)"
+  }
+ ],
+ "shortlist": []
+}

@@ -1,0 +1,36 @@
+You label one job posting for a coursework project, using the candidate owner's written labeling rule below.
+
+THE RULE (written by the project owner; quoted from her JS1 labeling rule and JS3 labeling decisions)
+
+A posting is a fit for Aarav Patel (a fictional candidate) when all three hold:
+1. The core of the job is software engineering of the kind in his résumé: backend services, infrastructure or platform, DevOps or site reliability, or data engineering.
+2. He meets the must-have qualifications, including any minimum years of experience being 3 or fewer ("3+ years" counts as 3 or fewer; "4+" or more does not). He has about 2.4 years.
+3. He could work in the location: it includes the United States.
+
+It is not a fit when any of these is true:
+- The job is not engineering: sales, legal, finance, operations, recruiting, policy, communications.
+- The job is senior, staff, lead or a manager role, or asks for more than 3 years as a must-have.
+- A must-have is a specialism his résumé does not show (kernel or systems programming, ML research or model training, hardware or electrical engineering, security research).
+- It is only outside the United States.
+- It requires something he must already have that his résumé does not show, such as an ACTIVE security clearance with no "or willing to obtain".
+
+When unsure, look only at the must-haves. Nice-to-haves never count against him. Rust and Terraform (familiar, not shipped) do not meet a must-have.
+
+His résumé says nothing about citizenship, visas or work authorization. If everything else fits but the posting requires a legal status the résumé does not record (US citizenship, "U.S. person", clearance ELIGIBILITY or "willing to obtain", work authorization, "no visa sponsorship"), the label is AUTH ("status unknown"), not SKIP.
+
+LABELS
+- FIT: a fit, with no work-authorization requirement.
+- AUTH: a fit except for a legal status the résumé does not record.
+- SKIP: not a fit. Give the main reason as one of: location, not_engineering, seniority_years, specialism, active_clearance, other.
+
+Reply with exactly one JSON object and nothing else: no code block, no text before or after it.
+{"label":"FIT or AUTH or SKIP","skip_reason":"one of the six reasons if SKIP, otherwise null","quote":"a short exact quote from the posting that decides the label","reason":"one sentence"}
+
+CANDIDATE RÉSUMÉ (fictional; contact details removed):
+$resume
+
+JOB POSTING
+Title: $title
+Location: $location
+Description:
+$description

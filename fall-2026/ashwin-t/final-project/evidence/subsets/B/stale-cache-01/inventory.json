@@ -1,0 +1,32 @@
+{
+  "inventory_format": "inv-1",
+  "services": [
+    "api",
+    "worker"
+  ],
+  "log_files": [
+    {
+      "file": "logs/api.log",
+      "lines_present": 160
+    },
+    {
+      "file": "logs/worker.log",
+      "lines_present": 57
+    }
+  ],
+  "traces": [
+    {
+      "trace_id": "531f17a640ff5bbe",
+      "file": "traces/531f17a640ff5bbe.json",
+      "span_count": 4
+    }
+  ],
+  "deploy_count": 3,
+  "deploy_ids": [
+    "dp-0001",
+    "dp-0002",
+    "dp-0003"
+  ],
+  "derived_from": "the evidence in this prompt only",
+  "note": "This inventory lists ONLY what is present in the evidence below. It is not a catalogue of the service, and anything absent here is absent from the evidence you have."
+}

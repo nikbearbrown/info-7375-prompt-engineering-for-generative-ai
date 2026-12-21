@@ -1,0 +1,56 @@
+# Review finding 6 regression test, run BEFORE the fix (D22). Expected: the signed-revoke and hold tests fail on the checker; the plain approval and the approval-after-hold pass.
+# when: 2026-12-20 04:19:09 Eastern Standard Time   commit before: db849603
+# command: python -m unittest discover -s tests -p test_review_f6_checker_revokes.py -v
+# exit code: 1
+
+test_a_plain_approval_passes_both (test_review_f6_checker_revokes.TheCheckerHonoursRevokesAndHolds.test_a_plain_approval_passes_both) ... ok
+test_a_signed_approval_made_after_the_hold_releases_it_in_both (test_review_f6_checker_revokes.TheCheckerHonoursRevokesAndHolds.test_a_signed_approval_made_after_the_hold_releases_it_in_both) ... ok
+test_a_signed_revoke_fails_the_checker_as_it_fails_the_gate (test_review_f6_checker_revokes.TheCheckerHonoursRevokesAndHolds.test_a_signed_revoke_fails_the_checker_as_it_fails_the_gate) ... FAIL
+test_a_signed_revoke_is_permanent_even_after_a_newer_approval (test_review_f6_checker_revokes.TheCheckerHonoursRevokesAndHolds.test_a_signed_revoke_is_permanent_even_after_a_newer_approval) ... FAIL
+test_an_unsigned_hold_fails_the_checker_as_it_fails_the_gate (test_review_f6_checker_revokes.TheCheckerHonoursRevokesAndHolds.test_an_unsigned_hold_fails_the_checker_as_it_fails_the_gate) ... FAIL
+
+======================================================================
+FAIL: test_a_signed_revoke_fails_the_checker_as_it_fails_the_gate (test_review_f6_checker_revokes.TheCheckerHonoursRevokesAndHolds.test_a_signed_revoke_fails_the_checker_as_it_fails_the_gate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f6_checker_revokes.py", line 54, in test_a_signed_revoke_fails_the_checker_as_it_fails_the_gate
+    self.assertFalse(check_ok, "the checker passed a proposal ended by a signed revoke:\n" + lines)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false : the checker passed a proposal ended by a signed revoke:
+proposal:                 run R, created 2026-12-18T15:00:00+00:00, real
+fingerprint stored in it: 19a0c3d60e33bf1ec09314ed00636d5f042027b6eea0aec79116bd76f0efc20d
+fingerprint recomputed:   19a0c3d60e33bf1ec09314ed00636d5f042027b6eea0aec79116bd76f0efc20d
+approved fingerprint:     19a0c3d60e33bf1ec09314ed00636d5f042027b6eea0aec79116bd76f0efc20d  (siddi-kommuri, 2026-12-18T16:00:00+00:00, real approval, good signature by siddi-kommuri)
+CHECK PASSED: a validly signed approval for this proposal covers exactly this shortlist and evidence
+
+======================================================================
+FAIL: test_a_signed_revoke_is_permanent_even_after_a_newer_approval (test_review_f6_checker_revokes.TheCheckerHonoursRevokesAndHolds.test_a_signed_revoke_is_permanent_even_after_a_newer_approval)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f6_checker_revokes.py", line 59, in test_a_signed_revoke_is_permanent_even_after_a_newer_approval
+    self.assertFalse(check_ok, lines)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: True is not false : proposal:                 run R, created 2026-12-18T15:00:00+00:00, real
+fingerprint stored in it: 19a0c3d60e33bf1ec09314ed00636d5f042027b6eea0aec79116bd76f0efc20d
+fingerprint recomputed:   19a0c3d60e33bf1ec09314ed00636d5f042027b6eea0aec79116bd76f0efc20d
+approved fingerprint:     19a0c3d60e33bf1ec09314ed00636d5f042027b6eea0aec79116bd76f0efc20d  (siddi-kommuri, 2026-12-18T17:30:00+00:00, real approval, good signature by siddi-kommuri)
+CHECK PASSED: a validly signed approval for this proposal covers exactly this shortlist and evidence
+
+======================================================================
+FAIL: test_an_unsigned_hold_fails_the_checker_as_it_fails_the_gate (test_review_f6_checker_revokes.TheCheckerHonoursRevokesAndHolds.test_an_unsigned_hold_fails_the_checker_as_it_fails_the_gate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f6_checker_revokes.py", line 64, in test_an_unsigned_hold_fails_the_checker_as_it_fails_the_gate
+    self.assertFalse(check_ok, "the checker passed a proposal under an unsigned hold:\n" + lines)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false : the checker passed a proposal under an unsigned hold:
+proposal:                 run R, created 2026-12-18T15:00:00+00:00, real
+fingerprint stored in it: 19a0c3d60e33bf1ec09314ed00636d5f042027b6eea0aec79116bd76f0efc20d
+fingerprint recomputed:   19a0c3d60e33bf1ec09314ed00636d5f042027b6eea0aec79116bd76f0efc20d
+approved fingerprint:     19a0c3d60e33bf1ec09314ed00636d5f042027b6eea0aec79116bd76f0efc20d  (siddi-kommuri, 2026-12-18T16:00:00+00:00, real approval, good signature by siddi-kommuri)
+CHECK PASSED: a validly signed approval for this proposal covers exactly this shortlist and evidence
+
+----------------------------------------------------------------------
+Ran 5 tests in 4.443s
+
+FAILED (failures=3)

@@ -1,0 +1,89 @@
+# Saved output: `A11YPROOF_ADAPTER_BROWSER=1 npm run test:adapters -- --reporter=default --reporter=json --outputFile.json=<scratch>/4-adapters-browser.json > <scratch>/4-adapters-browser.txt 2>&1; echo EXIT=$?`
+# Working folder: <repo> (the A11yProof checkout); <scratch> is a temporary folder outside the repository
+# Started: 2026-12-20 20:54:30.771 UTC (startTime in test-adapters-browser.json)
+# Finished: 20:55:30 UTC (time the output file was last written)
+# Exit status: 0 (printed by `echo EXIT=$?` in the same shell right after the command, in the session that ran it; not part of the raw output)
+# Result: 11 test files passed; 96 tests passed, 0 failed, 0 skipped, in real Chromium headless shell 153.0.8010.12 on 127.0.0.1 with a stub model client
+# commit: 8cacbe64e2381990e487195bda2a4a2bc90b66d8 plus uncommitted changes; working tree and environment in README.md and environment.txt of this folder
+# Raw output SHA-256: df194cc12af4dc2f09865123d51c4d0d255c69cad4b8d91206518083a4fa8237 (the raw file is kept locally, outside this repository, and not published)
+# Change from the raw output: the absolute path of the working folder was replaced by <repo>, and the absolute path of the temporary output folder by <scratch>; nothing else
+# These SHA-256 values are checksums of files; they are not Git commit identifiers.
+==== BEGIN OUTPUT ====
+
+> a11yproof@0.0.0 test:adapters
+> vitest run --config vitest.adapters.config.ts --reporter=default --reporter=json --outputFile.json=<scratch>/4-adapters-browser.json
+
+
+ RUN  v5.1.2 <repo>
+
+ ✓ test/adapters/git-publisher.test.ts (9 tests) 2250ms
+   ✓ GitSandboxPublisher (9)
+     ✓ pushes the one commit to the one working branch, and main is untouched 314ms
+     ✓ never forces: a remote branch that moved on is a failure, not an overwrite 527ms
+ ✓ test/adapters/git-sandbox.test.ts (8 tests) 1258ms
+   ✓ GitSandboxEditor (8)
+     ✓ the branch diff accumulates and a reset returns to an earlier commit exactly 326ms
+ ✓ test/adapters/file-ledger.test.ts (7 tests) 148ms
+ ✓ test/adapters/gate-e2e.test.ts (3 tests) 50ms
+ ✓ test/adapters/key-files.test.ts (6 tests) 14ms
+ ✓ test/adapters/claude-agent.test.ts (14 tests) 5ms
+ ✓ test/adapters/browser-isolation.test.ts (22 tests) 30285ms
+   ✓ the scanner: what a page may reach (21)
+     ✓ loads the page’s own stylesheet and image when the page itself is on an allow-listed private origin 1367ms
+     ✓ lets a page on an allow-listed private origin with a path prefix load its assets inside the prefix, and no others (review finding R-02) 1557ms
+     ✓ does not let the page read another path of its own private origin with fetch (review finding R-02) 1636ms
+     ✓ never contacts another private origin for an image, script or stylesheet 1581ms
+     ✓ judges an iframe by the allow-list: another origin is refused, never loaded, and the scan fails 786ms
+     ✓ scans an iframe of the same allow-listed origin 934ms
+     ✓ resolves a public-looking host name before the page may request it, and refuses one that points at a private address 843ms
+     ✓ does not let a page reach another directory through an encoded separator, with the shipped matcher (automated review finding 2) 1590ms
+     ✓ redirects on navigations are judged at every hop, not only the first (found while fixing review finding 1) (4)
+       ✓ refuses a two-hop redirect whose second hop leaves the allow-list, and never contacts that origin 781ms
+       ✓ follows a two-hop redirect inside the allowed origin, scans the page it ends on and reports the whole chain 874ms
+       ✓ refuses an iframe whose address redirects twice to another origin, without contacting it 753ms
+     ✓ redirects on subresources are judged at every hop (automated review finding 1) (6)
+       ✓ does not follow a redirect from an allowed asset to another private origin 1562ms
+       ✓ follows a redirect that stays inside the allowed prefix 1571ms
+       ✓ does not follow a redirect from inside the prefix to a path outside it on the same origin 1569ms
+       ✓ judges every hop of a chain: the first hop is allowed, the second leaves the allow-list 1546ms
+       ✓ does not follow a redirect that a script fetch is given, either 1571ms
+       ✓ does not serve another origin under the page’s own address: a same-origin request redirected cross-origin is refused 1601ms
+     ✓ does not let a popup reach another origin 1574ms
+     ✓ does not let a page open a WebSocket 1569ms
+     ✓ does not let a page open a WebSocket back to its own origin either 1556ms
+   ✓ the re-scanner: the sandbox page can reach only the sandbox server (1)
+     ✓ lets no popup, WebSocket or other-origin request out of a re-scan 3353ms
+ ✓ test/adapters/browser-pages.test.ts (9 tests) 6082ms
+   ✓ the scanner refuses pages that have nothing to scan (8)
+     ✓ an empty HTML document is a tool failure, never a clean scan 686ms
+     ✓ a zero-byte 200 response is a tool failure, never a clean scan 577ms
+     ✓ a body whose only text is hidden is a tool failure, never a clean scan 579ms
+     ✓ still scans a normal page, an image-only page, and a page that draws its content with a script 2462ms
+   ✓ the re-scanner refuses a sandbox page that a fix emptied (1)
+     ✓ fails the re-scan instead of reporting an empty page as clean 1539ms
+ ✓ test/adapters/browser.test.ts (8 tests) 9793ms
+   ✓ Playwright adapters (local fixtures only) (8)
+     ✓ scans a page, finds the missing alt text, and keys violations by the requested URL 1076ms
+     ✓ asks the hook before a meta refresh leaves the allowed origin, and the scan fails 677ms
+     ✓ asks the hook before a script that sets location leaves the allowed origin, and the scan fails 758ms
+     ✓ re-scans the sandbox branch: the fix resolves the violation and the layout holds 1980ms
+     ✓ measures a layout change outside the changed node, and horizontal overflow 2048ms
+     ✓ refuses to re-scan a commit the sandbox is not at 983ms
+     ✓ runs the whole loop on real adapters with a scripted model: scan, fix, re-scan, gate, PR (fake opener) 2112ms
+ ✓ test/adapters/cli-exit.test.ts (3 tests) 5656ms
+   ✓ the entry point exits when the run ends (3)
+     ✓ control: with the shared browser left open, the process does not exit by itself 4541ms
+     ✓ a run that returns: the browser is closed and the process exits with status 0 567ms
+     ✓ a run that throws: the run’s error is reported and the process exits with status 1, without the watchdog 547ms
+ ✓ test/adapters/gate-browser.test.ts (7 tests) 1794ms
+   ✓ the human gate in a real browser (7)
+     ✓ shows the exact diff and its hash; Refuse is signed and recorded, and nothing is published 346ms
+     ✓ a decision cannot be moved to another proposal or another diff hash 489ms
+
+ Test Files  11 passed (11)
+      Tests  96 passed (96)
+   Start at  15:54:30
+   Duration  59.34s (tests 98%, import 2%)
+
+JSON report written to <scratch>/4-adapters-browser.json
+==== END OUTPUT ====

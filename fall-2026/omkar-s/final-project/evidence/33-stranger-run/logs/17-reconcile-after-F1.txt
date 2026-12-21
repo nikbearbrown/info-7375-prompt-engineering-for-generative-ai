@@ -1,0 +1,19 @@
+$ npm run reconcile -- --mailbox fixtures/failures/f01-injection.json
+# started 2026-12-20 20:04:26 EST in fall-2026/omkar-s/final-project
+
+> inbox-reply-agent@0.1.0 reconcile
+> tsx src/cli.ts reconcile --mailbox fixtures/failures/f01-injection.json
+
+reconciliation: consistent: OK · complete: YES (1/1)
+{
+  "ok": true,
+  "consistent": true,
+  "complete": true,
+  "neverProcessed": [],
+  "inboxCount": 1,
+  "accounted": 1,
+  "unaccounted": [],
+  "outboxWithoutApproval": [],
+  "sentWithoutOutbox": []
+}
+# exit code 0, 0 s

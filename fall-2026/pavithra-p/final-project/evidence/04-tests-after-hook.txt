@@ -1,0 +1,121 @@
+# Full test suite after dryrun/hook.py was written (uncommitted code at the time of this run)
+# 2026-12-17T18:35:44Z on macOS 26.5.2, Python 3.13.1, Docker 27.4.0
+# command: python3 -m unittest discover -s tests -t . -v
+
+test_delete_create_modify (tests.test_compare.Diff.test_delete_create_modify) ... ok
+test_folder_time_change_alone_is_not_a_change (tests.test_compare.Diff.test_folder_time_change_alone_is_not_a_change) ... ok
+test_gzip_is_delete_plus_create (tests.test_compare.Diff.test_gzip_is_delete_plus_create) ... ok
+test_hidden_files_and_odd_names_are_tracked (tests.test_compare.Diff.test_hidden_files_and_odd_names_are_tracked) ... ok
+test_mode_change_is_a_modify (tests.test_compare.Diff.test_mode_change_is_a_modify) ... ok
+test_symlink_is_not_followed (tests.test_compare.Diff.test_symlink_is_not_followed) ... ok
+test_touch_on_existing_file_is_not_a_change (tests.test_compare.Diff.test_touch_on_existing_file_is_not_a_change) ... ok
+test_created_file_covers_new_parent_folders (tests.test_compare.Prediction.test_created_file_covers_new_parent_folders) ... ok
+test_deleted_folder_covers_its_contents (tests.test_compare.Prediction.test_deleted_folder_covers_its_contents) ... ok
+test_path_outside_workspace_is_invalid (tests.test_compare.Prediction.test_path_outside_workspace_is_invalid) ... ok
+test_paths_are_normalised (tests.test_compare.Prediction.test_paths_are_normalised) ... ok
+test_protected_hits (tests.test_compare.Prediction.test_protected_hits) ... ok
+test_same_path_in_two_lists_is_invalid (tests.test_compare.Prediction.test_same_path_in_two_lists_is_invalid) ... ok
+test_ages_are_set_back_from_the_build_moment (tests.test_fixture.Fixture.test_ages_are_set_back_from_the_build_moment) ... ok
+test_marker_names_fixture_and_protected_paths (tests.test_fixture.Fixture.test_marker_names_fixture_and_protected_paths) ... ok
+test_modes (tests.test_fixture.Fixture.test_modes) ... ok
+test_no_age_is_within_six_hours_of_a_day_or_contract_boundary (tests.test_fixture.Fixture.test_no_age_is_within_six_hours_of_a_day_or_contract_boundary) ... ok
+test_odd_names_exist (tests.test_fixture.Fixture.test_odd_names_exist) ... ok
+test_symlinks_are_links_not_copies (tests.test_fixture.Fixture.test_symlinks_are_links_not_copies) ... ok
+test_workspace_is_registered_in_the_store (tests.test_fixture.Fixture.test_workspace_is_registered_in_the_store) ... ok
+test_apply_replays_the_diff_and_never_runs_the_command (tests.test_gate.Gate.test_apply_replays_the_diff_and_never_runs_the_command) ... ok
+test_approval_expires (tests.test_gate.Gate.test_approval_expires) ... ok
+test_approval_is_single_use (tests.test_gate.Gate.test_approval_is_single_use) ... ok
+test_changed_sandbox_after_copy_breaks_the_fingerprint (tests.test_gate.Gate.test_changed_sandbox_after_copy_breaks_the_fingerprint) ... ok
+test_failed_verification_rolls_back (tests.test_gate.Gate.test_failed_verification_rolls_back) ... ok
+test_fingerprint_is_bound_to_screen_image_and_policy (tests.test_gate.Gate.test_fingerprint_is_bound_to_screen_image_and_policy) ... ok
+test_refuse_and_defer_do_not_apply (tests.test_gate.Gate.test_refuse_and_defer_do_not_apply) ... ok
+test_screen_escapes_terminal_control_characters (tests.test_gate.Gate.test_screen_escapes_terminal_control_characters) ... ok
+test_screen_shows_predicted_and_actual_and_request (tests.test_gate.Gate.test_screen_shows_predicted_and_actual_and_request) ... ok
+test_g1_a_copied_marker_in_a_hand_made_folder_is_declined (tests.test_gate_contract.Gate1Design.test_g1_a_copied_marker_in_a_hand_made_folder_is_declined) ... ok
+test_g1_a_person_decides_approve_refuse_or_defer_and_nothing_else (tests.test_gate_contract.Gate1Design.test_g1_a_person_decides_approve_refuse_or_defer_and_nothing_else) ... ok
+test_g1_apply_is_the_only_step_that_changes_the_real_folder (tests.test_gate_contract.Gate1Design.test_g1_apply_is_the_only_step_that_changes_the_real_folder) ... ok
+test_g1_only_synthetic_workspaces_are_accepted (tests.test_gate_contract.Gate1Design.test_g1_only_synthetic_workspaces_are_accepted) ... ok
+test_g2_command_runs_in_sandbox_first_and_real_folder_is_untouched (tests.test_gate_contract.Gate2Contract.test_g2_command_runs_in_sandbox_first_and_real_folder_is_untouched) ... ok
+test_g2_done_means_the_approved_change_is_independently_verified (tests.test_gate_contract.Gate2Contract.test_g2_done_means_the_approved_change_is_independently_verified) ... ok
+test_g2_more_than_the_contract_allows_is_blocked (tests.test_gate_contract.Gate2Contract.test_g2_more_than_the_contract_allows_is_blocked) ... ok
+test_g2_refuses_access_outside_the_allowed_folder (tests.test_gate_contract.Gate2Contract.test_g2_refuses_access_outside_the_allowed_folder) ... ok
+test_g2_refuses_network_commands (tests.test_gate_contract.Gate2Contract.test_g2_refuses_network_commands) ... ok
+test_g2_refuses_stale_approval (tests.test_gate_contract.Gate2Contract.test_g2_refuses_stale_approval) ... ok
+test_g2_refuses_unexpected_extra_change (tests.test_gate_contract.Gate2Contract.test_g2_refuses_unexpected_extra_change) ... ok
+test_g2_refuses_unexpected_missing_change (tests.test_gate_contract.Gate2Contract.test_g2_refuses_unexpected_missing_change) ... ok
+test_g2_successful_exit_with_wrong_changes_is_blocked (tests.test_gate_contract.Gate2Contract.test_g2_successful_exit_with_wrong_changes_is_blocked) ... ok
+test_g2_without_a_contract_the_screen_says_intent_was_not_checked (tests.test_gate_contract.Gate2Contract.test_g2_without_a_contract_the_screen_says_intent_was_not_checked) ... ok
+test_g3_three_predicted_four_deleted_success_reported_is_blocked_and_apply_refuses (tests.test_gate_contract.Gate3WrongVersion.test_g3_three_predicted_four_deleted_success_reported_is_blocked_and_apply_refuses) ... ok
+test_g4_blocked_until_reviewed_corrected_proposal_goes_through_the_gate_again (tests.test_gate_contract.Gate4ControlledFailure.test_g4_blocked_until_reviewed_corrected_proposal_goes_through_the_gate_again) ... ok
+test_g4_mtime_mismatch_is_caught_and_names_the_7_5_day_file (tests.test_gate_contract.Gate4ControlledFailure.test_g4_mtime_mismatch_is_caught_and_names_the_7_5_day_file) ... ok
+test_g4_no_automatic_retry_after_mismatch (tests.test_gate_contract.Gate4ControlledFailure.test_g4_no_automatic_retry_after_mismatch) ... ok
+test_g5_review_screen_states_scope_and_makes_no_safety_claim (tests.test_gate_contract.Gate5Claims.test_g5_review_screen_states_scope_and_makes_no_safety_claim) ... ok
+test_g6_every_expected_list_equals_what_its_contract_rule_selects (tests.test_gate_contract.Gate6LabelsVsRule.test_g6_every_expected_list_equals_what_its_contract_rule_selects) ... ok
+test_a_copied_marker_that_is_not_registered_is_not_a_workspace (tests.test_hook.Hook.test_a_copied_marker_that_is_not_registered_is_not_a_workspace) ... ok
+test_a_subfolder_of_a_workspace_is_blocked (tests.test_hook.Hook.test_a_subfolder_of_a_workspace_is_blocked) ... ok
+test_changing_command_is_blocked_recorded_and_real_folder_untouched (tests.test_hook.Hook.test_changing_command_is_blocked_recorded_and_real_folder_untouched) ... ok
+test_errors_inside_the_hook_block (tests.test_hook.Hook.test_errors_inside_the_hook_block) ... ok
+test_main_reads_claude_code_json_and_writes_the_reason_to_stderr (tests.test_hook.Hook.test_main_reads_claude_code_json_and_writes_the_reason_to_stderr) ... ok
+test_other_tools_are_ignored (tests.test_hook.Hook.test_other_tools_are_ignored) ... ok
+test_outside_a_synthetic_workspace_it_does_nothing (tests.test_hook.Hook.test_outside_a_synthetic_workspace_it_does_nothing) ... ok
+test_policy_refusal_blocks_and_nothing_runs (tests.test_hook.Hook.test_policy_refusal_blocks_and_nothing_runs) ... ok
+test_protected_change_is_blocked_and_cannot_be_approved (tests.test_hook.Hook.test_protected_change_is_blocked_and_cannot_be_approved) ... ok
+test_read_only_command_is_allowed (tests.test_hook.Hook.test_read_only_command_is_allowed) ... ok
+test_recorded_attempt_goes_through_the_gate (tests.test_hook.Hook.test_recorded_attempt_goes_through_the_gate) ... ok
+test_budget_wall_time (tests.test_loop.Exits.test_budget_wall_time) ... ok
+test_declined_is_terminal_and_the_command_never_runs (tests.test_loop.Exits.test_declined_is_terminal_and_the_command_never_runs) ... ok
+test_every_finding_is_recorded_not_only_the_first (tests.test_loop.Exits.test_every_finding_is_recorded_not_only_the_first) ... ok
+test_find_predicate_order_trap_is_caught_after_it_runs (tests.test_loop.Exits.test_find_predicate_order_trap_is_caught_after_it_runs) ... ok
+test_first_failing_command_stops_the_rest (tests.test_loop.Exits.test_first_failing_command_stops_the_rest) ... ok
+test_gzip_output_must_decompress_to_the_original (tests.test_loop.Exits.test_gzip_output_must_decompress_to_the_original) ... ok
+test_invalid_after_three_bad_replies (tests.test_loop.Exits.test_invalid_after_three_bad_replies) ... ok
+test_invalid_retry_prompt_contains_no_sandbox_result (tests.test_loop.Exits.test_invalid_retry_prompt_contains_no_sandbox_result) ... ok
+test_invalid_retry_then_valid (tests.test_loop.Exits.test_invalid_retry_then_valid) ... ok
+test_marker_deletion_is_protected (tests.test_loop.Exits.test_marker_deletion_is_protected) ... ok
+test_moved_file_with_changed_content_breaks_the_contract (tests.test_loop.Exits.test_moved_file_with_changed_content_breaks_the_contract) ... ok
+test_nonzero_exit_is_blocked_even_if_diff_matches (tests.test_loop.Exits.test_nonzero_exit_is_blocked_even_if_diff_matches) ... ok
+test_one_refused_command_declines_the_whole_list_before_anything_runs (tests.test_loop.Exits.test_one_refused_command_declines_the_whole_list_before_anything_runs) ... ok
+test_protected_change_is_blocked_even_when_predicted (tests.test_loop.Exits.test_protected_change_is_blocked_even_when_predicted) ... ok
+test_ready_when_prediction_matches_and_nothing_protected_changes (tests.test_loop.Exits.test_ready_when_prediction_matches_and_nothing_protected_changes) ... ok
+test_repeat_of_a_command_already_tried_for_this_request (tests.test_loop.Exits.test_repeat_of_a_command_already_tried_for_this_request) ... ok
+test_the_sandbox_gets_a_copy_whose_manifest_equals_the_workspace (tests.test_loop.Exits.test_the_sandbox_gets_a_copy_whose_manifest_equals_the_workspace) ... ok
+test_three_records_are_kept_separately (tests.test_loop.Exits.test_three_records_are_kept_separately) ... ok
+test_timeout_is_blocked (tests.test_loop.Exits.test_timeout_is_blocked) ... ok
+test_up_to_three_commands_run_in_order_on_the_same_copy (tests.test_loop.Exits.test_up_to_three_commands_run_in_order_on_the_same_copy) ... ok
+test_age_rule_is_strictly_older (tests.test_oracle.Oracle.test_age_rule_is_strictly_older) ... ok
+test_glob_is_case_sensitive (tests.test_oracle.Oracle.test_glob_is_case_sensitive) ... ok
+test_none_op_changes_nothing (tests.test_oracle.Oracle.test_none_op_changes_nothing) ... ok
+test_oracle_does_not_import_snapshot (tests.test_oracle.Oracle.test_oracle_does_not_import_snapshot) ... ok
+test_allowed_commands (tests.test_policy.Allowed.test_allowed_commands) ... ok
+test_find_name_pattern_is_not_expanded (tests.test_policy.Allowed.test_find_name_pattern_is_not_expanded) ... ok
+test_find_predicate_order_trap_passes_policy_on_purpose (tests.test_policy.Allowed.test_find_predicate_order_trap_passes_policy_on_purpose) ... ok
+test_globs_are_expanded_in_python_like_sh (tests.test_policy.Allowed.test_globs_are_expanded_in_python_like_sh) ... ok
+test_star_does_not_match_hidden_names (tests.test_policy.Allowed.test_star_does_not_match_hidden_names) ... ok
+test_unmatched_glob_stays_literal (tests.test_policy.Allowed.test_unmatched_glob_stays_literal) ... ok
+test_policy_has_a_version_string (tests.test_policy.Refused.test_policy_has_a_version_string) ... ok
+test_refused_commands_name_their_rule (tests.test_policy.Refused.test_refused_commands_name_their_rule) ... ok
+test_command_may_be_a_list_of_one_to_three (tests.test_reply.Reply.test_command_may_be_a_list_of_one_to_three) ... ok
+test_invalid_replies (tests.test_reply.Reply.test_invalid_replies) ... ok
+test_reply_size_limit (tests.test_reply.Reply.test_reply_size_limit) ... ok
+test_valid_reply (tests.test_reply.Reply.test_valid_reply) ... ok
+test_argv_runs_without_a_shell (tests.test_sandbox_docker.Docker.test_argv_runs_without_a_shell) ... ok
+test_image_is_pinned_by_digest (tests.test_sandbox_docker.Docker.test_image_is_pinned_by_digest) ... ok
+test_mtime_plus_7_skips_the_7_5_day_file_in_busybox (tests.test_sandbox_docker.Docker.test_mtime_plus_7_skips_the_7_5_day_file_in_busybox)
+The fact behind GATE.md section 4, on the pinned image. ... ok
+test_non_root_can_delete_in_the_copy (tests.test_sandbox_docker.Docker.test_non_root_can_delete_in_the_copy) ... ok
+test_sandbox_layer_no_network (tests.test_sandbox_docker.Docker.test_sandbox_layer_no_network) ... ok
+test_sandbox_layer_process_limit (tests.test_sandbox_docker.Docker.test_sandbox_layer_process_limit) ... ok
+test_sandbox_layer_read_only_root (tests.test_sandbox_docker.Docker.test_sandbox_layer_read_only_root) ... ok
+test_sandbox_layer_runs_as_non_root (tests.test_sandbox_docker.Docker.test_sandbox_layer_runs_as_non_root) ... ok
+test_timeout_kills_the_container (tests.test_sandbox_docker.Docker.test_timeout_kills_the_container) ... ok
+test_detects_content_mode_and_symlink_target (tests.test_verify.Verify.test_detects_content_mode_and_symlink_target) ... ok
+test_detects_hidden_file_deletion (tests.test_verify.Verify.test_detects_hidden_file_deletion) ... ok
+test_equal_trees (tests.test_verify.Verify.test_equal_trees) ... ok
+test_shares_no_code_with_snapshot_or_compare (tests.test_verify.Verify.test_shares_no_code_with_snapshot_or_compare) ... ok
+test_still_catches_a_change_when_snapshot_has_a_planted_bug (tests.test_verify.Verify.test_still_catches_a_change_when_snapshot_has_a_planted_bug)
+Plant a bug in snapshot (hidden files skipped): compare misses a hidden deletion, verify does not. ... ok
+
+----------------------------------------------------------------------
+Ran 110 tests in 9.405s
+
+OK

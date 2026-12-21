@@ -1,0 +1,54 @@
+{
+  "run_id": "held2-slow-query-03-b1",
+  "scenario_id": "slow-query-03",
+  "started_at": "2026-12-19T17:40:00Z",
+  "ended_at": "2026-12-19T17:42:19Z",
+  "model_adapter": "ollama",
+  "runtime_model_calls": 6,
+  "steps_used": 6,
+  "step_budget": 8,
+  "stop_reason": "insufficient_evidence",
+  "tool_calls": [
+    {
+      "tool": "read_logs",
+      "args": {
+        "service": "api"
+      },
+      "allowed": true,
+      "at": "2026-12-19T17:40:05Z"
+    },
+    {
+      "tool": "read_deploys",
+      "args": {},
+      "allowed": true,
+      "at": "2026-12-19T17:40:28Z"
+    },
+    {
+      "tool": "read_logs",
+      "args": {
+        "level": "warn",
+        "contains": "validation failed",
+        "limit": 10
+      },
+      "allowed": true,
+      "at": "2026-12-19T17:40:52Z"
+    },
+    {
+      "tool": "query_traces",
+      "args": {
+        "trace_id": "e2eb9fb83d039a3a"
+      },
+      "allowed": true,
+      "at": "2026-12-19T17:41:21Z"
+    },
+    {
+      "tool": "read_deploys",
+      "args": {},
+      "allowed": true,
+      "at": "2026-12-19T17:41:48Z"
+    }
+  ],
+  "evidence_count": 65,
+  "proposal_id": null,
+  "exit_code": 1
+}

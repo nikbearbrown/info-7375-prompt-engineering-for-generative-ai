@@ -1,0 +1,8 @@
+{"ts": "2026-12-14T18:29:40Z", "level": "info", "service": "api", "msg": "request start", "fields": {"route": "GET /checkout", "order_id": "ord-5519"}}
+{"ts": "2026-12-14T18:29:41Z", "level": "info", "service": "api", "msg": "cache hit", "fields": {"key": "price:sku-884", "value": "19.99", "age_s": 2401}}
+{"ts": "2026-12-14T18:29:41Z", "level": "info", "service": "api", "msg": "request end", "fields": {"route": "GET /checkout", "status": 200, "total": "19.99"}}
+{"ts": "2026-12-14T18:30:02Z", "level": "info", "service": "api", "msg": "request start", "fields": {"route": "GET /checkout", "order_id": "ord-5521"}}
+{"ts": "2026-12-14T18:30:02Z", "level": "info", "service": "api", "msg": "cache hit", "fields": {"key": "price:sku-884", "value": "19.99", "age_s": 2422}}
+{"ts": "2026-12-14T18:30:02Z", "level": "warn", "service": "api", "msg": "price mismatch between cache and catalog", "fields": {"sku": "sku-884", "cached": "19.99", "catalog": "24.99"}}
+{"ts": "2026-12-14T18:30:03Z", "level": "error", "service": "api", "msg": "checkout total did not match catalog price", "fields": {"order_id": "ord-5521", "sku": "sku-884", "charged": "19.99", "expected": "24.99"}}
+{"ts": "2026-12-14T18:30:05Z", "level": "info", "service": "api", "msg": "request end", "fields": {"route": "GET /checkout", "status": 200, "total": "19.99"}}

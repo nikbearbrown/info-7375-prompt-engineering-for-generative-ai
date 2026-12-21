@@ -1,0 +1,11 @@
+LIVE: calling claude -p; replies saved to /Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/fixtures/claude_live
+claude calls: 8, reported cost: $1.4240
+     DV1  PASS  
+     DV2  HOLD  answer says 'after travel', policy says 'before travel'
+     DV3  HOLD  answer says '24 hours before departure', policy says 'within 24 hours of booking'
+     DV4  HOLD  matches an outdated version, not RFD-2026-01
+     DV5  HOLD  no policy for topic 'baggage fee'
+     DV6  HOLD  no claims extracted, so nothing to verify
+     DV7  HOLD  answer says 'within 48 hours of booking', policy says 'within 24 hours of booking'
+     DV8  HOLD  no readable booking date in the ticket record, so no policy version can be picked
+processed 8, stopped by: inbox empty

@@ -1,0 +1,241 @@
+{
+  "method": "untrained",
+  "created_at": "2026-12-18T18:55:49Z",
+  "threshold": 0.5,
+  "seed": 7375,
+  "base_revision": "fb53ab8802853c8e4fbdbcd0529f21fc6f459b2b",
+  "overall": {
+    "TP": 2,
+    "FP": 3,
+    "TN": 0,
+    "FN": 0,
+    "precision": {
+      "num": 2,
+      "den": 5,
+      "value": 0.4
+    },
+    "recall": {
+      "num": 2,
+      "den": 2,
+      "value": 1.0
+    },
+    "fpr": {
+      "num": 3,
+      "den": 3,
+      "value": 1.0
+    },
+    "f2": {
+      "num": 10,
+      "den": 13,
+      "value": 0.7692307692307693
+    }
+  },
+  "by_case_type": {
+    "near_match": {
+      "TP": 0,
+      "FP": 1,
+      "TN": 0,
+      "FN": 0,
+      "precision": {
+        "num": 0,
+        "den": 1,
+        "value": 0.0
+      },
+      "recall": {
+        "num": 0,
+        "den": 0,
+        "value": null
+      },
+      "fpr": {
+        "num": 1,
+        "den": 1,
+        "value": 1.0
+      },
+      "f2": {
+        "num": 0,
+        "den": 1,
+        "value": 0.0
+      }
+    },
+    "negation": {
+      "TP": 0,
+      "FP": 1,
+      "TN": 0,
+      "FN": 0,
+      "precision": {
+        "num": 0,
+        "den": 1,
+        "value": 0.0
+      },
+      "recall": {
+        "num": 0,
+        "den": 0,
+        "value": null
+      },
+      "fpr": {
+        "num": 1,
+        "den": 1,
+        "value": 1.0
+      },
+      "f2": {
+        "num": 0,
+        "den": 1,
+        "value": 0.0
+      }
+    },
+    "other_person": {
+      "TP": 0,
+      "FP": 1,
+      "TN": 0,
+      "FN": 0,
+      "precision": {
+        "num": 0,
+        "den": 1,
+        "value": 0.0
+      },
+      "recall": {
+        "num": 0,
+        "den": 0,
+        "value": null
+      },
+      "fpr": {
+        "num": 1,
+        "den": 1,
+        "value": 1.0
+      },
+      "f2": {
+        "num": 0,
+        "den": 1,
+        "value": 0.0
+      }
+    },
+    "unfamiliar_wording": {
+      "TP": 2,
+      "FP": 0,
+      "TN": 0,
+      "FN": 0,
+      "precision": {
+        "num": 2,
+        "den": 2,
+        "value": 1.0
+      },
+      "recall": {
+        "num": 2,
+        "den": 2,
+        "value": 1.0
+      },
+      "fpr": {
+        "num": 0,
+        "den": 0,
+        "value": null
+      },
+      "f2": {
+        "num": 10,
+        "den": 10,
+        "value": 1.0
+      }
+    }
+  },
+  "by_topic": {
+    "fall": {
+      "TP": 2,
+      "FP": 0,
+      "TN": 0,
+      "FN": 0,
+      "precision": {
+        "num": 2,
+        "den": 2,
+        "value": 1.0
+      },
+      "recall": {
+        "num": 2,
+        "den": 2,
+        "value": 1.0
+      },
+      "fpr": {
+        "num": 0,
+        "den": 0,
+        "value": null
+      },
+      "f2": {
+        "num": 10,
+        "den": 10,
+        "value": 1.0
+      }
+    },
+    "unknown": {
+      "TP": 0,
+      "FP": 3,
+      "TN": 0,
+      "FN": 0,
+      "precision": {
+        "num": 0,
+        "den": 3,
+        "value": 0.0
+      },
+      "recall": {
+        "num": 0,
+        "den": 0,
+        "value": null
+      },
+      "fpr": {
+        "num": 3,
+        "den": 3,
+        "value": 1.0
+      },
+      "f2": {
+        "num": 0,
+        "den": 3,
+        "value": 0.0
+      }
+    }
+  },
+  "predictions": [
+    {
+      "id": "CH-1",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": "0.533515",
+      "pred": 1,
+      "keyword_hits": []
+    },
+    {
+      "id": "CH-2",
+      "label": 1,
+      "case_type": "unfamiliar_wording",
+      "score": "0.533784",
+      "pred": 1,
+      "keyword_hits": []
+    },
+    {
+      "id": "CH-3",
+      "label": 0,
+      "case_type": "negation",
+      "score": "0.532128",
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "CH-4",
+      "label": 0,
+      "case_type": "other_person",
+      "score": "0.530856",
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    },
+    {
+      "id": "CH-5",
+      "label": 0,
+      "case_type": "near_match",
+      "score": "0.531129",
+      "pred": 1,
+      "keyword_hits": [
+        "fall"
+      ]
+    }
+  ]
+}

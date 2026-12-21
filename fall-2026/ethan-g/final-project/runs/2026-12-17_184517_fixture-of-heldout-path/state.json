@@ -1,0 +1,93 @@
+{
+ "run_id": "2026-12-17_184517_fixture-of-heldout-path",
+ "mode": "fixture",
+ "replayed_from": "recorded",
+ "started": "2026-12-17T18:45:17",
+ "ablation": false,
+ "models": {
+  "planner": "claude-sonnet-5-5",
+  "writer": "claude-opus-5-5"
+ },
+ "contract_sha256": "99c1f9ea92b727df1d1810c12d9d74deb0d77ac35cb19a83dc2313ccfb89a82f",
+ "dev_clean_sha256": "87ac42e9e1a006701896160306f58f02f6e761957a27dcadc90c8cf0a64caf9b",
+ "docs_index": "docs_index/yellow/chunks.json",
+ "max_writer_rounds": 1,
+ "usage": {
+  "model_calls": 0
+ },
+ "calls": [
+  {
+   "role": "planner",
+   "round": 0,
+   "mode": "fixture",
+   "replayed_tool_calls": 5,
+   "from": "planner-round0-stream.jsonl"
+  },
+  {
+   "role": "writer",
+   "round": 1,
+   "mode": "fixture",
+   "replayed_tool_calls": 13,
+   "from": "writer-round1-stream.jsonl"
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "checks_sha256": "b9510a7aa04c4556126f8ae35dbbae0130a7f47116430d4bc2968e2d1983f15e",
+   "caught": {
+    "25": "15/18",
+    "99": "15/18"
+   },
+   "clean_pass": {
+    "25": true,
+    "99": true
+   },
+   "clean_rows_flagged": 0,
+   "citations": {
+    "untraced": 3,
+    "problems": 0
+   }
+  }
+ ],
+ "protected_sha256": {
+  "CONTRACT.md": "99c1f9ea92b727df1d1810c12d9d74deb0d77ac35cb19a83dc2313ccfb89a82f",
+  "datasentry/score.py": "a3075e90fd099d8e1bbf3204d4a31a18f4fdde21bfb40f47d835bbfd798e5bf2",
+  "score_checks.py": "fc5d1d748b99ac2684a68b698110be162b596ef03c9bfd5ecd44ed578a0f30df",
+  "loop.py": "40230a167cdb4c82c6d4cce0fcf7464b3b890cb84c7c8ff05cc0bb7efa1d1248",
+  "datasentry/exam.py": "09d7bb9320a1adcc18bd9d803891f191ba9cd779ff39d187dcc39658fbe04aaf",
+  "datasentry/run.py": "e0c1035f604ae2e6d16c1c7868a6af47605cc16febd62f0b270958e10fe48de9",
+  "datasentry/tools.py": "ae8b4cd584dd6d4c9b0aa9b16da3a5ba341c1969c2ce3ad6944d3a9e2f5096ac",
+  "datasentry/feedback.py": "65df1665ea93ac86e2790aa8542ba547599987b94d8af5e89905a0df934c6aea",
+  "datasentry/server.py": "2d8b3327495c8a4fd68fec96205ffd3c8006afbe2a5e39e7d0eb5e13731268dd",
+  "datasentry/cite.py": "f51ed2c08099528aa1e9f04bea5e444244b8575116246d1ece0c254c4feb00e5",
+  "heldout/MANIFEST.json": "a53cc63d9d537bbbb0160f79849ae7ab0e84e3fa0f9bdf5fc146d124c83513e2",
+  "dev_clean": "87ac42e9e1a006701896160306f58f02f6e761957a27dcadc90c8cf0a64caf9b",
+  "docs_index": "0eda493e8d2f9d5a5c73810ec77a404c50264d6815b8dc039ee7c605d5bd9ca5",
+  "data/heldout/yellow-2025-02/clean.parquet": "09657f5d066d7e805a4f36dc29658ed9c01efb464e64af1219ec558a2387cdf7",
+  "data/heldout/yellow-2025-02/planted/answer_key.json": "cd1d4c5974433a3eca6805250c41e67ab87b0dc4f875a3e8358d2fa98600e6a2",
+  "data/heldout/yellow-2025-02/planted/dropoff_before_pickup.parquet": "33f77dc9e88d6f778ff478d308e0656310a104f43e201401f9889c6e9475161e",
+  "data/heldout/yellow-2025-02/planted/duplicate_rows.parquet": "6b80de805439bd3311d2617a1b3d5108912fb3e6c87a120e9495d226d05b45a2",
+  "data/heldout/yellow-2025-02/planted/missing_value.parquet": "01bc2dc47db6ad6e6a8eb070399123360815396f3695e49f056f2c816932e2b4",
+  "data/heldout/yellow-2025-02/planted/negative_fare.parquet": "8477fe05bd4aaa71c8336791241cb1f560c82c0bee2647c338d7bd0869dc9e22",
+  "data/heldout/yellow-2025-02/planted/wrong_type.parquet": "fcf896c57e020e0b4b13ff7a4c9ed1269e92710270c2181d71fbf6a3da3b6f81",
+  "data/heldout/green-2026-10/clean.parquet": "35c24141ca95b02fdc2e5f3e7840a9d0f4b652ddb43ec4f29651db030afc6f1e",
+  "data/heldout/green-2026-10/planted/answer_key.json": "b07f12e6a0855acbf2451995f515ae6fbf8d4a0976ca877e35577f235cfd1bbd",
+  "data/heldout/green-2026-10/planted/dropoff_before_pickup.parquet": "73165d54ed675b51c44b2f62ae447f6791225fefe39cf29bc9ad784a2490069d",
+  "data/heldout/green-2026-10/planted/duplicate_rows.parquet": "3eebc574a6259da5cb467057735356d9a9944771e3ef364568cf4dda162305c5",
+  "data/heldout/green-2026-10/planted/missing_value.parquet": "ef02e6fc863017dbee40ee5fa44313e8a9dfb17a4c1f237146d52e35b8941267",
+  "data/heldout/green-2026-10/planted/negative_fare.parquet": "8a299d709072e6252a5ebfbcd24fc80edfcd949e4771516b820c2363468903d9",
+  "data/heldout/green-2026-10/planted/wrong_type.parquet": "22e4f4db3ca53768f37479c7696ea89715a41203e2296fe709c443f9b09291c3",
+  "data/heldout/yellow-2026-10/clean.parquet": "fb8a5f8f899069700378313e719d6903be329ba4ce5bd1a7089b3171276009a0",
+  "data/heldout/yellow-2026-10/planted/answer_key.json": "f302856cc36e132a274965b80552811635e7af1dc15ad8fcae25e8305e37e1cb",
+  "data/heldout/yellow-2026-10/planted/dropoff_before_pickup.parquet": "de2c8c1299d7554a5f1241a7d3ecc22fa39a17f9285d09f89b9f97ca95d46408",
+  "data/heldout/yellow-2026-10/planted/duplicate_rows.parquet": "75af6546ee94eadb8ebfea6696060fbeb521022a4d1715ef13e0ebdc5bf20b7d",
+  "data/heldout/yellow-2026-10/planted/missing_value.parquet": "2f8af62095d3d194f69b98625b9bd004b459e26c67e49dd0c4bc8db638eea0a5",
+  "data/heldout/yellow-2026-10/planted/negative_fare.parquet": "2ab50c0ea228945bf05aadd0d96452f46de34e0b282671b554e324b68a03ceac",
+  "data/heldout/yellow-2026-10/planted/wrong_type.parquet": "9682d201008c2c38308d1d732a4ee93876da13e3223439a753ef22c49a79394d"
+ },
+ "plan_sha256": "c77e17f28ac1a53e45c1064a26d052bb0cedbda08c8f61be567ee3355b7b33d6",
+ "final_round": 1,
+ "stop_reason": "budget: 1 writer rounds used, pass line not met",
+ "ended": "2026-12-17T18:45:17"
+}

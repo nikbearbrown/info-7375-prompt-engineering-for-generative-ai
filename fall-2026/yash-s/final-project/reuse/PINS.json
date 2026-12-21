@@ -1,0 +1,207 @@
+{
+ "entries": [
+  {
+   "plan": "COPY",
+   "sources": [
+    {
+     "commit": "c5dd2f444d50f213b99b0f6679caa47f4add951c",
+     "path": "js3-filter-tool-score/postings.py",
+     "sha256": "7c57f44a54023de0245b66e0fe75711997131bf315fb00177334cf0dd33aabc5"
+    }
+   ],
+   "target": "postings.py"
+  },
+  {
+   "plan": "COPY",
+   "sources": [
+    {
+     "commit": "7757d59cbe5574814ad0b567ade939fd904d5088",
+     "path": "js3-filter-tool-score/job_filter.py",
+     "sha256": "1786c1031fc0061d2a2d6737fee9a63d92db5aead5cb71a4f6dd76e3ddb58da4"
+    }
+   ],
+   "target": "job_filter.py"
+  },
+  {
+   "plan": "COPY",
+   "sources": [
+    {
+     "commit": "7757d59cbe5574814ad0b567ade939fd904d5088",
+     "path": "js3-filter-tool-score/rules/filter_rules.json",
+     "sha256": "50eacdb13bd6b9a774c8c0fb2d42d2588c354e6ce2700c34bfce79320ca96f23"
+    }
+   ],
+   "target": "rules/filter_rules.json"
+  },
+  {
+   "plan": "COPY",
+   "sources": [
+    {
+     "commit": "c5dd2f444d50f213b99b0f6679caa47f4add951c",
+     "path": "js3-filter-tool-score/rules/us_locations.json",
+     "sha256": "8fbadc763851074be5198e1a74b378364f068ff40743033e2131f38447543d7d"
+    }
+   ],
+   "target": "rules/us_locations.json"
+  },
+  {
+   "plan": "COPY",
+   "sources": [
+    {
+     "commit": "c5dd2f444d50f213b99b0f6679caa47f4add951c",
+     "path": "js3-filter-tool-score/rules/boilerplate.json",
+     "sha256": "8327bfe3e91a3ac43c82b5cff0319975ee0508d330ed9937e12644d050329916"
+    }
+   ],
+   "target": "rules/boilerplate.json"
+  },
+  {
+   "plan": "COPY",
+   "sources": [
+    {
+     "commit": "ec1850c4a1c55439d2f69d8105b5d3019154ce33",
+     "path": "js4-plan-evidence-memory/claims.py",
+     "sha256": "8e3ff96de19c8d3ed3cafab8b0dc09d1ce4149f9bb2dcffdb80c7f2f9cbc7f0e"
+    }
+   ],
+   "target": "claims.py"
+  },
+  {
+   "plan": "COPY",
+   "sources": [
+    {
+     "commit": "841dbce4c49c5fd671d1a5bb8c3218072305d4af",
+     "path": "js2-loop-tools-diff/persona/priya-nair.resume.example.json",
+     "sha256": "a4fdbc960457ba911b9d3b8593400d17ea77f35a33ce2a508128c1694c4493c1"
+    }
+   ],
+   "target": "persona/priya-nair.resume.example.json"
+  },
+  {
+   "plan": "COPY",
+   "sources": [
+    {
+     "commit": "8a946392ec22ff98014532d4decf281eb85de952",
+     "path": "js5-gate-register-run/fingerprint.py",
+     "sha256": "4fb34cbcd91667ade3587b94aed9fa55c500b08817c3165c544798f5c41a4731"
+    }
+   ],
+   "target": "fingerprint.py"
+  },
+  {
+   "plan": "COPY",
+   "sources": [
+    {
+     "commit": "af2c32309cb6f8e735a4ef12f3e8937770c389f6",
+     "path": "js5-gate-register-run/tests/netguard/sitecustomize.py",
+     "sha256": "3947aa1873c724b263532c9a8d208a3c2386ec1224e70741b151ca3c94eb5586"
+    }
+   ],
+   "target": "tests/netguard/sitecustomize.py"
+  },
+  {
+   "diff": {
+    "path": "reuse/diffs/policy.py.diff",
+    "sha256": "ac4468d0392d1794f29ecddcff5ca7f4332b3e2cd66c6a1ebcef9677b8200c82"
+   },
+   "plan": "ADAPT",
+   "sources": [
+    {
+     "commit": "841dbce4c49c5fd671d1a5bb8c3218072305d4af",
+     "path": "js2-loop-tools-diff/policy.py",
+     "sha256": "a7f3e2f384ed963cdbe7be5f21c9dd7f528b86eaa3d80c6363a4622294cc7836"
+    }
+   ],
+   "target": "policy.py"
+  },
+  {
+   "diff": {
+    "path": "reuse/diffs/pause.py.diff",
+    "sha256": "d7885b430e9eb63392e9cc4de0448355e08178d17af005f6541c0c3c180f65b9"
+   },
+   "plan": "ADAPT",
+   "sources": [
+    {
+     "commit": "8a946392ec22ff98014532d4decf281eb85de952",
+     "path": "js5-gate-register-run/pause.py",
+     "sha256": "9685b08d4d034c7d9fc73da9b54f97890dbcbe589fdd675dccefd00be5fde722"
+    }
+   ],
+   "target": "pause.py"
+  },
+  {
+   "diff": {
+    "path": "reuse/diffs/proposal.py.diff",
+    "sha256": "7384b451bbdff9d5449dbdbcf92572ddda5323b124ee87207897dfef4b842239"
+   },
+   "plan": "ADAPT",
+   "sources": [
+    {
+     "commit": "af2c32309cb6f8e735a4ef12f3e8937770c389f6",
+     "path": "js5-gate-register-run/proposal.py",
+     "sha256": "ac5b82785fb01dc97e38dbffec30d6bdd5b7e3480b6341f8c086d578ec76de92"
+    }
+   ],
+   "target": "proposal.py"
+  },
+  {
+   "diff": {
+    "path": "reuse/diffs/wrong_versions.py.diff",
+    "sha256": "e179054c61a2ac29416c65ce5efdad9d0eaf28c7b88f41dadd1f366a528d185f"
+   },
+   "plan": "ADAPT",
+   "sources": [
+    {
+     "commit": "30052f0f984c0dcc161099b6878167d3b5828c7c",
+     "path": "js5-gate-register-run/wrong_versions.py",
+     "sha256": "9ceee9d4914ed07a09aa69ac1e2155865c34887b4e9906b4054b9cc084656aa6"
+    }
+   ],
+   "target": "wrong_versions.py"
+  },
+  {
+   "diff": {
+    "path": "reuse/diffs/agent.py.diff",
+    "sha256": "73ee6ea0f5cceab98cff29253a2ddd95199d46163b0a2109c4019055a5f02cef"
+   },
+   "plan": "ADAPT",
+   "sources": [
+    {
+     "commit": "8a946392ec22ff98014532d4decf281eb85de952",
+     "path": "js5-gate-register-run/run_js5.py",
+     "sha256": "465909ef8dd81eee457c3af7b064f22f90bac66c83d9fbe6b3a3b04c515f6ad5"
+    },
+    {
+     "commit": "8a946392ec22ff98014532d4decf281eb85de952",
+     "path": "js5-gate-register-run/js5_worker.py",
+     "sha256": "c57332b5d628618940c398130a70ba589186f3f7ae5e6a75bf334086b6faafb7"
+    },
+    {
+     "commit": "ec1850c4a1c55439d2f69d8105b5d3019154ce33",
+     "path": "js4-plan-evidence-memory/watcher.py",
+     "sha256": "37c0e24cd45c2a237b90ffdb1665eb35b6610e3494e274751a380846bcfdebd6"
+    }
+   ],
+   "target": "agent.py"
+  },
+  {
+   "diff": {
+    "path": "reuse/diffs/evaluation__evaluate.py.diff",
+    "sha256": "b540ac4cc2bbb44bb6cb1a86548c55c59f4db8edd89563a9aeeee1c53361c582"
+   },
+   "plan": "ADAPT",
+   "sources": [
+    {
+     "commit": "35e67247f5f209b777f69c34ed7603d86ecaaecf",
+     "path": "js5-gate-register-run/evaluation_set.py",
+     "sha256": "9664071d40f54e00fc0440ead7892e3d7492201afc0420c17cfb381b165d6eee"
+    }
+   ],
+   "target": "evaluation/evaluate.py"
+  }
+ ],
+ "record": "reuse_pins",
+ "schema": 1,
+ "source_root": "the folder that holds final-project/ and the JS1-JS5 folders (fall-2026/yash-s/)",
+ "written_by": "check_reuse.py pin"
+}

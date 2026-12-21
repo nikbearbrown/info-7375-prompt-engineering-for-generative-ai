@@ -1,0 +1,29 @@
+{
+ "accepted": false,
+ "reasons": [
+  "planting 1: operation 'invalid_category' is not in the library",
+  "planting 2: column 'payment_type' does not exist",
+  "planting 3: negative_value on ['tpep_pickup_datetime'] puts it on a column of the wrong type (datetime)",
+  "planting 4: missing_value on ['fare_amount'] has no reason",
+  "not_applicable 1: wrong_type on ['fare_amount'] has no reason",
+  "negative_value on ['passenger_count']: a fitting column neither planted nor marked not applicable",
+  "negative_value on ['trip_distance']: a fitting column neither planted nor marked not applicable",
+  "negative_value on ['fare_amount']: a fitting column neither planted nor marked not applicable",
+  "order_violation on ['tpep_dropoff_datetime', 'tpep_pickup_datetime']: a fitting column neither planted nor marked not applicable",
+  "missing_value on ['tpep_pickup_datetime']: a fitting column neither planted nor marked not applicable",
+  "missing_value on ['tpep_dropoff_datetime']: a fitting column neither planted nor marked not applicable",
+  "missing_value on ['passenger_count']: a fitting column neither planted nor marked not applicable",
+  "missing_value on ['trip_distance']: a fitting column neither planted nor marked not applicable",
+  "missing_value on ['fare_amount']: a fitting column neither planted nor marked not applicable",
+  "duplicate_rows on the table: a fitting column neither planted nor marked not applicable",
+  "wrong_type on ['tpep_pickup_datetime']: a fitting column neither planted nor marked not applicable",
+  "wrong_type on ['tpep_dropoff_datetime']: a fitting column neither planted nor marked not applicable",
+  "wrong_type on ['passenger_count']: a fitting column neither planted nor marked not applicable",
+  "wrong_type on ['trip_distance']: a fitting column neither planted nor marked not applicable",
+  "wrong_type on ['fare_amount']: a fitting column neither planted nor marked not applicable",
+  "the plan drops more than one baseline type entirely: ['negative_value', 'order_violation', 'missing_value', 'duplicate_rows', 'wrong_type']",
+  "planted defects must touch at least 3 distinct columns (this plan: 0)",
+  "at least 4 operation types must be planted (this plan: 0)"
+ ],
+ "plan_sha256": "fd4ac4c2f42fa4c53d592546e1ba7c93c9e4534a415904429d962bbbdb003cfd"
+}

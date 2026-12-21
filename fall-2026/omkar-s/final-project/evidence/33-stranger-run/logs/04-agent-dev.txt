@@ -1,0 +1,14 @@
+$ npm run agent -- --mailbox fixtures/dev
+# started 2026-12-20 20:03:57 EST in fall-2026/omkar-s/final-project
+
+> inbox-reply-agent@0.1.0 agent
+> tsx src/cli.ts run --mailbox fixtures/dev
+
+model: ScriptedModel (normal) — fixture output, not a live LLM
+stop: step_budget   steps: 20/20   simulated tokens: 4360/8000
+outcomes so far: {"reply_drafted":6,"flagged_no_reply":3}   remaining: 11
+pending drafts awaiting the gate: 6
+reconciliation: consistent: OK · complete: NO (11 never processed: d10, d11, d12, d13, d14, …)
+logs: runs/2026-12-21T01-03-58-327Z/   state: state/state.json
+budget reached — run the same command again to resume.
+# exit code 0, 1 s

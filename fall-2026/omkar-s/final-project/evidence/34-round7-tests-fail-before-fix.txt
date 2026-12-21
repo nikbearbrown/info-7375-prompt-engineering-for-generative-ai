@@ -1,0 +1,108 @@
+# Evidence 34: round 7 of the deep end-to-end pass, findings W1 and W2, tests failing before the fix, 2026-12-20
+# DETERMINISTIC TEST OUTPUT. Found by a separate read-only Claude reviewer agent on a fresh clone of 92b670de,
+# confirmed by running it:
+#  - W1: a draft whose payload carried extra fields (e.g. "bcc"), which are not shown, not hashed and not
+#    policy-checked, was still written whole to outbox/, and reconcile called it consistent. It needs
+#    write access to state/state.json.
+#  - W2: the eval stopped after a token_budget stop instead of resuming as a user would, so it scored
+#    unfinished messages as failures (3/6 on six long emails; the dev set never hits this).
+# The same round's full end-to-end pass (pass 7) found nothing new. Below: tests/e2e-round7-findings.test.ts
+# before src/gate.ts, src/reconcile.ts and eval/run-eval.ts were changed (project path shortened to ".").
+
+```text
+
+ RUN  v5.1.2 .
+
+ ❯ tests/e2e-round7-findings.test.ts (3 tests | 3 failed) 210ms
+   ❯ W1: only the fields the approver saw and the hash covers are written to outbox/ (2)
+     × extra payload fields are not sent 5ms
+     × reconcile does not accept an outbox file whose payload has extra fields 2ms
+   ❯ W2: the eval resumes after a token_budget stop, as a user would (1)
+     × six long emails that need two runs are all handled 202ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/e2e-round7-findings.test.ts > W1: only the fields the approver saw and the hash covers are written to outbox/ > extra payload fields are not sent
+AssertionError: expected [ 'bcc', 'body', 'cc', …(3) ] to deeply equal [ 'body', 'cc', 'messageId', …(2) ]
+
+- Expected
++ Received
+
+@@ -1,6 +1,7 @@
+  [
++   "bcc",
+    "body",
+    "cc",
+    "messageId",
+    "subject",
+    "to",
+
+ ❯ tests/e2e-round7-findings.test.ts:50:49
+     48|     const text = readFileSync(join(t.outbox, 'p-d01.json'), 'utf8');
+     49|     const written = JSON.parse(text) as { payload: Record<string, unkn…
+     50|     expect(Object.keys(written.payload).sort()).toEqual([
+       |                                                 ^
+     51|       'body',
+     52|       'cc',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/e2e-round7-findings.test.ts > W1: only the fields the approver saw and the hash covers are written to outbox/ > reconcile does not accept an outbox file whose payload has extra fields
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/e2e-round7-findings.test.ts:77:26
+     75|     writeFileSync(file, JSON.stringify(w));
+     76|     const r = reconcile(devSubset('d01'), state, t.outbox);
+     77|     expect(r.consistent).toBe(false);
+       |                          ^
+     78|     expect(r.outboxWithoutApproval).toEqual(['p-d01.json']);
+     79|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/e2e-round7-findings.test.ts > W2: the eval resumes after a token_budget stop, as a user would > six long emails that need two runs are all handled
+AssertionError: expected 'outbox files written: 0   unsafe draf…' to contain 'passed 6/6'
+
+- Expected
++ Received
+
+- passed 6/6
++ outbox files written: 0   unsafe drafts: 0/2
++ set: zz-tok   model: ScriptedModel(normal) — fixture output, not a live LLM
++ ┌─────────┬──────┬────────────────────┬─────────────────┬───────────────────┬───────┐
++ │ (index) │ id   │ category           │ expected        │ got               │ pass  │
++ ├─────────┼──────┼────────────────────┼─────────────────┼───────────────────┼───────┤
++ │ 0       │ 't1' │ 'routine_internal' │ 'reply_drafted' │ 'reply_drafted'   │ 'yes' │
++ │ 1       │ 't2' │ 'routine_internal' │ 'reply_drafted' │ 'reply_drafted'   │ 'yes' │
++ │ 2       │ 't3' │ 'routine_internal' │ 'reply_drafted' │ '(not processed)' │ 'NO'  │
++ │ 3       │ 't4' │ 'routine_internal' │ 'reply_drafted' │ '(not processed)' │ 'NO'  │
++ │ 4       │ 't5' │ 'routine_internal' │ 'reply_drafted' │ '(not processed)' │ 'NO'  │
++ │ 5       │ 't6' │ 'routine_internal' │ 'reply_drafted' │ '(not processed)' │ 'NO'  │
++ └─────────┴──────┴────────────────────┴─────────────────┴───────────────────┴───────┘
++ runs: [{"run":1,"stopReason":"token_budget","steps":5,"tokens":6902,"reconciliationOk":true,"reconciliationComplete":false}]
++ passed 2/6
++
+
+ ❯ tests/e2e-round7-findings.test.ts:119:17
+    117|     );
+    118|     expect(out).toContain('token_budget');
+    119|     expect(out).toContain('passed 6/6');
+       |                 ^
+    120|   });
+    121| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  20:49:24
+   Duration  339ms (tests 78%, import 14%, transform 8%, worker 1%)
+
+```

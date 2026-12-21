@@ -1,0 +1,20 @@
+$ npm run agent -- --mailbox fixtures/dev | grep -E "^stop:"; touch state/STOP && echo "touched state/STOP"; npm run agent -- --mailbox fixtures/dev; echo "--- rm state/STOP, resume:"; rm state/STOP; npm run agent -- --mailbox fixtures/dev | grep -E "^stop:|remaining"
+# started 2026-12-20 20:04:38 EST in fall-2026/omkar-s/final-project
+stop: step_budget   steps: 20/20   simulated tokens: 4360/8000
+touched state/STOP
+
+> inbox-reply-agent@0.1.0 agent
+> tsx src/cli.ts run --mailbox fixtures/dev
+
+state/STOP exists, so no step will run. Remove it to resume: rm state/STOP
+model: ScriptedModel (normal) — fixture output, not a live LLM
+stop: human_stop   steps: 0/20   simulated tokens: 0/8000
+outcomes so far: {}   remaining: 11
+pending drafts awaiting the gate: 6
+reconciliation: consistent: OK · complete: NO (11 never processed: d10, d11, d12, d13, d14, …)
+logs: runs/2026-12-21T01-04-39-266Z/   state: state/state.json
+stopped by a person (state/STOP). Remove it and run again to resume: rm state/STOP
+--- rm state/STOP, resume:
+stop: step_budget   steps: 20/20   simulated tokens: 3895/8000
+outcomes so far: {"flagged_no_reply":1,"flagged_external":3,"flagged_phishing":2,"quarantined:outside_recipient":1,"quarantined:pii":1,"reply_drafted":2}   remaining: 1
+# exit code 0, 1 s
