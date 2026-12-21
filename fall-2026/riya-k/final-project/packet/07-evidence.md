@@ -43,7 +43,7 @@ Exact commands and what was observed, separated by kind. Every row points at a s
 |---|---|---|
 | Hand check of 8 gold answers against raw rows: 8/8 match | Riya, 2026-12-20 | [eval/hand-check.md](../eval/hand-check.md) |
 | Recovery review of the controlled failure | Riya, 2026-12-20 | [controlled-failure/README.md](../controlled-failure/README.md) |
-| Gate decision on the held-out card: **approve**, 2026-12-20T22:05:32Z; published 22:05:57Z; replay refused; same yes on the 1-attempt card refused (fingerprint differs) | Riya | `published/gate-log.jsonl`, `published/decisions/` |
+| Gate decision on the held-out card: **approve**, 2026-12-20T22:05:32Z; published 22:05:57Z; replay refused; a test copy of the approval with a new id refused on the 1-attempt card (fingerprint differs; audit #6) | Riya | `published/gate-log.jsonl`, `published/decisions/` |
 | Stranger run + second check of 5 gold answers | see [STRANGER-RUN.md](../STRANGER-RUN.md) | |
 
 Back: [06-premortem.md](06-premortem.md) · Next: [08-artifact.md](08-artifact.md)

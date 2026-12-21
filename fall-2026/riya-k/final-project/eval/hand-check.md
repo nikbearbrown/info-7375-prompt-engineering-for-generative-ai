@@ -1,6 +1,6 @@
 # Hand check of the answer key (CONTRACT §5)
 
-Checked by Riya Kapadnis on 2026-12-20 (2026-12-20T20:25:33.612Z), method: **raw rows, counted or added by hand** (eval/spot-check.html, built by tools/make_spot_check.py). The sheet shows plain row listings, no totals, so the count or sum is hers: a third method, independent of the gold SQL and of the plain-Python recompute.
+Checked by Riya Kapadnis on 2026-12-20 (2026-12-20T20:25:33.612Z), method: **raw rows, counted or added by hand** (eval/spot-check.html, built by tools/make_spot_check.py). The sheet shows plain row listings, no totals, so the count or sum is hers: a third method. **Limits (audit #7, judged genuine):** the sheet showed the answer key before counting, so it was not blind; the rows on each card were selected by SQL Claude wrote (for D10 that SQL decided which invoices contain Rock, so the sum checks the addition, not the selection); Q01's rows were pre-numbered.
 
 Her download is saved unchanged as `eval/spot-check.json` (sha256 `3b9849f51cc31ab4c910a0eee4f4cdbad0cba2ccfba443f42a3d277166a4cd5e`). Her words below are copied from it verbatim.
 

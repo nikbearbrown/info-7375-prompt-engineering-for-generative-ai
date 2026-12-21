@@ -7,4 +7,4 @@
 | eval/dev.json (10 dev + 6 failure cases) | `624d1fc10f210bacf68b534792d6ba5c90daef5d055ea3dd9fd3a095a219c766` | dev questions may be read while tuning; gold SQL is not changed after this commit |
 
 Gold check at freeze time: `python3 eval/recompute.py` printed **30/30 gold answers agree with the plain-Python recompute**.
-Riya's hand check (at least 8, including every ambiguous one) is recorded in eval/hand-check.md.
+Riya's hand check was done later, on 2026-12-20 (after the freeze), and is recorded in eval/hand-check.md.

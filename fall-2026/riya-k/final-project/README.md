@@ -23,13 +23,13 @@ gates what gets published. Same database and same gold-answer method. Details: [
 | | Result |
 |---|---|
 | Contract tests | 38 pass (35 written before the code + 3 added in the recovery); 6/6 wrong versions caught |
-| Answer key | 30/30 gold answers agree with an independent plain-Python recompute; I hand-checked 8 against raw rows: 8/8 |
+| Answer key | 30/30 gold answers agree with an independent plain-Python recompute; I hand-checked 8 against raw rows: 8/8 (not blind: the sheet showed the answer key; rows chosen by Claude's SQL; 3 of the 8 are one slice each; audit #7) |
 | Live Claude (claude-opus-5-5) dev | 10/10 in 4 runs |
 | **Live held-out (run once)** | **20/20 with 1 attempt and 20/20 with 3 attempts**: no retry was ever needed |
 | Controlled failure (SEEDED fan-out) | own check passed, grader FAIL, independent check 4.62× too high; recovered (v1.1) and re-checked |
 | Failure cases | 6/6 live; the SEEDED policy run found a real bug (F5) that is now fixed |
 
-**The honest limit:** Claude answered every question right, so my questions could not say no to Claude, and the retry
+**The honest limit:** no held-out question could trigger the fan-out, and many say how to compute the answer (audit #1); the v1.1 fan-out check matches one way of writing the query (audit #2). Claude answered every question right, so my questions could not say no to Claude, and the retry
 loop made no measurable difference (FINDINGS F9). What did say no was the grader and the independent check on SEEDED
 failures. 20 held-out questions on one database support no general accuracy claim.
 
