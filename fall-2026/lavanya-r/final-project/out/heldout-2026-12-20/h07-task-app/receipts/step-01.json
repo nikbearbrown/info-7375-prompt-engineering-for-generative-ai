@@ -1,0 +1,26 @@
+{
+  "step": {
+    "id": 1,
+    "readme_line": 8,
+    "text": "git clone <repository-url>",
+    "command": "git clone <repository-url>",
+    "promised_output": null,
+    "independent": false
+  },
+  "status": "decided before running",
+  "verdict": {
+    "label": "fail",
+    "reason": "the README leaves a literal placeholder where a real value is needed",
+    "evidence": {
+      "readme_line": 8,
+      "readme_text": "git clone <repository-url>",
+      "placeholder": "<repository-url>"
+    },
+    "ran": false,
+    "claude_original": null,
+    "override_signal": null
+  },
+  "receipt": null,
+  "claude_attempts": [],
+  "files_when_failed": null
+}

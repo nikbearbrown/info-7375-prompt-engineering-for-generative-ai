@@ -1,0 +1,87 @@
+{
+ "checks": "checks.py",
+ "checks_sha256": "ef14a7056f3f9b01db82d8d11dafb0446ea111dbd428efa71d74b0fade866b8b",
+ "planted": "planted",
+ "seed": 3026,
+ "plantings": [
+  {
+   "id": "negative_fare",
+   "op": "negative_value",
+   "columns": [
+    "fare_amount"
+   ],
+   "planted": 25,
+   "caught": 25,
+   "verdict": "CAUGHT",
+   "error": null
+  },
+  {
+   "id": "dropoff_before_pickup",
+   "op": "order_violation",
+   "columns": [
+    "tpep_pickup_datetime",
+    "tpep_dropoff_datetime"
+   ],
+   "planted": 25,
+   "caught": 25,
+   "verdict": "CAUGHT",
+   "error": null
+  },
+  {
+   "id": "missing_value",
+   "op": "missing_value",
+   "columns": [
+    "trip_distance"
+   ],
+   "planted": 25,
+   "caught": 25,
+   "verdict": "CAUGHT",
+   "error": null
+  },
+  {
+   "id": "duplicate_rows",
+   "op": "duplicate_rows",
+   "columns": [],
+   "planted": 25,
+   "caught": 0,
+   "verdict": "MISSED",
+   "error": null
+  },
+  {
+   "id": "wrong_type",
+   "op": "wrong_type",
+   "columns": [
+    "fare_amount"
+   ],
+   "planted": 1,
+   "caught": 1,
+   "verdict": "CAUGHT",
+   "error": null
+  }
+ ],
+ "clean": {
+  "flagged_rows": 2,
+  "column_failures": [],
+  "crashed_checks": [],
+  "error": null,
+  "pass": false
+ },
+ "caught": 4,
+ "total": 5,
+ "all_caught": false,
+ "note": "scored after the run, as packet/version-2-decisions.md section 4 says: the experiment is scored on yellow October for comparison (the run scores October only when the pass line is met); scored at Ethan's request on 2026-12-18",
+ "flagged_by": [
+  {
+   "row": 487,
+   "column": "trip_distance",
+   "check": "in_range(0.0, 60.0)",
+   "value": "62.13"
+  },
+  {
+   "row": 6824,
+   "column": "trip_distance",
+   "check": "in_range(0.0, 60.0)",
+   "value": "63.9"
+  }
+ ]
+}

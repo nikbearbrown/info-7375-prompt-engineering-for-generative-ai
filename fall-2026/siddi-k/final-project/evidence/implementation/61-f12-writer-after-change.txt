@@ -1,0 +1,15 @@
+# Review finding 12 per D24: AFTER the change (only written_at may differ)
+# at: 2026-12-20 07:27:50 EST ; commit 5e4f18a1 plus the uncommitted change
+test_a_different_write_stops_safely_with_a_reason (test_review_f12_store_recovery.AnInterruptedWriteIsRecoveredOnlyWhenIdentical.test_a_different_write_stops_safely_with_a_reason) ... ok
+test_a_different_writer_is_a_difference_so_recovery_stops (test_review_f12_store_recovery.AnInterruptedWriteIsRecoveredOnlyWhenIdentical.test_a_different_writer_is_a_difference_so_recovery_stops)
+D24: only the write's own timestamp may differ. ... ok
+test_a_recovery_is_logged (test_review_f12_store_recovery.AnInterruptedWriteIsRecoveredOnlyWhenIdentical.test_a_recovery_is_logged) ... ok
+test_an_ordinary_write_is_unchanged (test_review_f12_store_recovery.AnInterruptedWriteIsRecoveredOnlyWhenIdentical.test_an_ordinary_write_is_unchanged) ... ok
+test_the_crash_left_the_stuck_state (test_review_f12_store_recovery.AnInterruptedWriteIsRecoveredOnlyWhenIdentical.test_the_crash_left_the_stuck_state) ... ok
+test_the_same_write_again_completes_it_with_the_existing_snapshot (test_review_f12_store_recovery.AnInterruptedWriteIsRecoveredOnlyWhenIdentical.test_the_same_write_again_completes_it_with_the_existing_snapshot) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.351s
+
+OK
+exit: 0

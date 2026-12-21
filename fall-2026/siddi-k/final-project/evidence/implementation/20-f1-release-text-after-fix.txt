@@ -1,0 +1,43 @@
+# Review finding 1, AFTER the fix (D22)
+
+## 1. python -m unittest discover -s tests -p test_review_f1_release_text.py -v
+
+
+APPROVAL COUNTS: approved (test fixture)
+  re-checked stripe:1: on list None, lookup None -> live
+release refused: stripe:1: its text changed since approval (approved 5e0ee33348ed…, on the board now ad25b86e81f7…)
+a refreshed proposal and a new approval are needed (reviewer finding 1); evidence: runs/R/js5/release-recheck-20261220T091132Z
+APPROVAL COUNTS: approved (test fixture)
+  re-checked stripe:1: on list None, lookup None -> live
+release refused: stripe:1: its text could not be compared with the approved text (none on the board list now or none approved), so the release is blocked
+a refreshed proposal and a new approval are needed (reviewer finding 1); evidence: runs/R/js5/release-recheck-20261220T091132Z
+APPROVAL COUNTS: approved (test fixture)
+  re-checked stripe:1: on list None, lookup None -> live
+released 1 postings -> runs/R/js5/released-c28f19f6f5b2-20261220T091132Z.json
+test_no_text_on_the_board_list_means_no_current_hash (test_review_f1_release_text.RecheckComparesTheText.test_no_text_on_the_board_list_means_no_current_hash) ... ok
+test_the_record_carries_the_approved_and_the_current_hash (test_review_f1_release_text.RecheckComparesTheText.test_the_record_carries_the_approved_and_the_current_hash) ... ok
+test_changed_text_blocks_the_release (test_review_f1_release_text.ReleaseIsBlocked.test_changed_text_blocks_the_release) ... ok
+test_text_that_cannot_be_compared_blocks_the_release (test_review_f1_release_text.ReleaseIsBlocked.test_text_that_cannot_be_compared_blocks_the_release) ... ok
+test_unchanged_text_still_releases (test_review_f1_release_text.ReleaseIsBlocked.test_unchanged_text_still_releases) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.060s
+
+OK
+
+## 2. Full suite: python -m unittest discover -s tests
+
+Ran 135 tests in 22.061s
+OK
+
+## 3. The controlled-failure R3b release, run again under the fix (live Greenhouse recheck)
+
+Before the fix (2026-12-19 23:45 ET, evidence/controlled-failure/5-recovery-console.txt, kept unchanged) the same
+command released the posting. Siddi's R3b approval was still valid when this ran.
+
+## python -m js5 release 2026-12-20T04-34-57Z --proposal evidence/controlled-failure/R3b-proposal.json   (2026-12-20 04:11:11 EST, AFTER the finding-1 fix)
+APPROVAL COUNTS: approved by siddi-kommuri at 2026-12-20T04:44:10+00:00 for fingerprint 91c492473d74 (signed)
+  re-checked stripe:8144196: on list True, lookup found -> live
+release refused: stripe:8144196: its text changed since approval (approved 3ec2370e6cbb…, on the board now fe20e4728ee6…)
+a refreshed proposal and a new approval are needed (reviewer finding 1); evidence: evidence/controlled-failure/2026-12-20T04-34-57Z/release-recheck-20261220T091111Z
+exit 1

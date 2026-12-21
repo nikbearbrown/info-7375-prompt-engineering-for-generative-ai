@@ -1,0 +1,28 @@
+......................................../Users/USER/info-7375-prompt-engineering-for-generative-ai/fall-2026/lavanya-r/final-project/tests/test_file_listing.py:132: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/nl/s2jr_p0d4j7bn_h8wjkyrhnr0000gn/T/tmppdori9lc/calculator.py' mode='w' encoding='utf-8'>
+  open(os.path.join(d, "calculator.py"), "w").write("print(5)\n")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/USER/info-7375-prompt-engineering-for-generative-ai/fall-2026/lavanya-r/final-project/tests/test_file_listing.py:133: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/nl/s2jr_p0d4j7bn_h8wjkyrhnr0000gn/T/tmppdori9lc/config/a.json' mode='w' encoding='utf-8'>
+  open(os.path.join(d, "config", "a.json"), "w").write("{}\n")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+...................................................../Users/USER/info-7375-prompt-engineering-for-generative-ai/fall-2026/lavanya-r/final-project/tests/test_signal_additions.py:19: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/USER/info-7375-prompt-engineering-for-generative-ai/fall-2026/lavanya-r/final-project/out/dev-2026-12-19-b/d05-formatter/receipts/step-01.json' mode='r' encoding='utf-8'>
+  r = json.load(open(path))["receipt"]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./Users/USER/info-7375-prompt-engineering-for-generative-ai/fall-2026/lavanya-r/final-project/tests/test_signal_additions.py:19: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/USER/info-7375-prompt-engineering-for-generative-ai/fall-2026/lavanya-r/final-project/out/dev-2026-12-19-b/f16-greeter-a/receipts/step-01.json' mode='r' encoding='utf-8'>
+  r = json.load(open(path))["receipt"]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+................................
+----------------------------------------------------------------------
+Ran 126 tests in 16.630s
+
+OK
+
+--- pip output with the index down (for the signal lists) ---
+Looking in indexes: http://pypi.local:8080/simple/
+WARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPConnection object at 0xffffb767e590>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/greetlib/
+WARNING: Retrying (Retry(total=3, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPConnection object at 0xffffb767f250>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/greetlib/
+WARNING: Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPConnection object at 0xffffb767fed0>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/greetlib/
+WARNING: Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPConnection object at 0xffffb7698bd0>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/greetlib/
+WARNING: Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPConnection object at 0xffffb7699950>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/greetlib/
+ERROR: Could not find a version that satisfies the requirement greetlib (from versions: none)
+ERROR: No matching distribution found for greetlib
+

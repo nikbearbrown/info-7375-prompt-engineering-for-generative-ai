@@ -1,0 +1,51 @@
+# D26 item 1: a missing title or location is deferred. Tests run BEFORE the change
+# at: 2026-12-20 08:53:23 EST ; commit 1c06048e plus this test ; command: python -m unittest discover -s tests -p "test_d26_missing_fields_deferred.py" -v
+test_a_missing_location_is_deferred_not_refused (test_d26_missing_fields_deferred.MissingTitleOrLocationIsDeferred.test_a_missing_location_is_deferred_not_refused) ... FAIL
+test_a_missing_title_is_deferred_not_refused (test_d26_missing_fields_deferred.MissingTitleOrLocationIsDeferred.test_a_missing_title_is_deferred_not_refused) ... FAIL
+test_a_posting_confirmed_gone_is_still_refused (test_d26_missing_fields_deferred.MissingTitleOrLocationIsDeferred.test_a_posting_confirmed_gone_is_still_refused) ... ok
+test_once_the_location_arrives_it_can_be_proposed_under_a_new_fingerprint (test_d26_missing_fields_deferred.MissingTitleOrLocationIsDeferred.test_once_the_location_arrives_it_can_be_proposed_under_a_new_fingerprint) ... FAIL
+test_missing_history_reads_not_recorded (test_d26_missing_fields_deferred.TheOtherThreeD26DecisionsKeepTheCode.test_missing_history_reads_not_recorded) ... ok
+test_unknown_liveness_with_both_judges_rejecting_is_refused (test_d26_missing_fields_deferred.TheOtherThreeD26DecisionsKeepTheCode.test_unknown_liveness_with_both_judges_rejecting_is_refused) ... ok
+test_work_authorization_wording_is_escalated (test_d26_missing_fields_deferred.TheOtherThreeD26DecisionsKeepTheCode.test_work_authorization_wording_is_escalated) ... ok
+
+======================================================================
+FAIL: test_a_missing_location_is_deferred_not_refused (test_d26_missing_fields_deferred.MissingTitleOrLocationIsDeferred.test_a_missing_location_is_deferred_not_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_d26_missing_fields_deferred.py", line 36, in test_a_missing_location_is_deferred_not_refused
+    self.assertEqual(s, "defer", why)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 'refuse' != 'defer'
+- refuse
++ defer
+ : missing required field (title or location)
+
+======================================================================
+FAIL: test_a_missing_title_is_deferred_not_refused (test_d26_missing_fields_deferred.MissingTitleOrLocationIsDeferred.test_a_missing_title_is_deferred_not_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_d26_missing_fields_deferred.py", line 31, in test_a_missing_title_is_deferred_not_refused
+    self.assertEqual(s, "defer", why)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 'refuse' != 'defer'
+- refuse
++ defer
+ : missing required field (title or location)
+
+======================================================================
+FAIL: test_once_the_location_arrives_it_can_be_proposed_under_a_new_fingerprint (test_d26_missing_fields_deferred.MissingTitleOrLocationIsDeferred.test_once_the_location_arrives_it_can_be_proposed_under_a_new_fingerprint)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_d26_missing_fields_deferred.py", line 45, in test_once_the_location_arrives_it_can_be_proposed_under_a_new_fingerprint
+    self.assertEqual(first["items"][0]["gate_status"], "defer")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'refuse' != 'defer'
+- refuse
++ defer
+
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.003s
+
+FAILED (failures=3)
+exit: 1

@@ -1,0 +1,203 @@
+# Review finding 2 regression test, run BEFORE the fix (D22). Expected: the field tests and the URL scenario fail; the same-list test passes.
+# when: 2026-12-20 04:12:38 Eastern Standard Time   commit before: dd0ec056
+# command: python -m unittest discover -s tests -p test_review_f2_signed_fields.py -v
+# exit code: 1
+
+test_changing_any_of_them_changes_the_checkers_fingerprint (test_review_f2_signed_fields.EveryDisplayedFieldIsFingerprinted.test_changing_any_of_them_changes_the_checkers_fingerprint) ... 
+  test_changing_any_of_them_changes_the_checkers_fingerprint (test_review_f2_signed_fields.EveryDisplayedFieldIsFingerprinted.test_changing_any_of_them_changes_the_checkers_fingerprint) (field='url') ... FAIL
+  test_changing_any_of_them_changes_the_checkers_fingerprint (test_review_f2_signed_fields.EveryDisplayedFieldIsFingerprinted.test_changing_any_of_them_changes_the_checkers_fingerprint) (field='rules_score') ... FAIL
+  test_changing_any_of_them_changes_the_checkers_fingerprint (test_review_f2_signed_fields.EveryDisplayedFieldIsFingerprinted.test_changing_any_of_them_changes_the_checkers_fingerprint) (field='claude_source') ... FAIL
+  test_changing_any_of_them_changes_the_checkers_fingerprint (test_review_f2_signed_fields.EveryDisplayedFieldIsFingerprinted.test_changing_any_of_them_changes_the_checkers_fingerprint) (field='escalation_text') ... FAIL
+  test_changing_any_of_them_changes_the_checkers_fingerprint (test_review_f2_signed_fields.EveryDisplayedFieldIsFingerprinted.test_changing_any_of_them_changes_the_checkers_fingerprint) (field='liveness_reason') ... FAIL
+  test_changing_any_of_them_changes_the_checkers_fingerprint (test_review_f2_signed_fields.EveryDisplayedFieldIsFingerprinted.test_changing_any_of_them_changes_the_checkers_fingerprint) (field='role') ... FAIL
+  test_changing_any_of_them_changes_the_checkers_fingerprint (test_review_f2_signed_fields.EveryDisplayedFieldIsFingerprinted.test_changing_any_of_them_changes_the_checkers_fingerprint) (field='gate_status') ... FAIL
+  test_changing_any_of_them_changes_the_checkers_fingerprint (test_review_f2_signed_fields.EveryDisplayedFieldIsFingerprinted.test_changing_any_of_them_changes_the_checkers_fingerprint) (field='gate_reason') ... FAIL
+  test_changing_any_of_them_changes_the_checkers_fingerprint (test_review_f2_signed_fields.EveryDisplayedFieldIsFingerprinted.test_changing_any_of_them_changes_the_checkers_fingerprint) (field='reconsidered') ... FAIL
+test_changing_any_of_them_changes_the_gates_fingerprint (test_review_f2_signed_fields.EveryDisplayedFieldIsFingerprinted.test_changing_any_of_them_changes_the_gates_fingerprint) ... 
+  test_changing_any_of_them_changes_the_gates_fingerprint (test_review_f2_signed_fields.EveryDisplayedFieldIsFingerprinted.test_changing_any_of_them_changes_the_gates_fingerprint) (field='url') ... FAIL
+  test_changing_any_of_them_changes_the_gates_fingerprint (test_review_f2_signed_fields.EveryDisplayedFieldIsFingerprinted.test_changing_any_of_them_changes_the_gates_fingerprint) (field='rules_score') ... FAIL
+  test_changing_any_of_them_changes_the_gates_fingerprint (test_review_f2_signed_fields.EveryDisplayedFieldIsFingerprinted.test_changing_any_of_them_changes_the_gates_fingerprint) (field='claude_source') ... FAIL
+  test_changing_any_of_them_changes_the_gates_fingerprint (test_review_f2_signed_fields.EveryDisplayedFieldIsFingerprinted.test_changing_any_of_them_changes_the_gates_fingerprint) (field='escalation_text') ... FAIL
+  test_changing_any_of_them_changes_the_gates_fingerprint (test_review_f2_signed_fields.EveryDisplayedFieldIsFingerprinted.test_changing_any_of_them_changes_the_gates_fingerprint) (field='liveness_reason') ... FAIL
+  test_changing_any_of_them_changes_the_gates_fingerprint (test_review_f2_signed_fields.EveryDisplayedFieldIsFingerprinted.test_changing_any_of_them_changes_the_gates_fingerprint) (field='role') ... FAIL
+  test_changing_any_of_them_changes_the_gates_fingerprint (test_review_f2_signed_fields.EveryDisplayedFieldIsFingerprinted.test_changing_any_of_them_changes_the_gates_fingerprint) (field='gate_status') ... FAIL
+  test_changing_any_of_them_changes_the_gates_fingerprint (test_review_f2_signed_fields.EveryDisplayedFieldIsFingerprinted.test_changing_any_of_them_changes_the_gates_fingerprint) (field='gate_reason') ... FAIL
+  test_changing_any_of_them_changes_the_gates_fingerprint (test_review_f2_signed_fields.EveryDisplayedFieldIsFingerprinted.test_changing_any_of_them_changes_the_gates_fingerprint) (field='reconsidered') ... FAIL
+test_the_gate_and_the_checker_list_the_same_fields (test_review_f2_signed_fields.EveryDisplayedFieldIsFingerprinted.test_the_gate_and_the_checker_list_the_same_fields) ... ok
+test_a_changed_url_voids_the_approval (test_review_f2_signed_fields.TheReviewersScenario.test_a_changed_url_voids_the_approval) ... FAIL
+
+======================================================================
+FAIL: test_changing_any_of_them_changes_the_checkers_fingerprint (test_review_f2_signed_fields.EveryDisplayedFieldIsFingerprinted.test_changing_any_of_them_changes_the_checkers_fingerprint) (field='url')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f2_signed_fields.py", line 51, in test_changing_any_of_them_changes_the_checkers_fingerprint
+    self.assertNotEqual(fc.recompute(q), fc.recompute(p))
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '9139bc5b8b3131b0d05c48dd6fb4086f3cef21e759e08d066393c1448ae407af' == '9139bc5b8b3131b0d05c48dd6fb4086f3cef21e759e08d066393c1448ae407af'
+
+======================================================================
+FAIL: test_changing_any_of_them_changes_the_checkers_fingerprint (test_review_f2_signed_fields.EveryDisplayedFieldIsFingerprinted.test_changing_any_of_them_changes_the_checkers_fingerprint) (field='rules_score')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f2_signed_fields.py", line 51, in test_changing_any_of_them_changes_the_checkers_fingerprint
+    self.assertNotEqual(fc.recompute(q), fc.recompute(p))
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '9139bc5b8b3131b0d05c48dd6fb4086f3cef21e759e08d066393c1448ae407af' == '9139bc5b8b3131b0d05c48dd6fb4086f3cef21e759e08d066393c1448ae407af'
+
+======================================================================
+FAIL: test_changing_any_of_them_changes_the_checkers_fingerprint (test_review_f2_signed_fields.EveryDisplayedFieldIsFingerprinted.test_changing_any_of_them_changes_the_checkers_fingerprint) (field='claude_source')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f2_signed_fields.py", line 51, in test_changing_any_of_them_changes_the_checkers_fingerprint
+    self.assertNotEqual(fc.recompute(q), fc.recompute(p))
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '9139bc5b8b3131b0d05c48dd6fb4086f3cef21e759e08d066393c1448ae407af' == '9139bc5b8b3131b0d05c48dd6fb4086f3cef21e759e08d066393c1448ae407af'
+
+======================================================================
+FAIL: test_changing_any_of_them_changes_the_checkers_fingerprint (test_review_f2_signed_fields.EveryDisplayedFieldIsFingerprinted.test_changing_any_of_them_changes_the_checkers_fingerprint) (field='escalation_text')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f2_signed_fields.py", line 51, in test_changing_any_of_them_changes_the_checkers_fingerprint
+    self.assertNotEqual(fc.recompute(q), fc.recompute(p))
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '9139bc5b8b3131b0d05c48dd6fb4086f3cef21e759e08d066393c1448ae407af' == '9139bc5b8b3131b0d05c48dd6fb4086f3cef21e759e08d066393c1448ae407af'
+
+======================================================================
+FAIL: test_changing_any_of_them_changes_the_checkers_fingerprint (test_review_f2_signed_fields.EveryDisplayedFieldIsFingerprinted.test_changing_any_of_them_changes_the_checkers_fingerprint) (field='liveness_reason')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f2_signed_fields.py", line 51, in test_changing_any_of_them_changes_the_checkers_fingerprint
+    self.assertNotEqual(fc.recompute(q), fc.recompute(p))
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '9139bc5b8b3131b0d05c48dd6fb4086f3cef21e759e08d066393c1448ae407af' == '9139bc5b8b3131b0d05c48dd6fb4086f3cef21e759e08d066393c1448ae407af'
+
+======================================================================
+FAIL: test_changing_any_of_them_changes_the_checkers_fingerprint (test_review_f2_signed_fields.EveryDisplayedFieldIsFingerprinted.test_changing_any_of_them_changes_the_checkers_fingerprint) (field='role')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f2_signed_fields.py", line 51, in test_changing_any_of_them_changes_the_checkers_fingerprint
+    self.assertNotEqual(fc.recompute(q), fc.recompute(p))
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '9139bc5b8b3131b0d05c48dd6fb4086f3cef21e759e08d066393c1448ae407af' == '9139bc5b8b3131b0d05c48dd6fb4086f3cef21e759e08d066393c1448ae407af'
+
+======================================================================
+FAIL: test_changing_any_of_them_changes_the_checkers_fingerprint (test_review_f2_signed_fields.EveryDisplayedFieldIsFingerprinted.test_changing_any_of_them_changes_the_checkers_fingerprint) (field='gate_status')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f2_signed_fields.py", line 51, in test_changing_any_of_them_changes_the_checkers_fingerprint
+    self.assertNotEqual(fc.recompute(q), fc.recompute(p))
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '9139bc5b8b3131b0d05c48dd6fb4086f3cef21e759e08d066393c1448ae407af' == '9139bc5b8b3131b0d05c48dd6fb4086f3cef21e759e08d066393c1448ae407af'
+
+======================================================================
+FAIL: test_changing_any_of_them_changes_the_checkers_fingerprint (test_review_f2_signed_fields.EveryDisplayedFieldIsFingerprinted.test_changing_any_of_them_changes_the_checkers_fingerprint) (field='gate_reason')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f2_signed_fields.py", line 51, in test_changing_any_of_them_changes_the_checkers_fingerprint
+    self.assertNotEqual(fc.recompute(q), fc.recompute(p))
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '9139bc5b8b3131b0d05c48dd6fb4086f3cef21e759e08d066393c1448ae407af' == '9139bc5b8b3131b0d05c48dd6fb4086f3cef21e759e08d066393c1448ae407af'
+
+======================================================================
+FAIL: test_changing_any_of_them_changes_the_checkers_fingerprint (test_review_f2_signed_fields.EveryDisplayedFieldIsFingerprinted.test_changing_any_of_them_changes_the_checkers_fingerprint) (field='reconsidered')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f2_signed_fields.py", line 51, in test_changing_any_of_them_changes_the_checkers_fingerprint
+    self.assertNotEqual(fc.recompute(q), fc.recompute(p))
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '9139bc5b8b3131b0d05c48dd6fb4086f3cef21e759e08d066393c1448ae407af' == '9139bc5b8b3131b0d05c48dd6fb4086f3cef21e759e08d066393c1448ae407af'
+
+======================================================================
+FAIL: test_changing_any_of_them_changes_the_gates_fingerprint (test_review_f2_signed_fields.EveryDisplayedFieldIsFingerprinted.test_changing_any_of_them_changes_the_gates_fingerprint) (field='url')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f2_signed_fields.py", line 43, in test_changing_any_of_them_changes_the_gates_fingerprint
+    self.assertNotEqual(gate.current_fingerprint(q), gate.current_fingerprint(p))
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '9139bc5b8b3131b0d05c48dd6fb4086f3cef21e759e08d066393c1448ae407af' == '9139bc5b8b3131b0d05c48dd6fb4086f3cef21e759e08d066393c1448ae407af'
+
+======================================================================
+FAIL: test_changing_any_of_them_changes_the_gates_fingerprint (test_review_f2_signed_fields.EveryDisplayedFieldIsFingerprinted.test_changing_any_of_them_changes_the_gates_fingerprint) (field='rules_score')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f2_signed_fields.py", line 43, in test_changing_any_of_them_changes_the_gates_fingerprint
+    self.assertNotEqual(gate.current_fingerprint(q), gate.current_fingerprint(p))
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '9139bc5b8b3131b0d05c48dd6fb4086f3cef21e759e08d066393c1448ae407af' == '9139bc5b8b3131b0d05c48dd6fb4086f3cef21e759e08d066393c1448ae407af'
+
+======================================================================
+FAIL: test_changing_any_of_them_changes_the_gates_fingerprint (test_review_f2_signed_fields.EveryDisplayedFieldIsFingerprinted.test_changing_any_of_them_changes_the_gates_fingerprint) (field='claude_source')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f2_signed_fields.py", line 43, in test_changing_any_of_them_changes_the_gates_fingerprint
+    self.assertNotEqual(gate.current_fingerprint(q), gate.current_fingerprint(p))
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '9139bc5b8b3131b0d05c48dd6fb4086f3cef21e759e08d066393c1448ae407af' == '9139bc5b8b3131b0d05c48dd6fb4086f3cef21e759e08d066393c1448ae407af'
+
+======================================================================
+FAIL: test_changing_any_of_them_changes_the_gates_fingerprint (test_review_f2_signed_fields.EveryDisplayedFieldIsFingerprinted.test_changing_any_of_them_changes_the_gates_fingerprint) (field='escalation_text')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f2_signed_fields.py", line 43, in test_changing_any_of_them_changes_the_gates_fingerprint
+    self.assertNotEqual(gate.current_fingerprint(q), gate.current_fingerprint(p))
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '9139bc5b8b3131b0d05c48dd6fb4086f3cef21e759e08d066393c1448ae407af' == '9139bc5b8b3131b0d05c48dd6fb4086f3cef21e759e08d066393c1448ae407af'
+
+======================================================================
+FAIL: test_changing_any_of_them_changes_the_gates_fingerprint (test_review_f2_signed_fields.EveryDisplayedFieldIsFingerprinted.test_changing_any_of_them_changes_the_gates_fingerprint) (field='liveness_reason')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f2_signed_fields.py", line 43, in test_changing_any_of_them_changes_the_gates_fingerprint
+    self.assertNotEqual(gate.current_fingerprint(q), gate.current_fingerprint(p))
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '9139bc5b8b3131b0d05c48dd6fb4086f3cef21e759e08d066393c1448ae407af' == '9139bc5b8b3131b0d05c48dd6fb4086f3cef21e759e08d066393c1448ae407af'
+
+======================================================================
+FAIL: test_changing_any_of_them_changes_the_gates_fingerprint (test_review_f2_signed_fields.EveryDisplayedFieldIsFingerprinted.test_changing_any_of_them_changes_the_gates_fingerprint) (field='role')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f2_signed_fields.py", line 43, in test_changing_any_of_them_changes_the_gates_fingerprint
+    self.assertNotEqual(gate.current_fingerprint(q), gate.current_fingerprint(p))
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '9139bc5b8b3131b0d05c48dd6fb4086f3cef21e759e08d066393c1448ae407af' == '9139bc5b8b3131b0d05c48dd6fb4086f3cef21e759e08d066393c1448ae407af'
+
+======================================================================
+FAIL: test_changing_any_of_them_changes_the_gates_fingerprint (test_review_f2_signed_fields.EveryDisplayedFieldIsFingerprinted.test_changing_any_of_them_changes_the_gates_fingerprint) (field='gate_status')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f2_signed_fields.py", line 43, in test_changing_any_of_them_changes_the_gates_fingerprint
+    self.assertNotEqual(gate.current_fingerprint(q), gate.current_fingerprint(p))
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '9139bc5b8b3131b0d05c48dd6fb4086f3cef21e759e08d066393c1448ae407af' == '9139bc5b8b3131b0d05c48dd6fb4086f3cef21e759e08d066393c1448ae407af'
+
+======================================================================
+FAIL: test_changing_any_of_them_changes_the_gates_fingerprint (test_review_f2_signed_fields.EveryDisplayedFieldIsFingerprinted.test_changing_any_of_them_changes_the_gates_fingerprint) (field='gate_reason')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f2_signed_fields.py", line 43, in test_changing_any_of_them_changes_the_gates_fingerprint
+    self.assertNotEqual(gate.current_fingerprint(q), gate.current_fingerprint(p))
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '9139bc5b8b3131b0d05c48dd6fb4086f3cef21e759e08d066393c1448ae407af' == '9139bc5b8b3131b0d05c48dd6fb4086f3cef21e759e08d066393c1448ae407af'
+
+======================================================================
+FAIL: test_changing_any_of_them_changes_the_gates_fingerprint (test_review_f2_signed_fields.EveryDisplayedFieldIsFingerprinted.test_changing_any_of_them_changes_the_gates_fingerprint) (field='reconsidered')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f2_signed_fields.py", line 43, in test_changing_any_of_them_changes_the_gates_fingerprint
+    self.assertNotEqual(gate.current_fingerprint(q), gate.current_fingerprint(p))
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '9139bc5b8b3131b0d05c48dd6fb4086f3cef21e759e08d066393c1448ae407af' == '9139bc5b8b3131b0d05c48dd6fb4086f3cef21e759e08d066393c1448ae407af'
+
+======================================================================
+FAIL: test_a_changed_url_voids_the_approval (test_review_f2_signed_fields.TheReviewersScenario.test_a_changed_url_voids_the_approval)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f2_signed_fields.py", line 70, in test_a_changed_url_voids_the_approval
+    self.assertFalse(counts, f"the approval still counts after the URL changed: {why}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false : the approval still counts after the URL changed: ['approved by siddi-kommuri at 2026-12-18T15:00:00+00:00 for fingerprint 9139bc5b8b31 (signed)']
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.478s
+
+FAILED (failures=19)

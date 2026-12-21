@@ -1,0 +1,35 @@
+# Development set rerun after the D07 fix (filter v1.3), D12
+# commit before: cbbf6a57
+
+## 1. Live: python -m js5 evalset --set dev   (CLAUDE_BIN set; 10 live Claude calls)
+# start: 2026-12-19 21:22:21 EST   end: 2026-12-19 21:22:52 EST
+
+D01 Data Science Associate                       label=skip live=live    rules=reject      claude=not_relevant -> refuse
+  D02 Entry-Level Data Analyst                     label=keep live=unknown rules=keep        claude=relevant -> defer
+  D03 Machine Learning Engineer, Early Career      label=keep live=live    rules=keep        claude=relevant -> propose
+  D04 Data Analyst I                               label=skip live=live    rules=reject      claude=not_relevant -> refuse
+  D05 Data Scientist, Growth Marketing             label=skip live=live    rules=reject      claude=relevant -> defer
+  D06 Machine Learning Engineer, Radar             label=keep live=live    rules=keep        claude=relevant -> propose
+  D07 Data Analyst                                 label=keep live=live    rules=keep        claude=not_relevant -> defer
+  D08 Data Scientist, Early Career                 label=keep live=gone    rules=keep        claude=relevant -> refuse
+  D09 Data Analyst                                 label=skip live=live    rules=reject      claude=not_relevant -> refuse
+  D10 Technical Writer, Machine Learning Platform  label=skip live=live    rules=keep        claude=not_relevant -> defer
+dev: 10 postings; suitable and live 3: found 2 ['D03', 'D06'], incorrectly rejected 0 [], held for a person 1 ['D07']; recall 0.67, false-rejection rate 0.00; false keeps 0 []; correct 9/10
+saved: evidence/evalset/dev-development-20261220T022221Z/results.json  (Claude judgments: live calls to claude (judge_v1))
+
+## 2. Replay: python -m js5 evalset --set dev --replay evidence/evalset/dev-development-20261220T001847Z
+#    (CLAUDE_BIN unset; no live calls; reuses the FIRST run's saved Claude judgments)
+# start: 2026-12-19 21:23:15 EST
+
+D01 Data Science Associate                       label=skip live=live    rules=reject      claude=not_relevant -> refuse
+  D02 Entry-Level Data Analyst                     label=keep live=unknown rules=keep        claude=relevant -> defer
+  D03 Machine Learning Engineer, Early Career      label=keep live=live    rules=keep        claude=relevant -> propose
+  D04 Data Analyst I                               label=skip live=live    rules=reject      claude=not_relevant -> refuse
+  D05 Data Scientist, Growth Marketing             label=skip live=live    rules=reject      claude=relevant -> defer
+  D06 Machine Learning Engineer, Radar             label=keep live=live    rules=keep        claude=relevant -> propose
+  D07 Data Analyst                                 label=keep live=live    rules=keep        claude=relevant -> propose
+  D08 Data Scientist, Early Career                 label=keep live=gone    rules=keep        claude=relevant -> refuse
+  D09 Data Analyst                                 label=skip live=live    rules=reject      claude=not_relevant -> refuse
+  D10 Technical Writer, Machine Learning Platform  label=skip live=live    rules=keep        claude=not_relevant -> defer
+dev: 10 postings; suitable and live 3: found 3 ['D03', 'D06', 'D07'], incorrectly rejected 0 [], held for a person 0 []; recall 1.00, false-rejection rate 0.00; false keeps 0 []; correct 10/10
+saved: evidence/evalset/dev-development-20261220T022315Z-replay/results.json  (Claude judgments: replayed from evidence/evalset/dev-development-20261220T001847Z)

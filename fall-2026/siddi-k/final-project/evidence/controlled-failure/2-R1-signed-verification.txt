@@ -1,0 +1,54 @@
+# Controlled failure, step R1 (SEEDED): Siddi's signed approval and the check that it counts for R1 only (D18)
+
+## Siddi's terminal (the Claude app's Terminal panel), transcribed by Claude from Siddi's screenshot; paths redacted
+
+PS ...\final-project> python -m js5 sign 2026-12-20T02-52-00Z approve --key "$HOME\.ssh\info7375_approval_key" --proposal "evidence/controlled-failure/R1-proposal.json" --note "My decision is to approve R1 for the controlled failure experiment only. [... D18 paragraphs 1-3, as in approvals/approvals.jsonl ...]"
+signing as siddi-kommuri: approve for run 2026-12-20T02-52-00Z, fingerprint be2f44fe222c0c1a…, at 2026-12-20T04:33:12+00:00; ssh-keygen will ask for your key's passphrase
+Enter passphrase:
+Signing file C:\Users\<USER>\AppData\Local\Temp\tmphyh37t2z\approval-payload
+Write signature to C:\Users\<USER>\AppData\Local\Temp\tmphyh37t2z\approval-payload.sig
+recorded: signed approve by siddi-kommuri (good signature by siddi-kommuri)
+
+## Verification, run by Claude
+
+## Registers (2026-12-19 23:34:21 EST)
+real log evidence/approvals/approvals.jsonl: 1 line(s)
+  evidence/approvals/approvals.jsonl: {'decision': 'refuse', 'run_id': '2026-12-20T02-52-00Z', 'seeded': False, 'proposal_created_at': '2026-12-20T02:54:34+00:00', 'signed_at': '2026-12-20T03:59:31+00:00', 'approver': 'siddi-kommuri'} fingerprint 7174258a4019e138 proposal_file runs/2026-12-20T02-52-00Z/js5/proposal.json
+  evidence/controlled-failure/approvals/approvals.jsonl: {'decision': 'approve', 'run_id': '2026-12-20T02-52-00Z', 'seeded': True, 'proposal_created_at': '2026-12-20T04:10:23+00:00', 'signed_at': '2026-12-20T04:33:12+00:00', 'approver': 'siddi-kommuri'} fingerprint be2f44fe222c0c1a proposal_file evidence/controlled-failure/R1-proposal.json
+seeded register evidence/controlled-failure/approvals: approvals.jsonl be2f44fe222c0c1a4354d24aad9c31fdae03fceabba56a405bd67112c4265406.json 
+
+## 1. python -m js5 check 2026-12-20T02-52-00Z --proposal evidence/controlled-failure/R1-proposal.json   (seeded R1)
+APPROVAL COUNTS: approved by siddi-kommuri at 2026-12-20T04:33:12+00:00 for fingerprint be2f44fe222c (signed)
+exit 0
+
+## 2. python -m js5 check 2026-12-20T02-52-00Z   (the REAL proposal)
+NO VALID APPROVAL: no approve decision for this run
+exit 1
+
+## 3. python check/fingerprint_check.py evidence/controlled-failure/R1-proposal.json --approvals evidence/controlled-failure/approvals/approvals.jsonl --snapshots evidence/controlled-failure/approvals
+proposal file:            evidence/controlled-failure/R1-proposal.json
+approvals:                evidence/controlled-failure/approvals/approvals.jsonl (1 records); snapshots: 1; allowed signers: C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\config\allowed_signers
+proposal:                 run 2026-12-20T02-52-00Z, created 2026-12-20T04:10:23+00:00, seeded
+fingerprint stored in it: be2f44fe222c0c1a4354d24aad9c31fdae03fceabba56a405bd67112c4265406
+fingerprint recomputed:   be2f44fe222c0c1a4354d24aad9c31fdae03fceabba56a405bd67112c4265406
+approved fingerprint:     be2f44fe222c0c1a4354d24aad9c31fdae03fceabba56a405bd67112c4265406  (siddi-kommuri, 2026-12-20T04:33:12+00:00, seeded approval, good signature by siddi-kommuri)
+CHECK PASSED: a validly signed approval for this proposal covers exactly this shortlist and evidence
+exit 0
+
+## 4. python check/fingerprint_check.py runs/2026-12-20T02-52-00Z/js5/proposal.json --approvals evidence/controlled-failure/approvals/approvals.jsonl --snapshots evidence/controlled-failure/approvals   (the seeded approval offered for the REAL proposal)
+proposal file:            runs/2026-12-20T02-52-00Z/js5/proposal.json
+approvals:                evidence/controlled-failure/approvals/approvals.jsonl (1 records); snapshots: 1; allowed signers: C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\config\allowed_signers
+proposal:                 run 2026-12-20T02-52-00Z, created 2026-12-20T02:54:34+00:00, real
+fingerprint stored in it: 7174258a4019e13815a8ad79c5f6db3f92aa5ea3aae1002d80afa7b5dd92bf75
+fingerprint recomputed:   7174258a4019e13815a8ad79c5f6db3f92aa5ea3aae1002d80afa7b5dd92bf75
+NO APPROVAL names this proposal (run 2026-12-20T02-52-00Z, created 2026-12-20T02:54:34+00:00): nothing authorizes it
+exit 1
+
+## 5. python check/fingerprint_check.py runs/2026-12-20T02-52-00Z/js5/proposal.json   (REAL proposal, real register)
+proposal file:            runs/2026-12-20T02-52-00Z/js5/proposal.json
+approvals:                C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\evidence\approvals\approvals.jsonl (1 records); snapshots: 1; allowed signers: C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\config\allowed_signers
+proposal:                 run 2026-12-20T02-52-00Z, created 2026-12-20T02:54:34+00:00, real
+fingerprint stored in it: 7174258a4019e13815a8ad79c5f6db3f92aa5ea3aae1002d80afa7b5dd92bf75
+fingerprint recomputed:   7174258a4019e13815a8ad79c5f6db3f92aa5ea3aae1002d80afa7b5dd92bf75
+NO APPROVAL names this proposal (run 2026-12-20T02-52-00Z, created 2026-12-20T02:54:34+00:00): nothing authorizes it
+exit 1

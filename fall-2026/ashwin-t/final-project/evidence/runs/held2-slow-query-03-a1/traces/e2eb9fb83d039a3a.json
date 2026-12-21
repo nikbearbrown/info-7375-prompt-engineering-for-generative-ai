@@ -1,0 +1,41 @@
+{
+  "trace_id": "e2eb9fb83d039a3a",
+  "spans": [
+    {
+      "span_id": "81f27415",
+      "parent_id": null,
+      "name": "POST /api/v1/cart/items",
+      "start": "2026-11-16T01:57:36Z",
+      "duration_ms": 8192,
+      "attrs": {
+        "service": "api",
+        "http.route": "/api/v1/cart/items"
+      }
+    },
+    {
+      "span_id": "fd6a2c0b",
+      "parent_id": "81f27415",
+      "name": "jdbc.connection.acquire",
+      "start": "2026-11-16T01:57:36Z",
+      "duration_ms": 3,
+      "attrs": {
+        "service": "api",
+        "pool": "HikariPool-1"
+      }
+    },
+    {
+      "span_id": "e5bf014c",
+      "parent_id": "81f27415",
+      "name": "db.query",
+      "start": "2026-11-16T01:57:36Z",
+      "duration_ms": 8123,
+      "attrs": {
+        "service": "api",
+        "db.statement": "update inventory set reserved = reserved + ? where sku = ?",
+        "db.wait_event": "Lock:transactionid",
+        "db.blocking_pid": 41822,
+        "db.blocking_statement": "update inventory set unit_cost = ? where sku = ?"
+      }
+    }
+  ]
+}

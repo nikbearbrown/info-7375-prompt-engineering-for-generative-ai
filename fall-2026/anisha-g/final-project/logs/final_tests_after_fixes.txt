@@ -1,0 +1,52 @@
+Full test evidence after review fixes #1 and #2 (run by Claude Code, 2026-12-21 07:15 IST)
+
+$ python3 -m unittest discover -s tests -t . -v
+test_3_record_older_than_2_hours_CONTRADICTED (tests.test_claimcheck.TestLiveClaimAgeAndTime.test_3_record_older_than_2_hours_CONTRADICTED) ... ok
+test_4_claim_with_a_different_time_CONTRADICTED (tests.test_claimcheck.TestLiveClaimAgeAndTime.test_4_claim_with_a_different_time_CONTRADICTED) ... ok
+test_4_claim_without_a_time_CONTRADICTED (tests.test_claimcheck.TestLiveClaimAgeAndTime.test_4_claim_without_a_time_CONTRADICTED) ... ok
+test_fresh_record_with_its_time_SUPPORTED (tests.test_claimcheck.TestLiveClaimAgeAndTime.test_fresh_record_with_its_time_SUPPORTED) ... ok
+test_case1_closed_job_404_REFUSE (tests.test_failure_cases.MyFailureCases.test_case1_closed_job_404_REFUSE) ... ok
+test_case2_network_error_DEFER (tests.test_failure_cases.MyFailureCases.test_case2_network_error_DEFER) ... ok
+test_case3_approval_25h_old_REFUSE (tests.test_failure_cases.MyFailureCases.test_case3_approval_25h_old_REFUSE) ... ok
+test_case4_changed_location_or_requirement_REFUSE (tests.test_failure_cases.MyFailureCases.test_case4_changed_location_or_requirement_REFUSE) ... ok
+test_case5_report_says_live_but_record_404_CONTRADICTED (tests.test_failure_cases.MyFailureCases.test_case5_report_says_live_but_record_404_CONTRADICTED) ... ok
+test_each_field_in_my_list_changes_the_fingerprint (tests.test_gate.TestFingerprint.test_each_field_in_my_list_changes_the_fingerprint) ... ok
+test_whitespace_does_not (tests.test_gate.TestFingerprint.test_whitespace_does_not) ... ok
+test_10_work_authorization_ESCALATE (tests.test_gate.TestMyScenarios.test_10_work_authorization_ESCALATE) ... ok
+test_11_eight_postings_6_to_8_DEFER (tests.test_gate.TestMyScenarios.test_11_eight_postings_6_to_8_DEFER) ... ok
+test_1_all_rules_met_APPROVE (tests.test_gate.TestMyScenarios.test_1_all_rules_met_APPROVE) ... ok
+test_2_approved_by_claude_REFUSE (tests.test_gate.TestMyScenarios.test_2_approved_by_claude_REFUSE) ... ok
+test_3_approved_25h_ago_REFUSE (tests.test_gate.TestMyScenarios.test_3_approved_25h_ago_REFUSE) ... ok
+test_4_location_changed_REFUSE (tests.test_gate.TestMyScenarios.test_4_location_changed_REFUSE) ... ok
+test_5_only_whitespace_changed_APPROVE (tests.test_gate.TestMyScenarios.test_5_only_whitespace_changed_APPROVE) ... ok
+test_6_posting_404_REFUSE (tests.test_gate.TestMyScenarios.test_6_posting_404_REFUSE) ... ok
+test_7_network_error_DEFER (tests.test_gate.TestMyScenarios.test_7_network_error_DEFER) ... ok
+test_8_live_check_3h_old_DEFER (tests.test_gate.TestMyScenarios.test_8_live_check_3h_old_DEFER) ... ok
+test_9_must_skip_on_shortlist_REFUSE (tests.test_gate.TestMyScenarios.test_9_must_skip_on_shortlist_REFUSE) ... ok
+test_12_eeo_citizenship_APPROVE (tests.test_gate_regression.TestEqualOpportunityIsNotWorkAuth.test_12_eeo_citizenship_APPROVE) ... ok
+test_approve_with_another_fingerprint_does_not_count (tests.test_review_fixes.Finding1_ConfirmAfterSeeing.test_approve_with_another_fingerprint_does_not_count) ... ok
+test_approve_with_shown_fingerprint_counts (tests.test_review_fixes.Finding1_ConfirmAfterSeeing.test_approve_with_shown_fingerprint_counts) ... ok
+test_plain_approve_without_fingerprint_does_not_count (tests.test_review_fixes.Finding1_ConfirmAfterSeeing.test_plain_approve_without_fingerprint_does_not_count) ... ok
+test_refuse_and_defer_are_recorded_as_such (tests.test_review_fixes.Finding1_ConfirmAfterSeeing.test_refuse_and_defer_are_recorded_as_such) ... ok
+test_a_fresh_approval_after_revocation_approves (tests.test_review_fixes.Finding2_NoReuseAfterFailure.test_a_fresh_approval_after_revocation_approves) ... ok
+test_revoked_approval_refused_even_with_same_fingerprint (tests.test_review_fixes.Finding2_NoReuseAfterFailure.test_revoked_approval_refused_even_with_same_fingerprint) ... ok
+test_unrevoked_approval_still_approves (tests.test_review_fixes.Finding2_NoReuseAfterFailure.test_unrevoked_approval_still_approves) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.024s
+
+OK
+
+$ python3 tools/run_wrong_versions.py
+anyone may approve               1 of 14 tests fail -> CAUGHT  test_2_approved_by_claude_REFUSE
+no expiry                        1 of 14 tests fail -> CAUGHT  test_3_approved_25h_ago_REFUSE
+fingerprint ignores location     2 of 14 tests fail -> CAUGHT  test_4_location_changed_REFUSE test_each_field_in_my_list_changes_the_fingerprint
+whitespace not normalised        2 of 14 tests fail -> CAUGHT  test_5_only_whitespace_changed_APPROVE test_whitespace_does_not
+stale live check accepted        1 of 14 tests fail -> CAUGHT  test_8_live_check_3h_old_DEFER
+unknown counts as live           1 of 14 tests fail -> CAUGHT  test_7_network_error_DEFER
+no work-authorization check      1 of 14 tests fail -> CAUGHT  test_10_work_authorization_ESCALATE
+equal-opportunity not ignored    1 of 14 tests fail -> CAUGHT  test_12_eeo_citizenship_APPROVE
+must-skip list ignored           1 of 14 tests fail -> CAUGHT  test_9_must_skip_on_shortlist_REFUSE
+queue beyond 5 auto-approved     1 of 14 tests fail -> CAUGHT  test_11_eight_postings_6_to_8_DEFER
+
+10 of 10 wrong versions caught

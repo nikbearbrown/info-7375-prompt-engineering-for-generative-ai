@@ -1,0 +1,51 @@
+{
+  "trace_id": "d370379a8aa18e25",
+  "spans": [
+    {
+      "span_id": "ad209281",
+      "parent_id": null,
+      "name": "GET /api/v1/orders",
+      "start": "2026-11-11T16:36:18Z",
+      "duration_ms": 2461,
+      "attrs": {
+        "service": "api",
+        "http.route": "/api/v1/orders"
+      }
+    },
+    {
+      "span_id": "b66dfd00",
+      "parent_id": "ad209281",
+      "name": "jdbc.connection.acquire",
+      "start": "2026-11-11T16:36:18Z",
+      "duration_ms": 2,
+      "attrs": {
+        "service": "api",
+        "pool": "HikariPool-1"
+      }
+    },
+    {
+      "span_id": "c0b7b733",
+      "parent_id": "ad209281",
+      "name": "db.query",
+      "start": "2026-11-11T16:36:18Z",
+      "duration_ms": 2412,
+      "attrs": {
+        "service": "api",
+        "db.statement": "select * from orders where customer_id = ?",
+        "db.plan": "Seq Scan on orders",
+        "db.index_used": null,
+        "db.rows_scanned": 4118342
+      }
+    },
+    {
+      "span_id": "00316a15",
+      "parent_id": "ad209281",
+      "name": "render.json",
+      "start": "2026-11-11T16:36:20Z",
+      "duration_ms": 31,
+      "attrs": {
+        "service": "api"
+      }
+    }
+  ]
+}

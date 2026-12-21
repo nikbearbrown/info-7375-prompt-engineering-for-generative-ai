@@ -1,0 +1,26 @@
+# Fresh-clone test — Claude Code, 2026-12-19 19:39 EST. git clone of the LOCAL course repo (not pushed yet) into a scratch folder, at commit 0082aae3.
+# Not the stranger run: same machine, same person's environment. Stranger run: STRANGER-RUN.md, after the push.
+
+$ git clone <local repo> <scratch> && cd fall-2026/arundhati-k/final-project
+$ python3 -m unittest discover -s tests -t .      -> Ran 95 tests ... OK  (Python 3.15.2)
+$ /usr/bin/python3 -m unittest discover -s tests -t .   -> Ran 95 tests ... OK  (Python 3.9.6)
+$ python3 eval/run_sponsor_eval.py --tag clone
+    # Sponsor evaluation 2026-12-20T00:39:14+00:00 (offline)
+    
+    ## Held-out H1–H5 — real dataset, my labels
+    
+    entity precision **1/1** · dataset coverage **1/5** · to a person 1 · unknown 3 · wrong automatic matches **0**
+    ## Deliberate failure cases D1–D5 — SYNTHETIC fixture
+    
+    
+    | input | result | legal entity · line | candidates | expected | verdict |
+    |---|---|---|---|---|---|
+    | NORTHSTAR TECHNOLOGIES INC | needs a person | — · — | NORTHSTAR TECHNOLOGIES INC; NORTHSTAR TECHNOLOGY GROUP INC | needs a person  | **pass** |
+    | ACME PAYMENTS LLC | needs a person | — · — | ACME PAYMENTS LLC; ACME HOLDINGS INC | needs a person  | **pass** |
+    | BLUEPEAK SYSTEMS INC | unknown | — · — | — | unknown or needs a person  | **pass** |
+    | QUICKPAY | needs a person | — · — | QUICKPAY HOLDINGS LLC; QUICKPAY SERVICES INC | needs a person  | **pass** |
+    | CEDARBRIDGE TECHNOLOGIES INC | unknown | — · — | — | unknown  | **pass** |
+
+$ python3 run.py propose --date 2026-12-11 --seeded
+    proposal 5e1844be: 0 on the shortlist, 0 next batch, 0 refused, 0 escalated, 2 deferred, 2 held (sponsor: needs a person)
+    (fingerprint differs from 54ff582f only because created_at/expires_at differ)

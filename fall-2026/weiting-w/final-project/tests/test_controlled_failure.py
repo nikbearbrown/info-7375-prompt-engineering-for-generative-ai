@@ -18,3 +18,14 @@ def test_a_real_name_from_the_replay_is_accepted(project, tmp_path):
     add_script(project, 'animator.SetTrigger("Hut");')
     state = Agent(project, tmp_path / "out", "replay", replay={"Hut": "Hurt"}).run()
     assert state.findings[0]["fix"] == "Hurt"
+
+
+def test_an_unexpected_error_still_ends_with_a_trace_and_a_report(project, tmp_path):
+    # review finding 10: a malformed definition file used to end in a bare traceback
+    (project / "Assets" / "Input" / "PlayerControls.inputactions").write_text(
+        "{ not json", encoding="utf-8")
+    out = tmp_path / "out"
+    state = Agent(project, out).run()
+    assert state.exit == "error"
+    assert "JSONDecodeError" in state.exit_detail
+    assert (out / "report.json").exists() and (out / "trace.jsonl").exists()

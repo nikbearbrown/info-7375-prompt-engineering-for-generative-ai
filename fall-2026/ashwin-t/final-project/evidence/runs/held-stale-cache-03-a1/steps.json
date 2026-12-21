@@ -1,0 +1,31 @@
+[
+  {
+    "step": 1,
+    "at": "2026-12-18T21:38:06Z",
+    "telemetry": {
+      "prompt_chars": 2631,
+      "prompt_char_budget": 12185,
+      "prompt_tokens": null,
+      "input_token_ceiling": 7168,
+      "truncated": null,
+      "completion_tokens": null,
+      "latency_s": 906.752,
+      "load_duration_s": null,
+      "prompt_eval_duration_s": null,
+      "eval_duration_s": null,
+      "total_duration_s": null,
+      "served_by": null,
+      "call_deadline_s": 240.0,
+      "evidence_total": 0,
+      "evidence_included_full": 0,
+      "evidence_included_ref": 0,
+      "evidence_omitted": 0,
+      "evidence_omitted_ids": [],
+      "evidence_duplicates_dropped": [],
+      "prompt_over_budget": false,
+      "model_error": "timeout: the call exceeded its 240.0s wall-clock deadline"
+    },
+    "kind": "model_error",
+    "error": "timeout: the call exceeded its 240.0s wall-clock deadline"
+  }
+]

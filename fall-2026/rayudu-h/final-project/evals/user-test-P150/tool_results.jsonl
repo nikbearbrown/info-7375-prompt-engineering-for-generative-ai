@@ -1,0 +1,8 @@
+{"step": "read_bill", "at": "2026-12-20T14:12:54", "method": "pdftotext", "chars": 1348, "masked": ["account", "street", "name", "city"]}
+{"step": "gate1", "at": "2026-12-20T14:13:49", "choice": "approve", "fingerprint": "ff48ea3c3ff3"}
+{"step": "check_fields", "at": "2026-12-20T14:13:49", "failed": [], "problems": {}}
+{"step": "rules_c1", "at": "2026-12-20T14:13:49", "action": "gate2", "flagged": []}
+{"step": "gate2", "at": "2026-12-20T14:26:54", "choice": "approve", "fingerprint": "db58de8d8012", "flagged": []}
+{"step": "compare", "at": "2026-12-20T14:26:54", "supplier": "131.91", "basic": "112.75"}
+{"step": "verify_numbers", "at": "2026-12-20T14:26:54", "bad": []}
+{"step": "answer", "at": "2026-12-20T14:26:54", "chars": 765}

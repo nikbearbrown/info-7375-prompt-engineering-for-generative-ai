@@ -1,0 +1,9 @@
+{"t": 0.003, "step": "observe", "event": "start", "run": "cf-recovery-v5", "mode": "fixture (SYNTHETIC)", "rules": "v5", "boards": ["greenhouse/fixture-cf"], "memory_version": 1, "remembered_rejections": 0, "limits": {"max_requests": 12, "max_lookups": 15, "max_seconds": 180, "attention_budget": 10}}
+{"t": 0.004, "step": "observe", "event": "fetch", "board": "greenhouse/fixture-cf", "url": "https://boards-api.greenhouse.io/v1/boards/fixture-cf/jobs?content=true", "status": 200, "bytes": 6715, "sha256": "d195f8963f7ad49447ec969716e01af07d54499694396524520e9c47c3867b61"}
+{"t": 0.006, "step": "observe", "event": "parsed", "board": "greenhouse/fixture-cf", "postings": 3}
+{"t": 0.03, "step": "decide", "rules": "v5", "run_date": "2026-12-20", "evaluated": 3, "skipped": 1, "escalated": 0, "candidates": 2}
+{"t": 0.03, "step": "act", "event": "lookup", "key": "greenhouse/fixture-cf/good-2", "kind": "lookup (fixture)", "status": 200}
+{"t": 0.031, "step": "act", "event": "lookup", "key": "greenhouse/fixture-cf/good-1", "kind": "lookup (fixture)", "status": 200}
+{"t": 0.037, "step": "act", "event": "write", "proposal": "runs/cf-recovery-v5/proposal.json", "items": 2, "fingerprint": "ec9607a02e572339add3773fefd86a0b835fa5df75600a47d1617ef5153b39a4"}
+{"t": 0.054, "step": "record", "memory": "runs/final-state-fixture/memory.json", "memory_version_before": 1, "memory_version_after": 2, "seen_total": 3}
+{"t": 0.054, "step": "stop", "exit": "finished", "requests": 1, "lookups": 2, "items": 2, "seconds": 0.1}

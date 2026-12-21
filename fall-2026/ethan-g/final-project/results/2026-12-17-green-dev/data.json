@@ -1,0 +1,23 @@
+{
+ "what": "the green development sample for the green transfer run (never the frozen green October set)",
+ "source_url": "https://d37ci6vzurychx.cloudfront.net/trip-data/green_tripdata_2026-09.parquet",
+ "raw_file": "green_tripdata_2026-09.parquet",
+ "raw_sha256": "9c5d21070c030254c2915bf9bd22a1bb48b7accff4f6c82d048a6822135c1f94",
+ "columns": [
+  "lpep_pickup_datetime",
+  "lpep_dropoff_datetime",
+  "passenger_count",
+  "trip_distance",
+  "fare_amount"
+ ],
+ "sample_seed": 7375,
+ "sample_rows": 10000,
+ "clean_rules": "no missing value in the five columns; fare_amount >= 0; drop-off >= pick-up",
+ "clean_sha256": "2fdade8938ef24e1974317c3bc989d5dda88a11d327d249d8e44afcd4f73d307",
+ "real_month_findings": {
+  "rows_in_month": 46676,
+  "negative_fare_rows": 143,
+  "dropoff_before_pickup_rows": 0,
+  "rows_with_a_missing_value": 8836
+ }
+}

@@ -1,6 +1,6 @@
 # 03 — Action surface map
 
-Drafted by Claude Code, reviewed by Tushar
+Drafted by Claude Code and reviewed by Tushar.
 Date: Nov 13, 2026 (updated for T2.3, T2.4 and T2.5 the same day; T4.1 on Nov 17, 2026; D32 and T6.1 on Dec 11, 2026; "What it must never do" on Dec 16, 2026; T7.6 link check on Dec 17, 2026)
 
 This lists every action the agent can take, what the permission policy (`internal/policy`) checks before the action runs, and what the policy cannot stop. Every tool call goes through `policy.Check` before it runs. A denied call is never executed. It is written into the trace as a step with `verdict: "denied"`, the `rule`, and the `reason`, and the model gets that reason as an error result.

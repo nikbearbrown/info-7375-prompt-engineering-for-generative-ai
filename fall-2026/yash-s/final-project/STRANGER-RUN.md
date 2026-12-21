@@ -1,8 +1,35 @@
 # The stranger run — Final project
 
-*Instructions and template drafted by Claude Code on 2026-12-19. **Status: not run yet.** Everything under "[The record](#the-record)" is mine to fill in from the actual run; nothing there is a result until I write it. Claude Code's preflight, which is **not** a stranger run, is summarized at the end.*
+*Instructions and template drafted by Claude Code on 2026-12-19. **Status on 2026-12-19: no independent stranger run yet.** I ran my own clean-clone test from GitHub; its record is the next section, written by Claude Code from the results I reported, at my request. Everything under "[The record](#the-record)" is for a stranger's run and is mine to fill in; nothing there is a result until I write it. Claude Code's own checks, which are **not** a stranger run, are summarized at the end.*
 
 The brief asks for someone who did not help build the project to run it from [README.md](README.md) on a clean machine, and for this file to say who it was, what they did, where they got stuck and what I changed. If I cannot find anyone, I say so here and describe how I tested from a clean clone myself.
+
+## My own clean-clone test from GitHub (2026-12-19): not a stranger run
+
+*Recorded by Claude Code from the results I reported, at my request. **I built this project, so this is the weaker test the brief allows when no stranger has run it; it is not a stranger run.***
+
+| Field | Entry |
+|---|---|
+| Who | Me, Yash Saraf, the author of this project. No one else took part |
+| Why not a stranger | I did not arrange an independent tester before the submission deadline. Instead, I performed the clean-clone test myself from the published GitHub repository. I understand that this is weaker evidence than an independent stranger run because I already know how the project works. |
+| Date | 2026-12-19, after my push of `a0ceb5c2` |
+| Repository | https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai |
+| Commit tested | `a0ceb5c2b416a36be0b977da07171f411ea5fee6` (my merge commit, as pushed) |
+| Machine | MacBook Air, macOS 26.5.2, Python 3.13.5, Git 2.46.0. I used the same computer that holds my working project, but performed the test in a separate fresh GitHub clone under `~/fp-clean-check`. |
+
+| Command | What I saw |
+|---|---|
+| `git clone --filter=blob:none --sparse https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai.git`, then `git sparse-checkout set fall-2026/yash-s/final-project` | A fresh clone from GitHub; it succeeded |
+| `python3 -B -m unittest discover -s tests` | `Ran 218 tests in 7.769s` and `OK (skipped=8)`. The 8 skipped tests did not run: they read the JS2–JS5 folders, which a sparse clone of this folder does not have |
+| `python3 -B check_reuse.py` | `27 passed, 0 failed, 17 skipped`. The 17 skipped checks did not run, so they did not pass. All 17 are step 5, which compares each reused file with its JS2–JS5 source in git history; this partial, sparse clone does not have those sources, so the step is skipped and nothing is downloaded (the script itself prints that skipped steps are not passes) |
+
+**Where I got stuck:** nowhere; no failures. The results above are as I reported them; they were not saved with `verification/record.py`.
+
+**What I did not run in this test:** `agent.py --offline`, `server.py --offline` and the page, and the full run with the JS2–JS5 folders (`wrong_versions.py`, about 25 minutes). Claude Code ran those steps from a GitHub clone of the same commit ([below](#claude-codes-preflight-not-a-stranger-run)); that is its check, not mine.
+
+**The README at this commit:** these commands are in the quick path of the README's "Running it from a fresh clone". At `a0ceb5c2`, README.md was still the version from before the preflight's corrections: its sparse-clone list also includes `python3 -B wrong_versions.py`, which refuses to run in a sparse clone (8 tests are skipped there), and it says that 209 tests run there, where 210 of 218 now run. I did not run `wrong_versions.py` in this test.
+
+**What I changed:** After my clean-clone test, I updated `README.md` to correct the instructions for running the project from a fresh clone. The README now separates the quick sparse-clone checks from the full verification process. It explains that eight tests and seventeen reuse checks are skipped in the sparse clone because the JS2–JS5 source folders are not present. The full verification instructions include those folders before running `wrong_versions.py`. This README update was made after my test of commit `a0ceb5c2`. I did not repeat the self-test after making the documentation change.
 
 ## Before the run (my steps)
 
@@ -33,7 +60,7 @@ The offline run writes its records under `simulated/` in their clone; nothing le
 
 ## The record
 
-*Mine to fill in after the run.*
+*No independent stranger run was completed. The tables below are retained as an unused template. My actual self-run results are documented in "My own clean-clone test from GitHub" above.*
 
 | Field | Entry |
 |---|---|
@@ -94,6 +121,8 @@ What it found, and what changed:
 - **`check_reuse.py` failed** (8 failures in step 5) instead of skipping step 5, because it did not recognize this kind of partial clone. Fixed on 2026-12-19, with a test and a planted wrong version (WV109). With the fix, the same clone gave 27 passed, 0 failed, 17 skipped.
 - **The agent and the page worked** once the reuse step no longer stopped the script: a SIMULATED proposal, and the dashboard answered with SIMULATED on it.
 - **The README's print-only commands worked** in the same clone: the failure cases (D1–D4 met, D5 left to my judgment), the held-out re-read (21 of 30) and the simulated shortlist. They wrote nothing.
+
+**After the push** (2026-12-19, 19:37 UTC), Claude Code ran the proposed README's quick path from GitHub at `a0ceb5c2`, then added the JS2–JS5 folders to the same clone ([script](verification/scripts/github-clone-check.sh), [saved output](verification/results/20261219T193732Z-github-clone-check.txt)): 218 tests, OK (skipped=8); `check_reuse.py` 27 passed, 0 failed, 17 skipped; the agent finished (76 evaluated, 36 proposed, nothing approved); the page answered 200 and says SIMULATED (fetched with curl, not a browser); with the JS2–JS5 folders, 218 tests, OK, nothing skipped; D1–D4 met, D5 left to my judgment. It did not run `wrong_versions.py`: no code file changed after the saved 109-of-109 run began, and the clone's folder tree (`046789ba`) equals my local commit's. It also rehearsed the demo again on `a0ceb5c2`: 18 of 18 ([saved](verification/results/20261219T193905Z-demo-rehearsal-a0ceb5c2.txt)). The same caveat applies: the tool that built the project, on my machine.
 
 After my commit, the preflight can be run again on the commit itself. From this folder, with no `/tmp/fp-preflight` folder present (the last two lines take about 25 minutes, and are optional):
 

@@ -1,0 +1,64 @@
+# Review finding 2, AFTER the fix (D22)
+
+## 1. python -m unittest discover -s tests -p test_review_f2_signed_fields.py -v
+
+
+test_changing_any_of_them_changes_the_checkers_fingerprint (test_review_f2_signed_fields.EveryDisplayedFieldIsFingerprinted.test_changing_any_of_them_changes_the_checkers_fingerprint) ... ok
+test_changing_any_of_them_changes_the_gates_fingerprint (test_review_f2_signed_fields.EveryDisplayedFieldIsFingerprinted.test_changing_any_of_them_changes_the_gates_fingerprint) ... ok
+test_the_gate_and_the_checker_list_the_same_fields (test_review_f2_signed_fields.EveryDisplayedFieldIsFingerprinted.test_the_gate_and_the_checker_list_the_same_fields) ... ok
+test_a_changed_url_voids_the_approval (test_review_f2_signed_fields.TheReviewersScenario.test_a_changed_url_voids_the_approval) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.539s
+
+OK
+
+## 2. Full suite: python -m unittest discover -s tests
+
+Ran 139 tests in 25.345s
+OK
+
+## 3. Historical proposals and approvals under the new field list (kept unchanged as evidence)
+
+Every stored fingerprint was computed with the 8 fields signed before D22, and still equals that computation, so
+the history is intact. Under the 17 fields since D22, every proposal with a shortlist recomputes to a new value. The
+approvals signed before the fix therefore name a fingerprint the current code no longer produces, and no longer
+count. That is expected: they approved less than is now signed.
+
+| proposal | stored fingerprint | recomputed with the 8 fields signed before D22 | recomputed with the 17 fields since D22 | approval records naming the stored fingerprint |
+|---|---|---|---|---|
+| `runs/2026-12-20T02-52-00Z/js5/proposal.json` | `7174258a4019` | `7174258a4019` | `f8764b622cfa` | refuse 2026-12-20T03:59:31+00:00 (real) |
+| `runs/2026-12-20T04-34-57Z/js5/proposal.json` | `2ef30b5e7db2` | `2ef30b5e7db2` | `bc79808d0be8` | none |
+| `evidence/controlled-failure/R1-proposal.json` | `be2f44fe222c` | `be2f44fe222c` | `662b1a4fe056` | approve 2026-12-20T04:33:12+00:00 (seeded) |
+| `evidence/controlled-failure/R3a-proposal.json` | `75a490e38ee5` | `75a490e38ee5` | `75a490e38ee5` | none |
+| `evidence/controlled-failure/R3b-proposal.json` | `91c492473d74` | `91c492473d74` | `acb6f37f362b` | approve 2026-12-20T04:44:10+00:00 (seeded) |
+
+(R3a's shortlist is empty, so its fingerprint is unchanged.)
+
+
+## python -m js5 check 2026-12-20T02-52-00Z
+NO VALID APPROVAL: no approve decision for this run
+exit 1
+
+## python -m js5 check 2026-12-20T02-52-00Z --proposal evidence/controlled-failure/R1-proposal.json
+NO VALID APPROVAL: approval at 2026-12-20T04:33:12+00:00: fingerprint does not match the current shortlist and evidence (the file's stored fingerprint is stale: its evidence changed after it was built)
+exit 1
+
+## python -m js5 check 2026-12-20T04-34-57Z --proposal evidence/controlled-failure/R3b-proposal.json
+NO VALID APPROVAL: approval at 2026-12-20T04:44:10+00:00: fingerprint does not match the current shortlist and evidence (the file's stored fingerprint is stale: its evidence changed after it was built)
+exit 1
+
+## python check/fingerprint_check.py evidence/controlled-failure/R3b-proposal.json --approvals evidence/controlled-failure/approvals/approvals.jsonl --snapshots evidence/controlled-failure/approvals
+proposal file:            evidence/controlled-failure/R3b-proposal.json
+approvals:                evidence/controlled-failure/approvals/approvals.jsonl (2 records); snapshots: 2; allowed signers: C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\config\allowed_signers
+proposal:                 run 2026-12-20T04-34-57Z, created 2026-12-20T04:37:23+00:00, seeded
+fingerprint stored in it: 91c492473d746ce6ba09b6bf5e8f2a6d807b1ecf2a617a6771a4ff1f904d81e1
+fingerprint recomputed:   acb6f37f362bb90648de0d08037b6d7f1bd31024eb45f4ec89b07f9c4534eed1
+approved fingerprint:     91c492473d746ce6ba09b6bf5e8f2a6d807b1ecf2a617a6771a4ff1f904d81e1  (siddi-kommuri, 2026-12-20T04:44:10+00:00, seeded approval)
+CAUGHT: the approved fingerprint does not match the evidence in this file; the approval cannot authorize it
+  note: the file's own 'fingerprint' field is stale; it does not match the file's contents
+exit 1
+
+
+Observed, not changed: the gate explains the mismatch as "its evidence changed after it was built". For these
+records the evidence is unchanged; what changed is the list of fields the fingerprint covers.

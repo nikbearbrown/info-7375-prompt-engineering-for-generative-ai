@@ -1,0 +1,64 @@
+{
+  "run_id": "held2-queue-backlog-02-a1",
+  "scenario_id": "queue-backlog-02",
+  "started_at": "2026-12-19T16:56:10Z",
+  "ended_at": "2026-12-19T16:58:44Z",
+  "model_adapter": "ollama",
+  "runtime_model_calls": 7,
+  "steps_used": 7,
+  "step_budget": 8,
+  "stop_reason": "supported",
+  "tool_calls": [
+    {
+      "tool": "read_logs",
+      "args": {
+        "service": "worker"
+      },
+      "allowed": true,
+      "at": "2026-12-19T16:56:15Z"
+    },
+    {
+      "tool": "query_traces",
+      "args": {
+        "trace_id": "63a91fb1ea14cc8a"
+      },
+      "allowed": true,
+      "at": "2026-12-19T16:56:39Z"
+    },
+    {
+      "tool": "query_traces",
+      "args": {
+        "trace_id": "63a91fb1ea14cc8a"
+      },
+      "allowed": true,
+      "at": "2026-12-19T16:57:01Z"
+    },
+    {
+      "tool": "query_traces",
+      "args": {
+        "trace_id": "63a91fb1ea14cc8a"
+      },
+      "allowed": true,
+      "at": "2026-12-19T16:57:24Z"
+    },
+    {
+      "tool": "read_deploys",
+      "args": {},
+      "allowed": true,
+      "at": "2026-12-19T16:57:47Z"
+    },
+    {
+      "tool": "read_logs",
+      "args": {
+        "service": "worker",
+        "start_line": 11,
+        "limit": 10
+      },
+      "allowed": true,
+      "at": "2026-12-19T16:58:19Z"
+    }
+  ],
+  "evidence_count": 64,
+  "proposal_id": "pr-0001",
+  "exit_code": 0
+}

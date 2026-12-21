@@ -1,0 +1,23 @@
+# D26 item 1 AFTER the change, then the whole suite (Git's ssh-keygen)
+# at: 2026-12-20 08:55:14 EST ; commit e26a1824 plus the uncommitted change
+test_a_missing_location_is_deferred_not_refused (test_d26_missing_fields_deferred.MissingTitleOrLocationIsDeferred.test_a_missing_location_is_deferred_not_refused) ... ok
+test_a_missing_title_is_deferred_not_refused (test_d26_missing_fields_deferred.MissingTitleOrLocationIsDeferred.test_a_missing_title_is_deferred_not_refused) ... ok
+test_a_posting_confirmed_gone_is_still_refused (test_d26_missing_fields_deferred.MissingTitleOrLocationIsDeferred.test_a_posting_confirmed_gone_is_still_refused) ... ok
+test_once_the_location_arrives_it_can_be_proposed_under_a_new_fingerprint (test_d26_missing_fields_deferred.MissingTitleOrLocationIsDeferred.test_once_the_location_arrives_it_can_be_proposed_under_a_new_fingerprint) ... ok
+test_missing_history_reads_not_recorded (test_d26_missing_fields_deferred.TheOtherThreeD26DecisionsKeepTheCode.test_missing_history_reads_not_recorded) ... ok
+test_unknown_liveness_with_both_judges_rejecting_is_refused (test_d26_missing_fields_deferred.TheOtherThreeD26DecisionsKeepTheCode.test_unknown_liveness_with_both_judges_rejecting_is_refused) ... ok
+test_work_authorization_wording_is_escalated (test_d26_missing_fields_deferred.TheOtherThreeD26DecisionsKeepTheCode.test_work_authorization_wording_is_escalated) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.002s
+
+OK
+exit: 0
+
+# the JS5 baseline test with its D26 assertion
+Ran 18 tests in 2.511s
+OK
+
+# whole suite
+Ran 218 tests in 33.092s
+OK

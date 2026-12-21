@@ -1,0 +1,30 @@
+# Final verification before submission (D29: "Confirm the exact number of tests passed and skipped")
+# by Claude, on commit 568305f3 (D29 recorded), Windows 11, Python 3.13.2. Commands run from this folder.
+
+## The tests: python -m unittest discover -s tests -v
+
+Git's ssh-keygen (OpenSSH_9.8p1, OpenSSL 3.2.2), run 2026-12-20 19:35:19-19:36:30 ET:
+Ran 218 tests in 69.857s
+OK
+-> 218 run, 218 passed, 0 skipped, 0 failures, 0 errors.
+
+Windows' ssh-keygen (OpenSSH_for_Windows_9.5p2, LibreSSL 3.8.2), run 2026-12-20 19:36:38-19:37:46 ET:
+Ran 218 tests in 67.333s
+OK (skipped=2)
+-> 218 run, 216 passed, 2 skipped, 0 failures, 0 errors. The two skipped tests:
+test_with_the_passphrase_it_signs ... skipped "needs Git for Windows' ssh-keygen and its ssh-agent (a throwaway agent is started)"
+test_without_the_passphrase_nothing_is_signed ... skipped "needs Git for Windows' ssh-keygen and its ssh-agent (a throwaway agent is started)"
+Both need Git for Windows' ssh-agent; with Git's ssh-keygen they run and pass (above).
+
+## Links and claims
+
+python -m js5 links  -> 19 documents, 178 links, 0 not OK
+python -m js5 claims -> 22 SUPPORTED, 0 other lines
+
+## References in the documents (every tracked .md outside inherited/, data/, runs/, evidence/audit/)
+
+- 105 hashes in backquotes or arrows: 104 are commits in this repository; 1, c2583fd2, is a file (blob) hash and is
+  written as one ("blob `c2583fd2`").
+- Every "evidence NN" / "Output NN" names a file in evidence/implementation/.
+- Every "ISSUES NN" names an entry in evidence/implementation/ISSUES.md.
+- Every decision number D1-D29 cited has its heading in DECISIONS.md.

@@ -1,0 +1,16 @@
+............................................................................................................
+----------------------------------------------------------------------
+Ran 108 tests in 17.626s
+
+OK
+
+--- pip output with the index down (for the signal lists) ---
+Looking in indexes: http://pypi.local:8080/simple/
+WARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPConnection object at 0xffffa75aea90>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/greetlib/
+WARNING: Retrying (Retry(total=3, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPConnection object at 0xffffa75af6d0>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/greetlib/
+WARNING: Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPConnection object at 0xffffa75c8310>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/greetlib/
+WARNING: Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPConnection object at 0xffffa75c8f90>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/greetlib/
+WARNING: Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPConnection object at 0xffffa75c9d50>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/greetlib/
+ERROR: Could not find a version that satisfies the requirement greetlib (from versions: none)
+ERROR: No matching distribution found for greetlib
+

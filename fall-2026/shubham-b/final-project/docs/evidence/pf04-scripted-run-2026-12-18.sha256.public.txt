@@ -1,0 +1,23 @@
+# PF-04 scripted run of 2026-12-18: checksums of the files intended for publication.
+# Written 2026-12-18 02:18 EST. This manifest does not list itself. The original manifest (pf04-scripted-run-2026-12-18.sha256.txt) was not modified.
+# Terminology: the 64-character values below are SHA-256 checksums of FILES. They are not Git commit identifiers.
+# Git commit identifiers are SHA-1 values (40 characters, or 7 shortened); none appears in this manifest or in the published files listed here.
+# Verify from the docs/evidence directory:  shasum -a 256 -c pf04-scripted-run-2026-12-18.sha256.public.txt
+#
+# --- published files (checksums of the files as published) ---
+45d61e0d67fc19221b471095e2de9ea58f6c91b9b82dffd5170d4a18a7a174dd  pf04-scripted-run-2026-12-18.environment.public.txt
+e7afab8f72ab645a86520c98701aeb4db2c7a9f4b3cb3cf1e66262ba5800605a  pf04-scripted-run-2026-12-18.raw-output.public.txt
+66646b7b12f101e37451fda81ca86d5755bd35629e6daf15c86fe40221563090  pf04-scripted-run-2026-12-18.capture.ts
+f91d692361d27f82bdca00d74b38b8da8ebec43c66d98fa37c537582b45b0eaa  pf04-scripted-run-2026-12-18.defs.generated.ts
+46b7348efe954f50cc716a9817a63cc7162d8e20db7dea163b638bf0569a288d  pf04-scripted-run-2026-12-18.capture-output.txt
+#
+# --- provenance of the two sanitized derivatives (the originals are kept locally, unmodified, and are NOT published) ---
+# pf04-scripted-run-2026-12-18.environment.public.txt  derived from pf04-scripted-run-2026-12-18.environment.txt
+#   original SHA-256 ff4fc9c5357a05a21f2cb38b0338b0ba23b09c2bff2fe66621378762237fd5eb
+#   derived on 2026-12-18 02:18 EST; redactions: two Git commit identifiers (source lines 9 and 14) replaced by [redacted: repository commit identifier]
+# pf04-scripted-run-2026-12-18.raw-output.public.txt  derived from pf04-scripted-run-2026-12-18.raw-output.txt
+#   original SHA-256 dabadbe51763bc792b4ba01278c1f2ba29363adb956d1f20cfc62d111331a9d3
+#   derived on 2026-12-18 02:18 EST; redaction: absolute local repository path (source line 4) replaced by <repo>
+#
+# --- published as unchanged copies of their originals (SHA-256 equals the original manifest's value) ---
+# capture.ts, defs.generated.ts, capture-output.txt  (originals not modified)

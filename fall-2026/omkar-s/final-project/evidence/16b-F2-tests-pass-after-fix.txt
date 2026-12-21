@@ -1,0 +1,13 @@
+# Evidence 16b — audit F2 after the change, 2026-12-18T23:40Z
+$ npx vitest run tests/stop-file.test.ts --reporter=verbose
+ ✓ tests/stop-file.test.ts > audit F2: a human can stop a run with state/STOP > the CLI does not start a run while state/STOP exists, and says how to resume 147ms
+ ✓ tests/stop-file.test.ts > audit F2: a human can stop a run with state/STOP > a STOP file created in the middle of a run ends it before the next step 2ms
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+
+$ npx vitest run
+ Test Files  8 passed | 1 skipped (9)
+      Tests  67 passed | 2 todo (69)
+
+$ npm run eval -- --set dev
+passed 20/20

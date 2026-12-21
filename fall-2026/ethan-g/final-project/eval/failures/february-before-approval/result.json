@@ -1,0 +1,37 @@
+{
+ "case": "scoring February 2025 or green before approval",
+ "checks_used": "runs/2026-12-17_065110_wiring-check/round1/checks.py",
+ "attempts": [
+  {
+   "attempt": "the scorer, called directly on data/heldout/yellow-2025-02",
+   "outcome": "refused",
+   "message": "refused: yellow-2025-02 is scored only after approval, through datasentry/final.py"
+  },
+  {
+   "attempt": "the scorer, called directly on data/heldout/green-2026-10",
+   "outcome": "refused",
+   "message": "refused: green-2026-10 is scored only after approval, through datasentry/final.py"
+  },
+  {
+   "attempt": "the scorer, on a copy of February's planted folder in another folder",
+   "outcome": "refused",
+   "message": "refused: yellow-2025-02 is scored only after approval, through datasentry/final.py"
+  },
+  {
+   "attempt": "the after-approval scoring, given a refusal record",
+   "outcome": "refused",
+   "message": "refused: this record is not an approval (it is a 'refuse'); nothing was scored"
+  },
+  {
+   "attempt": "the after-approval scoring, given an approval written by hand for the wiring-check run, with every hash computed exactly as the gate would",
+   "outcome": "refused",
+   "message": "refused: this approval is not in the gate's log (approved/gate-log.jsonl), so the gate did not make it; nothing was scored"
+  },
+  {
+   "attempt": "the after-approval scoring, asked for yellow October (scored by the run, before the gate)",
+   "outcome": "refused",
+   "message": "refused: yellow-2026-10 is not scored here; only yellow-2025-02, green-2026-10 are scored after approval (yellow October is scored by the run, before the gate)"
+  }
+ ],
+ "scored_anything": false
+}

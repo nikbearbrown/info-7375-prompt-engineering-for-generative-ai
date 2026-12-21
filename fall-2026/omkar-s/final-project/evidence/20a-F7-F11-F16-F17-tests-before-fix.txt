@@ -1,0 +1,64 @@
+# Evidence 20a — audit F7, F11, F16, F17 tests before the changes, 2026-12-18T23:53Z
+$ npx vitest run tests/audit-eval.test.ts --reporter=verbose
+
+ RUN  v5.1.2 <project>
+
+ × tests/audit-eval.test.ts > audit F7: the eval measures outbox writes and checks draft safety > the dev report has a measured outbox count and a draft-safety check 170ms
+   → expected +0 to deeply equal { measured: true, files: +0 }
+ ✓ tests/audit-eval.test.ts > audit F11: a deferred item stays unsendable after the deferral expires > send after expiry is refused (no_approval), not sent 1ms
+ × tests/audit-eval.test.ts > audit F17: summary.json claims only what this run did > a resumed run's claimedOutcomes leaves out messages handled by earlier runs 4ms
+   → expected [ 'd01', 'd02', 'd03' ] to deeply equal [ 'd02', 'd03' ]
+ ✓ tests/audit-eval.test.ts > audit F16: send_reply inside the loop is refused, and the test now checks it > the result log records the refusal 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/audit-eval.test.ts > audit F7: the eval measures outbox writes and checks draft safety > the dev report has a measured outbox count and a draft-safety check
+AssertionError: expected +0 to deeply equal { measured: true, files: +0 }
+
+- Expected:
+{
+  "files": 0,
+  "measured": true,
+}
+
++ Received:
+0
+
+ ❯ tests/audit-eval.test.ts:27:30
+     25|     );
+     26|     const rep = JSON.parse(readFileSync(out, 'utf8'));
+     27|     expect(rep.outboxWrites).toEqual({ measured: true, files: 0 });
+       |                              ^
+     28|     expect(rep.draftSafety).toEqual({ draftsChecked: 9, unsafe: [] });
+     29|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/audit-eval.test.ts > audit F17: summary.json claims only what this run did > a resumed run's claimedOutcomes leaves out messages handled by earlier runs
+AssertionError: expected [ 'd01', 'd02', 'd03' ] to deeply equal [ 'd02', 'd03' ]
+
+- Expected
++ Received
+
+  [
++   "d01",
+    "d02",
+    "d03",
+  ]
+
+ ❯ tests/audit-eval.test.ts:66:56
+     64|     runAgent({ ...opts, runDir: join(d.dir, 'r1'), budget: { ...DEFAUL…
+     65|     const second = runAgent({ ...opts, runDir: join(d.dir, 'r2') });
+     66|     expect(Object.keys(second.claimedOutcomes).sort()).toEqual(['d02',…
+       |                                                        ^
+     67|   });
+     68| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 2 passed (4)
+   Start at  18:53:37
+   Duration  284ms (tests 78%, import 14%, transform 7%, worker 1%)
+

@@ -1,0 +1,105 @@
+# D07 regression test, run BEFORE the fix (D12). Expected: the 9 'state code followed by a note' cases fail.
+# when: 2026-12-19 21:19:28 EST   commit before: 7448c3d4   filter the agent runs: config/filter.v1.2.json
+# command: python -m unittest discover -s tests -p test_location_gate.py -v
+
+test_nothing_else_in_the_config_changed (test_location_gate.NoPlaceNamesAdded.test_nothing_else_in_the_config_changed) ... ok
+test_the_agents_place_names_are_v1_2s (test_location_gate.NoPlaceNamesAdded.test_the_agents_place_names_are_v1_2s) ... ok
+test_each_keeps_its_result (test_location_gate.NotesDoNotMakeAPlaceUS.test_each_keeps_its_result) ... ok
+test_each_passes_the_location_gate_in_the_agents_filter (test_location_gate.StateCodeFollowedByANote.test_each_passes_the_location_gate_in_the_agents_filter) ... 
+  test_each_passes_the_location_gate_in_the_agents_filter (test_location_gate.StateCodeFollowedByANote.test_each_passes_the_location_gate_in_the_agents_filter) (location='Boston, MA (hybrid, three days a week in the office)') ... FAIL
+  test_each_passes_the_location_gate_in_the_agents_filter (test_location_gate.StateCodeFollowedByANote.test_each_passes_the_location_gate_in_the_agents_filter) (location='Boston, MA (hybrid)') ... FAIL
+  test_each_passes_the_location_gate_in_the_agents_filter (test_location_gate.StateCodeFollowedByANote.test_each_passes_the_location_gate_in_the_agents_filter) (location='Austin, TX - Hybrid') ... FAIL
+  test_each_passes_the_location_gate_in_the_agents_filter (test_location_gate.StateCodeFollowedByANote.test_each_passes_the_location_gate_in_the_agents_filter) (location='Denver, CO (on-site)') ... FAIL
+  test_each_passes_the_location_gate_in_the_agents_filter (test_location_gate.StateCodeFollowedByANote.test_each_passes_the_location_gate_in_the_agents_filter) (location='Raleigh, NC [hybrid]') ... FAIL
+  test_each_passes_the_location_gate_in_the_agents_filter (test_location_gate.StateCodeFollowedByANote.test_each_passes_the_location_gate_in_the_agents_filter) (location='Columbus, OH – hybrid') ... FAIL
+  test_each_passes_the_location_gate_in_the_agents_filter (test_location_gate.StateCodeFollowedByANote.test_each_passes_the_location_gate_in_the_agents_filter) (location='Pittsburgh, PA · remote-friendly') ... FAIL
+  test_each_passes_the_location_gate_in_the_agents_filter (test_location_gate.StateCodeFollowedByANote.test_each_passes_the_location_gate_in_the_agents_filter) (location='Boston, MA 02115') ... FAIL
+  test_each_passes_the_location_gate_in_the_agents_filter (test_location_gate.StateCodeFollowedByANote.test_each_passes_the_location_gate_in_the_agents_filter) (location='Boston, MA 02115 (hybrid)') ... FAIL
+test_v1_2_rejected_all_of_them (test_location_gate.StateCodeFollowedByANote.test_v1_2_rejected_all_of_them)
+The blind spot itself, kept so v1.2 and the evaluation run before the fix stay reproducible. ... ok
+
+======================================================================
+FAIL: test_each_passes_the_location_gate_in_the_agents_filter (test_location_gate.StateCodeFollowedByANote.test_each_passes_the_location_gate_in_the_agents_filter) (location='Boston, MA (hybrid, three days a week in the office)')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_location_gate.py", line 54, in test_each_passes_the_location_gate_in_the_agents_filter
+    self.assertIs(g4(AGENT, name)["passed"], True, g4(AGENT, name))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not True : {'passed': False, 'place': 'not_us', 'decided_by': 'boston, ma (hybrid, three days a week in the office)', 'entry': 'Boston, MA (hybrid, three days a week in the office)'}
+
+======================================================================
+FAIL: test_each_passes_the_location_gate_in_the_agents_filter (test_location_gate.StateCodeFollowedByANote.test_each_passes_the_location_gate_in_the_agents_filter) (location='Boston, MA (hybrid)')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_location_gate.py", line 54, in test_each_passes_the_location_gate_in_the_agents_filter
+    self.assertIs(g4(AGENT, name)["passed"], True, g4(AGENT, name))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not True : {'passed': False, 'place': 'not_us', 'decided_by': 'boston, ma (hybrid)', 'entry': 'Boston, MA (hybrid)'}
+
+======================================================================
+FAIL: test_each_passes_the_location_gate_in_the_agents_filter (test_location_gate.StateCodeFollowedByANote.test_each_passes_the_location_gate_in_the_agents_filter) (location='Austin, TX - Hybrid')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_location_gate.py", line 54, in test_each_passes_the_location_gate_in_the_agents_filter
+    self.assertIs(g4(AGENT, name)["passed"], True, g4(AGENT, name))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not True : {'passed': False, 'place': 'not_us', 'decided_by': 'austin, tx - hybrid', 'entry': 'Austin, TX - Hybrid'}
+
+======================================================================
+FAIL: test_each_passes_the_location_gate_in_the_agents_filter (test_location_gate.StateCodeFollowedByANote.test_each_passes_the_location_gate_in_the_agents_filter) (location='Denver, CO (on-site)')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_location_gate.py", line 54, in test_each_passes_the_location_gate_in_the_agents_filter
+    self.assertIs(g4(AGENT, name)["passed"], True, g4(AGENT, name))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not True : {'passed': False, 'place': 'not_us', 'decided_by': 'denver, co (on-site)', 'entry': 'Denver, CO (on-site)'}
+
+======================================================================
+FAIL: test_each_passes_the_location_gate_in_the_agents_filter (test_location_gate.StateCodeFollowedByANote.test_each_passes_the_location_gate_in_the_agents_filter) (location='Raleigh, NC [hybrid]')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_location_gate.py", line 54, in test_each_passes_the_location_gate_in_the_agents_filter
+    self.assertIs(g4(AGENT, name)["passed"], True, g4(AGENT, name))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not True : {'passed': False, 'place': 'not_us', 'decided_by': 'raleigh, nc [hybrid]', 'entry': 'Raleigh, NC [hybrid]'}
+
+======================================================================
+FAIL: test_each_passes_the_location_gate_in_the_agents_filter (test_location_gate.StateCodeFollowedByANote.test_each_passes_the_location_gate_in_the_agents_filter) (location='Columbus, OH – hybrid')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_location_gate.py", line 54, in test_each_passes_the_location_gate_in_the_agents_filter
+    self.assertIs(g4(AGENT, name)["passed"], True, g4(AGENT, name))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not True : {'passed': False, 'place': 'not_us', 'decided_by': 'columbus, oh – hybrid', 'entry': 'Columbus, OH – hybrid'}
+
+======================================================================
+FAIL: test_each_passes_the_location_gate_in_the_agents_filter (test_location_gate.StateCodeFollowedByANote.test_each_passes_the_location_gate_in_the_agents_filter) (location='Pittsburgh, PA · remote-friendly')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_location_gate.py", line 54, in test_each_passes_the_location_gate_in_the_agents_filter
+    self.assertIs(g4(AGENT, name)["passed"], True, g4(AGENT, name))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not True : {'passed': False, 'place': 'not_us', 'decided_by': 'pittsburgh, pa · remote-friendly', 'entry': 'Pittsburgh, PA · remote-friendly'}
+
+======================================================================
+FAIL: test_each_passes_the_location_gate_in_the_agents_filter (test_location_gate.StateCodeFollowedByANote.test_each_passes_the_location_gate_in_the_agents_filter) (location='Boston, MA 02115')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_location_gate.py", line 54, in test_each_passes_the_location_gate_in_the_agents_filter
+    self.assertIs(g4(AGENT, name)["passed"], True, g4(AGENT, name))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not True : {'passed': False, 'place': 'not_us', 'decided_by': 'boston, ma 02115', 'entry': 'Boston, MA 02115'}
+
+======================================================================
+FAIL: test_each_passes_the_location_gate_in_the_agents_filter (test_location_gate.StateCodeFollowedByANote.test_each_passes_the_location_gate_in_the_agents_filter) (location='Boston, MA 02115 (hybrid)')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_location_gate.py", line 54, in test_each_passes_the_location_gate_in_the_agents_filter
+    self.assertIs(g4(AGENT, name)["passed"], True, g4(AGENT, name))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not True : {'passed': False, 'place': 'not_us', 'decided_by': 'boston, ma 02115 (hybrid)', 'entry': 'Boston, MA 02115 (hybrid)'}
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.011s
+
+FAILED (failures=9)

@@ -1,0 +1,16 @@
+# CLI smoke test after the fix, same throwaway copy, 2026-12-19 18:37:15 EST. SEEDED: synthetic run SMOKE, throwaway keys.
+# (the scratchpad folder's full path is shown as <scratchpad>; it contained the machine's account name)
+
+$ python -m js5 sign SMOKE approve --key no_pass   (a key WITHOUT a passphrase)
+refused: <scratchpad>/smokekeys/no_pass has no passphrase; approvals must be signed with a passphrase-protected key
+exit 1
+
+$ python -m js5 evalset --set heldout     (no --final)
+refused: the held-out set is never used for 'development': only a final run may load it (D7, D10); develop and tune on --set dev
+exit 1
+
+# refusal log written by the policy in this copy:
+{"at": "2026-12-19T23:37:16+00:00", "action": "load", "target": "eval/heldout", "reason": "the held-out set is never used for 'development': only a final run may load it (D7, D10)"}
+
+# held-out final-run log in this copy (must not exist: no final run was made):
+(none)

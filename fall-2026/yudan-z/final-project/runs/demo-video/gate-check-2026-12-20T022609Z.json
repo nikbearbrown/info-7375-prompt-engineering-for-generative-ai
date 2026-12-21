@@ -1,0 +1,17 @@
+{
+ "checked_at": "2026-12-20T02:26:09Z",
+ "proposal": "runs/demo-video/proposal.json",
+ "fingerprint": "754712266e60ae0b9d9bd0a2489ed60b61b480d25c651d09254d0223abf10023",
+ "verdict": "REFUSED",
+ "reasons": [
+  "P4: boards outside the allow-list: ['greenhouse/fixture-a', 'greenhouse/fixture-b']",
+  "P4: not a live run (mode: fixture (SYNTHETIC)); a synthetic proposal can never be approved",
+  "P4: partial run; boards not read: ['smtp/mail-relay']",
+  "refuse by yudan at 2026-12-20T02:26:02Z: demo: item 8 is a keyword-stuffed sales job"
+ ],
+ "failing_items": {},
+ "escalated_items": [
+  "greenhouse/fixture-b/f-7"
+ ],
+ "rechecks": []
+}

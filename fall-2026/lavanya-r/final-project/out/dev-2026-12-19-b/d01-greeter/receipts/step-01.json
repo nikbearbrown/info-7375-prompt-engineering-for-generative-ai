@@ -1,0 +1,43 @@
+{
+  "step": {
+    "id": 1,
+    "readme_line": 12,
+    "text": "python app.py",
+    "command": "python app.py",
+    "promised_output": "Hello, Robin!",
+    "independent": false
+  },
+  "status": "ran",
+  "verdict": {
+    "label": "fail",
+    "reason": "documentation defect confirmed by a quote found in the receipt",
+    "evidence": {
+      "readme_line": 12,
+      "command": "python app.py",
+      "exit_code": 1,
+      "timed_out": false,
+      "claude_quote": "FileNotFoundError: [Errno 2] No such file or directory: 'config.json'",
+      "claude_reason": "Running the README's command as written in a clean container fails because app.py requires a config.json that the README never mentions creating, so the promised `Hello, Robin!` output never appears and there is no evidence of an outside cause.",
+      "citation_verified": true
+    },
+    "ran": true,
+    "claude_original": "fail",
+    "override_signal": null
+  },
+  "receipt": {
+    "command": "python app.py",
+    "readme_line": 12,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/work/app.py\", line 3, in <module>\n    with open(\"config.json\") as f:\n         ^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'config.json'\n",
+    "duration_s": 0.08,
+    "timed_out": false,
+    "output_truncated": false
+  },
+  "claude_attempts": [
+    {
+      "reply": "{\"verdict\": \"fail\", \"readme_line\": 12, \"quote\": \"FileNotFoundError: [Errno 2] No such file or directory: 'config.json'\", \"reason\": \"Running the README's command as written in a clean container fails because app.py requires a config.json that the README never mentions creating, so the promised `Hello, Robin!` output never appears and there is no evidence of an outside cause.\"}",
+      "error": null
+    }
+  ]
+}

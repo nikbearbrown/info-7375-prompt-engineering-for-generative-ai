@@ -1,0 +1,77 @@
+
+===== 14:32:18 $ git clone --filter=blob:none --no-checkout --depth 1 https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai.git repo
+commit: fd0cb47 2026-12-20 15:12:59 -0500
+.
+..
+.env.example
+.gitignore
+architecture.svg
+bills
+data
+evals
+fairrate
+FRICTIONAL-NOTES.md
+packet
+README.md
+replay
+requirements.txt
+roadmap.md
+tests
+
+===== 14:32:26 $ python3.12 -m venv .venv
+
+===== 14:32:27 $ source .venv/bin/activate
+
+===== 14:32:27 $ pip install -r requirements.txt
+
+[notice] A new release of pip is available: 25.0 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+
+===== 14:32:35 $ python -m pytest -q
+...........................................                              [100%]
+43 passed in 2.25s
+
+===== 14:32:38 $ python -m fairrate verify-seal
+all files match the seal
+
+===== 14:32:38 $ python -m fairrate eval --set practice
+ "right": 148,
+ "wrong_number": 0,
+ "wrong_outcome": 2,
+ "cost_usd": "0.0000",
+saved evals/practice-20261220-143347.json
+
+===== 14:33:47 $ python -m fairrate eval --set test --again
+ "right": 49,
+ "wrong_number": 0,
+ "wrong_outcome": 1,
+ "cost_usd": "0.0000",
+saved evals/test-20261220-143413.json
+
+===== 14:34:13 $ python -m fairrate check bills/controlled/CF1.jpg (answers typed: a, r)
+=== GATE 1: this exact text would be sent to Claude (account, name, address masked) ===
+=== GATE 2: check each number against the bill image ===
+  kwh                '404'                            from: '§J04 kWh x $0.18754'  <- FLAGGED
+Run 20261220-143414-a8b2e5: CANT_VERIFY (a flagged field could not be confirmed)
+model calls 2, 0.92s (gates not counted), cost $0.0000; records in runs/20261220-143414-a8b2e5/
+
+===== 14:34:14 $ python -m fairrate check bills/practice/P001.pdf (answers typed: a, a)
+Run 20261220-143415-e482b7: DONE
+
+For the billing period Jul 8, 2026 to Aug 10, 2026 (33 days, 772 kWh), your electricity supplier charged $114.63. Basic service would have cost $124.22, so the supplier was less than basic service by $9.59.
+
+Your supplier charged less than (or the same as) basic service on this bill, so switching back would not save money on this bill. Supplier prices can change when a contract term ends, so check again on a later bill.
+
+model calls 2, 0.02s (gates not counted), cost $0.0000; records in runs/20261220-143415-e482b7/
+
+===== 14:34:15 $ test set still marked run once:
+{
+ "at": "2026-12-19T22:47:27",
+ "result": "test-20261219-224727.json"
+}
+===== 14:34:15 $ no key was used:
+no .env in the clone
+no spend.json (nothing spent)
+
+===== done 14:34:15
+exit 0

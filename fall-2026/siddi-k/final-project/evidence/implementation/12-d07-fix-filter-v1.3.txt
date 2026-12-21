@@ -1,0 +1,29 @@
+# Filter v1.3 against v1.2: G4 on every collected posting, then the full suite (D12)
+# when: 2026-12-19 21:20:53 EST   commit before: 4ed99010
+
+## G4 on data/collections/*/postings.jsonl.gz (v1.2 vs v1.3; labels not used)
+
+2026-12-13T11-26-29Z: read
+2026-12-13T11-29-30Z: read
+postings read: 1888; G4 result different under v1.3: 0
+
+## python -m unittest discover -s tests -p test_location_gate.py -v
+
+test_nothing_else_in_the_config_changed (test_location_gate.NoPlaceNamesAdded.test_nothing_else_in_the_config_changed) ... ok
+test_the_agents_place_names_are_v1_2s (test_location_gate.NoPlaceNamesAdded.test_the_agents_place_names_are_v1_2s) ... ok
+test_each_keeps_its_result (test_location_gate.NotesDoNotMakeAPlaceUS.test_each_keeps_its_result) ... ok
+test_each_passes_the_location_gate_in_the_agents_filter (test_location_gate.StateCodeFollowedByANote.test_each_passes_the_location_gate_in_the_agents_filter) ... ok
+test_v1_2_rejected_all_of_them (test_location_gate.StateCodeFollowedByANote.test_v1_2_rejected_all_of_them)
+The blind spot itself, kept so v1.2 and the evaluation run before the fix stay reproducible. ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.009s
+
+OK
+
+## python -m unittest discover -s tests
+
+----------------------------------------------------------------------
+Ran 126 tests in 23.203s
+
+OK

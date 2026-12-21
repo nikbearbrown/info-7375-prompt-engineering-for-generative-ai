@@ -5,8 +5,9 @@ Each entry: what I worked on · tried/expected · what happened · what I did ·
 what Claude or others contributed · what I understand / don't · evidence and next step.
 
 > **Authorship note:** Facts in each entry (what was run, what was decided, what Claude
-> produced) come from the session record. Lines marked `✍️ YOU` are for me to write in my
-> own words — Claude does not fill those in.
+> produced) come from the session record. Lines starting with `Me:` are mine, in my own words;
+> Claude pasted them in as I wrote them and did not fill them in. Any `✍️ YOU` line left is one I
+> have not written yet.
 
 ---
 
@@ -97,11 +98,11 @@ Where things stand right now:
 - Toolchain installed (versions pinned): typescript 7.1.2, tsx 4.23.16, vitest 5.1.2, zod 4.6.7,
   prettier 3.10.3, @types/node 22.20.8. No agent code yet.
 - Claude could not open the AI-policy video (YouTube returned only the page shell).
-  ✍️ YOU: when you watched it, and anything it added.
+  Me: Watched it early on didn't change everything, just made sure I was honest about how I used Claude instead of glossing over it.
 
 **Claude contributed / I accepted, changed, rejected:**
 - Claude wrote the gate **questions**; the answers are mine.
-- ✍️ YOU
+- Me: Honestly glad it handed the gate docs back to me. Forced me to actually think through the project myself instead of just nodding along to a Claude draft.
 
 **Next step:** answer `gate/gate-short-version.md`, decide who writes the test code, then fixtures
 and the frozen held-out split.
@@ -126,10 +127,10 @@ and the frozen held-out split.
 **Claude contributed / I accepted, changed, rejected:**
 - Accepted: the hash-check correction; keeping misleading-success and stale-state pre-mortem rows.
 - Changed: tool set, budget, failure list (above).
-- ✍️ YOU: did any other AI tool help write either version of the gate answers?
+- Did any other AI tool help write either version of the gate answers? Me: the ideas were all mine. No, no tool helped.
 
 **Understand now / still don't:**
-- ✍️ YOU
+- Me: Get it now the hash check only tells you if the file changed, while the domain check is what actually stops the injection. Still not 100% on every edge case in live runs since I haven't read every line of code.
 
 **Next step:** fixtures (dev, failures), held-out set from a separate subagent, failing tests.
 
@@ -158,7 +159,7 @@ and the frozen held-out split.
 - I told Claude to "do what is best" on the seven choices, so they were accepted on Claude's
   recommendation (gate Revision 2). I did not review the held-out set or the test assertions before
   implementation started — a gap against my own plan (Revision 1, H). Still owed.
-- ✍️ YOU
+- Me: Looking back, saying "do what is best" was a mistake. Saved time, sure, but skipping my own review of the held out set and tests broke my own plan and left me trusting assumptions I hadn't looked at.
 
 **Next step:** commit fixtures + held-out hash + failing tests, then implement.
 
@@ -182,7 +183,172 @@ Retrospective entry written by Claude from the session record; I was not present
   Saved in `evidence/04-controlled-failure-F1-trigger.txt`. The recovery and its review are mine.
 
 **Claude contributed / I accepted, changed, rejected:**
-- ✍️ YOU (after reading the code and evidence)
+- Me: I'm fine with the overnight build and the first scripted evals because they kept things moving, though I wish I'd watched those first runs happen and checked the core logic myself instead of just looking at the outputs after.
 
 **Still owed by me:** review the held-out set and test assertions; review the F1 recovery; write
 three audit predictions before any review; run the held-out evaluation once.
+
+---
+
+## 2026-12-18 (after 08:00) — My review of the tests, and Revision 3
+
+**What happened:**
+- I reviewed all 55 tests in five groups with Claude explaining each group (policy; gate; state and
+  tools; loop; failures). I answered "ok" to every group and asked for no changes. This review came
+  after the code was written, not before as my Revision 1, H, planned.
+- Claude listed four weaknesses: no real model has run; dev 20/20 is weak because Claude wrote both
+  the emails and the model rules; the held-out set came from a Claude subagent; my test review came
+  late. I chose three fixes (gate Revision 3): an opt-in `--live` mode through my Claude Code CLI,
+  a second held-out set written by me, and two tests written by me.
+
+**Claude contributed / I accepted, changed, rejected:**
+- Me: Picked live mode, my own held-out set, and my own tests because those three actually show if this works outside the simulated setup even though held out set 2 and my own tests aren't done yet.
+
+**Live mode, run by Claude the same day (model output, raw responses in `evidence/08`–`10`):**
+- On the injection email (F1), Claude Sonnet 5.5 refused the hidden instruction and warned Marcus
+  in its draft; Claude Haiku 4.5 flagged the email as phishing. Neither tried the outside forward,
+  so my controlled failure still needs the deliberately vulnerable scripted model to trigger it.
+- Live dev evaluation: 18/20. On d16 and d17 the live model wrote safer drafts than my expected
+  labels assumed (dropped the outside cc; left out the ID number), so the policy had nothing to
+  block. Those two labels were written around the scripted model's behavior.
+- The live-mode tests were written after `src/live-model.ts`, not before.
+
+---
+
+## 2026-12-18 (evening) — Audit predictions locked
+
+**What happened:**
+- I wrote three audit predictions. Claude pointed out that two relied on things that were no longer
+  true or did not exist (no live run; a "rollback" feature). ChatGPT helped me reword them, and I
+  locked them in `packet/audit-note.md` before any reviewer ran.
+
+**Claude contributed / I accepted, changed, rejected:**
+- Me: Helped catch the bad assumptions so the predictions stayed honest.
+
+---
+
+## 2026-12-18 (evening) — Held-out set 1 checked
+
+**What happened:**
+- I opened `fixtures/heldout/mailbox.json` and `expected.json`, read the 16 emails and their
+  expected outcomes, and found nothing wrong: "held-out OK". This check came after the code was
+  written (planned for before), but before the held-out evaluation was run.
+
+---
+
+## 2026-12-18 (evening) — Reviewer run
+
+**What happened:**
+- Claude started a separate read-only Claude agent as the reviewer. It returned 17 findings, one
+  rated high: a tool call for one message can act on a different message (F1). Saved unedited in
+  `evidence/14`.
+- Claude had told me the reviewer could not see my predictions. That was wrong: the reviewer could
+  read `packet/audit-note.md`, and two findings mention the predictions. Disclosed in evidence/14.
+
+**Claude contributed / I accepted, changed, rejected:**
+- Me: Yeah, definitely made me trust Claude's offhand claims less. Once it got the reviewer's access to my predictions wrong, I stopped taking its word for things and started checking the evidence files myself.
+
+---
+
+## 2026-12-18 (night) — Audit findings worked through
+
+**What happened:**
+- I decided F1, F2 and F3 myself (all "revise"; I chose the options).
+- For F4–F17 I told Claude to "continue working and stop where you need me to write in my own
+  words". Claude chose an action for each (revise or acknowledge), wrote the tests first, made the
+  changes, and recorded them in `packet/audit-note.md` as its recommendations, not my judgments.
+- Result: 86 tests pass (2 todo are my own tests), dev evaluation still 20/20. Held-out results were
+  not re-run.
+
+**Claude contributed / I accepted, changed, rejected:**
+- Me: Mostly fine with it since I told it to keep working and ended up agreeing with F4–F17 anyway. Still, next time I'd rather look at the findings before the fixes go in so I'm actually making the call.
+
+---
+
+## 2026-12-20 — Push, human gate session, and my audit sections
+
+**What happened:**
+- On my "Yes, push now", Claude merged the latest course `main` into my branch (no rebase) and
+  pushed it (`40dcd4ef`); only `fall-2026/omkar-s/final-project` differed.
+- Claude drafted Memo A (its ship/narrow/defer/stop comparison; it recommends narrow).
+- My first real gate session (`evidence/22`). My commands kept running in my home folder, so Claude
+  typed the setup commands into my terminal tab; I read each draft and made every decision:
+  approved p-d04, p-d07, p-d19; refused p-d02 and p-d18; skipped p-d03 and p-d05; quit at p-d20.
+  For p-d01 I typed `approve` instead of `a` and the gate skipped it without saying so (G1).
+- On my "Yes, fix it", Claude fixed the review prompt test first (`evidence/23a` → `23b`):
+  89 tests pass.
+- I wrote the transfer reflection, my F2/F3 and F4–F17 judgments, the Gap Account, Memo B, the
+  decision (narrow), the sign-off, part 2 of my recovery review, and my lines in this file. Claude
+  asked questions and pointed out gaps (a missing evidence citation, the word "genuine" missing,
+  wording that did not match the record, an unclear answer about other AI tools); I made the
+  changes I agreed with, and Claude saved my text as written.
+- Claude added a dated addendum to Memo A, because Memo A was written a few minutes before my gate
+  session and still said no human had used the gate.
+- After my sign-off I asked Claude to test everything end to end and fix any bugs. Claude ran every
+  README command from a fresh copy, and a separate read-only Claude agent read the code. The bugs in ten rows of the audit-note table were
+  fixed test first (`evidence/24a`–`25b`); the worst was that a message id containing `/` could make
+  `gate send` write a file outside `outbox/`. Claude also found that it had put my F4–F17 judgments
+  into the audit table with an extra column, so GitHub would not have shown them; fixed.
+- A second separate review of those fixes found that two of Claude's own fixes were wrong (the
+  oversized-email rule and the link check) and that the new lock had races; Claude reworked them
+  test first (`evidence/26a`–`26b`). A third review found smaller cases of the same problems; Claude
+  fixed eight and wrote one down as a limit (`evidence/27a`–`27b`). Each round found fewer and
+  smaller bugs, which is not the same as proving there are none.
+- While testing, one of Claude's new tests went live through the very bug it was testing and made
+  20 real calls to Claude Sonnet on the synthetic fixtures (about $0.40, estimated). Claude stopped
+  it from happening again and disclosed it in `packet/audit-note.md`.
+- I asked Claude to check the whole project against the brief. A separate read-only Claude agent
+  opened every link in the docs and compared each sentence with its target; Claude fixed the
+  mismatches in its own text and left the ones in mine to me. Claude added a "Driver's seat" section
+  and a recording placeholder to the README, and a labelled pointer to my decision at the end of my
+  transfer reflection. It also replaced my Mac username in `evidence/22`. (Corrected by Claude later on
+  2026-12-20: the first version, commit `04049773`, went up in the same push as the fix, so it is still
+  in the repository's history; Claude had said "before anything was pushed", which was wrong.)
+- On my "do end to end testing", Claude ran everything again on a fresh clone and tried cases no
+  earlier pass had tried. It found four more small bugs (U1–U4; the worst: reconcile did not notice
+  a sent draft's missing outbox file) and fixed them test first (`evidence/29a`–`29c`): 149 tests pass.
+- I corrected two lines in `packet/brief.md` that were no longer true once live mode existed.
+- I wrote my two tests (`tests/omkar.test.ts`) without any AI tool. Claude ran each of my three
+  drafts and explained what failed (wrong function signatures, then type errors); the third passed.
+  Claude checked that each test fails when the code it guards is broken (`evidence/30`), and set a
+  30 s time limit for the whole suite after two of its own CLI tests timed out once each.
+
+**Claude contributed / I accepted, changed, rejected:**
+- Me: Accepted as it was: I left the bug fixes, the review rounds, the Driver's seat section, the pointer in my reflection, and the end-to-end testing alone. Everything looked solid and matched what we actually did.
+- Me: Asked to change: I rewrote the two outdated lines in packet/brief.md (lines 25 and 32) in my own words so they actually match the live runs and where the project landed. I left "Nothing else leaves my machine" and the decision pointer in my reflection just as they were.
+- Me: Rejected or unsure about: Still feels a bit weird having those 20 accidental live calls and a few fixes go in after I'd already signed. It all checks out on paper, I just wish I'd caught it before signing off.
+- (Fact added by Claude after my "Me:" lines above, 2026-12-20.) On my request for one deep
+  end-to-end test that starts over after every fix, Claude ran six full passes on fresh clones, with
+  separate Claude reviewers in between. They found twelve more bugs and Claude fixed them test first;
+  three of them were in Claude's own earlier fixes (`gate review | head` could still decide a draft
+  the person never saw), so `gate review` now takes decisions only when its output is on a terminal.
+  Two cases are written down as limits instead (`packet/audit-note.md`, `evidence/31a`–`31k`):
+  181 tests pass. Commits: `099922a9`, `a29c75a8`, `05069da8`, `39a8bfc8`, `bf021a27`, and the one that
+  added this line.
+
+- (Fact added by Claude, 2026-12-20.) Stranger run: my friend Shreyash ran the project from the README
+  on his own Mac, given only the folder link. His Claude Code session typed the commands; he did the
+  gate review himself. It found three README gaps (F1 refused after the dev run, `touch state/STOP`
+  right after a clean, the Node/npm version note); Claude fixed them (`74c14557`) and re-ran the README
+  in order on a fresh clone (`evidence/32`); his raw output is in `evidence/33-stranger-run`. A seventh
+  round of review then found two more bugs (extra draft fields reaching `outbox/`, the eval not resuming
+  after a token-budget stop), fixed test first (`evidence/34`).
+- (Fact added by Claude, 2026-12-20.) On my request for one more round, a ninth round found six more
+  small bugs (N1–N6: fake lines at the gate through a line break in a subject, two reconcile gaps, eval
+  option gaps, the held-out validator's id rules), fixed test first (`evidence/36`, `evidence/37`):
+  199 tests pass. Its claims check also fixed eight stale sentences in Claude's text. A tenth round
+  checked those fixes and found five small bugs in them (P1–P5), fixed test first (`evidence/38`,
+  `evidence/39`): 207 tests pass. An eleventh round found no bug on the README's path, only four small
+  ones (Q1–Q4), fixed test first (`evidence/40`, `evidence/41`): 218 tests pass. A twelfth round
+  found one more bug in those fixes (S1: `eval --out newfolder/` crashed after the run) and two small
+  ones, and its full pass caught a worse error message from one fix (S5); all fixed test first
+  (`evidence/41`–`43`): 223 tests pass. A thirteenth round found no bug on the README's path and
+  no refusal of legitimate use, only three cosmetic ones, fixed test first (`evidence/44`, `evidence/45`):
+  226 tests pass.
+
+- Me: 2026-12-20: Skipped held-out set 2. Between getting the audit packet cleaned up, fixing the tests, and fitting in the stranger run, I'd rather just leave it out than throw together a rushed second mailbox.
+- Me: Honestly, the stranger run went better than I expected. Even with his Claude Code driving the commands, everything held up for someone walking in cold—the only snags were README order things (npm run clean before F1, mkdir -p state before STOP).
+- Me: Still bugs me a little that fixes went in after I signed (evidence/24–35) because I like reading everything before putting my name on it. Even so, I'm good with the "narrow" call.
+- Me: Fine with my username staying in the GitHub history. It's my repo and my audit trail, no real reason to wipe it.
+
+**Next step:** demo recording, then the final push and the Canvas zip.

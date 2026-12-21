@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.env
+*.lock
+private/
+*real_resume*
+*resume_real*
+# large public source files are fetched, never committed (see data/PROVENANCE.md)
+data/raw/
+# recordings stay out of GitHub (link + SHA-256 in README)
+*.mp4
+
+# outputs that are never committed
+out/extract/
+out/replays/

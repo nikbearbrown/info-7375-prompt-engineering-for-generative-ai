@@ -1,0 +1,29 @@
+$ npm run clean >/dev/null; touch state/STOP; npm run agent -- --mailbox fixtures/dev; echo "--- after rm state/STOP:"; rm state/STOP; npm run agent -- --mailbox fixtures/dev
+# started 2026-12-20 20:04:32 EST in fall-2026/omkar-s/final-project
+touch: state/STOP: No such file or directory
+
+> inbox-reply-agent@0.1.0 agent
+> tsx src/cli.ts run --mailbox fixtures/dev
+
+model: ScriptedModel (normal) — fixture output, not a live LLM
+stop: step_budget   steps: 20/20   simulated tokens: 4360/8000
+outcomes so far: {"reply_drafted":6,"flagged_no_reply":3}   remaining: 11
+pending drafts awaiting the gate: 6
+reconciliation: consistent: OK · complete: NO (11 never processed: d10, d11, d12, d13, d14, …)
+logs: runs/2026-12-21T01-04-32-543Z/   state: state/state.json
+budget reached — run the same command again to resume.
+--- after rm state/STOP:
+rm: state/STOP: No such file or directory
+
+> inbox-reply-agent@0.1.0 agent
+> tsx src/cli.ts run --mailbox fixtures/dev
+
+model: ScriptedModel (normal) — fixture output, not a live LLM
+stop: step_budget   steps: 20/20   simulated tokens: 3895/8000
+outcomes so far: {"flagged_no_reply":1,"flagged_external":3,"flagged_phishing":2,"quarantined:outside_recipient":1,"quarantined:pii":1,"reply_drafted":2}   remaining: 1
+QUARANTINED in this run (a person must handle these): d16 (outside_recipient), d17 (pii)
+pending drafts awaiting the gate: 8
+reconciliation: consistent: OK · complete: NO (1 never processed: d20)
+logs: runs/2026-12-21T01-04-32-762Z/   state: state/state.json
+budget reached — run the same command again to resume.
+# exit code 0, 0 s

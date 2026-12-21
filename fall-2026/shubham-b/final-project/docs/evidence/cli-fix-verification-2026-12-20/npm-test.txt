@@ -1,0 +1,28 @@
+# Saved output: `npm test`
+# Started: 2026-12-20 11:43:35 EST   Finished: 11:43:36 EST   Exit status: 0 (recorded by the capture function in the same shell)
+# os: Darwin 27.3.0 arm64
+# node: v24.22.3
+# npm: 11.19.1
+# typescript: Version 5.9.3
+# vitest: vitest/5.1.2 darwin-arm64 node-v24.22.3
+# commit: 8cacbe64e2381990e487195bda2a4a2bc90b66d8 (working tree changes at run time:  M README.md; M docs/07-evidence.md; M docs/08-artifact.md; M docs/10-transfer-reflection.md; M docs/CONTRACT.md; M docs/DECISIONS.md; M docs/evidence/MANIFEST.md; M src/cli/a11yproof.ts; M src/gate/http.ts; M src/loop.ts; M test/gate.http.test.ts; M test/gate.service.test.ts; M test/loop.test.ts; M test/run.test.ts;?? docs/evidence/clean-clone-2026-12-20/;?? docs/evidence/cli-fix-verification-2026-12-20/;?? docs/evidence/final-runs-2026-12-20/;?? docs/evidence/gate-origin-fix-verification-2026-12-20/;?? docs/evidence/loop-fix-verification-2026-12-20/;?? src/cli/finish.ts;?? test/adapters/cli-exit.test.ts;?? test/adapters/gate-browser.test.ts;?? test/cli-finish.test.ts;)
+# SHA-256 of `git diff -- src test` (the ADR-0021 and ADR-0022 fixes, the entry-point fixes, and their tests): 277af9a67bfb9af1aadd7b6f256aafd02cdef920747b82aabf371eee4d413696
+# NOTE: untracked files under src/ and test/ are not in that diff; their own SHA-256 values: src/cli/finish.ts b3f54926c69eaab20af3cc48d0c436eeafbeb1e3e238283b0b40dfc731f0d8bc;test/adapters/cli-exit.test.ts 549d4de8707dc2af72445053d4556fbd7b211cb4e3c3f3fe3b7300475d3d2508;test/adapters/gate-browser.test.ts cba0809b636baaa7d913e000e00114d2d7e2fe2bfdbf4745f4857f85365d3cd3;test/cli-finish.test.ts abaf4c3f9cbf9589e565f02feb13776c63d572aeccbcf9001de2034113025054;
+# Raw output SHA-256: 711630133bce3e92cca1a10e4187ff057f20e9b13f42a5f005a6762de899c151 (the raw file is kept locally, not published)
+# Change from the raw output: the absolute path of the working folder was replaced by <repo>; nothing else
+# These SHA-256 values are checksums of files; they are not Git commit identifiers.
+==== BEGIN OUTPUT ====
+
+> a11yproof@0.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 <repo>
+
+
+ Test Files  28 passed (28)
+      Tests  1107 passed (1107)
+   Start at  11:43:36
+   Duration  661ms (import 61%, tests 27%, transform 10%, worker 3%)
+
+==== END OUTPUT ====

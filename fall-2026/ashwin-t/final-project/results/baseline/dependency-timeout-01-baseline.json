@@ -1,0 +1,241 @@
+{
+  "baseline_record_version": "2",
+  "run_id": "dependency-timeout-01-baseline",
+  "scenario_id": "dependency-timeout-01",
+  "arm": "baseline",
+  "bundle_dir": "faults/scenarios/dependency-timeout-01",
+  "prompt_version": "baseline-prompt-v1",
+  "prompt_sha256": "0ba6d1c0c5aa6110a760d27e35d99972ddddcbc6dc914ec5706c0ddb634f3d43",
+  "prompt_chars": 151279,
+  "prompt_truncated": false,
+  "prompt_characters_dropped": 0,
+  "experiment": "A",
+  "experiment_note": "A: full bundle, as much as fits at the declared context size. Compares an agent that reads selectively against a single prompt that cannot hold the evidence \u2014 not like-for-like (CONTRACT-CHANGES C-007).",
+  "selection_rule": null,
+  "subset_manifest": null,
+  "inventory": {
+    "inventory_format": "inv-1",
+    "services": [
+      "api"
+    ],
+    "log_files": [
+      {
+        "file": "logs/api.log",
+        "lines_present": 676
+      }
+    ],
+    "traces": [
+      {
+        "trace_id": "8b5e558fb8c1fffb",
+        "file": "traces/8b5e558fb8c1fffb.json",
+        "span_count": 3
+      }
+    ],
+    "deploy_count": 2,
+    "deploy_ids": [
+      "dp-0001",
+      "dp-0002"
+    ],
+    "derived_from": "the evidence in this prompt only",
+    "note": "This inventory lists ONLY what is present in the evidence below. It is not a catalogue of the service, and anything absent here is absent from the evidence you have."
+  },
+  "inventory_basis": "the full bundle; in experiment A the arms legitimately see different evidence, so their inventories differ (C-007)",
+  "evidence_bundle": {
+    "log_files": 1,
+    "log_lines": 676,
+    "trace_files": 1,
+    "trace_spans": 3,
+    "deploy_events": 2
+  },
+  "leakage_check": {
+    "terms_checked": [
+      "dependency-timeout-01",
+      "dependency-timeout",
+      "The payments-gateway 4.2.0 deploy enabled mTLS on /v2/authorize and the upstream now times out at the client's 5000ms budget, so after fifty failed calls the 'payments' circuit breaker opens and checkout returns 503."
+    ],
+    "leaked": [],
+    "note": "the prompt was searched for these strings before the call; none occurred"
+  },
+  "freeze": {
+    "freeze_id": null,
+    "fingerprint": "2df4088406a8bb5d67ee1257ec4af2aea7052f743291f3cba7fb8c4df57cffa3",
+    "rubric_version": "rubric-v1",
+    "harness_version": "harness-v1",
+    "files": [
+      {
+        "path": "eval/RUBRIC.md",
+        "sha256": "3af44185746a2f8651e40af231d99e700f9a9a512d2edaa1f9842ed35f77b085"
+      },
+      {
+        "path": "eval/harness.py",
+        "sha256": "28a574867dc9192d57f6d8045973b6280f953870279187903b76a778634c539b"
+      },
+      {
+        "path": "eval/baseline.py",
+        "sha256": "5b794cf04b266239f6cdac5250c3a1cd6a95eaaee400625ba02070b723659455"
+      }
+    ],
+    "files_missing": [],
+    "note": "fingerprint is sha256 over the rubric, the harness and the baseline. If it differs between two result files, they were not produced by the same evaluation and their numbers are not comparable."
+  },
+  "run_config": {
+    "adapter_requested": "ollama",
+    "adapter_resolved": "ollama",
+    "strict": true,
+    "model_requested": null,
+    "model_reported": "qwen2.5:7b",
+    "num_ctx": 8192,
+    "num_predict": 1024,
+    "temperature": 0.0,
+    "seed": 0,
+    "input_token_ceiling": 7168,
+    "prompt_char_budget": 12185,
+    "chars_per_token_assumed": 2.0,
+    "chars_per_token_measured": 2.26,
+    "step_budget": 1,
+    "time_budget_s": null,
+    "per_call_timeout_s": null,
+    "min_evidence": null,
+    "max_tool_errors": null,
+    "any_step_truncated": true,
+    "budget_source": "agent.model.input_token_ceiling() and agent.model.prompt_char_budget(); eval/ holds no second copy",
+    "budget_enforced_on_prompt": false,
+    "prompt_cap_applied_chars": 200000,
+    "selection_budget_chars": null,
+    "budget_unavailable_reason": null
+  },
+  "adapter_requested": "ollama",
+  "model_adapter": "ollama",
+  "model_name": "qwen2.5:7b",
+  "model_version": "qwen2.5:7b",
+  "strict": true,
+  "runtime_model_calls": 1,
+  "model_calls": [
+    {
+      "call_record_version": "1",
+      "started_at": "2026-12-18T00:56:56Z",
+      "adapter_requested": "ollama",
+      "adapter_served": "ollama",
+      "strict": true,
+      "prompt_sha256": "0ba6d1c0c5aa6110a760d27e35d99972ddddcbc6dc914ec5706c0ddb634f3d43",
+      "prompt_chars": 151279,
+      "parameters_requested": {
+        "max_tokens": 1024,
+        "model": null,
+        "temperature": null,
+        "seed": null,
+        "context_length": 8192
+      },
+      "parameters_sent": {
+        "max_tokens": 1024,
+        "ollama_options": {
+          "num_ctx": 8192
+        },
+        "strict": true
+      },
+      "parameters_requested_but_not_applied": {},
+      "parameters_effective": {
+        "temperature": 0.0,
+        "seed": 0,
+        "num_ctx": 8192,
+        "num_predict": 1024
+      },
+      "provider_request": {
+        "url": "http://localhost:11434/api/generate",
+        "model": "qwen2.5:7b",
+        "stream": false
+      },
+      "provider_runtime_seconds": 40.319,
+      "context": {
+        "prompt_chars_measured": 151279,
+        "input_tokens_measured": 4098,
+        "input_tokens_measured_source": "provider prompt_eval_count",
+        "context_window_configured": 8192,
+        "context_ceiling_tokens": 7168,
+        "prompt_tokens_derived": 66937,
+        "derivation_basis": "prompt_chars / 2.26 chars-per-token, a density MEASURED on real evidence for qwen2.5:7b under the Ollama build on the project machine, 2026-12-16 (C-007). Derived, not measured directly, and specific to that setup.",
+        "fraction_of_bundle_read_derived": 0.061,
+        "truncation_suspected": true,
+        "note": "the provider MEASURED 4098 input tokens against a DERIVED ~66937 in the prompt, so about 6% of the prompt reached the model. The shortfall is measured; the prompt's token total is derived from a measured density. A prompt is read in full below the ceiling of num_ctx/2 and truncated above it (C-007, corrected). See C-007 for what the full-bundle comparison does and does not measure."
+      },
+      "timing": {
+        "wall_seconds": 40.321524,
+        "wall_seconds_source": "measured by this harness around the call",
+        "generation_seconds": 19.801013,
+        "provider_total_seconds": 40.26109,
+        "load_and_prompt_eval_seconds": 20.460077,
+        "load_seconds": null,
+        "note": "generation_seconds is the provider's eval_duration. load_and_prompt_eval_seconds is everything else the provider counted: model load AND prompt evaluation together, which this adapter does not separate. load_seconds is null for that reason \u2014 it is not zero, it is unknown."
+      },
+      "model_name": "qwen2.5:7b",
+      "model_version": "qwen2.5:7b",
+      "raw_response_text": "{\n  \"trace_id\": \"8b5e558fb8c1fffb\",\n  \"spans\": [\n    {\n      \"span_id\": \"8ef80dd6\",\n      \"parent_id\": null,\n      \"name\": \"POST /api/v1/checkout\",\n      \"start\": \"2026-12-12T17:19:48Z\",\n      \"duration_ms\": 5062,\n      \"attrs\": {\n        \"service\": \"api\",\n        \"http.route\": \"/api/v1/checkout\",\n        \"http.status\": 504\n      }\n    },\n    {\n      \"span_id\": \"41605b07\",\n      \"parent_id\": \"8ef80dd6\",\n      \"name\": \"db.query\",\n      \"start\": \"2026-12-12T17:19:48Z\",\n      \"duration_ms\": 14,\n      \"attrs\": {\n        \"service\": \"api\",\n        \"db.statement\": \"select * from cart where id = ?\"\n      }\n    },\n    {\n      \"span_id\": \"b73817dc\",\n      \"parent_id\": \"8ef80dd6\",\n      \"name\": \"http.client\",\n      \"start\": \"2026-12-12T17:19:48Z\",\n      \"duration_ms\": 5000,\n      \"attrs\": {\n        \"service\": \"api\",\n        \"peer.service\": \"payments-gateway\",\n        \"http.url\": \"https://payments-gateway.internal/v2/authorize\",\n        \"http.status_code\": 504,\n        \"peer.version\": \"4.2.0\",\n        \"outcome\": \"timeout\"\n      }\n    }\n  ]\n}",
+      "runtime_seconds": 40.321524,
+      "tool_calls": [],
+      "tokens": {
+        "input": 4098,
+        "output": 393,
+        "total": null
+      },
+      "live_calls_reported": 1,
+      "retries": [],
+      "failure": null,
+      "telemetry": {
+        "prompt_chars": 151279,
+        "prompt_char_budget": 12185,
+        "prompt_tokens": 4098,
+        "input_token_ceiling": 7168,
+        "truncated": true,
+        "completion_tokens": 393,
+        "latency_s": 40.321524,
+        "load_duration_s": 0.001072,
+        "prompt_eval_duration_s": 20.337752,
+        "eval_duration_s": 19.801013,
+        "total_duration_s": 40.26109,
+        "served_by": "ollama",
+        "call_deadline_s": null,
+        "evidence_total": 678,
+        "evidence_included_full": 678,
+        "evidence_included_ref": 0,
+        "evidence_omitted": 0,
+        "evidence_omitted_ids": [],
+        "evidence_duplicates_dropped": [],
+        "model_error": null
+      },
+      "ended_at": "2026-12-18T00:57:36Z",
+      "tokens_raw": {
+        "prompt_tokens": 4098,
+        "completion_tokens": 393,
+        "load_duration_ns": 1071875,
+        "prompt_eval_duration_ns": 20337752000,
+        "eval_duration_ns": 19801013000,
+        "total_duration_ns": 40261089667
+      }
+    }
+  ],
+  "loop": false,
+  "tools_used": [],
+  "citations_checked": false,
+  "steps_used": 1,
+  "step_budget": 1,
+  "stop_reason": "single_prompt",
+  "exit_code": 0,
+  "raw_response": "{\n  \"trace_id\": \"8b5e558fb8c1fffb\",\n  \"spans\": [\n    {\n      \"span_id\": \"8ef80dd6\",\n      \"parent_id\": null,\n      \"name\": \"POST /api/v1/checkout\",\n      \"start\": \"2026-12-12T17:19:48Z\",\n      \"duration_ms\": 5062,\n      \"attrs\": {\n        \"service\": \"api\",\n        \"http.route\": \"/api/v1/checkout\",\n        \"http.status\": 504\n      }\n    },\n    {\n      \"span_id\": \"41605b07\",\n      \"parent_id\": \"8ef80dd6\",\n      \"name\": \"db.query\",\n      \"start\": \"2026-12-12T17:19:48Z\",\n      \"duration_ms\": 14,\n      \"attrs\": {\n        \"service\": \"api\",\n        \"db.statement\": \"select * from cart where id = ?\"\n      }\n    },\n    {\n      \"span_id\": \"b73817dc\",\n      \"parent_id\": \"8ef80dd6\",\n      \"name\": \"http.client\",\n      \"start\": \"2026-12-12T17:19:48Z\",\n      \"duration_ms\": 5000,\n      \"attrs\": {\n        \"service\": \"api\",\n        \"peer.service\": \"payments-gateway\",\n        \"http.url\": \"https://payments-gateway.internal/v2/authorize\",\n        \"http.status_code\": 504,\n        \"peer.version\": \"4.2.0\",\n        \"outcome\": \"timeout\"\n      }\n    }\n  ]\n}",
+  "diagnosis": null,
+  "parse_failure": {
+    "reason": "a JSON object was present but carried no 'diagnosis' key",
+    "raw_response_text": "{\n  \"trace_id\": \"8b5e558fb8c1fffb\",\n  \"spans\": [\n    {\n      \"span_id\": \"8ef80dd6\",\n      \"parent_id\": null,\n      \"name\": \"POST /api/v1/checkout\",\n      \"start\": \"2026-12-12T17:19:48Z\",\n      \"duration_ms\": 5062,\n      \"attrs\": {\n        \"service\": \"api\",\n        \"http.route\": \"/api/v1/checkout\",\n        \"http.status\": 504\n      }\n    },\n    {\n      \"span_id\": \"41605b07\",\n      \"parent_id\": \"8ef80dd6\",\n      \"name\": \"db.query\",\n      \"start\": \"2026-12-12T17:19:48Z\",\n      \"duration_ms\": 14,\n      \"attrs\": {\n        \"service\": \"api\",\n        \"db.statement\": \"select * from cart where id = ?\"\n      }\n    },\n    {\n      \"span_id\": \"b73817dc\",\n      \"parent_id\": \"8ef80dd6\",\n      \"name\": \"http.client\",\n      \"start\": \"2026-12-12T17:19:48Z\",\n      \"duration_ms\": 5000,\n      \"attrs\": {\n        \"service\": \"api\",\n        \"peer.service\": \"payments-gateway\",\n        \"http.url\": \"https://payments-gateway.internal/v2/authorize\",\n        \"http.status_code\": 504,\n        \"peer.version\": \"4.2.0\",\n        \"outcome\": \"timeout\"\n      }\n    }\n  ]\n}",
+    "raw_response_chars": 1045,
+    "note": "never scored as a diagnosis, an abstention, or a correctness outcome"
+  },
+  "abstained": false,
+  "abstention_reason": "not applicable: the response did not parse",
+  "claims": [],
+  "built_at": null,
+  "problems": [
+    "PARTIAL EVIDENCE: the provider MEASURED 4098 input tokens against a DERIVED ~66937 in the prompt, so about 6% of the prompt reached the model. The shortfall is measured; the prompt's token total is derived from a measured density. A prompt is read in full below the ceiling of num_ctx/2 and truncated above it (C-007, corrected). See C-007 for what the full-bundle comparison does and does not measure.",
+    "PARSE FAILURE: a JSON object was present but carried no 'diagnosis' key",
+    "TRUNCATED: the provider counted 4098 input tokens against a ceiling of 7168, so the prompt was silently cut and the model did not read all the evidence this run was given. This run is NOT a clean result and the harness flags it as such."
+  ],
+  "note": "Single-prompt baseline: no loop, no tools, no checker. Citation validity is UNCHECKED for this arm, which is not the same as valid. This compares the whole agent workflow against a single-prompt read of the same evidence; it does not isolate the loop alone."
+}

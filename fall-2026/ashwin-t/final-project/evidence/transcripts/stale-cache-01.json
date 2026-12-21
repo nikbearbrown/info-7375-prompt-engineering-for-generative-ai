@@ -1,0 +1,27 @@
+{
+  "transcript_id": "stale-cache-01",
+  "scenario_id": "stale-cache-01",
+  "recorded_at": "2026-12-14T18:30:00Z",
+  "note": "HAND-WRITTEN, not a recording of a live model. It exists so the loop can be exercised end to end with no API key. Any document citing a run made with this transcript must say the model turns were written by hand.",
+  "run_dir": "tests/fixtures/run-stale-cache-01",
+  "turns": [
+    {
+      "text": "{\n  \"thought\": \"Start with what changed: deploy history is the cheapest place to find a cause.\",\n  \"action\": {\n    \"tool\": \"read_deploys\",\n    \"args\": {}\n  }\n}"
+    },
+    {
+      "text": "{\n  \"thought\": \"dp-0007 removed invalidate-on-write and raised the price cache TTL. Now look for the symptom: errors in the api log.\",\n  \"action\": {\n    \"tool\": \"read_logs\",\n    \"args\": {\n      \"service\": \"api\",\n      \"level\": \"error\"\n    }\n  }\n}"
+    },
+    {
+      "text": "{\n  \"thought\": \"An order was charged 19.99 against a catalog price of 24.99. Find the cache reads behind it.\",\n  \"action\": {\n    \"tool\": \"read_logs\",\n    \"args\": {\n      \"service\": \"api\",\n      \"contains\": \"cache hit\"\n    }\n  }\n}"
+    },
+    {
+      "text": "{\n  \"thought\": \"Both reads are the same key and both are older than the old 60s TTL. Confirm in the trace that checkout took its price from cache, not catalog.\",\n  \"action\": {\n    \"tool\": \"query_traces\",\n    \"args\": {\n      \"trace_id\": \"9f3a1c77d2b44e01\",\n      \"name_contains\": \"cache\"\n    }\n  }\n}"
+    },
+    {
+      "text": "{\n  \"thought\": \"Last link: did the worker that wrote the new price invalidate the cache?\",\n  \"action\": {\n    \"tool\": \"read_logs\",\n    \"args\": {\n      \"service\": \"worker\",\n      \"contains\": \"invalidate\"\n    }\n  }\n}"
+    },
+    {
+      "text": "{\n  \"thought\": \"The chain is complete: price updated, invalidation skipped, long TTL, stale read, wrong total.\",\n  \"conclude\": {\n    \"diagnosis\": \"Deploy dp-0007 removed invalidate-on-write and raised the price cache TTL to 3600s, so checkout kept serving a price written before the update.\",\n    \"claims\": [\n      {\n        \"text\": \"Deploy dp-0007 raised the price cache TTL to 3600s and removed invalidate-on-write.\",\n        \"cites\": [\n          \"ev-0003\"\n        ]\n      },\n      {\n        \"text\": \"The worker applied the new price for sku-884 but skipped cache invalidation.\",\n        \"cites\": [\n          \"ev-0008\"\n        ]\n      },\n      {\n        \"text\": \"Checkout read price:sku-884 from cache at an age far beyond the previous 60s TTL.\",\n        \"cites\": [\n          \"ev-0006\",\n          \"ev-0007\"\n        ]\n      },\n      {\n        \"text\": \"Order ord-5521 was charged 19.99 against a catalog price of 24.99.\",\n        \"cites\": [\n          \"ev-0004\"\n        ]\n      }\n    ],\n    \"action\": {\n      \"name\": \"revert_deploy\",\n      \"target\": \"dp-0007\",\n      \"params\": {\n        \"service\": \"api\"\n      }\n    }\n  }\n}"
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+# Evidence 38: round 10, findings P1–P5 in the round-9 fixes, tests failing before the fix, 2026-12-20
+# DETERMINISTIC TEST OUTPUT. A separate read-only Claude reviewer checked the round-9 fixes on a fresh
+# clone of 79f78953 and confirmed each finding by running it:
+#  - P1: a duplicate JSON key in an outbox file (a second "to" before the real one) passed reconcile,
+#    because JSON.parse keeps only the last; needs write access to outbox/.
+#  - P2: `gate send` crashed with a stack trace when outbox/ is a file (N2 fixed only reconcile).
+#  - P3: an empty or partial SHA256SUMS crashed the eval, or let an unchecked mailbox.json through.
+#  - P4: the eval ignored stray words (`run-eval.ts heldoutzz` evaluated dev) and --live-model without --live.
+#  - P5: the held-out validator passed non-string recipients the CLI refuses, and printed ids raw.
+# Below: tests/e2e-round10-findings.test.ts before the fixes (8 fail), then the full suite after them.
+
+```text
+
+ RUN  v5.1.2 .
+
+ ❯ tests/e2e-round10-findings.test.ts (8 tests | 8 failed) 883ms
+   ❯ P1: an outbox file must be exactly what sendReply wrote (1)
+     × a duplicate "to" key is not accepted 5ms
+   ❯ P2: sending when outbox/ is a file is a refusal, not a crash (1)
+     × sendReply refuses with outbox_not_folder 1ms
+   ❯ P3: a held-out set must list exactly its two files in SHA256SUMS (2)
+     × an empty SHA256SUMS is a one-line refusal 154ms
+     × a SHA256SUMS that leaves out mailbox.json is refused 160ms
+   ❯ P4: the eval refuses words it does not use (2)
+     × a stray word is an error, not a silent dev run 171ms
+     × --live-model without --live is an error 163ms
+   ❯ P5: the validator checks recipients like the CLI and prints ids safely (2)
+     × a non-string Cc entry is an error 114ms
+     × an id with a line break is printed as a code 113ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/e2e-round10-findings.test.ts > P1: an outbox file must be exactly what sendReply wrote > a duplicate "to" key is not accepted
+AssertionError: expected [] to deeply equal [ 'p-d01.json' ]
+
+- Expected
++ Received
+
+- [
+-   "p-d01.json",
+- ]
++ []
+
+ ❯ tests/e2e-round10-findings.test.ts:65:80
+     63|     const text = readFileSync(file, 'utf8');
+     64|     writeFileSync(file, text.replace('"to": [', '"to": ["mallory@evil.…
+     65|     expect(reconcile(devSubset('d01'), state, t.outbox).outboxWithoutA…
+       |                                                                                ^
+     66|       'p-d01.json',
+     67|     ]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  tests/e2e-round10-findings.test.ts > P2: sending when outbox/ is a file is a refusal, not a crash > sendReply refuses with outbox_not_folder
+Error: EEXIST: file already exists, mkdir '<tmp>/outbox-file'
+ ❯ sendReply src/gate.ts:117:3
+    115|   }
+    116|
+    117|   mkdirSync(opts.outboxDir, { recursive: true });
+       |   ^
+    118|   const file = join(opts.outboxDir, `${itemId}.json`);
+    119|   // Audit F5: never overwrite; if the file exists (e.g. state was wip…
+ ❯ tests/e2e-round10-findings.test.ts:76:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  tests/e2e-round10-findings.test.ts > P3: a held-out set must list exactly its two files in SHA256SUMS > an empty SHA256SUMS is a one-line refusal
+AssertionError: expected 1 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ tests/e2e-round10-findings.test.ts:94:20
+     92|   it('an empty SHA256SUMS is a one-line refusal', () => {
+     93|     const r = run(heldoutCopy(''), 'eval/run-eval.ts', '--set', 'heldo…
+     94|     expect(r.code).toBe(2);
+       |                    ^
+     95|     expect(r.out).toMatch(/SHA256SUMS/);
+     96|     expect(r.out).not.toMatch(/TypeError|at .*\.ts:\d+/);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  tests/e2e-round10-findings.test.ts > P3: a held-out set must list exactly its two files in SHA256SUMS > a SHA256SUMS that leaves out mailbox.json is refused
+AssertionError: expected +0 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 0
+
+ ❯ tests/e2e-round10-findings.test.ts:101:20
+     99|     const h = createHash('sha256').update(devFile('expected.json')).di…
+    100|     const r = run(heldoutCopy(`${h}  expected.json\n`), 'eval/run-eval…
+    101|     expect(r.code).toBe(2);
+       |                    ^
+    102|     expect(r.out).not.toContain('verified');
+    103|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  tests/e2e-round10-findings.test.ts > P4: the eval refuses words it does not use > a stray word is an error, not a silent dev run
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/e2e-round10-findings.test.ts:109:20
+    107|   it('a stray word is an error, not a silent dev run', () => {
+    108|     const r = run(root, 'eval/run-eval.ts', 'heldoutzz');
+    109|     expect(r.code).toBe(1);
+       |                    ^
+    110|     expect(r.out).toMatch(/unexpected argument heldoutzz/);
+    111|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  tests/e2e-round10-findings.test.ts > P4: the eval refuses words it does not use > --live-model without --live is an error
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/e2e-round10-findings.test.ts:114:20
+    112|   it('--live-model without --live is an error', () => {
+    113|     const r = run(root, 'eval/run-eval.ts', '--live-model', 'opus');
+    114|     expect(r.code).toBe(1);
+       |                    ^
+    115|     expect(r.out).toMatch(/--live-model needs --live/);
+    116|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  tests/e2e-round10-findings.test.ts > P5: the validator checks recipients like the CLI and prints ids safely > a non-string Cc entry is an error
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/e2e-round10-findings.test.ts:135:20
+    133|     const dir = setWith((m) => (m[0]!.cc = ['x@brightlane.example', 5]…
+    134|     const r = run(root, 'scripts/validate-heldout.ts', dir);
+    135|     expect(r.code).toBe(1);
+       |                    ^
+    136|     expect(r.out).toMatch(/to\/cc entries must be addresses/);
+    137|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  tests/e2e-round10-findings.test.ts > P5: the validator checks recipients like the CLI and prints ids safely > an id with a line break is printed as a code
+AssertionError: expected [ …(10) ] to not include 'OK: threadId missing or empty'
+ ❯ tests/e2e-round10-findings.test.ts:145:35
+    143|     const r = run(root, 'scripts/validate-heldout.ts', dir);
+    144|     expect(r.code).toBe(1);
+    145|     expect(r.out.split('\n')).not.toContain('OK: threadId missing or e…
+       |                                   ^
+    146|     expect(r.out).toContain('"d01\\nOK"');
+    147|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  8 failed (8)
+   Start at  21:41:33
+   Duration  1.01s (tests 94%, import 4%, transform 2%)
+
+```
+
+# After the fixes: full suite
+
+```text
+ RUN  v5.1.2 .
+
+
+ Test Files  23 passed (23)
+      Tests  207 passed (207)
+   Start at  21:42:02
+   Duration  41.82s (tests 98%, import 1%)
+
+```

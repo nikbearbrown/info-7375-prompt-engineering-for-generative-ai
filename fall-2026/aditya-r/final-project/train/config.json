@@ -1,0 +1,20 @@
+{
+  "base_model": "distilbert/distilroberta-base",
+  "base_revision": "fb53ab8802853c8e4fbdbcd0529f21fc6f459b2b",
+  "seed": 7375,
+  "epochs": 4,
+  "learning_rate": 3e-05,
+  "weight_decay": 0.01,
+  "warmup_fraction": 0.1,
+  "batch_size": 16,
+  "eval_batch_size": 64,
+  "max_length": 64,
+  "grad_clip": 1.0,
+  "log_every_steps": 5,
+  "threshold_grid": [0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.50, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85, 0.90, 0.95],
+  "selection": "epoch and threshold maximising development F2; ties -> fewer development false positives, then higher threshold, then earlier epoch",
+  "untrained_threshold": 0.5,
+  "train_file": "data/train.jsonl",
+  "dev_file": "data/dev.jsonl",
+  "output_dir": "models/daythread-checker"
+}

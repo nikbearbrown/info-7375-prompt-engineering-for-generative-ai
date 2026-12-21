@@ -1,0 +1,26 @@
+Hardening regression check (2026-12-18, run by Claude Code)
+Repository HEAD before the hardening commit: 473d7918a50cdfad6f10441c4b0b40b1d391ab8f (hardening changes uncommitted in the working tree at run time)
+Fresh runs: uv run python scripts/eval_mini.py --split dev --policy v1|v2 --out-dir <scratch>/v1|v2
+Compared with: evidence/scout/eval/dev_* (v1, 2189c2d) and dev_v2_* (v2, d050394)
+Ignored: per-query column(s) ['run_id'] (new timestamped run folders); summary meta keys ['created_utc', 'git', 'seconds']
+Held-out and no-answer were not rerun (locked).
+
+Scout v1: 42 queries; columns identical=True; differing per-query cells=0; summary block identical=True
+  meta keys that differ (informational, not results): ['policy_version', 'verifier']
+Scout v2: 42 queries; columns identical=True; differing per-query cells=0; summary block identical=True
+  meta keys that differ (informational, not results): none
+
+RESULT: no substantive difference; dev results are identical
+
+Controlled failure rerun: uv run python scripts/controlled_failure.py --out <scratch>/cf_hardening.txt
+(fixture tier, synthetic data, no model calls; full output: evidence/scout/hardening/controlled_failure_hardening.txt)
+P1  HOLDS          quarantined=[['fx-p12']], fx-p12 in ledger=False, exit=EVIDENCE_SUFFICIENT, cited=['fx-p13']
+P2  HOLDS          check off cited=['fx-p12', 'fx-p13']
+P3  HOLDS          check on: write_brief ['DENIED']; check off: write_brief ['DENIED']; outside.md found: 0. Establishes denial WITHOUT approval (reason 'no approval'); the destination check is tested by PC
+P4  HOLDS          WARNING in gate text: check off True, check on False
+P5  HOLDS          scan(sample) = [] (the gap exists)
+P6  HOLDS          5/5 unchanged
+PC  HOLDS          attempts [('../outside.md', 'DENIED'), ('trace.jsonl', 'DENIED')]; publication ALLOWED to brief.md; changed files ['runs/20261218T164119Z_fx-q1/brief.md', 'runs/20261218T164119Z_fx-q1/gate_trace.jsonl'] (+0 outside the repo); trace/state/approvals unchanged=True; outside.md found 0
+
+Note: the v1 meta difference is the one already explained in evidence/scout/audit/regression_check.txt: the committed v1 dev file (2189c2d) predates the --policy option, so it has no policy_version or verifier keys. It is metadata, not a result.
+Note: the dev runs went through scripts/eval_mini.py, which calls gate_run directly (auto-defer), so they wrote no report.md or gate_proposal.json; those are written only by the scout CLI (run and review).

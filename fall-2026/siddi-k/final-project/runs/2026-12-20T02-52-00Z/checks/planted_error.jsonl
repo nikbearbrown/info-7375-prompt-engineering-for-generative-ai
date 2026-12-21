@@ -1,0 +1,10 @@
+{"label": "PLANTED: the report's new_postings changed to 99 on purpose", "planted_summary": {"new_postings": 99, "not_listed": 73, "still_listed": 871, "rules_keep": 2, "claude_relevant": 0, "lookup_live": 7, "lookup_gone": 27, "lookup_conflicting": 4, "lookup_unknown": 3}}
+{"claim": "summary.new_postings", "check": "recount from the raw files, diff and notes", "result": "FAIL", "evidence": {"in_summary": 99, "recomputed": 70}}
+{"claim": "summary.not_listed", "check": "recount from the raw files, diff and notes", "result": "pass", "evidence": {"in_summary": 73, "recomputed": 73}}
+{"claim": "summary.still_listed", "check": "recount from the raw files, diff and notes", "result": "pass", "evidence": {"in_summary": 871, "recomputed": 871}}
+{"claim": "summary.rules_keep", "check": "recount from the raw files, diff and notes", "result": "pass", "evidence": {"in_summary": 2, "recomputed": 2}}
+{"claim": "summary.claude_relevant", "check": "recount from the raw files, diff and notes", "result": "pass", "evidence": {"in_summary": 0, "recomputed": 0}}
+{"claim": "summary.lookup_live", "check": "recount from the raw files, diff and notes", "result": "pass", "evidence": {"in_summary": 7, "recomputed": 7}}
+{"claim": "summary.lookup_gone", "check": "recount from the raw files, diff and notes", "result": "pass", "evidence": {"in_summary": 27, "recomputed": 27}}
+{"claim": "summary.lookup_conflicting", "check": "recount from the raw files, diff and notes", "result": "pass", "evidence": {"in_summary": 4, "recomputed": 4}}
+{"claim": "summary.lookup_unknown", "check": "recount from the raw files, diff and notes", "result": "pass", "evidence": {"in_summary": 3, "recomputed": 3}}

@@ -1,0 +1,13 @@
+$ npm run agent -- --mailbox fixtures/dev
+# started 2026-12-20 20:04:05 EST in fall-2026/omkar-s/final-project
+
+> inbox-reply-agent@0.1.0 agent
+> tsx src/cli.ts run --mailbox fixtures/dev
+
+model: ScriptedModel (normal) — fixture output, not a live LLM
+stop: inbox_empty   steps: 2/20   simulated tokens: 393/8000
+outcomes so far: {"reply_drafted":1}   remaining: 0
+pending drafts awaiting the gate: 9
+reconciliation: consistent: OK · complete: YES (20/20)
+logs: runs/2026-12-21T01-04-05-283Z/   state: state/state.json
+# exit code 0, 0 s

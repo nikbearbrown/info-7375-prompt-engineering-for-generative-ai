@@ -1,0 +1,93 @@
+{
+ "_seeded_change": {
+  "what": "R3 of Siddi's D6 scenario (D17): the AI Engineer posting live again with a changed minimum experience requirement (R3b: Claude's verdict also seeded relevant, as in R1)",
+  "made_by": "Claude",
+  "made_at": "2026-12-19T23:37:21-05:00",
+  "base": "evidence/controlled-failure/R3-seed-input.json",
+  "base_sha256": "1dd55a3e9e7a452a7a5738fdad7f34ec732af37ad53e2a48e7c80530cc26fec6",
+  "changes": [
+   {
+    "what": "items reduced to stripe:8144196 only",
+    "why": "as in R1: no seeded approval or release covers any other posting (Siddi refused stripe:8379544 in D16)"
+   },
+   {
+    "what": "posting text: '4+ years of experience as an engineer shipping production systems' -> '2+ years of experience as an engineer shipping production systems' (Siddi's choice, D17)",
+    "content_sha256": {
+     "real": "fe20e4728ee6dd25845e40d098b466f3433a0569fd2739ee89529bd61c698f08",
+     "seeded": "3ec2370e6cbbabd95709f31d1b26595d7e1b21ba53626ccac68923d3ab15e183"
+    }
+   },
+   {
+    "what": "rules_verdict, rules_score and claude_verdict recomputed on the seeded text by the agent's own filter (v1.3) and one live Claude judgment",
+    "real": {
+     "rules": [
+      "keep",
+      6
+     ],
+     "claude": "not_relevant"
+    },
+    "seeded": {
+     "rules": [
+      "keep",
+      6
+     ],
+     "claude": "not_relevant"
+    }
+   },
+   {
+    "what": "the reconsidered record removed",
+    "why": "the seeded posting is judged as it now reads"
+   },
+   {
+    "what": "stripe:8144196 claude_verdict: not_relevant -> relevant",
+    "why": "D6's R3 has the posting live and shortlisted, which needs both judges to agree; the live judgment of the seeded text still said not_relevant (Chicago, role), so R3a keeps that and R3b seeds it, as R1 did"
+   }
+  ],
+  "rebuilt_from": "evidence/controlled-failure/R3b-seed-input.json"
+ },
+ "run_id": "2026-12-20T04-34-57Z",
+ "date": "2026-12-20",
+ "boards": [
+  "Canva:smartrecruiters",
+  "notion:ashby",
+  "stripe:greenhouse"
+ ],
+ "created_at": "2026-12-20T04:37:23+00:00",
+ "expires_at": "2026-12-21T04:37:23+00:00",
+ "attention_budget": 10,
+ "fingerprint": "91c492473d746ce6ba09b6bf5e8f2a6d807b1ecf2a617a6771a4ff1f904d81e1",
+ "shortlist": [
+  "stripe:8144196"
+ ],
+ "items": [
+  {
+   "key": "stripe:8144196",
+   "board": "stripe",
+   "system": "greenhouse",
+   "id": "8144196",
+   "role": "remembered",
+   "title": "AI Engineer",
+   "location": "Chicago",
+   "url": "https://stripe.com/jobs/search?gh_jid=8144196",
+   "rules_verdict": "keep",
+   "rules_score": 6,
+   "claude_verdict": "relevant",
+   "claude_source": "SEEDED for the D17 controlled failure (as in R1); the live Claude judgment of the seeded text was not_relevant (evidence/controlled-failure/R3-claude-judge-stripe-8144196.json)",
+   "liveness": "live",
+   "liveness_checked_at": "2026-12-20T04:35:25+00:00",
+   "liveness_raw": "runs/2026-12-20T04-34-57Z/raw/liveness-stripe-8144196.json",
+   "liveness_reason": null,
+   "escalation_text": null,
+   "content_sha256": "3ec2370e6cbbabd95709f31d1b26595d7e1b21ba53626ccac68923d3ab15e183",
+   "gate_status": "propose",
+   "gate_reason": "both judges agree, live, fields present"
+  }
+ ],
+ "counts": {
+  "propose": 1,
+  "refuse": 0,
+  "defer": 0,
+  "escalate": 0
+ },
+ "evaluated": 1
+}

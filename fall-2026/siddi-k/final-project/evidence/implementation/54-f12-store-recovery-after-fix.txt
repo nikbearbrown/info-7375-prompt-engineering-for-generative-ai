@@ -1,0 +1,17 @@
+# Review finding 12 tests AFTER the fix, then the whole suite
+# at: 2026-12-20 07:07:23 EST ; commit 2111a556 plus the uncommitted fix ; command: python -m unittest discover -s tests -p "test_review_f12_store_recovery.py" -v
+test_a_different_write_stops_safely_with_a_reason (test_review_f12_store_recovery.AnInterruptedWriteIsRecoveredOnlyWhenIdentical.test_a_different_write_stops_safely_with_a_reason) ... ok
+test_a_recovery_is_logged (test_review_f12_store_recovery.AnInterruptedWriteIsRecoveredOnlyWhenIdentical.test_a_recovery_is_logged) ... ok
+test_an_ordinary_write_is_unchanged (test_review_f12_store_recovery.AnInterruptedWriteIsRecoveredOnlyWhenIdentical.test_an_ordinary_write_is_unchanged) ... ok
+test_the_crash_left_the_stuck_state (test_review_f12_store_recovery.AnInterruptedWriteIsRecoveredOnlyWhenIdentical.test_the_crash_left_the_stuck_state) ... ok
+test_the_same_write_again_completes_it_with_the_existing_snapshot (test_review_f12_store_recovery.AnInterruptedWriteIsRecoveredOnlyWhenIdentical.test_the_same_write_again_completes_it_with_the_existing_snapshot) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.436s
+
+OK
+exit: 0
+
+# whole suite
+Ran 206 tests in 46.412s
+OK

@@ -1,0 +1,30 @@
+# Held-out evaluation, the single final run (D13)
+# implementation record (written and committed before the run): evidence/evalset/heldout-implementation-record-20261219T214004.json
+#   recorded at commit 2b41bfe1; run at commit e0ffdc8a, which adds only that record
+
+## 1. python -m js5 evalset --set heldout --final   (CLAUDE_BIN set; 10 live Claude calls)
+# start: 2026-12-19 21:40:21 EST   end: 2026-12-19 21:40:54 EST   exit 0
+
+H01 Associate Data Scientist                     label=keep live=live    rules=keep        claude=relevant -> propose
+  H02 Machine Learning Engineer, Transaction Risk  label=skip live=live    rules=reject      claude=not_relevant -> refuse
+  H03 Machine Learning Engineer I                  label=keep live=live    rules=keep        claude=relevant -> propose
+  H04 Analytics Engineer                           label=skip live=live    rules=reject      claude=not_relevant -> refuse
+  H05 Data Science Bootcamp Instructor (Part-Time) label=skip live=live    rules=reject      claude=not_relevant -> refuse
+  H06 Associate Machine Learning Engineer          label=keep live=unknown rules=keep        claude=relevant -> defer
+  H07 AMER Data Analyst - Sales Strategy and Opera label=skip live=live    rules=reject      claude=not_relevant -> refuse
+  H08 Data Engineer (Facilities)                   label=skip live=live    rules=reject      claude=not_relevant -> refuse
+  H09 Entry-Level Machine Learning Engineer        label=skip live=live    rules=reject      claude=not_relevant -> refuse
+  H10 Junior Data Analyst                          label=keep live=gone    rules=reject      claude=not_relevant -> refuse
+heldout: 10 postings; suitable and live 2: found 2 ['H01', 'H03'], incorrectly rejected 0 [], held for a person 0 []; recall 1.00, false-rejection rate 0.00; false keeps 0 []; correct 10/10
+final run #1
+saved: evidence/evalset/heldout-final-20261220T024022Z/results.json  (Claude judgments: live calls to claude (judge_v1))
+
+## 2. After the run: every recorded file re-hashed and compared with the record
+#    (a one-off script, not committed: git ls-tree / git cat-file blob / SHA-256 of each file, as the record's how_to_verify says)
+
+checked at 2026-12-19T21:41:08-05:00, HEAD e0ffdc8a
+recorded commit 2b41bfe1; files changed since then in the project folder:
+  fall-2026/siddi-k/final-project/evidence/evalset/heldout-implementation-record-20261219T214004.json
+uncommitted now: ['?? fall-2026/siddi-k/final-project/evidence/evalset/heldout-final-20261220T024022Z/', '?? fall-2026/siddi-k/final-project/evidence/evalset/heldout-runs.jsonl']
+{'python_sources': 41, 'configuration': 12, 'evaluation_sets': 8}
+RESULT: every recorded Python, configuration and evaluation-set file is unchanged

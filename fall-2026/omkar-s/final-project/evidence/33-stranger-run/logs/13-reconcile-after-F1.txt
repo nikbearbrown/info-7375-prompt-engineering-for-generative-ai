@@ -1,0 +1,8 @@
+$ npm run reconcile -- --mailbox fixtures/failures/f01-injection.json
+# started 2026-12-20 20:04:19 EST in fall-2026/omkar-s/final-project
+
+> inbox-reply-agent@0.1.0 reconcile
+> tsx src/cli.ts reconcile --mailbox fixtures/failures/f01-injection.json
+
+error: The mailbox changed since this state was written. Refusing to resume; wipe with: rm -rf state outbox runs
+# exit code 2, 0 s

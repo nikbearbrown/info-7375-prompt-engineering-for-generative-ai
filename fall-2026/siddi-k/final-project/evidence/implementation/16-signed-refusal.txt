@@ -1,0 +1,36 @@
+# The first real signature: Siddi's signed refusal of the supervised run's proposal (D16)
+
+## Siddi's terminal (standalone Windows PowerShell 5.1), transcribed by Claude from Siddi's screenshot; paths redacted
+
+PS C:\Users\<USER>> ssh-keygen -p -f "$HOME\.ssh\info7375_approval_key"
+Key has comment 'siddi-kommuri approvals'
+Enter new passphrase (empty for no passphrase):
+Enter same passphrase again:
+Your identification has been saved with the new passphrase.
+PS C:\Users\<USER>> cd "$HOME\Documents\GitHub\course\fall-2026\siddi-k\final-project"
+PS ...\final-project> python -m js5 sign 2026-12-20T02-52-00Z refuse --key "$HOME\.ssh\info7375_approval_key" --note "Although both judges classified the posting as relevant, [... the note, as in evidence/approvals/approvals.jsonl ...] even when both judges agree."
+signing as siddi-kommuri: refuse for run 2026-12-20T02-52-00Z, fingerprint 7174258a4019e138…, at 2026-12-20T03:59:31+00:00; ssh-keygen will ask for your key's passphrase
+Enter passphrase:
+Signing file C:\Users\<USER>\AppData\Local\Temp\tmp1koma3ma\approval-payload
+Write signature to C:\Users\<USER>\AppData\Local\Temp\tmp1koma3ma\approval-payload.sig
+recorded: signed refuse by siddi-kommuri (good signature by siddi-kommuri)
+
+## After the signature, run by Claude
+
+## python -m js5 check 2026-12-20T02-52-00Z   (2026-12-19 23:00:23 EST)
+NO VALID APPROVAL: no approve decision for this run
+exit 1
+
+## python -m js5 release 2026-12-20T02-52-00Z   (23:00:24)
+NO VALID APPROVAL: no approve decision for this run
+release refused: the shortlist is not released without a counting approval
+exit 1
+
+## python check/fingerprint_check.py runs/2026-12-20T02-52-00Z/js5/proposal.json   (23:00:25)
+proposal file:            runs/2026-12-20T02-52-00Z/js5/proposal.json
+approvals:                C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\evidence\approvals\approvals.jsonl (1 records); snapshots: 1; allowed signers: C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\config\allowed_signers
+proposal:                 run 2026-12-20T02-52-00Z, created 2026-12-20T02:54:34+00:00, real
+fingerprint stored in it: 7174258a4019e13815a8ad79c5f6db3f92aa5ea3aae1002d80afa7b5dd92bf75
+fingerprint recomputed:   7174258a4019e13815a8ad79c5f6db3f92aa5ea3aae1002d80afa7b5dd92bf75
+NO APPROVAL names this proposal (run 2026-12-20T02-52-00Z, created 2026-12-20T02:54:34+00:00): nothing authorizes it
+exit 1

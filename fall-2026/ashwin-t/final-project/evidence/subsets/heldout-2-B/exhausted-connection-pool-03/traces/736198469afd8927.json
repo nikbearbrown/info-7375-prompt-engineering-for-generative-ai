@@ -1,0 +1,28 @@
+{
+  "trace_id": "736198469afd8927",
+  "spans": [
+    {
+      "span_id": "30b31df9",
+      "parent_id": null,
+      "name": "GET /api/v1/orders/51182",
+      "start": "2026-11-23T09:22:30Z",
+      "duration_ms": 30019,
+      "attrs": {
+        "service": "api",
+        "http.status": 500
+      }
+    },
+    {
+      "span_id": "51efd6c6",
+      "parent_id": "30b31df9",
+      "name": "jdbc.connection.acquire",
+      "start": "2026-11-23T09:22:30Z",
+      "duration_ms": 30000,
+      "attrs": {
+        "service": "api",
+        "pool": "HikariPool-1",
+        "outcome": "timeout"
+      }
+    }
+  ]
+}

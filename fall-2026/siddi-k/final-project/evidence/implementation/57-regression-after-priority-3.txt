@@ -1,0 +1,20 @@
+# Regression after the Priority 3 items (D22, D23), at commit 505ee22d plus the documentation in this commit
+
+Suite run from 07:11:15 to 07:12:25 EST, 2026-12-20 (clock).
+
+- With Git's ssh-keygen (OpenSSH_9.8p1): Ran 207 tests in 34.880s OK 
+- With Windows' ssh-keygen first on PATH (C:\Windows\System32\OpenSSH\ssh-keygen.EXE): Ran 207 tests in 34.191s OK 
+- python -m js5 links: 8 documents, 42 links, 0 not OK
+- python tests/contract_inventory.py --check: inventory matches the test files
+- The real held-out log, unchanged since its single final run: sha256 starts 8fe8d50e0bb765de (1 line)
+
+Test count: 130 before the review fixes → 154 after Priority 1 → 191 after Priority 2 → 207 now
+(+2 inventory, +5 finding 13, +3 refusal-path follow-up, +5 finding 12, +1 checker paths).
+
+Before/after runs for each item: evidence 46-56 (index in ISSUES 41-46).
+- 9: 46, 47
+- 13: 48, 49
+- 10b reproduction: 50
+- refusal paths: 51, 52
+- 12: 53, 54
+- checker paths: 55, 56

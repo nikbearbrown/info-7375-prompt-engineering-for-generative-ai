@@ -1,0 +1,19 @@
+### 2026-12-13T21:03:18Z one posting changed (item 2 title 'II' -> 'I'); the fingerprint stored in the file is the OLD one
+stored fingerprint field: a5243cb60dc5
+{
+ "checked_at": "2026-12-13T21:03:19Z",
+ "proposal": "runs/day3-live-20261213/proposal-one-title-changed.json",
+ "fingerprint": "1b1fe69253eb5c503d1f6203c32b9195367ea13a2e29428460b2988d30a2fd5c",
+ "verdict": "REFUSED",
+ "reasons": [
+  "P1: proposal changed since the last decision: that decision was for fingerprint a5243cb60dc5 (refuse by yudan), this proposal is 1b1fe69253eb"
+ ],
+ "failing_items": {},
+ "escalated_items": [],
+ "queue_not_reviewed": 124
+}
+
+### decide with the old confirm code on the changed proposal
+refused: --confirm must be the first 12 characters of the fingerprint shown in the review; got 'a5243cb60dc5'. Nothing written
+### claude tries to decide
+refused: 'claude' is not an approver (config/approvers.json); nothing written

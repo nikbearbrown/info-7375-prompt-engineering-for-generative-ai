@@ -1,0 +1,29 @@
+# Regression after the Priority 1 review fixes (D22), at commit 678a8a2b
+
+## What was evaluated BEFORE these fixes (kept unchanged, not re-run)
+
+- The development evaluations (live 2026-12-19 19:18 and 21:22 ET, replay 21:23) and the single held-out run
+  (21:40 ET, implementation record at `2b41bfe1`): `evidence/evalset/`.
+- The supervised runs A and B, Siddi's signed refusal, and the controlled failure with its R3b release (23:45 ET):
+  `runs/`, `evidence/approvals/`, `evidence/controlled-failure/`.
+- The independent review (export of `c62ff99a`): `evidence/audit/`.
+
+## What was verified AFTER the fixes
+
+| Finding | Before-fix run (evidence/implementation/) | Before the fix | Test commit | Fix commit | After-fix run | After the fix |
+|---|---|---|---|---|---|---|
+| 1 Release vs changed text | 19 | 4 of 5 fail | `63fa6d6e` | `dd0ec056` | 20 | 5 of 5 |
+| 2 URL and displayed fields signed | 21 | 19 failures (9 fields × gate and checker, and the URL scenario) | `3b46da32` | `4706e226` | 22 | 4 of 4 |
+| 4 Proposal expiry | 23, 23b | 23: 3 fail + 1 error from my test's stdout capture; 23b (corrected, pre-fix code): 4 of 5 fail | `91680d6c, d0b62698` | `db849603` | 24 | 5 of 5 |
+| 6 Checker enforces revokes and holds | 25 | 3 of 5 fail | `91b9408c` | `231f54e7` | 26 | 5 of 5 |
+| 10a Unknown key state refuses signing | 27 | 3 of 5 fail | `ab21f956` | `678a8a2b` | 28 | 5 of 5 |
+
+One behaviour was also shown on the controlled failure itself: the R3b release, re-run at 04:11 ET under fix 1,
+was refused because the board's text no longer matched the approved text (evidence 20).
+
+## Full suite
+
+- With Git's ssh-keygen: Ran 154 tests in 34.125s OK
+- With Windows' ssh-keygen first on PATH (the one Siddi's PowerShell uses): Ran 154 tests in 36.235s OK
+
+Test count: 130 before the review fixes → 154 (5 new test files, 24 tests).

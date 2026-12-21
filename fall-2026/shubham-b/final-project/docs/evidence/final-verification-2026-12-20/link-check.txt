@@ -1,0 +1,13 @@
+# Saved output: `{ git ls-files '*.md'; git ls-files --others --exclude-standard '*.md'; } | sort -u > <scratch>/mdfiles.txt; tr '\n' '\0' < <scratch>/mdfiles.txt | xargs -0 python3 -I <scratch>/links.py > <scratch>/5b-links.txt 2>&1; echo EXIT=$?`
+# Working folder: <repo> (the A11yProof checkout); <scratch> is a temporary folder outside the repository
+# Started: 2026-12-20 20:55:36 UTC (time the output file was last written; the check takes under a second)
+# Finished: 20:55:36 UTC
+# Exit status: 0 (printed by `echo EXIT=$?` in the same shell right after the command, in the session that ran it; not part of the raw output)
+# Result: 255 relative links checked in 25 Markdown files, 0 broken. The checker exits 0 even when it finds broken links; the result is the printed count, not the exit status (see README.md)
+# commit: 8cacbe64e2381990e487195bda2a4a2bc90b66d8 plus uncommitted changes; working tree and environment in README.md and environment.txt of this folder
+# Raw output SHA-256: 2706377f9a75477f320f4a006dac0174cb34c10268a0a5a5e139a650f8a8ab1b (the raw file is kept locally, outside this repository, and not published)
+# Change from the raw output: nothing (the raw output holds no path)
+# These SHA-256 values are checksums of files; they are not Git commit identifiers.
+==== BEGIN OUTPUT ====
+255 relative links checked, 0 broken
+==== END OUTPUT ====

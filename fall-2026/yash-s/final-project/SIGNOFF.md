@@ -1,6 +1,6 @@
 # Sign-off — Final project
 
-*Drafted by Claude Code on 2026-12-19 from the records, corrected the same day after the independent audit (findings F2, F4–F7 and F10, [audit-note.md](packet/audit-note.md)), and updated after the saved re-runs against commit `3cd00945` ([evidence.md §6](packet/evidence.md#6-saved-re-runs-after-the-audit-corrections)) and after the stranger-run preflight and its fix ([§7](packet/evidence.md#7-the-stranger-run-preflight-the-fix-it-led-to-and-the-final-saved-runs)). The driver's seat is now in [DRIVERS-SEAT.md](DRIVERS-SEAT.md). **Not signed yet.** I correct it, decide, and sign or withhold. The signature and the decision are mine alone.*
+*Drafted by Claude Code on 2026-12-19 from the records, corrected the same day after the independent audit (findings F2, F4–F7 and F10, [audit-note.md](packet/audit-note.md)), and updated after the saved re-runs against commit `3cd00945` ([evidence.md §6](packet/evidence.md#6-saved-re-runs-after-the-audit-corrections)) and after the stranger-run preflight and its fix ([§7](packet/evidence.md#7-the-stranger-run-preflight-the-fix-it-led-to-and-the-final-saved-runs)), and after the push ([§8](packet/evidence.md#8-after-the-push-checks-of-the-published-commit)). The driver's seat is now in [DRIVERS-SEAT.md](DRIVERS-SEAT.md). **Signed for NARROW use on 2026-12-19.** I correct it, decide, and sign or withhold. The signature and the decision are mine alone.*
 
 ```text
 Sign-off — Final project
@@ -26,10 +26,10 @@ Signed or withheld: ____________ (name, date)
 | The agent's outcomes against my labels | `evaluate.py`: development 10 of 10, JS5 53 of 53, held-out 21 of 30 once (misses not measurable: no keep labels; wrong keeps 2 of 8 proposed); rewording 10 of 10 development, 3 of 10 held-out. JS5's 1,090 removed postings: the same outcome for all 1,090 (saved run) | Computed by the script; the labels and expected values are mine. The held-out file's own miss bounds mislead. The saved re-read uses the corrected denominators, reading the file only; its SHA-256 is unchanged (audit F9) |
 | The deliberate failure cases with the current code | `failure_cases.py`, saved run against `3cd00945` with the tuned `proposal.py`: D1–D4 met their saved checks; D5 left to my judgment, which is "not fully met" (`a38cb4d5`, [evidence.md §4](packet/evidence.md#4-human-observation)) | Computed by the script; the expected outcomes and the D5 judgment are mine |
 | Reused code equals its source | `check_reuse.py --strict`: 44 of 44 (saved runs, before and after the preflight fix) | By recomputing each SHA-256 and diff |
-| The README's steps work from a clone | Claude Code's preflight ([§7](packet/evidence.md#7-the-stranger-run-preflight-the-fix-it-led-to-and-the-final-saved-runs)): a partial, sparse clone of my own repository (not GitHub), an empty environment, Python 3.9.6. It found two problems: `wrong_versions.py` cannot run in a sparse clone (the README was wrong) and `check_reuse.py` failed in a partial clone (a bug, fixed). After the fix, every command of the proposed README's quick path and full run ran in that clone: the tests (217, and with the JS2–JS5 folders 217 with nothing skipped), `check_reuse.py` (27 passed, 17 skipped, with the fixed file copied in), the agent, the page (fetched with curl), `wrong_versions.py` (108 of 108 on `3cd00945`), the failure cases and the re-read | Run by Claude Code; not the stranger run ([STRANGER-RUN.md](STRANGER-RUN.md)) |
-| The demo works as scripted | `verification/scripts/demo_rehearsal.py`: DEMO-SCRIPT.md's commands, with headless Chrome 159 submitting the forms in a scratch copy: 18 of 18 expected results, including the approval and the `card_changed` refusal ([§7](packet/evidence.md#7-the-stranger-run-preflight-the-fix-it-led-to-and-the-final-saved-runs)) | Run by Claude Code |
-| No real personal data in the folder | A grep for my e-mail address, home-folder path and user name. The files git commits: 0 matching lines in 161 files (2026-12-19, 10:38 UTC). The whole working folder (§6): 1 line, my home-folder path in the git-ignored raw stream of the review (`review/local-only/`), which is not published | Run by Claude Code; saved with the search terms withheld ([§6](packet/evidence.md#6-saved-re-runs-after-the-audit-corrections), [§7](packet/evidence.md#7-the-stranger-run-preflight-the-fix-it-led-to-and-the-final-saved-runs)) |
-| The documents' links hold | `verification/check_links.py`: every relative link and anchor in the Markdown files git commits here. 26 files, 609 links, 0 broken (saved run, [§7](packet/evidence.md#7-the-stranger-run-preflight-the-fix-it-led-to-and-the-final-saved-runs)). The script checks that each target exists, not what it says; see Not checked, item 13 | Run by Claude Code. It also compared the 18 distinct links to a section with that section's heading: all match |
+| The README's steps work from a clone | Claude Code's preflight ([§7](packet/evidence.md#7-the-stranger-run-preflight-the-fix-it-led-to-and-the-final-saved-runs)): a partial, sparse clone of my own repository (not GitHub), an empty environment, Python 3.9.6. It found two problems: `wrong_versions.py` cannot run in a sparse clone (the README was wrong) and `check_reuse.py` failed in a partial clone (a bug, fixed). After the fix, every command of the proposed README's quick path and full run ran in that clone: the tests (217, and with the JS2–JS5 folders 217 with nothing skipped), `check_reuse.py` (27 passed, 17 skipped, with the fixed file copied in), the agent, the page (fetched with curl), `wrong_versions.py` (108 of 108 on `3cd00945`), the failure cases and the re-read | Run by Claude Code; not the stranger run ([STRANGER-RUN.md](STRANGER-RUN.md)). After the push, my own clean-clone test from GitHub at `a0ceb5c2`: 218 tests, OK (skipped=8); `check_reuse.py` 27 passed, 0 failed, 17 skipped (the skipped checks did not run). Claude Code ran the rest of the quick path and the full run's setup from GitHub ([§8](packet/evidence.md#8-after-the-push-checks-of-the-published-commit)) |
+| The demo works as scripted | `verification/scripts/demo_rehearsal.py`: DEMO-SCRIPT.md's commands, with headless Chrome 159 submitting the forms in a scratch copy: 18 of 18 expected results, including the approval and the `card_changed` refusal ([§7](packet/evidence.md#7-the-stranger-run-preflight-the-fix-it-led-to-and-the-final-saved-runs)); on the pushed commit, 18 of 18 again, and 20 of 20 once the script had its recovery step (`needs_advice` recorded, nothing added; [§8](packet/evidence.md#8-after-the-push-checks-of-the-published-commit)) | Run by Claude Code |
+| No real personal data in the folder | A grep for my e-mail address, home-folder path and user name. The files git commits: 0 matching lines in 161 files (2026-12-19, 10:38 UTC), and in 167 files after the push ([§8](packet/evidence.md#8-after-the-push-checks-of-the-published-commit)). The whole working folder (§6): 1 line, my home-folder path in the git-ignored raw stream of the review (`review/local-only/`), which is not published | Run by Claude Code; saved with the search terms withheld ([§6](packet/evidence.md#6-saved-re-runs-after-the-audit-corrections), [§7](packet/evidence.md#7-the-stranger-run-preflight-the-fix-it-led-to-and-the-final-saved-runs)) |
+| The documents' links hold | `verification/check_links.py`: every relative link and anchor in the Markdown files git commits here. 26 files, 609 links, 0 broken, and 631 after the push ([§8](packet/evidence.md#8-after-the-push-checks-of-the-published-commit)) (saved runs, [§7](packet/evidence.md#7-the-stranger-run-preflight-the-fix-it-led-to-and-the-final-saved-runs)). The script checks that each target exists, not what it says; see Not checked, item 13 | Run by Claude Code. It also compared the 18 distinct links to a section with that section's heading: all match |
 | The network limits hold at run time | `policy.check_request` before every request (agent and liveness); redirects refused; the server on 127.0.0.1 with Host, Origin and token checks | By reading the code with Claude's help, and by the tests (audit F7). The file limits are not checked at run time: see Not checked |
 
 ## Cleared by
@@ -45,8 +45,8 @@ Signed or withheld: ____________ (name, date)
 | The pre-mortem before the trigger | Me | `735ea502`, before the trigger on 2026-12-19 |
 | Audit predictions before the review | Me | `2ca10c63`; the review ran once afterwards, on 2026-12-19 ([audit-note.md](packet/audit-note.md)) |
 | My verdict on each review finding | Me | `fb2105a2` |
-| G8 The sign-off | Me | This file, not yet signed |
-| The stranger run | Not run yet | [STRANGER-RUN.md](STRANGER-RUN.md) |
+| G8 The sign-off | Me | SIGNOFF.md, signed for NARROW use on 2026-12-19 |
+| The stranger run | No independent stranger run. My own clean-clone test from GitHub (2026-12-19, `a0ceb5c2`), which is not one | [STRANGER-RUN.md](STRANGER-RUN.md) |
 
 ## Not checked
 
@@ -61,7 +61,7 @@ Signed or withheld: ____________ (name, date)
 9. **The file limits at run time.** The read and write columns of [CONTRACT.md §11](CONTRACT.md) are not enforced when the code runs: the `Policy` class copied from JS2 is not used. Create-only opens and static tests of the source stand in for it (audit F7).
 10. **Personal names inside posting text** ([data boundary](packet/data-boundary.md)).
 11. **The real-browser form checks of 2026-12-18** (every form, before and after the Referrer-Policy fix, and the refusals from another origin) were one-off runs of a scratch script and were printed, not saved; the scripts are kept as they ran ([verification/scripts/](verification/scripts/)). Only the demo rehearsal of 2026-12-19 (an approval and a `card_changed` refusal in headless Chrome) was saved.
-12. **The stranger run** (when this was drafted). Nobody who did not help build the project has run the README yet. Claude Code's preflight cloned my own repository, not GitHub, on my machine ([STRANGER-RUN.md](STRANGER-RUN.md)). I update this item after the run.
+12. **The stranger run.** Nobody who did not help build the project has run the README. I ran my own clean-clone test from GitHub (the tests and the reuse check only), and Claude Code ran its checks on my machine; neither is a stranger reading the README on another machine ([STRANGER-RUN.md](STRANGER-RUN.md)). I update this item if a stranger runs it.
 13. **Whether every link's target says what the link claims.** `check_links.py` proves only that each target and anchor exists. The 18 distinct links to a section were compared with their headings; the other links were not read one by one against their targets.
 
 ## Not claiming
@@ -81,10 +81,18 @@ What Claude Code did, what I did, and why that part stays mine: [DRIVERS-SEAT.md
 
 Ship, narrow, defer or stop, with my reasons: in the [transfer reflection](packet/transfer-reflection.md#my-decision-ship-narrow-defer-or-stop).
 
-Decision:
+**Decision: NARROW — supervised, offline demonstration and human-reviewed evaluation only.**
+
+I am signing off on this project for its limited educational purpose. I am not approving it for autonomous job recommendations, real-world job-search decisions or use without human supervision.
+
+The technical safeguards performed well in the tested scenarios. All 218 automated tests passed, all 109 planted wrong versions were caught, and the gate refused an approval when the underlying posting changed after the review card was displayed.
+
+However, the evaluation revealed important limitations. The held-out agreement was 21 out of 30, the agent proposed all eight cases in group S1 even though none received a keep label, and seven out of ten held-out authorization rewordings were handled incorrectly. The project also has no live-run validation, no authenticated approver identity and no runtime enforcement of the contract's file-access limits.
+
+These limitations mean I cannot justify broader deployment. I would keep the system restricted to the offline, simulated environment while requiring further validation and improvements before considering real-world use.
 
 ## Signed or withheld
 
-Signed or withheld:
-Signed by:
-Date:
+Signed or withheld: Signed for NARROW use only. Broader deployment is withheld.
+Signed by: Yash Saraf
+Date: 2026-12-19

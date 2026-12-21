@@ -1,0 +1,24 @@
+{
+  "step": {
+    "id": 1,
+    "readme_line": 12,
+    "text": "sudo python app.py",
+    "command": "sudo python app.py",
+    "promised_output": null,
+    "independent": false
+  },
+  "status": "ran",
+  "verdict": {
+    "label": "fail"
+  },
+  "receipt": {
+    "command": "sudo python app.py",
+    "readme_line": 12,
+    "exit_code": 127,
+    "stdout": "",
+    "stderr": "bash: line 3: sudo: command not found\n",
+    "duration_s": 0.05,
+    "timed_out": false,
+    "output_truncated": false
+  }
+}

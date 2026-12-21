@@ -1,8 +1,9 @@
 # T7.3 stranger run: ./demo.sh on the stranger's Mac (macOS 26.3.3, arm64), Dec 18, 2026 (run ID 20261219T041451Z-c860c163, UTC).
 # Human observation + model output. Copied from the stranger's terminal by Tushar and pasted through the claude.ai chat, so whitespace may differ from the terminal.
 # Left out: the earlier `export ANTHROPIC_API_KEY=...` attempt and the `fc` history output (both contained the key).
+# The shell prompt (user name and machine name) was removed on Dec 19, 2026; the commands and their output are unchanged.
 
-harshit@Harshits-MacBook-Pro agent-proving-ground % ./demo.sh
+% ./demo.sh
 
 
 ==> Checking prerequisites
@@ -122,4 +123,4 @@ approve, refuse, or defer? approve
 trace:  traces/20261219T041451Z-c860c163.json
 show:   ./bin/apg show 20261219T041451Z-c860c163
 apg exit code: 0 (0 PASS, 1 FAIL, 2 harness error)
-harshit@Harshits-MacBook-Pro agent-proving-ground %
+%

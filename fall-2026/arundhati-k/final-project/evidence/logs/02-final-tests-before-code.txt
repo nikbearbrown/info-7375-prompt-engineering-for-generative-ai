@@ -1,0 +1,33 @@
+# run by Claude Code, 2026-12-19 15:35 EST: tests/test_final.py BEFORE finalagent/ exists (gate commit 3f3b68b5)
+# 2 pass already: the request budget (JS4 code, exists) and 'the CLI has no way to switch the safeguard off' (true before and after).
+$ python3 -m unittest -v tests.test_final
+  25 ModuleNotFoundError: No module named 'finalagent'
+   1 test_unknown_tool_is_denied (tests.test_final.Policy.test_unknown_tool_is_denied) ... ERROR
+   1 test_unexpected_result_word_is_rejected (tests.test_final.Validation.test_unexpected_result_word_is_rejected) ... ERROR
+   1 test_unchanged_sponsor_result_is_allowed (tests.test_final.ActRechecksSponsor.test_unchanged_sponsor_result_is_allowed) ... ERROR
+   1 test_tool_refuses_a_dataset_path_outside_policy (tests.test_final.Policy.test_tool_refuses_a_dataset_path_outside_policy) ... ERROR
+   1 test_the_cli_has_no_way_to_switch_it_off (tests.test_final.SafeguardSwitch.test_the_cli_has_no_way_to_switch_it_off) ... ok
+   1 test_sponsor_result_is_inside_the_fingerprint (tests.test_final.Fingerprint.test_sponsor_result_is_inside_the_fingerprint) ... ERROR
+   1 test_safeguard_off_turns_candidates_into_a_wrong_auto_match (tests.test_final.SafeguardSwitch.test_safeguard_off_turns_candidates_into_a_wrong_auto_match) ... ERROR
+   1 test_row_without_approvals_is_unknown_with_its_line (tests.test_final.Results.test_row_without_approvals_is_unknown_with_its_line) ... ERROR
+   1 test_results_are_only_the_three_words (tests.test_final.Results.test_results_are_only_the_three_words) ... ERROR
+   1 test_record_found_without_line_is_rejected (tests.test_final.Validation.test_record_found_without_line_is_rejected) ... ERROR
+   1 test_posting_without_employer_is_skipped_with_reason (tests.test_final.Attach.test_posting_without_employer_is_skipped_with_reason) ... ERROR
+   1 test_no_tool_may_send (tests.test_final.Policy.test_no_tool_may_send) ... ERROR
+   1 test_no_row_is_unknown_never_does_not_sponsor (tests.test_final.Results.test_no_row_is_unknown_never_does_not_sponsor) ... ERROR
+   1 test_needs_a_person_with_an_entity_is_rejected (tests.test_final.Validation.test_needs_a_person_with_an_entity_is_rejected) ... ERROR
+   1 test_needs_a_person_postings_are_held_not_approvable (tests.test_final.Attach.test_needs_a_person_postings_are_held_not_approvable) ... ERROR
+   1 test_fourth_board_request_is_refused (tests.test_final.RequestBudget.test_fourth_board_request_is_refused) ... ok
+   1 test_first_word_candidates_need_a_person (tests.test_final.Results.test_first_word_candidates_need_a_person) ... ERROR
+   1 test_exact_single_row_is_record_found_with_entity_and_line (tests.test_final.Results.test_exact_single_row_is_record_found_with_entity_and_line) ... ERROR
+   1 test_empty_employer_is_not_looked_up (tests.test_final.Results.test_empty_employer_is_not_looked_up) ... ERROR
+   1 test_each_distinct_employer_is_checked_once (tests.test_final.OncePerEmployerAndBudget.test_each_distinct_employer_is_checked_once) ... ERROR
+   1 test_default_budget_is_25 (tests.test_final.OncePerEmployerAndBudget.test_default_budget_is_25) ... ERROR
+   1 test_check_sponsor_may_read_its_dataset (tests.test_final.Policy.test_check_sponsor_may_read_its_dataset) ... ERROR
+   1 test_check_sponsor_may_not_write_or_send (tests.test_final.Policy.test_check_sponsor_may_not_write_or_send) ... ERROR
+   1 test_check_sponsor_may_not_read_other_files (tests.test_final.Policy.test_check_sponsor_may_not_read_other_files) ... ERROR
+   1 test_changed_sponsor_result_blocks_before_any_live_check (tests.test_final.ActRechecksSponsor.test_changed_sponsor_result_blocks_before_any_live_check) ... ERROR
+   1 test_budget_25_marks_the_rest_not_checked (tests.test_final.OncePerEmployerAndBudget.test_budget_25_marks_the_rest_not_checked) ... ERROR
+   1 test_board_employer_names (tests.test_final.Attach.test_board_employer_names) ... ERROR
+   1 Ran 27 tests in 0.092s
+   1 FAILED (errors=25)

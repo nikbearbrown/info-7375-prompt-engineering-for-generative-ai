@@ -1,0 +1,22 @@
+# Controlled failure, step R1 (SEEDED): rebuild of the seeded copy, and the gate's check before any signature
+
+## python -m js5 rebuild 2026-12-20T02-52-00Z --proposal evidence/controlled-failure/R1-seed-input.json --out evidence/controlled-failure/R1-proposal.json   (23:10:23 ET)
+run 2026-12-20T02-52-00Z  fingerprint be2f44fe222c0c1a4354d24aad9c31fdae03fceabba56a405bd67112c4265406  created 2026-12-20T04:10:23+00:00  expires 2026-12-21T04:10:23+00:00
+evaluated 1: propose 1, refuse 0, defer 0, escalate 0
+
+PROPOSE (1)
+  stripe:8144196             AI Engineer                                      | Chicago                            | rules keep claude relevant | live live @ 2026-12-20T02:53:24+00:00
+                             -> both judges agree, live, fields present (reconsidered; deferred in 2026-12-13T11-29-30Z: judges disagree (rules: keep, Claude: not_relevant); handled as defer by Siddi's rule)
+
+RECONSIDERED (1): postings deferred in an earlier run, looked at again
+  stripe:8144196             deferred in 2026-12-13T11-29-30Z: judges disagree (rules: keep, Claude: not_relevant); handled as defer by Siddi's rule
+                               content_sha256: None… -> fe20e4728ee6…
+                               now: propose (rules keep, claude relevant, live live @ 2026-12-20T02:53:24+00:00)
+
+wrote evidence/controlled-failure/R1-proposal.json  (a new proposal: earlier approvals do not carry over)
+
+## python -m js5 check 2026-12-20T02-52-00Z --proposal evidence/controlled-failure/R1-proposal.json   (23:10:38)
+NO VALID APPROVAL: no approval record names this run
+exit 1
+
+Real approval log lines after R1 was built: 1 (Siddi's signed refusal only). Seeded register: not created yet.

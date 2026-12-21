@@ -1,0 +1,12 @@
+{
+  "proposal_id": "pr-0001",
+  "diagnosis": "The worker service is experiencing transient failures, causing jobs to retry.",
+  "action": {
+    "name": "restart_worker",
+    "target": "worker",
+    "params": {}
+  },
+  "claims": [
+    "cl-001"
+  ]
+}

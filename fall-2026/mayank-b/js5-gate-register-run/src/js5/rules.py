@@ -66,6 +66,9 @@ def decide(posting: dict, raw_job: dict, ats: str, status: str, cfg: dict) -> di
     p = _prefix(title, sr["non_engineering_title_prefixes"])
     if p:
         return done("skip", "4-not-engineering", f"title starts with {p!r}")
+    w4 = _word(title, sr.get("non_engineering_title_words", []))      # APPROVAL §12 change 4 (2026-12-14)
+    if w4:
+        return done("skip", "4-not-engineering", f"title contains {w4!r}")
     sp = sponsorship(posting.get("text"), cfg["claim_rules"])
     out["sponsorship"] = sp["value"]
     out["sponsorship_spans"] = sorted({m["span"] for m in sp["matches"]})
