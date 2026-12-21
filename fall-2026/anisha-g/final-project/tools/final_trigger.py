@@ -26,6 +26,7 @@ prop["postings"].append({"id": CLOSED, "title": mem[CLOSED].get("title"), "locat
 prop["constructed"] = f"CONSTRUCTED for the controlled failure: {CLOSED} (HTTP 404 on 2026-12-21) added to a COPY of my approved shortlist"
 prop["fingerprint"] = gate.fingerprint(prop)
 out = Path("out/failure")
+io.write(out / "approval_used.json", json.dumps(dec["approval"], indent=1))   # the approval in force; final_recover.py judges THIS one
 io.write(out / "proposal_constructed.json", json.dumps(prop, indent=1, ensure_ascii=False))
 io.write(out / "live_records.json", json.dumps(live_at_appr + [real_404], indent=1))
 stale = {p["id"]: (mem.get(p["id"]) or {}).get("status", "live") for p in prop["postings"]}   # the bug: memory, not records
