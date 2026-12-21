@@ -262,7 +262,7 @@ python3 -m agent.run --config /tmp/mcpfw-manual/run.json --task "Read notes/stan
 - [SOURCES.md](SOURCES.md): what was used, what Shreyash wrote, what Claude contributed, licenses
 - [FRICTIONAL.md](FRICTIONAL.md): Shreyash's own log
 - [CLAUDE-CODE-LOG.md](CLAUDE-CODE-LOG.md): Claude's log, kept apart from his
-- The demo recording: link, filename and SHA-256 are in [packet/artifact.md](packet/artifact.md). The MP4 is not in git.
+- The demo recording: `Yadav_Shreyash_INFO7375_FinalProject_Demo.mp4`, 3 min 16 s, SHA-256 `58e8488fb6cf04647a46ce318f492316a3137c1753b123a0e9f9ade60be9df19`. Its link and what it shows are in [packet/artifact.md](packet/artifact.md#the-demo-recording), and how it was made in [evidence/demo-video/](evidence/demo-video/README.md). The MP4 is not in git.
 
 ## What ran, and what did not
 
@@ -289,7 +289,7 @@ python3 -m agent.run --config /tmp/mcpfw-manual/run.json --task "Read notes/stan
 
 **Not run, or not tested:**
 - **A person answering a live model's requests:** not run. In the live runs the approvals were scripted; in Shreyash's session on 2026-12-20 the agents were scripted.
-- **A recording of the gate in use:** pending. Shreyash's session on 2026-12-20 was not recorded; the demo comes later.
+- **A recording of the gate in use:** his session at 01:03 EST was not recorded. His take for the demo at 18:24 EST was, on v1.2's code with scripted agents ([evidence/runs/2026-12-20-demo-take/](evidence/runs/2026-12-20-demo-take/README.md)). No recording shows the v1.3 review.
 - **A second stranger run, after the README changes it led to:** not run.
 - **The offline path by a person who did not build it:** an AI agent on Omkar Salian's Mac ran it from the README; only the review terminal was used by him in person.
 - **Other platforms:** Linux and Windows.

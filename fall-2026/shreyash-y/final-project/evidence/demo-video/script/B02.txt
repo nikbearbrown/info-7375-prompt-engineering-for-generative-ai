@@ -1,0 +1,3 @@
+Where the parts live  (about 28 s)
+
+Here is where the agentic parts live. The loop is in agent/loop.py. It observes, decides, acts, records and stops, with eight exits and a budget of thirty calls and ten minutes. The tools and the permission policy are enforced in code, in mcpfw/proxy.py and engine.py. The state is the tool approvals, the requests and a hash-chained audit log. A task only counts as done when a check in code passes, not when the model says so. And the human gate is the review terminal, in mcpfw/cli.py.

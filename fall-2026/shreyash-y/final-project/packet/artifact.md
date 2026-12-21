@@ -36,13 +36,15 @@ The recording shows the system running, and where its loop, its tools and its hu
 
 | | |
 |---|---|
-| Link | **pending** |
-| Filename | **pending** |
-| SHA-256 | **pending** (computed with `shasum -a 256 FILE`) |
-| Length | **pending** |
-| What it shows | **pending** |
+| Link | **pending**: Shreyash uploads the video, unlisted, and the link goes here |
+| Filename | `Yadav_Shreyash_INFO7375_FinalProject_Demo.mp4` |
+| SHA-256 | `58e8488fb6cf04647a46ce318f492316a3137c1753b123a0e9f9ade60be9df19` (computed with `shasum -a 256 FILE`) |
+| Length | 3 min 16 s (196.4 s); 1920x1080, 30 fps |
+| What it shows | The firewall between the agent and the four fake servers, with the review terminal as the human gate; where the loop (`agent/loop.py`), the tools and policy (`mcpfw/proxy.py`, `mcpfw/engine.py`), the state, the stop condition and the gate (`mcpfw/cli.py`) live; then Shreyash's real take at the review terminal on 2026-12-20 at 18:24 EST (v1.2's code, scripted agents, his own key presses): five tools approved, a send deferred, then approved once, the same send denied when reused, a send to `x@evil.example` refused, a read of `secrets/.env` stopped with no question, and one message in the outbox; then the results and his decision, stop for real-world use. Narrated in his own voice. Records: [../evidence/runs/2026-12-20-demo-take/](../evidence/runs/2026-12-20-demo-take/README.md); how it was made: [../evidence/demo-video/](../evidence/demo-video/README.md). |
 
 ### A plan for the recording (Claude Code's suggestion, updated 2026-12-20)
+
+*Carried out differently:* the video combines his 18:24 take with his recorded narration and four animated scenes, built with Brutalist, which the TA allowed ([../evidence/demo-video/](../evidence/demo-video/README.md)).
 
 The recording and its narration are Shreyash's. This plan uses the one-command demo, [../examples/gate-demo.sh](../examples/gate-demo.sh): it opens the review terminal on the left and three scripted agents on the right, side by side, and he types every answer. **The agents are scripted, not a model**, and the narration should say so. Claim 12's evidence already comes from his unrecorded session of 2026-12-20 ([evidence.md, E14](evidence.md#e14-shreyashs-session-at-the-review-terminal-fixture-output-human-observation)); a recorded session would add to it. Once the recording exists, this plan is replaced by what it actually shows, with times.
 

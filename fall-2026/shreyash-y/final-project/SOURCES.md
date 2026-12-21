@@ -58,6 +58,12 @@ The full account is in [packet/audit-note.md](packet/audit-note.md#the-controlle
 - **The live model in the agent loop:** Claude Haiku through `claude -p --model haiku`. The replies report `claude-haiku-5-5`. Every raw reply is saved under `evidence/runs/*/model/`.
 - **The code review:** a fresh Claude Code subagent on `claude-sonnet-5-5`, on 2026-12-19 from 21:39 to 21:45 EST, given a copy of the code, tests, policy and contract only. Its whole reply is in [evidence/review/2026-12-19-reviewer-reply.md](evidence/review/2026-12-19-reviewer-reply.md), and its 13 findings are judged by Shreyash in [packet/audit-note.md](packet/audit-note.md#the-reviewers-findings).
 
+## The demo video
+
+- **Shreyash:** the screen recording, his own take at 18:24 EST on 2026-12-20 with his own key presses, and the narration, in his own voice, recorded in Voice Memos.
+- **Claude Code:** the narration scripts he read from, which he could change as he liked; the four animated scenes (`scenes.py`); the crops, zooms and captions (`build_footage.py`); and the assembly (`assemble.py`). Copies are in [evidence/demo-video/](evidence/demo-video/README.md).
+- **Tools:** Brutalist's compiler and checks, from the instructor's public repository `nikbearbrown/brutalist.art` (commit `6a8380a`), used with the TA's OK; that repository has no license file, and nothing from it is copied into this folder. Manim Community Edition 0.20.1 (MIT License) and ffmpeg (LGPL/GPL), run on this Mac, not bundled.
+
 ## Licenses
 
 - **The course repository:** the MIT License ([LICENSE](https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai/blob/main/LICENSE) at the repository root). This folder is under the same license.
