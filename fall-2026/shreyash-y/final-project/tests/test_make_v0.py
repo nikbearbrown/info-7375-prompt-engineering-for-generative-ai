@@ -27,6 +27,12 @@ class MakeV0(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             folder = os.path.join(tmp, "v0")
             done = self.run_script(folder)
+            if done.returncode == 2 and "git archive" in done.stderr and "failed" in done.stderr:
+                # A blobless or sparse clone holds the commit but not v0's files, which git fetches
+                # on demand over the network. Without the network there is nothing to test here.
+                # (Added 2026-12-20: before, this test failed in such a clone instead of skipping.)
+                self.skipTest("git could not read v0's files (a sparse clone without the network?): "
+                              + done.stderr.strip().splitlines()[-1][:200])
             self.assertEqual(done.returncode, 0, done.stderr)
             self.assertIn("evals/approver.py only", done.stdout)
             with open(os.path.join(folder, "mcpfw", "gate.py"), encoding="utf-8") as f:

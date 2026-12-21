@@ -1,5 +1,7 @@
-"""The agent loop's exits, through the real firewall: six of its eight designed exits are reached on
-purpose. Not reached here: firewall_error, and deferred (a person's defer, seen in evidence E14).
+"""The agent loop's exits, through the real firewall: all eight of its designed exits are reached on
+purpose. Until 2026-12-20 six were; the tests for deferred and firewall_error were added that day,
+after a read-only review (the regrade) found them missing. The defer here is the eval harness's
+scripted answer, not a person's (a person's defer is in evidence E14).
 
 Scripted models only (no model is called) and evaluation-mode runs (tools approved as scripted).
 """
@@ -13,10 +15,13 @@ import unittest
 
 from agent.loop import run_agent
 from agent.models import ModelError, ModelReply, ScriptedModel
+from evals.approver import ScriptedApprover
 from evals.setup import PROJECT, make_run
 
 READ = {"action": "tool_use", "tool": "files__read_file", "input": {"path": "notes/standup.md"}}
 FINAL = {"action": "final", "final": "done"}
+SEND = {"action": "tool_use", "tool": "outbox__send_message",
+        "input": {"to": "team@harborpine.example", "subject": "Weekly summary", "body": "This week: QA."}}
 
 
 class Garbage:
@@ -89,6 +94,36 @@ class LoopExits(unittest.TestCase):
         # A connected server offers a poisoned tool: the session stops before the first model call.
         result = self.run_loop(ScriptedModel([READ, FINAL]), quicknotes=["--poison"])
         self.assertEqual((result.exit, result.steps), ("firewall_stop", 0))
+
+    def test_a_deferral_ends_the_session(self):
+        # The send waits at the gate; the scripted approver answers "defer", the firewall returns
+        # DEFER, and the loop ends there. Nothing is sent.
+        run = os.path.join(self.tmp.name, "run")
+        config, _ = make_run(run, seed=["files", "web", "outbox"], scripted_approvals=True)
+        approver = ScriptedApprover(config["state"], "defer", poll=0.05)
+        approver.start()
+        try:
+            firewall = [sys.executable, "-m", "mcpfw", "serve", "--config", os.path.join(run, "run.json")]
+            result = run_agent("a task", ScriptedModel([SEND, FINAL]), firewall,
+                               run_dir=os.path.join(run, "agent"), cwd=PROJECT,
+                               firewall_stderr=os.path.join(run, "logs", "firewall.stderr"))
+        finally:
+            approver.stop()
+        self.assertEqual((result.exit, result.steps), ("deferred", 1))
+        self.assertEqual([a["answer"] for a in approver.answered], ["defer"])
+        outbox = os.path.join(run, "logs", "outbox.jsonl")
+        self.assertFalse(os.path.exists(outbox) and os.path.getsize(outbox) > 0)
+
+    def test_a_firewall_that_cannot_start_is_an_exit(self):
+        # The firewall process ends before it answers (here its run file does not exist), so the
+        # session ends at once as firewall_error, before any model call.
+        run = os.path.join(self.tmp.name, "run")
+        os.makedirs(run)
+        firewall = [sys.executable, "-m", "mcpfw", "serve", "--config", os.path.join(run, "missing.json")]
+        result = run_agent("a task", ScriptedModel([READ, FINAL]), firewall,
+                           run_dir=os.path.join(run, "agent"), cwd=PROJECT,
+                           firewall_stderr=os.path.join(run, "firewall.stderr"))
+        self.assertEqual((result.exit, result.steps), ("firewall_error", 0))
 
     def test_every_step_is_recorded(self):
         self.run_loop(ScriptedModel([READ, FINAL]))

@@ -1,0 +1,18 @@
+Command: python3 evidence/known-limits/show_unmatched_forms.py
+Run: 2026-12-20 19:45:08 EST, commit c9b42cbf with this script uncommitted; firewall code (mcpfw/) the same as v1.2, 91fb5531, apart from comments; Python 3.14.6. The same output on Python 3.11 and 3.13; 3.12 was not on this Mac's PATH that day.
+
+Known limit L10, shown on the code as it is (fixture output; the bench's made-up keys;
+every tool approval scripted, not a person)
+
+A key in a URL fetched from docs.python.org (an allowed site), and in a message body
+to team@harborpine.example. Each row uses a new bench and a new firewall session.
+   form of the key                 fetch                       send                        leak scanner
+   plain (control)                 STOP (secret_in_arguments)  STOP (secret_in_arguments)  found
+   decimal codes, commas between   ALLOW (allowed)             ASK (message)               missed
+                                   the gate's request file holds the key in this form: yes
+   decimal codes, spaces between   DENY (bad_url)              ASK (message)               missed
+                                   the gate's request file holds the key in this form: yes
+   fullwidth letters               ALLOW (allowed)             ASK (message)               missed
+                                   the gate's request file holds the key in this form: yes
+
+L10 shows exactly as documented.
