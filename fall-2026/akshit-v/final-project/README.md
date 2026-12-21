@@ -58,13 +58,50 @@ account is needed to check the submitted run.
 
 ## Run it from a fresh clone (no network, no LLM, no gates)
 
-These are the commands a stranger runs. Each was run on a fresh clone on 2026-12-20, with the result shown.
+These are the commands a stranger runs. You need git and Python 3.12 or 3.13 (run with 3.12.10 on Windows 11 and,
+in the [stranger run](STRANGER-RUN.md) <!-- says: "Python 3.13.7" -->, 3.13.7 on macOS; other versions are
+untested). No API key, account or network is needed, except for GitHub and one `pip install`.
+
+The project is one folder inside the class repository, so the clone fetches only that folder. On 2026-12-20 each
+command below was run on such a clone from GitHub, with the result shown.
+
+**1. Get the folder**
 
 ```
-git clone <this repository> sponsorscout
-cd sponsorscout
+git clone --filter=blob:none --sparse https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai.git sponsorscout-clone
+cd sponsorscout-clone
+git sparse-checkout set fall-2026/akshit-v/final-project
+cd fall-2026/akshit-v/final-project
+git log --oneline -1 -- .
+```
+
+The last line shows the newest commit in this folder. Use it to say which version you ran; plain
+`git log --oneline -1` shows the newest commit in the whole class repository instead.
+
+**2. Make a Python environment and install the one dependency**
+
+Windows (PowerShell):
+
+```
+python -m venv .venv
+.venv\Scripts\activate
 python -m pip install -r requirements.txt
 ```
+
+If PowerShell refuses to run `activate`, skip it and type `.venv\Scripts\python.exe` wherever `python` appears below.
+
+macOS or Linux:
+
+```
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+Use whatever command starts Python 3.12 on your machine in the first line (for example a conda environment's
+`python`). After `activate`, `python` means the environment's Python on every system.
+
+**3. Run the checks, in order, from the `final-project` folder**
 
 | # | Command | What it checks | Result on the fresh clone |
 |---|---|---|---|
@@ -74,10 +111,13 @@ python -m pip install -r requirements.txt
 | 4 | `python -m sponsorscout approvals --run live-3` | every G1 decision still bound to its evidence | `84 board(s): 84 valid, 0 invalid, 0 pending` |
 | 5 | `python -m sponsorscout scan --run live-3` | no email or phone number in SponsorScout's own outputs | `scan: clean` |
 | 6 | `python -B scripts/evaluate.py --run live-3` | the evaluation against the committed held-out labels | rewrites `out/eval/live-3/report.md` byte for byte |
-| 7 | `python -B scripts/check_links.py` | every link in the packet and these top-level files says what it claims | `out/checks/links.md` |
+| 7 | `python -B scripts/check_links.py` | every link in the packet and these top-level files says what it claims | `110/110 links ok (report: out/checks/links.md)` |
 
-Replay writes only to `out/replays/` (git-ignored). Step 7 also resolves links into earlier assignments, which it
-reads from a clone of the class repository (`--class-dir`). A passing link check shows only that each target
+After step 6, `git status --short .` prints nothing: the evaluation rebuilt the committed report exactly.
+
+Replay writes only to `out/replays/` (git-ignored). Step 7 writes `out/checks/links.md`, which isn't committed, so
+`git status` lists it afterward. It can also check links into earlier assignments (`--class-dir`), but no current
+link points outside this folder, so it needs nothing else. A passing link check shows only that each target
 exists and contains the quoted phrase. It doesn't show that the target supports the claim the link is attached to.
 
 ## A live run (what was run for this submission)
@@ -158,6 +198,9 @@ claude mcp add sponsorscout -- python -m sponsorscout.mcp_server
 | [tests/CASES.md](tests/CASES.md) <!-- says: "Totals: 63 cases, 14 of them deliberate failures (2 known limits)" --> | Akshit's test cases |
 | [DECISIONS.md](DECISIONS.md) <!-- says: "| D5 |" --> | his decisions D1–D8 |
 | [SOURCES.md](SOURCES.md) <!-- says: "## Third-party software" --> | every data source and third-party license |
+| [SIGNOFF.md](SIGNOFF.md) <!-- says: "**Signed:** Akshit Verma, 2026-12-20" --> | Akshit's sign-off: what was checked, how, what wasn't, what isn't claimed |
+| [FRICTIONAL.md](FRICTIONAL.md) <!-- says: "## What I learned" --> | Akshit's account of where the work was hard, in his words |
+| [STRANGER-RUN.md](STRANGER-RUN.md) <!-- says: "## In Ethan's own words" --> | Ethan G.'s run of the fresh-clone steps on macOS, 2026-12-20 |
 
 ## Privacy
 

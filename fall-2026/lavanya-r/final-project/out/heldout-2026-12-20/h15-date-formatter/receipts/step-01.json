@@ -1,0 +1,36 @@
+{
+  "step": {
+    "id": 1,
+    "readme_line": 12,
+    "text": "python dates.py 2026-01-05",
+    "command": "python dates.py 2026-01-05",
+    "promised_output": "Monday, 5 January 2026",
+    "independent": false
+  },
+  "status": "ran",
+  "verdict": {
+    "label": "pass",
+    "reason": "exit code 0, promised output present or none promised, no warning signal",
+    "evidence": {
+      "readme_line": 12,
+      "command": "python dates.py 2026-01-05",
+      "exit_code": 0,
+      "timed_out": false
+    },
+    "ran": true,
+    "claude_original": null,
+    "override_signal": null
+  },
+  "receipt": {
+    "command": "python dates.py 2026-01-05",
+    "readme_line": 12,
+    "exit_code": 0,
+    "stdout": "Monday, 5 January 2026\n",
+    "stderr": "",
+    "duration_s": 0.06,
+    "timed_out": false,
+    "output_truncated": false
+  },
+  "claude_attempts": [],
+  "files_when_failed": null
+}

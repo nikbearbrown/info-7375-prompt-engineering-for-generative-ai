@@ -1,0 +1,16 @@
+.............................................................................
+----------------------------------------------------------------------
+Ran 77 tests in 17.523s
+
+OK
+
+--- pip output with the index down (for the signal lists) ---
+Looking in indexes: http://pypi.local:8080/simple/
+WARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPConnection object at 0xffffadace550>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/greetlib/
+WARNING: Retrying (Retry(total=3, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPConnection object at 0xffffadacf290>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/greetlib/
+WARNING: Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPConnection object at 0xffffadacfed0>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/greetlib/
+WARNING: Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPConnection object at 0xffffadae8bd0>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/greetlib/
+WARNING: Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPConnection object at 0xffffadae9950>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/greetlib/
+ERROR: Could not find a version that satisfies the requirement greetlib (from versions: none)
+ERROR: No matching distribution found for greetlib
+

@@ -1,0 +1,6 @@
+# captured 2026-12-20 17:09:41 EST from final-project/ at commit f65a66f9: grep -n of agent/policy.py
+67:    def check_fetch(self, method, url):
+69:            return refuse("method %s: GET only" % method, url)
+75:            return refuse("scheme %r: HTTPS only" % parts.scheme, url)
+98:    def check_write(self, path, kind="new", board=None, drops_ids=False):
+109:            return refuse("writes go inside jobs/ only", self.show(path))

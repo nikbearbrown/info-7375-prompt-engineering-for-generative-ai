@@ -1,0 +1,5 @@
+{"event": "observe", "t": 0.18, "step": 1, "readme_line": 12, "command": "python calculate.py 2 3"}
+{"event": "act", "t": 0.18, "step": 1, "command": "python calculate.py 2 3", "timeout_s": 300}
+{"event": "decide", "t": 4.11, "step": 1, "label": "blocked", "reason": "Claude judged the cause outside the README or uncertain", "claude_calls": 1}
+{"event": "record", "t": 4.11, "step": 1, "label": "blocked"}
+{"event": "stop", "t": 4.17, "reason": "all steps done", "claude_calls": 2}
