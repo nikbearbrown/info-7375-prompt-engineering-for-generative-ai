@@ -45,7 +45,7 @@
 
 ### Signed or withheld
 
-**WITHHELD.** I have not completed my review of the final submission packet. The final signed commit has not been created.
+**SIGNED.** Saloni Mathure, 2026-12-20, 21:00 EST. I reviewed the submission at commit `a3dc14b0275207836a61251b2ae7e94e17604aa4` on branch `saloni-m/final-project`. The signing commit that follows it changes only this paragraph. I sign because the packet states what I checked, what I did not check and what I am not claiming, and I accept responsibility for the decisions recorded under my name within those limits.
 
 ## 3. The driver's seat
 
