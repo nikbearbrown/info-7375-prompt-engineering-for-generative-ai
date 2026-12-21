@@ -1,0 +1,41 @@
+{
+  "trace_id": "34fe9f8435905b85",
+  "spans": [
+    {
+      "span_id": "cd25dbb6",
+      "parent_id": null,
+      "name": "GET /api/v1/cart",
+      "start": "2026-12-08T10:28:59Z",
+      "duration_ms": 3416,
+      "attrs": {
+        "service": "api",
+        "http.route": "/api/v1/cart"
+      }
+    },
+    {
+      "span_id": "50514dff",
+      "parent_id": "cd25dbb6",
+      "name": "cache.get",
+      "start": "2026-12-08T10:28:59Z",
+      "duration_ms": 2,
+      "attrs": {
+        "service": "api",
+        "cache.key": "profile:40118",
+        "cache.hit": true
+      }
+    },
+    {
+      "span_id": "847d4cef",
+      "parent_id": "cd25dbb6",
+      "name": "jvm.gc.pause",
+      "start": "2026-12-08T10:28:59Z",
+      "duration_ms": 3412,
+      "attrs": {
+        "service": "api",
+        "gc.pause_ms": 3412,
+        "gc.name": "G1 Full GC",
+        "gc.cause": "Allocation Failure"
+      }
+    }
+  ]
+}

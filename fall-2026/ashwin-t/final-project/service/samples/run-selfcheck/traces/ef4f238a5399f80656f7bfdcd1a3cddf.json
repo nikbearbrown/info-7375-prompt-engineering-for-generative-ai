@@ -1,0 +1,43 @@
+{
+  "trace_id": "ef4f238a5399f80656f7bfdcd1a3cddf",
+  "spans": [
+    {
+      "span_id": "3a4db68f2a6a98d2",
+      "parent_id": "45bb573483784d10",
+      "name": "db.price.write",
+      "start": "2026-12-14T16:59:00Z",
+      "duration_ms": 14,
+      "attrs": {
+        "new": "24.99",
+        "old": "19.99",
+        "service": "worker",
+        "sku": "sku-884"
+      }
+    },
+    {
+      "span_id": "cbeaba50740cd577",
+      "parent_id": "45bb573483784d10",
+      "name": "cache.invalidate",
+      "start": "2026-12-14T16:59:00Z",
+      "duration_ms": 0,
+      "attrs": {
+        "evicted": false,
+        "key": "price:sku-884",
+        "service": "worker"
+      }
+    },
+    {
+      "span_id": "45bb573483784d10",
+      "parent_id": null,
+      "name": "worker.price.update",
+      "start": "2026-12-14T16:59:00Z",
+      "duration_ms": 23,
+      "attrs": {
+        "new": "24.99",
+        "queue_depth": 0,
+        "service": "worker",
+        "sku": "sku-884"
+      }
+    }
+  ]
+}

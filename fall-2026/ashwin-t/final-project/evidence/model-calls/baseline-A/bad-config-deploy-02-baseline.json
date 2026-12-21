@@ -1,0 +1,173 @@
+{
+  "run_id": "bad-config-deploy-02-baseline",
+  "scenario_id": "bad-config-deploy-02",
+  "arm": "baseline",
+  "freeze": {
+    "freeze_id": null,
+    "fingerprint": "2df4088406a8bb5d67ee1257ec4af2aea7052f743291f3cba7fb8c4df57cffa3",
+    "rubric_version": "rubric-v1",
+    "harness_version": "harness-v1",
+    "files": [
+      {
+        "path": "eval/RUBRIC.md",
+        "sha256": "3af44185746a2f8651e40af231d99e700f9a9a512d2edaa1f9842ed35f77b085"
+      },
+      {
+        "path": "eval/harness.py",
+        "sha256": "28a574867dc9192d57f6d8045973b6280f953870279187903b76a778634c539b"
+      },
+      {
+        "path": "eval/baseline.py",
+        "sha256": "5b794cf04b266239f6cdac5250c3a1cd6a95eaaee400625ba02070b723659455"
+      }
+    ],
+    "files_missing": [],
+    "note": "fingerprint is sha256 over the rubric, the harness and the baseline. If it differs between two result files, they were not produced by the same evaluation and their numbers are not comparable."
+  },
+  "prompt_version": "baseline-prompt-v1",
+  "prompt_sha256": "1bd385981f47dd2acecb01f849a3f88b5d3c1194abe2ea5aa6102f3202bfdb4f",
+  "experiment": "A",
+  "warm_up": null,
+  "calls": [
+    {
+      "call_record_version": "1",
+      "started_at": "2026-12-18T00:56:32Z",
+      "adapter_requested": "ollama",
+      "adapter_served": "ollama",
+      "strict": true,
+      "prompt_sha256": "1bd385981f47dd2acecb01f849a3f88b5d3c1194abe2ea5aa6102f3202bfdb4f",
+      "prompt_chars": 200055,
+      "parameters_requested": {
+        "max_tokens": 1024,
+        "model": null,
+        "temperature": null,
+        "seed": null,
+        "context_length": 8192
+      },
+      "parameters_sent": {
+        "max_tokens": 1024,
+        "ollama_options": {
+          "num_ctx": 8192
+        },
+        "strict": true
+      },
+      "parameters_requested_but_not_applied": {},
+      "parameters_effective": {
+        "temperature": 0.0,
+        "seed": 0,
+        "num_ctx": 8192,
+        "num_predict": 1024
+      },
+      "provider_request": {
+        "url": "http://localhost:11434/api/generate",
+        "model": "qwen2.5:7b",
+        "stream": false
+      },
+      "provider_runtime_seconds": 24.273,
+      "context": {
+        "prompt_chars_measured": 200055,
+        "input_tokens_measured": 4098,
+        "input_tokens_measured_source": "provider prompt_eval_count",
+        "context_window_configured": 8192,
+        "context_ceiling_tokens": 7168,
+        "prompt_tokens_derived": 88519,
+        "derivation_basis": "prompt_chars / 2.26 chars-per-token, a density MEASURED on real evidence for qwen2.5:7b under the Ollama build on the project machine, 2026-12-16 (C-007). Derived, not measured directly, and specific to that setup.",
+        "fraction_of_bundle_read_derived": 0.046,
+        "truncation_suspected": true,
+        "note": "the provider MEASURED 4098 input tokens against a DERIVED ~88519 in the prompt, so about 5% of the prompt reached the model. The shortfall is measured; the prompt's token total is derived from a measured density. A prompt is read in full below the ceiling of num_ctx/2 and truncated above it (C-007, corrected). See C-007 for what the full-bundle comparison does and does not measure."
+      },
+      "timing": {
+        "wall_seconds": 24.277494,
+        "wall_seconds_source": "measured by this harness around the call",
+        "generation_seconds": 3.211072,
+        "provider_total_seconds": 24.162788,
+        "load_and_prompt_eval_seconds": 20.951716,
+        "load_seconds": null,
+        "note": "generation_seconds is the provider's eval_duration. load_and_prompt_eval_seconds is everything else the provider counted: model load AND prompt evaluation together, which this adapter does not separate. load_seconds is null for that reason \u2014 it is not zero, it is unknown."
+      },
+      "model_name": "qwen2.5:7b",
+      "model_version": "qwen2.5:7b",
+      "raw_response_text": "{\n  \"evidence\": \"2026-11-27T10:08:05Z info worker msg job completed fields job.kind invoice.render job.id job-920459 duration_ms 208\",\n  \"truncated\": 8955\n}",
+      "runtime_seconds": 24.277494,
+      "tool_calls": [],
+      "tokens": {
+        "input": 4098,
+        "output": 67,
+        "total": null
+      },
+      "live_calls_reported": 1,
+      "retries": [],
+      "failure": null,
+      "telemetry": {
+        "prompt_chars": 200055,
+        "prompt_char_budget": 12185,
+        "prompt_tokens": 4098,
+        "input_token_ceiling": 7168,
+        "truncated": true,
+        "completion_tokens": 67,
+        "latency_s": 24.277494,
+        "load_duration_s": 0.024777,
+        "prompt_eval_duration_s": 20.775,
+        "eval_duration_s": 3.211072,
+        "total_duration_s": 24.162788,
+        "served_by": "ollama",
+        "call_deadline_s": null,
+        "evidence_total": 985,
+        "evidence_included_full": 947,
+        "evidence_included_ref": 0,
+        "evidence_omitted": 38,
+        "evidence_omitted_ids": [
+          "logs/logs/worker.log:365",
+          "logs/logs/worker.log:366",
+          "logs/logs/worker.log:367",
+          "logs/logs/worker.log:368",
+          "logs/logs/worker.log:369",
+          "logs/logs/worker.log:370",
+          "logs/logs/worker.log:371",
+          "logs/logs/worker.log:372",
+          "logs/logs/worker.log:373",
+          "logs/logs/worker.log:374",
+          "logs/logs/worker.log:375",
+          "logs/logs/worker.log:376",
+          "logs/logs/worker.log:377",
+          "logs/logs/worker.log:378",
+          "logs/logs/worker.log:379",
+          "logs/logs/worker.log:380",
+          "logs/logs/worker.log:381",
+          "logs/logs/worker.log:382",
+          "logs/logs/worker.log:383",
+          "logs/logs/worker.log:384",
+          "logs/logs/worker.log:385",
+          "logs/logs/worker.log:386",
+          "logs/logs/worker.log:387",
+          "logs/logs/worker.log:388",
+          "logs/logs/worker.log:389",
+          "logs/logs/worker.log:390",
+          "logs/logs/worker.log:391",
+          "logs/logs/worker.log:392",
+          "logs/logs/worker.log:393",
+          "logs/logs/worker.log:394",
+          "logs/logs/worker.log:395",
+          "logs/logs/worker.log:396",
+          "logs/logs/worker.log:397",
+          "logs/logs/worker.log:398",
+          "logs/logs/worker.log:399",
+          "traces/traces/2dae760d8e20e74e.json",
+          "traces/traces/395f8cde85f4a463.json",
+          "deploys/deploys/deploys.json"
+        ],
+        "evidence_duplicates_dropped": [],
+        "model_error": null
+      },
+      "ended_at": "2026-12-18T00:56:56Z",
+      "tokens_raw": {
+        "prompt_tokens": 4098,
+        "completion_tokens": 67,
+        "load_duration_ns": 24777167,
+        "prompt_eval_duration_ns": 20775000000,
+        "eval_duration_ns": 3211072000,
+        "total_duration_ns": 24162788084
+      }
+    }
+  ]
+}

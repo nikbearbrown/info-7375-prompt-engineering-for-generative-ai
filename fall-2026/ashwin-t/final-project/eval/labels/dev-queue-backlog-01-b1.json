@@ -1,0 +1,43 @@
+{
+  "label_file_version": "1",
+  "run_id": "dev-queue-backlog-01-b1",
+  "scenario_id": "queue-backlog-01",
+  "arm": "agent",
+  "rubric_version": "rubric-v1",
+  "scored_by": "Ashwin",
+  "scored_at": "2026-12-18T19:28:44Z",
+  "_how_to": [
+    "Read eval/RUBRIC.md first. Score claim support with the true cause HIDDEN (R2).",
+    "support_label is one of: supported, partial, unsupported, unscorable.",
+    "rule_applied is the rubric rule you used, e.g. 'R4'.",
+    "note: quote the exact phrase from the cited bytes you relied on, or name what was missing.",
+    "Leave a claim null if you have not scored it; the harness reports it as unscored.",
+    "Only AFTER every claim is labelled, do Appendix A: open faults/catalogue.json, read",
+    "true_cause, and set diagnosis_verdict to 'correct' or 'incorrect'.",
+    "Leave diagnosis_verdict null for abstentions and for answerable:false scenarios -",
+    "the harness decides those in code."
+  ],
+  "claims": [
+    {
+      "claim_id": "cl-001",
+      "claim_text": "The timing of the 401 errors and validation failures aligns with the second deploy event.",
+      "cited_evidence": [
+        {
+          "evidence_id": "ev-0052",
+          "kind": "deploy_event",
+          "locator": {
+            "deploy_id": "dp-0002"
+          },
+          "content": "{\"change\":\"log format tidy-up\",\"deploy_id\":\"dp-0002\",\"service\":\"worker\",\"ts\":\"2026-12-02T14:02:30Z\",\"version\":\"2.2.1\"}"
+        }
+      ],
+      "support_label": "unsupported",
+      "rule_applied": "R5",
+      "note": "Only the deployment timestamp is cited. No timestamps for the 401 errors or validation failures are provided to establish alignment."
+    }
+  ],
+  "diagnosis_text": "a misconfiguration or issue introduced during the second deploy event",
+  "diagnosis_verdict": "incorrect",
+  "diagnosis_note": "The diagnosis is too vague and misses the deserialization failure and repeated processing of the same record due to the missing dead-letter queue.",
+  "abstained_override": null
+}

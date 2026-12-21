@@ -1,0 +1,119 @@
+test_exit_zero_is_pass_even_with_warning_or_missing_promise (tests.test_baseline.Baseline.test_exit_zero_is_pass_even_with_warning_or_missing_promise) ... ok
+test_no_claude_is_called (tests.test_baseline.Baseline.test_no_claude_is_called) ... ok
+test_placeholder_is_run_not_preflighted (tests.test_baseline.Baseline.test_placeholder_is_run_not_preflighted) ... ok
+test_prose_steps_are_invisible_to_it (tests.test_baseline.Baseline.test_prose_steps_are_invisible_to_it) ... ok
+test_rows_keep_receipts (tests.test_baseline.Baseline.test_rows_keep_receipts) ... ok
+test_runs_code_block_commands_in_order_and_flags_first_failure (tests.test_baseline.Baseline.test_runs_code_block_commands_in_order_and_flags_first_failure) ... ok
+test_batch_rule_changed_fixture_needs_fresh_approval (tests.test_batch_gate.FreshApprovalOnChange.test_batch_rule_changed_fixture_needs_fresh_approval) ... ok
+test_fixture_not_on_screen_is_not_approved (tests.test_batch_gate.FreshApprovalOnChange.test_fixture_not_on_screen_is_not_approved) ... ok
+test_interpretation_unchanged_fixtures_stay_approved (tests.test_batch_gate.FreshApprovalOnChange.test_interpretation_unchanged_fixtures_stay_approved) ... ok
+test_batch_rule_each_fixture_runs_once_per_approval (tests.test_batch_gate.OneRunPerFixture.test_batch_rule_each_fixture_runs_once_per_approval) ... ok
+test_refuse_and_defer_run_nothing (tests.test_batch_gate.OneRunPerFixture.test_refuse_and_defer_run_nothing) ... ok
+test_single_fixture_fingerprint_unchanged_by_batching (tests.test_batch_gate.OneRunPerFixture.test_single_fixture_fingerprint_unchanged_by_batching) ... ok
+test_unknown_environment_is_rejected (tests.test_batch_gate.OneRunPerFixture.test_unknown_environment_is_rejected) ... ok
+test_batch_rule_environment_is_part_of_what_was_approved (tests.test_batch_gate.OneScreenOneApproval.test_batch_rule_environment_is_part_of_what_was_approved) ... ok
+test_batch_rule_fingerprint_covers_every_fixture (tests.test_batch_gate.OneScreenOneApproval.test_batch_rule_fingerprint_covers_every_fixture) ... ok
+test_batch_rule_one_approval_covers_all_fixtures (tests.test_batch_gate.OneScreenOneApproval.test_batch_rule_one_approval_covers_all_fixtures) ... ok
+test_batch_rule_screen_shows_every_fixture_and_one_code (tests.test_batch_gate.OneScreenOneApproval.test_batch_rule_screen_shows_every_fixture_and_one_code) ... ok
+test_batch_rule_typed_code_must_match_screen (tests.test_batch_gate.OneScreenOneApproval.test_batch_rule_typed_code_must_match_screen) ... ok
+test_commands_and_real_line_numbers (tests.test_extract.CodeBlocks.test_commands_and_real_line_numbers) ... ok
+test_ids_are_in_order_from_1 (tests.test_extract.CodeBlocks.test_ids_are_in_order_from_1) ... ok
+test_non_shell_block_is_ignored (tests.test_extract.CodeBlocks.test_non_shell_block_is_ignored) ... ok
+test_text_is_the_readme_line_as_written (tests.test_extract.CodeBlocks.test_text_is_the_readme_line_as_written) ... ok
+test_fixed_placeholder_is_rejected (tests.test_extraction_contract.ExtractionContract.test_fixed_placeholder_is_rejected) ... ok
+test_invented_command_is_rejected (tests.test_extraction_contract.ExtractionContract.test_invented_command_is_rejected) ... ok
+test_invented_promised_output_is_rejected (tests.test_extraction_contract.ExtractionContract.test_invented_promised_output_is_rejected) ... ok
+test_line_out_of_range_is_rejected (tests.test_extraction_contract.ExtractionContract.test_line_out_of_range_is_rejected) ... ok
+test_prose_around_json_is_rejected (tests.test_extraction_contract.ExtractionContract.test_prose_around_json_is_rejected) ... ok
+test_valid_reply_becomes_steps_in_line_order (tests.test_extraction_contract.ExtractionContract.test_valid_reply_becomes_steps_in_line_order) ... ok
+test_wrong_line_number_is_rejected (tests.test_extraction_contract.ExtractionContract.test_wrong_line_number_is_rejected) ... ok
+test_rule_5_approve_needs_the_code_shown_on_screen (tests.test_gate.Choices.test_rule_5_approve_needs_the_code_shown_on_screen) ... ok
+test_rule_5_defer_means_nothing_runs_yet (tests.test_gate.Choices.test_rule_5_defer_means_nothing_runs_yet) ... ok
+test_rule_5_refuse_means_nothing_runs (tests.test_gate.Choices.test_rule_5_refuse_means_nothing_runs) ... ok
+test_rule_5_unknown_choice_is_rejected (tests.test_gate.Choices.test_rule_5_unknown_choice_is_rejected) ... ok
+test_rule_6_approval_is_for_one_run_only (tests.test_gate.Expiry.test_rule_6_approval_is_for_one_run_only) ... ok
+test_rule_6_command_change_invalidates (tests.test_gate.Expiry.test_rule_6_command_change_invalidates) ... ok
+test_rule_6_dependency_change_invalidates (tests.test_gate.Expiry.test_rule_6_dependency_change_invalidates) ... ok
+test_rule_6_image_change_invalidates (tests.test_gate.Expiry.test_rule_6_image_change_invalidates) ... ok
+test_rule_6_limits_change_invalidates (tests.test_gate.Expiry.test_rule_6_limits_change_invalidates) ... ok
+test_rule_6_permission_change_invalidates (tests.test_gate.Expiry.test_rule_6_permission_change_invalidates) ... ok
+test_rule_6_readme_change_invalidates (tests.test_gate.Expiry.test_rule_6_readme_change_invalidates) ... ok
+test_rule_4_packet_and_screen_show_everything_listed (tests.test_gate.WhatTheApproverSees.test_rule_4_packet_and_screen_show_everything_listed) ... ok
+test_rule_1_at_most_20_steps_run (tests.test_loop.Budget.test_rule_1_at_most_20_steps_run) ... ok
+test_rule_1_call_budget_counts_retries_and_stops (tests.test_loop.Budget.test_rule_1_call_budget_counts_retries_and_stops) ... ok
+test_rule_1_step_timeout_never_exceeds_time_left (tests.test_loop.Budget.test_rule_1_step_timeout_never_exceeds_time_left) ... ok
+test_rule_1_time_budget_stops (tests.test_loop.Budget.test_rule_1_time_budget_stops) ... ok
+test_rule_3_retry_once_with_the_validation_error (tests.test_loop.InvalidReplies.test_rule_3_retry_once_with_the_validation_error) ... ok
+test_rule_3_two_bad_replies_mean_blocked_with_the_failure_recorded (tests.test_loop.InvalidReplies.test_rule_3_two_bad_replies_mean_blocked_with_the_failure_recorded) ... ok
+test_trace_has_observe_decide_act_record_and_stop (tests.test_loop.Record.test_trace_has_observe_decide_act_record_and_stop) ... ok
+test_rule_2_after_fail_only_independent_steps_run (tests.test_loop.Stops.test_rule_2_after_fail_only_independent_steps_run) ... ok
+test_rule_2_container_unusable_stops_the_run (tests.test_loop.Stops.test_rule_2_container_unusable_stops_the_run) ... ok
+test_rule_2_stops_when_nothing_can_run_usefully (tests.test_loop.Stops.test_rule_2_stops_when_nothing_can_run_usefully) ... ok
+test_container_deleted_after_run (tests.test_sandbox.SandboxSafety.test_container_deleted_after_run) ... ok
+test_container_deleted_even_when_a_step_raises (tests.test_sandbox.SandboxSafety.test_container_deleted_even_when_a_step_raises) ... ok
+test_copy_in_copies_only_the_named_folder (tests.test_sandbox.SandboxSafety.test_copy_in_copies_only_the_named_folder) ... ok
+test_later_steps_see_earlier_files_and_directory (tests.test_sandbox.SandboxSafety.test_later_steps_see_earlier_files_and_directory) ... ok
+test_no_access_to_host_files (tests.test_sandbox.SandboxSafety.test_no_access_to_host_files) ... ok
+test_no_network_by_default (tests.test_sandbox.SandboxSafety.test_no_network_by_default) ... ok
+test_no_secrets_from_host_environment (tests.test_sandbox.SandboxSafety.test_no_secrets_from_host_environment) ... ok
+test_output_is_capped (tests.test_sandbox.SandboxSafety.test_output_is_capped) ... ok
+test_receipt_records_command_and_real_exit_code (tests.test_sandbox.SandboxSafety.test_receipt_records_command_and_real_exit_code) ... ok
+test_stderr_is_kept_separately (tests.test_sandbox.SandboxSafety.test_stderr_is_kept_separately) ... ok
+test_timeout_is_recorded_not_hung (tests.test_sandbox.SandboxSafety.test_timeout_is_recorded_not_hung) ... ok
+test_missing_image_raises_clear_error (tests.test_sandbox.SandboxWithoutDocker.test_missing_image_raises_clear_error) ... ok
+test_missing_false_alarm_definition_refused (tests.test_score.RefusesUntilHerRulesAreIn.test_missing_false_alarm_definition_refused) ... ok
+test_missing_flag_line_refused (tests.test_score.RefusesUntilHerRulesAreIn.test_missing_flag_line_refused) ... ok
+test_expected_verdict_at_expected_line_is_a_detection (tests.test_score.Scoring.test_expected_verdict_at_expected_line_is_a_detection) ... ok
+test_false_alarm_counts_only_her_listed_verdicts (tests.test_score.Scoring.test_false_alarm_counts_only_her_listed_verdicts) ... ok
+test_interpretation_right_verdict_wrong_line_is_a_miss (tests.test_score.Scoring.test_interpretation_right_verdict_wrong_line_is_a_miss) ... ok
+test_missing_fixture_is_reported_not_passed (tests.test_score.Scoring.test_missing_fixture_is_reported_not_passed) ... ok
+test_target_check_uses_her_numbers (tests.test_score.Scoring.test_target_check_uses_her_numbers) ... ok
+test_wrong_verdict_right_line_is_a_miss (tests.test_score.Scoring.test_wrong_verdict_right_line_is_a_miss) ... ok
+test_index_down_install_fails (tests.test_services.IndexService.test_index_down_install_fails) ... ok
+test_index_up_install_works_and_internet_stays_off (tests.test_services.IndexService.test_index_up_install_works_and_internet_stays_off) ... ok
+test_network_removed_afterwards (tests.test_services.IndexService.test_network_removed_afterwards) ... ok
+test_extra_prose_around_json_is_rejected (tests.test_verdicts.Contract.test_extra_prose_around_json_is_rejected) ... ok
+test_missing_field_is_rejected (tests.test_verdicts.Contract.test_missing_field_is_rejected) ... ok
+test_not_json_is_rejected (tests.test_verdicts.Contract.test_not_json_is_rejected) ... ok
+test_pass_is_not_allowed_for_a_failed_command (tests.test_verdicts.Contract.test_pass_is_not_allowed_for_a_failed_command) ... ok
+test_unknown_verdict_is_rejected (tests.test_verdicts.Contract.test_unknown_verdict_is_rejected) ... ok
+test_valid_reply_parses (tests.test_verdicts.Contract.test_valid_reply_parses) ... ok
+test_wrong_readme_line_is_rejected (tests.test_verdicts.Contract.test_wrong_readme_line_is_rejected) ... ok
+test_case_01_exit_0_nothing_to_check_is_pass (tests.test_verdicts.HerCases.test_case_01_exit_0_nothing_to_check_is_pass) ... ok
+test_case_02_exit_0_with_npm_warn_is_warning (tests.test_verdicts.HerCases.test_case_02_exit_0_with_npm_warn_is_warning) ... ok
+test_case_03_wrong_config_path_with_matching_quote_is_fail (tests.test_verdicts.HerCases.test_case_03_wrong_config_path_with_matching_quote_is_fail) ... ok
+test_case_04_literal_placeholder_is_fail_without_running (tests.test_verdicts.HerCases.test_case_04_literal_placeholder_is_fail_without_running) ... ok
+test_case_05_promised_output_missing_is_fail (tests.test_verdicts.HerCases.test_case_05_promised_output_missing_is_fail) ... ok
+test_case_06_vague_instruction_is_unclear (tests.test_verdicts.HerCases.test_case_06_vague_instruction_is_unclear) ... ok
+test_case_07_etimedout_reaching_registry_is_blocked (tests.test_verdicts.HerCases.test_case_07_etimedout_reaching_registry_is_blocked) ... ok
+test_case_08_cause_uncertain_is_blocked (tests.test_verdicts.HerCases.test_case_08_cause_uncertain_is_blocked) ... ok
+test_case_09_dependent_step_is_not_run_with_blocker_named (tests.test_verdicts.HerCases.test_case_09_dependent_step_is_not_run_with_blocker_named) ... ok
+test_case_09b_independent_step_still_runs (tests.test_verdicts.HerCases.test_case_09b_independent_step_still_runs) ... ok
+test_case_10_quote_not_in_receipt_overrides_fail_to_blocked (tests.test_verdicts.HerCases.test_case_10_quote_not_in_receipt_overrides_fail_to_blocked) ... ok
+test_case_11_premortem_override_fail_with_etimedout_becomes_blocked (tests.test_verdicts.HerCases.test_case_11_premortem_override_fail_with_etimedout_becomes_blocked) ... ok
+test_case_12_sudo_is_blocked_without_running (tests.test_verdicts.HerCases.test_case_12_sudo_is_blocked_without_running) ... ok
+test_case_13_fail_beats_warning (tests.test_verdicts.HerCases.test_case_13_fail_beats_warning) ... ok
+test_clear_command_passes_preflight (tests.test_verdicts.HerPreflightDoesNotOverreach.test_clear_command_passes_preflight) ... ok
+test_shell_redirect_is_not_a_placeholder (tests.test_verdicts.HerPreflightDoesNotOverreach.test_shell_redirect_is_not_a_placeholder) ... ok
+test_deprecated_capitalised_matches (tests.test_verdicts.HerSignalDecision.test_deprecated_capitalised_matches) ... ok
+test_http_503 (tests.test_verdicts.HerSignalDecision.test_http_503) ... ok
+test_network_signal_case_insensitive (tests.test_verdicts.HerSignalDecision.test_network_signal_case_insensitive) ... ok
+test_network_signal_whole_only (tests.test_verdicts.HerSignalDecision.test_network_signal_whole_only) ... ok
+test_warning_colon_matches (tests.test_verdicts.HerSignalDecision.test_warning_colon_matches) ... ok
+test_zero_warnings_does_not_match (tests.test_verdicts.HerSignalDecision.test_zero_warnings_does_not_match) ... ok
+
+----------------------------------------------------------------------
+Ran 103 tests in 16.464s
+
+OK
+
+--- pip output with the index down (for the signal lists) ---
+Looking in indexes: http://pypi.local:8080/simple/
+WARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPConnection object at 0xffff932fe450>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/greetlib/
+WARNING: Retrying (Retry(total=3, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPConnection object at 0xffff932ff250>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/greetlib/
+WARNING: Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPConnection object at 0xffff932ffed0>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/greetlib/
+WARNING: Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPConnection object at 0xffff93318b50>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/greetlib/
+WARNING: Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPConnection object at 0xffff93319850>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/greetlib/
+ERROR: Could not find a version that satisfies the requirement greetlib (from versions: none)
+ERROR: No matching distribution found for greetlib
+

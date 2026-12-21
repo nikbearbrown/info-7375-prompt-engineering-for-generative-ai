@@ -1,0 +1,39 @@
+{
+  "trace_id": "774d236db09108d6",
+  "spans": [
+    {
+      "span_id": "f47b1e2d",
+      "parent_id": null,
+      "name": "POST /api/v1/reports/export",
+      "start": "2026-11-20T15:20:00Z",
+      "duration_ms": 213,
+      "attrs": {
+        "service": "api",
+        "http.route": "/api/v1/reports/export"
+      }
+    },
+    {
+      "span_id": "51f5f83d",
+      "parent_id": "f47b1e2d",
+      "name": "jdbc.connection.acquire",
+      "start": "2026-11-20T15:20:00Z",
+      "duration_ms": 4,
+      "attrs": {
+        "service": "api",
+        "pool": "HikariPool-1"
+      }
+    },
+    {
+      "span_id": "a9f71c57",
+      "parent_id": "f47b1e2d",
+      "name": "db.cursor.stream",
+      "start": "2026-11-20T15:20:00Z",
+      "duration_ms": 198,
+      "attrs": {
+        "service": "api",
+        "rows": 50000,
+        "connection.closed": false
+      }
+    }
+  ]
+}

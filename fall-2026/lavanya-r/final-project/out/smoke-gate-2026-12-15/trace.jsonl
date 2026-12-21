@@ -1,0 +1,13 @@
+{"event": "observe", "t": 0.24, "step": 1, "readme_line": 8, "command": "python --version"}
+{"event": "act", "t": 0.24, "step": 1, "command": "python --version", "timeout_s": 300}
+{"event": "decide", "t": 0.3, "step": 1, "label": "pass", "reason": "exit code 0, promised output present or none promised, no warning signal", "claude_calls": 0}
+{"event": "record", "t": 0.3, "step": 1, "label": "pass"}
+{"event": "observe", "t": 0.3, "step": 2, "readme_line": 9, "command": "python -c \"print('dependencies ok')\""}
+{"event": "act", "t": 0.3, "step": 2, "command": "python -c \"print('dependencies ok')\"", "timeout_s": 300}
+{"event": "decide", "t": 0.38, "step": 2, "label": "pass", "reason": "exit code 0, promised output present or none promised, no warning signal", "claude_calls": 0}
+{"event": "record", "t": 0.38, "step": 2, "label": "pass"}
+{"event": "observe", "t": 0.38, "step": 3, "readme_line": 10, "command": "python app.py --config config/config.json"}
+{"event": "act", "t": 0.38, "step": 3, "command": "python app.py --config config/config.json", "timeout_s": 300}
+{"event": "decide", "t": 4.97, "step": 3, "label": "fail", "reason": "documentation defect confirmed by a quote found in the receipt", "claude_calls": 1}
+{"event": "record", "t": 4.97, "step": 3, "label": "fail"}
+{"event": "stop", "t": 5.06, "reason": "all steps done", "claude_calls": 2}

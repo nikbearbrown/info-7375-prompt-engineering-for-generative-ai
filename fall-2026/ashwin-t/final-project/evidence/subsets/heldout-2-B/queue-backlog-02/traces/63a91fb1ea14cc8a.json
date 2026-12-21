@@ -1,0 +1,31 @@
+{
+  "trace_id": "63a91fb1ea14cc8a",
+  "spans": [
+    {
+      "span_id": "4b3898da",
+      "parent_id": null,
+      "name": "consumer.poll",
+      "start": "2026-12-04T04:26:00Z",
+      "duration_ms": 312000,
+      "attrs": {
+        "service": "worker",
+        "topic": "orders.events",
+        "max.poll.records": 5000,
+        "max.poll.interval.ms": 300000,
+        "outcome": "rebalanced"
+      }
+    },
+    {
+      "span_id": "b1229a50",
+      "parent_id": "4b3898da",
+      "name": "records.process",
+      "start": "2026-12-04T04:26:00Z",
+      "duration_ms": 311200,
+      "attrs": {
+        "service": "worker",
+        "records": 5000,
+        "records.previous_config": 100
+      }
+    }
+  ]
+}

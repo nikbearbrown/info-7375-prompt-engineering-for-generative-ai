@@ -86,7 +86,10 @@ def switch_back(zone: str, supplier: str, supplier_phone: str) -> list[str]:
         "and ask to cancel and return to basic service.",
         "Ask about a cancellation fee. It is listed in your contract summary.",
         f"If you can't reach the supplier, {reach} and ask to return to basic service.",
-        "The switch starts at your next meter reading if you ask at least 2 business days before it.",
+        # mass.gov "Cancel your service with a competitive supplier" (SOURCES.md 2); wording approved by Hemanth Dec 20
+        "If you cancel through your supplier, you go back to basic service at your next meter reading, "
+        "as long as you ask at least 2 business days before it. If you ask your utility instead, "
+        "the switch happens within 2 business days.",
         "If you were switched without saying yes, you can file a complaint with the Massachusetts "
         "Department of Public Utilities (DPU).",
     ]

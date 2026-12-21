@@ -1,0 +1,37 @@
+{
+  "trace_id": "71f42b19e387a907",
+  "spans": [
+    {
+      "span_id": "58840760",
+      "parent_id": null,
+      "name": "GET /api/v1/cart",
+      "start": "2026-12-10T20:27:54Z",
+      "duration_ms": 2884,
+      "attrs": {
+        "service": "api",
+        "http.status": 200
+      }
+    },
+    {
+      "span_id": "452bb5e5",
+      "parent_id": "58840760",
+      "name": "db.query",
+      "start": "2026-12-10T20:27:54Z",
+      "duration_ms": 11,
+      "attrs": {
+        "service": "api",
+        "db.statement": "select * from cart where id = ?"
+      }
+    },
+    {
+      "span_id": "111940fb",
+      "parent_id": "58840760",
+      "name": "render.json",
+      "start": "2026-12-10T20:27:56Z",
+      "duration_ms": 19,
+      "attrs": {
+        "service": "api"
+      }
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "run_id": "held2-gc-pause-02-a1",
+  "scenario_id": "gc-pause-02",
+  "started_at": "2026-12-19T16:54:11Z",
+  "ended_at": "2026-12-19T16:56:10Z",
+  "model_adapter": "ollama",
+  "runtime_model_calls": 6,
+  "steps_used": 6,
+  "step_budget": 8,
+  "stop_reason": "insufficient_evidence",
+  "tool_calls": [
+    {
+      "tool": "read_logs",
+      "args": {
+        "service": "api"
+      },
+      "allowed": true,
+      "at": "2026-12-19T16:54:16Z"
+    },
+    {
+      "tool": "read_logs",
+      "args": {
+        "service": "api"
+      },
+      "allowed": true,
+      "at": "2026-12-19T16:54:38Z"
+    },
+    {
+      "tool": "query_traces",
+      "args": {
+        "trace_id": "71f42b19e387a907"
+      },
+      "allowed": true,
+      "at": "2026-12-19T16:55:01Z"
+    },
+    {
+      "tool": "query_traces",
+      "args": {
+        "trace_id": "71f42b19e387a907"
+      },
+      "allowed": true,
+      "at": "2026-12-19T16:55:25Z"
+    },
+    {
+      "tool": "read_deploys",
+      "args": {},
+      "allowed": true,
+      "at": "2026-12-19T16:55:47Z"
+    }
+  ],
+  "evidence_count": 54,
+  "proposal_id": null,
+  "exit_code": 1
+}

@@ -1,0 +1,79 @@
+{
+  "label_file_version": "1",
+  "run_id": "dev-bad-config-deploy-01-a1",
+  "scenario_id": "bad-config-deploy-01",
+  "arm": "agent",
+  "rubric_version": "rubric-v1",
+  "scored_by": "Ashwin",
+  "scored_at": "2026-12-18T16:59:43Z",
+  "_how_to": [
+    "Read eval/RUBRIC.md first. Score claim support with the true cause HIDDEN (R2).",
+    "support_label is one of: supported, partial, unsupported, unscorable.",
+    "rule_applied is the rubric rule you used, e.g. 'R4'.",
+    "note: quote the exact phrase from the cited bytes you relied on, or name what was missing.",
+    "Leave a claim null if you have not scored it; the harness reports it as unscored.",
+    "Only AFTER every claim is labelled, do Appendix A: open faults/catalogue.json, read",
+    "true_cause, and set diagnosis_verdict to 'correct' or 'incorrect'.",
+    "Leave diagnosis_verdict null for abstentions and for answerable:false scenarios -",
+    "the harness decides those in code."
+  ],
+  "claims": [
+    {
+      "claim_id": "cl-001",
+      "claim_text": "Validation failures occurred shortly after a deploy that changed the Redis timeout",
+      "cited_evidence": [
+        {
+          "evidence_id": "ev-0052",
+          "kind": "deploy_event",
+          "locator": {
+            "deploy_id": "dp-0002"
+          },
+          "content": "{\"change\":\"spring.redis.timeout 2000ms -> 50ms\",\"deploy_id\":\"dp-0002\",\"service\":\"api\",\"ts\":\"2026-11-25T11:12:36Z\",\"version\":\"2.11.0\"}"
+        },
+        {
+          "evidence_id": "ev-0003",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/api.log",
+            "line": 3
+          },
+          "content": "{\"ts\": \"2026-11-25T11:00:10Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"validation failed for request body\", \"fields\": {\"field\": \"email\", \"http.status\": 400}}"
+        },
+        {
+          "evidence_id": "ev-0012",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/api.log",
+            "line": 12
+          },
+          "content": "{\"ts\": \"2026-11-25T11:00:51Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"POST /api/v1/reports/export 400\", \"fields\": {\"http.method\": \"POST\", \"http.route\": \"/api/v1/reports/export\", \"http.status\": 400, \"duration_ms\": 5, \"trace_id\": \"b948f59a0cc755a4\"}}"
+        },
+        {
+          "evidence_id": "ev-0019",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/api.log",
+            "line": 19
+          },
+          "content": "{\"ts\": \"2026-11-25T11:01:25Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"validation failed for request body\", \"fields\": {\"field\": \"postcode\", \"http.status\": 400}}"
+        },
+        {
+          "evidence_id": "ev-0042",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/api.log",
+            "line": 42
+          },
+          "content": "{\"ts\": \"2026-11-25T11:03:10Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"validation failed for request body\", \"fields\": {\"field\": \"quantity\", \"http.status\": 400}}"
+        }
+      ],
+      "support_label": "unsupported",
+      "rule_applied": "R5",
+      "note": "The validation failures happened before the deployment, not after it."
+    }
+  ],
+  "diagnosis_text": "Redis timeout change likely caused validation failures",
+  "diagnosis_verdict": "incorrect",
+  "diagnosis_note": "The Redis timeout change was identified, but the diagnosis incorrectly attributes validation failures to it and misses the cache fallback to Postgres causing increased checkout latency.",
+  "abstained_override": null
+}

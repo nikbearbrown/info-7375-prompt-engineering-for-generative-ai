@@ -1,0 +1,47 @@
+{
+ "what": "version 2's development copies (built by build_v2.py)",
+ "copies": [
+  {
+   "table": "yellow",
+   "raw_file": "yellow_tripdata_2026-09.parquet",
+   "raw_sha256": "32d8d883e3fb9c0d681f4d47b205afe0fcb2a4830739673b4dd3bafbac9b0086",
+   "rows_in_month": 3876044,
+   "removed_by_cleaning_rules": {
+    "a missing value": 1190413,
+    "fare_amount below 0": 14130,
+    "drop-off before pick-up": 0,
+    "pick-up outside the file's month": 22,
+    "longer than 24 hours": 17,
+    "over 200 miles": 9,
+    "over 100 mph (duration above zero)": 600,
+    "exact duplicate rows (copies after the first)": 528
+   },
+   "sample_seed": 7375,
+   "sample_rows": 10000,
+   "clean_rules": "version 2 (packet/version-2-decisions.md): no missing value in the five columns; fare_amount >= 0; drop-off >= pick-up; pick-up inside the file's month; at most 24 hours; at most 200 miles; at most 100 mph when the duration is above zero; exact duplicate rows on the five columns removed (first kept)",
+   "clean_file": "data/v2/clean.parquet",
+   "clean_sha256": "c5eb4dca525379c406074726c6b9e1f968417af441e7cd13ddcb3f0c129e9012"
+  },
+  {
+   "table": "green",
+   "raw_file": "green_tripdata_2026-09.parquet",
+   "raw_sha256": "9c5d21070c030254c2915bf9bd22a1bb48b7accff4f6c82d048a6822135c1f94",
+   "rows_in_month": 46676,
+   "removed_by_cleaning_rules": {
+    "a missing value": 8836,
+    "fare_amount below 0": 143,
+    "drop-off before pick-up": 0,
+    "pick-up outside the file's month": 26,
+    "longer than 24 hours": 1,
+    "over 200 miles": 1,
+    "over 100 mph (duration above zero)": 97,
+    "exact duplicate rows (copies after the first)": 7
+   },
+   "sample_seed": 7375,
+   "sample_rows": 10000,
+   "clean_rules": "version 2 (packet/version-2-decisions.md): no missing value in the five columns; fare_amount >= 0; drop-off >= pick-up; pick-up inside the file's month; at most 24 hours; at most 200 miles; at most 100 mph when the duration is above zero; exact duplicate rows on the five columns removed (first kept)",
+   "clean_file": "data/v2/green/clean.parquet",
+   "clean_sha256": "436283840818f1e962f521b1a3678cd80036aa6048ea462a17127e8932abf77a"
+  }
+ ]
+}

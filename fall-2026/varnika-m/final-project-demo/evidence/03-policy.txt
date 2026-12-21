@@ -1,0 +1,8 @@
+ALLOWED_PATHS = {
+    "boards-api.greenhouse.io": (re.compile(r"/v1/boards/[A-Za-z0-9-]+/jobs"), {"content"}),
+    "api.lever.co": (re.compile(r"/v0/postings/[A-Za-z0-9-]+"), {"mode"}),
+    "api.ashbyhq.com": (re.compile(r"/posting-api/job-board/[A-Za-z0-9-]+"), set()),
+}
+READ_FOLDERS = ("config", "persona", "jobs", "fixtures")
+
+

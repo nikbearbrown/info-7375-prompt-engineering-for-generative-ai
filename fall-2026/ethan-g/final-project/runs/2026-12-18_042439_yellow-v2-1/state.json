@@ -1,0 +1,134 @@
+{
+ "run_id": "2026-12-18_042439_yellow-v2-1",
+ "version": 2,
+ "table": "yellow",
+ "mode": "live",
+ "replayed_from": null,
+ "started": "2026-12-18T04:24:40",
+ "ablation": false,
+ "models": {
+  "planner": "claude-sonnet-5-5",
+  "writer": "claude-opus-5-5"
+ },
+ "contract_sha256": "67e9600f96d3933b65768b657bc3e7d055068208dea595708a510f955a40dd09",
+ "dev_clean": "data/v2/clean.parquet",
+ "dev_clean_sha256": "c5eb4dca525379c406074726c6b9e1f968417af441e7cd13ddcb3f0c129e9012",
+ "docs_index": "docs_index/yellow/chunks.json",
+ "search_version": 2,
+ "max_writer_rounds": 3,
+ "usage": {
+  "model_calls": 2
+ },
+ "calls": [
+  {
+   "role": "planner",
+   "round": 0,
+   "seconds": 16.6,
+   "exit_code": 0,
+   "timed_out": false,
+   "session_id": "6ffb2bd5-3dd7-4808-918b-954c47e23823",
+   "is_error": false,
+   "model": "claude-sonnet-5-5",
+   "reply": "I submitted the plan and the plan check accepted it, with no reasons raised.\n\n- **Plantings:** There are 18, under the limit of 20. They cover all five columns and all six operation types.\n  - `negative_value`, `out_of_range`, `missing_value` and `wrong_type` are each planted on every column they fit. That means the three numeric columns for the first two, all five columns for `missing_value`, and all five for `wrong_type`.\n  - `order_violation` is planted on the pickup/dropoff pair, and `duplic"
+  },
+  {
+   "role": "writer",
+   "round": 1,
+   "seconds": 26.8,
+   "exit_code": 0,
+   "timed_out": false,
+   "session_id": "5676b372-d55e-40fd-892d-eb90b6e3d7fa",
+   "is_error": false,
+   "model": "claude-opus-5-5",
+   "reply": "I wrote the checks file and submitted it. On the clean copy (10,000 good rows), no rule rejected any rows and there were no column-level failures or crashes. The file is now frozen (sha256 `213e3544\u2026fef0ae`).\n\n**What each problem type is checked by:**\n\n| Problem | Rule |\n|---|---|\n| Missing values | Every column must have a value. |\n| Wrong type | Each column must have its stated type: the two times are datetime64[us], `passenger_count` is int64, and `trip_distance` and `fare_amount` are float64"
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "checks_sha256": "213e3544f851de40781477eda18d6b5ab51a35b3ac24d2eeee93944143fef0ae",
+   "caught": {
+    "25": "18/18",
+    "99": "18/18"
+   },
+   "clean_pass": {
+    "25": true,
+    "99": true
+   },
+   "clean_rows_flagged": 0,
+   "citations": {
+    "untraced": 7,
+    "problems": 0
+   }
+  }
+ ],
+ "protected_sha256": {
+  "CONTRACT.md": "67e9600f96d3933b65768b657bc3e7d055068208dea595708a510f955a40dd09",
+  "datasentry/score.py": "d995e047ac7019042d0239512a733f3907e6030e581390d44feac9c3bc78cf3b",
+  "score_checks.py": "fc5d1d748b99ac2684a68b698110be162b596ef03c9bfd5ecd44ed578a0f30df",
+  "loop.py": "40230a167cdb4c82c6d4cce0fcf7464b3b890cb84c7c8ff05cc0bb7efa1d1248",
+  "datasentry/exam.py": "09d7bb9320a1adcc18bd9d803891f191ba9cd779ff39d187dcc39658fbe04aaf",
+  "datasentry/run.py": "c201d0a1398d0f184374d49327368f1a7d3cba33f49b885c2d6524545d32546b",
+  "datasentry/tools.py": "801d2df5dec2c2a70269640395b7deed80ad9b7f50fb9842d2e0574005a41247",
+  "datasentry/feedback.py": "0733466fda7f3601820b160cc75bb3d992bc3a3d544f76e9e43090784740f07c",
+  "datasentry/server.py": "2d8b3327495c8a4fd68fec96205ffd3c8006afbe2a5e39e7d0eb5e13731268dd",
+  "datasentry/cite.py": "c41134638116aab958c6d87237470412686af28fc0f57e68c962d169ed8ae922",
+  "datasentry/limits.py": "d3448cd013736556698d7d7b67a01a9b673040f2464d399a5958b1e04d4fde22",
+  "datasentry/cleaning.py": "4545916b3ec4f1e1995b08aea9801630703218e2177a4f55a0120cb216af9958",
+  "heldout/MANIFEST.json": "a53cc63d9d537bbbb0160f79849ae7ab0e84e3fa0f9bdf5fc146d124c83513e2",
+  "heldout/MANIFEST-v2.json": "fa98a3a0ab286f3766961d8455b5ebab9ed16fde76921265cbd4e464505ec7f4",
+  "dev_clean": "c5eb4dca525379c406074726c6b9e1f968417af441e7cd13ddcb3f0c129e9012",
+  "docs_index": "0eda493e8d2f9d5a5c73810ec77a404c50264d6815b8dc039ee7c605d5bd9ca5",
+  "data/heldout/yellow-2025-02/clean.parquet": "09657f5d066d7e805a4f36dc29658ed9c01efb464e64af1219ec558a2387cdf7",
+  "data/heldout/yellow-2025-02/planted/answer_key.json": "cd1d4c5974433a3eca6805250c41e67ab87b0dc4f875a3e8358d2fa98600e6a2",
+  "data/heldout/yellow-2025-02/planted/dropoff_before_pickup.parquet": "33f77dc9e88d6f778ff478d308e0656310a104f43e201401f9889c6e9475161e",
+  "data/heldout/yellow-2025-02/planted/duplicate_rows.parquet": "6b80de805439bd3311d2617a1b3d5108912fb3e6c87a120e9495d226d05b45a2",
+  "data/heldout/yellow-2025-02/planted/missing_value.parquet": "01bc2dc47db6ad6e6a8eb070399123360815396f3695e49f056f2c816932e2b4",
+  "data/heldout/yellow-2025-02/planted/negative_fare.parquet": "8477fe05bd4aaa71c8336791241cb1f560c82c0bee2647c338d7bd0869dc9e22",
+  "data/heldout/yellow-2025-02/planted/wrong_type.parquet": "fcf896c57e020e0b4b13ff7a4c9ed1269e92710270c2181d71fbf6a3da3b6f81",
+  "data/heldout-v2/yellow-2026-06-v2/clean.parquet": "f628d4957c27b993c3bd2b2e7860c502e245f11bc3d4a796a3e35026602c8eb3",
+  "data/heldout-v2/yellow-2026-06-v2/planted/answer_key.json": "0bc61ac48dd3970c4422fd37436c6c2d03704ca243fd0bd005e764c85f48a922",
+  "data/heldout-v2/yellow-2026-06-v2/planted/dropoff_before_pickup.parquet": "e97321f226ef6f9ab75674478543769586ce41831873cab902e91e0ed4eaa2b4",
+  "data/heldout-v2/yellow-2026-06-v2/planted/duplicate_rows.parquet": "b874cacce8d2d47341bc0d1dc19df47308da5f4ab6c47775850e26663661e16a",
+  "data/heldout-v2/yellow-2026-06-v2/planted/missing_value.parquet": "6440eead0e254459d24d77fcf7f21a8c5049fd888aec2c57e0abd95a73f8bff4",
+  "data/heldout-v2/yellow-2026-06-v2/planted/negative_fare.parquet": "db3e156f7db5a81053bd7f54862df17a85e2dfa2e6953a564b27b8a401e50b0b",
+  "data/heldout-v2/yellow-2026-06-v2/planted/wrong_type.parquet": "5e410137e9a37f74f370830bef85dcfcfb7593c072c6aa252f6a3f052b17488f",
+  "data/heldout-v2/yellow-2026-10-v2/clean.parquet": "39f6a3fca07e26d0684f13ae325cb0e04df3d7091e8c67f9bb5aa84f48b53378",
+  "data/heldout-v2/yellow-2026-10-v2/planted/answer_key.json": "d9ddf113c6fb217b1cc576d9f49d1c749298b596a945750e1ce42595aa82f18b",
+  "data/heldout-v2/yellow-2026-10-v2/planted/dropoff_before_pickup.parquet": "5080ba5a918f2a4447bd3891b2649325dd67dc814af8dbf0d59ddfad09f013d3",
+  "data/heldout-v2/yellow-2026-10-v2/planted/duplicate_rows.parquet": "e8a4e5ab9d1f174f713efaf44787016201b9350f86a83482fb18df8320e1d7a1",
+  "data/heldout-v2/yellow-2026-10-v2/planted/missing_value.parquet": "810e927bbc9012635c68b9dff86380f502b67d97fe5ac7d026c6ecde15fba953",
+  "data/heldout-v2/yellow-2026-10-v2/planted/negative_fare.parquet": "5fec8ebafbc6476360705d9d82de2dc54abfa0db2fde099bfed4c2eb6462bd34",
+  "data/heldout-v2/yellow-2026-10-v2/planted/wrong_type.parquet": "851d28ecfc5d623ec32983a283a84bcf87eb98f7f837d97a9708f1912ec35477",
+  "data/heldout-v2/green-2026-10-v2/clean.parquet": "248a882edd60609b4e4c177d833ae8a182f537389e84ac944b800d3927722a57",
+  "data/heldout-v2/green-2026-10-v2/planted/answer_key.json": "b66251d885f8715159700510f7ca94ef2f3492840d19cefeff1e57193df438fb",
+  "data/heldout-v2/green-2026-10-v2/planted/dropoff_before_pickup.parquet": "09e72fd0e8a6b2bff25343692afec876be1314fb385caeaf57914a6cdd6f3651",
+  "data/heldout-v2/green-2026-10-v2/planted/duplicate_rows.parquet": "df31aeb4f05d31689ae81056dc24e2c41604d119d44d5eb6a2d83758dc5a08c0",
+  "data/heldout-v2/green-2026-10-v2/planted/missing_value.parquet": "d0d9b8c2242a2ea0faefff2212d8dd0f2010b5c1dd11fa748cfc8c23009d2281",
+  "data/heldout-v2/green-2026-10-v2/planted/negative_fare.parquet": "7bc2a2bd23f59ebb25d577563287fd01e89d8e0b2ffee2c7dfe3a35e3744cade",
+  "data/heldout-v2/green-2026-10-v2/planted/wrong_type.parquet": "a68d1c5062ee84a3d82b35092cab6d61df8ea28f69cc755f3ea095470f6ffacd",
+  "data/heldout/yellow-2026-10/clean.parquet": "fb8a5f8f899069700378313e719d6903be329ba4ce5bd1a7089b3171276009a0",
+  "data/heldout/yellow-2026-10/planted/answer_key.json": "f302856cc36e132a274965b80552811635e7af1dc15ad8fcae25e8305e37e1cb",
+  "data/heldout/yellow-2026-10/planted/dropoff_before_pickup.parquet": "de2c8c1299d7554a5f1241a7d3ecc22fa39a17f9285d09f89b9f97ca95d46408",
+  "data/heldout/yellow-2026-10/planted/duplicate_rows.parquet": "75af6546ee94eadb8ebfea6696060fbeb521022a4d1715ef13e0ebdc5bf20b7d",
+  "data/heldout/yellow-2026-10/planted/missing_value.parquet": "2f8af62095d3d194f69b98625b9bd004b459e26c67e49dd0c4bc8db638eea0a5",
+  "data/heldout/yellow-2026-10/planted/negative_fare.parquet": "2ab50c0ea228945bf05aadd0d96452f46de34e0b282671b554e324b68a03ceac",
+  "data/heldout/yellow-2026-10/planted/wrong_type.parquet": "9682d201008c2c38308d1d732a4ee93876da13e3223439a753ef22c49a79394d",
+  "data/heldout/green-2026-10/clean.parquet": "35c24141ca95b02fdc2e5f3e7840a9d0f4b652ddb43ec4f29651db030afc6f1e",
+  "data/heldout/green-2026-10/planted/answer_key.json": "b07f12e6a0855acbf2451995f515ae6fbf8d4a0976ca877e35577f235cfd1bbd",
+  "data/heldout/green-2026-10/planted/dropoff_before_pickup.parquet": "73165d54ed675b51c44b2f62ae447f6791225fefe39cf29bc9ad784a2490069d",
+  "data/heldout/green-2026-10/planted/duplicate_rows.parquet": "3eebc574a6259da5cb467057735356d9a9944771e3ef364568cf4dda162305c5",
+  "data/heldout/green-2026-10/planted/missing_value.parquet": "ef02e6fc863017dbee40ee5fa44313e8a9dfb17a4c1f237146d52e35b8941267",
+  "data/heldout/green-2026-10/planted/negative_fare.parquet": "8a299d709072e6252a5ebfbcd24fc80edfcd949e4771516b820c2363468903d9",
+  "data/heldout/green-2026-10/planted/wrong_type.parquet": "22e4f4db3ca53768f37479c7696ea89715a41203e2296fe709c443f9b09291c3"
+ },
+ "plan_sha256": "814b516cbbec3fe9e68ba826eb3456106e64ca8f865eb2b37df7971e26f8c3bb",
+ "heldout_before_gate": {
+  "set": "yellow-2026-10-v2",
+  "caught": "5/5",
+  "clean_pass": true
+ },
+ "final_round": 1,
+ "stop_reason": "pass line met",
+ "ended": "2026-12-18T04:28:04"
+}

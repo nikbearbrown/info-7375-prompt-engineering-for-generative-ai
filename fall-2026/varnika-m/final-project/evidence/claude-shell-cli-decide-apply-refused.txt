@@ -1,0 +1,19 @@
+Run by Claude Code from its own shell (no terminal), 2026-12-20 15:15:17 Eastern.
+
+$ python3 -m final.gate decide 2026-12-20T200432Z
+refused: A1: decide needs a real terminal (no TTY here). Claude Code's shell cannot decide.
+exit 2
+
+$ python3 -m final.gate apply 2026-12-20T200432Z --recheck 2026-12-20T200432Z
+FAIL A1b no terminal (no TTY): apply must be run by Varnika M at her own terminal
+FAIL A1a no decision file bound to this proposal
+FAIL A2  no decision exists for this proposal
+PASS A3  now 2026-12-20T20:15:17+00:00, expires 2026-12-21T20:04:44+00:00
+PASS A4  source live, boards ['ashby/linear', 'greenhouse/anthropic', 'lever/palantir'], persona unchanged
+PASS A8  state/PAUSED absent
+PASS A9  used before: False; revoked: False; list already written: False
+apply: REFUSED, nothing written
+exit 1
+
+$ python3 -m final.gate status 2026-12-20T200432Z
+fingerprint now b34b48a4f40fe933cb62fff3919c479de53c617dd186f2228242fb511f9200ee (stored b34b48a4f40fe933cb62fff3919c479de53c617dd186f2228242fb511f9200ee); expires 2026-12-21T20:04:44+00:00; paused False

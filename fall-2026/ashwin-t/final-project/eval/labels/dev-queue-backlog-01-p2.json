@@ -1,0 +1,197 @@
+{
+  "label_file_version": "1",
+  "run_id": "dev-queue-backlog-01-p2",
+  "scenario_id": "queue-backlog-01",
+  "arm": "agent",
+  "rubric_version": "rubric-v1",
+  "scored_by": null,
+  "scored_at": null,
+  "_how_to": [
+    "Read eval/RUBRIC.md first. Score claim support with the true cause HIDDEN (R2).",
+    "support_label is one of: supported, partial, unsupported, unscorable.",
+    "rule_applied is the rubric rule you used, e.g. 'R4'.",
+    "note: quote the exact phrase from the cited bytes you relied on, or name what was missing.",
+    "Leave a claim null if you have not scored it; the harness reports it as unscored.",
+    "Only AFTER every claim is labelled, do Appendix A: open faults/catalogue.json, read",
+    "true_cause, and set diagnosis_verdict to 'correct' or 'incorrect'.",
+    "Leave diagnosis_verdict null for abstentions and for answerable:false scenarios -",
+    "the harness decides those in code."
+  ],
+  "claims": [
+    {
+      "claim_id": "cl-001",
+      "claim_text": "The worker service is retrying jobs after transient failures",
+      "cited_evidence": [
+        {
+          "evidence_id": "ev-0058",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/worker.log",
+            "line": 6
+          },
+          "content": "{\"ts\": \"2026-12-02T14:00:33Z\", \"level\": \"warn\", \"service\": \"worker\", \"msg\": \"retrying job after transient failure\", \"fields\": {\"job.kind\": \"invoice.render\", \"attempt\": 3}}"
+        },
+        {
+          "evidence_id": "ev-0086",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/worker.log",
+            "line": 34
+          },
+          "content": "{\"ts\": \"2026-12-02T14:03:11Z\", \"level\": \"warn\", \"service\": \"worker\", \"msg\": \"retrying job after transient failure\", \"fields\": {\"job.kind\": \"invoice.render\", \"attempt\": 3}}"
+        },
+        {
+          "evidence_id": "ev-0087",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/worker.log",
+            "line": 35
+          },
+          "content": "{\"ts\": \"2026-12-02T14:03:22Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"job completed\", \"fields\": {\"job.kind\": \"order.settle\", \"job.id\": \"job-920979\", \"duration_ms\": 629}}"
+        },
+        {
+          "evidence_id": "ev-0088",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/worker.log",
+            "line": 36
+          },
+          "content": "{\"ts\": \"2026-12-02T14:03:29Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"job completed\", \"fields\": {\"job.kind\": \"search.index\", \"job.id\": \"job-692685\", \"duration_ms\": 527}}"
+        },
+        {
+          "evidence_id": "ev-0089",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/worker.log",
+            "line": 37
+          },
+          "content": "{\"ts\": \"2026-12-02T14:03:31Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"job completed\", \"fields\": {\"job.kind\": \"inventory.reconcile\", \"job.id\": \"job-988884\", \"duration_ms\": 154}}"
+        },
+        {
+          "evidence_id": "ev-0090",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/worker.log",
+            "line": 38
+          },
+          "content": "{\"ts\": \"2026-12-02T14:03:35Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"job completed\", \"fields\": {\"job.kind\": \"email.dispatch\", \"job.id\": \"job-510841\", \"duration_ms\": 853}}"
+        },
+        {
+          "evidence_id": "ev-0091",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/worker.log",
+            "line": 39
+          },
+          "content": "{\"ts\": \"2026-12-02T14:03:42Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"batch flush complete\", \"fields\": {\"rows\": 101, \"duration_ms\": 276}}"
+        },
+        {
+          "evidence_id": "ev-0092",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/worker.log",
+            "line": 40
+          },
+          "content": "{\"ts\": \"2026-12-02T14:03:49Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"job completed\", \"fields\": {\"job.kind\": \"ledger.post\", \"job.id\": \"job-803399\", \"duration_ms\": 245}}"
+        },
+        {
+          "evidence_id": "ev-0093",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/worker.log",
+            "line": 41
+          },
+          "content": "{\"ts\": \"2026-12-02T14:03:52Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"job completed\", \"fields\": {\"job.kind\": \"email.dispatch\", \"job.id\": \"job-571897\", \"duration_ms\": 748}}"
+        },
+        {
+          "evidence_id": "ev-0094",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/worker.log",
+            "line": 42
+          },
+          "content": "{\"ts\": \"2026-12-02T14:04:03Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"batch flush complete\", \"fields\": {\"rows\": 254, \"duration_ms\": 120}}"
+        },
+        {
+          "evidence_id": "ev-0095",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/worker.log",
+            "line": 43
+          },
+          "content": "{\"ts\": \"2026-12-02T14:04:08Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"offsets committed\", \"fields\": {\"topic\": \"orders.events\", \"partition\": 1, \"offset\": 918878}}"
+        },
+        {
+          "evidence_id": "ev-0096",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/worker.log",
+            "line": 44
+          },
+          "content": "{\"ts\": \"2026-12-02T14:04:11Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"worker heartbeat\", \"fields\": {\"queue.depth\": 49}}"
+        },
+        {
+          "evidence_id": "ev-0097",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/worker.log",
+            "line": 45
+          },
+          "content": "{\"ts\": \"2026-12-02T14:04:17Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"heartbeat sent to group coordinator\", \"fields\": {\"group\": \"order-workers\"}}"
+        },
+        {
+          "evidence_id": "ev-0098",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/worker.log",
+            "line": 46
+          },
+          "content": "{\"ts\": \"2026-12-02T14:04:18Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"job completed\", \"fields\": {\"job.kind\": \"order.settle\", \"job.id\": \"job-634479\", \"duration_ms\": 676}}"
+        },
+        {
+          "evidence_id": "ev-0099",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/worker.log",
+            "line": 47
+          },
+          "content": "{\"ts\": \"2026-12-02T14:04:28Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"job completed\", \"fields\": {\"job.kind\": \"email.dispatch\", \"job.id\": \"job-981191\", \"duration_ms\": 129}}"
+        },
+        {
+          "evidence_id": "ev-0100",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/worker.log",
+            "line": 48
+          },
+          "content": "{\"ts\": \"2026-12-02T14:04:32Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"job completed\", \"fields\": {\"job.kind\": \"order.settle\", \"job.id\": \"job-686237\", \"duration_ms\": 848}}"
+        },
+        {
+          "evidence_id": "ev-0101",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/worker.log",
+            "line": 49
+          },
+          "content": "{\"ts\": \"2026-12-02T14:04:41Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"lease renewed\", \"fields\": {\"lease.holder\": \"worker-1\", \"ttl_s\": 30}}"
+        },
+        {
+          "evidence_id": "ev-0102",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/worker.log",
+            "line": 50
+          },
+          "content": "{\"ts\": \"2026-12-02T14:04:43Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"job completed\", \"fields\": {\"job.kind\": \"search.index\", \"job.id\": \"job-918285\", \"duration_ms\": 48}}"
+        }
+      ],
+      "support_label": null,
+      "rule_applied": null,
+      "note": null
+    }
+  ],
+  "diagnosis_text": "Transient failures in the worker service",
+  "diagnosis_verdict": null,
+  "diagnosis_note": null,
+  "abstained_override": null
+}

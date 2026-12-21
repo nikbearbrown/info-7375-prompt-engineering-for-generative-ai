@@ -1,0 +1,60 @@
+{
+  "packet": {
+    "readme_path": "fixtures/smoke/README.md",
+    "readme_sha256": "1fed90f804d6199e7c006aedc9d72d8390ca3f88132f8ff9ee6d2c2136c17dfd",
+    "steps": [
+      {
+        "id": 1,
+        "readme_line": 8,
+        "text": "python --version",
+        "command": "python --version",
+        "promised_output": null,
+        "independent": false,
+        "depends_on": null,
+        "preflight": null
+      },
+      {
+        "id": 2,
+        "readme_line": 9,
+        "text": "python -c \"print('dependencies ok')\"",
+        "command": "python -c \"print('dependencies ok')\"",
+        "promised_output": null,
+        "independent": false,
+        "depends_on": 1,
+        "preflight": null
+      },
+      {
+        "id": 3,
+        "readme_line": 10,
+        "text": "python app.py --config config/config.json",
+        "command": "python app.py --config config/config.json",
+        "promised_output": null,
+        "independent": false,
+        "depends_on": 2,
+        "preflight": null
+      }
+    ],
+    "image": "python:3.11-slim",
+    "network": "none",
+    "permissions": [
+      "the runner does not permit sudo",
+      "the runner does not permit switching user (su)",
+      "the runner cannot open GUI applications (DBeaver)",
+      "the runner has no cloud credentials (aws configure)",
+      "the runner does not run Docker inside the sandbox",
+      "the runner has no system service manager (systemctl)",
+      "no host folders mounted (the fixture is copied in)",
+      "no host environment variables passed in",
+      "container deleted when the run ends"
+    ],
+    "limits": {
+      "max_steps": 20,
+      "max_calls": 40,
+      "max_seconds": 600
+    }
+  },
+  "fingerprint": "c086d333456366da16424a65a6cd2fa3d69eba8fcb8adad95728124b9aaf9037",
+  "fixture": "fixtures/smoke",
+  "claude_calls": 1,
+  "extraction_errors": []
+}

@@ -1,0 +1,55 @@
+{
+  "_what": "Entries in gate-log.jsonl that were NOT driven by a person at the gate.",
+  "_why": "The log is append-only and nothing in it is ever deleted. annotate_gate_log() already catches entries written by a fixed-clock test, because those have out-of-order timestamps - a property of the data. It cannot catch an entry written in real time by a tool, because that looks exactly like a person. agent/gate.py is inside freeze-1-2026-12-18 and cannot be changed to record who drove it, so the annotation lives here instead: data, auditable, beside the log it annotates, and never inside the counting logic.",
+  "_rule": "An entry listed here is counted in counts_all and reported under its own name. It is never removed from the log and never silently folded into the genuine totals.",
+  "not_person_driven": [
+    {
+      "at": "2026-12-19T19:21:41Z",
+      "run_id": "demo-integration",
+      "event": "refused",
+      "reason": "action_not_grounded",
+      "why_listed": "Claude Code, comparing demo-integration against dev-stale-cache-01-live-06 to choose a working gate walkthrough for README.md."
+    },
+    {
+      "at": "2026-12-19T19:21:41Z",
+      "run_id": "dev-stale-cache-01-live-06",
+      "event": "show",
+      "why_listed": "Same comparison."
+    },
+    {
+      "at": "2026-12-19T19:21:54Z",
+      "run_id": "dev-stale-cache-01-live-06",
+      "event": "refused",
+      "reason": "approval_spent",
+      "why_listed": "Claude Code, verifying that the README's new walkthrough produces the output it claims."
+    },
+    {
+      "at": "2026-12-19T19:21:54Z",
+      "run_id": "dev-stale-cache-01-live-06",
+      "event": "refused",
+      "reason": "not_a_tty",
+      "why_listed": "Same verification. This one is self-evidently not a person: it refused BECAUSE stdin was not a terminal."
+    },
+    {
+      "at": "2026-12-19T19:22:06Z",
+      "run_id": "dev-stale-cache-01-live-06",
+      "event": "show",
+      "why_listed": "Claude Code, capturing exit codes for the README table."
+    },
+    {
+      "at": "2026-12-19T19:22:07Z",
+      "run_id": "dev-stale-cache-01-live-06",
+      "event": "refused",
+      "reason": "approval_spent",
+      "why_listed": "Same."
+    },
+    {
+      "at": "2026-12-19T19:22:07Z",
+      "run_id": "dev-stale-cache-01-live-06",
+      "event": "refused",
+      "reason": "not_a_tty",
+      "why_listed": "Same."
+    }
+  ],
+  "_not_listed_and_why": "Entries 1-23 are unchanged. Entry 21 is the only approve in the log: granted by Ashwin at an interactive terminal on 2026-12-17, with entries 22 and 23 the two refusals that followed it. No approve has ever been produced by anything but a person, because agent/gate.py refuses when stdin is not a tty - which is why four of the seven entries above are refusals with reason not_a_tty or approval_spent rather than approvals."
+}

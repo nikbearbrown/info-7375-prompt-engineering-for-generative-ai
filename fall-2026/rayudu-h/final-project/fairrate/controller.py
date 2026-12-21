@@ -2,7 +2,8 @@
 
 Budgets are Hemanth's D6: 2 redrafts, 4 model calls, 60 seconds per bill (time at the gates not
 counted), and the step cap that follows (13). The model never ends a run; only these exits do:
-done, already_basic, cant_verify, out_of_scope, deferred, refused, over_budget, policy_violation.
+done, already_basic, cant_verify, out_of_scope, deferred, refused, over_budget, policy_violation,
+and stopped (the person closed the window or pressed Ctrl-C; added Dec 20).
 """
 from __future__ import annotations
 
@@ -57,6 +58,7 @@ class Run:
         self.steps: list[dict] = []
         self.cost = 0.0
         self.keep_bill = keep_bill
+        self.where = ""                       # "Gate 1" / "Gate 2" while a gate waits for the person
         self.state = {"run_id": self.run_id, "bill_sha256": reader.sha256_file(self.src), "status": "running",
                       "started": dt.datetime.now().isoformat(timespec="seconds"), "eval_mode": eval_mode}
 
@@ -83,10 +85,15 @@ class Run:
 
     def _gate(self, fn, *args):
         t = self.clock()
+        self.where = "Gate 1" if fn is self.gate1 else "Gate 2"
         try:
-            return fn(*args)
+            d = fn(*args)
+        except (EOFError, OSError) as e:    # the gate cannot read an answer: the window is gone
+            raise KeyboardInterrupt(f"input gone: {type(e).__name__}") from e
         finally:
             self.gate_time += self.clock() - t
+        self.where = ""
+        return d
 
     def _ask(self, kind: str, system: str, user: str, schema: dict) -> dict:
         if self.calls >= MAX_CALLS:
@@ -119,6 +126,11 @@ class Run:
             outcome, detail = "over_budget", str(e)
         except model.NoKey as e:
             outcome, detail = "cant_verify", f"Claude API error: {e}"
+        except KeyboardInterrupt:  # Ctrl-C, or the window closed (cli.py turns its hang-up into this)
+            outcome = "stopped"
+            detail = f"stopped at {self.where or 'a step outside the gates'} (window closed or Ctrl-C)"
+            self._append("tool_results.jsonl", {"step": "stopped", "at": dt.datetime.now().isoformat(timespec="seconds"),
+                                                "where": self.where or "outside the gates"})
         except Exception as e:  # anthropic.AnthropicError and network errors: the call failed, nothing decided
             if type(e).__module__.split(".")[0] != "anthropic":
                 raise

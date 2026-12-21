@@ -1,0 +1,31 @@
+# Saved output: `A11YPROOF_ADAPTER_BROWSER=1 npx vitest run --config vitest.adapters.config.ts test/adapters/gate-browser.test.ts --reporter=verbose`
+# Started: 2026-12-20 05:08:53 EST   Finished: 05:08:56 EST   Exit status: 0 (recorded by the capture function in the same shell)
+# os: Darwin 27.3.0 arm64
+# node: v24.22.3
+# npm: 11.19.1
+# typescript: Version 5.9.3
+# vitest: vitest/5.1.2 darwin-arm64 node-v24.22.3
+# commit: 8cacbe64e2381990e487195bda2a4a2bc90b66d8 (working tree changes at run time:  M README.md; M docs/07-evidence.md; M docs/08-artifact.md; M docs/10-transfer-reflection.md; M docs/CONTRACT.md; M docs/DECISIONS.md; M docs/evidence/MANIFEST.md; M src/gate/http.ts; M src/loop.ts; M test/gate.http.test.ts; M test/gate.service.test.ts; M test/loop.test.ts; M test/run.test.ts;?? docs/evidence/clean-clone-2026-12-20/;?? docs/evidence/final-runs-2026-12-20/;?? docs/evidence/gate-origin-fix-verification-2026-12-20/;?? docs/evidence/loop-fix-verification-2026-12-20/;?? test/adapters/gate-browser.test.ts;)
+# SHA-256 of `git diff -- src test` (the ADR-0021 and ADR-0022 fixes and their tests): 6c05223d4d00424dbd9d3a6476f8fb951f80cc7edb5979ec5ff68c4cc5e2ad26
+# NOTE: test/adapters/gate-browser.test.ts is untracked, so it is not in that diff; its own SHA-256: cba0809b636baaa7d913e000e00114d2d7e2fe2bfdbf4745f4857f85365d3cd3
+# Raw output SHA-256: e5803cae51446c78367c9065173a3d2f7645161bf36a7cbbba84b06e926c03b0 (the raw file is kept locally, not published)
+# Change from the raw output: the absolute path of the working folder was replaced by <repo>; nothing else
+# These SHA-256 values are checksums of files; they are not Git commit identifiers.
+==== BEGIN OUTPUT ====
+
+ RUN  v5.1.2 <repo>
+
+ ✓ test/adapters/gate-browser.test.ts > the human gate in a real browser > shows the exact diff and its hash; Refuse is signed and recorded, and nothing is published 324ms
+ ✓ test/adapters/gate-browser.test.ts > the human gate in a real browser > Defer is signed and recorded, and is not an approval: no pull request 220ms
+ ✓ test/adapters/gate-browser.test.ts > the human gate in a real browser > Approve goes through every existing check and opens a pull request only on the in-memory fake 218ms
+ ✓ test/adapters/gate-browser.test.ts > the human gate in a real browser > without signing in, or with a wrong link, nothing can be seen or decided 55ms
+ ✓ test/adapters/gate-browser.test.ts > the human gate in a real browser > a decision form posted from a foreign origin is refused, even with the cookie and a valid CSRF token 165ms
+ ✓ test/adapters/gate-browser.test.ts > the human gate in a real browser > a decision form posted from a null origin (a page that sends no referrer) is refused, even with the cookie and a valid CSRF token 169ms
+ ✓ test/adapters/gate-browser.test.ts > the human gate in a real browser > a decision cannot be moved to another proposal or another diff hash 491ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  05:08:54
+   Duration  2.02s (tests 90%, import 9%, transform 1%)
+
+==== END OUTPUT ====

@@ -1,0 +1,71 @@
+{
+ "company": "SENDBIRD INC",
+ "verdict": "NETWORK",
+ "rule": 4,
+ "why": "recent H-1B filing; nothing qualifying open",
+ "warning": "A past filing shows this employer filed for a role on a given date; a live posting shows a job was open when fetched. Neither means it will sponsor or hire you now.",
+ "website": "sendbird.com",
+ "recent_h1b_filings": [
+  {
+   "CASE_NUMBER": "I-200-25322-418254",
+   "VISA_CLASS": "H-1B",
+   "CASE_STATUS": "Certified - Withdrawn",
+   "DECISION_DATE": "2026-08-14",
+   "JOB_TITLE": "Forward Deployed Product Manager",
+   "EMPLOYER_NAME": "SendBird, Inc.",
+   "WORKSITE_CITY": "San Mateo",
+   "WORKSITE_STATE": "CA"
+  },
+  {
+   "CASE_NUMBER": "I-200-25066-756810",
+   "VISA_CLASS": "H-1B",
+   "CASE_STATUS": "Certified - Withdrawn",
+   "DECISION_DATE": "2026-08-14",
+   "JOB_TITLE": "Sr. Marketing Data Analyst",
+   "EMPLOYER_NAME": "Sendbird, Inc.",
+   "WORKSITE_CITY": "San Mateo",
+   "WORKSITE_STATE": "CA"
+  }
+ ],
+ "recent_filing_count": 2,
+ "lca_window": {
+  "newest_decision_date": "2026-09-30",
+  "from": "2026-06-30"
+ },
+ "h_entry": "Software Engineer, Data Infrastructure",
+ "boards": [
+  {
+   "board_url": "https://boards.greenhouse.io/sendbird",
+   "ats": "greenhouse",
+   "slug": "sendbird",
+   "decision": "approve",
+   "decision_valid": true,
+   "why_invalid": "",
+   "evidence_sha256": "477a725d3832d3f8e40569d0e6fddb04b42510a3bd630ad9896260887358dcd0",
+   "api_company_name": "Sendbird",
+   "from_llm_alias": false
+  }
+ ],
+ "board_status": "approved",
+ "postings": [],
+ "postings_on_approved_boards": 5,
+ "manual_check": null,
+ "funding": {
+  "company": "SENDBIRD INC",
+  "search_url": "https://efts.sec.gov/LATEST/search-index?q=%22Sendbird%22&forms=D",
+  "search_status": 200,
+  "search_file": "raw/sec/sendbird-inc/search.body",
+  "found": true,
+  "file_date": "2021-04-08",
+  "amount": {
+   "field": "totalAmountSold",
+   "value": "100010134"
+  },
+  "cik": "0001724032",
+  "adsh": "0001724032-21-000002",
+  "display_name": "SendBird, Inc.  (CIK 0001724032)",
+  "doc_url": "https://www.sec.gov/Archives/edgar/data/1724032/000172403221000002/primary_doc.xml",
+  "doc_status": 200,
+  "doc_file": "raw/sec/sendbird-inc/primary_doc.body"
+ }
+}

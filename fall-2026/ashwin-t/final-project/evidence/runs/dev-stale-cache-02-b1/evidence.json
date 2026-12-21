@@ -1,0 +1,960 @@
+[
+  {
+    "evidence_id": "ev-0001",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 1
+    },
+    "observed_at": "2026-12-18T02:01:21Z",
+    "content": "{\"ts\": \"2026-11-05T13:00:00Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"GET /api/v1/cart 200\", \"fields\": {\"http.method\": \"GET\", \"http.route\": \"/api/v1/cart\", \"http.status\": 200, \"duration_ms\": 29, \"trace_id\": \"ab3f4fd2db6d29cf\"}}",
+    "sha256": "b428e2c1607d537e4fa2e37a16333574c63e014df8fef661644034259614ffce"
+  },
+  {
+    "evidence_id": "ev-0002",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 2
+    },
+    "observed_at": "2026-12-18T02:01:21Z",
+    "content": "... 3 lines omitted by MS-1 ...",
+    "sha256": "9f2c393db162d7148bc8e01c73aaf695a86bc144d761e3cdc7455f2721fc6c55"
+  },
+  {
+    "evidence_id": "ev-0003",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 3
+    },
+    "observed_at": "2026-12-18T02:01:21Z",
+    "content": "{\"ts\": \"2026-11-05T13:00:25Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"validation failed for request body\", \"fields\": {\"field\": \"email\", \"http.status\": 400}}",
+    "sha256": "4375920df586899d39f799a7c9c2217e4062a7bd5e7f07464ba830c992d83083"
+  },
+  {
+    "evidence_id": "ev-0004",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 4
+    },
+    "observed_at": "2026-12-18T02:01:21Z",
+    "content": "... 2 lines omitted by MS-1 ...",
+    "sha256": "632d8ac9eb1421504a2343e9ae3086ca76a0d32320840c2c65d312471ceb8a7e"
+  },
+  {
+    "evidence_id": "ev-0005",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 5
+    },
+    "observed_at": "2026-12-18T02:01:21Z",
+    "content": "{\"ts\": \"2026-11-05T13:00:40Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"validation failed for request body\", \"fields\": {\"field\": \"quantity\", \"http.status\": 400}}",
+    "sha256": "84cd91da454acb55ae43d8bd414e4854ce8ba9796501c8e37793797427869aae"
+  },
+  {
+    "evidence_id": "ev-0006",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 6
+    },
+    "observed_at": "2026-12-18T02:01:21Z",
+    "content": "... 3 lines omitted by MS-1 ...",
+    "sha256": "9f2c393db162d7148bc8e01c73aaf695a86bc144d761e3cdc7455f2721fc6c55"
+  },
+  {
+    "evidence_id": "ev-0007",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 7
+    },
+    "observed_at": "2026-12-18T02:01:21Z",
+    "content": "{\"ts\": \"2026-11-05T13:00:55Z\", \"level\": \"error\", \"service\": \"api\", \"msg\": \"Connection refused: redis-replica-3.internal:6379\", \"fields\": {\"component\": \"redis-metrics-exporter\", \"attempt\": 1, \"target\": \"redis-replica-3.internal:6379\", \"impacts.reads\": false}}",
+    "sha256": "5db62b36260b66e4f5664eb1d37686f0fe8bf6a6230b65afeb552f6f9d210bce"
+  },
+  {
+    "evidence_id": "ev-0008",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 8
+    },
+    "observed_at": "2026-12-18T02:01:21Z",
+    "content": "... 1 lines omitted by MS-1 ...",
+    "sha256": "62e2a4138751be70579815c78bb4773c25c5696b830941d3f2b1dd0de1698804"
+  },
+  {
+    "evidence_id": "ev-0009",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 9
+    },
+    "observed_at": "2026-12-18T02:01:21Z",
+    "content": "{\"ts\": \"2026-11-05T13:01:08Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"validation failed for request body\", \"fields\": {\"field\": \"quantity\", \"http.status\": 400}}",
+    "sha256": "72c772ce669ad4973a2ea8cb38243b9e57e56515933c3e10f868470ef9813774"
+  },
+  {
+    "evidence_id": "ev-0010",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 10
+    },
+    "observed_at": "2026-12-18T02:01:21Z",
+    "content": "... 2 lines omitted by MS-1 ...",
+    "sha256": "632d8ac9eb1421504a2343e9ae3086ca76a0d32320840c2c65d312471ceb8a7e"
+  },
+  {
+    "evidence_id": "ev-0011",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 11
+    },
+    "observed_at": "2026-12-18T02:01:21Z",
+    "content": "{\"ts\": \"2026-11-05T13:01:15Z\", \"level\": \"error\", \"service\": \"api\", \"msg\": \"Connection refused: redis-replica-3.internal:6379\", \"fields\": {\"component\": \"redis-metrics-exporter\", \"attempt\": 2, \"target\": \"redis-replica-3.internal:6379\", \"impacts.reads\": false}}",
+    "sha256": "b4b86ed7f792e48c5dc3c647a66527a25ba30cbefe59990dd8e34be964ee1fd3"
+  },
+  {
+    "evidence_id": "ev-0012",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 12
+    },
+    "observed_at": "2026-12-18T02:01:21Z",
+    "content": "... 3 lines omitted by MS-1 ...",
+    "sha256": "9f2c393db162d7148bc8e01c73aaf695a86bc144d761e3cdc7455f2721fc6c55"
+  },
+  {
+    "evidence_id": "ev-0013",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 13
+    },
+    "observed_at": "2026-12-18T02:01:21Z",
+    "content": "{\"ts\": \"2026-11-05T13:01:34Z\", \"level\": \"error\", \"service\": \"api\", \"msg\": \"Connection refused: redis-replica-3.internal:6379\", \"fields\": {\"component\": \"redis-metrics-exporter\", \"attempt\": 3, \"target\": \"redis-replica-3.internal:6379\", \"impacts.reads\": false}}",
+    "sha256": "3b867a666540a4419ad50eb8105c15855bf98d5234c8b5a151efd9cd8f15ec03"
+  },
+  {
+    "evidence_id": "ev-0014",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 14
+    },
+    "observed_at": "2026-12-18T02:01:21Z",
+    "content": "... 2 lines omitted by MS-1 ...",
+    "sha256": "632d8ac9eb1421504a2343e9ae3086ca76a0d32320840c2c65d312471ceb8a7e"
+  },
+  {
+    "evidence_id": "ev-0015",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 15
+    },
+    "observed_at": "2026-12-18T02:01:21Z",
+    "content": "{\"ts\": \"2026-11-05T13:01:49Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"validation failed for request body\", \"fields\": {\"field\": \"email\", \"http.status\": 400}}",
+    "sha256": "2f714fda99ebc0ba770e46d7a3383a9c591654eae7dc4d8394722bbf1cd93492"
+  },
+  {
+    "evidence_id": "ev-0016",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 16
+    },
+    "observed_at": "2026-12-18T02:01:21Z",
+    "content": "... 2 lines omitted by MS-1 ...",
+    "sha256": "632d8ac9eb1421504a2343e9ae3086ca76a0d32320840c2c65d312471ceb8a7e"
+  },
+  {
+    "evidence_id": "ev-0017",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 17
+    },
+    "observed_at": "2026-12-18T02:01:21Z",
+    "content": "{\"ts\": \"2026-11-05T13:01:54Z\", \"level\": \"error\", \"service\": \"api\", \"msg\": \"Connection refused: redis-replica-3.internal:6379\", \"fields\": {\"component\": \"redis-metrics-exporter\", \"attempt\": 4, \"target\": \"redis-replica-3.internal:6379\", \"impacts.reads\": false}}",
+    "sha256": "1bb7476b0a9e56a164991b7b91b8013c56ff86932887167b32205b0fb988b7ce"
+  },
+  {
+    "evidence_id": "ev-0018",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 18
+    },
+    "observed_at": "2026-12-18T02:01:21Z",
+    "content": "... 2 lines omitted by MS-1 ...",
+    "sha256": "632d8ac9eb1421504a2343e9ae3086ca76a0d32320840c2c65d312471ceb8a7e"
+  },
+  {
+    "evidence_id": "ev-0019",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 19
+    },
+    "observed_at": "2026-12-18T02:01:21Z",
+    "content": "{\"ts\": \"2026-11-05T13:02:14Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"cache hit\", \"fields\": {\"cache.key\": \"price:SKU-4821\", \"cache.age_s\": 506, \"duration_ms\": 2}}",
+    "sha256": "f0376011bf7a40c0f3ed3980ad6938c20fc19b270778a794b2215f90b2b663b6"
+  },
+  {
+    "evidence_id": "ev-0020",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 20
+    },
+    "observed_at": "2026-12-18T02:01:21Z",
+    "content": "... 1 lines omitted by MS-1 ...",
+    "sha256": "62e2a4138751be70579815c78bb4773c25c5696b830941d3f2b1dd0de1698804"
+  },
+  {
+    "evidence_id": "ev-0021",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 21
+    },
+    "observed_at": "2026-12-18T02:01:21Z",
+    "content": "{\"ts\": \"2026-11-05T13:02:15Z\", \"level\": \"error\", \"service\": \"api\", \"msg\": \"Connection refused: redis-replica-3.internal:6379\", \"fields\": {\"component\": \"redis-metrics-exporter\", \"attempt\": 5, \"target\": \"redis-replica-3.internal:6379\", \"impacts.reads\": false}}",
+    "sha256": "fc2b68647cbbeff913e4d7cff2ab1478eaba3abbda5711e0da36a637c64f7354"
+  },
+  {
+    "evidence_id": "ev-0022",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 22
+    },
+    "observed_at": "2026-12-18T02:01:21Z",
+    "content": "... 4 lines omitted by MS-1 ...",
+    "sha256": "63aa11bfece9b321114b8c4239db91aaffe59b218a6f8721b02590690a9fbf88"
+  },
+  {
+    "evidence_id": "ev-0023",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 23
+    },
+    "observed_at": "2026-12-18T02:01:21Z",
+    "content": "{\"ts\": \"2026-11-05T13:02:36Z\", \"level\": \"error\", \"service\": \"api\", \"msg\": \"Connection refused: redis-replica-3.internal:6379\", \"fields\": {\"component\": \"redis-metrics-exporter\", \"attempt\": 6, \"target\": \"redis-replica-3.internal:6379\", \"impacts.reads\": false}}",
+    "sha256": "f40471c17a6bcabd92db66afac233763db617106b120fc8e9fb1ed2508d7a42b"
+  },
+  {
+    "evidence_id": "ev-0024",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 24
+    },
+    "observed_at": "2026-12-18T02:01:21Z",
+    "content": "... 2 lines omitted by MS-1 ...",
+    "sha256": "632d8ac9eb1421504a2343e9ae3086ca76a0d32320840c2c65d312471ceb8a7e"
+  },
+  {
+    "evidence_id": "ev-0025",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 25
+    },
+    "observed_at": "2026-12-18T02:01:21Z",
+    "content": "{\"ts\": \"2026-11-05T13:02:54Z\", \"level\": \"error\", \"service\": \"api\", \"msg\": \"Connection refused: redis-replica-3.internal:6379\", \"fields\": {\"component\": \"redis-metrics-exporter\", \"attempt\": 7, \"target\": \"redis-replica-3.internal:6379\", \"impacts.reads\": false}}",
+    "sha256": "1b004f7810b5f3dd568a204b2226f7ea47c840ef7efe36855d47e97621a77f00"
+  },
+  {
+    "evidence_id": "ev-0026",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 26
+    },
+    "observed_at": "2026-12-18T02:01:21Z",
+    "content": "{\"ts\": \"2026-11-05T13:02:56Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"validation failed for request body\", \"fields\": {\"field\": \"postcode\", \"http.status\": 400}}",
+    "sha256": "cec40222193c1598e761736f7a583c2d9f5b4d0f8ab27f62e344976ae6513c14"
+  },
+  {
+    "evidence_id": "ev-0027",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 27
+    },
+    "observed_at": "2026-12-18T02:01:21Z",
+    "content": "... 4 lines omitted by MS-1 ...",
+    "sha256": "63aa11bfece9b321114b8c4239db91aaffe59b218a6f8721b02590690a9fbf88"
+  },
+  {
+    "evidence_id": "ev-0028",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 28
+    },
+    "observed_at": "2026-12-18T02:01:21Z",
+    "content": "{\"ts\": \"2026-11-05T13:03:16Z\", \"level\": \"error\", \"service\": \"api\", \"msg\": \"Connection refused: redis-replica-3.internal:6379\", \"fields\": {\"component\": \"redis-metrics-exporter\", \"attempt\": 8, \"target\": \"redis-replica-3.internal:6379\", \"impacts.reads\": false}}",
+    "sha256": "da8103db433145e5afcce921a4806f610cc879350ea87a2cbdd51b867837ad68"
+  },
+  {
+    "evidence_id": "ev-0029",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 29
+    },
+    "observed_at": "2026-12-18T02:01:21Z",
+    "content": "... 3 lines omitted by MS-1 ...",
+    "sha256": "9f2c393db162d7148bc8e01c73aaf695a86bc144d761e3cdc7455f2721fc6c55"
+  },
+  {
+    "evidence_id": "ev-0030",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 30
+    },
+    "observed_at": "2026-12-18T02:01:21Z",
+    "content": "{\"ts\": \"2026-11-05T13:03:34Z\", \"level\": \"error\", \"service\": \"api\", \"msg\": \"Connection refused: redis-replica-3.internal:6379\", \"fields\": {\"component\": \"redis-metrics-exporter\", \"attempt\": 9, \"target\": \"redis-replica-3.internal:6379\", \"impacts.reads\": false}}",
+    "sha256": "3f82a06e7c64ee60b822d7cfa00b3f7eccd1d8e73be9b38b9a12ed19520c6b83"
+  },
+  {
+    "evidence_id": "ev-0031",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 31
+    },
+    "observed_at": "2026-12-18T02:01:21Z",
+    "content": "... 4 lines omitted by MS-1 ...",
+    "sha256": "63aa11bfece9b321114b8c4239db91aaffe59b218a6f8721b02590690a9fbf88"
+  },
+  {
+    "evidence_id": "ev-0032",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 32
+    },
+    "observed_at": "2026-12-18T02:01:21Z",
+    "content": "{\"ts\": \"2026-11-05T13:03:55Z\", \"level\": \"error\", \"service\": \"api\", \"msg\": \"Connection refused: redis-replica-3.internal:6379\", \"fields\": {\"component\": \"redis-metrics-exporter\", \"attempt\": 10, \"target\": \"redis-replica-3.internal:6379\", \"impacts.reads\": false}}",
+    "sha256": "57b2a0330bf7f655a161b2c06bf5133caf1ab8684ab5ded13364885b4abf4804"
+  },
+  {
+    "evidence_id": "ev-0033",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 33
+    },
+    "observed_at": "2026-12-18T02:01:21Z",
+    "content": "... 2 lines omitted by MS-1 ...",
+    "sha256": "632d8ac9eb1421504a2343e9ae3086ca76a0d32320840c2c65d312471ceb8a7e"
+  },
+  {
+    "evidence_id": "ev-0034",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 34
+    },
+    "observed_at": "2026-12-18T02:01:21Z",
+    "content": "{\"ts\": \"2026-11-05T13:04:08Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"cache miss, loading from source\", \"fields\": {\"cache.key\": \"profile:SKU-4821\", \"duration_ms\": 31}}",
+    "sha256": "0f0e06d51ba6819bfd4dcab44ceff43680e22da55e24218d30c6b93eb3c20d4b"
+  },
+  {
+    "evidence_id": "ev-0035",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 35
+    },
+    "observed_at": "2026-12-18T02:01:21Z",
+    "content": "... 2 lines omitted by MS-1 ...",
+    "sha256": "632d8ac9eb1421504a2343e9ae3086ca76a0d32320840c2c65d312471ceb8a7e"
+  },
+  {
+    "evidence_id": "ev-0036",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 36
+    },
+    "observed_at": "2026-12-18T02:01:21Z",
+    "content": "{\"ts\": \"2026-11-05T13:04:15Z\", \"level\": \"error\", \"service\": \"api\", \"msg\": \"Connection refused: redis-replica-3.internal:6379\", \"fields\": {\"component\": \"redis-metrics-exporter\", \"attempt\": 11, \"target\": \"redis-replica-3.internal:6379\", \"impacts.reads\": false}}",
+    "sha256": "88a9cf3ad24339561e3f3c68169fa0f81b778cf4f43cc0a53b2ebf10e69ef938"
+  },
+  {
+    "evidence_id": "ev-0037",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 37
+    },
+    "observed_at": "2026-12-18T02:01:21Z",
+    "content": "... 4 lines omitted by MS-1 ...",
+    "sha256": "63aa11bfece9b321114b8c4239db91aaffe59b218a6f8721b02590690a9fbf88"
+  },
+  {
+    "evidence_id": "ev-0038",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 38
+    },
+    "observed_at": "2026-12-18T02:01:21Z",
+    "content": "{\"ts\": \"2026-11-05T13:04:35Z\", \"level\": \"error\", \"service\": \"api\", \"msg\": \"Connection refused: redis-replica-3.internal:6379\", \"fields\": {\"component\": \"redis-metrics-exporter\", \"attempt\": 12, \"target\": \"redis-replica-3.internal:6379\", \"impacts.reads\": false}}",
+    "sha256": "3398e8f4546bdc33954bfb4b6759008f8c190f91fd1c9d37e63d502d1b54c2c5"
+  },
+  {
+    "evidence_id": "ev-0039",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 39
+    },
+    "observed_at": "2026-12-18T02:01:21Z",
+    "content": "... 3 lines omitted by MS-1 ...",
+    "sha256": "9f2c393db162d7148bc8e01c73aaf695a86bc144d761e3cdc7455f2721fc6c55"
+  },
+  {
+    "evidence_id": "ev-0040",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 40
+    },
+    "observed_at": "2026-12-18T02:01:21Z",
+    "content": "{\"ts\": \"2026-11-05T13:04:54Z\", \"level\": \"error\", \"service\": \"api\", \"msg\": \"Connection refused: redis-replica-3.internal:6379\", \"fields\": {\"component\": \"redis-metrics-exporter\", \"attempt\": 13, \"target\": \"redis-replica-3.internal:6379\", \"impacts.reads\": false}}",
+    "sha256": "57fc6d01ec4513963f0b84ba8c1b82cf28a1d4ba8efffa4253d02c90cffbd261"
+  },
+  {
+    "evidence_id": "ev-0041",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 41
+    },
+    "observed_at": "2026-12-18T02:01:21Z",
+    "content": "... 4 lines omitted by MS-1 ...",
+    "sha256": "63aa11bfece9b321114b8c4239db91aaffe59b218a6f8721b02590690a9fbf88"
+  },
+  {
+    "evidence_id": "ev-0042",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 42
+    },
+    "observed_at": "2026-12-18T02:01:21Z",
+    "content": "{\"ts\": \"2026-11-05T13:05:15Z\", \"level\": \"error\", \"service\": \"api\", \"msg\": \"Connection refused: redis-replica-3.internal:6379\", \"fields\": {\"component\": \"redis-metrics-exporter\", \"attempt\": 14, \"target\": \"redis-replica-3.internal:6379\", \"impacts.reads\": false}}",
+    "sha256": "b41bebc4fd10b68fbe0e5593899db57854069d598f2161bfc5705716ad40582b"
+  },
+  {
+    "evidence_id": "ev-0043",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 43
+    },
+    "observed_at": "2026-12-18T02:01:21Z",
+    "content": "{\"ts\": \"2026-11-05T13:05:21Z\", \"level\": \"warn\", \"service\": \"api\", \"msg\": \"GET /api/v1/orders/60061 404\", \"fields\": {\"http.method\": \"GET\", \"http.route\": \"/api/v1/orders/{id}\", \"http.status\": 404, \"duration_ms\": 93, \"trace_id\": \"8aee7aaac004bceb\"}}",
+    "sha256": "b76ca3bdf5266b11a12e568fe9014d6b2ae592e2f6320d662772abaaa3866a39"
+  },
+  {
+    "evidence_id": "ev-0044",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 44
+    },
+    "observed_at": "2026-12-18T02:01:21Z",
+    "content": "... 2 lines omitted by MS-1 ...",
+    "sha256": "632d8ac9eb1421504a2343e9ae3086ca76a0d32320840c2c65d312471ceb8a7e"
+  },
+  {
+    "evidence_id": "ev-0045",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 45
+    },
+    "observed_at": "2026-12-18T02:01:21Z",
+    "content": "{\"ts\": \"2026-11-05T13:05:34Z\", \"level\": \"error\", \"service\": \"api\", \"msg\": \"Connection refused: redis-replica-3.internal:6379\", \"fields\": {\"component\": \"redis-metrics-exporter\", \"attempt\": 15, \"target\": \"redis-replica-3.internal:6379\", \"impacts.reads\": false}}",
+    "sha256": "e50aafb1f14f1b2198b2fad240019aa0c3c0232b9de407ad1e0bbdcd9c48e6f9"
+  },
+  {
+    "evidence_id": "ev-0046",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 46
+    },
+    "observed_at": "2026-12-18T02:01:21Z",
+    "content": "... 4 lines omitted by MS-1 ...",
+    "sha256": "63aa11bfece9b321114b8c4239db91aaffe59b218a6f8721b02590690a9fbf88"
+  },
+  {
+    "evidence_id": "ev-0047",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 47
+    },
+    "observed_at": "2026-12-18T02:01:21Z",
+    "content": "{\"ts\": \"2026-11-05T13:05:56Z\", \"level\": \"error\", \"service\": \"api\", \"msg\": \"Connection refused: redis-replica-3.internal:6379\", \"fields\": {\"component\": \"redis-metrics-exporter\", \"attempt\": 16, \"target\": \"redis-replica-3.internal:6379\", \"impacts.reads\": false}}",
+    "sha256": "422f6039b93efeaa2878fcc1ac838c634bffa1964a981bc8c63817053fd93260"
+  },
+  {
+    "evidence_id": "ev-0048",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 48
+    },
+    "observed_at": "2026-12-18T02:01:21Z",
+    "content": "... 1 lines omitted by MS-1 ...",
+    "sha256": "62e2a4138751be70579815c78bb4773c25c5696b830941d3f2b1dd0de1698804"
+  },
+  {
+    "evidence_id": "ev-0049",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 49
+    },
+    "observed_at": "2026-12-18T02:01:21Z",
+    "content": "{\"ts\": \"2026-11-05T13:06:02Z\", \"level\": \"info\", \"service\": \"api\", \"msg\": \"POST /api/v1/checkout 200\", \"fields\": {\"http.method\": \"POST\", \"http.route\": \"/api/v1/checkout\", \"http.status\": 200, \"duration_ms\": 10, \"trace_id\": \"09e22a998c656238\"}}",
+    "sha256": "caa5ab59c18254dd7a584632e77722eb9ba9aa54a322a7165773d3a04e0c6210"
+  },
+  {
+    "evidence_id": "ev-0050",
+    "kind": "log_line",
+    "source": "service/api",
+    "locator": {
+      "file": "logs/api.log",
+      "line": 50
+    },
+    "observed_at": "2026-12-18T02:01:21Z",
+    "content": "... 2 lines omitted by MS-1 ...",
+    "sha256": "632d8ac9eb1421504a2343e9ae3086ca76a0d32320840c2c65d312471ceb8a7e"
+  },
+  {
+    "evidence_id": "ev-0051",
+    "kind": "deploy_event",
+    "source": "service/infra",
+    "locator": {
+      "deploy_id": "dp-0001"
+    },
+    "observed_at": "2026-12-18T02:01:26Z",
+    "content": "{\"change\":\"decommission redis-replica-3\",\"deploy_id\":\"dp-0001\",\"service\":\"infra\",\"ts\":\"2026-11-05T11:40:00Z\",\"version\":\"n/a\"}",
+    "sha256": "644b45084688c7da7987694c940d8c79912649e7d8cd0ad5b5cd53b8347315ce"
+  },
+  {
+    "evidence_id": "ev-0052",
+    "kind": "deploy_event",
+    "source": "service/api",
+    "locator": {
+      "deploy_id": "dp-0002"
+    },
+    "observed_at": "2026-12-18T02:01:26Z",
+    "content": "{\"change\":\"rollout feature flags for cache.invalidate.v2 (default off)\",\"deploy_id\":\"dp-0002\",\"service\":\"api\",\"ts\":\"2026-11-05T13:00:27Z\",\"version\":\"2.4.0\"}",
+    "sha256": "32837d3822c68dc5cf6c573eb9f0ca8ce92af6cea83787688ce574d71ab28e06"
+  },
+  {
+    "evidence_id": "ev-0053",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 1
+    },
+    "observed_at": "2026-12-18T02:01:49Z",
+    "content": "... 5 lines omitted by MS-1 ...",
+    "sha256": "3d0219d60237f1e1c1ce60636ea712c7eb2ad441c357d02be04b2c9232b59915"
+  },
+  {
+    "evidence_id": "ev-0054",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 2
+    },
+    "observed_at": "2026-12-18T02:01:49Z",
+    "content": "{\"ts\": \"2026-11-05T13:01:36Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"job completed\", \"fields\": {\"job.kind\": \"inventory.reconcile\", \"job.id\": \"job-639868\", \"duration_ms\": 565}}",
+    "sha256": "fe4d0532127cb19c31a039a5fe1e2608ddfaf9e07e61f74a03fdae7dbc9b6737"
+  },
+  {
+    "evidence_id": "ev-0055",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 3
+    },
+    "observed_at": "2026-12-18T02:01:49Z",
+    "content": "... 11 lines omitted by MS-1 ...",
+    "sha256": "ae8334ef49be01c01b71bd8e9c351dd46fe6a063d778d4825b8fdde62093a4f0"
+  },
+  {
+    "evidence_id": "ev-0056",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 4
+    },
+    "observed_at": "2026-12-18T02:01:49Z",
+    "content": "{\"ts\": \"2026-11-05T13:05:18Z\", \"level\": \"warn\", \"service\": \"worker\", \"msg\": \"retrying job after transient failure\", \"fields\": {\"job.kind\": \"email.dispatch\", \"attempt\": 2}}",
+    "sha256": "7773b8228d4c3ae076fee67a92e3157c6530cbd805231f994883b9429c13a487"
+  },
+  {
+    "evidence_id": "ev-0057",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 5
+    },
+    "observed_at": "2026-12-18T02:01:49Z",
+    "content": "{\"ts\": \"2026-11-05T13:05:19Z\", \"level\": \"warn\", \"service\": \"worker\", \"msg\": \"retrying job after transient failure\", \"fields\": {\"job.kind\": \"inventory.reconcile\", \"attempt\": 2}}",
+    "sha256": "fc866f4c046ce4cb41fd9c762deea84bc290f74d41639ea7516cbcab463fbd86"
+  },
+  {
+    "evidence_id": "ev-0058",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 6
+    },
+    "observed_at": "2026-12-18T02:01:49Z",
+    "content": "... 9 lines omitted by MS-1 ...",
+    "sha256": "f6263ce1521355fa871022c356b9e593831770c32840ff07cb99204a9dc044d6"
+  },
+  {
+    "evidence_id": "ev-0059",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 7
+    },
+    "observed_at": "2026-12-18T02:01:49Z",
+    "content": "{\"ts\": \"2026-11-05T13:08:39Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"job completed\", \"fields\": {\"job.kind\": \"search.index\", \"job.id\": \"job-011368\", \"duration_ms\": 528}}",
+    "sha256": "51564367709e659357d2741566e29c8e688bf1b76c6602e5adcd17fc4299a57c"
+  },
+  {
+    "evidence_id": "ev-0060",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 8
+    },
+    "observed_at": "2026-12-18T02:01:49Z",
+    "content": "... 10 lines omitted by MS-1 ...",
+    "sha256": "11e6ce8f733db5426d98cc3e419ee9d388d75e749437642a1071127eddae9d69"
+  },
+  {
+    "evidence_id": "ev-0061",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 9
+    },
+    "observed_at": "2026-12-18T02:01:49Z",
+    "content": "{\"ts\": \"2026-11-05T13:11:39Z\", \"level\": \"warn\", \"service\": \"worker\", \"msg\": \"retrying job after transient failure\", \"fields\": {\"job.kind\": \"search.index\", \"attempt\": 2}}",
+    "sha256": "776dc4432b83485c660a8d2cae3a9ebe9b6f9b58d40130a023e10cd28340eab7"
+  },
+  {
+    "evidence_id": "ev-0062",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 10
+    },
+    "observed_at": "2026-12-18T02:01:49Z",
+    "content": "... 10 lines omitted by MS-1 ...",
+    "sha256": "11e6ce8f733db5426d98cc3e419ee9d388d75e749437642a1071127eddae9d69"
+  },
+  {
+    "evidence_id": "ev-0063",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 11
+    },
+    "observed_at": "2026-12-18T02:01:49Z",
+    "content": "{\"ts\": \"2026-11-05T13:15:15Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"lease renewed\", \"fields\": {\"lease.holder\": \"worker-1\", \"ttl_s\": 30}}",
+    "sha256": "10842aad4ba59970285fb6e337551db5138674dd2a1e6f7e6bdf160c951ed231"
+  },
+  {
+    "evidence_id": "ev-0064",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 12
+    },
+    "observed_at": "2026-12-18T02:01:49Z",
+    "content": "... 20 lines omitted by MS-1 ...",
+    "sha256": "cfdf3983afc8e331930a85f33383c03da0280955e9eb40177b053e4349fd64a0"
+  },
+  {
+    "evidence_id": "ev-0065",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 13
+    },
+    "observed_at": "2026-12-18T02:01:49Z",
+    "content": "{\"ts\": \"2026-11-05T13:21:02Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"job completed\", \"fields\": {\"job.kind\": \"email.dispatch\", \"job.id\": \"job-139640\", \"duration_ms\": 651}}",
+    "sha256": "eca786da9a5595e4ffec01eb3f5ac686031942664d7f1e0e4ba2bf6ae4cc05cd"
+  },
+  {
+    "evidence_id": "ev-0066",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 14
+    },
+    "observed_at": "2026-12-18T02:01:49Z",
+    "content": "... 20 lines omitted by MS-1 ...",
+    "sha256": "cfdf3983afc8e331930a85f33383c03da0280955e9eb40177b053e4349fd64a0"
+  },
+  {
+    "evidence_id": "ev-0067",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 15
+    },
+    "observed_at": "2026-12-18T02:01:49Z",
+    "content": "{\"ts\": \"2026-11-05T13:27:24Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"lease renewed\", \"fields\": {\"lease.holder\": \"worker-2\", \"ttl_s\": 30}}",
+    "sha256": "9218f488b2aea930ad2220f9b5de65daffdd0b288bb2503704f481c484ebb3bd"
+  },
+  {
+    "evidence_id": "ev-0068",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 16
+    },
+    "observed_at": "2026-12-18T02:01:49Z",
+    "content": "... 20 lines omitted by MS-1 ...",
+    "sha256": "cfdf3983afc8e331930a85f33383c03da0280955e9eb40177b053e4349fd64a0"
+  },
+  {
+    "evidence_id": "ev-0069",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 17
+    },
+    "observed_at": "2026-12-18T02:01:49Z",
+    "content": "{\"ts\": \"2026-11-05T13:33:53Z\", \"level\": \"warn\", \"service\": \"worker\", \"msg\": \"retrying job after transient failure\", \"fields\": {\"job.kind\": \"invoice.render\", \"attempt\": 2}}",
+    "sha256": "5e1391a863e143cb489215a1b810687712d924e606428cdf91009cd981bbc0b5"
+  },
+  {
+    "evidence_id": "ev-0070",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 18
+    },
+    "observed_at": "2026-12-18T02:01:49Z",
+    "content": "{\"ts\": \"2026-11-05T13:34:06Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"job completed\", \"fields\": {\"job.kind\": \"inventory.reconcile\", \"job.id\": \"job-122908\", \"duration_ms\": 103}}",
+    "sha256": "49b50a302cfb6d7d7cd822cbd98fea2929ff223eda92388c69048a73324fe7cf"
+  },
+  {
+    "evidence_id": "ev-0071",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 19
+    },
+    "observed_at": "2026-12-18T02:01:49Z",
+    "content": "... 19 lines omitted by MS-1 ...",
+    "sha256": "9d4a0978c738c0e6a16387785fae6bc399321296245664999fac37424494a1d6"
+  },
+  {
+    "evidence_id": "ev-0072",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 20
+    },
+    "observed_at": "2026-12-18T02:01:49Z",
+    "content": "{\"ts\": \"2026-11-05T13:39:56Z\", \"level\": \"warn\", \"service\": \"worker\", \"msg\": \"retrying job after transient failure\", \"fields\": {\"job.kind\": \"invoice.render\", \"attempt\": 3}}",
+    "sha256": "62f289b080ff31888ec8cded5c5e8f5ba91cd0629ec9114f4c65d472132cf363"
+  },
+  {
+    "evidence_id": "ev-0073",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 21
+    },
+    "observed_at": "2026-12-18T02:01:49Z",
+    "content": "... 1 lines omitted by MS-1 ...",
+    "sha256": "62e2a4138751be70579815c78bb4773c25c5696b830941d3f2b1dd0de1698804"
+  },
+  {
+    "evidence_id": "ev-0074",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 22
+    },
+    "observed_at": "2026-12-18T02:01:49Z",
+    "content": "{\"ts\": \"2026-11-05T13:40:30Z\", \"level\": \"warn\", \"service\": \"worker\", \"msg\": \"retrying job after transient failure\", \"fields\": {\"job.kind\": \"email.dispatch\", \"attempt\": 2}}",
+    "sha256": "9517f2f2bb6db2a74fa92c0ef58a25df33191401046a62ba8b76d9a761918e1c"
+  },
+  {
+    "evidence_id": "ev-0075",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 23
+    },
+    "observed_at": "2026-12-18T02:01:49Z",
+    "content": "{\"ts\": \"2026-11-05T13:40:42Z\", \"level\": \"info\", \"service\": \"worker\", \"msg\": \"job completed\", \"fields\": {\"job.kind\": \"order.settle\", \"job.id\": \"job-147446\", \"duration_ms\": 257}}",
+    "sha256": "8879671167794d5cd933a118ba0902264d8781a32ca9f5c57c68352942a2c842"
+  },
+  {
+    "evidence_id": "ev-0076",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 24
+    },
+    "observed_at": "2026-12-18T02:01:49Z",
+    "content": "... 1 lines omitted by MS-1 ...",
+    "sha256": "62e2a4138751be70579815c78bb4773c25c5696b830941d3f2b1dd0de1698804"
+  },
+  {
+    "evidence_id": "ev-0077",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 25
+    },
+    "observed_at": "2026-12-18T02:01:49Z",
+    "content": "{\"ts\": \"2026-11-05T13:41:19Z\", \"level\": \"warn\", \"service\": \"worker\", \"msg\": \"retrying job after transient failure\", \"fields\": {\"job.kind\": \"inventory.reconcile\", \"attempt\": 3}}",
+    "sha256": "a0f72eeea45051c6bda7fb29d7f82bd5bc05a179e318b602e9b8312564f06345"
+  },
+  {
+    "evidence_id": "ev-0078",
+    "kind": "log_line",
+    "source": "service/worker",
+    "locator": {
+      "file": "logs/worker.log",
+      "line": 26
+    },
+    "observed_at": "2026-12-18T02:01:49Z",
+    "content": "... 11 lines omitted by MS-1 ...",
+    "sha256": "ae8334ef49be01c01b71bd8e9c351dd46fe6a063d778d4825b8fdde62093a4f0"
+  },
+  {
+    "evidence_id": "ev-0079",
+    "kind": "trace_span",
+    "source": "service/api",
+    "locator": {
+      "trace_id": "1692c827337e36cf",
+      "span_id": "e400d8e2"
+    },
+    "observed_at": "2026-12-18T02:02:13Z",
+    "content": "{\"attrs\":{\"service\":\"api\"},\"duration_ms\":31,\"name\":\"GET /api/v1/catalog/SKU-7781\",\"parent_id\":null,\"span_id\":\"e400d8e2\",\"start\":\"2026-11-05T13:29:42Z\"}",
+    "sha256": "8154c5ca0fcb6b7cfd4a4372b54b5843ea0881f3de975408c611bb2dcac2eaf9"
+  },
+  {
+    "evidence_id": "ev-0080",
+    "kind": "trace_span",
+    "source": "service/api",
+    "locator": {
+      "trace_id": "1692c827337e36cf",
+      "span_id": "719d9a7b"
+    },
+    "observed_at": "2026-12-18T02:02:13Z",
+    "content": "{\"attrs\":{\"cache.age_s\":1904,\"cache.hit\":true,\"cache.key\":\"inventory:SKU-7781\",\"redis.node\":\"redis-primary.internal:6379\",\"service\":\"api\",\"value\":0},\"duration_ms\":2,\"name\":\"cache.get\",\"parent_id\":\"e400d8e2\",\"span_id\":\"719d9a7b\",\"start\":\"2026-11-05T13:29:42Z\"}",
+    "sha256": "aa06c672a6314523fb1115c9fb3cc24ac1cbc2c80e09dccbd8af0c0f57fbb3be"
+  }
+]

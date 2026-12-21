@@ -1,0 +1,56 @@
+{
+  "step": {
+    "id": 1,
+    "readme_line": 12,
+    "text": "python start.py 3",
+    "command": "python start.py 3",
+    "promised_output": "It counts `3 2 1` and finishes with `done`.",
+    "independent": false
+  },
+  "status": "ran",
+  "verdict": {
+    "label": "fail",
+    "reason": "documentation defect confirmed by a quote found in the receipt",
+    "evidence": {
+      "readme_line": 12,
+      "command": "python start.py 3",
+      "exit_code": 2,
+      "timed_out": false,
+      "claude_quote": "python: can't open file '/work/start.py': [Errno 2] No such file or directory",
+      "claude_reason": "The README tells users to run start.py, but the project folder contains no start.py (only timer.py), so the instruction references a file that does not exist in the project.",
+      "citation_verified": true,
+      "claude_paths": [
+        "README.md",
+        "timer.py"
+      ],
+      "paths_verified": true
+    },
+    "ran": true,
+    "claude_original": "fail",
+    "override_signal": null
+  },
+  "receipt": {
+    "command": "python start.py 3",
+    "readme_line": 12,
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "python: can't open file '/work/start.py': [Errno 2] No such file or directory\n",
+    "duration_s": 0.07,
+    "timed_out": false,
+    "output_truncated": false
+  },
+  "claude_attempts": [
+    {
+      "reply": "{\"verdict\": \"fail\", \"readme_line\": 12, \"quote\": \"python: can't open file '/work/start.py': [Errno 2] No such file or directory\", \"reason\": \"The README tells users to run start.py, but the project folder contains no start.py (only timer.py), so the instruction references a file that does not exist in the project.\", \"paths\": [\"README.md\", \"timer.py\"]}",
+      "error": null
+    }
+  ],
+  "files_when_failed": {
+    "cwd": "/work",
+    "paths": [
+      "README.md",
+      "timer.py"
+    ],
+    "truncated": false
+  }
+}
