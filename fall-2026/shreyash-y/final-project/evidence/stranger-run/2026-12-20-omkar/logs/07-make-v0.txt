@@ -1,0 +1,4 @@
+v0 copy ready in /tmp/mcpfw-v0
+  firewall (mcpfw/): 14 files, identical to 821e33e9; mcpfw/gate.py sha256 96e119668db10bb7...
+  changed: evals/approver.py only (self._stop renamed self._halt, as in FP-CP13)
+next: (cd /tmp/mcpfw-v0 && python3 -m evals.controlled_failure --out NEW_FOLDER)
