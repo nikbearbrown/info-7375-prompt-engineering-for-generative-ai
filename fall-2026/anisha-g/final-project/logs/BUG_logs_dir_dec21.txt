@@ -1,0 +1,2 @@
+Fresh-copy bug found 2026-12-21 06:20 IST: js4.run crashed at S3 with FileNotFoundError logs/workers_dec21_events.json because logs/ did not exist in the new folder (JS5 had it). Fix: workers.py creates logs/ (policy-checked) before writing. Partial data/dec21 left uncommitted (raw ignored).
+Second fresh-copy bug 2026-12-21: S11 recount crashed (TypeError) because state/versions/seen.v0004.json (memory read) was not copied from JS5. Memory v5 was already written. Fix: copied seen.v0003/v0004 from JS5; recount re-run from saved files with tools/recount_files.py.

@@ -1,0 +1,41 @@
+{
+ "run_id": "2026-12-17_215436_extras-yellow-2025-02",
+ "mode": "extras",
+ "for_approval": "2026-12-17_202751_controlled-failure-rerun",
+ "set": "yellow-2025-02",
+ "started": "2026-12-17T21:54:36",
+ "models": {
+  "planner": "claude-sonnet-5-5",
+  "writer": "claude-opus-5-5"
+ },
+ "contract_sha256": "7f81a0943fbae82d41f16e5429b2f929ae1b0c7412cbaab58723447b555ad93d",
+ "dev_clean": "data/clean.parquet",
+ "dev_clean_sha256": "87ac42e9e1a006701896160306f58f02f6e761957a27dcadc90c8cf0a64caf9b",
+ "docs_index": "docs_index/yellow/chunks.json",
+ "search_version": 2,
+ "plan_kind": "extras",
+ "usage": {
+  "model_calls": 1
+ },
+ "calls": [
+  {
+   "role": "planner",
+   "round": 0,
+   "seconds": 12.3,
+   "exit_code": 0,
+   "timed_out": false,
+   "session_id": "59ba2bdd-67da-466d-aa7b-981d1ca9b298",
+   "is_error": false,
+   "model": "claude-sonnet-5-5",
+   "reply": "I submitted the plan, and the plan check accepted it. It contains 16 plantings, under the limit of 20. I couldn't see the other sample, so each reason rests on the development-sample column profiles and the TLC data dictionary. I did not run the plantings, so I haven't seen whether the approved checks catch them.\n\n- **Negative values:** one each in `fare_amount`, `trip_distance` and `passenger_count`. The profiles show minimums of 0, so negatives are invalid.\n- **Out-of-range values:** one each "
+  }
+ ],
+ "rounds": [],
+ "result": {
+  "extras": "planted and scored",
+  "caught": 16,
+  "total": 16
+ },
+ "stop_reason": "planted and scored",
+ "ended": "2026-12-17T21:54:48"
+}

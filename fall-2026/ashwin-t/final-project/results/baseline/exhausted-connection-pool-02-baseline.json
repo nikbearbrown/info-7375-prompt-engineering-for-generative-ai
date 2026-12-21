@@ -1,0 +1,246 @@
+{
+  "baseline_record_version": "2",
+  "run_id": "exhausted-connection-pool-02-baseline",
+  "scenario_id": "exhausted-connection-pool-02",
+  "arm": "baseline",
+  "bundle_dir": "faults/scenarios/exhausted-connection-pool-02",
+  "prompt_version": "baseline-prompt-v1",
+  "prompt_sha256": "a6080a033ec9edf90fb242c90a726998e209c70fcb48c2de9c68ed148e3dea33",
+  "prompt_chars": 154843,
+  "prompt_truncated": false,
+  "prompt_characters_dropped": 0,
+  "experiment": "A",
+  "experiment_note": "A: full bundle, as much as fits at the declared context size. Compares an agent that reads selectively against a single prompt that cannot hold the evidence \u2014 not like-for-like (CONTRACT-CHANGES C-007).",
+  "selection_rule": null,
+  "subset_manifest": null,
+  "inventory": {
+    "inventory_format": "inv-1",
+    "services": [
+      "api"
+    ],
+    "log_files": [
+      {
+        "file": "logs/api.log",
+        "lines_present": 693
+      }
+    ],
+    "traces": [
+      {
+        "trace_id": "55b574534e8f229d",
+        "file": "traces/55b574534e8f229d.json",
+        "span_count": 3
+      },
+      {
+        "trace_id": "774d236db09108d6",
+        "file": "traces/774d236db09108d6.json",
+        "span_count": 3
+      }
+    ],
+    "deploy_count": 2,
+    "deploy_ids": [
+      "dp-0001",
+      "dp-0002"
+    ],
+    "derived_from": "the evidence in this prompt only",
+    "note": "This inventory lists ONLY what is present in the evidence below. It is not a catalogue of the service, and anything absent here is absent from the evidence you have."
+  },
+  "inventory_basis": "the full bundle; in experiment A the arms legitimately see different evidence, so their inventories differ (C-007)",
+  "evidence_bundle": {
+    "log_files": 1,
+    "log_lines": 693,
+    "trace_files": 2,
+    "trace_spans": 6,
+    "deploy_events": 2
+  },
+  "leakage_check": {
+    "terms_checked": [
+      "exhausted-connection-pool-02",
+      "exhausted-connection-pool",
+      "The streaming report export endpoint added in 5.1.0 never closes its JDBC connection, so leaked connections drain HikariPool-1 until acquisition times out; the alert line's 'Redis connection pool exhausted' wording comes from a shared alert template and the pool it names in its own fields is HikariPool-1."
+    ],
+    "leaked": [],
+    "note": "the prompt was searched for these strings before the call; none occurred"
+  },
+  "freeze": {
+    "freeze_id": null,
+    "fingerprint": "2df4088406a8bb5d67ee1257ec4af2aea7052f743291f3cba7fb8c4df57cffa3",
+    "rubric_version": "rubric-v1",
+    "harness_version": "harness-v1",
+    "files": [
+      {
+        "path": "eval/RUBRIC.md",
+        "sha256": "3af44185746a2f8651e40af231d99e700f9a9a512d2edaa1f9842ed35f77b085"
+      },
+      {
+        "path": "eval/harness.py",
+        "sha256": "28a574867dc9192d57f6d8045973b6280f953870279187903b76a778634c539b"
+      },
+      {
+        "path": "eval/baseline.py",
+        "sha256": "5b794cf04b266239f6cdac5250c3a1cd6a95eaaee400625ba02070b723659455"
+      }
+    ],
+    "files_missing": [],
+    "note": "fingerprint is sha256 over the rubric, the harness and the baseline. If it differs between two result files, they were not produced by the same evaluation and their numbers are not comparable."
+  },
+  "run_config": {
+    "adapter_requested": "ollama",
+    "adapter_resolved": "ollama",
+    "strict": true,
+    "model_requested": null,
+    "model_reported": "qwen2.5:7b",
+    "num_ctx": 8192,
+    "num_predict": 1024,
+    "temperature": 0.0,
+    "seed": 0,
+    "input_token_ceiling": 7168,
+    "prompt_char_budget": 12185,
+    "chars_per_token_assumed": 2.0,
+    "chars_per_token_measured": 2.26,
+    "step_budget": 1,
+    "time_budget_s": null,
+    "per_call_timeout_s": null,
+    "min_evidence": null,
+    "max_tool_errors": null,
+    "any_step_truncated": true,
+    "budget_source": "agent.model.input_token_ceiling() and agent.model.prompt_char_budget(); eval/ holds no second copy",
+    "budget_enforced_on_prompt": false,
+    "prompt_cap_applied_chars": 200000,
+    "selection_budget_chars": null,
+    "budget_unavailable_reason": null
+  },
+  "adapter_requested": "ollama",
+  "model_adapter": "ollama",
+  "model_name": "qwen2.5:7b",
+  "model_version": "qwen2.5:7b",
+  "strict": true,
+  "runtime_model_calls": 1,
+  "model_calls": [
+    {
+      "call_record_version": "1",
+      "started_at": "2026-12-18T00:58:15Z",
+      "adapter_requested": "ollama",
+      "adapter_served": "ollama",
+      "strict": true,
+      "prompt_sha256": "a6080a033ec9edf90fb242c90a726998e209c70fcb48c2de9c68ed148e3dea33",
+      "prompt_chars": 154843,
+      "parameters_requested": {
+        "max_tokens": 1024,
+        "model": null,
+        "temperature": null,
+        "seed": null,
+        "context_length": 8192
+      },
+      "parameters_sent": {
+        "max_tokens": 1024,
+        "ollama_options": {
+          "num_ctx": 8192
+        },
+        "strict": true
+      },
+      "parameters_requested_but_not_applied": {},
+      "parameters_effective": {
+        "temperature": 0.0,
+        "seed": 0,
+        "num_ctx": 8192,
+        "num_predict": 1024
+      },
+      "provider_request": {
+        "url": "http://localhost:11434/api/generate",
+        "model": "qwen2.5:7b",
+        "stream": false
+      },
+      "provider_runtime_seconds": 66.665,
+      "context": {
+        "prompt_chars_measured": 154843,
+        "input_tokens_measured": 4098,
+        "input_tokens_measured_source": "provider prompt_eval_count",
+        "context_window_configured": 8192,
+        "context_ceiling_tokens": 7168,
+        "prompt_tokens_derived": 68514,
+        "derivation_basis": "prompt_chars / 2.26 chars-per-token, a density MEASURED on real evidence for qwen2.5:7b under the Ollama build on the project machine, 2026-12-16 (C-007). Derived, not measured directly, and specific to that setup.",
+        "fraction_of_bundle_read_derived": 0.06,
+        "truncation_suspected": true,
+        "note": "the provider MEASURED 4098 input tokens against a DERIVED ~68514 in the prompt, so about 6% of the prompt reached the model. The shortfall is measured; the prompt's token total is derived from a measured density. A prompt is read in full below the ceiling of num_ctx/2 and truncated above it (C-007, corrected). See C-007 for what the full-bundle comparison does and does not measure."
+      },
+      "timing": {
+        "wall_seconds": 66.667714,
+        "wall_seconds_source": "measured by this harness around the call",
+        "generation_seconds": 47.256508,
+        "provider_total_seconds": 66.581225,
+        "load_and_prompt_eval_seconds": 19.324717,
+        "load_seconds": null,
+        "note": "generation_seconds is the provider's eval_duration. load_and_prompt_eval_seconds is everything else the provider counted: model load AND prompt evaluation together, which this adapter does not separate. load_seconds is null for that reason \u2014 it is not zero, it is unknown."
+      },
+      "model_name": "qwen2.5:7b",
+      "model_version": "qwen2.5:7b",
+      "raw_response_text": "```json\n{\n  \"traces\": {\n    \"55b574534e8f229d\": {\n      \"spans\": [\n        {\n          \"span_id\": \"f467d3c9\",\n          \"parent_id\": null,\n          \"name\": \"POST /api/v1/checkout\",\n          \"start\": \"2026-11-20T15:25:00Z\",\n          \"duration_ms\": 30061,\n          \"attrs\": {\n            \"service\": \"api\",\n            \"http.route\": \"/api/v1/checkout\",\n            \"http.status\": 503\n          }\n        },\n        {\n          \"span_id\": \"e5dd9011\",\n          \"parent_id\": \"f467d3c9\",\n          \"name\": \"cache.get\",\n          \"start\": \"2026-11-20T15:25:00Z\",\n          \"duration_ms\": 2,\n          \"attrs\": {\n            \"service\": \"api\",\n            \"cache.key\": \"promo:rules\",\n            \"cache.hit\": true,\n            \"redis.node\": \"redis-primary.internal:6379\",\n            \"redis.pool.active\": 3,\n            \"redis.pool.idle\": 13\n          }\n        },\n        {\n          \"span_id\": \"f6cb1a8b\",\n          \"parent_id\": \"f467d3c9\",\n          \"name\": \"jdbc.connection.acquire\",\n          \"start\": \"2026-11-20T15:25:00Z\",\n          \"duration_ms\": 30000,\n          \"attrs\": {\n            \"service\": \"api\",\n            \"pool\": \"HikariPool-1\",\n            \"pool.max\": 10,\n            \"pool.waiting\": 88,\n            \"outcome\": \"timeout\"\n          }\n        }\n      ]\n    },\n    \"774d236db09108d6\": {\n      \"spans\": [\n        {\n          \"span_id\": \"f47b1e2d\",\n          \"parent_id\": null,\n          \"name\": \"POST /api/v1/reports/export\",\n          \"start\": \"2026-11-20T15:20:00Z\",\n          \"duration_ms\": 213,\n          \"attrs\": {\n            \"service\": \"api\",\n            \"http.route\": \"/api/v1/reports/export\"\n          }\n        },\n        {\n          \"span_id\": \"51f5f83d\",\n          \"parent_id\": \"f47b1e2d\",\n          \"name\": \"jdbc.connection.acquire\",\n          \"start\": \"2026-11-20T15:20:00Z\",\n          \"duration_ms\": 4,\n          \"attrs\": {\n            \"service\": \"api\",\n            \"pool\": \"HikariPool-1\"\n          }\n        },\n        {\n          \"span_id\": \"a9f71c57\",\n          \"parent_id\": \"f47b1e2d\",\n          \"name\": \"db.cursor.stream\",\n          \"start\": \"2026-11-20T15:20:00Z\",\n          \"duration_ms\": 198,\n          \"attrs\": {\n            \"service\": \"api\",\n            \"rows\": 50000,\n            \"connection.closed\": false\n          }\n        }\n      ]\n    }\n  },\n  \"deploy_history\": {\n    \"deploys.json\": [\n      {\n        \"deploy_id\": \"dp-0001\",\n        \"ts\": \"2026-11-20T15:05:00Z\",\n        \"service\": \"api\",\n        \"change\": \"add streaming CSV report export endpoint\",\n        \"version\": \"5.1.0\"\n      },\n      {\n        \"deploy_id\": \"dp-0002\",\n        \"ts\": \"2026-11-20T15:09:00Z\",\n        \"service\": \"api\",\n        \"change\": \"bump lettuce redis client 6.2.4 -> 6.3.0\",\n        \"version\": \"5.1.1\"\n      }\n    ]\n  }\n}\n```",
+      "runtime_seconds": 66.667714,
+      "tool_calls": [],
+      "tokens": {
+        "input": 4098,
+        "output": 952,
+        "total": null
+      },
+      "live_calls_reported": 1,
+      "retries": [],
+      "failure": null,
+      "telemetry": {
+        "prompt_chars": 154843,
+        "prompt_char_budget": 12185,
+        "prompt_tokens": 4098,
+        "input_token_ceiling": 7168,
+        "truncated": true,
+        "completion_tokens": 952,
+        "latency_s": 66.667714,
+        "load_duration_s": 0.00094,
+        "prompt_eval_duration_s": 19.226687,
+        "eval_duration_s": 47.256508,
+        "total_duration_s": 66.581225,
+        "served_by": "ollama",
+        "call_deadline_s": null,
+        "evidence_total": 696,
+        "evidence_included_full": 696,
+        "evidence_included_ref": 0,
+        "evidence_omitted": 0,
+        "evidence_omitted_ids": [],
+        "evidence_duplicates_dropped": [],
+        "model_error": null
+      },
+      "ended_at": "2026-12-18T00:59:22Z",
+      "tokens_raw": {
+        "prompt_tokens": 4098,
+        "completion_tokens": 952,
+        "load_duration_ns": 940208,
+        "prompt_eval_duration_ns": 19226687000,
+        "eval_duration_ns": 47256508000,
+        "total_duration_ns": 66581225125
+      }
+    }
+  ],
+  "loop": false,
+  "tools_used": [],
+  "citations_checked": false,
+  "steps_used": 1,
+  "step_budget": 1,
+  "stop_reason": "single_prompt",
+  "exit_code": 0,
+  "raw_response": "```json\n{\n  \"traces\": {\n    \"55b574534e8f229d\": {\n      \"spans\": [\n        {\n          \"span_id\": \"f467d3c9\",\n          \"parent_id\": null,\n          \"name\": \"POST /api/v1/checkout\",\n          \"start\": \"2026-11-20T15:25:00Z\",\n          \"duration_ms\": 30061,\n          \"attrs\": {\n            \"service\": \"api\",\n            \"http.route\": \"/api/v1/checkout\",\n            \"http.status\": 503\n          }\n        },\n        {\n          \"span_id\": \"e5dd9011\",\n          \"parent_id\": \"f467d3c9\",\n          \"name\": \"cache.get\",\n          \"start\": \"2026-11-20T15:25:00Z\",\n          \"duration_ms\": 2,\n          \"attrs\": {\n            \"service\": \"api\",\n            \"cache.key\": \"promo:rules\",\n            \"cache.hit\": true,\n            \"redis.node\": \"redis-primary.internal:6379\",\n            \"redis.pool.active\": 3,\n            \"redis.pool.idle\": 13\n          }\n        },\n        {\n          \"span_id\": \"f6cb1a8b\",\n          \"parent_id\": \"f467d3c9\",\n          \"name\": \"jdbc.connection.acquire\",\n          \"start\": \"2026-11-20T15:25:00Z\",\n          \"duration_ms\": 30000,\n          \"attrs\": {\n            \"service\": \"api\",\n            \"pool\": \"HikariPool-1\",\n            \"pool.max\": 10,\n            \"pool.waiting\": 88,\n            \"outcome\": \"timeout\"\n          }\n        }\n      ]\n    },\n    \"774d236db09108d6\": {\n      \"spans\": [\n        {\n          \"span_id\": \"f47b1e2d\",\n          \"parent_id\": null,\n          \"name\": \"POST /api/v1/reports/export\",\n          \"start\": \"2026-11-20T15:20:00Z\",\n          \"duration_ms\": 213,\n          \"attrs\": {\n            \"service\": \"api\",\n            \"http.route\": \"/api/v1/reports/export\"\n          }\n        },\n        {\n          \"span_id\": \"51f5f83d\",\n          \"parent_id\": \"f47b1e2d\",\n          \"name\": \"jdbc.connection.acquire\",\n          \"start\": \"2026-11-20T15:20:00Z\",\n          \"duration_ms\": 4,\n          \"attrs\": {\n            \"service\": \"api\",\n            \"pool\": \"HikariPool-1\"\n          }\n        },\n        {\n          \"span_id\": \"a9f71c57\",\n          \"parent_id\": \"f47b1e2d\",\n          \"name\": \"db.cursor.stream\",\n          \"start\": \"2026-11-20T15:20:00Z\",\n          \"duration_ms\": 198,\n          \"attrs\": {\n            \"service\": \"api\",\n            \"rows\": 50000,\n            \"connection.closed\": false\n          }\n        }\n      ]\n    }\n  },\n  \"deploy_history\": {\n    \"deploys.json\": [\n      {\n        \"deploy_id\": \"dp-0001\",\n        \"ts\": \"2026-11-20T15:05:00Z\",\n        \"service\": \"api\",\n        \"change\": \"add streaming CSV report export endpoint\",\n        \"version\": \"5.1.0\"\n      },\n      {\n        \"deploy_id\": \"dp-0002\",\n        \"ts\": \"2026-11-20T15:09:00Z\",\n        \"service\": \"api\",\n        \"change\": \"bump lettuce redis client 6.2.4 -> 6.3.0\",\n        \"version\": \"5.1.1\"\n      }\n    ]\n  }\n}\n```",
+  "diagnosis": null,
+  "parse_failure": {
+    "reason": "a JSON object was present but carried no 'diagnosis' key",
+    "raw_response_text": "```json\n{\n  \"traces\": {\n    \"55b574534e8f229d\": {\n      \"spans\": [\n        {\n          \"span_id\": \"f467d3c9\",\n          \"parent_id\": null,\n          \"name\": \"POST /api/v1/checkout\",\n          \"start\": \"2026-11-20T15:25:00Z\",\n          \"duration_ms\": 30061,\n          \"attrs\": {\n            \"service\": \"api\",\n            \"http.route\": \"/api/v1/checkout\",\n            \"http.status\": 503\n          }\n        },\n        {\n          \"span_id\": \"e5dd9011\",\n          \"parent_id\": \"f467d3c9\",\n          \"name\": \"cache.get\",\n          \"start\": \"2026-11-20T15:25:00Z\",\n          \"duration_ms\": 2,\n          \"attrs\": {\n            \"service\": \"api\",\n            \"cache.key\": \"promo:rules\",\n            \"cache.hit\": true,\n            \"redis.node\": \"redis-primary.internal:6379\",\n            \"redis.pool.active\": 3,\n            \"redis.pool.idle\": 13\n          }\n        },\n        {\n          \"span_id\": \"f6cb1a8b\",\n          \"parent_id\": \"f467d3c9\",\n          \"name\": \"jdbc.connection.acquire\",\n          \"start\": \"2026-11-20T15:25:00Z\",\n          \"duration_ms\": 30000,\n          \"attrs\": {\n            \"service\": \"api\",\n            \"pool\": \"HikariPool-1\",\n            \"pool.max\": 10,\n            \"pool.waiting\": 88,\n            \"outcome\": \"timeout\"\n          }\n        }\n      ]\n    },\n    \"774d236db09108d6\": {\n      \"spans\": [\n        {\n          \"span_id\": \"f47b1e2d\",\n          \"parent_id\": null,\n          \"name\": \"POST /api/v1/reports/export\",\n          \"start\": \"2026-11-20T15:20:00Z\",\n          \"duration_ms\": 213,\n          \"attrs\": {\n            \"service\": \"api\",\n            \"http.route\": \"/api/v1/reports/export\"\n          }\n        },\n        {\n          \"span_id\": \"51f5f83d\",\n          \"parent_id\": \"f47b1e2d\",\n          \"name\": \"jdbc.connection.acquire\",\n          \"start\": \"2026-11-20T15:20:00Z\",\n          \"duration_ms\": 4,\n          \"attrs\": {\n            \"service\": \"api\",\n            \"pool\": \"HikariPool-1\"\n          }\n        },\n        {\n          \"span_id\": \"a9f71c57\",\n          \"parent_id\": \"f47b1e2d\",\n          \"name\": \"db.cursor.stream\",\n          \"start\": \"2026-11-20T15:20:00Z\",\n          \"duration_ms\": 198,\n          \"attrs\": {\n            \"service\": \"api\",\n            \"rows\": 50000,\n            \"connection.closed\": false\n          }\n        }\n      ]\n    }\n  },\n  \"deploy_history\": {\n    \"deploys.json\": [\n      {\n        \"deploy_id\": \"dp-0001\",\n        \"ts\": \"2026-11-20T15:05:00Z\",\n        \"service\": \"api\",\n        \"change\": \"add streaming CSV report export endpoint\",\n        \"version\": \"5.1.0\"\n      },\n      {\n        \"deploy_id\": \"dp-0002\",\n        \"ts\": \"2026-11-20T15:09:00Z\",\n        \"service\": \"api\",\n        \"change\": \"bump lettuce redis client 6.2.4 -> 6.3.0\",\n        \"version\": \"5.1.1\"\n      }\n    ]\n  }\n}\n```",
+    "raw_response_chars": 2749,
+    "note": "never scored as a diagnosis, an abstention, or a correctness outcome"
+  },
+  "abstained": false,
+  "abstention_reason": "not applicable: the response did not parse",
+  "claims": [],
+  "built_at": null,
+  "problems": [
+    "PARTIAL EVIDENCE: the provider MEASURED 4098 input tokens against a DERIVED ~68514 in the prompt, so about 6% of the prompt reached the model. The shortfall is measured; the prompt's token total is derived from a measured density. A prompt is read in full below the ceiling of num_ctx/2 and truncated above it (C-007, corrected). See C-007 for what the full-bundle comparison does and does not measure.",
+    "PARSE FAILURE: a JSON object was present but carried no 'diagnosis' key",
+    "TRUNCATED: the provider counted 4098 input tokens against a ceiling of 7168, so the prompt was silently cut and the model did not read all the evidence this run was given. This run is NOT a clean result and the harness flags it as such."
+  ],
+  "note": "Single-prompt baseline: no loop, no tools, no checker. Citation validity is UNCHECKED for this arm, which is not the same as valid. This compares the whole agent workflow against a single-prompt read of the same evidence; it does not isolate the loop alone."
+}

@@ -1,0 +1,13 @@
+.badge { display: flex; gap: 0.6rem; align-items: flex-start; padding: 0.6rem 0.8rem; border-radius: 0.5rem; border: 1px solid var(--line); background: var(--panel); font-size: 0.9rem; margin: 0; }
+.badge p { margin: 0; }
+.title { font-weight: 600; }
+.dot { flex: none; width: 0.6rem; height: 0.6rem; border-radius: 50%; margin-top: 0.45rem; background: var(--muted); }
+.ok .dot { background: var(--good); }
+.warn { border-color: var(--warn); }
+.warn .dot { background: var(--warn); }
+.stale { border-color: var(--bad); background: var(--bad-bg); }
+.stale .dot { background: var(--bad); }
+.unknown, .loading { color: var(--muted); }
+.issues { margin-top: 0.25rem; }
+.issues summary { cursor: pointer; }
+.issues ul { margin: 0.3rem 0 0; padding-left: 1.2rem; color: var(--muted); }

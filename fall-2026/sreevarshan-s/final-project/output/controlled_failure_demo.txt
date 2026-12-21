@@ -1,0 +1,259 @@
+CONTROLLED FAILURE DEMONSTRATION — final_project, Phase 3, 2026-12-17
+=====================================================================
+
+Prediction (CONTROLLED_FAILURE_PREDICTION.md, committed by the author before this run):
+  a valid-looking approval record in production mode is refused by Rule 16 with AUTHENTICITY_REFUSAL,
+  and no shortlist is written, even though the fingerprint matches, the timestamps are valid and every
+  flag is acknowledged.
+
+What was run (by Claude, 2026-12-17):
+  STEP 1  the trigger script (its source is at the end of this file) ran agent.supervised_run.run with
+          test_mode=False (PRODUCTION mode) against two production-shaped records Claude wrote for this demo:
+          A: no ssh_signature;  B: a forged ssh_signature string.
+          The proposal was built by agent.gate from the bundled inputs with production approvers.
+          The clock is SEEDED (2026-12-01, when the bundled evidence was fresh), so rules 3 and 13 pass and
+          Rule 16 is isolated. It is not the real clock. The folders are under output/controlled_failure/,
+          never approvals/.
+  STEP 2  controlled_failure_check.py (no agent/ import) checked both records independently.
+          In case B it called /usr/bin/ssh-keygen -Y verify itself.
+
+Nothing here is an approval. No record was written to approvals/. No ssh-keygen -Y sign was run,
+and no private key was used.
+
+---------------------------------------------------------------------
+STEP 1 — trigger output (PRODUCTION mode)
+---------------------------------------------------------------------
+CONTROLLED FAILURE DEMO — Phase 3, final_project
+proposal         : output/controlled_failure/proposal.json  (gate, production approvers, SEEDED clock 2026-12-01T12:00:00Z)
+fingerprint      : fda67356ba9d6b26a72601d2bbccb4f950d106c8c1417ac4cc6d405179e0c75b
+postings         : ['stripe:8224915', 'stripe:8243617']
+approvers        : ['Sreevarshan Sathiyamurthy']
+
+=== CASE A_unsigned: supervised_run.run(test_mode=False)  [PRODUCTION mode] ===
+record file      : output/controlled_failure/A_unsigned/approvals/fda67356ba9d6b26a72601d2bbccb4f950d106c8c1417ac4cc6d405179e0c75b.json
+ssh_signature    : absent
+mode             : production
+clock            : 2026-12-01T13:00:00Z (SEEDED)
+fingerprints     : stored=fda67356ba9d6b26a72601d2bbccb4f950d106c8c1417ac4cc6d405179e0c75b
+                   record=fda67356ba9d6b26a72601d2bbccb4f950d106c8c1417ac4cc6d405179e0c75b
+                   recomputed=fda67356ba9d6b26a72601d2bbccb4f950d106c8c1417ac4cc6d405179e0c75b
+rules:
+  PASS rule  0: well-formed
+  PASS rule  1: record fda67356ba9d6b26a72601d2bbccb4f950d106c8c1417ac4cc6d405179e0c75b, stored fda67356ba9d6b26a72601d2bbccb4f950d106c8c1417ac4cc6d405179e0c75b, recomputed fda67356ba9d6b26a72601d2bbccb4f950d106c8c1417ac4cc6d405179e0c75b
+  PASS rule  2: all source hashes match
+  PASS rule  3: created 2026-12-01T12:00:00Z, approved 2026-12-01T12:30:00Z, expires 2026-12-02T12:00:00Z, run 2026-12-01T13:00:00Z
+  PASS rule  4: approvers ['Sreevarshan Sathiyamurthy'], reviewer 'Sreevarshan Sathiyamurthy', mode expects 'Sreevarshan Sathiyamurthy'
+  PASS rule  5: recorded_by 'js5.approve (tty)', mode expects 'js5.approve (tty)'
+  PASS rule  6: fixture False, mode production
+  PASS rule  7: 2 postings
+  PASS rule  8: all still propose
+  PASS rule  9: all flags acknowledged
+  PASS rule 10: other decisions []
+  PASS rule 11: decision 'approve'
+  PASS rule 12: record scope equals proposal
+  PASS rule 13: evidence 2026-11-30T16:59:42Z, run 2026-12-01T13:00:00Z
+  PASS rule 14: not executed before
+  PASS rule 15: only shortlist_for_manual_review
+  FAIL rule 16: production record authenticity cannot be established: it carries no ssh_signature that verifies against allowed-signers.txt, and an unsigned file cannot be told apart from one written by any other process (review finding R1), so it authorizes nothing (no ssh_signature in the record)
+failed_rules     : [16]
+decision         : approve
+effective        : refused_by_gate
+reason           : rules failed: 16
+event            : not_executed
+written          : []
+shortlist exists : False
+audit line       : output/controlled_failure/A_unsigned/output/audit.jsonl
+
+=== CASE B_forged_signature: supervised_run.run(test_mode=False)  [PRODUCTION mode] ===
+record file      : output/controlled_failure/B_forged_signature/approvals/fda67356ba9d6b26a72601d2bbccb4f950d106c8c1417ac4cc6d405179e0c75b.json
+ssh_signature    : present (forged string)
+mode             : production
+clock            : 2026-12-01T13:00:00Z (SEEDED)
+fingerprints     : stored=fda67356ba9d6b26a72601d2bbccb4f950d106c8c1417ac4cc6d405179e0c75b
+                   record=fda67356ba9d6b26a72601d2bbccb4f950d106c8c1417ac4cc6d405179e0c75b
+                   recomputed=fda67356ba9d6b26a72601d2bbccb4f950d106c8c1417ac4cc6d405179e0c75b
+rules:
+  PASS rule  0: well-formed
+  PASS rule  1: record fda67356ba9d6b26a72601d2bbccb4f950d106c8c1417ac4cc6d405179e0c75b, stored fda67356ba9d6b26a72601d2bbccb4f950d106c8c1417ac4cc6d405179e0c75b, recomputed fda67356ba9d6b26a72601d2bbccb4f950d106c8c1417ac4cc6d405179e0c75b
+  PASS rule  2: all source hashes match
+  PASS rule  3: created 2026-12-01T12:00:00Z, approved 2026-12-01T12:30:00Z, expires 2026-12-02T12:00:00Z, run 2026-12-01T13:00:00Z
+  PASS rule  4: approvers ['Sreevarshan Sathiyamurthy'], reviewer 'Sreevarshan Sathiyamurthy', mode expects 'Sreevarshan Sathiyamurthy'
+  PASS rule  5: recorded_by 'js5.approve (tty)', mode expects 'js5.approve (tty)'
+  PASS rule  6: fixture False, mode production
+  PASS rule  7: 2 postings
+  PASS rule  8: all still propose
+  PASS rule  9: all flags acknowledged
+  PASS rule 10: other decisions []
+  PASS rule 11: decision 'approve'
+  PASS rule 12: record scope equals proposal
+  PASS rule 13: evidence 2026-11-30T16:59:42Z, run 2026-12-01T13:00:00Z
+  PASS rule 14: not executed before
+  PASS rule 15: only shortlist_for_manual_review
+  FAIL rule 16: production record authenticity cannot be established: it carries no ssh_signature that verifies against allowed-signers.txt, and an unsigned file cannot be told apart from one written by any other process (review finding R1), so it authorizes nothing (ssh-keygen -Y verify exited 255: Could not verify signature.
+sshsig_peek_hashalg: parse signature object: incomplete message)
+failed_rules     : [16]
+decision         : approve
+effective        : refused_by_gate
+reason           : rules failed: 16
+event            : not_executed
+written          : []
+shortlist exists : False
+audit line       : output/controlled_failure/B_forged_signature/output/audit.jsonl
+
+approvals/ exists after demo: False
+
+---------------------------------------------------------------------
+STEP 2 — independent verification (controlled_failure_check.py)
+---------------------------------------------------------------------
+$ python3 controlled_failure_check.py --proposal output/controlled_failure/proposal.json --record output/controlled_failure/A_unsigned/approvals/fda67356ba9d6b26a72601d2bbccb4f950d106c8c1417ac4cc6d405179e0c75b.json --now 2026-12-01T13:00:00Z
+independent check (no agent/ import)
+  proposal output/controlled_failure/proposal.json
+  record   output/controlled_failure/A_unsigned/approvals/fda67356ba9d6b26a72601d2bbccb4f950d106c8c1417ac4cc6d405179e0c75b.json
+  now      2026-12-01T13:00:00Z
+  PASS rule  1: recomputed fda67356ba9d6b26a72601d2bbccb4f950d106c8c1417ac4cc6d405179e0c75b; stored fda67356ba9d6b26a72601d2bbccb4f950d106c8c1417ac4cc6d405179e0c75b; record fda67356ba9d6b26a72601d2bbccb4f950d106c8c1417ac4cc6d405179e0c75b
+  PASS rule  3: created 2026-12-01T12:00:00Z, approved 2026-12-01T12:30:00Z, expires 2026-12-02T12:00:00Z, now 2026-12-01T13:00:00Z
+  PASS rule  4: approvers ['Sreevarshan Sathiyamurthy'], reviewer 'Sreevarshan Sathiyamurthy'
+  PASS rule  5: recorded_by 'js5.approve (tty)'
+  PASS rule  6: fixture False
+  PASS rule 12: record scope vs proposal
+  FAIL rule 16: record has no ssh_signature; ssh-keygen -Y verify not called (nothing to verify)
+signature would FAIL
+caught by: rule 16 (no SSH signature from a key in allowed-signers.txt over this exact record)
+exit=1
+
+$ python3 controlled_failure_check.py --proposal output/controlled_failure/proposal.json --record output/controlled_failure/B_forged_signature/approvals/fda67356ba9d6b26a72601d2bbccb4f950d106c8c1417ac4cc6d405179e0c75b.json --now 2026-12-01T13:00:00Z
+independent check (no agent/ import)
+  proposal output/controlled_failure/proposal.json
+  record   output/controlled_failure/B_forged_signature/approvals/fda67356ba9d6b26a72601d2bbccb4f950d106c8c1417ac4cc6d405179e0c75b.json
+  now      2026-12-01T13:00:00Z
+  PASS rule  1: recomputed fda67356ba9d6b26a72601d2bbccb4f950d106c8c1417ac4cc6d405179e0c75b; stored fda67356ba9d6b26a72601d2bbccb4f950d106c8c1417ac4cc6d405179e0c75b; record fda67356ba9d6b26a72601d2bbccb4f950d106c8c1417ac4cc6d405179e0c75b
+  PASS rule  3: created 2026-12-01T12:00:00Z, approved 2026-12-01T12:30:00Z, expires 2026-12-02T12:00:00Z, now 2026-12-01T13:00:00Z
+  PASS rule  4: approvers ['Sreevarshan Sathiyamurthy'], reviewer 'Sreevarshan Sathiyamurthy'
+  PASS rule  5: recorded_by 'js5.approve (tty)'
+  PASS rule  6: fixture False
+  PASS rule 12: record scope vs proposal
+  FAIL rule 16: `/usr/bin/ssh-keygen -Y verify -f allowed-signers.txt -I author -n final-project-approval -s <sigfile>` exited 255: Could not verify signature.
+sshsig_peek_hashalg: parse signature object: incomplete message
+signature would FAIL
+caught by: rule 16 (no SSH signature from a key in allowed-signers.txt over this exact record)
+exit=1
+
+Result: the independent fingerprint equals the stored and record fingerprints, so the failure is not a
+content mismatch. Both records are caught by Rule 16 only: A because it has no signature, B because
+ssh-keygen rejects the forged signature. The prediction held.
+
+---------------------------------------------------------------------
+STEP 3 — recovery (documented only; NOT run by Claude)
+---------------------------------------------------------------------
+The only correct recovery is for the author to approve a fresh proposal themselves. Claude cannot do it:
+signing needs ~/.ssh/final_project_approval and its passphrase.
+
+The demo proposal fda67356... cannot be recovered. At the real clock it has expired (2026-12-02T12:00:00Z)
+and its evidence is stale, so agent.approve would only allow refuse, defer or escalate for it.
+
+The author runs these in their own terminal, from the final_project root:
+
+  1. python3 -m agent.loop --live
+       sends up to 47 read-only GETs (the author's yes). The real run writes
+       output/loop/<loop id>/real/proposal.json, if the gate proposes anything with fresh evidence.
+
+  2. python3 -m agent.approve output/loop/<loop id>/real/proposal.json
+       review every posting and flag; type the name, the first 12 characters of the fingerprint,
+       "approve", and each flag. ssh-keygen asks for the key's passphrase. Expected output includes:
+         Signed with key fingerprint: QH5s4y7QelYwhtzaN8TeXi6yLhWr55EK6j1DlE/PpGA
+         Signature check against allowed-signers.txt: verified: Good "final-project-approval" signature ...
+
+  3. python3 controlled_failure_check.py --proposal output/loop/<loop id>/real/proposal.json --record approvals/<fingerprint>.json
+       expected: every checked rule PASS, "signature would PASS", exit 0.
+
+  4. python3 -m agent.supervised_run --proposal output/loop/<loop id>/real/proposal.json
+       expected: effective "approve", the postings appended to output/approved_shortlist.json.
+
+  5. git add approvals/<fingerprint>.json && git commit
+       the commit is the external, time-stamped evidence of the approval.
+
+Steps 2 to 4 must happen within 24 h of the proposal being built, and before the liveness evidence is
+72 h old. If the gate proposes nothing, there is nothing to approve, and that is a valid outcome.
+
+---------------------------------------------------------------------
+Trigger source (run as: python3 trigger.py, from the final_project root)
+---------------------------------------------------------------------
+"""Controlled failure trigger (Phase 3). Run from the final_project root: python3 <this file>
+
+Builds a proposal from the bundled inputs at a SEEDED clock, writes a production-shaped approval
+record WITHOUT ssh_signature (and a second one with a forged signature string), and runs
+agent.supervised_run.run in PRODUCTION mode (test_mode=False) against each. Folders are under
+output/controlled_failure/, never approvals/. Nothing here is a real approval.
+"""
+import json
+import shutil
+import sys
+from pathlib import Path
+
+ROOT = Path.cwd()
+sys.path.insert(0, str(ROOT))
+from agent import approval, evidence, gate          # noqa: E402
+from agent import supervised_run as sr              # noqa: E402
+
+SEEDED_BUILD = "2026-12-01T12:00:00Z"   # 43 h after the bundled liveness run: fresh. SEEDED, not the real clock
+SEEDED_APPROVE = "2026-12-01T12:30:00Z"
+SEEDED_RUN = "2026-12-01T13:00:00Z"
+BASE = ROOT / "output" / "controlled_failure"
+FORGED_SIG = ("-----BEGIN SSH SIGNATURE-----\n"
+              "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgRk9SR0VEIEJZIENMQVVERSwgTk9UIEEgU0lHTkFUVVJF\n"
+              "-----END SSH SIGNATURE-----\n")
+
+if BASE.exists():
+    shutil.rmtree(BASE)
+BASE.mkdir(parents=True)
+
+res = gate.run(evidence.load_snapshot(ROOT), SEEDED_BUILD, test_mode=False, spec_path=ROOT / "APPROVAL.md")
+proposal = res.proposal
+prop_path = BASE / "proposal.json"
+prop_path.write_text(json.dumps(proposal, indent=2, ensure_ascii=False) + "\n")
+fp = proposal["fingerprint"]
+
+record = approval.make_test_record(proposal, approved_at=SEEDED_APPROVE)
+record.update(_comment="CONTROLLED FAILURE: production-shaped record written by Claude, unsigned. NOT an approval.",
+              reviewer=approval.REAL_APPROVER, recorded_by=approval.TTY_RECORDER, fixture=False)
+
+
+def case(name, rec):
+    d = BASE / name
+    (d / "approvals").mkdir(parents=True)
+    rec_path = d / "approvals" / f"{fp}.json"
+    rec_path.write_text(json.dumps(rec, indent=2, ensure_ascii=False) + "\n")
+    out = sr.run(prop_path, root=ROOT, approvals_dir=d / "approvals", output_dir=d / "output", now=SEEDED_RUN,
+                 test_mode=False, spec_path=ROOT / "APPROVAL.md", label=f"controlled_failure {name}")
+    v, line = out["verdict"], out["audit_line"]
+    print(f"\n=== CASE {name}: supervised_run.run(test_mode=False)  [PRODUCTION mode] ===")
+    print(f"record file      : {rec_path.relative_to(ROOT)}")
+    print(f"ssh_signature    : {'absent' if 'ssh_signature' not in rec else 'present (forged string)'}")
+    print(f"mode             : {v['mode']}")
+    print(f"clock            : {v['clock']} (SEEDED)")
+    print(f"fingerprints     : stored={v['stored_fingerprint']}\n"
+          f"                   record={v['record_fingerprint']}\n"
+          f"                   recomputed={v['recomputed_fingerprint']}")
+    print("rules:")
+    for n, r in v["rules"].items():
+        print(f"  {'PASS' if r['pass'] else 'FAIL'} rule {n:>2}: {r['detail']}")
+    print(f"failed_rules     : {v['failed']}")
+    print(f"decision         : {v['decision']}")
+    print(f"effective        : {out['effective']}")
+    print(f"reason           : {out['reason']}")
+    print(f"event            : {line['event']}")
+    print(f"written          : {line['written']}")
+    shortlist = d / "output" / "approved_shortlist.json"
+    print(f"shortlist exists : {shortlist.exists()}")
+    print(f"audit line       : {(d / 'output' / 'audit.jsonl').relative_to(ROOT)}")
+
+
+print("CONTROLLED FAILURE DEMO — Phase 3, final_project")
+print(f"proposal         : {prop_path.relative_to(ROOT)}  (gate, production approvers, SEEDED clock {SEEDED_BUILD})")
+print(f"fingerprint      : {fp}")
+print(f"postings         : {[q['board'] + ':' + q['id'] for q in proposal['postings']]}")
+print(f"approvers        : {proposal['approvers']}")
+case("A_unsigned", record)
+case("B_forged_signature", {**record, "ssh_signature": FORGED_SIG,
+                            "_comment": "CONTROLLED FAILURE: forged ssh_signature string written by Claude. NOT an approval."})
+print(f"\napprovals/ exists after demo: {(ROOT / 'approvals').exists()}")

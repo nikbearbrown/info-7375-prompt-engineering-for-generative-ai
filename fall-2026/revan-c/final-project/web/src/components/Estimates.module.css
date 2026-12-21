@@ -1,0 +1,34 @@
+.section { margin-top: 1.5rem; }
+.h2 { font-size: 1.2rem; margin: 0 0 0.4rem; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.h3 { font-size: 1rem; margin: 0; }
+.estimated { font-size: 0.75rem; font-weight: 600; padding: 0.1rem 0.5rem; border-radius: 0.7rem; background: var(--warn-bg); border: 1px solid var(--warn); }
+.intro { margin: 0 0 0.75rem; color: var(--muted); font-size: 0.9rem; max-width: 50rem; }
+.empty { border: 1px dashed var(--line-strong); border-radius: 0.5rem; padding: 0.75rem 1rem; margin: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr)); gap: 0.75rem; }
+.card { border: 1px solid var(--line); border-radius: 0.6rem; padding: 0.8rem 1rem; background: var(--bg); display: flex; flex-direction: column; gap: 0.3rem; }
+.card p { margin: 0; }
+.method { color: var(--muted); font-size: 0.85rem; }
+.big { font-size: 1.05rem; margin-top: 0.3rem !important; }
+.meta { font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+.small { font-size: 0.8rem; color: var(--muted); }
+.legs { margin: 0.3rem 0; padding-left: 1.2rem; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+.flagList { margin: 0.2rem 0; padding-left: 1.1rem; font-size: 0.82rem; color: var(--text); }
+.flagList li::marker { color: var(--warn); }
+.breakdown { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin: 0.3rem 0; }
+.breakdown th, .breakdown td { padding: 0.2rem 0.3rem; border-bottom: 1px solid var(--line); text-align: left; font-weight: normal; }
+.breakdown thead th { color: var(--muted); font-size: 0.75rem; }
+.num { text-align: right !important; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.total th, .total td { font-weight: 600 !important; border-bottom: none; }
+.more { font-size: 0.82rem; }
+.more summary, .excluded summary, .notes summary { cursor: pointer; color: var(--link); }
+.more p { margin: 0.3rem 0 !important; color: var(--muted); }
+.more ul, .excluded ul, .notes ul { margin: 0.3rem 0; padding-left: 1.2rem; }
+.excluded, .notes { margin-top: 0.6rem; font-size: 0.88rem; }
+.notes li, .excluded li { color: var(--muted); }
+.marketNote { border-left: 4px solid var(--warn); background: var(--warn-bg); padding: 0.6rem 0.9rem; border-radius: 0.3rem; font-size: 0.9rem; margin: 0.75rem 0; }
+.marketNote p { margin: 0; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.card {container-type:inline-size}
+@container (max-width: 21rem) {
+  .breakdown .num {white-space:normal}
+}

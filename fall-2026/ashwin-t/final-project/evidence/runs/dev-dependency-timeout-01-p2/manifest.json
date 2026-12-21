@@ -1,0 +1,48 @@
+{
+  "run_id": "dev-dependency-timeout-01-p2",
+  "scenario_id": "dependency-timeout-01",
+  "started_at": "2026-12-18T02:08:58Z",
+  "ended_at": "2026-12-18T02:10:13Z",
+  "model_adapter": "ollama",
+  "runtime_model_calls": 4,
+  "steps_used": 4,
+  "step_budget": 8,
+  "stop_reason": "tool_error",
+  "tool_calls": [
+    {
+      "tool": "read_logs",
+      "args": {
+        "service": "api"
+      },
+      "allowed": true,
+      "at": "2026-12-18T02:09:03Z"
+    },
+    {
+      "tool": "read_logs",
+      "args": {
+        "service": "api"
+      },
+      "allowed": true,
+      "at": "2026-12-18T02:09:26Z"
+    },
+    {
+      "tool": "query_traces",
+      "args": {
+        "trace_id": "8bfb7abb7c86be9c"
+      },
+      "allowed": true,
+      "at": "2026-12-18T02:09:49Z"
+    },
+    {
+      "tool": "query_traces",
+      "args": {
+        "trace_id": "8bfb7abb7c86be9c"
+      },
+      "allowed": true,
+      "at": "2026-12-18T02:10:13Z"
+    }
+  ],
+  "evidence_count": 50,
+  "proposal_id": null,
+  "exit_code": 1
+}

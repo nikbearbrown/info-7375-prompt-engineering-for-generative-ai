@@ -1,0 +1,56 @@
+{
+  "step": {
+    "id": 1,
+    "readme_line": 12,
+    "text": "python app.py",
+    "command": "python app.py",
+    "promised_output": "Hello, Ari!",
+    "independent": false
+  },
+  "status": "ran",
+  "verdict": {
+    "label": "fail",
+    "reason": "documentation defect confirmed by a quote found in the receipt",
+    "evidence": {
+      "readme_line": 12,
+      "command": "python app.py",
+      "exit_code": 1,
+      "timed_out": false,
+      "claude_quote": "ModuleNotFoundError: No module named 'greetlib'",
+      "claude_reason": "app.py imports greetlib, which is not in the project folder, and the README lists only Python 3.11 as a requirement with no step to install greetlib, so the instruction is incomplete and the promised `Hello, Ari!` never appears.",
+      "citation_verified": true,
+      "claude_paths": [
+        "app.py",
+        "README.md"
+      ],
+      "paths_verified": true
+    },
+    "ran": true,
+    "claude_original": "fail",
+    "override_signal": null
+  },
+  "receipt": {
+    "command": "python app.py",
+    "readme_line": 12,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/work/app.py\", line 1, in <module>\n    from greetlib import greet\nModuleNotFoundError: No module named 'greetlib'\n",
+    "duration_s": 0.08,
+    "timed_out": false,
+    "output_truncated": false
+  },
+  "claude_attempts": [
+    {
+      "reply": "{\"verdict\": \"fail\", \"readme_line\": 12, \"quote\": \"ModuleNotFoundError: No module named 'greetlib'\", \"reason\": \"app.py imports greetlib, which is not in the project folder, and the README lists only Python 3.11 as a requirement with no step to install greetlib, so the instruction is incomplete and the promised `Hello, Ari!` never appears.\", \"paths\": [\"app.py\", \"README.md\"]}",
+      "error": null
+    }
+  ],
+  "files_when_failed": {
+    "cwd": "/work",
+    "paths": [
+      "README.md",
+      "app.py"
+    ],
+    "truncated": false
+  }
+}

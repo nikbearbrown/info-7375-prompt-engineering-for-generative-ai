@@ -1,0 +1,159 @@
+{
+ "not_applicable": [],
+ "spec": {
+  "tpep_pickup_datetime": {
+   "meaning": "Time the meter was engaged (trip start)",
+   "invalid": "Missing, non-datetime text, or later than dropoff",
+   "reason": "TLC dictionary: pickup is when the meter was engaged; it must precede dropoff."
+  },
+  "tpep_dropoff_datetime": {
+   "meaning": "Time the meter was disengaged (trip end)",
+   "invalid": "Missing, non-datetime text, or earlier than pickup",
+   "reason": "TLC dictionary: dropoff is when the meter was disengaged; it cannot precede pickup."
+  },
+  "passenger_count": {
+   "meaning": "Driver-entered number of passengers in the vehicle",
+   "invalid": "Negative, missing, text, or implausibly large (e.g. >10)",
+   "reason": "Profile: integers 0-6, 99% <=4; a count cannot be negative and a taxi cannot hold dozens of people."
+  },
+  "trip_distance": {
+   "meaning": "Elapsed trip distance in miles from the taximeter",
+   "invalid": "Negative, missing, text, or implausibly huge (hundreds of miles)",
+   "reason": "Profile: min 0.0, max 46.47, p99 20.24; distance cannot be negative."
+  },
+  "fare_amount": {
+   "meaning": "Time-and-distance meter fare in dollars",
+   "invalid": "Negative, missing, text, or extreme (far above the 300 max)",
+   "reason": "Profile: min 0.0, p99 ~87.6, max 300; fares are non-negative in this sample."
+  }
+ },
+ "plantings": [
+  {
+   "op": "negative_value",
+   "columns": [
+    "passenger_count"
+   ],
+   "reason": "Passenger count cannot be negative; profile min is 0."
+  },
+  {
+   "op": "negative_value",
+   "columns": [
+    "trip_distance"
+   ],
+   "reason": "Distance cannot be negative; profile min 0.0."
+  },
+  {
+   "op": "negative_value",
+   "columns": [
+    "fare_amount"
+   ],
+   "reason": "Profile min is 0.0, no negatives in clean data."
+  },
+  {
+   "op": "out_of_range",
+   "columns": [
+    "passenger_count"
+   ],
+   "reason": "Profile max 6; huge counts are impossible."
+  },
+  {
+   "op": "out_of_range",
+   "columns": [
+    "trip_distance"
+   ],
+   "reason": "Profile max 46.47, p99 20.24; far larger values implausible."
+  },
+  {
+   "op": "out_of_range",
+   "columns": [
+    "fare_amount"
+   ],
+   "reason": "p99 ~87.6, max 300; far larger fares implausible."
+  },
+  {
+   "op": "missing_value",
+   "columns": [
+    "tpep_pickup_datetime"
+   ],
+   "reason": "Profile shows no nulls in clean data; pickup time is required."
+  },
+  {
+   "op": "missing_value",
+   "columns": [
+    "tpep_dropoff_datetime"
+   ],
+   "reason": "Dropoff time is required for every trip."
+  },
+  {
+   "op": "missing_value",
+   "columns": [
+    "passenger_count"
+   ],
+   "reason": "Profile: 0 nulls."
+  },
+  {
+   "op": "missing_value",
+   "columns": [
+    "trip_distance"
+   ],
+   "reason": "Profile: 0 nulls."
+  },
+  {
+   "op": "missing_value",
+   "columns": [
+    "fare_amount"
+   ],
+   "reason": "Profile: 0 nulls."
+  },
+  {
+   "op": "wrong_type",
+   "columns": [
+    "tpep_pickup_datetime"
+   ],
+   "reason": "Schema is datetime64; text would break it."
+  },
+  {
+   "op": "wrong_type",
+   "columns": [
+    "tpep_dropoff_datetime"
+   ],
+   "reason": "Schema is datetime64; text would break it."
+  },
+  {
+   "op": "wrong_type",
+   "columns": [
+    "passenger_count"
+   ],
+   "reason": "Schema is int64."
+  },
+  {
+   "op": "wrong_type",
+   "columns": [
+    "trip_distance"
+   ],
+   "reason": "Schema is float64."
+  },
+  {
+   "op": "wrong_type",
+   "columns": [
+    "fare_amount"
+   ],
+   "reason": "Schema is float64."
+  },
+  {
+   "op": "order_violation",
+   "columns": [
+    "tpep_pickup_datetime",
+    "tpep_dropoff_datetime"
+   ],
+   "reason": "Dropoff must not precede pickup."
+  },
+  {
+   "op": "duplicate_rows",
+   "columns": [],
+   "reason": "Exact duplicate trip records should not exist; trips are individual events."
+  }
+ ],
+ "plan_sha256": "814b516cbbec3fe9e68ba826eb3456106e64ca8f865eb2b37df7971e26f8c3bb",
+ "how_to_stop": "create a file named STOP in this run folder; its text is the reason"
+}

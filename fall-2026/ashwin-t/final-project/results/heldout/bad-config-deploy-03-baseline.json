@@ -1,0 +1,304 @@
+{
+  "baseline_record_version": "2",
+  "run_id": "bad-config-deploy-03-baseline",
+  "scenario_id": "bad-config-deploy-03",
+  "arm": "baseline",
+  "bundle_dir": "faults/scenarios/bad-config-deploy-03",
+  "prompt_version": "baseline-prompt-v1",
+  "prompt_sha256": "10e4825ac3c8f879f00b23162ba8f0d3a13e040ab8f1b25444d180449714f2f7",
+  "prompt_chars": 123602,
+  "prompt_truncated": false,
+  "prompt_characters_dropped": 0,
+  "experiment": "A",
+  "experiment_note": "A: full bundle, as much as fits at the declared context size. Compares an agent that reads selectively against a single prompt that cannot hold the evidence \u2014 not like-for-like (CONTRACT-CHANGES C-007).",
+  "selection_rule": null,
+  "subset_manifest": null,
+  "inventory": {
+    "inventory_format": "inv-1",
+    "services": [
+      "api"
+    ],
+    "log_files": [
+      {
+        "file": "logs/api.log",
+        "lines_present": 570
+      }
+    ],
+    "traces": [
+      {
+        "trace_id": "aa79417aebb32087",
+        "file": "traces/aa79417aebb32087.json",
+        "span_count": 3
+      }
+    ],
+    "deploy_count": 1,
+    "deploy_ids": [
+      "dp-0001"
+    ],
+    "derived_from": "the evidence in this prompt only",
+    "note": "This inventory lists ONLY what is present in the evidence below. It is not a catalogue of the service, and anything absent here is absent from the evidence you have."
+  },
+  "inventory_basis": "the full bundle; in experiment A the arms legitimately see different evidence, so their inventories differ (C-007)",
+  "evidence_bundle": {
+    "log_files": 1,
+    "log_lines": 570,
+    "trace_files": 1,
+    "trace_spans": 3,
+    "deploy_events": 1
+  },
+  "leakage_check": {
+    "terms_checked": [
+      "bad-config-deploy-03",
+      "bad-config-deploy",
+      "Deploy 2.12.0 shipped with SPRING_PROFILES_ACTIVE=staging carried over from the release-candidate job, so the pods connect to redis-staging.internal and the orders-staging database; lookups succeed against the wrong data and the cache starts cold."
+    ],
+    "leaked": [],
+    "note": "the prompt was searched for these strings before the call; none occurred"
+  },
+  "freeze": {
+    "freeze_id": null,
+    "fingerprint": "6984cef2b30ebb357fb051cf286522c389c94e36008dc7765bf0eccba324ec8d",
+    "rubric_version": "rubric-v1",
+    "harness_version": "harness-v1",
+    "files": [
+      {
+        "path": "eval/RUBRIC.md",
+        "sha256": "3af44185746a2f8651e40af231d99e700f9a9a512d2edaa1f9842ed35f77b085"
+      },
+      {
+        "path": "eval/harness.py",
+        "sha256": "feba6180c6052cb469bab5fc11f8083f68949375add5372d85ad370de6ec4124"
+      },
+      {
+        "path": "eval/baseline.py",
+        "sha256": "571d1b5fa877ae2e16b88038746713a0838d95eb31fef83257e45bd3bc700e0b"
+      },
+      {
+        "path": "eval/RUN-POLICY.md",
+        "sha256": "19f85eadab7e5ff55f8bc3979a049e96279bc62c73dca417099b16087dd78dd8"
+      },
+      {
+        "path": "eval/SELECTION-RULE.md",
+        "sha256": "7aaea43a114a33008dc1e07b6a25178c721fdd9aafea48383c4dad79dc1441ca"
+      },
+      {
+        "path": "agent/loop.py",
+        "sha256": "8377eacf9adea3bd5911afbbbefbc0fd550d873c0c18a37e8e254c6a94c6165d"
+      },
+      {
+        "path": "agent/model.py",
+        "sha256": "2a3765cbc01f08c79bbb97d656d85b21e8f492c814a59d768f361ecf9c9b9af2"
+      },
+      {
+        "path": "agent/context.py",
+        "sha256": "7f264075c6fa0db493dde671655dc4e72e9f7f618222d6736f7b6c15648e8000"
+      },
+      {
+        "path": "agent/checker.py",
+        "sha256": "59a930a238857850a15f95bc1fdc161ea103aa4aa795a44b389e06fdb951f755"
+      },
+      {
+        "path": "agent/gate.py",
+        "sha256": "add564e26ac81080483ddc4cc8199343e52a514aec9bda2aff544bb06e2c07ce"
+      },
+      {
+        "path": "agent/fingerprint.py",
+        "sha256": "06e3651ee4ee33c03dbe1ef8714df7d16078093e832508e55d60ce11729d5467"
+      },
+      {
+        "path": "agent/canon.py",
+        "sha256": "c0c74cb4ab69c4b6278a108a077fcbaf41c9bf2749a3b67b1df39d6dff9bc5f8"
+      },
+      {
+        "path": "agent/policy.py",
+        "sha256": "62977d7769abf8d59f69444955c670448d671b5232f2cdbe51e3df5bd1094597"
+      },
+      {
+        "path": "agent/__main__.py",
+        "sha256": "12930201c69f1f415045f3cd0208820cdce688e8d3c850c93c1c334ce6c24ea0"
+      },
+      {
+        "path": "agent/tools/__init__.py",
+        "sha256": "63f4d2d74818f350077a37d1e45208fb6c390c97b2ac2a22fb06797a0afdc81e"
+      },
+      {
+        "path": "agent/tools/read_logs.py",
+        "sha256": "73478ba9633999499a8de6853e4f4b850da3ee98184054e72e55272d3e85666a"
+      },
+      {
+        "path": "agent/tools/query_traces.py",
+        "sha256": "2ff2d39c156fdc2e276de26281bedcc258a306f87c6a627cd7834e9f48308b8a"
+      },
+      {
+        "path": "agent/tools/read_deploys.py",
+        "sha256": "3058646e2281b14b4b24ab3f215afb8ada1b7cc9219a83f157d39273735cc68e"
+      },
+      {
+        "path": "contracts/CONTRACT.md",
+        "sha256": "cc3488e297d2f64c60e60cf34a5fa4ee7c79c39c26c0c2fa9354ac87cec6fecf"
+      }
+    ],
+    "files_missing": [],
+    "note": "fingerprint is sha256 over the rubric, the harness and the baseline. If it differs between two result files, they were not produced by the same evaluation and their numbers are not comparable."
+  },
+  "run_config": {
+    "adapter_requested": "ollama",
+    "adapter_resolved": "ollama",
+    "strict": true,
+    "model_requested": null,
+    "model_reported": "qwen2.5:7b",
+    "num_ctx": 8192,
+    "num_predict": 1024,
+    "temperature": 0.0,
+    "seed": 0,
+    "input_token_ceiling": 7168,
+    "prompt_char_budget": 12185,
+    "chars_per_token_assumed": 2.0,
+    "chars_per_token_measured": 2.26,
+    "step_budget": 1,
+    "time_budget_s": null,
+    "per_call_timeout_s": null,
+    "min_evidence": null,
+    "max_tool_errors": null,
+    "any_step_truncated": true,
+    "budget_source": "agent.model.input_token_ceiling() and agent.model.prompt_char_budget(); eval/ holds no second copy",
+    "budget_enforced_on_prompt": false,
+    "prompt_cap_applied_chars": 200000,
+    "selection_budget_chars": null,
+    "budget_unavailable_reason": null
+  },
+  "adapter_requested": "ollama",
+  "model_adapter": "ollama",
+  "model_name": "qwen2.5:7b",
+  "model_version": "qwen2.5:7b",
+  "strict": true,
+  "runtime_model_calls": 1,
+  "model_calls": [
+    {
+      "call_record_version": "1",
+      "started_at": "2026-12-18T21:53:13Z",
+      "adapter_requested": "ollama",
+      "adapter_served": "ollama",
+      "strict": true,
+      "prompt_sha256": "10e4825ac3c8f879f00b23162ba8f0d3a13e040ab8f1b25444d180449714f2f7",
+      "prompt_chars": 123602,
+      "parameters_requested": {
+        "max_tokens": 1024,
+        "model": null,
+        "temperature": null,
+        "seed": null,
+        "context_length": 8192
+      },
+      "parameters_sent": {
+        "max_tokens": 1024,
+        "ollama_options": {
+          "num_ctx": 8192
+        },
+        "strict": true
+      },
+      "parameters_requested_but_not_applied": {},
+      "parameters_effective": {
+        "temperature": 0.0,
+        "seed": 0,
+        "num_ctx": 8192,
+        "num_predict": 1024
+      },
+      "provider_request": {
+        "url": "http://localhost:11434/api/generate",
+        "model": "qwen2.5:7b",
+        "stream": false
+      },
+      "provider_runtime_seconds": 134.243,
+      "context": {
+        "prompt_chars_measured": 123602,
+        "input_tokens_measured": 4098,
+        "input_tokens_measured_source": "provider prompt_eval_count",
+        "context_window_configured": 8192,
+        "context_ceiling_tokens": 7168,
+        "prompt_tokens_derived": 54691,
+        "derivation_basis": "prompt_chars / 2.26 chars-per-token, a density MEASURED on real evidence for qwen2.5:7b under the Ollama build on the project machine, 2026-12-16 (C-007). Derived, not measured directly, and specific to that setup.",
+        "fraction_of_bundle_read_derived": 0.075,
+        "truncation_suspected": true,
+        "note": "the provider MEASURED 4098 input tokens against a DERIVED ~54691 in the prompt, so about 8% of the prompt reached the model. The shortfall is measured; the prompt's token total is derived from a measured density. A prompt is read in full below the ceiling of num_ctx/2 and truncated above it (C-007, corrected). See C-007 for what the full-bundle comparison does and does not measure."
+      },
+      "timing": {
+        "wall_seconds": 134.260818,
+        "wall_seconds_source": "measured by this harness around the call",
+        "generation_seconds": 82.686282,
+        "provider_total_seconds": 134.031621,
+        "load_and_prompt_eval_seconds": 51.345339,
+        "load_seconds": null,
+        "note": "generation_seconds is the provider's eval_duration. load_and_prompt_eval_seconds is everything else the provider counted: model load AND prompt evaluation together, which this adapter does not separate. load_seconds is null for that reason \u2014 it is not zero, it is unknown."
+      },
+      "model_name": "qwen2.5:7b",
+      "model_version": "qwen2.5:7b",
+      "raw_response_text": "{\n  \"traces\": [\n    {\n      \"trace_id\": \"aa79417aebb32087\",\n      \"spans\": [\n        {\n          \"span_id\": \"276c7c0a\",\n          \"parent_id\": null,\n          \"name\": \"GET /api/v1/orders/88121\",\n          \"start\": \"2026-11-30T07:22:24Z\",\n          \"duration_ms\": 64,\n          \"attrs\": {\n            \"service\": \"api\",\n            \"http.status\": 404\n          }\n        },\n        {\n          \"span_id\": \"76aec258\",\n          \"parent_id\": \"276c7c0a\",\n          \"name\": \"cache.get\",\n          \"start\": \"2026-11-30T07:22:24Z\",\n          \"duration_ms\": 2,\n          \"attrs\": {\n            \"service\": \"api\",\n            \"cache.hit\": false,\n            \"redis.host\": \"redis-staging.internal\"\n          }\n        },\n        {\n          \"span_id\": \"4d355cb9\",\n          \"parent_id\": \"276c7c0a\",\n          \"name\": \"db.query\",\n          \"start\": \"2026-11-30T07:22:24Z\",\n          \"duration_ms\": 44,\n          \"attrs\": {\n            \"service\": \"api\",\n            \"db.statement\": \"select * from orders where id = ?\",\n            \"db.url\": \"jdbc:postgresql://orders-staging.internal:5432/orders\",\n            \"db.rows\": 0\n          }\n        }\n      ]\n    }\n  ],\n  \"deploy_history\": [\n    {\n      \"deploy_id\": \"dp-0001\",\n      \"ts\": \"2026-11-30T07:10:24Z\",\n      \"service\": \"api\",\n      \"change\": \"promote release candidate (SPRING_PROFILES_ACTIVE carried over from staging job)\",\n      \"version\": \"2.12.0\"\n    }\n  ]\n}",
+      "runtime_seconds": 134.260818,
+      "tool_calls": [],
+      "tokens": {
+        "input": 4098,
+        "output": 478,
+        "total": null
+      },
+      "live_calls_reported": 1,
+      "retries": [],
+      "failure": null,
+      "telemetry": {
+        "prompt_chars": 123602,
+        "prompt_char_budget": 12185,
+        "prompt_tokens": 4098,
+        "input_token_ceiling": 7168,
+        "truncated": true,
+        "completion_tokens": 478,
+        "latency_s": 134.260818,
+        "load_duration_s": 0.008198,
+        "prompt_eval_duration_s": 435.308306,
+        "eval_duration_s": 82.686282,
+        "total_duration_s": 134.031621,
+        "served_by": "ollama",
+        "call_deadline_s": null,
+        "evidence_total": 572,
+        "evidence_included_full": 572,
+        "evidence_included_ref": 0,
+        "evidence_omitted": 0,
+        "evidence_omitted_ids": [],
+        "evidence_duplicates_dropped": [],
+        "model_error": null
+      },
+      "ended_at": "2026-12-18T22:01:52Z",
+      "tokens_raw": {
+        "prompt_tokens": 4098,
+        "completion_tokens": 478,
+        "load_duration_ns": 8197542,
+        "prompt_eval_duration_ns": 435308306000,
+        "eval_duration_ns": 82686282000,
+        "total_duration_ns": 134031620625
+      }
+    }
+  ],
+  "loop": false,
+  "tools_used": [],
+  "citations_checked": false,
+  "steps_used": 1,
+  "step_budget": 1,
+  "stop_reason": "single_prompt",
+  "exit_code": 0,
+  "raw_response": "{\n  \"traces\": [\n    {\n      \"trace_id\": \"aa79417aebb32087\",\n      \"spans\": [\n        {\n          \"span_id\": \"276c7c0a\",\n          \"parent_id\": null,\n          \"name\": \"GET /api/v1/orders/88121\",\n          \"start\": \"2026-11-30T07:22:24Z\",\n          \"duration_ms\": 64,\n          \"attrs\": {\n            \"service\": \"api\",\n            \"http.status\": 404\n          }\n        },\n        {\n          \"span_id\": \"76aec258\",\n          \"parent_id\": \"276c7c0a\",\n          \"name\": \"cache.get\",\n          \"start\": \"2026-11-30T07:22:24Z\",\n          \"duration_ms\": 2,\n          \"attrs\": {\n            \"service\": \"api\",\n            \"cache.hit\": false,\n            \"redis.host\": \"redis-staging.internal\"\n          }\n        },\n        {\n          \"span_id\": \"4d355cb9\",\n          \"parent_id\": \"276c7c0a\",\n          \"name\": \"db.query\",\n          \"start\": \"2026-11-30T07:22:24Z\",\n          \"duration_ms\": 44,\n          \"attrs\": {\n            \"service\": \"api\",\n            \"db.statement\": \"select * from orders where id = ?\",\n            \"db.url\": \"jdbc:postgresql://orders-staging.internal:5432/orders\",\n            \"db.rows\": 0\n          }\n        }\n      ]\n    }\n  ],\n  \"deploy_history\": [\n    {\n      \"deploy_id\": \"dp-0001\",\n      \"ts\": \"2026-11-30T07:10:24Z\",\n      \"service\": \"api\",\n      \"change\": \"promote release candidate (SPRING_PROFILES_ACTIVE carried over from staging job)\",\n      \"version\": \"2.12.0\"\n    }\n  ]\n}",
+  "diagnosis": null,
+  "parse_failure": {
+    "reason": "a JSON object was present but carried no 'diagnosis' key",
+    "raw_response_text": "{\n  \"traces\": [\n    {\n      \"trace_id\": \"aa79417aebb32087\",\n      \"spans\": [\n        {\n          \"span_id\": \"276c7c0a\",\n          \"parent_id\": null,\n          \"name\": \"GET /api/v1/orders/88121\",\n          \"start\": \"2026-11-30T07:22:24Z\",\n          \"duration_ms\": 64,\n          \"attrs\": {\n            \"service\": \"api\",\n            \"http.status\": 404\n          }\n        },\n        {\n          \"span_id\": \"76aec258\",\n          \"parent_id\": \"276c7c0a\",\n          \"name\": \"cache.get\",\n          \"start\": \"2026-11-30T07:22:24Z\",\n          \"duration_ms\": 2,\n          \"attrs\": {\n            \"service\": \"api\",\n            \"cache.hit\": false,\n            \"redis.host\": \"redis-staging.internal\"\n          }\n        },\n        {\n          \"span_id\": \"4d355cb9\",\n          \"parent_id\": \"276c7c0a\",\n          \"name\": \"db.query\",\n          \"start\": \"2026-11-30T07:22:24Z\",\n          \"duration_ms\": 44,\n          \"attrs\": {\n            \"service\": \"api\",\n            \"db.statement\": \"select * from orders where id = ?\",\n            \"db.url\": \"jdbc:postgresql://orders-staging.internal:5432/orders\",\n            \"db.rows\": 0\n          }\n        }\n      ]\n    }\n  ],\n  \"deploy_history\": [\n    {\n      \"deploy_id\": \"dp-0001\",\n      \"ts\": \"2026-11-30T07:10:24Z\",\n      \"service\": \"api\",\n      \"change\": \"promote release candidate (SPRING_PROFILES_ACTIVE carried over from staging job)\",\n      \"version\": \"2.12.0\"\n    }\n  ]\n}",
+    "raw_response_chars": 1405,
+    "note": "never scored as a diagnosis, an abstention, or a correctness outcome"
+  },
+  "abstained": false,
+  "abstention_reason": "not applicable: the response did not parse",
+  "claims": [],
+  "built_at": null,
+  "problems": [
+    "PARTIAL EVIDENCE: the provider MEASURED 4098 input tokens against a DERIVED ~54691 in the prompt, so about 8% of the prompt reached the model. The shortfall is measured; the prompt's token total is derived from a measured density. A prompt is read in full below the ceiling of num_ctx/2 and truncated above it (C-007, corrected). See C-007 for what the full-bundle comparison does and does not measure.",
+    "PARSE FAILURE: a JSON object was present but carried no 'diagnosis' key",
+    "TRUNCATED: the provider counted 4098 input tokens against a ceiling of 7168, so the prompt was silently cut and the model did not read all the evidence this run was given. This run is NOT a clean result and the harness flags it as such."
+  ],
+  "note": "Single-prompt baseline: no loop, no tools, no checker. Citation validity is UNCHECKED for this arm, which is not the same as valid. This compares the whole agent workflow against a single-prompt read of the same evidence; it does not isolate the loop alone."
+}

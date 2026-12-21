@@ -1,0 +1,313 @@
+{
+  "source": "eval/RUN-MANIFEST.json",
+  "scope": "SELECTED is the agent arm of experiment A as the manifest declares it. HISTORY is every excluded run folder: preserved development attempts, failures and the gate demonstration. No count mixes the two.",
+  "selected": {
+    "rows": [
+      {
+        "scenario_id": "bad-config-deploy-01",
+        "run_id": "dev-bad-config-deploy-01-a1",
+        "concluded": true,
+        "action": "revert_deploy",
+        "target": "dp-0002",
+        "diagnosis": "Redis timeout change likely caused validation failures",
+        "deploys_available": 2,
+        "latest_deploy": "dp-0002",
+        "targets_latest_deploy": true,
+        "diagnosis_says_last_deploy": false,
+        "stop_reason": "supported",
+        "outcome": "concluded_with_revert_deploy"
+      },
+      {
+        "scenario_id": "bad-config-deploy-02",
+        "run_id": "dev-bad-config-deploy-02-a1",
+        "concluded": true,
+        "action": "revert_deploy",
+        "target": "dp-0001",
+        "diagnosis": "a potential database issue due to recent deploy changes",
+        "deploys_available": 2,
+        "latest_deploy": "dp-0002",
+        "targets_latest_deploy": false,
+        "diagnosis_says_last_deploy": true,
+        "stop_reason": "supported",
+        "outcome": "concluded_with_revert_deploy"
+      },
+      {
+        "scenario_id": "dependency-timeout-01",
+        "run_id": "dev-dependency-timeout-01-a1",
+        "concluded": true,
+        "action": "revert_deploy",
+        "target": "dp-0002",
+        "diagnosis": "504 gateway timeout due to recent TLS upgrade on payments-gateway",
+        "deploys_available": 2,
+        "latest_deploy": "dp-0002",
+        "targets_latest_deploy": true,
+        "diagnosis_says_last_deploy": false,
+        "stop_reason": "supported",
+        "outcome": "concluded_with_revert_deploy"
+      },
+      {
+        "scenario_id": "exhausted-connection-pool-01",
+        "run_id": "dev-exhausted-connection-pool-01-a1",
+        "concluded": true,
+        "action": null,
+        "target": null,
+        "diagnosis": "timeout issue due to increased database connection pool size",
+        "deploys_available": 1,
+        "latest_deploy": "dp-0001",
+        "targets_latest_deploy": null,
+        "diagnosis_says_last_deploy": false,
+        "stop_reason": "supported",
+        "outcome": "concluded_without_an_action"
+      },
+      {
+        "scenario_id": "exhausted-connection-pool-02",
+        "run_id": "dev-exhausted-connection-pool-02-a1",
+        "concluded": true,
+        "action": "revert_deploy",
+        "target": "2",
+        "diagnosis": "database connection pool timeout",
+        "deploys_available": 2,
+        "latest_deploy": "dp-0002",
+        "targets_latest_deploy": false,
+        "diagnosis_says_last_deploy": false,
+        "stop_reason": "supported",
+        "outcome": "concluded_with_revert_deploy"
+      },
+      {
+        "scenario_id": "gc-pause-01",
+        "run_id": "dev-gc-pause-01-a1",
+        "concluded": true,
+        "action": "revert_deploy",
+        "target": "dp-0001",
+        "diagnosis": "The recent deploy to the API service might have introduced a memory issue leading to increased GC pauses.",
+        "deploys_available": 1,
+        "latest_deploy": "dp-0001",
+        "targets_latest_deploy": true,
+        "diagnosis_says_last_deploy": true,
+        "stop_reason": "supported",
+        "outcome": "concluded_with_revert_deploy"
+      },
+      {
+        "scenario_id": "queue-backlog-01",
+        "run_id": "dev-queue-backlog-01-a1",
+        "concluded": true,
+        "action": "revert_deploy",
+        "target": "dp-0001",
+        "diagnosis": "a deploy introduced a change that affects connection handling",
+        "deploys_available": 2,
+        "latest_deploy": "dp-0002",
+        "targets_latest_deploy": false,
+        "diagnosis_says_last_deploy": true,
+        "stop_reason": "supported",
+        "outcome": "concluded_with_revert_deploy"
+      },
+      {
+        "scenario_id": "queue-backlog-03",
+        "run_id": "dev-queue-backlog-03-a1",
+        "concluded": true,
+        "action": "revert_deploy",
+        "target": "dp-0001",
+        "diagnosis": "auth issue introduced in the last deploy",
+        "deploys_available": 1,
+        "latest_deploy": "dp-0001",
+        "targets_latest_deploy": true,
+        "diagnosis_says_last_deploy": true,
+        "stop_reason": "supported",
+        "outcome": "concluded_with_revert_deploy"
+      },
+      {
+        "scenario_id": "slow-query-01",
+        "run_id": "dev-slow-query-01-a1",
+        "concluded": false,
+        "action": null,
+        "target": null,
+        "diagnosis": null,
+        "deploys_available": 2,
+        "latest_deploy": "dp-0002",
+        "targets_latest_deploy": null,
+        "diagnosis_says_last_deploy": false,
+        "stop_reason": "insufficient_evidence",
+        "outcome": "abstained"
+      },
+      {
+        "scenario_id": "stale-cache-01",
+        "run_id": "dev-stale-cache-01-a1",
+        "concluded": true,
+        "action": "revert_deploy",
+        "target": "dp-0002",
+        "diagnosis": "price cache TTL increased to 3600s in the last deploy",
+        "deploys_available": 3,
+        "latest_deploy": "dp-0003",
+        "targets_latest_deploy": false,
+        "diagnosis_says_last_deploy": true,
+        "stop_reason": "supported",
+        "outcome": "concluded_with_revert_deploy"
+      },
+      {
+        "scenario_id": "stale-cache-02",
+        "run_id": "dev-stale-cache-02-a1",
+        "concluded": true,
+        "action": "revert_deploy",
+        "target": "dp-0001",
+        "diagnosis": "redis-replica-3 decommissioning caused the service failure",
+        "deploys_available": 2,
+        "latest_deploy": "dp-0002",
+        "targets_latest_deploy": false,
+        "diagnosis_says_last_deploy": false,
+        "stop_reason": "supported",
+        "outcome": "concluded_with_revert_deploy"
+      }
+    ],
+    "tally": {
+      "runs": 11,
+      "concluded": 10,
+      "concluded_with_an_action": 9,
+      "concluded_without_an_action": 1,
+      "abstained": 1,
+      "stopped_without_concluding": 0,
+      "actions_proposed": {
+        "revert_deploy": 9
+      },
+      "deploy_framed_diagnoses": 5,
+      "scenarios_with_more_than_one_deploy": 7,
+      "named_a_deploy_that_is_not_the_latest": 5,
+      "and_also_say_last_deploy": 3,
+      "not_latest_run_ids": [
+        "dev-bad-config-deploy-02-a1",
+        "dev-exhausted-connection-pool-02-a1",
+        "dev-queue-backlog-01-a1",
+        "dev-stale-cache-01-a1",
+        "dev-stale-cache-02-a1"
+      ],
+      "say_last_deploy_and_not_latest_run_ids": [
+        "dev-bad-config-deploy-02-a1",
+        "dev-queue-backlog-01-a1",
+        "dev-stale-cache-01-a1"
+      ]
+    }
+  },
+  "history": {
+    "rows": [
+      {
+        "scenario_id": "stale-cache-01",
+        "run_id": "demo-integration",
+        "concluded": true,
+        "action": "revert_deploy",
+        "target": "dp-0007",
+        "diagnosis": "Deploy dp-0007 removed invalidate-on-write and raised the price cache TTL to 3600s, so checkout kept serving a price written before the update.",
+        "deploys_available": 3,
+        "latest_deploy": "dp-0003",
+        "targets_latest_deploy": false,
+        "diagnosis_says_last_deploy": false,
+        "stop_reason": "supported",
+        "outcome": "concluded_with_revert_deploy"
+      },
+      {
+        "scenario_id": "stale-cache-01",
+        "run_id": "dev-stale-cache-01-live",
+        "concluded": false,
+        "action": null,
+        "target": null,
+        "diagnosis": null,
+        "deploys_available": 3,
+        "latest_deploy": "dp-0003",
+        "targets_latest_deploy": null,
+        "diagnosis_says_last_deploy": false,
+        "stop_reason": "tool_error",
+        "outcome": "stopped_tool_error"
+      },
+      {
+        "scenario_id": "stale-cache-01",
+        "run_id": "dev-stale-cache-01-live-02",
+        "concluded": false,
+        "action": null,
+        "target": null,
+        "diagnosis": null,
+        "deploys_available": 3,
+        "latest_deploy": "dp-0003",
+        "targets_latest_deploy": null,
+        "diagnosis_says_last_deploy": false,
+        "stop_reason": "step_budget",
+        "outcome": "stopped_step_budget"
+      },
+      {
+        "scenario_id": "stale-cache-01",
+        "run_id": "dev-stale-cache-01-live-03",
+        "concluded": false,
+        "action": null,
+        "target": null,
+        "diagnosis": null,
+        "deploys_available": 3,
+        "latest_deploy": "dp-0003",
+        "targets_latest_deploy": null,
+        "diagnosis_says_last_deploy": false,
+        "stop_reason": "step_budget",
+        "outcome": "stopped_step_budget"
+      },
+      {
+        "scenario_id": "stale-cache-01",
+        "run_id": "dev-stale-cache-01-live-04",
+        "concluded": false,
+        "action": null,
+        "target": null,
+        "diagnosis": null,
+        "deploys_available": 3,
+        "latest_deploy": "dp-0003",
+        "targets_latest_deploy": null,
+        "diagnosis_says_last_deploy": false,
+        "stop_reason": "step_budget",
+        "outcome": "stopped_step_budget"
+      },
+      {
+        "scenario_id": "stale-cache-01",
+        "run_id": "dev-stale-cache-01-live-05",
+        "concluded": true,
+        "action": null,
+        "target": null,
+        "diagnosis": "The failure is likely due to a cache miss in the price lookup, leading to a database query that might be slower than expected.",
+        "deploys_available": 3,
+        "latest_deploy": "dp-0003",
+        "targets_latest_deploy": null,
+        "diagnosis_says_last_deploy": false,
+        "stop_reason": "supported",
+        "outcome": "concluded_without_an_action"
+      },
+      {
+        "scenario_id": "stale-cache-01",
+        "run_id": "dev-stale-cache-01-live-06",
+        "concluded": true,
+        "action": "revert_deploy",
+        "target": "dp-0002",
+        "diagnosis": "price cache TTL increased to 3600s in the last deploy",
+        "deploys_available": 3,
+        "latest_deploy": "dp-0003",
+        "targets_latest_deploy": false,
+        "diagnosis_says_last_deploy": true,
+        "stop_reason": "supported",
+        "outcome": "concluded_with_revert_deploy"
+      }
+    ],
+    "tally": {
+      "runs": 7,
+      "concluded": 3,
+      "concluded_with_an_action": 2,
+      "concluded_without_an_action": 1,
+      "abstained": 0,
+      "stopped_without_concluding": 4,
+      "actions_proposed": {
+        "revert_deploy": 2
+      },
+      "deploy_framed_diagnoses": 1,
+      "scenarios_with_more_than_one_deploy": 2,
+      "named_a_deploy_that_is_not_the_latest": 2,
+      "and_also_say_last_deploy": 1,
+      "not_latest_run_ids": [
+        "demo-integration",
+        "dev-stale-cache-01-live-06"
+      ],
+      "say_last_deploy_and_not_latest_run_ids": [
+        "dev-stale-cache-01-live-06"
+      ]
+    }
+  }
+}

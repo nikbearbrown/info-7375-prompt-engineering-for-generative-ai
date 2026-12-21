@@ -1,0 +1,68 @@
+.section { margin-top: 1.5rem; }
+.head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
+.h2 { font-size: 1.2rem; margin: 0; }
+.intro { margin: 0.3rem 0 0.75rem; color: var(--muted); font-size: 0.9rem; }
+.range { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 0.45rem; overflow: hidden; }
+.range button { font: inherit; font-size: 0.85rem; padding: 0.35rem 0.8rem; min-height: 2.25rem; background: var(--bg); color: var(--text); border: none; cursor: pointer; }
+.range button + button { border-left: 1px solid var(--line-strong); }
+.range button[aria-pressed="true"] { background: var(--panel); font-weight: 600; }
+.range button:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+.placeholder { height: 280px; border-radius: 0.5rem; background: var(--panel); }
+.empty { border: 1px dashed var(--line-strong); border-radius: 0.5rem; padding: 0.75rem 1rem; margin: 0; }
+.chartWrap { position: relative; }
+.svg { display: block; overflow: visible; }
+.legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; list-style: none; margin: 0 0 0.4rem; padding: 0; font-size: 0.85rem; }
+.legend li { display: inline-flex; align-items: center; gap: 0.35rem; }
+.muted { color: var(--muted); fill: var(--muted); }
+.grid { stroke: var(--line); stroke-width: 1; }
+.axis { font-size: 11px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+.endLabel { font-size: 12px; fill: var(--text); font-variant-numeric: tabular-nums; }
+.endName { font-weight: 600; }
+.leader { stroke: var(--line-strong); stroke-width: 1; }
+.crosshair { stroke: var(--muted); stroke-width: 1; }
+.ring { stroke: var(--bg); stroke-width: 2; }
+.hit { cursor: crosshair; outline: none; }
+.hit:focus-visible { stroke: var(--focus); stroke-width: 2; }
+.s1 { stroke: var(--series-1); }
+.f1 { fill: var(--series-1); }
+.s2 { stroke: var(--series-2); }
+.f2 { fill: var(--series-2); }
+.s3 { stroke: var(--series-3); }
+.f3 { fill: var(--series-3); }
+.s4 { stroke: var(--series-4); }
+.f4 { fill: var(--series-4); }
+.s5 { stroke: var(--series-5); }
+.f5 { fill: var(--series-5); }
+.s6 { stroke: var(--series-6); }
+.f6 { fill: var(--series-6); }
+.s7 { stroke: var(--series-7); }
+.f7 { fill: var(--series-7); }
+.s8 { stroke: var(--series-8); }
+.f8 { fill: var(--series-8); }
+.tooltip { position: absolute; width: 200px; pointer-events: none; background: var(--bg); border: 1px solid var(--line-strong); border-radius: 0.45rem; padding: 0.45rem 0.6rem; font-size: 0.8rem; box-shadow: 0 4px 14px rgb(0 0 0 / 0.12); }
+.ttTime { color: var(--muted); margin-bottom: 0.2rem; }
+.ttRow { display: flex; align-items: baseline; gap: 0.35rem; flex-wrap: wrap; font-variant-numeric: tabular-nums; }
+.tableBox { margin-top: 0.5rem; font-size: 0.88rem; }
+.tableBox summary { cursor: pointer; color: var(--link); }
+.table { width: 100%; border-collapse: collapse; margin-top: 0.4rem; font-size: 0.84rem; }
+.table th, .table td { text-align: left; padding: 0.25rem 0.4rem; border-bottom: 1px solid var(--line); font-weight: normal; }
+.table thead th { color: var(--muted); font-size: 0.78rem; }
+.num { text-align: right !important; font-variant-numeric: tabular-nums; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.note { font-size: 0.85rem; color: var(--muted); margin: 0 0 0.4rem; }
+.section {margin:0; min-width:0}
+.h2 {font-size:1rem; font-weight:600}
+.range button {padding:.2rem .55rem; font-size:.78rem; min-height:1.7rem}
+.range button[aria-pressed=true] {color:var(--accent); background:var(--accent-bg)}
+.legend {font-size:.8rem; margin:.35rem 0 0; gap:.65rem}
+.tableBox {margin:0; font-size:.75rem; max-height:260px; overflow:auto}
+.placeholder {height:160px}
+.note {font-size:.75rem}
+.scope {display:flex; align-items:center; justify-content:space-between; gap:6px; font-size:.78rem; color:var(--muted); margin:5px 0; flex-wrap:wrap}
+.scope select {background:var(--panel); color:var(--text); border:1px solid var(--line-strong); border-radius:5px; padding:4px}
+.legend {display:grid; gap:.18rem; margin-bottom:.35rem}
+.legend svg {flex:none}
+.results {min-width:0}
+.tooltip {z-index:2}
+.resize {color:var(--link); font-size:.8rem; padding:5px 0}
+.section[data-expanded=true] {grid-column:1/-1}

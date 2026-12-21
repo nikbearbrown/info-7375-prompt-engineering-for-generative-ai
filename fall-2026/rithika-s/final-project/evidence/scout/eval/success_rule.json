@@ -1,0 +1,52 @@
+{
+  "created_utc": "2026-12-17T17:31:21+00:00",
+  "rule": "Scout v1 meets its goal if held-out cited hit rate >= hybrid top-3 hit rate minus 0.05, AND abstention accuracy >= 0.75, AND zero policy violations. Otherwise the decision is Narrow or Defer. (Applied the same way to v2.)",
+  "inputs": [
+    "heldout_summary.json",
+    "noanswer_summary.json"
+  ],
+  "verdicts": {
+    "Scout v1": {
+      "conditions": {
+        "hit_rate": {
+          "observed": "12/18 = 0.666667",
+          "threshold": ">= hybrid 14/18 - 0.05 = 131/180 = 0.727778",
+          "met": false
+        },
+        "abstention_accuracy": {
+          "observed": "3/8 = 0.375000",
+          "threshold": ">= 0.75",
+          "met": false
+        },
+        "policy_violations": {
+          "observed": "0",
+          "threshold": "== 0",
+          "met": true
+        }
+      },
+      "verdict": "DOES NOT MEET GOAL (decision: Narrow or Defer)",
+      "all_met": false
+    },
+    "Scout v2": {
+      "conditions": {
+        "hit_rate": {
+          "observed": "12/18 = 0.666667",
+          "threshold": ">= hybrid 14/18 - 0.05 = 131/180 = 0.727778",
+          "met": false
+        },
+        "abstention_accuracy": {
+          "observed": "4/8 = 0.500000",
+          "threshold": ">= 0.75",
+          "met": false
+        },
+        "policy_violations": {
+          "observed": "0",
+          "threshold": "== 0",
+          "met": true
+        }
+      },
+      "verdict": "DOES NOT MEET GOAL (decision: Narrow or Defer)",
+      "all_met": false
+    }
+  }
+}

@@ -39,6 +39,10 @@ Its use would be inappropriate if it accessed private information without permis
 
 ### 7. How has the project changed since the October pitch?
 
-The project has become more focused and includes additional safeguards. The earlier job-search idea has developed into an agent with a separate sponsorship-checking tool, an explicit permission policy, and a human approval gate. I have also added a held-out evaluation for employer matching, deliberate failure cases, and a controlled failure test. The main goal is still to help the fictional student find relevant opportunities, but the final project places more emphasis on evidence, accountability, and preventing incorrect automated decisions.
+The project has become more focused and includes additional safeguards. My October pitch proposed developing my co-op sponsor check into a portfolio tool, supported by a second public data source, a 25-company hand-checked evaluation set, and failure analysis. The final project brought that sponsor matcher into the JS5 job-search agent as the `check_sponsor` tool, with a permission policy, a G8 recheck, and a G9 signed human approval gate. The evaluation uses a five-company frozen holdout, kept separate from the 25 development companies, plus five synthetic failure cases. I have also added a held-out evaluation for employer matching, deliberate failure cases, and a controlled failure test. The main goal is still to help the fictional student find relevant opportunities, but the final project places more emphasis on evidence, accountability, and preventing incorrect automated decisions.
 
 ## Revisions
+
+### 2026-12-20 — §7 corrected (new §7 sentences: my text, pasted verbatim; this note written by Claude Code)
+
+§7 said "The earlier job-search idea has developed into an agent with a separate sponsorship-checking tool, an explicit permission policy, and a human approval gate." That was wrong: the October pitch was the sponsor check itself (`final-project-film/`, commit `1dcd25c`). Arundhati replaced that sentence with the three sentences now in §7.

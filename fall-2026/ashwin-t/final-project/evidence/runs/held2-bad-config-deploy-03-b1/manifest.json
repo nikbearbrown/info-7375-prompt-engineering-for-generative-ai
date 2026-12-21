@@ -1,0 +1,62 @@
+{
+  "run_id": "held2-bad-config-deploy-03-b1",
+  "scenario_id": "bad-config-deploy-03",
+  "started_at": "2026-12-19T17:27:17Z",
+  "ended_at": "2026-12-19T17:29:56Z",
+  "model_adapter": "ollama",
+  "runtime_model_calls": 7,
+  "steps_used": 7,
+  "step_budget": 8,
+  "stop_reason": "supported",
+  "tool_calls": [
+    {
+      "tool": "read_logs",
+      "args": {
+        "service": "api"
+      },
+      "allowed": true,
+      "at": "2026-12-19T17:27:22Z"
+    },
+    {
+      "tool": "query_traces",
+      "args": {
+        "trace_id": "aa79417aebb32087"
+      },
+      "allowed": true,
+      "at": "2026-12-19T17:27:44Z"
+    },
+    {
+      "tool": "query_traces",
+      "args": {
+        "trace_id": "aa79417aebb32087"
+      },
+      "allowed": true,
+      "at": "2026-12-19T17:28:08Z"
+    },
+    {
+      "tool": "read_deploys",
+      "args": {},
+      "allowed": true,
+      "at": "2026-12-19T17:28:31Z"
+    },
+    {
+      "tool": "read_deploys",
+      "args": {},
+      "allowed": true,
+      "at": "2026-12-19T17:28:55Z"
+    },
+    {
+      "tool": "read_logs",
+      "args": {
+        "service": "api",
+        "level": "warn",
+        "contains": "validation failed"
+      },
+      "allowed": true,
+      "at": "2026-12-19T17:29:22Z"
+    }
+  ],
+  "evidence_count": 60,
+  "proposal_id": "pr-0001",
+  "exit_code": 0
+}

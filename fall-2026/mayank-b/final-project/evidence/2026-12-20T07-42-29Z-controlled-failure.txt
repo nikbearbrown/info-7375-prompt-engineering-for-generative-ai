@@ -1,0 +1,14 @@
+# Controlled failure run 2026-12-20T07-42-29Z (Claude Code). Fault is SIMULATED; the base reply is REAL.
+real Claude reply: fixtures/claude_live/2026-12-20T06-50-52Z-0.json (requested 2026-12-20T06:50:52Z)
+real claims:   [{"topic": "bereavement fare", "relation": "after", "amount": 0, "unit": "days", "anchor": "travel", "source_quote": "You can apply for the bereavement fare after your trip is over.", "negated": false}]
+faulty claims: [{"topic": "bereavement fare", "relation": "before", "amount": 0, "unit": "days", "anchor": "travel", "source_quote": "You can apply for the bereavement fare after your trip is over.", "negated": false}]   <- relation flipped after->before (§6)
+
+2. policy checker ALONE on the faulty claim: PASS []
+3. full system (coverage check + checker): HOLD
+     - quote says 'after' ('You can apply for the bereavement fare after your trip is over.') but the claim says 'before'
+   outbox after the run: 0 message(s)
+
+4. RECOVERY, for a person to do (Mayank as sup-mayank):
+   python3 sourcecheck.py --root runs/2026-12-20T07-42-29Z-controlled-failure show DV2
+   python3 sourcecheck.py --root runs/2026-12-20T07-42-29Z-controlled-failure decide DV2 reject --as sup-mayank --code <code> --reason "..."
+   python3 sourcecheck.py --root runs/2026-12-20T07-42-29Z-controlled-failure outbox

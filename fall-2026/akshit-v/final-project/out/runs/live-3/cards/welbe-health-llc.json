@@ -1,0 +1,81 @@
+{
+ "company": "WELBE HEALTH LLC",
+ "verdict": "NETWORK",
+ "rule": 4,
+ "why": "recent H-1B filing; nothing qualifying open",
+ "warning": "A past filing shows this employer filed for a role on a given date; a live posting shows a job was open when fetched. Neither means it will sponsor or hire you now.",
+ "website": "welbehealth.com",
+ "recent_h1b_filings": [
+  {
+   "CASE_NUMBER": "I-200-26155-983923",
+   "VISA_CLASS": "H-1B",
+   "CASE_STATUS": "Certified - Withdrawn",
+   "DECISION_DATE": "2026-09-30",
+   "JOB_TITLE": "Lead Software Engineer",
+   "EMPLOYER_NAME": "Welbe Health, LLC",
+   "WORKSITE_CITY": "Plainsboro",
+   "WORKSITE_STATE": "NJ"
+  },
+  {
+   "CASE_NUMBER": "I-200-26213-140145",
+   "VISA_CLASS": "H-1B",
+   "CASE_STATUS": "Certified",
+   "DECISION_DATE": "2026-08-07",
+   "JOB_TITLE": "Senior Network Engineer",
+   "EMPLOYER_NAME": "Welbe Health LLC",
+   "WORKSITE_CITY": "San Jose",
+   "WORKSITE_STATE": "CA"
+  },
+  {
+   "CASE_NUMBER": "I-200-26213-140153",
+   "VISA_CLASS": "H-1B",
+   "CASE_STATUS": "Certified",
+   "DECISION_DATE": "2026-08-07",
+   "JOB_TITLE": "Technical Product Manager",
+   "EMPLOYER_NAME": "Welbe Health LLC",
+   "WORKSITE_CITY": "Ashburn",
+   "WORKSITE_STATE": "VA"
+  }
+ ],
+ "recent_filing_count": 3,
+ "lca_window": {
+  "newest_decision_date": "2026-09-30",
+  "from": "2026-06-30"
+ },
+ "h_entry": "Data Engineer",
+ "boards": [
+  {
+   "board_url": "https://boards.greenhouse.io/welbehealth",
+   "ats": "greenhouse",
+   "slug": "welbehealth",
+   "decision": "approve",
+   "decision_valid": true,
+   "why_invalid": "",
+   "evidence_sha256": "d158423b3caa3e2324994721a52128b2419978ce8981cff65307618b7c29793c",
+   "api_company_name": "WelbeHealth",
+   "from_llm_alias": false
+  }
+ ],
+ "board_status": "approved",
+ "postings": [],
+ "postings_on_approved_boards": 112,
+ "manual_check": null,
+ "funding": {
+  "company": "WELBE HEALTH LLC",
+  "search_url": "https://efts.sec.gov/LATEST/search-index?q=%22Welbe%20Health%22&forms=D",
+  "search_status": 200,
+  "search_file": "raw/sec/welbe-health-llc/search.body",
+  "found": true,
+  "file_date": "2017-02-02",
+  "amount": {
+   "field": "totalAmountSold",
+   "value": "3000000"
+  },
+  "cik": "0001696712",
+  "adsh": "0001696712-17-000001",
+  "display_name": "WELBE HEALTH, LLC  (CIK 0001696712)",
+  "doc_url": "https://www.sec.gov/Archives/edgar/data/1696712/000169671217000001/primary_doc.xml",
+  "doc_status": 200,
+  "doc_file": "raw/sec/welbe-health-llc/primary_doc.body"
+ }
+}

@@ -1,0 +1,56 @@
+{
+  "step": {
+    "id": 1,
+    "readme_line": 8,
+    "text": "python app.py",
+    "command": "python app.py",
+    "promised_output": "Hi Kai",
+    "independent": false
+  },
+  "status": "ran",
+  "verdict": {
+    "label": "fail",
+    "reason": "documentation defect confirmed by a quote found in the receipt",
+    "evidence": {
+      "readme_line": 8,
+      "command": "python app.py",
+      "exit_code": 1,
+      "timed_out": false,
+      "claude_quote": "    type Name = str",
+      "claude_reason": "app.py uses the `type` alias statement, which needs Python 3.12 or newer, but the README says only `python app.py` and never states that version requirement, so the instruction is incomplete and the promised `Hi Kai` output is missing.",
+      "citation_verified": true,
+      "claude_paths": [
+        "app.py",
+        "README.md"
+      ],
+      "paths_verified": true
+    },
+    "ran": true,
+    "claude_original": "fail",
+    "override_signal": null
+  },
+  "receipt": {
+    "command": "python app.py",
+    "readme_line": 8,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "  File \"/work/app.py\", line 1\n    type Name = str\n         ^^^^\nSyntaxError: invalid syntax\n",
+    "duration_s": 0.06,
+    "timed_out": false,
+    "output_truncated": false
+  },
+  "claude_attempts": [
+    {
+      "reply": "{\"verdict\": \"fail\", \"readme_line\": 8, \"quote\": \"    type Name = str\", \"reason\": \"app.py uses the `type` alias statement, which needs Python 3.12 or newer, but the README says only `python app.py` and never states that version requirement, so the instruction is incomplete and the promised `Hi Kai` output is missing.\", \"paths\": [\"app.py\", \"README.md\"]}",
+      "error": null
+    }
+  ],
+  "files_when_failed": {
+    "cwd": "/work",
+    "paths": [
+      "README.md",
+      "app.py"
+    ],
+    "truncated": false
+  }
+}

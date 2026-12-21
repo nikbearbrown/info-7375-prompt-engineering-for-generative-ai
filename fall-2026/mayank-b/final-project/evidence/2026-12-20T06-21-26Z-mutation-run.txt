@@ -1,0 +1,14 @@
+# Run at 2026-12-20T06-21-26Z. Command: python3 -I scripts/mutations.py (after test_after_mutation.py was added)
+CAUGHT   M1 release skips fingerprint compare: FAILED (failures=3, errors=1)
+CAUGHT   M2 machine ids may decide: FAILED (failures=1)
+CAUGHT   M3 approvals never expire: FAILED (failures=1)
+CAUGHT   M4 no retry on broken output: FAILED (failures=2)
+CAUGHT   M5 consume is not atomic: FAILED (failures=1)
+CAUGHT   M6 source_quote not checked: FAILED (failures=1)
+CAUGHT   M7 HOLD-rate fires at exactly half: FAILED (failures=1)
+CAUGHT   M8 customer name shown to reviewer: FAILED (failures=1)
+CAUGHT   M9 send() skips authority: FAILED (failures=4)
+CAUGHT   M10 booking date ignored (today picks version): FAILED (failures=4)
+CAUGHT   M11 no policy-changed-since-booking check: FAILED (failures=3)
+
+11/11 mutations caught

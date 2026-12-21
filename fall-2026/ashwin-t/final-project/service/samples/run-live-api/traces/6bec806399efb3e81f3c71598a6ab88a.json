@@ -1,0 +1,29 @@
+{
+  "trace_id": "6bec806399efb3e81f3c71598a6ab88a",
+  "spans": [
+    {
+      "span_id": "d3346494007247ff",
+      "parent_id": "18f57b5629f30c9b",
+      "name": "cache.get",
+      "start": "2026-12-14T17:02:57Z",
+      "duration_ms": 3,
+      "attrs": {
+        "service": "api"
+      }
+    },
+    {
+      "span_id": "18f57b5629f30c9b",
+      "parent_id": null,
+      "name": "GET /price/{id}",
+      "start": "2026-12-14T17:02:57Z",
+      "duration_ms": 8,
+      "attrs": {
+        "error": true,
+        "request_id": "req-4a8a69da",
+        "service": "api",
+        "sku": "sku-884",
+        "status": 500
+      }
+    }
+  ]
+}

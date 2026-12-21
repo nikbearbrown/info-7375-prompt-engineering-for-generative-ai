@@ -1,0 +1,594 @@
+{"ts": "2026-12-04T04:00:01Z", "level": "info", "service": "worker", "msg": "log file rotated; previous segment removed by retention policy", "fields": {"retention.hours": 2, "rotated.segment": "worker.log.1", "segment.covered_until": "2026-12-04T03:59:58Z"}}
+{"ts": "2026-12-04T04:00:06Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 5, "offset": 918110}}
+{"ts": "2026-12-04T04:00:07Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 107}}
+{"ts": "2026-12-04T04:00:13Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-387084", "duration_ms": 646}}
+{"ts": "2026-12-04T04:00:21Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-211217", "duration_ms": 570}}
+{"ts": "2026-12-04T04:00:24Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "ledger.post", "attempt": 2}}
+{"ts": "2026-12-04T04:00:29Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 0, "offset": 918767}}
+{"ts": "2026-12-04T04:00:34Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-533571", "duration_ms": 74}}
+{"ts": "2026-12-04T04:00:44Z", "level": "info", "service": "worker", "msg": "heartbeat sent to group coordinator", "fields": {"group": "order-workers"}}
+{"ts": "2026-12-04T04:00:48Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-798210", "duration_ms": 616}}
+{"ts": "2026-12-04T04:00:49Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 147, "duration_ms": 232}}
+{"ts": "2026-12-04T04:00:57Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-842726", "duration_ms": 726}}
+{"ts": "2026-12-04T04:01:00Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-000122", "duration_ms": 420}}
+{"ts": "2026-12-04T04:01:12Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-865844", "duration_ms": 177}}
+{"ts": "2026-12-04T04:01:12Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-918234", "duration_ms": 400}}
+{"ts": "2026-12-04T04:01:22Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 0, "offset": 918473}}
+{"ts": "2026-12-04T04:01:27Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-473562", "duration_ms": 714}}
+{"ts": "2026-12-04T04:01:30Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 40}}
+{"ts": "2026-12-04T04:01:34Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 337}}
+{"ts": "2026-12-04T04:01:43Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-1", "ttl_s": 30}}
+{"ts": "2026-12-04T04:01:44Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-309372", "duration_ms": 265}}
+{"ts": "2026-12-04T04:01:52Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-522407", "duration_ms": 82}}
+{"ts": "2026-12-04T04:02:03Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-894252", "duration_ms": 705}}
+{"ts": "2026-12-04T04:02:08Z", "level": "info", "service": "worker", "msg": "heartbeat sent to group coordinator", "fields": {"group": "order-workers"}}
+{"ts": "2026-12-04T04:02:12Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-580165", "duration_ms": 619}}
+{"ts": "2026-12-04T04:02:14Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 21}}
+{"ts": "2026-12-04T04:02:23Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-729663", "duration_ms": 842}}
+{"ts": "2026-12-04T04:02:25Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 5, "offset": 918509}}
+{"ts": "2026-12-04T04:02:32Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 2}}
+{"ts": "2026-12-04T04:02:42Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 3, "offset": 918078}}
+{"ts": "2026-12-04T04:02:47Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 97}}
+{"ts": "2026-12-04T04:02:50Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-275304", "duration_ms": 94}}
+{"ts": "2026-12-04T04:02:54Z", "level": "info", "service": "worker", "msg": "heartbeat sent to group coordinator", "fields": {"group": "order-workers"}}
+{"ts": "2026-12-04T04:03:01Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 5, "offset": 918830}}
+{"ts": "2026-12-04T04:03:04Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-2", "ttl_s": 30}}
+{"ts": "2026-12-04T04:03:11Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-872517", "duration_ms": 644}}
+{"ts": "2026-12-04T04:03:15Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 380}}
+{"ts": "2026-12-04T04:03:24Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-346654", "duration_ms": 494}}
+{"ts": "2026-12-04T04:03:31Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-863904", "duration_ms": 222}}
+{"ts": "2026-12-04T04:03:32Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-653761", "duration_ms": 836}}
+{"ts": "2026-12-04T04:03:36Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-621277", "duration_ms": 886}}
+{"ts": "2026-12-04T04:03:43Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-876175", "duration_ms": 444}}
+{"ts": "2026-12-04T04:03:51Z", "level": "info", "service": "worker", "msg": "heartbeat sent to group coordinator", "fields": {"group": "order-workers"}}
+{"ts": "2026-12-04T04:03:53Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-1", "ttl_s": 30}}
+{"ts": "2026-12-04T04:03:58Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-787170", "duration_ms": 270}}
+{"ts": "2026-12-04T04:04:10Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 2}}
+{"ts": "2026-12-04T04:04:10Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-451969", "duration_ms": 810}}
+{"ts": "2026-12-04T04:04:16Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-007070", "duration_ms": 139}}
+{"ts": "2026-12-04T04:04:27Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-469669", "duration_ms": 90}}
+{"ts": "2026-12-04T04:04:30Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 228}}
+{"ts": "2026-12-04T04:04:36Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 2, "offset": 918708}}
+{"ts": "2026-12-04T04:04:43Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-110766", "duration_ms": 656}}
+{"ts": "2026-12-04T04:04:46Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "search.index", "attempt": 2}}
+{"ts": "2026-12-04T04:04:48Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 129, "duration_ms": 302}}
+{"ts": "2026-12-04T04:05:01Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-784470", "duration_ms": 628}}
+{"ts": "2026-12-04T04:05:02Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-892558", "duration_ms": 735}}
+{"ts": "2026-12-04T04:05:10Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 69, "duration_ms": 207}}
+{"ts": "2026-12-04T04:05:16Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 236}}
+{"ts": "2026-12-04T04:05:18Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-446495", "duration_ms": 293}}
+{"ts": "2026-12-04T04:05:25Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-186869", "duration_ms": 235}}
+{"ts": "2026-12-04T04:05:32Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 241, "duration_ms": 395}}
+{"ts": "2026-12-04T04:05:39Z", "level": "info", "service": "worker", "msg": "heartbeat sent to group coordinator", "fields": {"group": "order-workers"}}
+{"ts": "2026-12-04T04:05:42Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-273480", "duration_ms": 876}}
+{"ts": "2026-12-04T04:05:43Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-451843", "duration_ms": 760}}
+{"ts": "2026-12-04T04:05:49Z", "level": "info", "service": "worker", "msg": "heartbeat sent to group coordinator", "fields": {"group": "order-workers"}}
+{"ts": "2026-12-04T04:05:57Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-368358", "duration_ms": 437}}
+{"ts": "2026-12-04T04:06:00Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-675462", "duration_ms": 501}}
+{"ts": "2026-12-04T04:06:06Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "invoice.render", "attempt": 3}}
+{"ts": "2026-12-04T04:06:11Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-843734", "duration_ms": 300}}
+{"ts": "2026-12-04T04:06:19Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-684152", "duration_ms": 69}}
+{"ts": "2026-12-04T04:06:23Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 43}}
+{"ts": "2026-12-04T04:06:33Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-949798", "duration_ms": 545}}
+{"ts": "2026-12-04T04:06:33Z", "level": "info", "service": "worker", "msg": "heartbeat sent to group coordinator", "fields": {"group": "order-workers"}}
+{"ts": "2026-12-04T04:06:43Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-552393", "duration_ms": 618}}
+{"ts": "2026-12-04T04:06:51Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 20}}
+{"ts": "2026-12-04T04:06:53Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 322}}
+{"ts": "2026-12-04T04:06:58Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-644943", "duration_ms": 466}}
+{"ts": "2026-12-04T04:07:03Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 15}}
+{"ts": "2026-12-04T04:07:07Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-413778", "duration_ms": 424}}
+{"ts": "2026-12-04T04:07:17Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 109}}
+{"ts": "2026-12-04T04:07:17Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-503403", "duration_ms": 440}}
+{"ts": "2026-12-04T04:07:28Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-978775", "duration_ms": 497}}
+{"ts": "2026-12-04T04:07:29Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-066994", "duration_ms": 810}}
+{"ts": "2026-12-04T04:07:37Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-030793", "duration_ms": 704}}
+{"ts": "2026-12-04T04:07:47Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 184}}
+{"ts": "2026-12-04T04:07:47Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-384749", "duration_ms": 42}}
+{"ts": "2026-12-04T04:07:57Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "search.index", "attempt": 2}}
+{"ts": "2026-12-04T04:08:02Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-194250", "duration_ms": 111}}
+{"ts": "2026-12-04T04:08:03Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-980977", "duration_ms": 467}}
+{"ts": "2026-12-04T04:08:14Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-287353", "duration_ms": 506}}
+{"ts": "2026-12-04T04:08:19Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-287639", "duration_ms": 730}}
+{"ts": "2026-12-04T04:08:24Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "order.settle", "attempt": 2}}
+{"ts": "2026-12-04T04:08:30Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-281982", "duration_ms": 595}}
+{"ts": "2026-12-04T04:08:33Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 278, "duration_ms": 346}}
+{"ts": "2026-12-04T04:08:41Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 186}}
+{"ts": "2026-12-04T04:08:44Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-015072", "duration_ms": 320}}
+{"ts": "2026-12-04T04:08:46Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-652005", "duration_ms": 873}}
+{"ts": "2026-12-04T04:08:58Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 21}}
+{"ts": "2026-12-04T04:09:00Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-680544", "duration_ms": 476}}
+{"ts": "2026-12-04T04:09:04Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-897928", "duration_ms": 757}}
+{"ts": "2026-12-04T04:09:12Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "search.index", "attempt": 2}}
+{"ts": "2026-12-04T04:09:14Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 315, "duration_ms": 85}}
+{"ts": "2026-12-04T04:09:25Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-156431", "duration_ms": 737}}
+{"ts": "2026-12-04T04:09:32Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-707956", "duration_ms": 820}}
+{"ts": "2026-12-04T04:09:36Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-1", "ttl_s": 30}}
+{"ts": "2026-12-04T04:09:41Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 347}}
+{"ts": "2026-12-04T04:09:48Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-181060", "duration_ms": 564}}
+{"ts": "2026-12-04T04:09:50Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-493281", "duration_ms": 201}}
+{"ts": "2026-12-04T04:10:00Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-585497", "duration_ms": 613}}
+{"ts": "2026-12-04T04:10:06Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-885791", "duration_ms": 458}}
+{"ts": "2026-12-04T04:10:08Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 15}}
+{"ts": "2026-12-04T04:10:11Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-475245", "duration_ms": 887}}
+{"ts": "2026-12-04T04:10:21Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 41}}
+{"ts": "2026-12-04T04:10:22Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-847001", "duration_ms": 334}}
+{"ts": "2026-12-04T04:10:29Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-473586", "duration_ms": 848}}
+{"ts": "2026-12-04T04:10:37Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 0, "offset": 918188}}
+{"ts": "2026-12-04T04:10:37Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-961765", "duration_ms": 824}}
+{"ts": "2026-12-04T04:10:48Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 19}}
+{"ts": "2026-12-04T04:10:54Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 22}}
+{"ts": "2026-12-04T04:10:56Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-664981", "duration_ms": 780}}
+{"ts": "2026-12-04T04:10:59Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-1", "ttl_s": 30}}
+{"ts": "2026-12-04T04:11:08Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 3, "offset": 918865}}
+{"ts": "2026-12-04T04:11:16Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-997730", "duration_ms": 670}}
+{"ts": "2026-12-04T04:11:18Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 52}}
+{"ts": "2026-12-04T04:11:27Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-416555", "duration_ms": 78}}
+{"ts": "2026-12-04T04:11:34Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "invoice.render", "attempt": 3}}
+{"ts": "2026-12-04T04:11:36Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 289, "duration_ms": 32}}
+{"ts": "2026-12-04T04:11:45Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 58}}
+{"ts": "2026-12-04T04:11:47Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-153360", "duration_ms": 665}}
+{"ts": "2026-12-04T04:11:55Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-285100", "duration_ms": 845}}
+{"ts": "2026-12-04T04:11:57Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-811462", "duration_ms": 446}}
+{"ts": "2026-12-04T04:12:07Z", "level": "info", "service": "worker", "msg": "heartbeat sent to group coordinator", "fields": {"group": "order-workers"}}
+{"ts": "2026-12-04T04:12:10Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 134}}
+{"ts": "2026-12-04T04:12:11Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-511773", "duration_ms": 297}}
+{"ts": "2026-12-04T04:12:21Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-702567", "duration_ms": 658}}
+{"ts": "2026-12-04T04:12:31Z", "level": "info", "service": "worker", "msg": "heartbeat sent to group coordinator", "fields": {"group": "order-workers"}}
+{"ts": "2026-12-04T04:12:32Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-317758", "duration_ms": 390}}
+{"ts": "2026-12-04T04:12:41Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-640072", "duration_ms": 407}}
+{"ts": "2026-12-04T04:12:42Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-699553", "duration_ms": 523}}
+{"ts": "2026-12-04T04:12:52Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "order.settle", "attempt": 3}}
+{"ts": "2026-12-04T04:12:54Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 49}}
+{"ts": "2026-12-04T04:12:56Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 1, "offset": 918670}}
+{"ts": "2026-12-04T04:13:06Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 56}}
+{"ts": "2026-12-04T04:13:13Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-2", "ttl_s": 30}}
+{"ts": "2026-12-04T04:13:15Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-645625", "duration_ms": 449}}
+{"ts": "2026-12-04T04:13:19Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-157152", "duration_ms": 704}}
+{"ts": "2026-12-04T04:13:29Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-480037", "duration_ms": 188}}
+{"ts": "2026-12-04T04:13:31Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-127753", "duration_ms": 257}}
+{"ts": "2026-12-04T04:13:39Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 31}}
+{"ts": "2026-12-04T04:13:41Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-113897", "duration_ms": 702}}
+{"ts": "2026-12-04T04:13:47Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 232, "duration_ms": 347}}
+{"ts": "2026-12-04T04:13:54Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 94}}
+{"ts": "2026-12-04T04:13:58Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-169672", "duration_ms": 199}}
+{"ts": "2026-12-04T04:14:06Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-871943", "duration_ms": 238}}
+{"ts": "2026-12-04T04:14:11Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "invoice.render", "attempt": 3}}
+{"ts": "2026-12-04T04:14:14Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 197}}
+{"ts": "2026-12-04T04:14:25Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-603757", "duration_ms": 850}}
+{"ts": "2026-12-04T04:14:31Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 304}}
+{"ts": "2026-12-04T04:14:34Z", "level": "info", "service": "worker", "msg": "heartbeat sent to group coordinator", "fields": {"group": "order-workers"}}
+{"ts": "2026-12-04T04:14:39Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-258103", "duration_ms": 898}}
+{"ts": "2026-12-04T04:14:47Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 141, "duration_ms": 272}}
+{"ts": "2026-12-04T04:14:50Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 3, "offset": 918673}}
+{"ts": "2026-12-04T04:15:00Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 120, "duration_ms": 353}}
+{"ts": "2026-12-04T04:15:05Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-721584", "duration_ms": 626}}
+{"ts": "2026-12-04T04:15:06Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "email.dispatch", "attempt": 2}}
+{"ts": "2026-12-04T04:15:16Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "inventory.reconcile", "attempt": 3}}
+{"ts": "2026-12-04T04:15:23Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "email.dispatch", "attempt": 3}}
+{"ts": "2026-12-04T04:15:24Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 220}}
+{"ts": "2026-12-04T04:15:34Z", "level": "info", "service": "worker", "msg": "heartbeat sent to group coordinator", "fields": {"group": "order-workers"}}
+{"ts": "2026-12-04T04:15:34Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-736939", "duration_ms": 781}}
+{"ts": "2026-12-04T04:15:42Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-978493", "duration_ms": 890}}
+{"ts": "2026-12-04T04:15:43Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-058050", "duration_ms": 727}}
+{"ts": "2026-12-04T04:15:55Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 351}}
+{"ts": "2026-12-04T04:15:56Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-253912", "duration_ms": 292}}
+{"ts": "2026-12-04T04:16:01Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-233573", "duration_ms": 872}}
+{"ts": "2026-12-04T04:16:13Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-836855", "duration_ms": 555}}
+{"ts": "2026-12-04T04:16:16Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-251965", "duration_ms": 518}}
+{"ts": "2026-12-04T04:16:17Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 53}}
+{"ts": "2026-12-04T04:16:28Z", "level": "info", "service": "worker", "msg": "heartbeat sent to group coordinator", "fields": {"group": "order-workers"}}
+{"ts": "2026-12-04T04:16:31Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 4, "offset": 918025}}
+{"ts": "2026-12-04T04:16:31Z", "level": "warn", "service": "worker", "msg": "group coordinator triggered rebalance", "fields": {"group": "order-workers", "reason": "consumer did not rejoin within max.poll.interval.ms", "rebalance.count": 41, "members": 3}}
+{"ts": "2026-12-04T04:16:35Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-869113", "duration_ms": 293}}
+{"ts": "2026-12-04T04:16:44Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 99}}
+{"ts": "2026-12-04T04:16:49Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 50}}
+{"ts": "2026-12-04T04:16:51Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-716149", "duration_ms": 468}}
+{"ts": "2026-12-04T04:16:56Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-020268", "duration_ms": 815}}
+{"ts": "2026-12-04T04:17:05Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-597389", "duration_ms": 850}}
+{"ts": "2026-12-04T04:17:07Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 1}}
+{"ts": "2026-12-04T04:17:19Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-541689", "duration_ms": 802}}
+{"ts": "2026-12-04T04:17:19Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-124384", "duration_ms": 123}}
+{"ts": "2026-12-04T04:17:23Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-061426", "duration_ms": 206}}
+{"ts": "2026-12-04T04:17:30Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 2, "offset": 918333}}
+{"ts": "2026-12-04T04:17:30Z", "level": "warn", "service": "worker", "msg": "group coordinator triggered rebalance", "fields": {"group": "order-workers", "reason": "consumer did not rejoin within max.poll.interval.ms", "rebalance.count": 42, "members": 3}}
+{"ts": "2026-12-04T04:17:35Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-982954", "duration_ms": 727}}
+{"ts": "2026-12-04T04:17:41Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-081926", "duration_ms": 512}}
+{"ts": "2026-12-04T04:17:45Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-4", "ttl_s": 30}}
+{"ts": "2026-12-04T04:17:56Z", "level": "info", "service": "worker", "msg": "heartbeat sent to group coordinator", "fields": {"group": "order-workers"}}
+{"ts": "2026-12-04T04:18:01Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-928223", "duration_ms": 756}}
+{"ts": "2026-12-04T04:18:03Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-340515", "duration_ms": 188}}
+{"ts": "2026-12-04T04:18:08Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 75}}
+{"ts": "2026-12-04T04:18:17Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-023862", "duration_ms": 329}}
+{"ts": "2026-12-04T04:18:26Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-2", "ttl_s": 30}}
+{"ts": "2026-12-04T04:18:28Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-1", "ttl_s": 30}}
+{"ts": "2026-12-04T04:18:28Z", "level": "warn", "service": "worker", "msg": "group coordinator triggered rebalance", "fields": {"group": "order-workers", "reason": "consumer did not rejoin within max.poll.interval.ms", "rebalance.count": 43, "members": 3}}
+{"ts": "2026-12-04T04:18:29Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-275534", "duration_ms": 890}}
+{"ts": "2026-12-04T04:18:36Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-516618", "duration_ms": 390}}
+{"ts": "2026-12-04T04:18:46Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 261, "duration_ms": 131}}
+{"ts": "2026-12-04T04:18:49Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-891673", "duration_ms": 657}}
+{"ts": "2026-12-04T04:18:56Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-408346", "duration_ms": 599}}
+{"ts": "2026-12-04T04:19:04Z", "level": "info", "service": "worker", "msg": "heartbeat sent to group coordinator", "fields": {"group": "order-workers"}}
+{"ts": "2026-12-04T04:19:05Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-160265", "duration_ms": 823}}
+{"ts": "2026-12-04T04:19:13Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 55}}
+{"ts": "2026-12-04T04:19:20Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 182, "duration_ms": 129}}
+{"ts": "2026-12-04T04:19:24Z", "level": "warn", "service": "worker", "msg": "group coordinator triggered rebalance", "fields": {"group": "order-workers", "reason": "consumer did not rejoin within max.poll.interval.ms", "rebalance.count": 44, "members": 3}}
+{"ts": "2026-12-04T04:19:25Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 31, "duration_ms": 138}}
+{"ts": "2026-12-04T04:19:32Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-2", "ttl_s": 30}}
+{"ts": "2026-12-04T04:19:35Z", "level": "info", "service": "worker", "msg": "heartbeat sent to group coordinator", "fields": {"group": "order-workers"}}
+{"ts": "2026-12-04T04:19:44Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "inventory.reconcile", "attempt": 2}}
+{"ts": "2026-12-04T04:19:48Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 161, "duration_ms": 371}}
+{"ts": "2026-12-04T04:19:55Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 353}}
+{"ts": "2026-12-04T04:19:58Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 4, "offset": 918752}}
+{"ts": "2026-12-04T04:20:00Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-457146", "duration_ms": 274}}
+{"ts": "2026-12-04T04:20:01Z", "level": "warn", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 184000}}
+{"ts": "2026-12-04T04:20:11Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 12, "duration_ms": 260}}
+{"ts": "2026-12-04T04:20:13Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 57}}
+{"ts": "2026-12-04T04:20:18Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 80}}
+{"ts": "2026-12-04T04:20:22Z", "level": "warn", "service": "worker", "msg": "group coordinator triggered rebalance", "fields": {"group": "order-workers", "reason": "consumer did not rejoin within max.poll.interval.ms", "rebalance.count": 45, "members": 3}}
+{"ts": "2026-12-04T04:20:25Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-332912", "duration_ms": 435}}
+{"ts": "2026-12-04T04:20:27Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 14}}
+{"ts": "2026-12-04T04:20:33Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 3, "offset": 918189}}
+{"ts": "2026-12-04T04:20:44Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 15}}
+{"ts": "2026-12-04T04:20:46Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-628015", "duration_ms": 798}}
+{"ts": "2026-12-04T04:20:56Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 396}}
+{"ts": "2026-12-04T04:20:56Z", "level": "info", "service": "worker", "msg": "heartbeat sent to group coordinator", "fields": {"group": "order-workers"}}
+{"ts": "2026-12-04T04:21:06Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-372999", "duration_ms": 488}}
+{"ts": "2026-12-04T04:21:11Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-334685", "duration_ms": 13}}
+{"ts": "2026-12-04T04:21:14Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-438580", "duration_ms": 464}}
+{"ts": "2026-12-04T04:21:18Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 53, "duration_ms": 393}}
+{"ts": "2026-12-04T04:21:22Z", "level": "warn", "service": "worker", "msg": "group coordinator triggered rebalance", "fields": {"group": "order-workers", "reason": "consumer did not rejoin within max.poll.interval.ms", "rebalance.count": 46, "members": 3}}
+{"ts": "2026-12-04T04:21:26Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-575443", "duration_ms": 486}}
+{"ts": "2026-12-04T04:21:32Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-905305", "duration_ms": 757}}
+{"ts": "2026-12-04T04:21:32Z", "level": "warn", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 186100}}
+{"ts": "2026-12-04T04:21:39Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-930285", "duration_ms": 437}}
+{"ts": "2026-12-04T04:21:39Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 47}}
+{"ts": "2026-12-04T04:21:49Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-310099", "duration_ms": 681}}
+{"ts": "2026-12-04T04:21:56Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-963784", "duration_ms": 300}}
+{"ts": "2026-12-04T04:21:57Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 14}}
+{"ts": "2026-12-04T04:22:05Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 50}}
+{"ts": "2026-12-04T04:22:13Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 46}}
+{"ts": "2026-12-04T04:22:18Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-505246", "duration_ms": 234}}
+{"ts": "2026-12-04T04:22:20Z", "level": "warn", "service": "worker", "msg": "group coordinator triggered rebalance", "fields": {"group": "order-workers", "reason": "consumer did not rejoin within max.poll.interval.ms", "rebalance.count": 47, "members": 3}}
+{"ts": "2026-12-04T04:22:21Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-494678", "duration_ms": 334}}
+{"ts": "2026-12-04T04:22:28Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 83}}
+{"ts": "2026-12-04T04:22:31Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-359615", "duration_ms": 651}}
+{"ts": "2026-12-04T04:22:38Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-766562", "duration_ms": 525}}
+{"ts": "2026-12-04T04:22:46Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-3", "ttl_s": 30}}
+{"ts": "2026-12-04T04:22:48Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-652606", "duration_ms": 859}}
+{"ts": "2026-12-04T04:22:57Z", "level": "info", "service": "worker", "msg": "heartbeat sent to group coordinator", "fields": {"group": "order-workers"}}
+{"ts": "2026-12-04T04:22:57Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-453378", "duration_ms": 659}}
+{"ts": "2026-12-04T04:23:01Z", "level": "warn", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 188200}}
+{"ts": "2026-12-04T04:23:07Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 4, "offset": 918726}}
+{"ts": "2026-12-04T04:23:08Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 5}}
+{"ts": "2026-12-04T04:23:17Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 25}}
+{"ts": "2026-12-04T04:23:17Z", "level": "warn", "service": "worker", "msg": "group coordinator triggered rebalance", "fields": {"group": "order-workers", "reason": "consumer did not rejoin within max.poll.interval.ms", "rebalance.count": 48, "members": 3}}
+{"ts": "2026-12-04T04:23:18Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-197906", "duration_ms": 121}}
+{"ts": "2026-12-04T04:23:27Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-277550", "duration_ms": 378}}
+{"ts": "2026-12-04T04:23:29Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "search.index", "attempt": 2}}
+{"ts": "2026-12-04T04:23:39Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 10}}
+{"ts": "2026-12-04T04:23:42Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-400571", "duration_ms": 138}}
+{"ts": "2026-12-04T04:23:46Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-873126", "duration_ms": 591}}
+{"ts": "2026-12-04T04:23:51Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-284230", "duration_ms": 461}}
+{"ts": "2026-12-04T04:24:01Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 1, "offset": 918312}}
+{"ts": "2026-12-04T04:24:04Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "ledger.post", "attempt": 2}}
+{"ts": "2026-12-04T04:24:15Z", "level": "warn", "service": "worker", "msg": "group coordinator triggered rebalance", "fields": {"group": "order-workers", "reason": "consumer did not rejoin within max.poll.interval.ms", "rebalance.count": 49, "members": 3}}
+{"ts": "2026-12-04T04:24:16Z", "level": "info", "service": "worker", "msg": "heartbeat sent to group coordinator", "fields": {"group": "order-workers"}}
+{"ts": "2026-12-04T04:24:19Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-247013", "duration_ms": 502}}
+{"ts": "2026-12-04T04:24:21Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 66}}
+{"ts": "2026-12-04T04:24:31Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-397559", "duration_ms": 200}}
+{"ts": "2026-12-04T04:24:32Z", "level": "warn", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 190300}}
+{"ts": "2026-12-04T04:24:33Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 351, "duration_ms": 51}}
+{"ts": "2026-12-04T04:24:43Z", "level": "info", "service": "worker", "msg": "heartbeat sent to group coordinator", "fields": {"group": "order-workers"}}
+{"ts": "2026-12-04T04:24:43Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-214545", "duration_ms": 668}}
+{"ts": "2026-12-04T04:24:50Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-073764", "duration_ms": 596}}
+{"ts": "2026-12-04T04:24:53Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-641251", "duration_ms": 831}}
+{"ts": "2026-12-04T04:25:00Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 23}}
+{"ts": "2026-12-04T04:25:10Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 4, "offset": 918295}}
+{"ts": "2026-12-04T04:25:12Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 271}}
+{"ts": "2026-12-04T04:25:14Z", "level": "warn", "service": "worker", "msg": "group coordinator triggered rebalance", "fields": {"group": "order-workers", "reason": "consumer did not rejoin within max.poll.interval.ms", "rebalance.count": 50, "members": 3}}
+{"ts": "2026-12-04T04:25:16Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 16}}
+{"ts": "2026-12-04T04:25:20Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "inventory.reconcile", "attempt": 2}}
+{"ts": "2026-12-04T04:25:27Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-422986", "duration_ms": 542}}
+{"ts": "2026-12-04T04:25:38Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-428636", "duration_ms": 140}}
+{"ts": "2026-12-04T04:25:39Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-496167", "duration_ms": 429}}
+{"ts": "2026-12-04T04:25:44Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "ledger.post", "attempt": 2}}
+{"ts": "2026-12-04T04:25:54Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-487885", "duration_ms": 366}}
+{"ts": "2026-12-04T04:25:57Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "ledger.post", "attempt": 3}}
+{"ts": "2026-12-04T04:26:00Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 1, "offset": 918893}}
+{"ts": "2026-12-04T04:26:01Z", "level": "warn", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 192400}}
+{"ts": "2026-12-04T04:26:02Z", "level": "warn", "service": "worker", "msg": "poll cycle exceeded configured interval", "fields": {"poll.duration_ms": 311400, "max.poll.interval.ms": 300000, "max.poll.records": 5000, "trace_id": "63a91fb1ea14cc8a"}}
+{"ts": "2026-12-04T04:26:10Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-793724", "duration_ms": 506}}
+{"ts": "2026-12-04T04:26:10Z", "level": "warn", "service": "worker", "msg": "group coordinator triggered rebalance", "fields": {"group": "order-workers", "reason": "consumer did not rejoin within max.poll.interval.ms", "rebalance.count": 51, "members": 3}}
+{"ts": "2026-12-04T04:26:12Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 4, "offset": 918630}}
+{"ts": "2026-12-04T04:26:20Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 0, "offset": 918654}}
+{"ts": "2026-12-04T04:26:22Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-748129", "duration_ms": 523}}
+{"ts": "2026-12-04T04:26:30Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "inventory.reconcile", "attempt": 2}}
+{"ts": "2026-12-04T04:26:37Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-655343", "duration_ms": 596}}
+{"ts": "2026-12-04T04:26:44Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-238116", "duration_ms": 71}}
+{"ts": "2026-12-04T04:26:51Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 50}}
+{"ts": "2026-12-04T04:26:55Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-596394", "duration_ms": 884}}
+{"ts": "2026-12-04T04:27:02Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-794111", "duration_ms": 873}}
+{"ts": "2026-12-04T04:27:06Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-060144", "duration_ms": 324}}
+{"ts": "2026-12-04T04:27:09Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-059356", "duration_ms": 222}}
+{"ts": "2026-12-04T04:27:10Z", "level": "warn", "service": "worker", "msg": "group coordinator triggered rebalance", "fields": {"group": "order-workers", "reason": "consumer did not rejoin within max.poll.interval.ms", "rebalance.count": 52, "members": 3}}
+{"ts": "2026-12-04T04:27:12Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-759919", "duration_ms": 627}}
+{"ts": "2026-12-04T04:27:23Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 105, "duration_ms": 73}}
+{"ts": "2026-12-04T04:27:24Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-228860", "duration_ms": 486}}
+{"ts": "2026-12-04T04:27:31Z", "level": "warn", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 194500}}
+{"ts": "2026-12-04T04:27:36Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-165342", "duration_ms": 412}}
+{"ts": "2026-12-04T04:27:36Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 1, "offset": 918097}}
+{"ts": "2026-12-04T04:27:46Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-913149", "duration_ms": 632}}
+{"ts": "2026-12-04T04:27:50Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 227, "duration_ms": 329}}
+{"ts": "2026-12-04T04:27:57Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-726104", "duration_ms": 173}}
+{"ts": "2026-12-04T04:28:00Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 0, "offset": 918799}}
+{"ts": "2026-12-04T04:28:05Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-670958", "duration_ms": 243}}
+{"ts": "2026-12-04T04:28:06Z", "level": "warn", "service": "worker", "msg": "group coordinator triggered rebalance", "fields": {"group": "order-workers", "reason": "consumer did not rejoin within max.poll.interval.ms", "rebalance.count": 53, "members": 3}}
+{"ts": "2026-12-04T04:28:10Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-681290", "duration_ms": 367}}
+{"ts": "2026-12-04T04:28:13Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-560602", "duration_ms": 52}}
+{"ts": "2026-12-04T04:28:22Z", "level": "warn", "service": "worker", "msg": "poll cycle exceeded configured interval", "fields": {"poll.duration_ms": 311520, "max.poll.interval.ms": 300000, "max.poll.records": 5000, "trace_id": "63a91fb1ea14cc8a"}}
+{"ts": "2026-12-04T04:28:24Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-578209", "duration_ms": 651}}
+{"ts": "2026-12-04T04:28:30Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 51}}
+{"ts": "2026-12-04T04:28:37Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-718646", "duration_ms": 273}}
+{"ts": "2026-12-04T04:28:43Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 119}}
+{"ts": "2026-12-04T04:28:46Z", "level": "info", "service": "worker", "msg": "heartbeat sent to group coordinator", "fields": {"group": "order-workers"}}
+{"ts": "2026-12-04T04:28:48Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-662827", "duration_ms": 613}}
+{"ts": "2026-12-04T04:28:57Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-523394", "duration_ms": 131}}
+{"ts": "2026-12-04T04:28:59Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-678262", "duration_ms": 48}}
+{"ts": "2026-12-04T04:29:00Z", "level": "warn", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 196600}}
+{"ts": "2026-12-04T04:29:06Z", "level": "warn", "service": "worker", "msg": "group coordinator triggered rebalance", "fields": {"group": "order-workers", "reason": "consumer did not rejoin within max.poll.interval.ms", "rebalance.count": 54, "members": 3}}
+{"ts": "2026-12-04T04:29:09Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-628987", "duration_ms": 322}}
+{"ts": "2026-12-04T04:29:14Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 58}}
+{"ts": "2026-12-04T04:29:14Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-306595", "duration_ms": 542}}
+{"ts": "2026-12-04T04:29:19Z", "level": "info", "service": "worker", "msg": "heartbeat sent to group coordinator", "fields": {"group": "order-workers"}}
+{"ts": "2026-12-04T04:29:29Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 165, "duration_ms": 368}}
+{"ts": "2026-12-04T04:29:35Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-943441", "duration_ms": 690}}
+{"ts": "2026-12-04T04:29:40Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-391990", "duration_ms": 767}}
+{"ts": "2026-12-04T04:29:48Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-808670", "duration_ms": 435}}
+{"ts": "2026-12-04T04:29:49Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-461685", "duration_ms": 398}}
+{"ts": "2026-12-04T04:29:58Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 2, "offset": 918282}}
+{"ts": "2026-12-04T04:30:03Z", "level": "warn", "service": "worker", "msg": "group coordinator triggered rebalance", "fields": {"group": "order-workers", "reason": "consumer did not rejoin within max.poll.interval.ms", "rebalance.count": 55, "members": 3}}
+{"ts": "2026-12-04T04:30:04Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 58}}
+{"ts": "2026-12-04T04:30:06Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 4, "offset": 918119}}
+{"ts": "2026-12-04T04:30:18Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "order.settle", "attempt": 2}}
+{"ts": "2026-12-04T04:30:19Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-661169", "duration_ms": 253}}
+{"ts": "2026-12-04T04:30:21Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-395384", "duration_ms": 313}}
+{"ts": "2026-12-04T04:30:27Z", "level": "info", "service": "worker", "msg": "heartbeat sent to group coordinator", "fields": {"group": "order-workers"}}
+{"ts": "2026-12-04T04:30:32Z", "level": "warn", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 198700}}
+{"ts": "2026-12-04T04:30:37Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 314, "duration_ms": 334}}
+{"ts": "2026-12-04T04:30:40Z", "level": "warn", "service": "worker", "msg": "poll cycle exceeded configured interval", "fields": {"poll.duration_ms": 311640, "max.poll.interval.ms": 300000, "max.poll.records": 5000, "trace_id": "63a91fb1ea14cc8a"}}
+{"ts": "2026-12-04T04:30:43Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-3", "ttl_s": 30}}
+{"ts": "2026-12-04T04:30:51Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-270855", "duration_ms": 469}}
+{"ts": "2026-12-04T04:30:56Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "email.dispatch", "attempt": 2}}
+{"ts": "2026-12-04T04:31:00Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 6}}
+{"ts": "2026-12-04T04:31:00Z", "level": "warn", "service": "worker", "msg": "group coordinator triggered rebalance", "fields": {"group": "order-workers", "reason": "consumer did not rejoin within max.poll.interval.ms", "rebalance.count": 56, "members": 3}}
+{"ts": "2026-12-04T04:31:02Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 48}}
+{"ts": "2026-12-04T04:31:10Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "email.dispatch", "attempt": 3}}
+{"ts": "2026-12-04T04:31:11Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-967755", "duration_ms": 540}}
+{"ts": "2026-12-04T04:31:22Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-953932", "duration_ms": 310}}
+{"ts": "2026-12-04T04:31:30Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 326, "duration_ms": 251}}
+{"ts": "2026-12-04T04:31:30Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-320226", "duration_ms": 429}}
+{"ts": "2026-12-04T04:31:37Z", "level": "info", "service": "worker", "msg": "heartbeat sent to group coordinator", "fields": {"group": "order-workers"}}
+{"ts": "2026-12-04T04:31:42Z", "level": "info", "service": "worker", "msg": "heartbeat sent to group coordinator", "fields": {"group": "order-workers"}}
+{"ts": "2026-12-04T04:31:45Z", "level": "info", "service": "worker", "msg": "heartbeat sent to group coordinator", "fields": {"group": "order-workers"}}
+{"ts": "2026-12-04T04:31:53Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-368529", "duration_ms": 614}}
+{"ts": "2026-12-04T04:31:56Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 1, "offset": 918281}}
+{"ts": "2026-12-04T04:31:59Z", "level": "warn", "service": "worker", "msg": "group coordinator triggered rebalance", "fields": {"group": "order-workers", "reason": "consumer did not rejoin within max.poll.interval.ms", "rebalance.count": 57, "members": 3}}
+{"ts": "2026-12-04T04:32:01Z", "level": "warn", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 200800}}
+{"ts": "2026-12-04T04:32:03Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-706913", "duration_ms": 371}}
+{"ts": "2026-12-04T04:32:11Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-812000", "duration_ms": 642}}
+{"ts": "2026-12-04T04:32:13Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-714632", "duration_ms": 134}}
+{"ts": "2026-12-04T04:32:20Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 215}}
+{"ts": "2026-12-04T04:32:28Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-324204", "duration_ms": 232}}
+{"ts": "2026-12-04T04:32:29Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-487049", "duration_ms": 208}}
+{"ts": "2026-12-04T04:32:39Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 124}}
+{"ts": "2026-12-04T04:32:42Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-580510", "duration_ms": 510}}
+{"ts": "2026-12-04T04:32:49Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-985932", "duration_ms": 623}}
+{"ts": "2026-12-04T04:32:55Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-547925", "duration_ms": 850}}
+{"ts": "2026-12-04T04:32:58Z", "level": "warn", "service": "worker", "msg": "group coordinator triggered rebalance", "fields": {"group": "order-workers", "reason": "consumer did not rejoin within max.poll.interval.ms", "rebalance.count": 58, "members": 3}}
+{"ts": "2026-12-04T04:33:00Z", "level": "warn", "service": "worker", "msg": "poll cycle exceeded configured interval", "fields": {"poll.duration_ms": 311760, "max.poll.interval.ms": 300000, "max.poll.records": 5000, "trace_id": "63a91fb1ea14cc8a"}}
+{"ts": "2026-12-04T04:33:04Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-072426", "duration_ms": 631}}
+{"ts": "2026-12-04T04:33:08Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-133086", "duration_ms": 113}}
+{"ts": "2026-12-04T04:33:09Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-387992", "duration_ms": 55}}
+{"ts": "2026-12-04T04:33:15Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-279707", "duration_ms": 315}}
+{"ts": "2026-12-04T04:33:27Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 94}}
+{"ts": "2026-12-04T04:33:31Z", "level": "warn", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 202900}}
+{"ts": "2026-12-04T04:33:32Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 4, "offset": 918233}}
+{"ts": "2026-12-04T04:33:38Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-604254", "duration_ms": 488}}
+{"ts": "2026-12-04T04:33:38Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 1, "offset": 918182}}
+{"ts": "2026-12-04T04:33:47Z", "level": "info", "service": "worker", "msg": "heartbeat sent to group coordinator", "fields": {"group": "order-workers"}}
+{"ts": "2026-12-04T04:33:49Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-878488", "duration_ms": 771}}
+{"ts": "2026-12-04T04:33:52Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 494, "duration_ms": 280}}
+{"ts": "2026-12-04T04:33:56Z", "level": "warn", "service": "worker", "msg": "group coordinator triggered rebalance", "fields": {"group": "order-workers", "reason": "consumer did not rejoin within max.poll.interval.ms", "rebalance.count": 59, "members": 3}}
+{"ts": "2026-12-04T04:34:04Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 113}}
+{"ts": "2026-12-04T04:34:07Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 5, "offset": 918732}}
+{"ts": "2026-12-04T04:34:11Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-499313", "duration_ms": 714}}
+{"ts": "2026-12-04T04:34:14Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-621806", "duration_ms": 409}}
+{"ts": "2026-12-04T04:34:24Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-340683", "duration_ms": 592}}
+{"ts": "2026-12-04T04:34:25Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-032296", "duration_ms": 791}}
+{"ts": "2026-12-04T04:34:32Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "invoice.render", "attempt": 2}}
+{"ts": "2026-12-04T04:34:40Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-149973", "duration_ms": 702}}
+{"ts": "2026-12-04T04:34:44Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-552933", "duration_ms": 270}}
+{"ts": "2026-12-04T04:34:48Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-1", "ttl_s": 30}}
+{"ts": "2026-12-04T04:34:54Z", "level": "warn", "service": "worker", "msg": "group coordinator triggered rebalance", "fields": {"group": "order-workers", "reason": "consumer did not rejoin within max.poll.interval.ms", "rebalance.count": 60, "members": 3}}
+{"ts": "2026-12-04T04:34:59Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 1, "offset": 918123}}
+{"ts": "2026-12-04T04:35:00Z", "level": "warn", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 205000}}
+{"ts": "2026-12-04T04:35:04Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 22}}
+{"ts": "2026-12-04T04:35:04Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 3, "offset": 918031}}
+{"ts": "2026-12-04T04:35:11Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "invoice.render", "attempt": 2}}
+{"ts": "2026-12-04T04:35:17Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-268952", "duration_ms": 558}}
+{"ts": "2026-12-04T04:35:20Z", "level": "warn", "service": "worker", "msg": "poll cycle exceeded configured interval", "fields": {"poll.duration_ms": 311880, "max.poll.interval.ms": 300000, "max.poll.records": 5000, "trace_id": "63a91fb1ea14cc8a"}}
+{"ts": "2026-12-04T04:35:28Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-1", "ttl_s": 30}}
+{"ts": "2026-12-04T04:35:28Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 18}}
+{"ts": "2026-12-04T04:35:32Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-3", "ttl_s": 30}}
+{"ts": "2026-12-04T04:35:44Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-644611", "duration_ms": 281}}
+{"ts": "2026-12-04T04:35:48Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-3", "ttl_s": 30}}
+{"ts": "2026-12-04T04:35:48Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-4", "ttl_s": 30}}
+{"ts": "2026-12-04T04:35:52Z", "level": "warn", "service": "worker", "msg": "group coordinator triggered rebalance", "fields": {"group": "order-workers", "reason": "consumer did not rejoin within max.poll.interval.ms", "rebalance.count": 61, "members": 3}}
+{"ts": "2026-12-04T04:35:53Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-072704", "duration_ms": 317}}
+{"ts": "2026-12-04T04:36:08Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-736927", "duration_ms": 393}}
+{"ts": "2026-12-04T04:36:10Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "ledger.post", "attempt": 2}}
+{"ts": "2026-12-04T04:36:14Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "search.index", "attempt": 3}}
+{"ts": "2026-12-04T04:36:20Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-382670", "duration_ms": 130}}
+{"ts": "2026-12-04T04:36:24Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-580292", "duration_ms": 17}}
+{"ts": "2026-12-04T04:36:28Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-283000", "duration_ms": 167}}
+{"ts": "2026-12-04T04:36:32Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-226293", "duration_ms": 848}}
+{"ts": "2026-12-04T04:36:32Z", "level": "warn", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 207100}}
+{"ts": "2026-12-04T04:36:41Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-656068", "duration_ms": 292}}
+{"ts": "2026-12-04T04:36:48Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 32}}
+{"ts": "2026-12-04T04:36:48Z", "level": "warn", "service": "worker", "msg": "group coordinator triggered rebalance", "fields": {"group": "order-workers", "reason": "consumer did not rejoin within max.poll.interval.ms", "rebalance.count": 62, "members": 3}}
+{"ts": "2026-12-04T04:36:50Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-833788", "duration_ms": 860}}
+{"ts": "2026-12-04T04:36:57Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-3", "ttl_s": 30}}
+{"ts": "2026-12-04T04:37:00Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-2", "ttl_s": 30}}
+{"ts": "2026-12-04T04:37:12Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-3", "ttl_s": 30}}
+{"ts": "2026-12-04T04:37:14Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-700096", "duration_ms": 825}}
+{"ts": "2026-12-04T04:37:22Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-2", "ttl_s": 30}}
+{"ts": "2026-12-04T04:37:30Z", "level": "info", "service": "worker", "msg": "heartbeat sent to group coordinator", "fields": {"group": "order-workers"}}
+{"ts": "2026-12-04T04:37:33Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-923207", "duration_ms": 487}}
+{"ts": "2026-12-04T04:37:35Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-007564", "duration_ms": 64}}
+{"ts": "2026-12-04T04:37:40Z", "level": "warn", "service": "worker", "msg": "poll cycle exceeded configured interval", "fields": {"poll.duration_ms": 312000, "max.poll.interval.ms": 300000, "max.poll.records": 5000, "trace_id": "63a91fb1ea14cc8a"}}
+{"ts": "2026-12-04T04:37:43Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-266360", "duration_ms": 125}}
+{"ts": "2026-12-04T04:37:48Z", "level": "warn", "service": "worker", "msg": "group coordinator triggered rebalance", "fields": {"group": "order-workers", "reason": "consumer did not rejoin within max.poll.interval.ms", "rebalance.count": 63, "members": 3}}
+{"ts": "2026-12-04T04:37:49Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-288103", "duration_ms": 513}}
+{"ts": "2026-12-04T04:37:54Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 275}}
+{"ts": "2026-12-04T04:37:56Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 4}}
+{"ts": "2026-12-04T04:38:01Z", "level": "warn", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 209200}}
+{"ts": "2026-12-04T04:38:05Z", "level": "info", "service": "worker", "msg": "heartbeat sent to group coordinator", "fields": {"group": "order-workers"}}
+{"ts": "2026-12-04T04:38:15Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-874388", "duration_ms": 757}}
+{"ts": "2026-12-04T04:38:16Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 379, "duration_ms": 395}}
+{"ts": "2026-12-04T04:38:25Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-3", "ttl_s": 30}}
+{"ts": "2026-12-04T04:38:30Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-3", "ttl_s": 30}}
+{"ts": "2026-12-04T04:38:35Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-686285", "duration_ms": 830}}
+{"ts": "2026-12-04T04:38:37Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-198519", "duration_ms": 620}}
+{"ts": "2026-12-04T04:38:41Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "search.index", "attempt": 3}}
+{"ts": "2026-12-04T04:38:46Z", "level": "warn", "service": "worker", "msg": "group coordinator triggered rebalance", "fields": {"group": "order-workers", "reason": "consumer did not rejoin within max.poll.interval.ms", "rebalance.count": 64, "members": 3}}
+{"ts": "2026-12-04T04:38:50Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-517477", "duration_ms": 678}}
+{"ts": "2026-12-04T04:38:52Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "email.dispatch", "attempt": 3}}
+{"ts": "2026-12-04T04:39:01Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-744213", "duration_ms": 740}}
+{"ts": "2026-12-04T04:39:04Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 357, "duration_ms": 198}}
+{"ts": "2026-12-04T04:39:16Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-032067", "duration_ms": 412}}
+{"ts": "2026-12-04T04:39:18Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 4, "offset": 918643}}
+{"ts": "2026-12-04T04:39:24Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-003322", "duration_ms": 890}}
+{"ts": "2026-12-04T04:39:28Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-690212", "duration_ms": 51}}
+{"ts": "2026-12-04T04:39:30Z", "level": "warn", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 211300}}
+{"ts": "2026-12-04T04:39:31Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 1, "offset": 918381}}
+{"ts": "2026-12-04T04:39:42Z", "level": "warn", "service": "worker", "msg": "group coordinator triggered rebalance", "fields": {"group": "order-workers", "reason": "consumer did not rejoin within max.poll.interval.ms", "rebalance.count": 65, "members": 3}}
+{"ts": "2026-12-04T04:39:43Z", "level": "info", "service": "worker", "msg": "heartbeat sent to group coordinator", "fields": {"group": "order-workers"}}
+{"ts": "2026-12-04T04:39:47Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "order.settle", "attempt": 2}}
+{"ts": "2026-12-04T04:39:51Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-141783", "duration_ms": 350}}
+{"ts": "2026-12-04T04:40:01Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-2", "ttl_s": 30}}
+{"ts": "2026-12-04T04:40:02Z", "level": "warn", "service": "worker", "msg": "poll cycle exceeded configured interval", "fields": {"poll.duration_ms": 312120, "max.poll.interval.ms": 300000, "max.poll.records": 5000, "trace_id": "63a91fb1ea14cc8a"}}
+{"ts": "2026-12-04T04:40:03Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 4, "offset": 918767}}
+{"ts": "2026-12-04T04:40:07Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 0, "offset": 918672}}
+{"ts": "2026-12-04T04:40:11Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 47}}
+{"ts": "2026-12-04T04:40:19Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-205617", "duration_ms": 146}}
+{"ts": "2026-12-04T04:40:24Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-829990", "duration_ms": 181}}
+{"ts": "2026-12-04T04:40:31Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 5, "offset": 918639}}
+{"ts": "2026-12-04T04:40:32Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-130799", "duration_ms": 461}}
+{"ts": "2026-12-04T04:40:39Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 320}}
+{"ts": "2026-12-04T04:40:42Z", "level": "warn", "service": "worker", "msg": "group coordinator triggered rebalance", "fields": {"group": "order-workers", "reason": "consumer did not rejoin within max.poll.interval.ms", "rebalance.count": 66, "members": 3}}
+{"ts": "2026-12-04T04:40:46Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-037015", "duration_ms": 841}}
+{"ts": "2026-12-04T04:40:50Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 43}}
+{"ts": "2026-12-04T04:40:59Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-340679", "duration_ms": 238}}
+{"ts": "2026-12-04T04:41:01Z", "level": "warn", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 213400}}
+{"ts": "2026-12-04T04:41:03Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "invoice.render", "attempt": 3}}
+{"ts": "2026-12-04T04:41:10Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 58}}
+{"ts": "2026-12-04T04:41:17Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-1", "ttl_s": 30}}
+{"ts": "2026-12-04T04:41:18Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 483, "duration_ms": 252}}
+{"ts": "2026-12-04T04:41:30Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-114678", "duration_ms": 153}}
+{"ts": "2026-12-04T04:41:33Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-603976", "duration_ms": 332}}
+{"ts": "2026-12-04T04:41:38Z", "level": "info", "service": "worker", "msg": "heartbeat sent to group coordinator", "fields": {"group": "order-workers"}}
+{"ts": "2026-12-04T04:41:39Z", "level": "warn", "service": "worker", "msg": "group coordinator triggered rebalance", "fields": {"group": "order-workers", "reason": "consumer did not rejoin within max.poll.interval.ms", "rebalance.count": 67, "members": 3}}
+{"ts": "2026-12-04T04:41:40Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-471802", "duration_ms": 303}}
+{"ts": "2026-12-04T04:41:45Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-917786", "duration_ms": 566}}
+{"ts": "2026-12-04T04:41:52Z", "level": "info", "service": "worker", "msg": "heartbeat sent to group coordinator", "fields": {"group": "order-workers"}}
+{"ts": "2026-12-04T04:42:01Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 489, "duration_ms": 379}}
+{"ts": "2026-12-04T04:42:02Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-766408", "duration_ms": 379}}
+{"ts": "2026-12-04T04:42:09Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 347}}
+{"ts": "2026-12-04T04:42:13Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-953310", "duration_ms": 40}}
+{"ts": "2026-12-04T04:42:20Z", "level": "warn", "service": "worker", "msg": "poll cycle exceeded configured interval", "fields": {"poll.duration_ms": 312240, "max.poll.interval.ms": 300000, "max.poll.records": 5000, "trace_id": "63a91fb1ea14cc8a"}}
+{"ts": "2026-12-04T04:42:23Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-867253", "duration_ms": 232}}
+{"ts": "2026-12-04T04:42:30Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-257686", "duration_ms": 391}}
+{"ts": "2026-12-04T04:42:31Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-346472", "duration_ms": 531}}
+{"ts": "2026-12-04T04:42:31Z", "level": "warn", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 215500}}
+{"ts": "2026-12-04T04:42:38Z", "level": "warn", "service": "worker", "msg": "group coordinator triggered rebalance", "fields": {"group": "order-workers", "reason": "consumer did not rejoin within max.poll.interval.ms", "rebalance.count": 68, "members": 3}}
+{"ts": "2026-12-04T04:42:39Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "invoice.render", "attempt": 2}}
+{"ts": "2026-12-04T04:42:42Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 228}}
+{"ts": "2026-12-04T04:42:52Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "inventory.reconcile", "attempt": 2}}
+{"ts": "2026-12-04T04:42:57Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-1", "ttl_s": 30}}
+{"ts": "2026-12-04T04:42:57Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-009956", "duration_ms": 769}}
+{"ts": "2026-12-04T04:43:04Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 42}}
+{"ts": "2026-12-04T04:43:11Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-243326", "duration_ms": 109}}
+{"ts": "2026-12-04T04:43:13Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 74}}
+{"ts": "2026-12-04T04:43:26Z", "level": "info", "service": "worker", "msg": "heartbeat sent to group coordinator", "fields": {"group": "order-workers"}}
+{"ts": "2026-12-04T04:43:32Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-560661", "duration_ms": 864}}
+{"ts": "2026-12-04T04:43:35Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 106}}
+{"ts": "2026-12-04T04:43:36Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 71}}
+{"ts": "2026-12-04T04:43:47Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-682824", "duration_ms": 520}}
+{"ts": "2026-12-04T04:43:50Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-306184", "duration_ms": 735}}
+{"ts": "2026-12-04T04:44:00Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "email.dispatch", "attempt": 2}}
+{"ts": "2026-12-04T04:44:00Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-577801", "duration_ms": 485}}
+{"ts": "2026-12-04T04:44:08Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-829776", "duration_ms": 90}}
+{"ts": "2026-12-04T04:44:08Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-049884", "duration_ms": 594}}
+{"ts": "2026-12-04T04:44:16Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 214}}
+{"ts": "2026-12-04T04:44:19Z", "level": "info", "service": "worker", "msg": "heartbeat sent to group coordinator", "fields": {"group": "order-workers"}}
+{"ts": "2026-12-04T04:44:27Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 46}}
+{"ts": "2026-12-04T04:44:38Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 96}}
+{"ts": "2026-12-04T04:44:42Z", "level": "warn", "service": "worker", "msg": "poll cycle exceeded configured interval", "fields": {"poll.duration_ms": 312360, "max.poll.interval.ms": 300000, "max.poll.records": 5000, "trace_id": "63a91fb1ea14cc8a"}}
+{"ts": "2026-12-04T04:44:44Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-559335", "duration_ms": 810}}
+{"ts": "2026-12-04T04:44:47Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "invoice.render", "attempt": 2}}
+{"ts": "2026-12-04T04:44:52Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-045186", "duration_ms": 233}}
+{"ts": "2026-12-04T04:44:56Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-406394", "duration_ms": 696}}
+{"ts": "2026-12-04T04:45:06Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 180, "duration_ms": 141}}
+{"ts": "2026-12-04T04:45:08Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 63}}
+{"ts": "2026-12-04T04:45:14Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-988285", "duration_ms": 165}}
+{"ts": "2026-12-04T04:45:21Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-796452", "duration_ms": 647}}
+{"ts": "2026-12-04T04:45:23Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 115, "duration_ms": 285}}
+{"ts": "2026-12-04T04:45:32Z", "level": "info", "service": "worker", "msg": "heartbeat sent to group coordinator", "fields": {"group": "order-workers"}}
+{"ts": "2026-12-04T04:45:39Z", "level": "info", "service": "worker", "msg": "heartbeat sent to group coordinator", "fields": {"group": "order-workers"}}
+{"ts": "2026-12-04T04:45:40Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-758518", "duration_ms": 373}}
+{"ts": "2026-12-04T04:45:45Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 4, "offset": 918591}}
+{"ts": "2026-12-04T04:45:49Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-802322", "duration_ms": 892}}
+{"ts": "2026-12-04T04:45:57Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-291896", "duration_ms": 308}}
+{"ts": "2026-12-04T04:46:07Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-252752", "duration_ms": 637}}
+{"ts": "2026-12-04T04:46:08Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-4", "ttl_s": 30}}
+{"ts": "2026-12-04T04:46:13Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 50}}
+{"ts": "2026-12-04T04:46:21Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 44}}
+{"ts": "2026-12-04T04:46:25Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 59}}
+{"ts": "2026-12-04T04:46:31Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 98}}
+{"ts": "2026-12-04T04:46:36Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-949103", "duration_ms": 202}}
+{"ts": "2026-12-04T04:46:45Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-498580", "duration_ms": 334}}
+{"ts": "2026-12-04T04:46:46Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 12}}
+{"ts": "2026-12-04T04:46:54Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-113329", "duration_ms": 143}}
+{"ts": "2026-12-04T04:46:58Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 40}}
+{"ts": "2026-12-04T04:47:07Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 165}}
+{"ts": "2026-12-04T04:47:13Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 2, "offset": 918731}}
+{"ts": "2026-12-04T04:47:14Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 4}}
+{"ts": "2026-12-04T04:47:24Z", "level": "info", "service": "worker", "msg": "batch flush complete", "fields": {"rows": 324, "duration_ms": 38}}
+{"ts": "2026-12-04T04:47:26Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-102600", "duration_ms": 894}}
+{"ts": "2026-12-04T04:47:29Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "invoice.render", "attempt": 3}}
+{"ts": "2026-12-04T04:47:39Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-399743", "duration_ms": 838}}
+{"ts": "2026-12-04T04:47:40Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 1}}
+{"ts": "2026-12-04T04:47:47Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-520366", "duration_ms": 128}}
+{"ts": "2026-12-04T04:47:58Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "search.index", "job.id": "job-759877", "duration_ms": 201}}
+{"ts": "2026-12-04T04:47:58Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 4, "offset": 918110}}
+{"ts": "2026-12-04T04:48:09Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "invoice.render", "attempt": 2}}
+{"ts": "2026-12-04T04:48:09Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-722568", "duration_ms": 739}}
+{"ts": "2026-12-04T04:48:16Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-4", "ttl_s": 30}}
+{"ts": "2026-12-04T04:48:20Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-461648", "duration_ms": 191}}
+{"ts": "2026-12-04T04:48:28Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "email.dispatch", "job.id": "job-844945", "duration_ms": 864}}
+{"ts": "2026-12-04T04:48:35Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-636226", "duration_ms": 727}}
+{"ts": "2026-12-04T04:48:38Z", "level": "info", "service": "worker", "msg": "worker heartbeat", "fields": {"queue.depth": 52}}
+{"ts": "2026-12-04T04:48:41Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "ledger.post", "job.id": "job-350393", "duration_ms": 618}}
+{"ts": "2026-12-04T04:48:52Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "search.index", "attempt": 2}}
+{"ts": "2026-12-04T04:48:56Z", "level": "info", "service": "worker", "msg": "heartbeat sent to group coordinator", "fields": {"group": "order-workers"}}
+{"ts": "2026-12-04T04:48:57Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-4", "ttl_s": 30}}
+{"ts": "2026-12-04T04:49:10Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "order.settle", "job.id": "job-942573", "duration_ms": 255}}
+{"ts": "2026-12-04T04:49:13Z", "level": "info", "service": "worker", "msg": "heartbeat sent to group coordinator", "fields": {"group": "order-workers"}}
+{"ts": "2026-12-04T04:49:18Z", "level": "info", "service": "worker", "msg": "lease renewed", "fields": {"lease.holder": "worker-2", "ttl_s": 30}}
+{"ts": "2026-12-04T04:49:27Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "invoice.render", "job.id": "job-329727", "duration_ms": 102}}
+{"ts": "2026-12-04T04:49:27Z", "level": "warn", "service": "worker", "msg": "retrying job after transient failure", "fields": {"job.kind": "search.index", "attempt": 3}}
+{"ts": "2026-12-04T04:49:38Z", "level": "info", "service": "worker", "msg": "job completed", "fields": {"job.kind": "inventory.reconcile", "job.id": "job-754466", "duration_ms": 690}}
+{"ts": "2026-12-04T04:49:41Z", "level": "info", "service": "worker", "msg": "fetch returned records", "fields": {"topic": "orders.events", "records": 42}}
+{"ts": "2026-12-04T04:49:48Z", "level": "info", "service": "worker", "msg": "offsets committed", "fields": {"topic": "orders.events", "partition": 2, "offset": 918343}}
+{"ts": "2026-12-04T04:49:53Z", "level": "info", "service": "worker", "msg": "consumer group lag sampled", "fields": {"group": "order-workers", "topic": "orders.events", "lag": 238}}
+{"ts": "2026-12-04T04:49:56Z", "level": "info", "service": "worker", "msg": "heartbeat sent to group coordinator", "fields": {"group": "order-workers"}}

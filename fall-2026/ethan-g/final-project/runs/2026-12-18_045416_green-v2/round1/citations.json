@@ -1,0 +1,251 @@
+{
+ "round": 1,
+ "checks_sha256": "da7b2195727dea3b69ad4b444390158a3f05a619094e5845129e3f3171ef8fce",
+ "docs_index": "docs_index/green/chunks.json",
+ "profiles_received": [
+  "lpep_pickup_datetime",
+  "lpep_dropoff_datetime",
+  "passenger_count",
+  "trip_distance",
+  "fare_amount"
+ ],
+ "retrieved": [
+  "green-dd-passenger_count",
+  "guide-05",
+  "guide-01",
+  "green-dd-trip_distance",
+  "green-dd-fare_amount",
+  "green-dd-tolls_amount",
+  "guide-06",
+  "green-dd-lpep_pickup_datetime",
+  "green-dd-lpep_dropoff_datetime",
+  "guide-07"
+ ],
+ "error": null,
+ "rules": [
+  {
+   "line": 15,
+   "rule": "pa.Check.ge(pd.Timestamp(\"2025-08-31\"))",
+   "columns": [
+    "lpep_pickup_datetime"
+   ],
+   "comment": "Protects against implausibly early pickups; profile min 2026-09-01, limit >365 days earlier",
+   "cited": [],
+   "numbers": [
+    {
+     "value": "2025-08-31",
+     "traced_by": null
+    }
+   ],
+   "problems": []
+  },
+  {
+   "line": 17,
+   "rule": "pa.Check.le(pd.Timestamp(\"2027-10-03\"))",
+   "columns": [
+    "lpep_pickup_datetime"
+   ],
+   "comment": "Protects against implausibly late pickups; profile max 2026-09-30, limit >365 days later",
+   "cited": [],
+   "numbers": [
+    {
+     "value": "2027-10-03",
+     "traced_by": null
+    }
+   ],
+   "problems": []
+  },
+  {
+   "line": 26,
+   "rule": "pa.Check.ge(pd.Timestamp(\"2025-08-31\"))",
+   "columns": [
+    "lpep_dropoff_datetime"
+   ],
+   "comment": "Protects against implausibly early drop-offs; profile min 2026-09-01, limit >365 days earlier",
+   "cited": [],
+   "numbers": [
+    {
+     "value": "2025-08-31",
+     "traced_by": null
+    }
+   ],
+   "problems": []
+  },
+  {
+   "line": 28,
+   "rule": "pa.Check.le(pd.Timestamp(\"2027-10-03\"))",
+   "columns": [
+    "lpep_dropoff_datetime"
+   ],
+   "comment": "Protects against implausibly late drop-offs; profile max 2026-10-01 15:09, limit >365 days later",
+   "cited": [],
+   "numbers": [
+    {
+     "value": "2027-10-03",
+     "traced_by": null
+    }
+   ],
+   "problems": []
+  },
+  {
+   "line": 37,
+   "rule": "pa.Check.ge(0)",
+   "columns": [
+    "passenger_count"
+   ],
+   "comment": "Protects against negative passenger counts (profile min 0)",
+   "cited": [],
+   "numbers": [
+    {
+     "value": 0,
+     "traced_by": "profile passenger_count min"
+    }
+   ],
+   "problems": []
+  },
+  {
+   "line": 39,
+   "rule": "pa.Check.le(12)",
+   "columns": [
+    "passenger_count"
+   ],
+   "comment": "Protects against implausibly many passengers; profile max 9, limit 12 (>= 9*1.25=11.25)",
+   "cited": [],
+   "numbers": [
+    {
+     "value": 12,
+     "traced_by": null
+    }
+   ],
+   "problems": []
+  },
+  {
+   "line": 48,
+   "rule": "pa.Check.ge(0.0)",
+   "columns": [
+    "trip_distance"
+   ],
+   "comment": "Protects against negative distances (profile min 0.0)",
+   "cited": [],
+   "numbers": [
+    {
+     "value": 0.0,
+     "traced_by": "profile trip_distance min"
+    }
+   ],
+   "problems": []
+  },
+  {
+   "line": 50,
+   "rule": "pa.Check.le(101.0)",
+   "columns": [
+    "trip_distance"
+   ],
+   "comment": "Protects against implausibly long trips; profile max 80.1, limit 101 (>= 80.1*1.25=100.125)",
+   "cited": [],
+   "numbers": [
+    {
+     "value": 101.0,
+     "traced_by": null
+    }
+   ],
+   "problems": []
+  },
+  {
+   "line": 59,
+   "rule": "pa.Check.ge(0.0)",
+   "columns": [
+    "fare_amount"
+   ],
+   "comment": "Protects against negative fares (profile min 0.0)",
+   "cited": [],
+   "numbers": [
+    {
+     "value": 0.0,
+     "traced_by": "profile fare_amount min"
+    }
+   ],
+   "problems": []
+  },
+  {
+   "line": 61,
+   "rule": "pa.Check.le(500.0)",
+   "columns": [
+    "fare_amount"
+   ],
+   "comment": "Protects against implausibly large fares; profile max 400.0, limit 500 (= 400*1.25)",
+   "cited": [],
+   "numbers": [
+    {
+     "value": 500.0,
+     "traced_by": null
+    }
+   ],
+   "problems": []
+  },
+  {
+   "line": 67,
+   "rule": "pa.Check(\n            lambda df: df[\"lpep_dropoff_datetime\"] >= df[\"lpep_pickup_datetime\"],\n            name=\"dropoff_not_before_pickup\",\n        )",
+   "columns": [
+    "lpep_dropoff_datetime",
+    "lpep_pickup_datetime"
+   ],
+   "comment": "Protects against a drop-off recorded before its pick-up (meter disengaged before engaged; docs green-dd-lpep_*_datetime)",
+   "cited": [],
+   "numbers": [],
+   "problems": [
+    "cites green-dd-lpep_, which is not in the docs"
+   ]
+  }
+ ],
+ "untraced": [
+  {
+   "line": 15,
+   "rule": "pa.Check.ge(pd.Timestamp(\"2025-08-31\"))",
+   "column": "lpep_pickup_datetime",
+   "value": "2025-08-31"
+  },
+  {
+   "line": 17,
+   "rule": "pa.Check.le(pd.Timestamp(\"2027-10-03\"))",
+   "column": "lpep_pickup_datetime",
+   "value": "2027-10-03"
+  },
+  {
+   "line": 26,
+   "rule": "pa.Check.ge(pd.Timestamp(\"2025-08-31\"))",
+   "column": "lpep_dropoff_datetime",
+   "value": "2025-08-31"
+  },
+  {
+   "line": 28,
+   "rule": "pa.Check.le(pd.Timestamp(\"2027-10-03\"))",
+   "column": "lpep_dropoff_datetime",
+   "value": "2027-10-03"
+  },
+  {
+   "line": 39,
+   "rule": "pa.Check.le(12)",
+   "column": "passenger_count",
+   "value": 12
+  },
+  {
+   "line": 50,
+   "rule": "pa.Check.le(101.0)",
+   "column": "trip_distance",
+   "value": 101.0
+  },
+  {
+   "line": 61,
+   "rule": "pa.Check.le(500.0)",
+   "column": "fare_amount",
+   "value": 500.0
+  }
+ ],
+ "problems": [
+  {
+   "line": 67,
+   "problem": "cites green-dd-lpep_, which is not in the docs"
+  }
+ ]
+}

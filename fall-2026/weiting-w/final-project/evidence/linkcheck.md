@@ -3,7 +3,7 @@
 Produced by `python3 -m packet.linkcheck`.
 
 - documents: 16
-- links and citations checked: 104, failed: 2
+- links and citations checked: 110, failed: 0
 
 - ok   `packet/01-brief.md` -> `../../final-project-film/PROJECT-BRIEF.md` exists
 - ok   `packet/01-brief.md` -> `../../final-project-film/PROJECT-BRIEF.md` contains `report only, by choice rather than for lack of time`
@@ -36,6 +36,7 @@ Produced by `python3 -m packet.linkcheck`.
 - ok   `packet/07-evidence.md` -> `../eval/results/hard-claude-raw.txt` exists
 - ok   `packet/07-evidence.md` -> `../eval/results/g1-hard/gate-g1.json` exists
 - ok   `packet/07-evidence.md` -> `../eval/results/real-project.json` exists
+- ok   `packet/07-evidence.md` -> `../STRANGER-RUN.md` exists
 - ok   `packet/07-evidence.md` -> `../FRICTIONAL.md` exists
 - ok   `packet/07-evidence.md` -> `09-audit-note.md` exists
 - ok   `packet/07-evidence.md` -> `../eval/cases/audit.json` exists
@@ -58,7 +59,7 @@ Produced by `python3 -m packet.linkcheck`.
 - ok   `packet/07-evidence.md` -> `../eval/results/heldout-claude.json` contains `"passed": 15`
 - ok   `packet/07-evidence.md` -> `../eval/results/hard-claude.json` contains `"fixes_given_and_right": 9`
 - ok   `packet/07-evidence.md` -> `../eval/results/real-project.json` contains `"project": "boss-room"`
-- FAIL `packet/07-evidence.md` -> `../evidence/review.md` contains `G2`
+- ok   `packet/07-evidence.md` -> `../evidence/review.md` contains `G2`
 - ok   `packet/08-artifact.md` -> `../README.md` exists
 - ok   `packet/08-artifact.md` -> `../stringwatch/cli.py` exists
 - ok   `packet/08-artifact.md` -> `../stringwatch/loop.py` exists
@@ -76,7 +77,7 @@ Produced by `python3 -m packet.linkcheck`.
 - ok   `packet/08-artifact.md` -> `../fixtures/base_project/` exists
 - ok   `packet/08-artifact.md` -> `../fixtures/demo_project/` exists
 - ok   `packet/08-artifact.md` -> `../README.md` contains `python3 -m stringwatch check fixtures/demo_project --out out`
-- FAIL `packet/09-audit-note.md` -> `../evidence/review.md` exists
+- ok   `packet/09-audit-note.md` -> `../evidence/review.md` exists
 - ok   `packet/09-audit-note.md` -> `07-evidence.md` exists
 - ok   `packet/09-audit-note.md` -> `07-evidence.md` exists
 - ok   `README.md` -> `LICENSE` exists
@@ -86,8 +87,12 @@ Produced by `python3 -m packet.linkcheck`.
 - ok   `README.md` -> `stringwatch/driver.py` exists
 - ok   `README.md` -> `stringwatch/policy.py` exists
 - ok   `README.md` -> `stringwatch/gate.py` exists
+- ok   `README.md` -> `STRANGER-RUN.md` exists
 - ok   `README.md` -> `packet/07-evidence.md` exists
 - ok   `README.md` -> `packet/09-audit-note.md` exists
+- ok   `README.md` -> `LICENSE` exists
+- ok   `README.md` -> `SOURCES.md` exists
+- ok   `README.md` -> `FRICTIONAL.md` exists
 - ok   `README.md` -> `CONTRACT.md` exists
 - ok   `README.md` -> `packet/` exists
 - ok   `README.md` -> `packet/01-brief.md` exists
@@ -109,3 +114,4 @@ Produced by `python3 -m packet.linkcheck`.
 - ok   `README.md` -> `STRANGER-RUN.md` exists
 - ok   `README.md` -> `SOURCES.md` exists
 - ok   `README.md` -> `FRICTIONAL.md` exists
+- ok   `SIGNOFF.md` -> `evidence/macos-tests-after-audit.txt` exists

@@ -1,0 +1,46 @@
+{
+  "trace_id": "55b574534e8f229d",
+  "spans": [
+    {
+      "span_id": "f467d3c9",
+      "parent_id": null,
+      "name": "POST /api/v1/checkout",
+      "start": "2026-11-20T15:25:00Z",
+      "duration_ms": 30061,
+      "attrs": {
+        "service": "api",
+        "http.route": "/api/v1/checkout",
+        "http.status": 503
+      }
+    },
+    {
+      "span_id": "e5dd9011",
+      "parent_id": "f467d3c9",
+      "name": "cache.get",
+      "start": "2026-11-20T15:25:00Z",
+      "duration_ms": 2,
+      "attrs": {
+        "service": "api",
+        "cache.key": "promo:rules",
+        "cache.hit": true,
+        "redis.node": "redis-primary.internal:6379",
+        "redis.pool.active": 3,
+        "redis.pool.idle": 13
+      }
+    },
+    {
+      "span_id": "f6cb1a8b",
+      "parent_id": "f467d3c9",
+      "name": "jdbc.connection.acquire",
+      "start": "2026-11-20T15:25:00Z",
+      "duration_ms": 30000,
+      "attrs": {
+        "service": "api",
+        "pool": "HikariPool-1",
+        "pool.max": 10,
+        "pool.waiting": 88,
+        "outcome": "timeout"
+      }
+    }
+  ]
+}

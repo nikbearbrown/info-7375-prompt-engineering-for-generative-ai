@@ -1,0 +1,7 @@
+Locked 2026-12-20T07:27:22Z by Claude Code, before any run of these cases.
+sha256 eval/heldout.json         ea40922d32b87f8307d903d8f6a17097315d550f34cf6fea6865edbfa5f89f3c
+sha256 eval/heldout_tickets.json 6138852dfd89592de9d1123851808daa18bee8f7728713c043812d4483a2709a
+The held-out run must check both hashes first and refuse if either differs.
+
+Correction 2026-12-20T07:41:21Z (before any run): H4 expect PASS -> HOLD and an F6 note, both from Mayank's D10. heldout_tickets.json unchanged.
+sha256 eval/heldout.json         f092afd3e354bc20fbb49d8fa49b595e7439d68238b426c5ee2f02eab74e0779   <- the hash the held-out run checks

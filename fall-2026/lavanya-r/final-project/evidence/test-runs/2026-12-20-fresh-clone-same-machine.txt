@@ -1,0 +1,18 @@
+Fresh clone, same machine, 2026-12-20. Commit 4d5d6fee, sparse clone of the local repo (file://), into a scratch folder.
+Followed the README commands only. Docker image python:3.11-slim was ALREADY pulled on this machine (docker pull not exercised).
+
+$ python3 -m unittest discover -s tests -t .
+Ran 126 tests in 16.699s
+OK
+
+$ python3 -m checker.seal check
+unchanged since the seal (25 files)
+
+$ python3 -m checker.replay out/dev-2026-12-19-b/f16-greeter-a/receipts/step-01.json --quote-contains "ERROR:" --out /tmp/replay.json
+SEEDED replay (real receipt, stand-in Claude reply): network signal found = 'Temporary failure in name resolution'; final verdict = blocked (overridden: network failure signal 'Temporary failure in name resolution' in the receipt)
+
+$ python3 -m checker.score eval/answer-key.json out/heldout-2026-12-20 --label checker
+| heldout | 5 of 5 | 0 of 5 | — | — | ≥4 caught, ≤1 false alarms | yes |
+
+Containers left with label readme-checker=1: 0
+Not exercised: plan/decide/run (needs a person at the gate and a signed-in Claude CLI); a different machine; pulling the image.

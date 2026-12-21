@@ -1,0 +1,26 @@
+{
+  "name": "reminx-ingestion",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "migrate": "node --env-file-if-exists=.env src/cli.ts migrate",
+    "collect": "node --env-file-if-exists=.env src/cli.ts collect",
+    "collect:fixture": "node --env-file-if-exists=.env src/cli.ts collect --fixture"
+  },
+  "dependencies": {
+    "decimal.js": "10.6.0",
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.3",
+    "@types/node": "26.6.12",
+    "@types/pg": "8.23.1",
+    "typescript": "7.0.2"
+  }
+}

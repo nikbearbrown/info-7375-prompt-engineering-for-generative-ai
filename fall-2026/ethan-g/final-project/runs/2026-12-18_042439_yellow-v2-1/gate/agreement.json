@@ -1,0 +1,230 @@
+{
+ "final_round": 1,
+ "units": [
+  {
+   "op": "negative_value",
+   "columns": [
+    "passenger_count"
+   ],
+   "planner": "a defect",
+   "planner_reason": "Passenger count cannot be negative; profile min is 0.",
+   "writer": "flags it",
+   "source": "development planting, seed 25",
+   "agree": true
+  },
+  {
+   "op": "negative_value",
+   "columns": [
+    "trip_distance"
+   ],
+   "planner": "a defect",
+   "planner_reason": "Distance cannot be negative; profile min 0.0.",
+   "writer": "flags it",
+   "source": "development planting, seed 25",
+   "agree": true
+  },
+  {
+   "op": "negative_value",
+   "columns": [
+    "fare_amount"
+   ],
+   "planner": "a defect",
+   "planner_reason": "Profile min is 0.0, no negatives in clean data.",
+   "writer": "flags it",
+   "source": "development planting, seed 25",
+   "agree": true
+  },
+  {
+   "op": "out_of_range",
+   "columns": [
+    "passenger_count"
+   ],
+   "planner": "a defect",
+   "planner_reason": "Profile max 6; huge counts are impossible.",
+   "writer": "flags it",
+   "source": "development planting, seed 25",
+   "agree": true
+  },
+  {
+   "op": "out_of_range",
+   "columns": [
+    "trip_distance"
+   ],
+   "planner": "a defect",
+   "planner_reason": "Profile max 46.47, p99 20.24; far larger values implausible.",
+   "writer": "flags it",
+   "source": "development planting, seed 25",
+   "agree": true
+  },
+  {
+   "op": "out_of_range",
+   "columns": [
+    "fare_amount"
+   ],
+   "planner": "a defect",
+   "planner_reason": "p99 ~87.6, max 300; far larger fares implausible.",
+   "writer": "flags it",
+   "source": "development planting, seed 25",
+   "agree": true
+  },
+  {
+   "op": "missing_value",
+   "columns": [
+    "tpep_pickup_datetime"
+   ],
+   "planner": "a defect",
+   "planner_reason": "Profile shows no nulls in clean data; pickup time is required.",
+   "writer": "flags it",
+   "source": "development planting, seed 25",
+   "agree": true
+  },
+  {
+   "op": "missing_value",
+   "columns": [
+    "tpep_dropoff_datetime"
+   ],
+   "planner": "a defect",
+   "planner_reason": "Dropoff time is required for every trip.",
+   "writer": "flags it",
+   "source": "development planting, seed 25",
+   "agree": true
+  },
+  {
+   "op": "missing_value",
+   "columns": [
+    "passenger_count"
+   ],
+   "planner": "a defect",
+   "planner_reason": "Profile: 0 nulls.",
+   "writer": "flags it",
+   "source": "development planting, seed 25",
+   "agree": true
+  },
+  {
+   "op": "missing_value",
+   "columns": [
+    "trip_distance"
+   ],
+   "planner": "a defect",
+   "planner_reason": "Profile: 0 nulls.",
+   "writer": "flags it",
+   "source": "development planting, seed 25",
+   "agree": true
+  },
+  {
+   "op": "missing_value",
+   "columns": [
+    "fare_amount"
+   ],
+   "planner": "a defect",
+   "planner_reason": "Profile: 0 nulls.",
+   "writer": "flags it",
+   "source": "development planting, seed 25",
+   "agree": true
+  },
+  {
+   "op": "wrong_type",
+   "columns": [
+    "tpep_pickup_datetime"
+   ],
+   "planner": "a defect",
+   "planner_reason": "Schema is datetime64; text would break it.",
+   "writer": "flags it",
+   "source": "development planting, seed 25",
+   "agree": true
+  },
+  {
+   "op": "wrong_type",
+   "columns": [
+    "tpep_dropoff_datetime"
+   ],
+   "planner": "a defect",
+   "planner_reason": "Schema is datetime64; text would break it.",
+   "writer": "flags it",
+   "source": "development planting, seed 25",
+   "agree": true
+  },
+  {
+   "op": "wrong_type",
+   "columns": [
+    "passenger_count"
+   ],
+   "planner": "a defect",
+   "planner_reason": "Schema is int64.",
+   "writer": "flags it",
+   "source": "development planting, seed 25",
+   "agree": true
+  },
+  {
+   "op": "wrong_type",
+   "columns": [
+    "trip_distance"
+   ],
+   "planner": "a defect",
+   "planner_reason": "Schema is float64.",
+   "writer": "flags it",
+   "source": "development planting, seed 25",
+   "agree": true
+  },
+  {
+   "op": "wrong_type",
+   "columns": [
+    "fare_amount"
+   ],
+   "planner": "a defect",
+   "planner_reason": "Schema is float64.",
+   "writer": "flags it",
+   "source": "development planting, seed 25",
+   "agree": true
+  },
+  {
+   "op": "order_violation",
+   "columns": [
+    "tpep_dropoff_datetime",
+    "tpep_pickup_datetime"
+   ],
+   "planner": "a defect",
+   "planner_reason": "Dropoff must not precede pickup.",
+   "writer": "flags it",
+   "source": "development planting, seed 25",
+   "agree": true
+  },
+  {
+   "op": "duplicate_rows",
+   "columns": [],
+   "planner": "a defect",
+   "planner_reason": "Exact duplicate trip records should not exist; trips are individual events.",
+   "writer": "flags it",
+   "source": "development planting, seed 25",
+   "agree": true
+  }
+ ],
+ "columns": {
+  "passenger_count": {
+   "decided": 4,
+   "agree": 4
+  },
+  "trip_distance": {
+   "decided": 4,
+   "agree": 4
+  },
+  "fare_amount": {
+   "decided": 4,
+   "agree": 4
+  },
+  "tpep_pickup_datetime": {
+   "decided": 3,
+   "agree": 3
+  },
+  "tpep_dropoff_datetime": {
+   "decided": 3,
+   "agree": 3
+  },
+  "table": {
+   "decided": 1,
+   "agree": 1
+  }
+ },
+ "frozen_misses": {},
+ "warnings": []
+}

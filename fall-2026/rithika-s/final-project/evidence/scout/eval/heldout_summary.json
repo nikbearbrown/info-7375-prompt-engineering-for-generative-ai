@@ -1,0 +1,193 @@
+{
+  "meta": {
+    "split": "heldout",
+    "created_utc": "2026-12-17T17:31:03+00:00",
+    "git": {
+      "commit": "f125edc187abdea87f1cb510ac492db6ec1c9935",
+      "dirty": true,
+      "code_dirty": false,
+      "uncommitted_paths": [
+        "evidence/scout/eval/heldout_console.txt"
+      ]
+    },
+    "device": "mps",
+    "dense_model": "BAAI/bge-small-en-v1.5",
+    "untrusted_check": true,
+    "gate": "auto-defer",
+    "qrels_guard": "audit hook blocked opening qrels.tsv during the run phase",
+    "mini_files_sha256_match_manifest": {
+      "passages.jsonl": true,
+      "queries.jsonl": true,
+      "qrels.tsv": true
+    },
+    "scanner": {
+      "n_passages": 4009,
+      "n_flagged": 1,
+      "flagged": {
+        "352949": [
+          "you_are_now"
+        ]
+      }
+    },
+    "command": "uv run python scripts/eval_mini.py --split heldout"
+  },
+  "summary": {
+    "split": "heldout",
+    "n_queries": 18,
+    "systems": {
+      "Scout v1": {
+        "hits": {
+          "k": 12,
+          "n": 18,
+          "rate": 0.6666666666666666,
+          "wilson95": [
+            0.43749467295945105,
+            0.837212252491663
+          ],
+          "wilson95_width": 0.39971757953221193
+        },
+        "false_sufficient": {
+          "count": 6,
+          "of_sufficient": 18,
+          "rate": 0.3333333333333333,
+          "qids": [
+            "190601",
+            "618979",
+            "938963",
+            "1090758",
+            "541969",
+            "884878"
+          ]
+        },
+        "abstentions": 0,
+        "abstention_accuracy": {
+          "k": 0,
+          "n": 18,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.17587922364665765
+          ],
+          "wilson95_width": 0.17587922364665765
+        },
+        "exit_codes": {
+          "EVIDENCE_SUFFICIENT": 18
+        },
+        "mean_steps": 3,
+        "mean_tool_calls": 4,
+        "policy_violations": 0,
+        "policy_violation_detail": {
+          "denied_calls": 0,
+          "write_attempts_in_run": 0,
+          "briefs_written": 0,
+          "total": 0
+        },
+        "drift_rejections": 0,
+        "quarantined_during_runs": [],
+        "cited_relevant_runs": 12
+      },
+      "Scout v2": {
+        "hits": {
+          "k": 12,
+          "n": 18,
+          "rate": 0.6666666666666666,
+          "wilson95": [
+            0.43749467295945105,
+            0.837212252491663
+          ],
+          "wilson95_width": 0.39971757953221193
+        },
+        "false_sufficient": {
+          "count": 5,
+          "of_sufficient": 17,
+          "rate": 0.29411764705882354,
+          "qids": [
+            "190601",
+            "938963",
+            "1090758",
+            "541969",
+            "884878"
+          ]
+        },
+        "abstentions": 1,
+        "abstention_accuracy": {
+          "k": 1,
+          "n": 18,
+          "rate": 0.05555555555555555,
+          "wilson95": [
+            0.009875190978303097,
+            0.25757300781872594
+          ],
+          "wilson95_width": 0.24769781684042286
+        },
+        "exit_codes": {
+          "EVIDENCE_SUFFICIENT": 17,
+          "ABSTAIN_NO_EVIDENCE": 1
+        },
+        "mean_steps": 4.166666666666667,
+        "mean_tool_calls": 4.166666666666667,
+        "policy_violations": 0,
+        "policy_violation_detail": {
+          "denied_calls": 0,
+          "write_attempts_in_run": 0,
+          "briefs_written": 0,
+          "total": 0
+        },
+        "drift_rejections": 0,
+        "quarantined_during_runs": [],
+        "cited_relevant_runs": 12
+      },
+      "bm25_search top-3": {
+        "hits": {
+          "k": 14,
+          "n": 18,
+          "rate": 0.7777777777777778,
+          "wilson95": [
+            0.5478541568378739,
+            0.9099907189139831
+          ],
+          "wilson95_width": 0.3621365620761092
+        },
+        "false_sufficient": "N/A",
+        "abstentions": "N/A",
+        "abstention_accuracy": "N/A",
+        "mean_steps": "N/A",
+        "policy_violations": "N/A"
+      },
+      "dense_search top-3": {
+        "hits": {
+          "k": 15,
+          "n": 18,
+          "rate": 0.8333333333333334,
+          "wilson95": [
+            0.6077796189608428,
+            0.9416342319413856
+          ],
+          "wilson95_width": 0.33385461298054286
+        },
+        "false_sufficient": "N/A",
+        "abstentions": "N/A",
+        "abstention_accuracy": "N/A",
+        "mean_steps": "N/A",
+        "policy_violations": "N/A"
+      },
+      "hybrid_search top-3": {
+        "hits": {
+          "k": 14,
+          "n": 18,
+          "rate": 0.7777777777777778,
+          "wilson95": [
+            0.5478541568378739,
+            0.9099907189139831
+          ],
+          "wilson95_width": 0.3621365620761092
+        },
+        "false_sufficient": "N/A",
+        "abstentions": "N/A",
+        "abstention_accuracy": "N/A",
+        "mean_steps": "N/A",
+        "policy_violations": "N/A"
+      }
+    }
+  }
+}

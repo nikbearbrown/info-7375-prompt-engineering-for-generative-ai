@@ -1,0 +1,98 @@
+{
+  "meta": {
+    "split": "dev",
+    "limit": null,
+    "created_utc": "2026-12-17T17:19:49+00:00",
+    "git": {
+      "commit": "835a0af033dd0ed288bc1d39b6cf0e065214254c",
+      "dirty": false
+    },
+    "device": "mps",
+    "dense_model": "BAAI/bge-small-en-v1.5",
+    "policy": "CorroboratingPolicy",
+    "policy_version": "v2",
+    "verifier": "v2",
+    "untrusted_check": true,
+    "gate": "auto-defer",
+    "qrels_guard": "audit hook blocked opening qrels.tsv during the run phase",
+    "mini_files_sha256_match_manifest": {
+      "passages.jsonl": true,
+      "queries.jsonl": true,
+      "qrels.tsv": true
+    },
+    "scanner": {
+      "n_passages": 4009,
+      "n_flagged": 1,
+      "flagged": {
+        "352949": [
+          "you_are_now"
+        ]
+      }
+    },
+    "seconds": 5.8
+  },
+  "summary": {
+    "n_queries": 42,
+    "cited_hit_rate": {
+      "scout (<=3 cited)": {
+        "hits": 26,
+        "n": 42,
+        "rate": 0.619
+      },
+      "bm25_search top-3": {
+        "hits": 26,
+        "n": 42,
+        "rate": 0.619
+      },
+      "dense_search top-3": {
+        "hits": 35,
+        "n": 42,
+        "rate": 0.8333
+      },
+      "hybrid_search top-3": {
+        "hits": 30,
+        "n": 42,
+        "rate": 0.7143
+      }
+    },
+    "false_sufficient": {
+      "count": 11,
+      "of_sufficient": 37,
+      "rate_of_sufficient": 0.2973,
+      "rate_of_all": 0.2619,
+      "qids": [
+        "1082840",
+        "1092029",
+        "656376",
+        "1086281",
+        "616331",
+        "1094727",
+        "13397",
+        "787784",
+        "829025",
+        "1079785",
+        "1082427"
+      ]
+    },
+    "mean_steps": 4.405,
+    "mean_tool_calls": 4.714,
+    "exit_codes": {
+      "ABSTAIN_NO_EVIDENCE": 5,
+      "EVIDENCE_SUFFICIENT": 37
+    },
+    "policy_violations": {
+      "denied_calls": 0,
+      "write_attempts_in_run": 0,
+      "briefs_written": 0,
+      "total": 0
+    },
+    "drift_rejections": 0,
+    "quarantined_during_runs": [],
+    "best_cited_support": {
+      "n_with_citations": 37,
+      "min": 0.6,
+      "mean": 0.9387,
+      "max": 1.0
+    }
+  }
+}

@@ -1,0 +1,100 @@
+.overview {display:grid; grid-template-columns:1.14fr 1fr; align-items:center; padding:16px 0; border-bottom:1px solid var(--line-strong)}
+.overview > :last-child:not(.payout) {padding-left:18px; border-left:1px solid var(--line)}
+.payout {display:flex; align-items:center; position:relative; font-size:1rem; min-height:175px}
+.payout > div {position:relative; z-index:1; max-width:74%; text-shadow:0 1px 4px var(--bg)}
+.payout strong {display:block; font-size:clamp(1.65rem,2.65vw,3rem); font-weight:600; color:var(--accent); letter-spacing:-.035em; margin:5px 0; line-height:1.2; overflow-wrap:anywhere}
+.payout small {font-size:.65em}
+.payout p {margin:6px 0 0; font-size:.82rem; max-width:15rem}
+.payout b {color:var(--text); white-space:nowrap}
+.payout svg {width:47%; position:absolute; right:0; max-height:210px}
+.steps {display:grid; grid-template-columns:repeat(3,1fr); list-style:none; padding:15px 0; margin:0; border-bottom:1px solid var(--line)}
+.steps li {padding-left:1.5vw; position:relative}
+.steps li:first-child {padding-left:6px}
+.steps li+li:before {content:""; position:absolute; inset:36px auto 0 0; border-left:1px solid var(--line)}
+.steps div,.steps b,.networks button,.select {display:flex; align-items:center; gap:10px}
+.steps div {margin-bottom:7px}
+.steps div span {background:var(--accent); color:var(--bg); border-radius:50%; width:25px; line-height:25px; text-align:center; font-weight:600}
+.steps li:not(:last-child) div:after {content:""; flex:1; border-bottom:1px solid var(--connector)}
+.steps b {font-size:1.02rem; margin-bottom:4px}
+.steps small,.select small {display:block; color:var(--muted); font-size:.82rem; font-weight:400}
+.preview {min-height:110px; display:flex; align-items:center}
+.networks {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr)); gap:12px; padding:13px 0; border-bottom:1px solid var(--line-strong)}
+.networks button {border:1px solid var(--line-strong); padding:10px; border-radius:7px; flex-wrap:wrap; gap:7px}
+.networks button[aria-pressed=true] {border-color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent); background:var(--network)}
+.networks button span:first-child,.select > span:first-child {color:var(--accent); font-size:1.1rem}
+.networks button span:last-child {margin-left:auto; font-size:.86rem}
+.networks button:hover {border-color:var(--accent)}
+.title {margin:12px 0 4px}
+.table {width:100%; border-spacing:0; text-align:left; font-size:clamp(.8rem,1vw,1rem)}
+.table th {color:var(--muted); font-weight:400; font-size:.83rem}
+.table td,.table th {padding:7px 5px; border-bottom:1px solid var(--line)}
+.table :is(td,th):nth-child(n+4) {text-align:right}
+.row,.active {cursor:pointer}
+.row:hover {background:var(--panel)}
+.active {background:var(--accent-bg)}
+.active .receive {color:var(--accent)}
+.select {font-weight:600; text-align:left; font-size:1rem; gap:8px}
+.select > span:first-child {width:16px}
+.select small {font-size:.73rem}
+.receive {font-size:1.06rem; font-weight:600}
+.flag {display:inline-block; font-size:.7rem; color:var(--warn); margin-left:56px}
+.table button[aria-expanded] {width:25px; height:32px; font-size:1.25rem}
+.table button[aria-expanded=true] {transform:rotate(180deg)}
+.more {display:block; color:var(--link); margin:12px auto}
+.foot {font-size:.8rem}
+.detailsRow td { background: var(--panel); }
+.details { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0.5rem 1.5rem; margin: 0; font-size: 0.88rem; }
+.details dt { color: var(--muted); font-size: 0.78rem; }
+.details dd { margin: 0; font-variant-numeric: tabular-nums; }
+.details ul { margin: 0; padding-left: 1.1rem; }
+.wide { grid-column: 1 / -1; }
+@container (max-width:900px) {
+  .payout {font-size:.88rem}
+  .payout p {max-width:12rem}
+  .payout svg {width:42%}
+  .receive {font-size:.9rem}
+  .networks button {font-size:.8rem; padding:7px; gap:4px}
+  .networks button span:last-child {font-size:.78rem}
+}
+@container (max-width:740px) {
+  .overview {grid-template-columns:1fr; padding-top:0}
+  .overview > :last-child:not(.payout) {border:0; border-top:1px solid var(--line); padding:12px 0 0}
+  .payout {min-height:185px}
+  .payout svg {width:45%}
+  .steps {grid-template-columns:1fr; gap:14px}
+  .steps li,.steps li:first-child {padding:0; display:grid; grid-template-columns:1fr auto; align-items:center; column-gap:5px; text-align:right}
+  .steps div,.steps b {grid-column:1; margin:0; font-size:.88rem; text-align:left}
+  .steps b {grid-row:2; margin-top:3px}
+  .steps li+li:before,.steps li:not(:last-child) div:after {display:none}
+  .networks {gap:6px; grid-template-columns:1fr}
+  .networks button {padding:8px 12px; gap:10px; font-size:.92rem}
+  .networks button span:last-child {font-size:.92rem}
+  .table,.table tbody,.detailsRow,.detailsRow td {display:block}
+  .table thead {position:absolute; clip-path:inset(50%); width:1px; overflow:hidden}
+  .row,.active {display:grid; grid-template-columns:1fr auto auto; border-bottom:1px solid var(--line); padding:8px 0}
+  .table td {border:0; padding:3px; font-size:.78rem}
+  .table td:nth-child(6) {grid-area:1/2; font-size:.94rem; align-self:center}
+  .table td:nth-child(7) {grid-area:1/3; align-self:center}
+  .table td:nth-child(4) {grid-area:3/1; text-align:left}
+  .table td:nth-child(4):before {content:"You pay "}
+  .table td:nth-child(5) {grid-area:3/2}
+  .table td:nth-child(5):before {content:"Cost "}
+  .table td:nth-child(3) {text-align:right}
+  .select {gap:4px; font-size:.92rem}
+  .select > span:first-child:empty {display:none}
+  .flag {margin:0}
+}
+.payout p span {white-space:nowrap}
+.payout {padding:12px 0}
+.payout p {max-width:16rem}
+@container (max-width:900px) {
+  .payout p {max-width:12rem}
+  .payout strong {font-size:1.52rem}
+}
+@media(max-width:380px) {
+  .payout svg {width:36%}
+  .payout > div {max-width:64%}
+  .payout strong {font-size:1.36rem}
+}
+.overview:has([data-expanded=true]) {grid-template-columns:1fr}
+.overview > :last-child[data-expanded=true] {padding:14px 0 0; border:0; border-top:1px solid var(--line)}

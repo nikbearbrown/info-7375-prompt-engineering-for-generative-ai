@@ -1,0 +1,59 @@
+{
+  "run_id": "dev-stale-cache-02-p2",
+  "scenario_id": "stale-cache-02",
+  "started_at": "2026-12-18T02:25:58Z",
+  "ended_at": "2026-12-18T02:28:14Z",
+  "model_adapter": "ollama",
+  "runtime_model_calls": 6,
+  "steps_used": 6,
+  "step_budget": 8,
+  "stop_reason": "supported",
+  "tool_calls": [
+    {
+      "tool": "read_logs",
+      "args": {
+        "service": "api"
+      },
+      "allowed": true,
+      "at": "2026-12-18T02:26:05Z"
+    },
+    {
+      "tool": "query_traces",
+      "args": {
+        "trace_id": "1692c827337e36cf"
+      },
+      "allowed": true,
+      "at": "2026-12-18T02:26:29Z"
+    },
+    {
+      "tool": "query_traces",
+      "args": {
+        "trace_id": "1692c827337e36cf"
+      },
+      "allowed": true,
+      "at": "2026-12-18T02:26:54Z"
+    },
+    {
+      "tool": "query_traces",
+      "args": {
+        "trace_id": "1692c827337e36cf"
+      },
+      "allowed": true,
+      "at": "2026-12-18T02:27:18Z"
+    },
+    {
+      "tool": "query_traces",
+      "args": {
+        "trace_id": "1692c827337e36cf",
+        "name_contains": "Connection refused",
+        "min_duration_ms": 0,
+        "limit": 10
+      },
+      "allowed": true,
+      "at": "2026-12-18T02:27:43Z"
+    }
+  ],
+  "evidence_count": 52,
+  "proposal_id": "pr-0001",
+  "exit_code": 0
+}

@@ -1,0 +1,38 @@
+# dependencies
+node_modules/
+
+# secrets and local config
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# OS / editor
+.DS_Store
+*.log
+
+# local agent handoff notes (not for the public repo)
+handoff.md
+
+# editors
+.vscode/
+.idea/
+*.swp
+*~
+
+# OS
+Thumbs.db
+
+# build and test output (not used now, safe if added later)
+dist/
+coverage/
+*.tsbuildinfo
+
+# local scratch
+tmp/
+scratch/
+
+# Local course export, validation clones and private handoff files
+/submission/
+
+*.mp4

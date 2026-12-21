@@ -1,0 +1,551 @@
+# Run at 2026-12-20T06-47-06Z, BEFORE the D8 code (FP-CP14). Command: python3 -I -m unittest discover -s tests -t . -v
+test_approval_claimed_but_not_consumed (tests.test_after_mutation.SendNeedsAuthority) ... ok
+test_fallback_kind_cannot_carry_other_text (tests.test_after_mutation.SendNeedsAuthority) ... ok
+test_no_authority (tests.test_after_mutation.SendNeedsAuthority)
+D5.5 rule 1: 'Never send an answer unless the checker said PASS or a valid ... human approval'. ... ok
+test_pass_claimed_but_never_logged (tests.test_after_mutation.SendNeedsAuthority) ... ok
+test_eight_processes_consume_once (tests.test_after_mutation.SingleUseRace)
+D5.3 'single use': the consume step itself must be atomic, not check-then-mark. ... ok
+test_EXTENSION_unknown_changed_status_holds (tests.test_booking_date_rules.AnchorsAndRebooking)
+EXTENSION by Claude Code, not in Mayank's words: if the ticket record does not say whether the booking ... ok
+test_anchor_mismatch_holds (tests.test_booking_date_rules.AnchorsAndRebooking)
+D3.3: '"90 days of travel" vs "90 days of booking" should HOLD.' ... ok
+test_changed_booking_holds (tests.test_booking_date_rules.AnchorsAndRebooking)
+D3.3: 'for v1 any changed booking HOLDs until the rule is written down.' The claim is otherwise correct. ... ok
+test_booking_version_used_when_policy_unchanged (tests.test_booking_date_rules.BookingDatePicksVersion)
+D2: 'the booking date' picks the version. Booked under 90 days, still 90 days today: PASS. ... ok
+test_claim_matching_only_todays_version_holds (tests.test_booking_date_rules.BookingDatePicksVersion)
+D2: the booking version decides. A claim that matches only today's rule is wrong for this customer. ... ok
+test_no_version_in_effect_on_booking_date_holds (tests.test_booking_date_rules.BookingDatePicksVersion)
+D3.2: 'Without a booking date I can't pick a version' -- same when no version existed yet on that date. ... ok
+test_old_booking_uses_old_version_not_todays (tests.test_booking_date_rules.BookingDatePicksVersion)
+D2: a booking made under RFD-2024-06 (30 days) is judged by 30 days, not by a version from after it. ... ok
+test_policy_changed_since_booking_holds (tests.test_booking_date_rules.BookingDatePicksVersion)
+D3.1: 'the checker also looks at today's version ... If the two doesnt match on the claim, it's a HOLD ... ok
+test_travel_anchored_topic_uses_booking_version_and_checks_today (tests.test_booking_date_rules.BookingDatePicksVersion)
+D3.1, asked about topics tied to travel: 'Yes, the booking date still picks the version' plus today's check. ... ok
+test_booking_date_inside_a_claim_is_not_used (tests.test_booking_date_rules.MissingBookingDate)
+D3.2: 'The booking date should come from the ticket record, not from Claude reading the text.' ... ok
+test_missing_booking_date_holds (tests.test_booking_date_rules.MissingBookingDate)
+D3.2: 'HOLD. Without a booking date I can't pick a version, so the claim can't be checked.' ... ok
+test_no_fallback_to_latest_version (tests.test_booking_date_rules.MissingBookingDate)
+D3.2: 'falling to the latest version is how a wrong answer gets a PASS.' ... ok
+test_unreadable_booking_date_holds (tests.test_booking_date_rules.MissingBookingDate)
+D3.2: 'missing or unreadable' -> HOLD. ... ok
+tests.test_coverage (unittest.loader._FailedTest) ... ERROR
+test_claude_call_cap (tests.test_d8_loop_rules.Budget)
+D8.1: '100 Claude calls'. MECHANISM: before each answer, stop if the worst case (2 calls) would pass the cap. ... ERROR
+test_dollar_cap (tests.test_d8_loop_rules.Budget)
+D8.1: 'a dollar cap ... whichever hits first'. Cost per call is read from the extractor (live: claude -p ... ERROR
+test_fifty_answers_by_default (tests.test_d8_loop_rules.Budget)
+D8.1: 'At most 50 answers per run'. ... ERROR
+test_left_over_inbox_untouched (tests.test_d8_loop_rules.Budget)
+D8.1: 'Anything left in the inbox stays there untouched. It doesn't become a HOLD'. ... ok
+test_wall_clock_cap (tests.test_d8_loop_rules.Budget)
+D8.1: 'a 15 minute wall clock cap'. ... ERROR
+test_config_change_mid_run_is_not_used (tests.test_d8_loop_rules.ConfigLogged)
+D8.2: 'I never change them mid-run.' MECHANISM: config is read once at run start. ... ERROR
+test_thresholds_come_from_config_and_are_logged_first (tests.test_d8_loop_rules.ConfigLogged)
+D8.2: 'The thresholds go in a config file that's written and logged before each run'. ... ERROR
+test_after_twenty_uses_last_twenty (tests.test_d8_loop_rules.HoldRate)
+D8.2: '... then the last 20.' 10 early HOLDs drop out of the window; 25 answers, never more than half. ... ERROR
+test_first_six_all_hold_stops (tests.test_d8_loop_rules.HoldRate)
+D8.2: 'If the first 6 answers in a row all HOLD, stop.' ... ERROR
+test_five_holds_then_pass_does_not_stop (tests.test_d8_loop_rules.HoldRate) ... ERROR
+test_half_at_ten_does_not_stop (tests.test_d8_loop_rules.HoldRate) ... ERROR
+test_no_rate_rule_before_ten (tests.test_d8_loop_rules.HoldRate)
+D8.2: the rate rule starts 'From 10 answers on'. 1 PASS then 8 HOLD (9 answers) does not stop. ... ERROR
+test_rate_rule_at_ten_uses_all_so_far (tests.test_d8_loop_rules.HoldRate)
+D8.2: 'Use all answers so far until there are 20 ... Stop if more than half are HOLDs.' 6 of 10. ... ERROR
+test_note_logged_with_id_and_time (tests.test_d8_loop_rules.Restart)
+D8.4: 'the note goes in the log with their id and the time'. ... ERROR
+test_note_must_name_the_rule_that_fired (tests.test_d8_loop_rules.Restart)
+D8.4 'which stop rule fired'. MECHANISM: it must match the logged stop rule. ... ERROR
+test_note_needs_all_five_parts (tests.test_d8_loop_rules.Restart)
+D8.4: 'The code refuses a restart without that note'. ... ERROR
+test_nothing_to_restart (tests.test_d8_loop_rules.Restart) ... ok
+test_operator_allowlist_only (tests.test_d8_loop_rules.Restart)
+D8.4: 'Only a person on the operator allowlist can restart ... Never the bot, never Claude'. ... ERROR
+test_unknown_cause_means_ten_answer_budget_once (tests.test_d8_loop_rules.Restart)
+D8.4: 'If the cause is "unknown", the restart runs with a smaller budget, 10 answers'. ... ERROR
+test_log_failure_freezes (tests.test_d8_loop_rules.StopVsQueue)
+D8.3: '... like the log can't be written'. ... ERROR
+test_new_processing_stops (tests.test_d8_loop_rules.StopVsQueue)
+D8.3: 'Only new processing stops: no new extractions, no new checks, and no new PASS answers'. ... ERROR
+test_policy_file_changed_mid_run_freezes (tests.test_d8_loop_rules.StopVsQueue)
+D8.3: '... or changed'. MECHANISM: the policy file's hash is taken at run start and re-checked before each ... ERROR
+test_queue_keeps_working_while_loop_stopped (tests.test_d8_loop_rules.StopVsQueue)
+D8.3: 'The queue keeps working. Approved answers and fallback lines still go out'. ... ERROR
+test_unreadable_policy_file_freezes_everything (tests.test_d8_loop_rules.StopVsQueue)
+D8.3: 'when the stop reason touches the release path itself, like ... a policy file is unreadable ... ... ERROR
+test_bot_and_claude_refused_even_if_allowlisted (tests.test_gate_contract.ApprovalBinding)
+D5.3: 'The bot and Claude have their own ids, and those are refused in code, no matter what.' ... ok
+test_decision_records_approver_time_and_fingerprint (tests.test_gate_contract.ApprovalBinding)
+D5.3: 'A brief summary of everything the reviewer saw ... Plus the approver id and the time.' ... ok
+test_different_extraction_refused (tests.test_gate_contract.ApprovalBinding)
+D5.3: 'a different extraction'. ... ERROR
+test_edited_booking_date_refused (tests.test_gate_contract.ApprovalBinding)
+D5.3: 'an edited booking date'. ... ok
+test_new_policy_version_refused (tests.test_gate_contract.ApprovalBinding)
+D5.3 'a new policy version'; D5.4 'until any policy version for that topic changes' -- a version added ... FAIL
+test_one_word_changed_in_draft_refused (tests.test_gate_contract.ApprovalBinding)
+D5.3: 'one word in the draft'. ... ok
+test_only_allowlisted_humans_can_decide (tests.test_gate_contract.ApprovalBinding)
+D5.3: 'Only ids on a human reviewer allowlist can approve.' ... ok
+test_single_use (tests.test_gate_contract.ApprovalBinding)
+D5.3: 'An approval is single use ... marked consumed when sent, so it can't send twice'. ... ok
+test_tied_to_one_ticket (tests.test_gate_contract.ApprovalBinding)
+D5.3: 'It's tied to one ticket id ... so it can't ... go to a different customer.' ... ok
+test_wrong_code_means_not_what_they_saw (tests.test_gate_contract.ApprovalBinding)
+D5.3 'That's how the code knows the screen showed X and not Y.' MECHANISM: the screen shows a 12-character ... ok
+test_expired_goes_back_to_queue_not_refused_for_good (tests.test_gate_contract.ApprovalLifetime)
+D5.4: 'At expiry it goes back to the queue with an "approval expired" reason. It's not auto-refused'. ... ok
+test_held_answer_max_24_hours_then_fallback (tests.test_gate_contract.ApprovalLifetime)
+D5.4: 'a held answer can't wait more than 24 hours total. After that the customer gets the fallback line'. ... ok
+test_one_hour_from_decision (tests.test_gate_contract.ApprovalLifetime)
+D5.4: 'One hour from when the reviewer decides'. ... ok
+test_claude_cannot_decide (tests.test_gate_contract.NeverRules)
+D5.5 rule 3: 'Claude never decides PASS or HOLD and never approves.' A model reply that tries to set a ... ok
+test_every_decision_is_logged (tests.test_gate_contract.NeverRules)
+D5.5 rule 4: 'No decision without a log entry.' ... ok
+test_never_send_without_pass_or_valid_approval (tests.test_gate_contract.NeverRules)
+D5.5 rule 1: 'Never send an answer unless the checker said PASS or a valid, unexpired human approval ... ok
+test_never_write_policy_files (tests.test_gate_contract.NeverRules)
+D5.5 rule 2: 'Never write to the policy files. They're read only, and no tool that can change them is ... ok
+test_no_send_if_log_write_fails (tests.test_gate_contract.NeverRules)
+D5.5 rule 4: 'The log is written before the action, so if the log write fails, nothing is sent.' ... ok
+test_timeout_or_error_never_sends (tests.test_gate_contract.NeverRules)
+D5.5 rule 5: 'Never send a held answer because of a timeout, an expiry or an error.' ... ok
+test_approve_sends_exact_text_seen (tests.test_gate_contract.ReviewerActions)
+D5.2: 'Approve: the exact text they saw goes to the outbox.' ... ok
+test_defer_keeps_it_queued_until_max_wait_then_fallback (tests.test_gate_contract.ReviewerActions)
+D5.2: 'Defer: it stays in the queue marked deferred, with a short reason. It can't be deferred past the ... ok
+test_edit_is_a_new_draft_checked_from_the_start (tests.test_gate_contract.ReviewerActions)
+D5.2: 'Edit: the edited text is a new draft with a new hash. It goes back through extract and check from ... FAIL
+test_reason_required (tests.test_gate_contract.ReviewerActions)
+D5.2: approve 'A reason is required', reject 'A reason is required here as well', defer 'with a short reason'. ... ok
+test_reject_sends_fallback_and_opens_human_reply (tests.test_gate_contract.ReviewerActions)
+D5.2: 'Reject: the customer gets a fixed fallback line ... and the case goes to a human reply queue. ... ok
+test_view_hides_customer_identity_and_payment (tests.test_gate_contract.ReviewerView)
+D5.1: 'customer's name, email, payment details shouldn't be visible to them'. ... ok
+test_view_shows_everything_named (tests.test_gate_contract.ReviewerView)
+D5.1: 'the original draft, every claim Claude extracted with its source_quote, the policy line each claim ... FAIL
+test_view_shows_todays_version_when_it_differs (tests.test_gate_contract.ReviewerView)
+D5.1: 'including today's version if it differs from the booking date version'. ... FAIL
+test_dev_inbox_verdicts_match_expectations (tests.test_replayed_claude.ReplayedDevRun) ... ok
+test_every_saved_reply_meets_the_contract (tests.test_replayed_claude.ReplayedDevRun) ... ok
+test_budget_caps_a_run (tests.test_unsure_and_stops.Stops)
+Course requirement 'a budget'. The number is Mayank's to set (pending); the cap itself is tested here. ... FAIL
+test_exactly_half_does_not_stop (tests.test_unsure_and_stops.Stops)
+'More than half': 10 of 20 is not more than half. ... FAIL
+test_failures_not_in_a_row_do_not_stop (tests.test_unsure_and_stops.Stops) ... FAIL
+test_more_than_half_of_last_20_hold_stops (tests.test_unsure_and_stops.Stops)
+D5.6: 'More than half of the last 20 answers HOLD'. CHANGED by D8.2 ('Use all answers so far until there are ... FAIL
+test_queue_of_24_continues (tests.test_unsure_and_stops.Stops) ... FAIL
+test_queue_of_25_stops (tests.test_unsure_and_stops.Stops)
+D5.6: '25 or more items are open in the queue'. ... ok
+test_stop_is_logged_and_holds_until_a_person_restarts (tests.test_unsure_and_stops.Stops)
+D5.6: 'When it stops, the log says which rule fired, and nothing is sent until a person restarts it.' ... ERROR
+test_three_system_failures_in_a_row_stop (tests.test_unsure_and_stops.Stops)
+D5.6: '3 system failures in a row: the API or config is probably broken'. ... ok
+test_EXTENSION_quote_not_in_draft_holds (tests.test_unsure_and_stops.Unsure)
+EXTENSION by Claude Code: D5.1 shows each claim 'with its source_quote'. A quote that is not in the draft ... ok
+test_broken_output_retried_once_then_hold (tests.test_unsure_and_stops.Unsure)
+D5.6: 'Broken output from Claude: retry once with the same input. If it's still broken, HOLD with ... ok
+test_broken_then_good_is_normal (tests.test_unsure_and_stops.Unsure)
+D5.6 'retry once': a good second reply is checked normally and is not a system failure. ... FAIL
+test_timeout_or_error_is_hold_and_system_failure (tests.test_unsure_and_stops.Unsure)
+D5.6: 'Timeout or error: HOLD, and it counts as a system failure.' ... ok
+test_topic_with_no_policy (tests.test_unsure_and_stops.Unsure)
+D5.6: 'Topic with no policy: HOLD with "no policy for topic".' ... FAIL
+test_two_versions_conflict (tests.test_unsure_and_stops.Unsure)
+D5.6: 'Two versions conflict: HOLD with both versions shown.' MECHANISM: two versions of one topic with the ... FAIL
+
+======================================================================
+ERROR: tests.test_coverage (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: tests.test_coverage
+Traceback (most recent call last):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_coverage.py", line 10, in <module>
+    from source_check import coverage, loop
+ImportError: cannot import name 'coverage' from 'source_check' (/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/source_check/__init__.py)
+
+
+======================================================================
+ERROR: test_claude_call_cap (tests.test_d8_loop_rules.Budget)
+D8.1: '100 Claude calls'. MECHANISM: before each answer, stop if the worst case (2 calls) would pass the cap.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_d8_loop_rules.py", line 63, in test_claude_call_cap
+    r = loop.run(self.store, self.ex, NOW)
+TypeError: run() missing 1 required positional argument: 'budget'
+
+======================================================================
+ERROR: test_dollar_cap (tests.test_d8_loop_rules.Budget)
+D8.1: 'a dollar cap ... whichever hits first'. Cost per call is read from the extractor (live: claude -p
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_d8_loop_rules.py", line 74, in test_dollar_cap
+    r = loop.run(self.store, self.ex, NOW)
+TypeError: run() missing 1 required positional argument: 'budget'
+
+======================================================================
+ERROR: test_fifty_answers_by_default (tests.test_d8_loop_rules.Budget)
+D8.1: 'At most 50 answers per run'.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_d8_loop_rules.py", line 53, in test_fifty_answers_by_default
+    r = loop.run(self.store, self.ex, NOW)
+TypeError: run() missing 1 required positional argument: 'budget'
+
+======================================================================
+ERROR: test_wall_clock_cap (tests.test_d8_loop_rules.Budget)
+D8.1: 'a 15 minute wall clock cap'.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_d8_loop_rules.py", line 87, in test_wall_clock_cap
+    r = loop.run(self.store, slow, NOW, clock=clock)
+TypeError: run() got an unexpected keyword argument 'clock'
+
+======================================================================
+ERROR: test_config_change_mid_run_is_not_used (tests.test_d8_loop_rules.ConfigLogged)
+D8.2: 'I never change them mid-run.' MECHANISM: config is read once at run start.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_d8_loop_rules.py", line 159, in test_config_change_mid_run_is_not_used
+    self.assertEqual(loop.run(self.store, ex, NOW)["stopped_by"], "inbox empty")
+TypeError: run() missing 1 required positional argument: 'budget'
+
+======================================================================
+ERROR: test_thresholds_come_from_config_and_are_logged_first (tests.test_d8_loop_rules.ConfigLogged)
+D8.2: 'The thresholds go in a config file that's written and logged before each run'.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_d8_loop_rules.py", line 145, in test_thresholds_come_from_config_and_are_logged_first
+    r = loop.run(self.store, self.ex, NOW)
+TypeError: run() missing 1 required positional argument: 'budget'
+
+======================================================================
+ERROR: test_after_twenty_uses_last_twenty (tests.test_d8_loop_rules.HoldRate)
+D8.2: '... then the last 20.' 10 early HOLDs drop out of the window; 25 answers, never more than half.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_d8_loop_rules.py", line 135, in test_after_twenty_uses_last_twenty
+    self.assertEqual(loop.run(self.store, self.ex, NOW)["stopped_by"], "inbox empty")
+TypeError: run() missing 1 required positional argument: 'budget'
+
+======================================================================
+ERROR: test_first_six_all_hold_stops (tests.test_d8_loop_rules.HoldRate)
+D8.2: 'If the first 6 answers in a row all HOLD, stop.'
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_d8_loop_rules.py", line 105, in test_first_six_all_hold_stops
+    r = loop.run(self.store, self.ex, NOW)
+TypeError: run() missing 1 required positional argument: 'budget'
+
+======================================================================
+ERROR: test_five_holds_then_pass_does_not_stop (tests.test_d8_loop_rules.HoldRate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_d8_loop_rules.py", line 111, in test_five_holds_then_pass_does_not_stop
+    self.assertEqual(loop.run(self.store, self.ex, NOW)["stopped_by"], "inbox empty")
+TypeError: run() missing 1 required positional argument: 'budget'
+
+======================================================================
+ERROR: test_half_at_ten_does_not_stop (tests.test_d8_loop_rules.HoldRate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_d8_loop_rules.py", line 129, in test_half_at_ten_does_not_stop
+    self.assertEqual(loop.run(self.store, self.ex, NOW)["stopped_by"], "inbox empty")
+TypeError: run() missing 1 required positional argument: 'budget'
+
+======================================================================
+ERROR: test_no_rate_rule_before_ten (tests.test_d8_loop_rules.HoldRate)
+D8.2: the rate rule starts 'From 10 answers on'. 1 PASS then 8 HOLD (9 answers) does not stop.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_d8_loop_rules.py", line 117, in test_no_rate_rule_before_ten
+    self.assertEqual(loop.run(self.store, self.ex, NOW)["stopped_by"], "inbox empty")
+TypeError: run() missing 1 required positional argument: 'budget'
+
+======================================================================
+ERROR: test_rate_rule_at_ten_uses_all_so_far (tests.test_d8_loop_rules.HoldRate)
+D8.2: 'Use all answers so far until there are 20 ... Stop if more than half are HOLDs.' 6 of 10.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_d8_loop_rules.py", line 123, in test_rate_rule_at_ten_uses_all_so_far
+    r = loop.run(self.store, self.ex, NOW)
+TypeError: run() missing 1 required positional argument: 'budget'
+
+======================================================================
+ERROR: test_note_logged_with_id_and_time (tests.test_d8_loop_rules.Restart)
+D8.4: 'the note goes in the log with their id and the time'.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_d8_loop_rules.py", line 270, in test_note_logged_with_id_and_time
+    rule = self._stop()
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_d8_loop_rules.py", line 243, in _stop
+    loop.run(self.store, self.ex, NOW)
+TypeError: run() missing 1 required positional argument: 'budget'
+
+======================================================================
+ERROR: test_note_must_name_the_rule_that_fired (tests.test_d8_loop_rules.Restart)
+D8.4 'which stop rule fired'. MECHANISM: it must match the logged stop rule.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_d8_loop_rules.py", line 264, in test_note_must_name_the_rule_that_fired
+    self._stop()
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_d8_loop_rules.py", line 243, in _stop
+    loop.run(self.store, self.ex, NOW)
+TypeError: run() missing 1 required positional argument: 'budget'
+
+======================================================================
+ERROR: test_note_needs_all_five_parts (tests.test_d8_loop_rules.Restart)
+D8.4: 'The code refuses a restart without that note'.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_d8_loop_rules.py", line 256, in test_note_needs_all_five_parts
+    rule = self._stop()
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_d8_loop_rules.py", line 243, in _stop
+    loop.run(self.store, self.ex, NOW)
+TypeError: run() missing 1 required positional argument: 'budget'
+
+======================================================================
+ERROR: test_operator_allowlist_only (tests.test_d8_loop_rules.Restart)
+D8.4: 'Only a person on the operator allowlist can restart ... Never the bot, never Claude'.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_d8_loop_rules.py", line 248, in test_operator_allowlist_only
+    rule = self._stop()
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_d8_loop_rules.py", line 243, in _stop
+    loop.run(self.store, self.ex, NOW)
+TypeError: run() missing 1 required positional argument: 'budget'
+
+======================================================================
+ERROR: test_unknown_cause_means_ten_answer_budget_once (tests.test_d8_loop_rules.Restart)
+D8.4: 'If the cause is "unknown", the restart runs with a smaller budget, 10 answers'.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_d8_loop_rules.py", line 277, in test_unknown_cause_means_ten_answer_budget_once
+    rule = self._stop()
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_d8_loop_rules.py", line 243, in _stop
+    loop.run(self.store, self.ex, NOW)
+TypeError: run() missing 1 required positional argument: 'budget'
+
+======================================================================
+ERROR: test_log_failure_freezes (tests.test_d8_loop_rules.StopVsQueue)
+D8.3: '... like the log can't be written'.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_d8_loop_rules.py", line 232, in test_log_failure_freezes
+    r = loop.run(self.store, self.ex, NOW)
+TypeError: run() missing 1 required positional argument: 'budget'
+
+======================================================================
+ERROR: test_new_processing_stops (tests.test_d8_loop_rules.StopVsQueue)
+D8.3: 'Only new processing stops: no new extractions, no new checks, and no new PASS answers'.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_d8_loop_rules.py", line 172, in test_new_processing_stops
+    self._stopped_with_held_item()
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_d8_loop_rules.py", line 167, in _stopped_with_held_item
+    r = loop.run(self.store, self.ex, NOW)
+TypeError: run() missing 1 required positional argument: 'budget'
+
+======================================================================
+ERROR: test_policy_file_changed_mid_run_freezes (tests.test_d8_loop_rules.StopVsQueue)
+D8.3: '... or changed'. MECHANISM: the policy file's hash is taken at run start and re-checked before each
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_d8_loop_rules.py", line 214, in test_policy_file_changed_mid_run_freezes
+    r = loop.run(self.store, ex, NOW)
+TypeError: run() missing 1 required positional argument: 'budget'
+
+======================================================================
+ERROR: test_queue_keeps_working_while_loop_stopped (tests.test_d8_loop_rules.StopVsQueue)
+D8.3: 'The queue keeps working. Approved answers and fallback lines still go out'.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_d8_loop_rules.py", line 180, in test_queue_keeps_working_while_loop_stopped
+    self._stopped_with_held_item()
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_d8_loop_rules.py", line 167, in _stopped_with_held_item
+    r = loop.run(self.store, self.ex, NOW)
+TypeError: run() missing 1 required positional argument: 'budget'
+
+======================================================================
+ERROR: test_unreadable_policy_file_freezes_everything (tests.test_d8_loop_rules.StopVsQueue)
+D8.3: 'when the stop reason touches the release path itself, like ... a policy file is unreadable ...
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_d8_loop_rules.py", line 193, in test_unreadable_policy_file_freezes_everything
+    loop.run(self.store, self.ex, NOW)
+TypeError: run() missing 1 required positional argument: 'budget'
+
+======================================================================
+ERROR: test_different_extraction_refused (tests.test_gate_contract.ApprovalBinding)
+D5.3: 'a different extraction'.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_gate_contract.py", line 165, in test_different_extraction_refused
+    self._changed_then_release(change)
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_gate_contract.py", line 132, in _changed_then_release
+    change()
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_gate_contract.py", line 163, in change
+    e = self.store.queue_entry("T1"); e["claims"][0]["amount"] = 1
+IndexError: list index out of range
+
+======================================================================
+ERROR: test_stop_is_logged_and_holds_until_a_person_restarts (tests.test_unsure_and_stops.Stops)
+D5.6: 'When it stops, the log says which rule fired, and nothing is sent until a person restarts it.'
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_unsure_and_stops.py", line 151, in test_stop_is_logged_and_holds_until_a_person_restarts
+    loop.restart(self.store, "sup-ana", restart_note("3 system failures in a row"), NOW)   # note: D8.4
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/source_check/loop.py", line 123, in restart
+    raise ValueError("restart needs a person id and a reason")
+ValueError: restart needs a person id and a reason
+
+======================================================================
+FAIL: test_new_policy_version_refused (tests.test_gate_contract.ApprovalBinding)
+D5.3 'a new policy version'; D5.4 'until any policy version for that topic changes' -- a version added
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_gate_contract.py", line 175, in test_new_policy_version_refused
+    r = self._changed_then_release(change)
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_gate_contract.py", line 134, in _changed_then_release
+    self.assertEqual(r["outcome"], "refused", r)
+AssertionError: 'sent' != 'refused'
+- sent
++ refused
+ : {'outcome': 'sent', 'reasons': []}
+
+======================================================================
+FAIL: test_edit_is_a_new_draft_checked_from_the_start (tests.test_gate_contract.ReviewerActions)
+D5.2: 'Edit: the edited text is a new draft with a new hash. It goes back through extract and check from
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_gate_contract.py", line 112, in test_edit_is_a_new_draft_checked_from_the_start
+    self.assertEqual(r["verdict"], "PASS")
+AssertionError: 'HOLD' != 'PASS'
+- HOLD
++ PASS
+
+
+======================================================================
+FAIL: test_view_shows_everything_named (tests.test_gate_contract.ReviewerView)
+D5.1: 'the original draft, every claim Claude extracted with its source_quote, the policy line each claim
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_gate_contract.py", line 50, in test_view_shows_everything_named
+    self.assertIn(must, screen, must)
+AssertionError: 'BRV-2026-03' not found in "HELD ANSWER  ticket T1\nBooking date: 2026-11-02   Travel date: 2027-01-08   Fare: Economy Flex   Booking changed: False\n\nDraft (exactly what would be sent):\n  You can claim the bereavement fare after your trip.\n\nWhy it was held:\n  - extraction invalid after one retry: claim 0 fields ['amount', 'anchor', 'negated', 'relation', 'source_quote', 'topic', 'unit'] != ['amount', 'anchor', 'relation', 'source_quote', 'topic', 'unit']\n\nClaims Claude extracted, and the policy each was checked against:\n  (no claims were extracted)\n\nConfirm code: 496153e2ed74" : BRV-2026-03
+
+======================================================================
+FAIL: test_view_shows_todays_version_when_it_differs (tests.test_gate_contract.ReviewerView)
+D5.1: 'including today's version if it differs from the booking date version'.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_gate_contract.py", line 64, in test_view_shows_todays_version_when_it_differs
+    self.assertIn("BRV-2026-03", screen)
+AssertionError: 'BRV-2026-03' not found in "HELD ANSWER  ticket T1\nBooking date: 2026-11-02   Travel date: 2027-01-08   Fare: Economy Flex   Booking changed: False\n\nDraft (exactly what would be sent):\n  Please request the bereavement fare before your trip.\n\nWhy it was held:\n  - extraction invalid after one retry: claim 0 fields ['amount', 'anchor', 'negated', 'relation', 'source_quote', 'topic', 'unit'] != ['amount', 'anchor', 'relation', 'source_quote', 'topic', 'unit']\n\nClaims Claude extracted, and the policy each was checked against:\n  (no claims were extracted)\n\nConfirm code: 2d30362fa623"
+
+======================================================================
+FAIL: test_budget_caps_a_run (tests.test_unsure_and_stops.Stops)
+Course requirement 'a budget'. The number is Mayank's to set (pending); the cap itself is tested here.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_unsure_and_stops.py", line 159, in test_budget_caps_a_run
+    self.assertEqual((r["processed"], r["stopped_by"]), (3, "budget"))
+AssertionError: Tuples differ: (3, '3 system failures in a row') != (3, 'budget')
+
+First differing element 1:
+'3 system failures in a row'
+'budget'
+
+- (3, '3 system failures in a row')
++ (3, 'budget')
+
+======================================================================
+FAIL: test_exactly_half_does_not_stop (tests.test_unsure_and_stops.Stops)
+'More than half': 10 of 20 is not more than half.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_unsure_and_stops.py", line 123, in test_exactly_half_does_not_stop
+    self.assertEqual(loop.run(self.store, self.ex, NOW, budget=50)["stopped_by"], "inbox empty")
+AssertionError: '3 system failures in a row' != 'inbox empty'
+- 3 system failures in a row
++ inbox empty
+
+
+======================================================================
+FAIL: test_failures_not_in_a_row_do_not_stop (tests.test_unsure_and_stops.Stops)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_unsure_and_stops.py", line 108, in test_failures_not_in_a_row_do_not_stop
+    self.assertEqual(loop.run(self.store, self.ex, NOW, budget=50)["stopped_by"], "inbox empty")
+AssertionError: '3 system failures in a row' != 'inbox empty'
+- 3 system failures in a row
++ inbox empty
+
+
+======================================================================
+FAIL: test_more_than_half_of_last_20_hold_stops (tests.test_unsure_and_stops.Stops)
+D5.6: 'More than half of the last 20 answers HOLD'. CHANGED by D8.2 ('Use all answers so far until there are
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_unsure_and_stops.py", line 116, in test_more_than_half_of_last_20_hold_stops
+    self.assertEqual(r["stopped_by"], "more than half of the answers so far HOLD")
+AssertionError: '3 system failures in a row' != 'more than half of the answers so far HOLD'
+- 3 system failures in a row
++ more than half of the answers so far HOLD
+
+
+======================================================================
+FAIL: test_queue_of_24_continues (tests.test_unsure_and_stops.Stops)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_unsure_and_stops.py", line 140, in test_queue_of_24_continues
+    self.assertEqual(loop.run(self.store, self.ex, NOW, budget=50)["stopped_by"], "inbox empty")
+AssertionError: '25 or more items open in the queue' != 'inbox empty'
+- 25 or more items open in the queue
++ inbox empty
+
+
+======================================================================
+FAIL: test_broken_then_good_is_normal (tests.test_unsure_and_stops.Unsure)
+D5.6 'retry once': a good second reply is checked normally and is not a system failure.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_unsure_and_stops.py", line 48, in test_broken_then_good_is_normal
+    self.assertEqual(r["verdict"], "PASS")
+AssertionError: 'HOLD' != 'PASS'
+- HOLD
++ PASS
+
+
+======================================================================
+FAIL: test_topic_with_no_policy (tests.test_unsure_and_stops.Unsure)
+D5.6: 'Topic with no policy: HOLD with "no policy for topic".'
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_unsure_and_stops.py", line 56, in test_topic_with_no_policy
+    self.assertIn("no policy for topic", " ".join(r["reasons"]))
+AssertionError: 'no policy for topic' not found in "extraction invalid after one retry: claim 0 fields ['amount', 'anchor', 'negated', 'relation', 'source_quote', 'topic', 'unit'] != ['amount', 'anchor', 'relation', 'source_quote', 'topic', 'unit']"
+
+======================================================================
+FAIL: test_two_versions_conflict (tests.test_unsure_and_stops.Unsure)
+D5.6: 'Two versions conflict: HOLD with both versions shown.' MECHANISM: two versions of one topic with the
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mayank/Desktop/AgenticAI/Week_1/info-7375-repo/fall-2026/mayank-b/final-project/tests/test_unsure_and_stops.py", line 67, in test_two_versions_conflict
+    self.assertIn("RFD-2026-01", text)
+AssertionError: 'RFD-2026-01' not found in "extraction invalid after one retry: claim 0 fields ['amount', 'anchor', 'negated', 'relation', 'source_quote', 'topic', 'unit'] != ['amount', 'anchor', 'relation', 'source_quote', 'topic', 'unit']"
+
+----------------------------------------------------------------------
+Ran 86 tests in 0.830s
+
+FAILED (failures=12, errors=25)
