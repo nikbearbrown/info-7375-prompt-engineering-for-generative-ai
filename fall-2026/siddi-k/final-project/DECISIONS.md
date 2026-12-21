@@ -751,3 +751,12 @@ under D30.*
 > 7. Final verification
 >
 > After these changes, repeat the relevant verification checks and provide an updated checklist against all 250 points, including any remaining limitations you cannot resolve.
+
+## D31 · 2026-12-20, 20:36 ET · the Canva (SmartRecruiters) data kept in the folder, with the terms-of-use limitation documented
+
+*Provenance: one message from Siddi at 20:36:22 ET on 2026-12-20. Its words are the wording of a reply button Claude
+offered, answering "How do you want to handle the Canva data before the push?". Claude had reported that compliance
+with SmartRecruiters' published API policy could not be established (SOURCES.md, "The job boards' terms of use and API
+documentation").*
+
+> Keep it, documented

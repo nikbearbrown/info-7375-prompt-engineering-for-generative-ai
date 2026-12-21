@@ -224,6 +224,8 @@ nothing about a use is not read as permitting it.*
     for callers without a credential.
   - The research subagent also reported lines from the throttling page, the Candidate Terms of Use and the Customer
     Terms; those were not re-checked and are not relied on here.
+- **Siddi's decision** ([DECISIONS.md D31](DECISIONS.md "expects: ## D31 · 2026-12-20, 20:36 ET"), 20:36 ET): "Keep it, documented". The Canva postings
+  stay in this folder, with this limitation stated here and in the data boundary.
 
 ### What could not be established, for all three
 

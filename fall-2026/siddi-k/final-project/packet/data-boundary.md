@@ -23,6 +23,8 @@
 **Terms of use** (checked 2026-12-20, D30): Greenhouse's and Ashby's published terms do not address this use.
 SmartRecruiters' API policy may restrict how the Canva postings were collected and kept here, and compliance could
 not be established ([SOURCES.md](../SOURCES.md "expects: ## The job boards' terms of use and API documentation")).
+Siddi decided to keep the Canva postings here with that limitation documented: "Keep it, documented"
+([DECISIONS.md D31](../DECISIONS.md "expects: ## D31 · 2026-12-20, 20:36 ET")).
 
 ## Never in this folder or the submission
 
