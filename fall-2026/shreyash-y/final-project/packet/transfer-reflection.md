@@ -133,7 +133,7 @@ The four options are compared on the same criteria:
 
 > My decision remains STOP for real-world use and allow controlled testing with fake data only.
 
-*Claude Code's note:* at 22:52 EST he chose to fix one of the four limits, L13, as v1.4 ("Fix it now (v1.4)", [../inputs/v14-decision-2026-12-20.md](../inputs/v14-decision-2026-12-20.md)). His decision above is unchanged, and he has not signed v1.4. At 23:17 EST he asked for v1.5 (every overwrite asks; a deferral ends the firewall's session) and for these labels; his final decision stays STOP for real-world use.
+*Claude Code's note:* at 22:52 EST he chose to fix one of the four limits, L13, as v1.4 ("Fix it now (v1.4)", [../inputs/v14-decision-2026-12-20.md](../inputs/v14-decision-2026-12-20.md)). His decision above is unchanged, and he has not signed v1.4. At 23:17 EST he asked for v1.5 (every overwrite asks; a deferral ends the firewall's session) and for these labels; his final decision stays STOP for real-world use. At 23:33 EST, after running the sign-off commands himself, he approved v1.5 for controlled testing with synthetic data only and kept STOP for real-world use ([../inputs/v15-signoff-2026-12-20.md](../inputs/v15-signoff-2026-12-20.md)).
 
 ## Transfer
 

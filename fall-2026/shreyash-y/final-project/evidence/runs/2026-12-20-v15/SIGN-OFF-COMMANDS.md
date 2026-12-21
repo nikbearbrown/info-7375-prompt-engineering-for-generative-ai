@@ -31,3 +31,5 @@ Ran (which commands, and what each printed):
 Not checked:
 Signed or withheld, and why (name, date):
 ```
+
+**He ran them** between about 23:30 and 23:33 EST and sent his sign-off at 23:33 EST: [../../../inputs/v15-signoff-2026-12-20.md](../../../inputs/v15-signoff-2026-12-20.md).

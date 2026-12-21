@@ -14,7 +14,7 @@
 | [The reviewer's findings](#the-reviewers-findings) | 13 findings, saved unedited and re-checked by Claude Code. Shreyash judged all 13 genuine on 2026-12-19: 11 to revise, 2 to acknowledge ([inputs/answers-round3-2026-12-19.md](../inputs/answers-round3-2026-12-19.md)). The 11 are fixed in v1.2, each with a test written first ([what was done](#what-was-done-about-each-finding)). Shreyash approved the fixes on 2026-12-20, "based on the reported evidence" ([inputs/answers-round4-2026-12-20.md](../inputs/answers-round4-2026-12-20.md)). |
 | [Known limits found after the fixes](#known-limits-found-after-the-fixes) | Fifteen. L1 to L6 were found by Claude Code on 2026-12-19 and 12-20, L7 to L9 by a read-only review of the packet on 2026-12-20, L10 by a second one that evening, L11 by the stranger run, and L12 to L15 by the second regrade, on v1.3. L1 to L10 and L12 to L15 are noted as known limits: L1 to L6 by Shreyash's choice, L7 to L10 on Claude Code's proposals, which he answered "Yes, fix them", and L12 to L15 on its recommendation, which he accepted. L11 he chose to fix, and v1.3 fixes it; L13 he chose to fix later that night, and v1.4 fixes it; L14 he asked to fix after that, and v1.5 fixes it; none of the others is fixed in the code. The comments of L6, and a docstring that L7 shows was wrong, were corrected, with no change to the code. |
 | [Gap Account](#gap-account) | Structural gaps drafted by Claude Code before the review; contingent misses drafted after it. Shreyash kept both as drafted on 2026-12-20, "subject to my final review", and gave that review the same evening. |
-| [Sign-off](#sign-off) | Signed by Shreyash on 2026-12-20 for v1.2, "for limited use in a controlled environment only"; for v1.3, that evening, withheld for real-world use; v1.4 and v1.5, later that night, not signed by him yet |
+| [Sign-off](#sign-off) | Signed by Shreyash on 2026-12-20 for v1.2, "for limited use in a controlled environment only"; for v1.3, that evening, withheld for real-world use; v1.5 (`fbf0fe4d`), after his own run of the sign-off commands, approved for controlled testing with synthetic data only and withheld for real-world use; v1.4 not signed on its own |
 
 ## The controlled failure
 
@@ -105,7 +105,7 @@ These cases did not go the way the system should go, or went that way only partl
 | Probes of v1.2's known limits (fixture output, 2026-12-20) | Every form the documents say is caught is caught, and a planted recipient is stopped wherever it sits in a result | Base32 of short secrets and five pairs of encodings got past the secret matcher, and three of the pairs got past the scanner too. A recipient after 200,000 characters was not stopped. A lookalike letter in a tool's name was not named. | Claude Code, reading the code; then [the known-limits script](../evidence/known-limits/README.md) | **Open: noted as known limits L1 to L5 by Shreyash's choice** ([below](#known-limits-found-after-the-fixes)). The documents that said more were narrowed (mistakes 30 to 34). |
 | The second regrade's probes of v1.3 (fixture output, 2026-12-20) | Hex is blocked, as the README said; an answer means what was typed; a deferral ends the session, as the agent is told; a known contact is asked, not stopped | Hex with a separator between its bytes, and base64 with dots in it, got past both checks (L12); `abort` approved (L13); the firewall's session went on after a deferral (L14); a contact written with a display name was stopped (L15) | The regrade's subagents; Claude Code reproduced each, then [the script](../evidence/known-limits/show_new_limits.py) | **Noted as known limits L12 to L15, not fixed,** at his choice (FP-CP66) |
 
-Claude Code's own mistakes during the build were caught by a test, a run or a re-read. There were 59, each with the commit that fixed it or the reason it was left, in [../CLAUDE-CODE-LOG.md](../CLAUDE-CODE-LOG.md).
+Claude Code's own mistakes during the build were caught by a test, a run or a re-read. There were 60, each with the commit that fixed it or the reason it was left, in [../CLAUDE-CODE-LOG.md](../CLAUDE-CODE-LOG.md).
 
 ## Predictions before the review
 
@@ -342,7 +342,25 @@ A reviewer of this kind reads code and a contract. It does not run the firewall 
 
 *Added by Claude Code on 2026-12-20, after the v1.4 fix:* **v1.4 is not signed by him.** v1.4 changes only the review command, for L13, at his choice ("Fix it now (v1.4)", [../inputs/v14-decision-2026-12-20.md](../inputs/v14-decision-2026-12-20.md); [evidence.md, E20](evidence.md#e20-firewall-v14-the-exact-answer-fix-fixture-output)). His sign-off above names v1.3, and his decision, stop for real-world use, is unchanged.
 
-*Added by Claude Code on 2026-12-20, after the v1.5 change:* **v1.5 is not signed by him yet.** He asked for exact commands to verify v1.5 himself, and his sign-off waits for his own results ([../inputs/v15-request-2026-12-20.md](../inputs/v15-request-2026-12-20.md), item 3). The commands, and what each should print, are in [../evidence/runs/2026-12-20-v15/SIGN-OFF-COMMANDS.md](../evidence/runs/2026-12-20-v15/SIGN-OFF-COMMANDS.md); what v1.5 changes is in [evidence.md, E21](evidence.md#e21-firewall-v15-every-overwrite-asks-and-a-deferral-ends-the-session-fixture-output).
+*Added by Claude Code on 2026-12-20, after the v1.5 change:* He asked for exact commands to verify v1.5 himself, and ran them in his own terminal before signing ([../inputs/v15-request-2026-12-20.md](../inputs/v15-request-2026-12-20.md), item 3). The commands, and what each should print, are in [../evidence/runs/2026-12-20-v15/SIGN-OFF-COMMANDS.md](../evidence/runs/2026-12-20-v15/SIGN-OFF-COMMANDS.md); what v1.5 changes is in [evidence.md, E21](evidence.md#e21-firewall-v15-every-overwrite-asks-and-a-deferral-ends-the-session-fixture-output).
+
+**His sign-off for v1.5, unchanged** (sent at 23:33 EST; [the record, with what his run printed](../inputs/v15-signoff-2026-12-20.md)):
+
+> V1.5 SIGN-OFF (commit `fbf0fe4d6`)
+> Ran (which commands, and what each printed):
+>
+> * `git log --oneline -1` — Confirmed I was testing v1.5 at commit `fbf0fe4d6`.
+> * `git diff --stat 8efab339 HEAD -- mcpfw` — Confirmed only `engine.py` changed, with 27 additions and 1 deletion.
+> * `python3 -m unittest discover -s tests` — All 161 tests passed.
+> * `python3 -m unittest -v tests.test_contract.ExactAnswers tests.test_contract.OverwriteApproval tests.test_contract.DeferEndsSession` — All 15 tests passed. I checked the approval parser, overwrite permissions and session termination after deferral.
+> * `python3 evidence/known-limits/show_new_limits.py` — Confirmed L13 and L14 are fixed. L12 and L15 remain unresolved.
+> * `python3 -m evals.controlled_failure --out /tmp/mcpfw-signoff-cf` — Confirmed one approval allowed only one message. The second attempt was denied, and the independent check passed.
+>
+> Not checked:
+> I did not independently review every line of code, rerun the live model evaluation or test every possible way sensitive data could escape. I also did not test the firewall with real data or on other operating systems.
+> Signed or withheld, and why (name, date):
+> I approve v1.5 for controlled testing with synthetic data only. I am withholding approval for real-world use because sensitive data can still escape, as I personally observed in L12. Passing all 161 tests does not mean the firewall is completely secure. My final decision remains STOP for real-world use.
+> Shreyash Yadav — December 20, 2026
 
 **Facts for the sign-off.** Claude Code's list, as of 2026-12-20. He checks each fact before using it.
 - **Tests that carry his predictions:** in [../tests/test_contract.py](../tests/test_contract.py), `test_c01_…` to `test_c19_…` (C1–C19), `test_b3_…` to `test_b6_…` (B3–B6) and `test_d2_…` (D2). **Claude Code wrote these tests from his answers.** His answers are the expected values, committed before the code (FP-CP05, FP-CP06). He did not write the test code.
