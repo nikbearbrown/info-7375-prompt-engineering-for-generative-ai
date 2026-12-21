@@ -4,7 +4,7 @@ What I did in this project, and which parts stay mine. What Claude contributed i
 
 ## What Claude did
 
-*Drafted by Claude Code (Claude Opus 5.5) from the repository and its history, checked by Ethan on 2026-12-20."*
+*Drafted by Claude Code (Claude Opus 5.5) from the repository and its history, checked by Ethan on 2026-12-20.*
 
 **Wrote the system, to tests written first.**
 

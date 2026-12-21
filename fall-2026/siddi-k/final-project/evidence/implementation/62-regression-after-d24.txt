@@ -1,0 +1,12 @@
+# Regression after D24 (finding 10b fixed, finding 12 corrected), at commit 4fd9d7af plus the documentation in this commit
+
+Suite run from 07:29:07 to 07:30:36 EST, 2026-12-20 (clock).
+
+- With Git's ssh-keygen (OpenSSH_9.8p1): Ran 211 tests in 43.281s OK
+- With Windows' ssh-keygen first on PATH (C:\Windows\System32\OpenSSH\ssh-keygen.EXE): Ran 211 tests in 44.208s OK (skipped=2)
+  The two skipped tests need Git for Windows' ssh-agent (a throwaway one is started); Windows' ssh-agent service is
+  never used by the tests.
+- ssh-agent processes left running afterwards: 0
+
+Test count: 207 → 211 (+3 for 10b, +1 for finding 12's writer rule). Before/after runs: evidence 58-61.
+The original 10b reproduction (evidence 50) and every earlier regression (29, 45, 57) are kept unchanged.

@@ -26,6 +26,7 @@ prop["postings"].append({"id": CLOSED, "title": mem[CLOSED].get("title"), "locat
 prop["constructed"] = f"CONSTRUCTED for the controlled failure: {CLOSED} (HTTP 404 on 2026-12-21) added to a COPY of my approved shortlist"
 prop["fingerprint"] = gate.fingerprint(prop)
 out = Path("out/failure")
+io.write(out / "approval_used.json", json.dumps(dec["approval"], indent=1))   # the approval in force; final_recover.py judges THIS one
 io.write(out / "proposal_constructed.json", json.dumps(prop, indent=1, ensure_ascii=False))
 io.write(out / "live_records.json", json.dumps(live_at_appr + [real_404], indent=1))
 stale = {p["id"]: (mem.get(p["id"]) or {}).get("status", "live") for p in prop["postings"]}   # the bug: memory, not records
@@ -46,7 +47,7 @@ io.write(out / "gate_on_constructed.json", json.dumps(g, indent=1, ensure_ascii=
 print(f"\nGATE on the changed shortlist (my approval of {dec['approval']['approved_at']}): {g['decision']}")
 for k, v in g["reasons"].items():
     for x in v: print(f"  {k}: {x}")
-# Review finding #2 (Anisha, d3dce4c): the failure was caught, so the approval that was in force is REVOKED for good.
+# Review finding #2 (Anisha, fcbaa11): the failure was caught, so the approval that was in force is REVOKED for good.
 if r.returncode:
     from datetime import datetime
     rv = gate.revoke(dec["approval"], "controlled failure: a stale report claimed a closed job was live (tools/final_trigger.py)",

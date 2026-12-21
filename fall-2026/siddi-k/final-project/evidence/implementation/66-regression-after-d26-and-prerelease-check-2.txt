@@ -1,0 +1,49 @@
+# Regression after D26, at commit 295bc8fb (clock 08:57:07-08:58:14 EST)
+- Git's ssh-keygen: Ran 218 tests in 32.770s OK
+- Windows' ssh-keygen first on PATH: Ran 218 tests in 33.587s OK (skipped=2)
+- ssh-agent processes left running: 0
+
+# Claude's pre-release check 2: README 'First run on a clean machine' steps 3-9 as written, in a clean extraction
+# zip Kommuri_Siddi_INFO7375_FinalProject-prerelease-295bc8fb.zip, sha256 bcbc8c8447e59103339d0cc6e0ed1213df3f97b6b2401e5cad52e5def9a62799; extracted outside the repository; 2026-12-20 08:58:29 EST; Python 3.13.2
+
+## step 3: $ python -m unittest discover -s tests
+Ran 218 tests in 33.497s
+OK
+exit: 0
+
+## step 4: $ python -m js5 show 2026-12-20T02-52-00Z
+evaluated 15: propose 1, refuse 3, defer 11, escalate 0
+exit: 0
+
+## step 5: $ python -m js5 check 2026-12-20T02-52-00Z
+NO VALID APPROVAL: no approve decision for this run
+exit: 1
+
+## step 6: $ python check/fingerprint_check.py runs/2026-12-20T02-52-00Z/js5/proposal.json
+NO APPROVAL names this proposal (run 2026-12-20T02-52-00Z, created 2026-12-20T02:54:34+00:00): nothing authorizes it
+exit: 1
+
+## step 7: $ python -m js5 release 2026-12-20T02-52-00Z
+release refused: the shortlist is not released without a counting approval
+exit: 1
+refusal log lines in this copy: 1
+
+## step 8: $ python -m js5 evalset --set dev --replay evidence/evalset/dev-development-20261220T001847Z
+dev: 10 postings; suitable and live 3: found 3 ['D03', 'D06', 'D07'], incorrectly rejected 0 [], held for a person 0 []; recall 1.00, false-rejection rate 0.00; false keeps 0 []; correct 10/10
+exit: 0
+
+## step 9a: $ python -m js5 links
+18 documents, 146 links, 0 not OK
+exit: 0
+
+## step 9b: $ python -m js5 claims
+  SUPPORTED    C1    The development set, live, after the D07 fix: recall 0.67 (2 of 3 suit  (record shows 0.6666666666666666)
+  SUPPORTED    C2    The same set with the first run's saved Claude judgments replayed: rec  (record shows 1.0)
+  SUPPORTED    C3    The held-out set's single final run: 10 of 10 gate outcomes correct.  (record shows 10)
+  SUPPORTED    C4    The held-out set had only 2 suitable live postings, so its recall of 1  (record shows 2)
+exit: 0
+claims SUPPORTED: 18
+
+## step 3 with Windows' ssh-keygen first on PATH
+Ran 218 tests in 34.160s
+OK (skipped=2)

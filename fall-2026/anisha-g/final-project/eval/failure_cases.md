@@ -1,5 +1,5 @@
 # Deliberate failure cases
-*Written by Anisha, before the code that handles them. Committed blank first. These answers become the tests' expected values.*
+*Written by Anisha, committed (`3ae1d65`) before the final-project tests that check them; these answers became the tests' expected values. The JS5 gate code, copied unchanged, already handled all 5 cases: the tests passed on first run. (This header line was written by Claude Code and corrected by it for accuracy.)*
 
 For each case: what I will feed the agent, what it must do, and why.
 

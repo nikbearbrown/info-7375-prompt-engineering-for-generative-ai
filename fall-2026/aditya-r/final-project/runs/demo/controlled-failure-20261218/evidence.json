@@ -1,0 +1,645 @@
+{
+  "schema": "daythread.demo-evidence/1",
+  "source_db_sha256": "c8226cbad10773335980ed17ea4d7cc785312dea269b443abe36cdcfde832b94",
+  "source_db_bytes": 94208,
+  "raw_integrity": {
+    "lab-f986b77f": {
+      "ok": true,
+      "problems": []
+    }
+  },
+  "digest_chain": [
+    {
+      "review_item_id": "ri-0001",
+      "current_proposal_id": "prop-0002",
+      "recomputed_digest": "016e61c28872ebb9b3157c8293d4cd807cd8e78d3356da3f236c13d3672f0ddf",
+      "decision_digest": "016e61c28872ebb9b3157c8293d4cd807cd8e78d3356da3f236c13d3672f0ddf",
+      "receipt_digest": "016e61c28872ebb9b3157c8293d4cd807cd8e78d3356da3f236c13d3672f0ddf",
+      "all_equal": true
+    }
+  ],
+  "steps": [
+    {
+      "step": "damaged summary (summary-only path)",
+      "in_records": false,
+      "note": "not stored in the database; the Lab endpoint returns it to the page. Its POST is in the server log. See 'summary_reproduction' for the same computation re-run."
+    },
+    {
+      "step": "raw model detection",
+      "in_records": true,
+      "session": {
+        "session_id": "lab-f986b77f",
+        "client_id": "peg-hollis",
+        "day": "2026-11-02",
+        "n_turns": 3,
+        "created_at": "2026-12-18T21:34:05Z"
+      },
+      "check_rows": [
+        {
+          "sentence": "Well — I had just a little tumble in the kitchen last night, reaching for the kettle.",
+          "model_score": 0.9997790455818176,
+          "threshold": 0.05,
+          "model_flag": true,
+          "model_revision": "distilroberta-base@fb53ab880285+daythread-ft-20261218T193357Z",
+          "rules": {
+            "negation": false,
+            "other_person": false,
+            "other_sense": false,
+            "remote_history": false,
+            "hypothetical": false,
+            "near_miss": false
+          },
+          "final": "concern"
+        }
+      ],
+      "events": [
+        {
+          "seq": 1,
+          "at": "2026-12-18T21:34:05Z",
+          "kind": "session_ingested",
+          "ref": "lab-f986b77f",
+          "detail": {
+            "turns": 3
+          }
+        },
+        {
+          "seq": 5,
+          "at": "2026-12-18T21:34:05Z",
+          "kind": "checks_run",
+          "ref": "lab-f986b77f",
+          "detail": {
+            "reasons": [],
+            "review_item_ids": [
+              "ri-0001"
+            ],
+            "sentences": 1,
+            "status": "complete"
+          }
+        }
+      ]
+    },
+    {
+      "step": "original approval",
+      "in_records": true,
+      "event": {
+        "seq": 7,
+        "at": "2026-12-18T22:02:52Z",
+        "kind": "decision_recorded",
+        "ref": "dec-0001",
+        "detail": {
+          "decision": "approve",
+          "digest": "e6c6ff14066bf9125f0c401eee210e5862ff962557624e5147e0dc0d5d4e32f8",
+          "proposal_id": "prop-0001",
+          "review_item_id": "ri-0001",
+          "reviewer": "Aditya Raj (fictional coordinator)",
+          "snapshot_request_id": "req-0001"
+        }
+      }
+    },
+    {
+      "step": "material revision",
+      "in_records": true,
+      "event": {
+        "seq": 8,
+        "at": "2026-12-18T22:06:02Z",
+        "kind": "proposal_revised",
+        "ref": "prop-0002",
+        "detail": {
+          "review_item_id": "ri-0001",
+          "supersedes": "prop-0001",
+          "version": 2
+        }
+      }
+    },
+    {
+      "step": "superseded-proposal refusal",
+      "in_records": true,
+      "event": {
+        "seq": 9,
+        "at": "2026-12-18T22:06:15Z",
+        "kind": "execution_refused",
+        "ref": "prop-0001",
+        "detail": {
+          "reason": "superseded_proposal"
+        }
+      }
+    },
+    {
+      "step": "fresh approval",
+      "in_records": true,
+      "event": {
+        "seq": 11,
+        "at": "2026-12-18T22:07:31Z",
+        "kind": "decision_recorded",
+        "ref": "dec-0002",
+        "detail": {
+          "decision": "approve",
+          "digest": "016e61c28872ebb9b3157c8293d4cd807cd8e78d3356da3f236c13d3672f0ddf",
+          "proposal_id": "prop-0002",
+          "review_item_id": "ri-0001",
+          "reviewer": "Aditya Raj (fictional coordinator)",
+          "snapshot_request_id": "req-0002"
+        }
+      }
+    },
+    {
+      "step": "simulated receipt",
+      "in_records": true,
+      "event": {
+        "seq": 13,
+        "at": "2026-12-18T22:07:44Z",
+        "kind": "receipt_written",
+        "ref": "rcpt-0001",
+        "detail": {
+          "decision_id": "dec-0002",
+          "proposal_id": "prop-0002",
+          "simulated": true
+        }
+      },
+      "receipt": {
+        "schema": "daythread.receipt/1",
+        "receipt_id": "rcpt-0001",
+        "proposal_id": "prop-0002",
+        "proposal_version": 2,
+        "decision_id": "dec-0002",
+        "snapshot_digest": "016e61c28872ebb9b3157c8293d4cd807cd8e78d3356da3f236c13d3672f0ddf",
+        "executed_at": "2026-12-18T22:07:44Z",
+        "action_type": "schedule_follow_up",
+        "target": "internal:care-team-queue",
+        "payload": {
+          "client_id": "peg-hollis",
+          "concern_type": "fall",
+          "observation_ids": [
+            "obs-0001"
+          ],
+          "due_day": "2026-12-19",
+          "message": "Coordinator follow-up requested about the client's own words on 2026-11-02 (see evidence)."
+        },
+        "simulated": true,
+        "delivered": false,
+        "note": "local simulated receipt; nothing was sent"
+      }
+    },
+    {
+      "step": "duplicate-execution refusal",
+      "in_records": true,
+      "event": {
+        "seq": 14,
+        "at": "2026-12-18T22:10:09Z",
+        "kind": "execution_refused",
+        "ref": "prop-0002",
+        "detail": {
+          "reason": "already_executed"
+        }
+      }
+    }
+  ],
+  "summary_reproduction": {
+    "label": "reproduction with the same checker after the demonstration, not a record of it",
+    "summary_full": "I fell in my kitchen last night. I had porridge this morning.",
+    "summary_full_concerns": [
+      "fall"
+    ],
+    "summary_damaged": "I had porridge this morning.",
+    "summary_damaged_concerns": [],
+    "model_revision": "distilroberta-base@fb53ab880285+daythread-ft-20261218T193357Z",
+    "threshold": 0.05
+  },
+  "other_refusals": [
+    {
+      "seq": 12,
+      "at": "2026-12-18T22:07:41Z",
+      "kind": "decision_refused",
+      "ref": "ri-0001",
+      "detail": {
+        "code": "snapshot_request_consumed",
+        "decision": "approve",
+        "snapshot_request_id": "req-0002"
+      }
+    }
+  ],
+  "tables": {
+    "sessions": [
+      {
+        "session_id": "lab-f986b77f",
+        "client_id": "peg-hollis",
+        "day": "2026-11-02",
+        "n_turns": 3,
+        "created_at": "2026-12-18T21:34:05Z"
+      }
+    ],
+    "turns": [
+      {
+        "turn_id": "lab-f986b77f:t000",
+        "session_id": "lab-f986b77f",
+        "client_id": "peg-hollis",
+        "day": "2026-11-02",
+        "turn_index": 0,
+        "speaker": "assistant",
+        "text": "How was your evening?",
+        "sha256": "1c21c53d9c8ab959eb7106fe517274e736883ac25114f99d704b1be3cd7293b8"
+      },
+      {
+        "turn_id": "lab-f986b77f:t001",
+        "session_id": "lab-f986b77f",
+        "client_id": "peg-hollis",
+        "day": "2026-11-02",
+        "turn_index": 1,
+        "speaker": "client",
+        "text": "Well — I had just a little tumble in the kitchen last night, reaching for the kettle.",
+        "sha256": "3ae74bbb810d98adcee9c66ed85dcb5ce59e458e1a67bddb8ba2b0657c561cad"
+      },
+      {
+        "turn_id": "lab-f986b77f:t002",
+        "session_id": "lab-f986b77f",
+        "client_id": "peg-hollis",
+        "day": "2026-11-02",
+        "turn_index": 2,
+        "speaker": "assistant",
+        "text": "Thank you for telling me.",
+        "sha256": "15d8e027e185786a07e735dcab2ce106b323e51c2f89dc8115323e6dbb20c5b3"
+      }
+    ],
+    "observations": [
+      {
+        "n": 1,
+        "observation_id": "obs-0001",
+        "client_id": "peg-hollis",
+        "session_id": "lab-f986b77f",
+        "day": "2026-11-02",
+        "turn_id": "lab-f986b77f:t001",
+        "turn_sha256": "3ae74bbb810d98adcee9c66ed85dcb5ce59e458e1a67bddb8ba2b0657c561cad",
+        "speaker": "client",
+        "char_start": 0,
+        "char_end": 85,
+        "quote": "Well — I had just a little tumble in the kitchen last night, reaching for the kettle.",
+        "interpretation": "automatic: sentence flagged by run_checks",
+        "created_at": "2026-12-18T21:34:05Z",
+        "status": "active",
+        "supersedes": null
+      }
+    ],
+    "reports": [
+      {
+        "session_id": "lab-f986b77f",
+        "status": "complete",
+        "body": {
+          "session_id": "lab-f986b77f",
+          "status": "complete",
+          "reasons": [],
+          "review_item_ids": [
+            "ri-0001"
+          ],
+          "sentences": [
+            {
+              "turn_id": "lab-f986b77f:t001",
+              "sentence": "Well — I had just a little tumble in the kitchen last night, reaching for the kettle.",
+              "char_start": 0,
+              "char_end": 85,
+              "model_score": 0.9997790455818176,
+              "threshold": 0.05,
+              "model_revision": "distilroberta-base@fb53ab880285+daythread-ft-20261218T193357Z",
+              "model_flag": true,
+              "rules": {
+                "negation": false,
+                "other_person": false,
+                "other_sense": false,
+                "remote_history": false,
+                "hypothetical": false,
+                "near_miss": false
+              },
+              "rule_reasons": [],
+              "final": "concern"
+            }
+          ]
+        },
+        "updated_at": "2026-12-18T21:34:05Z"
+      }
+    ],
+    "review_items": [
+      {
+        "n": 1,
+        "review_item_id": "ri-0001",
+        "client_id": "peg-hollis",
+        "session_id": "lab-f986b77f",
+        "day": "2026-11-02",
+        "turn_id": "lab-f986b77f:t001",
+        "concern_type": "fall",
+        "check_row": {
+          "turn_id": "lab-f986b77f:t001",
+          "sentence": "Well — I had just a little tumble in the kitchen last night, reaching for the kettle.",
+          "char_start": 0,
+          "char_end": 85,
+          "model_score": "0.999779",
+          "threshold": "0.050000",
+          "model_revision": "distilroberta-base@fb53ab880285+daythread-ft-20261218T193357Z",
+          "model_flag": true,
+          "rules": {
+            "negation": false,
+            "other_person": false,
+            "other_sense": false,
+            "remote_history": false,
+            "hypothetical": false,
+            "near_miss": false
+          },
+          "rule_reasons": [],
+          "final": "concern"
+        },
+        "evidence": [
+          "obs-0001"
+        ],
+        "current_proposal_id": "prop-0002",
+        "last_change_seq": 8,
+        "created_at": "2026-12-18T21:34:05Z"
+      }
+    ],
+    "proposals": [
+      {
+        "n": 1,
+        "proposal_id": "prop-0001",
+        "review_item_id": "ri-0001",
+        "version": 1,
+        "action": {
+          "type": "schedule_follow_up",
+          "target": "internal:care-team-queue",
+          "payload": {
+            "client_id": "peg-hollis",
+            "concern_type": "fall",
+            "observation_ids": [
+              "obs-0001"
+            ],
+            "due_day": "2026-11-03",
+            "message": "Coordinator follow-up requested about the client's own words on 2026-11-02 (see evidence)."
+          }
+        },
+        "created_at": "2026-12-18T21:34:05Z",
+        "expires_at": "2026-12-19T21:34:05Z",
+        "superseded_by": "prop-0002"
+      },
+      {
+        "n": 2,
+        "proposal_id": "prop-0002",
+        "review_item_id": "ri-0001",
+        "version": 2,
+        "action": {
+          "type": "schedule_follow_up",
+          "target": "internal:care-team-queue",
+          "payload": {
+            "client_id": "peg-hollis",
+            "concern_type": "fall",
+            "observation_ids": [
+              "obs-0001"
+            ],
+            "due_day": "2026-12-19",
+            "message": "Coordinator follow-up requested about the client's own words on 2026-11-02 (see evidence)."
+          }
+        },
+        "created_at": "2026-12-18T22:06:02Z",
+        "expires_at": "2026-12-19T22:06:02Z",
+        "superseded_by": null
+      }
+    ],
+    "snapshot_requests": [
+      {
+        "n": 1,
+        "request_id": "req-0001",
+        "review_item_id": "ri-0001",
+        "proposal_id": "prop-0001",
+        "digest": "e6c6ff14066bf9125f0c401eee210e5862ff962557624e5147e0dc0d5d4e32f8",
+        "requested_at": "2026-12-18T22:00:56Z",
+        "seq": 6,
+        "consumed_by": "dec-0001"
+      },
+      {
+        "n": 2,
+        "request_id": "req-0002",
+        "review_item_id": "ri-0001",
+        "proposal_id": "prop-0002",
+        "digest": "016e61c28872ebb9b3157c8293d4cd807cd8e78d3356da3f236c13d3672f0ddf",
+        "requested_at": "2026-12-18T22:06:23Z",
+        "seq": 10,
+        "consumed_by": "dec-0002"
+      }
+    ],
+    "decisions": [
+      {
+        "n": 1,
+        "decision_id": "dec-0001",
+        "review_item_id": "ri-0001",
+        "proposal_id": "prop-0001",
+        "snapshot_request_id": "req-0001",
+        "snapshot_digest": "e6c6ff14066bf9125f0c401eee210e5862ff962557624e5147e0dc0d5d4e32f8",
+        "decision": "approve",
+        "reviewer": "Aditya Raj (fictional coordinator)",
+        "note": "",
+        "decided_at": "2026-12-18T22:02:52Z",
+        "expires_at": "2026-12-19T21:34:05Z",
+        "seq": 7
+      },
+      {
+        "n": 2,
+        "decision_id": "dec-0002",
+        "review_item_id": "ri-0001",
+        "proposal_id": "prop-0002",
+        "snapshot_request_id": "req-0002",
+        "snapshot_digest": "016e61c28872ebb9b3157c8293d4cd807cd8e78d3356da3f236c13d3672f0ddf",
+        "decision": "approve",
+        "reviewer": "Aditya Raj (fictional coordinator)",
+        "note": "",
+        "decided_at": "2026-12-18T22:07:31Z",
+        "expires_at": "2026-12-19T22:06:02Z",
+        "seq": 11
+      }
+    ],
+    "receipts": [
+      {
+        "n": 1,
+        "receipt_id": "rcpt-0001",
+        "proposal_id": "prop-0002",
+        "body": {
+          "schema": "daythread.receipt/1",
+          "receipt_id": "rcpt-0001",
+          "proposal_id": "prop-0002",
+          "proposal_version": 2,
+          "decision_id": "dec-0002",
+          "snapshot_digest": "016e61c28872ebb9b3157c8293d4cd807cd8e78d3356da3f236c13d3672f0ddf",
+          "executed_at": "2026-12-18T22:07:44Z",
+          "action_type": "schedule_follow_up",
+          "target": "internal:care-team-queue",
+          "payload": {
+            "client_id": "peg-hollis",
+            "concern_type": "fall",
+            "observation_ids": [
+              "obs-0001"
+            ],
+            "due_day": "2026-12-19",
+            "message": "Coordinator follow-up requested about the client's own words on 2026-11-02 (see evidence)."
+          },
+          "simulated": true,
+          "delivered": false,
+          "note": "local simulated receipt; nothing was sent"
+        }
+      }
+    ],
+    "events": [
+      {
+        "seq": 1,
+        "at": "2026-12-18T21:34:05Z",
+        "kind": "session_ingested",
+        "ref": "lab-f986b77f",
+        "detail": {
+          "turns": 3
+        }
+      },
+      {
+        "seq": 2,
+        "at": "2026-12-18T21:34:05Z",
+        "kind": "observation_stored",
+        "ref": "obs-0001",
+        "detail": {
+          "char_end": 85,
+          "char_start": 0,
+          "interpretation": "automatic: sentence flagged by run_checks",
+          "turn_id": "lab-f986b77f:t001"
+        }
+      },
+      {
+        "seq": 3,
+        "at": "2026-12-18T21:34:05Z",
+        "kind": "review_item_created",
+        "ref": "ri-0001",
+        "detail": {
+          "concern_type": "fall",
+          "observation_id": "obs-0001",
+          "session_id": "lab-f986b77f",
+          "turn_id": "lab-f986b77f:t001"
+        }
+      },
+      {
+        "seq": 4,
+        "at": "2026-12-18T21:34:05Z",
+        "kind": "proposal_created",
+        "ref": "prop-0001",
+        "detail": {
+          "review_item_id": "ri-0001",
+          "version": 1
+        }
+      },
+      {
+        "seq": 5,
+        "at": "2026-12-18T21:34:05Z",
+        "kind": "checks_run",
+        "ref": "lab-f986b77f",
+        "detail": {
+          "reasons": [],
+          "review_item_ids": [
+            "ri-0001"
+          ],
+          "sentences": 1,
+          "status": "complete"
+        }
+      },
+      {
+        "seq": 6,
+        "at": "2026-12-18T22:00:56Z",
+        "kind": "snapshot_requested",
+        "ref": "req-0001",
+        "detail": {
+          "digest": "e6c6ff14066bf9125f0c401eee210e5862ff962557624e5147e0dc0d5d4e32f8",
+          "proposal_id": "prop-0001",
+          "review_item_id": "ri-0001"
+        }
+      },
+      {
+        "seq": 7,
+        "at": "2026-12-18T22:02:52Z",
+        "kind": "decision_recorded",
+        "ref": "dec-0001",
+        "detail": {
+          "decision": "approve",
+          "digest": "e6c6ff14066bf9125f0c401eee210e5862ff962557624e5147e0dc0d5d4e32f8",
+          "proposal_id": "prop-0001",
+          "review_item_id": "ri-0001",
+          "reviewer": "Aditya Raj (fictional coordinator)",
+          "snapshot_request_id": "req-0001"
+        }
+      },
+      {
+        "seq": 8,
+        "at": "2026-12-18T22:06:02Z",
+        "kind": "proposal_revised",
+        "ref": "prop-0002",
+        "detail": {
+          "review_item_id": "ri-0001",
+          "supersedes": "prop-0001",
+          "version": 2
+        }
+      },
+      {
+        "seq": 9,
+        "at": "2026-12-18T22:06:15Z",
+        "kind": "execution_refused",
+        "ref": "prop-0001",
+        "detail": {
+          "reason": "superseded_proposal"
+        }
+      },
+      {
+        "seq": 10,
+        "at": "2026-12-18T22:06:23Z",
+        "kind": "snapshot_requested",
+        "ref": "req-0002",
+        "detail": {
+          "digest": "016e61c28872ebb9b3157c8293d4cd807cd8e78d3356da3f236c13d3672f0ddf",
+          "proposal_id": "prop-0002",
+          "review_item_id": "ri-0001"
+        }
+      },
+      {
+        "seq": 11,
+        "at": "2026-12-18T22:07:31Z",
+        "kind": "decision_recorded",
+        "ref": "dec-0002",
+        "detail": {
+          "decision": "approve",
+          "digest": "016e61c28872ebb9b3157c8293d4cd807cd8e78d3356da3f236c13d3672f0ddf",
+          "proposal_id": "prop-0002",
+          "review_item_id": "ri-0001",
+          "reviewer": "Aditya Raj (fictional coordinator)",
+          "snapshot_request_id": "req-0002"
+        }
+      },
+      {
+        "seq": 12,
+        "at": "2026-12-18T22:07:41Z",
+        "kind": "decision_refused",
+        "ref": "ri-0001",
+        "detail": {
+          "code": "snapshot_request_consumed",
+          "decision": "approve",
+          "snapshot_request_id": "req-0002"
+        }
+      },
+      {
+        "seq": 13,
+        "at": "2026-12-18T22:07:44Z",
+        "kind": "receipt_written",
+        "ref": "rcpt-0001",
+        "detail": {
+          "decision_id": "dec-0002",
+          "proposal_id": "prop-0002",
+          "simulated": true
+        }
+      },
+      {
+        "seq": 14,
+        "at": "2026-12-18T22:10:09Z",
+        "kind": "execution_refused",
+        "ref": "prop-0002",
+        "detail": {
+          "reason": "already_executed"
+        }
+      }
+    ]
+  }
+}

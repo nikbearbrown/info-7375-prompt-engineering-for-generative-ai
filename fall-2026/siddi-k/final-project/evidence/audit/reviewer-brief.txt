@@ -1,0 +1,15 @@
+You are an independent reviewer. The current folder is an export of a student's final project for a graduate course on agentic AI systems: a job-search agent for a fictional persona, built in Python, with a human approval gate. Nobody who built it is available to answer questions.
+
+Review the project as it stands: the Python code, the tests, the configuration, the saved evidence and the documents. Find real problems, of any kind, that you can support with evidence: correctness bugs, weaknesses in its safeguards, claims in its documents that the code or the evidence does not support, problems for someone trying to run it, and privacy problems.
+
+You have read-only tools (Read, Glob, Grep). You cannot run anything, so where possible describe steps someone else could run to reproduce each problem. Stay inside this folder.
+
+For each finding give:
+1. a number and a short title
+2. severity: high, medium or low
+3. the file paths and line numbers involved
+4. the evidence: quote the code or text
+5. steps to reproduce, or the reasoning that shows the problem
+6. the consequence if it is not addressed
+
+Rank the findings from most to least serious. Report every finding you can support with evidence, and say plainly when you are unsure. Do not propose fixes.

@@ -34,7 +34,7 @@ def build(run, only=None):
 
 
 def confirm(fp, answer):
-    """Review finding #1 (Anisha, d3dce4c): the approval comes AFTER the proposal is shown, and binds to it: only
+    """Review finding #1 (Anisha, fcbaa11): the approval comes AFTER the proposal is shown, and binds to it: only
     "APPROVE <first 8 characters of the shown fingerprint>" counts. REFUSE and DEFER are recorded as my decision."""
     a = (answer or "").strip().split()
     if not a: return None

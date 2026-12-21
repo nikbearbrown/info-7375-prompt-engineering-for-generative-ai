@@ -1,0 +1,31 @@
+{
+ "released_at": "2026-12-20T04:45:00+00:00",
+ "run_id": "2026-12-20T04-34-57Z",
+ "fingerprint": "91c492473d746ce6ba09b6bf5e8f2a6d807b1ecf2a617a6771a4ff1f904d81e1",
+ "approved": "approved by siddi-kommuri at 2026-12-20T04:44:10+00:00 for fingerprint 91c492473d74 (signed)",
+ "liveness_rechecked": "evidence/controlled-failure/2026-12-20T04-34-57Z/release-recheck-20261220T044500Z/recheck.json",
+ "shortlist": [
+  {
+   "key": "stripe:8144196",
+   "board": "stripe",
+   "system": "greenhouse",
+   "id": "8144196",
+   "role": "remembered",
+   "title": "AI Engineer",
+   "location": "Chicago",
+   "url": "https://stripe.com/jobs/search?gh_jid=8144196",
+   "rules_verdict": "keep",
+   "rules_score": 6,
+   "claude_verdict": "relevant",
+   "claude_source": "SEEDED for the D17 controlled failure (as in R1); the live Claude judgment of the seeded text was not_relevant (evidence/controlled-failure/R3-claude-judge-stripe-8144196.json)",
+   "liveness": "live",
+   "liveness_checked_at": "2026-12-20T04:35:25+00:00",
+   "liveness_raw": "runs/2026-12-20T04-34-57Z/raw/liveness-stripe-8144196.json",
+   "liveness_reason": null,
+   "escalation_text": null,
+   "content_sha256": "3ec2370e6cbbabd95709f31d1b26595d7e1b21ba53626ccac68923d3ab15e183",
+   "gate_status": "propose",
+   "gate_reason": "both judges agree, live, fields present"
+  }
+ ]
+}

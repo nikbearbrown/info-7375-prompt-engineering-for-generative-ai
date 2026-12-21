@@ -1,0 +1,105 @@
+# Review finding 8 tests, FIRST DRAFT, run before the fix. Two ERRORs are a fault in the test itself (build_proposal given a config without "disagreement"); kept as a record. The corrected run is evidence 38.
+# at: 2026-12-20 06:43:05 EST ; commit 614a5e38 plus this test ; command: python -m unittest discover -s tests -p "test_review_f8_not_recorded.py" -v
+test_a_missing_hash_is_not_recorded_not_a_change (test_review_f8_not_recorded.AFieldTheEarlierRunDidNotRecordIsNotAChange.test_a_missing_hash_is_not_recorded_not_a_change) ... FAIL
+test_a_real_change_is_still_a_change (test_review_f8_not_recorded.AFieldTheEarlierRunDidNotRecordIsNotAChange.test_a_real_change_is_still_a_change) ... FAIL
+test_it_is_therefore_no_new_evidence (test_review_f8_not_recorded.AFieldTheEarlierRunDidNotRecordIsNotAChange.test_it_is_therefore_no_new_evidence) ... ERROR
+test_the_checker_lists_a_field_the_snapshot_lacks_as_not_recorded (test_review_f8_not_recorded.AnEightFieldApprovalIsNamedAsSuchNotAsChangedEvidence.test_the_checker_lists_a_field_the_snapshot_lacks_as_not_recorded) ... FAIL
+test_the_checker_says_the_evidence_is_unchanged (test_review_f8_not_recorded.AnEightFieldApprovalIsNamedAsSuchNotAsChangedEvidence.test_the_checker_says_the_evidence_is_unchanged) ... FAIL
+test_the_gate_says_the_evidence_is_unchanged (test_review_f8_not_recorded.AnEightFieldApprovalIsNamedAsSuchNotAsChangedEvidence.test_the_gate_says_the_evidence_is_unchanged) ... FAIL
+test_show_prints_not_recorded_instead_of_none (test_review_f8_not_recorded.ShowSaysNotRecordedForAStoredHistoricalProposal.test_show_prints_not_recorded_instead_of_none) ... ERROR
+
+======================================================================
+ERROR: test_it_is_therefore_no_new_evidence (test_review_f8_not_recorded.AFieldTheEarlierRunDidNotRecordIsNotAChange.test_it_is_therefore_no_new_evidence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f8_not_recorded.py", line 70, in test_it_is_therefore_no_new_evidence
+    p = gate.build_proposal("NEW", "2026-12-20", h.BOARDS, [self.carried()], {"attention_budget": 10},
+                            now=gate._now())
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\js5\gate.py", line 98, in build_proposal
+    status, reason = classify(c, cfg)
+                     ~~~~~~~~^^^^^^^^
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\js5\gate.py", line 67, in classify
+    raise GateConfigError("config/gate.json 'disagreement' is not set: Siddi has not decided what a split "
+                          "verdict does (REGISTER answer 6)")
+js5.gate.GateConfigError: config/gate.json 'disagreement' is not set: Siddi has not decided what a split verdict does (REGISTER answer 6)
+
+======================================================================
+ERROR: test_show_prints_not_recorded_instead_of_none (test_review_f8_not_recorded.ShowSaysNotRecordedForAStoredHistoricalProposal.test_show_prints_not_recorded_instead_of_none)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f8_not_recorded.py", line 99, in setUp
+    new = gate.build_proposal("NEW", "2026-12-20", h.BOARDS, [stored], {"attention_budget": 10}, now=gate._now())
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\js5\gate.py", line 98, in build_proposal
+    status, reason = classify(c, cfg)
+                     ~~~~~~~~^^^^^^^^
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\js5\gate.py", line 67, in classify
+    raise GateConfigError("config/gate.json 'disagreement' is not set: Siddi has not decided what a split "
+                          "verdict does (REGISTER answer 6)")
+js5.gate.GateConfigError: config/gate.json 'disagreement' is not set: Siddi has not decided what a split verdict does (REGISTER answer 6)
+
+======================================================================
+FAIL: test_a_missing_hash_is_not_recorded_not_a_change (test_review_f8_not_recorded.AFieldTheEarlierRunDidNotRecordIsNotAChange.test_a_missing_hash_is_not_recorded_not_a_change)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f8_not_recorded.py", line 66, in test_a_missing_hash_is_not_recorded_not_a_change
+    self.assertEqual(r["changes"], [], r)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'field': 'content_sha256', 'before': Non[75 chars]aa'}] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+{'field': 'content_sha256', 'before': None, 'after': 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'}
+
++ []
+- [{'after': 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+-   'before': None,
+-   'field': 'content_sha256'}] : {'from_run': 'OLD', 'deferred_reason': 'judges disagree (rules: keep, Claude: not_relevant)', 'changes': [{'field': 'content_sha256', 'before': None, 'after': 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'}], 'fresh_evidence': True, 'budget_only': False}
+
+======================================================================
+FAIL: test_a_real_change_is_still_a_change (test_review_f8_not_recorded.AFieldTheEarlierRunDidNotRecordIsNotAChange.test_a_real_change_is_still_a_change)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f8_not_recorded.py", line 77, in test_a_real_change_is_still_a_change
+    self.assertEqual([c["field"] for c in r["changes"]], ["title"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['title', 'content_sha256'] != ['title']
+
+First list contains 1 additional elements.
+First extra element 1:
+'content_sha256'
+
+- ['title', 'content_sha256']
++ ['title']
+
+======================================================================
+FAIL: test_the_checker_lists_a_field_the_snapshot_lacks_as_not_recorded (test_review_f8_not_recorded.AnEightFieldApprovalIsNamedAsSuchNotAsChangedEvidence.test_the_checker_lists_a_field_the_snapshot_lacks_as_not_recorded)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f8_not_recorded.py", line 158, in test_the_checker_lists_a_field_the_snapshot_lacks_as_not_recorded
+    self.assertIn("not recorded", text)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'not recorded' not found in "proposal:                 run R, created 2026-12-20T10:43:06+00:00, real\nfingerprint stored in it: b65716e988dd9c13fdcf6245f2d2f45422bcaa0de3894276a1a28945a35398d0\nfingerprint recomputed:   30758b1d7c59f14e3b7248006d8ed344ad0bb2aabea38a78dae7c1c7e4bbaa2d\napproved fingerprint:     b65716e988dd9c13fdcf6245f2d2f45422bcaa0de3894276a1a28945a35398d0  (siddi-kommuri, 2026-12-20T11:13:06+00:00, real approval)\nCAUGHT: the approved fingerprint does not match the evidence in this file; the approval cannot authorize it\n  note: the file's own 'fingerprint' field is stale; it does not match the file's contents\n  changed: stripe:1 url: None -> 'https://example.invalid/1'"
+
+======================================================================
+FAIL: test_the_checker_says_the_evidence_is_unchanged (test_review_f8_not_recorded.AnEightFieldApprovalIsNamedAsSuchNotAsChangedEvidence.test_the_checker_says_the_evidence_is_unchanged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f8_not_recorded.py", line 147, in test_the_checker_says_the_evidence_is_unchanged
+    self.assertIn("8-field", text)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: '8-field' not found in "proposal:                 run R, created 2026-12-20T10:43:07+00:00, real\nfingerprint stored in it: b65716e988dd9c13fdcf6245f2d2f45422bcaa0de3894276a1a28945a35398d0\nfingerprint recomputed:   30758b1d7c59f14e3b7248006d8ed344ad0bb2aabea38a78dae7c1c7e4bbaa2d\napproved fingerprint:     b65716e988dd9c13fdcf6245f2d2f45422bcaa0de3894276a1a28945a35398d0  (siddi-kommuri, 2026-12-20T11:13:07+00:00, real approval)\nCAUGHT: the approved fingerprint does not match the evidence in this file; the approval cannot authorize it\n  note: the file's own 'fingerprint' field is stale; it does not match the file's contents"
+
+======================================================================
+FAIL: test_the_gate_says_the_evidence_is_unchanged (test_review_f8_not_recorded.AnEightFieldApprovalIsNamedAsSuchNotAsChangedEvidence.test_the_gate_says_the_evidence_is_unchanged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<USER>\Documents\GitHub\course\fall-2026\siddi-k\final-project\tests\test_review_f8_not_recorded.py", line 138, in test_the_gate_says_the_evidence_is_unchanged
+    self.assertIn("8-field", text)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: '8-field' not found in "approval at 2026-12-20T11:13:07+00:00: fingerprint does not match the current shortlist and evidence (the file's stored fingerprint is stale: its evidence changed after it was built)"
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.546s
+
+FAILED (failures=5, errors=2)
+exit: 1

@@ -1,4 +1,4 @@
-"""Review findings #1 and #2, which Anisha judged genuine and chose to fix tests-first (packet/09-audit-note.md, commit d3dce4c).
+"""Review findings #1 and #2, which Anisha judged genuine and chose to fix tests-first (packet/09-audit-note.md, commit fcbaa11).
 Written BEFORE the fix; they must fail on the current code.
 #1 (her words): "I want the proposal to be displayed before I confirm my approval. The approval must be bound to the exact
     proposal I reviewed."  -> js5.approve.confirm(): only "APPROVE <first 8 characters of the shown fingerprint>" counts.

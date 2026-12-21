@@ -158,4 +158,10 @@ tests and documents under my direction; what I wrote, decided, accepted and reje
 
 ## Demo recording
 
-Filename, link and SHA-256: to be added after recording. The MP4 is not in GitHub.
+- File: `Wang_Weiting_INFO7375_FinalProject_demo.mp4` (4:58, 1080p)
+- Link: https://youtu.be/bMyslQiH00g (YouTube, unlisted)
+- SHA-256: `ad203cbf4ccb9b7bbde9592957c17c6933d2d14e6e0eb0a6231f2d21c6744e78`
+
+The MP4 is not in GitHub. The hash is of the exact file that was uploaded; to check a copy, run
+`shasum -a 256 Wang_Weiting_INFO7375_FinalProject_demo.mp4` (macOS) or
+`sha256sum Wang_Weiting_INFO7375_FinalProject_demo.mp4` (Linux, Git Bash).
