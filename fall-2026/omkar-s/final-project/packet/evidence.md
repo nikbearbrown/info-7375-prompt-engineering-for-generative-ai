@@ -264,23 +264,24 @@ check in a scratch copy: with `defer` no longer changing the status, test 1 fail
 ten runs in a row, after a 30 s test time limit was set for the whole suite (two of Claude's CLI tests had
 timed out once each at the 5 s default) ([evidence/30](../evidence/30-omkar-tests.txt)).
 
-**E31 — Deep end-to-end pass, five rounds** · fixture output + deterministic test output + model output (separate reviewer agents) · 2026-12-20
+**E31 — Deep end-to-end pass, six rounds** · fixture output + deterministic test output + model output (separate reviewer agents) · 2026-12-20
 On Omkar's request for one deep end-to-end test that restarts after every fix, Claude ran the whole
 check (install, typecheck, format, packet links, the suite three times, every README command except
 `--live`, the E28 and E29 scripts, new probes) on a fresh `git clone`, then had a separate read-only
 Claude agent look for bugs. Round 1 (`2d6bedd1`) found V1–V6, round 2's review found V1b (a bug in
 Claude's own V1 fix: `gate review | head` could approve drafts the person never saw) and V4b, and
 round 3's review found V1c and round 4's V1d (the V1b and V1c fixes still let a draft cut off
-part-way be decided; `gate review` now takes decisions only with its output on a terminal); all fixed
-test first ([evidence/31a](../evidence/31a-deep-pass-tests-fail-before-fix.txt) →
+part-way be decided; `gate review` now takes decisions only with its output on a terminal), and round
+5's review found V7 (closing the terminal left `state/LOCK` behind) and V7b; all fixed test first ([evidence/31a](../evidence/31a-deep-pass-tests-fail-before-fix.txt) →
 [31b](../evidence/31b-deep-pass-tests-pass-after-fix.txt),
 [evidence/31d](../evidence/31d-second-review-tests-fail-before-fix.txt),
 [evidence/31f](../evidence/31f-third-review-tests-fail-before-fix.txt),
-[evidence/31h](../evidence/31h-fourth-review-before-after.txt)); two limits acknowledged (#4 and part of V1d); details
-in [audit-note.md](audit-note.md). Rounds 2–5 on fresh clones
+[evidence/31h](../evidence/31h-fourth-review-before-after.txt),
+[evidence/31j](../evidence/31j-fifth-review-before-after.txt)); two limits acknowledged (#4 and part of V1d); details
+in [audit-note.md](audit-note.md). Rounds 2–6 on fresh clones
 ([evidence/31c](../evidence/31c-deep-pass-e2e-after-fixes.txt), [31e](../evidence/31e-deep-pass-e2e-round3.txt),
-[31g](../evidence/31g-deep-pass-e2e-round4.txt), [31i](../evidence/31i-deep-pass-e2e-round5.txt)) behaved as documented; in round 5:
-`Tests 179 passed (179)` three times, dev 20/20, `gate review` with its output piped or redirected
+[31g](../evidence/31g-deep-pass-e2e-round4.txt), [31i](../evidence/31i-deep-pass-e2e-round5.txt), [31k](../evidence/31k-deep-pass-e2e-round6.txt)) behaved as documented; in round 6:
+`Tests 181 passed (181)` three times, dev 20/20, `gate review` with its output piped or redirected
 decided nothing, and the README review line worked with its output on a terminal.
 
 ## The brief's success condition ([brief.md](brief.md))

@@ -337,6 +337,9 @@ async function cmdGate(args: string[]) {
   requireValues(args, ['reason', 'hash', 'approver']);
   if (!existsSync(STATE_PATH)) fail('no state yet — run the agent first');
   const [sub, id] = args;
+  // Deep pass V7b: the option changes only what review accepts; anywhere else it would do nothing.
+  if (sub !== 'review' && args.includes('--output-not-terminal'))
+    fail('--output-not-terminal is only for gate review');
   if (sub !== 'list' && sub !== 'show') lockState();
   const state = readStateFile(() => {
     const s: unknown = JSON.parse(readFileSync(STATE_PATH, 'utf8'));

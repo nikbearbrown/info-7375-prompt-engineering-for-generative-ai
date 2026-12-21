@@ -60,8 +60,10 @@ export function acquireLock(stateDir: string): LockResult {
       process.on('exit', release);
       // Ctrl-C or a kill request still ends the command at once, but through 'exit', so the lock
       // is released. Only a hard kill or a crash of Node itself can leave a stale lock.
+      // Deep pass V7: closing the terminal window (SIGHUP) too.
       process.once('SIGINT', () => process.exit(130));
       process.once('SIGTERM', () => process.exit(143));
+      process.once('SIGHUP', () => process.exit(129));
       return { ok: true };
     }
     return { ok: false, holder: Number.NaN, stale: false };

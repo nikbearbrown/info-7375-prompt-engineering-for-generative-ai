@@ -24,6 +24,10 @@
 //      draft cut off part-way, and `| head -150` approved all nine with exit 0. Also: `> /dev/zero`
 //      was accepted; quitting after the output was cut off exited 0; and end of input at the
 //      "reason >" prompt recorded a refusal instead of stopping.
+// Found by a fifth reviewer, checking V1d (confirmed by running it):
+// V7: closing the terminal window during a command (SIGHUP) left state/LOCK behind, so the next
+//     command failed until `rm state/LOCK`; only Ctrl-C (SIGINT) and SIGTERM released it.
+// V7b: --output-not-terminal was silently accepted by gate subcommands where it does nothing.
 import { describe, it, expect } from 'vitest';
 import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
@@ -405,5 +409,41 @@ describe('V1d: decisions are recorded only when the review output is on a termin
     expect(statusOf(cwd, 'p-d01')).toBe('approved');
     expect(statusOf(cwd, 'p-d02')).toBe('refused');
     expect(statusOf(cwd, 'p-d03')).toBe('deferred');
+  });
+});
+
+describe('V7: closing the terminal releases the lock; the review-only option is refused elsewhere', () => {
+  it('SIGHUP while gate review waits releases state/LOCK', async () => {
+    const cwd = withDrafts();
+    const p = spawn(
+      process.execPath,
+      [
+        tsx,
+        join(root, 'src', 'cli.ts'),
+        'gate',
+        'review',
+        '--approver',
+        'Tester',
+        '--output-not-terminal',
+      ],
+      { cwd, env },
+    );
+    await new Promise((r) => setTimeout(r, 2500));
+    expect(existsSync(join(cwd, 'state', 'LOCK'))).toBe(true);
+    // A closing terminal sends SIGHUP to every process in it, including the node process that runs
+    // cli.ts under tsx and holds the lock (its pid is in state/LOCK).
+    const holder = Number(readFileSync(join(cwd, 'state', 'LOCK'), 'utf8').trim());
+    process.kill(holder, 'SIGHUP');
+    p.kill('SIGHUP');
+    await new Promise((r) => p.on('close', r));
+    expect(existsSync(join(cwd, 'state', 'LOCK'))).toBe(false);
+    expect(cli(cwd, 'gate', 'list').out).not.toContain('approved');
+  });
+  it('--output-not-terminal on another gate subcommand is an error', () => {
+    const cwd = withDrafts();
+    const r = cli(cwd, 'gate', 'defer', 'p-d01', '--output-not-terminal');
+    expect(r.code).toBe(1);
+    expect(r.out).toContain('only for gate review');
+    expect(statusOf(cwd, 'p-d01')).toBe('pending');
   });
 });

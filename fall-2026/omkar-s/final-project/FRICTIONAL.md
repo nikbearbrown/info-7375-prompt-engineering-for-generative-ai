@@ -316,11 +316,11 @@ three audit predictions before any review; run the held-out evaluation once.
 - Me: Asked to change: I rewrote the two outdated lines in packet/brief.md (lines 25 and 32) in my own words so they actually match the live runs and where the project landed. I left "Nothing else leaves my machine" and the decision pointer in my reflection just as they were.
 - Me: Rejected or unsure about: Still feels a bit weird having those 20 accidental live calls and a few fixes go in after I'd already signed. It all checks out on paper, I just wish I'd caught it before signing off.
 - (Fact added by Claude after my "Me:" lines above, 2026-12-20.) On my request for one deep
-  end-to-end test that starts over after every fix, Claude ran five full passes on fresh clones, with
-  separate Claude reviewers in between. They found ten more bugs and Claude fixed them test first;
+  end-to-end test that starts over after every fix, Claude ran six full passes on fresh clones, with
+  separate Claude reviewers in between. They found twelve more bugs and Claude fixed them test first;
   three of them were in Claude's own earlier fixes (`gate review | head` could still decide a draft
   the person never saw), so `gate review` now takes decisions only when its output is on a terminal.
-  Two cases are written down as limits instead (`packet/audit-note.md`, `evidence/31a`–`31i`):
-  179 tests pass.
+  Two cases are written down as limits instead (`packet/audit-note.md`, `evidence/31a`–`31k`):
+  181 tests pass.
 
 **Next step:** stranger run, demo recording, then the final push and the Canvas zip.
