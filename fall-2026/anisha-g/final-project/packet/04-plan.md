@@ -1,5 +1,7 @@
 # 04 · Plan
 *Written by Anisha.* Steps, what each depends on, the evidence on each edge, and the stop and refusal paths.
+I wrote this plan on December 21, 2026, after completing the runs, reviewing the audit findings and verifying the fixes, so it is a retrospective plan rather than one written before execution.
+
 
 ## Steps and dependencies
 
