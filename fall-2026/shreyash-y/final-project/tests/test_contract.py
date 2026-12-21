@@ -16,6 +16,11 @@ both failed on v1.2. They run the real review command in a pseudo-terminal; its 
 tests' keystrokes, recorded as "test-typeahead", not a person's. The class DiscardGuard was written
 with the fix, not before it.
 
+The class ExactAnswers was added on 2026-12-20, for known limit L13 (found by the second regrade):
+the review read an answer by its first letter, so "abort" approved once. Shreyash chose to fix it
+("Fix it now (v1.4)", inputs/v14-decision-2026-12-20.md). Its tests were written before the fix and
+committed while the five that check L13 failed on v1.3.
+
 Every approval in this file is made by the test itself and recorded as "scripted, not a person".
 """
 
@@ -903,6 +908,64 @@ class DiscardGuard(unittest.TestCase):
 
     def test_l11_no_flush_when_input_is_not_a_terminal(self):
         self.run_discard(tty=False, foreground=True).assert_not_called()
+
+
+class ExactAnswers(ContractTest):
+    """Known limit L13, found by the second regrade on 2026-12-20: the review read an answer by its
+    first letter, so "abort" or "absolutely not" approved once and "deny" deferred. Since v1.4 an
+    answer counts only as its letter or its whole word (a or approve, r or refuse, d or defer, s or
+    skip, in any case and with spaces around it); anything else is asked again. Written by Claude
+    Code before the fix, at Shreyash's choice ("Fix it now (v1.4)", inputs/v14-decision-2026-12-20.md),
+    and committed while the five tests named "does not" or "leaves" failed on v1.3. Every reply here
+    is the test's own input, not a person's."""
+
+    REQUEST = "[a]pprove once / [r]efuse / [d]efer / [s]kip: "
+    TOOL = "Approve this exact definition? [a]pprove / [r]efuse / [s]kip: "
+
+    def ask(self, replies, prompt=REQUEST, choices="ards"):
+        """Returns what the review took, and how many times it asked."""
+        asked, replies = [], iter(replies)
+
+        def fake_input(shown):
+            asked.append(shown)
+            return next(replies)
+        with mock.patch("builtins.input", side_effect=fake_input), \
+                mock.patch.object(cli, "_discard_typed_ahead", lambda: None), \
+                contextlib.redirect_stdout(io.StringIO()):
+            took = cli._ask(prompt, choices)
+        return took, len(asked)
+
+    def test_l13_abort_does_not_approve(self):
+        self.assertEqual(self.ask(["abort", "s"]), ("s", 2))
+
+    def test_l13_absolutely_not_does_not_approve(self):
+        self.assertEqual(self.ask(["absolutely not", "s"]), ("s", 2))
+
+    def test_l13_deny_does_not_defer(self):
+        self.assertEqual(self.ask(["deny", "s"]), ("s", 2))
+
+    def test_l13_the_tool_review_does_not_approve_on_abort(self):
+        self.assertEqual(self.ask(["abort", "s"], prompt=self.TOOL, choices="ars"), ("s", 2))
+
+    def test_l13_abort_leaves_the_message_waiting(self):
+        asked = self.check("outbox__send_message", MESSAGE)
+        self.assertEqual(asked.outcome, "ASK")
+        _, request, _ = self.engine.gate.lookup(asked.fingerprint)
+        with mock.patch("builtins.input", side_effect=["abort", "s"]), \
+                mock.patch.object(cli, "_discard_typed_ahead", lambda: None), \
+                contextlib.redirect_stdout(io.StringIO()):
+            cli.review_request(self.state, request, 1, 1)
+        self.assertEqual(self.engine.gate.lookup(asked.fingerprint)[0], "pending")
+
+    def test_l13_a_letter_or_its_whole_word_is_taken(self):
+        for typed, letter in [("a", "a"), ("approve", "a"), (" Approve ", "a"), ("A", "a"),
+                              ("r", "r"), ("refuse", "r"), ("d", "d"), ("defer", "d"),
+                              ("s", "s"), ("skip", "s")]:
+            with self.subTest(typed=typed):
+                self.assertEqual(self.ask([typed]), (letter, 1))
+
+    def test_l13_the_tool_review_takes_no_defer(self):
+        self.assertEqual(self.ask(["defer", "d", "s"], prompt=self.TOOL, choices="ars"), ("s", 3))
 
 
 if __name__ == "__main__":
