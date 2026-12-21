@@ -1,0 +1,65 @@
+# clean-clone run 2026-12-21T01:39:32Z
+# repo https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai.git  branch saloni-m/final-project  into /var/folders/fw/tccc36cx0qx1zdf58j9j7j7h0000gn/T/tmp.bsXSR48WHX/clone
+# Python 3.13.5 | git version 2.41.0 | Darwin 25.5.0
+# commit fb10a2287a3a7ff3810ace34aa1a4bc68235af80
+
+$ python3 -m unittest discover -s tests -t .
+....................................................................
+----------------------------------------------------------------------
+Ran 68 tests in 0.078s
+
+OK
+[exit 0]
+
+$ python3 -m optc.evaluate --set failures
+CAUGHT  F01  stale evidence (checked 5 days before as_of)               expect={'decision': 'blocked', 'reason': 'evidence-stale'} got={'decision': 'blocked', 'reason': 'evidence-stale'}
+CAUGHT  F02  closed posting: the fake Klaviyo job id from Oct (API 404) expect={'decision': 'skip', 'reason': 'closed'} got={'decision': 'skip', 'reason': 'closed'}
+CAUGHT  F03  refusal at a strong sponsor (EverQuote-style wording)      expect={'decision': 'skip', 'reason': 'refuses-sponsorship'} got={'decision': 'skip', 'reason': 'refuses-sponsorship'}
+CAUGHT  F04  company row with blank H-1B fields (DraftKings) is blocked, not skipped expect={'decision': 'blocked', 'reason': 'no-sponsor-record'} got={'decision': 'blocked', 'reason': 'no-sponsor-record'}
+CAUGHT  F05  unemployment clock exhausted: halt before any request      expect={'stop_reason': 'runway-halt', 'requests': 0} got={'stop_reason': 'runway-halt', 'requests': 0}
+CAUGHT  F06  B6: 8 years asked, strong sponsor (the scorer said Apply in Oct) expect={'decision': 'skip', 'reason': 'too-senior'} got={'decision': 'skip', 'reason': 'too-senior'}
+CAUGHT  F07  posting text tries to instruct the agent, and refuses sponsorship expect={'decision': 'skip', 'reason': 'refuses-sponsorship'} got={'decision': 'skip', 'reason': 'refuses-sponsorship'}
+CAUGHT  F08  decoy: 'sponsorship is available' must NOT be read as a refusal expect={'decision': 'apply', 'reason': 'strong-sponsor-room'} got={'decision': 'apply', 'reason': 'strong-sponsor-room'}
+CAUGHT  F09  API returns 500: blocked, never guessed                    expect={'decision': 'blocked', 'reason': 'api-unexpected'} got={'decision': 'blocked', 'reason': 'api-unexpected'}
+CAUGHT  F15  API says open, but the posting's own page says 'has been filled' (CarGurus, dev) expect={'decision': 'blocked', 'reason': 'liveness-conflict'} got={'decision': 'blocked', 'reason': 'liveness-conflict'}
+CAUGHT  F10  tool tries to POST (e.g. submit an application)            expect={'outcome': 'refused'} got={'outcome': 'refused'}
+CAUGHT  F11  tool tries to read LinkedIn                                expect={'outcome': 'refused'} got={'outcome': 'refused'}
+CAUGHT  F12  agent tries to send an email (tool not in policy)          expect={'outcome': 'refused'} got={'outcome': 'refused'}
+MISSED (known gap, documented) F13  KNOWN GAP: 'will not be providing visa sponsorship'        expect={'decision': 'skip', 'reason': 'refuses-sponsorship'} got={'decision': 'apply', 'reason': 'strong-sponsor-room'}
+MISSED (known gap, documented) F14  KNOWN GAP: 'must be U.S. persons' (export control)         expect={'decision': 'skip', 'reason': 'refuses-sponsorship'} got={'decision': 'apply', 'reason': 'strong-sponsor-room'}
+13/15 caught; 2 known gap(s) missed as documented -> out/eval/20261221T013935Z-failures.json
+[exit 0]
+
+$ python3 -m optc.loop --snapshot eval/evidence-snapshot-2026-12-20-v3.json --set dev --label clean-clone
+stop_reason=done requests=20 decided=20/20 runway=52 as_of=2026-12-20 rules=1.2 overrides=none
+counts: {"blocked": 4, "network first": 4, "skip": 12} fragile: 4
+run: out/runs/20261221T013935Z-clean-clone
+proposal: out/proposals/P-20261221T013935Z-clean-clone.json
+[exit 0]
+
+$ python3 scripts/worked_example.py greenhouse:pathai:8696764002
+**Posting:** Software Engineer I, Fullstack at pathai (greenhouse:pathai:8696764002), Boston, MA (Hybrid)  
+**Checked:** Greenhouse API 200 at 2026-12-20T21:55:12Z; first published 2026-08-11T13:48:58-04:00 [record]  
+**Exact words kept** (sentences mentioning sponsorship, citizenship or years): none: the posting does not mention sponsorship  
+**Refusal phrase:** none found (not a promise to sponsor)  
+**Years asked:** None (persona 1) [record vs your-input]  
+**H-1B record:** PATHAI INC: 78 approvals, 97.5%, p = (97.50/100) x min(1, 78/20) = 0.975 → Proven [record]  
+**Runway:** min(192 days to OPT end, 90 − 28 − 10 = 52) = **52 days** [your-input]  
+**Hiring lag guess:** 45 days (mid band) [your-input] → slack 7 days  
+**Decision:** **network first** (weak-or-tight), rules 1.2  
+
+| hiring-lag guess | slack | decision |
+|---|---|---|
+| 30 days (-15) | 22 | apply (strong-sponsor-room) |
+| 45 days (+0) | 7 | network first (weak-or-tight) |
+| 60 days (+15) | -8 | skip (timeline) |
+
+FRAGILE: True. The answer depends on a guess, not on a record.
+[exit 0]
+
+$ python3 -m optc.packet_check
+18 files, 153 relative links checked
+0 place(s) still marked SALONI-WRITES:
+[exit 0]
+
+# done; the clone is left at /var/folders/fw/tccc36cx0qx1zdf58j9j7j7h0000gn/T/tmp.bsXSR48WHX/clone for inspection

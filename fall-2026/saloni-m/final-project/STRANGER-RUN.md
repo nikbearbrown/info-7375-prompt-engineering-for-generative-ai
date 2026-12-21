@@ -29,6 +29,8 @@ macOS (Darwin 25.5.0), Python 3.13.5, git 2.41.0.
 | `python3 scripts/worked_example.py …` | ran, exit 0 |
 | `python3 -m optc.packet_check` | 113 links resolve; exit 1 only because 14 places for my own writing were still open at that commit |
 
+**Run 2 (2026-12-21T01:39:32Z), started by Claude on my machine at my request, cloning commit `fb10a228` from GitHub after the README fixes.** Same machine and versions as Run 1. Unit tests 68 OK; failure cases 13/15 with F13 and F14 as documented gaps; dev loop `stop_reason=done`, 20/20; worked example exit 0; packet check exit 0 (153 links, no open writing places). Output: [evidence/raw/13-clean-clone-run-2.txt](evidence/raw/13-clean-clone-run-2.txt). Like Run 1, this is a clean-clone run, not a stranger test.
+
 **Found by reading the code, not by this run.** The once-only guard in `optc/evaluate.py` looks only for
 `out/eval/heldout-ledger.jsonl`. `out/` is not committed, so a fresh clone starts without that file, and the
 guard would not refuse a held-out run there on that ground. This run did not try a held-out run, so that is
