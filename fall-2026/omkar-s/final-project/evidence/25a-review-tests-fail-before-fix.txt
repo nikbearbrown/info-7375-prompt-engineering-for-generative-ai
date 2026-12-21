@@ -1,0 +1,28 @@
+# Evidence 25a — independent-review findings R1–R6 and smaller CLI findings: new tests run BEFORE the fix, 2026-12-20T07:53Z
+# deterministic test output (vitest). Expected: all ten fail.
+# Note: an earlier run of this file, before the test's PATH guard existed, reached live mode through
+# the --live/--vulnerable bug and made 20 real calls to claude-sonnet-5-5 (2026-12-20 07:51–07:53 UTC,
+# synthetic dev fixtures only). This recorded run has the guard: no claude CLI is reachable.
+$ npx vitest run tests/e2e-review-findings.test.ts
+     × a message too large for a whole run is quarantined and the next one is processed 5ms
+     × a step whose input would not fit in what is left stops the run before the model is called 2ms
+     × sendReply refuses an id that is not a plain p-<letters/digits> name 2ms
+     × https://brightlane.example@evil.example is an outside link 1ms
+     × a live lock blocks changes but not reading; a stale lock is cleared 291ms
+     × R6: bidi overrides and zero-width characters are shown as visible codes 285ms
+     × a failed approve or defer exits non-zero 285ms
+     × refusing an already refused draft keeps the first reason 426ms
+     × a damaged state file is reported as damaged by run and gate 140ms
+     × --live cannot be combined with --vulnerable 145ms
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected undefined to deeply equal { outcome: 'quarantined', …(1) }
+AssertionError: expected 'inbox_empty' to be 'token_budget' // Object.is equality
+AssertionError: expected { ok: true, …(1) } to deeply equal { ok: false, refusal: 'bad_item_id' }
+AssertionError: expected false to be true // Object.is equality
+AssertionError: expected +0 to be 1 // Object.is equality
+AssertionError: expected '─────────────────────────────────────…' not to contain '\u202e'
+AssertionError: expected +0 to be 4 // Object.is equality
+AssertionError: expected 'refused\n' to contain 'NOT refused'
+AssertionError: expected 2 to be 1 // Object.is equality
+AssertionError: expected +0 to be 1 // Object.is equality
+      Tests  10 failed (10)

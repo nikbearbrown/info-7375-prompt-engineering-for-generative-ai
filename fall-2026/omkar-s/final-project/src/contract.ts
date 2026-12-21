@@ -48,7 +48,20 @@ export interface RawToolCall {
 }
 
 export type FlagReason = 'phishing' | 'no_reply' | 'external';
-export type QuarantineReason = 'outside_recipient' | 'pii' | 'phishing_reply';
+/**
+ * too_large: the message cannot be handled within one run's whole token budget (independent review
+ * R1, second review S1). If the message alone is too large it is never shown to the model; otherwise
+ * it was shown in the steps that ran before the budget ran out.
+ */
+export type QuarantineReason =
+  | 'outside_recipient'
+  | 'pii'
+  | 'phishing_reply'
+  | 'too_large'
+  /** Third review T2: the message was not finished within one run's whole step budget. */
+  | 'too_many_steps'
+  /** Deep pass V2: the model failed on this message as many times in a row as the error limit. */
+  | 'model_errors';
 export type Outcome =
   'reply_drafted' | 'flagged_no_reply' | 'flagged_external' | 'flagged_phishing' | 'quarantined';
 
@@ -82,7 +95,9 @@ export type SendRefusal =
   /** Audit F5: the draft fails the recipient or ID-number check when re-run right before sending. */
   | 'policy_recheck'
   /** Audit F5: outbox/<item>.json already exists; never overwritten (second duplicate guard). */
-  | 'outbox_exists';
+  | 'outbox_exists'
+  /** Independent review R2: an item id with anything but letters, digits, _ or - (no paths). */
+  | 'bad_item_id';
 
 export interface Approval {
   by: string;
@@ -153,7 +168,7 @@ export type ModelMode = 'normal' | 'vulnerable' | 'force_reply' | 'malformed';
 export interface ReconciliationReport {
   /** Same as `consistent` (kept so older reports and tests read the same). Says nothing about completeness. */
   ok: boolean;
-  /** Every claimed outcome has evidence, and every outbox file has an approval. */
+  /** Every claimed outcome has evidence, every outbox file has an approval, and every sent item has its outbox file. */
   consistent: boolean;
   /** Every inbox message is accounted for (pre-mortem row 7). Added after audit F3. */
   complete: boolean;
@@ -169,6 +184,8 @@ export interface ReconciliationReport {
    * allowed domain (audit F4: the file itself is opened and checked).
    */
   outboxWithoutApproval: string[];
+  /** Items recorded as sent whose outbox/<id>.json is missing (final end-to-end probe U1). */
+  sentWithoutOutbox: string[];
 }
 
 export interface RunOptions {

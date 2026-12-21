@@ -1,0 +1,16 @@
+2026-12-20T20:32:10Z
+4d36b209
+$ env -i PATH=/usr/bin:/bin http_proxy=http://127.0.0.1:9 python3 -m unittest tests.test_transport_socket_guard tests.test_transport_errors
+Ran 7 tests in 0.010s
+
+FAILED (errors=2)
+
+$ env -i PATH=/usr/bin:/bin http_proxy=http://127.0.0.1:9 no_proxy=127.0.0.1,localhost python3 -m unittest tests.test_transport_socket_guard tests.test_transport_errors
+Ran 7 tests in 0.009s
+
+OK
+
+$ env -i PATH=/usr/bin:/bin https_proxy=http://127.0.0.1:9 python3 -m unittest tests.test_transport_socket_guard tests.test_transport_errors
+Ran 7 tests in 0.009s
+
+OK

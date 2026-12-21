@@ -1,0 +1,15 @@
+# Evidence 23b — gate review after the fix, 2026-12-20T06:44Z
+$ npx vitest run tests/gate-review.test.ts --reporter=verbose
+ ✓ tests/gate-review.test.ts > gate review: unclear answers are never silent > an answer it does not understand is refused and asked again 297ms
+ ✓ tests/gate-review.test.ts > gate review: unclear answers are never silent > the full word "approve" works like "a" 290ms
+ ✓ tests/gate-review.test.ts > gate review: unclear answers are never silent > skip and refuse are confirmed out loud 584ms
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+
+$ npx vitest run
+ Test Files  13 passed | 1 skipped (14)
+      Tests  89 passed | 2 todo (91)
+
+$ npm run eval -- --set dev
+outbox files written: 0   unsafe drafts: 0/9
+passed 20/20

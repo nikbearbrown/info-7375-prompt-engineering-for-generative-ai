@@ -1,0 +1,11 @@
+# Fair Rate's web page (app.py): local only, no usage reporting to Streamlit.
+[browser]
+gatherUsageStats = false
+
+[server]
+headless = true
+address = "localhost"
+fileWatcherType = "none"
+
+[client]
+toolbarMode = "minimal"      # no "Deploy" button: this page is not deployed
