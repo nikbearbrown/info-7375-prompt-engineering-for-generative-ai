@@ -26,3 +26,5 @@ Written 2026-12-17, before any DryRun code. Each failure is predicted before it 
 | P10 | A container is left running after a timeout | container named per attempt; `docker kill` on timeout | code | killed, BLOCKED (TIMEOUT) | if Docker itself hangs, the test that checks this fails |
 | P11 | The verifier shares a bug with compare | separate code; a test plants a snapshot bug | code | ROLLED BACK when they disagree | a bug in both independent routes at once |
 | P12 | The policy misses a dangerous flag | sandbox limits (no network, read-only root, copy only) and compare | code | caught after running, inside the copy | a harm outside the tracked scope (for example CPU use) is not modeled |
+
+Links (added 2026-12-20): [../GATE.md](../GATE.md) section 4 (P1, my prediction), [casebook](../evidence/controlled-failure/casebook.md) (P1 triggered), [audit-note](audit-note.md) section 3 (which failures were seen), [plan](plan.md)

@@ -20,4 +20,4 @@ Narrow: I would use DryRun only on synthetic folders with mandatory human review
 - H10: a wrong change reached the gate as READY, and only a person could have stopped it. A30 catches it now only when the request names the outside path. [audit-note](audit-note.md) section 3
 - With qwen2.5, no run reached the gate in 54 tries. [evidence/19](../evidence/19-ollama-runs-2026-12-18.md)
 - The controlled failure was caught by the compare step and recovered through my review and `apply`, with the independent check passing. [casebook](../evidence/controlled-failure/casebook.md)
-- Everything ran on synthetic folders in a BusyBox container. Nothing was tested on a real folder, on macOS `find`, or by a second person. [evidence](evidence.md), Not checked
+- Everything ran on synthetic folders in a BusyBox container. Nothing was tested on a real folder, on macOS `find`, or by a second person. (Corrected 2026-12-20: Ashwin ran it from a fresh clone that day, [STRANGER-RUN.md](../STRANGER-RUN.md); no second person has approved a READY attempt.) [evidence](evidence.md), Not checked

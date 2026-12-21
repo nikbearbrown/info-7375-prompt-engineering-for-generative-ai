@@ -57,7 +57,9 @@ How:          By hand: I typed approve or refuse at my own terminal for attempts
 
 Not checked:  1. Any real folder. Every workspace was built by DryRun from a synthetic spec.
               2. macOS or GNU find inside DryRun: every command ran in BusyBox.
-              3. Another person approving a READY attempt. Only I approved, and only once. Ashwin's
+              3. Another person approving a READY attempt. Only I approved, and only once. (Corrected
+                 2026-12-20: once in the drill, attempt 72, and once more in the demo recording, in a
+                 fresh copy that was not saved; README "Recording".) Ashwin's
                  stranger run typed approve only on a BLOCKED attempt, which was refused. His run was
                  AI-assisted and not timed (STRANGER-RUN.md).
               4. Whether I read each screen with care: the record shows the decision, not my attention.
@@ -92,6 +94,6 @@ Signed or withheld: Signed: I stand behind DryRun within its tested limits, but 
 | Labels and cases | drafted all 31 cases and their expected results | answered every case, changed X10 and X12, wrote my reasons for H01 to H10 | the answer key decides what counts as right |
 | Code and tests | wrote all of it, tests first for most changes | read the results, ran the drill, found the `review` bug at my own terminal | a passing test is not the same as a working tool at my terminal |
 | Evaluation | ran every split and wrote the evidence notes | wrote my Expected line before each scored run | a prediction written after the run is not a prediction |
-| Approvals | built the screen and the fingerprint | typed approve or refuse at my terminal | I am responsible for accepting the consequences of a command, so the final approval must be my decision, not Claude’s. |
+| Approvals | built the screen and the fingerprint | typed approve or refuse at my terminal | *mine:* I am responsible for accepting the consequences of a command, so the final approval must be my decision, not Claude’s. |
 | Review findings | a fresh subagent reviewed; Claude Code checked facts and fixed what I judged real | judged all 20 findings | a reviewer of the same kind as the builder can share its blind spots |
-| Decision and sign-off | drafted the sign-off from what ran | chose narrow, and sign or withhold | I am accountable for what is submitted |
+| Decision and sign-off | drafted the sign-off from what ran | chose narrow, and signed (2026-12-20) | I am accountable for what is submitted |

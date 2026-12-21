@@ -12,7 +12,7 @@ Claude Code wrote the code and tests and drafted most documents from my decision
 
 ## Language and toolchain
 
-Tested on macOS 26.5.2 only. Linux and Windows were not tried (the container runs as user 1000, which can fail on a Linux host with a different user id). Toolchain:
+Tested on macOS only: 26.5.2 on my Mac, and 26.6.2 in Ashwin's stranger run (corrected 2026-12-20). Linux and Windows were not tried (the container runs as user 1000, which can fail on a Linux host with a different user id). Toolchain:
 
 - Python 3.13.1, standard library only. Nothing to install with pip.
 - Docker 27.4.0 (Docker Desktop), for the sandbox. Image `alpine@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc` (BusyBox tools).
@@ -25,7 +25,7 @@ The tests need only Python. The sandbox needs Docker. A model is needed only for
 
 ## From a fresh clone
 
-The course repository is large (GitHub reports about 1.5 GB), so these commands download only this project's folder. On 2026-12-19 the same kind of clone took 2 seconds and about 200 MB on my Mac. A plain `git clone` also works but downloads everything.
+The course repository is large (GitHub reports about 1.5 GB), so these commands download only this project's folder. On 2026-12-19 the same kind of clone, of my parent folder, took a few seconds on my Mac (not saved as evidence). A plain `git clone` also works but downloads everything.
 
 ```bash
 git clone --filter=blob:none --sparse https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai.git
@@ -131,6 +131,7 @@ The runs below were on 2026-12-17 and 2026-12-18, on synthetic folders; the test
 - Dev and held-out with `qwen2.5:3b`: no run reached the gate in 54 (18 cases; at temperature 0 the 3 runs of a case were nearly always the same).
 - How to read "right": when a case has a contract, READY can only mean the change matched it, so these counts say whether the model's change matched the answer key. In normal use there is no contract. Every live Claude attempt with no contract reached the gate: D08 (6), H09 (3), H10 (3) and hook attempt 7.
 - Failure split (13 planted cases): 13 of 13 as labelled.
+- The final project commit (`70b07fb1`) from a clean unzip, on 2026-12-20: README steps 1, 2, 3 without `review`, 4 and 6 gave the same results as above ([evidence/39](evidence/39-clean-extract-final-commit.txt)).
 - The controlled failure X02, triggered on purpose and recovered through my own review at the terminal: [casebook](evidence/controlled-failure/casebook.md).
 - One live Claude Code session with the DryRun hook (L4): [evidence/05](evidence/05-hook-live-check.md). In it, Claude Code used `-mtime +7` and skipped the 7.5-day file, the failure this project is about, and DryRun marked it READY because the hook sends no prediction and there was no contract (attempt 7, found by review 3).
 
@@ -177,10 +178,11 @@ The grading lines:
 | Rubric line | Where to look |
 |---|---|
 | Working agentic system (40) | the table above; the steps under "From a fresh clone"; 203 tests ([evidence/38](evidence/38-tests-after-stranger-run-fixes.txt)) |
-| Evaluation (30) | [cases/](cases/SCORING.md): dev D01 to D08, held-out H01 to H10, failure X01 to X12 and X11b; results in [packet/evidence.md](packet/evidence.md) section 2; limits in [cases/SCORING.md](cases/SCORING.md) section 5 |
+| Evaluation (30) | [cases/](cases/): dev D01 to D08, held-out H01 to H10, failure X01 to X12 and X11b; results in [packet/evidence.md](packet/evidence.md) section 2; limits in [cases/SCORING.md](cases/SCORING.md) section 5 |
 | Control (30) | [packet/gates.md](packet/gates.md), [packet/data-boundary.md](packet/data-boundary.md), [packet/action-surface-map.md](packet/action-surface-map.md) (and what it can never do), ownership in [packet/brief.md](packet/brief.md) |
 | Controlled failure and audit (20) | predicted in [packet/pre-mortem.md](packet/pre-mortem.md) and [GATE.md](GATE.md) section 4; run in [evidence/controlled-failure/casebook.md](evidence/controlled-failure/casebook.md); audit and Gap Account in [packet/audit-note.md](packet/audit-note.md) |
-| Packet integrity and decision (15) | the ten documents in [packet/](packet/plan.md), checked by `scripts/check_packet.py`; [SIGNOFF.md](SIGNOFF.md); the decision in [packet/transfer-reflection.md](packet/transfer-reflection.md) |
+| Packet integrity and decision (15) | the ten documents in [packet/](packet/), checked by `scripts/check_packet.py`; [SIGNOFF.md](SIGNOFF.md); the decision in [packet/transfer-reflection.md](packet/transfer-reflection.md) |
+| The three devices | the gate: [GATE.md](GATE.md) (my answers, before any code) and the tests Claude Code wrote from it, saved failing before the code ([evidence/00](evidence/00-tests-before-implementation.txt)); the sign-off: [SIGNOFF.md](SIGNOFF.md); the driver's seat: [SIGNOFF.md](SIGNOFF.md), "Driver's seat" |
 | Demo and stranger run (15) | "Recording" below; [STRANGER-RUN.md](STRANGER-RUN.md): Ashwin's run from a fresh clone on 2026-12-20, and what changed (A37) |
 
 ## Recording
@@ -199,10 +201,10 @@ Edited after recording: three freeze-frame pauses so the narration fits, the voi
 |---|---|
 | [GATE.md](GATE.md) | my gate: the contract and my answers, written before any code |
 | [PLAN.md](PLAN.md) | the plan and every amendment, A1 to A37 |
-| [review/](review/responses.md) | two reviews of the plan before any code, then three of the whole project (a fresh Claude Code subagent, and ChatGPT twice), each saved as returned |
-| [packet/](packet/plan.md) | the ten packet documents: [brief](packet/brief.md), [data-boundary](packet/data-boundary.md), [action-surface-map](packet/action-surface-map.md), [plan](packet/plan.md), [gates](packet/gates.md), [pre-mortem](packet/pre-mortem.md), [evidence](packet/evidence.md), [artifact](packet/artifact.md), [audit-note](packet/audit-note.md), [transfer-reflection](packet/transfer-reflection.md) |
-| [cases/](cases/SCORING.md) | the dev, held-out and failure cases, the scoring rules and my label review |
-| [evidence/](packet/evidence.md) | every saved run, numbered in the order it happened |
+| [review/](review/) | two reviews of the plan before any code, then three of the whole project (a fresh Claude Code subagent, and ChatGPT twice), each saved as returned |
+| [packet/](packet/) | the ten packet documents: [brief](packet/brief.md), [data-boundary](packet/data-boundary.md), [action-surface-map](packet/action-surface-map.md), [plan](packet/plan.md), [gates](packet/gates.md), [pre-mortem](packet/pre-mortem.md), [evidence](packet/evidence.md), [artifact](packet/artifact.md), [audit-note](packet/audit-note.md), [transfer-reflection](packet/transfer-reflection.md) |
+| [cases/](cases/) | the dev, held-out and failure cases, the scoring rules and my label review |
+| [evidence/](evidence/) | every saved run, numbered in the order it happened |
 | [SIGNOFF.md](SIGNOFF.md) | the sign-off (what I checked, did not check and do not claim) and the driver's seat |
 | [FRICTIONAL.md](FRICTIONAL.md) | my log |
 | [STRANGER-RUN.md](STRANGER-RUN.md) | Ashwin's run from a fresh clone, his report, and what changed because of it |

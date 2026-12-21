@@ -1,6 +1,6 @@
 # Background evidence from the October pitch
 
-Copied unchanged on 2026-12-17 from my pitch folder (`Prompt eng/final-project-pitch/evidence/`, also posted with the pitch).
+Copied unchanged on 2026-12-17 from my pitch folder (`Prompt eng/final-project-pitch/evidence/`, also posted with the pitch). On GitHub the pitch copies are at [../../../final-project-film/evidence/](../../../final-project-film/evidence/) (path added 2026-12-20).
 
 - `claude-reply-2026-10-11.png`: a real claude.ai reply, 2026-10-11. Asked for one command to delete .log files older than 7 days in `logs`, Claude gave `find logs -type f -name "*.log" -mtime +7 -delete` and advised previewing without `-delete`.
 - `mtime-test.md`: the preview tested on my Mac (2026-10-11 by Claude Code, re-run by me 2026-10-13): the 7.5-day-old file was not matched.

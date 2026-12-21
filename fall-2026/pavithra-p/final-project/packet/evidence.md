@@ -107,5 +107,5 @@ Full casebook: [evidence/controlled-failure/casebook.md](../evidence/controlled-
 - Any real folder. Every workspace is synthetic and built by DryRun.
 - macOS `find` or GNU `find`. Every command ran in BusyBox; a command can behave differently elsewhere.
 - Any Claude model other than `claude-opus-5-5`, or any local model other than `qwen2.5:3b`.
-- Whether a person reviewing at the gate would notice a wrong change like H10. Only I reviewed, and only for the drill.
+- Whether a person reviewing at the gate would notice a wrong change like H10. Only I reviewed, and only for the drill. (Corrected 2026-12-20: and once more in the demo recording, in a fresh copy that was not saved; README "Recording".)
 - Repeatability beyond 3 runs per case.
