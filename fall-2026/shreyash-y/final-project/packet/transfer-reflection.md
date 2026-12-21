@@ -109,6 +109,10 @@ The four options are compared on the same criteria:
 
 ### The decision
 
+**Final decision, for real-world use: STOP**, with controlled testing on fake data only: his words of 20:38 EST, kept at 21:49 EST, quoted below under "Final decision". **Previous decision: Narrow**, his words of 17:23 EST, kept unchanged below as the record of how it changed. Labels added by Claude Code at his request ([../inputs/v15-request-2026-12-20.md](../inputs/v15-request-2026-12-20.md), item 4).
+
+#### Previous decision: Narrow (17:23 EST)
+
 *His words, 2026-12-20, unchanged.*
 
 > Decision: Narrow.
@@ -119,6 +123,8 @@ The four options are compared on the same criteria:
 
 *Claude Code's note:* his signature is in the audit note's [sign-off](audit-note.md#sign-off): "Shreyash Yadav — December 20, 2026, for limited use in a controlled environment only."
 
+#### Final decision: STOP for real-world use (20:38 EST, kept at 21:49 EST)
+
 *Claude Code's note:* **he changed the decision the same evening, at 20:38 EST, and sent it again, reworded, at 20:44 EST,** after the stranger run and v1.3, when Claude Code pointed out that his stop condition, "sensitive data could escape", is met by K1, L1, L2 and L10 ([../inputs/v13-signoff-2026-12-20.md](../inputs/v13-signoff-2026-12-20.md)). His later words, unchanged:
 
 > 5. Narrow or stop: I would change my decision to STOP for real-world use. My original stop condition was that sensitive data could escape, and K1, L1, L2 and L10 show that this is still possible. I would only allow controlled testing with fake data.
@@ -127,7 +133,7 @@ The four options are compared on the same criteria:
 
 > My decision remains STOP for real-world use and allow controlled testing with fake data only.
 
-*Claude Code's note:* at 22:52 EST he chose to fix one of the four limits, L13, as v1.4 ("Fix it now (v1.4)", [../inputs/v14-decision-2026-12-20.md](../inputs/v14-decision-2026-12-20.md)). His decision above is unchanged, and he has not signed v1.4.
+*Claude Code's note:* at 22:52 EST he chose to fix one of the four limits, L13, as v1.4 ("Fix it now (v1.4)", [../inputs/v14-decision-2026-12-20.md](../inputs/v14-decision-2026-12-20.md)). His decision above is unchanged, and he has not signed v1.4. At 23:17 EST he asked for v1.5 (every overwrite asks; a deferral ends the firewall's session) and for these labels; his final decision stays STOP for real-world use.
 
 ## Transfer
 

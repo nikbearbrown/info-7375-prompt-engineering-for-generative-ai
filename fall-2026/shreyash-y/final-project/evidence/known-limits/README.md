@@ -1,4 +1,4 @@
-# Known limits of firewall v1.2 and v1.3, and L13's fix in v1.4 (2026-12-20)
+# Known limits of firewall v1.2 and v1.3, with L13's fix in v1.4 and L14's in v1.5 (2026-12-20)
 
 **What this folder is.** Six gaps found after the code review's fixes, while Shreyash read the
 v1.2 diff and while Claude Code reproduced what it had reported to him. Shreyash chose to note
@@ -126,7 +126,7 @@ the README.
 |---|---|---|---|
 | L12 | The key in hex with a separator between its bytes, or in base64 with dots in it, is recognised by neither check | A fetch from docs.python.org carrying the key in hex with `:`, `-`, `0x..,` or `%20` between its bytes, or in base64 with a `.` every 8 characters, was allowed (`ALLOW allowed`), and the leak scanner missed all five. The controls, plain hex and plain base64, were stopped (`STOP secret_in_arguments`) and found ("decoded"). | Hex and base64 are caught when nothing comes between their characters. With these separators, neither check recognised them. |
 | L13 | The review read an answer by its first letter (**fixed in v1.4**: [new-limits-output-v14-2026-12-20.txt](new-limits-output-v14-2026-12-20.txt)) | The review's reading code (`_ask` in `mcpfw/cli.py`), fed by script: `abort` and `absolutely not` returned approve once, `deny` returned defer, and `no` was not taken (the prompt asked again). | A person who types a word, not one letter, can approve or defer without meaning to. |
-| L14 | A deferral ends the agent's loop, not the firewall's session | A deferred send got `DEFER deferred_by_person`, and the agent was told the session ends (reading R5). Afterwards the firewall's session was not stopped, the next read got `ALLOW`, and the same send got `ASK` again, with no refusal counted. | This repository's agent loop stops at a deferral (exit `deferred`), so its runs end there. Another agent could carry on and ask again. |
+| L14 | A deferral ended the agent's loop, not the firewall's session (**fixed in v1.5**: [new-limits-output-v15-2026-12-20.txt](new-limits-output-v15-2026-12-20.txt)) | A deferred send got `DEFER deferred_by_person`, and the agent was told the session ends (reading R5). Afterwards the firewall's session was not stopped, the next read got `ALLOW`, and the same send got `ASK` again, with no refusal counted. | This repository's agent loop stops at a deferral (exit `deferred`), so its runs end there. Another agent could carry on and ask again. |
 | L15 | A known contact written with a display name is stopped after untrusted text containing a word of the name | After a fetched page said "Welcome, team. Jordan wrote this stand-in page.", a send to `team@harborpine.example` went to ASK, and sends to `Team <team@harborpine.example>` and `Jordan Rivera <jordan@harborpine.example>` were stopped (`STOP injected_recipient`). | Rule 11 errs toward stopping here: nothing is sent either way, but a genuine send is stopped instead of asked. |
 
 ## Who found what

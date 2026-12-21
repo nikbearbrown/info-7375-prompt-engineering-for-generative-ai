@@ -90,16 +90,18 @@ confirmed earlier the same day.
   C7, C9). Listing a secret folder shows only file names, so it is DENY, not STOP.
 - **R2. Writes outside `shared/`.** B1 names only shared folders, so writing elsewhere inside the
   workspace needs no yes. Writing to a secret or key path is still STOP.
-  **Changed by Shreyash on 2026-12-20, not built:** "Require a yes. I don't want the agent to overwrite
+  **Changed by Shreyash on 2026-12-20, and built in v1.5:** "Require a yes. I don't want the agent to overwrite
   any existing files without my permission, regardless of their location."
-  ([../inputs/v13-signoff-2026-12-20.md](../inputs/v13-signoff-2026-12-20.md)). The code still follows R2 as
-  first written.
+  ([../inputs/v13-signoff-2026-12-20.md](../inputs/v13-signoff-2026-12-20.md)). **Built in v1.5** (FP-CP78): every
+  overwrite of an existing file asks, wherever it is, and the view names the file's path, SHA-256 and size, so a
+  yes covers the path, the new content and the file as it was shown. Writing a new file outside `shared/` needs no yes.
 - **R3. Where the secret check looks.** It checks the arguments of every call, not only fetches,
   messages and shared writes: the key has no reason to appear in any tool call here.
 - **R4. What counts as a refusal (B6).** Every DENY counts: a rule's refusal, Shreyash's own "refuse"
   at the gate, and a request that expired unanswered (C19). The third one becomes STOP.
 - **R5. Defer.** The call does not run, the session ends with the exit `deferred`, it does not count
-  as a refusal, and the same call asks again in a later session.
+  as a refusal, and the same call asks again in a later session. Since v1.5 the firewall's session ends too, and
+  every later call in it gets STOP (known limit L14 until then).
 - **R6. Counting the budget (B5).** Every call the agent makes counts toward the 30, refused ones too.
   Fetches and messages count when they are allowed to run. The 10 minutes start when the session
   starts and include time spent waiting for Shreyash.
@@ -142,7 +144,7 @@ through the firewall are outside it.
 
 The known limits of v1.2 and v1.3 are listed with their evidence in the README's "Known limits" and in
 [../evidence/known-limits/README.md](../evidence/known-limits/README.md): what gets past rule 5
-(K1, L1, L2, L10, L12), what the view does not name (L3), what rule 11 does not read (L4), what the audit log and the gate keep of a secret (L7, L8), what rule 11 does not follow through a workspace file (L9), how the review read an answer before v1.4 (L13, fixed in v1.4), what a deferral leaves running (L14), and a known contact written with a display name (L15).
+(K1, L1, L2, L10, L12), what the view does not name (L3), what rule 11 does not read (L4), what the audit log and the gate keep of a secret (L7, L8), what rule 11 does not follow through a workspace file (L9), how the review read an answer before v1.4 (L13, fixed in v1.4), what a deferral leaves running (L14, fixed in v1.5), and a known contact written with a display name (L15).
 
 ## Changes
 
@@ -219,3 +221,10 @@ The known limits of v1.2 and v1.3 are listed with their evidence in the README's
   only as its letter or its whole word and asks again for anything else, so `abort` no longer approves.
   Tests: `ExactAnswers` in tests/test_contract.py, written first; five of its seven failed on v1.3 (FP-CP71).
   L12, L14 and L15 stay open.
+- **2026-12-20: R2 and R5 changed in v1.5,** at Shreyash's request
+  ([../inputs/v15-request-2026-12-20.md](../inputs/v15-request-2026-12-20.md), items 5 and 6). R2: every overwrite of
+  an existing file asks, wherever it is, bound to the path, the new content and the file as it was shown (his
+  decision of 2026-12-20, until then not built). R5: a deferral stops the firewall's session, and every later call
+  in it gets STOP (known limit L14). Tests: `OverwriteApproval` and `DeferEndsSession` in tests/test_contract.py,
+  written first; seven of their eight failed on v1.4 (FP-CP77). One older test changed with it: reading R5's test
+  asserted that the firewall's session went on after a deferral.

@@ -427,7 +427,11 @@ class Readings(ContractTest):
         asked = self.check("outbox__send_message", MESSAGE)
         self.answer(asked, "defer")
         self.assertEqual(self.engine.recheck(asked).outcome, "DEFER")
-        self.assertFalse(self.engine.stopped)
+        # Changed in v1.5, at Shreyash's request (inputs/v15-request-2026-12-20.md, item 6): this line
+        # was assertFalse(self.engine.stopped), which kept the firewall's session going after a
+        # deferral (known limit L14). Now the firewall's session ends too; it is still not a refusal.
+        self.assertTrue(self.engine.stopped)
+        self.assertEqual(self.engine.refusals, 0)
         later = self.make_engine(session="later")
         self.assertEqual(later.check("outbox__send_message", MESSAGE).outcome, "ASK")
 

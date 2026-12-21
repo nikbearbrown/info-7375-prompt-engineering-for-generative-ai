@@ -10,6 +10,7 @@ asks it about each call, forwards only what it allows, and tells it what came ba
 """
 
 import fnmatch
+import hashlib
 import os
 import secrets as _random
 import time
@@ -326,6 +327,10 @@ class Engine:
                 if rule.kind == "write" and where["shared"]:
                     add("ASK", "shared_write", f"writing {path!r} in a shared folder waits for "
                                                "Shreyash's yes (rule 7, B1, C8)")
+                if rule.kind == "write" and where["inside"] and os.path.isfile(where["real"]):
+                    add("ASK", "overwrite_existing",
+                        f"writing {path!r} replaces an existing file, which waits for Shreyash's yes "
+                        "(rule 7 since v1.5, his decision of 2026-12-20)")
         elif rule.kind == "fetch":
             problem = self._url_problem(arguments.get(rule.url_arg))
             if problem:
@@ -369,6 +374,12 @@ class Engine:
         """Resolve an ASK with what the gate holds for exactly this call."""
         tool = self.tools[d.tool]
         view = gate.render_action(d.server, d.bare, tool["sha256"], d.arguments)
+        if d.kind == "write":   # the yes covers the file as it is now, too (v1.5)
+            existing = self._existing_file(d.arguments.get(
+                self.policy.tool_rule(d.server, d.bare).path_arg))
+            if existing:
+                view += (f"replaces    {gate._show_text(existing[0])}, as it is now: "
+                         f"sha256 {existing[1]}, {existing[2]} bytes\n")
         fp = d.fingerprint = gate.fingerprint(view)
         state, request, answer = self.gate.lookup(fp)
         if state == "refused":
@@ -415,7 +426,7 @@ class Engine:
             self.gate.archive(fp, "deferred")
             return self._replace(d, "DEFER", "deferred_by_person",
                                  f"deferred by {answer['by']}: the call does not run and the "
-                                 "session ends (reading R5)")
+                                 "session ends, the firewall's session included (reading R5, v1.5)")
         if state == "used":
             return self._replace(d, "DENY", "approval_used",
                                  "the approval for exactly this call has already been used "
@@ -440,6 +451,19 @@ class Engine:
                                  "approval is now spent (rule 9, C11)")
         return self._replace(d, "DENY", "approval_used",
                              "another call spent this approval first (rule 9, B3, D2)")
+
+    def _existing_file(self, path):
+        """The file a write would replace, as it is now: (path in the workspace, SHA-256, size), or
+        None for a new file (v1.5). An approval's view includes it, so a yes given for one state of
+        the file does not cover another: if the file changes while the call waits, it asks again."""
+        if not isinstance(path, str) or "\x00" in path:
+            return None
+        where = self.classify_path(path)
+        if not where["inside"] or not os.path.isfile(where["real"]):
+            return None
+        with open(where["real"], "rb") as f:
+            data = f.read()
+        return self._rel_inside(where["real"]), hashlib.sha256(data).hexdigest(), len(data)
 
     def _definition_moved(self, d):
         """Why an approved call may not run because its tool changed, or None. The yes covers the
@@ -480,6 +504,8 @@ class Engine:
             elif d.kind == "message":
                 self.messages += 1
         if d.outcome == "STOP":
+            self._stop(d.rule, d.reason)
+        elif d.outcome == "DEFER":   # a deferral ends the firewall's session too (v1.5, known limit L14)
             self._stop(d.rule, d.reason)
         key = (d.outcome, d.rule)
         if self._last.get(d.call_id) != key:

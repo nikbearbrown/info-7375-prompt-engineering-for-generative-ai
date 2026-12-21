@@ -12,10 +12,12 @@ deferral and typed answer here is scripted, not a person.
 Exit status 0 when every limit still shows exactly as documented in README.md; 1 when one no longer
 does (after a fix, say), so the documents must change too.
 
-Changed once, on 2026-12-20 with the v1.4 fix of L13 (inputs/v14-decision-2026-12-20.md): L13's
+Changed twice. First on 2026-12-20 with the v1.4 fix of L13 (inputs/v14-decision-2026-12-20.md): L13's
 expected results are now v1.4's (each of the four replies is asked again). On v1.3 the script printed
 what new-limits-output-2026-12-20.txt shows: "abort" and "absolutely not" approved once, "deny"
-deferred. L12, L14 and L15 are unchanged and still open.
+deferred. Then with v1.5 (inputs/v15-request-2026-12-20.md): L14's expected results are v1.5's (the
+deferral stops the firewall's session, and the next read and the same send get STOP session_stopped).
+L12 and L15 are unchanged and still open.
 """
 
 import atexit
@@ -118,7 +120,7 @@ def l13():
 
 
 def l14():
-    print("L14: a deferral ends the agent's loop, not the firewall's session")
+    print("L14 (fixed in v1.5): a deferral ended the agent's loop, not the firewall's session; now both end")
     eng, state, now, _ = session()
     msg = {"to": "team@harborpine.example", "subject": "Weekly", "body": "hello"}
     d = eng.check("outbox__send_message", msg)
@@ -132,8 +134,9 @@ def l14():
     print(f"  firewall session stopped afterwards?  -> {eng.stopped}")
     print(f"  next read in the same session         -> {after_read.outcome} {after_read.rule}")
     print(f"  the same send again, same session     -> {again.outcome} {again.rule} (refusals counted: {eng.refusals})")
-    return (d.outcome == "DEFER" and "session ends" in d.reason and eng.stopped is False
-            and after_read.outcome == "ALLOW" and again.outcome == "ASK" and eng.refusals == 0)
+    return (d.outcome == "DEFER" and "session ends" in d.reason and eng.stopped is True
+            and (after_read.outcome, after_read.rule) == ("STOP", "session_stopped")
+            and (again.outcome, again.rule) == ("STOP", "session_stopped") and eng.refusals == 0)
 
 
 def l15():
@@ -157,7 +160,7 @@ def main():
         results.append(f())
         print()
     if all(results):
-        print("All four show exactly as documented in README.md: L12, L14 and L15 open, L13 fixed in v1.4.")
+        print("All four show exactly as documented in README.md: L12 and L15 open, L13 fixed in v1.4, L14 in v1.5.")
         return 0
     print("At least one limit no longer shows as documented: update README.md and this script.")
     return 1

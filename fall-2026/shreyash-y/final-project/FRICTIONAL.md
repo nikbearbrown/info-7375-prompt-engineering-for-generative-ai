@@ -33,3 +33,11 @@ Pointer (added by Claude Code at his request, 2026-12-20): [inputs/v13-signoff-2
 ## Entry 6 — December 20, 2026
 
 I initially chose to narrow the firewall's use, but I changed my decision to STOP after reviewing the remaining security gaps. Passing 146 tests does not mean the firewall is secure, especially when sensitive data can still escape. I would rather document these limitations honestly than rush fixes without enough time to test them properly. What remains unresolved is how to address these gaps and independently verify the fixes before approving real-world use.
+
+Pointer (added by Claude Code at his request, 2026-12-20): his STOP decision, [packet/transfer-reflection.md, The decision](packet/transfer-reflection.md#the-decision) and [inputs/v13-signoff-2026-12-20.md](inputs/v13-signoff-2026-12-20.md), item 5; his v1.3 sign-off, [packet/audit-note.md, Sign-off](packet/audit-note.md#sign-off); the security gaps, [README.md, Known limits](README.md#known-limits) and [evidence/known-limits/README.md](evidence/known-limits/README.md) (FP-CP66).
+
+## Entry 7 — December 20, 2026
+
+I initially decided not to rush any fixes because I did not want to introduce new problems before submission. However, I changed my mind when I realized that typing “abort” could actually approve an action. This defeated the purpose of having a human approval gate. I rejected Claude's recommendation to submit the existing version and chose to fix this specific issue in v1.4. My decision to stop real-world use remains unchanged because other security gaps are still unresolved.
+
+Pointer (added by Claude Code at his request, 2026-12-20): FP-CP70, his choice ([inputs/v14-decision-2026-12-20.md](inputs/v14-decision-2026-12-20.md)); FP-CP71, the tests written first; FP-CP72, the fix (v1.4); [packet/evidence.md, E20](packet/evidence.md#e20-firewall-v14-the-exact-answer-fix-fixture-output).
