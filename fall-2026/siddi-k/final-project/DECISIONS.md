@@ -707,3 +707,47 @@ Siddi's FRICTIONAL.md note apply.*
 > Please hold off on pushing until I explicitly approve it after reviewing the final checklist.
 >
 > Before that, I want you to perform one final verification against every assignment requirement and grading criterion. Confirm the exact number of tests passed and skipped, check the privacy boundaries, validate all evidence references, and identify any remaining discrepancies or potential deductions. Include the recording duration and its documented circumstances in the checklist.
+
+## D30 · 2026-12-20, 20:06 ET · the updated sign-off; dates for FRICTIONAL.md; the (Claude) rows and the gate order to confirm; terms of use; final verification
+
+*Provenance: one message from Siddi at 20:06:10 ET on 2026-12-20, all pasted text with no typed words around it.
+It answers Claude's list of what was still open after the final verification (D29). On assistant help, Siddi's
+standing statement (2026-12-17, 20:18:42 ET) and Siddi's FRICTIONAL.md note apply. Item 5 asks for what Claude had
+already committed at 20:04:17 (`6820bcd3`) in answer to Siddi's 20:03:49 "Yes, date it"; the link to §4 is added
+under D30.*
+
+> 1. Update my sign-off
+>
+> Preserve D24 and D29 as historical records and append my updated assessment.
+>
+> I independently ran the test suite in a clean extraction of the project. Of the 218 tests, 216 passed and two were skipped because of the Windows OpenSSH environment. I reviewed your reported results showing that both skipped tests passed using Git's OpenSSH build.
+>
+> I also completed the stranger run with my roommate and reviewed his terminal output.
+>
+> I have not independently reviewed every line of generated code, reproduced every regression test individually, tested every operating system, or established that the agent generalizes beyond the evaluation sample.
+>
+> My operational decision remains NARROW.
+>
+> 2. FRICTIONAL.md
+>
+> Please add the relevant dates to each section using verified timestamps from the prompt logs and commit history. Preserve my original wording and avoid estimating timestamps.
+>
+> 3. Data boundary and control
+>
+> Please show me all the data-boundary rows marked (Claude) and explain where the missing-title/location check sits in the gate's decision order. I'll review and confirm them individually.
+>
+> 4. Job-board terms of use
+>
+> Please review the official terms of use and API documentation applicable to each of the three job boards. Document the sources, relevant restrictions and whether our existing collection methods comply with them. Clearly identify anything you cannot establish.
+>
+> 5. Audit note
+>
+> Correct the stale statement in §2 by making it clear that it describes the project's status at the time of the independent review. Link it to §4, where the subsequent fixes are documented.
+>
+> 6. Recording
+>
+> I've already discussed the recording duration with my instructor. Retain the existing disclosure in D27. I'll independently confirm the Drive link's accessibility.
+>
+> 7. Final verification
+>
+> After these changes, repeat the relevant verification checks and provide an updated checklist against all 250 points, including any remaining limitations you cannot resolve.

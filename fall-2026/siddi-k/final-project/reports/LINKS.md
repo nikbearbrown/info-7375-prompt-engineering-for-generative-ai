@@ -32,6 +32,7 @@ Documents: 19 (packet/action-surface-map.md, packet/artifact.md, packet/audit-no
 | packet/audit-note.md | evidence/audit/reviewer-brief.txt | `../evidence/audit/reviewer-brief.txt` | OK | target contains the expected text |
 | packet/audit-note.md | evidence/audit/reviewer-tool-log.txt | `../evidence/audit/reviewer-tool-log.txt` | OK | target contains the expected text |
 | packet/audit-note.md | evidence/audit/reviewer-findings.md | `../evidence/audit/reviewer-findings.md` | OK | target contains the expected text |
+| packet/audit-note.md | §4 | `audit-note.md#4-how-each-finding-is-addressed-d22-status-at-2026-12-20-0728-et` | OK | target contains the expected text |
 | packet/audit-note.md | Priority 1 | `../evidence/implementation/29-regression-after-priority-1.txt` | OK | target contains the expected text |
 | packet/audit-note.md | Priority 2 | `../evidence/implementation/45-regression-after-priority-2.txt` | OK | target contains the expected text |
 | packet/audit-note.md | evidence 44 | `../evidence/implementation/44-historical-fingerprints-now.txt` | OK | target contains the expected text |
@@ -121,6 +122,7 @@ Documents: 19 (packet/action-surface-map.md, packet/artifact.md, packet/audit-no
 | packet/premortem.md | evidence.md | `evidence.md` | OK | target contains the expected text |
 | packet/transfer-reflection.md | DECISIONS.md D24 | `../DECISIONS.md` | OK | target contains the expected text |
 | packet/transfer-reflection.md | DECISIONS.md D29 | `../DECISIONS.md` | OK | target contains the expected text |
+| packet/transfer-reflection.md | DECISIONS.md D30 | `../DECISIONS.md` | OK | target contains the expected text |
 | packet/transfer-reflection.md | SOURCES.md | `../SOURCES.md` | OK | target contains the expected text |
 | packet/transfer-reflection.md | README.md | `../README.md` | OK | target contains the expected text |
 | packet/transfer-reflection.md | gates.md | `gates.md` | OK | target contains the expected text |
@@ -185,4 +187,4 @@ Documents: 19 (packet/action-surface-map.md, packet/artifact.md, packet/audit-no
 | eval/README.md | DECISIONS.md | `../DECISIONS.md` | EXISTS | target exists |
 | evidence/controlled-failure/README.md | CONTROLLED-FAILURE.md | `../../CONTROLLED-FAILURE.md` | EXISTS | target exists |
 
-Totals: EXISTS 13, EXTERNAL 1, OK 164
+Totals: EXISTS 13, EXTERNAL 1, OK 166

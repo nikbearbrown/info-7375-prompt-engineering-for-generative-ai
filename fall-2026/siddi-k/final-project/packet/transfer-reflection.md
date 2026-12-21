@@ -34,6 +34,16 @@ only these headings and links.*
 >
 > My decision regarding the system remains NARROW. I'm comfortable using it as a supervised decision-support tool, with human approval required before release.
 
+**Siddi's updated assessment** ([DECISIONS.md D30](../DECISIONS.md "expects: ## D30 · 2026-12-20, 20:06 ET"), 2026-12-20 20:06 ET, verbatim), appended at Siddi's request. The D24 and D29 records above stay as written:
+
+> I independently ran the test suite in a clean extraction of the project. Of the 218 tests, 216 passed and two were skipped because of the Windows OpenSSH environment. I reviewed your reported results showing that both skipped tests passed using Git's OpenSSH build.
+>
+> I also completed the stranger run with my roommate and reviewed his terminal output.
+>
+> I have not independently reviewed every line of generated code, reproduced every regression test individually, tested every operating system, or established that the agent generalizes beyond the evaluation sample.
+>
+> My operational decision remains NARROW.
+
 ## The driver's seat (item 5)
 
 > I delegated implementation, test generation, evidence collection and repetitive verification to you. I retained responsibility for defining the requirements, reviewing evaluation labels, approving or refusing proposals, judging audit findings and deciding which risks were acceptable.
