@@ -1,6 +1,7 @@
 # Demo recording
 *Facts by Claude Code, from the recording and the saved records.*
 
+- **Link:** https://youtu.be/IrPAa-CcFCk (the SHA-256 is of the original MP4 in the Canvas zip; YouTube re-encodes)
 - **File:** `Gaikar_Anisha_INFO7375_FinalProject_Demo.mp4` · **Length:** 4:50 · **SHA-256:** `e6ebdf54b9679b4910b8861f6b5f59f606fb9b217a99f62f32b8aec8ee7b03bd`
 - **Recorded:** 2026-12-21, take 2, started 08:08 IST (screen, microphone off). Narration: [NARRATION.md](NARRATION.md), my words, synthetic voice (cough), notice on screen 0:00–0:10.
 

@@ -114,7 +114,7 @@ python3 tools/final_trigger.py                               # my controlled fai
 
 ## Demo recording
 - **File:** `Gaikar_Anisha_INFO7375_FinalProject_Demo.mp4` (4:50, 1686×1400, H.264/AAC), in the Canvas zip, not in GitHub.
-- **Link:** *(to be added after upload)*
+- **Link:** https://youtu.be/IrPAa-CcFCk (YouTube; YouTube re-encodes uploads, so the SHA-256 below is of the original MP4 in the Canvas zip)
 - **SHA-256:** `e6ebdf54b9679b4910b8861f6b5f59f606fb9b217a99f62f32b8aec8ee7b03bd`
 - **What it shows:** the loop's STOP exits and budget, the permission policy, then **live** (2026-12-21, 08:10–08:12 IST): my approval by typed fingerprint (08:10:15) → the controlled failure caught and my approval revoked → the gate refusing the revoked approval → my fresh approval (08:11:35) → APPROVE; then the held-out result and my decision. Details: [demo/DEMO.md](demo/DEMO.md).
 - **Narration:** my own words ([demo/NARRATION.md](demo/NARRATION.md)), read by the synthetic macOS voice "Samantha" because I had a cough on recording day; this is stated on screen for the first 10 seconds. The screen was recorded silently and the narration added afterwards with `ffmpeg`.
