@@ -50,7 +50,8 @@ changed after it was filed.
 - **R2-14:** Aditya approved MIT for the original React and TypeScript dashboard code "to the
   extent I have the rights to license it". LICENSE and README were updated; third-party notices
   are unchanged.
-- **The recording** (D12) does not exist yet. No checksum or link is claimed for it.
+- **The recording** (D12) did not exist at the time of the second pass. **Update, later on 2026-12-20:**
+  it now exists, and its filename, Drive link and SHA-256 are in the README (V-20).
 
 ## Found during remediation (not R2 findings)
 

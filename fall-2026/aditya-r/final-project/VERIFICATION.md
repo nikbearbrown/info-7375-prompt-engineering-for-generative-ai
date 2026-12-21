@@ -814,3 +814,40 @@ Claude. Aditya has not reviewed it.
 **Reviewer or automated checker:** automated commands run by Claude.
 
 **What would falsify the claim:** a Drive download whose SHA-256 differs from `e0ef44ca…53f1`, or a bundle whose project tree differs from `d5ebf11c`'s.
+
+---
+
+## V-20 — The demo recording on Drive is the file Aditya recorded, losslessly converted to MP4 (2026-12-20)
+
+**Claim:** `Project demo - DayThread.mp4` in the public Drive folder is byte-identical to the MP4 made from Aditya's recording, and its video and audio streams are identical to his original `.mov`.
+
+**Candidate revision or content identifier:** SHA-256 `bb754f4604abf9a8abc9e69b76b47ea34a15005a5b97482e1d2ce23119910c45`; Drive file id `1h-uLvtNTSN0pv19Cx_lAUYslU7oG-vrD`; source `Project demo - DayThread.mov` (SHA-256 `f2e147be6c3169fed54c47a36cab14f550f474a1026a45ec2851a224b9d080c8`, kept on Aditya's machine).
+
+**Input sources / fixtures:** Aditya's screen recording of 2026-12-20, made on a fresh scratch database (`/tmp/daythread-recording-20261220.sqlite`, not the demonstration database).
+
+**Environment and exact commands:**
+- `ffmpeg -i <mov> -map 0 -c copy -movflags +faststart <mp4>`: a remux, with no re-encoding.
+- `ffmpeg -i <file> -map 0:v -c copy -f md5 -` and the same with `-map 0:a`, on both files.
+- `ffprobe` for the streams and the duration.
+- `uvx gdown <folder> --json` to find the file id; `uvx gdown "https://drive.google.com/uc?id=<id>" -O <scratch>/`; `shasum -a 256`.
+- `curl` on the `/file/d/<id>/view` URL without credentials.
+
+**Acceptance criteria:** identical stream checksums; the Drive copy's SHA-256 equal to the local MP4's; the view link opens without sign-in.
+
+**Expected result:** all met.
+
+**Observed result:**
+- **Streams:** video MD5 `63d12338…7e18` and audio MD5 `eee44da5…614b`, the same in the `.mov` and the `.mp4`; H.264 3456×2234 and AAC in both.
+- **Duration:** 344.5 s, which is **over the brief's 300 s limit** (Aditya chose to submit it as recorded).
+- **Drive copy:** 126,056,152 bytes, SHA-256 `bb754f46…0c45`, a match. The view URL returns HTTP 200.
+- **Content, checked before conversion:** a local transcript (faster-whisper `small.en`, on this machine) and sampled frames. The recording server's audit trail shows every gate event the video narrates, 26 events: `target_not_allowed`, `prop-0003`, `superseded_proposal`, `rcpt-0001` and `already_executed`.
+
+**Checks that failed and subsequent revision:** the length exceeds 5:00, and the held-out D4 and D6 numbers are narrated while the screen shows the development charts. Both were reported to Aditya, who decided to keep the recording.
+
+**Shared assumptions:** Drive keeps the file as uploaded; a re-upload would need this check repeated.
+
+**Remaining limits:** the narration is Aditya's; Claude did not judge its wording. The transcript was used only for this check and is not stored in the repository.
+
+**Reviewer or automated checker:** automated commands run by Claude.
+
+**What would falsify the claim:** a Drive download whose SHA-256 differs from `bb754f46…0c45`.

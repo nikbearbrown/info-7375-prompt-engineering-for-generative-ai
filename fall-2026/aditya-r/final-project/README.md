@@ -20,7 +20,11 @@
   [runs/review/R2-20261220/REMEDIATION.md](runs/review/R2-20261220/REMEDIATION.md).
 - **Not built:** Day 2 retrieval of an exact Day 1 observation, one of Aditya's success criteria,
   and a loop that chooses tools or consults memory. See "What ran and what did not".
-- **Still to come:** the recording, Aditya's sign-off and his ship / narrow / defer / stop decision.
+- **Demo recording (2026-12-20):** narrated by Aditya, length 5:44.5, which is over the brief's
+  5:00 limit (Aditya's decision to submit it as recorded). See "Demo recording" below.
+- **Decision and sign-off (2026-12-20):** Aditya chose **narrow** (transfer reflection 10.4) and signed
+  the academic evidence while withholding approval for real-world deployment (audit note 9.6).
+- **Still to come:** the final Frictional self-audit (R3) and the push.
 
 Everything here is local and synthetic. Nothing is sent anywhere.
 
@@ -57,7 +61,31 @@ invited). Either way works:
   ```
 
   This exact command was run on 2026-12-20 and fetched the three files; the archive's SHA-256 matched.
-- The demonstration recording will be added to the same folder; until it is, it is not there.
+- The demonstration recording is in the same folder (see "Demo recording" below).
+
+## Demo recording
+
+| Field | Value |
+|---|---|
+| File | `Project demo - DayThread.mp4`, in the Drive folder above, not in Git |
+| Link | <https://drive.google.com/file/d/1h-uLvtNTSN0pv19Cx_lAUYslU7oG-vrD/view> (anyone with the link can view) |
+| SHA-256 | `bb754f4604abf9a8abc9e69b76b47ea34a15005a5b97482e1d2ce23119910c45` |
+| Size and length | 126,056,152 bytes; 5:44.5, which is **over the brief's 5:00 limit** |
+| Format | H.264 video, 3456×2234; AAC audio |
+| Provenance | Recorded by Aditya with macOS screen recording on 2026-12-20, narrated in his own voice. It runs on a fresh scratch database, not the demonstration database. The MP4 is a lossless remux of his `.mov`: the video and audio streams are bit-identical |
+| Check | Downloaded back from Drive on 2026-12-20; the SHA-256 matched (VERIFICATION V-20) |
+
+What it shows, in order:
+1. The three cases, the loop trace and the AI analysis.
+2. The controlled failure.
+3. The gate: snapshot, approval, a policy refusal, a revision, the stale approval refused, a fresh
+   approval and one simulated receipt, then a duplicate execution refused.
+4. The audit trail.
+5. The held-out result and its limits.
+6. Aditya's decision.
+
+Known shortcomings (Aditya accepted them on 2026-12-20): the length, and that the held-out D4 and D6
+numbers are narrated while the screen has already scrolled to the development-set charts.
 
 **Steps (macOS or Linux shell):**
 
@@ -407,6 +435,7 @@ Model evaluation view and [packet/evidence.md](packet/evidence.md).
     V-13);
   - a stranger run on a second Mac on 2026-12-19: install and 122 tests by Claude Code, the
     controlled failure and recovery by the tester ([STRANGER-RUN.md](STRANGER-RUN.md)).
+  - Aditya's narrated demo recording on a fresh scratch database (2026-12-20; "Demo recording" above).
 - **Not built:**
   - Day 2 retrieval of an exact Day 1 observation without the client repeating it. This was
     Aditya's own success criterion (brief, worksheet B2). There is no code, test or
