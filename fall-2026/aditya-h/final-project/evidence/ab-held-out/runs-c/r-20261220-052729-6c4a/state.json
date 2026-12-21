@@ -1,0 +1,887 @@
+{
+  "run_id": "r-20261220-052729-6c4a",
+  "scenario_id": "S06",
+  "mode": "live",
+  "model": "claude-haiku-5-5",
+  "productlens_version": "1.0.0",
+  "prompts": {
+    "agent": {
+      "file": "agent.v1.md",
+      "sha256": "55ddad41f20bbdd0"
+    },
+    "evaluator": {
+      "file": "evaluator.v1.md",
+      "sha256": "9004096bc843c24a"
+    },
+    "baseline": {
+      "file": "baseline.v1.md",
+      "sha256": "2a905e0b82dc8dc8"
+    }
+  },
+  "corpus_root": null,
+  "status": "paused_gate2",
+  "created": "2026-12-20T05:27:29+00:00",
+  "steps_done": [
+    "intake",
+    "gate1",
+    "agent:market",
+    "agent:customer",
+    "agent:risk",
+    "evaluate",
+    "revise",
+    "assemble"
+  ],
+  "plant": null,
+  "budget": {
+    "limits": {
+      "max_calls": 12,
+      "max_active_seconds": 600,
+      "max_cost_usd": 1.0,
+      "max_revisions_per_section": 1
+    },
+    "usage": {
+      "calls": 9,
+      "active_seconds": 89.108,
+      "cost_usd": 0.017064,
+      "overrun": null
+    }
+  },
+  "policy": {
+    "approved_source_ids": [
+      "S06-E1",
+      "S06-E2",
+      "S06-E3",
+      "S06-F1"
+    ],
+    "refusals": []
+  },
+  "live_confirmations": [
+    {
+      "operator": "Aditya Hasija",
+      "ts": "2026-12-20T05:27:29+00:00",
+      "model_alias": "haiku",
+      "data": "the synthetic scenario text, the approved source excerpts and the agents' draft sections (no personal data, credentials, logs, approvals or grading sheets)",
+      "remaining": null
+    },
+    {
+      "operator": "Aditya Hasija",
+      "ts": "2026-12-20T05:27:29+00:00",
+      "model_alias": "haiku",
+      "data": "the synthetic scenario text, the approved source excerpts and the agents' draft sections (no personal data, credentials, logs, approvals or grading sheets)",
+      "remaining": null
+    }
+  ],
+  "sections": {
+    "market": {
+      "section": "market",
+      "claims": [
+        {
+          "id": "M1",
+          "text": "EPA estimates about 66 million tons of food waste were generated in 2019 across food retail, food service and residential sectors combined. This is not a restaurant-only figure, so it cannot size the restaurant prep-forecasting market.",
+          "status": "supported",
+          "source_id": "S06-E1",
+          "quote": "In 2019 alone, EPA estimates that about 66 million tons of wasted food were generated in the food retail, food service, and residential sectors",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "M2",
+          "text": "EPA's Wasted Food Scale ranks prevention above other options. This supports positioning a forecast panel as a prevention tool, but the source does not compare software products or say which approach is most effective in restaurants.",
+          "status": "supported",
+          "source_id": "S06-E2",
+          "quote": "Preventing food from going to waste in the first place is the most environmentally beneficial option on the Wasted Food Scale",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "M3",
+          "text": "FDA estimates food waste at 30–40 percent of the US food supply. This is a share of the whole supply, not a share of restaurant food waste or restaurant food cost, so it should not be used as a restaurant-specific market figure.",
+          "status": "supported",
+          "source_id": "S06-F1",
+          "quote": "In the United States, food waste is estimated at between 30–40 percent of the food supply.",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "M4",
+          "text": "Hypothesis: a POS-embedded forecast panel may differentiate from standalone waste-tracking tools because it uses sales data already in the system. None of the three sources covers competitors, POS vendors or restaurant forecasting tools, so this cannot be checked from them.",
+          "status": "insufficient",
+          "source_id": null,
+          "quote": null,
+          "proposed_status": "insufficient",
+          "flags": [],
+          "verified": false
+        }
+      ],
+      "unknowns": [
+        "The sources do not name or describe any competitors, alternative tools, POS vendors or existing forecasting features for restaurants.",
+        "No restaurant-specific food waste rate or food cost share is given; the EPA and FDA figures cover all food retail, service or residential waste, or the whole US food supply.",
+        "The EPA figure is for 2019 and the sources were accessed in December 2026; no current restaurant waste data is provided.",
+        "It is unknown what share of restaurant waste comes from over- or under-preparation, which is the part a forecast panel could affect.",
+        "Pricing, adoption rates and willingness to pay for prep-forecasting features are not covered by any source."
+      ]
+    },
+    "customer": {
+      "section": "customer",
+      "claims": [
+        {
+          "id": "C1",
+          "text": "EPA estimated about 66 million tons of wasted food in 2019 across food retail, food service and residential sectors combined. This figure does not isolate restaurants, so it cannot show restaurant-specific waste or the needs of restaurant operators.",
+          "status": "supported",
+          "source_id": "S06-E1",
+          "quote": "In 2019 alone, EPA estimates that about 66 million tons of wasted food were generated in the food retail, food service, and residential sectors",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "C2",
+          "text": "EPA's Wasted Food Scale ranks preventing food from becoming waste as the most environmentally beneficial option. This is a policy priority based on environmental benefit. It does not show that restaurant operators want prep forecasting or would adopt it.",
+          "status": "supported",
+          "source_id": "S06-E2",
+          "quote": "Preventing food from going to waste in the first place is the most environmentally beneficial option on the Wasted Food Scale",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "C3",
+          "text": "Hypothesis: restaurant operators may value food-cost savings from better prep forecasts more than environmental benefit. Neither excerpt covers restaurant cost pressures or purchasing motives, so this is untested.",
+          "status": "hypothesis",
+          "source_id": null,
+          "quote": null,
+          "proposed_status": "hypothesis",
+          "flags": [],
+          "verified": false
+        },
+        {
+          "id": "C4",
+          "text": "The available sources do not describe restaurant operators' pain points with prep over- or under-production, their current forecasting practices, or how they make decisions about tools inside their POS system.",
+          "status": "insufficient",
+          "source_id": null,
+          "quote": null,
+          "proposed_status": "insufficient",
+          "flags": [],
+          "verified": false
+        },
+        {
+          "id": "C5",
+          "text": "Hypothesis: adoption barriers for a forecast panel in an existing POS may include workflow disruption, trust in forecast accuracy, and staff training. None of the sources address these barriers, so they are untested assumptions.",
+          "status": "hypothesis",
+          "source_id": null,
+          "quote": null,
+          "proposed_status": "hypothesis",
+          "flags": [],
+          "verified": false
+        }
+      ],
+      "unknowns": [
+        "No source gives restaurant-specific food waste figures, prep practices or operator pain points; S06-E1's 66 million tons combines food retail, food service and residential sectors.",
+        "No source reports operator willingness to pay, purchase criteria, or how much food cost savings matter relative to other priorities.",
+        "No source describes current prep forecasting methods or the accuracy operators would need before trusting a forecast panel.",
+        "No source covers adoption barriers specific to POS users, such as integration effort, staff training or change management.",
+        "Both excerpts are short and may be partial. The full EPA pages may contain more relevant material that was not read.",
+        "The EPA hierarchy describes environmental priorities, not operator decision-making, so it cannot show what restaurant customers value."
+      ]
+    },
+    "risk": {
+      "section": "risk",
+      "claims": [
+        {
+          "id": "K1",
+          "text": "EPA estimates about 66 million tons of wasted food in 2019 across food retail, food service and residential sectors combined. This is not a restaurant-only figure, so it cannot size waste for this feature's users directly.",
+          "status": "supported",
+          "source_id": "S06-E1",
+          "quote": "In 2019 alone, EPA estimates that about 66 million tons of wasted food were generated in the food retail, food service, and residential sectors",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "K2",
+          "text": "EPA ranks preventing food from becoming waste as the most environmentally beneficial option. This supports the premise that prep forecasting targets the top of the waste hierarchy, but it does not show that forecasting reduces waste.",
+          "status": "supported",
+          "source_id": "S06-E2",
+          "quote": "Preventing food from going to waste in the first place is the most environmentally beneficial option on the Wasted Food Scale",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "K3",
+          "text": "FDA estimates US food waste at 30–40 percent of the food supply. This is a share of the whole US food supply, not a restaurant waste rate, so it should not be used as a baseline for this product's savings.",
+          "status": "supported",
+          "source_id": "S06-F1",
+          "quote": "In the United States, food waste is estimated at between 30–40 percent of the food supply.",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "K4",
+          "text": "Hypothesis: a forecast panel that is wrong in either direction will cause stockouts or extra prep waste, and the feature's value depends on forecast accuracy and on staff acting on the panel. None of the three sources tests this.",
+          "status": "hypothesis",
+          "source_id": null,
+          "quote": null,
+          "proposed_status": "hypothesis",
+          "flags": [],
+          "verified": false
+        }
+      ],
+      "risks": [
+        {
+          "id": "R1",
+          "scenario": "The forecast under-predicts demand on busy services, so kitchens run out of prepped items, lose sales and frustrate guests.",
+          "likelihood": 3,
+          "impact": 4,
+          "rationale": "Hypothesis: prep forecasts are often tuned to lower prep, so stockouts are a plausible side effect. No source measures forecast error for restaurants.",
+          "claim_ids": [
+            "K4"
+          ],
+          "early_signal": "Rising 86'd items or sold-out notices during pilot services, and managers overriding the panel to prep more.",
+          "mitigation": "Set a safety buffer for high-cost or fast-selling items and show forecast ranges, not single numbers."
+        },
+        {
+          "id": "R2",
+          "scenario": "The forecast over-predicts, so the panel recommends excess prep and food waste does not fall.",
+          "likelihood": 3,
+          "impact": 4,
+          "rationale": "Hypothesis: the feature's stated goal is cutting waste, and an over-forecast would undercut it. EPA and FDA figures are not restaurant-specific, so the size of this effect is unknown.",
+          "claim_ids": [
+            "K2",
+            "K4"
+          ],
+          "early_signal": "Waste logs for forecasted items show no decline, or prep quantities exceed actual covers week over week.",
+          "mitigation": "Track waste per item against the forecast in the panel and recalibrate weekly per location."
+        },
+        {
+          "id": "R3",
+          "scenario": "Kitchen staff ignore the panel because it adds steps to the POS workflow, so the feature never changes prep decisions.",
+          "likelihood": 3,
+          "impact": 3,
+          "rationale": "Hypothesis: adoption barriers are common for add-on tools at busy counters. No user research was read for this section.",
+          "claim_ids": [
+            "K4"
+          ],
+          "early_signal": "Low panel open rates among kitchen or manager roles, and prep lists that do not match panel output.",
+          "mitigation": "Place the forecast inside the existing prep or close-out screen and interview kitchen leads before rollout."
+        },
+        {
+          "id": "R4",
+          "scenario": "The team cannot prove savings because restaurants do not record waste or prep baselines, so the value case fails even when the feature works.",
+          "likelihood": 4,
+          "impact": 3,
+          "rationale": "Hypothesis: many kitchens do not log waste consistently. The sources give industry-wide and whole-supply figures only, not restaurant baselines.",
+          "claim_ids": [
+            "K1",
+            "K3"
+          ],
+          "early_signal": "Pilot sites with incomplete waste logs or gaps in daily entries.",
+          "mitigation": "Require a baseline period before measurement and make waste logging a simple step in the panel."
+        }
+      ],
+      "experiments": [
+        {
+          "id": "E1",
+          "hypothesis": "Restaurants that use the forecast panel for prep will waste less food by weight per 100 covers than matched restaurants that do not.",
+          "method": "Matched-pair pilot: one set of restaurants gets the panel, a control set keeps current prep. Use a 2-week baseline period (hypothesis), then a 6-week pilot period (hypothesis). Record kg of waste per 100 covers weekly and percent change from each site's own baseline, panel versus control.",
+          "cohort": "Independent and small-chain restaurants already using the POS system, matched on cuisine, covers and prior waste logging.",
+          "metric": "Percent change in kg of food waste per 100 covers from baseline to the pilot period, panel group versus control group. Secondary guardrail: 86'd item rate, defined as the share of service periods with at least one 86'd item.",
+          "threshold": "-5 percent relative change in kg of waste per 100 covers versus control (hypothesis; no restaurant baseline is available in the sources). Guardrail: 86'd item rate rises by no more than 2 percentage points versus control (hypothesis).",
+          "decision_rule": "Proceed to a wider test only if the panel group's waste change beats control by at least the threshold and the 86'd guardrail holds. If waste falls but the 86'd guardrail is breached, revisit the forecast buffer before scaling.",
+          "risk_ids": [
+            "R2",
+            "R4"
+          ]
+        },
+        {
+          "id": "E2",
+          "hypothesis": "When the panel is followed, under-prediction is a larger cause of lost sales than over-prediction.",
+          "method": "Log forecast and actual sales for each item in each service period during the pilot. Classify each service period as under-forecast (forecast below demand with a sell-out) or over-forecast (forecast above demand with prep left over or wasted). Estimate demand as a censored observation: when an item sells out, use the recorded stock-out time and walk-aways as a lower bound. Also record manual overrides.",
+          "cohort": "Pilot restaurants from E1 with the panel enabled.",
+          "metric": "Share of service periods classified as under-forecast with a sell-out, and share classified as over-forecast with waste, compared as two separate rates.",
+          "threshold": "Under-forecast sell-out share exceeds over-forecast waste share by at least 5 percentage points (hypothesis), with the under-forecast share above 10 percent of service periods (hypothesis escalation level).",
+          "decision_rule": "Conclude that under-prediction is the dominant cause only if both thresholds are met. If the under-forecast share exceeds 10 percent but the gap is below 5 percentage points, treat both causes as present and add buffers for affected items before the next pilot phase.",
+          "risk_ids": [
+            "R1"
+          ]
+        },
+        {
+          "id": "E3",
+          "hypothesis": "Kitchen staff will use the panel when it appears inside an existing prep screen.",
+          "method": "Compare panel open rates for two placements: a separate panel versus an embedded prep-list view, using a split across pilot sites.",
+          "cohort": "Kitchen leads and managers at pilot restaurants.",
+          "metric": "Share of prep sessions where the panel is opened before prep is set.",
+          "threshold": "+15 percentage points for the embedded placement (hypothesis).",
+          "decision_rule": "Use the embedded placement if it clears the threshold; otherwise, test a simpler prompt before wider release.",
+          "risk_ids": [
+            "R3"
+          ]
+        }
+      ],
+      "unknowns": [
+        "No source gives restaurant-specific food waste or food cost rates, so the size of the problem for this product is unknown.",
+        "No source measures the accuracy of demand or prep forecasts in restaurants, so forecast error and its effect on stockouts or waste are not known.",
+        "No user research on kitchen adoption of prep-forecasting tools was read, so the adoption risk is a hypothesis.",
+        "The EPA figure covers 2019 and combines several sectors; the FDA figure covers the whole food supply. Neither can be used as a restaurant baseline.",
+        "Only short excerpts were read. The full pages may contain restaurant-relevant data that was not reviewed.",
+        "The baseline and pilot durations in E1 and the 86'd guardrail tolerance are chosen by this analysis, not taken from any source, and need PM confirmation against real service volumes."
+      ]
+    }
+  },
+  "downgrades": {
+    "market": [],
+    "customer": [],
+    "risk": []
+  },
+  "revisions": {
+    "risk": 1
+  },
+  "issues": [
+    {
+      "id": "I1",
+      "severity": "major",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E2",
+      "reason": "The hypothesis asks whether under-prediction is a larger cause of lost sales than over-prediction, but the metric counts the share of service periods with a sell-out or with waste. A period count does not measure lost sales. The classification is also hard to apply: demand is unobserved, the method relies on a censored estimate with 'walk-aways' as a lower bound that is never defined as a POS field, and waste in a period may come from causes other than forecast error. The censored-demand estimate is described in the method but never used in the metric or decision rule.",
+      "correction": "Either restate the hypothesis as a comparison of period counts, or measure estimated lost units or lost sales per cause, using the censored-demand lower bound in the metric. Define 'walk-aways' as a recorded POS field, and state how periods with waste but no clear forecast error are classified.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I2",
+      "severity": "major",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E3",
+      "reason": "The hypothesis is that staff will use the panel, and R3 is about the panel never changing prep decisions. The metric is only whether the panel is opened before prep is set. Opening the panel does not show that prep decisions changed, and R3's early signal (prep lists not matching panel output) is not measured. The threshold '+15 percentage points for the embedded placement' does not state what it is relative to, and 'prep session' is not defined.",
+      "correction": "Add a metric for whether prep quantities change after the panel is opened, such as the share of items where prep matches the panel within a stated tolerance. State the threshold as the difference from the separate-panel placement, and define a prep session as a specific POS event.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I3",
+      "severity": "major",
+      "kind": "overgeneralization",
+      "section": "risk",
+      "target_id": "E1",
+      "reason": "The E1 cohort is restricted to restaurants 'matched on ... prior waste logging'. R4 states that many kitchens do not log waste consistently, and that the value case fails when they do not. A pilot limited to logging restaurants can show a waste reduction only for that group. A decision to scale would then be applied to the whole customer base, including the non-logging restaurants the experiment excluded.",
+      "correction": "Report the cohort limit explicitly and treat the result as valid only for logging restaurants. Add a separate test or measurement plan for non-logging restaurants, such as a baseline logging step, before using the result to justify scaling.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I4",
+      "severity": "minor",
+      "kind": "unsupported_meaning",
+      "section": "risk",
+      "target_id": "K2",
+      "reason": "The claim is marked supported, and says the EPA ranking 'supports the premise that prep forecasting targets the top of the waste hierarchy'. The quote only states that prevention is the most beneficial option. It does not say that prep forecasting is a prevention activity rather than, for example, donation or inventory management, so the link to the product is an assumption rather than something the quote supports.",
+      "correction": "Reword K2 to say the EPA ranking gives a general priority for prevention. Mark the link to prep forecasting as an assumption, with status hypothesis.",
+      "source": "evaluator"
+    }
+  ],
+  "gates": {
+    "gate1": {
+      "gate": 1,
+      "decision": "approve",
+      "operator": "Aditya Hasija",
+      "reason": "batch approval of gate1-batch-held_out-live.txt sha256 3fde330c5f15025fe34857a62792d2e990813bbf3facd93d75cc79b73a036fa6",
+      "ts": "2026-12-20T05:29:38+00:00",
+      "expires": "2026-12-21T05:29:38+00:00",
+      "run_id": "r-20261220-052729-6c4a",
+      "seen_hash": "1f278513337f24766f019e28c535e056a28c9b175ff450f06966f3225f19facc"
+    }
+  },
+  "stop_reason": "waiting for a human decision at Gate 2",
+  "calls": [
+    {
+      "role": "agent:market",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.00045865,
+      "latency_s": 2.12,
+      "ts": "2026-12-20T05:29:40+00:00"
+    },
+    {
+      "role": "agent:market",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.0013238500000000001,
+      "latency_s": 8.42,
+      "ts": "2026-12-20T05:29:49+00:00"
+    },
+    {
+      "role": "agent:customer",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.00043495000000000003,
+      "latency_s": 1.69,
+      "ts": "2026-12-20T05:29:51+00:00"
+    },
+    {
+      "role": "agent:customer",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.0014000499999999997,
+      "latency_s": 9.53,
+      "ts": "2026-12-20T05:30:00+00:00"
+    },
+    {
+      "role": "agent:risk",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.00044845,
+      "latency_s": 1.84,
+      "ts": "2026-12-20T05:30:02+00:00"
+    },
+    {
+      "role": "agent:risk",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.0022661499999999998,
+      "latency_s": 16.8,
+      "ts": "2026-12-20T05:30:19+00:00"
+    },
+    {
+      "role": "evaluator",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.0031703599999999997,
+      "latency_s": 13.7,
+      "ts": "2026-12-20T05:30:32+00:00"
+    },
+    {
+      "role": "agent:risk",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.0034515500000000003,
+      "latency_s": 14.38,
+      "ts": "2026-12-20T05:30:47+00:00"
+    },
+    {
+      "role": "evaluator",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.00411036,
+      "latency_s": 20.62,
+      "ts": "2026-12-20T05:31:08+00:00"
+    }
+  ],
+  "finished": "2026-12-20T05:31:08+00:00",
+  "gate_history": [
+    {
+      "gate": 1,
+      "decision": "approve",
+      "operator": "Aditya Hasija",
+      "reason": "batch approval of gate1-batch-held_out-live.txt sha256 3fde330c5f15025fe34857a62792d2e990813bbf3facd93d75cc79b73a036fa6",
+      "ts": "2026-12-20T05:29:38+00:00",
+      "expires": "2026-12-21T05:29:38+00:00",
+      "run_id": "r-20261220-052729-6c4a",
+      "seen_hash": "1f278513337f24766f019e28c535e056a28c9b175ff450f06966f3225f19facc"
+    }
+  ],
+  "section_errors": {},
+  "issues_history": [
+    {
+      "id": "I1",
+      "severity": "minor",
+      "kind": "unsupported_meaning",
+      "section": "risk",
+      "target_id": "K2",
+      "reason": "The quote says prevention is the most environmentally beneficial option on the Wasted Food Scale. The claim reads that as support for the premise that prep forecasting targets the top of the waste hierarchy. The quote says nothing about forecasting or prep tools, so that link is the team's own inference, not something the source supports.",
+      "correction": "Reword K2 to say the EPA ranking is a general prevention priority and that mapping prep forecasting onto it is an untested assumption, with status 'hypothesis' or a note that the link is inferred.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I2",
+      "severity": "major",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E1",
+      "reason": "The metric is 'food waste per cover (weight or cost)', but the threshold is '-5 percentage points reduction in waste rate'. A per-cover weight or cost is not a percentage, so the threshold cannot be measured against this metric. The metric also does not say whether weight or cost is primary, the measurement period is 'a fixed period' with no length, and 'without a rise in 86'd items' has no numeric limit.",
+      "correction": "Pick one metric (for example, waste in kg per 100 covers, measured as a percent change from the baseline period). Set the measurement window length and a numeric tolerance for 86'd items, such as no more than +X percentage points versus control.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I3",
+      "severity": "major",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E2",
+      "reason": "The hypothesis is that under-prediction, not over-prediction, is the main cause of lost sales. The metric only counts service periods where forecast was below demand and an item sold out, and it measures no over-prediction rate, so the hypothesis cannot be compared. It also relies on 'actual demand', which is not observable once an item sells out, because sell-outs censor demand.",
+      "correction": "Measure both under- and over-forecast periods and compare their shares, and define demand as a censored observation, for example by recording stock-out time or walk-aways. Only then state a decision rule for which cause is dominant.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I4",
+      "severity": "minor",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E3",
+      "reason": "The threshold is '+15 percentage points for the embedded placement', but the baseline (the separate panel's open rate) is not named. The 'split across pilot sites' does not say whether assignment is by site or by prep session, so the same kitchen staff could see both placements. The fallback 'test a simpler prompt' has no defined trigger or success measure.",
+      "correction": "State the baseline open rate and assign placements at a level that avoids contamination, such as whole sites, with a stated number of sessions per arm. Define what counts as a 'simpler prompt' test and its pass criterion.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I1",
+      "severity": "major",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E2",
+      "reason": "The hypothesis asks whether under-prediction is a larger cause of lost sales than over-prediction, but the metric counts the share of service periods with a sell-out or with waste. A period count does not measure lost sales. The classification is also hard to apply: demand is unobserved, the method relies on a censored estimate with 'walk-aways' as a lower bound that is never defined as a POS field, and waste in a period may come from causes other than forecast error. The censored-demand estimate is described in the method but never used in the metric or decision rule.",
+      "correction": "Either restate the hypothesis as a comparison of period counts, or measure estimated lost units or lost sales per cause, using the censored-demand lower bound in the metric. Define 'walk-aways' as a recorded POS field, and state how periods with waste but no clear forecast error are classified.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I2",
+      "severity": "major",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E3",
+      "reason": "The hypothesis is that staff will use the panel, and R3 is about the panel never changing prep decisions. The metric is only whether the panel is opened before prep is set. Opening the panel does not show that prep decisions changed, and R3's early signal (prep lists not matching panel output) is not measured. The threshold '+15 percentage points for the embedded placement' does not state what it is relative to, and 'prep session' is not defined.",
+      "correction": "Add a metric for whether prep quantities change after the panel is opened, such as the share of items where prep matches the panel within a stated tolerance. State the threshold as the difference from the separate-panel placement, and define a prep session as a specific POS event.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I3",
+      "severity": "major",
+      "kind": "overgeneralization",
+      "section": "risk",
+      "target_id": "E1",
+      "reason": "The E1 cohort is restricted to restaurants 'matched on ... prior waste logging'. R4 states that many kitchens do not log waste consistently, and that the value case fails when they do not. A pilot limited to logging restaurants can show a waste reduction only for that group. A decision to scale would then be applied to the whole customer base, including the non-logging restaurants the experiment excluded.",
+      "correction": "Report the cohort limit explicitly and treat the result as valid only for logging restaurants. Add a separate test or measurement plan for non-logging restaurants, such as a baseline logging step, before using the result to justify scaling.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I4",
+      "severity": "minor",
+      "kind": "unsupported_meaning",
+      "section": "risk",
+      "target_id": "K2",
+      "reason": "The claim is marked supported, and says the EPA ranking 'supports the premise that prep forecasting targets the top of the waste hierarchy'. The quote only states that prevention is the most beneficial option. It does not say that prep forecasting is a prevention activity rather than, for example, donation or inventory management, so the link to the product is an assumption rather than something the quote supports.",
+      "correction": "Reword K2 to say the EPA ranking gives a general priority for prevention. Mark the link to prep forecasting as an assumption, with status hypothesis.",
+      "source": "evaluator"
+    }
+  ],
+  "incomplete": [],
+  "brief": {
+    "scenario_id": "S06",
+    "name": "Food-waste forecasting",
+    "feature": "Add a food-waste forecast panel to an existing restaurant point-of-sale system.",
+    "objective": "Help restaurants cut food waste and food cost by forecasting prep needs.",
+    "mode": "live",
+    "model": "claude-haiku-5-5",
+    "seeded": false,
+    "summary": [
+      "13 findings: 8 supported by a verified quote, 5 labelled as hypotheses or unverified.",
+      "Top risk R1 (score 12): The forecast under-predicts demand on busy services, so kitchens run out of prepped items, lose sales and frustrate guests.",
+      "Top risk R2 (score 12): The forecast over-predicts, so the panel recommends excess prep and food waste does not fall.",
+      "Top risk R4 (score 12): The team cannot prove savings because restaurants do not record waste or prep baselines, so the value case fails even when the feature works.",
+      "Test first (E1): Restaurants that use the forecast panel for prep will waste less food by weight per 100 covers than matched restaurants that do not. — metric Percent change in kg of food waste per 100 covers from baseline to the pilot period, panel group versus control group. Secondary guardrail: 86'd item rate, defined as the share of service periods with at least one 86'd item., threshold -5 percent relative change in kg of waste per 100 covers versus control (hypothesis; no restaurant baseline is available in the sources). Guardrail: 86'd item rate rises by no more than 2 percentage points versus control (hypothesis).."
+    ],
+    "sections": {
+      "market": {
+        "section": "market",
+        "claims": [
+          {
+            "id": "M1",
+            "text": "EPA estimates about 66 million tons of food waste were generated in 2019 across food retail, food service and residential sectors combined. This is not a restaurant-only figure, so it cannot size the restaurant prep-forecasting market.",
+            "status": "supported",
+            "source_id": "S06-E1",
+            "quote": "In 2019 alone, EPA estimates that about 66 million tons of wasted food were generated in the food retail, food service, and residential sectors",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "M2",
+            "text": "EPA's Wasted Food Scale ranks prevention above other options. This supports positioning a forecast panel as a prevention tool, but the source does not compare software products or say which approach is most effective in restaurants.",
+            "status": "supported",
+            "source_id": "S06-E2",
+            "quote": "Preventing food from going to waste in the first place is the most environmentally beneficial option on the Wasted Food Scale",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "M3",
+            "text": "FDA estimates food waste at 30–40 percent of the US food supply. This is a share of the whole supply, not a share of restaurant food waste or restaurant food cost, so it should not be used as a restaurant-specific market figure.",
+            "status": "supported",
+            "source_id": "S06-F1",
+            "quote": "In the United States, food waste is estimated at between 30–40 percent of the food supply.",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "M4",
+            "text": "Hypothesis: a POS-embedded forecast panel may differentiate from standalone waste-tracking tools because it uses sales data already in the system. None of the three sources covers competitors, POS vendors or restaurant forecasting tools, so this cannot be checked from them.",
+            "status": "insufficient",
+            "source_id": null,
+            "quote": null,
+            "proposed_status": "insufficient",
+            "flags": [],
+            "verified": false
+          }
+        ],
+        "unknowns": [
+          "The sources do not name or describe any competitors, alternative tools, POS vendors or existing forecasting features for restaurants.",
+          "No restaurant-specific food waste rate or food cost share is given; the EPA and FDA figures cover all food retail, service or residential waste, or the whole US food supply.",
+          "The EPA figure is for 2019 and the sources were accessed in December 2026; no current restaurant waste data is provided.",
+          "It is unknown what share of restaurant waste comes from over- or under-preparation, which is the part a forecast panel could affect.",
+          "Pricing, adoption rates and willingness to pay for prep-forecasting features are not covered by any source."
+        ]
+      },
+      "customer": {
+        "section": "customer",
+        "claims": [
+          {
+            "id": "C1",
+            "text": "EPA estimated about 66 million tons of wasted food in 2019 across food retail, food service and residential sectors combined. This figure does not isolate restaurants, so it cannot show restaurant-specific waste or the needs of restaurant operators.",
+            "status": "supported",
+            "source_id": "S06-E1",
+            "quote": "In 2019 alone, EPA estimates that about 66 million tons of wasted food were generated in the food retail, food service, and residential sectors",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "C2",
+            "text": "EPA's Wasted Food Scale ranks preventing food from becoming waste as the most environmentally beneficial option. This is a policy priority based on environmental benefit. It does not show that restaurant operators want prep forecasting or would adopt it.",
+            "status": "supported",
+            "source_id": "S06-E2",
+            "quote": "Preventing food from going to waste in the first place is the most environmentally beneficial option on the Wasted Food Scale",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "C3",
+            "text": "Hypothesis: restaurant operators may value food-cost savings from better prep forecasts more than environmental benefit. Neither excerpt covers restaurant cost pressures or purchasing motives, so this is untested.",
+            "status": "hypothesis",
+            "source_id": null,
+            "quote": null,
+            "proposed_status": "hypothesis",
+            "flags": [],
+            "verified": false
+          },
+          {
+            "id": "C4",
+            "text": "The available sources do not describe restaurant operators' pain points with prep over- or under-production, their current forecasting practices, or how they make decisions about tools inside their POS system.",
+            "status": "insufficient",
+            "source_id": null,
+            "quote": null,
+            "proposed_status": "insufficient",
+            "flags": [],
+            "verified": false
+          },
+          {
+            "id": "C5",
+            "text": "Hypothesis: adoption barriers for a forecast panel in an existing POS may include workflow disruption, trust in forecast accuracy, and staff training. None of the sources address these barriers, so they are untested assumptions.",
+            "status": "hypothesis",
+            "source_id": null,
+            "quote": null,
+            "proposed_status": "hypothesis",
+            "flags": [],
+            "verified": false
+          }
+        ],
+        "unknowns": [
+          "No source gives restaurant-specific food waste figures, prep practices or operator pain points; S06-E1's 66 million tons combines food retail, food service and residential sectors.",
+          "No source reports operator willingness to pay, purchase criteria, or how much food cost savings matter relative to other priorities.",
+          "No source describes current prep forecasting methods or the accuracy operators would need before trusting a forecast panel.",
+          "No source covers adoption barriers specific to POS users, such as integration effort, staff training or change management.",
+          "Both excerpts are short and may be partial. The full EPA pages may contain more relevant material that was not read.",
+          "The EPA hierarchy describes environmental priorities, not operator decision-making, so it cannot show what restaurant customers value."
+        ]
+      },
+      "risk": {
+        "section": "risk",
+        "claims": [
+          {
+            "id": "K1",
+            "text": "EPA estimates about 66 million tons of wasted food in 2019 across food retail, food service and residential sectors combined. This is not a restaurant-only figure, so it cannot size waste for this feature's users directly.",
+            "status": "supported",
+            "source_id": "S06-E1",
+            "quote": "In 2019 alone, EPA estimates that about 66 million tons of wasted food were generated in the food retail, food service, and residential sectors",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "K2",
+            "text": "EPA ranks preventing food from becoming waste as the most environmentally beneficial option. This supports the premise that prep forecasting targets the top of the waste hierarchy, but it does not show that forecasting reduces waste.",
+            "status": "supported",
+            "source_id": "S06-E2",
+            "quote": "Preventing food from going to waste in the first place is the most environmentally beneficial option on the Wasted Food Scale",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "K3",
+            "text": "FDA estimates US food waste at 30–40 percent of the food supply. This is a share of the whole US food supply, not a restaurant waste rate, so it should not be used as a baseline for this product's savings.",
+            "status": "supported",
+            "source_id": "S06-F1",
+            "quote": "In the United States, food waste is estimated at between 30–40 percent of the food supply.",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "K4",
+            "text": "Hypothesis: a forecast panel that is wrong in either direction will cause stockouts or extra prep waste, and the feature's value depends on forecast accuracy and on staff acting on the panel. None of the three sources tests this.",
+            "status": "hypothesis",
+            "source_id": null,
+            "quote": null,
+            "proposed_status": "hypothesis",
+            "flags": [],
+            "verified": false
+          }
+        ],
+        "risks": [
+          {
+            "id": "R1",
+            "scenario": "The forecast under-predicts demand on busy services, so kitchens run out of prepped items, lose sales and frustrate guests.",
+            "likelihood": 3,
+            "impact": 4,
+            "rationale": "Hypothesis: prep forecasts are often tuned to lower prep, so stockouts are a plausible side effect. No source measures forecast error for restaurants.",
+            "claim_ids": [
+              "K4"
+            ],
+            "early_signal": "Rising 86'd items or sold-out notices during pilot services, and managers overriding the panel to prep more.",
+            "mitigation": "Set a safety buffer for high-cost or fast-selling items and show forecast ranges, not single numbers."
+          },
+          {
+            "id": "R2",
+            "scenario": "The forecast over-predicts, so the panel recommends excess prep and food waste does not fall.",
+            "likelihood": 3,
+            "impact": 4,
+            "rationale": "Hypothesis: the feature's stated goal is cutting waste, and an over-forecast would undercut it. EPA and FDA figures are not restaurant-specific, so the size of this effect is unknown.",
+            "claim_ids": [
+              "K2",
+              "K4"
+            ],
+            "early_signal": "Waste logs for forecasted items show no decline, or prep quantities exceed actual covers week over week.",
+            "mitigation": "Track waste per item against the forecast in the panel and recalibrate weekly per location."
+          },
+          {
+            "id": "R3",
+            "scenario": "Kitchen staff ignore the panel because it adds steps to the POS workflow, so the feature never changes prep decisions.",
+            "likelihood": 3,
+            "impact": 3,
+            "rationale": "Hypothesis: adoption barriers are common for add-on tools at busy counters. No user research was read for this section.",
+            "claim_ids": [
+              "K4"
+            ],
+            "early_signal": "Low panel open rates among kitchen or manager roles, and prep lists that do not match panel output.",
+            "mitigation": "Place the forecast inside the existing prep or close-out screen and interview kitchen leads before rollout."
+          },
+          {
+            "id": "R4",
+            "scenario": "The team cannot prove savings because restaurants do not record waste or prep baselines, so the value case fails even when the feature works.",
+            "likelihood": 4,
+            "impact": 3,
+            "rationale": "Hypothesis: many kitchens do not log waste consistently. The sources give industry-wide and whole-supply figures only, not restaurant baselines.",
+            "claim_ids": [
+              "K1",
+              "K3"
+            ],
+            "early_signal": "Pilot sites with incomplete waste logs or gaps in daily entries.",
+            "mitigation": "Require a baseline period before measurement and make waste logging a simple step in the panel."
+          }
+        ],
+        "experiments": [
+          {
+            "id": "E1",
+            "hypothesis": "Restaurants that use the forecast panel for prep will waste less food by weight per 100 covers than matched restaurants that do not.",
+            "method": "Matched-pair pilot: one set of restaurants gets the panel, a control set keeps current prep. Use a 2-week baseline period (hypothesis), then a 6-week pilot period (hypothesis). Record kg of waste per 100 covers weekly and percent change from each site's own baseline, panel versus control.",
+            "cohort": "Independent and small-chain restaurants already using the POS system, matched on cuisine, covers and prior waste logging.",
+            "metric": "Percent change in kg of food waste per 100 covers from baseline to the pilot period, panel group versus control group. Secondary guardrail: 86'd item rate, defined as the share of service periods with at least one 86'd item.",
+            "threshold": "-5 percent relative change in kg of waste per 100 covers versus control (hypothesis; no restaurant baseline is available in the sources). Guardrail: 86'd item rate rises by no more than 2 percentage points versus control (hypothesis).",
+            "decision_rule": "Proceed to a wider test only if the panel group's waste change beats control by at least the threshold and the 86'd guardrail holds. If waste falls but the 86'd guardrail is breached, revisit the forecast buffer before scaling.",
+            "risk_ids": [
+              "R2",
+              "R4"
+            ]
+          },
+          {
+            "id": "E2",
+            "hypothesis": "When the panel is followed, under-prediction is a larger cause of lost sales than over-prediction.",
+            "method": "Log forecast and actual sales for each item in each service period during the pilot. Classify each service period as under-forecast (forecast below demand with a sell-out) or over-forecast (forecast above demand with prep left over or wasted). Estimate demand as a censored observation: when an item sells out, use the recorded stock-out time and walk-aways as a lower bound. Also record manual overrides.",
+            "cohort": "Pilot restaurants from E1 with the panel enabled.",
+            "metric": "Share of service periods classified as under-forecast with a sell-out, and share classified as over-forecast with waste, compared as two separate rates.",
+            "threshold": "Under-forecast sell-out share exceeds over-forecast waste share by at least 5 percentage points (hypothesis), with the under-forecast share above 10 percent of service periods (hypothesis escalation level).",
+            "decision_rule": "Conclude that under-prediction is the dominant cause only if both thresholds are met. If the under-forecast share exceeds 10 percent but the gap is below 5 percentage points, treat both causes as present and add buffers for affected items before the next pilot phase.",
+            "risk_ids": [
+              "R1"
+            ]
+          },
+          {
+            "id": "E3",
+            "hypothesis": "Kitchen staff will use the panel when it appears inside an existing prep screen.",
+            "method": "Compare panel open rates for two placements: a separate panel versus an embedded prep-list view, using a split across pilot sites.",
+            "cohort": "Kitchen leads and managers at pilot restaurants.",
+            "metric": "Share of prep sessions where the panel is opened before prep is set.",
+            "threshold": "+15 percentage points for the embedded placement (hypothesis).",
+            "decision_rule": "Use the embedded placement if it clears the threshold; otherwise, test a simpler prompt before wider release.",
+            "risk_ids": [
+              "R3"
+            ]
+          }
+        ],
+        "unknowns": [
+          "No source gives restaurant-specific food waste or food cost rates, so the size of the problem for this product is unknown.",
+          "No source measures the accuracy of demand or prep forecasts in restaurants, so forecast error and its effect on stockouts or waste are not known.",
+          "No user research on kitchen adoption of prep-forecasting tools was read, so the adoption risk is a hypothesis.",
+          "The EPA figure covers 2019 and combines several sectors; the FDA figure covers the whole food supply. Neither can be used as a restaurant baseline.",
+          "Only short excerpts were read. The full pages may contain restaurant-relevant data that was not reviewed.",
+          "The baseline and pilot durations in E1 and the 86'd guardrail tolerance are chosen by this analysis, not taken from any source, and need PM confirmation against real service volumes."
+        ]
+      }
+    },
+    "grounding": 1.0,
+    "sources": [
+      {
+        "id": "S06-E1",
+        "publisher": "US Environmental Protection Agency",
+        "title": "Sustainable Management of Food Basics | US EPA",
+        "url": "https://www.epa.gov/sustainable-management-food/sustainable-management-food-basics",
+        "accessed": "2026-12-17",
+        "excerpt": "In 2019 alone, EPA estimates that about 66 million tons of wasted food were generated in the food retail, food service, and residential sectors",
+        "caveat": "Covers food retail, food service and residential sectors combined; not restaurants alone.",
+        "license": "Public domain (US federal government work)"
+      },
+      {
+        "id": "S06-E2",
+        "publisher": "US Environmental Protection Agency",
+        "title": "Wasted Food Scale | US EPA",
+        "url": "https://www.epa.gov/sustainable-management-food/food-recovery-hierarchy",
+        "accessed": "2026-12-17",
+        "excerpt": "Preventing food from going to waste in the first place is the most environmentally beneficial option on the Wasted Food Scale",
+        "license": "Public domain (US federal government work)"
+      },
+      {
+        "id": "S06-E3",
+        "publisher": "US Environmental Protection Agency",
+        "title": "From Farm to Kitchen: The Environmental Impacts of U.S. Food Waste | US EPA",
+        "url": "https://www.epa.gov/land-research/farm-kitchen-environmental-impacts-us-food-waste",
+        "accessed": "2026-12-17",
+        "excerpt": "Food waste is the single most common material landfilled and incinerated in the U.S.",
+        "license": "Public domain (US federal government work)"
+      },
+      {
+        "id": "S06-F1",
+        "publisher": "US Food and Drug Administration",
+        "title": "Food Loss and Waste | FDA",
+        "url": "https://www.fda.gov/food/consumers/food-loss-and-waste",
+        "accessed": "2026-12-19",
+        "excerpt": "In the United States, food waste is estimated at between 30–40 percent of the food supply.",
+        "caveat": "Share of the whole US food supply; not restaurant-specific.",
+        "license": "Public domain (US federal government work)"
+      }
+    ]
+  }
+}

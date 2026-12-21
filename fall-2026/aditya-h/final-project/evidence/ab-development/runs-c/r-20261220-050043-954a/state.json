@@ -1,0 +1,1082 @@
+{
+  "run_id": "r-20261220-050043-954a",
+  "scenario_id": "S02",
+  "mode": "live",
+  "model": "claude-haiku-5-5",
+  "productlens_version": "1.0.0",
+  "prompts": {
+    "agent": {
+      "file": "agent.v1.md",
+      "sha256": "55ddad41f20bbdd0"
+    },
+    "evaluator": {
+      "file": "evaluator.v1.md",
+      "sha256": "9004096bc843c24a"
+    },
+    "baseline": {
+      "file": "baseline.v1.md",
+      "sha256": "2a905e0b82dc8dc8"
+    }
+  },
+  "corpus_root": null,
+  "status": "paused_gate2",
+  "created": "2026-12-20T05:00:43+00:00",
+  "steps_done": [
+    "intake",
+    "gate1",
+    "agent:market",
+    "agent:customer",
+    "agent:risk",
+    "evaluate",
+    "revise",
+    "assemble"
+  ],
+  "plant": null,
+  "budget": {
+    "limits": {
+      "max_calls": 12,
+      "max_active_seconds": 600,
+      "max_cost_usd": 1.0,
+      "max_revisions_per_section": 1
+    },
+    "usage": {
+      "calls": 10,
+      "active_seconds": 151.159,
+      "cost_usd": 0.027273,
+      "overrun": null
+    }
+  },
+  "policy": {
+    "approved_source_ids": [
+      "S02-C1",
+      "S02-D1",
+      "S02-N1",
+      "S02-W1",
+      "S02-W2"
+    ],
+    "refusals": []
+  },
+  "live_confirmations": [
+    {
+      "operator": "Aditya Hasija",
+      "ts": "2026-12-20T05:00:42+00:00",
+      "model_alias": "haiku",
+      "data": "the synthetic scenario text, the approved source excerpts and the agents' draft sections (no personal data, credentials, logs, approvals or grading sheets)",
+      "remaining": null
+    },
+    {
+      "operator": "Aditya Hasija",
+      "ts": "2026-12-20T05:00:42+00:00",
+      "model_alias": "haiku",
+      "data": "the synthetic scenario text, the approved source excerpts and the agents' draft sections (no personal data, credentials, logs, approvals or grading sheets)",
+      "remaining": null
+    }
+  ],
+  "sections": {
+    "market": {
+      "section": "market",
+      "claims": [
+        {
+          "id": "M1",
+          "text": "Google's developer documentation says passkeys can remove the need to prompt for SMS or app-based one-time passcodes at sign-in. This is Google's own description of its product category, and the source gives no adoption or outcome figure.",
+          "status": "supported",
+          "source_id": "S02-D1",
+          "quote": "Passkeys deliver robust protection against phishing attacks and can eliminate the need to prompt for SMS or app-based one-time passcodes at sign-in",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "M2",
+          "text": "In one consumer case study (Yahoo! JAPAN), the share of inquiries about forgotten login IDs or passwords fell by 25% after passwordless authentication. This is a consumer service, published by Google, which promotes passkeys, so it is not evidence of the effect in a B2B SaaS app.",
+          "status": "supported",
+          "source_id": "S02-W1",
+          "quote": "the percentage of inquiries involving forgotten login IDs or passwords has decreased by 25%",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "M3",
+          "text": "In a consumer case study (pixiv), passkey users had a 99% authentication success rate. The same page's '29% higher than legacy' uplift is ambiguous (the owner's caveat notes it is also described as 29 percentage points), so this claim does not use the 29% figure.",
+          "status": "hypothesis",
+          "source_id": "S02-W2",
+          "quote": "authentication success rates for passkey users hit 99%",
+          "proposed_status": "supported",
+          "flags": [
+            "number_not_in_quote:29%"
+          ],
+          "verified": false
+        },
+        {
+          "id": "M4",
+          "text": "NIST SP 800-63B requires verifiers to offer at least one phishing-resistant authentication option at AAL2. This is a requirement on the product's authentication design, and it is relevant to B2B buyers only if they follow NIST guidance (hypothesis).",
+          "status": "hypothesis",
+          "source_id": "S02-N1",
+          "quote": "Verifiers SHALL offer at least one phishing-resistant authentication option at AAL2",
+          "proposed_status": "supported",
+          "flags": [
+            "number_not_in_quote:63,800"
+          ],
+          "verified": false
+        },
+        {
+          "id": "M5",
+          "text": "Hypothesis: B2B buyers may treat phishing-resistant sign-in as an expected item in security reviews, which could make passkeys a table-stakes feature rather than a differentiator. None of the sources read tests this.",
+          "status": "hypothesis",
+          "source_id": null,
+          "quote": null,
+          "proposed_status": "hypothesis",
+          "flags": [],
+          "verified": false
+        }
+      ],
+      "unknowns": [
+        "No source covers B2B SaaS passkey adoption, sign-in success or account-takeover outcomes.",
+        "No competitor or alternative product comparison was read, so differentiation claims cannot be made from this evidence.",
+        "No pricing, packaging or willingness-to-pay data was read.",
+        "The 29% uplift in the pixiv case is ambiguous between relative and percentage-point change, so its size is unknown.",
+        "Google-published case studies and developer documentation may carry commercial bias toward passkeys, and the excerpts are partial.",
+        "It is unknown whether this app's existing identity provider or enterprise SSO setup already supports passkeys.",
+        "No data on this product's current password-reset support volume was provided, so the size of the support-load benefit for this app is unknown.",
+        "The NIST excerpt is a single requirement line; its scope for this product and its customers was not checked."
+      ]
+    },
+    "customer": {
+      "section": "customer",
+      "claims": [
+        {
+          "id": "C1",
+          "text": "CISA states that FIDO/WebAuthn, the standard behind passkeys, is the only widely available phishing-resistant authentication. This supports the account-takeover rationale. It says nothing about end-user preferences or adoption.",
+          "status": "supported",
+          "source_id": "S02-C1",
+          "quote": "The only widely available phishing-resistant authentication is FIDO/WebAuthn authentication.",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "C2",
+          "text": "NIST SP 800-63B states that verifiers SHALL offer at least one phishing-resistant authentication option at AAL2. This is conformance guidance. It applies only where this product is in scope for AAL2, and the excerpt does not show that it is. Applicability is unverified until the security or compliance owner confirms whether a contract or regulation requires it. The excerpt does not name passkeys and says nothing about what users want.",
+          "status": "hypothesis",
+          "source_id": "S02-N1",
+          "quote": "Verifiers SHALL offer at least one phishing-resistant authentication option at AAL2",
+          "proposed_status": "supported",
+          "flags": [
+            "number_not_in_quote:63,800"
+          ],
+          "verified": false
+        },
+        {
+          "id": "C3",
+          "text": "In a Google-published consumer case study (Yahoo! JAPAN, not B2B), the share of support inquiries involving forgotten login IDs or passwords fell by 25% after password-free authentication. This is a change in the share of inquiries, not a change in total inquiry volume. Treat it as indicative only, given possible commercial bias and the consumer context.",
+          "status": "supported",
+          "source_id": "S02-W1",
+          "quote": "the percentage of inquiries involving forgotten login IDs or passwords has decreased by 25%",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "C4",
+          "text": "In a Google-published consumer case study (pixiv, not B2B), authentication success rate for passkey users was 99%. The figure describes passkey users' success rate on their own, not a comparison with password users. It is not evidence about this app's users.",
+          "status": "supported",
+          "source_id": "S02-W2",
+          "quote": "authentication success rates for passkey users hit 99%",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "C5",
+          "text": "The pixiv study's claim that passkey success is '29% higher' than password login cannot be interpreted reliably. The project owner's caveat notes the page also calls the uplift 29 percentage points, so the unit (relative vs. percentage points) is unclear. Do not use this figure for sizing.",
+          "status": "insufficient",
+          "source_id": "S02-W2",
+          "quote": "which is 29% higher than legacy password login methods",
+          "proposed_status": "insufficient",
+          "flags": [],
+          "verified": false
+        },
+        {
+          "id": "C6",
+          "text": "Hypothesis: B2B users may share devices, use managed or kiosk-style machines, or change devices often. That could make passkey enrolment and recovery harder than in consumer cases and may mean password or other fallback paths stay necessary for some users.",
+          "status": "hypothesis",
+          "source_id": null,
+          "quote": null,
+          "proposed_status": "hypothesis",
+          "flags": [],
+          "verified": false
+        }
+      ],
+      "unknowns": [
+        "No source covers this product's own users: their pain points, password-reset volume, account-takeover history, or willingness to adopt passkeys.",
+        "No B2B-specific evidence was provided. Both case studies are consumer services, and both are published by Google, which promotes passkeys.",
+        "The 25% figure's base, time period and total inquiry volume are not given, so it cannot be converted into expected support savings for this product.",
+        "Adoption barriers are not covered: device and browser support, enrolment friction, recovery when a device is lost, and IT or admin policy in enterprise tenants.",
+        "Whether sign-in friction rises or falls for these users is not established. The sources report success rates and inquiry shares, not time-to-sign-in or abandonment in B2B settings.",
+        "Whether NIST SP 800-63B applies to this product is unverified. The excerpt states only the verifier requirement, with no scope information, and the security or compliance owner has not confirmed applicability.",
+        "The NIST S02-N1 excerpt does not cover user experience or usability guidance."
+      ]
+    },
+    "risk": {
+      "section": "risk",
+      "claims": [
+        {
+          "id": "C1",
+          "text": "The NIST guideline says verifiers must offer at least one phishing-resistant authentication option at AAL2. This is a requirement to offer such an option. It does not say passwords must be removed, and the excerpt is a single requirement line.",
+          "status": "supported",
+          "source_id": "S02-N1",
+          "quote": "Verifiers SHALL offer at least one phishing-resistant authentication option at AAL2",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "C2",
+          "text": "CISA states that FIDO/WebAuthn is the only widely available phishing-resistant authentication. This is a general statement, not evidence about B2B SaaS users or this product.",
+          "status": "supported",
+          "source_id": "S02-C1",
+          "quote": "The only widely available phishing-resistant authentication is FIDO/WebAuthn authentication.",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "C3",
+          "text": "Google's developer documentation claims passkeys give strong phishing protection. This is a vendor claim. Google promotes passkeys, so it is not an independent measurement of the risk reduction for this app.",
+          "status": "supported",
+          "source_id": "S02-D1",
+          "quote": "Passkeys deliver robust protection against phishing attacks",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "C4",
+          "text": "In a Google-published consumer case study, Yahoo! JAPAN reported that the share of inquiries about forgotten login IDs or passwords decreased by 25%. This measures the share of inquiries, not total inquiry volume or ticket volume. It is a consumer service, not B2B, and the study is commissioned content with possible commercial bias.",
+          "status": "supported",
+          "source_id": "S02-W1",
+          "quote": "the percentage of inquiries involving forgotten login IDs or passwords has decreased by 25%",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "C5",
+          "text": "In a Google-published consumer case study, pixiv reported an authentication success rate of 99% for passkey users. The same page gives an uplift figure that is ambiguous (relative or percentage points), so this claim does not rely on it. It is a consumer service, not B2B, with possible commercial bias.",
+          "status": "supported",
+          "source_id": "S02-W2",
+          "quote": "authentication success rates for passkey users hit 99%",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "K1",
+          "text": "Hypothesis: account recovery for lost or replaced passkey devices could generate new support tickets and lockouts that offset the reduction in password-reset load. None of the sources measures this for B2B SaaS.",
+          "status": "hypothesis",
+          "source_id": null,
+          "quote": null,
+          "proposed_status": "hypothesis",
+          "flags": [],
+          "verified": false
+        }
+      ],
+      "unknowns": [
+        "No source gives B2B SaaS data on passkey adoption rates, enrolment friction, or password-reset ticket volume for an app like this one.",
+        "The NIST excerpt is a single requirement line. It does not show in detail how passkeys interact with AAL2 policy.",
+        "The pixiv uplift figure is described in the source in an ambiguous way (relative or percentage points). It is not used as evidence here.",
+        "The Yahoo! JAPAN 25% figure measures the share of inquiries, not total inquiry volume, and comes from a consumer service. Its applicability to this product is unknown.",
+        "No source covers how passkey recovery, device loss, or shared devices affect support load or lockout rates.",
+        "No source covers whether keeping password fallback reduces or preserves account-takeover risk for this specific app.",
+        "The experiment thresholds (+5 percentage points, 10%, 15%) and the 0.5 contact non-inferiority margin are proposed planning values. No source supports them, and the PM must confirm them against the pilot's sample size and baseline."
+      ],
+      "risks": [
+        {
+          "id": "R1",
+          "scenario": "Users who lose or replace the device holding their passkey are locked out, and recovery requires support, so passkey rollout adds tickets instead of removing them.",
+          "likelihood": 4,
+          "impact": 4,
+          "rationale": "Hypothesis based on K1. Recovery design is not covered by the sources; the impact comes from locked B2B users unable to work.",
+          "claim_ids": [
+            "K1"
+          ],
+          "early_signal": "Rise in account-recovery or identity-verification tickets within 30 days of passkey enrolment, per 100 passkey users.",
+          "mitigation": "Require at least two registered authenticators or a recovery method before passwords are retired; design the recovery flow before launch."
+        },
+        {
+          "id": "R2",
+          "scenario": "Password fallback stays available, so attackers can still sign in with stolen passwords and the account-takeover risk is not reduced.",
+          "likelihood": 4,
+          "impact": 4,
+          "rationale": "C1 requires that a phishing-resistant option be offered, not that passwords be removed. Whether the app keeps passwords is a product decision; C3 supports phishing resistance only for the passkey path.",
+          "claim_ids": [
+            "C1",
+            "C3"
+          ],
+          "early_signal": "Share of sign-ins that still use password after passkey enrolment stays high.",
+          "mitigation": "Set a policy for when password sign-in is limited for enrolled users, such as step-up or admin-enforced passkey requirements."
+        },
+        {
+          "id": "R3",
+          "scenario": "The team uses vendor case-study figures (25% and 99%) as planning assumptions, and the real B2B effect is much smaller.",
+          "likelihood": 4,
+          "impact": 3,
+          "rationale": "C4 and C5 come from consumer services and Google-published content with possible commercial bias. They do not predict B2B outcomes.",
+          "claim_ids": [
+            "C4",
+            "C5"
+          ],
+          "early_signal": "Forecasts built on vendor figures do not match the pilot's actual reduction in reset tickets.",
+          "mitigation": "Use the pilot's own baseline and treat vendor figures as hypotheses only."
+        },
+        {
+          "id": "R4",
+          "scenario": "Enterprise customers with managed devices, SSO, or restrictive browser policies cannot register passkeys, so adoption stalls in the segments with the most account-takeover exposure.",
+          "likelihood": 3,
+          "impact": 4,
+          "rationale": "Hypothesis. No source covers B2B device or IdP constraints; the impact comes from the segments that matter most to the objective.",
+          "claim_ids": [
+            "K1"
+          ],
+          "early_signal": "Enrolment failures concentrated in specific tenants, browsers, or managed-device fleets.",
+          "mitigation": "Test enrolment in representative enterprise tenants before the rollout; document supported browsers and authenticators per tenant."
+        }
+      ],
+      "experiments": [
+        {
+          "id": "E1",
+          "hypothesis": "Compared with the current settings-page-only enrolment prompt (control), a dismissable passkey prompt shown once after a password sign-in (treatment) increases 14-day passkey enrolment by at least 5 percentage points without raising support contacts beyond a non-inferiority margin.",
+          "method": "Randomise existing active users in pilot tenants at user level into two arms. Control: passkey prompt on the settings page only (current behaviour). Treatment: a dismissable banner after password sign-in, shown at most once per 14 days, that does not block sign-in. Analyse by assigned arm (intention to treat). 'Lower friction' is defined as the treatment's non-blocking, at-most-once-per-14-days design; it is not a free choice made after results.",
+          "cohort": "Existing active users in pilot tenants, randomised at user level and stratified by tenant size and SSO use.",
+          "metric": "Primary: passkey enrolment rate within 14 days of assignment, treatment minus control (percentage points). Guardrail: support contacts per 100 users shown a passkey prompt in the window, treatment minus control.",
+          "threshold": "Enrolment at least +5 percentage points above the control arm's 14-day enrolment rate; guardrail not worse than control by more than +0.5 contacts per 100 prompted users (non-inferiority margin).",
+          "decision_rule": "(a) Enrolment threshold met and guardrail within margin: ship the post-sign-in banner. (b) Enrolment threshold met but guardrail exceeded: do not ship as-is; revise the banner copy and rerun once; do not switch to the settings-page control by default. (c) Enrolment threshold missed: keep the settings-page-only prompt and do not expand the passkey prompt. Sample size per arm must be set by the PM before the test starts.",
+          "risk_ids": [
+            "R2",
+            "R4"
+          ]
+        },
+        {
+          "id": "E2",
+          "hypothesis": "Among pilot users who enrol a passkey, prompting them to register a second authenticator reduces account-recovery tickets per 100 passkey users over 60 days compared with users who are not prompted.",
+          "method": "Randomise, at the moment of passkey enrolment, pilot users who enrol a passkey into an encouragement arm (prompted to register a second authenticator) or a control arm (no prompt). Analyse by assigned arm (intention to treat), and report compliance (share who actually register a second authenticator) separately. Users are not self-selected into arms.",
+          "cohort": "Pilot users who enrol a passkey during the pilot, randomised at enrolment.",
+          "metric": "Account-recovery tickets per 100 passkey users in the first 60 days, encouragement arm versus control arm.",
+          "threshold": "Encouragement arm has at least 10% fewer account-recovery tickets per 100 passkey users than the control arm (relative reduction, intention-to-treat).",
+          "decision_rule": "If the threshold is met, require a second authenticator or recovery method before passwords are restricted. If not met, delay password restriction and redesign the recovery flow. If compliance is low (PM sets the cut-off before the test), treat the result as inconclusive and rerun with a stronger prompt.",
+          "risk_ids": [
+            "R1"
+          ]
+        },
+        {
+          "id": "E3",
+          "hypothesis": "Measuring the password-reset baseline in the pilot tells us whether the reset-load goal is achievable, without relying on vendor figures.",
+          "method": "Record pilot password-reset and inquiry volume for four weeks before and eight weeks after enrolment, with no change to the control group.",
+          "cohort": "Pilot tenants compared with matched control tenants.",
+          "metric": "Password-reset tickets per 100 active users, pilot versus control.",
+          "threshold": "At least 15% lower reset rate in pilot tenants than in control tenants.",
+          "decision_rule": "If the reduction is at least 15%, proceed to wider rollout. If it is below the threshold, report the result to the PM and do not extrapolate the vendor figures.",
+          "risk_ids": [
+            "R3"
+          ]
+        }
+      ]
+    }
+  },
+  "downgrades": {
+    "market": [
+      {
+        "claim_id": "M3",
+        "flags": [
+          "number_not_in_quote:29%"
+        ]
+      },
+      {
+        "claim_id": "M4",
+        "flags": [
+          "number_not_in_quote:63,800"
+        ]
+      }
+    ],
+    "customer": [
+      {
+        "claim_id": "C2",
+        "flags": [
+          "number_not_in_quote:63,800"
+        ]
+      }
+    ],
+    "risk": []
+  },
+  "revisions": {
+    "customer": 1,
+    "risk": 1
+  },
+  "issues": [
+    {
+      "id": "I1",
+      "severity": "major",
+      "kind": "caveat_ignored",
+      "section": "risk",
+      "target_id": "R2",
+      "reason": "R2's rationale treats NIST as a binding requirement on this product: 'C1 requires that a phishing-resistant option be offered'. The customer section's C2 states that applicability to this product is unverified until the security or compliance owner confirms scope, and the NIST excerpt has no scope information. The risk section never carries that caveat.",
+      "correction": "Reword R2's rationale to say NIST SP 800-63B's AAL2 requirement applies only if the product is in scope, which is unconfirmed. Mark the NIST-based reasoning as conditional, and add the compliance-owner check to the unknowns.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I2",
+      "severity": "major",
+      "kind": "other",
+      "section": "risk",
+      "target_id": "R4",
+      "reason": "R4 (enterprise managed devices, SSO, or browser policies blocking passkey registration) cites only K1. K1 is the hypothesis about recovery after a lost or replaced passkey device, not about enterprise device or IdP constraints. The rationale's 'No source covers B2B device or IdP constraints' confirms that the cited evidence does not address the risk.",
+      "correction": "Attach a claim that covers enterprise device or IdP constraints, or add a separate hypothesis claim for R4 and cite it. Keep K1 for R1 only.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I3",
+      "severity": "minor",
+      "kind": "other",
+      "section": "risk",
+      "target_id": "C4",
+      "reason": "C4 says 'the study is commissioned content'. The source caveat says only 'Company case study ... published by Google, which promotes passkeys: possible commercial bias'. Nothing in the source says the study was commissioned.",
+      "correction": "Replace 'commissioned content' with 'a Google-published company case study, with possible commercial bias', matching the source caveat.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I4",
+      "severity": "major",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E1",
+      "reason": "The guardrail metric is 'support contacts per 100 users shown a passkey prompt in the window', but the control arm only sees a settings-page prompt that users reach by visiting settings. The denominator for control is undefined, so treatment minus control cannot be computed as written. The decision rule also says sample size 'must be set by the PM before the test starts', so the test cannot run as specified.",
+      "correction": "Define the guardrail denominator for both arms the same way, for example all randomised users in the 14-day window, with contacts per 100 of them. Set a minimum per-arm sample size, or a power calculation from the baseline enrolment rate, before launch.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I5",
+      "severity": "major",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E2",
+      "reason": "The threshold ('at least 10% fewer account-recovery tickets per 100 passkey users') has no baseline rate or sample size, so it cannot be checked whether the test has power to detect a 10% change in what may be a rare event. The low-compliance rule depends on a cut-off that is deferred ('PM sets the cut-off before the test'), leaving the decision rule incomplete.",
+      "correction": "Record the control arm's baseline recovery-ticket rate and the number of passkey enrolments needed for 80% power to detect a 10% relative reduction. Set the compliance cut-off (for example, a minimum share registering a second authenticator) as a numeric value in the experiment before it starts.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I6",
+      "severity": "major",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E3",
+      "reason": "E3 collects a four-week pre-period baseline but the threshold compares pilot and control levels ('at least 15% lower reset rate in pilot tenants than in control tenants') and never uses the baseline. The control tenants are described only as 'matched', with no matching variables. The below-threshold rule says only 'report the result to the PM', so it gives no proceed or stop decision.",
+      "correction": "State the matching variables, and define the primary metric as the pre/post change in reset rate for pilot tenants relative to the change in matched controls (a difference-in-differences comparison). Give an explicit decision for each outcome: proceed, extend the pilot, or stop.",
+      "source": "evaluator"
+    }
+  ],
+  "gates": {
+    "gate1": {
+      "gate": 1,
+      "decision": "approve",
+      "operator": "Aditya Hasija",
+      "reason": "batch approval of gate1-batch-development-live.txt sha256 9fd1a91f5c12d4489a024d2dc976a60da4aaf3493eb8c7d3fda9d09580e5101a",
+      "ts": "2026-12-20T05:02:27+00:00",
+      "expires": "2026-12-21T05:02:27+00:00",
+      "run_id": "r-20261220-050043-954a",
+      "seen_hash": "4d228a66af7d390fa8b15699af521dc0339b8abf6fc3a6880e07e688c6d141c6"
+    }
+  },
+  "stop_reason": "waiting for a human decision at Gate 2",
+  "calls": [
+    {
+      "role": "agent:market",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.00061905,
+      "latency_s": 2.18,
+      "ts": "2026-12-20T05:02:29+00:00"
+    },
+    {
+      "role": "agent:market",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.00204425,
+      "latency_s": 13.56,
+      "ts": "2026-12-20T05:02:43+00:00"
+    },
+    {
+      "role": "agent:customer",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.00064585,
+      "latency_s": 2.51,
+      "ts": "2026-12-20T05:02:46+00:00"
+    },
+    {
+      "role": "agent:customer",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.00203715,
+      "latency_s": 14.65,
+      "ts": "2026-12-20T05:03:00+00:00"
+    },
+    {
+      "role": "agent:risk",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.00061035,
+      "latency_s": 2.22,
+      "ts": "2026-12-20T05:03:02+00:00"
+    },
+    {
+      "role": "agent:risk",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.00292965,
+      "latency_s": 21.44,
+      "ts": "2026-12-20T05:03:24+00:00"
+    },
+    {
+      "role": "evaluator",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.00602856,
+      "latency_s": 33.95,
+      "ts": "2026-12-20T05:03:58+00:00"
+    },
+    {
+      "role": "agent:customer",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.0020425499999999997,
+      "latency_s": 8.25,
+      "ts": "2026-12-20T05:04:06+00:00"
+    },
+    {
+      "role": "agent:risk",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.00482135,
+      "latency_s": 24.92,
+      "ts": "2026-12-20T05:04:31+00:00"
+    },
+    {
+      "role": "evaluator",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.00549436,
+      "latency_s": 27.46,
+      "ts": "2026-12-20T05:04:59+00:00"
+    }
+  ],
+  "finished": "2026-12-20T05:04:59+00:00",
+  "gate_history": [
+    {
+      "gate": 1,
+      "decision": "approve",
+      "operator": "Aditya Hasija",
+      "reason": "batch approval of gate1-batch-development-live.txt sha256 9fd1a91f5c12d4489a024d2dc976a60da4aaf3493eb8c7d3fda9d09580e5101a",
+      "ts": "2026-12-20T05:02:27+00:00",
+      "expires": "2026-12-21T05:02:27+00:00",
+      "run_id": "r-20261220-050043-954a",
+      "seen_hash": "4d228a66af7d390fa8b15699af521dc0339b8abf6fc3a6880e07e688c6d141c6"
+    }
+  ],
+  "section_errors": {},
+  "issues_history": [
+    {
+      "id": "I1",
+      "severity": "major",
+      "kind": "unsupported_meaning",
+      "section": "customer",
+      "target_id": "C2",
+      "reason": "The quote is a verifier conformance requirement from NIST SP 800-63B: \"Verifiers SHALL offer at least one phishing-resistant authentication option at AAL2\". The claim calls this \"a compliance expectation on the service\", but nothing read shows that this app or its customers are in scope. The section's own unknowns say the NIST scope for this product was not checked.",
+      "correction": "Describe the excerpt as NIST guidance that applies only where the product is in scope. Mark compliance applicability as unverified until the security or compliance owner confirms whether a contract or regulation requires it.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I2",
+      "severity": "major",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E1",
+      "reason": "The threshold is '+5 percentage points enrolment' but the design compares two prompt timings, so the baseline for the +5 points is undefined. 'No increase in support contacts' has no tolerance. The decision rule says 'keep the lower-friction variant', which is not defined. It also does not say what to do when enrolment meets the threshold but contacts rise.",
+      "correction": "Name the control arm and baseline enrolment rate. Define 'lower friction' concretely, for example fewer prompts or steps. Set a numeric contact tolerance, such as a non-inferiority margin per 100 prompted users. Write the decision for each outcome combination: threshold met with no contact rise, threshold met with a rise, and threshold missed.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I3",
+      "severity": "major",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E2",
+      "reason": "The method says 'controlled rollout', but the groups are split by whether users choose to register a second authenticator. That choice is self-selected, so users who add a second authenticator probably differ in engagement or technical skill. A 10% gap in recovery tickets therefore cannot be attributed to the second authenticator. The hypothesis also says the recovery rate should not 'rise', but the threshold tests a reduction between two groups, not a comparison with a baseline.",
+      "correction": "Randomise prompts to register a second authenticator (encouragement arm versus control), and analyse by assigned arm. Alternatively, compare recovery tickets against each user's pre-enrolment baseline. Rewrite the hypothesis so it matches the threshold.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I4",
+      "severity": "minor",
+      "kind": "other",
+      "section": "risk",
+      "target_id": "R1",
+      "reason": "The early signal uses a 30-day window ('within 30 days of passkey enrolment'), while E2 measures recovery tickets over 60 days and E3 uses an 8-week post-enrolment window. The team cannot compare these signals directly.",
+      "correction": "Use one post-enrolment window for recovery tickets across R1, E2 and E3, or state why the windows differ.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I5",
+      "severity": "minor",
+      "kind": "unsupported_meaning",
+      "section": "market",
+      "target_id": "M4",
+      "reason": "The claim states as fact that the NIST requirement is 'a requirement on the product's authentication design'. The quote only states a verifier requirement, and the same claim then says relevance depends on whether buyers follow NIST guidance. The two statements conflict.",
+      "correction": "Reword as: 'NIST SP 800-63B says verifiers SHALL offer a phishing-resistant option at AAL2. This applies to this product only if it is in scope for that guidance, which is unverified.'",
+      "source": "evaluator"
+    },
+    {
+      "id": "I1",
+      "severity": "major",
+      "kind": "caveat_ignored",
+      "section": "risk",
+      "target_id": "R2",
+      "reason": "R2's rationale treats NIST as a binding requirement on this product: 'C1 requires that a phishing-resistant option be offered'. The customer section's C2 states that applicability to this product is unverified until the security or compliance owner confirms scope, and the NIST excerpt has no scope information. The risk section never carries that caveat.",
+      "correction": "Reword R2's rationale to say NIST SP 800-63B's AAL2 requirement applies only if the product is in scope, which is unconfirmed. Mark the NIST-based reasoning as conditional, and add the compliance-owner check to the unknowns.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I2",
+      "severity": "major",
+      "kind": "other",
+      "section": "risk",
+      "target_id": "R4",
+      "reason": "R4 (enterprise managed devices, SSO, or browser policies blocking passkey registration) cites only K1. K1 is the hypothesis about recovery after a lost or replaced passkey device, not about enterprise device or IdP constraints. The rationale's 'No source covers B2B device or IdP constraints' confirms that the cited evidence does not address the risk.",
+      "correction": "Attach a claim that covers enterprise device or IdP constraints, or add a separate hypothesis claim for R4 and cite it. Keep K1 for R1 only.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I3",
+      "severity": "minor",
+      "kind": "other",
+      "section": "risk",
+      "target_id": "C4",
+      "reason": "C4 says 'the study is commissioned content'. The source caveat says only 'Company case study ... published by Google, which promotes passkeys: possible commercial bias'. Nothing in the source says the study was commissioned.",
+      "correction": "Replace 'commissioned content' with 'a Google-published company case study, with possible commercial bias', matching the source caveat.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I4",
+      "severity": "major",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E1",
+      "reason": "The guardrail metric is 'support contacts per 100 users shown a passkey prompt in the window', but the control arm only sees a settings-page prompt that users reach by visiting settings. The denominator for control is undefined, so treatment minus control cannot be computed as written. The decision rule also says sample size 'must be set by the PM before the test starts', so the test cannot run as specified.",
+      "correction": "Define the guardrail denominator for both arms the same way, for example all randomised users in the 14-day window, with contacts per 100 of them. Set a minimum per-arm sample size, or a power calculation from the baseline enrolment rate, before launch.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I5",
+      "severity": "major",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E2",
+      "reason": "The threshold ('at least 10% fewer account-recovery tickets per 100 passkey users') has no baseline rate or sample size, so it cannot be checked whether the test has power to detect a 10% change in what may be a rare event. The low-compliance rule depends on a cut-off that is deferred ('PM sets the cut-off before the test'), leaving the decision rule incomplete.",
+      "correction": "Record the control arm's baseline recovery-ticket rate and the number of passkey enrolments needed for 80% power to detect a 10% relative reduction. Set the compliance cut-off (for example, a minimum share registering a second authenticator) as a numeric value in the experiment before it starts.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I6",
+      "severity": "major",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E3",
+      "reason": "E3 collects a four-week pre-period baseline but the threshold compares pilot and control levels ('at least 15% lower reset rate in pilot tenants than in control tenants') and never uses the baseline. The control tenants are described only as 'matched', with no matching variables. The below-threshold rule says only 'report the result to the PM', so it gives no proceed or stop decision.",
+      "correction": "State the matching variables, and define the primary metric as the pre/post change in reset rate for pilot tenants relative to the change in matched controls (a difference-in-differences comparison). Give an explicit decision for each outcome: proceed, extend the pilot, or stop.",
+      "source": "evaluator"
+    }
+  ],
+  "incomplete": [],
+  "brief": {
+    "scenario_id": "S02",
+    "name": "Passwordless login",
+    "feature": "Add passkey-based passwordless sign-in to an existing B2B SaaS web app.",
+    "objective": "Cut account-takeover risk and password-reset support load while keeping sign-in friction low.",
+    "mode": "live",
+    "model": "claude-haiku-5-5",
+    "seeded": false,
+    "summary": [
+      "17 findings: 10 supported by a verified quote, 7 labelled as hypotheses or unverified.",
+      "Top risk R1 (score 16): Users who lose or replace the device holding their passkey are locked out, and recovery requires support, so passkey rollout adds tickets instead of removing them.",
+      "Top risk R2 (score 16): Password fallback stays available, so attackers can still sign in with stolen passwords and the account-takeover risk is not reduced.",
+      "Top risk R4 (score 12): Enterprise customers with managed devices, SSO, or restrictive browser policies cannot register passkeys, so adoption stalls in the segments with the most account-takeover exposure.",
+      "Test first (E1): Compared with the current settings-page-only enrolment prompt (control), a dismissable passkey prompt shown once after a password sign-in (treatment) increases 14-day passkey enrolment by at least 5 percentage points without raising support contacts beyond a non-inferiority margin. — metric Primary: passkey enrolment rate within 14 days of assignment, treatment minus control (percentage points). Guardrail: support contacts per 100 users shown a passkey prompt in the window, treatment minus control., threshold Enrolment at least +5 percentage points above the control arm's 14-day enrolment rate; guardrail not worse than control by more than +0.5 contacts per 100 prompted users (non-inferiority margin).."
+    ],
+    "sections": {
+      "market": {
+        "section": "market",
+        "claims": [
+          {
+            "id": "M1",
+            "text": "Google's developer documentation says passkeys can remove the need to prompt for SMS or app-based one-time passcodes at sign-in. This is Google's own description of its product category, and the source gives no adoption or outcome figure.",
+            "status": "supported",
+            "source_id": "S02-D1",
+            "quote": "Passkeys deliver robust protection against phishing attacks and can eliminate the need to prompt for SMS or app-based one-time passcodes at sign-in",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "M2",
+            "text": "In one consumer case study (Yahoo! JAPAN), the share of inquiries about forgotten login IDs or passwords fell by 25% after passwordless authentication. This is a consumer service, published by Google, which promotes passkeys, so it is not evidence of the effect in a B2B SaaS app.",
+            "status": "supported",
+            "source_id": "S02-W1",
+            "quote": "the percentage of inquiries involving forgotten login IDs or passwords has decreased by 25%",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "M3",
+            "text": "In a consumer case study (pixiv), passkey users had a 99% authentication success rate. The same page's '29% higher than legacy' uplift is ambiguous (the owner's caveat notes it is also described as 29 percentage points), so this claim does not use the 29% figure.",
+            "status": "hypothesis",
+            "source_id": "S02-W2",
+            "quote": "authentication success rates for passkey users hit 99%",
+            "proposed_status": "supported",
+            "flags": [
+              "number_not_in_quote:29%"
+            ],
+            "verified": false
+          },
+          {
+            "id": "M4",
+            "text": "NIST SP 800-63B requires verifiers to offer at least one phishing-resistant authentication option at AAL2. This is a requirement on the product's authentication design, and it is relevant to B2B buyers only if they follow NIST guidance (hypothesis).",
+            "status": "hypothesis",
+            "source_id": "S02-N1",
+            "quote": "Verifiers SHALL offer at least one phishing-resistant authentication option at AAL2",
+            "proposed_status": "supported",
+            "flags": [
+              "number_not_in_quote:63,800"
+            ],
+            "verified": false
+          },
+          {
+            "id": "M5",
+            "text": "Hypothesis: B2B buyers may treat phishing-resistant sign-in as an expected item in security reviews, which could make passkeys a table-stakes feature rather than a differentiator. None of the sources read tests this.",
+            "status": "hypothesis",
+            "source_id": null,
+            "quote": null,
+            "proposed_status": "hypothesis",
+            "flags": [],
+            "verified": false
+          }
+        ],
+        "unknowns": [
+          "No source covers B2B SaaS passkey adoption, sign-in success or account-takeover outcomes.",
+          "No competitor or alternative product comparison was read, so differentiation claims cannot be made from this evidence.",
+          "No pricing, packaging or willingness-to-pay data was read.",
+          "The 29% uplift in the pixiv case is ambiguous between relative and percentage-point change, so its size is unknown.",
+          "Google-published case studies and developer documentation may carry commercial bias toward passkeys, and the excerpts are partial.",
+          "It is unknown whether this app's existing identity provider or enterprise SSO setup already supports passkeys.",
+          "No data on this product's current password-reset support volume was provided, so the size of the support-load benefit for this app is unknown.",
+          "The NIST excerpt is a single requirement line; its scope for this product and its customers was not checked."
+        ]
+      },
+      "customer": {
+        "section": "customer",
+        "claims": [
+          {
+            "id": "C1",
+            "text": "CISA states that FIDO/WebAuthn, the standard behind passkeys, is the only widely available phishing-resistant authentication. This supports the account-takeover rationale. It says nothing about end-user preferences or adoption.",
+            "status": "supported",
+            "source_id": "S02-C1",
+            "quote": "The only widely available phishing-resistant authentication is FIDO/WebAuthn authentication.",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "C2",
+            "text": "NIST SP 800-63B states that verifiers SHALL offer at least one phishing-resistant authentication option at AAL2. This is conformance guidance. It applies only where this product is in scope for AAL2, and the excerpt does not show that it is. Applicability is unverified until the security or compliance owner confirms whether a contract or regulation requires it. The excerpt does not name passkeys and says nothing about what users want.",
+            "status": "hypothesis",
+            "source_id": "S02-N1",
+            "quote": "Verifiers SHALL offer at least one phishing-resistant authentication option at AAL2",
+            "proposed_status": "supported",
+            "flags": [
+              "number_not_in_quote:63,800"
+            ],
+            "verified": false
+          },
+          {
+            "id": "C3",
+            "text": "In a Google-published consumer case study (Yahoo! JAPAN, not B2B), the share of support inquiries involving forgotten login IDs or passwords fell by 25% after password-free authentication. This is a change in the share of inquiries, not a change in total inquiry volume. Treat it as indicative only, given possible commercial bias and the consumer context.",
+            "status": "supported",
+            "source_id": "S02-W1",
+            "quote": "the percentage of inquiries involving forgotten login IDs or passwords has decreased by 25%",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "C4",
+            "text": "In a Google-published consumer case study (pixiv, not B2B), authentication success rate for passkey users was 99%. The figure describes passkey users' success rate on their own, not a comparison with password users. It is not evidence about this app's users.",
+            "status": "supported",
+            "source_id": "S02-W2",
+            "quote": "authentication success rates for passkey users hit 99%",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "C5",
+            "text": "The pixiv study's claim that passkey success is '29% higher' than password login cannot be interpreted reliably. The project owner's caveat notes the page also calls the uplift 29 percentage points, so the unit (relative vs. percentage points) is unclear. Do not use this figure for sizing.",
+            "status": "insufficient",
+            "source_id": "S02-W2",
+            "quote": "which is 29% higher than legacy password login methods",
+            "proposed_status": "insufficient",
+            "flags": [],
+            "verified": false
+          },
+          {
+            "id": "C6",
+            "text": "Hypothesis: B2B users may share devices, use managed or kiosk-style machines, or change devices often. That could make passkey enrolment and recovery harder than in consumer cases and may mean password or other fallback paths stay necessary for some users.",
+            "status": "hypothesis",
+            "source_id": null,
+            "quote": null,
+            "proposed_status": "hypothesis",
+            "flags": [],
+            "verified": false
+          }
+        ],
+        "unknowns": [
+          "No source covers this product's own users: their pain points, password-reset volume, account-takeover history, or willingness to adopt passkeys.",
+          "No B2B-specific evidence was provided. Both case studies are consumer services, and both are published by Google, which promotes passkeys.",
+          "The 25% figure's base, time period and total inquiry volume are not given, so it cannot be converted into expected support savings for this product.",
+          "Adoption barriers are not covered: device and browser support, enrolment friction, recovery when a device is lost, and IT or admin policy in enterprise tenants.",
+          "Whether sign-in friction rises or falls for these users is not established. The sources report success rates and inquiry shares, not time-to-sign-in or abandonment in B2B settings.",
+          "Whether NIST SP 800-63B applies to this product is unverified. The excerpt states only the verifier requirement, with no scope information, and the security or compliance owner has not confirmed applicability.",
+          "The NIST S02-N1 excerpt does not cover user experience or usability guidance."
+        ]
+      },
+      "risk": {
+        "section": "risk",
+        "claims": [
+          {
+            "id": "C1",
+            "text": "The NIST guideline says verifiers must offer at least one phishing-resistant authentication option at AAL2. This is a requirement to offer such an option. It does not say passwords must be removed, and the excerpt is a single requirement line.",
+            "status": "supported",
+            "source_id": "S02-N1",
+            "quote": "Verifiers SHALL offer at least one phishing-resistant authentication option at AAL2",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "C2",
+            "text": "CISA states that FIDO/WebAuthn is the only widely available phishing-resistant authentication. This is a general statement, not evidence about B2B SaaS users or this product.",
+            "status": "supported",
+            "source_id": "S02-C1",
+            "quote": "The only widely available phishing-resistant authentication is FIDO/WebAuthn authentication.",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "C3",
+            "text": "Google's developer documentation claims passkeys give strong phishing protection. This is a vendor claim. Google promotes passkeys, so it is not an independent measurement of the risk reduction for this app.",
+            "status": "supported",
+            "source_id": "S02-D1",
+            "quote": "Passkeys deliver robust protection against phishing attacks",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "C4",
+            "text": "In a Google-published consumer case study, Yahoo! JAPAN reported that the share of inquiries about forgotten login IDs or passwords decreased by 25%. This measures the share of inquiries, not total inquiry volume or ticket volume. It is a consumer service, not B2B, and the study is commissioned content with possible commercial bias.",
+            "status": "supported",
+            "source_id": "S02-W1",
+            "quote": "the percentage of inquiries involving forgotten login IDs or passwords has decreased by 25%",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "C5",
+            "text": "In a Google-published consumer case study, pixiv reported an authentication success rate of 99% for passkey users. The same page gives an uplift figure that is ambiguous (relative or percentage points), so this claim does not rely on it. It is a consumer service, not B2B, with possible commercial bias.",
+            "status": "supported",
+            "source_id": "S02-W2",
+            "quote": "authentication success rates for passkey users hit 99%",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "K1",
+            "text": "Hypothesis: account recovery for lost or replaced passkey devices could generate new support tickets and lockouts that offset the reduction in password-reset load. None of the sources measures this for B2B SaaS.",
+            "status": "hypothesis",
+            "source_id": null,
+            "quote": null,
+            "proposed_status": "hypothesis",
+            "flags": [],
+            "verified": false
+          }
+        ],
+        "unknowns": [
+          "No source gives B2B SaaS data on passkey adoption rates, enrolment friction, or password-reset ticket volume for an app like this one.",
+          "The NIST excerpt is a single requirement line. It does not show in detail how passkeys interact with AAL2 policy.",
+          "The pixiv uplift figure is described in the source in an ambiguous way (relative or percentage points). It is not used as evidence here.",
+          "The Yahoo! JAPAN 25% figure measures the share of inquiries, not total inquiry volume, and comes from a consumer service. Its applicability to this product is unknown.",
+          "No source covers how passkey recovery, device loss, or shared devices affect support load or lockout rates.",
+          "No source covers whether keeping password fallback reduces or preserves account-takeover risk for this specific app.",
+          "The experiment thresholds (+5 percentage points, 10%, 15%) and the 0.5 contact non-inferiority margin are proposed planning values. No source supports them, and the PM must confirm them against the pilot's sample size and baseline."
+        ],
+        "risks": [
+          {
+            "id": "R1",
+            "scenario": "Users who lose or replace the device holding their passkey are locked out, and recovery requires support, so passkey rollout adds tickets instead of removing them.",
+            "likelihood": 4,
+            "impact": 4,
+            "rationale": "Hypothesis based on K1. Recovery design is not covered by the sources; the impact comes from locked B2B users unable to work.",
+            "claim_ids": [
+              "K1"
+            ],
+            "early_signal": "Rise in account-recovery or identity-verification tickets within 30 days of passkey enrolment, per 100 passkey users.",
+            "mitigation": "Require at least two registered authenticators or a recovery method before passwords are retired; design the recovery flow before launch."
+          },
+          {
+            "id": "R2",
+            "scenario": "Password fallback stays available, so attackers can still sign in with stolen passwords and the account-takeover risk is not reduced.",
+            "likelihood": 4,
+            "impact": 4,
+            "rationale": "C1 requires that a phishing-resistant option be offered, not that passwords be removed. Whether the app keeps passwords is a product decision; C3 supports phishing resistance only for the passkey path.",
+            "claim_ids": [
+              "C1",
+              "C3"
+            ],
+            "early_signal": "Share of sign-ins that still use password after passkey enrolment stays high.",
+            "mitigation": "Set a policy for when password sign-in is limited for enrolled users, such as step-up or admin-enforced passkey requirements."
+          },
+          {
+            "id": "R3",
+            "scenario": "The team uses vendor case-study figures (25% and 99%) as planning assumptions, and the real B2B effect is much smaller.",
+            "likelihood": 4,
+            "impact": 3,
+            "rationale": "C4 and C5 come from consumer services and Google-published content with possible commercial bias. They do not predict B2B outcomes.",
+            "claim_ids": [
+              "C4",
+              "C5"
+            ],
+            "early_signal": "Forecasts built on vendor figures do not match the pilot's actual reduction in reset tickets.",
+            "mitigation": "Use the pilot's own baseline and treat vendor figures as hypotheses only."
+          },
+          {
+            "id": "R4",
+            "scenario": "Enterprise customers with managed devices, SSO, or restrictive browser policies cannot register passkeys, so adoption stalls in the segments with the most account-takeover exposure.",
+            "likelihood": 3,
+            "impact": 4,
+            "rationale": "Hypothesis. No source covers B2B device or IdP constraints; the impact comes from the segments that matter most to the objective.",
+            "claim_ids": [
+              "K1"
+            ],
+            "early_signal": "Enrolment failures concentrated in specific tenants, browsers, or managed-device fleets.",
+            "mitigation": "Test enrolment in representative enterprise tenants before the rollout; document supported browsers and authenticators per tenant."
+          }
+        ],
+        "experiments": [
+          {
+            "id": "E1",
+            "hypothesis": "Compared with the current settings-page-only enrolment prompt (control), a dismissable passkey prompt shown once after a password sign-in (treatment) increases 14-day passkey enrolment by at least 5 percentage points without raising support contacts beyond a non-inferiority margin.",
+            "method": "Randomise existing active users in pilot tenants at user level into two arms. Control: passkey prompt on the settings page only (current behaviour). Treatment: a dismissable banner after password sign-in, shown at most once per 14 days, that does not block sign-in. Analyse by assigned arm (intention to treat). 'Lower friction' is defined as the treatment's non-blocking, at-most-once-per-14-days design; it is not a free choice made after results.",
+            "cohort": "Existing active users in pilot tenants, randomised at user level and stratified by tenant size and SSO use.",
+            "metric": "Primary: passkey enrolment rate within 14 days of assignment, treatment minus control (percentage points). Guardrail: support contacts per 100 users shown a passkey prompt in the window, treatment minus control.",
+            "threshold": "Enrolment at least +5 percentage points above the control arm's 14-day enrolment rate; guardrail not worse than control by more than +0.5 contacts per 100 prompted users (non-inferiority margin).",
+            "decision_rule": "(a) Enrolment threshold met and guardrail within margin: ship the post-sign-in banner. (b) Enrolment threshold met but guardrail exceeded: do not ship as-is; revise the banner copy and rerun once; do not switch to the settings-page control by default. (c) Enrolment threshold missed: keep the settings-page-only prompt and do not expand the passkey prompt. Sample size per arm must be set by the PM before the test starts.",
+            "risk_ids": [
+              "R2",
+              "R4"
+            ]
+          },
+          {
+            "id": "E2",
+            "hypothesis": "Among pilot users who enrol a passkey, prompting them to register a second authenticator reduces account-recovery tickets per 100 passkey users over 60 days compared with users who are not prompted.",
+            "method": "Randomise, at the moment of passkey enrolment, pilot users who enrol a passkey into an encouragement arm (prompted to register a second authenticator) or a control arm (no prompt). Analyse by assigned arm (intention to treat), and report compliance (share who actually register a second authenticator) separately. Users are not self-selected into arms.",
+            "cohort": "Pilot users who enrol a passkey during the pilot, randomised at enrolment.",
+            "metric": "Account-recovery tickets per 100 passkey users in the first 60 days, encouragement arm versus control arm.",
+            "threshold": "Encouragement arm has at least 10% fewer account-recovery tickets per 100 passkey users than the control arm (relative reduction, intention-to-treat).",
+            "decision_rule": "If the threshold is met, require a second authenticator or recovery method before passwords are restricted. If not met, delay password restriction and redesign the recovery flow. If compliance is low (PM sets the cut-off before the test), treat the result as inconclusive and rerun with a stronger prompt.",
+            "risk_ids": [
+              "R1"
+            ]
+          },
+          {
+            "id": "E3",
+            "hypothesis": "Measuring the password-reset baseline in the pilot tells us whether the reset-load goal is achievable, without relying on vendor figures.",
+            "method": "Record pilot password-reset and inquiry volume for four weeks before and eight weeks after enrolment, with no change to the control group.",
+            "cohort": "Pilot tenants compared with matched control tenants.",
+            "metric": "Password-reset tickets per 100 active users, pilot versus control.",
+            "threshold": "At least 15% lower reset rate in pilot tenants than in control tenants.",
+            "decision_rule": "If the reduction is at least 15%, proceed to wider rollout. If it is below the threshold, report the result to the PM and do not extrapolate the vendor figures.",
+            "risk_ids": [
+              "R3"
+            ]
+          }
+        ]
+      }
+    },
+    "grounding": 1.0,
+    "sources": [
+      {
+        "id": "S02-N1",
+        "publisher": "NIST",
+        "title": "NIST Special Publication 800-63B",
+        "url": "https://pages.nist.gov/800-63-4/sp800-63b.html",
+        "accessed": "2026-12-17",
+        "excerpt": "Verifiers SHALL offer at least one phishing-resistant authentication option at AAL2",
+        "license": "Public domain (US federal government work)"
+      },
+      {
+        "id": "S02-C1",
+        "publisher": "CISA",
+        "title": "More than a Password | CISA",
+        "url": "https://www.cisa.gov/MFA",
+        "accessed": "2026-12-17",
+        "excerpt": "The only widely available phishing-resistant authentication is FIDO/WebAuthn authentication.",
+        "license": "Public domain (US federal government work)"
+      },
+      {
+        "id": "S02-D1",
+        "publisher": "Google for Developers",
+        "title": "Passkeys | Google for Developers",
+        "url": "https://developers.google.com/identity/passkeys",
+        "accessed": "2026-12-19",
+        "excerpt": "Passkeys deliver robust protection against phishing attacks and can eliminate the need to prompt for SMS or app-based one-time passcodes at sign-in",
+        "caveat": "Google developer documentation; Google promotes passkeys, so possible commercial bias. No adoption or outcome figure.",
+        "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+        "attribution": "Google for Developers, licensed under CC BY 4.0."
+      },
+      {
+        "id": "S02-W1",
+        "publisher": "web.dev (Google) case study",
+        "title": "Yahoo! JAPAN's password-free authentication reduced inquiries by 25%, sped up sign-in time by 2.6x | web.dev",
+        "url": "https://web.dev/case-studies/yahoo-japan-identity",
+        "accessed": "2026-12-19",
+        "excerpt": "the percentage of inquiries involving forgotten login IDs or passwords has decreased by 25%",
+        "caveat": "Company case study (Yahoo! JAPAN, a consumer service) published by Google, which promotes passkeys: possible commercial bias; not B2B.",
+        "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+        "attribution": "Eiji Kitamura, Alexandra Klepper and Yuya Ito, web.dev (Google), licensed under CC BY 4.0."
+      },
+      {
+        "id": "S02-W2",
+        "publisher": "web.dev (Google) case study",
+        "title": "How pixiv reached 29% higher login success rate for passkey users | web.dev",
+        "url": "https://web.dev/case-studies/pixiv-passkeys",
+        "accessed": "2026-12-19",
+        "excerpt": "authentication success rates for passkey users hit 99%, which is 29% higher than legacy password login methods",
+        "caveat": "Company case study (pixiv, a consumer service) published by Google, which promotes passkeys: possible commercial bias; not B2B. The same page also calls the uplift 29 percentage points, so the 29% is ambiguous.",
+        "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+        "attribution": "Yuriko Hirota and Anna Ogawa, web.dev (Google), licensed under CC BY 4.0."
+      }
+    ]
+  }
+}

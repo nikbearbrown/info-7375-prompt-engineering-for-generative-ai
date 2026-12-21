@@ -1,0 +1,32 @@
+GATE 1 · RESEARCH PLAN APPROVAL · run r-20261220-052729-6c4a
+Mode: LIVE  ·  Model: haiku
+Scenario: S06 Food-waste forecasting
+Feature: Add a food-waste forecast panel to an existing restaurant point-of-sale system.
+Business objective: Help restaurants cut food waste and food cost by forecasting prep needs.
+
+Research questions:
+  - [market] What alternatives already address this objective, and how could this feature differ?
+  - [customer] Which user needs, pain points and adoption barriers does this feature touch?
+  - [risk] How could this feature fail to reach the objective, and which experiment tests the biggest risk first?
+
+Sources (research may use only these):
+  S06-E1  US Environmental Protection Agency: Sustainable Management of Food Basics | US EPA
+        https://www.epa.gov/sustainable-management-food/sustainable-management-food-basics  (accessed 2026-12-17)  content sha256 fe826ec5eb819d05…
+        caveat: Covers food retail, food service and residential sectors combined; not restaurants alone.
+        licence: Public domain (US federal government work)
+  S06-E2  US Environmental Protection Agency: Wasted Food Scale | US EPA
+        https://www.epa.gov/sustainable-management-food/food-recovery-hierarchy  (accessed 2026-12-17)  content sha256 e231b943ea1ffb34…
+        licence: Public domain (US federal government work)
+  S06-E3  US Environmental Protection Agency: From Farm to Kitchen: The Environmental Impacts of U.S. Food Waste | US EPA
+        https://www.epa.gov/land-research/farm-kitchen-environmental-impacts-us-food-waste  (accessed 2026-12-17)  content sha256 1a0b6cb40516ae80…
+        licence: Public domain (US federal government work)
+  S06-F1  US Food and Drug Administration: Food Loss and Waste | FDA
+        https://www.fda.gov/food/consumers/food-loss-and-waste  (accessed 2026-12-19)  content sha256 6f9fd85b77dbffd6…
+        caveat: Share of the whole US food supply; not restaurant-specific.
+        licence: Public domain (US federal government work)
+
+Out of scope: a go/no-go verdict; live company data; running real A/B tests; any source not listed below; personal or confidential data
+Budget: 12 model calls · 600s active time · $1.0 reported cost · 1 revision per section
+Data leaving this machine: the synthetic scenario text, the approved excerpts above and the agents' draft sections, sent to Anthropic through the Claude Code CLI
+
+sha256 1f278513337f24766f019e28c535e056a28c9b175ff450f06966f3225f19facc

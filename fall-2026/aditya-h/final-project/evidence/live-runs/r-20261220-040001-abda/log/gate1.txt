@@ -1,0 +1,38 @@
+GATE 1 · RESEARCH PLAN APPROVAL · run r-20261220-040001-abda
+Mode: LIVE  ·  Model: haiku
+Scenario: S01 One-page checkout
+Feature: Replace the multi-step checkout of an existing online shoe store with a one-page checkout.
+Business objective: Raise checkout completion (reduce checkout abandonment) without hurting average order value.
+
+Research questions:
+  - [market] What alternatives already address this objective, and how could this feature differ?
+  - [customer] Which user needs, pain points and adoption barriers does this feature touch?
+  - [risk] How could this feature fail to reach the objective, and which experiment tests the biggest risk first?
+
+Sources (research may use only these):
+  S01-E1  Eurostat (European Commission): E-commerce statistics for individuals - Statistics Explained - Eurostat
+        https://ec.europa.eu/eurostat/statistics-explained/index.php?title=E-commerce_statistics_for_individuals  (accessed 2026-12-19)  content sha256 2b3af29407bf4897…
+        caveat: All online purchases by EU internet users; a website-usability problem rate, not a checkout-abandonment rate, and not US or shoe retail.
+        licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+        credit: Source: Eurostat (European Commission), licensed under CC BY 4.0.
+  S01-N2  Nielsen Norman Group: Website Forms Usability: Top 10 Recommendations - NN/G
+        https://www.nngroup.com/articles/web-form-design/  (accessed 2026-12-19)  content sha256 c8ccd02a785439c0…
+        caveat: Web forms in general, measured as one-try submission success; not checkout completion or conversion.
+        licence: Quotation permitted with proper citation and a link to the original (NN/g terms)
+        credit: Kathryn Whitenton, Nielsen Norman Group, 2016-05-01.
+  S01-W1  web.dev (Google): Payment and address form best practices | web.dev
+        https://web.dev/articles/payment-and-address-form-best-practices  (accessed 2026-12-19)  content sha256 4ef6e5d4be200bb7…
+        caveat: General form-design guidance from Google's web.dev; no measured effect size.
+        licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+        credit: Sam Dutton, web.dev (Google), licensed under CC BY 4.0.
+  S01-G1  GOV.UK Service Manual (UK Government Digital Service): Structuring forms - Service Manual - GOV.UK
+        https://www.gov.uk/service-manual/design/form-structure  (accessed 2026-12-19)  content sha256 f60a7af3e018e65e…
+        caveat: UK government service design guidance, not e-commerce; it argues for one thing per page, which cuts against a single-page checkout.
+        licence: Open Government Licence v3.0 (https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)
+        credit: Contains public sector information licensed under the Open Government Licence v3.0.
+
+Out of scope: a go/no-go verdict; live company data; running real A/B tests; any source not listed below; personal or confidential data
+Budget: 12 model calls · 600s active time · $1.0 reported cost · 1 revision per section
+Data leaving this machine: the synthetic scenario text, the approved excerpts above and the agents' draft sections, sent to Anthropic through the Claude Code CLI
+
+sha256 c3a11d7d1d24ec941f6bfed108b2a02f09b0377d698873c6697c98d8ef045c20

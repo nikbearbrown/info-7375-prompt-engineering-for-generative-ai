@@ -1,0 +1,25 @@
+Scenario S06
+
+MARKET
+  (supported) M1: EPA estimates about 66 million tons of wasted food in 2019 across the food retail, food service and residential sectors combined. This is a combined figure, not a restaurant-only figure, so it cannot be used as restaurant market size. [quote S06-E1: "In 2019 alone, EPA estimates that about 66 million tons of wasted food were generated in the food retail, food service, and residential sectors"]
+  (supported) M2: EPA states that preventing food from becoming waste is the most environmentally beneficial option on its Wasted Food Scale. This supports the environmental case for waste prevention. It does not show a cost benefit for restaurants. [quote S06-E2: "Preventing food from going to waste in the first place is the most environmentally beneficial option on the Wasted Food Scale"]
+  (supported) M3: EPA reports that food waste is the single most common material landfilled and incinerated in the U.S. This describes disposal in the US overall, not restaurant disposal specifically. [quote S06-E3: "Food waste is the single most common material landfilled and incinerated in the U.S."]
+  (supported) M4: FDA estimates US food waste at 30–40 percent of the food supply. This is a share of the whole US food supply, as the source caveat states. It is not a restaurant waste rate and should not be used as one. [quote S06-F1: "In the United States, food waste is estimated at between 30–40 percent of the food supply."]
+  (hypothesis) M5: Hypothesis: reducing prep-related waste through forecasting could lower restaurant food cost. None of the excerpts measure restaurant food cost or the effect of forecasting tools.
+
+CUSTOMER
+  (hypothesis) C1: Hypothesis: restaurant prep decisions made without demand forecasts are a plausible driver of food waste. No excerpt provided addresses restaurant prep practices.
+  (insufficient) C2: The excerpts contain no data on restaurant operators' willingness to pay for a forecasting panel or on their current use of waste tracking.
+  (hypothesis) C3: Hypothesis: operators would use a forecast only if it works inside their existing POS workflow without extra data entry. This is an assumption, not a finding from the sources.
+  (insufficient) C4: The excerpts do not show how many restaurants currently measure prep waste or food cost, so the size of the pain point among this user group is unknown.
+
+RISK
+  (hypothesis) K1: Hypothesis: forecast errors could lead to under-prep and stockouts, which would cost sales and could push staff to over-prep as a precaution. No excerpt measures forecast error or its effects.
+  (insufficient) K2: The excerpts do not establish what share of a restaurant's waste a POS-based forecast can influence, because many waste sources sit outside prep planning.
+  (hypothesis) K3: Hypothesis: a food-waste forecast panel relies on POS sales data, which may be incomplete for waste events such as spoilage or trim. This is an assumption about the data, not a sourced finding.
+  RISK RK1: The forecast underestimates demand on busy days, causing stockouts and lost sales, which erodes operator trust and leads to the panel being ignored. (L3 x I4)
+  RISK RK2: Pilot results show little food-cost change because most waste comes from sources a prep forecast does not touch, so the panel gets judged as ineffective. (L4 x I3)
+  RISK RK3: POS data misses spoilage and trim events, so the forecast learns from incomplete records and gives biased prep recommendations. (L3 x I3)
+  EXPERIMENT EX1: Hypothesis: a forecast panel reduces prep-related food waste in pilot restaurants compared with restaurants without it. | metric Prep-related waste as a percentage of food purchases, measured from waste logs and inventory counts. | threshold At least a 10 percent relative reduction in prep-related waste versus control. The 10 percent is a chosen planning threshold, not a sourced benchmark. | rule If the reduction is below 5 percent after 8 weeks, do not expand the pilot and review the forecast inputs. If it is between 5 and 10 percent, extend the pilot. If it is 10 percent or more, plan a larger test. These thresholds are set in advance.
+  EXPERIMENT EX2: Hypothesis: the forecast is accurate enough that staff keep using its prep recommendations. | metric Mean absolute percentage error (MAPE) of daily item-level forecasts, and share of recommendations overridden by staff. | threshold MAPE at or below 15 percent for top-20 items, and override rate at or below 30 percent. Both are chosen planning thresholds, not sourced benchmarks. | rule If MAPE is above 15 percent or override rate is above 30 percent after 4 weeks, pause new features and retrain before the next pilot phase.
+  EXPERIMENT EX3: Hypothesis: POS sales data is complete enough to forecast prep needs. | metric Share of inventory movement explained by POS sales plus logged waste (reconciliation rate). | threshold Reconciliation rate of at least 90 percent. The 90 percent is a chosen planning threshold, not a sourced benchmark. | rule If reconciliation is below 90 percent at any site, add waste-logging support at that site before it enters the treatment arm.

@@ -1,0 +1,72 @@
+{
+  "scenario": "S01",
+  "name": "One-page checkout",
+  "feature": "Replace the multi-step checkout of an existing online shoe store with a one-page checkout.",
+  "objective": "Raise checkout completion (reduce checkout abandonment) without hurting average order value.",
+  "sources": [
+    {
+      "id": "S01-E1",
+      "publisher": "Eurostat (European Commission)",
+      "title": "E-commerce statistics for individuals - Statistics Explained - Eurostat",
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=E-commerce_statistics_for_individuals",
+      "accessed": "2026-12-19",
+      "published": "2026-02 (data extracted)",
+      "type": "official",
+      "excerpt": "Additionally, 12% encountered issues related to the ’website either difficult to use or worked unsatisfactorily’",
+      "excerpt_words": 15,
+      "page_sha256": "9c61346692768a703b77a15cb09a32aa8007f9e0f585cf75f5342f3261bb04ab",
+      "terms_note": "PERMITTED: Eurostat editorial content under CC BY 4.0 per https://ec.europa.eu/eurostat/web/main/help/copyright-notice (checked 2026-12-19)",
+      "caveat": "All online purchases by EU internet users; a website-usability problem rate, not a checkout-abandonment rate, and not US or shoe retail.",
+      "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+      "attribution": "Source: Eurostat (European Commission), licensed under CC BY 4.0."
+    },
+    {
+      "id": "S01-N2",
+      "publisher": "Nielsen Norman Group",
+      "title": "Website Forms Usability: Top 10 Recommendations - NN/G",
+      "url": "https://www.nngroup.com/articles/web-form-design/",
+      "accessed": "2026-12-19",
+      "published": "2016-05-01",
+      "type": "research",
+      "excerpt": "78% one-try submissions in forms compliant with usability guidelines versus only 42% one-try submissions in forms violating them",
+      "excerpt_words": 18,
+      "page_sha256": "81339272911999c8c33bfb2f75c21074776c7f4649b8e825cb1127bc5d85cf0a",
+      "terms_note": "PERMITTED: 'You can quote Nielsen Norman Group content with proper citation and link to the original source' per https://www.nngroup.com/terms-and-conditions/ (checked 2026-12-19)",
+      "caveat": "Web forms in general, measured as one-try submission success; not checkout completion or conversion.",
+      "license": "Quotation permitted with proper citation and a link to the original (NN/g terms)",
+      "attribution": "Kathryn Whitenton, Nielsen Norman Group, 2016-05-01."
+    },
+    {
+      "id": "S01-W1",
+      "publisher": "web.dev (Google)",
+      "title": "Payment and address form best practices | web.dev",
+      "url": "https://web.dev/articles/payment-and-address-form-best-practices",
+      "accessed": "2026-12-19",
+      "published": null,
+      "type": "official",
+      "excerpt": "users are more likely to abandon forms that look long, that are complex, and without a sense of direction.",
+      "excerpt_words": 19,
+      "page_sha256": "6f222eb866b511a6ea244796a3a57bc12271bf62a9e29d726ea24dd9121eefec",
+      "terms_note": "PERMITTED: page footer licenses content under CC BY 4.0 per https://developers.google.com/site-policies (checked 2026-12-19)",
+      "caveat": "General form-design guidance from Google's web.dev; no measured effect size.",
+      "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+      "attribution": "Sam Dutton, web.dev (Google), licensed under CC BY 4.0."
+    },
+    {
+      "id": "S01-G1",
+      "publisher": "GOV.UK Service Manual (UK Government Digital Service)",
+      "title": "Structuring forms - Service Manual - GOV.UK",
+      "url": "https://www.gov.uk/service-manual/design/form-structure",
+      "accessed": "2026-12-19",
+      "published": "2016-12-07 (last updated 2018-08-07)",
+      "type": "official",
+      "excerpt": "Start by splitting the form across multiple pages with each page containing just one thing",
+      "excerpt_words": 15,
+      "page_sha256": "59fe1c298f947007aca546c1683c506496ee987720102082c6578d66049ae2ac",
+      "terms_note": "PERMITTED: Open Government Licence v3.0 (page footer) per https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ (checked 2026-12-19)",
+      "caveat": "UK government service design guidance, not e-commerce; it argues for one thing per page, which cuts against a single-page checkout.",
+      "license": "Open Government Licence v3.0 (https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)",
+      "attribution": "Contains public sector information licensed under the Open Government Licence v3.0."
+    }
+  ]
+}

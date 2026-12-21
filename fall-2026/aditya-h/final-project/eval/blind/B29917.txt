@@ -1,0 +1,25 @@
+Scenario S10
+
+MARKET
+  (supported) M1: The FTC final rule, as excerpted, prohibits selling or purchasing fake consumer reviews or testimonials. The excerpt does not mention photo reviews. [quote S10-F1: "This final rule, among other things, prohibits selling or purchasing fake consumer reviews or testimonials"]
+  (supported) M2: In an EU consumer-protection sweep, authorities could not confirm that traders were doing enough to ensure review authenticity on 144 of the 223 websites checked. This describes checks of trader measures, not a measured rate of fake reviews. [quote S10-E1: "In 144 out of the 223 websites checked, authorities could not confirm that these traders were doing enough to ensure that reviews are authentic"]
+  (supported) M3: A UK government study estimates that 11% to 15% of reviews in three product categories are fake. These are estimates for those categories only, not for photo reviews or for this marketplace. [quote S10-G1: "we estimate that 11% to 15% of all reviews for 3 common product categories (consumer electronics, home and kitchen, sports and outdoors) are fake."]
+  (hypothesis) M4: Hypothesis: adding photo uploads may draw more regulatory and platform scrutiny of review authenticity than text-only reviews, because images are harder to verify. No excerpt supports this.
+
+CUSTOMER
+  (supported) C1: A 2016 Pew survey of US adults found that 82% say they at least sometimes read online customer ratings or reviews before a first purchase. This measures reading reviews in general, not photo reviews, and the data may be dated. [quote S10-P1: "Fully 82% of U.S. adults say they at least sometimes read online customer ratings or reviews before purchasing items for the first time"]
+  (hypothesis) C2: Hypothesis: photos in reviews will increase buyer trust and conversion on this marketplace. No excerpt measures the effect of review photos on trust or conversion.
+  (insufficient) C3: The excerpts provide no evidence on how buyers perceive photo reviews, whether they see them as more authentic or as more suspicious.
+  (hypothesis) C4: Hypothesis: buyers may read photo reviews as more credible than text-only reviews, but they may also suspect staged or reused images. This is an assumption to be tested, not a finding.
+
+RISK
+  (supported) K1: Review authenticity controls are under regulatory scrutiny: in the EU sweep, authorities could not confirm that traders were doing enough to ensure reviews are authentic on 144 of 223 websites. [quote S10-E1: "In 144 out of the 223 websites checked, authorities could not confirm that these traders were doing enough to ensure that reviews are authentic"]
+  (supported) K2: The FTC rule, as excerpted, prohibits buying or selling fake reviews. Any incentive scheme for photo uploads would need to be checked against this prohibition. [quote S10-F1: "prohibits selling or purchasing fake consumer reviews or testimonials"]
+  (hypothesis) K3: Hypothesis: user-uploaded photos may include stock images, reused images from other listings, or images showing identifiable people, which would add moderation work and legal exposure.
+  (insufficient) K4: No excerpt quantifies photo-review fraud, moderation cost or publication delay for photo reviews.
+  RISK R1: Stock or reused photos pass moderation and appear as genuine buyer photos, which damages trust in the photo feature. (L3 x I4)
+  RISK R2: An incentive for photo uploads (for example, a discount) is read as buying reviews, which the FTC rule prohibits. (L2 x I5)
+  RISK R3: Photo moderation adds delay and cost, so reviews publish slowly and the feature's benefit is lost. (L3 x I3)
+  EXPERIMENT X1: Hypothesis: showing photos in reviews increases add-to-cart rate on product pages (see C2). | metric Add-to-cart rate per product-page visit. | threshold Relative lift of at least 5% with a 95% confidence interval that excludes zero (proposed threshold, not from any source). | rule Widen rollout only if the threshold is met and the return rate does not rise. Otherwise, keep the feature in test and review the results.
+  EXPERIMENT X2: Hypothesis: a meaningful share of uploaded photos are stock or reused images (see K3). | metric Share of sampled photos matched to stock or existing listing images. | threshold No more than 2% matched (proposed threshold, not from any source). | rule If above 2%, add automated image matching before publication and repeat the sample before any wider rollout.
+  EXPERIMENT X3: Hypothesis: automated pre-screening keeps publication delay low (see K4). | metric Median time from submission to publication. | threshold Median at or below 24 hours (proposed threshold, not from any source). | rule If the median exceeds 24 hours, add pre-screening or moderator capacity before any wider rollout.

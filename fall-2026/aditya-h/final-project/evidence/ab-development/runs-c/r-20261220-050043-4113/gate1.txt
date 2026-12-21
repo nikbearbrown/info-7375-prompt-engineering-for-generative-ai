@@ -1,0 +1,41 @@
+GATE 1 · RESEARCH PLAN APPROVAL · run r-20261220-050043-4113
+Mode: LIVE  ·  Model: haiku
+Scenario: S03 AI lecture-note summaries
+Feature: Add AI-generated lecture-note summaries to an existing campus learning platform.
+Business objective: Help students review course material faster while keeping summaries accurate and policy-compliant.
+
+Research questions:
+  - [market] What alternatives already address this objective, and how could this feature differ?
+  - [customer] Which user needs, pain points and adoption barriers does this feature touch?
+  - [risk] How could this feature fail to reach the objective, and which experiment tests the biggest risk first?
+
+Sources (research may use only these):
+  S03-P1  Pew Research Center: Share of teens using ChatGPT for schoolwork doubled from 2023 to 2024 | Pew Research Center
+        https://www.pewresearch.org/short-reads/2025/01/15/about-a-quarter-of-us-teens-have-used-chatgpt-for-schoolwork-double-the-share-in-2023/  (accessed 2026-12-17)  content sha256 6af40367d1929ba1…
+        caveat: US teens ages 13 to 17 (Pew survey); not university students.
+        licence: Copying and citation permitted with attribution to Pew Research Center and notices kept (Pew terms)
+        credit: Olivia Sidoti, Eugenie Park and Jeffrey Gottfried, Pew Research Center, 2025-01-15.
+  S03-R1  arXiv preprint (Stanford University researchers; the study MIT Sloan cited): [2405.20362] Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools
+        https://arxiv.org/abs/2405.20362  (accessed 2026-12-19)  content sha256 09e6ebab002cf66f…
+        caveat: Legal research tools that use retrieval (RAG), tested in 2024; not lecture-note summarisation.
+        licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+        credit: Varun Magesh, Faiz Surani, Matthew Dahl, Mirac Suzgun, Christopher D. Manning and Daniel E. Ho, arXiv:2405.20362, licensed under CC BY 4.0.
+  S03-R2  arXiv preprint (original study behind the 58% figure that MIT Sloan relayed): [2401.01301] Large Legal Fictions: Profiling Legal Hallucinations in Large Language Models
+        https://arxiv.org/abs/2401.01301  (accessed 2026-12-19)  content sha256 8c436faeb5c7f2a7…
+        caveat: General-purpose 2023-era models answering specific questions about US federal court cases; legal domain, not lecture notes.
+        licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+        credit: Matthew Dahl, Varun Magesh, Mirac Suzgun and Daniel E. Ho, arXiv:2401.01301, licensed under CC BY 4.0.
+  S03-D1  UK Department for Education (GOV.UK): Generative artificial intelligence (AI) in education - GOV.UK
+        https://www.gov.uk/government/publications/generative-artificial-intelligence-in-education/generative-artificial-intelligence-ai-in-education  (accessed 2026-12-19)  content sha256 2f98d7dbe956ab11…
+        caveat: Department for Education guidance for schools and colleges in England; not written for universities.
+        licence: Open Government Licence v3.0 (https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)
+        credit: Contains public sector information licensed under the Open Government Licence v3.0.
+  S03-E1  US Department of Education (Student Privacy Policy Office): What is FERPA? | Protecting Student Privacy
+        https://studentprivacy.ed.gov/faq/what-ferpa  (accessed 2026-12-17)  content sha256 13f84384c98b2101…
+        licence: Public domain (US federal government work)
+
+Out of scope: a go/no-go verdict; live company data; running real A/B tests; any source not listed below; personal or confidential data
+Budget: 12 model calls · 600s active time · $1.0 reported cost · 1 revision per section
+Data leaving this machine: the synthetic scenario text, the approved excerpts above and the agents' draft sections, sent to Anthropic through the Claude Code CLI
+
+sha256 dc6a28ac5600ef53a875eabb982fb93d985e306f9d9687124d98bdf008a7ffa8

@@ -1,0 +1,955 @@
+{
+  "run_id": "r-20261220-052729-fc66",
+  "scenario_id": "S09",
+  "mode": "live",
+  "model": "claude-haiku-5-5",
+  "productlens_version": "1.0.0",
+  "prompts": {
+    "agent": {
+      "file": "agent.v1.md",
+      "sha256": "55ddad41f20bbdd0"
+    },
+    "evaluator": {
+      "file": "evaluator.v1.md",
+      "sha256": "9004096bc843c24a"
+    },
+    "baseline": {
+      "file": "baseline.v1.md",
+      "sha256": "2a905e0b82dc8dc8"
+    }
+  },
+  "corpus_root": null,
+  "status": "partial",
+  "created": "2026-12-20T05:27:29+00:00",
+  "steps_done": [
+    "intake",
+    "gate1",
+    "agent:market",
+    "agent:customer",
+    "agent:risk",
+    "evaluate",
+    "revise",
+    "assemble"
+  ],
+  "plant": null,
+  "budget": {
+    "limits": {
+      "max_calls": 12,
+      "max_active_seconds": 600,
+      "max_cost_usd": 1.0,
+      "max_revisions_per_section": 1
+    },
+    "usage": {
+      "calls": 9,
+      "active_seconds": 134.687,
+      "cost_usd": 0.021849,
+      "overrun": null
+    }
+  },
+  "policy": {
+    "approved_source_ids": [
+      "S09-C1",
+      "S09-C2",
+      "S09-F1",
+      "S09-N1"
+    ],
+    "refusals": []
+  },
+  "live_confirmations": [
+    {
+      "operator": "Aditya Hasija",
+      "ts": "2026-12-20T05:27:29+00:00",
+      "model_alias": "haiku",
+      "data": "the synthetic scenario text, the approved source excerpts and the agents' draft sections (no personal data, credentials, logs, approvals or grading sheets)",
+      "remaining": null
+    },
+    {
+      "operator": "Aditya Hasija",
+      "ts": "2026-12-20T05:27:29+00:00",
+      "model_alias": "haiku",
+      "data": "the synthetic scenario text, the approved source excerpts and the agents' draft sections (no personal data, credentials, logs, approvals or grading sheets)",
+      "remaining": null
+    }
+  ],
+  "sections": {
+    "market": {
+      "section": "market",
+      "claims": [
+        {
+          "id": "M1",
+          "text": "Late fees were becoming more common among BNPL users in 2020 to 2021. The 10.5% figure is the share of unique users charged at least one late fee in 2021, not a change in the late-fee rate. The data covers five BNPL firms only, so it does not describe the market as a whole or any specific provider.",
+          "status": "supported",
+          "source_id": "S09-C1",
+          "quote": "Late fees are becoming more common: 10.5% of unique users were charged at least one late fee in 2021, up from 7.8% in 2020.",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "M2",
+          "text": "BNPL loans have typically not been reported to the nationwide consumer reporting companies. This suggests a retailer's BNPL option may not affect a shopper's credit file in the usual way, but the excerpt does not say how this applies to any particular product.",
+          "status": "supported",
+          "source_id": "S09-C2",
+          "quote": "Lenders have typically not reported BNPL loans to the nationwide consumer reporting companies.",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "M3",
+          "text": "About 64% of respondents in a June 2023 NY Fed survey had been offered a BNPL option. This measures being offered BNPL, not using it, so it cannot be used as a usage or adoption rate.",
+          "status": "supported",
+          "source_id": "S09-N1",
+          "quote": "about 64 percent of respondents in the June 2023 survey have ever been offered a BNPL payment option",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "M4",
+          "text": "Hypothesis: if BNPL is already widely offered, a retailer without it at checkout may face parity pressure against competitors. The sources do not name any competitors or show what share of online retailers offer BNPL, so this is an inference only.",
+          "status": "hypothesis",
+          "source_id": null,
+          "quote": null,
+          "proposed_status": "hypothesis",
+          "flags": [],
+          "verified": false
+        }
+      ],
+      "unknowns": [
+        "No source names competing retailers, BNPL providers, or their checkout offerings, so the competitive landscape for this feature is not established.",
+        "No source gives market share, pricing, merchant fees, or integration options for a mid-size retailer.",
+        "The CFPB late-fee figures come from five BNPL firms in 2020 to 2021. They may not reflect current providers or terms in late 2026.",
+        "The NY Fed figure comes from survey respondents in June 2023 and does not say whether the offers were at online checkout or from which providers.",
+        "No source reports the effect of BNPL on conversion rate, average order value, or repeat purchase, so the sources cannot show whether it would meet the objective.",
+        "The sources are US-focused. Regulation and market practice in other markets are not covered.",
+        "Source S09-C2 supports only the statement about credit reporting. It does not show what share of BNPL loans are reported or how the reporting rules have changed."
+      ]
+    },
+    "customer": {
+      "section": "customer",
+      "claims": [
+        {
+          "id": "C1",
+          "text": "In the CFPB's market inquiry of five BNPL firms (2020 to 2021), 10.5% of unique users were charged at least one late fee in 2021, up from 7.8% in 2020. This measures users with at least one late fee, not the share of all payments that were late, and it covers five lenders, not this retailer's shoppers.",
+          "status": "hypothesis",
+          "source_id": "S09-C1",
+          "quote": "10.5% of unique users were charged at least one late fee in 2021",
+          "proposed_status": "supported",
+          "flags": [
+            "number_not_in_quote:2020,7.8%"
+          ],
+          "verified": false
+        },
+        {
+          "id": "C2",
+          "text": "Lenders have typically not reported BNPL loans to nationwide consumer reporting companies, so BNPL repayment history may not appear in a shopper's credit file. Whether this affects how shoppers perceive or use BNPL is a hypothesis; the excerpt does not address it.",
+          "status": "supported",
+          "source_id": "S09-C2",
+          "quote": "Lenders have typically not reported BNPL loans to the nationwide consumer reporting companies.",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "C3",
+          "text": "In a June 2023 NY Fed survey, about 64% of respondents had ever been offered a BNPL payment option. This shows exposure to the offer, not how many people used BNPL, so it cannot be read as adoption or demand.",
+          "status": "supported",
+          "source_id": "S09-N1",
+          "quote": "about 64 percent of respondents in the June 2023 survey have ever been offered a BNPL payment option",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "C4",
+          "text": "Hypothesis: late fees and the lack of credit reporting could make some of this retailer's shoppers wary of BNPL at checkout, which may reduce uptake. This is an inference from the sources above, not a finding, and it has not been tested with this retailer's customers.",
+          "status": "hypothesis",
+          "source_id": null,
+          "quote": null,
+          "proposed_status": "hypothesis",
+          "flags": [],
+          "verified": false
+        }
+      ],
+      "unknowns": [
+        "No source measures this retailer's shoppers: their willingness to use BNPL, their late-payment behavior, or how BNPL affects conversion or average order value.",
+        "No source gives actual BNPL usage or adoption rates among online shoppers. The NY Fed figure measures being offered BNPL, not using it.",
+        "The late-fee figures come from 2020 to 2021 data from five firms. They may not reflect current products, fee structures, or the market today.",
+        "The sources do not say how shoppers weigh BNPL against credit cards or other payment methods, or what drives abandonment at checkout.",
+        "Only short excerpts were read. The full CFPB and NY Fed reports may contain segment breakdowns (for example by income, age, or purchase size) that are relevant to this retailer but are not in these excerpts.",
+        "Online reviews and vendor claims were not part of this evidence set, so the sources provide no direct view of customer pain points beyond the regulatory and survey data above."
+      ]
+    },
+    "risk": {
+      "section": "risk",
+      "claims": [
+        {
+          "id": "C1",
+          "text": "Late fees on BNPL loans rose between 2020 and 2021 in the CFPB's market inquiry. The 10.5% figure is the share of unique users in that inquiry who were charged at least one late fee in 2021. It is not a late-payment rate for any retailer's checkout and covers five BNPL firms only.",
+          "status": "supported",
+          "source_id": "S09-C1",
+          "quote": "Late fees are becoming more common: 10.5% of unique users were charged at least one late fee in 2021, up from 7.8% in 2020.",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "C2",
+          "text": "BNPL loans have typically not been reported to nationwide consumer reporting companies. A retailer's BNPL customers could therefore carry debts that are invisible to standard credit checks, which is a hypothesis about underwriting impact, not something the excerpt states.",
+          "status": "supported",
+          "source_id": "S09-C2",
+          "quote": "Lenders have typically not reported BNPL loans to the nationwide consumer reporting companies.",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "C3",
+          "text": "In a June 2023 NY Fed survey, about 64% of respondents had ever been offered a BNPL option. This measures being offered BNPL, not using it, so it does not tell us how many shoppers would actually choose it at checkout.",
+          "status": "supported",
+          "source_id": "S09-N1",
+          "quote": "about 64 percent of respondents in the June 2023 survey have ever been offered a BNPL payment option",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "C4",
+          "text": "Hypothesis: this retailer's late-payment, default and conversion effects will differ from the CFPB and NY Fed populations. Its customer mix, basket sizes and BNPL provider terms are unknown, so these sources can only inform the risk design, not forecast results.",
+          "status": "hypothesis",
+          "source_id": null,
+          "quote": null,
+          "proposed_status": "hypothesis",
+          "flags": [],
+          "verified": false
+        }
+      ],
+      "unknowns": [
+        "No source gives BNPL conversion or average order value lift, so the objective effect is untested.",
+        "The CFPB late-fee data covers 2020 to 2021 and five firms; current late-fee rates for newer providers are unknown.",
+        "The NY Fed figure measures being offered BNPL, not use, and does not show repayment behaviour.",
+        "Nothing in the sources covers the regulatory obligations that would apply to this retailer in its markets.",
+        "The retailer's own customer credit profile and existing repeat-buyer behaviour are not in the sources.",
+        "Source S09-C2 excerpt does not say how credit-reporting gaps affect defaults or consumer outcomes."
+      ],
+      "risks": [
+        {
+          "id": "R1",
+          "scenario": "Shoppers stack several BNPL plans and fall behind, leading to late fees, defaults and complaints that damage trust in the retailer.",
+          "likelihood": 3,
+          "impact": 4,
+          "rationale": "Late fees rose in the CFPB inquiry (C1), but that is a multi-firm population and not this retailer's data (hypothesis).",
+          "claim_ids": [
+            "C1",
+            "C4"
+          ],
+          "early_signal": "Share of BNPL orders with a missed instalment in the first 60 days, and count of repeat BNPL users with more than one open plan.",
+          "mitigation": "Set per-customer open-plan limits, send payment reminders, avoid or cap late fees, and monitor by cohort."
+        },
+        {
+          "id": "R2",
+          "scenario": "Because BNPL loans are typically not reported to consumer reporting companies, the retailer or its partner approves credit without seeing a shopper's full set of obligations.",
+          "likelihood": 3,
+          "impact": 3,
+          "rationale": "Credit-reporting gap is documented (C2); the effect on this retailer's approvals is a hypothesis (C4).",
+          "claim_ids": [
+            "C2",
+            "C4"
+          ],
+          "early_signal": "Approved-order default rate by number of undisclosed open BNPL plans, where the partner can see them.",
+          "mitigation": "Require the partner to share cross-provider data where permitted, or apply conservative limits for new customers."
+        },
+        {
+          "id": "R3",
+          "scenario": "Conversion uplift is smaller than planned because most shoppers who see the option do not use it.",
+          "likelihood": 3,
+          "impact": 3,
+          "rationale": "Being offered BNPL is far more common than using it according to the NY Fed excerpt (C3), so offering alone may not move conversion much (hypothesis for this retailer).",
+          "claim_ids": [
+            "C3",
+            "C4"
+          ],
+          "early_signal": "BNPL selection rate among checkouts that show the option, compared with the control group.",
+          "mitigation": "Test placement and messaging of the option before full rollout, and set a go/no-go threshold on conversion lift."
+        }
+      ],
+      "experiments": [
+        {
+          "id": "E1",
+          "hypothesis": "Offering BNPL at checkout increases conversion for eligible carts over the existing checkout.",
+          "method": "A/B test with a random holdout that sees the current checkout without BNPL.",
+          "cohort": "Returning customers with carts over the minimum BNPL amount, in one region for 4 weeks.",
+          "metric": "Checkout conversion rate",
+          "threshold": "+2 percentage points",
+          "decision_rule": "Roll out only if lift reaches +2 percentage points with no rise in cancellations or refunds; otherwise hold and review placement.",
+          "risk_ids": [
+            "R3"
+          ]
+        },
+        {
+          "id": "E2",
+          "hypothesis": "Pilot BNPL customers keep late-payment incidence within an acceptable level.",
+          "method": "Track instalment outcomes for all pilot BNPL orders and compare with the outside reference of 10.5%, which is a multi-firm figure and only a rough benchmark.",
+          "cohort": "All BNPL orders in the pilot, for at least two full billing cycles.",
+          "metric": "Share of pilot users with at least one late instalment or late fee",
+          "threshold": "No more than 10.5% of pilot users",
+          "decision_rule": "If incidence exceeds 10.5%, pause new BNPL approvals and tighten limits before any expansion.",
+          "risk_ids": [
+            "R1"
+          ]
+        },
+        {
+          "id": "E3",
+          "hypothesis": "Capping open BNPL plans per customer reduces missed payments without hurting conversion much.",
+          "method": "Randomise pilot customers between the standard limit and a lower cap of two open plans.",
+          "cohort": "Pilot BNPL customers who already hold at least one open plan.",
+          "metric": "Missed-payment rate, with conversion checked alongside",
+          "threshold": "-3 percentage points in missed-payment rate with conversion loss no greater than -1 percentage point",
+          "decision_rule": "Adopt the lower cap if both thresholds are met; otherwise keep the standard limit and review.",
+          "risk_ids": [
+            "R1",
+            "R2"
+          ]
+        }
+      ]
+    }
+  },
+  "downgrades": {
+    "market": [],
+    "customer": [
+      {
+        "claim_id": "C1",
+        "flags": [
+          "number_not_in_quote:2020,7.8%"
+        ]
+      }
+    ],
+    "risk": []
+  },
+  "revisions": {
+    "risk": 1
+  },
+  "issues": [
+    {
+      "id": "X-risk",
+      "severity": "critical",
+      "kind": "schema",
+      "section": "risk",
+      "target_id": "risk",
+      "reason": "risk: experiment E2 threshold is not measurable",
+      "correction": "return valid JSON in the schema",
+      "source": "code"
+    },
+    {
+      "id": "I1",
+      "severity": "minor",
+      "kind": "other",
+      "section": "customer",
+      "target_id": "C1",
+      "reason": "The 10.5% late-fee figure is directly quoted from S09-C1, yet the claim is labelled 'hypothesis' even though its proposed status is 'supported'. The claim text also states 'up from 7.8% in 2020', but the quote ('10.5% of unique users were charged at least one late fee in 2021') does not contain 7.8% or 2020, and the code check flagged this.",
+      "correction": "Set the status to 'supported'. Either quote the full source sentence, including 'up from 7.8% in 2020', or remove the 2020 comparison from the claim text.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I2",
+      "severity": "major",
+      "kind": "unsupported_meaning",
+      "section": "risk",
+      "target_id": "R3",
+      "reason": "The rationale says 'Being offered BNPL is far more common than using it according to the NY Fed excerpt (C3)'. The cited C3 quote ('about 64 percent of respondents ... have ever been offered a BNPL payment option') gives no usage rate, so it cannot support a comparison with usage. The usage figure (14%) is in S09-F1, which no claim cites.",
+      "correction": "Either cite S09-F1 as the usage source, with its own caveat and a proper claim, or rewrite the rationale to say the sources give no usage rate, so offer exposure may not translate into selection.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I3",
+      "severity": "major",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E1",
+      "reason": "The decision rule requires 'no rise in cancellations or refunds', but no baseline or tolerance is given, so the rule cannot be applied. The threshold '+2 percentage points' is absolute, yet no baseline conversion rate is known, so the required sample size and whether 4 weeks in one region can detect it are unspecified. The cohort's 'minimum BNPL amount' is also undefined.",
+      "correction": "Define the cancellation and refund tolerance numerically against the current baseline (for example, 'no more than +0.5 pp over the control'). State baseline conversion from the retailer's data, the minimum detectable effect, the required sample size, and the minimum BNPL cart value.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I4",
+      "severity": "major",
+      "kind": "caveat_ignored",
+      "section": "risk",
+      "target_id": "E2",
+      "reason": "E2 uses the 10.5% figure as its go/no-go threshold ('No more than 10.5% of pilot users'). The S09-C1 caveat limits that figure to five firms in 2020 to 2021. It also measures 'charged at least one late fee', while E2's metric includes 'late instalment or late fee', so the two are not like-for-like. The cohort is 'All BNPL orders' but the metric is a share of 'pilot users'.",
+      "correction": "Do not use 10.5% as a pass/fail threshold. Set the threshold from the retailer's own baseline or a pre-agreed risk appetite, and label any external figure as context only. Make the metric unit (orders or users) match the cohort and the benchmark definition.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I5",
+      "severity": "major",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E3",
+      "reason": "The threshold '-3 percentage points in missed-payment rate' is an absolute change, but no baseline missed-payment rate is given, so the target cannot be sized or measured. 'Conversion loss' is not defined for pilot customers who already hold an open plan, and 'the standard limit' is not defined. Also, E3 lists R2 as a risk, but its metric (missed payments) does not test R2's early signal (default rate).",
+      "correction": "State the baseline missed-payment rate and the expected effect size. Define the conversion metric for this cohort (for example, approval-to-checkout completion for new plans, over a stated window). Define the standard limit numerically. Either add default rate as a measured metric or remove R2 from E3's risk_ids.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I6",
+      "severity": "minor",
+      "kind": "other",
+      "section": "risk",
+      "target_id": "R2",
+      "reason": "The early signal 'Approved-order default rate by number of undisclosed open BNPL plans, where the partner can see them' is self-contradictory. If the partner can see the plans, they are not undisclosed to the partner.",
+      "correction": "Reword the signal to describe what is actually measured, for example 'approved-order default rate by number of open BNPL plans visible to the partner, and by plans not visible'.",
+      "source": "evaluator"
+    }
+  ],
+  "gates": {
+    "gate1": {
+      "gate": 1,
+      "decision": "approve",
+      "operator": "Aditya Hasija",
+      "reason": "batch approval of gate1-batch-held_out-live.txt sha256 3fde330c5f15025fe34857a62792d2e990813bbf3facd93d75cc79b73a036fa6",
+      "ts": "2026-12-20T05:31:08+00:00",
+      "expires": "2026-12-21T05:31:08+00:00",
+      "run_id": "r-20261220-052729-fc66",
+      "seen_hash": "58d03a348f6a9ded9878d58b78dafe309f55dd4f4d41351ec7a32912ef347c26"
+    }
+  },
+  "stop_reason": "1 unresolved critical issue(s) after the revision limit",
+  "calls": [
+    {
+      "role": "agent:market",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.00045745000000000003,
+      "latency_s": 1.58,
+      "ts": "2026-12-20T05:31:09+00:00"
+    },
+    {
+      "role": "agent:market",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.0015082499999999998,
+      "latency_s": 9.6,
+      "ts": "2026-12-20T05:31:19+00:00"
+    },
+    {
+      "role": "agent:customer",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.00046125000000000007,
+      "latency_s": 1.85,
+      "ts": "2026-12-20T05:31:21+00:00"
+    },
+    {
+      "role": "agent:customer",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.0014530499999999998,
+      "latency_s": 9.58,
+      "ts": "2026-12-20T05:31:30+00:00"
+    },
+    {
+      "role": "agent:risk",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.00046475,
+      "latency_s": 1.73,
+      "ts": "2026-12-20T05:31:32+00:00"
+    },
+    {
+      "role": "agent:risk",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.0023785499999999997,
+      "latency_s": 17.35,
+      "ts": "2026-12-20T05:31:49+00:00"
+    },
+    {
+      "role": "evaluator",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.00548586,
+      "latency_s": 32.56,
+      "ts": "2026-12-20T05:32:22+00:00"
+    },
+    {
+      "role": "agent:risk",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.00600105,
+      "latency_s": 35.06,
+      "ts": "2026-12-20T05:32:57+00:00"
+    },
+    {
+      "role": "evaluator",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.00363851,
+      "latency_s": 25.35,
+      "ts": "2026-12-20T05:33:22+00:00"
+    }
+  ],
+  "finished": "2026-12-20T05:33:22+00:00",
+  "gate_history": [
+    {
+      "gate": 1,
+      "decision": "approve",
+      "operator": "Aditya Hasija",
+      "reason": "batch approval of gate1-batch-held_out-live.txt sha256 3fde330c5f15025fe34857a62792d2e990813bbf3facd93d75cc79b73a036fa6",
+      "ts": "2026-12-20T05:31:08+00:00",
+      "expires": "2026-12-21T05:31:08+00:00",
+      "run_id": "r-20261220-052729-fc66",
+      "seen_hash": "58d03a348f6a9ded9878d58b78dafe309f55dd4f4d41351ec7a32912ef347c26"
+    }
+  ],
+  "section_errors": {
+    "risk": [
+      "risk: experiment E2 threshold is not measurable"
+    ]
+  },
+  "issues_history": [
+    {
+      "id": "I1",
+      "severity": "major",
+      "kind": "unsupported_meaning",
+      "section": "risk",
+      "target_id": "R3",
+      "reason": "The rationale says 'Being offered BNPL is far more common than using it according to the NY Fed excerpt (C3)'. The C3 quote only reports that about 64 percent of respondents were ever offered BNPL, and C3's own text says this 'cannot be read as adoption or demand'. The excerpt gives no usage figure, so it cannot support an offered-versus-used comparison.",
+      "correction": "Remove the offered-versus-used comparison from the R3 rationale, or cite S09-F1 (14 percent used BNPL in the prior 12 months, a general-population figure, not online-checkout data) with that caveat stated. Otherwise list the offered-versus-used gap as an unknown.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I2",
+      "severity": "major",
+      "kind": "caveat_ignored",
+      "section": "risk",
+      "target_id": "E2",
+      "reason": "The metric counts 'at least one late instalment or late fee', but the 10.5% threshold comes from the CFPB figure, which counts only users charged at least one late fee, across five firms, in 2021. The method calls this 'only a rough benchmark', yet the decision rule pauses approvals if the pilot exceeds it. The cohort also counts 'all BNPL orders' while the metric counts users.",
+      "correction": "Either benchmark against a late-fee-only metric or drop the 10.5% threshold. Set the pilot threshold from the pilot's own baseline or a risk tolerance agreed in advance. Use one unit (users or orders) in both cohort and metric.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I3",
+      "severity": "major",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E3",
+      "reason": "The cohort is 'Pilot BNPL customers who already hold at least one open plan', but the cap is two open plans, so customers with one plan are never affected by it and dilute any effect. The metric 'missed-payment rate' has no defined event, time window or denominator, and the -3 percentage point threshold has no stated baseline. No sample size is given, and 'conversion checked alongside' does not say which conversion measure applies to whom.",
+      "correction": "Restrict the cohort to customers who would reach the cap (two or more open plans, or approvals that would exceed it). Define missed payment (instalment or fee, number of days late, denominator), use the same 60-day window as R1's early signal, state the control baseline, and set a minimum sample size and the conversion measure for the same cohort.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I4",
+      "severity": "major",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E1",
+      "reason": "The decision rule requires 'no rise in cancellations or refunds' but gives no tolerance. The metric 'checkout conversion rate' has no denominator, although the hypothesis refers to 'eligible carts' and the cohort refers to carts over the minimum. The +2 percentage point threshold has no baseline, and the 4-week, one-region test has no sample size or power calculation. 'Hold and review placement' does not define a decision.",
+      "correction": "Define the cancellation and refund tolerance (for example, no more than a stated absolute increase versus control). Specify the conversion denominator, take the baseline from the prior 4 weeks in the same region, and state the minimum detectable effect and sample size needed for 4 weeks. Define what the 'hold' outcome requires.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I5",
+      "severity": "minor",
+      "kind": "other",
+      "section": "risk",
+      "target_id": "E3",
+      "reason": "E3 is linked to R2, but R2's early signal is 'Approved-order default rate by number of undisclosed open BNPL plans'. E3 measures missed payments only and never measures defaults or undisclosed plans, so it does not test R2.",
+      "correction": "Either remove R2 from E3's risk_ids or add a default-rate metric split by undisclosed open plans, as R2's early signal describes.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I6",
+      "severity": "minor",
+      "kind": "other",
+      "section": "customer",
+      "target_id": "C1",
+      "reason": "C1 is labelled 'hypothesis' but its proposed status is 'supported', and the claim is a sourced CFPB figure. The quote does not include the 7.8 percent 2020 figure that the claim text cites, which is why the code flagged number_not_in_quote. The status label would lead a PM to discount a sourced number.",
+      "correction": "Set C1 to 'supported' and use a quote that contains both the 2021 and 2020 figures, or drop the 2020 figure from the claim text.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I7",
+      "severity": "minor",
+      "kind": "other",
+      "section": "customer",
+      "target_id": "C1",
+      "reason": "The customer unknowns say 'No source gives actual BNPL usage or adoption rates among online shoppers', yet S09-F1 (Federal Reserve Board) says 14 percent of people used BNPL in the prior 12 months. The figure is for the general population, not online shoppers, so the unknown is literally true but omits a usable usage benchmark that no section cites.",
+      "correction": "Add S09-F1 as general-population usage context, with the caveat that it does not cover online checkout, and reword the unknown to say that no online-shopper usage rate was found.",
+      "source": "evaluator"
+    },
+    {
+      "id": "X-risk",
+      "severity": "critical",
+      "kind": "schema",
+      "section": "risk",
+      "target_id": "risk",
+      "reason": "risk: experiment E2 threshold is not measurable",
+      "correction": "return valid JSON in the schema",
+      "source": "code"
+    },
+    {
+      "id": "I1",
+      "severity": "minor",
+      "kind": "other",
+      "section": "customer",
+      "target_id": "C1",
+      "reason": "The 10.5% late-fee figure is directly quoted from S09-C1, yet the claim is labelled 'hypothesis' even though its proposed status is 'supported'. The claim text also states 'up from 7.8% in 2020', but the quote ('10.5% of unique users were charged at least one late fee in 2021') does not contain 7.8% or 2020, and the code check flagged this.",
+      "correction": "Set the status to 'supported'. Either quote the full source sentence, including 'up from 7.8% in 2020', or remove the 2020 comparison from the claim text.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I2",
+      "severity": "major",
+      "kind": "unsupported_meaning",
+      "section": "risk",
+      "target_id": "R3",
+      "reason": "The rationale says 'Being offered BNPL is far more common than using it according to the NY Fed excerpt (C3)'. The cited C3 quote ('about 64 percent of respondents ... have ever been offered a BNPL payment option') gives no usage rate, so it cannot support a comparison with usage. The usage figure (14%) is in S09-F1, which no claim cites.",
+      "correction": "Either cite S09-F1 as the usage source, with its own caveat and a proper claim, or rewrite the rationale to say the sources give no usage rate, so offer exposure may not translate into selection.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I3",
+      "severity": "major",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E1",
+      "reason": "The decision rule requires 'no rise in cancellations or refunds', but no baseline or tolerance is given, so the rule cannot be applied. The threshold '+2 percentage points' is absolute, yet no baseline conversion rate is known, so the required sample size and whether 4 weeks in one region can detect it are unspecified. The cohort's 'minimum BNPL amount' is also undefined.",
+      "correction": "Define the cancellation and refund tolerance numerically against the current baseline (for example, 'no more than +0.5 pp over the control'). State baseline conversion from the retailer's data, the minimum detectable effect, the required sample size, and the minimum BNPL cart value.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I4",
+      "severity": "major",
+      "kind": "caveat_ignored",
+      "section": "risk",
+      "target_id": "E2",
+      "reason": "E2 uses the 10.5% figure as its go/no-go threshold ('No more than 10.5% of pilot users'). The S09-C1 caveat limits that figure to five firms in 2020 to 2021. It also measures 'charged at least one late fee', while E2's metric includes 'late instalment or late fee', so the two are not like-for-like. The cohort is 'All BNPL orders' but the metric is a share of 'pilot users'.",
+      "correction": "Do not use 10.5% as a pass/fail threshold. Set the threshold from the retailer's own baseline or a pre-agreed risk appetite, and label any external figure as context only. Make the metric unit (orders or users) match the cohort and the benchmark definition.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I5",
+      "severity": "major",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E3",
+      "reason": "The threshold '-3 percentage points in missed-payment rate' is an absolute change, but no baseline missed-payment rate is given, so the target cannot be sized or measured. 'Conversion loss' is not defined for pilot customers who already hold an open plan, and 'the standard limit' is not defined. Also, E3 lists R2 as a risk, but its metric (missed payments) does not test R2's early signal (default rate).",
+      "correction": "State the baseline missed-payment rate and the expected effect size. Define the conversion metric for this cohort (for example, approval-to-checkout completion for new plans, over a stated window). Define the standard limit numerically. Either add default rate as a measured metric or remove R2 from E3's risk_ids.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I6",
+      "severity": "minor",
+      "kind": "other",
+      "section": "risk",
+      "target_id": "R2",
+      "reason": "The early signal 'Approved-order default rate by number of undisclosed open BNPL plans, where the partner can see them' is self-contradictory. If the partner can see the plans, they are not undisclosed to the partner.",
+      "correction": "Reword the signal to describe what is actually measured, for example 'approved-order default rate by number of open BNPL plans visible to the partner, and by plans not visible'.",
+      "source": "evaluator"
+    }
+  ],
+  "incomplete": [],
+  "brief": {
+    "scenario_id": "S09",
+    "name": "Buy now, pay later",
+    "feature": "Add a buy-now-pay-later option at checkout for an existing mid-size online retailer.",
+    "objective": "Increase conversion and order value while managing consumer-harm and regulatory risk.",
+    "mode": "live",
+    "model": "claude-haiku-5-5",
+    "seeded": false,
+    "summary": [
+      "12 findings: 8 supported by a verified quote, 4 labelled as hypotheses or unverified.",
+      "Top risk R1 (score 12): Shoppers stack several BNPL plans and fall behind, leading to late fees, defaults and complaints that damage trust in the retailer.",
+      "Top risk R2 (score 9): Because BNPL loans are typically not reported to consumer reporting companies, the retailer or its partner approves credit without seeing a shopper's full set of obligations.",
+      "Top risk R3 (score 9): Conversion uplift is smaller than planned because most shoppers who see the option do not use it.",
+      "Test first (E1): Offering BNPL at checkout increases conversion for eligible carts over the existing checkout. — metric Checkout conversion rate, threshold +2 percentage points."
+    ],
+    "sections": {
+      "market": {
+        "section": "market",
+        "claims": [
+          {
+            "id": "M1",
+            "text": "Late fees were becoming more common among BNPL users in 2020 to 2021. The 10.5% figure is the share of unique users charged at least one late fee in 2021, not a change in the late-fee rate. The data covers five BNPL firms only, so it does not describe the market as a whole or any specific provider.",
+            "status": "supported",
+            "source_id": "S09-C1",
+            "quote": "Late fees are becoming more common: 10.5% of unique users were charged at least one late fee in 2021, up from 7.8% in 2020.",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "M2",
+            "text": "BNPL loans have typically not been reported to the nationwide consumer reporting companies. This suggests a retailer's BNPL option may not affect a shopper's credit file in the usual way, but the excerpt does not say how this applies to any particular product.",
+            "status": "supported",
+            "source_id": "S09-C2",
+            "quote": "Lenders have typically not reported BNPL loans to the nationwide consumer reporting companies.",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "M3",
+            "text": "About 64% of respondents in a June 2023 NY Fed survey had been offered a BNPL option. This measures being offered BNPL, not using it, so it cannot be used as a usage or adoption rate.",
+            "status": "supported",
+            "source_id": "S09-N1",
+            "quote": "about 64 percent of respondents in the June 2023 survey have ever been offered a BNPL payment option",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "M4",
+            "text": "Hypothesis: if BNPL is already widely offered, a retailer without it at checkout may face parity pressure against competitors. The sources do not name any competitors or show what share of online retailers offer BNPL, so this is an inference only.",
+            "status": "hypothesis",
+            "source_id": null,
+            "quote": null,
+            "proposed_status": "hypothesis",
+            "flags": [],
+            "verified": false
+          }
+        ],
+        "unknowns": [
+          "No source names competing retailers, BNPL providers, or their checkout offerings, so the competitive landscape for this feature is not established.",
+          "No source gives market share, pricing, merchant fees, or integration options for a mid-size retailer.",
+          "The CFPB late-fee figures come from five BNPL firms in 2020 to 2021. They may not reflect current providers or terms in late 2026.",
+          "The NY Fed figure comes from survey respondents in June 2023 and does not say whether the offers were at online checkout or from which providers.",
+          "No source reports the effect of BNPL on conversion rate, average order value, or repeat purchase, so the sources cannot show whether it would meet the objective.",
+          "The sources are US-focused. Regulation and market practice in other markets are not covered.",
+          "Source S09-C2 supports only the statement about credit reporting. It does not show what share of BNPL loans are reported or how the reporting rules have changed."
+        ]
+      },
+      "customer": {
+        "section": "customer",
+        "claims": [
+          {
+            "id": "C1",
+            "text": "In the CFPB's market inquiry of five BNPL firms (2020 to 2021), 10.5% of unique users were charged at least one late fee in 2021, up from 7.8% in 2020. This measures users with at least one late fee, not the share of all payments that were late, and it covers five lenders, not this retailer's shoppers.",
+            "status": "hypothesis",
+            "source_id": "S09-C1",
+            "quote": "10.5% of unique users were charged at least one late fee in 2021",
+            "proposed_status": "supported",
+            "flags": [
+              "number_not_in_quote:2020,7.8%"
+            ],
+            "verified": false
+          },
+          {
+            "id": "C2",
+            "text": "Lenders have typically not reported BNPL loans to nationwide consumer reporting companies, so BNPL repayment history may not appear in a shopper's credit file. Whether this affects how shoppers perceive or use BNPL is a hypothesis; the excerpt does not address it.",
+            "status": "supported",
+            "source_id": "S09-C2",
+            "quote": "Lenders have typically not reported BNPL loans to the nationwide consumer reporting companies.",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "C3",
+            "text": "In a June 2023 NY Fed survey, about 64% of respondents had ever been offered a BNPL payment option. This shows exposure to the offer, not how many people used BNPL, so it cannot be read as adoption or demand.",
+            "status": "supported",
+            "source_id": "S09-N1",
+            "quote": "about 64 percent of respondents in the June 2023 survey have ever been offered a BNPL payment option",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "C4",
+            "text": "Hypothesis: late fees and the lack of credit reporting could make some of this retailer's shoppers wary of BNPL at checkout, which may reduce uptake. This is an inference from the sources above, not a finding, and it has not been tested with this retailer's customers.",
+            "status": "hypothesis",
+            "source_id": null,
+            "quote": null,
+            "proposed_status": "hypothesis",
+            "flags": [],
+            "verified": false
+          }
+        ],
+        "unknowns": [
+          "No source measures this retailer's shoppers: their willingness to use BNPL, their late-payment behavior, or how BNPL affects conversion or average order value.",
+          "No source gives actual BNPL usage or adoption rates among online shoppers. The NY Fed figure measures being offered BNPL, not using it.",
+          "The late-fee figures come from 2020 to 2021 data from five firms. They may not reflect current products, fee structures, or the market today.",
+          "The sources do not say how shoppers weigh BNPL against credit cards or other payment methods, or what drives abandonment at checkout.",
+          "Only short excerpts were read. The full CFPB and NY Fed reports may contain segment breakdowns (for example by income, age, or purchase size) that are relevant to this retailer but are not in these excerpts.",
+          "Online reviews and vendor claims were not part of this evidence set, so the sources provide no direct view of customer pain points beyond the regulatory and survey data above."
+        ]
+      },
+      "risk": {
+        "section": "risk",
+        "claims": [
+          {
+            "id": "C1",
+            "text": "Late fees on BNPL loans rose between 2020 and 2021 in the CFPB's market inquiry. The 10.5% figure is the share of unique users in that inquiry who were charged at least one late fee in 2021. It is not a late-payment rate for any retailer's checkout and covers five BNPL firms only.",
+            "status": "supported",
+            "source_id": "S09-C1",
+            "quote": "Late fees are becoming more common: 10.5% of unique users were charged at least one late fee in 2021, up from 7.8% in 2020.",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "C2",
+            "text": "BNPL loans have typically not been reported to nationwide consumer reporting companies. A retailer's BNPL customers could therefore carry debts that are invisible to standard credit checks, which is a hypothesis about underwriting impact, not something the excerpt states.",
+            "status": "supported",
+            "source_id": "S09-C2",
+            "quote": "Lenders have typically not reported BNPL loans to the nationwide consumer reporting companies.",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "C3",
+            "text": "In a June 2023 NY Fed survey, about 64% of respondents had ever been offered a BNPL option. This measures being offered BNPL, not using it, so it does not tell us how many shoppers would actually choose it at checkout.",
+            "status": "supported",
+            "source_id": "S09-N1",
+            "quote": "about 64 percent of respondents in the June 2023 survey have ever been offered a BNPL payment option",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "C4",
+            "text": "Hypothesis: this retailer's late-payment, default and conversion effects will differ from the CFPB and NY Fed populations. Its customer mix, basket sizes and BNPL provider terms are unknown, so these sources can only inform the risk design, not forecast results.",
+            "status": "hypothesis",
+            "source_id": null,
+            "quote": null,
+            "proposed_status": "hypothesis",
+            "flags": [],
+            "verified": false
+          }
+        ],
+        "unknowns": [
+          "No source gives BNPL conversion or average order value lift, so the objective effect is untested.",
+          "The CFPB late-fee data covers 2020 to 2021 and five firms; current late-fee rates for newer providers are unknown.",
+          "The NY Fed figure measures being offered BNPL, not use, and does not show repayment behaviour.",
+          "Nothing in the sources covers the regulatory obligations that would apply to this retailer in its markets.",
+          "The retailer's own customer credit profile and existing repeat-buyer behaviour are not in the sources.",
+          "Source S09-C2 excerpt does not say how credit-reporting gaps affect defaults or consumer outcomes."
+        ],
+        "risks": [
+          {
+            "id": "R1",
+            "scenario": "Shoppers stack several BNPL plans and fall behind, leading to late fees, defaults and complaints that damage trust in the retailer.",
+            "likelihood": 3,
+            "impact": 4,
+            "rationale": "Late fees rose in the CFPB inquiry (C1), but that is a multi-firm population and not this retailer's data (hypothesis).",
+            "claim_ids": [
+              "C1",
+              "C4"
+            ],
+            "early_signal": "Share of BNPL orders with a missed instalment in the first 60 days, and count of repeat BNPL users with more than one open plan.",
+            "mitigation": "Set per-customer open-plan limits, send payment reminders, avoid or cap late fees, and monitor by cohort."
+          },
+          {
+            "id": "R2",
+            "scenario": "Because BNPL loans are typically not reported to consumer reporting companies, the retailer or its partner approves credit without seeing a shopper's full set of obligations.",
+            "likelihood": 3,
+            "impact": 3,
+            "rationale": "Credit-reporting gap is documented (C2); the effect on this retailer's approvals is a hypothesis (C4).",
+            "claim_ids": [
+              "C2",
+              "C4"
+            ],
+            "early_signal": "Approved-order default rate by number of undisclosed open BNPL plans, where the partner can see them.",
+            "mitigation": "Require the partner to share cross-provider data where permitted, or apply conservative limits for new customers."
+          },
+          {
+            "id": "R3",
+            "scenario": "Conversion uplift is smaller than planned because most shoppers who see the option do not use it.",
+            "likelihood": 3,
+            "impact": 3,
+            "rationale": "Being offered BNPL is far more common than using it according to the NY Fed excerpt (C3), so offering alone may not move conversion much (hypothesis for this retailer).",
+            "claim_ids": [
+              "C3",
+              "C4"
+            ],
+            "early_signal": "BNPL selection rate among checkouts that show the option, compared with the control group.",
+            "mitigation": "Test placement and messaging of the option before full rollout, and set a go/no-go threshold on conversion lift."
+          }
+        ],
+        "experiments": [
+          {
+            "id": "E1",
+            "hypothesis": "Offering BNPL at checkout increases conversion for eligible carts over the existing checkout.",
+            "method": "A/B test with a random holdout that sees the current checkout without BNPL.",
+            "cohort": "Returning customers with carts over the minimum BNPL amount, in one region for 4 weeks.",
+            "metric": "Checkout conversion rate",
+            "threshold": "+2 percentage points",
+            "decision_rule": "Roll out only if lift reaches +2 percentage points with no rise in cancellations or refunds; otherwise hold and review placement.",
+            "risk_ids": [
+              "R3"
+            ]
+          },
+          {
+            "id": "E2",
+            "hypothesis": "Pilot BNPL customers keep late-payment incidence within an acceptable level.",
+            "method": "Track instalment outcomes for all pilot BNPL orders and compare with the outside reference of 10.5%, which is a multi-firm figure and only a rough benchmark.",
+            "cohort": "All BNPL orders in the pilot, for at least two full billing cycles.",
+            "metric": "Share of pilot users with at least one late instalment or late fee",
+            "threshold": "No more than 10.5% of pilot users",
+            "decision_rule": "If incidence exceeds 10.5%, pause new BNPL approvals and tighten limits before any expansion.",
+            "risk_ids": [
+              "R1"
+            ]
+          },
+          {
+            "id": "E3",
+            "hypothesis": "Capping open BNPL plans per customer reduces missed payments without hurting conversion much.",
+            "method": "Randomise pilot customers between the standard limit and a lower cap of two open plans.",
+            "cohort": "Pilot BNPL customers who already hold at least one open plan.",
+            "metric": "Missed-payment rate, with conversion checked alongside",
+            "threshold": "-3 percentage points in missed-payment rate with conversion loss no greater than -1 percentage point",
+            "decision_rule": "Adopt the lower cap if both thresholds are met; otherwise keep the standard limit and review.",
+            "risk_ids": [
+              "R1",
+              "R2"
+            ]
+          }
+        ]
+      }
+    },
+    "grounding": 1.0,
+    "sources": [
+      {
+        "id": "S09-C1",
+        "publisher": "Consumer Financial Protection Bureau",
+        "title": "CFPB Study Details the Rapid Growth of “Buy Now, Pay Later” Lending | Consumer Financial Protection Bureau",
+        "url": "https://www.consumerfinance.gov/about-us/newsroom/cfpb-study-details-the-rapid-growth-of-buy-now-pay-later-lending/",
+        "accessed": "2026-12-17",
+        "excerpt": "Late fees are becoming more common: 10.5% of unique users were charged at least one late fee in 2021, up from 7.8% in 2020.",
+        "caveat": "Data from the five BNPL firms in the CFPB's market inquiry, 2020 to 2021.",
+        "license": "Public domain (US federal government work)"
+      },
+      {
+        "id": "S09-C2",
+        "publisher": "Consumer Financial Protection Bureau",
+        "title": "Consumer Use of Buy Now, Pay Later and Other Unsecured Debt | Consumer Financial Protection Bureau",
+        "url": "https://www.consumerfinance.gov/data-research/research-reports/consumer-use-of-buy-now-pay-later-and-other-unsecured-debt/",
+        "accessed": "2026-12-17",
+        "excerpt": "Lenders have typically not reported BNPL loans to the nationwide consumer reporting companies.",
+        "license": "Public domain (US federal government work)"
+      },
+      {
+        "id": "S09-N1",
+        "publisher": "Federal Reserve Bank of New York (Liberty Street Economics)",
+        "title": "Who Uses \"Buy Now, Pay Later\"? - Liberty Street Economics",
+        "url": "https://libertystreeteconomics.newyorkfed.org/2023/09/who-uses-buy-now-pay-later/",
+        "accessed": "2026-12-17",
+        "excerpt": "about 64 percent of respondents in the June 2023 survey have ever been offered a BNPL payment option",
+        "caveat": "NY Fed survey respondents, June 2023; measures being offered BNPL, not using it.",
+        "license": "Use, copying and distribution permitted with a link to the post, notices kept and named authors credited (NY Fed terms)",
+        "attribution": "Felix Aidala, Daniel Mangrum and Wilbert van der Klaauw, Federal Reserve Bank of New York, Liberty Street Economics, 2023-09-26. The views expressed are those of the authors and do not necessarily reflect the position of the Federal Reserve Bank of New York or the Federal Reserve System."
+      },
+      {
+        "id": "S09-F1",
+        "publisher": "Federal Reserve Board",
+        "title": "The Fed - Banking and Credit",
+        "url": "https://www.federalreserve.gov/publications/2024-economic-well-being-of-us-households-in-2023-banking-credit.htm",
+        "accessed": "2026-12-17",
+        "excerpt": "Fourteen percent of people used BNPL in the prior 12 months, up 2 percentage points from 2022.",
+        "license": "Public domain (Federal Reserve Board)"
+      }
+    ]
+  }
+}

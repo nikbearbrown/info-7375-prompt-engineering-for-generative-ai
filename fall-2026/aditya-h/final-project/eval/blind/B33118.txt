@@ -1,0 +1,24 @@
+Scenario S07
+
+MARKET
+  (supported) MK-1: Android's developer guidance defines an offline-first app as one that can perform all, or a critical subset of, its core functionality without internet access. This is a general definition, not evidence about demand for inspection apps. [quote S07-A1: "An offline-first app is an app that is able to perform all, or a critical subset of its core functionality without access to the internet."]
+  (supported) MK-2: The FCC's 5G Fund aims to bring 5G mobile broadband to rural areas that would be unlikely to see 5G deployment otherwise. The source is US rural 5G coverage policy. Its caveat says it gives no figure on how often field inspectors lack connectivity, so it cannot be used to size demand for offline inspection features. [quote S07-F1: "bring 5G mobile broadband service to rural areas that would be unlikely to otherwise see deployment of 5G broadband service"]
+  (hypothesis) MK-3: Hypothesis: demand for offline inspection features is higher in rural or remote work areas than in urban ones. No excerpt measures this. It is inferred from the general idea of coverage gaps.
+  (insufficient) MK-4: The size of the market for field-inspection apps, and how many competitors already offer offline modes, is not covered by any excerpt.
+
+CUSTOMER
+  (supported) CU-1: Web UX guidance says an offline-capable web app should indicate to the user whether it is ready for offline use. The source is general web-app guidance, not research on inspectors, so this shows a design practice, not an inspector need. [quote S07-W1: "When a web app first loads, it must indicate to the user whether it's ready for offline use."]
+  (supported) CU-2: MDN gives an illustrative example in which an email is sent in the background after connectivity is lost. The source's caveat states it is an email example, not field inspections. It does not show how inspectors behave. [quote S07-M1: "The device sends the email in the background"]
+  (hypothesis) CU-3: Hypothesis: inspectors regularly work in places with no or unreliable connectivity, and so need to complete inspections offline. No excerpt gives a frequency, location, or count for this, so it remains unverified.
+  (insufficient) CU-4: How inspectors currently handle connectivity gaps (paper forms, re-entry, lost data) is not covered by any excerpt.
+
+RISK
+  (supported) RK-1: The Android definition implies that offline mode need not cover all functionality, only a critical subset. The inspection workflows that must work offline are therefore a scope decision that the sources do not settle. [quote S07-A1: "perform all, or a critical subset of its core functionality without access to the internet"]
+  (supported) RK-2: MDN's example shows work being sent in the background after connectivity is lost. This suggests a queued-send pattern is one option. The caveat says this is a general email example, so the excerpt does not establish reliable sync for inspection records. [quote S07-M1: "The device sends the email in the background"]
+  (hypothesis) RK-3: Hypothesis: when several inspectors edit the same record offline, sync will produce conflicts that need resolution. No excerpt discusses conflict handling.
+  (insufficient) RK-4: How sync conflicts, data loss, or device-storage limits affect inspection data is not covered by any excerpt.
+  RISK RI-1: Inspections saved offline fail to sync or are overwritten when the device reconnects, so inspectors lose completed work. (L3 x I5)
+  RISK RI-2: Two inspectors edit the same record offline, and sync produces conflicts or silent overwrites. (L3 x I4)
+  RISK RI-3: Scope expands to every feature working offline, which delays delivery and increases sync complexity. (L3 x I3)
+  EXPERIMENT EX-1: Inspections completed offline sync reliably without manual help (proposed threshold, not from any source). | metric Share of offline-saved inspections that sync successfully without manual retry or support intervention | threshold At least 98% succeed without intervention | rule If the threshold is missed, do not expand the pilot. Investigate sync failures first and rerun the pilot.
+  EXPERIMENT EX-2: Shared-record conflicts are rare enough to handle with flagging rather than automatic merging (proposed threshold, not from any source). | metric Share of synced records that need manual conflict resolution | threshold Below 1% of synced records | rule If the threshold is exceeded, change the record-ownership model before any wider rollout.

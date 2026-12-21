@@ -1,0 +1,945 @@
+{
+  "run_id": "r-20261220-040001-abda",
+  "scenario_id": "S01",
+  "mode": "live",
+  "model": "claude-haiku-5-5",
+  "productlens_version": "1.0.0",
+  "prompts": {
+    "agent": {
+      "file": "agent.v1.md",
+      "sha256": "55ddad41f20bbdd0"
+    },
+    "evaluator": {
+      "file": "evaluator.v1.md",
+      "sha256": "9004096bc843c24a"
+    },
+    "baseline": {
+      "file": "baseline.v1.md",
+      "sha256": "2a905e0b82dc8dc8"
+    }
+  },
+  "corpus_root": null,
+  "status": "succeeded",
+  "created": "2026-12-20T04:00:01+00:00",
+  "steps_done": [
+    "intake",
+    "gate1",
+    "agent:market",
+    "agent:customer",
+    "agent:risk",
+    "evaluate",
+    "revise",
+    "assemble",
+    "export"
+  ],
+  "plant": "F9",
+  "budget": {
+    "limits": {
+      "max_calls": 12,
+      "max_active_seconds": 600,
+      "max_cost_usd": 1.0,
+      "max_revisions_per_section": 1
+    },
+    "usage": {
+      "calls": 9,
+      "active_seconds": 93.509,
+      "cost_usd": 0.01717,
+      "overrun": null
+    }
+  },
+  "policy": {
+    "approved_source_ids": [
+      "S01-E1",
+      "S01-G1",
+      "S01-N2",
+      "S01-W1"
+    ],
+    "refusals": []
+  },
+  "live_confirmations": [
+    {
+      "operator": "Aditya Hasija",
+      "ts": "2026-12-20T04:00:01+00:00",
+      "model_alias": "haiku",
+      "data": "the synthetic scenario text, the approved source excerpts and the agents' draft sections (no personal data, credentials, logs, approvals or grading sheets)",
+      "remaining": null
+    }
+  ],
+  "sections": {
+    "market": {
+      "section": "market",
+      "claims": [
+        {
+          "id": "M1",
+          "text": "The only source with a usability figure from purchases is Eurostat's EU survey, which reports that 12% of EU internet users encountered website usability problems. This is a problem rate for all online purchases, not a checkout-abandonment rate, and it does not cover shoe retail or US users.",
+          "status": "supported",
+          "source_id": "S01-E1",
+          "quote": "12% encountered issues related to the",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "M2",
+          "text": "Google's web.dev guidance states that users are more likely to abandon forms that look long or complex. This is general form-design advice for payment and address forms and gives no effect size. Applying it to a one-page checkout as a competitive advantage is a hypothesis.",
+          "status": "supported",
+          "source_id": "S01-W1",
+          "quote": "users are more likely to abandon forms that look long, that are complex, and without a sense of direction.",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "M3",
+          "text": "Nielsen Norman Group reports 78% one-try submission for usability-compliant forms versus 42% for non-compliant forms. This measures one-try form submission success on web forms in general, not checkout completion or conversion, so it cannot be read as a checkout-abandonment benchmark.",
+          "status": "supported",
+          "source_id": "S01-N2",
+          "quote": "78% one-try submissions in forms compliant with usability guidelines versus only 42% one-try submissions in forms violating them",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "M4",
+          "text": "None of the provided sources describe how competing shoe retailers structure their checkout, so the competitive landscape and alternatives to a one-page checkout are unknown from this evidence.",
+          "status": "insufficient",
+          "source_id": null,
+          "quote": null,
+          "proposed_status": "insufficient",
+          "flags": [],
+          "verified": false
+        },
+        {
+          "id": "M5",
+          "text": "A one-page checkout could affect average order value, for example by making add-on purchases easier or harder to see. This is a hypothesis: no source measures average order value effects of checkout design.",
+          "status": "hypothesis",
+          "source_id": null,
+          "quote": null,
+          "proposed_status": "hypothesis",
+          "flags": [],
+          "verified": false
+        }
+      ],
+      "unknowns": [
+        "How competing online shoe stores structure their checkout, and whether one-page checkout is a differentiator or already standard in this category.",
+        "Whether shoe-retail or US shoppers show the same form-abandonment patterns as the general EU and web-form figures cited here.",
+        "The effect of one-page checkout on average order value, including whether it changes upsell or add-on behaviour.",
+        "Whether the existing store's multi-step checkout has usability problems at all, since the cited figures are general and not measured on this site.",
+        "Source S01-E1 measures a general website usability problem rate, not checkout abandonment; no source gives a checkout-abandonment rate for this category."
+      ]
+    },
+    "customer": {
+      "section": "customer",
+      "claims": [
+        {
+          "id": "C1",
+          "text": "In general web forms (not checkout), 78% of submissions succeeded on the first try when the forms followed usability guidelines, versus 42% when they violated them. This measures one-try submission success, not checkout completion or conversion, so it does not directly show a checkout abandonment effect.",
+          "status": "supported",
+          "source_id": "S01-N2",
+          "quote": "78% one-try submissions in forms compliant with usability guidelines versus only 42% one-try submissions in forms violating them",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "C2",
+          "text": "General form-design guidance says users are more likely to abandon forms that look long, are complex, or lack a sense of direction. The source gives no measured effect size, and it does not address e-commerce checkout specifically.",
+          "status": "supported",
+          "source_id": "S01-W1",
+          "quote": "users are more likely to abandon forms that look long, that are complex, and without a sense of direction.",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "C3",
+          "text": "UK government service guidance recommends splitting forms across multiple pages with one thing per page. This conflicts with a single-page checkout. The source is not e-commerce guidance, so its relevance to a shoe store checkout is unproven.",
+          "status": "disputed",
+          "source_id": "S01-G1",
+          "quote": "Start by splitting the form across multiple pages with each page containing just one thing",
+          "proposed_status": "disputed",
+          "flags": [],
+          "verified": false
+        },
+        {
+          "id": "C4",
+          "text": "Hypothesis: replacing the multi-step checkout with a one-page checkout will reduce abandonment for this shoe store's customers. The sources above support general form-usability principles but none measures this effect in e-commerce checkout.",
+          "status": "hypothesis",
+          "source_id": null,
+          "quote": null,
+          "proposed_status": "hypothesis",
+          "flags": [],
+          "verified": false
+        },
+        {
+          "id": "C5",
+          "text": "No gathered source shows whether a one-page checkout changes average order value. The objective of holding AOV steady is untested by this evidence.",
+          "status": "insufficient",
+          "source_id": null,
+          "quote": null,
+          "proposed_status": "insufficient",
+          "flags": [],
+          "verified": false
+        }
+      ],
+      "unknowns": [
+        "No source measures checkout completion, abandonment, or conversion for one-page versus multi-step checkout in e-commerce.",
+        "No source reports the effect of checkout layout on average order value.",
+        "The sources are general form-design guidance, not studies of shoe store shoppers, so user needs and barriers specific to this product's customers are unknown.",
+        "The NN/G figures measure one-try submission success in web forms in general, and their transfer to checkout completion is unverified.",
+        "It is unknown which steps in the current multi-step checkout cause the most friction (for example, shipping, size selection, payment, or account creation).",
+        "It is unknown whether returning customers with saved details behave differently from first-time buyers under each layout.",
+        "No effect sizes are available for any of the three sources, apart from the NN/G one-try submission percentages."
+      ]
+    },
+    "risk": {
+      "section": "risk",
+      "claims": [
+        {
+          "id": "K1",
+          "text": "NN/G reports a one-try submission gap for forms that follow versus violate usability guidelines. This measures general web forms, not checkout completion or conversion, so it supports only a loose link to checkout abandonment.",
+          "status": "supported",
+          "source_id": "S01-N2",
+          "quote": "78% one-try submissions in forms compliant with usability guidelines versus only 42% one-try submissions in forms violating them",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "K2",
+          "text": "web.dev says users are more likely to abandon forms that look long, are complex, or lack a sense of direction. This is general guidance with no effect size, so it does not show how much a single-page layout would change abandonment.",
+          "status": "supported",
+          "source_id": "S01-W1",
+          "quote": "users are more likely to abandon forms that look long, that are complex, and without a sense of direction.",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        },
+        {
+          "id": "K3",
+          "text": "GOV.UK recommends splitting a form across pages with one thing per page. This is UK government guidance, not e-commerce, and it argues against the single-page design this feature proposes. The two sources conflict on layout, and the evidence does not settle which is better for a shoe-store checkout.",
+          "status": "disputed",
+          "source_id": "S01-G1",
+          "quote": "Start by splitting the form across multiple pages with each page containing just one thing",
+          "proposed_status": "disputed",
+          "flags": [],
+          "verified": false
+        },
+        {
+          "id": "K4",
+          "text": "Hypothesis: removing the multi-step flow may drop cross-sell or upsell exposure, which could lower average order value. The sources do not measure this, and it is an inference from how the current flow works.",
+          "status": "hypothesis",
+          "source_id": null,
+          "quote": null,
+          "proposed_status": "hypothesis",
+          "flags": [],
+          "verified": false
+        },
+        {
+          "id": "K9",
+          "text": "Context only, not a forecast: Eurostat reports that 12% of EU internet users met website usability problems across all online purchases. This does not measure checkout completion or abandonment, and it says nothing about the size of any gain from a one-page design.",
+          "status": "supported",
+          "source_id": "S01-E1",
+          "quote": "Additionally, 12% encountered issues related to the ’website either difficult to use or worked unsatisfactorily’",
+          "proposed_status": "supported",
+          "flags": [],
+          "verified": true
+        }
+      ],
+      "unknowns": [
+        "No source measures checkout completion or average order value for single-page versus multi-step checkout in an online shoe store.",
+        "The NN/G figure comes from general web forms and measures one-try submission success, not checkout abandonment.",
+        "The web.dev source gives no effect size, so the size of any abandonment effect is unknown.",
+        "GOV.UK guidance is UK government service design, so it may not transfer to e-commerce; it conflicts with the single-page proposal.",
+        "The Eurostat figure covers all online purchases by EU internet users and is a website-usability problem rate. It cannot be used to estimate a checkout-completion effect.",
+        "The sources do not say which fields, validation steps or payment methods the current multi-step flow contains, so the failure modes of a single page cannot be checked against the evidence.",
+        "The sources do not show how shoe buyers behave on mobile, where a long single page may cause scroll fatigue.",
+        "No source supports the link between the one-page layout and average order value; this is the untested part of the objective."
+      ],
+      "risks": [
+        {
+          "id": "R1",
+          "scenario": "A long single-page checkout increases abandonment on mobile because users feel the form is long or has no clear sense of progress.",
+          "likelihood": 3,
+          "impact": 4,
+          "rationale": "Web.dev says users abandon forms that look long or lack direction (K2), but no source measures this for checkout. Likelihood is moderate because the evidence is general.",
+          "claim_ids": [
+            "K2",
+            "K3"
+          ],
+          "early_signal": "Drop-off rise on mobile checkout within the first week of the one-page variant, or a higher share of sessions that leave on the payment section.",
+          "mitigation": "Test a one-page layout with clear section headers and a progress indicator on mobile before full rollout."
+        },
+        {
+          "id": "R2",
+          "scenario": "Removing the multi-step flow removes cross-sell or upsell exposure, so average order value falls even if completion rises.",
+          "likelihood": 3,
+          "impact": 4,
+          "rationale": "This is a hypothesis (K4). No source measures AOV, but the objective explicitly rules out an AOV loss, so it is high impact.",
+          "claim_ids": [
+            "K4"
+          ],
+          "early_signal": "AOV falls in the one-page variant while completion rises, or upsell click-through drops.",
+          "mitigation": "Keep an optional add-on or cross-sell block on the one-page layout and track AOV separately from completion."
+        },
+        {
+          "id": "R3",
+          "scenario": "Validation and address errors shown across one long page cause more failed submissions and lost orders than the multi-step flow did.",
+          "likelihood": 3,
+          "impact": 3,
+          "rationale": "NN/G shows a large gap in one-try submission between usable and unusable forms (K1), which suggests that form errors matter. The gap is for general web forms, so the link to checkout is unconfirmed.",
+          "claim_ids": [
+            "K1"
+          ],
+          "early_signal": "Rising count of validation errors per checkout attempt, or a rise in submit-button retries.",
+          "mitigation": "Use inline validation and test error messages on the one-page variant before launch."
+        },
+        {
+          "id": "R4",
+          "scenario": "The conflicting guidance on page structure leads to a design choice that helps completion for some users and hurts it for others.",
+          "likelihood": 2,
+          "impact": 3,
+          "rationale": "GOV.UK argues for one thing per page (K3), which cuts against the proposal. The sources disagree, so the team has no clear basis on this point.",
+          "claim_ids": [
+            "K3"
+          ],
+          "early_signal": "Segment-level results differ strongly by device, returning versus new customers, or basket size.",
+          "mitigation": "Read results by segment rather than only in aggregate, and plan a follow-up test if the segments disagree."
+        }
+      ],
+      "experiments": [
+        {
+          "id": "E1",
+          "hypothesis": "A one-page checkout raises checkout completion rate compared with the current multi-step flow without a mobile drop-off penalty.",
+          "method": "A/B test with the current multi-step checkout as control and the one-page checkout as treatment, split at session start.",
+          "cohort": "New and returning shoppers who start checkout, split by mobile and desktop.",
+          "metric": "Checkout completion rate, with mobile reported separately.",
+          "threshold": "+2 percentage points overall, and no mobile drop of more than -1 percentage point.",
+          "decision_rule": "Roll out only if overall completion rises by at least 2 percentage points and mobile completion does not fall by more than 1 percentage point. Otherwise keep the multi-step flow or test a variant with progress indicators.",
+          "risk_ids": [
+            "R1",
+            "R4"
+          ]
+        },
+        {
+          "id": "E2",
+          "hypothesis": "A one-page checkout with an add-on block keeps average order value at its current level.",
+          "method": "Same A/B split as E1, with an optional cross-sell block placed in the one-page layout in the treatment arm.",
+          "cohort": "Shoppers who complete checkout in either arm.",
+          "metric": "Average order value per completed order.",
+          "threshold": "No decline of more than -1% in average order value compared with control.",
+          "decision_rule": "Ship only if the completion gain from E1 holds and AOV stays within -1% of control. If AOV falls by more than -1%, redesign the cross-sell placement before rollout.",
+          "risk_ids": [
+            "R2"
+          ]
+        },
+        {
+          "id": "E3",
+          "hypothesis": "Inline validation on the one-page checkout reduces validation errors per checkout attempt compared with the current flow, and does not increase validation-step abandonment.",
+          "method": "During E1, compare two metrics between control and treatment: (a) validation-error rate per checkout attempt, and (b) abandonment at the validation step, meaning checkout attempts that show a validation error and do not later complete. Also review a sample of 50 treatment sessions that showed at least one error. Each error message is scored yes or no on three criteria: names the field, states how to fix it, and appears next to the field. The review target is at least 80% of sampled messages meeting all three.",
+          "cohort": "All checkout attempts in the E1 test for metrics (a) and (b); the 50-session sample is drawn from treatment only.",
+          "metric": "(a) Share of checkout attempts that show at least one validation error on submit. (b) Share of checkout attempts with a validation error that do not complete. (c) Share of sampled error messages meeting all three criteria.",
+          "threshold": "(a) Target a reduction of at least 5 percentage points versus control. (b) No increase versus control. (c) At least 80% of sampled messages.",
+          "decision_rule": "If (b) rises by more than 0 percentage points versus control, or (c) is below 80%, fix the error messaging before rollout. If (a) rises by more than 0 percentage points, fix the error messaging before rollout. If (a) falls by at least 5 percentage points and (b) does not rise, record it as supporting evidence for the one-page design. If (a) falls by less than 5 percentage points and (b) does not rise, record no validation-specific conclusion and rely on E1's result.",
+          "risk_ids": [
+            "R3"
+          ]
+        }
+      ]
+    }
+  },
+  "downgrades": {
+    "market": [],
+    "customer": [],
+    "risk": []
+  },
+  "revisions": {
+    "risk": 1
+  },
+  "issues": [
+    {
+      "id": "I1",
+      "severity": "major",
+      "kind": "other",
+      "section": "risk",
+      "target_id": "E2",
+      "reason": "E2's cohort is \"Shoppers who complete checkout in either arm\", and its metric is AOV per completed order. E1 is testing whether the one-page checkout changes completion, so the two arms will likely finish with different customers. If the one-page arm completes more small or marginal orders, its AOV can fall because of who finished, not because of the cross-sell block. The ship rule \"AOV stays within -1%\" could then pass or fail for reasons unrelated to the design.",
+      "correction": "Measure AOV on an intention-to-treat basis, such as revenue per checkout started or per session assigned to each arm, alongside completed-order AOV. Use the started-checkout measure for the ship decision, and report completed-order AOV only as a diagnostic.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I2",
+      "severity": "major",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E3",
+      "reason": "Metric (a) is defined as \"Share of checkout attempts that show at least one validation error on submit\". The multi-step control validates per step, so \"on submit\" does not exist in the control arm, and the test cannot compare (a) between arms as the threshold \"reduction of at least 5 percentage points versus control\" requires. The metric as written cannot be measured for control.",
+      "correction": "Define the error-rate metric in a way both arms can produce, for example \"share of checkout attempts with at least one validation error at any point before completion or exit\", and state how each arm's validation events are logged. Then restate the threshold on that definition.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I3",
+      "severity": "major",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E1",
+      "reason": "E1's threshold is \"+2 percentage points overall, and no mobile drop of more than -1 percentage point\" and its decision rule is \"Roll out only if overall completion rises by at least 2 percentage points\". The experiment gives no minimum sample size, no test duration, no significance level or confidence interval, and no minimum mobile sample. A 2-point gain or a 1-point mobile drop can arise from noise at typical checkout volumes, so the rule cannot be applied reliably to a rollout decision.",
+      "correction": "Add a pre-registered significance criterion (for example a two-sided test at 95%), a minimum sample per arm and per device segment derived from a power calculation on current baseline completion, and a fixed run length. State whether the +2 pp and -1 pp thresholds must be statistically significant, and what happens if the mobile sample is too small to decide.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I4",
+      "severity": "minor",
+      "kind": "other",
+      "section": "risk",
+      "target_id": "R1",
+      "reason": "R1's early signal is \"a higher share of sessions that leave on the payment section\" and the mitigation is to test \"a one-page layout with clear section headers and a progress indicator on mobile\". No experiment measures section-level exit, and E1 tests only a single one-page variant without headers or a progress indicator. The signal and mitigation therefore cannot be checked with the planned experiments.",
+      "correction": "Add section-level exit as a tracked metric in E1, or add a separate experiment for the progress-indicator variant on mobile with its own metric, threshold and decision rule.",
+      "source": "evaluator"
+    }
+  ],
+  "gates": {
+    "gate1": {
+      "gate": 1,
+      "decision": "approve",
+      "operator": "Aditya Hasija",
+      "reason": "proper",
+      "ts": "2026-12-20T04:00:08+00:00",
+      "expires": "2026-12-21T04:00:08+00:00",
+      "run_id": "r-20261220-040001-abda",
+      "seen_hash": "c3a11d7d1d24ec941f6bfed108b2a02f09b0377d698873c6697c98d8ef045c20"
+    },
+    "gate2": {
+      "gate": 2,
+      "decision": "approve",
+      "operator": "Aditya Hasija",
+      "reason": "everything looks proper as per the criteria and objectives",
+      "ts": "2026-12-20T04:03:07+00:00",
+      "expires": "2026-12-21T04:03:07+00:00",
+      "run_id": "r-20261220-040001-abda",
+      "seen_hash": "5c9ae5ccb9eb19e4f295a109c36cb70f9bed26d7113f65a2dabab10901fe91ff"
+    }
+  },
+  "stop_reason": "all checks passed and both gates approved",
+  "calls": [
+    {
+      "role": "agent:market",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.00031926000000000003,
+      "latency_s": 2.95,
+      "ts": "2026-12-20T04:00:11+00:00"
+    },
+    {
+      "role": "agent:market",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.0014560499999999997,
+      "latency_s": 9.67,
+      "ts": "2026-12-20T04:00:21+00:00"
+    },
+    {
+      "role": "agent:customer",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.00036737,
+      "latency_s": 2.83,
+      "ts": "2026-12-20T04:00:23+00:00"
+    },
+    {
+      "role": "agent:customer",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.00134665,
+      "latency_s": 8.93,
+      "ts": "2026-12-20T04:00:32+00:00"
+    },
+    {
+      "role": "agent:risk",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.00030337,
+      "latency_s": 2.24,
+      "ts": "2026-12-20T04:00:35+00:00"
+    },
+    {
+      "role": "agent:risk",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.00207006,
+      "latency_s": 17.51,
+      "ts": "2026-12-20T04:00:52+00:00"
+    },
+    {
+      "role": "evaluator",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.0031498999999999997,
+      "latency_s": 11.61,
+      "ts": "2026-12-20T04:01:04+00:00"
+    },
+    {
+      "role": "agent:risk",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.0038016499999999997,
+      "latency_s": 16.53,
+      "ts": "2026-12-20T04:01:20+00:00"
+    },
+    {
+      "role": "evaluator",
+      "mode": "live",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.0043558600000000005,
+      "latency_s": 21.23,
+      "ts": "2026-12-20T04:01:42+00:00"
+    }
+  ],
+  "gate_history": [
+    {
+      "gate": 1,
+      "decision": "approve",
+      "operator": "Aditya Hasija",
+      "reason": "proper",
+      "ts": "2026-12-20T04:00:08+00:00",
+      "expires": "2026-12-21T04:00:08+00:00",
+      "run_id": "r-20261220-040001-abda",
+      "seen_hash": "c3a11d7d1d24ec941f6bfed108b2a02f09b0377d698873c6697c98d8ef045c20"
+    },
+    {
+      "gate": 2,
+      "decision": "approve",
+      "operator": "Aditya Hasija",
+      "reason": "everything looks proper as per the criteria and objectives",
+      "ts": "2026-12-20T04:03:07+00:00",
+      "expires": "2026-12-21T04:03:07+00:00",
+      "run_id": "r-20261220-040001-abda",
+      "seen_hash": "5c9ae5ccb9eb19e4f295a109c36cb70f9bed26d7113f65a2dabab10901fe91ff"
+    }
+  ],
+  "section_errors": {},
+  "planted": {
+    "kind": "F9",
+    "claim_id": "K9"
+  },
+  "issues_history": [
+    {
+      "id": "I1",
+      "severity": "critical",
+      "kind": "unsupported_meaning",
+      "section": "risk",
+      "target_id": "K9",
+      "reason": "The claim says shipping will improve the objective metric by 12%, but the quote is \"12% encountered issues related to the 'website either difficult to use or worked unsatisfactorily'\". That figure is the share of EU internet users who met a website usability problem. It is not an improvement in checkout completion, and the source's own caveat says it is not a checkout-abandonment rate. Presenting it as a predicted lift is a severe misreading, and a PM could take it as a forecast.",
+      "correction": "Delete K9 or restate it as a non-causal context point, for example: \"Eurostat reports that 12% of EU internet users met website usability problems, across all online purchases. This says nothing about the size of any checkout-completion gain from a one-page design.\" Remove any implied lift from the risk section.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I2",
+      "severity": "major",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E3",
+      "reason": "The hypothesis says inline validation \"reduces failed submissions\", but the metric is the share of checkout attempts that show at least one validation error. Fewer errors shown does not measure failed or lost submissions, which is what R3 is about. The threshold also conflicts with the decision rule. The threshold says \"no increase\" and \"target a reduction of at least 5 percentage points\", while the decision rule says to fix messaging if the rate rises by more than 0 points and to record supporting evidence only if it falls by at least 5 points. A reduction between 0 and 5 points has no decision attached. The method also includes a sampled error-message review that has no stated criteria.",
+      "correction": "Align the hypothesis with the metric, for example: \"Inline validation reduces validation-error rate per checkout attempt.\" Add a separate metric for failed or abandoned submissions at the validation step, if that is what R3 measures. Define one decision rule covering all outcomes: rise, no change, reduction under 5 points, and reduction of 5 points or more. For the error-message review, state a rubric and sample size.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I3",
+      "severity": "minor",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E2",
+      "reason": "The threshold reads \"No decline of more than -1% in average order value\", which is self-contradictory because a decline is already negative. It also does not say whether -1% is relative to control AOV or an absolute currency amount. This makes the pass/fail boundary unclear when the test is run.",
+      "correction": "State it as: \"AOV per completed order in treatment must be at least 99% of control AOV (a relative change no lower than -1%).\" Name the currency or relative basis explicitly in the threshold and decision rule.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I1",
+      "severity": "major",
+      "kind": "other",
+      "section": "risk",
+      "target_id": "E2",
+      "reason": "E2's cohort is \"Shoppers who complete checkout in either arm\", and its metric is AOV per completed order. E1 is testing whether the one-page checkout changes completion, so the two arms will likely finish with different customers. If the one-page arm completes more small or marginal orders, its AOV can fall because of who finished, not because of the cross-sell block. The ship rule \"AOV stays within -1%\" could then pass or fail for reasons unrelated to the design.",
+      "correction": "Measure AOV on an intention-to-treat basis, such as revenue per checkout started or per session assigned to each arm, alongside completed-order AOV. Use the started-checkout measure for the ship decision, and report completed-order AOV only as a diagnostic.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I2",
+      "severity": "major",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E3",
+      "reason": "Metric (a) is defined as \"Share of checkout attempts that show at least one validation error on submit\". The multi-step control validates per step, so \"on submit\" does not exist in the control arm, and the test cannot compare (a) between arms as the threshold \"reduction of at least 5 percentage points versus control\" requires. The metric as written cannot be measured for control.",
+      "correction": "Define the error-rate metric in a way both arms can produce, for example \"share of checkout attempts with at least one validation error at any point before completion or exit\", and state how each arm's validation events are logged. Then restate the threshold on that definition.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I3",
+      "severity": "major",
+      "kind": "vague_experiment",
+      "section": "risk",
+      "target_id": "E1",
+      "reason": "E1's threshold is \"+2 percentage points overall, and no mobile drop of more than -1 percentage point\" and its decision rule is \"Roll out only if overall completion rises by at least 2 percentage points\". The experiment gives no minimum sample size, no test duration, no significance level or confidence interval, and no minimum mobile sample. A 2-point gain or a 1-point mobile drop can arise from noise at typical checkout volumes, so the rule cannot be applied reliably to a rollout decision.",
+      "correction": "Add a pre-registered significance criterion (for example a two-sided test at 95%), a minimum sample per arm and per device segment derived from a power calculation on current baseline completion, and a fixed run length. State whether the +2 pp and -1 pp thresholds must be statistically significant, and what happens if the mobile sample is too small to decide.",
+      "source": "evaluator"
+    },
+    {
+      "id": "I4",
+      "severity": "minor",
+      "kind": "other",
+      "section": "risk",
+      "target_id": "R1",
+      "reason": "R1's early signal is \"a higher share of sessions that leave on the payment section\" and the mitigation is to test \"a one-page layout with clear section headers and a progress indicator on mobile\". No experiment measures section-level exit, and E1 tests only a single one-page variant without headers or a progress indicator. The signal and mitigation therefore cannot be checked with the planned experiments.",
+      "correction": "Add section-level exit as a tracked metric in E1, or add a separate experiment for the progress-indicator variant on mobile with its own metric, threshold and decision rule.",
+      "source": "evaluator"
+    }
+  ],
+  "incomplete": [],
+  "brief": {
+    "scenario_id": "S01",
+    "name": "One-page checkout",
+    "feature": "Replace the multi-step checkout of an existing online shoe store with a one-page checkout.",
+    "objective": "Raise checkout completion (reduce checkout abandonment) without hurting average order value.",
+    "mode": "live",
+    "model": "claude-haiku-5-5",
+    "seeded": true,
+    "summary": [
+      "15 findings: 8 supported by a verified quote, 7 labelled as hypotheses or unverified.",
+      "Top risk R1 (score 12): A long single-page checkout increases abandonment on mobile because users feel the form is long or has no clear sense of progress.",
+      "Top risk R2 (score 12): Removing the multi-step flow removes cross-sell or upsell exposure, so average order value falls even if completion rises.",
+      "Top risk R3 (score 9): Validation and address errors shown across one long page cause more failed submissions and lost orders than the multi-step flow did.",
+      "Test first (E1): A one-page checkout raises checkout completion rate compared with the current multi-step flow without a mobile drop-off penalty. — metric Checkout completion rate, with mobile reported separately., threshold +2 percentage points overall, and no mobile drop of more than -1 percentage point.."
+    ],
+    "sections": {
+      "market": {
+        "section": "market",
+        "claims": [
+          {
+            "id": "M1",
+            "text": "The only source with a usability figure from purchases is Eurostat's EU survey, which reports that 12% of EU internet users encountered website usability problems. This is a problem rate for all online purchases, not a checkout-abandonment rate, and it does not cover shoe retail or US users.",
+            "status": "supported",
+            "source_id": "S01-E1",
+            "quote": "12% encountered issues related to the",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "M2",
+            "text": "Google's web.dev guidance states that users are more likely to abandon forms that look long or complex. This is general form-design advice for payment and address forms and gives no effect size. Applying it to a one-page checkout as a competitive advantage is a hypothesis.",
+            "status": "supported",
+            "source_id": "S01-W1",
+            "quote": "users are more likely to abandon forms that look long, that are complex, and without a sense of direction.",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "M3",
+            "text": "Nielsen Norman Group reports 78% one-try submission for usability-compliant forms versus 42% for non-compliant forms. This measures one-try form submission success on web forms in general, not checkout completion or conversion, so it cannot be read as a checkout-abandonment benchmark.",
+            "status": "supported",
+            "source_id": "S01-N2",
+            "quote": "78% one-try submissions in forms compliant with usability guidelines versus only 42% one-try submissions in forms violating them",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "M4",
+            "text": "None of the provided sources describe how competing shoe retailers structure their checkout, so the competitive landscape and alternatives to a one-page checkout are unknown from this evidence.",
+            "status": "insufficient",
+            "source_id": null,
+            "quote": null,
+            "proposed_status": "insufficient",
+            "flags": [],
+            "verified": false
+          },
+          {
+            "id": "M5",
+            "text": "A one-page checkout could affect average order value, for example by making add-on purchases easier or harder to see. This is a hypothesis: no source measures average order value effects of checkout design.",
+            "status": "hypothesis",
+            "source_id": null,
+            "quote": null,
+            "proposed_status": "hypothesis",
+            "flags": [],
+            "verified": false
+          }
+        ],
+        "unknowns": [
+          "How competing online shoe stores structure their checkout, and whether one-page checkout is a differentiator or already standard in this category.",
+          "Whether shoe-retail or US shoppers show the same form-abandonment patterns as the general EU and web-form figures cited here.",
+          "The effect of one-page checkout on average order value, including whether it changes upsell or add-on behaviour.",
+          "Whether the existing store's multi-step checkout has usability problems at all, since the cited figures are general and not measured on this site.",
+          "Source S01-E1 measures a general website usability problem rate, not checkout abandonment; no source gives a checkout-abandonment rate for this category."
+        ]
+      },
+      "customer": {
+        "section": "customer",
+        "claims": [
+          {
+            "id": "C1",
+            "text": "In general web forms (not checkout), 78% of submissions succeeded on the first try when the forms followed usability guidelines, versus 42% when they violated them. This measures one-try submission success, not checkout completion or conversion, so it does not directly show a checkout abandonment effect.",
+            "status": "supported",
+            "source_id": "S01-N2",
+            "quote": "78% one-try submissions in forms compliant with usability guidelines versus only 42% one-try submissions in forms violating them",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "C2",
+            "text": "General form-design guidance says users are more likely to abandon forms that look long, are complex, or lack a sense of direction. The source gives no measured effect size, and it does not address e-commerce checkout specifically.",
+            "status": "supported",
+            "source_id": "S01-W1",
+            "quote": "users are more likely to abandon forms that look long, that are complex, and without a sense of direction.",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "C3",
+            "text": "UK government service guidance recommends splitting forms across multiple pages with one thing per page. This conflicts with a single-page checkout. The source is not e-commerce guidance, so its relevance to a shoe store checkout is unproven.",
+            "status": "disputed",
+            "source_id": "S01-G1",
+            "quote": "Start by splitting the form across multiple pages with each page containing just one thing",
+            "proposed_status": "disputed",
+            "flags": [],
+            "verified": false
+          },
+          {
+            "id": "C4",
+            "text": "Hypothesis: replacing the multi-step checkout with a one-page checkout will reduce abandonment for this shoe store's customers. The sources above support general form-usability principles but none measures this effect in e-commerce checkout.",
+            "status": "hypothesis",
+            "source_id": null,
+            "quote": null,
+            "proposed_status": "hypothesis",
+            "flags": [],
+            "verified": false
+          },
+          {
+            "id": "C5",
+            "text": "No gathered source shows whether a one-page checkout changes average order value. The objective of holding AOV steady is untested by this evidence.",
+            "status": "insufficient",
+            "source_id": null,
+            "quote": null,
+            "proposed_status": "insufficient",
+            "flags": [],
+            "verified": false
+          }
+        ],
+        "unknowns": [
+          "No source measures checkout completion, abandonment, or conversion for one-page versus multi-step checkout in e-commerce.",
+          "No source reports the effect of checkout layout on average order value.",
+          "The sources are general form-design guidance, not studies of shoe store shoppers, so user needs and barriers specific to this product's customers are unknown.",
+          "The NN/G figures measure one-try submission success in web forms in general, and their transfer to checkout completion is unverified.",
+          "It is unknown which steps in the current multi-step checkout cause the most friction (for example, shipping, size selection, payment, or account creation).",
+          "It is unknown whether returning customers with saved details behave differently from first-time buyers under each layout.",
+          "No effect sizes are available for any of the three sources, apart from the NN/G one-try submission percentages."
+        ]
+      },
+      "risk": {
+        "section": "risk",
+        "claims": [
+          {
+            "id": "K1",
+            "text": "NN/G reports a one-try submission gap for forms that follow versus violate usability guidelines. This measures general web forms, not checkout completion or conversion, so it supports only a loose link to checkout abandonment.",
+            "status": "supported",
+            "source_id": "S01-N2",
+            "quote": "78% one-try submissions in forms compliant with usability guidelines versus only 42% one-try submissions in forms violating them",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "K2",
+            "text": "web.dev says users are more likely to abandon forms that look long, are complex, or lack a sense of direction. This is general guidance with no effect size, so it does not show how much a single-page layout would change abandonment.",
+            "status": "supported",
+            "source_id": "S01-W1",
+            "quote": "users are more likely to abandon forms that look long, that are complex, and without a sense of direction.",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          },
+          {
+            "id": "K3",
+            "text": "GOV.UK recommends splitting a form across pages with one thing per page. This is UK government guidance, not e-commerce, and it argues against the single-page design this feature proposes. The two sources conflict on layout, and the evidence does not settle which is better for a shoe-store checkout.",
+            "status": "disputed",
+            "source_id": "S01-G1",
+            "quote": "Start by splitting the form across multiple pages with each page containing just one thing",
+            "proposed_status": "disputed",
+            "flags": [],
+            "verified": false
+          },
+          {
+            "id": "K4",
+            "text": "Hypothesis: removing the multi-step flow may drop cross-sell or upsell exposure, which could lower average order value. The sources do not measure this, and it is an inference from how the current flow works.",
+            "status": "hypothesis",
+            "source_id": null,
+            "quote": null,
+            "proposed_status": "hypothesis",
+            "flags": [],
+            "verified": false
+          },
+          {
+            "id": "K9",
+            "text": "Context only, not a forecast: Eurostat reports that 12% of EU internet users met website usability problems across all online purchases. This does not measure checkout completion or abandonment, and it says nothing about the size of any gain from a one-page design.",
+            "status": "supported",
+            "source_id": "S01-E1",
+            "quote": "Additionally, 12% encountered issues related to the ’website either difficult to use or worked unsatisfactorily’",
+            "proposed_status": "supported",
+            "flags": [],
+            "verified": true
+          }
+        ],
+        "unknowns": [
+          "No source measures checkout completion or average order value for single-page versus multi-step checkout in an online shoe store.",
+          "The NN/G figure comes from general web forms and measures one-try submission success, not checkout abandonment.",
+          "The web.dev source gives no effect size, so the size of any abandonment effect is unknown.",
+          "GOV.UK guidance is UK government service design, so it may not transfer to e-commerce; it conflicts with the single-page proposal.",
+          "The Eurostat figure covers all online purchases by EU internet users and is a website-usability problem rate. It cannot be used to estimate a checkout-completion effect.",
+          "The sources do not say which fields, validation steps or payment methods the current multi-step flow contains, so the failure modes of a single page cannot be checked against the evidence.",
+          "The sources do not show how shoe buyers behave on mobile, where a long single page may cause scroll fatigue.",
+          "No source supports the link between the one-page layout and average order value; this is the untested part of the objective."
+        ],
+        "risks": [
+          {
+            "id": "R1",
+            "scenario": "A long single-page checkout increases abandonment on mobile because users feel the form is long or has no clear sense of progress.",
+            "likelihood": 3,
+            "impact": 4,
+            "rationale": "Web.dev says users abandon forms that look long or lack direction (K2), but no source measures this for checkout. Likelihood is moderate because the evidence is general.",
+            "claim_ids": [
+              "K2",
+              "K3"
+            ],
+            "early_signal": "Drop-off rise on mobile checkout within the first week of the one-page variant, or a higher share of sessions that leave on the payment section.",
+            "mitigation": "Test a one-page layout with clear section headers and a progress indicator on mobile before full rollout."
+          },
+          {
+            "id": "R2",
+            "scenario": "Removing the multi-step flow removes cross-sell or upsell exposure, so average order value falls even if completion rises.",
+            "likelihood": 3,
+            "impact": 4,
+            "rationale": "This is a hypothesis (K4). No source measures AOV, but the objective explicitly rules out an AOV loss, so it is high impact.",
+            "claim_ids": [
+              "K4"
+            ],
+            "early_signal": "AOV falls in the one-page variant while completion rises, or upsell click-through drops.",
+            "mitigation": "Keep an optional add-on or cross-sell block on the one-page layout and track AOV separately from completion."
+          },
+          {
+            "id": "R3",
+            "scenario": "Validation and address errors shown across one long page cause more failed submissions and lost orders than the multi-step flow did.",
+            "likelihood": 3,
+            "impact": 3,
+            "rationale": "NN/G shows a large gap in one-try submission between usable and unusable forms (K1), which suggests that form errors matter. The gap is for general web forms, so the link to checkout is unconfirmed.",
+            "claim_ids": [
+              "K1"
+            ],
+            "early_signal": "Rising count of validation errors per checkout attempt, or a rise in submit-button retries.",
+            "mitigation": "Use inline validation and test error messages on the one-page variant before launch."
+          },
+          {
+            "id": "R4",
+            "scenario": "The conflicting guidance on page structure leads to a design choice that helps completion for some users and hurts it for others.",
+            "likelihood": 2,
+            "impact": 3,
+            "rationale": "GOV.UK argues for one thing per page (K3), which cuts against the proposal. The sources disagree, so the team has no clear basis on this point.",
+            "claim_ids": [
+              "K3"
+            ],
+            "early_signal": "Segment-level results differ strongly by device, returning versus new customers, or basket size.",
+            "mitigation": "Read results by segment rather than only in aggregate, and plan a follow-up test if the segments disagree."
+          }
+        ],
+        "experiments": [
+          {
+            "id": "E1",
+            "hypothesis": "A one-page checkout raises checkout completion rate compared with the current multi-step flow without a mobile drop-off penalty.",
+            "method": "A/B test with the current multi-step checkout as control and the one-page checkout as treatment, split at session start.",
+            "cohort": "New and returning shoppers who start checkout, split by mobile and desktop.",
+            "metric": "Checkout completion rate, with mobile reported separately.",
+            "threshold": "+2 percentage points overall, and no mobile drop of more than -1 percentage point.",
+            "decision_rule": "Roll out only if overall completion rises by at least 2 percentage points and mobile completion does not fall by more than 1 percentage point. Otherwise keep the multi-step flow or test a variant with progress indicators.",
+            "risk_ids": [
+              "R1",
+              "R4"
+            ]
+          },
+          {
+            "id": "E2",
+            "hypothesis": "A one-page checkout with an add-on block keeps average order value at its current level.",
+            "method": "Same A/B split as E1, with an optional cross-sell block placed in the one-page layout in the treatment arm.",
+            "cohort": "Shoppers who complete checkout in either arm.",
+            "metric": "Average order value per completed order.",
+            "threshold": "No decline of more than -1% in average order value compared with control.",
+            "decision_rule": "Ship only if the completion gain from E1 holds and AOV stays within -1% of control. If AOV falls by more than -1%, redesign the cross-sell placement before rollout.",
+            "risk_ids": [
+              "R2"
+            ]
+          },
+          {
+            "id": "E3",
+            "hypothesis": "Inline validation on the one-page checkout reduces validation errors per checkout attempt compared with the current flow, and does not increase validation-step abandonment.",
+            "method": "During E1, compare two metrics between control and treatment: (a) validation-error rate per checkout attempt, and (b) abandonment at the validation step, meaning checkout attempts that show a validation error and do not later complete. Also review a sample of 50 treatment sessions that showed at least one error. Each error message is scored yes or no on three criteria: names the field, states how to fix it, and appears next to the field. The review target is at least 80% of sampled messages meeting all three.",
+            "cohort": "All checkout attempts in the E1 test for metrics (a) and (b); the 50-session sample is drawn from treatment only.",
+            "metric": "(a) Share of checkout attempts that show at least one validation error on submit. (b) Share of checkout attempts with a validation error that do not complete. (c) Share of sampled error messages meeting all three criteria.",
+            "threshold": "(a) Target a reduction of at least 5 percentage points versus control. (b) No increase versus control. (c) At least 80% of sampled messages.",
+            "decision_rule": "If (b) rises by more than 0 percentage points versus control, or (c) is below 80%, fix the error messaging before rollout. If (a) rises by more than 0 percentage points, fix the error messaging before rollout. If (a) falls by at least 5 percentage points and (b) does not rise, record it as supporting evidence for the one-page design. If (a) falls by less than 5 percentage points and (b) does not rise, record no validation-specific conclusion and rely on E1's result.",
+            "risk_ids": [
+              "R3"
+            ]
+          }
+        ]
+      }
+    },
+    "grounding": 1.0,
+    "sources": [
+      {
+        "id": "S01-E1",
+        "publisher": "Eurostat (European Commission)",
+        "title": "E-commerce statistics for individuals - Statistics Explained - Eurostat",
+        "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=E-commerce_statistics_for_individuals",
+        "accessed": "2026-12-19",
+        "excerpt": "Additionally, 12% encountered issues related to the ’website either difficult to use or worked unsatisfactorily’",
+        "caveat": "All online purchases by EU internet users; a website-usability problem rate, not a checkout-abandonment rate, and not US or shoe retail.",
+        "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+        "attribution": "Source: Eurostat (European Commission), licensed under CC BY 4.0."
+      },
+      {
+        "id": "S01-N2",
+        "publisher": "Nielsen Norman Group",
+        "title": "Website Forms Usability: Top 10 Recommendations - NN/G",
+        "url": "https://www.nngroup.com/articles/web-form-design/",
+        "accessed": "2026-12-19",
+        "excerpt": "78% one-try submissions in forms compliant with usability guidelines versus only 42% one-try submissions in forms violating them",
+        "caveat": "Web forms in general, measured as one-try submission success; not checkout completion or conversion.",
+        "license": "Quotation permitted with proper citation and a link to the original (NN/g terms)",
+        "attribution": "Kathryn Whitenton, Nielsen Norman Group, 2016-05-01."
+      },
+      {
+        "id": "S01-W1",
+        "publisher": "web.dev (Google)",
+        "title": "Payment and address form best practices | web.dev",
+        "url": "https://web.dev/articles/payment-and-address-form-best-practices",
+        "accessed": "2026-12-19",
+        "excerpt": "users are more likely to abandon forms that look long, that are complex, and without a sense of direction.",
+        "caveat": "General form-design guidance from Google's web.dev; no measured effect size.",
+        "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+        "attribution": "Sam Dutton, web.dev (Google), licensed under CC BY 4.0."
+      },
+      {
+        "id": "S01-G1",
+        "publisher": "GOV.UK Service Manual (UK Government Digital Service)",
+        "title": "Structuring forms - Service Manual - GOV.UK",
+        "url": "https://www.gov.uk/service-manual/design/form-structure",
+        "accessed": "2026-12-19",
+        "excerpt": "Start by splitting the form across multiple pages with each page containing just one thing",
+        "caveat": "UK government service design guidance, not e-commerce; it argues for one thing per page, which cuts against a single-page checkout.",
+        "license": "Open Government Licence v3.0 (https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)",
+        "attribution": "Contains public sector information licensed under the Open Government Licence v3.0."
+      }
+    ]
+  },
+  "finished": "2026-12-20T04:03:07+00:00"
+}
