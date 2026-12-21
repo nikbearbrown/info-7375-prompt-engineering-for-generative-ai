@@ -1,0 +1,54 @@
+Step 4 (gate binding + option A), final uncommitted working tree of branch final/info7375, Dec 17, 2026.
+Evidence class: fixture or mock output (headless Chrome on the mock API). No live call.
+$ uv run apps/web/e2e/fix_e2e.py
+
+{
+ "fix_requests": [
+  "{\"positive\":[],\"negative\":[]}",
+  "{\"positive\":[[1020,340]],\"negative\":[]}",
+  "{\"positive\":[[1020,340],[980,520]],\"negative\":[]}"
+ ],
+ "author": {
+  "not_touchable": [
+   "septum"
+  ],
+  "answers": [
+   "SAM answered in 1509 ms. Fix calls for this version: 1 of 30.",
+   "SAM answered in 1778 ms. Fix calls for this version: 2 of 30."
+  ],
+  "points_shown": "Positive points: (1020, 340), (980, 520). Negative points: none.",
+  "spill_warnings": 0,
+  "rule_problems": [
+   "Gap between raised lines: aorta and brachiocephalic artery. Measured 0 mm, limit 4.2 mm.",
+   "Gap between raised lines: aorta and left common carotid artery. Measured 0 mm, limit 4.2 mm.",
+   "Gap between raised lines: aorta and left subclavian artery. Measured 0 mm, limit 4.2 mm."
+  ]
+ },
+ "rules_after_merges": true,
+ "warnings_at_confirm": [
+  "right ventricle: This outline also covers the area where septum is.",
+  "left ventricle: This outline also covers the area where septum is."
+ ],
+ "published": {
+  "schema_version": 3,
+  "aorta": [
+   [
+    "r10",
+    true,
+    "teacher"
+   ]
+  ],
+  "untouchable": [
+   "septum"
+  ],
+  "needs_teacher": []
+ },
+ "explore_intro": [
+  "Labeled cross-section of the human heart. The human heart has four chambers with major arteries and veins entering and leaving the top. Valves separate atria from ventricles and fibrous cords anchor the valve flaps. One part is not touchable yet: septum. Press H for help."
+ ],
+ "aorta_touched": true,
+ "silent_failures": [],
+ "page_errors": []
+}
+PASS
+exit status: 0

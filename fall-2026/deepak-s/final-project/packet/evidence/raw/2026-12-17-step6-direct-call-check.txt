@@ -1,0 +1,109 @@
+Raw output; local home path replaced with ~ on 2026-12-17.
+Run on 2026-12-17 on the step 6 implementation: two temporary modules that call the Meta API directly were added, the static tests were run, then both modules were removed and the tests run again.
+
+== services/api/app/tmp_direct_call.py ==
+"""TEMPORARY (Dec 17, 2026): direct calls to the Meta API, to show the static test catches them."""
+
+import os
+import urllib.request
+
+import httpx
+from httpx import AsyncClient as Client
+
+from app.meta.live import DEFAULT_BASE
+from app.meta import live
+
+
+def by_host() -> None:
+    httpx.post("https://api.meta.ai/v1/chat/completions", json={})
+
+
+def by_base_constant() -> None:
+    httpx.Client(base_url=DEFAULT_BASE).post("/chat/completions", json={})
+
+
+def by_alias_and_attribute() -> None:
+    Client(base_url=live.DEFAULT_BASE)
+
+
+def by_urllib() -> None:
+    urllib.request.urlopen(os.environ["META_API" + "_BASE"] + "/chat/completions")
+
+
+def by_requests() -> None:
+    import requests
+
+    requests.post(os.environ.get("BASE", "") + "/responses")
+
+== scripts/tmp_direct_call.py ==
+"""TEMPORARY (Dec 17, 2026): a script outside app/ that calls the Meta API directly."""
+
+import httpx
+
+httpx.post("https://api.meta.ai/v1/responses", json={})
+
+== with the temporary modules: the earlier test (test_one_way_in) and the new one ==
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+E   AssertionError: the Meta API host named outside the gate: ['tmp_direct_call.py']
+    assert ['tmp_direct_call.py'] == []
+      
+      Left contains one more item: 'tmp_direct_call.py'
+      Use -v to get more diff
+~/Downloads/talking-tactile/services/api/tests/test_allowlist.py:330: AssertionError: the Meta API host named outside the gate: ['tmp_direct_call.py']
+E   AssertionError: direct calls to the Meta API outside the gate: ['tmp_direct_call.py:4: imports urllib.request', 'tmp_direct_call.py:30: imports requests', 'tmp_direct_call.py:14: calls httpx.post', 'tmp_direct_call.py:22: calls httpx.AsyncClient', 'tmp_direct_call.py:18: calls httpx.Client', 'tmp_direct_call.py: names api.meta.ai', 'tmp_direct_call.py:22: uses DEFAULT_BASE outside LiveCaller(base_url=)', 'tmp_direct_call.py:18: uses DEFAULT_BASE outside LiveCaller(base_url=)', 'scripts/tmp_direct_call.py: names api.meta.ai']
+    assert ['tmp_direct_...meta.ai', ...] == []
+      
+      Left contains 9 more items, first extra item: 'tmp_direct_call.py:4: imports urllib.request'
+      Use -v to get more diff
+~/Downloads/talking-tactile/services/api/tests/test_allowlist.py:450: AssertionError: direct calls to the Meta API outside the gate: ['tmp_direct_call.py:4: imports urllib.request', 'tmp_direct_call.py:30: imports requests', 'tmp_direct_call.py:14: calls httpx.post', 'tmp_direct_call.py:22: calls httpx.AsyncClient', 'tmp_direct_call.py:18: calls httpx.Client', 'tmp_direct_call.py: names api.meta.ai', 'tmp_direct_call.py:22: uses DEFAULT_BASE outside LiveCaller(base_url=)', 'tmp_direct_call.py:18: uses DEFAULT_BASE outside LiveCaller(base_url=)', 'scripts/tmp_direct_call.py: names api.meta.ai']
+=========================== short test summary info ============================
+FAILED tests/test_allowlist.py::test_one_way_in - AssertionError: the Meta AP...
+FAILED tests/test_allowlist.py::test_no_module_calls_the_meta_api_directly - ...
+exit status: 1
+
+== after removing both modules ==
+...                                                                      [100%]
+
+== second temporary module, no host string: services/api/app/tmp_direct_call.py ==
+"""TEMPORARY (Dec 17, 2026): direct calls to the Meta API with no host string in the source."""
+
+import os
+import urllib.request
+
+import httpx
+from httpx import AsyncClient as Client
+
+from app.meta import live
+from app.meta.live import DEFAULT_BASE
+
+
+def by_base_constant() -> None:
+    httpx.Client(base_url=DEFAULT_BASE).post("/chat/completions", json={})
+
+
+def by_alias_and_attribute() -> None:
+    Client(base_url=live.DEFAULT_BASE)
+
+
+def by_urllib() -> None:
+    urllib.request.urlopen(os.environ["META_API" + "_BASE"] + "/chat/completions")
+
+
+def by_requests() -> None:
+    import requests
+
+    requests.post(os.environ.get("BASE", "") + "/responses")
+
+== the earlier test, then the new one, with every finding printed ==
+.                                                                        [100%]
+  tmp_direct_call.py:4: imports urllib.request
+  tmp_direct_call.py:26: imports requests
+  tmp_direct_call.py:18: calls httpx.AsyncClient
+  tmp_direct_call.py:14: calls httpx.Client
+  tmp_direct_call.py:18: uses DEFAULT_BASE outside LiveCaller(base_url=)
+  tmp_direct_call.py:14: uses DEFAULT_BASE outside LiveCaller(base_url=)
+FAILED tests/test_allowlist.py::test_no_module_calls_the_meta_api_directly - ...
+
+== after removing it ==
+..........................                                               [100%]

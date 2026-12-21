@@ -1,0 +1,108 @@
+Raw output; local home path, host names and LAN addresses redacted (scripts/redact.py) on 2026-12-19.
+Rerun on Dec 19, 2026 by Claude Code, for packet/plan.md (contract 1, the two "Honest limit" paragraphs).
+A fresh clone checked out at each commit (88b7173 holds the code of 219bf15 plus the tests and docs; e69b2de adds
+only tests and docs, so its code is that of 88b7173), then, in services/api, with the xfail marks ignored:
+uv run pytest -p no:cacheprovider -o addopts= --runxfail -rfE --tb=line tests/test_gate_binding.py tests/test_fingerprint.py [tests/test_approvals.py at e69b2de]
+Output lines starting E, FAILED, ERROR, or with passed, failed or error (clone path removed).
+The E lines come in the same order as the FAILED lines.
+
+== 88b7173: tests/test_gate_binding.py tests/test_fingerprint.py
+E   AssertionError: {"edit_version":1,"job":{"id":"6d1969561b0a45adbf041d4b8717f2bc","status":"queued","stage":null,"options":{"page":"letter","grade_band":"k5"},"edit_version":1,"stages":[],"error":null}}
+services/api/tests/test_api_figures.py:97: AssertionError: {"edit_version":1,"job":{"id":"6d1969561b0a45adbf041d4b8717f2bc","status":"queued","stage":null,"options":{"page":"letter","grade_band":"k5"},"edit_version":1,"stages":[],"error":null}}
+E   AssertionError: {"error":{"code":"invalid_request","message":"check.seen: Extra inputs are not permitted","retryable":false}}
+services/api/tests/test_api_figures.py:97: AssertionError: {"error":{"code":"invalid_request","message":"check.seen: Extra inputs are not permitted","retryable":false}}
+E   AssertionError: {"error":{"code":"invalid_request","message":"check.seen: Extra inputs are not permitted","retryable":false}}
+services/api/tests/test_gate_binding.py:37: AssertionError: {"error":{"code":"invalid_request","message":"check.seen: Extra inputs are not permitted","retryable":false}}
+E   AssertionError: {"error":{"code":"invalid_request","message":"check.seen: Extra inputs are not permitted","retryable":false}}
+services/api/tests/test_gate_binding.py:37: AssertionError: {"error":{"code":"invalid_request","message":"check.seen: Extra inputs are not permitted","retryable":false}}
+E   AssertionError: {"error":{"code":"invalid_request","message":"check.seen: Extra inputs are not permitted","retryable":false}}
+services/api/tests/test_gate_binding.py:37: AssertionError: {"error":{"code":"invalid_request","message":"check.seen: Extra inputs are not permitted","retryable":false}}
+E   AssertionError: {"error":{"code":"invalid_request","message":"check.seen: Extra inputs are not permitted","retryable":false}}
+services/api/tests/test_gate_binding.py:37: AssertionError: {"error":{"code":"invalid_request","message":"check.seen: Extra inputs are not permitted","retryable":false}}
+E   AssertionError: {"error":{"code":"invalid_request","message":"check.seen: Extra inputs are not permitted","retryable":false}}
+services/api/tests/test_gate_binding.py:37: AssertionError: {"error":{"code":"invalid_request","message":"check.seen: Extra inputs are not permitted","retryable":false}}
+E   AssertionError: assert {'r3', 'r5', 'r7'} == set()
+E   AssertionError: {"error":{"code":"invalid_request","message":"check.seen: Extra inputs are not permitted","retryable":false}}
+services/api/tests/test_gate_binding.py:37: AssertionError: {"error":{"code":"invalid_request","message":"check.seen: Extra inputs are not permitted","retryable":false}}
+E   AssertionError: {"error":{"code":"invalid_request","message":"check.seen: Extra inputs are not permitted","retryable":false}}
+services/api/tests/test_gate_binding.py:37: AssertionError: {"error":{"code":"invalid_request","message":"check.seen: Extra inputs are not permitted","retryable":false}}
+E   ModuleNotFoundError: No module named 'app.pipeline.approvals'
+E   ModuleNotFoundError: No module named 'app.pipeline.approvals'
+E   ModuleNotFoundError: No module named 'app.pipeline.approvals'
+E   ModuleNotFoundError: No module named 'app.pipeline.approvals'
+E   ModuleNotFoundError: No module named 'app.pipeline.approvals'
+FAILED tests/test_gate_binding.py::test_a_check_without_the_view_it_was_made_on_is_refused
+FAILED tests/test_gate_binding.py::test_a_check_made_on_an_outdated_view_is_refused
+FAILED tests/test_gate_binding.py::test_the_normal_path_publishes_the_approval_records
+FAILED tests/test_gate_binding.py::test_an_edit_to_a_checked_part_makes_its_check_stale
+FAILED tests/test_gate_binding.py::test_a_merge_into_a_checked_part_clears_its_check
+FAILED tests/test_gate_binding.py::test_a_rerun_that_changes_a_checked_part_makes_its_check_stale
+FAILED tests/test_gate_binding.py::test_uncheck_defers_a_part_and_publish_goes_ahead
+FAILED tests/test_gate_binding.py::test_only_an_explicit_check_approves_a_part
+FAILED tests/test_gate_binding.py::test_a_check_survives_an_edit_that_leaves_the_part_unchanged
+FAILED tests/test_gate_binding.py::test_a_delete_never_moves_a_check_to_other_content
+FAILED tests/test_fingerprint.py::test_fingerprints_are_sha256_and_do_not_depend_on_input_order
+FAILED tests/test_fingerprint.py::test_each_reviewed_field_changes_the_fingerprint
+FAILED tests/test_fingerprint.py::test_adding_a_child_changes_the_parent_and_not_a_bystander
+FAILED tests/test_fingerprint.py::test_a_child_outline_fix_changes_the_parent
+FAILED tests/test_fingerprint.py::test_a_part_swallowed_by_a_new_parent_changes_too
+============================= 15 failed in 13.73s ==============================
+
+== e69b2de: tests/test_gate_binding.py tests/test_fingerprint.py tests/test_approvals.py
+E   AssertionError: {"edit_version":1,"job":{"id":"dfe69e1dd9db458da4e6dd0301825189","status":"queued","stage":null,"options":{"page":"letter","grade_band":"k5"},"edit_version":1,"stages":[],"error":null}}
+services/api/tests/test_api_figures.py:97: AssertionError: {"edit_version":1,"job":{"id":"dfe69e1dd9db458da4e6dd0301825189","status":"queued","stage":null,"options":{"page":"letter","grade_band":"k5"},"edit_version":1,"stages":[],"error":null}}
+E   AssertionError: {"error":{"code":"invalid_request","message":"check.seen: Extra inputs are not permitted","retryable":false}}
+services/api/tests/test_api_figures.py:97: AssertionError: {"error":{"code":"invalid_request","message":"check.seen: Extra inputs are not permitted","retryable":false}}
+E   AssertionError: {"error":{"code":"invalid_request","message":"check.seen: Extra inputs are not permitted","retryable":false}}
+services/api/tests/test_gate_binding.py:39: AssertionError: {"error":{"code":"invalid_request","message":"check.seen: Extra inputs are not permitted","retryable":false}}
+E   AssertionError: {"error":{"code":"invalid_request","message":"check.seen: Extra inputs are not permitted","retryable":false}}
+services/api/tests/test_gate_binding.py:39: AssertionError: {"error":{"code":"invalid_request","message":"check.seen: Extra inputs are not permitted","retryable":false}}
+E   AssertionError: {"error":{"code":"invalid_request","message":"check.seen: Extra inputs are not permitted","retryable":false}}
+services/api/tests/test_gate_binding.py:39: AssertionError: {"error":{"code":"invalid_request","message":"check.seen: Extra inputs are not permitted","retryable":false}}
+E   AssertionError: {"error":{"code":"invalid_request","message":"check.seen: Extra inputs are not permitted","retryable":false}}
+services/api/tests/test_gate_binding.py:39: AssertionError: {"error":{"code":"invalid_request","message":"check.seen: Extra inputs are not permitted","retryable":false}}
+E   AssertionError: {"error":{"code":"invalid_request","message":"check.seen: Extra inputs are not permitted","retryable":false}}
+services/api/tests/test_gate_binding.py:39: AssertionError: {"error":{"code":"invalid_request","message":"check.seen: Extra inputs are not permitted","retryable":false}}
+E   AssertionError: assert {'r3', 'r5', 'r7'} == set()
+E   AssertionError: {"error":{"code":"invalid_request","message":"check.seen: Extra inputs are not permitted","retryable":false}}
+services/api/tests/test_gate_binding.py:39: AssertionError: {"error":{"code":"invalid_request","message":"check.seen: Extra inputs are not permitted","retryable":false}}
+E   AssertionError: {"error":{"code":"invalid_request","message":"check.seen: Extra inputs are not permitted","retryable":false}}
+services/api/tests/test_gate_binding.py:39: AssertionError: {"error":{"code":"invalid_request","message":"check.seen: Extra inputs are not permitted","retryable":false}}
+E   AssertionError: {"error":{"code":"invalid_request","message":"check.seen: Extra inputs are not permitted","retryable":false}}
+services/api/tests/test_gate_binding.py:39: AssertionError: {"error":{"code":"invalid_request","message":"check.seen: Extra inputs are not permitted","retryable":false}}
+E   AssertionError: {"error":{"code":"invalid_request","message":"check.seen: Extra inputs are not permitted","retryable":false}}
+services/api/tests/test_gate_binding.py:39: AssertionError: {"error":{"code":"invalid_request","message":"check.seen: Extra inputs are not permitted","retryable":false}}
+E   ModuleNotFoundError: No module named 'app.pipeline.approvals'
+E   ModuleNotFoundError: No module named 'app.pipeline.approvals'
+E   ModuleNotFoundError: No module named 'app.pipeline.approvals'
+E   ModuleNotFoundError: No module named 'app.pipeline.approvals'
+E   ModuleNotFoundError: No module named 'app.pipeline.approvals'
+E   ModuleNotFoundError: No module named 'app.pipeline.approvals'
+E   ModuleNotFoundError: No module named 'app.pipeline.approvals'
+E   ModuleNotFoundError: No module named 'app.pipeline.approvals'
+E   ModuleNotFoundError: No module named 'app.pipeline.approvals'
+E   ModuleNotFoundError: No module named 'app.pipeline.approvals'
+FAILED tests/test_gate_binding.py::test_a_check_without_the_view_it_was_made_on_is_refused
+FAILED tests/test_gate_binding.py::test_a_check_made_on_an_outdated_view_is_refused
+FAILED tests/test_gate_binding.py::test_the_normal_path_publishes_the_approval_records
+FAILED tests/test_gate_binding.py::test_an_edit_to_a_checked_part_makes_its_check_stale
+FAILED tests/test_gate_binding.py::test_a_merge_into_a_checked_part_clears_its_check
+FAILED tests/test_gate_binding.py::test_a_rerun_that_changes_a_checked_part_makes_its_check_stale
+FAILED tests/test_gate_binding.py::test_uncheck_defers_a_part_and_publish_goes_ahead
+FAILED tests/test_gate_binding.py::test_only_an_explicit_check_approves_a_part
+FAILED tests/test_gate_binding.py::test_a_check_survives_an_edit_that_leaves_the_part_unchanged
+FAILED tests/test_gate_binding.py::test_a_delete_never_moves_a_check_to_other_content
+FAILED tests/test_gate_binding.py::test_a_checked_parent_waits_for_its_unchecked_child
+FAILED tests/test_gate_binding.py::test_a_version_published_before_approval_records_answers_404_for_them
+FAILED tests/test_fingerprint.py::test_fingerprints_are_sha256_and_do_not_depend_on_input_order
+FAILED tests/test_fingerprint.py::test_each_reviewed_field_changes_the_fingerprint
+FAILED tests/test_fingerprint.py::test_adding_a_child_changes_the_parent_and_not_a_bystander
+FAILED tests/test_fingerprint.py::test_a_child_outline_fix_changes_the_parent
+FAILED tests/test_fingerprint.py::test_a_part_swallowed_by_a_new_parent_changes_too
+FAILED tests/test_approvals.py::test_a_part_without_children_needs_only_its_own_check
+FAILED tests/test_approvals.py::test_a_parent_waits_for_every_child_all_the_way_down
+FAILED tests/test_approvals.py::test_a_suggestion_is_nobodys_child - ModuleNo...
+FAILED tests/test_approvals.py::test_a_parent_cycle_makes_no_part_touchable
+FAILED tests/test_approvals.py::test_a_part_added_by_the_teacher_follows_the_same_rule
+============================= 22 failed in 14.36s ==============================
+

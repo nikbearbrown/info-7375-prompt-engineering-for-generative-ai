@@ -1,0 +1,15 @@
+Raw output; local home path replaced with ~, host name with <host name> and LAN addresses with <LAN address> on 2026-12-19.
+make final-verify, step: make eval. Command: make -s eval
+Exit status: 0. Seconds: 94.0.
+# Eval results
+
+Written by make eval (eval/run.py). Replays only, no live call.
+
+| Suite | File | Status |
+|---|---|---|
+| Part plan and S2 against graded references | `eval/plan/RESULTS.md` | reproduced exactly |
+| Questions: source and citations | `eval/qa/RESULTS.md` | reproduced (apart from timings) |
+| Voice: transcribe and release to first word | `eval/qa/VOICE.md` | live only; not rerun here |
+| Touch accuracy and device latency | `eval/gate-b/` | measured: eval/gate-b/RESULTS.md |
+| Users: blind students or teachers | `none` | not tested yet |
+

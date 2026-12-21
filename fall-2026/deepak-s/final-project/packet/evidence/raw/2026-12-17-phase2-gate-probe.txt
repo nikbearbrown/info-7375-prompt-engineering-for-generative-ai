@@ -1,0 +1,19 @@
+# Phase 2 gate-binding probe. Run 2026-12-17T19:07:42Z on 219bf15 (branch final/info7375, tracker edits uncommitted).
+# Command, from services/api: PYTHONPATH=. uv run pytest ../../packet/evidence/raw/2026-12-17-phase2-gate-probe.py -s -q -p no:cacheprovider --rootdir=.
+# Evidence class: fixture output (mock mode, synthetic figure). Each test passes when the code shows the gap.
+
+
+PROBE A r1 when checked: {"touchable": true, "area_mm2": 4402.5, "points": 65}
+PROBE A r1 after r2 deleted: {"touchable": true, "area_mm2": 4402.5, "points": 65}
+.{"ts": "2026-12-17T19:07:44.880349+00:00", "level": "info", "logger": "app.pipeline.runner", "msg": "job 5516123a s0 ran in 54 ms, $0.0000", "request_id": "121d502ab81843fca84e58b674cd7cd6", "job_id": "5516123a7105433093f4bdc8d259b581", "stage": "s0", "outcome": "ran", "ms": 54.3, "cost_usd": 0.0}
+
+PROBE B second upload: 202 bb6472b926044a9887c030b03906f82c
+PROBE B r1 letter: {"touchable": true, "first_point": [73.99, 45.38]}
+PROBE B r1 A4: {"touchable": true, "first_point": [72.26, 57.54]}
+.{"ts": "2026-12-17T19:07:46.900148+00:00", "level": "info", "logger": "app.pipeline.runner", "msg": "job 37a77a21 s0 ran in 56 ms, $0.0000", "request_id": "7602cac7086243a2bf373b8a37b52ad8", "job_id": "37a77a21ed3a4314b7b429f6661d674f", "stage": "s0", "outcome": "ran", "ms": 55.5, "cost_usd": 0.0}
+
+PROBE C published listing: {"latest": 1, "versions": [{"version": 1, "edit_version": 1, "created_at": "2026-12-17T19:07:48.232015+00:00", "files": {"regions.json": {"url": "/api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/published/1/regions.json", "sha256": "df9066bbdfb8eb5151c7dfe7ee4dc4f66f45f393585d4919c761dd0e4140687c"}, "tactile.svg": {"url": "/api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e1
+PROBE C r1 keys: ['abbrev', 'centroid_mm', 'confidence', 'id', 'label', 'neighbors', 'parent', 'polygon_mm', 'source', 'texture', 'touchable', 'verified_by_teacher']
+PROBE C top-level keys: ['figure_id', 'figure_type', 'grade_band', 'needs_teacher', 'page', 'regions', 'schema_version', 'summary', 'textures', 'title']
+.
+3 passed in 5.78s

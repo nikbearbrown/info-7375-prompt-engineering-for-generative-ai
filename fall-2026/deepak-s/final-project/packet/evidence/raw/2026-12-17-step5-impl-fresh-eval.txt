@@ -1,0 +1,33 @@
+Raw output; local home path replaced with ~ on 2026-12-17.
+Run on 2026-12-17 in a fresh copy of the working tree (git ls-files -co --exclude-standard, uv sync --frozen, empty data/), with LIVE unset: make demo-sheets, then make eval. JSON log lines of demo-sheets are left out.
+
+demo-sheets exit: 0
+eval exit: 0
+
+== make demo-sheets ==
+cd services/api && env -u LIVE MOCK_META=1 uv run python -m app.demo_sheets
+The question eval's sheets, published. With MOCK_META=1 make dev running, open:
+  heart: http://localhost:5173/explore?figure=913ba16a635188097dbb235741e05e376d23cca17bdb1789aec79a1497a67ada&version=1
+  brain_lobes: http://localhost:5173/explore?figure=046e94d4f0b53298900ab96754caeb348dbc624b35841512d4e5b1198a36a699&version=1
+
+== make eval ==
+uv run --project services/api python eval/run.py
+# Eval results
+
+Written by make eval (eval/run.py). Replays only, no live call.
+
+| Suite | File | Status |
+|---|---|---|
+| Part plan and S2 against graded references | `eval/plan/RESULTS.md` | reproduced for every public figure (the private test figure is not here) |
+| Questions: source and citations | `eval/qa/RESULTS.md` | reproduced (apart from timings) |
+| Voice: transcribe and release to first word | `eval/qa/VOICE.md` | live only; not rerun here |
+| Touch accuracy and device latency | `eval/gate-b/` | measured: eval/gate-b/RESULTS.md |
+| Users: blind students or teachers | `none` | not tested yet |
+
+
+== sha256 of eval/live/ledger.jsonl before the runs ==
+42c043da250b73f9e128a237337dc455d0382a9f9314ddb300658ad4fd2b6971  eval/live/ledger.jsonl
+42c043da250b73f9e128a237337dc455d0382a9f9314ddb300658ad4fd2b6971  <fresh copy>/eval/live/ledger.jsonl
+== and after ==
+42c043da250b73f9e128a237337dc455d0382a9f9314ddb300658ad4fd2b6971  eval/live/ledger.jsonl
+42c043da250b73f9e128a237337dc455d0382a9f9314ddb300658ad4fd2b6971  <fresh copy>/eval/live/ledger.jsonl

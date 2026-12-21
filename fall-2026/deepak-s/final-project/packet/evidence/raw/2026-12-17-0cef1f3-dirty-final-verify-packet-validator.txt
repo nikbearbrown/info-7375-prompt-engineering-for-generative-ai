@@ -1,0 +1,14 @@
+Raw output; local home path replaced with ~ on 2026-12-17.
+make final-verify, step: course packet validator. Command: /opt/homebrew/opt/python@3.15/bin/python3.15 -c import json, sys; sys.path.insert(0, 'scripts'); import course_packet_validator as v; r = v.validate_packet('packet'); print(json.dumps(r, indent=2)); sys.exit(0 if r['structurally_complete'] else 1)
+Exit status: 1. Seconds: 0.0.
+{
+  "structurally_complete": false,
+  "issues": [
+    "brief: missing",
+    "data-boundary: missing",
+    "pre-mortem: missing",
+    "audit-note: missing",
+    "transfer-reflection: missing"
+  ],
+  "human_review": "Evidence, authority, and understanding must still be assessed"
+}

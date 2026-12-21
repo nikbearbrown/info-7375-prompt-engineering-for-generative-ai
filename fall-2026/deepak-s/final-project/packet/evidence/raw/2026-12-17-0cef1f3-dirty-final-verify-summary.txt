@@ -1,0 +1,15 @@
+Raw output; local home path replaced with ~ on 2026-12-17.
+make final-verify on 2026-12-17, commit 0cef1f3-dirty.
+
+| Step | Result | Seconds | Log |
+|---|---|---|---|
+| make check | pass | 276 | packet/evidence/raw/2026-12-17-0cef1f3-dirty-final-verify-make-check.txt |
+| make eval | pass | 125 | packet/evidence/raw/2026-12-17-0cef1f3-dirty-final-verify-make-eval.txt |
+| plan_e2e | pass | 47 | packet/evidence/raw/2026-12-17-0cef1f3-dirty-final-verify-plan_e2e.txt |
+| fix_e2e | pass | 48 | packet/evidence/raw/2026-12-17-0cef1f3-dirty-final-verify-fix_e2e.txt |
+| ask_e2e | pass | 42 | packet/evidence/raw/2026-12-17-0cef1f3-dirty-final-verify-ask_e2e.txt |
+| explore_e2e | pass | 145 | packet/evidence/raw/2026-12-17-0cef1f3-dirty-final-verify-explore_e2e.txt |
+| course packet validator | FAIL | 0 | packet/evidence/raw/2026-12-17-0cef1f3-dirty-final-verify-packet-validator.txt |
+| link checker | pass | 0 | packet/evidence/raw/2026-12-17-0cef1f3-dirty-final-verify-links.txt |
+
+Failed: course packet validator.

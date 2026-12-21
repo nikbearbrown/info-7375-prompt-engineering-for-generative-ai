@@ -1,0 +1,1072 @@
+[
+ {
+  "figure": "heart",
+  "status": "done",
+  "grade_band": null,
+  "subject": "heart",
+  "listed": 19,
+  "areas": [
+   "brachiocephalic artery",
+   "superior vena cava",
+   "right pulmonary arteries",
+   "right pulmonary veins",
+   "right atrium",
+   "right ventricle",
+   "inferior vena cava",
+   "left common carotid artery",
+   "left subclavian artery",
+   "aorta",
+   "left pulmonary arteries",
+   "left pulmonary veins",
+   "left atrium",
+   "left ventricle",
+   "septum"
+  ],
+  "groups": [],
+  "lines": [
+   {
+    "line": "tricuspid valve",
+    "separates": [
+     "right atrium",
+     "right ventricle"
+    ],
+    "parent": "right ventricle"
+   },
+   {
+    "line": "chordae tendineae",
+    "separates": [],
+    "parent": "right ventricle"
+   },
+   {
+    "line": "semilunar valves",
+    "separates": [
+     "left ventricle",
+     "aorta"
+    ],
+    "parent": "aorta"
+   },
+   {
+    "line": "mitral valve",
+    "separates": [
+     "left atrium",
+     "left ventricle"
+    ],
+    "parent": "left ventricle"
+   }
+  ],
+  "unlocated": [],
+  "spark_shared": [
+   {
+    "parts": [
+     "aorta",
+     "brachiocephalic artery",
+     "left common carotid artery",
+     "left subclavian artery"
+    ],
+    "name": "aortic arch"
+   }
+  ],
+  "touchable_areas": [
+   "brachiocephalic artery",
+   "superior vena cava",
+   "right pulmonary arteries",
+   "right pulmonary veins",
+   "right atrium",
+   "right ventricle",
+   "inferior vena cava",
+   "left common carotid artery",
+   "left subclavian artery",
+   "aorta",
+   "left pulmonary arteries",
+   "left pulmonary veins",
+   "left atrium",
+   "left ventricle"
+  ],
+  "needs_you": [
+   {
+    "part": "septum",
+    "reason": "spill",
+    "detail": "holds points of right ventricle after a retry"
+   }
+  ],
+  "nested": {},
+  "merges": [
+   {
+    "parts": [
+     "brachiocephalic artery",
+     "left common carotid artery",
+     "left subclavian artery",
+     "aorta"
+    ],
+    "name": "aortic arch",
+    "why": "Spark marked them as one unbroken shape",
+    "left_out": []
+   }
+  ],
+  "silhouette": {
+   "phrase": "heart",
+   "instances": 1,
+   "px": 803939
+  },
+  "regions_json": {
+   "touchable": 0,
+   "lines": [
+    {
+     "id": "l1",
+     "label": "tricuspid valve",
+     "between": [
+      "right atrium",
+      "right ventricle"
+     ]
+    },
+    {
+     "id": "l2",
+     "label": "chordae tendineae"
+    },
+    {
+     "id": "l3",
+     "label": "semilunar valves",
+     "between": [
+      "left ventricle",
+      "aorta"
+     ]
+    },
+    {
+     "id": "l4",
+     "label": "mitral valve",
+     "between": [
+      "left atrium",
+      "left ventricle"
+     ]
+    }
+   ],
+   "merge_proposals": 1,
+   "subject_drawn": true,
+   "needs_teacher": 0
+  },
+  "contour_pieces": {
+   "pieces": 3
+  },
+  "rules_report": 0,
+  "pairs": [
+   {
+    "part": "left common carotid artery",
+    "inside": "aorta",
+    "share": 0.9934,
+    "iou": 0.0,
+    "spark": ""
+   },
+   {
+    "part": "right ventricle",
+    "inside": "septum",
+    "share": 0.9907,
+    "iou": 0.0,
+    "spark": ""
+   },
+   {
+    "part": "right atrium",
+    "inside": "septum",
+    "share": 0.9883,
+    "iou": 0.0,
+    "spark": ""
+   },
+   {
+    "part": "left ventricle",
+    "inside": "septum",
+    "share": 0.9715,
+    "iou": 0.0,
+    "spark": ""
+   },
+   {
+    "part": "left subclavian artery",
+    "inside": "aorta",
+    "share": 0.9675,
+    "iou": 0.0,
+    "spark": ""
+   },
+   {
+    "part": "brachiocephalic artery",
+    "inside": "aorta",
+    "share": 0.9616,
+    "iou": 0.0,
+    "spark": ""
+   },
+   {
+    "part": "left atrium",
+    "inside": "septum",
+    "share": 0.906,
+    "iou": 0.0,
+    "spark": ""
+   },
+   {
+    "part": "left atrium",
+    "inside": "left ventricle",
+    "share": 0.8929,
+    "iou": 0.0,
+    "spark": ""
+   },
+   {
+    "part": "inferior vena cava",
+    "inside": "septum",
+    "share": 0.8014,
+    "iou": 0.0,
+    "spark": ""
+   },
+   {
+    "part": "right pulmonary arteries",
+    "inside": "superior vena cava",
+    "share": 0.7805,
+    "iou": 0.0,
+    "spark": ""
+   },
+   {
+    "part": "left pulmonary veins",
+    "inside": "left ventricle",
+    "share": 0.6826,
+    "iou": 0.0,
+    "spark": ""
+   },
+   {
+    "part": "left pulmonary arteries",
+    "inside": "septum",
+    "share": 0.6548,
+    "iou": 0.0,
+    "spark": ""
+   },
+   {
+    "part": "left pulmonary veins",
+    "inside": "septum",
+    "share": 0.6246,
+    "iou": 0.0,
+    "spark": ""
+   },
+   {
+    "part": "right pulmonary veins",
+    "inside": "septum",
+    "share": 0.5505,
+    "iou": 0.0,
+    "spark": ""
+   },
+   {
+    "part": "superior vena cava",
+    "inside": "septum",
+    "share": 0.4074,
+    "iou": 0.0,
+    "spark": ""
+   }
+  ],
+  "boundaries": [
+   {
+    "a": "aorta",
+    "b": "brachiocephalic artery",
+    "judged": "Spark: aortic arch",
+    "joins_at": 4,
+    "fill_delta": 5.7,
+    "boundary": "none"
+   },
+   {
+    "a": "aorta",
+    "b": "left common carotid artery",
+    "judged": "Spark: aortic arch",
+    "joins_at": 5,
+    "fill_delta": 43.2,
+    "boundary": "none"
+   },
+   {
+    "a": "aorta",
+    "b": "left subclavian artery",
+    "judged": "Spark: aortic arch",
+    "joins_at": 4,
+    "fill_delta": 12.8,
+    "boundary": "none"
+   },
+   {
+    "a": "brachiocephalic artery",
+    "b": "left common carotid artery",
+    "judged": "Spark: aortic arch",
+    "joins_at": 5,
+    "fill_delta": 48.8,
+    "boundary": "none"
+   },
+   {
+    "a": "brachiocephalic artery",
+    "b": "left subclavian artery",
+    "judged": "Spark: aortic arch",
+    "joins_at": 4,
+    "fill_delta": 18.4,
+    "boundary": "none"
+   },
+   {
+    "a": "left common carotid artery",
+    "b": "left subclavian artery",
+    "judged": "Spark: aortic arch",
+    "joins_at": 5,
+    "fill_delta": 30.4,
+    "boundary": "none"
+   }
+  ],
+  "live_calls": 21,
+  "score": {
+   "counts": {
+    "parts": 15,
+    "no_mask": 1,
+    "needs_teacher": 1,
+    "regression": 0,
+    "references": 4,
+    "speck": 0,
+    "under_point_symbol": 0,
+    "on_text": 0,
+    "on_line": 0,
+    "fragmented": 2,
+    "overlap_pairs": 0,
+    "overlap_pairs_before": 0,
+    "points": 25,
+    "points_on_text": 0,
+    "points_on_line": 0,
+    "points_on_ink": 0
+   },
+   "summary": "15 parts, no mask 1, needs teacher 1, regressions 0 of 4 references, specks 0, under a point symbol 0, on text 0, on leader lines 0, fragmented 2, overlapping pairs 0 before resolution and 0 after. Points 25: on text 0, on lines 0, on ink 0.",
+   "references": [
+    {
+     "part": "right pulmonary arteries",
+     "v2f_iou": 0.952,
+     "iou": 0.947,
+     "now": "right pulmonary arteries",
+     "match": "name",
+     "verdict": "held",
+     "flags": []
+    },
+    {
+     "part": "right atrium",
+     "v2f_iou": 0.985,
+     "iou": 0.969,
+     "now": "right atrium",
+     "match": "name",
+     "verdict": "held",
+     "flags": []
+    },
+    {
+     "part": "left common carotid artery",
+     "v2f_iou": 0.0,
+     "iou": 0.927,
+     "now": "left common carotid artery",
+     "match": "name",
+     "verdict": "improved",
+     "flags": []
+    },
+    {
+     "part": "left pulmonary arteries",
+     "v2f_iou": 0.972,
+     "iou": 0.976,
+     "now": "left pulmonary arteries",
+     "match": "name",
+     "verdict": "held",
+     "flags": []
+    }
+   ]
+  }
+ },
+ {
+  "figure": "flower",
+  "status": "done",
+  "grade_band": null,
+  "subject": "mature flower",
+  "listed": 16,
+  "areas": [
+   "ovules",
+   "stigma",
+   "style",
+   "ovary",
+   "petal",
+   "sepal",
+   "nectary",
+   "floral axis",
+   "pedicel",
+   "connective",
+   "anther",
+   "microsporangium",
+   "filament"
+  ],
+  "groups": [
+   "pistil",
+   "perianth",
+   "stamen"
+  ],
+  "lines": [],
+  "unlocated": [],
+  "spark_shared": [
+   {
+    "parts": [
+     "stigma",
+     "style",
+     "ovary"
+    ],
+    "name": "pistil column"
+   },
+   {
+    "parts": [
+     "nectary",
+     "floral axis",
+     "pedicel"
+    ],
+    "name": "flower base"
+   }
+  ],
+  "touchable_areas": [
+   "stigma",
+   "petal",
+   "sepal",
+   "nectary",
+   "pedicel",
+   "anther",
+   "microsporangium"
+  ],
+  "needs_you": [
+   {
+    "part": "ovules",
+    "reason": "same_outline",
+    "detail": "same outline as ovary; a drawn line or color edge lies between them"
+   },
+   {
+    "part": "style",
+    "reason": "spill",
+    "detail": "holds points of ovary, ovules after a retry"
+   },
+   {
+    "part": "ovary",
+    "reason": "spill",
+    "detail": "holds points of style after a retry"
+   },
+   {
+    "part": "floral axis",
+    "reason": "no_mask",
+    "detail": "SAM's mask holds none of the part's points"
+   },
+   {
+    "part": "connective",
+    "reason": "same_outline",
+    "detail": "same outline as anther; a drawn line or color edge lies between them"
+   },
+   {
+    "part": "filament",
+    "reason": "same_outline",
+    "detail": "same outline as petal; a drawn line or color edge lies between them"
+   }
+  ],
+  "nested": {
+   "microsporangium": "anther"
+  },
+  "merges": [
+   {
+    "parts": [
+     "floral axis",
+     "pedicel"
+    ],
+    "name": "flower base",
+    "why": "Spark marked them as one unbroken shape",
+    "left_out": [
+     [
+      "nectary",
+      "not merged with floral axis: a drawn line or color edge lies between them"
+     ]
+    ]
+   }
+  ],
+  "silhouette": {
+   "phrase": "mature flower",
+   "instances": 2,
+   "px": 148899
+  },
+  "regions_json": {
+   "touchable": 0,
+   "lines": [],
+   "merge_proposals": 0,
+   "subject_drawn": true,
+   "needs_teacher": 1
+  },
+  "contour_pieces": {
+   "pieces": 1
+  },
+  "rules_report": 2,
+  "pairs": [
+   {
+    "part": "microsporangium",
+    "inside": "anther",
+    "share": 1.0,
+    "iou": 0.0,
+    "spark": "parent"
+   },
+   {
+    "part": "connective",
+    "inside": "anther",
+    "share": 0.9921,
+    "iou": 0.895,
+    "spark": "parent"
+   },
+   {
+    "part": "ovules",
+    "inside": "ovary",
+    "share": 0.9903,
+    "iou": 0.9254,
+    "spark": "parent"
+   },
+   {
+    "part": "stigma",
+    "inside": "petal",
+    "share": 0.9867,
+    "iou": 0.0,
+    "spark": ""
+   },
+   {
+    "part": "stigma",
+    "inside": "ovary",
+    "share": 0.9831,
+    "iou": 0.2663,
+    "spark": ""
+   },
+   {
+    "part": "microsporangium",
+    "inside": "connective",
+    "share": 0.9669,
+    "iou": 0.0,
+    "spark": ""
+   },
+   {
+    "part": "stigma",
+    "inside": "filament",
+    "share": 0.9606,
+    "iou": 0.0,
+    "spark": ""
+   },
+   {
+    "part": "style",
+    "inside": "petal",
+    "share": 0.9597,
+    "iou": 0.0,
+    "spark": ""
+   },
+   {
+    "part": "nectary",
+    "inside": "petal",
+    "share": 0.9577,
+    "iou": 0.0,
+    "spark": ""
+   },
+   {
+    "part": "pedicel",
+    "inside": "petal",
+    "share": 0.9569,
+    "iou": 0.0,
+    "spark": ""
+   },
+   {
+    "part": "filament",
+    "inside": "petal",
+    "share": 0.9559,
+    "iou": 0.8676,
+    "spark": ""
+   },
+   {
+    "part": "ovary",
+    "inside": "ovules",
+    "share": 0.9338,
+    "iou": 0.9254,
+    "spark": ""
+   },
+   {
+    "part": "style",
+    "inside": "filament",
+    "share": 0.9193,
+    "iou": 0.0,
+    "spark": ""
+   },
+   {
+    "part": "pedicel",
+    "inside": "filament",
+    "share": 0.9064,
+    "iou": 0.0,
+    "spark": ""
+   },
+   {
+    "part": "petal",
+    "inside": "filament",
+    "share": 0.9038,
+    "iou": 0.8676,
+    "spark": ""
+   },
+   {
+    "part": "anther",
+    "inside": "connective",
+    "share": 0.9015,
+    "iou": 0.895,
+    "spark": ""
+   },
+   {
+    "part": "stigma",
+    "inside": "style",
+    "share": 0.8958,
+    "iou": 0.6608,
+    "spark": ""
+   },
+   {
+    "part": "sepal",
+    "inside": "petal",
+    "share": 0.8821,
+    "iou": 0.0,
+    "spark": ""
+   },
+   {
+    "part": "style",
+    "inside": "ovary",
+    "share": 0.8763,
+    "iou": 0.2863,
+    "spark": ""
+   },
+   {
+    "part": "stigma",
+    "inside": "ovules",
+    "share": 0.8387,
+    "iou": 0.0,
+    "spark": ""
+   },
+   {
+    "part": "style",
+    "inside": "ovules",
+    "share": 0.8045,
+    "iou": 0.2714,
+    "spark": ""
+   },
+   {
+    "part": "style",
+    "inside": "stigma",
+    "share": 0.7159,
+    "iou": 0.6608,
+    "spark": ""
+   },
+   {
+    "part": "sepal",
+    "inside": "filament",
+    "share": 0.5063,
+    "iou": 0.0,
+    "spark": ""
+   },
+   {
+    "part": "ovary",
+    "inside": "petal",
+    "share": 0.3175,
+    "iou": 0.0,
+    "spark": ""
+   },
+   {
+    "part": "ovary",
+    "inside": "filament",
+    "share": 0.3038,
+    "iou": 0.0,
+    "spark": ""
+   },
+   {
+    "part": "ovary",
+    "inside": "style",
+    "share": 0.2984,
+    "iou": 0.2863,
+    "spark": ""
+   },
+   {
+    "part": "ovules",
+    "inside": "petal",
+    "share": 0.2908,
+    "iou": 0.0,
+    "spark": ""
+   },
+   {
+    "part": "ovules",
+    "inside": "style",
+    "share": 0.2905,
+    "iou": 0.2714,
+    "spark": ""
+   },
+   {
+    "part": "ovules",
+    "inside": "filament",
+    "share": 0.2775,
+    "iou": 0.0,
+    "spark": ""
+   },
+   {
+    "part": "ovary",
+    "inside": "stigma",
+    "share": 0.2675,
+    "iou": 0.2663,
+    "spark": ""
+   }
+  ],
+  "boundaries": [
+   {
+    "a": "anther",
+    "b": "connective",
+    "judged": "IoU 0.895",
+    "joins_at": null,
+    "fill_delta": 246.8,
+    "boundary": "a drawn line or color edge lies between them"
+   },
+   {
+    "a": "filament",
+    "b": "petal",
+    "judged": "IoU 0.868",
+    "joins_at": 17,
+    "fill_delta": 0.0,
+    "boundary": "a drawn line or color edge lies between them"
+   },
+   {
+    "a": "floral axis",
+    "b": "nectary",
+    "judged": "Spark: flower base",
+    "joins_at": null,
+    "fill_delta": 0.0,
+    "boundary": "a drawn line or color edge lies between them"
+   },
+   {
+    "a": "floral axis",
+    "b": "pedicel",
+    "judged": "Spark: flower base",
+    "joins_at": 4,
+    "fill_delta": 0.0,
+    "boundary": "none"
+   },
+   {
+    "a": "nectary",
+    "b": "pedicel",
+    "judged": "Spark: flower base",
+    "joins_at": null,
+    "fill_delta": 0.0,
+    "boundary": "a drawn line or color edge lies between them"
+   },
+   {
+    "a": "ovary",
+    "b": "ovules",
+    "judged": "IoU 0.925",
+    "joins_at": 40,
+    "fill_delta": 0.0,
+    "boundary": "a drawn line or color edge lies between them"
+   },
+   {
+    "a": "ovary",
+    "b": "stigma",
+    "judged": "Spark: pistil column",
+    "joins_at": null,
+    "fill_delta": 47.3,
+    "boundary": "a drawn line or color edge lies between them"
+   },
+   {
+    "a": "ovary",
+    "b": "style",
+    "judged": "Spark: pistil column",
+    "joins_at": 40,
+    "fill_delta": 81.9,
+    "boundary": "a drawn line or color edge lies between them"
+   },
+   {
+    "a": "stigma",
+    "b": "style",
+    "judged": "Spark: pistil column",
+    "joins_at": null,
+    "fill_delta": 40.6,
+    "boundary": "a drawn line or color edge lies between them"
+   }
+  ],
+  "live_calls": 20,
+  "score": {
+   "counts": {
+    "parts": 16,
+    "no_mask": 9,
+    "needs_teacher": 6,
+    "regression": 3,
+    "references": 3,
+    "speck": 0,
+    "under_point_symbol": 2,
+    "on_text": 0,
+    "on_line": 0,
+    "fragmented": 1,
+    "overlap_pairs": 1,
+    "overlap_pairs_before": 1,
+    "points": 25,
+    "points_on_text": 0,
+    "points_on_line": 0,
+    "points_on_ink": 0
+   },
+   "summary": "16 parts, no mask 9, needs teacher 6, regressions 3 of 3 references, specks 0, under a point symbol 2, on text 0, on leader lines 0, fragmented 1, overlapping pairs 1 before resolution and 1 after. Points 25: on text 0, on lines 0, on ink 0.",
+   "references": [
+    {
+     "part": "ovary",
+     "v2f_iou": 0.245,
+     "iou": 0.0,
+     "now": "ovary",
+     "match": "name",
+     "verdict": "still regressed",
+     "flags": [
+      "needs teacher: spill, holds points of style after a retry",
+      "regression: IoU 0.0 with the passing Arm B mask"
+     ]
+    },
+    {
+     "part": "connective",
+     "v2f_iou": 0.0,
+     "iou": 0.0,
+     "now": "connective",
+     "match": "name",
+     "verdict": "still regressed",
+     "flags": [
+      "needs teacher: same_outline, same outline as anther; a drawn line or color edge lies between them",
+      "regression: IoU 0.0 with the passing Arm B mask"
+     ]
+    },
+    {
+     "part": "pollen sac",
+     "v2f_iou": 0.476,
+     "iou": 0.367,
+     "now": "microsporangium",
+     "match": "mask IoU 0.367",
+     "verdict": "still regressed",
+     "flags": [
+      "overlaps anther"
+     ]
+    },
+    {
+     "part": "anther",
+     "v2f_iou": 0.0,
+     "iou": 0.421,
+     "now": "anther",
+     "match": "name",
+     "verdict": "still regressed",
+     "flags": [
+      "regression: IoU 0.421 with the passing Arm B mask",
+      "overlaps microsporangium"
+     ]
+    },
+    {
+     "part": "filament stalk",
+     "v2f_iou": 0.0,
+     "iou": 0.0,
+     "now": "filament",
+     "match": "word",
+     "verdict": "still regressed",
+     "flags": [
+      "needs teacher: same_outline, same outline as petal; a drawn line or color edge lies between them"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "figure": "japan_regions",
+  "status": "done",
+  "grade_band": null,
+  "subject": "Japan",
+  "listed": 9,
+  "areas": [
+   "Hokkaido island area",
+   "Tohoku region area",
+   "Kanto region area",
+   "Chubu region area",
+   "Kansai region area",
+   "Chugoku region area",
+   "Shikoku island area",
+   "Kyushu island area",
+   "Okinawa islands inset"
+  ],
+  "groups": [],
+  "lines": [],
+  "unlocated": [],
+  "spark_shared": [],
+  "touchable_areas": [
+   "Hokkaido island area",
+   "Tohoku region area",
+   "Kanto region area",
+   "Chubu region area",
+   "Kansai region area",
+   "Chugoku region area",
+   "Shikoku island area",
+   "Kyushu island area",
+   "Okinawa islands inset"
+  ],
+  "needs_you": [],
+  "nested": {},
+  "merges": [],
+  "silhouette": {
+   "phrase": "Japan",
+   "instances": 0,
+   "px": 0
+  },
+  "regions_json": {
+   "touchable": 0,
+   "lines": [],
+   "merge_proposals": 0,
+   "subject_drawn": false,
+   "needs_teacher": 0
+  },
+  "contour_pieces": {
+   "pieces": 0
+  },
+  "rules_report": 0,
+  "pairs": [],
+  "boundaries": [],
+  "live_calls": 12,
+  "score": {
+   "counts": {
+    "parts": 9,
+    "no_mask": 0,
+    "needs_teacher": 0,
+    "regression": 0,
+    "references": 0,
+    "speck": 0,
+    "under_point_symbol": 0,
+    "on_text": 0,
+    "on_line": 0,
+    "fragmented": 0,
+    "overlap_pairs": 0,
+    "overlap_pairs_before": 0,
+    "points": 19,
+    "points_on_text": 0,
+    "points_on_line": 0,
+    "points_on_ink": 0
+   },
+   "summary": "9 parts, no mask 0, needs teacher 0, regressions 0 of 0 references, specks 0, under a point symbol 0, on text 0, on leader lines 0, fragmented 0, overlapping pairs 0 before resolution and 0 after. Points 19: on text 0, on lines 0, on ink 0.",
+   "references": [
+    {
+     "part": "Hokkaido region",
+     "v2f_iou": 0.986,
+     "iou": 0.984,
+     "now": "Hokkaido island area",
+     "match": "word",
+     "verdict": "held",
+     "flags": []
+    },
+    {
+     "part": "Kanto region",
+     "v2f_iou": 0.981,
+     "iou": 0.974,
+     "now": "Kanto region area",
+     "match": "word",
+     "verdict": "held",
+     "flags": []
+    },
+    {
+     "part": "Chubu region",
+     "v2f_iou": 0.958,
+     "iou": 0.93,
+     "now": "Chubu region area",
+     "match": "word",
+     "verdict": "held",
+     "flags": []
+    },
+    {
+     "part": "Kansai region",
+     "v2f_iou": 0.612,
+     "iou": 0.804,
+     "now": "Kansai region area",
+     "match": "word",
+     "verdict": "improved",
+     "flags": []
+    },
+    {
+     "part": "Chugoku region",
+     "v2f_iou": 0.971,
+     "iou": 0.965,
+     "now": "Chugoku region area",
+     "match": "word",
+     "verdict": "held",
+     "flags": []
+    },
+    {
+     "part": "Shikoku region",
+     "v2f_iou": 0.982,
+     "iou": 0.983,
+     "now": "Shikoku island area",
+     "match": "word",
+     "verdict": "held",
+     "flags": []
+    },
+    {
+     "part": "Kyushu region",
+     "v2f_iou": 0.986,
+     "iou": 0.985,
+     "now": "Kyushu island area",
+     "match": "word",
+     "verdict": "held",
+     "flags": []
+    }
+   ]
+  }
+ },
+ {
+  "figure": "private",
+  "status": "done",
+  "note": "a private test figure, not distributed",
+  "grade_band": "6_8",
+  "listed": 12,
+  "areas": 10,
+  "lines": 2,
+  "groups": 0,
+  "unlocated": 0,
+  "touchable_areas": 8,
+  "needs_you": 2,
+  "merges": 1,
+  "regions_json_touchable": 0,
+  "rules_report": 1,
+  "live_calls": 13
+ },
+ {
+  "figure": "brain_lobes",
+  "status": "done",
+  "grade_band": "6_8",
+  "subject": "brain",
+  "listed": 6,
+  "areas": [
+   "frontal lobe",
+   "parietal lobe",
+   "temporal lobe",
+   "occipital lobe",
+   "olfactory bulb",
+   "cerebellum and brainstem"
+  ],
+  "groups": [],
+  "lines": [],
+  "unlocated": [],
+  "spark_shared": [],
+  "touchable_areas": [
+   "frontal lobe",
+   "parietal lobe",
+   "temporal lobe",
+   "occipital lobe",
+   "cerebellum and brainstem"
+  ],
+  "needs_you": [
+   {
+    "part": "olfactory bulb",
+    "reason": "no_points",
+    "detail": "every point was dropped by the guard"
+   }
+  ],
+  "nested": {},
+  "merges": [],
+  "silhouette": {
+   "phrase": "brain",
+   "instances": 1,
+   "px": 1035244
+  },
+  "regions_json": {
+   "touchable": 0,
+   "lines": [],
+   "merge_proposals": 0,
+   "subject_drawn": true,
+   "needs_teacher": 1
+  },
+  "contour_pieces": {
+   "pieces": 1
+  },
+  "rules_report": 0,
+  "pairs": [],
+  "boundaries": [],
+  "live_calls": 8
+ }
+]

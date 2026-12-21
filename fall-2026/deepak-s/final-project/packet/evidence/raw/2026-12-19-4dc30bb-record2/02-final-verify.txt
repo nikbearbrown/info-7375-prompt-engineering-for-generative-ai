@@ -1,0 +1,43 @@
+start 14:43:30
+python3 scripts/final_verify.py
+[final-verify] make check ...
+[final-verify] make check: pass (267 s)
+[final-verify] make eval ...
+[final-verify] make eval: pass (120 s)
+[final-verify] make heldout ...
+[final-verify] make heldout: pass (15 s)
+[final-verify] plan_e2e ...
+[final-verify] plan_e2e: pass (49 s)
+[final-verify] fix_e2e ...
+[final-verify] fix_e2e: pass (47 s)
+[final-verify] ask_e2e ...
+[final-verify] ask_e2e: pass (42 s)
+[final-verify] explore_e2e ...
+[final-verify] explore_e2e: pass (144 s)
+[final-verify] course packet validator ...
+[final-verify] course packet validator: FAIL (0 s)
+[final-verify] draft guard ...
+[final-verify] draft guard: FAIL (0 s)
+[final-verify] link checker ...
+[final-verify] link checker: FAIL (0 s)
+
+make final-verify on 2026-12-19, commit 4dc30bb.
+
+| Step | Result | Seconds | Log |
+|---|---|---|---|
+| make check | pass | 267 | packet/evidence/raw/2026-12-19-4dc30bb-final-verify-make-check.txt |
+| make eval | pass | 120 | packet/evidence/raw/2026-12-19-4dc30bb-final-verify-make-eval.txt |
+| make heldout | pass | 15 | packet/evidence/raw/2026-12-19-4dc30bb-final-verify-make-heldout.txt |
+| plan_e2e | pass | 49 | packet/evidence/raw/2026-12-19-4dc30bb-final-verify-plan_e2e.txt |
+| fix_e2e | pass | 47 | packet/evidence/raw/2026-12-19-4dc30bb-final-verify-fix_e2e.txt |
+| ask_e2e | pass | 42 | packet/evidence/raw/2026-12-19-4dc30bb-final-verify-ask_e2e.txt |
+| explore_e2e | pass | 144 | packet/evidence/raw/2026-12-19-4dc30bb-final-verify-explore_e2e.txt |
+| course packet validator | FAIL | 0 | packet/evidence/raw/2026-12-19-4dc30bb-final-verify-packet-validator.txt |
+| draft guard | FAIL | 0 | packet/evidence/raw/2026-12-19-4dc30bb-final-verify-packet-drafts.txt |
+| link checker | FAIL | 0 | packet/evidence/raw/2026-12-19-4dc30bb-final-verify-links.txt |
+
+Failed: course packet validator, draft guard, link checker.
+make: *** [final-verify] Error 1
+make final-verify  448.04s user 35.64s system 70% cpu 11:24.37 total
+final-verify exit 2
+end 14:54:54

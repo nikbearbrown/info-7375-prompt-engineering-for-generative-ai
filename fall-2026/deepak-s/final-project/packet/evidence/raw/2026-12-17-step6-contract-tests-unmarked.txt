@@ -1,0 +1,153 @@
+Raw output; local home path replaced with ~ on 2026-12-17.
+Step 6 contract tests (24 cases: the 9 contract tests in tests/test_allowlist.py with every xfail mark taken off, plus the 15 tests held for the implementation commit), run on the code at a0fc964, Dec 17, 2026.
+Command: uv run pytest tests/test_allowlist_unmarked_tmp.py -p no:cacheprovider -rf --tb=line (a temporary copy, deleted after the run)
+
+FFFFFFFFF...............                                                 [100%]
+=================================== FAILURES ===================================
+E   ImportError: cannot import name 'permissions' from 'app.meta' (~/Downloads/talking-tactile/services/api/app/meta/__init__.py)
+~/Downloads/talking-tactile/services/api/tests/test_allowlist_unmarked_tmp.py:95: ImportError: cannot import name 'permissions' from 'app.meta' (~/Downloads/talking-tactile/services/api/app/meta/__init__.py)
+E   AssertionError: BudgetExceededError('A muse-spark-1.3 call of up to $0.0043 would pass the $150 budget: $0.0000 is left (spent $150.0000, $0.0000 held by calls in flight).')
+    assert 'BudgetExceededError' == 'PermissionRefusedError'
+      
+      - PermissionRefusedError
+      + BudgetExceededError
+~/Downloads/talking-tactile/services/api/tests/test_allowlist_unmarked_tmp.py:128: AssertionError: BudgetExceededError('A muse-spark-1.3 call of up to $0.0043 would pass the $150 budget: $0.0000 is left (spent $150.0000, $0.0000 held by calls in flight).')
+E   AssertionError: ValueError('this model has no output_per_mtok price')
+    assert 'ValueError' == 'PermissionRefusedError'
+      
+      - PermissionRefusedError
+      + ValueError
+~/Downloads/talking-tactile/services/api/tests/test_allowlist_unmarked_tmp.py:128: AssertionError: ValueError('this model has no output_per_mtok price')
+E   AssertionError: ValueError('this model has no per_image price')
+    assert 'ValueError' == 'PermissionRefusedError'
+      
+      - PermissionRefusedError
+      + ValueError
+~/Downloads/talking-tactile/services/api/tests/test_allowlist_unmarked_tmp.py:128: AssertionError: ValueError('this model has no per_image price')
+E   AssertionError: KeyError('no price for model muse-spark-1.3-contributor in config')
+    assert 'KeyError' == 'PermissionRefusedError'
+      
+      - PermissionRefusedError
+      + KeyError
+~/Downloads/talking-tactile/services/api/tests/test_allowlist_unmarked_tmp.py:128: AssertionError: KeyError('no price for model muse-spark-1.3-contributor in config')
+E   Failed: DID NOT RAISE Exception
+------------------------------ Captured log call -------------------------------
+INFO     httpx:_client.py:1740 HTTP Request: POST https://api.meta.ai/v1/responses "HTTP/1.1 200 OK"
+~/Downloads/talking-tactile/services/api/tests/test_allowlist_unmarked_tmp.py:143: Failed: DID NOT RAISE Exception
+E   AssertionError: LiveCallError('HTTP 599: no recording for POST /v1/responses')
+    assert 'LiveCallError' == 'PermissionRefusedError'
+      
+      - PermissionRefusedError
+      + LiveCallError
+------------------------------ Captured log call -------------------------------
+INFO     httpx:_client.py:1740 HTTP Request: POST https://api.meta.ai/v1/responses "HTTP/1.1 599 "
+~/Downloads/talking-tactile/services/api/tests/test_allowlist_unmarked_tmp.py:163: AssertionError: LiveCallError('HTTP 599: no recording for POST /v1/responses')
+E   AssertionError: the unlisted call was sent
+    assert 'stranger' in (('the unlisted call was sent'))
+     +  where 'the unlisted call was sent' = JobRecord(id='704bde73b0a74485affe8c415edaf1af', figure_id='913ba16a635188097dbb235741e05e376d23cca17bdb1789aec79a1497...n', ms=119.39258400525432, cost_usd=0.0)], pipeline='175d495c69541044ec55a9fbb9013ef6a22ca9cd68ece27cbe803bb1e8ca814e').error_message
+------------------------------ Captured log call -------------------------------
+INFO     app.pipeline.runner:runner.py:582 job 704bde73 s0 ran in 119 ms, $0.0000
+INFO     httpx:_client.py:1740 HTTP Request: POST https://api.meta.ai/v1/chat/completions "HTTP/1.1 200 OK"
+ERROR    app.pipeline.runner:runner.py:316 job 704bde73b0a74485affe8c415edaf1af failed at s1
+Traceback (most recent call last):
+  File "~/Downloads/talking-tactile/services/api/app/pipeline/runner.py", line 302, in run
+    await self._step(walk, stage, job, edits, client)
+  File "~/Downloads/talking-tactile/services/api/app/pipeline/runner.py", line 356, in _step
+    value = await self._make(walk, stage, job, edits, client)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/Downloads/talking-tactile/services/api/app/pipeline/runner.py", line 379, in _make
+    return await s1_understand.understand(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/Downloads/talking-tactile/services/api/app/pipeline/s1_understand.py", line 57, in understand
+    u = await client.understand(ing.image, ing.figure_id, prompt, locate, sheet)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/Downloads/talking-tactile/services/api/tests/test_allowlist_unmarked_tmp.py", line 186, in understand
+    raise AssertionError("the unlisted call was sent")
+AssertionError: the unlisted call was sent
+~/Downloads/talking-tactile/services/api/tests/test_allowlist_unmarked_tmp.py:197: AssertionError: the unlisted call was sent
+E   assert 1 == 0
+     +  where 1 = <tests.test_budget_stop.Counting object at 0x114212ad0>.sent
+----------------------------- Captured stderr call -----------------------------
+{"ts": "2026-12-17T23:31:07.808007+00:00", "level": "info", "logger": "app.middleware", "msg": "POST /api/ask 0 in 4 ms", "request_id": "8b7dbc4cf9584074a781c8796986b512", "ms": 4.2, "method": "POST", "path": "/api/ask", "status": 0}
+{"ts": "2026-12-17T23:31:07.808090+00:00", "level": "error", "logger": "app.errors", "msg": "unhandled error", "exc": "Traceback (most recent call last):\n  File \"~/Downloads/talking-tactile/services/api/.venv/lib/python3.11/site-packages/starlette/middleware/errors.py\", line 164, in __call__\n    await self.app(scope, receive, _send)\n  File \"~/Downloads/talking-tactile/services/api/.venv/lib/python3.11/site-packages/fastapi/telemetry/_asgi.py\", line 151, in __call__\n    await self.app(scope, receive, send)\n  File \"~/Downloads/talking-tactile/services/api/app/middleware.py\", line 49, in __call__\n    await self.app(scope, receive, send_with_id)\n  File \"~/Downloads/talking-tactile/services/api/.venv/lib/python3.11/site-packages/starlette/middleware/cors.py\", line 91, in __call__\n    await self.simple_response(scope, receive, send, request_headers=headers)\n  File \"~/Downloads/talking-tactile/services/api/.venv/lib/python3.11/site-packages/starlette/middleware/cors.py\", line 149, in simple_response\n    await self.app(scope, receive, send)\n  File \"~/Downloads/talking-tactile/services/api/app/middleware.py\", line 126, in __call__\n    await self.app(scope, receive, send)\n  File \"~/Downloads/talking-tactile/services/api/app/middleware.py\", line 104, in __call__\n    await self.app(scope, receive, send)\n  File \"~/Downloads/talking-tactile/services/api/app/middleware.py\", line 187, in __call__\n    await self.app(scope, receive, send)\n  File \"~/Downloads/talking-tactile/services/api/.venv/lib/python3.11/site-packages/starlette/middleware/exceptions.py\", line 63, in __call__\n    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)\n  File \"~/Downloads/talking-tactile/services/api/.venv/lib/python3.11/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app\n    raise exc\n  File \"~/Downloads/talking-tactile/services/api/.venv/lib/python3.11/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app\n    await app(scope, receive, sender)\n  File \"~/Downloads/talking-tactile/services/api/.venv/lib/python3.11/site-packages/fastapi/middleware/asyncexitstack.py\", line 18, in __call__\n    await self.app(scope, receive, send)\n  File \"~/Downloads/talking-tactile/services/api/.venv/lib/python3.11/site-packages/starlette/routing.py\", line 683, in __call__\n    await self.middleware_stack(scope, receive, send)\n  File \"~/Downloads/talking-tactile/services/api/.venv/lib/python3.11/site-packages/fastapi/routing.py\", line 2811, in app\n    await route.handle(scope, receive, send)\n  File \"~/Downloads/talking-tactile/services/api/.venv/lib/python3.11/site-packages/fastapi/routing.py\", line 1839, in handle\n    await self.original_router.handle(scope, receive, send)\n  File \"~/Downloads/talking-tactile/services/api/.venv/lib/python3.11/site-packages/fastapi/routing.py\", line 2894, in handle\n    await included_router._handle_selected(scope, receive, send)\n  File \"~/Downloads/talking-tactile/services/api/.venv/lib/python3.11/site-packages/fastapi/routing.py\", line 1865, in _handle_selected\n    await original_route.handle(scope, receive, send)\n  File \"~/Downloads/talking-tactile/services/api/.venv/lib/python3.11/site-packages/fastapi/routing.py\", line 1328, in handle\n    await effective_context.app(scope, receive, send)\n  File \"~/Downloads/talking-tactile/services/api/.venv/lib/python3.11/site-packages/fastapi/routing.py\", line 166, in app\n    await wrap_app_handling_exceptions(app, request)(scope, receive, send)\n  File \"~/Downloads/talking-tactile/services/api/.venv/lib/python3.11/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app\n    raise exc\n  File \"~/Downloads/talking-tactile/services/api/.venv/lib/python3.11/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app\n    await app(scope, receive, sender)\n  File \"~/Downloads/talking-tactile/services/api/.venv/lib/python3.11/site-packages/fastapi/routing.py\", line 152, in app\n    response = await f(request)\n               ^^^^^^^^^^^^^^^^\n  File \"~/Downloads/talking-tactile/services/api/.venv/lib/python3.11/site-packages/fastapi/routing.py\", line 745, in app\n    raw_response = await run_endpoint_function(\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/Downloads/talking-tactile/services/api/.venv/lib/python3.11/site-packages/fastapi/routing.py\", line 372, in run_endpoint_function\n    return await dependant.call(**values)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/Downloads/talking-tactile/services/api/app/routes/ask.py\", line 100, in ask\n    answer = await asyncio.wait_for(service.asker().ask(req, audio), asking.DEADLINE_S)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.11/3.11.14_3/Frameworks/Python.framework/Versions/3.11/lib/python3.11/asyncio/tasks.py\", line 489, in wait_for\n    return fut.result()\n           ^^^^^^^^^^^^\n  File \"~/Downloads/talking-tactile/services/api/app/ask.py\", line 370, in ask\n    raw = await client.answer(req.figure_id, image, self.system, user, schema, question)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~/Downloads/talking-tactile/services/api/tests/test_allowlist_unmarked_tmp.py\", line 220, in answer\n    raise AssertionError(\"the unlisted call was sent\")\nAssertionError: the unlisted call was sent"}
+------------------------------ Captured log call -------------------------------
+INFO     httpx:_client.py:1740 HTTP Request: POST https://api.meta.ai/v1/responses "HTTP/1.1 200 OK"
+INFO     app.middleware:middleware.py:52 POST /api/ask 0 in 4 ms
+ERROR    app.errors:errors.py:73 unhandled error
+Traceback (most recent call last):
+  File "~/Downloads/talking-tactile/services/api/.venv/lib/python3.11/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "~/Downloads/talking-tactile/services/api/.venv/lib/python3.11/site-packages/fastapi/telemetry/_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "~/Downloads/talking-tactile/services/api/app/middleware.py", line 49, in __call__
+    await self.app(scope, receive, send_with_id)
+  File "~/Downloads/talking-tactile/services/api/.venv/lib/python3.11/site-packages/starlette/middleware/cors.py", line 91, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "~/Downloads/talking-tactile/services/api/.venv/lib/python3.11/site-packages/starlette/middleware/cors.py", line 149, in simple_response
+    await self.app(scope, receive, send)
+  File "~/Downloads/talking-tactile/services/api/app/middleware.py", line 126, in __call__
+    await self.app(scope, receive, send)
+  File "~/Downloads/talking-tactile/services/api/app/middleware.py", line 104, in __call__
+    await self.app(scope, receive, send)
+  File "~/Downloads/talking-tactile/services/api/app/middleware.py", line 187, in __call__
+    await self.app(scope, receive, send)
+  File "~/Downloads/talking-tactile/services/api/.venv/lib/python3.11/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "~/Downloads/talking-tactile/services/api/.venv/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "~/Downloads/talking-tactile/services/api/.venv/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "~/Downloads/talking-tactile/services/api/.venv/lib/python3.11/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "~/Downloads/talking-tactile/services/api/.venv/lib/python3.11/site-packages/starlette/routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "~/Downloads/talking-tactile/services/api/.venv/lib/python3.11/site-packages/fastapi/routing.py", line 2811, in app
+    await route.handle(scope, receive, send)
+  File "~/Downloads/talking-tactile/services/api/.venv/lib/python3.11/site-packages/fastapi/routing.py", line 1839, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "~/Downloads/talking-tactile/services/api/.venv/lib/python3.11/site-packages/fastapi/routing.py", line 2894, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "~/Downloads/talking-tactile/services/api/.venv/lib/python3.11/site-packages/fastapi/routing.py", line 1865, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "~/Downloads/talking-tactile/services/api/.venv/lib/python3.11/site-packages/fastapi/routing.py", line 1328, in handle
+    await effective_context.app(scope, receive, send)
+  File "~/Downloads/talking-tactile/services/api/.venv/lib/python3.11/site-packages/fastapi/routing.py", line 166, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "~/Downloads/talking-tactile/services/api/.venv/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "~/Downloads/talking-tactile/services/api/.venv/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "~/Downloads/talking-tactile/services/api/.venv/lib/python3.11/site-packages/fastapi/routing.py", line 152, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "~/Downloads/talking-tactile/services/api/.venv/lib/python3.11/site-packages/fastapi/routing.py", line 745, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/Downloads/talking-tactile/services/api/.venv/lib/python3.11/site-packages/fastapi/routing.py", line 372, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/Downloads/talking-tactile/services/api/app/routes/ask.py", line 100, in ask
+    answer = await asyncio.wait_for(service.asker().ask(req, audio), asking.DEADLINE_S)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.14_3/Frameworks/Python.framework/Versions/3.11/lib/python3.11/asyncio/tasks.py", line 489, in wait_for
+    return fut.result()
+           ^^^^^^^^^^^^
+  File "~/Downloads/talking-tactile/services/api/app/ask.py", line 370, in ask
+    raw = await client.answer(req.figure_id, image, self.system, user, schema, question)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/Downloads/talking-tactile/services/api/tests/test_allowlist_unmarked_tmp.py", line 220, in answer
+    raise AssertionError("the unlisted call was sent")
+AssertionError: the unlisted call was sent
+INFO     httpx:_client.py:1740 HTTP Request: POST http://t/api/ask "HTTP/1.1 500 Internal Server Error"
+~/Downloads/talking-tactile/services/api/tests/test_allowlist_unmarked_tmp.py:237: assert 1 == 0
+=========================== short test summary info ============================
+FAILED tests/test_allowlist_unmarked_tmp.py::test_the_table_is_the_product_calls_and_the_four_dev_tools
+FAILED tests/test_allowlist_unmarked_tmp.py::test_an_unlisted_call_is_refused_before_anything_else[unknown caller]
+FAILED tests/test_allowlist_unmarked_tmp.py::test_an_unlisted_call_is_refused_before_anything_else[wrong model]
+FAILED tests/test_allowlist_unmarked_tmp.py::test_an_unlisted_call_is_refused_before_anything_else[wrong endpoint]
+FAILED tests/test_allowlist_unmarked_tmp.py::test_an_unlisted_call_is_refused_before_anything_else[contributor id]
+FAILED tests/test_allowlist_unmarked_tmp.py::test_ask_with_sam_is_refused - F...
+FAILED tests/test_allowlist_unmarked_tmp.py::test_a_refused_pair_is_refused_in_mock_replay_too
+FAILED tests/test_allowlist_unmarked_tmp.py::test_a_refused_call_fails_its_job_as_stage_failed_with_the_detail
+FAILED tests/test_allowlist_unmarked_tmp.py::test_a_refused_call_in_a_request_is_a_plain_500
+9 failed, 15 passed in 0.62s

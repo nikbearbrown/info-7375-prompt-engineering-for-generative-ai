@@ -1,0 +1,91 @@
+Run on 2026-12-17 in two scratch copies of the working tree at d3fe926 (git ls-files -co --exclude-standard), each with its own uv sync --frozen and an empty data/ folder.
+Copy 'base': unchanged. Copy 'cap': the change below only. In each copy: make demo-sheets, then make eval. JSON log lines are left out; every other line is as printed.
+
+== The change in copy 'cap' (diff -ru base cap, services/api/app) ==
+diff -ru base/services/api/app/meta/live_client.py cap/services/api/app/meta/live_client.py
+--- base/services/api/app/meta/live_client.py	2026-11-03 02:35:09
++++ cap/services/api/app/meta/live_client.py	2026-12-17 16:38:01
+@@ -246,7 +246,7 @@
+                 t["user"],
+                 png,
+                 ("FigureUnderstanding", LISTING_SCHEMA),
+-            ),
++            ) | {"max_completion_tokens": 25000},
+         )
+         u = Understanding.model_validate(listing)
+         u = u.model_copy(update={"parts": u.parts[: self._rules.max_parts]})
+@@ -259,7 +259,7 @@
+             locate_text(locate, u.parts, sheet),
+             png,
+             ("PartPoints", LOCATE_SCHEMA),
+-        )
++        ) | {"max_completion_tokens": 25000}
+         return merge_located(u, await self._spark("locate", figure_id, body))
+ 
+     async def segment(
+diff -ru base/services/api/app/pipeline/runner.py cap/services/api/app/pipeline/runner.py
+--- base/services/api/app/pipeline/runner.py	2026-11-02 21:02:47
++++ cap/services/api/app/pipeline/runner.py	2026-12-17 16:38:01
+@@ -188,6 +188,7 @@
+                 "locate": self.s1_locate.digest,
+                 "schema": s1_understand.SCHEMA_DIGEST,
+                 "effort": SPARK_EFFORT,
++                "max_completion_tokens": 25000,
+                 "max_parts": meta.max_parts,
+                 # The locate call plans for the reader and the printed size.
+                 "options": options.model_dump(mode="json"),
+
+== base: make demo-sheets (exit status 0) ==
+cd services/api && env -u LIVE MOCK_META=1 uv run python -m app.demo_sheets
+The question eval's sheets, published. With MOCK_META=1 make dev running, open:
+  heart: http://localhost:5173/explore?figure=913ba16a635188097dbb235741e05e376d23cca17bdb1789aec79a1497a67ada&version=1
+  brain_lobes: http://localhost:5173/explore?figure=046e94d4f0b53298900ab96754caeb348dbc624b35841512d4e5b1198a36a699&version=1
+
+== base: make eval (exit status 0) ==
+uv run --project services/api python eval/run.py
+# Eval results
+
+Written by make eval (eval/run.py). Replays only, no live call.
+
+| Suite | File | Status |
+|---|---|---|
+| Part plan and S2 against graded references | `eval/plan/RESULTS.md` | reproduced for every public figure (the private test figure is not here) |
+| Questions: source and citations | `eval/qa/RESULTS.md` | reproduced (apart from timings) |
+| Voice: transcribe and release to first word | `eval/qa/VOICE.md` | live only; not rerun here |
+| Touch accuracy and device latency | `eval/gate-b/` | measured: eval/gate-b/RESULTS.md |
+| Users: blind students or teachers | `none` | not tested yet |
+
+
+== cap: make demo-sheets (exit status 2) ==
+cd services/api && env -u LIVE MOCK_META=1 uv run python -m app.demo_sheets
+Not made: The pipeline stopped: {'id': 'b181cf182f7e4c219ca31e5bec44dd67', 'status': 'failed', 'stage': 's1', 'options': {'page': 'letter', 'grade_band': None}, 'edit_version': 0, 'stages': [{'stage': 's0', 'outcome': 'ran', 'ms': 149.0487499977462, 'cost_usd': 0.0}], 'error': {'code': 'stage_failed', 'message': 'HTTP 599: no recording for POST /v1/chat/completions', 'retryable': True}}
+Not made: The pipeline stopped: {'id': 'e5fc714a144744faae818d1284a31b00', 'status': 'failed', 'stage': 's1', 'options': {'page': 'letter', 'grade_band': '6_8'}, 'edit_version': 0, 'stages': [{'stage': 's0', 'outcome': 'ran', 'ms': 130.1286669986439, 'cost_usd': 0.0}], 'error': {'code': 'stage_failed', 'message': 'HTTP 599: no recording for POST /v1/chat/completions', 'retryable': True}}
+make: *** [demo-sheets] Error 1
+
+== cap: make eval (exit status 2) ==
+uv run --project services/api python eval/run.py
+# Eval results
+
+Written by make eval (eval/run.py). Replays only, no live call.
+
+| Suite | File | Status |
+|---|---|---|
+| Part plan and S2 against graded references | `eval/plan/RESULTS.md` | CHANGED: a public figure's section differs |
+| Questions: source and citations | `eval/qa/RESULTS.md` | did not run: No published version of heart is the question eval's sheet. Run make demo-sheets. |
+| Voice: transcribe and release to first word | `eval/qa/VOICE.md` | live only; not rerun here |
+| Touch accuracy and device latency | `eval/gate-b/` | measured: eval/gate-b/RESULTS.md |
+| Users: blind students or teachers | `none` | not tested yet |
+
+make: *** [eval] Error 1
+
+== cap: app.meta.plan_eval run directly (eval/run.py puts the committed file back), section headings and failures of eval/plan/RESULTS.md ==
+## heart
+Run failed: HTTP 599: no recording for POST /v1/chat/completions
+## flower
+Run failed: HTTP 599: no recording for POST /v1/chat/completions
+## japan_regions
+Run failed: HTTP 599: no recording for POST /v1/chat/completions
+## brain_lobes
+Run failed: HTTP 599: no recording for POST /v1/chat/completions
+## First-mask pairs, for NEST_INSIDE
+## Drawn boundaries, for EDGE_STEP and FILL_DELTA

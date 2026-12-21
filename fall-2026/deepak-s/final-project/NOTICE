@@ -1,0 +1,33 @@
+Talking Tactile
+Copyright 2026 the Talking Tactile authors (https://github.com/DeepakKTS/talking-tactile)
+
+The project's code is licensed under the Apache License, Version 2.0 (LICENSE).
+
+Figures and the files made from them keep their own licenses, not the Apache License.
+ATTRIBUTION.md lists each one with its author, source, license and credit line:
+- fixtures/heart.png and everything derived from it: CC BY-SA 3.0 (share-alike).
+- fixtures/eval/japan_regions.png and everything derived from it: CC BY-SA 4.0
+  (share-alike).
+- fixtures/eval/brain_lobes.png and everything derived from it: CC BY 3.0.
+- fixtures/eval/flower.png and everything derived from it: public domain.
+- fixtures/control/banana.png: CC BY-SA 3.0.
+
+Third-party software:
+- MediaPipe Hand Landmarker model (apps/web/public/models/hand_landmarker.task) and
+  @mediapipe/tasks-vision: Apache License 2.0, Copyright The MediaPipe Authors. Their
+  license text is in apps/web/public/models/LICENSE and apps/web/public/licenses/.
+- meta-sam-parser 0.1.0 is under Meta's SAM License (not an open-source license; source and
+  license at https://github.com/meta-models/meta-sam). It is a dependency installed from PyPI
+  (services/api/pyproject.toml) and is not distributed here. Its terms bind whoever installs
+  it, including trade controls and no reverse engineering. Anyone who redistributes it, for
+  example in a built image or a virtual environment, must include its license.
+- fixtures/audio/*.wav are synthetic speech from the macOS `say` voice. Apple's terms for its
+  system voices apply to them, not the Apache License (ATTRIBUTION.md).
+- The landing page's background art, site/assets/hero.jpg and the effect in
+  site/assets/field.js: "Vignette Bloom" by Serafim (21st.dev/@serafimcloud), MIT License,
+  Copyright (c) Serafim (21st.dev/@serafimcloud). The license text is in
+  site/licenses/vignette-bloom-MIT.txt.
+- liblouis, for braille, is installed on the system (brew or apt) and is not distributed
+  here.
+- Other Python and npm dependencies are installed from their registries through the lock
+  files and are not distributed here; each keeps its own license.

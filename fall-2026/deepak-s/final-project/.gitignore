@@ -1,0 +1,35 @@
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+.venv/
+node_modules/
+__pycache__/
+data/
+.DS_Store
+spikes/out/
+.worktrees/
+dist/
+*.tsbuildinfo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+eval/RESULTS.md
+eval/**/*.mp4
+eval/**/*.mov
+eval/**/*.webm
+eval/s2-bakeoff/*/img/
+
+# Figures that are not openly licensed, and their live recordings: kept local
+fixtures/recorded/private_*
+fixtures/private/
+# The iPhone's HTTPS certificate and key (npm run cert:phone)
+apps/web/.certs/
+
+# Video files never go to GitHub (INFO 7375 final project decision, Dec 17, 2026)
+*.mp4
+*.mov
+*.m4v

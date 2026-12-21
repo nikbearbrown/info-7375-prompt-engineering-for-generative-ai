@@ -1,0 +1,279 @@
+Step 4 (gate binding + option A), final uncommitted working tree of branch final/info7375, Dec 17, 2026.
+Evidence class: fixture or mock output (headless Chrome on the mock API). No live call.
+$ uv run apps/web/e2e/explore_e2e.py
+
+{
+ "author": {
+  "not_checked_at_start": 8,
+  "images_loaded": [
+   [
+    "The figure as uploaded",
+    true
+   ],
+   [
+    "Preview of the tactile sheet",
+    true
+   ]
+  ],
+  "not_checked_after_edits": 7,
+  "rules": true,
+  "warnings_at_confirm": [],
+  "explore_link": "/explore?figure=30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274&version=1",
+  "print_pdf_is_pdf": true
+ },
+ "figure_id": "30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274",
+ "regions": 8,
+ "script": {
+  "no_selection": {
+   "main": "none",
+   "mainWebkit": "none",
+   "body": "none",
+   "field": "text",
+   "selectstartOnText": true,
+   "selectstartInField": false,
+   "menuOnText": true,
+   "menuInField": false,
+   "dragSelected": "",
+   "fieldValue": "what is here"
+  },
+  "online_touches_ok": 24,
+  "keys_w_m_period": [
+   "Left lobe",
+   "Right lobe is to the right. Stem is below.",
+   "Right lobe is to the right. Stem is below."
+  ],
+  "offline": true,
+  "offline_touches_ok": 8,
+  "guidance_sentence": "Stem. Left, 12 centimeters.",
+  "guidance_beeps_far": 3,
+  "guidance_beeps_near": 27,
+  "arrival": [
+   "chime",
+   "Stem"
+  ],
+  "offline_answer": [
+   "Questions need the network. Labels still work."
+  ],
+  "ask_max_length": "500",
+  "escape_to_stop_ms": 0.1,
+  "covered_camera": [
+   "The camera cannot see the sheet.",
+   "The camera can see the sheet again."
+  ],
+  "covered_to_said_ms": 1806,
+  "mirror_live_app": "off",
+  "app_voice": {
+   "utterances": 43,
+   "voices": [
+    "Samantha"
+   ]
+  },
+  "mirror_live_screen_reader": "polite",
+  "app_voice_calls_in_screen_reader_mode": 0,
+  "mirror_last_lines": [
+   "Not on a part.",
+   "Left lobe is above."
+  ],
+  "metrics": {
+   "captureToLandmarksMs": {
+    "count": 500,
+    "p50": 0,
+    "p95": 0
+   },
+   "frameToEarconMs": {
+    "count": 34,
+    "p50": 0.19999999925494194,
+    "p95": 0.5
+   },
+   "enterToEarconMs": {
+    "count": 34,
+    "p50": 139.69999999925494,
+    "p95": 141.5
+   },
+   "touchToEarconMs": {
+    "count": 34,
+    "p50": 139.69999999925494,
+    "p95": 141.5
+   },
+   "dwellToLabelMs": {
+    "count": 33,
+    "p50": 0.3999999985098839,
+    "p95": 0.6999999992549419
+   },
+   "frameToBoundaryMs": {
+    "count": 0,
+    "p50": NaN,
+    "p95": NaN
+   },
+   "askReleaseToSayMs": {
+    "count": 0,
+    "p50": NaN,
+    "p95": NaN
+   },
+   "askReleaseToSpeechMs": {
+    "count": 0,
+    "p50": NaN,
+    "p95": NaN
+   },
+   "askTranscribeMs": {
+    "count": 0,
+    "p50": NaN,
+    "p95": NaN
+   },
+   "askSparkMs": {
+    "count": 0,
+    "p50": NaN,
+    "p95": NaN
+   },
+   "askNetworkMs": {
+    "count": 0,
+    "p50": NaN,
+    "p95": NaN
+   },
+   "askEncodeMs": {
+    "count": 0,
+    "p50": NaN,
+    "p95": NaN
+   },
+   "askLocalMs": {
+    "count": 0,
+    "p50": NaN,
+    "p95": NaN
+   }
+  }
+ },
+ "offline_from_load": {
+  "regions_json": [
+   "api/figures/30c06aa72074bc9ccb13cbdf09fe6f3e14e6dc12a1c3027f73e75dcbb815e274/published/latest/regions.json"
+  ],
+  "offline": true,
+  "touches_ok": 8,
+  "guidance_sentence": "Stem. Left, 12 centimeters.",
+  "guidance_beeps_far": 3,
+  "guidance_beeps_near": 27,
+  "arrival": [
+   "chime",
+   "Stem"
+  ],
+  "answer": [
+   "Questions need the network. Labels still work."
+  ],
+  "requests_after_offline": [],
+  "utterances_local": true
+ },
+ "no_local_voice": {
+  "voices_listed": 0,
+  "notice_visible": true,
+  "mirror_live": "polite",
+  "mirror_has_label": true,
+  "speak_calls": 0
+ },
+ "failed_loads": {
+  "with_saved_copy": {
+   "failed": 1,
+   "said": "Opened the saved copy; the network is down.",
+   "alert": false
+  },
+  "no_saved_copy": {
+   "failed": 1,
+   "said": "The sheet could not be loaded. Check the network.",
+   "alert": true
+  }
+ },
+ "camera_denied": {
+  "said": [
+   "The camera did not start. Allow the camera and press Start again."
+  ],
+  "start_focused": true
+ },
+ "touch_wording": {
+  "touch_only": true,
+  "said": [
+   "Synthetic test figure. A test figure with eight parts. One part sits inside another. 2 parts are not touchable yet: right side chamber and cross vessel. Touch the sheet to hear a part, or hold the screen to ask."
+  ],
+  "keys_line": false
+ },
+ "device_check": {
+  "order": [
+   "wakeLock",
+   "camera",
+   "microphone"
+  ],
+  "hands": {
+   "name": "Hand tracker",
+   "state": "ok",
+   "detail": "20.0 frames a second, delegate GPU, 12 ms a frame, first result 0.2 s after the first frame."
+  },
+  "rows": [
+   "Secure page: ok",
+   "Camera: warn",
+   "Camera choice: ok",
+   "Zoom and focus: ok",
+   "Camera reports: ok",
+   "Hand tracker: ok",
+   "Local voice: ok",
+   "Screen Wake Lock: ok",
+   "Microphone: ok"
+  ],
+  "camera_rows": {
+   "Camera choice": "fake_device_0, chosen by facingMode environment (no Back Camera listed); 1280 x 720 at 20 fps.",
+   "Zoom and focus": "no zoom control. focus modes manual, continuous, now manual. fixed: focusMode manual."
+  }
+ },
+ "camera": {
+  "backend": "mediapipe GPU",
+  "pump": {
+   "offered": 98,
+   "sent": 95,
+   "dropped": 3,
+   "failed": 0
+  },
+  "captureToLandmarksMs": {
+   "count": 95,
+   "p50": 15.200000000745149,
+   "p95": 20.70000000223513
+  },
+  "delegate": "GPU",
+  "timeToFirstResultMs": 169.19999999925494,
+  "fps": 20.089663339533292,
+  "order": [
+   "wakeLock",
+   "camera"
+  ],
+  "refused_requests": [],
+  "camera_choice": {
+   "how": "facingMode environment (no Back Camera listed)",
+   "label": "fake_device_0"
+  },
+  "camera_changed_said": [
+   "The camera changed. Press Set corners, or R, to set them again."
+  ],
+  "hold_to_ask": {
+   "listen_start": true,
+   "listen_end": true,
+   "transcribe_posts": 1,
+   "said": [
+    "Questions are not working right now. Labels still work."
+   ],
+   "csp_console": []
+  }
+ },
+ "explore_requests": [
+  "document /explore (127.0.0.1)",
+  "fetch /api/figures/<id>/published/latest/regions.json (127.0.0.1)",
+  "fetch /api/transcribe (127.0.0.1)",
+  "fetch /assets/vision_wasm_module_internal-3CmJfNd5.wasm (127.0.0.1)",
+  "fetch /models/hand_landmarker.task (127.0.0.1)",
+  "font /fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2 (127.0.0.1)",
+  "font /fonts/literata-latin-opsz-normal.woff2 (127.0.0.1)",
+  "image /brand/logo-mark.svg (127.0.0.1)",
+  "script /assets/hand.worker-CmUAssKS.js (127.0.0.1)",
+  "script /assets/index-BAmKylGS.js (127.0.0.1)",
+  "script /assets/vision_wasm_module_internal-DpeA7n9s.js (127.0.0.1)",
+  "stylesheet /assets/index-DkD4mhRV.css (127.0.0.1)"
+ ],
+ "page_errors": [],
+ "silent_failures": []
+}
+PASS
+exit status: 0

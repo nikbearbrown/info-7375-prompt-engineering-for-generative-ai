@@ -1,0 +1,9 @@
+14:56:47 opened http://localhost:5173/author
+14:56:47 chose fixtures/heart.png
+14:56:47 pressed "Make a tactile sheet"
+14:56:47 "Ready for review." after 0.2 s
+14:56:47 "Needs you" on page: True; septum: True; aortic arch: True
+14:57:17 FAILED: TimeoutError: Locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for get_by_role("button", name="Mark all parts checked")
+

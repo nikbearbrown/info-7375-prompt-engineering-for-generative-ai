@@ -1,0 +1,15 @@
+Raw output; local home path replaced with ~ on 2026-12-18.
+{"id": "H-S0-1", "pass": true, "expected": {"status": 415, "code": "unsupported_type", "message": "Upload a PNG, JPEG or PDF file."}, "actual": {"status": 415, "code": "unsupported_type", "message": "Upload a PNG, JPEG or PDF file.", "bytes": 9904268}}
+{"id": "H-S0-2", "pass": true, "expected": {"status": 415, "code": "unsupported_type", "message": null}, "actual": {"status": 415, "code": "unsupported_type", "message": "Upload a PNG, JPEG or PDF file.", "bytes": 173779}}
+{"id": "H-S0-3", "pass": true, "expected": {"status": 413, "code": "too_large", "message": "The file is over 10 MB."}, "actual": {"status": 413, "code": "too_large", "message": "The file is over 10 MB.", "bytes": 10485761}}
+{"id": "H-S0-4", "pass": true, "expected": {"status": 422, "code": "blank", "message": null}, "actual": {"status": 422, "code": "blank", "message": "The image is one color, with no figure on it.", "bytes": 5150}}
+{"id": "H-S0-5", "pass": true, "expected": {"status": 422, "code": "blurry", "message": null}, "actual": {"status": 422, "code": "blurry", "message": "The image is too blurry to find the parts. Use a sharper scan or photo.", "bytes": 929258}}
+{"id": "H-S0-6", "pass": true, "expected": {"status": 422, "code": "too_thin", "message": null}, "actual": {"status": 422, "code": "too_thin", "message": "The image is too long and thin for a sheet. Crop it closer to the figure.", "bytes": 1575}}
+{"id": "H-S0-7", "pass": true, "expected": {"status": 422, "code": "bad_page", "message": "An image has one page. Leave the page number at 1."}, "actual": {"status": 422, "code": "bad_page", "message": "An image has one page. Leave the page number at 1.", "bytes": 378822}}
+{"id": "H-S0-8", "pass": true, "expected": {"status": 422, "code": "bad_page", "message": "The PDF has 2 pages. Pick one of them."}, "actual": {"status": 422, "code": "bad_page", "message": "The PDF has 2 pages. Pick one of them.", "bytes": 519109}}
+{"id": "H-S0-9", "pass": true, "expected": {"status": 422, "code": "unreadable", "message": "The image file could not be read."}, "actual": {"status": 422, "code": "unreadable", "message": "The image file could not be read.", "bytes": 4096}}
+{"id": "H-S0-10", "pass": true, "expected": {"status": 422, "code": "unreadable", "message": "The image file could not be read."}, "actual": {"status": 422, "code": "unreadable", "message": "The image file could not be read.", "bytes": 10485760}}
+{"id": "H-S0-11", "pass": true, "expected": {"status": 202, "code": null, "message": null}, "actual": {"status": 202, "code": null, "message": null, "bytes": 1200}}
+{"id": "H-S0-13", "pass": true, "expected": {"status": 422, "code": "blank", "message": null}, "actual": {"status": 422, "code": "blank", "message": "The image is one color, with no figure on it.", "bytes": 5153}}
+{"id": "H-S0-12", "pass": true, "expected": "returned without an error", "actual": "returned without an error", "note": "min_sharpness 0.15"}
+{"summary": {"cases": 13, "passed": 13, "failed": 0, "outbound attempts": 0}}

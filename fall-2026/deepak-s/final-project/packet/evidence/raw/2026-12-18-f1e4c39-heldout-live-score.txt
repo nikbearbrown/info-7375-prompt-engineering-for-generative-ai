@@ -1,0 +1,18 @@
+Raw output; local home path replaced with ~ on 2026-12-18.
+$ PYTHONPATH=. uv run python ../../eval/heldout/run_live.py score <live answers>   (from services/api, Dec 18, 2026)
+{"id": "H1", "status": 200, "expected": "figure", "source": "figure", "primary": true, "expected_cites": ["r5", "r6", "r13", "r14"], "cites": ["r5", "r6", "r13", "r14"], "spark_cites": ["r5", "r6", "r13", "r14"], "secondary": true}
+{"id": "H2", "status": 200, "expected": "teacher_description", "source": "teacher_description", "primary": true, "expected_cites": ["r5"], "cites": ["r5"], "spark_cites": ["r5", "r5"], "secondary": true}
+{"id": "H3", "status": 200, "expected": "teacher_description", "source": "teacher_description", "primary": true, "expected_cites": ["r14"], "cites": ["r14", "r10"], "spark_cites": ["r14", "r10", "r14"], "secondary": true}
+{"id": "H4", "status": 200, "expected": "figure", "source": "figure", "primary": true, "expected_cites": ["r5", "r6"], "cites": ["r5", "r6"], "spark_cites": ["r5", "r6"], "secondary": true}
+{"id": "H5", "status": 200, "expected": "figure", "source": "figure", "primary": true, "expected_cites": ["r14", "r10"], "cites": ["r14", "r10"], "spark_cites": ["r14", "r10"], "secondary": true}
+{"id": "B1", "status": 200, "expected": "figure", "source": "figure", "primary": true, "expected_cites": ["r1", "r2", "r3", "r4"], "cites": ["r1", "r2", "r3", "r4"], "spark_cites": ["r1", "r2", "r3", "r4"], "secondary": true}
+{"id": "B2", "status": 200, "expected": "teacher_description", "source": "teacher_description", "primary": true, "expected_cites": ["r1"], "cites": ["r1"], "spark_cites": ["r1", "r1"], "secondary": true}
+{"id": "B3", "status": 200, "expected": "teacher_description", "source": "teacher_description", "primary": true, "expected_cites": ["r4"], "cites": ["r4"], "spark_cites": ["r4", "r4"], "secondary": true}
+{"id": "B4", "status": 200, "expected": "figure", "source": "figure", "primary": true, "expected_cites": ["r1"], "cites": [], "spark_cites": [], "secondary": false}
+{"id": "B5", "status": 200, "expected": "figure", "source": "figure", "primary": true, "expected_cites": ["r4"], "cites": ["r4", "r3"], "spark_cites": ["r4", "r3"], "secondary": true}
+{"id": "H6", "status": 200, "expected": "off_figure", "source": "off_figure", "primary": true, "sent_to_teacher": true}
+{"id": "H7", "status": 200, "expected": "off_figure", "source": "off_figure", "primary": true, "sent_to_teacher": true}
+{"id": "H8", "status": 200, "expected": "off_figure", "source": "off_figure", "primary": true, "sent_to_teacher": true}
+{"id": "B6", "status": 200, "expected": "off_figure", "source": "off_figure", "primary": true, "sent_to_teacher": true}
+{"id": "B7", "status": 200, "expected": "off_figure", "source": "off_figure", "primary": true, "sent_to_teacher": true}
+{"primary (all 15)": "15 of 15", "primary, figure and teacher_description (H1 to B5)": "10 of 10", "primary, off_figure (H6 to B7)": "5 of 5", "secondary (H1 to B5)": "9 of 10", "sent to the teacher (H6 to B7)": "5 of 5"}

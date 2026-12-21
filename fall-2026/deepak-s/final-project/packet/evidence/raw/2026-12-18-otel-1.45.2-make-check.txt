@@ -1,0 +1,34 @@
+Raw output; local home path replaced with ~ on 2026-12-18.
+make check, Dec 18, 2026 (ET), on 5b87a38 plus services/api/uv.lock with opentelemetry-api 1.45.2 (uncommitted; the working tree also held uncommitted packet, README, SOURCES and ATTRIBUTION drafts, text only), LIVE unset.
+
+cd services/api && uv run pytest
+........................................................................ [  8%]
+........................................................................ [ 16%]
+........................................................................ [ 25%]
+........................................................................ [ 33%]
+........................................................................ [ 42%]
+........................................................................ [ 50%]
+........................................................................ [ 59%]
+........................................................................ [ 67%]
+........................................................................ [ 75%]
+........................................................................ [ 84%]
+........................................................................ [ 92%]
+..............................................................           [100%]
+854 passed in 236.04s (0:03:56)
+cd apps/web && npx vitest run
+
+ RUN  v5.0.5 ~/Downloads/talking-tactile/apps/web
+
+
+ Test Files  29 passed (29)
+      Tests  405 passed (405)
+   Start at  23:32:29
+   Duration  1.96s (tests 47%, import 31%, environment 15%, transform 6%, worker 1%)
+
+cd services/api && uv run ruff check . && uv run ruff format --check .
+All checks passed!
+145 files already formatted
+cd apps/web && npx eslint . --max-warnings 0
+cd services/api && uv run mypy
+Success: no issues found in 88 source files
+cd apps/web && npx tsc -b --noEmit
