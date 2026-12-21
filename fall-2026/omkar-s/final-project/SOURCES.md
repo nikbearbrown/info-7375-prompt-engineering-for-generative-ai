@@ -90,6 +90,9 @@ wrote it.)
   `evidence/34`) and corrected the documentation mismatches a separate checker agent found.
 - Throughout — Claude asked me questions, pointed out gaps in my wording, and saved my answers into
   the files; I chose which suggestions to take.
+- 2026-12-20 — Demo video: Claude drafted the narration script, captured the terminal output on a
+  fresh clone, and rendered the video with Brutalist (Remotion, external checkout). I recorded the
+  narration in my own voice.
 
 ## Other AI tools
 - 2026-12-18 — ChatGPT helped reword my three audit predictions (`packet/audit-note.md`) after

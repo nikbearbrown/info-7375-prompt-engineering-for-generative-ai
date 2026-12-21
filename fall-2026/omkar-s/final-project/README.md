@@ -2,8 +2,8 @@
 
 > **Status (2026-12-20):** gate, implementation, dev and held-out set 1 evaluations, the controlled
 > failure (F1) with my recovery review, the audit (17 findings + G1), my first human gate session,
-> the decision (**narrow**) and my sign-off are done. **Not done:** the demo
-> recording. **Left out by my choice:** held-out set 2 ([FRICTIONAL.md](FRICTIONAL.md)). The stranger run is done ([STRANGER-RUN.md](STRANGER-RUN.md)). Most runs use `ScriptedModel` (**fixture output**); the opt-in `--live` mode
+> the decision (**narrow**) and my sign-off are done, and the demo recording is linked
+> [below](#demo-recording). **Left out by my choice:** held-out set 2 ([FRICTIONAL.md](FRICTIONAL.md)). The stranger run is done ([STRANGER-RUN.md](STRANGER-RUN.md)). Most runs use `ScriptedModel` (**fixture output**); the opt-in `--live` mode
 > (gate Revision 3) has run a real Claude model on F1, the dev set and held-out set 1, labelled
 > **model output**.
 
@@ -104,8 +104,19 @@ from my own [transfer reflection](packet/transfer-reflection.md).)*
   targets ([evidence/30](evidence/30-omkar-tests.txt)).
 
 ## Demo recording
-**Not recorded yet.** When it is (5 minutes or less, narrated by me), this section will give the
-link, the filename and its SHA-256. The video file itself is not committed to GitHub.
+- **Link:** https://youtu.be/tOAwI_FfB-s (YouTube, unlisted)
+- **File:** `Salian_Omkar_INFO7375_FinalProject_demo.mp4` (3 min 4 s, 1920×1080). It is not committed
+  to GitHub.
+- **SHA-256:** `7459b5edc289068dd2e3e3e0198d20bc1dd41075a8570a2396c8a02ad254a025`
+- **What it shows:** the tests, the loop and its budget stops, the human gate, send and its refusals,
+  reconcile, controlled failure F1, my decision and sign-off, and the held-out results. Every terminal
+  screen is real output: from a fresh clone of the pushed commit `3c68ddfc` (captured 2026-12-20), or
+  from my own gate session ([evidence/22](evidence/22-human-gate-session.txt)). The duplicate-send
+  screen uses the test approver `Claude-demo-not-human`, labelled on screen; it is not a human
+  approval.
+- **How it was made:** I narrated it myself, recorded on 2026-12-20. Claude drafted the narration
+  script (section 1 is in my words) and rendered the video with Brutalist's Remotion runtime from an
+  external checkout, which is not part of this folder.
 
 ## Layout
 ```
