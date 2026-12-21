@@ -339,7 +339,10 @@ three audit predictions before any review; run the held-out evaluation once.
   199 tests pass. Its claims check also fixed eight stale sentences in Claude's text. A tenth round
   checked those fixes and found five small bugs in them (P1–P5), fixed test first (`evidence/38`,
   `evidence/39`): 207 tests pass. An eleventh round found no bug on the README's path, only four small
-  ones (Q1–Q4), fixed test first (`evidence/40`, `evidence/41`): 218 tests pass.
+  ones (Q1–Q4), fixed test first (`evidence/40`, `evidence/41`): 218 tests pass. A twelfth round
+  found one more bug in those fixes (S1: `eval --out newfolder/` crashed after the run) and two small
+  ones, and its full pass caught a worse error message from one fix (S5); all fixed test first
+  (`evidence/41`–`43`): 223 tests pass.
 
 - Me: 2026-12-20: Skipped held-out set 2. Between getting the audit packet cleaned up, fixing the tests, and fitting in the stranger run, I'd rather just leave it out than throw together a rushed second mailbox.
 - Me: Honestly, the stranger run went better than I expected. Even with his Claude Code driving the commands, everything held up for someone walking in cold—the only snags were README order things (npm run clean before F1, mkdir -p state before STOP).

@@ -88,13 +88,19 @@ function onlyOptions(args: string[], known: string[], words = 0): void {
     // Round 11 Q2: more plain words than the command takes is an error (e.g. `gate send p-d01
     // p-d02` used to send only p-d01 without a word about p-d02).
     if (!a.startsWith('--')) {
-      if (++seen > words) fail(`unexpected argument ${oneLine(a)}`);
+      // Round 12 S2: the usual cause is a forgotten `--` after `npm run <script>`.
+      if (++seen > words)
+        fail(
+          `unexpected argument ${oneLine(a)} (options go after \`--\`, e.g. npm run agent -- --mailbox fixtures/dev)`,
+        );
       continue;
     }
     const name = a.slice(2);
     if (!known.includes(name))
       fail(`unknown option ${oneLine(a)} (known: ${known.map((k) => '--' + k).join(' ')})`);
-    if (VALUED.includes(name)) i++; // skip its value, which may itself start with --
+    // Skip its value. Round 12 S5: not when the next word is another option, which means the value
+    // is missing (requireValues then says so), as `flag` also treats it.
+    if (VALUED.includes(name) && !(args[i + 1] ?? '--').startsWith('--')) i++;
   }
 }
 const VALUED = ['mailbox', 'mode', 'max-steps', 'live-model', 'reason', 'hash', 'approver'];
@@ -348,7 +354,12 @@ async function cmdRun(args: string[]) {
 }
 
 async function cmdGate(args: string[]) {
-  onlyOptions(args, ['reason', 'hash', 'approver', 'output-not-terminal'], 2);
+  // Round 12 S3: list and review take no item id; the other subcommands take one.
+  onlyOptions(
+    args,
+    ['reason', 'hash', 'approver', 'output-not-terminal'],
+    args[0] === 'list' || args[0] === 'review' ? 1 : 2,
+  );
   requireValues(args, ['reason', 'hash', 'approver']);
   if (!existsSync(STATE_PATH)) fail('no state yet — run the agent first');
   const [sub, id] = args;

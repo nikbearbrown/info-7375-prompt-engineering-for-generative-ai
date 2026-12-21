@@ -211,8 +211,12 @@ those fixes 207 tests pass, dev evaluation 20/20, and a full pass on a fresh clo
 documented ([evidence/39](../evidence/39-e2e-round11.txt)). An eleventh round, a separate reviewer of
 the round-10 fixes, found no bug a person following the README could hit and no false alarm on
 genuine sends, only small ones (Q1–Q4, below; [evidence/40](../evidence/40-round11-tests-fail-before-fix.txt)); after those fixes 218 tests pass, dev
-evaluation 20/20, and a full pass on a fresh clone behaved as documented ([evidence/41](../evidence/41-e2e-round12.txt)). Held-out set 1 was
-not re-run.
+evaluation 20/20, and a full pass on a fresh clone behaved as documented ([evidence/41](../evidence/41-e2e-round12.txt)). A twelfth
+round, a separate reviewer of the round-11 fixes, found every README command working and no
+legitimate gate command refused, but one bug a user could hit in those fixes (S1) and two small ones;
+that round's full pass ([evidence/41](../evidence/41-e2e-round12.txt)) caught one more, a worse error
+message from the Q2 fix (S5) (below; [evidence/42](../evidence/42-round12-tests-fail-before-fix.txt)); after those fixes 223 tests pass, dev evaluation 20/20, and a full pass on a fresh
+clone behaved as documented ([evidence/43](../evidence/43-e2e-round13.txt)). Held-out set 1 was not re-run.
 
 | # | Severity (Claude's) | Problem | Claude's action |
 |---|---|---|---|
@@ -239,6 +243,11 @@ not re-run.
 | Q2 | low | The CLI and the validator ignored extra words (`gate send p-d01 p-d02` sent only p-d01), and `--live-model` without `--live` ran ScriptedModel without an error | **Fixed:** extra words and `--live-model` alone are errors |
 | Q3 | low | A `SHA256SUMS` in the `shasum -b` form (`*file`) or with upper-case hashes was refused as if a file were missing (it failed closed) | **Fixed:** both forms accepted |
 | Q4 | low | `gate send` crashed with a stack trace when `outbox/` is a broken link or not writable | **Fixed:** refused as `outbox_unwritable` |
+| S1 | med | Round 12, in the Q1 fix: `eval --out newfolder/` (a folder not created yet) still ran the whole eval and then crashed with no report; `--out file/eval.json` with `file` a file gave a stack trace | **Fixed:** both refused in one line before the run ([evidence/42](../evidence/42-round12-tests-fail-before-fix.txt)) |
+| S2 | low | Forgetting `--` after `npm run agent` said only "unexpected argument fixtures/dev" | **Fixed:** the message says options go after `--`, with an example |
+| S3 | low | `gate list extra` and `gate review extra` were accepted silently | **Fixed:** list and review take no item id |
+| S5 | low | Found by the round-12 full pass, in the Q2 fix: `gate approve <id> --hash --approver T` (an empty hash) said "unexpected argument T" instead of "--hash needs a value" (same exit code, nothing approved) | **Fixed:** an option followed by another option has no value, and is reported so ([evidence/42](../evidence/42-round12-tests-fail-before-fix.txt)) |
+| S4 | low | Older, cosmetic: options placed before the item id (`gate approve --hash H p-d02`) are read as the id, so the command fails as "unknown item"; a `--reason` text starting with `--` is refused; `gate show p-d01 --approver x` ignores `--approver` | **Acknowledged:** nothing is changed in these cases; every documented command order works |
 | V2 | med | Three model errors in a row on one message stopped every later run on that same message | **Fixed:** that message is quarantined `model_errors`; the run still stops with `error_limit`, and the next run moves on |
 | V4 | med | Ids like `msg.01`, or `m01` next to `M01`, loaded and could be approved but never sent | **Fixed:** refused when the mailbox is loaded (letters, digits, `_` or `-`; no two that differ only in case) |
 | V4b | low | An id of a few hundred characters loaded, and `gate send` then crashed (file name too long) | **Fixed:** ids over 100 characters are refused at load; `sendReply` refuses item ids over 120 (`bad_item_id`) |

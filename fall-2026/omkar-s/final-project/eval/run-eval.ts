@@ -126,13 +126,22 @@ const state = newState(mailbox);
 const live = args.includes('--live');
 const outArg = opt('out');
 // Round 11 Q1: an --out that names a folder used to crash only after the whole run, with no report.
-if (outArg && existsSync(outArg) && statSync(outArg).isDirectory()) {
+// Round 12 S1: also a folder written with a trailing slash that does not exist yet.
+if (outArg && (/[\\/]$/.test(outArg) || (existsSync(outArg) && statSync(outArg).isDirectory()))) {
   console.error(
     `error: --out ${outArg} is a folder; give a file name such as ${join(outArg, 'eval.json')}`,
   );
   process.exit(1);
 }
-if (outArg) mkdirSync(dirname(outArg), { recursive: true }); // deep pass V6: no crash on a new folder
+// Deep pass V6: a new folder for the report is created. Round 12 S1: if it cannot be (a file is in
+// the way), say so in one line, before the run.
+if (outArg)
+  try {
+    mkdirSync(dirname(outArg), { recursive: true });
+  } catch {
+    console.error(`error: cannot create the folder for --out ${outArg}`);
+    process.exit(1);
+  }
 const liveLog = outArg
   ? outArg.replace(/\.json$/, '') + '.live-responses.jsonl'
   : join(work, 'live-responses.jsonl');
