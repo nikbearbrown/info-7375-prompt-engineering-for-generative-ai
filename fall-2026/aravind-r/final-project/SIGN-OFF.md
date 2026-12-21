@@ -10,6 +10,7 @@
 - **Dec 20, GitHub clone.** On Dec 20, I ran the contract and unit suites in a GitHub clone at `aab4b80ed`. The checkout folder was created at **11:51:52 EST**. All **16 contract and 65 unit tests passed**. [Clone checks](STRANGER-RUN.md#my-own-clean-clone-checks).
 - **Dec 20, 2026, about 17:00–17:20 EST, FIXTURE, stranger run.** I observed Atharva follow the README on his own MacBook Air and intervened once, when he could not tell how to open the report. I saw the same card, wrong-digest refusal, matching approval and 16 contract plus 65 unit test passes. [Stranger run](STRANGER-RUN.md).
 - **Dec 20, 2026, after the stranger run, INJECTED FIXTURE.** I checked judge A's pass at [seq 33–34](evidence/controlled-failure/injected/ledger.jsonl). It cites the same 00:00:44 opening remark, “Could you s take it off?.”, which passes the quote check but does not support C2. I treat it as unsupported too, so neither scripted C2 pass on ES2007a counts as evidence.
+- **Dec 20, 2026, demo recording.** I computed the SHA-256 of the 4:48 recording myself: `16ba33039290438bd2ad5fa8e2fc636e7995b5cf8b4a16295116687a43700cd2`. It is the file I uploaded as [https://youtu.be/tgfhNJm-b7c](https://youtu.be/tgfhNJm-b7c).
 
 ## How
 
@@ -50,4 +51,4 @@ I do not claim that a grounded quote proves a verdict, that agreement establishe
 
 ## Signed or withheld
 
-Final signature pending the recording. The [independent audit](evidence/audit/review-2026-12-20.md), my GitHub clean-clone check and the [stranger run](STRANGER-RUN.md) are complete.
+**Signed, Dec 20, 2026,** subject to the limits in [Not checked](#not-checked) and [What I’m not claiming](#what-im-not-claiming).

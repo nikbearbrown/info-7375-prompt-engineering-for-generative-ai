@@ -31,9 +31,9 @@ The table gives the current evidence assessment. An open item is not a completed
 
 | Audit finding | Assessment and response |
 |---|---|
-| 1. Recording and submission identifiers | Genuine, open. The [README](../README.md) leaves the recording, final commit and posting details unfilled. |
+| 1. Recording and submission identifiers | Genuine. Resolved: the recording, filename and SHA-256 are in the [README](../README.md#submission-details), along with the GitHub folder. The final commit belongs in the Canvas submission. |
 | 2. Stranger and clean clone | Genuine. The test at `cf8b158ab` used the workflow before the README was committed. The reviewer independently ran it in a clean copy of `822afae8`. My GitHub clone check passed (checkout folder created at 11:51:52 EST). The stranger run completed at about 17:00–17:20 EST with one intervention. [Stranger run](../STRANGER-RUN.md). |
-| 3. Sign or withhold | Genuine, open. [Sign-off](../SIGN-OFF.md) still needs the final personal decision. |
+| 3. Sign or withhold | Genuine. Resolved: I [signed on Dec 20, 2026](../SIGN-OFF.md#signed-or-withheld), subject to the stated limits. |
 | 4. Approval trail | Genuine. Full timestamps give 6.75 seconds. The terminal obtained the digest from the card file, and seq 87 records refusal of the placeholder digest. [Gate record](05-gates.md) · [Sign-off](../SIGN-OFF.md). |
 | 5. Recovery limits | Genuine. B's retry remained counted in the fixture. My own check of seq 33–34 against ES2007a confirmed that A's scripted pass also cited the 00:00:44 opening remark. It exists in the transcript but does not support C2, just like the quote in B's retry. [Controlled-failure ledger](../evidence/controlled-failure/injected/ledger.jsonl) · [Transcript](../data/ami/meetings/ES2007a/transcript.txt). [Premortem](06-premortem.md) records the scope of the review. |
 | 6. Attribution | Genuine. Resolved: SOURCES, DRIVERS-SEAT, SIGN-OFF, FRICTIONAL and the PREMORTEM note now attribute drafting, editing and each check consistently. [Sources](../SOURCES.md) · [Driver's seat](../DRIVERS-SEAT.md). |

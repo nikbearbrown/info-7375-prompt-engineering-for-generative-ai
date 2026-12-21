@@ -8,7 +8,7 @@ I built Readback to help a product manager decide whether an AI evaluation rubri
 
 **Result:** 1/5 planted hits and 0/5 false flags against a frozen bar of 5/5 and 0/5. The evaluation failed the bar.
 
-In the LIVE, SEEDED-base held-out comparison, agreement fell from 6/6 on the vague C2 variant to 4/6 on my approved rewrite. **Recommendation: narrow.** [Transfer reflection](packet/10-transfer-reflection.md).
+In the LIVE, SEEDED-base held-out comparison, agreement fell from 6/6 on the vague C2 variant to 4/6 on my approved rewrite. **Decision: narrow.** [Transfer reflection](packet/10-transfer-reflection.md).
 
 ## Install
 
@@ -123,10 +123,12 @@ The interactive `serve` command was not built, Windows was not tested, and the [
 
 ## AI use
 
-I used Claude Code for implementation, tests and evidence tooling; Claude.ai for planning, review feedback and editing; and Codex, at my direction, for editing my documents' grammar, formatting and phrasing and for several checks. The starting case study uses the AMI Meeting Corpus. Full credits and data provenance.
+I used Claude Code for implementation, tests and evidence tooling; Claude.ai for planning, review feedback and editing; and Codex, at my direction, for editing my documents' grammar, formatting and phrasing and for several checks. The starting case study uses the AMI Meeting Corpus. [Full credits and data provenance](SOURCES.md).
 
 ## License
 
 The Readback code and documentation are licensed under [MIT](LICENSE). The AMI Meeting Corpus material remains under [CC BY 4.0](data/ami/meetings/README.md). I recorded the decision in [FRICTIONAL.md](FRICTIONAL.md).
 
-**Submission details:** I have not added the final commit, published folder or PR link, or recording link, filename and SHA-256.
+## Submission details
+
+Recording (4:48, unlisted): [YouTube](https://youtu.be/tgfhNJm-b7c) · file `Ravi_Aravind_INFO7375_FinalProject_demo.mov` · SHA-256 `16ba33039290438bd2ad5fa8e2fc636e7995b5cf8b4a16295116687a43700cd2`. The video is kept out of GitHub. GitHub folder: [Readback final-project folder](https://github.com/aravindravi7/prompt-engineering-and-agentic-ai/tree/final-project-aravind-r/fall-2026/aravind-r/final-project). Final commit: listed in the Canvas submission.
