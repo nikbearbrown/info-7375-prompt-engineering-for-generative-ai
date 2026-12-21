@@ -77,4 +77,11 @@ Also: [CONTRACT.md](CONTRACT.md) · [FINDINGS.md](FINDINGS.md) · [CLAIMS.md](CL
 [SOURCES.md](SOURCES.md) · [FRICTIONAL.md](FRICTIONAL.md)
 
 ## Demo
-DEMO_PLACEHOLDER
+**File:** `Kapadnis_Riya_INFO7375_FinalProject_demo.mp4` · 2:59 · 1660×1080 H.264 + AAC · 13,276,615 bytes
+**SHA-256:** `9b3f68f897d04a74bac0f36836ba1f98e7e4b0c3545d4101641672c9959fa35f`
+**Where:** in the Canvas submission zip (MP4s are kept out of GitHub, as the brief asks).
+
+Recorded 2026-12-20 by me, narrated in my own voice, while `bash tools/demo.sh` ran the real commands: the live
+loop on one question (real Claude), the SEEDED policy run, the SEEDED controlled failure with the independent check
+and the v1.1 recovery, and the gate refusing a reused approval. It uses fresh run ids (`runs/demo-*`), which are
+committed with the other runs.
