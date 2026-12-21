@@ -1,5 +1,5 @@
 # Stranger run
-*Written and reviewed by Anisha, 
+*Written and reviewed by Anisha.*
 
 ## Who ran it
 
@@ -27,20 +27,27 @@ This was a clean-clone verification of the four offline commands, rather than a 
 
 ## Where they got stuck
 
-During the earlier fresh-copy run, I encountered two setup problems:
+
+This was a clean-clone verification of the four offline commands, rather than a repeat of the complete live workflow.
+
+## Where they got stuck
+
+During the earlier fresh-copy run, Claude Code encountered two setup problems:
 
 - The logs directory was missing, causing a FileNotFoundError when the worker attempted to write its event log.
 - The required memory version, state/versions/seen.v0004.json, was missing and had to be copied manually.
 
-These earlier problems showed that the project depended on files and directories available in my original working environment.
+These earlier problems showed that the project depended on files and directories available in the original working environment.
 
-During the December 21 clean-clone verification, I did not need to modify the cloned project to run the four offline commands.
+Claude Code addressed these earlier setup problems.
+
+During my December 21 clean-clone verification, I did not need to modify the cloned project to run the four offline commands.
 
 ## What I changed
 
 I made no changes to the project during this clean-clone verification.
 
-The earlier setup problems had already been addressed before this run.
+The earlier setup problems had already been addressed by Claude Code before this run.
 
 This verification provides evidence of reproducibility for the four offline commands from a fresh GitHub clone.
 
