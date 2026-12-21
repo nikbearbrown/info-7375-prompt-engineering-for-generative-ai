@@ -58,7 +58,7 @@ He also ran Fair Rate himself on P150 ("it worked, $19.16 more, matches") and ap
 
 ### What I am not claiming
 
-*(Hemanth's words to be added.)*
+"I'm not claiming that this project is 100% right" (Hemanth, Dec 20)
 
 ### Signed
 
