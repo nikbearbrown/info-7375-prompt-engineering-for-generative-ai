@@ -2,7 +2,7 @@
 
 | Claim | Verdict | Record | Recomputed from the record |
 |---|---|---|---|
-| **F1** All 1 of 1 shortlisted jobs were live as of 2026-12-21T08:02:53+05:30 (direct GET at my approval). | **SUPPORTED** | `out/failure/live_records.json` | every shortlisted id has a live record; oldest 2026-12-21T08:02:53+05:30, within 2 h at 2026-12-21T08:03:41+05:30 |
+| **F1** All 1 of 1 shortlisted jobs were live as of 2026-12-21T08:10:03+05:30 (direct GET at my approval). | **SUPPORTED** | `out/failure/live_records.json` | every shortlisted id has a live record; oldest 2026-12-21T08:10:03+05:30, within 2 h at 2026-12-21T08:10:59+05:30 |
 
 ```mermaid
 graph LR
