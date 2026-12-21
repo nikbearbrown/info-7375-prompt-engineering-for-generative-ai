@@ -246,6 +246,8 @@ All times ET. Commits are on branch `siddi-k/final-project`. The details are in
 
 ## What did not run
 
+- The job boards' terms of use were checked on 2026-12-20, after every collection. For SmartRecruiters (Canva),
+  compliance could not be established ([SOURCES.md](SOURCES.md "expects: ## The job boards' terms of use and API documentation")).
 - No stranger ran step 10, the live run. A stranger ran steps 1–9 on Windows; an attempt on macOS stopped, and the
   quoted `ssh-keygen '-?'` has not been tried on a Mac (STRANGER-RUN.md §1).
 - A live `python -m js4 run` has not been run from a fresh clone; only the offline commands were.

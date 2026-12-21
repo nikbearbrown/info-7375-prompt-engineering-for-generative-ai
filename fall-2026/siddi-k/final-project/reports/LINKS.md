@@ -72,6 +72,7 @@ Documents: 19 (packet/action-surface-map.md, packet/artifact.md, packet/audit-no
 | packet/data-boundary.md | REGISTER.md §1 and its corrections | `../inherited/REGISTER.md` | OK | target contains the expected text |
 | packet/data-boundary.md | PROVENANCE | `../data/js3-day1/PROVENANCE.md` | OK | target contains the expected text |
 | packet/data-boundary.md | FROZEN.json | `../eval/FROZEN.json` | OK | target contains the expected text |
+| packet/data-boundary.md | SOURCES.md | `../SOURCES.md` | OK | target contains the expected text |
 | packet/data-boundary.md | js4/policy.py | `../js4/policy.py` | OK | target contains the expected text |
 | packet/data-boundary.md | HISTORY-SANITIZED.md | `../evidence/HISTORY-SANITIZED.md` | OK | target contains the expected text |
 | packet/data-boundary.md | README.md | `../README.md` | OK | target contains the expected text |
@@ -160,6 +161,7 @@ Documents: 19 (packet/action-surface-map.md, packet/artifact.md, packet/audit-no
 | README.md | evidence/implementation/ISSUES.md | `evidence/implementation/ISSUES.md` | OK | target contains the expected text |
 | README.md | eval/README.md | `eval/README.md` | OK | target contains the expected text |
 | README.md | CONTROLLED-FAILURE.md | `CONTROLLED-FAILURE.md` | OK | target contains the expected text |
+| README.md | SOURCES.md | `SOURCES.md` | OK | target contains the expected text |
 | README.md | packet/audit-note.md | `packet/audit-note.md` | OK | target contains the expected text |
 | README.md | data/js3-day1/PROVENANCE.md | `data/js3-day1/PROVENANCE.md` | OK | target contains the expected text |
 | README.md | DECISIONS.md | `DECISIONS.md` | OK | target contains the expected text |
@@ -187,4 +189,4 @@ Documents: 19 (packet/action-surface-map.md, packet/artifact.md, packet/audit-no
 | eval/README.md | DECISIONS.md | `../DECISIONS.md` | EXISTS | target exists |
 | evidence/controlled-failure/README.md | CONTROLLED-FAILURE.md | `../../CONTROLLED-FAILURE.md` | EXISTS | target exists |
 
-Totals: EXISTS 13, EXTERNAL 1, OK 166
+Totals: EXISTS 13, EXTERNAL 1, OK 168

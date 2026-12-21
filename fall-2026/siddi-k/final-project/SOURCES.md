@@ -115,12 +115,133 @@ to:
 None is cited. The behaviour of `ssh-keygen` that the code relies on was established by running it (above, and the
 tests in `tests/`).
 
+## The job boards' terms of use and API documentation (checked 2026-12-20)
+
+*Asked for by Siddi in D30 item 4. Three read-only research subagents, one per board, found and read the official
+pages on 2026-12-20; they were started after Siddi's 20:06 ET message and before Claude's 20:09 ET commit. The quotes
+below were then checked word for word: by a second subagent for
+Greenhouse and Ashby, and by Claude from the downloaded pages for SmartRecruiters (the developer portal and the SAP
+API Policy PDF, 20:13 ET). This is a reading of the published documents, not legal advice. A document that says
+nothing about a use is not read as permitting it.*
+
+**What the agent does, on all three boards:**
+- It sends unauthenticated HTTPS GET requests for the public posting list. For Greenhouse and SmartRecruiters it also
+  sends a per-posting GET to check liveness.
+- No API key. The User-Agent is `js3-job-search-agent (INFO 7375 course project)`.
+- At most 80 requests and 40 lookups per run (`config/budgets.json`). Every run was started by hand: the collections
+  of 2026-11-26, 2026-12-13 (two) and 2026-12-20 (two).
+- The raw responses are kept in `data/collections/` and `data/js3-day1/` and published with this folder.
+- Posting text is sent to Claude for a relevance verdict. Python makes every request, and Claude's tools are off.
+  Claude's verdict is one of the two inputs that decide which new postings get a per-posting lookup
+  (`js4/run.py`, `selected_new`).
+
+### Greenhouse (Stripe's board)
+
+- **Sources:**
+  - the Job Board API documentation (`developers.greenhouse.io/job-board.html`, which redirects to
+    `docs.greenhouse.io/job-board.html`);
+  - the support article "Greenhouse API overview" (last updated November 02, 2026);
+  - the legal index (`greenhouse.com/legal`);
+  - the Master Subscription Agreement (last updated February 1, 2026).
+- **Quotes, checked:**
+  - "With our Job Board API, you will have easy access to a simple JSON representation of your company's offices,
+    departments, and published jobs."
+  - "Requests may be rate limited for security and traffic reasons."
+  - "Only the application submission endpoint (POST https://boards-api.greenhouse.io/v1/boards/{board_token}/jobs/{id})
+    requires Basic Auth."
+  - "Job Board API is designed to export information about your public job boards and job posts so your web
+    developers can build custom career and application sites."
+  - The MSA binds Greenhouse's customers. Its "Customer Data" includes "job descriptions", that is, the employer's
+    content.
+  - The legal index links no website terms of use, API or developer terms, or acceptable-use policy.
+- **Against our use:**
+  - The request method matches the documentation (only the application POST needs a key).
+  - The stated purpose is the employer's own sites. No terms for other callers were found.
+  - Greenhouse reserves the right to rate-limit but publishes no figure.
+  - Keeping and publishing the responses, and sending text to Claude, are not addressed.
+  - The posting text is Stripe's. Stripe's terms were not reviewed.
+
+### Ashby (Notion's board)
+
+- **Sources:**
+  - "Ashby Job Postings API" (updated 2026-10-23);
+  - "Dedicated Partner Job Feeds" (updated 2026-12-11);
+  - the legal hub (`ashbyhq.com/resources/terms-and-policies`);
+  - the Customer Terms of Service (last updated September 29, 2025).
+- **Quotes, checked:**
+  - "This API allows you to get data for all currently published Job Postings for your organization. If you host your
+    own careers page, you can use this data to populate it."
+  - The documented request, `https://api.ashbyhq.com/posting-api/job-board/{JOB_BOARD_NAME}`, carries no key.
+  - "Ashby can provision a dedicated job posting feed for a partner interested in ingesting job postings."
+  - The Customer Terms are between Ashby, Inc. and a "Customer". The legal hub lists no website terms of use, API or
+    developer terms, or acceptable-use policy.
+- **Against our use:**
+  - The request method matches the documentation.
+  - The stated purpose is the employer's careers page. Partners that ingest postings get a separate, opt-in feed.
+  - No terms for other callers were found, and no rate limit is published.
+  - Keeping and publishing the responses, and sending text to Claude, are not addressed. Who owns the posting text is
+    not stated.
+  - Notion's terms were not reviewed.
+  - The research subagent sent one extra GET to read the response headers (HTTP 200, `cache-control: public,
+    max-age=60`). That request was outside the project's budget.
+
+### SmartRecruiters (Canva's postings)
+
+- **Sources:**
+  - the developer portal's "API Policy" (page updated 2026-06-23);
+  - SAP API Policy v.4.2026a (PDF);
+  - "Posting API" (updated 2026-08-24);
+  - the Customer APIs overview (updated 2025-11-19);
+  - `api.smartrecruiters.com/robots.txt`.
+- **Quotes, checked:**
+  - Portal: "Please note that any use of SmartRecruiters APIs is governed by the SAP API Policy posted here, subject to
+    the specific SmartRecruiters clarifications identified below." The clarifications cover only terminology ("SAP"
+    means SmartRecruiters) and the hosting platforms.
+  - SAP §1.1: Published APIs "are made available for the purposes described in that Documentation" ("Documented
+    Use").
+  - SAP §2.2.1: "SAP prohibits any API use for purposes of: (a) competitive analysis, (b) enabling functions or
+    scenarios that are not part of the Documented Use unless otherwise authorized by SAP, or (c) in a manner that
+    creates a risk to system performance, stability, or security."
+  - SAP §2.2.2: "Except through and within the limits of SAP-endorsed architectures, data services, or
+    service-specific pathways expressly identified and intended for such purposes, SAP prohibits API use for: (a)
+    interaction or integration with (semi-) autonomous or generative AI systems that plan, select, or execute sequences
+    of API calls, and (b) scraping, harvesting, or systematic and/or large-scale data extraction or replication."
+  - Posting API: "SmartRecruiters Posting API allows our customers to build fully customizable career sites."
+  - Overview: "Without Authentication – Available only to specific endpoints which contain publicly available data:
+    Posting API, Common Elements."
+  - robots.txt, in full, with its line breaks shown as " / ": "User-agent: LinkedInBot / Allow: /v1/companies/ /
+    User-agent: * / Disallow: /".
+- **Against our use: compliance cannot be established, and in four places the published text may restrict it.**
+  - **Purpose:** the documented use is customers' career sites, and the project is neither a customer nor a partner,
+    so it may be outside "Documented Use" (§2.2.1(b)). No authorization from SmartRecruiters exists.
+  - **AI:** Claude makes no API call, but its verdict helps decide which postings get a per-posting lookup. That may
+    count as "integration with … generative AI systems that … select … sequences of API calls" (§2.2.2(a)).
+  - **Keeping copies:** fetching the full list on each run and publishing it here may count as "systematic … data
+    extraction or replication" (§2.2.2(b)).
+  - **robots.txt** disallows every user agent except LinkedInBot on the API host. It is a crawler convention, not a
+    contract, and whether it covers a hand-started script is not stated.
+  - The request method (unauthenticated GET) matches the documentation. The volume is small, but no limit is published
+    for callers without a credential.
+  - The research subagent also reported lines from the throttling page, the Candidate Terms of Use and the Customer
+    Terms; those were not re-checked and are not relied on here.
+
+### What could not be established, for all three
+
+- Whether any of these documents bind a non-customer who reads public postings. Greenhouse and Ashby publish no terms
+  for such callers.
+- Any unpublished rate limits.
+- The employers' own terms (Stripe, Notion, Canva) and the copyright in the posting text. These were not reviewed.
+- The wording in force on each collection date, for pages changed since. The Ashby partner page was updated on
+  2026-12-11.
+- The legal effect of any of the above.
+
 ## Licenses
 
 - No third-party code or packages are included: the agent uses Python's standard library only.
 - Python (PSF License) and OpenSSH's `ssh-keygen` (BSD-style licence) are used as installed tools and are not
   redistributed here.
 - The job postings are public listings served by the companies' public board APIs. They are kept in this repository
-  as evidence for this coursework. No record here shows that each board's terms of use were checked for keeping such
-  copies.
+  as evidence for this coursework. Their terms of use and API documentation were checked on 2026-12-20 (section above):
+  for SmartRecruiters (Canva) compliance could not be established; Greenhouse's and Ashby's published terms do not
+  address this use.
 - The course repository's own `LICENSE` (MIT) and `ATTRIBUTION.md` are at the repository root and are unchanged.

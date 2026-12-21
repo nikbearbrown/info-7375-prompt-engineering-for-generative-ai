@@ -20,6 +20,10 @@
 | The independent review (`evidence/audit/`) | Generated project data **(Claude)**; the account name in its tool log is redacted | this folder | for grading |
 | Text sent to Anthropic: posting text and the persona, with every Claude judgment | External data recipient (REGISTER correction 1) | Anthropic's service | "depends on the service's policies and settings" (REGISTER correction 1) |
 
+**Terms of use** (checked 2026-12-20, D30): Greenhouse's and Ashby's published terms do not address this use.
+SmartRecruiters' API policy may restrict how the Canva postings were collected and kept here, and compliance could
+not be established ([SOURCES.md](../SOURCES.md "expects: ## The job boards' terms of use and API documentation")).
+
 ## Never in this folder or the submission
 
 - Siddi's private signing key: in Siddi's `~/.ssh/`. The agent never reads it; policy refuses key-like names
