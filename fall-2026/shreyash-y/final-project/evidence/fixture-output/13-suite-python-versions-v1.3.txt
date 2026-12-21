@@ -1,0 +1,19 @@
+# The whole suite on four Python versions, firewall v1.3 (the L11 fix in mcpfw/cli.py) (fixture output)
+# Written by Claude Code on 2026-12-20 20:25 EST, from commit 269801ee with the v1.3 fix and its tests uncommitted. Command: <python> -m unittest discover -s tests
+# The five new tests: TypedAhead (2, written before the fix, failing on v1.2: 12-typeahead-tests-on-v1.2.txt) and DiscardGuard (3, written with the fix).
+
+## Python 3.11.15
+Ran 146 tests in 11.726s
+OK
+
+## Python 3.12.16
+Ran 146 tests in 10.948s
+OK
+
+## Python 3.13.14
+Ran 146 tests in 11.777s
+OK
+
+## Python 3.14.6
+Ran 146 tests in 12.158s
+OK

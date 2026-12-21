@@ -81,6 +81,11 @@ The four options are compared on the same criteria:
 - **What it means:** the gate binds a yes to exactly what runs, but nothing makes sure the yes came after the view was read. That is the gate's own promise, so it weighs more than the other limits. It also meets his sensitivity answer about stopping "if the approval system could be bypassed".
 - **The reading:** "narrow" holds only if the review terminal is used one request at a time with nothing typed ahead, or the fix is made. Which, or whether to stop, is his decision.
 
+**Seventh addendum, after the fix** (Claude Code, 2026-12-20; the memo and the addenda above are unchanged):
+- **What changed:** Shreyash chose the fix ("Fix it now (v1.3)"). v1.3 throws away anything typed before each prompt. Two tests written first failed on v1.2 and pass, and the reproduction no longer approves anything by a line typed ahead ([evidence.md, E18](evidence.md#e18-firewall-v13-the-typed-ahead-fix-fixture-output)).
+- **What still holds:** a key pressed after the prompt appears counts whether or not anyone read the request, and the records cannot show reading. No person had used the v1.3 review when this was written, and Omkar has not re-run it.
+- **The reading:** the condition the sixth addendum set for "narrow", the fix, is met in the code. Whether "narrow" stays his decision for v1.3 is for him to say; his sign-off names v1.2.
+
 ### Memo B: Shreyash's comparison
 
 *His words, 2026-12-20, unchanged.*

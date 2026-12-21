@@ -13,7 +13,8 @@ The class TypedAhead was added on 2026-12-20, after the stranger run found that 
 answered the next request unseen (known limit L11). Shreyash chose to fix it ("Fix it now (v1.3)",
 inputs/stranger-run-2026-12-20.md). Its two tests were written before the fix and committed while
 both failed on v1.2. They run the real review command in a pseudo-terminal; its answers are the
-tests' keystrokes, recorded as "test-typeahead", not a person's.
+tests' keystrokes, recorded as "test-typeahead", not a person's. The class DiscardGuard was written
+with the fix, not before it.
 
 Every approval in this file is made by the test itself and recorded as "scripted, not a person".
 """
@@ -876,6 +877,32 @@ class TypedAhead(ContractTest):
         time.sleep(0.5)
         fp = self.ask_to_send()
         self.assert_unanswered_then_refused(fp)
+
+
+@unittest.skipIf(cli.termios is None, "no termios module on this system")
+class DiscardGuard(unittest.TestCase):
+    """Written with the v1.3 fix, not before it: the review discards typed-ahead input only where
+    that is safe. A background job that flushed its own terminal would be stopped (SIGTTOU)."""
+
+    def run_discard(self, *, tty, foreground):
+        stdin = mock.Mock()
+        stdin.fileno.return_value = 0
+        pgrp = os.getpgrp() if foreground else os.getpgrp() + 1
+        with mock.patch.object(cli.sys, "stdin", stdin), \
+                mock.patch.object(cli.os, "isatty", return_value=tty), \
+                mock.patch.object(cli.os, "tcgetpgrp", return_value=pgrp), \
+                mock.patch.object(cli.termios, "tcflush") as flush:
+            cli._discard_typed_ahead()
+        return flush
+
+    def test_l11_a_foreground_terminal_is_flushed(self):
+        self.run_discard(tty=True, foreground=True).assert_called_once_with(0, cli.termios.TCIFLUSH)
+
+    def test_l11_no_flush_from_a_background_job(self):
+        self.run_discard(tty=True, foreground=False).assert_not_called()
+
+    def test_l11_no_flush_when_input_is_not_a_terminal(self):
+        self.run_discard(tty=False, foreground=True).assert_not_called()
 
 
 if __name__ == "__main__":

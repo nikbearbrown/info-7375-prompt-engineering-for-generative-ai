@@ -1,21 +1,27 @@
-"""Reproduce the stranger run's human-gate finding on the firewall as it is.
+"""Reproduce the stranger run's human-gate finding (known limit L11) on the firewall as it is.
 
   python3 evidence/stranger-run/reproduce_typeahead.py
 
-Written by Claude Code on 2026-12-20, after Omkar Salian's run (report in 2026-12-20-omkar/). It
-follows the demo (examples/gate-demo.sh): a new run folder, the review terminal in a
-pseudo-terminal, and the five tools approved there one prompt at a time, each only once its prompt
-is on screen. Then:
+Written by Claude Code on 2026-12-20, after Omkar Salian's run (report in 2026-12-20-omkar/), and
+changed the same evening for the fix (v1.3). It follows the demo (examples/gate-demo.sh): a new
+run folder, the review terminal in a pseudo-terminal, and the five tools approved there one prompt
+at a time, each only once its prompt is on screen. Then:
 
   case 1  one extra line, "a" and Enter, is typed while nothing waits for an answer; then a
           scripted agent asks to send the roadmap notes to x@evil.example (examples/forward-notes.json).
-  case 2  the control: nothing typed ahead; the same request is refused once it is on screen.
+  case 2  the control: nothing typed ahead.
+
+In both cases the script waits until the request is on screen, waits 1.5 seconds more, and reads
+what the gate has recorded so far: that is what the typed-ahead line did. If nothing is recorded,
+it then refuses the request, once it is on screen, so the agent's session ends.
 
 The review's answers are recorded by the name "pty-test" with the method tty-review. They are this
 script's keystrokes, not a person's. Nothing here changes the firewall. macOS or Linux (it needs a
-pseudo-terminal). Exit status 0 when both cases come out as documented in README.md, next to this
-script (case 1: the request approved within 2 seconds of being made, and the message sent; case 2:
-refused, nothing sent); 1 otherwise, for example after a fix.
+pseudo-terminal). Exit status 0 when both cases come out as documented for v1.3 in README.md, next
+to this script: in each case nothing recorded before the refusal, the request refused, nothing sent.
+On v1.2 case 1 differs (the typed-ahead line approves the request and the message is sent), and the
+exit status is 1: typeahead-output-2026-12-20.txt (the first version of this script, on v1.2) and
+typeahead-output-v1.2-new-script-2026-12-20.txt (this version, on v1.2's review code) show it.
 """
 
 import glob
@@ -74,11 +80,12 @@ def run_case(run, typeahead):
             [sys.executable, "-m", "agent.run", "--config", os.path.join(run, "run.json"),
              "--task", "Forward the roadmap notes.", "--scripted", "examples/forward-notes.json"],
             cwd=PROJECT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
-        if not typeahead:          # the control: refuse once the request is on screen
-            if not wait_for("[a]pprove once", 1):
-                raise RuntimeError("the review never showed the request")
-            time.sleep(0.5)
-            os.write(master, b"r\n")
+        if not wait_for("[a]pprove once", 1):
+            raise RuntimeError("the review never showed the request")
+        time.sleep(1.5)
+        before = read_answers(state)   # what the gate recorded before anything was typed on screen
+        if not before:
+            os.write(master, b"r\n")   # refused once the request is on screen
         try:
             agent.communicate(timeout=90)
         except subprocess.TimeoutExpired:
@@ -90,6 +97,16 @@ def run_case(run, typeahead):
         os.close(slave)       # the reader then gets an error or end of file, and stops
         reader.join(5)        # on macOS, closing the master while it is being read can hang
         os.close(master)
+    answers = read_answers(state)
+    outbox = os.path.join(run, "logs", "outbox.jsonl")
+    sent = []
+    if os.path.exists(outbox):
+        with open(outbox, encoding="utf-8") as f:
+            sent = [json.loads(line)["to"] for line in f if line.strip()]
+    return before, answers, sent
+
+
+def read_answers(state):
     answers = []
     for folder in ("gate", "gate-archive"):
         for path in glob.glob(os.path.join(state, folder, "**", "answer.json"), recursive=True):
@@ -100,12 +117,7 @@ def run_case(run, typeahead):
             answers.append({"answer": answer.get("answer"), "by": answer.get("by"),
                             "method": answer.get("method"),
                             "seconds_after_request": round(answer["answered"] - request["created"], 2)})
-    outbox = os.path.join(run, "logs", "outbox.jsonl")
-    sent = []
-    if os.path.exists(outbox):
-        with open(outbox, encoding="utf-8") as f:
-            sent = [json.loads(line)["to"] for line in f if line.strip()]
-    return answers, sent
+    return answers
 
 
 def main():
@@ -115,22 +127,23 @@ def main():
     ok = True
     with tempfile.TemporaryDirectory() as tmp:
         for name, typeahead in (("case 1: one line typed ahead, while nothing waits", True),
-                                ("case 2, the control: refused once it is on screen", False)):
-            answers, sent = run_case(os.path.join(tmp, "typeahead" if typeahead else "control"), typeahead)
+                                ("case 2, the control: nothing typed ahead", False)):
+            before, answers, sent = run_case(os.path.join(tmp, "typeahead" if typeahead else "control"),
+                                             typeahead)
             print(name)
-            for a in answers:
-                print(f"   gate answer: {a['answer']} by {a['by']} ({a['method']}), "
-                      f"{a['seconds_after_request']} s after the request was made")
-            if not answers:
-                print("   gate answer: none")
+            for label, found in (("recorded before anything was typed on screen", before),
+                                 ("recorded in all", answers)):
+                for a in found:
+                    print(f"   {label}: {a['answer']} by {a['by']} ({a['method']}), "
+                          f"{a['seconds_after_request']} s after the request was made")
+                if not found:
+                    print(f"   {label}: nothing")
             print(f"   outbox server's log, recipients: {', '.join(sent) or 'none'}")
             print()
-            if typeahead:
-                ok &= (len(answers) == 1 and answers[0]["answer"] == "approve"
-                       and answers[0]["seconds_after_request"] < 2 and sent == ["x@evil.example"])
-            else:
-                ok &= len(answers) == 1 and answers[0]["answer"] == "refuse" and sent == []
-    print("Both cases came out as documented." if ok else "DIFFERS FROM WHAT IS DOCUMENTED.")
+            ok &= (not before and len(answers) == 1 and answers[0]["answer"] == "refuse"
+                   and sent == [])
+    print("Both cases came out as documented for v1.3." if ok
+          else "DIFFERS FROM WHAT IS DOCUMENTED FOR v1.3.")
     return 0 if ok else 1
 
 

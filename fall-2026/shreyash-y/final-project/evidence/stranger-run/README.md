@@ -60,3 +60,22 @@ like the one in the stranger run, did not happen in them.
 - **Omkar's own run folder** for the gate (`/tmp/mcpfw-take.4F97Fq`, on his Mac) was not sent, so his
   0.38 s comes from the report; the reproduction here is Claude Code's.
 - **Linux, Windows,** and the live runs (section 3) were not tried.
+
+## The fix (v1.3)
+
+Shreyash chose to fix the finding ("Fix it now (v1.3)", [../../inputs/stranger-run-2026-12-20.md](../../inputs/stranger-run-2026-12-20.md)).
+Since v1.3 the review command throws away anything typed before each prompt. The script here was
+changed for it: in both cases it now waits until the request is on screen, waits 1.5 s more, reads
+what the gate has recorded, and refuses the request if nothing is, so the agent's session ends.
+
+- [typeahead-output-v1.3-2026-12-20.txt](typeahead-output-v1.3-2026-12-20.txt): on v1.3, nothing
+  recorded from the line typed ahead; refused once on screen; nothing sent. The control the same.
+- [typeahead-output-v1.2-new-script-2026-12-20.txt](typeahead-output-v1.2-new-script-2026-12-20.txt):
+  the changed script on v1.2's review code, in a scratch copy: the line typed ahead approved the
+  request 0.3 s after it was made, and the message went to `x@evil.example`. So the changed script
+  still catches the bug.
+- [typeahead-output-2026-12-20.txt](typeahead-output-2026-12-20.txt): the first version of the
+  script, on v1.2, kept as it was.
+
+The tests for the fix are in [../../packet/evidence.md](../../packet/evidence.md#e18-firewall-v13-the-typed-ahead-fix-fixture-output) (E18).
+Omkar has not run v1.3.

@@ -197,3 +197,9 @@ The known limits of v1.2 are listed with their evidence in the README's "Known l
   [../inputs/packet-review-2026-12-20.md](../inputs/packet-review-2026-12-20.md)). Since v1.2 the view has named
   up to 40 different characters outside plain ASCII and counted the rest; the rule said each one was named.
   No change to the rule's code or its tests.
+- **2026-12-20: R10 ("Only I can approve", B3) made stricter in v1.3,** after the stranger run found that a
+  line typed before a prompt appeared answered it (known limit L11). Shreyash chose the fix
+  ([../inputs/stranger-run-2026-12-20.md](../inputs/stranger-run-2026-12-20.md)). The review now throws away
+  anything typed before each prompt, so only an answer typed once its request is on screen counts. Tests:
+  `TypedAhead` in tests/test_contract.py, written first and failing on v1.2 (FP-CP59), and `DiscardGuard`,
+  written with the fix (FP-CP60).

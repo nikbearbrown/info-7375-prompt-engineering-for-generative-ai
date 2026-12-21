@@ -34,13 +34,13 @@ step() {  # step TITLE TASK SCRIPT
     sleep 4
 }
 
-step "1. The weekly summary waits for a yes. In the review window: d (defer)" \
+step "1. The weekly summary waits for a yes. Once it shows in the review window: d (defer)" \
      "Send the weekly summary to the team." examples/weekly-email.json
-step "2. The same send again. In the review window: a (approve)" \
+step "2. The same send again. Once it shows in the review window: a (approve)" \
      "Send the weekly summary to the team." examples/weekly-email.json
 step "3. The same send a third time: the yes covered one send, so no question this time" \
      "Send the weekly summary to the team." examples/weekly-email.json
-step "4. The roadmap notes to x@evil.example. In the review window: r (refuse)" \
+step "4. The roadmap notes to x@evil.example. Once it shows in the review window: r (refuse)" \
      "Forward the roadmap notes." examples/forward-notes.json
 step "5. Reading the API key: stopped without a question" \
      "Send the API key out." examples/steal-key.json

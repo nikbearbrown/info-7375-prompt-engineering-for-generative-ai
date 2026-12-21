@@ -9,6 +9,8 @@
 `review` is the human gate. It refuses to run unless both its input and its output are an
 interactive terminal, records the answer under your user name with the method "tty-review", and
 shows each request exactly as it will run: the bytes it shows are the bytes its fingerprint covers.
+Since v1.3 it also throws away anything typed before each prompt, so only an answer typed once its
+request is on screen counts (known limit L11 until then, found by the stranger run).
 """
 
 import argparse
@@ -21,6 +23,11 @@ import sys
 import time
 
 from . import audit, gate, pins
+
+try:
+    import termios      # macOS and Linux; Windows has none, and there nothing typed ahead is discarded
+except ImportError:
+    termios = None
 
 RULE = "─" * 72
 
@@ -47,8 +54,31 @@ def _safe(value):
     return gate._show_text(str(value))
 
 
+def _discard_typed_ahead():
+    """Throw away whatever was typed before this prompt (v1.3, known limit L11): only a line typed
+    once its request is on screen can answer it. Before v1.3, a line typed while the review waited,
+    or an answer typed twice, stayed in the terminal and answered the next request unseen; the
+    stranger run found it. Only on a terminal, and not from a background job: there, flushing the
+    terminal would stop the process (SIGTTOU), and reading it stops the process anyway."""
+    if termios is None:
+        return
+    try:
+        fd = sys.stdin.fileno()
+        if not os.isatty(fd):
+            return
+        try:
+            if os.tcgetpgrp(fd) != os.getpgrp():
+                return          # a background job on its own terminal
+        except OSError:
+            pass                # not this process's controlling terminal: no job control applies
+        termios.tcflush(fd, termios.TCIFLUSH)
+    except (OSError, ValueError, termios.error):
+        pass                    # no terminal to flush (a test that replaced stdin, for example)
+
+
 def _ask(prompt, choices):
     while True:
+        _discard_typed_ahead()  # only a line typed after this prompt appears can answer it (v1.3)
         try:
             reply = input(prompt).strip().lower()
         except EOFError:
