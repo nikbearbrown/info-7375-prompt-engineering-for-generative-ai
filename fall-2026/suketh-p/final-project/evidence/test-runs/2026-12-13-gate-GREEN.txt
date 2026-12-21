@@ -1,0 +1,79 @@
+$ python3 --version; python3.10 --version; python3.13 --version; python3.14 --version
+Python 3.12.7
+Python 3.10.19
+Python 3.13.3
+Python 3.14.6
+exit=0
+
+$ python3 -B -W error -m unittest
+................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 304 tests in 3.911s
+
+OK
+exit=0
+
+$ python3.10 -B -W error -m unittest
+................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 304 tests in 4.062s
+
+OK
+exit=0
+
+$ python3.13 -B -W error -m unittest
+................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 304 tests in 3.981s
+
+OK
+exit=0
+
+$ python3.14 -B -W error -m unittest
+................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 304 tests in 3.982s
+
+OK
+exit=0
+
+$ python3 -B -W error -m unittest -v tests.test_contract_student
+test_location_change_invalidates_approval (tests.test_contract_student.ContractStudentTests.test_location_change_invalidates_approval) ... ok
+test_no_future_sponsorship_rules_alex_out (tests.test_contract_student.ContractStudentTests.test_no_future_sponsorship_rules_alex_out) ... ok
+test_one_complete_degree_path_is_enough (tests.test_contract_student.ContractStudentTests.test_one_complete_degree_path_is_enough) ... ok
+test_silent_sponsorship_stays_unknown (tests.test_contract_student.ContractStudentTests.test_silent_sponsorship_stays_unknown) ... ok
+test_three_years_preferred_or_required (tests.test_contract_student.ContractStudentTests.test_three_years_preferred_or_required) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.022s
+
+OK
+exit=0
+
+$ python3 -B -I scripts/check_carried.py
+identical        jobwatch/__init__.py
+identical        jobwatch/errors.py
+identical        jobwatch/normalize.py
+identical        jobwatch/board.py
+identical        jobwatch/ats.py
+identical        jobwatch/net.py
+identical        jobwatch/screen.py
+identical        jobwatch/experience.py
+identical        jobwatch/location.py
+identical        jobwatch/variants.py
+identical        jobwatch/corpus.py
+identical        jobwatch/evidence.py
+identical        jobwatch/data/iso3166.tab
+identical        variants/v0.2-experience-minimum.json
+identical        persona/alex_morgan.json
+identical        tests/__init__.py
+identical        tests/fakes.py
+identical        tests/helpers.py
+identical        tests/test_evidence.py
+identical        tests/test_net.py
+identical        tests/test_net_socket.py
+identical        tests/test_normalize.py
+identical        tests/test_screen.py
+identical        tests/test_variants.py
+24 of 24 checks passed
+exit=0

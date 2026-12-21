@@ -1,0 +1,81 @@
+$ python3 --version
+Python 3.12.7
+exit=0
+
+$ python3 -B -W error -m unittest tests.test_simulated_replay
+EFEEE
+======================================================================
+ERROR: test_nothing_in_it_passes_for_claude_s_output (tests.test_simulated_replay.CommittedFixtureTest.test_nothing_in_it_passes_for_claude_s_output)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_simulated_replay.py", line 59, in test_nothing_in_it_passes_for_claude_s_output
+    run = results(FOLDER, RUN)
+          ^^^^^^^^^^^^^^^^^^^^
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_simulated_replay.py", line 47, in results
+    return json.loads((root / run / "results.json").read_text(encoding="utf-8"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/runs/simulated-1/results.json'
+
+======================================================================
+ERROR: test_an_edited_reply_changes_the_replayed_decision (tests.test_simulated_replay.SimulatedReplayTest.test_an_edited_reply_changes_the_replayed_decision)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_simulated_replay.py", line 88, in setUp
+    shutil.copytree(FOLDER / FIXTURE, self.root / FIXTURE)
+  File "/opt/anaconda3/lib/python3.12/shutil.py", line 598, in copytree
+    with os.scandir(src) as itr:
+         ^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/examples/simulated'
+
+======================================================================
+ERROR: test_the_posting_read_in_two_turns_is_replayed_turn_by_turn (tests.test_simulated_replay.SimulatedReplayTest.test_the_posting_read_in_two_turns_is_replayed_turn_by_turn)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_simulated_replay.py", line 88, in setUp
+    shutil.copytree(FOLDER / FIXTURE, self.root / FIXTURE)
+  File "/opt/anaconda3/lib/python3.12/shutil.py", line 598, in copytree
+    with os.scandir(src) as itr:
+         ^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/examples/simulated'
+
+======================================================================
+ERROR: test_the_replay_gives_the_same_decisions_with_no_model_call (tests.test_simulated_replay.SimulatedReplayTest.test_the_replay_gives_the_same_decisions_with_no_model_call)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_simulated_replay.py", line 88, in setUp
+    shutil.copytree(FOLDER / FIXTURE, self.root / FIXTURE)
+  File "/opt/anaconda3/lib/python3.12/shutil.py", line 598, in copytree
+    with os.scandir(src) as itr:
+         ^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/examples/simulated'
+
+======================================================================
+FAIL: test_the_committed_fixture_is_what_the_script_makes (tests.test_simulated_replay.CommittedFixtureTest.test_the_committed_fixture_is_what_the_script_makes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_simulated_replay.py", line 54, in test_the_committed_fixture_is_what_the_script_makes
+    self.assertEqual((done.returncode, done.stderr), (0, ""), done.stdout)
+AssertionError: Tuples differ: (2, "/opt/anaconda3/bin/python3: can't ope[170 chars]y\n") != (0, '')
+
+First differing element 0:
+2
+0
+
++ (0, '')
+- (2,
+-  "/opt/anaconda3/bin/python3: can't open file "
+-  "'~/Desktop/Prompt "
+-  "Engineering/fork/fall-2026/suketh-p/final-project/scripts/make_simulated_replay.py': "
+-  '[Errno 2] No such file or directory\n') : 
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.016s
+
+FAILED (failures=1, errors=4)
+exit=1

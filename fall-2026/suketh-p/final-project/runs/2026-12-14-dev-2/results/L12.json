@@ -1,0 +1,194 @@
+{
+  "schema": "fineprint-posting-result/1",
+  "run_id": "2026-12-14-dev-2",
+  "prompt": {
+    "version": "fp-1",
+    "sha256": "6abaa9408df8589a0f4944ca8e2fd5e51cb81cd761069721cbcafa1a0eba6a81"
+  },
+  "label_id": "L12",
+  "board": "greenhouse/stripe",
+  "key": "8214618",
+  "split": "development",
+  "stratum": "reject",
+  "status": "read",
+  "read_in": "2026-12-14-dev-2",
+  "posting": {
+    "board": "greenhouse/stripe",
+    "key": "8214618",
+    "title": "Full Stack Engineer, Enterprise Engineering",
+    "location": "N/A",
+    "captured_at": "2026-12-13T18:37:49Z",
+    "text_sha256": "cfcf4d91f6be13df5fd6c88dc323b5ca37f0f35051297910bee9048341176a9a"
+  },
+  "approval": {
+    "run_id": "2026-12-14-dev-2",
+    "lookups": 0
+  },
+  "budget": {
+    "calls": 4,
+    "actions_per_call": 20,
+    "lookups": 1
+  },
+  "calls": 1,
+  "exit": "resolved",
+  "decision": {
+    "outcome": "needs a person",
+    "reasons": [
+      "experience: unclear: the field 'industry experience shipping high-quality products' is not one Alex's background names: the student's answer 2c: needs a person (quote: \"2+ years of industry experience shipping high-quality products\")"
+    ],
+    "flags": [
+      "sponsorship: I cannot tell whether this role offers sponsorship."
+    ]
+  },
+  "resolved": {
+    "experience": {
+      "kind": "record",
+      "category": "experience",
+      "claim": "The posting requires at least 2 years of industry experience shipping high-quality products.",
+      "quote": "2+ years of industry experience shipping high-quality products",
+      "source_field": "description",
+      "strength": "required",
+      "alternatives": [],
+      "value": {
+        "years": 2,
+        "basis": "unclear",
+        "field": "industry experience shipping high-quality products"
+      },
+      "flags": []
+    },
+    "education": {
+      "kind": "abstain",
+      "category": "education",
+      "reason": "not stated"
+    },
+    "graduation_window": {
+      "kind": "abstain",
+      "category": "graduation_window",
+      "reason": "not stated"
+    },
+    "work_authorization": {
+      "kind": "abstain",
+      "category": "work_authorization",
+      "reason": "not stated"
+    },
+    "citizenship": {
+      "kind": "abstain",
+      "category": "citizenship",
+      "reason": "not stated"
+    },
+    "clearance": {
+      "kind": "abstain",
+      "category": "clearance",
+      "reason": "not stated"
+    },
+    "sponsorship": {
+      "kind": "abstain",
+      "category": "sponsorship",
+      "reason": "I cannot tell whether this role offers sponsorship."
+    },
+    "location": {
+      "kind": "abstain",
+      "category": "location",
+      "reason": "not stated"
+    },
+    "start_date": {
+      "kind": "abstain",
+      "category": "start_date",
+      "reason": "not stated"
+    }
+  },
+  "unresolved": [],
+  "refusals": [],
+  "turns": 1,
+  "trace": [
+    {
+      "turn": 1,
+      "prompt_sha256": "6d91bb163b4420e2169c7117bec53c835dcc2664561c74543f8c3332c9ae9bd6",
+      "reply": "read",
+      "actions": [
+        {
+          "kind": "record",
+          "category": "experience",
+          "claim": "The posting requires at least 2 years of industry experience shipping high-quality products.",
+          "quote": "2+ years of industry experience shipping high-quality products",
+          "source_field": "description",
+          "strength": "required",
+          "alternatives": [],
+          "value": {
+            "years": 2,
+            "basis": "unclear",
+            "field": "industry experience shipping high-quality products"
+          }
+        },
+        {
+          "kind": "abstain",
+          "category": "education",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "graduation_window",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "work_authorization",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "citizenship",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "clearance",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "sponsorship",
+          "reason": "I cannot tell whether this role offers sponsorship."
+        },
+        {
+          "kind": "abstain",
+          "category": "location",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "start_date",
+          "reason": "not stated"
+        }
+      ],
+      "checks": [
+        {
+          "action": 1,
+          "category": "experience",
+          "ok": true,
+          "reasons": [],
+          "flags": []
+        }
+      ],
+      "refusals": [],
+      "lookups": [],
+      "resolved": [
+        "experience",
+        "education",
+        "graduation_window",
+        "work_authorization",
+        "citizenship",
+        "clearance",
+        "sponsorship",
+        "location",
+        "start_date"
+      ],
+      "not_run": [],
+      "budget_left": {
+        "calls": 3,
+        "lookups": 0
+      }
+    }
+  ],
+  "reason": "every category resolved"
+}

@@ -1,0 +1,245 @@
+{
+  "schema": "fineprint-posting-result/1",
+  "run_id": "2026-12-14-heldout-1",
+  "prompt": {
+    "version": "fp-3",
+    "sha256": "ec8b4de874c2b2e5aaad554bb14443b88f2c36519b5faeaaa3b8f32bf55f88ad"
+  },
+  "label_id": "L11",
+  "board": "greenhouse/anthropic",
+  "key": "5508496008",
+  "split": "held-out",
+  "stratum": "reject",
+  "status": "read",
+  "read_in": "2026-12-14-heldout-1",
+  "posting": {
+    "board": "greenhouse/anthropic",
+    "key": "5508496008",
+    "title": "Data Center Mechanical Engineer",
+    "location": "Remote-Friendly (Travel Required), United States",
+    "captured_at": "2026-12-13T18:37:45Z",
+    "text_sha256": "3c84381965be75c8c2ac9b68c996212c6f631789a15b767f1c5067270a561946"
+  },
+  "approval": {
+    "run_id": "2026-12-14-heldout-1",
+    "lookups": 0
+  },
+  "budget": {
+    "calls": 4,
+    "actions_per_call": 20,
+    "lookups": 1
+  },
+  "calls": 1,
+  "exit": "resolved",
+  "decision": {
+    "outcome": "needs a person",
+    "reasons": [
+      "experience: unclear: asks for 3 years (36 months); the wording leaves co-op eligibility unclear, and Alex's 12-month co-op decides it (rule 2); the field 'designing mechanical systems for large data center sites' is not one Alex's background names: the student's answer 2c: needs a person (quote: \"Have 3+ years of experience designing mechanical systems for large data center sites\")",
+      "education: unclear: the field 'Mechanical Engineering or a closely related field' allows a related field, but the student's answer 2a covers ML and data roles, and this posting's title is not shown to be one (quote: \"Hold a degree in Mechanical Engineering or a closely related field.\")",
+      "location: unclear: the reader abstained: US, but location field says remote-friendly while description requires 25% in-office hybrid (rule 9)",
+      "sponsorship: meets: offers sponsorship (quote: \"Visa sponsorship: We do sponsor visas!\")"
+    ],
+    "flags": [
+      "location: US, but location field says remote-friendly while description requires 25% in-office hybrid"
+    ]
+  },
+  "resolved": {
+    "experience": {
+      "kind": "record",
+      "category": "experience",
+      "claim": "The posting asks for 3+ years of experience designing mechanical systems for large data center sites.",
+      "quote": "Have 3+ years of experience designing mechanical systems for large data center sites",
+      "source_field": "description",
+      "strength": "required",
+      "alternatives": [],
+      "value": {
+        "years": 3,
+        "basis": "unclear",
+        "field": "designing mechanical systems for large data center sites"
+      },
+      "flags": []
+    },
+    "education": {
+      "kind": "record",
+      "category": "education",
+      "claim": "The posting asks for a degree in Mechanical Engineering or a closely related field.",
+      "quote": "Hold a degree in Mechanical Engineering or a closely related field.",
+      "source_field": "description",
+      "strength": "required",
+      "alternatives": [],
+      "value": {
+        "degree": "BS",
+        "field": "Mechanical Engineering or a closely related field",
+        "or_equivalent": false
+      },
+      "flags": []
+    },
+    "graduation_window": {
+      "kind": "abstain",
+      "category": "graduation_window",
+      "reason": "not stated"
+    },
+    "work_authorization": {
+      "kind": "abstain",
+      "category": "work_authorization",
+      "reason": "not stated"
+    },
+    "citizenship": {
+      "kind": "abstain",
+      "category": "citizenship",
+      "reason": "not stated"
+    },
+    "clearance": {
+      "kind": "abstain",
+      "category": "clearance",
+      "reason": "not stated"
+    },
+    "sponsorship": {
+      "kind": "record",
+      "category": "sponsorship",
+      "claim": "The employer states that it sponsors visas.",
+      "quote": "Visa sponsorship: We do sponsor visas!",
+      "source_field": "description",
+      "strength": "required",
+      "alternatives": [],
+      "value": {
+        "policy": "offered"
+      },
+      "flags": []
+    },
+    "location": {
+      "kind": "abstain",
+      "category": "location",
+      "reason": "US, but location field says remote-friendly while description requires 25% in-office hybrid"
+    },
+    "start_date": {
+      "kind": "abstain",
+      "category": "start_date",
+      "reason": "not stated"
+    }
+  },
+  "unresolved": [],
+  "refusals": [],
+  "turns": 1,
+  "trace": [
+    {
+      "turn": 1,
+      "prompt_sha256": "87a9cf6608f499e8cb2c4d1db62dfa9f74dd6d8b6c20686140ed6918f4039e0e",
+      "reply": "read",
+      "actions": [
+        {
+          "kind": "record",
+          "category": "experience",
+          "claim": "The posting asks for 3+ years of experience designing mechanical systems for large data center sites.",
+          "quote": "Have 3+ years of experience designing mechanical systems for large data center sites",
+          "source_field": "description",
+          "strength": "required",
+          "alternatives": [],
+          "value": {
+            "years": 3,
+            "basis": "unclear",
+            "field": "designing mechanical systems for large data center sites"
+          }
+        },
+        {
+          "kind": "record",
+          "category": "education",
+          "claim": "The posting asks for a degree in Mechanical Engineering or a closely related field.",
+          "quote": "Hold a degree in Mechanical Engineering or a closely related field.",
+          "source_field": "description",
+          "strength": "required",
+          "alternatives": [],
+          "value": {
+            "degree": "BS",
+            "field": "Mechanical Engineering or a closely related field",
+            "or_equivalent": false
+          }
+        },
+        {
+          "kind": "abstain",
+          "category": "graduation_window",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "work_authorization",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "citizenship",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "clearance",
+          "reason": "not stated"
+        },
+        {
+          "kind": "record",
+          "category": "sponsorship",
+          "claim": "The employer states that it sponsors visas.",
+          "quote": "Visa sponsorship: We do sponsor visas!",
+          "source_field": "description",
+          "strength": "required",
+          "alternatives": [],
+          "value": {
+            "policy": "offered"
+          }
+        },
+        {
+          "kind": "abstain",
+          "category": "location",
+          "reason": "US, but location field says remote-friendly while description requires 25% in-office hybrid"
+        },
+        {
+          "kind": "abstain",
+          "category": "start_date",
+          "reason": "not stated"
+        }
+      ],
+      "checks": [
+        {
+          "action": 1,
+          "category": "experience",
+          "ok": true,
+          "reasons": [],
+          "flags": []
+        },
+        {
+          "action": 2,
+          "category": "education",
+          "ok": true,
+          "reasons": [],
+          "flags": []
+        },
+        {
+          "action": 7,
+          "category": "sponsorship",
+          "ok": true,
+          "reasons": [],
+          "flags": []
+        }
+      ],
+      "refusals": [],
+      "lookups": [],
+      "resolved": [
+        "experience",
+        "education",
+        "graduation_window",
+        "work_authorization",
+        "citizenship",
+        "clearance",
+        "sponsorship",
+        "location",
+        "start_date"
+      ],
+      "not_run": [],
+      "budget_left": {
+        "calls": 3,
+        "lookups": 0
+      }
+    }
+  ],
+  "reason": "every category resolved"
+}

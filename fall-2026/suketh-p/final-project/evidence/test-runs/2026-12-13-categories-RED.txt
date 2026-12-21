@@ -1,0 +1,43 @@
+$ python3 -B -W error -m unittest tests.test_fp_labelpage
+....FF
+======================================================================
+FAIL: test_schema_drives_columns (tests.test_fp_labelpage.LabelPageTest.test_schema_drives_columns)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_labelpage.py", line 120, in test_schema_drives_columns
+    self.assertEqual(header, DEFAULT_COLUMNS + ["security_clearance_strength", "security_clearance_alex_meets"])
+AssertionError: Lists differ: ['lab[120 chars]s', 'early_career_strength', 'early_career_ale[226 chars]ets'] != ['lab[120 chars]s', 'graduation_window_strength', 'graduation_[380 chars]ets']
+
+First differing element 7:
+'early_career_strength'
+'graduation_window_strength'
+
+Second list contains 6 additional elements.
+First extra element 17:
+'location_strength'
+
+Diff is 683 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_template_rows_match_ids (tests.test_fp_labelpage.LabelPageTest.test_template_rows_match_ids)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_labelpage.py", line 98, in test_template_rows_match_ids
+    self.assertEqual(rows[0], DEFAULT_COLUMNS)
+AssertionError: Lists differ: ['lab[120 chars]s', 'early_career_strength', 'early_career_ale[162 chars]ets'] != ['lab[120 chars]s', 'graduation_window_strength', 'graduation_[316 chars]ets']
+
+First differing element 7:
+'early_career_strength'
+'graduation_window_strength'
+
+Second list contains 6 additional elements.
+First extra element 15:
+'sponsorship_strength'
+
+Diff is 693 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.026s
+
+FAILED (failures=2)
+exit=1

@@ -1,0 +1,244 @@
+{
+  "schema": "fineprint-posting-result/1",
+  "run_id": "2026-12-14-dev-2",
+  "prompt": {
+    "version": "fp-1",
+    "sha256": "6abaa9408df8589a0f4944ca8e2fd5e51cb81cd761069721cbcafa1a0eba6a81"
+  },
+  "label_id": "L08",
+  "board": "greenhouse/stripe",
+  "key": "8368656",
+  "split": "development",
+  "stratum": "fill",
+  "status": "read",
+  "read_in": "2026-12-14-dev-2",
+  "posting": {
+    "board": "greenhouse/stripe",
+    "key": "8368656",
+    "title": "Technical Solutions Engineer",
+    "location": "Singapore",
+    "captured_at": "2026-12-13T18:37:49Z",
+    "text_sha256": "1d9a7d5cb33b0c11417b4ddfe7287048231d157144747c268e499d12fa6366f0"
+  },
+  "approval": {
+    "run_id": "2026-12-14-dev-2",
+    "lookups": 0
+  },
+  "budget": {
+    "calls": 4,
+    "actions_per_call": 20,
+    "lookups": 1
+  },
+  "calls": 1,
+  "exit": "resolved",
+  "decision": {
+    "outcome": "ruled out",
+    "reasons": [
+      "experience: does not meet: asks for 4 years (48 months); Alex has 36 months even with the 12-month co-op (quote: \"At least 4 years of full-stack software development experience\")",
+      "location: does not meet: outside the US; Alex's documented background covers work in the US only (quote: \"Singapore\")",
+      "education: never rules Alex out (recorded as preferred; rule 3): code's comparison: unclear: the field 'Computer Science, Software Engineering, Computer Engineering, or a related analytical field of study' allows a related field, but the student's answer 2a covers ML and data roles, and this posting's title is not shown to be one (quote: \"Degree in Computer Science, Software Engineering, Computer Engineering, or a related analytical field of study\")"
+    ],
+    "flags": [
+      "sponsorship: I cannot tell whether this role offers sponsorship."
+    ]
+  },
+  "resolved": {
+    "experience": {
+      "kind": "record",
+      "category": "experience",
+      "claim": "The posting requires at least 4 years of full-stack software development experience, without saying whether internships or co-ops count.",
+      "quote": "At least 4 years of full-stack software development experience",
+      "source_field": "description",
+      "strength": "required",
+      "alternatives": [],
+      "value": {
+        "years": 4,
+        "basis": "unclear",
+        "field": "full-stack software development"
+      },
+      "flags": []
+    },
+    "education": {
+      "kind": "record",
+      "category": "education",
+      "claim": "The posting prefers, but does not require, a degree in Computer Science, Software Engineering, Computer Engineering, or a related analytical field, without naming a degree level.",
+      "quote": "Degree in Computer Science, Software Engineering, Computer Engineering, or a related analytical field of study",
+      "source_field": "description",
+      "strength": "preferred",
+      "alternatives": [],
+      "value": {
+        "field": "Computer Science, Software Engineering, Computer Engineering, or a related analytical field of study",
+        "or_equivalent": false
+      },
+      "flags": []
+    },
+    "graduation_window": {
+      "kind": "abstain",
+      "category": "graduation_window",
+      "reason": "not stated"
+    },
+    "work_authorization": {
+      "kind": "abstain",
+      "category": "work_authorization",
+      "reason": "not stated"
+    },
+    "citizenship": {
+      "kind": "abstain",
+      "category": "citizenship",
+      "reason": "not stated"
+    },
+    "clearance": {
+      "kind": "abstain",
+      "category": "clearance",
+      "reason": "not stated"
+    },
+    "sponsorship": {
+      "kind": "abstain",
+      "category": "sponsorship",
+      "reason": "I cannot tell whether this role offers sponsorship."
+    },
+    "location": {
+      "kind": "record",
+      "category": "location",
+      "claim": "The job is located in Singapore, outside the US; the posting says the team is largely remote but does not state this role's work setting.",
+      "quote": "Singapore",
+      "source_field": "location",
+      "strength": "required",
+      "alternatives": [],
+      "value": {
+        "country": "non-US",
+        "setting": null
+      },
+      "flags": []
+    },
+    "start_date": {
+      "kind": "abstain",
+      "category": "start_date",
+      "reason": "not stated"
+    }
+  },
+  "unresolved": [],
+  "refusals": [],
+  "turns": 1,
+  "trace": [
+    {
+      "turn": 1,
+      "prompt_sha256": "242b04ceead68b45df2d268ed3e73219f8766ae6fc0539f684c5f257f5346e10",
+      "reply": "read",
+      "actions": [
+        {
+          "kind": "record",
+          "category": "experience",
+          "claim": "The posting requires at least 4 years of full-stack software development experience, without saying whether internships or co-ops count.",
+          "quote": "At least 4 years of full-stack software development experience",
+          "source_field": "description",
+          "strength": "required",
+          "alternatives": [],
+          "value": {
+            "years": 4,
+            "basis": "unclear",
+            "field": "full-stack software development"
+          }
+        },
+        {
+          "kind": "record",
+          "category": "education",
+          "claim": "The posting prefers, but does not require, a degree in Computer Science, Software Engineering, Computer Engineering, or a related analytical field, without naming a degree level.",
+          "quote": "Degree in Computer Science, Software Engineering, Computer Engineering, or a related analytical field of study",
+          "source_field": "description",
+          "strength": "preferred",
+          "alternatives": [],
+          "value": {
+            "field": "Computer Science, Software Engineering, Computer Engineering, or a related analytical field of study",
+            "or_equivalent": false
+          }
+        },
+        {
+          "kind": "abstain",
+          "category": "graduation_window",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "work_authorization",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "citizenship",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "clearance",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "sponsorship",
+          "reason": "I cannot tell whether this role offers sponsorship."
+        },
+        {
+          "kind": "record",
+          "category": "location",
+          "claim": "The job is located in Singapore, outside the US; the posting says the team is largely remote but does not state this role's work setting.",
+          "quote": "Singapore",
+          "source_field": "location",
+          "strength": "required",
+          "alternatives": [],
+          "value": {
+            "country": "non-US",
+            "setting": null
+          }
+        },
+        {
+          "kind": "abstain",
+          "category": "start_date",
+          "reason": "not stated"
+        }
+      ],
+      "checks": [
+        {
+          "action": 1,
+          "category": "experience",
+          "ok": true,
+          "reasons": [],
+          "flags": []
+        },
+        {
+          "action": 2,
+          "category": "education",
+          "ok": true,
+          "reasons": [],
+          "flags": []
+        },
+        {
+          "action": 8,
+          "category": "location",
+          "ok": true,
+          "reasons": [],
+          "flags": []
+        }
+      ],
+      "refusals": [],
+      "lookups": [],
+      "resolved": [
+        "experience",
+        "education",
+        "graduation_window",
+        "work_authorization",
+        "citizenship",
+        "clearance",
+        "sponsorship",
+        "location",
+        "start_date"
+      ],
+      "not_run": [],
+      "budget_left": {
+        "calls": 3,
+        "lookups": 0
+      }
+    }
+  ],
+  "reason": "every category resolved"
+}

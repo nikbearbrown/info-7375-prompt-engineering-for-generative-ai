@@ -1,0 +1,56 @@
+$ python3 -B -W error -m unittest tests.test_fp_score
+...F...........FF............
+======================================================================
+FAIL: test_no_code_wording_calls_the_labels_the_students (tests.test_fp_score.DenominatorTest.test_no_code_wording_calls_the_labels_the_students)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_score.py", line 134, in test_no_code_wording_calls_the_labels_the_students
+    self.assertEqual(found, [])
+AssertionError: Lists differ: ['__main__.py, line 761', '__main__.py, li[300 chars]e 1'] != []
+
+First list contains 13 additional elements.
+First extra element 0:
+'__main__.py, line 761'
+
++ []
+- ['__main__.py, line 761',
+-  '__main__.py, line 824',
+-  'controlled_failure.py, line 141',
+-  'deliberate.py, line 1',
+-  'deliberate.py, line 67',
+-  'deliberate.py, line 61',
+-  'deliberate.py, line 65',
+-  'deliberate.py, line 211',
+-  'deliberate.py, line 185',
+-  'deliberate.py, line 206',
+-  'deliberate.py, line 208',
+-  'deliberate.py, line 308',
+-  'labelfile.py, line 1']
+
+======================================================================
+FAIL: test_the_deliberate_line_also_gives_the_real_readings (tests.test_fp_score.FailureLinesTest.test_the_deliberate_line_also_gives_the_real_readings) (words='Every planted fault was caught (6 cases). Not part of rule 10: the real readings of the same postings handled 3, missed 1 and left 2 unknown.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_score.py", line 217, in test_the_deliberate_line_also_gives_the_real_readings
+    self.assertEqual(line["words"], words)
+AssertionError: 'Ever[32 chars]ses).' != 'Ever[32 chars]ses). Not part of rule 10: the real readings o[55 chars]own.'
+- Every planted fault was caught (6 cases).
++ Every planted fault was caught (6 cases). Not part of rule 10: the real readings of the same postings handled 3, missed 1 and left 2 unknown.
+
+
+======================================================================
+FAIL: test_the_deliberate_line_also_gives_the_real_readings (tests.test_fp_score.FailureLinesTest.test_the_deliberate_line_also_gives_the_real_readings) (words='Uncaught: case 2. Not part of rule 10: the real readings of the same postings handled 3, missed 1 and left 2 unknown.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_score.py", line 217, in test_the_deliberate_line_also_gives_the_real_readings
+    self.assertEqual(line["words"], words)
+AssertionError: 'Uncaught: case 2.' != 'Uncaught: case 2. Not part of rule 10: the real readings o[55 chars]own.'
+- Uncaught: case 2.
++ Uncaught: case 2. Not part of rule 10: the real readings of the same postings handled 3, missed 1 and left 2 unknown.
+
+
+----------------------------------------------------------------------
+Ran 28 tests in 0.083s
+
+FAILED (failures=3)
+exit=1

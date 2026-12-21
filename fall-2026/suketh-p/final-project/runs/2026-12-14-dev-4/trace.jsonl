@@ -1,0 +1,62 @@
+{"seq": 1, "at": "2026-12-14T22:35:09Z", "event": "start", "schema": "fineprint-run-trace/1", "run_id": "2026-12-14-dev-4", "split": "development", "mode": "live", "approval": "2026-12-14-dev-4:89", "lookups": 0, "budget": {"calls": 89, "calls_per_run": 150, "calls_per_day": 150, "postings": 60, "run_seconds": 3600.0, "model_errors_in_a_row": 2, "per_posting": {"calls": 4, "actions_per_call": 20, "lookups": 1}}, "prompt": {"version": "fp-3", "sha256": "ec8b4de874c2b2e5aaad554bb14443b88f2c36519b5faeaaa3b8f32bf55f88ad"}, "labels": {"path": "labels/labels.tsv", "sha256": "fd6353b4d54684654cd47a1307298a11afd49aa475e44a7c9b4422750b3b1b73"}, "capture": {"folder": "runs/2026-12-13-capture-1", "trace_sha256": "69ec4b4cecc2fa8c75b4ad67a62b021d743b68dc27feb3742d15ab8894bde123"}, "postings": ["L02", "L04", "L05", "L06", "L08", "L09", "L12", "L14", "L15", "L17", "L22", "L24", "L25", "L26", "L29", "L30", "L32", "L34", "L36", "L37", "L38", "L39", "L41", "L42", "L47", "L50", "L51", "L55", "L56", "L60"], "carried": {}, "read_again": {"L02": "2026-12-14-dev-3", "L04": "2026-12-14-dev-3", "L05": "2026-12-14-dev-3", "L06": "2026-12-14-dev-3", "L08": "2026-12-14-dev-3", "L09": "2026-12-14-dev-3", "L12": "2026-12-14-dev-3", "L14": "2026-12-14-dev-3", "L15": "2026-12-14-dev-3", "L17": "2026-12-14-dev-3", "L22": "2026-12-14-dev-3", "L24": "2026-12-14-dev-3", "L25": "2026-12-14-dev-3", "L26": "2026-12-14-dev-3", "L29": "2026-12-14-dev-3", "L30": "2026-12-14-dev-3", "L32": "2026-12-14-dev-3", "L34": "2026-12-14-dev-3", "L36": "2026-12-14-dev-3", "L37": "2026-12-14-dev-3", "L38": "2026-12-14-dev-3", "L39": "2026-12-14-dev-3", "L41": "2026-12-14-dev-3", "L42": "2026-12-14-dev-3", "L47": "2026-12-14-dev-3", "L50": "2026-12-14-dev-3", "L51": "2026-12-14-dev-3", "L55": "2026-12-14-dev-3", "L56": "2026-12-14-dev-3", "L60": "2026-12-14-dev-3"}, "replay_from": null}
+{"seq": 2, "at": "2026-12-14T22:35:09Z", "event": "call", "label_id": "L02", "call": 1, "day": "2026-12-14", "calls_that_day": 62}
+{"seq": 3, "at": "2026-12-14T22:35:14Z", "event": "posting", "label_id": "L02", "status": "read", "exit": "resolved", "turns": 1, "calls": 1, "reason": "every category resolved"}
+{"seq": 4, "at": "2026-12-14T22:35:14Z", "event": "call", "label_id": "L04", "call": 2, "day": "2026-12-14", "calls_that_day": 63}
+{"seq": 5, "at": "2026-12-14T22:35:21Z", "event": "posting", "label_id": "L04", "status": "read", "exit": "resolved", "turns": 1, "calls": 1, "reason": "every category resolved"}
+{"seq": 6, "at": "2026-12-14T22:35:21Z", "event": "call", "label_id": "L05", "call": 3, "day": "2026-12-14", "calls_that_day": 64}
+{"seq": 7, "at": "2026-12-14T22:35:29Z", "event": "posting", "label_id": "L05", "status": "read", "exit": "resolved", "turns": 1, "calls": 1, "reason": "every category resolved"}
+{"seq": 8, "at": "2026-12-14T22:35:29Z", "event": "call", "label_id": "L06", "call": 4, "day": "2026-12-14", "calls_that_day": 65}
+{"seq": 9, "at": "2026-12-14T22:35:35Z", "event": "posting", "label_id": "L06", "status": "read", "exit": "resolved", "turns": 1, "calls": 1, "reason": "every category resolved"}
+{"seq": 10, "at": "2026-12-14T22:35:35Z", "event": "call", "label_id": "L08", "call": 5, "day": "2026-12-14", "calls_that_day": 66}
+{"seq": 11, "at": "2026-12-14T22:35:42Z", "event": "posting", "label_id": "L08", "status": "read", "exit": "resolved", "turns": 1, "calls": 1, "reason": "every category resolved"}
+{"seq": 12, "at": "2026-12-14T22:35:42Z", "event": "call", "label_id": "L09", "call": 6, "day": "2026-12-14", "calls_that_day": 67}
+{"seq": 13, "at": "2026-12-14T22:35:47Z", "event": "posting", "label_id": "L09", "status": "read", "exit": "resolved", "turns": 1, "calls": 1, "reason": "every category resolved"}
+{"seq": 14, "at": "2026-12-14T22:35:47Z", "event": "call", "label_id": "L12", "call": 7, "day": "2026-12-14", "calls_that_day": 68}
+{"seq": 15, "at": "2026-12-14T22:35:51Z", "event": "posting", "label_id": "L12", "status": "read", "exit": "resolved", "turns": 1, "calls": 1, "reason": "every category resolved"}
+{"seq": 16, "at": "2026-12-14T22:35:51Z", "event": "call", "label_id": "L14", "call": 8, "day": "2026-12-14", "calls_that_day": 69}
+{"seq": 17, "at": "2026-12-14T22:35:56Z", "event": "posting", "label_id": "L14", "status": "read", "exit": "resolved", "turns": 1, "calls": 1, "reason": "every category resolved"}
+{"seq": 18, "at": "2026-12-14T22:35:56Z", "event": "call", "label_id": "L15", "call": 9, "day": "2026-12-14", "calls_that_day": 70}
+{"seq": 19, "at": "2026-12-14T22:36:02Z", "event": "posting", "label_id": "L15", "status": "read", "exit": "resolved", "turns": 1, "calls": 1, "reason": "every category resolved"}
+{"seq": 20, "at": "2026-12-14T22:36:02Z", "event": "call", "label_id": "L17", "call": 10, "day": "2026-12-14", "calls_that_day": 71}
+{"seq": 21, "at": "2026-12-14T22:36:07Z", "event": "posting", "label_id": "L17", "status": "read", "exit": "resolved", "turns": 1, "calls": 1, "reason": "every category resolved"}
+{"seq": 22, "at": "2026-12-14T22:36:07Z", "event": "call", "label_id": "L22", "call": 11, "day": "2026-12-14", "calls_that_day": 72}
+{"seq": 23, "at": "2026-12-14T22:36:14Z", "event": "posting", "label_id": "L22", "status": "read", "exit": "resolved", "turns": 1, "calls": 1, "reason": "every category resolved"}
+{"seq": 24, "at": "2026-12-14T22:36:14Z", "event": "call", "label_id": "L24", "call": 12, "day": "2026-12-14", "calls_that_day": 73}
+{"seq": 25, "at": "2026-12-14T22:36:22Z", "event": "posting", "label_id": "L24", "status": "read", "exit": "resolved", "turns": 1, "calls": 1, "reason": "every category resolved"}
+{"seq": 26, "at": "2026-12-14T22:36:22Z", "event": "call", "label_id": "L25", "call": 13, "day": "2026-12-14", "calls_that_day": 74}
+{"seq": 27, "at": "2026-12-14T22:36:28Z", "event": "posting", "label_id": "L25", "status": "read", "exit": "resolved", "turns": 1, "calls": 1, "reason": "every category resolved"}
+{"seq": 28, "at": "2026-12-14T22:36:28Z", "event": "call", "label_id": "L26", "call": 14, "day": "2026-12-14", "calls_that_day": 75}
+{"seq": 29, "at": "2026-12-14T22:36:33Z", "event": "posting", "label_id": "L26", "status": "read", "exit": "resolved", "turns": 1, "calls": 1, "reason": "every category resolved"}
+{"seq": 30, "at": "2026-12-14T22:36:33Z", "event": "call", "label_id": "L29", "call": 15, "day": "2026-12-14", "calls_that_day": 76}
+{"seq": 31, "at": "2026-12-14T22:36:40Z", "event": "posting", "label_id": "L29", "status": "read", "exit": "resolved", "turns": 1, "calls": 1, "reason": "every category resolved"}
+{"seq": 32, "at": "2026-12-14T22:36:40Z", "event": "call", "label_id": "L30", "call": 16, "day": "2026-12-14", "calls_that_day": 77}
+{"seq": 33, "at": "2026-12-14T22:36:48Z", "event": "posting", "label_id": "L30", "status": "read", "exit": "resolved", "turns": 1, "calls": 1, "reason": "every category resolved"}
+{"seq": 34, "at": "2026-12-14T22:36:48Z", "event": "call", "label_id": "L32", "call": 17, "day": "2026-12-14", "calls_that_day": 78}
+{"seq": 35, "at": "2026-12-14T22:36:52Z", "event": "posting", "label_id": "L32", "status": "read", "exit": "resolved", "turns": 1, "calls": 1, "reason": "every category resolved"}
+{"seq": 36, "at": "2026-12-14T22:36:52Z", "event": "call", "label_id": "L34", "call": 18, "day": "2026-12-14", "calls_that_day": 79}
+{"seq": 37, "at": "2026-12-14T22:36:58Z", "event": "posting", "label_id": "L34", "status": "read", "exit": "resolved", "turns": 1, "calls": 1, "reason": "every category resolved"}
+{"seq": 38, "at": "2026-12-14T22:36:58Z", "event": "call", "label_id": "L36", "call": 19, "day": "2026-12-14", "calls_that_day": 80}
+{"seq": 39, "at": "2026-12-14T22:37:03Z", "event": "posting", "label_id": "L36", "status": "read", "exit": "resolved", "turns": 1, "calls": 1, "reason": "every category resolved"}
+{"seq": 40, "at": "2026-12-14T22:37:03Z", "event": "call", "label_id": "L37", "call": 20, "day": "2026-12-14", "calls_that_day": 81}
+{"seq": 41, "at": "2026-12-14T22:37:11Z", "event": "posting", "label_id": "L37", "status": "read", "exit": "resolved", "turns": 1, "calls": 1, "reason": "every category resolved"}
+{"seq": 42, "at": "2026-12-14T22:37:11Z", "event": "call", "label_id": "L38", "call": 21, "day": "2026-12-14", "calls_that_day": 82}
+{"seq": 43, "at": "2026-12-14T22:37:22Z", "event": "posting", "label_id": "L38", "status": "read", "exit": "resolved", "turns": 1, "calls": 1, "reason": "every category resolved"}
+{"seq": 44, "at": "2026-12-14T22:37:22Z", "event": "call", "label_id": "L39", "call": 22, "day": "2026-12-14", "calls_that_day": 83}
+{"seq": 45, "at": "2026-12-14T22:37:29Z", "event": "posting", "label_id": "L39", "status": "read", "exit": "resolved", "turns": 1, "calls": 1, "reason": "every category resolved"}
+{"seq": 46, "at": "2026-12-14T22:37:29Z", "event": "call", "label_id": "L41", "call": 23, "day": "2026-12-14", "calls_that_day": 84}
+{"seq": 47, "at": "2026-12-14T22:37:36Z", "event": "posting", "label_id": "L41", "status": "read", "exit": "resolved", "turns": 1, "calls": 1, "reason": "every category resolved"}
+{"seq": 48, "at": "2026-12-14T22:37:36Z", "event": "call", "label_id": "L42", "call": 24, "day": "2026-12-14", "calls_that_day": 85}
+{"seq": 49, "at": "2026-12-14T22:37:42Z", "event": "posting", "label_id": "L42", "status": "read", "exit": "resolved", "turns": 1, "calls": 1, "reason": "every category resolved"}
+{"seq": 50, "at": "2026-12-14T22:37:42Z", "event": "call", "label_id": "L47", "call": 25, "day": "2026-12-14", "calls_that_day": 86}
+{"seq": 51, "at": "2026-12-14T22:37:47Z", "event": "posting", "label_id": "L47", "status": "read", "exit": "resolved", "turns": 1, "calls": 1, "reason": "every category resolved"}
+{"seq": 52, "at": "2026-12-14T22:37:47Z", "event": "call", "label_id": "L50", "call": 26, "day": "2026-12-14", "calls_that_day": 87}
+{"seq": 53, "at": "2026-12-14T22:37:53Z", "event": "posting", "label_id": "L50", "status": "read", "exit": "resolved", "turns": 1, "calls": 1, "reason": "every category resolved"}
+{"seq": 54, "at": "2026-12-14T22:37:53Z", "event": "call", "label_id": "L51", "call": 27, "day": "2026-12-14", "calls_that_day": 88}
+{"seq": 55, "at": "2026-12-14T22:37:58Z", "event": "posting", "label_id": "L51", "status": "read", "exit": "resolved", "turns": 1, "calls": 1, "reason": "every category resolved"}
+{"seq": 56, "at": "2026-12-14T22:37:58Z", "event": "call", "label_id": "L55", "call": 28, "day": "2026-12-14", "calls_that_day": 89}
+{"seq": 57, "at": "2026-12-14T22:38:05Z", "event": "posting", "label_id": "L55", "status": "read", "exit": "resolved", "turns": 1, "calls": 1, "reason": "every category resolved"}
+{"seq": 58, "at": "2026-12-14T22:38:05Z", "event": "call", "label_id": "L56", "call": 29, "day": "2026-12-14", "calls_that_day": 90}
+{"seq": 59, "at": "2026-12-14T22:38:13Z", "event": "posting", "label_id": "L56", "status": "read", "exit": "resolved", "turns": 1, "calls": 1, "reason": "every category resolved"}
+{"seq": 60, "at": "2026-12-14T22:38:13Z", "event": "call", "label_id": "L60", "call": 30, "day": "2026-12-14", "calls_that_day": 91}
+{"seq": 61, "at": "2026-12-14T22:38:19Z", "event": "posting", "label_id": "L60", "status": "read", "exit": "resolved", "turns": 1, "calls": 1, "reason": "every category resolved"}
+{"seq": 62, "at": "2026-12-14T22:38:19Z", "event": "end", "exit": "finished", "reason": "every posting of the split has a result", "used": {"calls": 30, "lookups": 0, "seconds": 190.818}}

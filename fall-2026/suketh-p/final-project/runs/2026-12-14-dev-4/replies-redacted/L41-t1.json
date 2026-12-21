@@ -1,0 +1,36 @@
+{
+  "schema": "fineprint-reply-redacted/1",
+  "source": "runs/2026-12-14-dev-4/replies/L41-t1.json",
+  "source_sha256": "aa433750ac76ebecd6eab45ec26aecfe8247e8b0336ba9a45ccd4f77ffdfdf31",
+  "item_id": "L41",
+  "turn": 1,
+  "model": "claude-opus-5-5",
+  "cli_version": "2.1.291 (Claude Code)",
+  "command": [
+    "claude",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--system-prompt",
+    "<system>",
+    "--tools",
+    "",
+    "--setting-sources",
+    "",
+    "--strict-mcp-config",
+    "--disable-slash-commands",
+    "--no-session-persistence",
+    "--output-format",
+    "json"
+  ],
+  "prompt_sha256": "560bb834724623382d5740da61d44ba778f8c1a5c3f8c9851f8e9d04f2ca5cfd",
+  "system_sha256": "ac87da8ed900a4097bc0cc6b5966a6e453fa9455c422801e2bae6a77d96b38a5",
+  "user_sha256": "5c1194dbfffa8c1f99a8855f9025578b56c99fcccdfae74736ef1388ccef9d58",
+  "reply": {
+    "returncode": 0,
+    "stdout": "{\"duration_api_ms\":6839,\"stop_reason\":\"end_turn\",\"session_id\":\"52679dc7-5324-43fb-a6eb-fe3b979d5044\",\"total_cost_usd\":0.0413932,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2871,\"cache_read_input_tokens\":2586,\"output_tokens\":895,\"output_tokens_details\":{\"thinking_tokens\":351},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2871,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":895,\"cacheReadInputTokens\":2586,\"cacheCreationInputTokens\":2871,\"webSearchRequests\":0,\"costUSD\":0.0413932,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":351,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"actions\\\": [\\n{\\\"kind\\\": \\\"record\\\", \\\"category\\\": \\\"experience\\\", \\\"claim\\\": \\\"The posting asks for experience building and operating complex distributed systems or infrastructure; no number of years is given.\\\", \\\"quote\\\": \\\"Have built and operated complex distributed systems or infrastructure where performance, reliability, and correctness matter.\\\", \\\"source_field\\\": \\\"description\\\", \\\"strength\\\": \\\"required\\\", \\\"alternatives\\\": [], \\\"value\\\": {\\\"basis\\\": \\\"unclear\\\", \\\"field\\\": \\\"complex distributed systems or infrastructure where performance, reliability, and correctness matter\\\"}},\\n{\\\"kind\\\": \\\"abstain\\\", \\\"category\\\": \\\"education\\\", \\\"reason\\\": \\\"not stated\\\"},\\n{\\\"kind\\\": \\\"abstain\\\", \\\"category\\\": \\\"graduation_window\\\", \\\"reason\\\": \\\"not stated\\\"},\\n{\\\"kind\\\": \\\"abstain\\\", \\\"category\\\": \\\"work_authorization\\\", \\\"reason\\\": \\\"not stated\\\"},\\n{\\\"kind\\\": \\\"abstain\\\", \\\"category\\\": \\\"citizenship\\\", \\\"reason\\\": \\\"not stated\\\"},\\n{\\\"kind\\\": \\\"abstain\\\", \\\"category\\\": \\\"clearance\\\", \\\"reason\\\": \\\"not stated\\\"},\\n{\\\"kind\\\": \\\"abstain\\\", \\\"category\\\": \\\"sponsorship\\\", \\\"reason\\\": \\\"I cannot tell whether this role offers sponsorship.\\\"},\\n{\\\"kind\\\": \\\"record\\\", \\\"category\\\": \\\"location\\\", \\\"claim\\\": \\\"The role is hybrid, three days a week in the office, based in San Francisco, New York City or London.\\\", \\\"quote\\\": \\\"This role is based in San Francisco, CA, New York City, NY, or London, UK. We use a hybrid work model of three days in the office per week\\\", \\\"source_field\\\": \\\"description\\\", \\\"strength\\\": \\\"required\\\", \\\"alternatives\\\": [], \\\"value\\\": {\\\"country\\\": \\\"US\\\", \\\"setting\\\": \\\"hybrid\\\"}},\\n{\\\"kind\\\": \\\"abstain\\\", \\\"category\\\": \\\"start_date\\\", \\\"reason\\\": \\\"not stated\\\"}\\n]}\",\"ttft_ms\":3245,\"type\":\"result\",\"duration_ms\":6864,\"uuid\":\"cd4376dc-33e0-44b0-bc52-0df21295af40\",\"ttft_stream_ms\":510,\"time_to_request_ms\":21,\"time_to_request_phases_ms\":{\"other\":4,\"system_prompt\":4,\"resume_other\":0,\"process_user_input\":1,\"input_attachments\":4,\"input_hooks\":0,\"tool_pool_refresh\":1,\"init_message\":0,\"engine_pickup\":1,\"message_prep\":0,\"model_config_wait\":0,\"autocompact\":1,\"query_setup\":0,\"auto_mode_context_wait\":1,\"model_gates\":0,\"tool_schema_build\":0,\"message_normalization\":1,\"client_creation\":1,\"request_build\":2},\"turn_start_resume_kind\":\"none\",\"process_turn_index\":0,\"time_to_request_loop_lag_ms\":0,\"time_to_request_cpu_ms\":37,\"time_to_request_major_faults\":0,\"input_attachments_detail\":{\"slowest_producer\":\"session_settings\",\"slowest_producer_ms\":3,\"cpu_ms\":7,\"major_faults\":0},\"first_content_frame_ms\":510,\"queued_turn_count\":0,\"result_index\":0}\n",
+    "stderr": "",
+    "started_at": "2026-12-14T22:37:29Z",
+    "finished_at": "2026-12-14T22:37:36Z"
+  }
+}

@@ -1,0 +1,20 @@
+$ python3 -B -W error -m unittest tests.test_fp_checks
+F.......................
+======================================================================
+FAIL: test_flag_words_fit_either_kind (tests.test_fp_checks.HeadingTest.test_flag_words_fit_either_kind)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_checks.py", line 162, in test_flag_words_fit_either_kind
+    self.assertEqual(FLAG_PREFERRED, "preferred wording recorded as a requirement")
+AssertionError: 'preferred wording recorded as required' != 'preferred wording recorded as a requirement'
+- preferred wording recorded as required
+?                                      ^
++ preferred wording recorded as a requirement
+?                              ++        ^^^^
+
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.002s
+
+FAILED (failures=1)
+exit=1

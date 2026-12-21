@@ -1,0 +1,106 @@
+$ python3 -B -W error -m unittest tests.test_fp_checks
+FFFFF.FE................
+======================================================================
+ERROR: test_what_counts_as_a_heading (tests.test_fp_checks.HeadingTest.test_what_counts_as_a_heading)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_checks.py", line 140, in test_what_counts_as_a_heading
+    self.assertEqual([text.is_heading(block) for block in blocks], [True, False, True, True, False, False])
+                      ^^^^^^^^^^^^^^^
+AttributeError: module 'fineprint.text' has no attribute 'is_heading'
+
+======================================================================
+FAIL: test_heading_forms (tests.test_fp_checks.HeadingTest.test_heading_forms) (heading='<p><strong>Preferred qualifications</strong></p>')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_checks.py", line 122, in test_heading_forms
+    self.assertEqual(self.flags(heading + self.BULLET), [FLAG_PREFERRED])
+AssertionError: Lists differ: [] != ['preferred wording recorded as required']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'preferred wording recorded as required'
+
+- []
++ ['preferred wording recorded as required']
+
+======================================================================
+FAIL: test_heading_forms (tests.test_fp_checks.HeadingTest.test_heading_forms) (heading='<p>Preferred:</p>')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_checks.py", line 122, in test_heading_forms
+    self.assertEqual(self.flags(heading + self.BULLET), [FLAG_PREFERRED])
+AssertionError: Lists differ: [] != ['preferred wording recorded as required']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'preferred wording recorded as required'
+
+- []
++ ['preferred wording recorded as required']
+
+======================================================================
+FAIL: test_heading_forms (tests.test_fp_checks.HeadingTest.test_heading_forms) (heading='<h2>PREFERRED</h2>')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_checks.py", line 122, in test_heading_forms
+    self.assertEqual(self.flags(heading + self.BULLET), [FLAG_PREFERRED])
+AssertionError: Lists differ: [] != ['preferred wording recorded as required']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'preferred wording recorded as required'
+
+- []
++ ['preferred wording recorded as required']
+
+======================================================================
+FAIL: test_heading_forms (tests.test_fp_checks.HeadingTest.test_heading_forms) (heading="<p><b>What we'd like to see (preferred):</b></p>")
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_checks.py", line 122, in test_heading_forms
+    self.assertEqual(self.flags(heading + self.BULLET), [FLAG_PREFERRED])
+AssertionError: Lists differ: [] != ['preferred wording recorded as required']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'preferred wording recorded as required'
+
+- []
++ ['preferred wording recorded as required']
+
+======================================================================
+FAIL: test_nearest_heading_wins (tests.test_fp_checks.HeadingTest.test_nearest_heading_wins)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_checks.py", line 127, in test_nearest_heading_wins
+    self.assertEqual(self.flags("<h3>Requirements</h3><p>Preferred:</p>" + self.BULLET), [FLAG_PREFERRED])
+AssertionError: Lists differ: [] != ['preferred wording recorded as required']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'preferred wording recorded as required'
+
+- []
++ ['preferred wording recorded as required']
+
+======================================================================
+FAIL: test_preferred_heading_flags_required (tests.test_fp_checks.HeadingTest.test_preferred_heading_flags_required)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_checks.py", line 114, in test_preferred_heading_flags_required
+    self.assertEqual(self.flags("<h3>Preferred qualifications</h3>" + self.BULLET), [FLAG_PREFERRED])
+AssertionError: Lists differ: [] != ['preferred wording recorded as required']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'preferred wording recorded as required'
+
+- []
++ ['preferred wording recorded as required']
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.003s
+
+FAILED (failures=6, errors=1)
+exit=1

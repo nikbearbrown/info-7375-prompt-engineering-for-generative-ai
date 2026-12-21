@@ -1,0 +1,194 @@
+{
+  "schema": "fineprint-posting-result/1",
+  "run_id": "2026-12-14-heldout-1",
+  "prompt": {
+    "version": "fp-3",
+    "sha256": "ec8b4de874c2b2e5aaad554bb14443b88f2c36519b5faeaaa3b8f32bf55f88ad"
+  },
+  "label_id": "L49",
+  "board": "ashby/openai",
+  "key": "https://jobs.ashbyhq.com/openai/e6e5e4b6-a1d9-4a4e-beef-8d3befef08c0",
+  "split": "held-out",
+  "stratum": "reject",
+  "status": "read",
+  "read_in": "2026-12-14-heldout-1",
+  "posting": {
+    "board": "ashby/openai",
+    "key": "https://jobs.ashbyhq.com/openai/e6e5e4b6-a1d9-4a4e-beef-8d3befef08c0",
+    "title": "Android Engineer, Plugin Developer Platform",
+    "location": "San Francisco",
+    "captured_at": "2026-12-13T18:37:55Z",
+    "text_sha256": "28519146f3273e6cb8921a940c310b169bcdecf7be631a0a79a27ac04c2e2470"
+  },
+  "approval": {
+    "run_id": "2026-12-14-heldout-1",
+    "lookups": 0
+  },
+  "budget": {
+    "calls": 4,
+    "actions_per_call": 20,
+    "lookups": 1
+  },
+  "calls": 1,
+  "exit": "resolved",
+  "decision": {
+    "outcome": "needs a person",
+    "reasons": [
+      "experience: unclear: the reader abstained: asks for deep experience, no number of years given (rule 9)",
+      "location: meets: in the US; Alex relocates anywhere in the US (quote: \"This role is based in San Francisco. We use a hybrid work model\")"
+    ],
+    "flags": [
+      "experience: asks for deep experience, no number of years given",
+      "sponsorship: I cannot tell whether this role offers sponsorship."
+    ]
+  },
+  "resolved": {
+    "experience": {
+      "kind": "abstain",
+      "category": "experience",
+      "reason": "asks for deep experience, no number of years given"
+    },
+    "education": {
+      "kind": "abstain",
+      "category": "education",
+      "reason": "not stated"
+    },
+    "graduation_window": {
+      "kind": "abstain",
+      "category": "graduation_window",
+      "reason": "not stated"
+    },
+    "work_authorization": {
+      "kind": "abstain",
+      "category": "work_authorization",
+      "reason": "not stated"
+    },
+    "citizenship": {
+      "kind": "abstain",
+      "category": "citizenship",
+      "reason": "not stated"
+    },
+    "clearance": {
+      "kind": "abstain",
+      "category": "clearance",
+      "reason": "not stated"
+    },
+    "sponsorship": {
+      "kind": "abstain",
+      "category": "sponsorship",
+      "reason": "I cannot tell whether this role offers sponsorship."
+    },
+    "location": {
+      "kind": "record",
+      "category": "location",
+      "claim": "The job is based in San Francisco, US, on a hybrid model.",
+      "quote": "This role is based in San Francisco. We use a hybrid work model",
+      "source_field": "description",
+      "strength": "required",
+      "alternatives": [],
+      "value": {
+        "country": "US",
+        "setting": "hybrid"
+      },
+      "flags": []
+    },
+    "start_date": {
+      "kind": "abstain",
+      "category": "start_date",
+      "reason": "not stated"
+    }
+  },
+  "unresolved": [],
+  "refusals": [],
+  "turns": 1,
+  "trace": [
+    {
+      "turn": 1,
+      "prompt_sha256": "970f663ab1cc8a7169a6023b84f4748b29c9253e86f32c93deebff7e9d0aadde",
+      "reply": "read",
+      "actions": [
+        {
+          "kind": "abstain",
+          "category": "experience",
+          "reason": "asks for deep experience, no number of years given"
+        },
+        {
+          "kind": "abstain",
+          "category": "education",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "graduation_window",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "work_authorization",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "citizenship",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "clearance",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "sponsorship",
+          "reason": "I cannot tell whether this role offers sponsorship."
+        },
+        {
+          "kind": "record",
+          "category": "location",
+          "claim": "The job is based in San Francisco, US, on a hybrid model.",
+          "quote": "This role is based in San Francisco. We use a hybrid work model",
+          "source_field": "description",
+          "strength": "required",
+          "alternatives": [],
+          "value": {
+            "country": "US",
+            "setting": "hybrid"
+          }
+        },
+        {
+          "kind": "abstain",
+          "category": "start_date",
+          "reason": "not stated"
+        }
+      ],
+      "checks": [
+        {
+          "action": 8,
+          "category": "location",
+          "ok": true,
+          "reasons": [],
+          "flags": []
+        }
+      ],
+      "refusals": [],
+      "lookups": [],
+      "resolved": [
+        "experience",
+        "education",
+        "graduation_window",
+        "work_authorization",
+        "citizenship",
+        "clearance",
+        "sponsorship",
+        "location",
+        "start_date"
+      ],
+      "not_run": [],
+      "budget_left": {
+        "calls": 3,
+        "lookups": 0
+      }
+    }
+  ],
+  "reason": "every category resolved"
+}

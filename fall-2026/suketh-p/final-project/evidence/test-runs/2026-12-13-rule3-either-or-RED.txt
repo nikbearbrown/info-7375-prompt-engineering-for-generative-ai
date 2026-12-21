@@ -1,0 +1,30 @@
+$ python3 -B -W error -m unittest tests.test_fp_checks tests.test_fp_decide
+....F.........................................F.....................
+======================================================================
+FAIL: test_preferred_heading_flags_either_or_too (tests.test_fp_checks.HeadingTest.test_preferred_heading_flags_either_or_too)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_checks.py", line 147, in test_preferred_heading_flags_either_or_too
+    self.assertEqual(flagged["flags"], [FLAG_PREFERRED])
+AssertionError: Lists differ: [] != ['preferred wording recorded as required']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'preferred wording recorded as required'
+
+- []
++ ['preferred wording recorded as required']
+
+======================================================================
+FAIL: test_flagged_either_or_is_a_preference (tests.test_fp_decide.EducationTest.test_flagged_either_or_is_a_preference)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_decide.py", line 164, in test_flagged_either_or_is_a_preference
+    self.assertTrue(result["reasons"][0].startswith(
+AssertionError: False is not true : {'outcome': 'worth a look', 'reasons': ['education: never rules Alex out (recorded as either_or; rule 3): code\'s comparison: does not meet: every path fails: asks for 5 years (60 months); Alex has 36 months even with the 12-month co-op | asks for a PhD; Alex has an MS (rule 4) (quote: "The posting\'s words on education.")'], 'flags': ['preferred wording recorded as required', 'sponsorship: I cannot tell whether this role offers sponsorship.']}
+
+----------------------------------------------------------------------
+Ran 68 tests in 0.005s
+
+FAILED (failures=2)
+exit=1

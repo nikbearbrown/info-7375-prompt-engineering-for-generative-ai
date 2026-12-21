@@ -1,0 +1,36 @@
+{
+  "schema": "fineprint-reply-redacted/1",
+  "source": "runs/2026-12-14-heldout-1/replies/L20-t1.json",
+  "source_sha256": "05650ba68f1bbb16da8188cd3c1af4b8cac38f7568f6e7c43e81c6b13e162e53",
+  "item_id": "L20",
+  "turn": 1,
+  "model": "claude-opus-5-5",
+  "cli_version": "2.1.291 (Claude Code)",
+  "command": [
+    "claude",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--system-prompt",
+    "<system>",
+    "--tools",
+    "",
+    "--setting-sources",
+    "",
+    "--strict-mcp-config",
+    "--disable-slash-commands",
+    "--no-session-persistence",
+    "--output-format",
+    "json"
+  ],
+  "prompt_sha256": "51054a15981b763f521bb78692280ba770707650ceba9ce2148ce6d9506b7255",
+  "system_sha256": "ac87da8ed900a4097bc0cc6b5966a6e453fa9455c422801e2bae6a77d96b38a5",
+  "user_sha256": "364d071860151ebce686740136aaec9c8266c7a9f35b23264e2213645269e7d6",
+  "reply": {
+    "returncode": 0,
+    "stdout": "{\"duration_api_ms\":5443,\"stop_reason\":\"end_turn\",\"session_id\":\"51e21676-e8b7-4887-87fd-d88476cbe506\",\"total_cost_usd\":0.0342452,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":2305,\"cache_read_input_tokens\":2586,\"output_tokens\":764,\"output_tokens_details\":{\"thinking_tokens\":150},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":2305,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":2,\"outputTokens\":764,\"cacheReadInputTokens\":2586,\"cacheCreationInputTokens\":2305,\"webSearchRequests\":0,\"costUSD\":0.0342452,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":150,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"{\\\"actions\\\": [{\\\"kind\\\": \\\"record\\\", \\\"category\\\": \\\"experience\\\", \\\"claim\\\": \\\"The posting requires 6+ years of software engineering experience, including substantial work across mobile and backend systems.\\\", \\\"quote\\\": \\\"6+ years of software engineering experience, including substantial work across mobile and backend systems.\\\", \\\"source_field\\\": \\\"description\\\", \\\"strength\\\": \\\"required\\\", \\\"alternatives\\\": [], \\\"value\\\": {\\\"years\\\": 6, \\\"basis\\\": \\\"unclear\\\", \\\"field\\\": \\\"software engineering\\\"}}, {\\\"kind\\\": \\\"record\\\", \\\"category\\\": \\\"education\\\", \\\"claim\\\": \\\"The posting requires a BS or MS in Computer Science or a related field, or equivalent practical experience.\\\", \\\"quote\\\": \\\"BS or MS in Computer Science or a related field, or equivalent practical experience.\\\", \\\"source_field\\\": \\\"description\\\", \\\"strength\\\": \\\"required\\\", \\\"alternatives\\\": [], \\\"value\\\": {\\\"degree\\\": \\\"BS\\\", \\\"field\\\": \\\"Computer Science or a related field\\\", \\\"or_equivalent\\\": true}}, {\\\"kind\\\": \\\"abstain\\\", \\\"category\\\": \\\"graduation_window\\\", \\\"reason\\\": \\\"not stated\\\"}, {\\\"kind\\\": \\\"abstain\\\", \\\"category\\\": \\\"work_authorization\\\", \\\"reason\\\": \\\"not stated\\\"}, {\\\"kind\\\": \\\"abstain\\\", \\\"category\\\": \\\"citizenship\\\", \\\"reason\\\": \\\"not stated\\\"}, {\\\"kind\\\": \\\"abstain\\\", \\\"category\\\": \\\"clearance\\\", \\\"reason\\\": \\\"not stated\\\"}, {\\\"kind\\\": \\\"abstain\\\", \\\"category\\\": \\\"sponsorship\\\", \\\"reason\\\": \\\"I cannot tell whether this role offers sponsorship.\\\"}, {\\\"kind\\\": \\\"record\\\", \\\"category\\\": \\\"location\\\", \\\"claim\\\": \\\"The job is in the US, in San Francisco, Seattle or New York City, with no on-site, hybrid or remote setting stated.\\\", \\\"quote\\\": \\\"US - San Francisco, Seattle, New York City\\\", \\\"source_field\\\": \\\"location\\\", \\\"strength\\\": \\\"required\\\", \\\"alternatives\\\": [], \\\"value\\\": {\\\"country\\\": \\\"US\\\", \\\"setting\\\": null}}, {\\\"kind\\\": \\\"abstain\\\", \\\"category\\\": \\\"start_date\\\", \\\"reason\\\": \\\"not stated\\\"}]}\",\"ttft_ms\":1569,\"type\":\"result\",\"duration_ms\":5472,\"uuid\":\"e8dbb5ff-2112-45dc-91b5-01f5118d7091\",\"ttft_stream_ms\":506,\"time_to_request_ms\":18,\"time_to_request_phases_ms\":{\"other\":4,\"system_prompt\":4,\"resume_other\":0,\"process_user_input\":1,\"input_attachments\":2,\"input_hooks\":1,\"tool_pool_refresh\":0,\"init_message\":1,\"engine_pickup\":0,\"message_prep\":0,\"model_config_wait\":1,\"autocompact\":0,\"query_setup\":1,\"auto_mode_context_wait\":0,\"model_gates\":0,\"tool_schema_build\":0,\"message_normalization\":1,\"client_creation\":1,\"request_build\":1},\"turn_start_resume_kind\":\"none\",\"process_turn_index\":0,\"time_to_request_loop_lag_ms\":0,\"time_to_request_cpu_ms\":27,\"time_to_request_major_faults\":0,\"input_attachments_detail\":{\"slowest_producer\":\"session_settings\",\"slowest_producer_ms\":2,\"cpu_ms\":5,\"major_faults\":0},\"first_content_frame_ms\":506,\"queued_turn_count\":0,\"result_index\":0}\n",
+    "stderr": "",
+    "started_at": "2026-12-15T14:45:06Z",
+    "finished_at": "2026-12-15T14:45:12Z"
+  }
+}

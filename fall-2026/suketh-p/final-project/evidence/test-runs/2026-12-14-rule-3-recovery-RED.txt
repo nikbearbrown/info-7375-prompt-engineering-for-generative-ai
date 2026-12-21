@@ -1,0 +1,150 @@
+$ python3 -B -W error -m unittest tests.test_fp_checks tests.test_fp_controlled_failure
+...FFFFFFFF.....F..............F....
+======================================================================
+FAIL: test_nice_to_have_flags_either_kind (tests.test_fp_checks.HeadingTest.test_nice_to_have_flags_either_kind)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_checks.py", line 176, in test_nice_to_have_flags_either_kind
+    self.assertEqual(checks.RULE3_WORDS, RULE3_WORDS_NOW)
+AssertionError: Tuples differ: ('preferred',) != ('preferred', 'nice to have', 'nice-to-have', 'nice to haves', 'nice-to-haves')
+
+Second tuple contains 4 additional elements.
+First extra element 1:
+'nice to have'
+
+- ('preferred',)
++ ('preferred', 'nice to have', 'nice-to-have', 'nice to haves', 'nice-to-haves')
+
+======================================================================
+FAIL: test_nice_to_have_heading_is_named_by_rule_3 (tests.test_fp_checks.HeadingTest.test_nice_to_have_heading_is_named_by_rule_3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_checks.py", line 185, in test_nice_to_have_heading_is_named_by_rule_3
+    self.assertEqual(self.flags(description), [FLAG_PREFERRED])
+AssertionError: Lists differ: [] != ['preferred wording recorded as a requirement']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'preferred wording recorded as a requirement'
+
+- []
++ ['preferred wording recorded as a requirement']
+
+======================================================================
+FAIL: test_nice_to_have_spellings (tests.test_fp_checks.HeadingTest.test_nice_to_have_spellings) (heading='<h3>Nice-to-have</h3>')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_checks.py", line 194, in test_nice_to_have_spellings
+    self.assertEqual(self.flags(heading + self.BULLET), [FLAG_PREFERRED])
+AssertionError: Lists differ: [] != ['preferred wording recorded as a requirement']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'preferred wording recorded as a requirement'
+
+- []
++ ['preferred wording recorded as a requirement']
+
+======================================================================
+FAIL: test_nice_to_have_spellings (tests.test_fp_checks.HeadingTest.test_nice_to_have_spellings) (heading='<h3>Nice to haves</h3>')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_checks.py", line 194, in test_nice_to_have_spellings
+    self.assertEqual(self.flags(heading + self.BULLET), [FLAG_PREFERRED])
+AssertionError: Lists differ: [] != ['preferred wording recorded as a requirement']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'preferred wording recorded as a requirement'
+
+- []
++ ['preferred wording recorded as a requirement']
+
+======================================================================
+FAIL: test_nice_to_have_spellings (tests.test_fp_checks.HeadingTest.test_nice_to_have_spellings) (heading='<h2>NICE-TO-HAVES</h2>')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_checks.py", line 194, in test_nice_to_have_spellings
+    self.assertEqual(self.flags(heading + self.BULLET), [FLAG_PREFERRED])
+AssertionError: Lists differ: [] != ['preferred wording recorded as a requirement']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'preferred wording recorded as a requirement'
+
+- []
++ ['preferred wording recorded as a requirement']
+
+======================================================================
+FAIL: test_nice_to_have_spellings (tests.test_fp_checks.HeadingTest.test_nice_to_have_spellings) (heading='<p><strong>Nice to have</strong></p>')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_checks.py", line 194, in test_nice_to_have_spellings
+    self.assertEqual(self.flags(heading + self.BULLET), [FLAG_PREFERRED])
+AssertionError: Lists differ: [] != ['preferred wording recorded as a requirement']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'preferred wording recorded as a requirement'
+
+- []
++ ['preferred wording recorded as a requirement']
+
+======================================================================
+FAIL: test_nice_to_have_spellings (tests.test_fp_checks.HeadingTest.test_nice_to_have_spellings) (heading='<p>Nice-to-have:</p>')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_checks.py", line 194, in test_nice_to_have_spellings
+    self.assertEqual(self.flags(heading + self.BULLET), [FLAG_PREFERRED])
+AssertionError: Lists differ: [] != ['preferred wording recorded as a requirement']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'preferred wording recorded as a requirement'
+
+- []
++ ['preferred wording recorded as a requirement']
+
+======================================================================
+FAIL: test_nice_to_have_spellings (tests.test_fp_checks.HeadingTest.test_nice_to_have_spellings)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_checks.py", line 195, in test_nice_to_have_spellings
+    self.assertEqual(self.flags("<p>It would be nice to have 5 years of production ML experience.</p>"),
+AssertionError: Lists differ: [] != ['preferred wording recorded as a requirement']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'preferred wording recorded as a requirement'
+
+- []
++ ['preferred wording recorded as a requirement']
+
+======================================================================
+FAIL: test_numbers_in (tests.test_fp_checks.NumbersTest.test_numbers_in)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_checks.py", line 236, in test_numbers_in
+    self.assertEqual(checks.RULE3_WORDS, RULE3_WORDS_NOW)
+AssertionError: Tuples differ: ('preferred',) != ('preferred', 'nice to have', 'nice-to-have', 'nice to haves', 'nice-to-haves')
+
+Second tuple contains 4 additional elements.
+First extra element 1:
+'nice to have'
+
+- ('preferred',)
++ ('preferred', 'nice to have', 'nice-to-have', 'nice to haves', 'nice-to-haves')
+
+======================================================================
+FAIL: test_nice_to_have_line_is_flagged_and_alex_is_not_ruled_out (tests.test_fp_controlled_failure.ControlledFailureTest.test_nice_to_have_line_is_flagged_and_alex_is_not_ruled_out)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_controlled_failure.py", line 176, in test_nice_to_have_line_is_flagged_and_alex_is_not_ruled_out
+    self.assertIn("nice to have", checks.RULE3_WORDS)
+AssertionError: 'nice to have' not found in ('preferred',)
+
+----------------------------------------------------------------------
+Ran 31 tests in 0.062s
+
+FAILED (failures=10)
+exit=1

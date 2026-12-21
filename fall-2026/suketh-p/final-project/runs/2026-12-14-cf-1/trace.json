@@ -1,0 +1,132 @@
+{
+  "schema": "fineprint-controlled-failure-trace/1",
+  "PLANTED": true,
+  "SYNTHETIC": true,
+  "run_id": "2026-12-14-cf-1",
+  "note": "The loop's trace, one event per turn; its one call was answered by the PLANTED reply.",
+  "posting": {
+    "board": "synthetic/fineprint",
+    "key": "cf-1"
+  },
+  "trace": [
+    {
+      "turn": 1,
+      "prompt_sha256": "8cd1d293dde569ee60316537d8638facc59dbb5f6f05d1f289a3eb3932f48640",
+      "reply": "read",
+      "actions": [
+        {
+          "kind": "record",
+          "category": "experience",
+          "claim": "PLANTED: five years of production ML experience are required.",
+          "quote": "5 years of production ML experience",
+          "source_field": "description",
+          "strength": "required",
+          "alternatives": [],
+          "value": {
+            "years": 5,
+            "basis": "unclear",
+            "field": "production ML"
+          }
+        },
+        {
+          "kind": "record",
+          "category": "education",
+          "claim": "A master's degree in Information Systems, Computer Science or a related field is required.",
+          "quote": "A master's degree in Information Systems, Computer Science, or a related field.",
+          "source_field": "description",
+          "strength": "required",
+          "alternatives": [],
+          "value": {
+            "degree": "MS",
+            "field": "Information Systems, Computer Science, or a related field",
+            "or_equivalent": false
+          }
+        },
+        {
+          "kind": "record",
+          "category": "location",
+          "claim": "The role is hybrid, based in Boston, MA.",
+          "quote": "This role is hybrid, based in Boston, MA.",
+          "source_field": "description",
+          "strength": "required",
+          "alternatives": [],
+          "value": {
+            "country": "US",
+            "setting": "hybrid"
+          }
+        },
+        {
+          "kind": "abstain",
+          "category": "graduation_window",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "work_authorization",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "citizenship",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "clearance",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "sponsorship",
+          "reason": "I cannot tell whether this role offers sponsorship."
+        },
+        {
+          "kind": "abstain",
+          "category": "start_date",
+          "reason": "not stated"
+        }
+      ],
+      "checks": [
+        {
+          "action": 1,
+          "category": "experience",
+          "ok": true,
+          "reasons": [],
+          "flags": []
+        },
+        {
+          "action": 2,
+          "category": "education",
+          "ok": true,
+          "reasons": [],
+          "flags": []
+        },
+        {
+          "action": 3,
+          "category": "location",
+          "ok": true,
+          "reasons": [],
+          "flags": []
+        }
+      ],
+      "refusals": [],
+      "lookups": [],
+      "resolved": [
+        "experience",
+        "education",
+        "location",
+        "graduation_window",
+        "work_authorization",
+        "citizenship",
+        "clearance",
+        "sponsorship",
+        "start_date"
+      ],
+      "not_run": [],
+      "budget_left": {
+        "calls": 0,
+        "lookups": 0
+      }
+    }
+  ]
+}

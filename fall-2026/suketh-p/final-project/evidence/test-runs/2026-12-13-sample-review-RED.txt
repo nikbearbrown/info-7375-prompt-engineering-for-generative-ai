@@ -1,0 +1,131 @@
+$ python3 -B -W error -m unittest tests.test_fp_sample
+FF.FE.FF.FF...EEEE
+======================================================================
+ERROR: test_draw_ignores_input_order (tests.test_fp_sample.DrawTest.test_draw_ignores_input_order)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_sample.py", line 200, in test_draw_ignores_input_order
+    first = draw(records(*rows), seen, SEED, groups=groups)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: draw() got an unexpected keyword argument 'groups'
+
+======================================================================
+ERROR: test_summary_reports_full_filter_and_fallback (tests.test_fp_sample.DrawTest.test_summary_reports_full_filter_and_fallback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_sample.py", line 209, in test_summary_reports_full_filter_and_fallback
+    doc = document(inputs=inputs, seed=SEED, fallback="role-level", keeps=30, rejects=30, drawn=result,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: document() got an unexpected keyword argument 'seen_folders'
+
+======================================================================
+ERROR: test_twin_of_a_seen_posting_is_left_out (tests.test_fp_sample.DrawTest.test_twin_of_a_seen_posting_is_left_out)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_sample.py", line 184, in test_twin_of_a_seen_posting_is_left_out
+    result = draw(records(*twins, *keeps(10), *rejects(40)), {pairs(twins)[0]}, SEED, groups=groups)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: draw() got an unexpected keyword argument 'groups'
+
+======================================================================
+ERROR: test_twins_across_fates_drawn_once (tests.test_fp_sample.DrawTest.test_twins_across_fates_drawn_once)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_sample.py", line 192, in test_twins_across_fates_drawn_once
+    result = draw(records(*both, *rejects(20)), set(), SEED, groups=groups)   # every fallback group is drawn
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: draw() got an unexpected keyword argument 'groups'
+
+======================================================================
+ERROR: test_twins_give_at_most_one_posting (tests.test_fp_sample.DrawTest.test_twins_give_at_most_one_posting)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_sample.py", line 176, in test_twins_give_at_most_one_posting
+    result = draw(records(*twins, *others, *rejects(60)), set(), SEED, groups=groups)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: draw() got an unexpected keyword argument 'groups'
+
+======================================================================
+FAIL: test_same_inputs_same_bytes (tests.test_fp_sample.CommandLineTest.test_same_inputs_same_bytes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_sample.py", line 289, in test_same_inputs_same_bytes
+    self.assertEqual(data["counts"]["pools"], {"keep": 6, "fill": 8, "reject": 8})   # the Senior titles are left out
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'keep': 6, 'reject': 8} != {'keep': 6, 'fill': 8, 'reject': 8}
+- {'keep': 6, 'reject': 8}
++ {'fill': 8, 'keep': 6, 'reject': 8}
+?  +++++++++++
+
+
+======================================================================
+FAIL: test_seen_list_from_another_trace_is_refused (tests.test_fp_sample.CommandLineTest.test_seen_list_from_another_trace_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_sample.py", line 333, in test_seen_list_from_another_trace_is_refused
+    self.assertEqual(code, 1)
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_twins_in_the_capture_give_one_posting (tests.test_fp_sample.CommandLineTest.test_twins_in_the_capture_give_one_posting)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_sample.py", line 322, in test_twins_in_the_capture_give_one_posting
+    self.assertEqual(len(keys & {"500", "501"}), 1)
+AssertionError: 2 != 1
+
+======================================================================
+FAIL: test_reject_pool_excludes_role_and_level_rejects (tests.test_fp_sample.DrawTest.test_reject_pool_excludes_role_and_level_rejects)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_sample.py", line 100, in test_reject_pool_excludes_role_and_level_rejects
+    self.assertEqual(result["counts"]["pools"], {"keep": 20, "fill": 40, "reject": 40})
+AssertionError: {'keep': 20, 'reject': 40} != {'keep': 20, 'fill': 40, 'reject': 40}
+- {'keep': 20, 'reject': 40}
++ {'fill': 40, 'keep': 20, 'reject': 40}
+?  ++++++++++++
+
+
+======================================================================
+FAIL: test_review_postings_are_fallback_not_keeps (tests.test_fp_sample.DrawTest.test_review_postings_are_fallback_not_keeps)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_sample.py", line 163, in test_review_postings_are_fallback_not_keeps
+    self.assertEqual(sorted(drawn(result, "keep")), sorted(pairs(kept)))
+AssertionError: Lists differ: [('gr[714 chars]024'), ('greenhouse/acme', '3000'), ('greenhou[42 chars]02')] != [('gr[714 chars]024')]
+
+First list contains 3 additional elements.
+First extra element 25:
+('greenhouse/acme', '3000')
+
+Diff is 994 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_seeded_pick_is_smallest_sha256 (tests.test_fp_sample.DrawTest.test_seeded_pick_is_smallest_sha256)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_sample.py", line 77, in test_seeded_pick_is_smallest_sha256
+    self.assertEqual(result["counts"]["pools"], {"keep": 60, "fill": 50, "reject": 50})
+AssertionError: {'keep': 60, 'reject': 50} != {'keep': 60, 'fill': 50, 'reject': 50}
+- {'keep': 60, 'reject': 50}
++ {'fill': 50, 'keep': 60, 'reject': 50}
+?  ++++++++++++
+
+
+======================================================================
+FAIL: test_seen_postings_never_drawn (tests.test_fp_sample.DrawTest.test_seen_postings_never_drawn)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_sample.py", line 90, in test_seen_postings_never_drawn
+    self.assertEqual(result["counts"]["pools"], {"keep": 35, "fill": 35, "reject": 35})
+AssertionError: {'keep': 35, 'reject': 35} != {'keep': 35, 'fill': 35, 'reject': 35}
+- {'keep': 35, 'reject': 35}
++ {'fill': 35, 'keep': 35, 'reject': 35}
+?  ++++++++++++
+
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.074s
+
+FAILED (failures=7, errors=5)
+exit=1

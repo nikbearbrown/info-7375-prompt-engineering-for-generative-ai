@@ -1,0 +1,24 @@
+$ python3 -B -I scripts/check_bundle.py
+bundle: 141 of 141 files in place and matching
+exit=0
+
+$ python3 -B -I scripts/redact_replies.py
+redacted replies: 121 written to runs/*/replies-redacted/
+exit=0
+
+$ python3 -B -I scripts/redact_replies.py --check
+redacted replies: 121 of 121 in place and matching; 121 compared with the saved replies
+exit=0
+
+$ python3 -B -I scripts/redact_replies.py --scan --names "$HOME/Desktop/Prompt Engineering/Assignment 11/private/2026-12-17-scan-names.txt"
+scan: 121 redacted replies read against their postings; longest run of posting text 209 characters, in runs/2026-12-14-heldout-1/replies-redacted/L45-t1.json (limit 209); emails 0, phone numbers 0, home folders 0; names from a private list of 7: 0 found
+exit=0
+
+$ python3 -B -I -c 'import glob, json, re
+pairs = set()
+for path in sorted(glob.glob("runs/*/replies-redacted/*.json")):
+    result = json.loads(json.load(open(path, encoding="utf-8"))["reply"]["stdout"]).get("result") or ""
+    pairs.update(re.findall(r"\b[A-Z][a-z]+ [A-Z][a-z]+\b", result))
+print(len(pairs), "pairs of capitalised words in the reply text:", "; ".join(sorted(pairs)))'
+17 pairs of capitalised words in the reply text: Anchor Days; Artificial Intelligence; Cisco Meraki; Computer Engineering; Computer Science; Integration Engineering; Machine Learning; Mechanical Engineering; Mexico City; New York; Palo Alto; San Francisco; Security Engineering; Software Engineering; Support Engineering; United States; User Operations
+exit=0

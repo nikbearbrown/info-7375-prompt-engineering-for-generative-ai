@@ -1,0 +1,219 @@
+{
+  "schema": "fineprint-posting-result/1",
+  "run_id": "2026-12-14-heldout-1",
+  "prompt": {
+    "version": "fp-3",
+    "sha256": "ec8b4de874c2b2e5aaad554bb14443b88f2c36519b5faeaaa3b8f32bf55f88ad"
+  },
+  "label_id": "L40",
+  "board": "ashby/notion",
+  "key": "https://jobs.ashbyhq.com/notion/0421eae1-7c22-4cd0-a040-53bb021d89b6",
+  "split": "held-out",
+  "stratum": "reject",
+  "status": "read",
+  "read_in": "2026-12-14-heldout-1",
+  "posting": {
+    "board": "ashby/notion",
+    "key": "https://jobs.ashbyhq.com/notion/0421eae1-7c22-4cd0-a040-53bb021d89b6",
+    "title": "Security Engineer, Detection and Response",
+    "location": "Tokyo, Japan ",
+    "captured_at": "2026-12-13T18:37:57Z",
+    "text_sha256": "c9604bc67ffeeb54cd52883e0f34ccf110eb7cda7a349b026ecd4b27d1e5bfdd"
+  },
+  "approval": {
+    "run_id": "2026-12-14-heldout-1",
+    "lookups": 0
+  },
+  "budget": {
+    "calls": 4,
+    "actions_per_call": 20,
+    "lookups": 1
+  },
+  "calls": 1,
+  "exit": "resolved",
+  "decision": {
+    "outcome": "ruled out",
+    "reasons": [
+      "experience: does not meet: asks for 4 years (48 months); Alex has 36 months even with the 12-month co-op (quote: \"4+ years of experience in detection engineering, incident response, security operations, threat hunting, or a related security or software engineering role.\")",
+      "location: does not meet: outside the US; Alex's documented background covers work in the US only (quote: \"Tokyo, Japan\")"
+    ],
+    "flags": [
+      "sponsorship: I cannot tell whether this role offers sponsorship."
+    ]
+  },
+  "resolved": {
+    "experience": {
+      "kind": "record",
+      "category": "experience",
+      "claim": "The posting asks for 4+ years of experience in detection engineering, incident response, security operations, threat hunting, or a related security or software engineering role, without saying whether internships count.",
+      "quote": "4+ years of experience in detection engineering, incident response, security operations, threat hunting, or a related security or software engineering role.",
+      "source_field": "description",
+      "strength": "required",
+      "alternatives": [],
+      "value": {
+        "years": 4,
+        "basis": "unclear",
+        "field": "detection engineering, incident response, security operations, threat hunting, or a related security or software engineering role"
+      },
+      "flags": []
+    },
+    "education": {
+      "kind": "abstain",
+      "category": "education",
+      "reason": "not stated"
+    },
+    "graduation_window": {
+      "kind": "abstain",
+      "category": "graduation_window",
+      "reason": "not stated"
+    },
+    "work_authorization": {
+      "kind": "abstain",
+      "category": "work_authorization",
+      "reason": "not stated"
+    },
+    "citizenship": {
+      "kind": "abstain",
+      "category": "citizenship",
+      "reason": "not stated"
+    },
+    "clearance": {
+      "kind": "abstain",
+      "category": "clearance",
+      "reason": "not stated"
+    },
+    "sponsorship": {
+      "kind": "abstain",
+      "category": "sponsorship",
+      "reason": "I cannot tell whether this role offers sponsorship."
+    },
+    "location": {
+      "kind": "record",
+      "category": "location",
+      "claim": "The job is based in Tokyo, Japan, and the description tags it as on-site (#LI-Onsite).",
+      "quote": "Tokyo, Japan",
+      "source_field": "location",
+      "strength": "required",
+      "alternatives": [],
+      "value": {
+        "country": "non-US",
+        "setting": "onsite"
+      },
+      "flags": []
+    },
+    "start_date": {
+      "kind": "abstain",
+      "category": "start_date",
+      "reason": "not stated"
+    }
+  },
+  "unresolved": [],
+  "refusals": [],
+  "turns": 1,
+  "trace": [
+    {
+      "turn": 1,
+      "prompt_sha256": "b483809368c5aee454f15ed0a5611b9489b7d7d1010f9913164c98012522acec",
+      "reply": "read",
+      "actions": [
+        {
+          "kind": "record",
+          "category": "experience",
+          "claim": "The posting asks for 4+ years of experience in detection engineering, incident response, security operations, threat hunting, or a related security or software engineering role, without saying whether internships count.",
+          "quote": "4+ years of experience in detection engineering, incident response, security operations, threat hunting, or a related security or software engineering role.",
+          "source_field": "description",
+          "strength": "required",
+          "alternatives": [],
+          "value": {
+            "years": 4,
+            "basis": "unclear",
+            "field": "detection engineering, incident response, security operations, threat hunting, or a related security or software engineering role"
+          }
+        },
+        {
+          "kind": "abstain",
+          "category": "education",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "graduation_window",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "work_authorization",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "citizenship",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "clearance",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "sponsorship",
+          "reason": "I cannot tell whether this role offers sponsorship."
+        },
+        {
+          "kind": "record",
+          "category": "location",
+          "claim": "The job is based in Tokyo, Japan, and the description tags it as on-site (#LI-Onsite).",
+          "quote": "Tokyo, Japan",
+          "source_field": "location",
+          "strength": "required",
+          "alternatives": [],
+          "value": {
+            "country": "non-US",
+            "setting": "onsite"
+          }
+        },
+        {
+          "kind": "abstain",
+          "category": "start_date",
+          "reason": "not stated"
+        }
+      ],
+      "checks": [
+        {
+          "action": 1,
+          "category": "experience",
+          "ok": true,
+          "reasons": [],
+          "flags": []
+        },
+        {
+          "action": 8,
+          "category": "location",
+          "ok": true,
+          "reasons": [],
+          "flags": []
+        }
+      ],
+      "refusals": [],
+      "lookups": [],
+      "resolved": [
+        "experience",
+        "education",
+        "graduation_window",
+        "work_authorization",
+        "citizenship",
+        "clearance",
+        "sponsorship",
+        "location",
+        "start_date"
+      ],
+      "not_run": [],
+      "budget_left": {
+        "calls": 3,
+        "lookups": 0
+      }
+    }
+  ],
+  "reason": "every category resolved"
+}

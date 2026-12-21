@@ -1,0 +1,37 @@
+$ python3 -B -W error -m unittest tests.test_fp_exposure
+E........
+======================================================================
+ERROR: test_a_capture_without_its_raw_answers_is_refused_and_nothing_is_written (tests.test_fp_exposure.CommandLineTest.test_a_capture_without_its_raw_answers_is_refused_and_nothing_is_written)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_exposure.py", line 155, in test_a_capture_without_its_raw_answers_is_refused_and_nothing_is_written
+    code, printed = self.run_main("exposure", "--capture", "runs/R1", "--folder", f"js3={self.js3}",
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_exposure.py", line 111, in run_main
+    code = main(list(argv), root=self.root)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/fineprint/__main__.py", line 851, in main
+    return args.handler(args, root=root, get=get, clock=clock, sleep=sleep, wall=wall, transport=transport,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/fineprint/__main__.py", line 204, in _exposure
+    items, _boards = corpus.load(capture_dir)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/jobwatch/corpus.py", line 46, in load
+    postings = ats.parse(name.split("/")[0], _body(run_dir, event))
+                                             ^^^^^^^^^^^^^^^^^^^^^
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/jobwatch/corpus.py", line 27, in _body
+    raw = gzip.decompress((run_dir / event["raw"]).read_bytes())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/qz/g8mnghw97m97_8yfp6lv1qc00000gn/T/tmpg1qt550m/project/runs/R1/raw/greenhouse-anthropic.body.gz'
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.022s
+
+FAILED (errors=1)
+exit=1

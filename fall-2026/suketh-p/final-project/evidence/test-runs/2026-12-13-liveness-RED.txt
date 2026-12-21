@@ -1,0 +1,68 @@
+$ python3 -B -W error -m unittest tests.test_fp_liveness tests.test_fp_gate_cli
+E.FFFF
+======================================================================
+ERROR: test_fp_liveness (unittest.loader._FailedTest.test_fp_liveness)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_fp_liveness
+Traceback (most recent call last):
+  File "/opt/anaconda3/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_liveness.py", line 12, in <module>
+    from fineprint.liveness import check_open
+ModuleNotFoundError: No module named 'fineprint.liveness'
+
+
+======================================================================
+FAIL: test_gate_decide_uses_the_wall_clock_and_prints_the_outcome (tests.test_fp_gate_cli.GateCommandsTest.test_gate_decide_uses_the_wall_clock_and_prints_the_outcome)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_gate_cli.py", line 125, in test_gate_decide_uses_the_wall_clock_and_prints_the_outcome
+    self.assertEqual(code, 1, printed)
+AssertionError: 2 != 1 : usage: python3 -B -m fineprint [-h]
+                               {collect,exposure,sample,label-page,run,score,freeze-prompt}
+                               ...
+python3 -B -m fineprint: error: argument command: invalid choice: 'gate-decide' (choose from 'collect', 'exposure', 'sample', 'label-page', 'run', 'score', 'freeze-prompt')
+
+
+======================================================================
+FAIL: test_liveness_checks_only_the_results_that_need_a_verdict (tests.test_fp_gate_cli.GateCommandsTest.test_liveness_checks_only_the_results_that_need_a_verdict)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_gate_cli.py", line 76, in test_liveness_checks_only_the_results_that_need_a_verdict
+    self.assertEqual(code, 0, printed)
+AssertionError: 2 != 0 : usage: python3 -B -m fineprint [-h]
+                               {collect,exposure,sample,label-page,run,score,freeze-prompt}
+                               ...
+python3 -B -m fineprint: error: argument command: invalid choice: 'liveness' (choose from 'collect', 'exposure', 'sample', 'label-page', 'run', 'score', 'freeze-prompt')
+
+
+======================================================================
+FAIL: test_propose_makes_batches_of_eight (tests.test_fp_gate_cli.GateCommandsTest.test_propose_makes_batches_of_eight)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_gate_cli.py", line 88, in test_propose_makes_batches_of_eight
+    self.assertEqual(code, 0, printed)
+AssertionError: 2 != 0 : usage: python3 -B -m fineprint [-h]
+                               {collect,exposure,sample,label-page,run,score,freeze-prompt}
+                               ...
+python3 -B -m fineprint: error: argument command: invalid choice: 'propose' (choose from 'collect', 'exposure', 'sample', 'label-page', 'run', 'score', 'freeze-prompt')
+
+
+======================================================================
+FAIL: test_review_prints_the_page_and_its_hash (tests.test_fp_gate_cli.GateCommandsTest.test_review_prints_the_page_and_its_hash)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_gate_cli.py", line 112, in test_review_prints_the_page_and_its_hash
+    self.assertEqual(code, 0, printed)
+AssertionError: 2 != 0 : usage: python3 -B -m fineprint [-h]
+                               {collect,exposure,sample,label-page,run,score,freeze-prompt}
+                               ...
+python3 -B -m fineprint: error: argument command: invalid choice: 'review' (choose from 'collect', 'exposure', 'sample', 'label-page', 'run', 'score', 'freeze-prompt')
+
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.008s
+
+FAILED (failures=4, errors=1)
+exit=1

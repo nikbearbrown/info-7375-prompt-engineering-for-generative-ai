@@ -1,0 +1,55 @@
+$ python3 -B -W error -m unittest tests.test_check_bundle
+FFFFFF...
+======================================================================
+FAIL: test_a_changed_file_fails_and_is_named (tests.test_check_bundle.CheckBundleTest.test_a_changed_file_fails_and_is_named)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_check_bundle.py", line 67, in test_a_changed_file_fails_and_is_named
+    self.assertEqual(code, 1)
+AssertionError: 2 != 1
+
+======================================================================
+FAIL: test_a_folder_with_no_manifest_is_a_usage_error (tests.test_check_bundle.CheckBundleTest.test_a_folder_with_no_manifest_is_a_usage_error)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_check_bundle.py", line 90, in test_a_folder_with_no_manifest_is_a_usage_error
+    self.assertIn("SHA256SUMS", err)
+AssertionError: 'SHA256SUMS' not found in "/opt/anaconda3/bin/python3: can't open file '~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/scripts/check_bundle.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_a_manifest_line_outside_the_folder_is_refused_and_nothing_is_read (tests.test_check_bundle.CheckBundleTest.test_a_manifest_line_outside_the_folder_is_refused_and_nothing_is_read)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_check_bundle.py", line 83, in test_a_manifest_line_outside_the_folder_is_refused_and_nothing_is_read
+    self.assertIn("SHA256SUMS line 1 is not '<SHA-256>  <path inside this folder>'", err)
+AssertionError: "SHA256SUMS line 1 is not '<SHA-256>  <path inside this folder>'" not found in "/opt/anaconda3/bin/python3: can't open file '~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/scripts/check_bundle.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_a_missing_file_fails_and_is_named (tests.test_check_bundle.CheckBundleTest.test_a_missing_file_fails_and_is_named)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_check_bundle.py", line 59, in test_a_missing_file_fails_and_is_named
+    self.assertEqual(code, 1)
+AssertionError: 2 != 1
+
+======================================================================
+FAIL: test_every_file_in_place_passes (tests.test_check_bundle.CheckBundleTest.test_every_file_in_place_passes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_check_bundle.py", line 53, in test_every_file_in_place_passes
+    self.assertEqual(code, 0)
+AssertionError: 2 != 0
+
+======================================================================
+FAIL: test_no_bundle_at_all_says_where_to_get_it (tests.test_check_bundle.CheckBundleTest.test_no_bundle_at_all_says_where_to_get_it)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_check_bundle.py", line 73, in test_no_bundle_at_all_says_where_to_get_it
+    self.assertEqual(code, 1)
+AssertionError: 2 != 1
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.070s
+
+FAILED (failures=6)
+exit=1

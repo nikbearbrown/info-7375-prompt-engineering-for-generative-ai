@@ -1,0 +1,196 @@
+{
+  "schema": "fineprint-posting-result/1",
+  "run_id": "2026-12-14-dev-2",
+  "prompt": {
+    "version": "fp-1",
+    "sha256": "6abaa9408df8589a0f4944ca8e2fd5e51cb81cd761069721cbcafa1a0eba6a81"
+  },
+  "label_id": "L60",
+  "board": "greenhouse/stripe",
+  "key": "8175656",
+  "split": "development",
+  "stratum": "fill",
+  "status": "read",
+  "read_in": "2026-12-14-dev-2",
+  "posting": {
+    "board": "greenhouse/stripe",
+    "key": "8175656",
+    "title": "Software Engineer, Security Business Enablement",
+    "location": "Dublin",
+    "captured_at": "2026-12-13T18:37:49Z",
+    "text_sha256": "3a7dec0771791025552c72d5f2981588468321d9a998ed98c2b3914ca8161980"
+  },
+  "approval": {
+    "run_id": "2026-12-14-dev-2",
+    "lookups": 0
+  },
+  "budget": {
+    "calls": 4,
+    "actions_per_call": 20,
+    "lookups": 1
+  },
+  "calls": 1,
+  "exit": "resolved",
+  "decision": {
+    "outcome": "needs a person",
+    "reasons": [
+      "experience: unclear: the field 'software engineering experience building production systems' is not one Alex's background names: the student's answer 2c: needs a person (quote: \"2+ years of software engineering experience building production systems\")",
+      "location: unclear: the reader abstained: Dublin, no country or work setting given (rule 9)"
+    ],
+    "flags": [
+      "sponsorship: I cannot tell whether this role offers sponsorship.",
+      "location: Dublin, no country or work setting given"
+    ]
+  },
+  "resolved": {
+    "experience": {
+      "kind": "record",
+      "category": "experience",
+      "claim": "The posting requires at least 2 years of software engineering experience building production systems.",
+      "quote": "2+ years of software engineering experience building production systems",
+      "source_field": "description",
+      "strength": "required",
+      "alternatives": [],
+      "value": {
+        "years": 2,
+        "basis": "unclear",
+        "field": "software engineering experience building production systems"
+      },
+      "flags": []
+    },
+    "education": {
+      "kind": "abstain",
+      "category": "education",
+      "reason": "not stated"
+    },
+    "graduation_window": {
+      "kind": "abstain",
+      "category": "graduation_window",
+      "reason": "not stated"
+    },
+    "work_authorization": {
+      "kind": "abstain",
+      "category": "work_authorization",
+      "reason": "not stated"
+    },
+    "citizenship": {
+      "kind": "abstain",
+      "category": "citizenship",
+      "reason": "not stated"
+    },
+    "clearance": {
+      "kind": "abstain",
+      "category": "clearance",
+      "reason": "not stated"
+    },
+    "sponsorship": {
+      "kind": "abstain",
+      "category": "sponsorship",
+      "reason": "I cannot tell whether this role offers sponsorship."
+    },
+    "location": {
+      "kind": "abstain",
+      "category": "location",
+      "reason": "Dublin, no country or work setting given"
+    },
+    "start_date": {
+      "kind": "abstain",
+      "category": "start_date",
+      "reason": "not stated"
+    }
+  },
+  "unresolved": [],
+  "refusals": [],
+  "turns": 1,
+  "trace": [
+    {
+      "turn": 1,
+      "prompt_sha256": "e3288fbac192ef75a12ba4ff20a40045b0780842671c7eec3e63705d60f42e92",
+      "reply": "read",
+      "actions": [
+        {
+          "kind": "record",
+          "category": "experience",
+          "claim": "The posting requires at least 2 years of software engineering experience building production systems.",
+          "quote": "2+ years of software engineering experience building production systems",
+          "source_field": "description",
+          "strength": "required",
+          "alternatives": [],
+          "value": {
+            "years": 2,
+            "basis": "unclear",
+            "field": "software engineering experience building production systems"
+          }
+        },
+        {
+          "kind": "abstain",
+          "category": "education",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "graduation_window",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "work_authorization",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "citizenship",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "clearance",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "sponsorship",
+          "reason": "I cannot tell whether this role offers sponsorship."
+        },
+        {
+          "kind": "abstain",
+          "category": "location",
+          "reason": "Dublin, no country or work setting given"
+        },
+        {
+          "kind": "abstain",
+          "category": "start_date",
+          "reason": "not stated"
+        }
+      ],
+      "checks": [
+        {
+          "action": 1,
+          "category": "experience",
+          "ok": true,
+          "reasons": [],
+          "flags": []
+        }
+      ],
+      "refusals": [],
+      "lookups": [],
+      "resolved": [
+        "experience",
+        "education",
+        "graduation_window",
+        "work_authorization",
+        "citizenship",
+        "clearance",
+        "sponsorship",
+        "location",
+        "start_date"
+      ],
+      "not_run": [],
+      "budget_left": {
+        "calls": 3,
+        "lookups": 0
+      }
+    }
+  ],
+  "reason": "every category resolved"
+}

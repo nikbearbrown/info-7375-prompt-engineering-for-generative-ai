@@ -1,0 +1,201 @@
+The read-only review's reply, word for word: the reviewer's final report.
+Reviewer: one Claude Code subagent (general-purpose), model claude-opus-5-5 (Claude Opus 5.5), with no access to the conversation that built the project.
+Ran: 2026-12-17, 17:26:11 to 17:50:34 EST, on commit fc396cbf. This folder's git status was clean before (17:25:58 EST) and after (17:52:21 EST): 0 lines, no __pycache__, no file newer than the commit.
+Brief: 2026-12-17-review-brief.txt in this folder, word for word as sent. It told the reviewer not to open packet/audit-note.md or show commit 23ca0ef7, which hold the student's predictions.
+Saved by Claude Code from the reviewer's own record, with nothing changed. Everything below the line is the reviewer's text.
+----------------------------------------------------------------------
+Review of fall-2026/suketh-p/final-project at HEAD fc396cbf. Read-only: no file was changed, and `git status` for the folder was clean before and after. I did not open packet/audit-note.md or look at the changes in 23ca0ef7.
+
+FINDINGS (most serious first)
+
+1. The gate is described as bound to "the exact page they read", but the verdicts were written before the pages existed. Severity: high.
+- Where:
+  - README.md line 7: "Nothing reaches the shortlist until the student approves it at a gate, on the exact page they read."
+  - README.md line 54: "tied by its SHA-256 fingerprint to the review page they read"
+  - README.md line 73: "A decision must give the SHA-256 of the page the student read"
+  - packet/brief.md line 38: "The gate binds each verdict to the SHA-256 of the page the student read (rule 11)."
+  - packet/brief.md lines 68 and 88 say the same: "on the exact page they read".
+  - packet/artifact.md line 14: "The student approves at a gate, on the exact page they read."
+  - packet/evidence.md lines 29 and 156: "Each gate decision is bound to the page [the student] reviewed".
+  - packet/gates.md line 222: "the SHA-256 the student gave equals the page's SHA-256".
+- What the record shows:
+  - approvals/APPROVALS.md line 296: the verdicts were "received by 12:01:50 EST" and "came before L2 was approved and before its pages existed". The pages were issued at 12:10:00 (gates.md line 211).
+  - APPROVALS.md line 316: "Claude Code filled the verdicts into one review and one gate-decide command per page. A script mapped each label to its posting through eval/sample.json, and read each page's verdict keys and SHA-256 from review."
+  - The four pages (proposals/2026-12-17-open-2-p1.md to -p4.md) contain no label ID: 0 matches for L01-style IDs. All 14 verdicts (APPROVALS.md lines 299-312) are keyed only by label ID. Those IDs appear in labels/labels.tsv and labels/LABEL-POSTINGS.html, not on the pages.
+  - The decisions are 16, 15 and 12 seconds apart (12:11:29, 12:11:45, 12:12:00, 12:12:12; gates.md lines 215-218). Each gap includes running the next page's `review`.
+  - L01's section on p1 (line 23) already showed "start_date: unclear: the reader abstained: start right away, no date given (rule 9)". L01 was approved (APPROVALS.md line 299). About 38 minutes later it was withdrawn because "The posting asks for a full-time start right away" (line 332).
+  - gates.md line 233 and evidence.md line 178 themselves say the record does not show what the student read.
+  - fineprint/gate.py line 280 compares the approver as typed text.
+- Why it matters: the brief (line 27) requires a gate "bound to what they actually saw". The fingerprint binds a decision to the page's bytes, not to anyone's reading. The headline documents make the stronger claim and leave out the conditions that gates.md and evidence.md record. The brief (line 108) treats misrepresenting what was verified as an integrity matter.
+
+2. Required deliverables are still missing. The README admits this at line 46. Severity: high.
+- What is missing, per README line 46:
+  - the stranger run;
+  - the audit review, the rulings, the Gap Account and the sign-off;
+  - the driver's-seat table;
+  - the demo;
+  - the FRICTIONAL entries;
+  - the public-release change.
+- What the record shows:
+  - FRICTIONAL.md has a single "## Entry 1" (13 lines).
+  - STRANGER-RUN.md line 13: what the classmate ran, what printed and where they needed help are "still unconfirmed". The only walkthrough (lines 29-33) is an assistant's, and no log of it exists.
+  - There is no recording or SHA-256 (SOURCES.md line 130).
+  - The seven Claude Code packet drafts, Memo A, SOURCES.md and LIMITS.md all say "has not yet confirmed".
+  - In the student's terms review (SOURCES.md line 82), Ashby "does not support tools that aggregate postings through that endpoint". Yet the full posting text is, per SOURCES.md line 98, in pushed public commits and the open PR, and has not been removed.
+- Why it matters:
+  - The brief's stranger run (line 55) and demo (line 57) are required.
+  - The audit note and the Gap Account (line 89) and the demo and stranger run (line 91) carry rubric points.
+  - The brief also says "Respect every site's terms of use" (line 63).
+
+3. "What changed since the October pitch" leaves out the switch from hand labels to an assistant's labels. Severity: medium.
+- Where: README.md lines 48-60 say nothing about labels. packet/brief.md line 32 calls that section "the full list".
+- What the record shows:
+  - The pitch (PROJECT-BRIEF.md at 8e244c3c, line 12) promises "a hand-labelled evaluation set".
+  - The film appendix (APPENDIX.md at 74da159c), line 95: "labelled by hand by the student".
+  - Line 116: the controlled failure is "caught by an independent check, the student's hand label".
+  - Line 121: "I'll label about 60 postings by hand".
+  - What was built: SOURCES.md lines 106 and 114; LIMITS.md line 33, "No person labelled them."
+- Why it matters: the brief (line 17) says "You may have changed the project since then. Say so in your README." This is the biggest change to the evaluation and to the controlled failure's independent check.
+
+4. Some documents still say the student made the labels. Severity: medium.
+- eval/controlled-failure/README.md line 31: "row CF1, the label the student gave". Lines 3, 14, 54, 95 and 103 of the same file say a GPT-based assistant filled CF1.
+- eval/REPORT.md line 12, and eval/DEV-1.md to DEV-3.md line 12: "Rows the student labelled needs a person, left out of the denominator: 11". This text comes from fineprint/score.py lines 209-210, so the README's `score` command still prints it today. LIMITS.md line 33 says "No person labelled them."
+- packet/brief.md line 36: "rows the student labels needs a person are left out".
+- Why it matters: the pages a grader reads for the controlled failure's independent check and for the score's denominator attribute them to the student.
+
+5. The deliberate cases' "handled" result is left out of the headline report. Severity: medium.
+- Where:
+  - README.md line 24: "Six planted faults on real postings ... All six were caught".
+  - eval/REPORT.md line 16: "Every planted fault was caught (6 cases)."
+  - LIMITS.md line 13 makes the same claim.
+- What the record shows:
+  - runs/2026-12-14-deliberate-1/DELIBERATE.md line 3: "Handled by the real reading: 3 yes, 1 no, 2 not known."
+  - Line 21: in case 3, the real dev-4 reading of L30 "recorded education as required (the label: either_or)". That is the exact pattern the case tests.
+  - design/DESIGN.md section 5.9 (line 155) required "two lines per case", handled and caught.
+  - Only packet/evidence.md line 127 and packet/memo-a.md line 33 report it.
+- Why it matters: the brief (line 87) asks for "claims no stronger than the evidence". "All six caught" covers only the planted faults.
+
+6. Personal data: the documents say which of Alex's values are the student's own, next to the student's full name. Severity: medium.
+- Where:
+  - README.md line 50: "Alex's degree, an MS in Information Systems (December 2026), and location are the student's own"
+  - The same point is made at README.md line 175, packet/brief.md line 33, packet/artifact.md line 20 and packet/data-boundary.md line 59 ("from their résumé").
+  - persona/alex_background.json line 61: "the student's value, which came from their résumé"; line 20: "lives_in": "Boston, MA".
+  - The full name is at README.md line 9 and packet/brief.md line 42.
+  - brief.md line 24 also quotes "I am on F-1" as the student's own need. This line was already public in the pitch.
+- The rules:
+  - The brief (line 63): "Your real data, résumé ... stay on your machine."
+  - The pitch (8e244c3c, line 54): "mine stays on my machine".
+  - DESIGN.md section 5.2 itself calls this "against the brief's rule on real data".
+- Also: six commits from 2026-12-13 (97664ec9, 34570a84, ccdf78a7, 8c878771, ab16bb65, 1dc8805f) still hold test logs with the full home path, which names the computer's account. data-boundary.md line 62 notes this. Neither README "Data and privacy" nor the student's public-release decision (SOURCES.md section 4) covers it.
+
+7. The README says every command printed what it says, but some current commands never ran from a fresh copy or clone. Severity: medium.
+- Where: README.md lines 30-32: "Run as written, each printed what this README says it should", with fresh copy/clone logs at 63844bc8, 05df278d and 2d2f2006.
+- What the record shows:
+  - The README's `checks/validate_packet.py` and `checks/packet_links.py` commands (lines 120-130) were added in fc396cbf. checks/ did not exist at 2d2f2006.
+  - Their only recorded run (evidence/packet/2026-12-17-packet-checks.txt, lines 1-27) was in the working checkout at 23ca0ef7, with 15 modified files and untracked checks/ and tests.
+  - The recorded clones ran 383 tests. The current suite has 413.
+  - evidence.md line 207 and artifact.md line 175 say "The commit that adds this page changes no file under ... tests/, and none of the README's commands". That is true of 088ca966 only. Since then, 5 files under checks/ and tests/ and two README commands have changed (`git diff 088ca966 HEAD`).
+  - artifact.md says "Every command is copied from the README" (line 7), but its section 2.4 lists only 2 of the README's 4 check commands.
+- Why it matters: the brief (line 48) requires that it "runs from a fresh clone". See Not verified, item 1.
+
+8. Circular support for "the student had seen the sample's overall counts". Severity: low-medium.
+- Where: README.md line 18 states it with no source. eval/LIMITS.md line 37 and packet/evidence.md line 82 cite the README for it. packet/links.json lines 744-746 records the README sentence itself as the phrase the link must contain.
+- What the record shows: the phrase occurs nowhere else in the folder. It entered in 3819abd2 (2026-12-15) as "Before labelling, the student had seen ...", when the labels were still thought to be the student's.
+- Why it matters: this is Chapter 15's circular-support case, and it bears on blind labelling (LIMITS point 8). It also shows that README line 44, "each link's target says what the packet claims", overstates packet_links. That check only confirms that the drafter's recorded phrase appears in the target (packet_links.py docstring lines 1-4; README line 130 states this correctly).
+
+9. "Defer it to move it to review" describes something the code does not do. Severity: low-medium.
+- Where:
+  - fineprint/gate.py lines 215-216, printed on every page (for example p1.md line 6): "defer it to move it to review".
+  - packet/memo-a.md line 38 (E11), and line 65 (the Reversibility row): "A wrong exclusion can be deferred to review at the gate".
+  - packet/artifact.md line 217.
+- What the record shows: gate.py lines 324-325 only log "deferred by the approver". gates.md line 207: "The code keeps no queue of them." New pages show a ruled-out posting as "ruled out: no verdict needed" again (gate.py line 172).
+- Why it matters: Memo A's Reversibility criterion, which the student weighted when deciding, rests on this review path, and the path does not exist.
+
+10. Deliberate case 2 is outside the development split and has no label. Severity: low.
+- Where: packet/plan.md line 155 says "The deliberate run ... uses development postings". Line 151 says the same.
+- What the record shows:
+  - eval/deliberate/cases.json, case 2: DC2 (Databricks 6544383002) is "outside the 60" and has "no label and no approved reading".
+  - data-boundary.md line 53 says five are from development and one from outside the 60.
+  - approvals/REQUEST-H1.md line 48 allowed an outside posting only as one "that the student then labels". labels/deliberate-labels.tsv, named in the cases.json note, does not exist.
+  - plan.md lines 146-158 ("Where the build departed") do not list this departure.
+
+11. "Every way out of the program" leaves out checks/packet_links.py. Severity: low.
+- Where: packet/artifact.md line 204, packet/evidence.md line 239 and packet/action-surface-map.md line 53 list only `claude`, the HTTPS GET, and `git ls-tree` in check_carried.py.
+- What the code does: checks/packet_links.py lines 47-48 run git through subprocess: `rev-parse` (line 95), `remote -v` (line 52) and `show COMMIT:PATH` (line 66). README line 127 tells readers to run it.
+
+12. packet/plan.md says the course validator has not run, but the log shows it ran. Severity: low.
+- Where: plan.md line 74: "Not run yet: ... the course validator".
+- What the record shows: evidence/packet/2026-12-17-packet-checks.txt line 48 ran scripts/validate_course.py at 17:25. plan.md was committed after that, at 17:25:39.
+
+13. A stale test count. Severity: low.
+- Where: packet/evidence.md line 172: "tests/test_fp_gate.py has 18 tests."
+- What the record shows: the file now has 19. Commit 545636e3 added test_unreadable_decision_time_is_not_accepted.
+
+14. Three small inaccuracies in SOURCES.md. Severity: low.
+- Line 57 puts eval/SAMPLE.md among the pages that say "nothing here is typed by hand". SAMPLE.md line 3 does not say that.
+- Line 52 says the cases follow "three patterns named in the October film's brief". The cases.json note cites DESIGN.md 5.9, film appendix section 8 and the Phase 2 plan for six patterns. The pitch (lines 57 and 63) names three of the six.
+- Line 47 says "the 9 test files carried from JS5" and that checks/ was "written test-first from the plans in design/". Line 11 of the same file and the checks' own docstrings say checks/ and its 2 test files were carried from JS5, which makes 11 carried test files.
+
+15. The data-boundary inventory stops at 2d2f2006. Severity: low.
+- Where: data-boundary.md lines 40 and 66: "All 545 files ... at commit 2d2f2006", and the full name is in "27 of the 545 files".
+- What the record shows: 566 files are tracked now. Nine files added after 088ca966 have no class:
+  - checks/ (2 files);
+  - tests/test_packet_links.py and tests/test_validate_packet.py;
+  - packet/links.json and packet/audit-note.md;
+  - evidence/packet/2026-12-17-packet-checks.txt;
+  - two 2026-12-17 test-run logs.
+- The name is also in packet/brief.md and packet/evidence.md, so 29 files.
+- Why it matters: the brief (line 34) requires "every source and file".
+
+16. Windows support and the clean-copy check are stated as if observed. Severity: low.
+- README.md line 102: "On Windows, these work in PowerShell, Command Prompt or Git Bash". No Windows run is recorded (evidence.md line 208).
+- README.md line 33, "Every command printed what this README says", and plan.md lines 119/122, "Seen in the record ... a replay under a run ID already used was refused", have no log behind them (SOURCES.md line 123). They rest on the assistant's relayed walkthrough (STRANGER-RUN.md lines 29-33), which started from "a clean local copy", not from the clone commands.
+
+NOT VERIFIED
+1. Whether packet_links reports "0 issues" in the README's own clone (README line 130). What I did confirm:
+   - The clone is `--depth 1 --branch final-project` (line 87).
+   - links.json pins 5 links to abbreviated commits: 8e244c3c four times, 74da159c once. A sixth link uses the full 74da159c hash (pre-mortem.md).
+   - 74da159c is not in final-project's history at all.
+   - packet_links counts a failed `git show` as an ISSUE (lines 66-68, 122-124).
+   - So that clone would likely report at least 5 issues. The full-hash link might trigger a fetch from GitHub, which would contradict "it uses no network". Confirming this needs a networked clone.
+2. data-boundary.md line 24, about Chapter 14 (not read, per the rules).
+3. STRANGER-RUN.md line 15, "(the student, 2026-12-13)": the student's task list from that day is kept off the repository (gates.md line 34).
+4. Things that live off the repository:
+   - the 15 December batch (LIMITS.md line 43);
+   - the throwaway-copy gate test (APPROVALS.md line 316);
+   - the Greenhouse and Ashby pages (SOURCES.md lines 86-89);
+   - the clean-copy check;
+   - GitHub state (public fork, pushes, PR open);
+   - the byte-for-byte match between the committed labels and the assistant's generated files.
+5. README line 43, about the audit note's content (not opened).
+6. Whether `claude -p` honoured `--tools ""`, beyond num_turns 1 and empty permission_denials in the saved replies.
+7. README line 79 (git 2.27 or newer) and line 84 ("about 4 GB").
+
+CHECKED AND SOUND
+- The allowed checks:
+  - unittest: 413 tests, OK (Python 3.12.7).
+  - check_carried: 24 of 24.
+  - validate_packet: "structurally complete: yes".
+  - packet_links: 321 confirmed, 0 issues, 1 not opened, in this full clone.
+- The code matches the documented limits, exits, policy, transport flags, gate rules and fingerprint recomputation. recheck.py imports nothing from fineprint or jobwatch. checks/ differs from JS5 41098bdf only in docstrings.
+- The 121 replies: model, CLI version, num_turns 1, permission_denials, 120 OK plus 1 sign-in failure. Costs total $4.43, of which $1.12 is the held-out run.
+- Recomputed: state call counts, run outcomes and the held-out score (17 of 19, misses L01 and L53, 0 false exclusions, 0 unsupported clearances, 9 abstentions where the label states a requirement, 57 quotes).
+- Label hashes and commit times come before the first model call at 10:49:07.
+- The controlled-failure commit order holds.
+- The deliberate picks (dbeb2826) came before the held-out run.
+- Every live approval was committed before its run.
+- The four fingerprints equal the SHA-256 of the committed pages, and the shortlist has 9 entries.
+- The open-status times match the record.
+- fineprint/, scripts/ and the labels are unchanged since the prompt freeze (7dcebdf4).
+- The 1,530 seen keys are all on Anthropic, Databricks and Linear.
+- The inventory sums to 545 at 2d2f2006.
+- The Wilson intervals are correct.
+- Quotes from the pitch, film appendix and FRICTIONAL entry 1 are accurate.
+- No saved prompt contains Alex's degree or start date.
+
+NOT CHECKED
+- The audit note and commit 23ca0ef7 (excluded by the rules).
+- Any network or live command.
+- In detail: INTERFACE.md, design/plans, PROMPT-LOG.md, the DEV pages, transfer-reflection.md beyond its decision, and rows 1-44 of action-surface-map.
+- Whether each of the 321 link phrases actually supports the sentence that cites it.
+- Whether decide.py implements rules 2-9 correctly beyond its tests, and whether individual labels are correct.

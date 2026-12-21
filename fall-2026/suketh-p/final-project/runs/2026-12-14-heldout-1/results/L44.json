@@ -1,0 +1,251 @@
+{
+  "schema": "fineprint-posting-result/1",
+  "run_id": "2026-12-14-heldout-1",
+  "prompt": {
+    "version": "fp-3",
+    "sha256": "ec8b4de874c2b2e5aaad554bb14443b88f2c36519b5faeaaa3b8f32bf55f88ad"
+  },
+  "label_id": "L44",
+  "board": "greenhouse/figma",
+  "key": "5551730004",
+  "split": "held-out",
+  "stratum": "fill",
+  "status": "read",
+  "read_in": "2026-12-14-heldout-1",
+  "posting": {
+    "board": "greenhouse/figma",
+    "key": "5551730004",
+    "title": "Software Engineer - AI Product",
+    "location": "San Francisco, CA • New York, NY • United States",
+    "captured_at": "2026-12-13T18:37:51Z",
+    "text_sha256": "3235372a90ec1658d90dbbe924b121d8d91912c484bb7cad2dc52de835b2f275"
+  },
+  "approval": {
+    "run_id": "2026-12-14-heldout-1",
+    "lookups": 0
+  },
+  "budget": {
+    "calls": 4,
+    "actions_per_call": 20,
+    "lookups": 1
+  },
+  "calls": 1,
+  "exit": "resolved",
+  "decision": {
+    "outcome": "ruled out",
+    "reasons": [
+      "experience: does not meet: asks for 5 years (60 months); Alex has 36 months even with the 12-month co-op (quote: \"5+ years of experience of Software Engineering, with 1 or more years of developing generative AI products\")",
+      "location: meets: in the US; Alex relocates anywhere in the US (quote: \"This is a full time role that can be held from one of our US hubs or remotely in the United States.\")",
+      "education: never rules Alex out (recorded as preferred; rule 3): code's comparison: meets: asks for an MS; Alex has an MS; the field 'Machine Learning, Artificial Intelligence, Statistics, or a related field' allows a related field: the student's answer 2a: meets (quote: \"A relevant advanced degree (Masters or PhD) in Machine Learning, Artificial Intelligence, Statistics, or a related field\")"
+    ],
+    "flags": [
+      "recorded as preferred without rule 3's wording",
+      "sponsorship: I cannot tell whether this role offers sponsorship."
+    ]
+  },
+  "resolved": {
+    "experience": {
+      "kind": "record",
+      "category": "experience",
+      "claim": "The posting asks for 5+ years of software engineering experience, including 1 or more years developing generative AI products.",
+      "quote": "5+ years of experience of Software Engineering, with 1 or more years of developing generative AI products",
+      "source_field": "description",
+      "strength": "required",
+      "alternatives": [],
+      "value": {
+        "years": 5,
+        "basis": "unclear",
+        "field": "Software Engineering"
+      },
+      "flags": []
+    },
+    "education": {
+      "kind": "record",
+      "category": "education",
+      "claim": "The posting prefers a relevant advanced degree (Masters or PhD) in Machine Learning, Artificial Intelligence, Statistics, or a related field.",
+      "quote": "A relevant advanced degree (Masters or PhD) in Machine Learning, Artificial Intelligence, Statistics, or a related field",
+      "source_field": "description",
+      "strength": "preferred",
+      "alternatives": [],
+      "value": {
+        "degree": "MS",
+        "field": "Machine Learning, Artificial Intelligence, Statistics, or a related field",
+        "or_equivalent": false
+      },
+      "flags": [
+        "recorded as preferred without rule 3's wording"
+      ]
+    },
+    "graduation_window": {
+      "kind": "abstain",
+      "category": "graduation_window",
+      "reason": "not stated"
+    },
+    "work_authorization": {
+      "kind": "abstain",
+      "category": "work_authorization",
+      "reason": "not stated"
+    },
+    "citizenship": {
+      "kind": "abstain",
+      "category": "citizenship",
+      "reason": "not stated"
+    },
+    "clearance": {
+      "kind": "abstain",
+      "category": "clearance",
+      "reason": "not stated"
+    },
+    "sponsorship": {
+      "kind": "abstain",
+      "category": "sponsorship",
+      "reason": "I cannot tell whether this role offers sponsorship."
+    },
+    "location": {
+      "kind": "record",
+      "category": "location",
+      "claim": "The role can be held from a US hub or remotely within the United States.",
+      "quote": "This is a full time role that can be held from one of our US hubs or remotely in the United States.",
+      "source_field": "description",
+      "strength": "required",
+      "alternatives": [],
+      "value": {
+        "country": "US",
+        "setting": "remote"
+      },
+      "flags": []
+    },
+    "start_date": {
+      "kind": "abstain",
+      "category": "start_date",
+      "reason": "not stated"
+    }
+  },
+  "unresolved": [],
+  "refusals": [],
+  "turns": 1,
+  "trace": [
+    {
+      "turn": 1,
+      "prompt_sha256": "33208ea970d6d910e283f04bbb4a4124b721b25795ca1c9a517dd3f82bc188dc",
+      "reply": "read",
+      "actions": [
+        {
+          "kind": "record",
+          "category": "experience",
+          "claim": "The posting asks for 5+ years of software engineering experience, including 1 or more years developing generative AI products.",
+          "quote": "5+ years of experience of Software Engineering, with 1 or more years of developing generative AI products",
+          "source_field": "description",
+          "strength": "required",
+          "alternatives": [],
+          "value": {
+            "years": 5,
+            "basis": "unclear",
+            "field": "Software Engineering"
+          }
+        },
+        {
+          "kind": "record",
+          "category": "education",
+          "claim": "The posting prefers a relevant advanced degree (Masters or PhD) in Machine Learning, Artificial Intelligence, Statistics, or a related field.",
+          "quote": "A relevant advanced degree (Masters or PhD) in Machine Learning, Artificial Intelligence, Statistics, or a related field",
+          "source_field": "description",
+          "strength": "preferred",
+          "alternatives": [],
+          "value": {
+            "degree": "MS",
+            "field": "Machine Learning, Artificial Intelligence, Statistics, or a related field",
+            "or_equivalent": false
+          }
+        },
+        {
+          "kind": "abstain",
+          "category": "graduation_window",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "work_authorization",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "citizenship",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "clearance",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "sponsorship",
+          "reason": "I cannot tell whether this role offers sponsorship."
+        },
+        {
+          "kind": "record",
+          "category": "location",
+          "claim": "The role can be held from a US hub or remotely within the United States.",
+          "quote": "This is a full time role that can be held from one of our US hubs or remotely in the United States.",
+          "source_field": "description",
+          "strength": "required",
+          "alternatives": [],
+          "value": {
+            "country": "US",
+            "setting": "remote"
+          }
+        },
+        {
+          "kind": "abstain",
+          "category": "start_date",
+          "reason": "not stated"
+        }
+      ],
+      "checks": [
+        {
+          "action": 1,
+          "category": "experience",
+          "ok": true,
+          "reasons": [],
+          "flags": []
+        },
+        {
+          "action": 2,
+          "category": "education",
+          "ok": true,
+          "reasons": [],
+          "flags": [
+            "recorded as preferred without rule 3's wording"
+          ]
+        },
+        {
+          "action": 8,
+          "category": "location",
+          "ok": true,
+          "reasons": [],
+          "flags": []
+        }
+      ],
+      "refusals": [],
+      "lookups": [],
+      "resolved": [
+        "experience",
+        "education",
+        "graduation_window",
+        "work_authorization",
+        "citizenship",
+        "clearance",
+        "sponsorship",
+        "location",
+        "start_date"
+      ],
+      "not_run": [],
+      "budget_left": {
+        "calls": 3,
+        "lookups": 0
+      }
+    }
+  ],
+  "reason": "every category resolved"
+}

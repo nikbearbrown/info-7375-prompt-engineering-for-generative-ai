@@ -1,0 +1,219 @@
+{
+  "schema": "fineprint-posting-result/1",
+  "run_id": "2026-12-14-dev-3",
+  "prompt": {
+    "version": "fp-2",
+    "sha256": "01eada6c79bf40ecf7e5607f7b724d98cf20e0084c530c5dd530a6c8e4df4631"
+  },
+  "label_id": "L55",
+  "board": "greenhouse/stripe",
+  "key": "6042172",
+  "split": "development",
+  "stratum": "keep",
+  "status": "read",
+  "read_in": "2026-12-14-dev-3",
+  "posting": {
+    "board": "greenhouse/stripe",
+    "key": "6042172",
+    "title": "Backend Engineer, Core Technology",
+    "location": "US-Remote, Chicago, Seattle, San Francisco",
+    "captured_at": "2026-12-13T18:37:49Z",
+    "text_sha256": "81e47b08342413f207f86a0089ce6c4c1f1d8d21869f6f4eb827b9647a3725eb"
+  },
+  "approval": {
+    "run_id": "2026-12-14-dev-3",
+    "lookups": 0
+  },
+  "budget": {
+    "calls": 4,
+    "actions_per_call": 20,
+    "lookups": 1
+  },
+  "calls": 1,
+  "exit": "resolved",
+  "decision": {
+    "outcome": "needs a person",
+    "reasons": [
+      "experience: unclear: the field 'professional hands-on software development' is not one Alex's background names: the student's answer 2c: needs a person (quote: \"2–12+ years of professional hands-on software development experience\")",
+      "location: meets: in the US; Alex relocates anywhere in the US (quote: \"US-Remote, Chicago, Seattle, San Francisco\")"
+    ],
+    "flags": [
+      "sponsorship: I cannot tell whether this role offers sponsorship."
+    ]
+  },
+  "resolved": {
+    "experience": {
+      "kind": "record",
+      "category": "experience",
+      "claim": "The posting requires at least 2 years of professional hands-on software development experience, without saying whether internships or co-ops count.",
+      "quote": "2–12+ years of professional hands-on software development experience",
+      "source_field": "description",
+      "strength": "required",
+      "alternatives": [],
+      "value": {
+        "years": 2,
+        "basis": "unclear",
+        "field": "professional hands-on software development"
+      },
+      "flags": []
+    },
+    "education": {
+      "kind": "abstain",
+      "category": "education",
+      "reason": "not stated"
+    },
+    "graduation_window": {
+      "kind": "abstain",
+      "category": "graduation_window",
+      "reason": "not stated"
+    },
+    "work_authorization": {
+      "kind": "abstain",
+      "category": "work_authorization",
+      "reason": "not stated"
+    },
+    "citizenship": {
+      "kind": "abstain",
+      "category": "citizenship",
+      "reason": "not stated"
+    },
+    "clearance": {
+      "kind": "abstain",
+      "category": "clearance",
+      "reason": "not stated"
+    },
+    "sponsorship": {
+      "kind": "abstain",
+      "category": "sponsorship",
+      "reason": "I cannot tell whether this role offers sponsorship."
+    },
+    "location": {
+      "kind": "record",
+      "category": "location",
+      "claim": "The job is in the US, either remote or in Chicago, Seattle or San Francisco, without saying whether the city roles are on-site or hybrid.",
+      "quote": "US-Remote, Chicago, Seattle, San Francisco",
+      "source_field": "location",
+      "strength": "required",
+      "alternatives": [],
+      "value": {
+        "country": "US",
+        "setting": null
+      },
+      "flags": []
+    },
+    "start_date": {
+      "kind": "abstain",
+      "category": "start_date",
+      "reason": "not stated"
+    }
+  },
+  "unresolved": [],
+  "refusals": [],
+  "turns": 1,
+  "trace": [
+    {
+      "turn": 1,
+      "prompt_sha256": "3e2acde149db94a821bb263caf604f834d8de8dd96bc74a33d7888a244789338",
+      "reply": "read",
+      "actions": [
+        {
+          "kind": "record",
+          "category": "experience",
+          "claim": "The posting requires at least 2 years of professional hands-on software development experience, without saying whether internships or co-ops count.",
+          "quote": "2–12+ years of professional hands-on software development experience",
+          "source_field": "description",
+          "strength": "required",
+          "alternatives": [],
+          "value": {
+            "years": 2,
+            "basis": "unclear",
+            "field": "professional hands-on software development"
+          }
+        },
+        {
+          "kind": "abstain",
+          "category": "education",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "graduation_window",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "work_authorization",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "citizenship",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "clearance",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "sponsorship",
+          "reason": "I cannot tell whether this role offers sponsorship."
+        },
+        {
+          "kind": "record",
+          "category": "location",
+          "claim": "The job is in the US, either remote or in Chicago, Seattle or San Francisco, without saying whether the city roles are on-site or hybrid.",
+          "quote": "US-Remote, Chicago, Seattle, San Francisco",
+          "source_field": "location",
+          "strength": "required",
+          "alternatives": [],
+          "value": {
+            "country": "US",
+            "setting": null
+          }
+        },
+        {
+          "kind": "abstain",
+          "category": "start_date",
+          "reason": "not stated"
+        }
+      ],
+      "checks": [
+        {
+          "action": 1,
+          "category": "experience",
+          "ok": true,
+          "reasons": [],
+          "flags": []
+        },
+        {
+          "action": 8,
+          "category": "location",
+          "ok": true,
+          "reasons": [],
+          "flags": []
+        }
+      ],
+      "refusals": [],
+      "lookups": [],
+      "resolved": [
+        "experience",
+        "education",
+        "graduation_window",
+        "work_authorization",
+        "citizenship",
+        "clearance",
+        "sponsorship",
+        "location",
+        "start_date"
+      ],
+      "not_run": [],
+      "budget_left": {
+        "calls": 3,
+        "lookups": 0
+      }
+    }
+  ],
+  "reason": "every category resolved"
+}

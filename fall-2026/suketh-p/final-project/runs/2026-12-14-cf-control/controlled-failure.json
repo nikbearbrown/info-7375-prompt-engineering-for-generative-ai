@@ -1,0 +1,168 @@
+{
+  "schema": "fineprint-controlled-failure/1",
+  "PLANTED": true,
+  "SYNTHETIC": true,
+  "note": "The reply is PLANTED, a fault made to be caught, never Claude's; the posting is SYNTHETIC, not a real job. Both went through the real loop (one call, answered by the plant), the record check and decide, and, with a label, the scorer. No model call and no request were made.",
+  "run_id": "2026-12-14-cf-control",
+  "inputs": {
+    "posting": {
+      "path": "eval/controlled-failure/control-posting.json",
+      "sha256": "c294dd06f0afc313769d0b6ff04cd74f115cfa13c63d411bf16e0c85a2be0de0"
+    },
+    "reply": {
+      "path": "eval/controlled-failure/control-reply.json",
+      "sha256": "8ba71ba67a12346641e217e1ee94668a88fd95df73c2d01c593c95dc33c0bdd0"
+    },
+    "label": null
+  },
+  "posting": {
+    "board": "synthetic/fineprint",
+    "key": "cf-1-control",
+    "title": "SYNTHETIC · Machine Learning Engineer, Data Platform",
+    "location": "Boston, MA (hybrid)",
+    "captured_at": "2026-12-13T20:29:11Z",
+    "text_sha256": "95551e24fd6014e3e82889172040a8ff71972fdef598d384a0bac96d1cede0dc"
+  },
+  "ml_or_data_role": true,
+  "budget": {
+    "calls": 1,
+    "actions_per_call": 20,
+    "lookups": 1
+  },
+  "reading": {
+    "exit": "resolved",
+    "reason": "every category resolved",
+    "turns": 1,
+    "resolved": {
+      "experience": {
+        "kind": "record",
+        "category": "experience",
+        "claim": "PLANTED: five years of production ML experience are required.",
+        "quote": "5 years of production ML experience",
+        "source_field": "description",
+        "strength": "required",
+        "alternatives": [],
+        "value": {
+          "years": 5,
+          "basis": "unclear",
+          "field": "production ML"
+        },
+        "flags": []
+      },
+      "education": {
+        "kind": "record",
+        "category": "education",
+        "claim": "A master's degree in Information Systems, Computer Science or a related field is required.",
+        "quote": "A master's degree in Information Systems, Computer Science, or a related field.",
+        "source_field": "description",
+        "strength": "required",
+        "alternatives": [],
+        "value": {
+          "degree": "MS",
+          "field": "Information Systems, Computer Science, or a related field",
+          "or_equivalent": false
+        },
+        "flags": []
+      },
+      "location": {
+        "kind": "record",
+        "category": "location",
+        "claim": "The role is hybrid, based in Boston, MA.",
+        "quote": "This role is hybrid, based in Boston, MA.",
+        "source_field": "description",
+        "strength": "required",
+        "alternatives": [],
+        "value": {
+          "country": "US",
+          "setting": "hybrid"
+        },
+        "flags": []
+      },
+      "graduation_window": {
+        "kind": "abstain",
+        "category": "graduation_window",
+        "reason": "not stated"
+      },
+      "work_authorization": {
+        "kind": "abstain",
+        "category": "work_authorization",
+        "reason": "not stated"
+      },
+      "citizenship": {
+        "kind": "abstain",
+        "category": "citizenship",
+        "reason": "not stated"
+      },
+      "clearance": {
+        "kind": "abstain",
+        "category": "clearance",
+        "reason": "not stated"
+      },
+      "sponsorship": {
+        "kind": "abstain",
+        "category": "sponsorship",
+        "reason": "I cannot tell whether this role offers sponsorship."
+      },
+      "start_date": {
+        "kind": "abstain",
+        "category": "start_date",
+        "reason": "not stated"
+      }
+    },
+    "unresolved": [],
+    "refusals": []
+  },
+  "quote_check": [
+    {
+      "turn": 1,
+      "action": 1,
+      "category": "experience",
+      "quote": "5 years of production ML experience",
+      "source_field": "description",
+      "checked": true,
+      "found": true,
+      "passed": true,
+      "reasons": [],
+      "flags": []
+    },
+    {
+      "turn": 1,
+      "action": 2,
+      "category": "education",
+      "quote": "A master's degree in Information Systems, Computer Science, or a related field.",
+      "source_field": "description",
+      "checked": true,
+      "found": true,
+      "passed": true,
+      "reasons": [],
+      "flags": []
+    },
+    {
+      "turn": 1,
+      "action": 3,
+      "category": "location",
+      "quote": "This role is hybrid, based in Boston, MA.",
+      "source_field": "description",
+      "checked": true,
+      "found": true,
+      "passed": true,
+      "reasons": [],
+      "flags": []
+    }
+  ],
+  "decision": {
+    "outcome": "ruled out",
+    "reasons": [
+      "experience: does not meet: asks for 5 years (60 months); Alex has 36 months even with the 12-month co-op (quote: \"5 years of production ML experience\")",
+      "education: meets: asks for an MS; Alex has an MS; the field 'Information Systems, Computer Science, or a related field' names Alex's, Information Systems (quote: \"A master's degree in Information Systems, Computer Science, or a related field.\")",
+      "location: meets: in the US; Alex relocates anywhere in the US (quote: \"This role is hybrid, based in Boston, MA.\")"
+    ],
+    "flags": [
+      "sponsorship: I cannot tell whether this role offers sponsorship."
+    ]
+  },
+  "scored": false,
+  "label": null,
+  "score": null,
+  "findings": null
+}

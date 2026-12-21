@@ -1,0 +1,196 @@
+{
+  "schema": "fineprint-posting-result/1",
+  "run_id": "2026-12-14-dev-2",
+  "prompt": {
+    "version": "fp-1",
+    "sha256": "6abaa9408df8589a0f4944ca8e2fd5e51cb81cd761069721cbcafa1a0eba6a81"
+  },
+  "label_id": "L02",
+  "board": "greenhouse/stripe",
+  "key": "8353949",
+  "split": "development",
+  "stratum": "reject",
+  "status": "read",
+  "read_in": "2026-12-14-dev-2",
+  "posting": {
+    "board": "greenhouse/stripe",
+    "key": "8353949",
+    "title": "Frontend Engineer, Link",
+    "location": "N/A",
+    "captured_at": "2026-12-13T18:37:49Z",
+    "text_sha256": "48ff921a9ebf861270d83aa79659b30890bf274bfa3c15dab585a9862815c95f"
+  },
+  "approval": {
+    "run_id": "2026-12-14-dev-2",
+    "lookups": 0
+  },
+  "budget": {
+    "calls": 4,
+    "actions_per_call": 20,
+    "lookups": 1
+  },
+  "calls": 1,
+  "exit": "resolved",
+  "decision": {
+    "outcome": "needs a person",
+    "reasons": [
+      "experience: unclear: the field 'software development experience, with an emphasis on modern frontend technologies (HTML/CSS/TypeScript/React)' is not one Alex's background names: the student's answer 2c: needs a person (quote: \"2+ years of software development experience, with an emphasis on modern frontend technologies (HTML/CSS/TypeScript/React)\")",
+      "location: unclear: the reader abstained: location field is N/A, no place given (rule 9)"
+    ],
+    "flags": [
+      "sponsorship: I cannot tell whether this role offers sponsorship.",
+      "location: location field is N/A, no place given"
+    ]
+  },
+  "resolved": {
+    "experience": {
+      "kind": "record",
+      "category": "experience",
+      "claim": "The posting requires at least 2 years of software development experience, emphasizing modern frontend technologies.",
+      "quote": "2+ years of software development experience, with an emphasis on modern frontend technologies (HTML/CSS/TypeScript/React)",
+      "source_field": "description",
+      "strength": "required",
+      "alternatives": [],
+      "value": {
+        "years": 2,
+        "basis": "unclear",
+        "field": "software development experience, with an emphasis on modern frontend technologies (HTML/CSS/TypeScript/React)"
+      },
+      "flags": []
+    },
+    "education": {
+      "kind": "abstain",
+      "category": "education",
+      "reason": "not stated"
+    },
+    "graduation_window": {
+      "kind": "abstain",
+      "category": "graduation_window",
+      "reason": "not stated"
+    },
+    "work_authorization": {
+      "kind": "abstain",
+      "category": "work_authorization",
+      "reason": "not stated"
+    },
+    "citizenship": {
+      "kind": "abstain",
+      "category": "citizenship",
+      "reason": "not stated"
+    },
+    "clearance": {
+      "kind": "abstain",
+      "category": "clearance",
+      "reason": "not stated"
+    },
+    "sponsorship": {
+      "kind": "abstain",
+      "category": "sponsorship",
+      "reason": "I cannot tell whether this role offers sponsorship."
+    },
+    "location": {
+      "kind": "abstain",
+      "category": "location",
+      "reason": "location field is N/A, no place given"
+    },
+    "start_date": {
+      "kind": "abstain",
+      "category": "start_date",
+      "reason": "not stated"
+    }
+  },
+  "unresolved": [],
+  "refusals": [],
+  "turns": 1,
+  "trace": [
+    {
+      "turn": 1,
+      "prompt_sha256": "f0d2156b8e8902dc6e1102c967c0e9b8d57ba8299ea240b1ecf8709d5499c044",
+      "reply": "read",
+      "actions": [
+        {
+          "kind": "record",
+          "category": "experience",
+          "claim": "The posting requires at least 2 years of software development experience, emphasizing modern frontend technologies.",
+          "quote": "2+ years of software development experience, with an emphasis on modern frontend technologies (HTML/CSS/TypeScript/React)",
+          "source_field": "description",
+          "strength": "required",
+          "alternatives": [],
+          "value": {
+            "years": 2,
+            "basis": "unclear",
+            "field": "software development experience, with an emphasis on modern frontend technologies (HTML/CSS/TypeScript/React)"
+          }
+        },
+        {
+          "kind": "abstain",
+          "category": "education",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "graduation_window",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "work_authorization",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "citizenship",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "clearance",
+          "reason": "not stated"
+        },
+        {
+          "kind": "abstain",
+          "category": "sponsorship",
+          "reason": "I cannot tell whether this role offers sponsorship."
+        },
+        {
+          "kind": "abstain",
+          "category": "location",
+          "reason": "location field is N/A, no place given"
+        },
+        {
+          "kind": "abstain",
+          "category": "start_date",
+          "reason": "not stated"
+        }
+      ],
+      "checks": [
+        {
+          "action": 1,
+          "category": "experience",
+          "ok": true,
+          "reasons": [],
+          "flags": []
+        }
+      ],
+      "refusals": [],
+      "lookups": [],
+      "resolved": [
+        "experience",
+        "education",
+        "graduation_window",
+        "work_authorization",
+        "citizenship",
+        "clearance",
+        "sponsorship",
+        "location",
+        "start_date"
+      ],
+      "not_run": [],
+      "budget_left": {
+        "calls": 3,
+        "lookups": 0
+      }
+    }
+  ],
+  "reason": "every category resolved"
+}

@@ -1,0 +1,121 @@
+$ python3 -B -W error -m unittest tests.test_fp_decide
+..............F.FFFFFFF..........................
+======================================================================
+FAIL: test_equivalent_in_the_field_is_answer_2d (tests.test_fp_decide.DegreeFieldWordingTest.test_equivalent_in_the_field_is_answer_2d)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_decide.py", line 205, in test_equivalent_in_the_field_is_answer_2d
+    self.assertField("Computer Science or equivalent practical experience", "unclear", "needs a person",
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_decide.py", line 174, in assertField
+    self.assertEqual(found, status, said)
+AssertionError: 'does not meet' != 'unclear'
+- does not meet
++ unclear
+ : the field 'Computer Science or equivalent practical experience' lists fields without Alex's Information Systems: the student's answer 2b: does not meet
+
+======================================================================
+FAIL: test_relevant_experience_with_the_equivalent_flag_goes_to_a_person (tests.test_fp_decide.DegreeFieldWordingTest.test_relevant_experience_with_the_equivalent_flag_goes_to_a_person)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_decide.py", line 211, in test_relevant_experience_with_the_equivalent_flag_goes_to_a_person
+    _found, result = self.assertField("Computer Science or relevant experience", "unclear", "needs a person",
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_decide.py", line 177, in assertField
+    result = self.assertOutcome({"education": education("MS", field, or_equivalent)}, outcome,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_decide.py", line 72, in assertOutcome
+    self.assertEqual(result["outcome"], expected, result)
+AssertionError: 'worth a look' != 'needs a person'
+- worth a look
++ needs a person
+ : {'outcome': 'worth a look', 'reasons': ['education: meets: asks for an MS; Alex has an MS; the field \'Computer Science or relevant experience\' allows a related field: the student\'s answer 2a: meets (quote: "The posting\'s words on education.")'], 'flags': ['sponsorship: I cannot tell whether this role offers sponsorship.']}
+
+======================================================================
+FAIL: test_wording_the_answers_do_not_cover_goes_to_a_person (tests.test_fp_decide.DegreeFieldWordingTest.test_wording_the_answers_do_not_cover_goes_to_a_person) (field='a technical field')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_decide.py", line 200, in test_wording_the_answers_do_not_cover_goes_to_a_person
+    _found, result = self.assertField(field, "unclear", "needs a person",
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_decide.py", line 174, in assertField
+    self.assertEqual(found, status, said)
+AssertionError: 'does not meet' != 'unclear'
+- does not meet
++ unclear
+ : the field 'a technical field' lists fields without Alex's Information Systems: the student's answer 2b: does not meet
+
+======================================================================
+FAIL: test_wording_the_answers_do_not_cover_goes_to_a_person (tests.test_fp_decide.DegreeFieldWordingTest.test_wording_the_answers_do_not_cover_goes_to_a_person) (field='a quantitative field')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_decide.py", line 200, in test_wording_the_answers_do_not_cover_goes_to_a_person
+    _found, result = self.assertField(field, "unclear", "needs a person",
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_decide.py", line 174, in assertField
+    self.assertEqual(found, status, said)
+AssertionError: 'does not meet' != 'unclear'
+- does not meet
++ unclear
+ : the field 'a quantitative field' lists fields without Alex's Information Systems: the student's answer 2b: does not meet
+
+======================================================================
+FAIL: test_wording_the_answers_do_not_cover_goes_to_a_person (tests.test_fp_decide.DegreeFieldWordingTest.test_wording_the_answers_do_not_cover_goes_to_a_person) (field='a STEM field')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_decide.py", line 200, in test_wording_the_answers_do_not_cover_goes_to_a_person
+    _found, result = self.assertField(field, "unclear", "needs a person",
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_decide.py", line 174, in assertField
+    self.assertEqual(found, status, said)
+AssertionError: 'does not meet' != 'unclear'
+- does not meet
++ unclear
+ : the field 'a STEM field' lists fields without Alex's Information Systems: the student's answer 2b: does not meet
+
+======================================================================
+FAIL: test_wording_the_answers_do_not_cover_goes_to_a_person (tests.test_fp_decide.DegreeFieldWordingTest.test_wording_the_answers_do_not_cover_goes_to_a_person) (field='Computer Science or relevant experience')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_decide.py", line 200, in test_wording_the_answers_do_not_cover_goes_to_a_person
+    _found, result = self.assertField(field, "unclear", "needs a person",
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_decide.py", line 174, in assertField
+    self.assertEqual(found, status, said)
+AssertionError: 'meets' != 'unclear'
+- meets
++ unclear
+ : the field 'Computer Science or relevant experience' allows a related field: the student's answer 2a: meets
+
+======================================================================
+FAIL: test_wording_the_answers_do_not_cover_goes_to_a_person (tests.test_fp_decide.DegreeFieldWordingTest.test_wording_the_answers_do_not_cover_goes_to_a_person) (field='Computer Science or Information Technology')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_decide.py", line 200, in test_wording_the_answers_do_not_cover_goes_to_a_person
+    _found, result = self.assertField(field, "unclear", "needs a person",
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_decide.py", line 174, in assertField
+    self.assertEqual(found, status, said)
+AssertionError: 'does not meet' != 'unclear'
+- does not meet
++ unclear
+ : the field 'Computer Science or Information Technology' lists fields without Alex's Information Systems: the student's answer 2b: does not meet
+
+======================================================================
+FAIL: test_wording_the_answers_do_not_cover_goes_to_a_person (tests.test_fp_decide.DegreeFieldWordingTest.test_wording_the_answers_do_not_cover_goes_to_a_person) (field='Computer Science or a relevant technical discipline')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_decide.py", line 200, in test_wording_the_answers_do_not_cover_goes_to_a_person
+    _found, result = self.assertField(field, "unclear", "needs a person",
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_decide.py", line 174, in assertField
+    self.assertEqual(found, status, said)
+AssertionError: 'meets' != 'unclear'
+- meets
++ unclear
+ : the field 'Computer Science or a relevant technical discipline' allows a related field: the student's answer 2a: meets
+
+----------------------------------------------------------------------
+Ran 44 tests in 0.003s
+
+FAILED (failures=8)
+exit=1

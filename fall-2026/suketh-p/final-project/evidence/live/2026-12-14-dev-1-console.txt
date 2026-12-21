@@ -1,0 +1,7 @@
+$ python3 -B -m fineprint run --split development --run-id 2026-12-14-dev-1 --approve 2026-12-14-dev-1:120 --labels labels/labels.tsv
+run 2026-12-14-dev-1 (development, live): error: L02: turn 1: the call to Claude failed: claude -p exited with code 1: {"duration_api_ms":0,"stop_reason":"stop_sequence","session_id":"2050d453-7dd7-49f0-b6e0-99ffd6b9ec1a","total_cost_usd":0,"usage":{"output_tokens_details":{"thinking_tokens":0},"input_tokens":0,"cache; a failed call is not the model's answer, so the run stops, and a resumed run reads L02 again
+  postings: 30 in the split: 1 stopped, 29 not read
+  decisions: worth a look 0, ruled out 0, needs a person 0
+  used 1 of 120 approved model calls, 0 of 0 lookups, 0.996 s
+  evidence: runs/2026-12-14-dev-1/RESULTS.md, runs/2026-12-14-dev-1/results.json, runs/2026-12-14-dev-1/trace.jsonl
+exit=1

@@ -1,0 +1,158 @@
+$ python3 --version; python3.10 --version; python3.13 --version; python3.14 --version
+Python 3.12.7
+Python 3.10.19
+Python 3.13.3
+Python 3.14.6
+exit=0
+
+$ python3 -B -W error -m unittest
+..............................................................F.F...................................................................................................................................................................................................................................................................................................
+======================================================================
+FAIL: test_no_transport_is_built_and_no_request_is_made (tests.test_fp_controlled_failure.ControlledFailureTest.test_no_transport_is_built_and_no_request_is_made)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_controlled_failure.py", line 282, in test_no_transport_is_built_and_no_request_is_made
+    self.assertEqual(self.result()["decision"]["outcome"], "ruled out")
+AssertionError: 'worth a look' != 'ruled out'
+- worth a look
++ ruled out
+
+
+======================================================================
+FAIL: test_unlabelled_reports_the_decision_not_scored (tests.test_fp_controlled_failure.ControlledFailureTest.test_unlabelled_reports_the_decision_not_scored)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_controlled_failure.py", line 256, in test_unlabelled_reports_the_decision_not_scored
+    self.assertEqual(result["decision"]["outcome"], "ruled out")
+AssertionError: 'worth a look' != 'ruled out'
+- worth a look
++ ruled out
+
+
+----------------------------------------------------------------------
+Ran 356 tests in 4.332s
+
+FAILED (failures=2)
+exit=1
+
+$ python3.10 -B -W error -m unittest
+..............................................................F.F...................................................................................................................................................................................................................................................................................................
+======================================================================
+FAIL: test_no_transport_is_built_and_no_request_is_made (tests.test_fp_controlled_failure.ControlledFailureTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_controlled_failure.py", line 282, in test_no_transport_is_built_and_no_request_is_made
+    self.assertEqual(self.result()["decision"]["outcome"], "ruled out")
+AssertionError: 'worth a look' != 'ruled out'
+- worth a look
++ ruled out
+
+
+======================================================================
+FAIL: test_unlabelled_reports_the_decision_not_scored (tests.test_fp_controlled_failure.ControlledFailureTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_controlled_failure.py", line 256, in test_unlabelled_reports_the_decision_not_scored
+    self.assertEqual(result["decision"]["outcome"], "ruled out")
+AssertionError: 'worth a look' != 'ruled out'
+- worth a look
++ ruled out
+
+
+----------------------------------------------------------------------
+Ran 356 tests in 4.361s
+
+FAILED (failures=2)
+exit=1
+
+$ python3.13 -B -W error -m unittest
+..............................................................F.F...................................................................................................................................................................................................................................................................................................
+======================================================================
+FAIL: test_no_transport_is_built_and_no_request_is_made (tests.test_fp_controlled_failure.ControlledFailureTest.test_no_transport_is_built_and_no_request_is_made)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_controlled_failure.py", line 282, in test_no_transport_is_built_and_no_request_is_made
+    self.assertEqual(self.result()["decision"]["outcome"], "ruled out")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'worth a look' != 'ruled out'
+- worth a look
++ ruled out
+
+
+======================================================================
+FAIL: test_unlabelled_reports_the_decision_not_scored (tests.test_fp_controlled_failure.ControlledFailureTest.test_unlabelled_reports_the_decision_not_scored)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_controlled_failure.py", line 256, in test_unlabelled_reports_the_decision_not_scored
+    self.assertEqual(result["decision"]["outcome"], "ruled out")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'worth a look' != 'ruled out'
+- worth a look
++ ruled out
+
+
+----------------------------------------------------------------------
+Ran 356 tests in 4.199s
+
+FAILED (failures=2)
+exit=1
+
+$ python3.14 -B -W error -m unittest
+..............................................................F.F...................................................................................................................................................................................................................................................................................................
+======================================================================
+FAIL: test_no_transport_is_built_and_no_request_is_made (tests.test_fp_controlled_failure.ControlledFailureTest.test_no_transport_is_built_and_no_request_is_made)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_controlled_failure.py", line 282, in test_no_transport_is_built_and_no_request_is_made
+    self.assertEqual(self.result()["decision"]["outcome"], "ruled out")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'worth a look' != 'ruled out'
+- worth a look
++ ruled out
+
+
+======================================================================
+FAIL: test_unlabelled_reports_the_decision_not_scored (tests.test_fp_controlled_failure.ControlledFailureTest.test_unlabelled_reports_the_decision_not_scored)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_controlled_failure.py", line 256, in test_unlabelled_reports_the_decision_not_scored
+    self.assertEqual(result["decision"]["outcome"], "ruled out")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'worth a look' != 'ruled out'
+- worth a look
++ ruled out
+
+
+----------------------------------------------------------------------
+Ran 356 tests in 4.294s
+
+FAILED (failures=2)
+exit=1
+
+$ python3 -B -I scripts/check_carried.py
+identical        jobwatch/__init__.py
+identical        jobwatch/errors.py
+identical        jobwatch/normalize.py
+identical        jobwatch/board.py
+identical        jobwatch/ats.py
+identical        jobwatch/net.py
+identical        jobwatch/screen.py
+identical        jobwatch/experience.py
+identical        jobwatch/location.py
+identical        jobwatch/variants.py
+identical        jobwatch/corpus.py
+identical        jobwatch/evidence.py
+identical        jobwatch/data/iso3166.tab
+identical        variants/v0.2-experience-minimum.json
+identical        persona/alex_morgan.json
+identical        tests/__init__.py
+identical        tests/fakes.py
+identical        tests/helpers.py
+identical        tests/test_evidence.py
+identical        tests/test_net.py
+identical        tests/test_net_socket.py
+identical        tests/test_normalize.py
+identical        tests/test_screen.py
+identical        tests/test_variants.py
+24 of 24 checks passed
+exit=0

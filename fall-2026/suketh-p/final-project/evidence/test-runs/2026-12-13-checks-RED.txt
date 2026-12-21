@@ -1,0 +1,20 @@
+$ python3 -B -W error -m unittest tests.test_fp_checks
+E
+======================================================================
+ERROR: test_fp_checks (unittest.loader._FailedTest.test_fp_checks)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_fp_checks
+Traceback (most recent call last):
+  File "/opt/anaconda3/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_checks.py", line 9, in <module>
+    from fineprint import checks, text
+ImportError: cannot import name 'checks' from 'fineprint' (~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/fineprint/__init__.py)
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
+exit=1

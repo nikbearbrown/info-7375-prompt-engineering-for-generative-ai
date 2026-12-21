@@ -1,0 +1,80 @@
+{
+  "schema": "fineprint-label-schema/1",
+  "written_by": "Claude Code, 2026-12-13. The categories follow the student's rule 1 (received 2026-12-13 13:21 EST; CONTRACT.md once committed); the other columns are the design's default (DESIGN.md 5.2).",
+  "id_column": "label_id",
+  "posting_columns": [
+    {
+      "name": "decision",
+      "values": [
+        "worth a look",
+        "ruled out",
+        "needs a person"
+      ],
+      "meaning": "Your decision for Alex on this posting."
+    },
+    {
+      "name": "reason",
+      "values": null,
+      "meaning": "One line: what decides it."
+    }
+  ],
+  "categories": [
+    {
+      "name": "experience",
+      "meaning": "Years or kind of work experience asked for, and whether co-ops or internships count."
+    },
+    {
+      "name": "education",
+      "meaning": "A degree or field of study asked for."
+    },
+    {
+      "name": "graduation_window",
+      "meaning": "When applicants must graduate, or which graduating classes are welcome."
+    },
+    {
+      "name": "work_authorization",
+      "meaning": "Authorization to work in the US, for example \"must be authorized to work in the US\"."
+    },
+    {
+      "name": "citizenship",
+      "meaning": "US citizenship or permanent residency."
+    },
+    {
+      "name": "clearance",
+      "meaning": "A security clearance."
+    },
+    {
+      "name": "sponsorship",
+      "meaning": "Whether the employer sponsors a visa, now or later."
+    },
+    {
+      "name": "location",
+      "meaning": "Where the work is done: country, city, and on-site, hybrid or remote."
+    },
+    {
+      "name": "start_date",
+      "meaning": "When the job starts."
+    }
+  ],
+  "category_columns": [
+    {
+      "suffix": "strength",
+      "values": [
+        "required",
+        "preferred",
+        "either_or",
+        "not_stated"
+      ],
+      "meaning": "How the posting states it."
+    },
+    {
+      "suffix": "alex_meets",
+      "values": [
+        "yes",
+        "no",
+        "can't tell"
+      ],
+      "meaning": "Whether Alex's documented background meets it."
+    }
+  ]
+}

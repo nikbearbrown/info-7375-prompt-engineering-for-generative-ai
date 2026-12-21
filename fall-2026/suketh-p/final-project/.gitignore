@@ -1,0 +1,16 @@
+# Caches and local secrets never leave this machine.
+__pycache__/
+*.pyc
+.DS_Store
+.env
+*.key
+# Anything personal (a real résumé, transcripts, an application tracker) stays outside the repo.
+private/
+# The evidence bundle (SOURCES.md, section 4): the raw posting text, the saved prompts with their
+# replies and the labelling page stay out of the public commit and are kept locally.
+# evidence/bundle/SHA256SUMS lists every file, so a copy placed here can be checked.
+runs/*/raw/
+runs/*/replies/
+labels/LABEL-POSTINGS.html
+# The SIMULATED replay fixture's run (examples/simulated/README.md) holds no posting text: it stays public.
+!runs/simulated-1/replies/

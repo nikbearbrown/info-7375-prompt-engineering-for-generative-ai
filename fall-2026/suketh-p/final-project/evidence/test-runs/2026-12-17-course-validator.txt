@@ -1,0 +1,22 @@
+$ cd ../../.. && git log -1 --format="checkout at %h (%ad)" --date=format:"%Y-%m-%d %H:%M %z" && for p in python3.10 python3 python3.13 python3.14; do v=$($p --version); $p scripts/validate_course.py > "$TMPDIR/validate-course.txt" 2>&1; code=$?; echo "$v: exit $code; broken local links reported: $(grep -c "^Broken local link" "$TMPDIR/validate-course.txt"); lines naming fall-2026/suketh-p/: $(grep -c "fall-2026/suketh-p/" "$TMPDIR/validate-course.txt"); lines naming fall-2026/suketh-p/final-project: $(grep -c "suketh-p/final-project" "$TMPDIR/validate-course.txt"); last line: $(tail -1 "$TMPDIR/validate-course.txt")"; done
+checkout at bf264fd3 (2026-12-17 20:52 -0500)
+Python 3.10.19: exit 1; broken local links reported: 0; lines naming fall-2026/suketh-p/: 0; lines naming fall-2026/suketh-p/final-project: 0; last line: SyntaxError: invalid syntax
+Python 3.12.7: exit 1; broken local links reported: 198; lines naming fall-2026/suketh-p/: 2; lines naming fall-2026/suketh-p/final-project: 0; last line: OK
+Python 3.13.3: exit 1; broken local links reported: 198; lines naming fall-2026/suketh-p/: 2; lines naming fall-2026/suketh-p/final-project: 0; last line: OK
+Python 3.14.6: exit 1; broken local links reported: 198; lines naming fall-2026/suketh-p/: 2; lines naming fall-2026/suketh-p/final-project: 0; last line: OK
+exit=0
+
+$ cd ../../.. && python3 scripts/validate_course.py 2>&1 | grep "fall-2026/suketh-p/"
+Broken local link in fall-2026/suketh-p/week-01-video/SOURCES.md: ../../../chapters/01-randomness-and-first-prompts.md
+Broken local link in fall-2026/suketh-p/week-01-video/FACTCHECK.md: ../../../chapters/01-randomness-and-first-prompts.md
+exit=0
+
+$ gh pr view 83 --repo nikbearbrown/info-7375-prompt-engineering-for-generative-ai --json state,headRefOid,mergeStateStatus,statusCheckRollup --jq "{state, head: .headRefOid[0:8], mergeStateStatus, checks: [.statusCheckRollup[] | {name, conclusion}]}"
+{"checks":[{"conclusion":"FAILURE","name":"validate (3.11)"},{"conclusion":"CANCELLED","name":"validate (3.12)"},{"conclusion":"CANCELLED","name":"validate (3.13)"}],"head":"ee94435c","mergeStateStatus":"UNSTABLE","state":"OPEN"}
+exit=0
+
+$ gh run list --repo nikbearbrown/info-7375-prompt-engineering-for-generative-ai --branch main --limit 3 --json databaseId,event,conclusion,createdAt,headSha --jq ".[] | \"\(.databaseId) \(.event) \(.conclusion) \(.createdAt) \(.headSha[0:8])\""
+50193604373 push failure 2026-12-18T00:34:49Z 02fab82e
+50009094765 push failure 2026-12-17T08:20:37Z fa20c708
+49979054982 push failure 2026-12-17T04:52:09Z fce0dbf4
+exit=0

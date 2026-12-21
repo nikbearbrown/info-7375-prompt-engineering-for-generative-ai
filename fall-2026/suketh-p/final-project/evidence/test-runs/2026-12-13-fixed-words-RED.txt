@@ -1,0 +1,211 @@
+$ python3 -B -W error -m unittest tests.test_fp_loop tests.test_fp_prompt
+.................FFFFFEEF................
+======================================================================
+ERROR: test_text_that_is_not_unicode_is_not_valid_json (tests.test_fp_loop.FixedWordsTest.test_text_that_is_not_unicode_is_not_valid_json) (text='{"actions": [{"kind": "\\ud800"}]}')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_loop.py", line 349, in test_text_that_is_not_unicode_is_not_valid_json
+    result = self.read(Model(text, reply(*NINE)))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_loop.py", line 112, in read
+    result = read_posting(item, ALEX, model, **kw)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/fineprint/loop.py", line 213, in read_posting
+    event = {"turn": turns, "prompt_sha256": prompt_sha256(system, user)}
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/fineprint/transport.py", line 73, in prompt_sha256
+    return hashlib.sha256(f"{system}\n\0\n{user}".encode("utf-8")).hexdigest()
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'utf-8' codec can't encode character '\ud800' in position 7911: surrogates not allowed
+
+======================================================================
+ERROR: test_text_that_is_not_unicode_is_not_valid_json (tests.test_fp_loop.FixedWordsTest.test_text_that_is_not_unicode_is_not_valid_json) (text='{"actions": [{"kind": "escalate", "reason": "\\udfff"}]}')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_loop.py", line 350, in test_text_that_is_not_unicode_is_not_valid_json
+    self.assertEqual(result["refusals"][0]["reasons"], [self.NOT_JSON])
+                     ~~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
+
+======================================================================
+FAIL: test_a_reply_that_is_not_valid_json_gets_one_fixed_text (tests.test_fp_loop.FixedWordsTest.test_a_reply_that_is_not_valid_json_gets_one_fixed_text) (text='{"actions": [],}')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_loop.py", line 336, in test_a_reply_that_is_not_valid_json_gets_one_fixed_text
+    self.assertEqual(result["refusals"][0]["reasons"], [self.NOT_JSON])
+AssertionError: Lists differ: ['the reply is not JSON (Expecting property name enclosed in[40 chars]5))'] != ['the reply is not valid JSON']
+
+First differing element 0:
+'the reply is not JSON (Expecting property name enclosed in[39 chars]15))'
+'the reply is not valid JSON'
+
++ ['the reply is not valid JSON']
+- ['the reply is not JSON (Expecting property name enclosed in double quotes: '
+-  'line 1 column 16 (char 15))']
+
+======================================================================
+FAIL: test_a_reply_that_is_not_valid_json_gets_one_fixed_text (tests.test_fp_loop.FixedWordsTest.test_a_reply_that_is_not_valid_json_gets_one_fixed_text) (text='All done!')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_loop.py", line 336, in test_a_reply_that_is_not_valid_json_gets_one_fixed_text
+    self.assertEqual(result["refusals"][0]["reasons"], [self.NOT_JSON])
+AssertionError: Lists differ: ['the reply is not JSON (Expecting value: line 1 column 1 (char 0))'] != ['the reply is not valid JSON']
+
+First differing element 0:
+'the reply is not JSON (Expecting value: line 1 column 1 (char 0))'
+'the reply is not valid JSON'
+
+- ['the reply is not JSON (Expecting value: line 1 column 1 (char 0))']
++ ['the reply is not valid JSON']
+
+======================================================================
+FAIL: test_a_reply_that_is_not_valid_json_gets_one_fixed_text (tests.test_fp_loop.FixedWordsTest.test_a_reply_that_is_not_valid_json_gets_one_fixed_text) (text='{"actions": [NaN]}')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_loop.py", line 336, in test_a_reply_that_is_not_valid_json_gets_one_fixed_text
+    self.assertEqual(result["refusals"][0]["reasons"], [self.NOT_JSON])
+AssertionError: Lists differ: ['the reply is not JSON (NaN is not a JSON value)'] != ['the reply is not valid JSON']
+
+First differing element 0:
+'the reply is not JSON (NaN is not a JSON value)'
+'the reply is not valid JSON'
+
+- ['the reply is not JSON (NaN is not a JSON value)']
++ ['the reply is not valid JSON']
+
+======================================================================
+FAIL: test_a_reply_that_is_not_valid_json_gets_one_fixed_text (tests.test_fp_loop.FixedWordsTest.test_a_reply_that_is_not_valid_json_gets_one_fixed_text) (text='{"actions": [')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_loop.py", line 336, in test_a_reply_that_is_not_valid_json_gets_one_fixed_text
+    self.assertEqual(result["refusals"][0]["reasons"], [self.NOT_JSON])
+AssertionError: Lists differ: ['the reply is not JSON (Expecting value: line 1 column 14 (char 13))'] != ['the reply is not valid JSON']
+
+First differing element 0:
+'the reply is not JSON (Expecting value: line 1 column 14 (char 13))'
+'the reply is not valid JSON'
+
+- ['the reply is not JSON (Expecting value: line 1 column 14 (char 13))']
++ ['the reply is not valid JSON']
+
+======================================================================
+FAIL: test_a_reply_that_is_not_valid_json_gets_one_fixed_text (tests.test_fp_loop.FixedWordsTest.test_a_reply_that_is_not_valid_json_gets_one_fixed_text)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_loop.py", line 343, in test_a_reply_that_is_not_valid_json_gets_one_fixed_text
+    self.assertTrue(result["reason"].endswith(f"the last: {self.NOT_JSON}"), result["reason"])
+AssertionError: False is not true : 2 replies in a row could not be read; the last: the reply is not JSON (Expecting property name enclosed in double quotes: line 1 column 16 (char 15))
+
+======================================================================
+FAIL: test_words_from_a_reply_are_quoted_as_json (tests.test_fp_loop.FixedWordsTest.test_words_from_a_reply_are_quoted_as_json)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_loop.py", line 372, in test_words_from_a_reply_are_quoted_as_json
+    self.assertEqual(found, expected)
+AssertionError: {1: ["malformed: unknown category '🫨'; the cat[725 chars]45"]} != {1: ['malformed: unknown category "🫨"; the cat[726 chars]45']}
+Diff is 2449 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 36 tests in 0.016s
+
+FAILED (failures=6, errors=2)
+exit=1
+
+$ python3.13 -B -W error -m unittest tests.test_fp_loop.FixedWordsTest.test_a_reply_that_is_not_valid_json_gets_one_fixed_text
+FFFFF
+======================================================================
+FAIL: test_a_reply_that_is_not_valid_json_gets_one_fixed_text (tests.test_fp_loop.FixedWordsTest.test_a_reply_that_is_not_valid_json_gets_one_fixed_text) (text='{"actions": [],}')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_loop.py", line 336, in test_a_reply_that_is_not_valid_json_gets_one_fixed_text
+    self.assertEqual(result["refusals"][0]["reasons"], [self.NOT_JSON])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['the reply is not JSON (Illegal trailing comma before end o[34 chars]4))'] != ['the reply is not valid JSON']
+
+First differing element 0:
+'the reply is not JSON (Illegal trailing comma before end o[33 chars]14))'
+'the reply is not valid JSON'
+
++ ['the reply is not valid JSON']
+- ['the reply is not JSON (Illegal trailing comma before end of object: line 1 '
+-  'column 15 (char 14))']
+
+======================================================================
+FAIL: test_a_reply_that_is_not_valid_json_gets_one_fixed_text (tests.test_fp_loop.FixedWordsTest.test_a_reply_that_is_not_valid_json_gets_one_fixed_text) (text='All done!')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_loop.py", line 336, in test_a_reply_that_is_not_valid_json_gets_one_fixed_text
+    self.assertEqual(result["refusals"][0]["reasons"], [self.NOT_JSON])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['the reply is not JSON (Expecting value: line 1 column 1 (char 0))'] != ['the reply is not valid JSON']
+
+First differing element 0:
+'the reply is not JSON (Expecting value: line 1 column 1 (char 0))'
+'the reply is not valid JSON'
+
+- ['the reply is not JSON (Expecting value: line 1 column 1 (char 0))']
++ ['the reply is not valid JSON']
+
+======================================================================
+FAIL: test_a_reply_that_is_not_valid_json_gets_one_fixed_text (tests.test_fp_loop.FixedWordsTest.test_a_reply_that_is_not_valid_json_gets_one_fixed_text) (text='{"actions": [NaN]}')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_loop.py", line 336, in test_a_reply_that_is_not_valid_json_gets_one_fixed_text
+    self.assertEqual(result["refusals"][0]["reasons"], [self.NOT_JSON])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['the reply is not JSON (NaN is not a JSON value)'] != ['the reply is not valid JSON']
+
+First differing element 0:
+'the reply is not JSON (NaN is not a JSON value)'
+'the reply is not valid JSON'
+
+- ['the reply is not JSON (NaN is not a JSON value)']
++ ['the reply is not valid JSON']
+
+======================================================================
+FAIL: test_a_reply_that_is_not_valid_json_gets_one_fixed_text (tests.test_fp_loop.FixedWordsTest.test_a_reply_that_is_not_valid_json_gets_one_fixed_text) (text='{"actions": [')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_loop.py", line 336, in test_a_reply_that_is_not_valid_json_gets_one_fixed_text
+    self.assertEqual(result["refusals"][0]["reasons"], [self.NOT_JSON])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['the reply is not JSON (Expecting value: line 1 column 14 (char 13))'] != ['the reply is not valid JSON']
+
+First differing element 0:
+'the reply is not JSON (Expecting value: line 1 column 14 (char 13))'
+'the reply is not valid JSON'
+
+- ['the reply is not JSON (Expecting value: line 1 column 14 (char 13))']
++ ['the reply is not valid JSON']
+
+======================================================================
+FAIL: test_a_reply_that_is_not_valid_json_gets_one_fixed_text (tests.test_fp_loop.FixedWordsTest.test_a_reply_that_is_not_valid_json_gets_one_fixed_text)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_loop.py", line 343, in test_a_reply_that_is_not_valid_json_gets_one_fixed_text
+    self.assertTrue(result["reason"].endswith(f"the last: {self.NOT_JSON}"), result["reason"])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : 2 replies in a row could not be read; the last: the reply is not JSON (Illegal trailing comma before end of object: line 1 column 15 (char 14))
+
+----------------------------------------------------------------------
+Ran 1 test in 0.003s
+
+FAILED (failures=5)
+exit=1
+
+$ python3.10 -B -W error -m unittest tests.test_fp_loop.FixedWordsTest.test_words_from_a_reply_are_quoted_as_json
+F
+======================================================================
+FAIL: test_words_from_a_reply_are_quoted_as_json (tests.test_fp_loop.FixedWordsTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Desktop/Prompt Engineering/fork/fall-2026/suketh-p/final-project/tests/test_fp_loop.py", line 372, in test_words_from_a_reply_are_quoted_as_json
+    self.assertEqual(found, expected)
+AssertionError: {1: ["malformed: unknown category '\\U0001fae8[795 chars]45"]} != {1: ['malformed: unknown category "\U0001fae8"[789 chars]45']}
+Diff is 2854 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 1 test in 0.003s
+
+FAILED (failures=1)
+exit=1
