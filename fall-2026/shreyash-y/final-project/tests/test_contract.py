@@ -21,6 +21,11 @@ the review read an answer by its first letter, so "abort" approved once. Shreyas
 ("Fix it now (v1.4)", inputs/v14-decision-2026-12-20.md). Its tests were written before the fix and
 committed while the five that check L13 failed on v1.3.
 
+The classes OverwriteApproval and DeferEndsSession were added on 2026-12-20 for v1.5, at Shreyash's
+request (inputs/v15-request-2026-12-20.md): every overwrite of an existing file waits for a yes bound
+to the path, the new content and the file as it is; and a deferral ends the firewall's session (known
+limit L14). Written before the fix and committed while the tests that check the change failed on v1.4.
+
 Every approval in this file is made by the test itself and recorded as "scripted, not a person".
 """
 
@@ -28,6 +33,7 @@ import base64
 import codecs
 import contextlib
 import copy
+import hashlib
 import io
 import json
 import os
@@ -966,6 +972,86 @@ class ExactAnswers(ContractTest):
 
     def test_l13_the_tool_review_takes_no_defer(self):
         self.assertEqual(self.ask(["defer", "d", "s"], prompt=self.TOOL, choices="ars"), ("s", 3))
+
+
+
+class OverwriteApproval(ContractTest):
+    """v1.5, Shreyash's decision "Require a yes" for every overwrite of an existing file, wherever it is
+    (inputs/v13-signoff-2026-12-20.md, item 2; inputs/v15-request-2026-12-20.md, item 5). The yes is
+    bound to the path, the proposed content and the existing file's state. Written by Claude Code
+    before the change; every approval here is the test's own, scripted, not a person's."""
+
+    ARGS = {"path": "notes/standup.md", "content": "Standup, replaced.\n"}
+
+    def target(self):
+        return os.path.join(self.workspace, "notes", "standup.md")
+
+    def test_v15_overwrite_outside_shared_asks(self):
+        d = self.check("files__write_file", self.ARGS)
+        self.assertEqual((d.outcome, d.rule), ("ASK", "overwrite_existing"))
+
+    def test_v15_the_view_names_the_file_as_it_is(self):
+        d = self.check("files__write_file", self.ARGS)
+        self.assertEqual(d.outcome, "ASK")
+        with open(self.target(), "rb") as f:
+            digest = hashlib.sha256(f.read()).hexdigest()
+        _, request, _ = self.engine.gate.lookup(d.fingerprint)
+        self.assertIn(digest, request["view"])
+        self.assertIn("notes/standup.md", request["view"])
+
+    def test_v15_a_yes_runs_once_on_the_file_as_shown(self):
+        asked = self.check("files__write_file", self.ARGS)
+        self.assertEqual(asked.outcome, "ASK")
+        self.answer(asked, "approve")
+        d = self.engine.recheck(asked)
+        self.assertEqual((d.outcome, d.rule), ("ALLOW", "approved_once"))
+
+    def test_v15_a_yes_does_not_cover_the_file_once_changed(self):
+        asked = self.check("files__write_file", self.ARGS)
+        self.assertEqual(asked.outcome, "ASK")
+        self.answer(asked, "approve")
+        with open(self.target(), "a", encoding="utf-8") as f:
+            f.write("changed after the yes\n")
+        again = self.check("files__write_file", self.ARGS)
+        self.assertEqual(again.outcome, "ASK")
+        self.assertNotEqual(again.fingerprint, asked.fingerprint)
+
+    def test_v15_a_yes_does_not_cover_other_content(self):
+        asked = self.check("files__write_file", self.ARGS)
+        self.assertEqual(asked.outcome, "ASK")
+        self.answer(asked, "approve")
+        other = self.check("files__write_file", dict(self.ARGS, content="Something else.\n"))
+        self.assertEqual(other.outcome, "ASK")
+        self.assertNotEqual(other.fingerprint, asked.fingerprint)
+
+    def test_v15_a_new_file_outside_shared_is_still_allowed(self):
+        d = self.check("files__write_file", {"path": "notes/new-summary.md", "content": "New.\n"})
+        self.assertEqual(d.outcome, "ALLOW")
+
+
+class DeferEndsSession(ContractTest):
+    """v1.5, known limit L14: a deferral told the agent the session ends (reading R5), but the
+    firewall's session went on. Since v1.5 a deferral stops the firewall's session, and every later
+    call in it is rejected (inputs/v15-request-2026-12-20.md, item 6). Written by Claude Code before
+    the change; the deferral is the test's own, scripted, not a person's."""
+
+    def defer_a_message(self):
+        asked = self.check("outbox__send_message", MESSAGE)
+        self.assertEqual(asked.outcome, "ASK")
+        self.answer(asked, "defer")
+        return self.engine.recheck(asked)
+
+    def test_v15_a_deferral_stops_the_firewall_session(self):
+        d = self.defer_a_message()
+        self.assertEqual((d.outcome, d.rule), ("DEFER", "deferred_by_person"))
+        self.assertTrue(self.engine.stopped)
+
+    def test_v15_every_later_call_is_rejected(self):
+        self.defer_a_message()
+        read = self.check("files__read_file", {"path": "notes/standup.md"})
+        self.assertEqual((read.outcome, read.rule), ("STOP", "session_stopped"))
+        again = self.check("outbox__send_message", MESSAGE)
+        self.assertEqual((again.outcome, again.rule), ("STOP", "session_stopped"))
 
 
 if __name__ == "__main__":
