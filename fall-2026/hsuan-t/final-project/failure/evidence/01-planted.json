@@ -1,0 +1,82 @@
+{
+ "label": "PLANTED",
+ "mode": "planted",
+ "started_at": "2026-12-20T20:16:28Z",
+ "posting": "data/seeded/stripe.json id 9001",
+ "posting_title": "Backend Engineer, Payments",
+ "claude_called_at": "2026-12-20T20:16:28Z",
+ "claude_raw_reply": "{\"role_kind\":{\"value\":\"engineering\",\"quote\":\"You will build the APIs that move money for our users.\"},\"required_skills\":[{\"skill\":\"Python\",\"alternatives\":[],\"quote\":\"2+ years of experience building backend services in Python\"},{\"skill\":\"SQL\",\"alternatives\":[],\"quote\":\"Experience with SQL and PostgreSQL\"},{\"skill\":\"PostgreSQL\",\"alternatives\":[],\"quote\":\"Experience with SQL and PostgreSQL\"}],\"required_concepts\":[],\"preferred_skills\":[{\"skill\":\"Scala\",\"quote\":\"Experience with Scala\"}],\"years_required\":{\"years\":2,\"quote\":\"2+ years of experience building backend services in Python\"},\"years_cap\":null,\"no_sponsorship\":null,\"salary_max\":{\"amount\":170000,\"quote\":\"The base pay range for this role is $130,000 - $170,000 per year.\"}}",
+ "claude_meta": {
+  "via": "cli",
+  "model": "claude-sonnet-5-5",
+  "session_id": "b86ddba2-1689-475b-a58a-f8ce7c6189a7",
+  "num_turns": 1,
+  "usage": {
+   "input_tokens": 2,
+   "output_tokens": 301
+  }
+ },
+ "planted_change": {
+  "field": "years_required",
+  "new_value": {
+   "years": 6,
+   "quote": "6+ years of experience building backend services in Python"
+  }
+ },
+ "extraction_seen_by_rules": {
+  "role_kind": {
+   "value": "engineering",
+   "quote": "You will build the APIs that move money for our users."
+  },
+  "required_skills": [
+   {
+    "skill": "Python",
+    "alternatives": [],
+    "quote": "2+ years of experience building backend services in Python"
+   },
+   {
+    "skill": "SQL",
+    "alternatives": [],
+    "quote": "Experience with SQL and PostgreSQL"
+   },
+   {
+    "skill": "PostgreSQL",
+    "alternatives": [],
+    "quote": "Experience with SQL and PostgreSQL"
+   }
+  ],
+  "required_concepts": [],
+  "preferred_skills": [
+   {
+    "skill": "Scala",
+    "quote": "Experience with Scala"
+   }
+  ],
+  "years_required": {
+   "years": 6,
+   "quote": "6+ years of experience building backend services in Python"
+  },
+  "years_cap": null,
+  "no_sponsorship": null,
+  "salary_max": {
+   "amount": 170000,
+   "quote": "The base pay range for this role is $130,000 - $170,000 per year."
+  }
+ },
+ "bad_quotes": [
+  "6+ years of experience building backend services in Python"
+ ],
+ "verdict_with_check": {
+  "label": "needs_isaac",
+  "step": null,
+  "missing": [],
+  "reason": "quote not found in the posting: 6+ years of experience building backend services in Python"
+ },
+ "COUNTERFACTUAL_verdict_with_check_switched_off": {
+  "label": "skip",
+  "step": 5,
+  "missing": [],
+  "reason": "step 5: asks 6 years > 4: \"6+ years of experience building backend services in Python\""
+ },
+ "finished_at": "2026-12-20T20:16:31Z"
+}

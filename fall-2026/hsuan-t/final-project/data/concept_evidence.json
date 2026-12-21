@@ -1,0 +1,308 @@
+{
+ "_about": "D25: a Required concept in a JD (step 6) is met when the résumé lists ANY of its tools (skills[].keywords[], same aliases as skills). 'say' = the phrases JDs use for the concept (used by the rule-only baseline; Claude maps JD wording to one of these names). Drafted by Claude on 2026-12-20 from general knowledge, not from a standard list; Isaac reviews. A tool only shows the person used it, not how deep.",
+ "distributed systems": {
+  "say": [
+   "distributed systems",
+   "distributed computing",
+   "large-scale systems",
+   "systems at scale"
+  ],
+  "tools": [
+   "Kafka",
+   "Cassandra",
+   "DynamoDB",
+   "ZooKeeper",
+   "etcd",
+   "gRPC",
+   "CockroachDB",
+   "Spanner",
+   "Redis"
+  ]
+ },
+ "messaging / pub-sub": {
+  "say": [
+   "pub/sub",
+   "pubsub",
+   "publish-subscribe",
+   "message queue",
+   "message queues",
+   "message broker",
+   "messaging systems",
+   "event-driven"
+  ],
+  "tools": [
+   "Kafka",
+   "RabbitMQ",
+   "Google Pub/Sub",
+   "Amazon SQS",
+   "Amazon SNS",
+   "NATS",
+   "Pulsar",
+   "ActiveMQ"
+  ]
+ },
+ "stream processing": {
+  "say": [
+   "stream processing",
+   "streaming data",
+   "real-time data processing"
+  ],
+  "tools": [
+   "Kafka Streams",
+   "Flink",
+   "Spark Streaming",
+   "Kinesis",
+   "Apache Beam"
+  ]
+ },
+ "monitoring / observability dashboards": {
+  "say": [
+   "monitoring",
+   "observability",
+   "alerting",
+   "metrics dashboards"
+  ],
+  "tools": [
+   "Grafana",
+   "Prometheus",
+   "Datadog",
+   "New Relic",
+   "Splunk",
+   "OpenTelemetry",
+   "Fluent Bit",
+   "CloudWatch"
+  ]
+ },
+ "business analytics / BI dashboards": {
+  "say": [
+   "business intelligence",
+   "bi dashboards",
+   "business analytics",
+   "data visualization",
+   "reporting dashboards"
+  ],
+  "tools": [
+   "Tableau",
+   "Looker",
+   "Power BI",
+   "Metabase",
+   "Superset",
+   "Mode"
+  ]
+ },
+ "CI/CD": {
+  "say": [
+   "ci/cd",
+   "continuous integration",
+   "continuous delivery",
+   "continuous deployment",
+   "build pipelines"
+  ],
+  "tools": [
+   "Jenkins",
+   "GitHub Actions",
+   "GitLab CI",
+   "CircleCI",
+   "Argo CD",
+   "Buildkite",
+   "Travis CI"
+  ]
+ },
+ "infrastructure as code": {
+  "say": [
+   "infrastructure as code",
+   "iac"
+  ],
+  "tools": [
+   "Terraform",
+   "Pulumi",
+   "CloudFormation",
+   "Ansible",
+   "Chef",
+   "Puppet"
+  ]
+ },
+ "containers and orchestration": {
+  "say": [
+   "containers",
+   "containerization",
+   "container orchestration"
+  ],
+  "tools": [
+   "Docker",
+   "Kubernetes",
+   "Helm",
+   "Amazon ECS",
+   "Nomad",
+   "OpenShift"
+  ]
+ },
+ "cloud platforms": {
+  "say": [
+   "cloud platforms",
+   "cloud infrastructure",
+   "public cloud",
+   "cloud services"
+  ],
+  "tools": [
+   "AWS",
+   "GCP",
+   "Google Cloud",
+   "Azure"
+  ]
+ },
+ "relational databases": {
+  "say": [
+   "relational databases",
+   "relational database",
+   "sql databases",
+   "rdbms"
+  ],
+  "tools": [
+   "PostgreSQL",
+   "MySQL",
+   "MSSQL",
+   "SQL Server",
+   "Oracle",
+   "SQLite"
+  ]
+ },
+ "NoSQL databases": {
+  "say": [
+   "nosql",
+   "non-relational databases",
+   "key-value stores",
+   "document databases"
+  ],
+  "tools": [
+   "MongoDB",
+   "Cassandra",
+   "DynamoDB",
+   "Redis",
+   "Couchbase",
+   "Bigtable"
+  ]
+ },
+ "data pipelines / ETL": {
+  "say": [
+   "data pipelines",
+   "data pipeline",
+   "etl",
+   "elt",
+   "data ingestion"
+  ],
+  "tools": [
+   "Airflow",
+   "dbt",
+   "Spark",
+   "Fivetran",
+   "Dagster",
+   "AWS Glue",
+   "Apache Beam"
+  ]
+ },
+ "machine learning": {
+  "say": [
+   "machine learning",
+   "ml models",
+   "model training"
+  ],
+  "tools": [
+   "PyTorch",
+   "TensorFlow",
+   "scikit-learn",
+   "XGBoost",
+   "JAX",
+   "Keras"
+  ]
+ },
+ "deep learning": {
+  "say": [
+   "deep learning",
+   "neural networks"
+  ],
+  "tools": [
+   "PyTorch",
+   "TensorFlow",
+   "JAX",
+   "Keras"
+  ]
+ },
+ "large language models": {
+  "say": [
+   "large language models",
+   "llms",
+   "llm",
+   "generative ai",
+   "prompt engineering"
+  ],
+  "tools": [
+   "LangChain",
+   "LlamaIndex",
+   "OpenAI API",
+   "Hugging Face",
+   "vLLM"
+  ]
+ },
+ "computer networking": {
+  "say": [
+   "networking",
+   "network protocols",
+   "computer networks",
+   "tcp/ip"
+  ],
+  "tools": [
+   "TCP/IP",
+   "BGP",
+   "DNS",
+   "Wireshark",
+   "Envoy",
+   "Nginx"
+  ]
+ },
+ "security engineering": {
+  "say": [
+   "security engineering",
+   "application security",
+   "threat modeling",
+   "vulnerability management"
+  ],
+  "tools": [
+   "Burp Suite",
+   "OWASP ZAP",
+   "Metasploit",
+   "Vault",
+   "Okta"
+  ]
+ },
+ "frontend web UI": {
+  "say": [
+   "frontend",
+   "front-end",
+   "web ui",
+   "user interfaces"
+  ],
+  "tools": [
+   "React",
+   "Vue",
+   "Angular",
+   "Next.js",
+   "Svelte"
+  ]
+ },
+ "mobile development": {
+  "say": [
+   "mobile development",
+   "mobile apps",
+   "ios",
+   "android"
+  ],
+  "tools": [
+   "Swift",
+   "Kotlin",
+   "Objective-C",
+   "React Native",
+   "Flutter"
+  ]
+ }
+}

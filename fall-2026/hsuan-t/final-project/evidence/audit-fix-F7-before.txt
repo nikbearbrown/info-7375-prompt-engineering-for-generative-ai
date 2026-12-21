@@ -1,0 +1,14 @@
+F.                                                                       [100%]
+=================================== FAILURES ===================================
+_____________ test_F7_a_text_less_than_sign_in_real_html_survives ______________
+
+    def test_F7_a_text_less_than_sign_in_real_html_survives():
+        from agent.quote_check import plain_text
+        t = plain_text("<li>&lt;2 years of experience</li><li>Python</li>")
+>       assert "<2 years of experience" in t and "Python" in t
+E       AssertionError: assert ('<2 years of experience' in 'Python\n')
+
+tests/test_audit_fixes.py:191: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_audit_fixes.py::test_F7_a_text_less_than_sign_in_real_html_survives
+1 failed, 1 passed, 14 deselected in 0.03s

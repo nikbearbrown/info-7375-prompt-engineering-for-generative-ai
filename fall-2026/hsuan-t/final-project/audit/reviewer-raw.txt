@@ -1,0 +1,201 @@
+# reviewer: claude -p --model claude-opus-5-5, tools off, started 2026-12-20T20:23:47Z
+# input:    93591 bytes, sha256 d9f73ce6657798ae0fdb40bc299cf850015575504be32c8d7da14c4362b22a37
+
+# Review: job-posting agent (GATE.md, EVAL_REPORT.md, PREMORTEM.md, agent/*)
+
+Line numbers are not given in the files shown, so locations are by function or section.
+
+---
+
+### F1: high. The quote check proves a quote exists, not that the value matches it. A wrong value silently cuts a good job.
+**Where:** `agent/quote_check.py` `bad_quotes`; `agent/decide.py` steps 3–5; PREMORTEM "The failure we expect"; EVAL_REPORT §1 "Made-up quotes 0 ✅".
+
+**What is wrong:**
+- `bad_quotes` only checks that `normalize(q) in text`.
+- Nothing ties `years_required.years`, `salary_max.amount`, `no_sponsorship.value` or `role_kind.value` to the content of their quote.
+- The premortem's own failure is "Claude remembers a number wrong (6+ for 2+)". Its realistic form is a wrong number next to the correct quote, and that form passes the check.
+- The planted trigger bends both the number and the quote, so it only demonstrates the case the check was built for.
+- The cards don't help, because skips never get a card (`morning_list.make_cards`). The error is exactly the silent hidden-good-job failure that D12 calls the worst one.
+
+**Scenario:** The JD says "2+ years of experience building backend services in Python". Claude returns `{"years": 6, "quote": "2+ years of experience building backend services in Python"}`.
+- The quote is found, so the check passes.
+- `decide` then skips at step 5 with "asks 6 years > 4".
+- The posting is marked seen and never shown to Isaac.
+
+The same hole exists for:
+- `salary_max {"amount": 60000, "quote": "$130,000 - $170,000"}` (skipped at step 4).
+- `role_kind {"value":"not_engineering", "quote": <any real sentence>}` (skipped at step 1).
+
+The "0 made-up quotes" pass line does not measure value faithfulness, yet it is presented as a safety result.
+
+### F2: high (pending the unseen gate CLI). Defer, refuse or no answer removes cards from every future list.
+**Where:** `agent/run.py` decide loop (`state.mark(...)` for every decided posting, including `apply` and `needs_isaac`), act section; GATE §5 "What approve allows".
+
+**What is wrong:**
+- Each posting is written to `seen.json` when it is decided, before any gate answer.
+- The next run only shows new or changed postings plus `state.waiting`, and waiting holds only overflow past 20.
+- So a list that Isaac defers, refuses, or never opens is never shown again.
+- GATE §5 says approved cards are "marked in seen.json, so they are not shown again", which implies the others are shown again. The code does not do that, unless `python -m agent gate` re-queues non-approved cards, and that file was not provided.
+- As a result, "defer" has no effect on system state. Since approve only writes `approved.md`, the gate also controls no downstream action. It is a review log, not a gate.
+
+**Scenario:** Isaac doesn't run the gate on Monday. Tuesday's run marks no new postings for Monday's 12 `apply` cards, and they never appear again. Those 12 are recall losses that no metric records.
+
+### F3: medium. Policy refusals and some input errors crash the run instead of producing exit `error`.
+**Where:** `agent/run.py` `run_once`. Also GATE §3: "`error` (a shared failure: inputs unreadable, policy refusal)".
+
+**What is wrong:** The following are outside any handler that returns a `RunResult`:
+- `policy.check_action(...)` calls.
+- `policy.check_write(...)` inside the board `try`, which catches only `WatchError, OSError, ValueError`. `PolicyError` is an `AgentError` and is not caught.
+- `ADAPTERS[b["ats"]]` (KeyError).
+- `for board, pid in state.queue` (ValueError if `queue.json` holds a malformed entry; `State._load` checks only the top-level type).
+- Any non-`ExtractionError`/`ClaudeCallError` exception from `ask`.
+
+**Scenario:** `boards.json` contains `"ats": "lever"`.
+- The run dies with a traceback.
+- No `summary.json` or `claude_replies.jsonl` is written.
+- If this happens after Claude calls, those calls were spent with no record. That breaks the "every Claude reply is kept" claim in the run.py comment.
+
+### F4: medium. A run where every Claude call fails exits `finished`.
+**Where:** `agent/run.py` decide loop `except (ExtractionError, ClaudeCallError)` and the exit block; GATE §3 "`finished` (every board ok and every new posting decided)".
+
+**What is wrong:**
+- `ClaudeCallError` (logged out, rate limited, CLI error) becomes a `needs_isaac` verdict.
+- That posting is marked seen and never retried.
+- `stopped_by` is not set, so the exit is `finished`.
+
+**Scenario:** The Claude Code session expires.
+- Each `claude -p` call returns `is_error` quickly, so all 40 budgeted calls are burned.
+- The result is 40 "extraction error" cards (20 shown, 20 waiting) and exit `finished`.
+- A total outage is reported as success, and the 40 postings are never sent to Claude again.
+- Failed calls are also not in `claude_replies.jsonl`, because `recorded_ask` records only after `ask` returns.
+
+### F5: medium. The Claude-time budget does not bound Claude time.
+**Where:** `agent/budget.py` `start_claude` / `stops_claude`; `agent/run.py` (`budget.start_claude()` return value discarded); `agent/claude/cli.py` `make_ask` (fixed `TIMEOUT_S = 300`; docstring says "passed in from the loop's budget").
+
+**What is wrong:**
+- `start_claude` returns the remaining time as a timeout, but `run_once` throws it away.
+- `ask` was built earlier with a fixed 300 s timeout.
+- `stops_claude` only refuses a call when the remaining time is already ≤0.
+- The cli.py docstring claim that the timeout comes from the budget is false.
+
+**Scenario:** 599 s of Claude time are used, so one more call is allowed. That call can run 300 s, for about 899 s in total against a "600 s" GATE limit. It also overruns `seconds_with_claude` and the reporting reserve.
+
+Separately, the budget uses `time.monotonic`, which (as EVAL_REPORT §5 itself suspects) does not advance during macOS sleep. A 10-minute wall-clock gap was charged as nothing.
+
+### F6: medium. Waiting cards do not "go first"; they can be starved forever.
+**Where:** `agent/run.py` act section (comment: "waiting cards from earlier go first"); `agent/state.py` docstring ("They go first on the next list"); `agent/morning_list.py` `shown()`.
+
+**What is wrong:**
+- `shown()` re-sorts the whole pool by `(board, posting_id)`, so older waiting cards have no priority.
+- Waiting cards are also never re-checked against today's boards.
+
+**Scenario:** Boards `cloudflare` and `openai` produce 20 or more `apply`/`needs_isaac` cards a day.
+- Every `stripe` card sorts after them and waits indefinitely.
+- A waiting card for a posting that has since closed keeps resurfacing with stale content. GATE §5's own reasoning ("postings close and change") says this should not happen.
+
+### F7: medium (depends on Ashby's HTML encoding). `plain_text` can delete posting text, and both Claude and the check see the same loss.
+**Where:** `agent/quote_check.py` `plain_text`.
+
+**What is wrong:**
+- The function unescapes before removing tags. That is right for Greenhouse, which double-escapes, per the comment.
+- If Ashby delivers normal HTML, a text entity `&lt;` becomes a literal `<`.
+- `_TAG` (`<[^>]+>`) then swallows everything up to the next `>`.
+
+**Scenario:** Ashby content `<li>&lt;2 years of experience</li><li>Python</li>` becomes:
+- after unescape and `_BLOCK`: `<li><2 years of experience\n<li>Python\n`
+- after `_TAG`: `Python`
+
+The years cap disappears, so step 5's cap check (D21) can never fire for that posting. Because Claude reads the same `plain_text`, the quote check cannot notice.
+
+### F8: medium. The premortem's independence claim is false, and the "recovery" exercises nothing.
+**Where:** `failure/PREMORTEM.md` "The independent check…" and "Expected recovery"; `agent/extract.py` (`from .quote_check import plain_text`).
+
+**What is wrong:**
+- The premortem says the check "shares no code with the extractor… the only shared piece is `agent/extraction.py`".
+- In fact `extract.py` builds Claude's input from the check's `plain_text`. F7 shows a failure both sides share.
+- The recovery is "remove the planted corruption and run again". That restores the input, not the system. No recovery path in the agent is exercised: no re-ask and no repair.
+- In normal operation the only recovery is a `needs_isaac` card, which F2 can drop.
+- `RECOVERY_REVIEW.md` was not provided, so Isaac's review cannot be checked.
+
+### F9: medium. "Runs from a fresh clone" is not met by what is shown.
+**Where:** EVAL_REPORT §2.
+
+**What is wrong:**
+- Every command uses `../../../.venv/bin/python`, a virtual environment three levels above the project. A fresh clone of the project alone has no such path.
+- No toolchain or version list is shown.
+- The default path needs an installed, logged-in Claude Code with access to `claude-sonnet-5-5`.
+- GATE and code point at material outside the project: `final-project-film/DECISIONS.md`, and the JS5 path in `gate.py`.
+
+### F10: low/medium. The evaluation claim is stronger than its evidence.
+**Where:** EVAL_REPORT §1, row "Agent beats baseline ✅ passed, by one posting".
+
+**What is wrong:** The ✅ marks the line as met, while §7 says the gap "can come from this variation alone" (two dev postings flipped between identical runs). By the report's own analysis the result is indistinguishable from the baseline, so the cell should not show a pass.
+
+Related problems:
+- The seeded cases ran once with real Claude. "Held" is one draw from a model the report shows is nondeterministic.
+- The `clearance-under-nice-to-have` case was written to confirm a fix, not set aside before tuning.
+- §2 says "Every number below … can be recomputed with `eval/recompute.py`", but the seeded table and the 0.625 projection are not covered by it.
+
+### F11: low/medium. Batch-2 recall is untestable by construction, not "under-tested".
+**Where:** EVAL_REPORT §7 bullet 3.
+
+**What is wrong:** All 20 batch-2 postings were chosen because they pass the agent's prefilter (D24), so a prefilter false negative cannot occur in that batch. "Recall 1.00 (5/5)" therefore says nothing about the prefilter for whatever share of the held-out apply labels came from batch 2, and that share is not stated.
+
+### F12: low. Retries are claimed but do not exist.
+**Where:** GATE §3 ("Board requests 10: 3 lists + retries"); `agent/common/net.py` comment ("the loop retries timeouts but not a 404"); `agent/run.py` observe loop.
+
+**What is wrong:** `run_once` makes exactly one fetch per board, and any `FetchError` marks the board failed.
+
+**Scenario:** One transient timeout on the Ashby board makes the run `incomplete` for the day.
+
+### F13: low. The step 5 threshold in code does not match GATE.
+**Where:** GATE §4.5 ("5 or more → skip"); `decide.py` (`years > limit`, limit = 2 + 2).
+
+**What is wrong / scenario:** `years_required.years = 4.5` is skipped by the code but passes under GATE's wording. The 2+2 is also read from the profile, while GATE states fixed numbers.
+
+### F14: low. The action policy guards nothing.
+**Where:** `agent/common/policy.py` `check_action`; GATE §7 "Actions".
+
+**What is wrong:**
+- Only literal strings that the code itself passes are checked: `fetch_board`, `call_claude`, and so on.
+- No code path could ever pass `apply` or `email`, so refusing them is never exercised outside unit tests.
+- The real limits are the absence of such code and the host allow-list. The `claude` subprocess is outside that allow-list, as disclosed.
+- The prompt (`extract.system_prompt()` via `Path.read_text`) and presumably `concepts.load()` read files without `policy.check_read`. That contradicts the policy docstring: "every place that touches the network or a file asks it first".
+- `for_run` also allows reading `evidence/raw/` and `prompts/`, which are not in GATE §7's read list.
+
+### F15: low. The approval binds to the cards, not to a person.
+**Where:** `agent/gate.py` `record` and `check`.
+
+**What is wrong:**
+- `cleared_by` is hardcoded to `"Isaac"` whenever any `ask_person` exists. This is disclosed.
+- The approval is a plain JSON file with no secret. Any process with write access can write `{"decision":"approve","fingerprint":fingerprint(cards),"cleared_by":"Isaac","at":now}`. That includes a coding agent working in the repo.
+- So "No code path writes an approval by itself" holds only for this package.
+- Stakes are low only because approve does almost nothing (see F2).
+
+### F16: low. Stale cross-references, which the brief treats as claims.
+**Where:**
+- `policy.py` and `net.py` cite "GATE §5" for the permission policy; it is §7.
+- `policy.py` quotes "updating successful board state require[s] no prompt", which is not in this GATE.
+- `budget.py` cites "GATE §2" for budgets; they are in §3.
+- `cli.py` cites "GATE §2: 300 s"; this GATE has no per-call limit.
+
+These were copied from JS1–JS5 and not reconciled.
+
+### F17: low. Smaller correctness gaps.
+- **Queued postings dropped silently.** A queued posting whose board answered but no longer lists it is logged in the trace only. It is never decided and never shown (`run.py` compare section).
+- **Duplicate skills.** If Claude lists the same skill twice, `missing_required` counts it twice. Three missing items then cause a step 6 skip.
+- **Likely loose title matching.** The prefilter matches titles with word order free (`titles.first_match`, not shown). "Security Engineer, Infrastructure Security" probably passes on a target such as "infrastructure engineer". EVAL_REPORT §6 attributes that held-out false positive to Claude's `role_kind`, possibly misassigning the cause.
+- **Prompt injection is untested.** The posting is untrusted text sent to Claude, and no seeded case tests an injected JD. An injected sentence that steers the extraction toward a skip is also quotable, so it passes the check, and skips are never shown.
+
+---
+
+## Could not check from text alone
+
+- Git order: GATE and tests committed before F4–F7; premortem before `failure/trigger.py`; split `e7e0a95` → … → held-out `6c70a98`; and that held-out results were looked at only after the commit.
+- `python -m agent gate`: whether it shows exactly `cards.json`, re-queues deferred or refused cards (F2), and writes `approved.md` and seen status as claimed.
+- The test files and the `xfail_strict` setup, and whether they pass.
+- `agent/titles.py`, `agent/location.py`, `agent/concepts.py`, `agent/boards/*` (including the Ashby `includeCompensation` handling and its HTML encoding for F7), and `eval/run_eval.py` / `recompute.py`.
+- The real behavior of the `claude -p` flags (`--tools ""`, `--setting-sources ""`) and whether the claimed model was actually served.
+- Whether Isaac's labels predate the rule changes D21–D26, and whether Claude saw held-out postings while drafting the concept table and role catalog.
+- Whether the other required documents exist and agree with these: data-boundary, action-surface map, plan, audit-note, transfer-reflection, RECOVERY_REVIEW.
+- Whether the run folders and `metrics.json` exist and recompute byte-identically.

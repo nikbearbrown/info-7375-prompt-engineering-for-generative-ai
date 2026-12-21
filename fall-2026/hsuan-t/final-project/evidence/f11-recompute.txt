@@ -1,0 +1,74 @@
+$ ../../../.venv/bin/python eval/recompute.py runs/eval-dev-2026-12-20T195613Z   (2026-12-20T20:25:53Z)
+{
+ "run": "eval-dev-2026-12-20T195613Z",
+ "postings": 30,
+ "isaac_apply": 6,
+ "claude_calls": 14,
+ "made_up_quotes": 0,
+ "agent": {
+  "apply_apply": 6,
+  "apply_missed": 0,
+  "skip_but_apply": 4,
+  "skip_skip": 20,
+  "needs_isaac_or_queued": 0,
+  "recall": 1.0,
+  "precision": 0.6,
+  "agreement": 0.867
+ },
+ "baseline": {
+  "apply_apply": 5,
+  "apply_missed": 1,
+  "skip_but_apply": 5,
+  "skip_skip": 19,
+  "needs_isaac_or_queued": 0,
+  "recall": 0.833,
+  "precision": 0.5,
+  "agreement": 0.8
+ },
+ "d12_lines": {
+  "recall_of_isaac_apply_ge_0.90": true,
+  "precision_of_agent_apply_ge_0.70": false,
+  "made_up_quotes_eq_0": true,
+  "agent_beats_baseline": true
+ },
+ "needs_isaac": [],
+ "queued": []
+}
+
+$ ../../../.venv/bin/python eval/recompute.py runs/eval-held_out-2026-12-20T195749Z   (2026-12-20T20:25:53Z)
+{
+ "run": "eval-held_out-2026-12-20T195749Z",
+ "postings": 30,
+ "isaac_apply": 5,
+ "claude_calls": 15,
+ "made_up_quotes": 0,
+ "agent": {
+  "apply_apply": 5,
+  "apply_missed": 0,
+  "skip_but_apply": 5,
+  "skip_skip": 20,
+  "needs_isaac_or_queued": 0,
+  "recall": 1.0,
+  "precision": 0.5,
+  "agreement": 0.833
+ },
+ "baseline": {
+  "apply_apply": 5,
+  "apply_missed": 0,
+  "skip_but_apply": 6,
+  "skip_skip": 19,
+  "needs_isaac_or_queued": 0,
+  "recall": 1.0,
+  "precision": 0.455,
+  "agreement": 0.8
+ },
+ "d12_lines": {
+  "recall_of_isaac_apply_ge_0.90": true,
+  "precision_of_agent_apply_ge_0.70": false,
+  "made_up_quotes_eq_0": true,
+  "agent_beats_baseline": true
+ },
+ "needs_isaac": [],
+ "queued": []
+}
+

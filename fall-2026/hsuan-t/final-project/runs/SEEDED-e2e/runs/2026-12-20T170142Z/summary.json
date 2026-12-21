@@ -1,0 +1,44 @@
+{
+ "label": "SEEDED",
+ "run": "2026-12-20T170142Z",
+ "started_utc": "2026-12-20T17:01:42.477307+00:00",
+ "exit": "finished",
+ "reason": "every board ok and every new posting decided",
+ "boards": {
+  "stripe": "ok",
+  "cloudflare": "ok",
+  "openai": "ok"
+ },
+ "counts": {
+  "candidates": 6,
+  "decided": 6,
+  "claude_calls": 3,
+  "apply": 1,
+  "skip": 5,
+  "needs_isaac": 0,
+  "cards_shown": 1,
+  "cards_waiting": 0,
+  "queued": 0
+ },
+ "budget": {
+  "limits": {
+   "boards": 3,
+   "requests": 10,
+   "seconds": 120.0,
+   "request_seconds": 10.0,
+   "claude_calls": 40,
+   "claude_seconds": 600.0,
+   "seconds_with_claude": 780.0,
+   "report_reserve_seconds": 60.0
+  },
+  "boards_used": 3,
+  "requests_used": 3,
+  "requests_left": 7,
+  "seconds_used": 11.166,
+  "seconds_left": 108.834,
+  "claude_calls_used": 3,
+  "claude_seconds_used": 11.079
+ },
+ "pending_fingerprint": "87009d89eb7e984432e1890b6aaae443fe7b9a09c1075e3984f9540b19737f6b",
+ "approval": "none yet: python -m agent gate runs/SEEDED-e2e/runs/2026-12-20T170142Z"
+}

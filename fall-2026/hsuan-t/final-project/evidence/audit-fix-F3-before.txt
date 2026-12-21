@@ -1,0 +1,207 @@
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+___________________ test_F3_an_unknown_board_type_ends_error ___________________
+
+tmp_path = PosixPath('/private/var/folders/6t/vz3wfh4s37g8z0zpnyhtv78h0000gn/T/pytest-of-tisaac/pytest-939/test_F3_an_unknown_board_type_0')
+
+    def test_F3_an_unknown_board_type_ends_error(tmp_path):
+        paths = _paths(tmp_path, boards=[{"name": "acme", "ats": "lever", "slug": "acme"}])
+>       r = _run(paths, [1])
+            ^^^^^^^^^^^^^^^^
+
+tests/test_audit_fixes.py:131: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_audit_fixes.py:56: in _run
+    return run_once(paths, fetch=lambda url: _body(ids), ask=ask,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+paths = Paths(out=PosixPath('/private/var/folders/6t/vz3wfh4s37g8z0zpnyhtv78h0000gn/T/pytest-of-tisaac/pytest-939/test_F3_an_u.../private/var/folders/6t/vz3wfh4s37g8z0zpnyhtv78h0000gn/T/pytest-of-tisaac/pytest-939/test_F3_an_unknown_board_type_0'))
+fetch = <function _run.<locals>.<lambda> at 0x108d968e0>
+ask = <function _good at 0x108c1b740>
+limits = Limits(boards=3, requests=10, seconds=120.0, request_seconds=10.0, claude_calls=40, claude_seconds=600.0, seconds_with_claude=780.0, report_reserve_seconds=60.0)
+now = datetime.datetime(2026, 12, 20, 13, 0, tzinfo=datetime.timezone.utc)
+claude_via = 'cli', policy = <agent.common.policy.Policy object at 0x108dc5590>
+label = 'SEEDED'
+
+    def run_once(paths: Paths, fetch=None, ask=None, limits: Limits = LIMITS, now: datetime | None = None,
+                 claude_via: str = "cli", policy: Policy | None = None, label: str = "LIVE") -> RunResult:
+        now = now or datetime.now(timezone.utc)
+        policy = policy or Policy.for_run(paths, claude_via=claude_via)
+        # Pause switch (docs/03-action-surface-map.md): Isaac stops every later run, without editing
+        # code or killing a process, by creating state/PAUSE. It is checked first, before any file is
+        # read, any board is fetched or Claude is called, so a paused agent touches nothing. It uses the
+        # existing `error` exit on purpose: GATE §3 lists the exits, and a new exit name would need
+        # Isaac's written decision first (ISSUES 11.1).
+        pause = paths.out / "state" / "PAUSE"
+        if pause.exists():
+            return RunResult("error", f"paused: {pause} exists; nothing was read, fetched or sent. Delete it to resume.")
+        budget = Budget(limits)
+        trace: list[dict] = []
+    
+        def log(event: str, **kw):
+            trace.append({"event": event, **kw})
+    
+        # ---- inputs and memory: a failure here is shared by every board -> exit error ----
+        try:
+            boards, profile, skills, aliases = _load_inputs(paths, policy)
+            state = State(paths.out / "state", policy)
+        except (AgentError, OSError, KeyError, json.JSONDecodeError) as e:
+            return RunResult("error", f"inputs or state unreadable: {e}")
+        name, run_dir = _new_run_dir(paths, now)
+        if fetch is None:
+            def fetch(url):           # live: the only network door, checked by the policy (GATE §7)
+                return http_get(url, policy, timeout=budget.start_request())[0]
+            counts_request = False
+        else:
+            counts_request = True     # injected fetch (SEEDED / tests): still count it against the budget
+    
+        # ---- observe ----
+        fetched: dict[str, dict] = {}          # board -> {"postings": [...], "urls": {...}}
+        board_status: dict[str, str] = {}
+        stopped_by: str | None = None
+        for b in boards:
+            stop = budget.stops_board()
+            if stop:
+                stopped_by = stopped_by or stop
+                board_status[b["name"]] = f"not started: {stop} budget"
+                continue
+            policy.check_action("fetch_board")
+            budget.start_board()
+>           adapter = ADAPTERS[b["ats"]]
+                      ^^^^^^^^^^^^^^^^^^
+E           KeyError: 'lever'
+
+agent/run.py:112: KeyError
+__________________ test_F3_a_malformed_queue_entry_ends_error __________________
+
+tmp_path = PosixPath('/private/var/folders/6t/vz3wfh4s37g8z0zpnyhtv78h0000gn/T/pytest-of-tisaac/pytest-939/test_F3_a_malformed_queue_entr0')
+
+    def test_F3_a_malformed_queue_entry_ends_error(tmp_path):
+        paths = _paths(tmp_path, queue=[["stripe"]])
+>       r = _run(paths, [1])
+            ^^^^^^^^^^^^^^^^
+
+tests/test_audit_fixes.py:137: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_audit_fixes.py:56: in _run
+    return run_once(paths, fetch=lambda url: _body(ids), ask=ask,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+paths = Paths(out=PosixPath('/private/var/folders/6t/vz3wfh4s37g8z0zpnyhtv78h0000gn/T/pytest-of-tisaac/pytest-939/test_F3_a_ma.../private/var/folders/6t/vz3wfh4s37g8z0zpnyhtv78h0000gn/T/pytest-of-tisaac/pytest-939/test_F3_a_malformed_queue_entr0'))
+fetch = <function _run.<locals>.<lambda> at 0x108dd8f40>
+ask = <function _good at 0x108c1b740>
+limits = Limits(boards=3, requests=10, seconds=120.0, request_seconds=10.0, claude_calls=40, claude_seconds=600.0, seconds_with_claude=780.0, report_reserve_seconds=60.0)
+now = datetime.datetime(2026, 12, 20, 13, 0, tzinfo=datetime.timezone.utc)
+claude_via = 'cli', policy = <agent.common.policy.Policy object at 0x108e56ed0>
+label = 'SEEDED'
+
+    def run_once(paths: Paths, fetch=None, ask=None, limits: Limits = LIMITS, now: datetime | None = None,
+                 claude_via: str = "cli", policy: Policy | None = None, label: str = "LIVE") -> RunResult:
+        now = now or datetime.now(timezone.utc)
+        policy = policy or Policy.for_run(paths, claude_via=claude_via)
+        # Pause switch (docs/03-action-surface-map.md): Isaac stops every later run, without editing
+        # code or killing a process, by creating state/PAUSE. It is checked first, before any file is
+        # read, any board is fetched or Claude is called, so a paused agent touches nothing. It uses the
+        # existing `error` exit on purpose: GATE §3 lists the exits, and a new exit name would need
+        # Isaac's written decision first (ISSUES 11.1).
+        pause = paths.out / "state" / "PAUSE"
+        if pause.exists():
+            return RunResult("error", f"paused: {pause} exists; nothing was read, fetched or sent. Delete it to resume.")
+        budget = Budget(limits)
+        trace: list[dict] = []
+    
+        def log(event: str, **kw):
+            trace.append({"event": event, **kw})
+    
+        # ---- inputs and memory: a failure here is shared by every board -> exit error ----
+        try:
+            boards, profile, skills, aliases = _load_inputs(paths, policy)
+            state = State(paths.out / "state", policy)
+        except (AgentError, OSError, KeyError, json.JSONDecodeError) as e:
+            return RunResult("error", f"inputs or state unreadable: {e}")
+        name, run_dir = _new_run_dir(paths, now)
+        if fetch is None:
+            def fetch(url):           # live: the only network door, checked by the policy (GATE §7)
+                return http_get(url, policy, timeout=budget.start_request())[0]
+            counts_request = False
+        else:
+            counts_request = True     # injected fetch (SEEDED / tests): still count it against the budget
+    
+        # ---- observe ----
+        fetched: dict[str, dict] = {}          # board -> {"postings": [...], "urls": {...}}
+        board_status: dict[str, str] = {}
+        stopped_by: str | None = None
+        for b in boards:
+            stop = budget.stops_board()
+            if stop:
+                stopped_by = stopped_by or stop
+                board_status[b["name"]] = f"not started: {stop} budget"
+                continue
+            policy.check_action("fetch_board")
+            budget.start_board()
+            adapter = ADAPTERS[b["ats"]]
+            url = adapter.board_url(b["slug"])
+            try:
+                if counts_request:
+                    budget.start_request()
+                body = fetch(url)
+                postings = adapter.parse(body)
+                raw = policy.check_write(paths.raw(name) / f"{b['name']}.json")
+                raw.parent.mkdir(parents=True, exist_ok=True)
+                raw.write_bytes(body)
+                fetched[b["name"]] = {"postings": postings, "urls": adapter.job_urls(body)}
+                board_status[b["name"]] = "ok"
+                log("board", board=b["name"], status="ok", postings=len(postings))
+            except (WatchError, OSError, ValueError) as e:
+                board_status[b["name"]] = f"failed: {e}"
+                log("board", board=b["name"], status="failed", error=str(e))
+    
+        # ---- compare: queued first, then new postings, each once ----
+        by_key = {}
+        for board, f in fetched.items():
+            for p in f["postings"]:
+                by_key[State.key(board, p.id)] = (board, p)
+        candidates, dropped = [], []
+>       for board, pid in state.queue:
+            ^^^^^^^^^^
+E       ValueError: not enough values to unpack (expected 2, got 1)
+
+agent/run.py:135: ValueError
+_______ test_F3_a_policy_refusal_mid_run_ends_error_and_keeps_the_record _______
+
+tmp_path = PosixPath('/private/var/folders/6t/vz3wfh4s37g8z0zpnyhtv78h0000gn/T/pytest-of-tisaac/pytest-939/test_F3_a_policy_refusal_mid_r0')
+
+    def test_F3_a_policy_refusal_mid_run_ends_error_and_keeps_the_record(tmp_path):
+        paths = _paths(tmp_path)
+        policy = Policy.for_run(paths, claude_via="cli")
+        allowed = policy.check_action
+    
+        def refuse_claude(name):
+            if name == "call_claude":
+                raise PolicyError("refused: test")
+            allowed(name)
+        policy.check_action = refuse_claude
+>       r = _run(paths, [1], policy=policy)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_audit_fixes.py:151: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_audit_fixes.py:56: in _run
+    return run_once(paths, fetch=lambda url: _body(ids), ask=ask,
+agent/run.py:179: in run_once
+    policy.check_action("call_claude")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'call_claude'
+
+    def refuse_claude(name):
+        if name == "call_claude":
+>           raise PolicyError("refused: test")
+E           agent.common.policy.PolicyError: refused: test
+
+tests/test_audit_fixes.py:148: PolicyError
+=========================== short test summary info ============================
+FAILED tests/test_audit_fixes.py::test_F3_an_unknown_board_type_ends_error - ...
+FAILED tests/test_audit_fixes.py::test_F3_a_malformed_queue_entry_ends_error
+FAILED tests/test_audit_fixes.py::test_F3_a_policy_refusal_mid_run_ends_error_and_keeps_the_record
+3 failed, 13 deselected in 0.07s

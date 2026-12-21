@@ -1,0 +1,43 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_____________ test_F5_each_call_gets_at_most_the_claude_time_left ______________
+
+tmp_path = PosixPath('/private/var/folders/6t/vz3wfh4s37g8z0zpnyhtv78h0000gn/T/pytest-of-tisaac/pytest-941/test_F5_each_call_gets_at_most0')
+
+    def test_F5_each_call_gets_at_most_the_claude_time_left(tmp_path):
+        seen = []
+    
+        def ask(system, user, timeout_s=None):
+            seen.append(timeout_s)
+            return _good(system, user)
+        run_once(_paths(tmp_path), fetch=lambda url: _body([1]), ask=ask,
+                 limits=Limits(boards=3, claude_calls=40, claude_seconds=50.0), now=NOW)
+>       assert seen and seen[0] is not None and 0 < seen[0] <= 50.0
+E       assert ([None] and None is not None)
+
+tests/test_audit_fixes.py:166: AssertionError
+________ test_F5_the_cli_uses_the_lower_of_its_cap_and_the_limit_given _________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x106750710>
+
+    def test_F5_the_cli_uses_the_lower_of_its_cap_and_the_limit_given(monkeypatch):
+        from agent.claude import cli
+        got = {}
+    
+        class Done:
+            returncode, stderr = 0, ""
+            stdout = json.dumps({"result": "{}", "stop_reason": "end_turn", "modelUsage": {}, "usage": {}})
+    
+        def fake_run(cmd, **kw):
+            got["timeout"] = kw["timeout"]
+            return Done()
+        monkeypatch.setattr(cli, "find_claude", lambda: "claude")
+        monkeypatch.setattr(cli.subprocess, "run", fake_run)
+>       cli.make_ask(timeout_s=300)("system", "user", timeout_s=12.5)
+E       TypeError: make_ask.<locals>.ask() got an unexpected keyword argument 'timeout_s'
+
+tests/test_audit_fixes.py:182: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_audit_fixes.py::test_F5_each_call_gets_at_most_the_claude_time_left
+FAILED tests/test_audit_fixes.py::test_F5_the_cli_uses_the_lower_of_its_cap_and_the_limit_given
+2 failed, 14 deselected in 0.05s
