@@ -1,0 +1,105 @@
+{
+  "label": "SANDBOX demonstration (CONSTRUCTED edit of one field in a copy of memory v8)",
+  "decision": "d-2026-12-12-02",
+  "edited_key": "greenhouse:faire:8396231002",
+  "edited_field": "title",
+  "now": "2026-12-13T12:00:00+00:00",
+  "sandbox_contents": [
+    "approved/decisions/d-2026-12-12-02.json",
+    "approved/outcomes.jsonl",
+    "memory/memory.json",
+    "runs/2026-12-12-r7-live/W-ASHBY/raw/01-ashby-poshmark.meta.json",
+    "runs/2026-12-12-r7-live/W-GH/raw/01-greenhouse-faire.meta.json",
+    "runs/2026-12-12-r7-live/W-GH/raw/02-greenhouse-instacart.meta.json"
+  ],
+  "recorded_fingerprint": "77cf7f644b57d4ecb656918761817d3419ddb4f18794cf33d554f78b553adb7b",
+  "control_fresh_fingerprint": "77cf7f644b57d4ecb656918761817d3419ddb4f18794cf33d554f78b553adb7b",
+  "control_matches": true,
+  "edit": {
+    "before": "Strategy & Analytics Senior Lead - Multiple Openings",
+    "after": "Strategy & Analytics Senior Lead - Multiple Openings [SANDBOX EDIT]"
+  },
+  "edited_fresh_fingerprint": "6741485e534df99a8a72e6f34272279573c0e6cb7c0a38ce5f244d9fb72e9d98",
+  "same_keys": true,
+  "fields_that_differ": [
+    "greenhouse:faire:8396231002.title"
+  ],
+  "apply_command": "python -m agent5 --root <sandbox> apply --decision d-2026-12-12-02 --now 2026-12-13T12:00:00+00:00",
+  "apply_exit_code": 1,
+  "apply_output": {
+    "outcome": "refused by the gate",
+    "reasons": [
+      "fingerprint"
+    ],
+    "decision": "approved\\decisions\\d-2026-12-12-02.json",
+    "fresh_fingerprint": "6741485e534df99a8a72e6f34272279573c0e6cb7c0a38ce5f244d9fb72e9d98",
+    "recorded_fingerprint": "77cf7f644b57d4ecb656918761817d3419ddb4f18794cf33d554f78b553adb7b",
+    "fresh_batch_keys": [
+      "greenhouse:faire:8396231002",
+      "greenhouse:instacart:7778693",
+      "ashby:poshmark:b71bc1f1-00ad-4b56-9640-555ba550e315",
+      "greenhouse:faire:8618124002",
+      "greenhouse:instacart:7793089",
+      "ashby:poshmark:cf124dba-3990-4b1b-bdd3-f7db31b1a011",
+      "greenhouse:faire:8660923002",
+      "greenhouse:instacart:7793391"
+    ],
+    "at": "2026-12-13T12:00:00+00:00",
+    "logged": "approved/outcomes.jsonl"
+  },
+  "approved_file_written_in_sandbox": false,
+  "sandbox_outcomes_log": [
+    {
+      "at": "2026-12-12T15:21:59.740178+00:00",
+      "entries": [
+        "greenhouse:faire:8623235002"
+      ],
+      "fingerprint": "c89a63d6a94485841a29eb425d3573dc9903ad2e85dc7b8017d83c3463139a42",
+      "outcome": "refuse",
+      "reason": "Refused by Nishant U: entry 8 (faire 8623235002) was never audited and its own pay claim is contradicted (the agent said not stated; its checker found a $ amount)"
+    },
+    {
+      "approver": "Nishant U",
+      "at": "2026-12-12T15:40:25.308308+00:00",
+      "decision_id": "d-2026-12-12-02",
+      "file": "approved/d-2026-12-12-02.md",
+      "fingerprint": "77cf7f644b57d4ecb656918761817d3419ddb4f18794cf33d554f78b553adb7b",
+      "outcome": "approve",
+      "simulated": false
+    },
+    {
+      "at": "2026-12-12T16:16:16.978325+00:00",
+      "batch_fingerprint": "b7b503c84316e5adb8eb34322c5fb98c7e7f7af770df9eac069b2ed568b994a4",
+      "by": "Nishant U",
+      "decided_by": "Nishant U",
+      "decision_id": "d-2026-12-12-01",
+      "fingerprint": "e278d802d2051b0ad08d564c75398540a20ed9ca8744c4d8b2e18a088f2f8a5b",
+      "outcome": "revoke",
+      "reason": "Revoked by Nishant U after audit finding A6: batch b7b503c8 includes faire:8610263002 (gone, 404 in r7); never reuse this yes"
+    },
+    {
+      "approver": "Nishant U",
+      "at": "2026-12-13T12:00:00+00:00",
+      "decision_id": "d-2026-12-12-02",
+      "fresh_batch_keys": [
+        "greenhouse:faire:8396231002",
+        "greenhouse:instacart:7778693",
+        "ashby:poshmark:b71bc1f1-00ad-4b56-9640-555ba550e315",
+        "greenhouse:faire:8618124002",
+        "greenhouse:instacart:7793089",
+        "ashby:poshmark:cf124dba-3990-4b1b-bdd3-f7db31b1a011",
+        "greenhouse:faire:8660923002",
+        "greenhouse:instacart:7793391"
+      ],
+      "fresh_fingerprint": "6741485e534df99a8a72e6f34272279573c0e6cb7c0a38ce5f244d9fb72e9d98",
+      "outcome": "apply",
+      "proposal_fingerprint": "f915046f250883329460b56af5901e2fa2e719034398e534c70c8e42e14de75f",
+      "reasons": [
+        "fingerprint"
+      ],
+      "recorded_fingerprint": "77cf7f644b57d4ecb656918761817d3419ddb4f18794cf33d554f78b553adb7b",
+      "result": "refused"
+    }
+  ],
+  "sandbox_deleted": true
+}

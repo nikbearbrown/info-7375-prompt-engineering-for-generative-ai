@@ -1,0 +1,1787 @@
+[
+  {
+    "evidence": {
+      "kind": "trace_ref",
+      "ref": "diff.json#new/greenhouse:faire:8396231002"
+    },
+    "key": "greenhouse:faire:8396231002",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "in the independent recount",
+    "rule": "NEW-recount",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+    "type": "new",
+    "value": true,
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "location.name",
+      "kind": "quote",
+      "quote": "New York City, NY; San Francisco, CA"
+    },
+    "key": "greenhouse:faire:8396231002",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "'New York City, NY; San Francisco, CA' is in location.name",
+    "rule": "LOC-substring",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+    "type": "location",
+    "value": "New York City, NY; San Francisco, CA",
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "content",
+      "kind": "quote",
+      "quote": "alth Stipends to support your professional development, wellness, and work from home needs Employer-sponsored retirement plan, dependent on country of employment Faire was founded in 2017 by a team of early pr"
+    },
+    "key": "greenhouse:faire:8396231002",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "'sponsor' here is not about visas (benefit or business sense, e.g. a retirement plan)",
+    "rule": "SP-benefit-sense",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+    "type": "sponsorship",
+    "value": "offered",
+    "verdict": "contradicted",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "content",
+      "kind": "quote",
+      "quote": "$197,500 - $271,500"
+    },
+    "key": "greenhouse:faire:8396231002",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "USD 197,500–271,500",
+    "rule": "PAY-reparse",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+    "type": "pay",
+    "value": {
+      "currency": "USD",
+      "max": 271500.0,
+      "min": 197500.0
+    },
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "kind": "trace_ref",
+      "ref": "diff.json#new/greenhouse:faire:8610263002"
+    },
+    "key": "greenhouse:faire:8610263002",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "in the independent recount",
+    "rule": "NEW-recount",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+    "type": "new",
+    "value": true,
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "location.name",
+      "kind": "quote",
+      "quote": "New York City, NY; San Francisco, CA"
+    },
+    "key": "greenhouse:faire:8610263002",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "'New York City, NY; San Francisco, CA' is in location.name",
+    "rule": "LOC-substring",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+    "type": "location",
+    "value": "New York City, NY; San Francisco, CA",
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "content",
+      "kind": "quote",
+      "quote": "alth Stipends to support your professional development, wellness, and work from home needs Employer-sponsored retirement plan, dependent on country of employment Faire was founded in 2017 by a team of early pr"
+    },
+    "key": "greenhouse:faire:8610263002",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "'sponsor' here is not about visas (benefit or business sense, e.g. a retirement plan)",
+    "rule": "SP-benefit-sense",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+    "type": "sponsorship",
+    "value": "offered",
+    "verdict": "contradicted",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "content",
+      "kind": "quote",
+      "quote": "$211,000 to $290,500"
+    },
+    "key": "greenhouse:faire:8610263002",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "USD 211,000–290,500",
+    "rule": "PAY-reparse",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+    "type": "pay",
+    "value": {
+      "currency": "USD",
+      "max": 290500.0,
+      "min": 211000.0
+    },
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "kind": "trace_ref",
+      "ref": "diff.json#new/greenhouse:faire:8618124002"
+    },
+    "key": "greenhouse:faire:8618124002",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "in the independent recount",
+    "rule": "NEW-recount",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+    "type": "new",
+    "value": true,
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "location.name",
+      "kind": "quote",
+      "quote": "New York City, NY; San Francisco, CA"
+    },
+    "key": "greenhouse:faire:8618124002",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "'New York City, NY; San Francisco, CA' is in location.name",
+    "rule": "LOC-substring",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+    "type": "location",
+    "value": "New York City, NY; San Francisco, CA",
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "content",
+      "kind": "quote",
+      "quote": "alth Stipends to support your professional development, wellness, and work from home needs Employer-sponsored retirement plan, dependent on country of employment Faire was founded in 2017 by a team of early pr"
+    },
+    "key": "greenhouse:faire:8618124002",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "'sponsor' here is not about visas (benefit or business sense, e.g. a retirement plan)",
+    "rule": "SP-benefit-sense",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+    "type": "sponsorship",
+    "value": "offered",
+    "verdict": "contradicted",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "content",
+      "kind": "quote",
+      "quote": "$211,000 to $290,500"
+    },
+    "key": "greenhouse:faire:8618124002",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "USD 211,000–290,500",
+    "rule": "PAY-reparse",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+    "type": "pay",
+    "value": {
+      "currency": "USD",
+      "max": 290500.0,
+      "min": 211000.0
+    },
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "kind": "trace_ref",
+      "ref": "diff.json#new/greenhouse:faire:8623235002"
+    },
+    "key": "greenhouse:faire:8623235002",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "in the independent recount",
+    "rule": "NEW-recount",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+    "type": "new",
+    "value": true,
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "location.name",
+      "kind": "quote",
+      "quote": "New York City, NY; San Francisco, CA"
+    },
+    "key": "greenhouse:faire:8623235002",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "'New York City, NY; San Francisco, CA' is in location.name",
+    "rule": "LOC-substring",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+    "type": "location",
+    "value": "New York City, NY; San Francisco, CA",
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "content",
+      "kind": "quote",
+      "quote": "alth Stipends to support your professional development, wellness, and work from home needs Employer-sponsored retirement plan, dependent on country of employment Faire was founded in 2017 by a team of early pr"
+    },
+    "key": "greenhouse:faire:8623235002",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "'sponsor' here is not about visas (benefit or business sense, e.g. a retirement plan)",
+    "rule": "SP-benefit-sense",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+    "type": "sponsorship",
+    "value": "offered",
+    "verdict": "contradicted",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "content",
+      "kind": "absent",
+      "terms": [
+        "$"
+      ]
+    },
+    "key": "greenhouse:faire:8623235002",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "terms found: ['$']",
+    "rule": "PAY-absent",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+    "type": "pay",
+    "value": "not stated",
+    "verdict": "contradicted",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "kind": "trace_ref",
+      "ref": "diff.json#new/greenhouse:faire:8660923002"
+    },
+    "key": "greenhouse:faire:8660923002",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "in the independent recount",
+    "rule": "NEW-recount",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+    "type": "new",
+    "value": true,
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "location.name",
+      "kind": "quote",
+      "quote": "New York City, NY; San Francisco, CA"
+    },
+    "key": "greenhouse:faire:8660923002",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "'New York City, NY; San Francisco, CA' is in location.name",
+    "rule": "LOC-substring",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+    "type": "location",
+    "value": "New York City, NY; San Francisco, CA",
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "content",
+      "kind": "quote",
+      "quote": "alth Stipends to support your professional development, wellness, and work from home needs Employer-sponsored retirement plan, dependent on country of employment Faire was founded in 2017 by a team of early pr"
+    },
+    "key": "greenhouse:faire:8660923002",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "'sponsor' here is not about visas (benefit or business sense, e.g. a retirement plan)",
+    "rule": "SP-benefit-sense",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+    "type": "sponsorship",
+    "value": "offered",
+    "verdict": "contradicted",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "content",
+      "kind": "quote",
+      "quote": "$211,000 to $290,500"
+    },
+    "key": "greenhouse:faire:8660923002",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "USD 211,000–290,500",
+    "rule": "PAY-reparse",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+    "type": "pay",
+    "value": {
+      "currency": "USD",
+      "max": 290500.0,
+      "min": 211000.0
+    },
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "kind": "trace_ref",
+      "ref": "diff.json#new/greenhouse:faire:8747498002"
+    },
+    "key": "greenhouse:faire:8747498002",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "in the independent recount",
+    "rule": "NEW-recount",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+    "type": "new",
+    "value": true,
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "location.name",
+      "kind": "quote",
+      "quote": "San Francisco, CA"
+    },
+    "key": "greenhouse:faire:8747498002",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "'San Francisco, CA' is in location.name",
+    "rule": "LOC-substring",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+    "type": "location",
+    "value": "San Francisco, CA",
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "content",
+      "kind": "quote",
+      "quote": "alth Stipends to support your professional development, wellness, and work from home needs Employer-sponsored retirement plan, dependent on country of employment Faire was founded in 2017 by a team of early pr"
+    },
+    "key": "greenhouse:faire:8747498002",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "'sponsor' here is not about visas (benefit or business sense, e.g. a retirement plan)",
+    "rule": "SP-benefit-sense",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+    "type": "sponsorship",
+    "value": "offered",
+    "verdict": "contradicted",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "content",
+      "kind": "quote",
+      "quote": "$246,500 to $339,000"
+    },
+    "key": "greenhouse:faire:8747498002",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "USD 246,500–339,000",
+    "rule": "PAY-reparse",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+    "type": "pay",
+    "value": {
+      "currency": "USD",
+      "max": 339000.0,
+      "min": 246500.0
+    },
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "kind": "trace_ref",
+      "ref": "diff.json#new/greenhouse:faire:8801507002"
+    },
+    "key": "greenhouse:faire:8801507002",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "in the independent recount",
+    "rule": "NEW-recount",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+    "type": "new",
+    "value": true,
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "location.name",
+      "kind": "quote",
+      "quote": "San Francisco, CA"
+    },
+    "key": "greenhouse:faire:8801507002",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "'San Francisco, CA' is in location.name",
+    "rule": "LOC-substring",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+    "type": "location",
+    "value": "San Francisco, CA",
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "content",
+      "kind": "quote",
+      "quote": "alth Stipends to support your professional development, wellness, and work from home needs Employer-sponsored retirement plan, dependent on country of employment Faire was founded in 2017 by a team of early pr"
+    },
+    "key": "greenhouse:faire:8801507002",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "'sponsor' here is not about visas (benefit or business sense, e.g. a retirement plan)",
+    "rule": "SP-benefit-sense",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+    "type": "sponsorship",
+    "value": "offered",
+    "verdict": "contradicted",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "content",
+      "kind": "quote",
+      "quote": "$211,000 to $290,500"
+    },
+    "key": "greenhouse:faire:8801507002",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "USD 211,000–290,500",
+    "rule": "PAY-reparse",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+    "type": "pay",
+    "value": {
+      "currency": "USD",
+      "max": 290500.0,
+      "min": 211000.0
+    },
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "kind": "trace_ref",
+      "ref": "diff.json#new/greenhouse:faire:8801834002"
+    },
+    "key": "greenhouse:faire:8801834002",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "in the independent recount",
+    "rule": "NEW-recount",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+    "type": "new",
+    "value": true,
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "location.name",
+      "kind": "quote",
+      "quote": "New York City, NY; San Francisco, CA"
+    },
+    "key": "greenhouse:faire:8801834002",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "'New York City, NY; San Francisco, CA' is in location.name",
+    "rule": "LOC-substring",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+    "type": "location",
+    "value": "New York City, NY; San Francisco, CA",
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "content",
+      "kind": "quote",
+      "quote": "alth Stipends to support your professional development, wellness, and work from home needs Employer-sponsored retirement plan, dependent on country of employment Faire was founded in 2017 by a team of early pr"
+    },
+    "key": "greenhouse:faire:8801834002",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "'sponsor' here is not about visas (benefit or business sense, e.g. a retirement plan)",
+    "rule": "SP-benefit-sense",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+    "type": "sponsorship",
+    "value": "offered",
+    "verdict": "contradicted",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "content",
+      "kind": "quote",
+      "quote": "$ 246,500 to $ 339,000"
+    },
+    "key": "greenhouse:faire:8801834002",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "USD 246,500–339,000",
+    "rule": "PAY-reparse",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+    "type": "pay",
+    "value": {
+      "currency": "USD",
+      "max": 339000.0,
+      "min": 246500.0
+    },
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "kind": "trace_ref",
+      "ref": "diff.json#new/greenhouse:faire:8804205002"
+    },
+    "key": "greenhouse:faire:8804205002",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "in the independent recount",
+    "rule": "NEW-recount",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+    "type": "new",
+    "value": true,
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "location.name",
+      "kind": "quote",
+      "quote": "San Francisco, CA"
+    },
+    "key": "greenhouse:faire:8804205002",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "'San Francisco, CA' is in location.name",
+    "rule": "LOC-substring",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+    "type": "location",
+    "value": "San Francisco, CA",
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "content",
+      "kind": "quote",
+      "quote": "alth Stipends to support your professional development, wellness, and work from home needs Employer-sponsored retirement plan, dependent on country of employment Faire was founded in 2017 by a team of early pr"
+    },
+    "key": "greenhouse:faire:8804205002",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "'sponsor' here is not about visas (benefit or business sense, e.g. a retirement plan)",
+    "rule": "SP-benefit-sense",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+    "type": "sponsorship",
+    "value": "offered",
+    "verdict": "contradicted",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "content",
+      "kind": "quote",
+      "quote": "$ 196,000 to $ 269,500"
+    },
+    "key": "greenhouse:faire:8804205002",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "USD 196,000–269,500",
+    "rule": "PAY-reparse",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+    "type": "pay",
+    "value": {
+      "currency": "USD",
+      "max": 269500.0,
+      "min": 196000.0
+    },
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "kind": "trace_ref",
+      "ref": "diff.json#new/greenhouse:faire:8806617002"
+    },
+    "key": "greenhouse:faire:8806617002",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "in the independent recount",
+    "rule": "NEW-recount",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+    "type": "new",
+    "value": true,
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "location.name",
+      "kind": "quote",
+      "quote": "New York City, NY; San Francisco, CA"
+    },
+    "key": "greenhouse:faire:8806617002",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "'New York City, NY; San Francisco, CA' is in location.name",
+    "rule": "LOC-substring",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+    "type": "location",
+    "value": "New York City, NY; San Francisco, CA",
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "content",
+      "kind": "quote",
+      "quote": "alth Stipends to support your professional development, wellness, and work from home needs Employer-sponsored retirement plan, dependent on country of employment Faire was founded in 2017 by a team of early pr"
+    },
+    "key": "greenhouse:faire:8806617002",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "'sponsor' here is not about visas (benefit or business sense, e.g. a retirement plan)",
+    "rule": "SP-benefit-sense",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+    "type": "sponsorship",
+    "value": "offered",
+    "verdict": "contradicted",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "content",
+      "kind": "quote",
+      "quote": "$246,500 to $339,000"
+    },
+    "key": "greenhouse:faire:8806617002",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "USD 246,500–339,000",
+    "rule": "PAY-reparse",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+    "type": "pay",
+    "value": {
+      "currency": "USD",
+      "max": 339000.0,
+      "min": 246500.0
+    },
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "kind": "trace_ref",
+      "ref": "diff.json#new/greenhouse:faire:8828560002"
+    },
+    "key": "greenhouse:faire:8828560002",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "in the independent recount",
+    "rule": "NEW-recount",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+    "type": "new",
+    "value": true,
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "location.name",
+      "kind": "quote",
+      "quote": "New York City, NY; San Francisco, CA"
+    },
+    "key": "greenhouse:faire:8828560002",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "'New York City, NY; San Francisco, CA' is in location.name",
+    "rule": "LOC-substring",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+    "type": "location",
+    "value": "New York City, NY; San Francisco, CA",
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "content",
+      "kind": "quote",
+      "quote": "alth Stipends to support your professional development, wellness, and work from home needs Employer-sponsored retirement plan, dependent on country of employment Faire was founded in 2017 by a team of early pr"
+    },
+    "key": "greenhouse:faire:8828560002",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "'sponsor' here is not about visas (benefit or business sense, e.g. a retirement plan)",
+    "rule": "SP-benefit-sense",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+    "type": "sponsorship",
+    "value": "offered",
+    "verdict": "contradicted",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "content",
+      "kind": "quote",
+      "quote": "$ 174,500 to $ 240,000"
+    },
+    "key": "greenhouse:faire:8828560002",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "USD 174,500–240,000",
+    "rule": "PAY-reparse",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+    "type": "pay",
+    "value": {
+      "currency": "USD",
+      "max": 240000.0,
+      "min": 174500.0
+    },
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "kind": "trace_ref",
+      "ref": "diff.json#new/greenhouse:faire:8831888002"
+    },
+    "key": "greenhouse:faire:8831888002",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "in the independent recount",
+    "rule": "NEW-recount",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+    "type": "new",
+    "value": true,
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "location.name",
+      "kind": "quote",
+      "quote": "San Francisco, CA"
+    },
+    "key": "greenhouse:faire:8831888002",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "'San Francisco, CA' is in location.name",
+    "rule": "LOC-substring",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+    "type": "location",
+    "value": "San Francisco, CA",
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "content",
+      "kind": "quote",
+      "quote": "alth Stipends to support your professional development, wellness, and work from home needs Employer-sponsored retirement plan, dependent on country of employment Faire was founded in 2017 by a team of early pr"
+    },
+    "key": "greenhouse:faire:8831888002",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "'sponsor' here is not about visas (benefit or business sense, e.g. a retirement plan)",
+    "rule": "SP-benefit-sense",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+    "type": "sponsorship",
+    "value": "offered",
+    "verdict": "contradicted",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "content",
+      "kind": "quote",
+      "quote": "$211,000 to $290,500"
+    },
+    "key": "greenhouse:faire:8831888002",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "USD 211,000–290,500",
+    "rule": "PAY-reparse",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+    "type": "pay",
+    "value": {
+      "currency": "USD",
+      "max": 290500.0,
+      "min": 211000.0
+    },
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "kind": "trace_ref",
+      "ref": "diff.json#new/greenhouse:faire:8832899002"
+    },
+    "key": "greenhouse:faire:8832899002",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "in the independent recount",
+    "rule": "NEW-recount",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+    "type": "new",
+    "value": true,
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "location.name",
+      "kind": "quote",
+      "quote": "San Francisco, CA"
+    },
+    "key": "greenhouse:faire:8832899002",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "'San Francisco, CA' is in location.name",
+    "rule": "LOC-substring",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+    "type": "location",
+    "value": "San Francisco, CA",
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "content",
+      "kind": "quote",
+      "quote": "alth Stipends to support your professional development, wellness, and work from home needs Employer-sponsored retirement plan, dependent on country of employment Faire was founded in 2017 by a team of early pr"
+    },
+    "key": "greenhouse:faire:8832899002",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "'sponsor' here is not about visas (benefit or business sense, e.g. a retirement plan)",
+    "rule": "SP-benefit-sense",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+    "type": "sponsorship",
+    "value": "offered",
+    "verdict": "contradicted",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "content",
+      "kind": "quote",
+      "quote": "$211,000 to $290,500"
+    },
+    "key": "greenhouse:faire:8832899002",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "USD 211,000–290,500",
+    "rule": "PAY-reparse",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+    "type": "pay",
+    "value": {
+      "currency": "USD",
+      "max": 290500.0,
+      "min": 211000.0
+    },
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "kind": "trace_ref",
+      "ref": "diff.json#new/greenhouse:faire:8833031002"
+    },
+    "key": "greenhouse:faire:8833031002",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "in the independent recount",
+    "rule": "NEW-recount",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+    "type": "new",
+    "value": true,
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "location.name",
+      "kind": "quote",
+      "quote": "San Francisco, CA"
+    },
+    "key": "greenhouse:faire:8833031002",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "'San Francisco, CA' is in location.name",
+    "rule": "LOC-substring",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+    "type": "location",
+    "value": "San Francisco, CA",
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "content",
+      "kind": "quote",
+      "quote": "alth Stipends to support your professional development, wellness, and work from home needs Employer-sponsored retirement plan, dependent on country of employment Faire was founded in 2017 by a team of early pr"
+    },
+    "key": "greenhouse:faire:8833031002",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "'sponsor' here is not about visas (benefit or business sense, e.g. a retirement plan)",
+    "rule": "SP-benefit-sense",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+    "type": "sponsorship",
+    "value": "offered",
+    "verdict": "contradicted",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "content",
+      "kind": "quote",
+      "quote": "$ 196,000 to $ 269,500"
+    },
+    "key": "greenhouse:faire:8833031002",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "USD 196,000–269,500",
+    "rule": "PAY-reparse",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+    "type": "pay",
+    "value": {
+      "currency": "USD",
+      "max": 269500.0,
+      "min": 196000.0
+    },
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "kind": "trace_ref",
+      "ref": "diff.json#new/greenhouse:faire:8845103002"
+    },
+    "key": "greenhouse:faire:8845103002",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "in the independent recount",
+    "rule": "NEW-recount",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+    "type": "new",
+    "value": true,
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "location.name",
+      "kind": "quote",
+      "quote": "San Francisco, CA"
+    },
+    "key": "greenhouse:faire:8845103002",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "'San Francisco, CA' is in location.name",
+    "rule": "LOC-substring",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+    "type": "location",
+    "value": "San Francisco, CA",
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "content",
+      "kind": "quote",
+      "quote": "alth Stipends to support your professional development, wellness, and work from home needs Employer-sponsored retirement plan, dependent on country of employment Faire was founded in 2017 by a team of early pr"
+    },
+    "key": "greenhouse:faire:8845103002",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "'sponsor' here is not about visas (benefit or business sense, e.g. a retirement plan)",
+    "rule": "SP-benefit-sense",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+    "type": "sponsorship",
+    "value": "offered",
+    "verdict": "contradicted",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "content",
+      "kind": "quote",
+      "quote": "$211,000 to $290,500"
+    },
+    "key": "greenhouse:faire:8845103002",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "USD 211,000–290,500",
+    "rule": "PAY-reparse",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+    "type": "pay",
+    "value": {
+      "currency": "USD",
+      "max": 290500.0,
+      "min": 211000.0
+    },
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "kind": "trace_ref",
+      "ref": "diff.json#new/greenhouse:faire:8856357002"
+    },
+    "key": "greenhouse:faire:8856357002",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "in the independent recount",
+    "rule": "NEW-recount",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+    "type": "new",
+    "value": true,
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "location.name",
+      "kind": "quote",
+      "quote": "San Francisco, CA"
+    },
+    "key": "greenhouse:faire:8856357002",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "'San Francisco, CA' is in location.name",
+    "rule": "LOC-substring",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+    "type": "location",
+    "value": "San Francisco, CA",
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "content",
+      "kind": "quote",
+      "quote": "alth Stipends to support your professional development, wellness, and work from home needs Employer-sponsored retirement plan, dependent on country of employment Faire was founded in 2017 by a team of early pr"
+    },
+    "key": "greenhouse:faire:8856357002",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "'sponsor' here is not about visas (benefit or business sense, e.g. a retirement plan)",
+    "rule": "SP-benefit-sense",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+    "type": "sponsorship",
+    "value": "offered",
+    "verdict": "contradicted",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "content",
+      "kind": "quote",
+      "quote": "$211,000 to $290,500"
+    },
+    "key": "greenhouse:faire:8856357002",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "USD 211,000–290,500",
+    "rule": "PAY-reparse",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+    "type": "pay",
+    "value": {
+      "currency": "USD",
+      "max": 290500.0,
+      "min": 211000.0
+    },
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "kind": "trace_ref",
+      "ref": "diff.json#new/greenhouse:instacart:7778693"
+    },
+    "key": "greenhouse:instacart:7778693",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "in the independent recount",
+    "rule": "NEW-recount",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+    "type": "new",
+    "value": true,
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "location.name",
+      "kind": "quote",
+      "quote": "United States - Remote"
+    },
+    "key": "greenhouse:instacart:7778693",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "'United States - Remote' is in location.name",
+    "rule": "LOC-substring",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+    "type": "location",
+    "value": "United States - Remote",
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "location.name",
+      "kind": "quote",
+      "quote": "Remote"
+    },
+    "key": "greenhouse:instacart:7778693",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "location.name says remote",
+    "rule": "REM-location",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+    "type": "remote",
+    "value": "remote",
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "content",
+      "kind": "absent",
+      "terms": [
+        "sponsor",
+        "visa",
+        "H-1B",
+        "immigration"
+      ]
+    },
+    "key": "greenhouse:instacart:7778693",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "none of ['sponsor', 'visa', 'H-1B', 'immigration'] in content",
+    "rule": "SP-absent",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+    "type": "sponsorship",
+    "value": "not stated",
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "content",
+      "kind": "quote",
+      "quote": "$265,000 — $279,500"
+    },
+    "key": "greenhouse:instacart:7778693",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "USD 265,000–279,500",
+    "rule": "PAY-reparse",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+    "type": "pay",
+    "value": {
+      "currency": "USD",
+      "max": 279500.0,
+      "min": 265000.0
+    },
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "kind": "trace_ref",
+      "ref": "diff.json#new/greenhouse:instacart:7793089"
+    },
+    "key": "greenhouse:instacart:7793089",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "in the independent recount",
+    "rule": "NEW-recount",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+    "type": "new",
+    "value": true,
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "location.name",
+      "kind": "quote",
+      "quote": "United States - Remote"
+    },
+    "key": "greenhouse:instacart:7793089",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "'United States - Remote' is in location.name",
+    "rule": "LOC-substring",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+    "type": "location",
+    "value": "United States - Remote",
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "location.name",
+      "kind": "quote",
+      "quote": "Remote"
+    },
+    "key": "greenhouse:instacart:7793089",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "location.name says remote",
+    "rule": "REM-location",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+    "type": "remote",
+    "value": "remote",
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "content",
+      "kind": "absent",
+      "terms": [
+        "sponsor",
+        "visa",
+        "H-1B",
+        "immigration"
+      ]
+    },
+    "key": "greenhouse:instacart:7793089",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "none of ['sponsor', 'visa', 'H-1B', 'immigration'] in content",
+    "rule": "SP-absent",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+    "type": "sponsorship",
+    "value": "not stated",
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "content",
+      "kind": "quote",
+      "quote": "$207,000 — $218,500"
+    },
+    "key": "greenhouse:instacart:7793089",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "USD 207,000–218,500",
+    "rule": "PAY-reparse",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+    "type": "pay",
+    "value": {
+      "currency": "USD",
+      "max": 218500.0,
+      "min": 207000.0
+    },
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "kind": "trace_ref",
+      "ref": "diff.json#new/greenhouse:instacart:7793391"
+    },
+    "key": "greenhouse:instacart:7793391",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "in the independent recount",
+    "rule": "NEW-recount",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+    "type": "new",
+    "value": true,
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "location.name",
+      "kind": "quote",
+      "quote": "United States - Remote"
+    },
+    "key": "greenhouse:instacart:7793391",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "'United States - Remote' is in location.name",
+    "rule": "LOC-substring",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+    "type": "location",
+    "value": "United States - Remote",
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "location.name",
+      "kind": "quote",
+      "quote": "Remote"
+    },
+    "key": "greenhouse:instacart:7793391",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "location.name says remote",
+    "rule": "REM-location",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+    "type": "remote",
+    "value": "remote",
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "content",
+      "kind": "absent",
+      "terms": [
+        "sponsor",
+        "visa",
+        "H-1B",
+        "immigration"
+      ]
+    },
+    "key": "greenhouse:instacart:7793391",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "none of ['sponsor', 'visa', 'H-1B', 'immigration'] in content",
+    "rule": "SP-absent",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+    "type": "sponsorship",
+    "value": "not stated",
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "content",
+      "kind": "quote",
+      "quote": "$240,000 — $253,500"
+    },
+    "key": "greenhouse:instacart:7793391",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "USD 240,000–253,500",
+    "rule": "PAY-reparse",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+    "type": "pay",
+    "value": {
+      "currency": "USD",
+      "max": 253500.0,
+      "min": 240000.0
+    },
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "kind": "trace_ref",
+      "ref": "diff.json#new/greenhouse:instacart:8240305"
+    },
+    "key": "greenhouse:instacart:8240305",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "in the independent recount",
+    "rule": "NEW-recount",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+    "type": "new",
+    "value": true,
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "location.name",
+      "kind": "quote",
+      "quote": "United States - Remote"
+    },
+    "key": "greenhouse:instacart:8240305",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "'United States - Remote' is in location.name",
+    "rule": "LOC-substring",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+    "type": "location",
+    "value": "United States - Remote",
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "location.name",
+      "kind": "quote",
+      "quote": "Remote"
+    },
+    "key": "greenhouse:instacart:8240305",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "location.name says remote",
+    "rule": "REM-location",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+    "type": "remote",
+    "value": "remote",
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "content",
+      "kind": "absent",
+      "terms": [
+        "sponsor",
+        "visa",
+        "H-1B",
+        "immigration"
+      ]
+    },
+    "key": "greenhouse:instacart:8240305",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "none of ['sponsor', 'visa', 'H-1B', 'immigration'] in content",
+    "rule": "SP-absent",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+    "type": "sponsorship",
+    "value": "not stated",
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "content",
+      "kind": "quote",
+      "quote": "$207,000 — $218,500"
+    },
+    "key": "greenhouse:instacart:8240305",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "USD 207,000–218,500",
+    "rule": "PAY-reparse",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+    "type": "pay",
+    "value": {
+      "currency": "USD",
+      "max": 218500.0,
+      "min": 207000.0
+    },
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "kind": "trace_ref",
+      "ref": "diff.json#new/greenhouse:instacart:8246054"
+    },
+    "key": "greenhouse:instacart:8246054",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "in the independent recount",
+    "rule": "NEW-recount",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+    "type": "new",
+    "value": true,
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "location.name",
+      "kind": "quote",
+      "quote": "United States - Remote"
+    },
+    "key": "greenhouse:instacart:8246054",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "'United States - Remote' is in location.name",
+    "rule": "LOC-substring",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+    "type": "location",
+    "value": "United States - Remote",
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "location.name",
+      "kind": "quote",
+      "quote": "Remote"
+    },
+    "key": "greenhouse:instacart:8246054",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "location.name says remote",
+    "rule": "REM-location",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+    "type": "remote",
+    "value": "remote",
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "content",
+      "kind": "absent",
+      "terms": [
+        "sponsor",
+        "visa",
+        "H-1B",
+        "immigration"
+      ]
+    },
+    "key": "greenhouse:instacart:8246054",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "none of ['sponsor', 'visa', 'H-1B', 'immigration'] in content",
+    "rule": "SP-absent",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+    "type": "sponsorship",
+    "value": "not stated",
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "content",
+      "kind": "quote",
+      "quote": "$230,000 — $242,500"
+    },
+    "key": "greenhouse:instacart:8246054",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "USD 230,000–242,500",
+    "rule": "PAY-reparse",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+    "type": "pay",
+    "value": {
+      "currency": "USD",
+      "max": 242500.0,
+      "min": 230000.0
+    },
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "kind": "trace_ref",
+      "ref": "diff.json#new/greenhouse:instacart:8281965"
+    },
+    "key": "greenhouse:instacart:8281965",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "in the independent recount",
+    "rule": "NEW-recount",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+    "type": "new",
+    "value": true,
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "location.name",
+      "kind": "quote",
+      "quote": "United States - Remote"
+    },
+    "key": "greenhouse:instacart:8281965",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "'United States - Remote' is in location.name",
+    "rule": "LOC-substring",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+    "type": "location",
+    "value": "United States - Remote",
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "location.name",
+      "kind": "quote",
+      "quote": "Remote"
+    },
+    "key": "greenhouse:instacart:8281965",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "location.name says remote",
+    "rule": "REM-location",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+    "type": "remote",
+    "value": "remote",
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "content",
+      "kind": "absent",
+      "terms": [
+        "sponsor",
+        "visa",
+        "H-1B",
+        "immigration"
+      ]
+    },
+    "key": "greenhouse:instacart:8281965",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "none of ['sponsor', 'visa', 'H-1B', 'immigration'] in content",
+    "rule": "SP-absent",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+    "type": "sponsorship",
+    "value": "not stated",
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "content",
+      "kind": "quote",
+      "quote": "$230,000 — $242,500"
+    },
+    "key": "greenhouse:instacart:8281965",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "USD 230,000–242,500",
+    "rule": "PAY-reparse",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+    "type": "pay",
+    "value": {
+      "currency": "USD",
+      "max": 242500.0,
+      "min": 230000.0
+    },
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "kind": "trace_ref",
+      "ref": "diff.json#new/greenhouse:instacart:8372846"
+    },
+    "key": "greenhouse:instacart:8372846",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "in the independent recount",
+    "rule": "NEW-recount",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+    "type": "new",
+    "value": true,
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "location.name",
+      "kind": "quote",
+      "quote": "United States - Remote"
+    },
+    "key": "greenhouse:instacart:8372846",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "'United States - Remote' is in location.name",
+    "rule": "LOC-substring",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+    "type": "location",
+    "value": "United States - Remote",
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "location.name",
+      "kind": "quote",
+      "quote": "Remote"
+    },
+    "key": "greenhouse:instacart:8372846",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "location.name says remote",
+    "rule": "REM-location",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+    "type": "remote",
+    "value": "remote",
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "content",
+      "kind": "absent",
+      "terms": [
+        "sponsor",
+        "visa",
+        "H-1B",
+        "immigration"
+      ]
+    },
+    "key": "greenhouse:instacart:8372846",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "none of ['sponsor', 'visa', 'H-1B', 'immigration'] in content",
+    "rule": "SP-absent",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+    "type": "sponsorship",
+    "value": "not stated",
+    "verdict": "verified",
+    "worker": "W-GH"
+  },
+  {
+    "evidence": {
+      "field": "content",
+      "kind": "quote",
+      "quote": "$265,000 — $279,500"
+    },
+    "key": "greenhouse:instacart:8372846",
+    "observed_at": "2026-11-10T18:08:03+00:00",
+    "reason": "USD 265,000–279,500",
+    "rule": "PAY-reparse",
+    "run_id": "2026-11-29-r0-replay",
+    "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+    "type": "pay",
+    "value": {
+      "currency": "USD",
+      "max": 279500.0,
+      "min": 265000.0
+    },
+    "verdict": "verified",
+    "worker": "W-GH"
+  }
+]

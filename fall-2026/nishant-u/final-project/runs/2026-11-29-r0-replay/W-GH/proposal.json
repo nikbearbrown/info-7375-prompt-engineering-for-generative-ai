@@ -1,0 +1,3959 @@
+{
+  "changes": [
+    {
+      "key": "greenhouse:faire:8396231002",
+      "record": {
+        "facts": [
+          {
+            "claim": "new",
+            "evidence": {
+              "kind": "trace_ref",
+              "ref": "diff.json#new/greenhouse:faire:8396231002"
+            },
+            "kind": "derived",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "in the independent recount",
+            "rule": "NEW-recount",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+            "value": true,
+            "verdict": "verified"
+          },
+          {
+            "claim": "location",
+            "evidence": {
+              "field": "location.name",
+              "kind": "quote",
+              "quote": "New York City, NY; San Francisco, CA"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "'New York City, NY; San Francisco, CA' is in location.name",
+            "rule": "LOC-substring",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+            "value": "New York City, NY; San Francisco, CA",
+            "verdict": "verified"
+          },
+          {
+            "claim": "sponsorship",
+            "evidence": {
+              "field": "content",
+              "kind": "quote",
+              "quote": "alth Stipends to support your professional development, wellness, and work from home needs Employer-sponsored retirement plan, dependent on country of employment Faire was founded in 2017 by a team of early pr"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "'sponsor' here is not about visas (benefit or business sense, e.g. a retirement plan)",
+            "rule": "SP-benefit-sense",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+            "value": "offered",
+            "verdict": "contradicted"
+          },
+          {
+            "claim": "pay",
+            "evidence": {
+              "field": "content",
+              "kind": "quote",
+              "quote": "$197,500 - $271,500"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "USD 197,500–271,500",
+            "rule": "PAY-reparse",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+            "value": {
+              "currency": "USD",
+              "max": 271500.0,
+              "min": 197500.0
+            },
+            "verdict": "verified"
+          }
+        ],
+        "filter_verdict": "accept",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "Strategy & Analytics Senior Lead - Multiple Openings"
+      }
+    },
+    {
+      "key": "greenhouse:faire:8445628002",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "Staff Product Designer "
+      }
+    },
+    {
+      "key": "greenhouse:faire:8445630002",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "Lead Product Designer"
+      }
+    },
+    {
+      "key": "greenhouse:faire:8564077002",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "Senior Engineering Manager - Discovery"
+      }
+    },
+    {
+      "key": "greenhouse:faire:8568728002",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "Head of Finance Systems & Data"
+      }
+    },
+    {
+      "key": "greenhouse:faire:8609131002",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "Staff Product Engineer - Ads Formats"
+      }
+    },
+    {
+      "key": "greenhouse:faire:8610263002",
+      "record": {
+        "facts": [
+          {
+            "claim": "new",
+            "evidence": {
+              "kind": "trace_ref",
+              "ref": "diff.json#new/greenhouse:faire:8610263002"
+            },
+            "kind": "derived",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "in the independent recount",
+            "rule": "NEW-recount",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+            "value": true,
+            "verdict": "verified"
+          },
+          {
+            "claim": "location",
+            "evidence": {
+              "field": "location.name",
+              "kind": "quote",
+              "quote": "New York City, NY; San Francisco, CA"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "'New York City, NY; San Francisco, CA' is in location.name",
+            "rule": "LOC-substring",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+            "value": "New York City, NY; San Francisco, CA",
+            "verdict": "verified"
+          },
+          {
+            "claim": "sponsorship",
+            "evidence": {
+              "field": "content",
+              "kind": "quote",
+              "quote": "alth Stipends to support your professional development, wellness, and work from home needs Employer-sponsored retirement plan, dependent on country of employment Faire was founded in 2017 by a team of early pr"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "'sponsor' here is not about visas (benefit or business sense, e.g. a retirement plan)",
+            "rule": "SP-benefit-sense",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+            "value": "offered",
+            "verdict": "contradicted"
+          },
+          {
+            "claim": "pay",
+            "evidence": {
+              "field": "content",
+              "kind": "quote",
+              "quote": "$211,000 to $290,500"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "USD 211,000–290,500",
+            "rule": "PAY-reparse",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+            "value": {
+              "currency": "USD",
+              "max": 290500.0,
+              "min": 211000.0
+            },
+            "verdict": "verified"
+          }
+        ],
+        "filter_verdict": "accept",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "Senior Applied AI/ML Scientist - Compass "
+      }
+    },
+    {
+      "key": "greenhouse:faire:8610312002",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "Senior Applied AI/ML Scientist - Compass "
+      }
+    },
+    {
+      "key": "greenhouse:faire:8612874002",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "Strategy & Analytics Director"
+      }
+    },
+    {
+      "key": "greenhouse:faire:8618124002",
+      "record": {
+        "facts": [
+          {
+            "claim": "new",
+            "evidence": {
+              "kind": "trace_ref",
+              "ref": "diff.json#new/greenhouse:faire:8618124002"
+            },
+            "kind": "derived",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "in the independent recount",
+            "rule": "NEW-recount",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+            "value": true,
+            "verdict": "verified"
+          },
+          {
+            "claim": "location",
+            "evidence": {
+              "field": "location.name",
+              "kind": "quote",
+              "quote": "New York City, NY; San Francisco, CA"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "'New York City, NY; San Francisco, CA' is in location.name",
+            "rule": "LOC-substring",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+            "value": "New York City, NY; San Francisco, CA",
+            "verdict": "verified"
+          },
+          {
+            "claim": "sponsorship",
+            "evidence": {
+              "field": "content",
+              "kind": "quote",
+              "quote": "alth Stipends to support your professional development, wellness, and work from home needs Employer-sponsored retirement plan, dependent on country of employment Faire was founded in 2017 by a team of early pr"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "'sponsor' here is not about visas (benefit or business sense, e.g. a retirement plan)",
+            "rule": "SP-benefit-sense",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+            "value": "offered",
+            "verdict": "contradicted"
+          },
+          {
+            "claim": "pay",
+            "evidence": {
+              "field": "content",
+              "kind": "quote",
+              "quote": "$211,000 to $290,500"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "USD 211,000–290,500",
+            "rule": "PAY-reparse",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+            "value": {
+              "currency": "USD",
+              "max": 290500.0,
+              "min": 211000.0
+            },
+            "verdict": "verified"
+          }
+        ],
+        "filter_verdict": "accept",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "Senior Applied ML/AI Scientist - Search"
+      }
+    },
+    {
+      "key": "greenhouse:faire:8618151002",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "Senior Applied ML/AI Scientist - Search"
+      }
+    },
+    {
+      "key": "greenhouse:faire:8623235002",
+      "record": {
+        "facts": [
+          {
+            "claim": "new",
+            "evidence": {
+              "kind": "trace_ref",
+              "ref": "diff.json#new/greenhouse:faire:8623235002"
+            },
+            "kind": "derived",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "in the independent recount",
+            "rule": "NEW-recount",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+            "value": true,
+            "verdict": "verified"
+          },
+          {
+            "claim": "location",
+            "evidence": {
+              "field": "location.name",
+              "kind": "quote",
+              "quote": "New York City, NY; San Francisco, CA"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "'New York City, NY; San Francisco, CA' is in location.name",
+            "rule": "LOC-substring",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+            "value": "New York City, NY; San Francisco, CA",
+            "verdict": "verified"
+          },
+          {
+            "claim": "sponsorship",
+            "evidence": {
+              "field": "content",
+              "kind": "quote",
+              "quote": "alth Stipends to support your professional development, wellness, and work from home needs Employer-sponsored retirement plan, dependent on country of employment Faire was founded in 2017 by a team of early pr"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "'sponsor' here is not about visas (benefit or business sense, e.g. a retirement plan)",
+            "rule": "SP-benefit-sense",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+            "value": "offered",
+            "verdict": "contradicted"
+          },
+          {
+            "claim": "pay",
+            "evidence": {
+              "field": "content",
+              "kind": "absent",
+              "terms": [
+                "$"
+              ]
+            },
+            "kind": "derived",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "terms found: ['$']",
+            "rule": "PAY-absent",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+            "value": "not stated",
+            "verdict": "contradicted"
+          }
+        ],
+        "filter_verdict": "accept",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "Strategy & Analytics Lead - Multiple Openings"
+      }
+    },
+    {
+      "key": "greenhouse:faire:8631486002",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "Principal Product Manager, Financial Products"
+      }
+    },
+    {
+      "key": "greenhouse:faire:8660923002",
+      "record": {
+        "facts": [
+          {
+            "claim": "new",
+            "evidence": {
+              "kind": "trace_ref",
+              "ref": "diff.json#new/greenhouse:faire:8660923002"
+            },
+            "kind": "derived",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "in the independent recount",
+            "rule": "NEW-recount",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+            "value": true,
+            "verdict": "verified"
+          },
+          {
+            "claim": "location",
+            "evidence": {
+              "field": "location.name",
+              "kind": "quote",
+              "quote": "New York City, NY; San Francisco, CA"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "'New York City, NY; San Francisco, CA' is in location.name",
+            "rule": "LOC-substring",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+            "value": "New York City, NY; San Francisco, CA",
+            "verdict": "verified"
+          },
+          {
+            "claim": "sponsorship",
+            "evidence": {
+              "field": "content",
+              "kind": "quote",
+              "quote": "alth Stipends to support your professional development, wellness, and work from home needs Employer-sponsored retirement plan, dependent on country of employment Faire was founded in 2017 by a team of early pr"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "'sponsor' here is not about visas (benefit or business sense, e.g. a retirement plan)",
+            "rule": "SP-benefit-sense",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+            "value": "offered",
+            "verdict": "contradicted"
+          },
+          {
+            "claim": "pay",
+            "evidence": {
+              "field": "content",
+              "kind": "quote",
+              "quote": "$211,000 to $290,500"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "USD 211,000–290,500",
+            "rule": "PAY-reparse",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+            "value": {
+              "currency": "USD",
+              "max": 290500.0,
+              "min": 211000.0
+            },
+            "verdict": "verified"
+          }
+        ],
+        "filter_verdict": "accept",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "Senior Applied ML/AI Scientist - Search"
+      }
+    },
+    {
+      "key": "greenhouse:faire:8691384002",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "Staff Engineer - Experimentation Platform"
+      }
+    },
+    {
+      "key": "greenhouse:faire:8691459002",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "Staff Engineer - Experimentation Platform"
+      }
+    },
+    {
+      "key": "greenhouse:faire:8708177002",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "International Strategy and Operations Lead"
+      }
+    },
+    {
+      "key": "greenhouse:faire:8747498002",
+      "record": {
+        "facts": [
+          {
+            "claim": "new",
+            "evidence": {
+              "kind": "trace_ref",
+              "ref": "diff.json#new/greenhouse:faire:8747498002"
+            },
+            "kind": "derived",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "in the independent recount",
+            "rule": "NEW-recount",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+            "value": true,
+            "verdict": "verified"
+          },
+          {
+            "claim": "location",
+            "evidence": {
+              "field": "location.name",
+              "kind": "quote",
+              "quote": "San Francisco, CA"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "'San Francisco, CA' is in location.name",
+            "rule": "LOC-substring",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+            "value": "San Francisco, CA",
+            "verdict": "verified"
+          },
+          {
+            "claim": "sponsorship",
+            "evidence": {
+              "field": "content",
+              "kind": "quote",
+              "quote": "alth Stipends to support your professional development, wellness, and work from home needs Employer-sponsored retirement plan, dependent on country of employment Faire was founded in 2017 by a team of early pr"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "'sponsor' here is not about visas (benefit or business sense, e.g. a retirement plan)",
+            "rule": "SP-benefit-sense",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+            "value": "offered",
+            "verdict": "contradicted"
+          },
+          {
+            "claim": "pay",
+            "evidence": {
+              "field": "content",
+              "kind": "quote",
+              "quote": "$246,500 to $339,000"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "USD 246,500–339,000",
+            "rule": "PAY-reparse",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+            "value": {
+              "currency": "USD",
+              "max": 339000.0,
+              "min": 246500.0
+            },
+            "verdict": "verified"
+          }
+        ],
+        "filter_verdict": "accept",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "Staff Applied AI/ML Scientist"
+      }
+    },
+    {
+      "key": "greenhouse:faire:8754821002",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "Global Safety & Security Leader"
+      }
+    },
+    {
+      "key": "greenhouse:faire:8786049002",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "Strategy & Operations Senior Lead, Brand Growth"
+      }
+    },
+    {
+      "key": "greenhouse:faire:8801507002",
+      "record": {
+        "facts": [
+          {
+            "claim": "new",
+            "evidence": {
+              "kind": "trace_ref",
+              "ref": "diff.json#new/greenhouse:faire:8801507002"
+            },
+            "kind": "derived",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "in the independent recount",
+            "rule": "NEW-recount",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+            "value": true,
+            "verdict": "verified"
+          },
+          {
+            "claim": "location",
+            "evidence": {
+              "field": "location.name",
+              "kind": "quote",
+              "quote": "San Francisco, CA"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "'San Francisco, CA' is in location.name",
+            "rule": "LOC-substring",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+            "value": "San Francisco, CA",
+            "verdict": "verified"
+          },
+          {
+            "claim": "sponsorship",
+            "evidence": {
+              "field": "content",
+              "kind": "quote",
+              "quote": "alth Stipends to support your professional development, wellness, and work from home needs Employer-sponsored retirement plan, dependent on country of employment Faire was founded in 2017 by a team of early pr"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "'sponsor' here is not about visas (benefit or business sense, e.g. a retirement plan)",
+            "rule": "SP-benefit-sense",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+            "value": "offered",
+            "verdict": "contradicted"
+          },
+          {
+            "claim": "pay",
+            "evidence": {
+              "field": "content",
+              "kind": "quote",
+              "quote": "$211,000 to $290,500"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "USD 211,000–290,500",
+            "rule": "PAY-reparse",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+            "value": {
+              "currency": "USD",
+              "max": 290500.0,
+              "min": 211000.0
+            },
+            "verdict": "verified"
+          }
+        ],
+        "filter_verdict": "accept",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "Senior Applied AI/ML Scientist - Brand Growth"
+      }
+    },
+    {
+      "key": "greenhouse:faire:8801834002",
+      "record": {
+        "facts": [
+          {
+            "claim": "new",
+            "evidence": {
+              "kind": "trace_ref",
+              "ref": "diff.json#new/greenhouse:faire:8801834002"
+            },
+            "kind": "derived",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "in the independent recount",
+            "rule": "NEW-recount",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+            "value": true,
+            "verdict": "verified"
+          },
+          {
+            "claim": "location",
+            "evidence": {
+              "field": "location.name",
+              "kind": "quote",
+              "quote": "New York City, NY; San Francisco, CA"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "'New York City, NY; San Francisco, CA' is in location.name",
+            "rule": "LOC-substring",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+            "value": "New York City, NY; San Francisco, CA",
+            "verdict": "verified"
+          },
+          {
+            "claim": "sponsorship",
+            "evidence": {
+              "field": "content",
+              "kind": "quote",
+              "quote": "alth Stipends to support your professional development, wellness, and work from home needs Employer-sponsored retirement plan, dependent on country of employment Faire was founded in 2017 by a team of early pr"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "'sponsor' here is not about visas (benefit or business sense, e.g. a retirement plan)",
+            "rule": "SP-benefit-sense",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+            "value": "offered",
+            "verdict": "contradicted"
+          },
+          {
+            "claim": "pay",
+            "evidence": {
+              "field": "content",
+              "kind": "quote",
+              "quote": "$ 246,500 to $ 339,000"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "USD 246,500–339,000",
+            "rule": "PAY-reparse",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+            "value": {
+              "currency": "USD",
+              "max": 339000.0,
+              "min": 246500.0
+            },
+            "verdict": "verified"
+          }
+        ],
+        "filter_verdict": "accept",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "Staff Applied Scientist, LTV Modeling"
+      }
+    },
+    {
+      "key": "greenhouse:faire:8804205002",
+      "record": {
+        "facts": [
+          {
+            "claim": "new",
+            "evidence": {
+              "kind": "trace_ref",
+              "ref": "diff.json#new/greenhouse:faire:8804205002"
+            },
+            "kind": "derived",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "in the independent recount",
+            "rule": "NEW-recount",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+            "value": true,
+            "verdict": "verified"
+          },
+          {
+            "claim": "location",
+            "evidence": {
+              "field": "location.name",
+              "kind": "quote",
+              "quote": "San Francisco, CA"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "'San Francisco, CA' is in location.name",
+            "rule": "LOC-substring",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+            "value": "San Francisco, CA",
+            "verdict": "verified"
+          },
+          {
+            "claim": "sponsorship",
+            "evidence": {
+              "field": "content",
+              "kind": "quote",
+              "quote": "alth Stipends to support your professional development, wellness, and work from home needs Employer-sponsored retirement plan, dependent on country of employment Faire was founded in 2017 by a team of early pr"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "'sponsor' here is not about visas (benefit or business sense, e.g. a retirement plan)",
+            "rule": "SP-benefit-sense",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+            "value": "offered",
+            "verdict": "contradicted"
+          },
+          {
+            "claim": "pay",
+            "evidence": {
+              "field": "content",
+              "kind": "quote",
+              "quote": "$ 196,000 to $ 269,500"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "USD 196,000–269,500",
+            "rule": "PAY-reparse",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+            "value": {
+              "currency": "USD",
+              "max": 269500.0,
+              "min": 196000.0
+            },
+            "verdict": "verified"
+          }
+        ],
+        "filter_verdict": "accept",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "Senior Product Analytics Engineer - Ads"
+      }
+    },
+    {
+      "key": "greenhouse:faire:8806617002",
+      "record": {
+        "facts": [
+          {
+            "claim": "new",
+            "evidence": {
+              "kind": "trace_ref",
+              "ref": "diff.json#new/greenhouse:faire:8806617002"
+            },
+            "kind": "derived",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "in the independent recount",
+            "rule": "NEW-recount",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+            "value": true,
+            "verdict": "verified"
+          },
+          {
+            "claim": "location",
+            "evidence": {
+              "field": "location.name",
+              "kind": "quote",
+              "quote": "New York City, NY; San Francisco, CA"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "'New York City, NY; San Francisco, CA' is in location.name",
+            "rule": "LOC-substring",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+            "value": "New York City, NY; San Francisco, CA",
+            "verdict": "verified"
+          },
+          {
+            "claim": "sponsorship",
+            "evidence": {
+              "field": "content",
+              "kind": "quote",
+              "quote": "alth Stipends to support your professional development, wellness, and work from home needs Employer-sponsored retirement plan, dependent on country of employment Faire was founded in 2017 by a team of early pr"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "'sponsor' here is not about visas (benefit or business sense, e.g. a retirement plan)",
+            "rule": "SP-benefit-sense",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+            "value": "offered",
+            "verdict": "contradicted"
+          },
+          {
+            "claim": "pay",
+            "evidence": {
+              "field": "content",
+              "kind": "quote",
+              "quote": "$246,500 to $339,000"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "USD 246,500–339,000",
+            "rule": "PAY-reparse",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+            "value": {
+              "currency": "USD",
+              "max": 339000.0,
+              "min": 246500.0
+            },
+            "verdict": "verified"
+          }
+        ],
+        "filter_verdict": "accept",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "Staff Data Infrastructure Engineer"
+      }
+    },
+    {
+      "key": "greenhouse:faire:8818059002",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "Senior Counsel, Regulatory & Product"
+      }
+    },
+    {
+      "key": "greenhouse:faire:8818108002",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "Growth Platform, Marketing Engineer"
+      }
+    },
+    {
+      "key": "greenhouse:faire:8820806002",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "Senior Product Marketing Manager"
+      }
+    },
+    {
+      "key": "greenhouse:faire:8820890002",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "Brand Operations, Process Area Supervisor"
+      }
+    },
+    {
+      "key": "greenhouse:faire:8821004002",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "Senior Product Marketing Manager"
+      }
+    },
+    {
+      "key": "greenhouse:faire:8821336002",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "Growth Platform, Marketing Engineer"
+      }
+    },
+    {
+      "key": "greenhouse:faire:8828560002",
+      "record": {
+        "facts": [
+          {
+            "claim": "new",
+            "evidence": {
+              "kind": "trace_ref",
+              "ref": "diff.json#new/greenhouse:faire:8828560002"
+            },
+            "kind": "derived",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "in the independent recount",
+            "rule": "NEW-recount",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+            "value": true,
+            "verdict": "verified"
+          },
+          {
+            "claim": "location",
+            "evidence": {
+              "field": "location.name",
+              "kind": "quote",
+              "quote": "New York City, NY; San Francisco, CA"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "'New York City, NY; San Francisco, CA' is in location.name",
+            "rule": "LOC-substring",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+            "value": "New York City, NY; San Francisco, CA",
+            "verdict": "verified"
+          },
+          {
+            "claim": "sponsorship",
+            "evidence": {
+              "field": "content",
+              "kind": "quote",
+              "quote": "alth Stipends to support your professional development, wellness, and work from home needs Employer-sponsored retirement plan, dependent on country of employment Faire was founded in 2017 by a team of early pr"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "'sponsor' here is not about visas (benefit or business sense, e.g. a retirement plan)",
+            "rule": "SP-benefit-sense",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+            "value": "offered",
+            "verdict": "contradicted"
+          },
+          {
+            "claim": "pay",
+            "evidence": {
+              "field": "content",
+              "kind": "quote",
+              "quote": "$ 174,500 to $ 240,000"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "USD 174,500–240,000",
+            "rule": "PAY-reparse",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+            "value": {
+              "currency": "USD",
+              "max": 240000.0,
+              "min": 174500.0
+            },
+            "verdict": "verified"
+          }
+        ],
+        "filter_verdict": "accept",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "Senior Finance Analytics Engineer"
+      }
+    },
+    {
+      "key": "greenhouse:faire:8829614002",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "Staff Product Manager, Search Ranking"
+      }
+    },
+    {
+      "key": "greenhouse:faire:8831748002",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "Product Engineer - Ads"
+      }
+    },
+    {
+      "key": "greenhouse:faire:8831888002",
+      "record": {
+        "facts": [
+          {
+            "claim": "new",
+            "evidence": {
+              "kind": "trace_ref",
+              "ref": "diff.json#new/greenhouse:faire:8831888002"
+            },
+            "kind": "derived",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "in the independent recount",
+            "rule": "NEW-recount",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+            "value": true,
+            "verdict": "verified"
+          },
+          {
+            "claim": "location",
+            "evidence": {
+              "field": "location.name",
+              "kind": "quote",
+              "quote": "San Francisco, CA"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "'San Francisco, CA' is in location.name",
+            "rule": "LOC-substring",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+            "value": "San Francisco, CA",
+            "verdict": "verified"
+          },
+          {
+            "claim": "sponsorship",
+            "evidence": {
+              "field": "content",
+              "kind": "quote",
+              "quote": "alth Stipends to support your professional development, wellness, and work from home needs Employer-sponsored retirement plan, dependent on country of employment Faire was founded in 2017 by a team of early pr"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "'sponsor' here is not about visas (benefit or business sense, e.g. a retirement plan)",
+            "rule": "SP-benefit-sense",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+            "value": "offered",
+            "verdict": "contradicted"
+          },
+          {
+            "claim": "pay",
+            "evidence": {
+              "field": "content",
+              "kind": "quote",
+              "quote": "$211,000 to $290,500"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "USD 211,000–290,500",
+            "rule": "PAY-reparse",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+            "value": {
+              "currency": "USD",
+              "max": 290500.0,
+              "min": 211000.0
+            },
+            "verdict": "verified"
+          }
+        ],
+        "filter_verdict": "accept",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "Senior Applied AI/ML Scientist - Listing Quality"
+      }
+    },
+    {
+      "key": "greenhouse:faire:8832899002",
+      "record": {
+        "facts": [
+          {
+            "claim": "new",
+            "evidence": {
+              "kind": "trace_ref",
+              "ref": "diff.json#new/greenhouse:faire:8832899002"
+            },
+            "kind": "derived",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "in the independent recount",
+            "rule": "NEW-recount",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+            "value": true,
+            "verdict": "verified"
+          },
+          {
+            "claim": "location",
+            "evidence": {
+              "field": "location.name",
+              "kind": "quote",
+              "quote": "San Francisco, CA"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "'San Francisco, CA' is in location.name",
+            "rule": "LOC-substring",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+            "value": "San Francisco, CA",
+            "verdict": "verified"
+          },
+          {
+            "claim": "sponsorship",
+            "evidence": {
+              "field": "content",
+              "kind": "quote",
+              "quote": "alth Stipends to support your professional development, wellness, and work from home needs Employer-sponsored retirement plan, dependent on country of employment Faire was founded in 2017 by a team of early pr"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "'sponsor' here is not about visas (benefit or business sense, e.g. a retirement plan)",
+            "rule": "SP-benefit-sense",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+            "value": "offered",
+            "verdict": "contradicted"
+          },
+          {
+            "claim": "pay",
+            "evidence": {
+              "field": "content",
+              "kind": "quote",
+              "quote": "$211,000 to $290,500"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "USD 211,000–290,500",
+            "rule": "PAY-reparse",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+            "value": {
+              "currency": "USD",
+              "max": 290500.0,
+              "min": 211000.0
+            },
+            "verdict": "verified"
+          }
+        ],
+        "filter_verdict": "accept",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "Senior Applied AI/ML Scientist - Retailer Growth"
+      }
+    },
+    {
+      "key": "greenhouse:faire:8833031002",
+      "record": {
+        "facts": [
+          {
+            "claim": "new",
+            "evidence": {
+              "kind": "trace_ref",
+              "ref": "diff.json#new/greenhouse:faire:8833031002"
+            },
+            "kind": "derived",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "in the independent recount",
+            "rule": "NEW-recount",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+            "value": true,
+            "verdict": "verified"
+          },
+          {
+            "claim": "location",
+            "evidence": {
+              "field": "location.name",
+              "kind": "quote",
+              "quote": "San Francisco, CA"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "'San Francisco, CA' is in location.name",
+            "rule": "LOC-substring",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+            "value": "San Francisco, CA",
+            "verdict": "verified"
+          },
+          {
+            "claim": "sponsorship",
+            "evidence": {
+              "field": "content",
+              "kind": "quote",
+              "quote": "alth Stipends to support your professional development, wellness, and work from home needs Employer-sponsored retirement plan, dependent on country of employment Faire was founded in 2017 by a team of early pr"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "'sponsor' here is not about visas (benefit or business sense, e.g. a retirement plan)",
+            "rule": "SP-benefit-sense",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+            "value": "offered",
+            "verdict": "contradicted"
+          },
+          {
+            "claim": "pay",
+            "evidence": {
+              "field": "content",
+              "kind": "quote",
+              "quote": "$ 196,000 to $ 269,500"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "USD 196,000–269,500",
+            "rule": "PAY-reparse",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+            "value": {
+              "currency": "USD",
+              "max": 269500.0,
+              "min": 196000.0
+            },
+            "verdict": "verified"
+          }
+        ],
+        "filter_verdict": "accept",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "Senior Analytics Engineer - Retailer Growth"
+      }
+    },
+    {
+      "key": "greenhouse:faire:8836851002",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "Director, Global Equity"
+      }
+    },
+    {
+      "key": "greenhouse:faire:8843624002",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "Strategy & Analytics Senior Director, Discovery"
+      }
+    },
+    {
+      "key": "greenhouse:faire:8845103002",
+      "record": {
+        "facts": [
+          {
+            "claim": "new",
+            "evidence": {
+              "kind": "trace_ref",
+              "ref": "diff.json#new/greenhouse:faire:8845103002"
+            },
+            "kind": "derived",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "in the independent recount",
+            "rule": "NEW-recount",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+            "value": true,
+            "verdict": "verified"
+          },
+          {
+            "claim": "location",
+            "evidence": {
+              "field": "location.name",
+              "kind": "quote",
+              "quote": "San Francisco, CA"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "'San Francisco, CA' is in location.name",
+            "rule": "LOC-substring",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+            "value": "San Francisco, CA",
+            "verdict": "verified"
+          },
+          {
+            "claim": "sponsorship",
+            "evidence": {
+              "field": "content",
+              "kind": "quote",
+              "quote": "alth Stipends to support your professional development, wellness, and work from home needs Employer-sponsored retirement plan, dependent on country of employment Faire was founded in 2017 by a team of early pr"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "'sponsor' here is not about visas (benefit or business sense, e.g. a retirement plan)",
+            "rule": "SP-benefit-sense",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+            "value": "offered",
+            "verdict": "contradicted"
+          },
+          {
+            "claim": "pay",
+            "evidence": {
+              "field": "content",
+              "kind": "quote",
+              "quote": "$211,000 to $290,500"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "USD 211,000–290,500",
+            "rule": "PAY-reparse",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+            "value": {
+              "currency": "USD",
+              "max": 290500.0,
+              "min": 211000.0
+            },
+            "verdict": "verified"
+          }
+        ],
+        "filter_verdict": "accept",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "Senior Applied AI/ML Scientist - Marketplace Quality"
+      }
+    },
+    {
+      "key": "greenhouse:faire:8856357002",
+      "record": {
+        "facts": [
+          {
+            "claim": "new",
+            "evidence": {
+              "kind": "trace_ref",
+              "ref": "diff.json#new/greenhouse:faire:8856357002"
+            },
+            "kind": "derived",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "in the independent recount",
+            "rule": "NEW-recount",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+            "value": true,
+            "verdict": "verified"
+          },
+          {
+            "claim": "location",
+            "evidence": {
+              "field": "location.name",
+              "kind": "quote",
+              "quote": "San Francisco, CA"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "'San Francisco, CA' is in location.name",
+            "rule": "LOC-substring",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+            "value": "San Francisco, CA",
+            "verdict": "verified"
+          },
+          {
+            "claim": "sponsorship",
+            "evidence": {
+              "field": "content",
+              "kind": "quote",
+              "quote": "alth Stipends to support your professional development, wellness, and work from home needs Employer-sponsored retirement plan, dependent on country of employment Faire was founded in 2017 by a team of early pr"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "'sponsor' here is not about visas (benefit or business sense, e.g. a retirement plan)",
+            "rule": "SP-benefit-sense",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+            "value": "offered",
+            "verdict": "contradicted"
+          },
+          {
+            "claim": "pay",
+            "evidence": {
+              "field": "content",
+              "kind": "quote",
+              "quote": "$211,000 to $290,500"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "USD 211,000–290,500",
+            "rule": "PAY-reparse",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+            "value": {
+              "currency": "USD",
+              "max": 290500.0,
+              "min": 211000.0
+            },
+            "verdict": "verified"
+          }
+        ],
+        "filter_verdict": "accept",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "Senior Applied AI/ML Scientist - Search Ranking"
+      }
+    },
+    {
+      "key": "greenhouse:faire:8857042002",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "Staff Security Engineer - Bot & Traffic Defence"
+      }
+    },
+    {
+      "key": "greenhouse:faire:8860409002",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "Staff Data Infrastructure Engineer"
+      }
+    },
+    {
+      "key": "greenhouse:faire:8864986002",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "Senior Brand Success Manager - Bilingual (Korean/English)"
+      }
+    },
+    {
+      "key": "greenhouse:faire:8868316002",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "Staff Security Engineer - Bot & Traffic Defence"
+      }
+    },
+    {
+      "key": "greenhouse:faire:8870975002",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "Applied AI/ML Scientist, Intern - Winter 2027"
+      }
+    },
+    {
+      "key": "greenhouse:faire:8872705002",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "Head of Procurement"
+      }
+    },
+    {
+      "key": "greenhouse:faire:8872721002",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "Head of Paid Marketing"
+      }
+    },
+    {
+      "key": "greenhouse:faire:8872787002",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "Solutions Engineer"
+      }
+    },
+    {
+      "key": "greenhouse:faire:8876236002",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "Account Executive"
+      }
+    },
+    {
+      "key": "greenhouse:faire:8877587002",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "Customer Experience Associate (3 Month Fixed-Term Contract)"
+      }
+    },
+    {
+      "key": "greenhouse:faire:8880835002",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "Strategy & Operations Senior Associate"
+      }
+    },
+    {
+      "key": "greenhouse:faire:8881701002",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "Head of Paid Marketing"
+      }
+    },
+    {
+      "key": "greenhouse:faire:8889414002",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "Senior HRBP & Strategic Projects Lead"
+      }
+    },
+    {
+      "key": "greenhouse:faire:8899843002",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "Senior Software Engineer - Product Security"
+      }
+    },
+    {
+      "key": "greenhouse:faire:8899853002",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "AV Engineer"
+      }
+    },
+    {
+      "key": "greenhouse:faire:8906280002",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "Brand Success Manager"
+      }
+    },
+    {
+      "key": "greenhouse:faire:8911749002",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "Staff Product Manager, Incentives"
+      }
+    },
+    {
+      "key": "greenhouse:faire:8912097002",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "Europe Strategy & Operations Director"
+      }
+    },
+    {
+      "key": "greenhouse:faire:8912832002",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "Head of Workplace"
+      }
+    },
+    {
+      "key": "greenhouse:faire:8917120002",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "Senior Engineering Manager - Analytics Platform"
+      }
+    },
+    {
+      "key": "greenhouse:faire:8922579002",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "Product Marketing Lead (Contract)"
+      }
+    },
+    {
+      "key": "greenhouse:faire:8923085002",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "Strategy & Operations Senior Lead"
+      }
+    },
+    {
+      "key": "greenhouse:faire:8927666002",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "Senior Product Engineer - Listing Quality"
+      }
+    },
+    {
+      "key": "greenhouse:faire:8929343002",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "International Growth Marketing Manager"
+      }
+    },
+    {
+      "key": "greenhouse:faire:8933930002",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "SEO/AEO Content Strategist"
+      }
+    },
+    {
+      "key": "greenhouse:faire:8934059002",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "Staff Product Manager, Brand Success"
+      }
+    },
+    {
+      "key": "greenhouse:faire:8934080002",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "Staff Product Manager, Retailer & App Experience "
+      }
+    },
+    {
+      "key": "greenhouse:faire:8935839002",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+        "status": "live",
+        "title": "Warehouse GM"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:6819435",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Retail Partner Manager"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:6819437",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Retail Partner Manager"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:7144697",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Activation Sales Development Representative II"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:7558978",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Sales Associate - New York"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:7560993",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Sales Associate - San Francisco/Los Angeles"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:7572155",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Sales Associate"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:7712406",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Retention Sales Development Representative II"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:7778693",
+      "record": {
+        "facts": [
+          {
+            "claim": "new",
+            "evidence": {
+              "kind": "trace_ref",
+              "ref": "diff.json#new/greenhouse:instacart:7778693"
+            },
+            "kind": "derived",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "in the independent recount",
+            "rule": "NEW-recount",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+            "value": true,
+            "verdict": "verified"
+          },
+          {
+            "claim": "location",
+            "evidence": {
+              "field": "location.name",
+              "kind": "quote",
+              "quote": "United States - Remote"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "'United States - Remote' is in location.name",
+            "rule": "LOC-substring",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+            "value": "United States - Remote",
+            "verdict": "verified"
+          },
+          {
+            "claim": "remote",
+            "evidence": {
+              "field": "location.name",
+              "kind": "quote",
+              "quote": "Remote"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "location.name says remote",
+            "rule": "REM-location",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+            "value": "remote",
+            "verdict": "verified"
+          },
+          {
+            "claim": "sponsorship",
+            "evidence": {
+              "field": "content",
+              "kind": "absent",
+              "terms": [
+                "sponsor",
+                "visa",
+                "H-1B",
+                "immigration"
+              ]
+            },
+            "kind": "derived",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "none of ['sponsor', 'visa', 'H-1B', 'immigration'] in content",
+            "rule": "SP-absent",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+            "value": "not stated",
+            "verdict": "verified"
+          },
+          {
+            "claim": "pay",
+            "evidence": {
+              "field": "content",
+              "kind": "quote",
+              "quote": "$265,000 — $279,500"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "USD 265,000–279,500",
+            "rule": "PAY-reparse",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+            "value": {
+              "currency": "USD",
+              "max": 279500.0,
+              "min": 265000.0
+            },
+            "verdict": "verified"
+          }
+        ],
+        "filter_verdict": "accept",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Staff Software Engineer,  Data Governance & Foundations"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:7793089",
+      "record": {
+        "facts": [
+          {
+            "claim": "new",
+            "evidence": {
+              "kind": "trace_ref",
+              "ref": "diff.json#new/greenhouse:instacart:7793089"
+            },
+            "kind": "derived",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "in the independent recount",
+            "rule": "NEW-recount",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+            "value": true,
+            "verdict": "verified"
+          },
+          {
+            "claim": "location",
+            "evidence": {
+              "field": "location.name",
+              "kind": "quote",
+              "quote": "United States - Remote"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "'United States - Remote' is in location.name",
+            "rule": "LOC-substring",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+            "value": "United States - Remote",
+            "verdict": "verified"
+          },
+          {
+            "claim": "remote",
+            "evidence": {
+              "field": "location.name",
+              "kind": "quote",
+              "quote": "Remote"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "location.name says remote",
+            "rule": "REM-location",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+            "value": "remote",
+            "verdict": "verified"
+          },
+          {
+            "claim": "sponsorship",
+            "evidence": {
+              "field": "content",
+              "kind": "absent",
+              "terms": [
+                "sponsor",
+                "visa",
+                "H-1B",
+                "immigration"
+              ]
+            },
+            "kind": "derived",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "none of ['sponsor', 'visa', 'H-1B', 'immigration'] in content",
+            "rule": "SP-absent",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+            "value": "not stated",
+            "verdict": "verified"
+          },
+          {
+            "claim": "pay",
+            "evidence": {
+              "field": "content",
+              "kind": "quote",
+              "quote": "$207,000 — $218,500"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "USD 207,000–218,500",
+            "rule": "PAY-reparse",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+            "value": {
+              "currency": "USD",
+              "max": 218500.0,
+              "min": 207000.0
+            },
+            "verdict": "verified"
+          }
+        ],
+        "filter_verdict": "accept",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Senior Machine Learning Engineer, Operations Research"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:7793391",
+      "record": {
+        "facts": [
+          {
+            "claim": "new",
+            "evidence": {
+              "kind": "trace_ref",
+              "ref": "diff.json#new/greenhouse:instacart:7793391"
+            },
+            "kind": "derived",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "in the independent recount",
+            "rule": "NEW-recount",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+            "value": true,
+            "verdict": "verified"
+          },
+          {
+            "claim": "location",
+            "evidence": {
+              "field": "location.name",
+              "kind": "quote",
+              "quote": "United States - Remote"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "'United States - Remote' is in location.name",
+            "rule": "LOC-substring",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+            "value": "United States - Remote",
+            "verdict": "verified"
+          },
+          {
+            "claim": "remote",
+            "evidence": {
+              "field": "location.name",
+              "kind": "quote",
+              "quote": "Remote"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "location.name says remote",
+            "rule": "REM-location",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+            "value": "remote",
+            "verdict": "verified"
+          },
+          {
+            "claim": "sponsorship",
+            "evidence": {
+              "field": "content",
+              "kind": "absent",
+              "terms": [
+                "sponsor",
+                "visa",
+                "H-1B",
+                "immigration"
+              ]
+            },
+            "kind": "derived",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "none of ['sponsor', 'visa', 'H-1B', 'immigration'] in content",
+            "rule": "SP-absent",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+            "value": "not stated",
+            "verdict": "verified"
+          },
+          {
+            "claim": "pay",
+            "evidence": {
+              "field": "content",
+              "kind": "quote",
+              "quote": "$240,000 — $253,500"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "USD 240,000–253,500",
+            "rule": "PAY-reparse",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+            "value": {
+              "currency": "USD",
+              "max": 253500.0,
+              "min": 240000.0
+            },
+            "verdict": "verified"
+          }
+        ],
+        "filter_verdict": "accept",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Senior Applied Scientist II, Ads Optimization"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:7871823",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Director of Customer Success"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:7871825",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Director of Customer Success"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:7951938",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Senior Software Engineer II, Ads Data Solutions Engineering"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:7991564",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Sales Development Representative II, Emerging - Instacart Business"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:7991566",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Sales Development Representative II, Emerging - Instacart Business"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8080512",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Detection Engineer II"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8080532",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Detection Engineer II"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8084089",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Staff Experience Designer"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8084090",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Staff Experience Designer"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8084349",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Senior Engineering Manager, Core Picking"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8084350",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Senior Engineering Manager, Core Picking"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8112136",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Chief of Staff, Online Grocery"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8112138",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Chief of Staff, Online Grocery"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8115834",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Insights Lead, Instacart Business"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8115836",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Insights Lead, Instacart Business"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8120469",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Senior Product Manager, Advertiser Experience"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8120471",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Senior Product Manager, Advertiser Experience"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8120705",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Director IT, Internal Audit"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8141533",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Senior Software Engineer II, Marketing Enablement & Technology"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8141535",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Senior Software Engineer II, Marketing Enablement & Technology"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8155140",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Principal Computer Vision Engineer"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8157774",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Bilingual Customer Experience Specialist (Spanish)"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8191763",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Senior Product Designer II - Growth Systems & AI Workflows"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8191765",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Senior Product Designer II - Growth Systems & AI Workflows"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8197990",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Senior SOX Manager - Business Processes"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8198282",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Director of Product, Logistics"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8198284",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Director of Product, Logistics"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8214732",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "HR Business Partner"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8232310",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Billing Operations Lead"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8232312",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Billing Operations Lead"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8233716",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Software Engineer II, Advertiser Optimization"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8234282",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Senior Software Engineer II - Ads Quality "
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8234552",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Senior Marketing Manager II, Canada"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8234578",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Legislative Counsel"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8234595",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Privacy Counsel"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8237126",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Senior Manager, Marketing Decision Science"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8237127",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Senior Manager, Marketing Decision Science"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8237393",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Sr Software Engineer II - Ads Manager (Front End)"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8240305",
+      "record": {
+        "facts": [
+          {
+            "claim": "new",
+            "evidence": {
+              "kind": "trace_ref",
+              "ref": "diff.json#new/greenhouse:instacart:8240305"
+            },
+            "kind": "derived",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "in the independent recount",
+            "rule": "NEW-recount",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+            "value": true,
+            "verdict": "verified"
+          },
+          {
+            "claim": "location",
+            "evidence": {
+              "field": "location.name",
+              "kind": "quote",
+              "quote": "United States - Remote"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "'United States - Remote' is in location.name",
+            "rule": "LOC-substring",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+            "value": "United States - Remote",
+            "verdict": "verified"
+          },
+          {
+            "claim": "remote",
+            "evidence": {
+              "field": "location.name",
+              "kind": "quote",
+              "quote": "Remote"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "location.name says remote",
+            "rule": "REM-location",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+            "value": "remote",
+            "verdict": "verified"
+          },
+          {
+            "claim": "sponsorship",
+            "evidence": {
+              "field": "content",
+              "kind": "absent",
+              "terms": [
+                "sponsor",
+                "visa",
+                "H-1B",
+                "immigration"
+              ]
+            },
+            "kind": "derived",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "none of ['sponsor', 'visa', 'H-1B', 'immigration'] in content",
+            "rule": "SP-absent",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+            "value": "not stated",
+            "verdict": "verified"
+          },
+          {
+            "claim": "pay",
+            "evidence": {
+              "field": "content",
+              "kind": "quote",
+              "quote": "$207,000 — $218,500"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "USD 207,000–218,500",
+            "rule": "PAY-reparse",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+            "value": {
+              "currency": "USD",
+              "max": 218500.0,
+              "min": 207000.0
+            },
+            "verdict": "verified"
+          }
+        ],
+        "filter_verdict": "accept",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Senior Machine Learning Engineer, Fulfillment"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8240307",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Senior Machine Learning Engineer, Fulfillment"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8240350",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Senior Software Engineer, Enterprise AI"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8240352",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Senior Software Engineer, Enterprise AI"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8240723",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Data Operations Manager"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8244707",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Government Affairs Manager II, Midwest and Central Region"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8246054",
+      "record": {
+        "facts": [
+          {
+            "claim": "new",
+            "evidence": {
+              "kind": "trace_ref",
+              "ref": "diff.json#new/greenhouse:instacart:8246054"
+            },
+            "kind": "derived",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "in the independent recount",
+            "rule": "NEW-recount",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+            "value": true,
+            "verdict": "verified"
+          },
+          {
+            "claim": "location",
+            "evidence": {
+              "field": "location.name",
+              "kind": "quote",
+              "quote": "United States - Remote"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "'United States - Remote' is in location.name",
+            "rule": "LOC-substring",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+            "value": "United States - Remote",
+            "verdict": "verified"
+          },
+          {
+            "claim": "remote",
+            "evidence": {
+              "field": "location.name",
+              "kind": "quote",
+              "quote": "Remote"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "location.name says remote",
+            "rule": "REM-location",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+            "value": "remote",
+            "verdict": "verified"
+          },
+          {
+            "claim": "sponsorship",
+            "evidence": {
+              "field": "content",
+              "kind": "absent",
+              "terms": [
+                "sponsor",
+                "visa",
+                "H-1B",
+                "immigration"
+              ]
+            },
+            "kind": "derived",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "none of ['sponsor', 'visa', 'H-1B', 'immigration'] in content",
+            "rule": "SP-absent",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+            "value": "not stated",
+            "verdict": "verified"
+          },
+          {
+            "claim": "pay",
+            "evidence": {
+              "field": "content",
+              "kind": "quote",
+              "quote": "$230,000 — $242,500"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "USD 230,000–242,500",
+            "rule": "PAY-reparse",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+            "value": {
+              "currency": "USD",
+              "max": 242500.0,
+              "min": 230000.0
+            },
+            "verdict": "verified"
+          }
+        ],
+        "filter_verdict": "accept",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Senior Software Engineer II, Ads Data Solutions Engineering"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8250324",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Account Manager"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8250361",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Commercial Counsel"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8263109",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Senior Manager, Machine Learning Engineering"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8263161",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Sales Executive, Mid Market"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8265981",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Director, AI Solutions Strategy & Planning"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8265982",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Director, AI Solutions Strategy & Planning"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8275403",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Senior Manager, CPG Customer Success"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8281405",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Product Manager, Ad Formats"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8281407",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Product Manager, Ad Formats"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8281965",
+      "record": {
+        "facts": [
+          {
+            "claim": "new",
+            "evidence": {
+              "kind": "trace_ref",
+              "ref": "diff.json#new/greenhouse:instacart:8281965"
+            },
+            "kind": "derived",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "in the independent recount",
+            "rule": "NEW-recount",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+            "value": true,
+            "verdict": "verified"
+          },
+          {
+            "claim": "location",
+            "evidence": {
+              "field": "location.name",
+              "kind": "quote",
+              "quote": "United States - Remote"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "'United States - Remote' is in location.name",
+            "rule": "LOC-substring",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+            "value": "United States - Remote",
+            "verdict": "verified"
+          },
+          {
+            "claim": "remote",
+            "evidence": {
+              "field": "location.name",
+              "kind": "quote",
+              "quote": "Remote"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "location.name says remote",
+            "rule": "REM-location",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+            "value": "remote",
+            "verdict": "verified"
+          },
+          {
+            "claim": "sponsorship",
+            "evidence": {
+              "field": "content",
+              "kind": "absent",
+              "terms": [
+                "sponsor",
+                "visa",
+                "H-1B",
+                "immigration"
+              ]
+            },
+            "kind": "derived",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "none of ['sponsor', 'visa', 'H-1B', 'immigration'] in content",
+            "rule": "SP-absent",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+            "value": "not stated",
+            "verdict": "verified"
+          },
+          {
+            "claim": "pay",
+            "evidence": {
+              "field": "content",
+              "kind": "quote",
+              "quote": "$230,000 — $242,500"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "USD 230,000–242,500",
+            "rule": "PAY-reparse",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+            "value": {
+              "currency": "USD",
+              "max": 242500.0,
+              "min": 230000.0
+            },
+            "verdict": "verified"
+          }
+        ],
+        "filter_verdict": "accept",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Senior Software Engineer II, Ads Data Solutions Engineering"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8282600",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Director, Ads Product Marketing "
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8282656",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Director, Ads Product Marketing "
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8292764",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Public Engagement Manager "
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8292786",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Senior Sales Engineer"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8292802",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Senior Sales Engineer"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8302177",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Insights Manager II, Retail Insights"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8304279",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Senior Software Engineer II - Enterprise Foundations"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8304487",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Senior Software Engineer - Ads Manager"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8315996",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": " Senior Software Engineer, Fulfillment"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8336857",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Bilingual Customer Experience T3 Specialist (Spanish)"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8337521",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Senior Manager, Technology Internal Audit"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8337981",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Program Manager, Escalation Management"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8347895",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Deal Desk Specialist"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8347897",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Deal Desk Specialist"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8355990",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Lifecycle Marketing Coordinator, CRM"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8355992",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Lifecycle Marketing Coordinator, CRM"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8356128",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Principal Product Manager, Ads Quality"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8356130",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Principal Product Manager, Ads Quality"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8359775",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Senior Global Mobility and Immigration Specialist"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8359777",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Senior Global Mobility and Immigration Specialist"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8368675",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Senior Enterprise Account Executive"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8368677",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Senior Enterprise Account Executive"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8368861",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Measurement Science Manager"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8372846",
+      "record": {
+        "facts": [
+          {
+            "claim": "new",
+            "evidence": {
+              "kind": "trace_ref",
+              "ref": "diff.json#new/greenhouse:instacart:8372846"
+            },
+            "kind": "derived",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "in the independent recount",
+            "rule": "NEW-recount",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+            "value": true,
+            "verdict": "verified"
+          },
+          {
+            "claim": "location",
+            "evidence": {
+              "field": "location.name",
+              "kind": "quote",
+              "quote": "United States - Remote"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "'United States - Remote' is in location.name",
+            "rule": "LOC-substring",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+            "value": "United States - Remote",
+            "verdict": "verified"
+          },
+          {
+            "claim": "remote",
+            "evidence": {
+              "field": "location.name",
+              "kind": "quote",
+              "quote": "Remote"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "location.name says remote",
+            "rule": "REM-location",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+            "value": "remote",
+            "verdict": "verified"
+          },
+          {
+            "claim": "sponsorship",
+            "evidence": {
+              "field": "content",
+              "kind": "absent",
+              "terms": [
+                "sponsor",
+                "visa",
+                "H-1B",
+                "immigration"
+              ]
+            },
+            "kind": "derived",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "none of ['sponsor', 'visa', 'H-1B', 'immigration'] in content",
+            "rule": "SP-absent",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+            "value": "not stated",
+            "verdict": "verified"
+          },
+          {
+            "claim": "pay",
+            "evidence": {
+              "field": "content",
+              "kind": "quote",
+              "quote": "$265,000 — $279,500"
+            },
+            "kind": "verbatim",
+            "observed_at": "2026-11-10T18:08:03+00:00",
+            "reason": "USD 265,000–279,500",
+            "rule": "PAY-reparse",
+            "run_id": "2026-11-29-r0-replay",
+            "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+            "value": {
+              "currency": "USD",
+              "max": 279500.0,
+              "min": 265000.0
+            },
+            "verdict": "verified"
+          }
+        ],
+        "filter_verdict": "accept",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Staff Software Engineer, Ads Data Platform"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8372848",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Staff Software Engineer, Ads Data Platform"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8373034",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Senior Product Manager, Instacart Business - Growth"
+      }
+    },
+    {
+      "key": "greenhouse:instacart:8373036",
+      "record": {
+        "facts": [],
+        "filter_verdict": "reject",
+        "filter_version": 2,
+        "first_seen": "2026-11-10T18:08:03+00:00",
+        "last_checked": null,
+        "last_seen": "2026-11-10T18:08:03+00:00",
+        "source": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+        "status": "live",
+        "title": "Senior Product Manager, Instacart Business - Growth"
+      }
+    }
+  ],
+  "expected_version": 0,
+  "provenance": {
+    "run_id": "2026-11-29-r0-replay",
+    "snapshot": "snapshot.json",
+    "snapshot_sha256": "47da6be67575b6761cc0d483b293c570c308e4aa6ad673e62baf1997a684e0b0"
+  }
+}

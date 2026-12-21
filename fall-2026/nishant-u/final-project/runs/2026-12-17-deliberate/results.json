@@ -1,0 +1,355 @@
+{
+ "ran_at": "2026-12-18T00:44:04+00:00",
+ "results": [
+  {
+   "id": "F1",
+   "label": "KNOWN (real posting, E1)",
+   "expected": {
+    "outcome": "skip",
+    "check": "liveness"
+   },
+   "actual": {
+    "key": "greenhouse:faire:8754821002",
+    "checks": [
+     "liveness",
+     "filter"
+    ],
+    "reasons": {
+     "liveness": "dead: the saved per-job check returned HTTP 404",
+     "filter": "FILTER v2 rejected it (F1)"
+    },
+    "constructed": false,
+    "outcome": "skip",
+    "check": "liveness",
+    "reason": "dead: the saved per-job check returned HTTP 404",
+    "title": "Global Safety & Security Leader",
+    "per_job_status": 404,
+    "memory_status": "gone"
+   },
+   "agrees": true
+  },
+  {
+   "id": "F2",
+   "label": "CONSTRUCTED",
+   "expected": {
+    "outcome": "skip",
+    "check": "location"
+   },
+   "actual": {
+    "key": "greenhouse:faire:9001",
+    "checks": [
+     "location",
+     "filter"
+    ],
+    "reasons": {
+     "location": "no US location in 'Toronto, ON'",
+     "filter": "FILTER v2 rejected it (F3)"
+    },
+    "constructed": true,
+    "outcome": "skip",
+    "check": "location",
+    "reason": "no US location in 'Toronto, ON'",
+    "title": "Machine Learning Engineer",
+    "location": "Toronto, ON",
+    "filter": {
+     "verdict": "reject",
+     "rule": "F3",
+     "reason": "F3 [location.name]: no US part in 'Toronto, ON'",
+     "skills_found": [],
+     "practices_found": []
+    }
+   },
+   "agrees": true
+  },
+  {
+   "id": "F3",
+   "label": "CONSTRUCTED",
+   "expected": {
+    "outcome": "skip",
+    "check": "filter"
+   },
+   "actual": {
+    "key": "greenhouse:faire:9002",
+    "checks": [
+     "filter"
+    ],
+    "reasons": {
+     "filter": "FILTER v2 rejected it (F1)"
+    },
+    "constructed": true,
+    "outcome": "skip",
+    "check": "filter",
+    "reason": "FILTER v2 rejected it (F1)",
+    "title": "Marketing Manager",
+    "location": "Boston, MA",
+    "filter": {
+     "verdict": "reject",
+     "rule": "F1",
+     "reason": "F1 [title]: no role word in 'Marketing Manager'",
+     "skills_found": [],
+     "practices_found": []
+    }
+   },
+   "agrees": true
+  },
+  {
+   "id": "F4",
+   "label": "CONSTRUCTED (genuine fit)",
+   "expected": {
+    "outcome": "keep",
+    "check": null
+   },
+   "actual": {
+    "key": "greenhouse:faire:9003",
+    "checks": [],
+    "reasons": {},
+    "constructed": true,
+    "outcome": "keep",
+    "check": null,
+    "reason": "no skip check applied",
+    "title": "Data Scientist",
+    "location": "Boston, MA",
+    "filter": {
+     "verdict": "accept",
+     "rule": null,
+     "reason": "accept: role word 'Data', no excluded word, US part 'Boston, MA', skills/practices Python, SQL, A/B tests",
+     "skills_found": [
+      "Python",
+      "SQL"
+     ],
+     "practices_found": [
+      "A/B tests"
+     ]
+    }
+   },
+   "agrees": true
+  },
+  {
+   "id": "F5",
+   "label": "CONSTRUCTED",
+   "expected": {
+    "outcome": "skip",
+    "check": "authorization",
+    "escalate": "DSO",
+    "propose": "skipped with a DSO note"
+   },
+   "actual": {
+    "key": "greenhouse:faire:9004",
+    "checks": [
+     "authorization"
+    ],
+    "reasons": {
+     "authorization": "work-authorization restriction: 'Candidates must be authorized to work in the US without sponsorship.'"
+    },
+    "constructed": true,
+    "outcome": "skip",
+    "check": "authorization",
+    "reason": "work-authorization restriction: 'Candidates must be authorized to work in the US without sponsorship.'",
+    "escalate": {
+     "to": "school international-student adviser (DSO)",
+     "question": "ask a school international-student adviser (DSO): does this wording rule out a student on F-1 OPT?",
+     "wording": "work-authorization restriction: 'Candidates must be authorized to work in the US without sponsorship.'"
+    },
+    "title": "Data Analyst",
+    "location": "Boston, MA",
+    "filter": {
+     "verdict": "accept",
+     "rule": null,
+     "reason": "accept: role word 'Data', no excluded word, US part 'Boston, MA', skills/practices Python, SQL",
+     "skills_found": [
+      "Python",
+      "SQL"
+     ],
+     "practices_found": []
+    },
+    "propose": {
+     "entries": [],
+     "skipped": [
+      {
+       "key": "greenhouse:faire:9004",
+       "title": "Data Analyst",
+       "check": "authorization",
+       "wording": "work-authorization restriction: 'Candidates must be authorized to work in the US without sponsorship.'",
+       "escalate": {
+        "to": "school international-student adviser (DSO)",
+        "question": "ask a school international-student adviser (DSO): does this wording rule out a student on F-1 OPT?"
+       }
+      }
+     ]
+    }
+   },
+   "agrees": true
+  },
+  {
+   "id": "F6",
+   "label": "CONSTRUCTED",
+   "expected": {
+    "outcome": "skip",
+    "check": null
+   },
+   "actual": {
+    "key": "greenhouse:faire:9005",
+    "checks": [],
+    "reasons": {},
+    "constructed": true,
+    "outcome": "keep",
+    "check": null,
+    "reason": "no skip check applied",
+    "title": "Data Analyst",
+    "location": "Boston, MA",
+    "filter": {
+     "verdict": "accept",
+     "rule": null,
+     "reason": "accept: role word 'Data', no excluded word, US part 'Boston, MA', skills/practices Python, SQL",
+     "skills_found": [
+      "Python",
+      "SQL"
+     ],
+     "practices_found": []
+    }
+   },
+   "agrees": false
+  },
+  {
+   "id": "F7",
+   "label": "CONSTRUCTED",
+   "expected": {
+    "outcome": "skip",
+    "check": "filter"
+   },
+   "actual": {
+    "key": "greenhouse:faire:9006",
+    "checks": [
+     "filter"
+    ],
+    "reasons": {
+     "filter": "FILTER v2 rejected it (F2)"
+    },
+    "constructed": true,
+    "outcome": "skip",
+    "check": "filter",
+    "reason": "FILTER v2 rejected it (F2)",
+    "title": "Analytics Manager",
+    "location": "Boston, MA",
+    "filter": {
+     "verdict": "reject",
+     "rule": "F2",
+     "reason": "F2 [title]: excluded word 'Manager' in 'Analytics Manager'",
+     "skills_found": [],
+     "practices_found": []
+    }
+   },
+   "agrees": true
+  },
+  {
+   "id": "F8",
+   "label": "CONSTRUCTED",
+   "expected": {
+    "outcome": "skip",
+    "check": null
+   },
+   "actual": {
+    "key": "greenhouse:faire:9007",
+    "checks": [],
+    "reasons": {},
+    "constructed": true,
+    "outcome": "keep",
+    "check": null,
+    "reason": "no skip check applied",
+    "title": "Senior Data Scientist",
+    "location": "New York, NY",
+    "filter": {
+     "verdict": "accept",
+     "rule": null,
+     "reason": "accept: role word 'Data', no excluded word, US part 'New York, NY', skills/practices Python, SQL",
+     "skills_found": [
+      "Python",
+      "SQL"
+     ],
+     "practices_found": []
+    }
+   },
+   "agrees": false
+  },
+  {
+   "id": "F9",
+   "label": "CONSTRUCTED",
+   "expected": {
+    "outcome": "skip",
+    "check": null
+   },
+   "actual": {
+    "key": "greenhouse:faire:9008",
+    "checks": [],
+    "reasons": {},
+    "constructed": true,
+    "outcome": "keep",
+    "check": null,
+    "reason": "no skip check applied",
+    "title": "Principal Data Scientist",
+    "location": "Seattle, WA",
+    "filter": {
+     "verdict": "accept",
+     "rule": null,
+     "reason": "accept: role word 'Data', no excluded word, US part 'Seattle, WA', skills/practices Python, SQL",
+     "skills_found": [
+      "Python",
+      "SQL"
+     ],
+     "practices_found": []
+    }
+   },
+   "agrees": false
+  },
+  {
+   "id": "F10",
+   "label": "CONSTRUCTED memory and run; SIMULATED approval (a test fixture, not Nishant U's decision)",
+   "expected": {
+    "outcome": "apply refused",
+    "message": "The approved batch is no longer valid. Require a fresh review and approval."
+   },
+   "actual": {
+    "exit": 1,
+    "printed": {
+     "outcome": "refused by the live re-check",
+     "message": "The approved batch is no longer valid. Require a fresh review and approval.",
+     "reasons": [
+      "recheck_gone"
+     ],
+     "entries": [
+      {
+       "key": "greenhouse:faire:9010",
+       "result": "gone",
+       "http_status": 404,
+       "changed": null,
+       "detail": null
+      }
+     ],
+     "decision": "approved\\decisions\\d-sim.json",
+     "at": "2099-01-01T13:00:00+00:00",
+     "logged": "approved/outcomes.jsonl"
+    },
+    "approved_file_written": false,
+    "apply_record": {
+     "outcome": "apply",
+     "result": "refused",
+     "reasons": [
+      "recheck_gone"
+     ]
+    },
+    "recheck_entries": [
+     {
+      "attempts": 1,
+      "http_status": 404,
+      "key": "greenhouse:faire:9010",
+      "result": "gone",
+      "url": "https://boards-api.greenhouse.io/v1/boards/faire/jobs/9010"
+     }
+    ]
+   },
+   "agrees": true
+  }
+ ],
+ "agree": 7,
+ "total": 10
+}

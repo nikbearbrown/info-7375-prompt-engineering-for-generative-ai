@@ -1,0 +1,617 @@
+{
+  "boards": [
+    {
+      "board": "faire",
+      "count": 71,
+      "fetched_at": "2026-11-29T22:21:05+00:00",
+      "http_status": 200,
+      "outcome": "parsed",
+      "reason": null,
+      "sha256": "5e992b860f6f0d029765eed12d4b2c282ea1db64d7d5acff38dbcf21cf853e2e",
+      "system": "greenhouse",
+      "url": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+      "worker": "W-GH"
+    },
+    {
+      "board": "instacart",
+      "count": 97,
+      "fetched_at": "2026-11-29T22:21:05+00:00",
+      "http_status": 200,
+      "outcome": "parsed",
+      "reason": null,
+      "sha256": "2aae8df45e5fc95133ec5ca7ac6af0b87d986d98817d1ecbee8898b20f1af620",
+      "system": "greenhouse",
+      "url": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs?content=true",
+      "worker": "W-GH"
+    },
+    {
+      "board": "poshmark",
+      "count": 21,
+      "fetched_at": "2026-11-29T22:21:06+00:00",
+      "http_status": 200,
+      "outcome": "parsed",
+      "reason": null,
+      "sha256": "6985a2f8fc32e3d4c473dd9a8520ac81075f41385ffdd2fdb6fc6ef79745a8bd",
+      "system": "ashby",
+      "url": "https://api.ashbyhq.com/posting-api/job-board/poshmark",
+      "worker": "W-ASHBY"
+    }
+  ],
+  "budget": {
+    "by_kind": {
+      "W-ASHBY": {
+        "check": 0,
+        "list": 1,
+        "retry": 0
+      },
+      "W-GH": {
+        "check": 3,
+        "list": 2,
+        "retry": 0
+      }
+    },
+    "config_file": "config/budgets.json",
+    "config_sha256": "5de3d6417ac78be0538b2b27973bb224781715ed18b65b3aaceae1d389c9def9",
+    "elapsed_seconds": 0.515,
+    "requests_used": 6,
+    "used_by": {
+      "W-ASHBY": 1,
+      "W-GH": 5
+    },
+    "values": {
+      "boards": 3,
+      "per_job_checks": 6,
+      "request_timeout_seconds": 20,
+      "requests": 10,
+      "retries": 1,
+      "retry_wait_seconds": 2,
+      "seconds": 60,
+      "workers": {
+        "W-ASHBY": {
+          "lists": 1,
+          "per_job_checks": 0,
+          "retries": 0
+        },
+        "W-GH": {
+          "lists": 2,
+          "per_job_checks": 6,
+          "retries": 1
+        }
+      }
+    }
+  },
+  "claims": [
+    {
+      "evidence": {
+        "kind": "trace_ref",
+        "ref": "diff.json#new/greenhouse:faire:8957560002"
+      },
+      "key": "greenhouse:faire:8957560002",
+      "observed_at": "2026-11-29T22:21:05+00:00",
+      "reason": "in the independent recount",
+      "rule": "NEW-recount",
+      "run_id": "2026-11-29-r5-replay-amended",
+      "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+      "type": "new",
+      "value": true,
+      "verdict": "verified",
+      "worker": "W-GH"
+    },
+    {
+      "evidence": {
+        "field": "location.name",
+        "kind": "quote",
+        "quote": "San Francisco, CA"
+      },
+      "key": "greenhouse:faire:8957560002",
+      "observed_at": "2026-11-29T22:21:05+00:00",
+      "reason": "'San Francisco, CA' is in location.name",
+      "rule": "LOC-substring",
+      "run_id": "2026-11-29-r5-replay-amended",
+      "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+      "type": "location",
+      "value": "San Francisco, CA",
+      "verdict": "verified",
+      "worker": "W-GH"
+    },
+    {
+      "evidence": {
+        "field": "content",
+        "kind": "quote",
+        "quote": "alth Stipends to support your professional development, wellness, and work from home needs Employer-sponsored retirement plan, dependent on country of employment Faire was founded in 2017 by a team of early pr"
+      },
+      "key": "greenhouse:faire:8957560002",
+      "observed_at": "2026-11-29T22:21:05+00:00",
+      "reason": "'sponsor' here is not about visas (benefit or business sense, e.g. a retirement plan)",
+      "rule": "SP-benefit-sense",
+      "run_id": "2026-11-29-r5-replay-amended",
+      "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+      "type": "sponsorship",
+      "value": "offered",
+      "verdict": "contradicted",
+      "worker": "W-GH"
+    },
+    {
+      "evidence": {
+        "field": "content",
+        "kind": "quote",
+        "quote": "$211,000 to $290,500"
+      },
+      "key": "greenhouse:faire:8957560002",
+      "observed_at": "2026-11-29T22:21:05+00:00",
+      "reason": "USD 211,000–290,500",
+      "rule": "PAY-reparse",
+      "run_id": "2026-11-29-r5-replay-amended",
+      "source": "https://boards-api.greenhouse.io/v1/boards/faire/jobs?content=true",
+      "type": "pay",
+      "value": {
+        "currency": "USD",
+        "max": 290500.0,
+        "min": 211000.0
+      },
+      "verdict": "verified",
+      "worker": "W-GH"
+    },
+    {
+      "evidence": {
+        "kind": "trace_ref",
+        "ref": "diff.json#new/ashby:poshmark:b71bc1f1-00ad-4b56-9640-555ba550e315"
+      },
+      "key": "ashby:poshmark:b71bc1f1-00ad-4b56-9640-555ba550e315",
+      "observed_at": "2026-11-29T22:21:06+00:00",
+      "reason": "in the independent recount",
+      "rule": "NEW-recount",
+      "run_id": "2026-11-29-r5-replay-amended",
+      "source": "https://api.ashbyhq.com/posting-api/job-board/poshmark",
+      "type": "new",
+      "value": true,
+      "verdict": "verified",
+      "worker": "W-ASHBY"
+    },
+    {
+      "evidence": {
+        "field": "location",
+        "kind": "quote",
+        "quote": "US California (Redwood City) - Office"
+      },
+      "key": "ashby:poshmark:b71bc1f1-00ad-4b56-9640-555ba550e315",
+      "observed_at": "2026-11-29T22:21:06+00:00",
+      "reason": "'US California (Redwood City) - Office' is in location",
+      "rule": "LOC-substring",
+      "run_id": "2026-11-29-r5-replay-amended",
+      "source": "https://api.ashbyhq.com/posting-api/job-board/poshmark",
+      "type": "location",
+      "value": "US California (Redwood City) - Office",
+      "verdict": "verified",
+      "worker": "W-ASHBY"
+    },
+    {
+      "evidence": {
+        "field": "workplaceType",
+        "kind": "quote",
+        "quote": "Hybrid"
+      },
+      "key": "ashby:poshmark:b71bc1f1-00ad-4b56-9640-555ba550e315",
+      "observed_at": "2026-11-29T22:21:06+00:00",
+      "reason": "workplaceType is Hybrid",
+      "rule": "REM-workplaceType",
+      "run_id": "2026-11-29-r5-replay-amended",
+      "source": "https://api.ashbyhq.com/posting-api/job-board/poshmark",
+      "type": "remote",
+      "value": "hybrid",
+      "verdict": "verified",
+      "worker": "W-ASHBY"
+    },
+    {
+      "evidence": {
+        "field": "descriptionPlain",
+        "kind": "absent",
+        "terms": [
+          "sponsor",
+          "visa",
+          "H-1B",
+          "immigration"
+        ]
+      },
+      "key": "ashby:poshmark:b71bc1f1-00ad-4b56-9640-555ba550e315",
+      "observed_at": "2026-11-29T22:21:06+00:00",
+      "reason": "none of ['sponsor', 'visa', 'H-1B', 'immigration'] in descriptionPlain",
+      "rule": "SP-absent",
+      "run_id": "2026-11-29-r5-replay-amended",
+      "source": "https://api.ashbyhq.com/posting-api/job-board/poshmark",
+      "type": "sponsorship",
+      "value": "not stated",
+      "verdict": "verified",
+      "worker": "W-ASHBY"
+    },
+    {
+      "evidence": {
+        "field": "descriptionPlain",
+        "kind": "absent",
+        "terms": [
+          "$"
+        ]
+      },
+      "key": "ashby:poshmark:b71bc1f1-00ad-4b56-9640-555ba550e315",
+      "observed_at": "2026-11-29T22:21:06+00:00",
+      "reason": "none of ['$'] in descriptionPlain",
+      "rule": "PAY-absent",
+      "run_id": "2026-11-29-r5-replay-amended",
+      "source": "https://api.ashbyhq.com/posting-api/job-board/poshmark",
+      "type": "pay",
+      "value": "not stated",
+      "verdict": "verified",
+      "worker": "W-ASHBY"
+    }
+  ],
+  "constructed_postings": [],
+  "deferred": null,
+  "diff": {
+    "W-ASHBY": {
+      "gone_from_list": 7,
+      "new": 6,
+      "reappeared": 0
+    },
+    "W-GH": {
+      "gone_from_list": 37,
+      "new": 45,
+      "reappeared": 0
+    }
+  },
+  "dropped_claims": [],
+  "exit": "incomplete",
+  "exit_reason": "deferred checks: 34 unchecked",
+  "failed_edge": null,
+  "halt_reason": null,
+  "label": "replay of R1's saved 2026-11-29 responses under the post-run amendment; sandbox copy of memory v2; per-job checks from R1's saved results only",
+  "memory": {
+    "after": 4,
+    "before": 2,
+    "commits": [
+      {
+        "changes": {
+          "facts": 4,
+          "new_records": 45,
+          "records": 205,
+          "status": {
+            "gone": 3,
+            "unconfirmed": 34
+          }
+        },
+        "expected_version": 2,
+        "proposal": "runs/2026-11-29-r5-replay-amended/W-GH/proposal.json",
+        "status": "committed",
+        "version": 3,
+        "worker": "W-GH"
+      },
+      {
+        "changes": {
+          "facts": 5,
+          "new_records": 6,
+          "records": 28,
+          "status": {
+            "absent_from_list": 7
+          }
+        },
+        "expected_version": 3,
+        "proposal": "runs/2026-11-29-r5-replay-amended/W-ASHBY/proposal.json",
+        "status": "committed",
+        "version": 4,
+        "worker": "W-ASHBY"
+      }
+    ],
+    "path": "runs\\2026-11-29-r5-replay-amended\\memory\\memory.json"
+  },
+  "mode": "replay",
+  "numbers": {
+    "board": 3,
+    "boards_parsed": 3,
+    "check": 37,
+    "checks_gone": 3,
+    "checks_unchecked": 34,
+    "claim": 9,
+    "claims_contradicted": 1,
+    "claims_verified": 8,
+    "commit": 2,
+    "gone_from_list": 44,
+    "new": 51,
+    "request": 6,
+    "requests_W-ASHBY": 1,
+    "requests_W-GH": 5,
+    "snapshot": 2
+  },
+  "p10": {
+    "checked": 15,
+    "mismatches": [],
+    "withheld": false
+  },
+  "p4": [
+    {
+      "attempts": 1,
+      "checked_at": "2026-11-29T22:32:13+00:00",
+      "http_status": 404,
+      "key": "greenhouse:faire:8445630002",
+      "outcome": "gone",
+      "reason": null,
+      "run_id": "2026-11-29-r5-replay-amended",
+      "url": "https://boards-api.greenhouse.io/v1/boards/faire/jobs/8445630002",
+      "worker": "W-GH"
+    },
+    {
+      "attempts": 0,
+      "checked_at": null,
+      "http_status": null,
+      "key": "greenhouse:instacart:7951938",
+      "outcome": "unchecked",
+      "reason": "unchecked (replay has no live check)",
+      "run_id": "2026-11-29-r5-replay-amended",
+      "url": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs/7951938",
+      "worker": "W-GH"
+    },
+    {
+      "attempts": 1,
+      "checked_at": "2026-11-29T22:32:13+00:00",
+      "http_status": 404,
+      "key": "greenhouse:faire:8609131002",
+      "outcome": "gone",
+      "reason": null,
+      "run_id": "2026-11-29-r5-replay-amended",
+      "url": "https://boards-api.greenhouse.io/v1/boards/faire/jobs/8609131002",
+      "worker": "W-GH"
+    },
+    {
+      "attempts": 0,
+      "checked_at": null,
+      "http_status": null,
+      "key": "greenhouse:instacart:8084089",
+      "outcome": "unchecked",
+      "reason": "unchecked (replay has no live check)",
+      "run_id": "2026-11-29-r5-replay-amended",
+      "url": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs/8084089",
+      "worker": "W-GH"
+    },
+    {
+      "attempts": 1,
+      "checked_at": "2026-11-29T22:32:13+00:00",
+      "http_status": 404,
+      "key": "greenhouse:faire:8631486002",
+      "outcome": "gone",
+      "reason": null,
+      "run_id": "2026-11-29-r5-replay-amended",
+      "url": "https://boards-api.greenhouse.io/v1/boards/faire/jobs/8631486002",
+      "worker": "W-GH"
+    },
+    {
+      "attempts": 0,
+      "checked_at": null,
+      "http_status": null,
+      "key": "greenhouse:instacart:8084090",
+      "outcome": "unchecked",
+      "reason": "unchecked (replay has no live check)",
+      "run_id": "2026-11-29-r5-replay-amended",
+      "url": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs/8084090",
+      "worker": "W-GH"
+    },
+    {
+      "http_status": null,
+      "key": "greenhouse:faire:8708177002",
+      "outcome": "unchecked",
+      "reason": "beyond the 6 per-job checks",
+      "run_id": "2026-11-29-r5-replay-amended"
+    },
+    {
+      "http_status": null,
+      "key": "greenhouse:instacart:8084349",
+      "outcome": "unchecked",
+      "reason": "beyond the 6 per-job checks",
+      "run_id": "2026-11-29-r5-replay-amended"
+    },
+    {
+      "http_status": null,
+      "key": "greenhouse:faire:8754821002",
+      "outcome": "unchecked",
+      "reason": "beyond the 6 per-job checks",
+      "run_id": "2026-11-29-r5-replay-amended"
+    },
+    {
+      "http_status": null,
+      "key": "greenhouse:instacart:8084350",
+      "outcome": "unchecked",
+      "reason": "beyond the 6 per-job checks",
+      "run_id": "2026-11-29-r5-replay-amended"
+    },
+    {
+      "http_status": null,
+      "key": "greenhouse:faire:8818108002",
+      "outcome": "unchecked",
+      "reason": "beyond the 6 per-job checks",
+      "run_id": "2026-11-29-r5-replay-amended"
+    },
+    {
+      "http_status": null,
+      "key": "greenhouse:instacart:8112136",
+      "outcome": "unchecked",
+      "reason": "beyond the 6 per-job checks",
+      "run_id": "2026-11-29-r5-replay-amended"
+    },
+    {
+      "http_status": null,
+      "key": "greenhouse:faire:8820806002",
+      "outcome": "unchecked",
+      "reason": "beyond the 6 per-job checks",
+      "run_id": "2026-11-29-r5-replay-amended"
+    },
+    {
+      "http_status": null,
+      "key": "greenhouse:instacart:8112138",
+      "outcome": "unchecked",
+      "reason": "beyond the 6 per-job checks",
+      "run_id": "2026-11-29-r5-replay-amended"
+    },
+    {
+      "http_status": null,
+      "key": "greenhouse:faire:8821004002",
+      "outcome": "unchecked",
+      "reason": "beyond the 6 per-job checks",
+      "run_id": "2026-11-29-r5-replay-amended"
+    },
+    {
+      "http_status": null,
+      "key": "greenhouse:instacart:8120469",
+      "outcome": "unchecked",
+      "reason": "beyond the 6 per-job checks",
+      "run_id": "2026-11-29-r5-replay-amended"
+    },
+    {
+      "http_status": null,
+      "key": "greenhouse:faire:8821336002",
+      "outcome": "unchecked",
+      "reason": "beyond the 6 per-job checks",
+      "run_id": "2026-11-29-r5-replay-amended"
+    },
+    {
+      "http_status": null,
+      "key": "greenhouse:instacart:8120471",
+      "outcome": "unchecked",
+      "reason": "beyond the 6 per-job checks",
+      "run_id": "2026-11-29-r5-replay-amended"
+    },
+    {
+      "http_status": null,
+      "key": "greenhouse:faire:8857042002",
+      "outcome": "unchecked",
+      "reason": "beyond the 6 per-job checks",
+      "run_id": "2026-11-29-r5-replay-amended"
+    },
+    {
+      "http_status": null,
+      "key": "greenhouse:instacart:8214732",
+      "outcome": "unchecked",
+      "reason": "beyond the 6 per-job checks",
+      "run_id": "2026-11-29-r5-replay-amended"
+    },
+    {
+      "http_status": null,
+      "key": "greenhouse:faire:8868316002",
+      "outcome": "unchecked",
+      "reason": "beyond the 6 per-job checks",
+      "run_id": "2026-11-29-r5-replay-amended"
+    },
+    {
+      "http_status": null,
+      "key": "greenhouse:instacart:8232310",
+      "outcome": "unchecked",
+      "reason": "beyond the 6 per-job checks",
+      "run_id": "2026-11-29-r5-replay-amended"
+    },
+    {
+      "http_status": null,
+      "key": "greenhouse:faire:8877587002",
+      "outcome": "unchecked",
+      "reason": "beyond the 6 per-job checks",
+      "run_id": "2026-11-29-r5-replay-amended"
+    },
+    {
+      "http_status": null,
+      "key": "greenhouse:instacart:8232312",
+      "outcome": "unchecked",
+      "reason": "beyond the 6 per-job checks",
+      "run_id": "2026-11-29-r5-replay-amended"
+    },
+    {
+      "http_status": null,
+      "key": "greenhouse:faire:8927666002",
+      "outcome": "unchecked",
+      "reason": "beyond the 6 per-job checks",
+      "run_id": "2026-11-29-r5-replay-amended"
+    },
+    {
+      "http_status": null,
+      "key": "greenhouse:instacart:8233716",
+      "outcome": "unchecked",
+      "reason": "beyond the 6 per-job checks",
+      "run_id": "2026-11-29-r5-replay-amended"
+    },
+    {
+      "http_status": null,
+      "key": "greenhouse:instacart:8234282",
+      "outcome": "unchecked",
+      "reason": "beyond the 6 per-job checks",
+      "run_id": "2026-11-29-r5-replay-amended"
+    },
+    {
+      "http_status": null,
+      "key": "greenhouse:instacart:8234552",
+      "outcome": "unchecked",
+      "reason": "beyond the 6 per-job checks",
+      "run_id": "2026-11-29-r5-replay-amended"
+    },
+    {
+      "http_status": null,
+      "key": "greenhouse:instacart:8237126",
+      "outcome": "unchecked",
+      "reason": "beyond the 6 per-job checks",
+      "run_id": "2026-11-29-r5-replay-amended"
+    },
+    {
+      "http_status": null,
+      "key": "greenhouse:instacart:8237127",
+      "outcome": "unchecked",
+      "reason": "beyond the 6 per-job checks",
+      "run_id": "2026-11-29-r5-replay-amended"
+    },
+    {
+      "http_status": null,
+      "key": "greenhouse:instacart:8246054",
+      "outcome": "unchecked",
+      "reason": "beyond the 6 per-job checks",
+      "run_id": "2026-11-29-r5-replay-amended"
+    },
+    {
+      "http_status": null,
+      "key": "greenhouse:instacart:8282600",
+      "outcome": "unchecked",
+      "reason": "beyond the 6 per-job checks",
+      "run_id": "2026-11-29-r5-replay-amended"
+    },
+    {
+      "http_status": null,
+      "key": "greenhouse:instacart:8282656",
+      "outcome": "unchecked",
+      "reason": "beyond the 6 per-job checks",
+      "run_id": "2026-11-29-r5-replay-amended"
+    },
+    {
+      "http_status": null,
+      "key": "greenhouse:instacart:8304487",
+      "outcome": "unchecked",
+      "reason": "beyond the 6 per-job checks",
+      "run_id": "2026-11-29-r5-replay-amended"
+    },
+    {
+      "http_status": null,
+      "key": "greenhouse:instacart:8337521",
+      "outcome": "unchecked",
+      "reason": "beyond the 6 per-job checks",
+      "run_id": "2026-11-29-r5-replay-amended"
+    },
+    {
+      "http_status": null,
+      "key": "greenhouse:instacart:8355990",
+      "outcome": "unchecked",
+      "reason": "beyond the 6 per-job checks",
+      "run_id": "2026-11-29-r5-replay-amended"
+    },
+    {
+      "http_status": null,
+      "key": "greenhouse:instacart:8355992",
+      "outcome": "unchecked",
+      "reason": "beyond the 6 per-job checks",
+      "run_id": "2026-11-29-r5-replay-amended"
+    }
+  ],
+  "p4_unchecked": 34,
+  "run_id": "2026-11-29-r5-replay-amended",
+  "step_reached": "P10",
+  "withheld": false
+}

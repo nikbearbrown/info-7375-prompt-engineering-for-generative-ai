@@ -1,0 +1,109 @@
+{
+  "claims": [
+    {
+      "evidence": {
+        "kind": "trace_ref",
+        "ref": "diff.json#new/ashby:poshmark:b71bc1f1-00ad-4b56-9640-555ba550e315"
+      },
+      "key": "ashby:poshmark:b71bc1f1-00ad-4b56-9640-555ba550e315",
+      "observed_at": "2026-11-29T22:21:06+00:00",
+      "run_id": "2026-11-29-r1-live",
+      "type": "new",
+      "value": true
+    },
+    {
+      "evidence": {
+        "field": "location",
+        "kind": "quote",
+        "quote": "US California (Redwood City) - Office"
+      },
+      "key": "ashby:poshmark:b71bc1f1-00ad-4b56-9640-555ba550e315",
+      "observed_at": "2026-11-29T22:21:06+00:00",
+      "run_id": "2026-11-29-r1-live",
+      "type": "location",
+      "value": "US California (Redwood City) - Office"
+    },
+    {
+      "evidence": {
+        "field": "workplaceType",
+        "kind": "quote",
+        "quote": "Hybrid"
+      },
+      "key": "ashby:poshmark:b71bc1f1-00ad-4b56-9640-555ba550e315",
+      "observed_at": "2026-11-29T22:21:06+00:00",
+      "run_id": "2026-11-29-r1-live",
+      "type": "remote",
+      "value": "hybrid"
+    },
+    {
+      "evidence": {
+        "field": "descriptionPlain",
+        "kind": "absent",
+        "terms": [
+          "sponsor",
+          "visa",
+          "H-1B",
+          "immigration"
+        ]
+      },
+      "key": "ashby:poshmark:b71bc1f1-00ad-4b56-9640-555ba550e315",
+      "observed_at": "2026-11-29T22:21:06+00:00",
+      "run_id": "2026-11-29-r1-live",
+      "type": "sponsorship",
+      "value": "not stated"
+    },
+    {
+      "evidence": {
+        "field": "descriptionPlain",
+        "kind": "absent",
+        "terms": [
+          "$"
+        ]
+      },
+      "key": "ashby:poshmark:b71bc1f1-00ad-4b56-9640-555ba550e315",
+      "observed_at": "2026-11-29T22:21:06+00:00",
+      "run_id": "2026-11-29-r1-live",
+      "type": "pay",
+      "value": "not stated"
+    }
+  ],
+  "dropped": [],
+  "verdicts": [
+    {
+      "key": "ashby:poshmark:3e602276-4dd2-4511-9dcf-601c6d009f42",
+      "reason": "F1 [title]: no role word in 'Engineering Manager'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "ashby:poshmark:5f43a0d8-8656-46ab-986b-e0f5d4666ab2",
+      "reason": "F3 [location]: no US part in 'IN Tamil Nadu (Chennai) - Office'",
+      "rule": "F3",
+      "verdict": "reject"
+    },
+    {
+      "key": "ashby:poshmark:6f44f619-b357-408c-a8c8-b733fb6abfbf",
+      "reason": "F1 [title]: no role word in 'Senior HRBP'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "ashby:poshmark:7d5e3f3c-4ef2-4d4f-8d2f-e0112ccc1b61",
+      "reason": "F4 [descriptionHtml/descriptionPlain]: none of the 10 shipped skills or résumé practices named",
+      "rule": "F4",
+      "verdict": "reject"
+    },
+    {
+      "key": "ashby:poshmark:a0e22c6c-0ed2-4103-932d-19222083f08c",
+      "reason": "F1 [title]: no role word in 'Email Support (0-3 yrs) Night Shift'",
+      "rule": "F1",
+      "verdict": "reject"
+    },
+    {
+      "key": "ashby:poshmark:b71bc1f1-00ad-4b56-9640-555ba550e315",
+      "reason": "accept: role word 'Data', no excluded word, US part 'US California (Redwood City) - Office', skills/practices Python, SQL, Databricks, Delta Lake, AWS",
+      "rule": null,
+      "verdict": "accept"
+    }
+  ]
+}
