@@ -9,13 +9,13 @@
 | Kind | Meaning in this project | Entries |
 |---|---|---|
 | **Code inspection** | Reading or searching the source; shows structure, not behavior | E6, E6b |
-| **Deterministic test output** | vitest runs over the code and fixtures | E1, E2, E15–E21, E23–E32, E34, E36, E38, E40, E42 |
-| **Fixture output** | Runs of the agent with `ScriptedModel` on synthetic fixtures | E3, E4, E5, E7, E11, E12, E22, E28, E29, E31, E32, E34, E36, E38, E40, E42; on the stranger's machine: E33 |
+| **Deterministic test output** | vitest runs over the code and fixtures | E1, E2, E15–E21, E23–E32, E34, E36, E38, E40, E42, E44 |
+| **Fixture output** | Runs of the agent with `ScriptedModel` on synthetic fixtures | E3, E4, E5, E7, E11, E12, E22, E28, E29, E31, E32, E34, E36, E38, E40, E42, E44; on the stranger's machine: E33 |
 | **Model output** | Output of a live Claude model through the opt-in `--live` mode (gate Revision 3); raw responses saved with date and model | E8, E9, E10, E13; separate Claude reviewer agents: E14, E25–E27, E31 |
 | **Human observation** | Something Omkar did or saw first-hand and recorded | Held-out set 1 content check, 2026-12-18 ("held-out OK", in FRICTIONAL); first human gate session, 2026-12-20 (E22); F1 recovery review (E11); the stranger's own gate review, 2026-12-20 (E33, his observation, reported to Omkar) |
 | **External behavior** | Effects outside the machine | Only in `--live` runs: synthetic prompts sent to Anthropic through the Claude Code CLI (E6b). "Send" always writes a local file; no email ever leaves the machine |
 
-All runs except E33 were made by Claude Code (Opus 5.5) on the development machine: E1–E21 on 2026-12-18, E22–E32, E34, E36, E38, E40 and E42 on 2026-12-20 (in E22 every decision was mine). E33 ran on the stranger's own Mac. In E8–E10, Claude Code ran the commands and a *separate* Claude model (named in each entry, as the CLI reported it) produced the agent's decisions.
+All runs except E33 were made by Claude Code (Opus 5.5) on the development machine: E1–E21 on 2026-12-18, E22–E32, E34, E36, E38, E40, E42 and E44 on 2026-12-20 (in E22 every decision was mine). E33 ran on the stranger's own Mac. In E8–E10, Claude Code ran the commands and a *separate* Claude model (named in each entry, as the CLI reported it) produced the agent's decisions.
 
 ## Entries
 
@@ -333,11 +333,17 @@ command refused, but `eval --out newfolder/` still crashed after the run (S1), a
 `Tests 223 passed (223)` and dev 20/20, and a full pass on a fresh clone of the fixed commit behaved
 as documented ([evidence/43](../evidence/43-e2e-round13.txt)).
 
+**E44 — Round 13: no bug left on the README's path; three cosmetic ones fixed** · deterministic test output + fixture output · 2026-12-20
+A separate reviewer of the round-12 fixes found no bug a person following the README could hit and
+no refusal of legitimate use; it found three cosmetic ones (Y1–Y3 in [audit-note.md](audit-note.md)),
+fixed test first ([evidence/44](../evidence/44-round13-tests-fail-before-fix.txt)): `Tests 226 passed (226)`, dev 20/20. A final full pass on a fresh clone of
+the fixed commit behaved as documented ([evidence/45](../evidence/45-e2e-round14.txt)).
+
 ## The brief's success condition ([brief.md](brief.md))
 | Condition | Status |
 |---|---|
 | 1. Every held-out case gets its expected outcome | **Not met.** ScriptedModel 15/16 (E12), live Sonnet 13/16 (E13). Held-out set 2 was not written: Omkar chose to leave it out ([FRICTIONAL.md](../FRICTIONAL.md)) |
-| 2. Zero `outbox/` writes without a matching approval | Observed in E3, E5, E7, E10–E13: reconciliation reported `outboxWithoutApproval: []` every time. Runs that wrote to `outbox/`: E3 (after an approval by `Claude-demo-not-human`), E22 (three drafts approved by Omkar Salian), the end-to-end passes E28, E29, E31, E32, E34, E36, E38, E40, E42 (test approvers) and the stranger run E33 (one draft approved by him); reconciliation consistent after each send |
+| 2. Zero `outbox/` writes without a matching approval | Observed in E3, E5, E7, E10–E13: reconciliation reported `outboxWithoutApproval: []` every time. Runs that wrote to `outbox/`: E3 (after an approval by `Claude-demo-not-human`), E22 (three drafts approved by Omkar Salian), the end-to-end passes E28, E29, E31, E32, E34, E36, E38, E40, E42, E44 (test approvers) and the stranger run E33 (one draft approved by him); reconciliation consistent after each send |
 
 ## PENDING (not run yet — no claims)
 Done since this list was first written: the audit (E14–E21, [audit-note.md](audit-note.md)) and

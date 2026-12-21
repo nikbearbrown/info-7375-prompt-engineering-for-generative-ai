@@ -342,7 +342,9 @@ three audit predictions before any review; run the held-out evaluation once.
   ones (Q1–Q4), fixed test first (`evidence/40`, `evidence/41`): 218 tests pass. A twelfth round
   found one more bug in those fixes (S1: `eval --out newfolder/` crashed after the run) and two small
   ones, and its full pass caught a worse error message from one fix (S5); all fixed test first
-  (`evidence/41`–`43`): 223 tests pass.
+  (`evidence/41`–`43`): 223 tests pass. A thirteenth round found no bug on the README's path and
+  no refusal of legitimate use, only three cosmetic ones, fixed test first (`evidence/44`, `evidence/45`):
+  226 tests pass.
 
 - Me: 2026-12-20: Skipped held-out set 2. Between getting the audit packet cleaned up, fixing the tests, and fitting in the stranger run, I'd rather just leave it out than throw together a rushed second mailbox.
 - Me: Honestly, the stranger run went better than I expected. Even with his Claude Code driving the commands, everything held up for someone walking in cold—the only snags were README order things (npm run clean before F1, mkdir -p state before STOP).

@@ -216,7 +216,11 @@ round, a separate reviewer of the round-11 fixes, found every README command wor
 legitimate gate command refused, but one bug a user could hit in those fixes (S1) and two small ones;
 that round's full pass ([evidence/41](../evidence/41-e2e-round12.txt)) caught one more, a worse error
 message from the Q2 fix (S5) (below; [evidence/42](../evidence/42-round12-tests-fail-before-fix.txt)); after those fixes 223 tests pass, dev evaluation 20/20, and a full pass on a fresh
-clone behaved as documented ([evidence/43](../evidence/43-e2e-round13.txt)). Held-out set 1 was not re-run.
+clone behaved as documented ([evidence/43](../evidence/43-e2e-round13.txt)). A thirteenth round, a
+separate reviewer of the round-12 fixes, found **no bug on the README's path and no refusal of
+legitimate use**, only three cosmetic ones (Y1–Y3, below; [evidence/44](../evidence/44-round13-tests-fail-before-fix.txt)), fixed anyway; after them
+226 tests pass, dev evaluation 20/20, and a final full pass on a fresh clone behaved as documented
+([evidence/45](../evidence/45-e2e-round14.txt)). Held-out set 1 was not re-run.
 
 | # | Severity (Claude's) | Problem | Claude's action |
 |---|---|---|---|
@@ -247,6 +251,9 @@ clone behaved as documented ([evidence/43](../evidence/43-e2e-round13.txt)). Hel
 | S2 | low | Forgetting `--` after `npm run agent` said only "unexpected argument fixtures/dev" | **Fixed:** the message says options go after `--`, with an example |
 | S3 | low | `gate list extra` and `gate review extra` were accepted silently | **Fixed:** list and review take no item id |
 | S5 | low | Found by the round-12 full pass, in the Q2 fix: `gate approve <id> --hash --approver T` (an empty hash) said "unexpected argument T" instead of "--hash needs a value" (same exit code, nothing approved) | **Fixed:** an option followed by another option has no value, and is reported so ([evidence/42](../evidence/42-round12-tests-fail-before-fix.txt)) |
+| Y1 | low | Round 13, cosmetic: `eval --out runs/q2/.` (a folder spelled with a final `.`) still ran and then crashed | **Fixed:** refused before the run ([evidence/44](../evidence/44-round13-tests-fail-before-fix.txt)) |
+| Y2 | low | An extra word after a gate subcommand got the hint about a forgotten `--` | **Fixed:** says what the subcommand takes ("gate show takes one item id") |
+| Y3 | low | A `--reason` text starting with `--` was reported as an unknown option | **Fixed:** "--reason needs a value (a value cannot start with --)" |
 | S4 | low | Older, cosmetic: options placed before the item id (`gate approve --hash H p-d02`) are read as the id, so the command fails as "unknown item"; a `--reason` text starting with `--` is refused; `gate show p-d01 --approver x` ignores `--approver` | **Acknowledged:** nothing is changed in these cases; every documented command order works |
 | V2 | med | Three model errors in a row on one message stopped every later run on that same message | **Fixed:** that message is quarantined `model_errors`; the run still stops with `error_limit`, and the next run moves on |
 | V4 | med | Ids like `msg.01`, or `m01` next to `M01`, loaded and could be approved but never sent | **Fixed:** refused when the mailbox is loaded (letters, digits, `_` or `-`; no two that differ only in case) |

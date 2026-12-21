@@ -81,7 +81,7 @@ function flag(args: string[], name: string): string | undefined {
 }
 
 /** Final end-to-end probe U3: an unknown or misspelled option is an error, not silently ignored. */
-function onlyOptions(args: string[], known: string[], words = 0): void {
+function onlyOptions(args: string[], known: string[], words = 0, wordsHint?: string): void {
   let seen = 0;
   for (let i = 0; i < args.length; i++) {
     const a = args[i]!;
@@ -89,9 +89,10 @@ function onlyOptions(args: string[], known: string[], words = 0): void {
     // p-d02` used to send only p-d01 without a word about p-d02).
     if (!a.startsWith('--')) {
       // Round 12 S2: the usual cause is a forgotten `--` after `npm run <script>`.
+      // Round 13 Y2: a command that takes words says how many instead.
       if (++seen > words)
         fail(
-          `unexpected argument ${oneLine(a)} (options go after \`--\`, e.g. npm run agent -- --mailbox fixtures/dev)`,
+          `unexpected argument ${oneLine(a)} (${wordsHint ?? 'options go after `--`, e.g. npm run agent -- --mailbox fixtures/dev'})`,
         );
       continue;
     }
@@ -100,7 +101,17 @@ function onlyOptions(args: string[], known: string[], words = 0): void {
       fail(`unknown option ${oneLine(a)} (known: ${known.map((k) => '--' + k).join(' ')})`);
     // Skip its value. Round 12 S5: not when the next word is another option, which means the value
     // is missing (requireValues then says so), as `flag` also treats it.
-    if (VALUED.includes(name) && !(args[i + 1] ?? '--').startsWith('--')) i++;
+    const next = args[i + 1] ?? '--';
+    // Round 13 Y3: a value that starts with "--" but is no known option (e.g. --reason "--too
+    // terse") is a value problem, not an unknown option.
+    if (
+      VALUED.includes(name) &&
+      next.startsWith('--') &&
+      next !== '--' &&
+      !known.includes(next.slice(2))
+    )
+      fail(`--${name} needs a value (a value cannot start with --)`);
+    if (VALUED.includes(name) && !next.startsWith('--')) i++;
   }
 }
 const VALUED = ['mailbox', 'mode', 'max-steps', 'live-model', 'reason', 'hash', 'approver'];
@@ -355,10 +366,12 @@ async function cmdRun(args: string[]) {
 
 async function cmdGate(args: string[]) {
   // Round 12 S3: list and review take no item id; the other subcommands take one.
+  const noId = args[0] === 'list' || args[0] === 'review';
   onlyOptions(
     args,
     ['reason', 'hash', 'approver', 'output-not-terminal'],
-    args[0] === 'list' || args[0] === 'review' ? 1 : 2,
+    noId ? 1 : 2,
+    `gate ${oneLine(args[0] ?? '')} takes ${noId ? 'no item id' : 'one item id'}`,
   );
   requireValues(args, ['reason', 'hash', 'approver']);
   if (!existsSync(STATE_PATH)) fail('no state yet — run the agent first');

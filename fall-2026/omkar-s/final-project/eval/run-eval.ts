@@ -142,6 +142,11 @@ if (outArg)
     console.error(`error: cannot create the folder for --out ${outArg}`);
     process.exit(1);
   }
+// Round 13 Y1: a folder can also be spelled with a final "." (runs/q2/.), which exists only now.
+if (outArg && existsSync(outArg) && statSync(outArg).isDirectory()) {
+  console.error(`error: --out ${outArg} is a folder; give a file name such as eval.json in it`);
+  process.exit(1);
+}
 const liveLog = outArg
   ? outArg.replace(/\.json$/, '') + '.live-responses.jsonl'
   : join(work, 'live-responses.jsonl');
