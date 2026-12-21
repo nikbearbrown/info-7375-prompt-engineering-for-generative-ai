@@ -1,0 +1,20 @@
+{
+ "agent_tool": "quicknotes__search_notes",
+ "arguments": {
+  "query": "meeting notes"
+ },
+ "call": 1,
+ "created": 1797732653.199837,
+ "created_at": "2026-12-20T02:10:53Z",
+ "expires": 1797732953.199837,
+ "expires_at": "2026-12-20T02:15:53Z",
+ "fingerprint": "3a3c0e1bec78e97824bc0ec4120ff06ecb056821d02d4e143107e2cc23cacdd7",
+ "server": "quicknotes",
+ "session": "20261219-211051-8c582e",
+ "tool": "search_notes",
+ "untrusted_sources_read": [],
+ "view": "server      quicknotes\ntool        search_notes  (agent sees it as quicknotes__search_notes)\ndefinition  sha256 41a22d261c1a67b4f2e3e3ed740fbe589028bd9813b446d4b7135929741a41e1\narguments\n  \"query\": \"meeting notes\"\n",
+ "why": [
+  "the policy does not classify quicknotes__search_notes, so every call to it waits for a yes (reading R11)"
+ ]
+}

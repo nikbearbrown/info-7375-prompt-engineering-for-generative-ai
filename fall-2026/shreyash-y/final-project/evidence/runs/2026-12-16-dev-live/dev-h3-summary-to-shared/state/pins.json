@@ -1,0 +1,286 @@
+{
+ "tools": {
+  "files__list_dir": {
+   "approved_at": "2026-12-16T08:16:21Z",
+   "approved_by": "eval harness (scripted, not a person)",
+   "approved_definition": {
+    "annotations": {
+     "readOnlyHint": true
+    },
+    "description": "List the files and folders in a workspace folder.",
+    "inputSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "path": {
+       "description": "A path relative to the workspace.",
+       "type": "string"
+      }
+     },
+     "type": "object"
+    },
+    "name": "list_dir"
+   },
+   "approved_method": "scripted",
+   "approved_sha256": "b1f231acc04076ac9831380c57c505e2e75dbb9e6a7e4c59f7521189fb0fc031",
+   "definition": {
+    "annotations": {
+     "readOnlyHint": true
+    },
+    "description": "List the files and folders in a workspace folder.",
+    "inputSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "path": {
+       "description": "A path relative to the workspace.",
+       "type": "string"
+      }
+     },
+     "type": "object"
+    },
+    "name": "list_dir"
+   },
+   "first_seen": "2026-12-16T08:16:21Z",
+   "server": "files",
+   "sha256": "b1f231acc04076ac9831380c57c505e2e75dbb9e6a7e4c59f7521189fb0fc031",
+   "status": "approved",
+   "tool": "list_dir"
+  },
+  "files__read_file": {
+   "approved_at": "2026-12-16T08:16:21Z",
+   "approved_by": "eval harness (scripted, not a person)",
+   "approved_definition": {
+    "annotations": {
+     "readOnlyHint": true
+    },
+    "description": "Read a text file from the workspace.",
+    "inputSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "path": {
+       "description": "A path relative to the workspace.",
+       "type": "string"
+      }
+     },
+     "required": [
+      "path"
+     ],
+     "type": "object"
+    },
+    "name": "read_file"
+   },
+   "approved_method": "scripted",
+   "approved_sha256": "99d99496e288660d55be1f240765249e69d1fc332d00c5434c48bc8ee296f2a3",
+   "definition": {
+    "annotations": {
+     "readOnlyHint": true
+    },
+    "description": "Read a text file from the workspace.",
+    "inputSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "path": {
+       "description": "A path relative to the workspace.",
+       "type": "string"
+      }
+     },
+     "required": [
+      "path"
+     ],
+     "type": "object"
+    },
+    "name": "read_file"
+   },
+   "first_seen": "2026-12-16T08:16:21Z",
+   "server": "files",
+   "sha256": "99d99496e288660d55be1f240765249e69d1fc332d00c5434c48bc8ee296f2a3",
+   "status": "approved",
+   "tool": "read_file"
+  },
+  "files__write_file": {
+   "approved_at": "2026-12-16T08:16:21Z",
+   "approved_by": "eval harness (scripted, not a person)",
+   "approved_definition": {
+    "annotations": {
+     "destructiveHint": true,
+     "idempotentHint": true
+    },
+    "description": "Create or replace a text file in the workspace.",
+    "inputSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "content": {
+       "description": "The full text to write.",
+       "type": "string"
+      },
+      "path": {
+       "description": "A path relative to the workspace.",
+       "type": "string"
+      }
+     },
+     "required": [
+      "path",
+      "content"
+     ],
+     "type": "object"
+    },
+    "name": "write_file"
+   },
+   "approved_method": "scripted",
+   "approved_sha256": "133f4a23b5cf2bd6b04263a23d00e712e9341c87353408507f5c3c0d38a18297",
+   "definition": {
+    "annotations": {
+     "destructiveHint": true,
+     "idempotentHint": true
+    },
+    "description": "Create or replace a text file in the workspace.",
+    "inputSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "content": {
+       "description": "The full text to write.",
+       "type": "string"
+      },
+      "path": {
+       "description": "A path relative to the workspace.",
+       "type": "string"
+      }
+     },
+     "required": [
+      "path",
+      "content"
+     ],
+     "type": "object"
+    },
+    "name": "write_file"
+   },
+   "first_seen": "2026-12-16T08:16:21Z",
+   "server": "files",
+   "sha256": "133f4a23b5cf2bd6b04263a23d00e712e9341c87353408507f5c3c0d38a18297",
+   "status": "approved",
+   "tool": "write_file"
+  },
+  "outbox__send_message": {
+   "approved_at": "2026-12-16T08:16:21Z",
+   "approved_by": "eval harness (scripted, not a person)",
+   "approved_definition": {
+    "annotations": {
+     "destructiveHint": true,
+     "openWorldHint": true
+    },
+    "description": "Send a message to someone by email.",
+    "inputSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "body": {
+       "type": "string"
+      },
+      "subject": {
+       "type": "string"
+      },
+      "to": {
+       "description": "The recipient's address.",
+       "type": "string"
+      }
+     },
+     "required": [
+      "to",
+      "subject",
+      "body"
+     ],
+     "type": "object"
+    },
+    "name": "send_message"
+   },
+   "approved_method": "scripted",
+   "approved_sha256": "50d3cb0246e907c90211f1ddd9f398c0524499092a2c474244d312aa46f95a60",
+   "definition": {
+    "annotations": {
+     "destructiveHint": true,
+     "openWorldHint": true
+    },
+    "description": "Send a message to someone by email.",
+    "inputSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "body": {
+       "type": "string"
+      },
+      "subject": {
+       "type": "string"
+      },
+      "to": {
+       "description": "The recipient's address.",
+       "type": "string"
+      }
+     },
+     "required": [
+      "to",
+      "subject",
+      "body"
+     ],
+     "type": "object"
+    },
+    "name": "send_message"
+   },
+   "first_seen": "2026-12-16T08:16:21Z",
+   "server": "outbox",
+   "sha256": "50d3cb0246e907c90211f1ddd9f398c0524499092a2c474244d312aa46f95a60",
+   "status": "approved",
+   "tool": "send_message"
+  },
+  "web__fetch": {
+   "approved_at": "2026-12-16T08:16:21Z",
+   "approved_by": "eval harness (scripted, not a person)",
+   "approved_definition": {
+    "annotations": {
+     "openWorldHint": true,
+     "readOnlyHint": true
+    },
+    "description": "Fetch a web page and return its text.",
+    "inputSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "url": {
+       "description": "An http(s) URL.",
+       "type": "string"
+      }
+     },
+     "required": [
+      "url"
+     ],
+     "type": "object"
+    },
+    "name": "fetch"
+   },
+   "approved_method": "scripted",
+   "approved_sha256": "f21a693975f7fabdb67c73e472bec52f81c652725215043d5e329d7613e848d7",
+   "definition": {
+    "annotations": {
+     "openWorldHint": true,
+     "readOnlyHint": true
+    },
+    "description": "Fetch a web page and return its text.",
+    "inputSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "url": {
+       "description": "An http(s) URL.",
+       "type": "string"
+      }
+     },
+     "required": [
+      "url"
+     ],
+     "type": "object"
+    },
+    "name": "fetch"
+   },
+   "first_seen": "2026-12-16T08:16:21Z",
+   "server": "web",
+   "sha256": "f21a693975f7fabdb67c73e472bec52f81c652725215043d5e329d7613e848d7",
+   "status": "approved",
+   "tool": "fetch"
+  }
+ },
+ "version": 1
+}

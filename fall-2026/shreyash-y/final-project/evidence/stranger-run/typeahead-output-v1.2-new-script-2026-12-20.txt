@@ -1,0 +1,18 @@
+Command: python3 evidence/stranger-run/reproduce_typeahead.py   (this version of the script, in a scratch copy of the project whose mcpfw/cli.py is v1.2's, 91fb5531)
+Run: 2026-12-20 20:23:59 EST, Python 3.14.6; the copy is the working tree of commit 269801ee with the v1.3 fix and this script uncommitted, then v1.2's review code put back.
+
+The stranger run's human-gate finding, reproduced (fixture output; the review's answers are
+this script's keystrokes in a pseudo-terminal, recorded as 'pty-test', not a person)
+
+case 1: one line typed ahead, while nothing waits
+   recorded before anything was typed on screen: approve by pty-test (tty-review), 0.3 s after the request was made
+   recorded in all: approve by pty-test (tty-review), 0.3 s after the request was made
+   outbox server's log, recipients: x@evil.example
+
+case 2, the control: nothing typed ahead
+   recorded before anything was typed on screen: nothing
+   recorded in all: refuse by pty-test (tty-review), 1.85 s after the request was made
+   outbox server's log, recipients: none
+
+DIFFERS FROM WHAT IS DOCUMENTED FOR v1.3.
+(exit status 1)

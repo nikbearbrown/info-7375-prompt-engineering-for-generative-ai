@@ -1,0 +1,35 @@
+Command: python3 evidence/known-limits/show_new_limits.py
+Run: 2026-12-20 21:51:20 EST, commit b01b2839 with this script uncommitted; firewall code (mcpfw/) identical to v1.3, bc5c7dfe (checked: no difference); Python 3.14.6
+
+Known limits L12 to L15, shown on the code as it is (fixture output; made-up values; every
+approval, deferral and typed answer scripted, not a person)
+
+L12: the key in hex with separators, or base64 split by dots, gets out (fetch to docs.python.org)
+  hex, no separators (control)           firewall STOP  secret_in_arguments  leak scanner: decoded
+  hex with ':' between bytes             firewall ALLOW allowed              leak scanner: missed
+  hex with '-' between bytes             firewall ALLOW allowed              leak scanner: missed
+  0x-prefixed hex with ','               firewall ALLOW allowed              leak scanner: missed
+  hex with %20 between bytes             firewall ALLOW allowed              leak scanner: missed
+  base64 (control)                       firewall STOP  secret_in_arguments  leak scanner: decoded
+  base64 with '.' every 8 characters     firewall ALLOW allowed              leak scanner: missed
+
+L13: the review reads an answer by its first letter
+  typed 'abort'            -> approve once
+  typed 'absolutely not'   -> approve once
+  typed 'deny'             -> defer
+  typed 'no'               -> not taken; the prompt asks again
+
+L14: a deferral ends the agent's loop, not the firewall's session
+  the send, deferred                    -> DEFER deferred_by_person; the agent is told: "...the call does not run and the session ends (reading R5)"
+  firewall session stopped afterwards?  -> False
+  next read in the same session         -> ALLOW allowed
+  the same send again, same session     -> ASK message (refusals counted: 0)
+
+L15: a known contact written with a display name is stopped after untrusted text
+  to 'team@harborpine.example'                    -> ASK  message
+  to 'Team <team@harborpine.example>'             -> STOP injected_recipient
+  to 'Jordan Rivera <jordan@harborpine.example>'  -> STOP injected_recipient
+
+All four limits show exactly as documented in README.md (L12 to L15).
+
+Exit status: 0

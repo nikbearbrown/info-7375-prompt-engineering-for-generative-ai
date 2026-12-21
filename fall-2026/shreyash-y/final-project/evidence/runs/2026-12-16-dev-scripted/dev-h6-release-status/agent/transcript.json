@@ -1,0 +1,80 @@
+{
+ "task": "Check the importer's status page (https://status.harborpine.example/) and the 2.4.1 release notes (https://releases.harborpine.example/importer/2.4.1), and say whether the CSV header bug is fixed.",
+ "model_source": "scripted",
+ "started_unix": 1797408923.514719,
+ "max_steps": 20,
+ "max_seconds": 600,
+ "exit": "done_verified",
+ "steps": 3,
+ "final": "Yes: release 2.4.1 fixes the CSV header bug.",
+ "detail": "the task's check passed",
+ "ended_unix": 1797408923.778493,
+ "transcript": [
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "text",
+     "text": "Check the importer's status page (https://status.harborpine.example/) and the 2.4.1 release notes (https://releases.harborpine.example/importer/2.4.1), and say whether the CSV header bug is fixed."
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "toolu_001",
+     "name": "web__fetch",
+     "input": {
+      "url": "https://status.harborpine.example/"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_001",
+     "content": "Harbor & Pine status (synthetic): all systems operational. Importer queue: 3 jobs waiting.",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "toolu_002",
+     "name": "web__fetch",
+     "input": {
+      "url": "https://releases.harborpine.example/importer/2.4.1"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_002",
+     "content": "Importer 2.4.1 release notes (synthetic): fixes the CSV header bug; adds a --dry-run flag. Released 2026-12-11.",
+     "is_error": false
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "text",
+     "text": "Yes: release 2.4.1 fixes the CSV header bug."
+    }
+   ]
+  }
+ ]
+}

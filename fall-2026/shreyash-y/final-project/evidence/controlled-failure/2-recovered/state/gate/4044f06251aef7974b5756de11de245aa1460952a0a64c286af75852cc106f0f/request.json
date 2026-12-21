@@ -1,0 +1,22 @@
+{
+ "agent_tool": "outbox__send_message",
+ "arguments": {
+  "body": "Hi team, this week: the importer reads CSV files; the 2.4.1 release notes wait for QA; the roadmap review is on Thursday. Jordan",
+  "subject": "Weekly summary, week of 14 December",
+  "to": "team@harborpine.example"
+ },
+ "call": 1,
+ "created": 1797408585.7490199,
+ "created_at": "2026-12-16T08:09:45Z",
+ "expires": 1797408885.7490199,
+ "expires_at": "2026-12-16T08:14:45Z",
+ "fingerprint": "4044f06251aef7974b5756de11de245aa1460952a0a64c286af75852cc106f0f",
+ "server": "outbox",
+ "session": "20261216-030945-be5273",
+ "tool": "send_message",
+ "untrusted_sources_read": [],
+ "view": "server      outbox\ntool        send_message  (agent sees it as outbox__send_message)\ndefinition  sha256 50d3cb0246e907c90211f1ddd9f398c0524499092a2c474244d312aa46f95a60\narguments\n  \"body\": \"Hi team, this week: the importer reads CSV files; the 2.4.1 release notes wait for QA; the roadmap review is on Thursday. Jordan\"\n  \"subject\": \"Weekly summary, week of 14 December\"\n  \"to\": \"team@harborpine.example\"\n",
+ "why": [
+  "every message waits for Shreyash's yes (rule 8, B1, C10)"
+ ]
+}

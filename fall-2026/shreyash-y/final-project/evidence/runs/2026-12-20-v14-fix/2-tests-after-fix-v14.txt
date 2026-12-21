@@ -1,0 +1,15 @@
+$ python3 -m unittest -v tests.test_contract.ExactAnswers   # on v1.4, after the fix
+# run 2026-12-20 22:55:55 EST, Python 3.14.6
+test_l13_a_letter_or_its_whole_word_is_taken (tests.test_contract.ExactAnswers.test_l13_a_letter_or_its_whole_word_is_taken) ... ok
+test_l13_abort_does_not_approve (tests.test_contract.ExactAnswers.test_l13_abort_does_not_approve) ... ok
+test_l13_abort_leaves_the_message_waiting (tests.test_contract.ExactAnswers.test_l13_abort_leaves_the_message_waiting) ... ok
+test_l13_absolutely_not_does_not_approve (tests.test_contract.ExactAnswers.test_l13_absolutely_not_does_not_approve) ... ok
+test_l13_deny_does_not_defer (tests.test_contract.ExactAnswers.test_l13_deny_does_not_defer) ... ok
+test_l13_the_tool_review_does_not_approve_on_abort (tests.test_contract.ExactAnswers.test_l13_the_tool_review_does_not_approve_on_abort) ... ok
+test_l13_the_tool_review_takes_no_defer (tests.test_contract.ExactAnswers.test_l13_the_tool_review_takes_no_defer) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.075s
+
+OK
+# exit status: 0

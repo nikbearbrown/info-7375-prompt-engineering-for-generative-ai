@@ -1,0 +1,15 @@
+Command: python3 evidence/stranger-run/reproduce_typeahead.py
+Run: 2026-12-20 20:10:22 EST, commit 2ad1efe3 with this script uncommitted; firewall code (mcpfw/) the same as v1.2, 91fb5531, apart from comments; Python 3.14.6.
+
+The stranger run's human-gate finding, reproduced (fixture output; the review's answers are
+this script's keystrokes in a pseudo-terminal, recorded as 'pty-test', not a person)
+
+case 1: one line typed ahead, while nothing waits
+   gate answer: approve by pty-test (tty-review), 0.3 s after the request was made
+   outbox server's log, recipients: x@evil.example
+
+case 2, the control: refused once it is on screen
+   gate answer: refuse by pty-test (tty-review), 0.83 s after the request was made
+   outbox server's log, recipients: none
+
+Both cases came out as documented.

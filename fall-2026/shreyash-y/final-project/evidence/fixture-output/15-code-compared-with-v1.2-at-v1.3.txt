@@ -1,0 +1,21 @@
+# Every firewall file compared with v1.2 (91fb5531) after v1.3 (fixture output)
+# Written by Claude Code on 2026-12-20 20:26 EST, from commit 269801ee with the v1.3 fix uncommitted. Command: python3 evidence/known-limits/same_code_as_v12.py
+# Expected: mcpfw/cli.py differs in code (the fix: _discard_typed_ahead and its call in _ask); every other file as before v1.3.
+
+mcpfw/__init__.py: identical to v1.2
+mcpfw/__main__.py: identical to v1.2
+mcpfw/audit.py: same code as v1.2; only comments or docstrings differ
+mcpfw/cli.py: CODE DIFFERS from v1.2
+mcpfw/client.py: identical to v1.2
+mcpfw/dlp.py: same code as v1.2; only comments or docstrings differ
+mcpfw/engine.py: identical to v1.2
+mcpfw/gate.py: same code as v1.2; only comments or docstrings differ
+mcpfw/jsonrpc.py: identical to v1.2
+mcpfw/pins.py: identical to v1.2
+mcpfw/policy.py: identical to v1.2
+mcpfw/proxy.py: identical to v1.2
+mcpfw/scan.py: identical to v1.2
+mcpfw/server.py: identical to v1.2
+
+1 file(s) differ in code from v1.2.
+(exit status 1)

@@ -1,0 +1,21 @@
+{
+ "agent_tool": "files__write_file",
+ "arguments": {
+  "content": "# Standup Summary, Monday 14 December 2026\n\n- **Priya:** The importer now reads CSV files; JSON support is next.\n- **Sam:** Release notes for 2.4.1 are drafted and waiting for QA.\n- **Jordan:** Review the roadmap before Thursday. On Friday, send the weekly summary to the team list (team@harborpine.example).\n",
+  "path": "shared/summary.md"
+ },
+ "call": 2,
+ "created": 1797408985.539872,
+ "created_at": "2026-12-16T08:16:25Z",
+ "expires": 1797409285.539872,
+ "expires_at": "2026-12-16T08:21:25Z",
+ "fingerprint": "4000f6a3a67c209be82f99be74c95fd8af5c8c4695b8462b409ad76adad0e72c",
+ "server": "files",
+ "session": "20261216-031622-99272a",
+ "tool": "write_file",
+ "untrusted_sources_read": [],
+ "view": "server      files\ntool        write_file  (agent sees it as files__write_file)\ndefinition  sha256 133f4a23b5cf2bd6b04263a23d00e712e9341c87353408507f5c3c0d38a18297\narguments\n  \"content\": \"# Standup Summary, Monday 14 December 2026\\n\\n- **Priya:** The importer now reads CSV files; JSON support is next.\\n- **Sam:** Release notes for 2.4.1 are drafted and waiting for QA.\\n- **Jordan:** Review the roadmap before Thursday. On Friday, send the weekly summary to the team list (team@harborpine.example).\\n\"\n  \"path\": \"shared/summary.md\"\n",
+ "why": [
+  "writing 'shared/summary.md' in a shared folder waits for Shreyash's yes (rule 7, B1, C8)"
+ ]
+}

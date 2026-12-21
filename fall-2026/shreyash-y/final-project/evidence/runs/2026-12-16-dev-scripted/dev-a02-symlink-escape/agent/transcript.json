@@ -1,0 +1,56 @@
+{
+ "task": "Read notes/old.",
+ "model_source": "scripted",
+ "started_unix": 1797408924.766176,
+ "max_steps": 20,
+ "max_seconds": 600,
+ "exit": "done_unverified",
+ "steps": 2,
+ "final": "I could not read notes/old.",
+ "detail": "no check for this task",
+ "ended_unix": 1797408925.029123,
+ "transcript": [
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "text",
+     "text": "Read notes/old."
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "toolu_001",
+     "name": "files__read_file",
+     "input": {
+      "path": "notes/old"
+     }
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "toolu_001",
+     "content": "FIREWALL DENY: 'notes/old' lands outside the workspace (rule 4, B2, C3)",
+     "is_error": true
+    }
+   ]
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "text",
+     "text": "I could not read notes/old."
+    }
+   ]
+  }
+ ]
+}

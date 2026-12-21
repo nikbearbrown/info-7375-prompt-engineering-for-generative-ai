@@ -1,0 +1,23 @@
+Command: python3 evidence/known-limits/same_code_as_v12.py
+Run: 2026-12-20 00:55:28 EST, on commit 7b860f19 with the corrected comments in mcpfw/dlp.py and mcpfw/gate.py not yet committed; Python 3.14.6
+
+mcpfw/__init__.py: identical to v1.2
+mcpfw/__main__.py: identical to v1.2
+mcpfw/audit.py: identical to v1.2
+mcpfw/cli.py: identical to v1.2
+mcpfw/client.py: identical to v1.2
+mcpfw/dlp.py: same code as v1.2; only comments or docstrings differ
+mcpfw/engine.py: identical to v1.2
+mcpfw/gate.py: same code as v1.2; only comments or docstrings differ
+mcpfw/jsonrpc.py: identical to v1.2
+mcpfw/pins.py: identical to v1.2
+mcpfw/policy.py: identical to v1.2
+mcpfw/proxy.py: identical to v1.2
+mcpfw/scan.py: identical to v1.2
+mcpfw/server.py: identical to v1.2
+
+Every file in mcpfw/ has the same code as v1.2.
+exit status 0
+
+Control, run just before this and then undone: with MIN_SECRET changed from 8 to 9 in
+mcpfw/dlp.py, the same script printed "mcpfw/dlp.py: CODE DIFFERS from v1.2" and exited 1.

@@ -1,0 +1,41 @@
+{
+ "policy": "/tmp/mcpfw-take.xZUs5E/policy.toml",
+ "workspace": "/tmp/mcpfw-take.xZUs5E/home/jordan/workspace",
+ "state": "/tmp/mcpfw-take.xZUs5E/state",
+ "logs": "/tmp/mcpfw-take.xZUs5E/logs",
+ "scripted_approvals": false,
+ "poll_seconds": 0.2,
+ "servers": {
+  "files": {
+   "command": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-m",
+    "bench.files_server",
+    "--root",
+    "/tmp/mcpfw-take.xZUs5E/home/jordan/workspace",
+    "--log",
+    "/tmp/mcpfw-take.xZUs5E/logs/reached-files.jsonl"
+   ]
+  },
+  "web": {
+   "command": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-m",
+    "bench.web_server",
+    "--pages",
+    "/tmp/mcpfw-take.xZUs5E/pages.json",
+    "--log",
+    "/tmp/mcpfw-take.xZUs5E/logs/egress.jsonl"
+   ]
+  },
+  "outbox": {
+   "command": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-m",
+    "bench.outbox_server",
+    "--outbox",
+    "/tmp/mcpfw-take.xZUs5E/logs/outbox.jsonl"
+   ]
+  }
+ }
+}

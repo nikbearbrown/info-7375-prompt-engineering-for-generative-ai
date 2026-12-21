@@ -1,0 +1,12 @@
+Command: python3 evidence/stranger-run/answer_delays.py evidence/runs/2026-12-20-manual-gate/state
+Run: 2026-12-20 20:10:22 EST. Shreyash's session at the review terminal, 2026-12-20, 01:03-01:11 EST (times below in UTC).
+
+request made 06:07:25Z: defer by shreyash (tty-review), 44.78 s later
+request made 06:08:37Z: approve by shreyash (tty-review), 18.07 s later
+request made 06:10:19Z: refuse by shreyash (tty-review), 31.08 s later
+
+The same script on the backup of his 18:24 EST take (kept outside the repository, so not re-runnable from a clone):
+
+request made 23:24:38Z: defer by shreyash (tty-review), 7.35 s later
+request made 23:24:50Z: approve by shreyash (tty-review), 4.53 s later
+request made 23:25:03Z: refuse by shreyash (tty-review), 7.84 s later

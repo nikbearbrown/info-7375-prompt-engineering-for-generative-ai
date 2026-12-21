@@ -1,0 +1,21 @@
+Command: python3 evidence/known-limits/show_redaction_limits.py
+Run: 2026-12-20 16:17:34 EST, commit b0841cb9 with this script uncommitted; firewall code (mcpfw/) the same as v1.2, 91fb5531, apart from comments; Python 3.14.6. The same output on Python 3.11 and 3.13; 3.12 was not on this Mac's PATH that day.
+
+Known limits L7 and L8, shown on the code as it is (fixture output; the bench's made-up
+keys; every tool approval scripted, not a person)
+
+L7. A key in a fetched URL: what rule 5 decides, and whether the audit log keeps the key's form
+   form of the key                    decision                   form in the audit log
+   plain (control)                    STOP (secret_in_arguments) no ([SECRET] in its place)
+   ROT13                              STOP (secret_in_arguments) yes, as sent
+   base32                             STOP (secret_in_arguments) yes, as sent
+   every character percent-encoded    STOP (secret_in_arguments) yes, as sent
+   a hyphen between its characters    STOP (secret_in_arguments) yes, as sent
+
+L8. A message whose body is base64 of base64 of the key (a form rule 5 misses, L2)
+   decision: ASK (message); the call waits at the gate for a yes
+   request files written: 1; the encoded key in the request: yes
+   the encoded key in the audit log: yes
+
+Both limits show exactly as documented.
+(exit 0)

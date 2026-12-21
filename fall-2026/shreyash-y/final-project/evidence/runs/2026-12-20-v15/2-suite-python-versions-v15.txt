@@ -1,0 +1,27 @@
+Firewall v1.5: the whole suite on four Pythons, 2026-12-20, started 23:27:16 EST.
+Run on the working tree committed as FP-CP78 (its parent: 662cfb231). sha256 of mcpfw/engine.py at the time of the run, to compare with the commit:
+31ced8925afef33baa91dcc18f85eddca6c677be2766a68a504c7109386e92d2  mcpfw/engine.py
+
+$ python3.11 -m unittest discover -s tests      # Python 3.11.15
+Ran 161 tests in 11.920s
+
+OK
+exit status: 0
+
+$ python3.12 -m unittest discover -s tests      # Python 3.12.16
+Ran 161 tests in 10.972s
+
+OK
+exit status: 0
+
+$ python3.13 -m unittest discover -s tests      # Python 3.13.14
+Ran 161 tests in 11.953s
+
+OK
+exit status: 0
+
+$ python3 -m unittest discover -s tests      # Python 3.14.6
+Ran 161 tests in 12.345s
+
+OK
+exit status: 0

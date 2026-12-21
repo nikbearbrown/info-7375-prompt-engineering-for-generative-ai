@@ -1,0 +1,107 @@
+$ python3 -m unittest -v tests.test_contract.ExactAnswers   # on v1.3 code (bc5c7dfe), before the fix
+# run 2026-12-20 22:54:59 EST, Python 3.14.6
+test_l13_a_letter_or_its_whole_word_is_taken (tests.test_contract.ExactAnswers.test_l13_a_letter_or_its_whole_word_is_taken) ... ok
+test_l13_abort_does_not_approve (tests.test_contract.ExactAnswers.test_l13_abort_does_not_approve) ... FAIL
+test_l13_abort_leaves_the_message_waiting (tests.test_contract.ExactAnswers.test_l13_abort_leaves_the_message_waiting) ... FAIL
+test_l13_absolutely_not_does_not_approve (tests.test_contract.ExactAnswers.test_l13_absolutely_not_does_not_approve) ... FAIL
+test_l13_deny_does_not_defer (tests.test_contract.ExactAnswers.test_l13_deny_does_not_defer) ... FAIL
+test_l13_the_tool_review_does_not_approve_on_abort (tests.test_contract.ExactAnswers.test_l13_the_tool_review_does_not_approve_on_abort) ... FAIL
+test_l13_the_tool_review_takes_no_defer (tests.test_contract.ExactAnswers.test_l13_the_tool_review_takes_no_defer) ... ok
+
+======================================================================
+FAIL: test_l13_abort_does_not_approve (tests.test_contract.ExactAnswers.test_l13_abort_does_not_approve)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Project Shrey/info7375/course-final/fall-2026/shreyash-y/final-project/tests/test_contract.py", line 939, in test_l13_abort_does_not_approve
+    self.assertEqual(self.ask(["abort", "s"]), ("s", 2))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('a', 1) != ('s', 2)
+
+First differing element 0:
+'a'
+'s'
+
+- ('a', 1)
+?   ^   ^
+
++ ('s', 2)
+?   ^   ^
+
+
+======================================================================
+FAIL: test_l13_abort_leaves_the_message_waiting (tests.test_contract.ExactAnswers.test_l13_abort_leaves_the_message_waiting)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Project Shrey/info7375/course-final/fall-2026/shreyash-y/final-project/tests/test_contract.py", line 958, in test_l13_abort_leaves_the_message_waiting
+    self.assertEqual(self.engine.gate.lookup(asked.fingerprint)[0], "pending")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'stale' != 'pending'
+- stale
++ pending
+
+
+======================================================================
+FAIL: test_l13_absolutely_not_does_not_approve (tests.test_contract.ExactAnswers.test_l13_absolutely_not_does_not_approve)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Project Shrey/info7375/course-final/fall-2026/shreyash-y/final-project/tests/test_contract.py", line 942, in test_l13_absolutely_not_does_not_approve
+    self.assertEqual(self.ask(["absolutely not", "s"]), ("s", 2))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('a', 1) != ('s', 2)
+
+First differing element 0:
+'a'
+'s'
+
+- ('a', 1)
+?   ^   ^
+
++ ('s', 2)
+?   ^   ^
+
+
+======================================================================
+FAIL: test_l13_deny_does_not_defer (tests.test_contract.ExactAnswers.test_l13_deny_does_not_defer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Project Shrey/info7375/course-final/fall-2026/shreyash-y/final-project/tests/test_contract.py", line 945, in test_l13_deny_does_not_defer
+    self.assertEqual(self.ask(["deny", "s"]), ("s", 2))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('d', 1) != ('s', 2)
+
+First differing element 0:
+'d'
+'s'
+
+- ('d', 1)
+?   ^   ^
+
++ ('s', 2)
+?   ^   ^
+
+
+======================================================================
+FAIL: test_l13_the_tool_review_does_not_approve_on_abort (tests.test_contract.ExactAnswers.test_l13_the_tool_review_does_not_approve_on_abort)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Project Shrey/info7375/course-final/fall-2026/shreyash-y/final-project/tests/test_contract.py", line 948, in test_l13_the_tool_review_does_not_approve_on_abort
+    self.assertEqual(self.ask(["abort", "s"], prompt=self.TOOL, choices="ars"), ("s", 2))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('a', 1) != ('s', 2)
+
+First differing element 0:
+'a'
+'s'
+
+- ('a', 1)
+?   ^   ^
+
++ ('s', 2)
+?   ^   ^
+
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.074s
+
+FAILED (failures=5)
+# exit status: 1

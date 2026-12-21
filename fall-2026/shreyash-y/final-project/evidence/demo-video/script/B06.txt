@@ -1,0 +1,3 @@
+Results and decision  (about 40 s)
+
+What did testing show? All 146 tests pass. My six held-out cases came out as I predicted in the scripted runs, but the live model never tried the attacks. The failure I predicted was real: two agents sharing one approval sent two messages in version zero, and the fix sends only one. My friend Omkar ran it from the README and found that keys typed ahead could answer the gate. Version 1.3 fixes that; this recording ran on version 1.2, just before. Some encoded secrets can still get past the firewall, so my decision is stop for real-world use. It's only for controlled testing with fake data.

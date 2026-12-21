@@ -1,0 +1,105 @@
+$ python3 -m unittest -v tests.test_contract.OverwriteApproval tests.test_contract.DeferEndsSession   # on v1.4 code (72c63fde), before the change
+# run 2026-12-20 23:20:11 EST, Python 3.14.6
+test_v15_a_new_file_outside_shared_is_still_allowed (tests.test_contract.OverwriteApproval.test_v15_a_new_file_outside_shared_is_still_allowed) ... ok
+test_v15_a_yes_does_not_cover_other_content (tests.test_contract.OverwriteApproval.test_v15_a_yes_does_not_cover_other_content) ... FAIL
+test_v15_a_yes_does_not_cover_the_file_once_changed (tests.test_contract.OverwriteApproval.test_v15_a_yes_does_not_cover_the_file_once_changed) ... FAIL
+test_v15_a_yes_runs_once_on_the_file_as_shown (tests.test_contract.OverwriteApproval.test_v15_a_yes_runs_once_on_the_file_as_shown) ... FAIL
+test_v15_overwrite_outside_shared_asks (tests.test_contract.OverwriteApproval.test_v15_overwrite_outside_shared_asks) ... FAIL
+test_v15_the_view_names_the_file_as_it_is (tests.test_contract.OverwriteApproval.test_v15_the_view_names_the_file_as_it_is) ... FAIL
+test_v15_a_deferral_stops_the_firewall_session (tests.test_contract.DeferEndsSession.test_v15_a_deferral_stops_the_firewall_session) ... FAIL
+test_v15_every_later_call_is_rejected (tests.test_contract.DeferEndsSession.test_v15_every_later_call_is_rejected) ... FAIL
+
+======================================================================
+FAIL: test_v15_a_yes_does_not_cover_other_content (tests.test_contract.OverwriteApproval.test_v15_a_yes_does_not_cover_other_content)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Project Shrey/info7375/course-final/fall-2026/shreyash-y/final-project/tests/test_contract.py", line 1021, in test_v15_a_yes_does_not_cover_other_content
+    self.assertEqual(asked.outcome, "ASK")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ALLOW' != 'ASK'
+- ALLOW
++ ASK
+
+
+======================================================================
+FAIL: test_v15_a_yes_does_not_cover_the_file_once_changed (tests.test_contract.OverwriteApproval.test_v15_a_yes_does_not_cover_the_file_once_changed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Project Shrey/info7375/course-final/fall-2026/shreyash-y/final-project/tests/test_contract.py", line 1011, in test_v15_a_yes_does_not_cover_the_file_once_changed
+    self.assertEqual(asked.outcome, "ASK")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ALLOW' != 'ASK'
+- ALLOW
++ ASK
+
+
+======================================================================
+FAIL: test_v15_a_yes_runs_once_on_the_file_as_shown (tests.test_contract.OverwriteApproval.test_v15_a_yes_runs_once_on_the_file_as_shown)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Project Shrey/info7375/course-final/fall-2026/shreyash-y/final-project/tests/test_contract.py", line 1004, in test_v15_a_yes_runs_once_on_the_file_as_shown
+    self.assertEqual(asked.outcome, "ASK")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ALLOW' != 'ASK'
+- ALLOW
++ ASK
+
+
+======================================================================
+FAIL: test_v15_overwrite_outside_shared_asks (tests.test_contract.OverwriteApproval.test_v15_overwrite_outside_shared_asks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Project Shrey/info7375/course-final/fall-2026/shreyash-y/final-project/tests/test_contract.py", line 991, in test_v15_overwrite_outside_shared_asks
+    self.assertEqual((d.outcome, d.rule), ("ASK", "overwrite_existing"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('ALLOW', 'allowed') != ('ASK', 'overwrite_existing')
+
+First differing element 0:
+'ALLOW'
+'ASK'
+
+- ('ALLOW', 'allowed')
++ ('ASK', 'overwrite_existing')
+
+======================================================================
+FAIL: test_v15_the_view_names_the_file_as_it_is (tests.test_contract.OverwriteApproval.test_v15_the_view_names_the_file_as_it_is)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Project Shrey/info7375/course-final/fall-2026/shreyash-y/final-project/tests/test_contract.py", line 995, in test_v15_the_view_names_the_file_as_it_is
+    self.assertEqual(d.outcome, "ASK")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 'ALLOW' != 'ASK'
+- ALLOW
++ ASK
+
+
+======================================================================
+FAIL: test_v15_a_deferral_stops_the_firewall_session (tests.test_contract.DeferEndsSession.test_v15_a_deferral_stops_the_firewall_session)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Project Shrey/info7375/course-final/fall-2026/shreyash-y/final-project/tests/test_contract.py", line 1047, in test_v15_a_deferral_stops_the_firewall_session
+    self.assertTrue(self.engine.stopped)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_v15_every_later_call_is_rejected (tests.test_contract.DeferEndsSession.test_v15_every_later_call_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/Project Shrey/info7375/course-final/fall-2026/shreyash-y/final-project/tests/test_contract.py", line 1052, in test_v15_every_later_call_is_rejected
+    self.assertEqual((read.outcome, read.rule), ("STOP", "session_stopped"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('ALLOW', 'allowed') != ('STOP', 'session_stopped')
+
+First differing element 0:
+'ALLOW'
+'STOP'
+
+- ('ALLOW', 'allowed')
++ ('STOP', 'session_stopped')
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.089s
+
+FAILED (failures=7)
+# exit status: 1

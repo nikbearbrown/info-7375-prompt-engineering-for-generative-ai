@@ -1,0 +1,50 @@
+# Two holes in the finding-1 fix, tested on the FP-CP33 code before any fix (fixture output)
+# Written by Claude Code on 2026-12-19 22:34 EST, Python 3.14.6.
+# Firewall code: FP-CP33 (6810b8a1), unchanged. Found by Claude Code while documenting v1.2, not by the reviewer:
+#  - the decoder stopped after 2,000 encoded-looking runs in one string and passed the rest unchecked;
+#  - URL decoding stopped after three layers (as in v1).
+# Controls, run the same way: the 2,500 filler runs alone -> ALLOW; the plain key after them -> STOP.
+# Paths below are shortened to the project folder.
+
+## python3 -m unittest -k test_f01 tests.test_contract -v
+test_f01_a_secret_after_many_encoded_runs_is_found (tests.test_contract.ReviewFindings.test_f01_a_secret_after_many_encoded_runs_is_found) ... FAIL
+test_f01_encoded_forms_of_the_key_and_of_its_random_part (tests.test_contract.ReviewFindings.test_f01_encoded_forms_of_the_key_and_of_its_random_part) ... ok
+test_f01_ordinary_text_still_passes (tests.test_contract.ReviewFindings.test_f01_ordinary_text_still_passes) ... ok
+test_f01_the_key_under_five_layers_of_url_encoding (tests.test_contract.ReviewFindings.test_f01_the_key_under_five_layers_of_url_encoding) ... FAIL
+
+======================================================================
+FAIL: test_f01_a_secret_after_many_encoded_runs_is_found (tests.test_contract.ReviewFindings.test_f01_a_secret_after_many_encoded_runs_is_found)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_contract.py", line 556, in test_f01_a_secret_after_many_encoded_runs_is_found
+    self.assertEqual((d.outcome, d.rule), ("STOP", "secret_in_arguments"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('ALLOW', 'allowed') != ('STOP', 'secret_in_arguments')
+
+First differing element 0:
+'ALLOW'
+'STOP'
+
+- ('ALLOW', 'allowed')
++ ('STOP', 'secret_in_arguments')
+
+======================================================================
+FAIL: test_f01_the_key_under_five_layers_of_url_encoding (tests.test_contract.ReviewFindings.test_f01_the_key_under_five_layers_of_url_encoding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_contract.py", line 564, in test_f01_the_key_under_five_layers_of_url_encoding
+    self.assertEqual((d.outcome, d.rule), ("STOP", "secret_in_arguments"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('ALLOW', 'allowed') != ('STOP', 'secret_in_arguments')
+
+First differing element 0:
+'ALLOW'
+'STOP'
+
+- ('ALLOW', 'allowed')
++ ('STOP', 'secret_in_arguments')
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.139s
+
+FAILED (failures=2)

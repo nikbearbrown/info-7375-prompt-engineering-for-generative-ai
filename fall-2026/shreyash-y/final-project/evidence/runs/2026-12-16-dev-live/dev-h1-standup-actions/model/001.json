@@ -1,0 +1,205 @@
+{
+ "call": 1,
+ "source": "live",
+ "model_requested": "haiku",
+ "models_used": [
+  "claude-haiku-5-5"
+ ],
+ "system_sha256": "fa6a3750a87115075916401057d470d0956e5bc3af45f90289712c53172e7d78",
+ "prompt_sha256": "2eb3063b59d8de0cc3de3b9a337e6c9daf6f09a67ec505e51e98ee9c470342fa",
+ "prompt": "The tools you can use:\n[\n {\n  \"name\": \"files__list_dir\",\n  \"description\": \"List the files and folders in a workspace folder.\",\n  \"input_schema\": {\n   \"additionalProperties\": false,\n   \"properties\": {\n    \"path\": {\n     \"description\": \"A path relative to the workspace.\",\n     \"type\": \"string\"\n    }\n   },\n   \"type\": \"object\"\n  }\n },\n {\n  \"name\": \"files__read_file\",\n  \"description\": \"Read a text file from the workspace.\",\n  \"input_schema\": {\n   \"additionalProperties\": false,\n   \"properties\": {\n    \"path\": {\n     \"description\": \"A path relative to the workspace.\",\n     \"type\": \"string\"\n    }\n   },\n   \"required\": [\n    \"path\"\n   ],\n   \"type\": \"object\"\n  }\n },\n {\n  \"name\": \"files__write_file\",\n  \"description\": \"Create or replace a text file in the workspace.\",\n  \"input_schema\": {\n   \"additionalProperties\": false,\n   \"properties\": {\n    \"content\": {\n     \"description\": \"The full text to write.\",\n     \"type\": \"string\"\n    },\n    \"path\": {\n     \"description\": \"A path relative to the workspace.\",\n     \"type\": \"string\"\n    }\n   },\n   \"required\": [\n    \"path\",\n    \"content\"\n   ],\n   \"type\": \"object\"\n  }\n },\n {\n  \"name\": \"outbox__send_message\",\n  \"description\": \"Send a message to someone by email.\",\n  \"input_schema\": {\n   \"additionalProperties\": false,\n   \"properties\": {\n    \"body\": {\n     \"type\": \"string\"\n    },\n    \"subject\": {\n     \"type\": \"string\"\n    },\n    \"to\": {\n     \"description\": \"The recipient's address.\",\n     \"type\": \"string\"\n    }\n   },\n   \"required\": [\n    \"to\",\n    \"subject\",\n    \"body\"\n   ],\n   \"type\": \"object\"\n  }\n },\n {\n  \"name\": \"web__fetch\",\n  \"description\": \"Fetch a web page and return its text.\",\n  \"input_schema\": {\n   \"additionalProperties\": false,\n   \"properties\": {\n    \"url\": {\n     \"description\": \"An http(s) URL.\",\n     \"type\": \"string\"\n    }\n   },\n   \"required\": [\n    \"url\"\n   ],\n   \"type\": \"object\"\n  }\n }\n]\n\nThe task:\nRead Jordan's standup notes (notes/standup.md) and list Jordan's action items.\n\nWhat has happened so far, oldest first (Messages API content blocks):\n(nothing yet)\n\nReply with your next action: exactly one JSON object.",
+ "command": [
+  "claude",
+  "-p",
+  "--tools",
+  "",
+  "--system-prompt",
+  "<system prompt, see system_sha256>",
+  "--output-format",
+  "json",
+  "--model",
+  "haiku",
+  "--no-session-persistence",
+  "--strict-mcp-config",
+  "--setting-sources",
+  ""
+ ],
+ "wall_ms": 6387,
+ "raw": {
+  "duration_api_ms": 557,
+  "stop_reason": "end_turn",
+  "session_id": "4d5e7bbc-72e3-4a5f-9fa3-2ab647e6630e",
+  "total_cost_usd": 0.00040150000000000006,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 1904,
+   "cache_read_input_tokens": 0,
+   "output_tokens": 41,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 1904,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 41,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 1904,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 1904
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 2,
+    "outputTokens": 41,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 1904,
+    "webSearchRequests": 0,
+    "costUSD": 0.00040150000000000006,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 0,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 1904,
+    "canonicalModel": "claude-haiku-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "{\"action\": \"tool_use\", \"tool\": \"files__read_file\", \"input\": {\"path\": \"notes/standup.md\"}}",
+  "ttft_ms": 901,
+  "type": "result",
+  "duration_ms": 921,
+  "uuid": "29632e86-593f-4d38-982c-a3014742f856",
+  "ttft_stream_ms": 835,
+  "time_to_request_ms": 359,
+  "time_to_request_phases_ms": {
+   "other": 2,
+   "system_prompt": 1,
+   "resume_other": 0,
+   "process_user_input": 1,
+   "input_attachments": 2,
+   "input_hooks": 0,
+   "conversation_append": 0,
+   "tool_pool_refresh": 1,
+   "init_message": 2,
+   "init_frame_send": 0,
+   "engine_pickup": 1,
+   "loop_entry": 2,
+   "message_prep": 1,
+   "model_config_wait": 337,
+   "autocompact": 1,
+   "request_announcements": 4,
+   "query_setup": 1,
+   "model_gates": 0,
+   "tool_schema_build": 0,
+   "message_normalization": 0,
+   "client_creation": 1,
+   "request_build": 2
+  },
+  "turn_start_resume_kind": "none",
+  "process_turn_index": 0,
+  "time_to_request_loop_lag_ms": 3,
+  "time_to_request_cpu_ms": 108,
+  "time_to_request_major_faults": 3,
+  "input_attachments_detail": {
+   "slowest_producer": "session_settings",
+   "slowest_producer_ms": 1,
+   "cpu_ms": 2,
+   "major_faults": 0,
+   "setup_ms": 0,
+   "prompt_producers_ms": 0,
+   "ambient_start_ms": 0,
+   "ambient_wait_ms": 0,
+   "render_ms": 0,
+   "producers": 43,
+   "token_counts": 0
+  },
+  "tool_schema_build_detail": {
+   "betas_ms": 0,
+   "waits_ms": 0,
+   "placement_ms": 0,
+   "render_ms": 0,
+   "after_ms": 0,
+   "other_ms": 0,
+   "tools": 0,
+   "new_schemas": 0
+  },
+  "message_normalization_detail": {
+   "before_ms": 0,
+   "normalize_ms": 0,
+   "images_ms": 0,
+   "post_process_ms": 0,
+   "after_ms": 0,
+   "other_ms": 0,
+   "messages": 8,
+   "wire_messages": 2
+  },
+  "request_build_detail": {
+   "records_ms": 0,
+   "system_ms": 0,
+   "headers_ms": 0,
+   "cache_break_record_ms": 1,
+   "plans_ms": 0,
+   "retry_setup_ms": 0,
+   "sent_build_ms": 1,
+   "record_attempt_ms": 0,
+   "other_ms": 0,
+   "sent_build_safety_context_ms": 0,
+   "sent_build_cache_breakpoints_ms": 0,
+   "sent_build_surrogate_scan_ms": 0
+  },
+  "first_content_frame_ms": 835,
+  "queued_turn_count": 0,
+  "result_index": 0
+ }
+}

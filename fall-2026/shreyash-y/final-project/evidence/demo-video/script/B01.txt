@@ -1,0 +1,3 @@
+How it works  (about 22 s)
+
+Every tool call goes through the firewall, and it gives one of four answers. Allow, for safe reads inside the workspace. Deny, for anything outside my rules. Ask, which waits for my yes before anything is sent or shared. And stop, which ends the session if the agent goes for a secret. The servers, the person and the API key are all fake, so nothing real can leak.

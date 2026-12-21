@@ -1,0 +1,24 @@
+# The whole suite on four Python versions, firewall v1.2 as finished in FP-CP35 (fixture output)
+# Written by Claude Code on 2026-12-19 22:41 EST, from commit 91fb5531. Command: <python> -m unittest discover -s tests
+# FP-CP35 closed two holes in the finding-1 fix (see 10-decoder-early-stop-tests-on-fp-cp33.txt); the
+# FP-CP33 run of this suite, 136 tests, is 09-suite-python-versions-v1.2.txt.
+
+## Python 3.11.15 (uv's choice)
+Ran 139 tests in 7.350s
+OK
+
+## Python 3.12.16 (uv's choice)
+Ran 139 tests in 6.399s
+OK
+
+## Python 3.13.14 (uv's choice)
+Ran 139 tests in 7.406s
+OK
+
+## Python 3.14.6 (uv's choice)
+Ran 139 tests in 7.477s
+OK
+
+## Python 3.13.14 (Homebrew)
+Ran 139 tests in 7.245s
+OK
