@@ -1,0 +1,44 @@
+# Saved output: `env -u A11YPROOF_ADAPTER_BROWSER npm run test:adapters -- --reporter=default --reporter=json --outputFile.json=<scratch>/3-adapters.json > <scratch>/3-adapters.txt 2>&1; echo EXIT=$?`
+# Working folder: <repo> (the A11yProof checkout); <scratch> is a temporary folder outside the repository
+# Started: 2026-12-20 20:54:18.337 UTC (startTime in test-adapters.json)
+# Finished: 20:54:24 UTC (time the output file was last written)
+# Exit status: 0 (printed by `echo EXIT=$?` in the same shell right after the command, in the session that ran it; not part of the raw output)
+# Result: 6 test files passed, 5 skipped (11); 47 tests passed, 0 failed, 49 skipped (96). The 49 skipped tests are the browser tests, which run only with A11YPROOF_ADAPTER_BROWSER=1 (see README.md)
+# commit: 8cacbe64e2381990e487195bda2a4a2bc90b66d8 plus uncommitted changes; working tree and environment in README.md and environment.txt of this folder
+# Raw output SHA-256: b43544578241f8991a6e37dd822a43703d4b127652941c404f86a41351a0a42e (the raw file is kept locally, outside this repository, and not published)
+# Change from the raw output: the absolute path of the working folder was replaced by <repo>, and the absolute path of the temporary output folder by <scratch>; nothing else
+# These SHA-256 values are checksums of files; they are not Git commit identifiers.
+==== BEGIN OUTPUT ====
+
+> a11yproof@0.0.0 test:adapters
+> vitest run --config vitest.adapters.config.ts --reporter=default --reporter=json --outputFile.json=<scratch>/3-adapters.json
+
+
+ RUN  v5.1.2 <repo>
+
+ ↓ test/adapters/browser-isolation.test.ts (22 tests | 22 skipped)
+ ↓ test/adapters/browser.test.ts (8 tests | 8 skipped)
+ ↓ test/adapters/browser-pages.test.ts (9 tests | 9 skipped)
+ ↓ test/adapters/cli-exit.test.ts (3 tests | 3 skipped)
+ ✓ test/adapters/git-publisher.test.ts (9 tests) 2397ms
+   ✓ GitSandboxPublisher (9)
+     ✓ never forces: a remote branch that moved on is a failure, not an overwrite 552ms
+ ↓ test/adapters/gate-browser.test.ts (7 tests | 7 skipped)
+ ✓ test/adapters/git-sandbox.test.ts (8 tests) 1350ms
+   ✓ GitSandboxEditor (8)
+     ✓ the branch diff accumulates and a reset returns to an earlier commit exactly 356ms
+ ✓ test/adapters/file-ledger.test.ts (7 tests) 195ms
+ ✓ test/adapters/gate-e2e.test.ts (3 tests) 55ms
+ ✓ test/adapters/key-files.test.ts (6 tests) 16ms
+ ✓ test/adapters/claude-agent.test.ts (14 tests) 4ms
+
+ Test Files  6 passed | 5 skipped (11)
+      Tests  47 passed | 49 skipped (96)
+   Start at  15:54:18
+   Duration  5.99s (tests 77%, import 22%, transform 1%)
+
+    Isolate  11 workers spawned · ~66ms startup each (spawn + environment, per file)
+             at least ~656ms faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to <scratch>/3-adapters.json
+==== END OUTPUT ====

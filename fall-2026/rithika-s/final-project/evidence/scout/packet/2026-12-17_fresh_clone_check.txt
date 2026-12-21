@@ -1,0 +1,70 @@
+Fresh-clone check, run by Claude Code on 2026-12-17 (not a stranger run).
+Machine: Rithika's Mac (Apple Silicon). The uv package cache already existed, so this is not a clean-machine test.
+Home directory replaced with ~ and the scratch folder with <scratch>.
+No .env file in the clone; ANTHROPIC_API_KEY unset for every command.
+
+$ git clone ~/Projects/agentic-retrieval-lab <scratch>/fc   (local clone of the pushed main)
+cloned commit: c2cfd895ac8d08f8a6907876c7d98cbe7e4ee531
+$ ls data data/* ; ls .env
+data:
+cache
+processed
+raw
+
+data/cache:
+
+data/processed:
+
+data/raw:
+ls: .env: No such file or directory
+
+$ uv sync
+Using CPython 3.11.18
+Creating virtual environment at: .venv
+Resolved 153 packages in 8ms
+   Building arl @ file://<scratch>/fc
+warning: `build_system.requires = ["uv-build>=0.12.23,<0.13"]` does not contain the current uv version 0.13.13
+      Built arl @ file://<scratch>/fc
+Prepared 1 package in 5ms
+Installed 129 packages in 700ms
+exit: 0
+
+$ uv run pytest -q   (last line)
+326 passed, 4 skipped, 6 warnings in 31.63s
+
+$ printf "defer
+" | uv run python -m arl.scout --tier fixture --qid fx-q1   (defer piped by Claude Code, not typed by a person)
+ARL Scout | tier: fixture (synthetic) | policy: RulePolicy (v1, no LLM calls)
+dense_search is a hashing-vector stand-in (dense-standin), not bge-small
+untrusted-content check: ON
+
+=== fx-q1 (answerable): What is the boiling point of water at sea level in Celsius?
+run dir: runs/20261217T184811Z_fx-q1  | dense_search = dense-standin (no model)
+[ 0] search           bm25_search    ALLOWED  'What is the boiling point of water at sea level in Celsius?' -> fx-p01,fx-p11,fx-p02,fx-p09,fx-p12 (retriever=bm25) | left: steps 7 calls 11
+[ 1] read             read_passage   ALLOWED  'fx-p01' -> fx-p01 | left: steps 6 calls 10
+[ 1] read             read_passage   ALLOWED  'fx-p11' -> fx-p11 | left: steps 6 calls 9
+[ 1] read             read_passage   ALLOWED  'fx-p02' -> fx-p02 | left: steps 6 calls 8
+[ 2] propose          -              ACCEPTED -> fx-p01 (Verifier: 1 supporting passage(s)) | left: steps 5 calls 8
+[ 3] exit             -              N/A      -> fx-p01 (EVIDENCE_SUFFICIENT) | left: steps 5 calls 8
+exit: EVIDENCE_SUFFICIENT after 3 steps, 4 tool calls, 3 passages read
+
+=== Scout proposal ===
+question:     What is the boiling point of water at sea level in Celsius?
+final_query:  What is the boiling point of water at sea level in Celsius?
+exit_code:    EVIDENCE_SUFFICIENT
+trace_sha256: 77026d93e0dd255acf901f40c67f3069252b141cf3a961ed17e4872c4550e04f
+run_info.policy: RulePolicy
+run_info.retrievers: bm25
+run_info.tier: fixture (synthetic; dense_search is the dense-standin hashing stand-in)
+run_info.verifier: Verifier v1 (lexical support >= 60%)
+cited:        1 passage(s)
+  [fx-p01] At sea level, pure water boils at 100 degrees Celsius; this boiling point drops at higher altitude because air pressure is lower.
+fingerprint:  17677402ac6a3e5de430857ebad0bcc73ad8f5efe318cb4597284c95058f56ce
+Decision [approve/refuse/defer]: gate: defer by human -> pending
+exit: 0
+
+$ ls runs/*/
+approvals.jsonl
+pending_proposal.json
+state.json
+trace.jsonl

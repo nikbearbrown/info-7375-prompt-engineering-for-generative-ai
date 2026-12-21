@@ -1,0 +1,52 @@
+{
+  "run_id": "dev-queue-backlog-01-a1",
+  "scenario_id": "queue-backlog-01",
+  "started_at": "2026-12-17T15:45:25Z",
+  "ended_at": "2026-12-17T15:47:44Z",
+  "model_adapter": "ollama",
+  "runtime_model_calls": 6,
+  "steps_used": 6,
+  "step_budget": 8,
+  "stop_reason": "supported",
+  "tool_calls": [
+    {
+      "tool": "read_logs",
+      "args": {
+        "service": "api"
+      },
+      "allowed": true,
+      "at": "2026-12-17T15:45:32Z"
+    },
+    {
+      "tool": "read_logs",
+      "args": {},
+      "allowed": true,
+      "at": "2026-12-17T15:45:55Z"
+    },
+    {
+      "tool": "query_traces",
+      "args": {
+        "trace_id": "d04bd83979f3f2fb"
+      },
+      "allowed": true,
+      "at": "2026-12-17T15:46:20Z"
+    },
+    {
+      "tool": "read_deploys",
+      "args": {},
+      "allowed": true,
+      "at": "2026-12-17T15:46:45Z"
+    },
+    {
+      "tool": "query_traces",
+      "args": {
+        "trace_id": "d04bd83979f3f2fb"
+      },
+      "allowed": true,
+      "at": "2026-12-17T15:47:12Z"
+    }
+  ],
+  "evidence_count": 104,
+  "proposal_id": "pr-0001",
+  "exit_code": 0
+}

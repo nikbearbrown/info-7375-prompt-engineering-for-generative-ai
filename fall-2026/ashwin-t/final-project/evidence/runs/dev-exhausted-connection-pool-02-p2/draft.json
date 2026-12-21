@@ -1,0 +1,13 @@
+{
+  "proposal_id": "pr-0001",
+  "diagnosis": "The service is experiencing issues acquiring database connections, leading to a 503 error.",
+  "action": {
+    "name": "restart_worker",
+    "target": "api",
+    "params": {}
+  },
+  "claims": [
+    "cl-001",
+    "cl-002"
+  ]
+}

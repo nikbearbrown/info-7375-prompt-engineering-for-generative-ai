@@ -1,0 +1,80 @@
+{
+ "company": "COALITION INC",
+ "verdict": "NETWORK",
+ "rule": 4,
+ "why": "recent H-1B filing; nothing qualifying open",
+ "warning": "A past filing shows this employer filed for a role on a given date; a live posting shows a job was open when fetched. Neither means it will sponsor or hire you now.",
+ "website": "coalition.io",
+ "recent_h1b_filings": [
+  {
+   "CASE_NUMBER": "I-200-26230-177248",
+   "VISA_CLASS": "H-1B",
+   "CASE_STATUS": "Certified",
+   "DECISION_DATE": "2026-08-25",
+   "JOB_TITLE": "Senior Applied Scientist",
+   "EMPLOYER_NAME": "Coalition Inc.",
+   "WORKSITE_CITY": "Boston",
+   "WORKSITE_STATE": "MA"
+  }
+ ],
+ "recent_filing_count": 1,
+ "lca_window": {
+  "newest_decision_date": "2026-09-30",
+  "from": "2026-06-30"
+ },
+ "h_entry": "Data Scientist",
+ "boards": [
+  {
+   "board_url": "https://boards.greenhouse.io/coalition",
+   "ats": "greenhouse",
+   "slug": "coalition",
+   "decision": "approve",
+   "decision_valid": true,
+   "why_invalid": "",
+   "evidence_sha256": "8f35cd9041ec5fb9e0aba66bbb7906db1303c8220bbdd9a8405c8f8ecd6416a1",
+   "api_company_name": "Coalition, Inc.",
+   "from_llm_alias": false
+  }
+ ],
+ "board_status": "approved",
+ "postings": [
+  {
+   "title": "Marketing Data Analyst (Contract)",
+   "location": "Any location, United States",
+   "url": "https://www.coalitioninc.com/job-posting?gh_jid=4735281005",
+   "board_url": "https://boards.greenhouse.io/coalition",
+   "qualifies": false,
+   "title_rule": "title rule",
+   "years_rule": {
+    "ok": false,
+    "quote": "5+ years"
+   },
+   "location_rule": "location allowed",
+   "exclusion_rule": {
+    "excluded": false,
+    "quote": null
+   },
+   "text_excerpt": "About us \nCoalition is the world's first Active Insurance provider designed to help prevent digital risk before it strikes. Founded in 2017, Coalition combines comprehensive insurance coverage and innovative cybersecurity tools to help businesses manage and mitigate potential cyberattacks.   \nOpportunities to make an impact with bold thinking are real—and happening daily at Coalition.\n About the role \nAs Marketing Data Analyst, you will own the analytical point of view on marketing performance across Coalition's insurance and security businesses. You will connect data from across the marketing"
+  }
+ ],
+ "postings_on_approved_boards": 34,
+ "manual_check": null,
+ "funding": {
+  "company": "COALITION INC",
+  "search_url": "https://efts.sec.gov/LATEST/search-index?q=%22Coalition%22&forms=D",
+  "search_status": 200,
+  "search_file": "raw/sec/coalition-inc/search.body",
+  "found": true,
+  "file_date": "2022-07-08",
+  "amount": {
+   "field": "totalAmountSold",
+   "value": "221399903"
+  },
+  "cik": "0001937129",
+  "adsh": "0001937129-22-000001",
+  "display_name": "Coalition, Inc.  (CIK 0001937129)",
+  "doc_url": "https://www.sec.gov/Archives/edgar/data/1937129/000193712922000001/primary_doc.xml",
+  "doc_status": 200,
+  "doc_file": "raw/sec/coalition-inc/primary_doc.body"
+ }
+}

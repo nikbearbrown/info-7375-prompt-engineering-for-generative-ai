@@ -1,0 +1,9 @@
+.controls {display:grid; grid-template-columns:1.12fr auto 1.3fr 1fr 1fr; gap:12px; align-items:end; padding-bottom:18px; border-bottom:1px solid var(--line-strong)}
+.field {position:relative; min-width:0; display:grid; gap:5px; color:var(--muted); font-size:.8rem}
+.field select {appearance:none; width:100%; height:46px; background:var(--panel); border:1px solid var(--line-strong); border-radius:7px; font-size:clamp(.88rem,1.15vw,1.08rem); color:var(--text); padding:0 28px 0 12px; text-overflow:ellipsis}
+.field select:hover {border-color:var(--accent)}
+.field:after {content:""; position:absolute; bottom:21px; right:14px; width:7px; height:7px; border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:rotate(45deg); pointer-events:none}
+.field:first-child select {font-size:1.16rem; font-weight:600}
+.arrow {font-size:1.6rem; line-height:46px}
+@container (max-width:850px) {.controls{gap:6px}.field select{padding-left:8px}}
+@container (max-width:670px) {.controls{grid-template-columns:1fr 1fr;gap:10px}.arrow{display:none}}

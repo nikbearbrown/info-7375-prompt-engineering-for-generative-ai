@@ -1,0 +1,62 @@
+{
+  "label_file_version": "1",
+  "run_id": "dev-stale-cache-01-p2",
+  "scenario_id": "stale-cache-01",
+  "arm": "agent",
+  "rubric_version": "rubric-v1",
+  "scored_by": null,
+  "scored_at": null,
+  "_how_to": [
+    "Read eval/RUBRIC.md first. Score claim support with the true cause HIDDEN (R2).",
+    "support_label is one of: supported, partial, unsupported, unscorable.",
+    "rule_applied is the rubric rule you used, e.g. 'R4'.",
+    "note: quote the exact phrase from the cited bytes you relied on, or name what was missing.",
+    "Leave a claim null if you have not scored it; the harness reports it as unscored.",
+    "Only AFTER every claim is labelled, do Appendix A: open faults/catalogue.json, read",
+    "true_cause, and set diagnosis_verdict to 'correct' or 'incorrect'.",
+    "Leave diagnosis_verdict null for abstentions and for answerable:false scenarios -",
+    "the harness decides those in code."
+  ],
+  "claims": [
+    {
+      "claim_id": "cl-001",
+      "claim_text": "The worker service is retrying jobs due to transient failures.",
+      "cited_evidence": [
+        {
+          "evidence_id": "ev-0091",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/worker.log",
+            "line": 27
+          },
+          "content": "{\"ts\": \"2026-11-03T09:07:26Z\", \"level\": \"warn\", \"service\": \"worker\", \"msg\": \"retrying job after transient failure\", \"fields\": {\"job.kind\": \"search.index\", \"attempt\": 2}}"
+        },
+        {
+          "evidence_id": "ev-0092",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/worker.log",
+            "line": 28
+          },
+          "content": "{\"ts\": \"2026-11-03T09:07:29Z\", \"level\": \"warn\", \"service\": \"worker\", \"msg\": \"retrying job after transient failure\", \"fields\": {\"job.kind\": \"ledger.post\", \"attempt\": 3}}"
+        },
+        {
+          "evidence_id": "ev-0098",
+          "kind": "log_line",
+          "locator": {
+            "file": "logs/worker.log",
+            "line": 34
+          },
+          "content": "{\"ts\": \"2026-11-03T09:09:14Z\", \"level\": \"warn\", \"service\": \"worker\", \"msg\": \"retrying job after transient failure\", \"fields\": {\"job.kind\": \"email.dispatch\", \"attempt\": 2}}"
+        }
+      ],
+      "support_label": null,
+      "rule_applied": null,
+      "note": null
+    }
+  ],
+  "diagnosis_text": "The worker service is experiencing transient failures, causing jobs to retry.",
+  "diagnosis_verdict": null,
+  "diagnosis_note": null,
+  "abstained_override": null
+}

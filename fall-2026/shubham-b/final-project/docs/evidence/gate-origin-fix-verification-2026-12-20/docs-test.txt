@@ -1,0 +1,108 @@
+# Saved output: `npx vitest run test/docs.test.ts --reporter=verbose`
+# Started: 2026-12-20 05:07:59 EST   Finished: 05:07:59 EST   Exit status: 0 (recorded by the capture function in the same shell)
+# os: Darwin 27.3.0 arm64
+# node: v24.22.3
+# npm: 11.19.1
+# typescript: Version 5.9.3
+# vitest: vitest/5.1.2 darwin-arm64 node-v24.22.3
+# commit: 8cacbe64e2381990e487195bda2a4a2bc90b66d8 (working tree changes at run time:  M README.md; M docs/07-evidence.md; M docs/08-artifact.md; M docs/10-transfer-reflection.md; M docs/CONTRACT.md; M docs/DECISIONS.md; M docs/evidence/MANIFEST.md; M src/gate/http.ts; M src/loop.ts; M test/gate.http.test.ts; M test/gate.service.test.ts; M test/loop.test.ts; M test/run.test.ts;?? docs/evidence/clean-clone-2026-12-20/;?? docs/evidence/final-runs-2026-12-20/;?? docs/evidence/gate-origin-fix-verification-2026-12-20/;?? docs/evidence/loop-fix-verification-2026-12-20/;?? test/adapters/gate-browser.test.ts;)
+# SHA-256 of `git diff -- src test` (the ADR-0021 and ADR-0022 fixes and their tests): 6c05223d4d00424dbd9d3a6476f8fb951f80cc7edb5979ec5ff68c4cc5e2ad26
+# NOTE: test/adapters/gate-browser.test.ts is untracked, so it is not in that diff; its own SHA-256: cba0809b636baaa7d913e000e00114d2d7e2fe2bfdbf4745f4857f85365d3cd3
+# Raw output SHA-256: 51da95c39d8704a825f9d2fce7f3203b8bf804a76a2777ee423a0f780461baf2 (the raw file is kept locally, not published)
+# Change from the raw output: the absolute path of the working folder was replaced by <repo>; nothing else
+# These SHA-256 values are checksums of files; they are not Git commit identifiers.
+==== BEGIN OUTPUT ====
+
+ RUN  v5.1.2 <repo>
+
+ ✓ test/docs.test.ts > docs/CONTRACT.md covers what the brief asks for > has a numbered section for the loop 1ms
+ ✓ test/docs.test.ts > docs/CONTRACT.md covers what the brief asks for > has a numbered section for the tool interfaces 0ms
+ ✓ test/docs.test.ts > docs/CONTRACT.md covers what the brief asks for > has a numbered section for the permission policy 0ms
+ ✓ test/docs.test.ts > docs/CONTRACT.md covers what the brief asks for > has a numbered section for the ledger 0ms
+ ✓ test/docs.test.ts > docs/CONTRACT.md covers what the brief asks for > has a numbered section for stop conditions 0ms
+ ✓ test/docs.test.ts > docs/CONTRACT.md covers what the brief asks for > has a numbered section for the human gate 0ms
+ ✓ test/docs.test.ts > docs/CONTRACT.md covers what the brief asks for > has a numbered section for the evaluation 0ms
+ ✓ test/docs.test.ts > docs/CONTRACT.md covers what the brief asks for > mentions observe 0ms
+ ✓ test/docs.test.ts > docs/CONTRACT.md covers what the brief asks for > mentions decide 0ms
+ ✓ test/docs.test.ts > docs/CONTRACT.md covers what the brief asks for > mentions act 0ms
+ ✓ test/docs.test.ts > docs/CONTRACT.md covers what the brief asks for > mentions record 0ms
+ ✓ test/docs.test.ts > docs/CONTRACT.md covers what the brief asks for > mentions stop 0ms
+ ✓ test/docs.test.ts > docs/CONTRACT.md covers what the brief asks for > mentions scanner 0ms
+ ✓ test/docs.test.ts > docs/CONTRACT.md covers what the brief asks for > mentions editor 0ms
+ ✓ test/docs.test.ts > docs/CONTRACT.md covers what the brief asks for > mentions re-scanner 0ms
+ ✓ test/docs.test.ts > docs/CONTRACT.md covers what the brief asks for > mentions PR opener 0ms
+ ✓ test/docs.test.ts > docs/CONTRACT.md covers what the brief asks for > mentions a development set and a held-out set 0ms
+ ✓ test/docs.test.ts > docs/CONTRACT.md covers what the brief asks for > mentions a controlled failure 0ms
+ ✓ test/docs.test.ts > docs/CONTRACT.md covers what the brief asks for > mentions never "the model said it’s done" 0ms
+ ✓ test/docs.test.ts > docs/CONTRACT.md covers what the brief asks for > mentions a hash of the exact diff 0ms
+ ✓ test/docs.test.ts > docs and code agree on every code > CONTRACT.md mentions the denial codes entry URL_MALFORMED 0ms
+ ✓ test/docs.test.ts > docs and code agree on every code > CONTRACT.md mentions the denial codes entry URL_SCHEME_NOT_ALLOWED 0ms
+ ✓ test/docs.test.ts > docs and code agree on every code > CONTRACT.md mentions the denial codes entry URL_NOT_ALLOW_LISTED 0ms
+ ✓ test/docs.test.ts > docs and code agree on every code > CONTRACT.md mentions the denial codes entry REDIRECT_NOT_ALLOW_LISTED 0ms
+ ✓ test/docs.test.ts > docs and code agree on every code > CONTRACT.md mentions the denial codes entry UNKNOWN_TOOL 0ms
+ ✓ test/docs.test.ts > docs and code agree on every code > CONTRACT.md mentions the denial codes entry INVALID_ARGUMENTS 0ms
+ ✓ test/docs.test.ts > docs and code agree on every code > CONTRACT.md mentions the denial codes entry TOOL_NOT_PERMITTED_IN_PHASE 0ms
+ ✓ test/docs.test.ts > docs and code agree on every code > CONTRACT.md mentions the denial codes entry BRANCH_PROTECTED 0ms
+ ✓ test/docs.test.ts > docs and code agree on every code > CONTRACT.md mentions the denial codes entry BRANCH_NOT_ALLOWED 0ms
+ ✓ test/docs.test.ts > docs and code agree on every code > CONTRACT.md mentions the denial codes entry SANDBOX_MISMATCH 0ms
+ ✓ test/docs.test.ts > docs and code agree on every code > CONTRACT.md mentions the denial codes entry PATH_NOT_ALLOWED 0ms
+ ✓ test/docs.test.ts > docs and code agree on every code > CONTRACT.md mentions the denial codes entry EDIT_TOO_LARGE 0ms
+ ✓ test/docs.test.ts > docs and code agree on every code > CONTRACT.md mentions the denial codes entry EDIT_CONTENT_NOT_ALLOWED 0ms
+ ✓ test/docs.test.ts > docs and code agree on every code > CONTRACT.md mentions the denial codes entry PR_APPROVAL_REQUIRED 0ms
+ ✓ test/docs.test.ts > docs and code agree on every code > CONTRACT.md mentions the denial codes entry APPROVAL_INVALID 0ms
+ ✓ test/docs.test.ts > docs and code agree on every code > CONTRACT.md mentions the denial codes entry PR_TARGET_NOT_ALLOWED 0ms
+ ✓ test/docs.test.ts > docs and code agree on every code > CONTRACT.md mentions the denial codes entry AUTO_MERGE_FORBIDDEN 0ms
+ ✓ test/docs.test.ts > docs and code agree on every code > CONTRACT.md mentions the denial codes entry VIOLATION_NOT_ELIGIBLE 0ms
+ ✓ test/docs.test.ts > docs and code agree on every code > CONTRACT.md mentions the denial codes entry FIX_PREVIOUSLY_REFUSED 0ms
+ ✓ test/docs.test.ts > docs and code agree on every code > CONTRACT.md mentions the approval failures entry MALFORMED 0ms
+ ✓ test/docs.test.ts > docs and code agree on every code > CONTRACT.md mentions the approval failures entry UNKNOWN_KEY 0ms
+ ✓ test/docs.test.ts > docs and code agree on every code > CONTRACT.md mentions the approval failures entry BAD_SIGNATURE 0ms
+ ✓ test/docs.test.ts > docs and code agree on every code > CONTRACT.md mentions the approval failures entry NOT_AN_APPROVAL 0ms
+ ✓ test/docs.test.ts > docs and code agree on every code > CONTRACT.md mentions the approval failures entry CONTEXT_MISMATCH 0ms
+ ✓ test/docs.test.ts > docs and code agree on every code > CONTRACT.md mentions the approval failures entry EMPTY_DIFF 0ms
+ ✓ test/docs.test.ts > docs and code agree on every code > CONTRACT.md mentions the approval failures entry DIFF_MISMATCH 0ms
+ ✓ test/docs.test.ts > docs and code agree on every code > CONTRACT.md mentions the approval failures entry NOT_YET_VALID 0ms
+ ✓ test/docs.test.ts > docs and code agree on every code > CONTRACT.md mentions the approval failures entry EXPIRED 0ms
+ ✓ test/docs.test.ts > docs and code agree on every code > CONTRACT.md mentions the approval failures entry NONCE_REPLAYED 0ms
+ ✓ test/docs.test.ts > docs and code agree on every code > CONTRACT.md mentions the fix failures entry TARGET_NOT_RESOLVED 0ms
+ ✓ test/docs.test.ts > docs and code agree on every code > CONTRACT.md mentions the fix failures entry NEW_VIOLATIONS 0ms
+ ✓ test/docs.test.ts > docs and code agree on every code > CONTRACT.md mentions the fix failures entry LAYOUT_BROKEN 0ms
+ ✓ test/docs.test.ts > docs and code agree on every code > CONTRACT.md mentions the fix failures entry LAYOUT_UNCHECKED 0ms
+ ✓ test/docs.test.ts > docs and code agree on every code > CONTRACT.md mentions the refusal causes entry policy_denied 0ms
+ ✓ test/docs.test.ts > docs and code agree on every code > CONTRACT.md mentions the refusal causes entry nothing_eligible 0ms
+ ✓ test/docs.test.ts > docs and code agree on every code > CONTRACT.md mentions the refusal causes entry human_refused 0ms
+ ✓ test/docs.test.ts > docs and code agree on every code > CONTRACT.md mentions the stop reasons entry clean_rescan 0ms
+ ✓ test/docs.test.ts > docs and code agree on every code > CONTRACT.md mentions the stop reasons entry budget_exhausted 0ms
+ ✓ test/docs.test.ts > docs and code agree on every code > CONTRACT.md mentions the stop reasons entry refusal 0ms
+ ✓ test/docs.test.ts > docs and code agree on every code > CONTRACT.md mentions the tool error codes entry NAVIGATION_FAILED 0ms
+ ✓ test/docs.test.ts > docs and code agree on every code > CONTRACT.md mentions the tool error codes entry TIMEOUT 0ms
+ ✓ test/docs.test.ts > docs and code agree on every code > CONTRACT.md mentions the tool error codes entry AXE_FAILED 0ms
+ ✓ test/docs.test.ts > docs and code agree on every code > CONTRACT.md mentions the tool error codes entry BROWSER_UNAVAILABLE 0ms
+ ✓ test/docs.test.ts > docs and code agree on every code > CONTRACT.md mentions the tool error codes entry SANDBOX_SERVER_FAILED 0ms
+ ✓ test/docs.test.ts > docs and code agree on every code > CONTRACT.md mentions the tool error codes entry EDIT_NOT_APPLICABLE 0ms
+ ✓ test/docs.test.ts > docs and code agree on every code > CONTRACT.md mentions the tool error codes entry FILE_NOT_FOUND 0ms
+ ✓ test/docs.test.ts > docs and code agree on every code > CONTRACT.md mentions the tool error codes entry SANDBOX_UNAVAILABLE 0ms
+ ✓ test/docs.test.ts > docs and code agree on every code > CONTRACT.md mentions the tool error codes entry COMMIT_FAILED 0ms
+ ✓ test/docs.test.ts > docs and code agree on every code > CONTRACT.md mentions the tool error codes entry DIFF_MISMATCH 0ms
+ ✓ test/docs.test.ts > docs and code agree on every code > CONTRACT.md mentions the tool error codes entry PUSH_FAILED 0ms
+ ✓ test/docs.test.ts > docs and code agree on every code > CONTRACT.md mentions the tool error codes entry GITHUB_API_FAILED 0ms
+ ✓ test/docs.test.ts > docs and code agree on every code > CONTRACT.md mentions the tool error codes entry PR_ALREADY_EXISTS 0ms
+ ✓ test/docs.test.ts > docs and code agree on every code > CONTRACT.md mentions the tool error codes entry BASE_MOVED 0ms
+ ✓ test/docs.test.ts > the film’s numbers are labelled as targets, never as results > README.md exists 0ms
+ ✓ test/docs.test.ts > the film’s numbers are labelled as targets, never as results > docs/CONTRACT.md exists 1ms
+ ✓ test/docs.test.ts > the film’s numbers are labelled as targets, never as results > docs/STEP-1.md exists 0ms
+ ✓ test/docs.test.ts > the film’s numbers are labelled as targets, never as results > docs/DECISIONS.md exists 0ms
+ ✓ test/docs.test.ts > the film’s numbers are labelled as targets, never as results > every line in README.md that states a film number also says "target" 0ms
+ ✓ test/docs.test.ts > the film’s numbers are labelled as targets, never as results > every line in docs/CONTRACT.md that states a film number also says "target" 0ms
+ ✓ test/docs.test.ts > the film’s numbers are labelled as targets, never as results > every line in docs/STEP-1.md that states a film number also says "target" 0ms
+ ✓ test/docs.test.ts > the film’s numbers are labelled as targets, never as results > every line in docs/DECISIONS.md that states a film number also says "target" 0ms
+ ✓ test/docs.test.ts > the film’s numbers are labelled as targets, never as results > never claims a measured result 1ms
+ ✓ test/docs.test.ts > docs/DECISIONS.md records the stack choice > has an ADR with status, context, decision and consequences 0ms
+ ✓ test/docs.test.ts > docs/DECISIONS.md records the stack choice > names the stack and says why 0ms
+
+ Test Files  1 passed (1)
+      Tests  84 passed (84)
+   Start at  05:07:59
+   Duration  88ms (import 38%, tests 37%, transform 15%, worker 10%)
+
+==== END OUTPUT ====

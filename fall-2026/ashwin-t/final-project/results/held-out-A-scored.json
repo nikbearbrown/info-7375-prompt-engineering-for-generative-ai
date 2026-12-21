@@ -1,0 +1,1966 @@
+{
+  "arms": {
+    "agent": {
+      "abstentions": {
+        "on_answerable_scenarios_NEVER_CORRECT": 0,
+        "on_scenarios_with_no_answerable_flag": 0,
+        "on_unanswerable_scenarios_COUNT_AS_CORRECT": 1,
+        "total": 1
+      },
+      "arm": "agent",
+      "citation_validity": {
+        "claims_total": 8,
+        "mismatched": 0,
+        "missing": 0,
+        "runs_with_checker": 7,
+        "runs_without_checker": 0,
+        "status_sources": [
+          "agent.checker.verify()",
+          "no claims"
+        ],
+        "unchecked_claims": 0,
+        "uncited": 0,
+        "unreadable_status": 0,
+        "verified": 8,
+        "verified_over_all_claims": [
+          8,
+          8
+        ]
+      },
+      "claim_support": {
+        "claims_total": 8,
+        "label_files_used": [
+          "eval/labels/held2-bad-config-deploy-03-a1.json",
+          "eval/labels/held2-exhausted-connection-pool-03-a1.json",
+          "eval/labels/held2-gc-pause-02-a1.json",
+          "eval/labels/held2-queue-backlog-02-a1.json",
+          "eval/labels/held2-slow-query-02-a1.json",
+          "eval/labels/held2-slow-query-03-a1.json",
+          "eval/labels/held2-stale-cache-03-a1.json"
+        ],
+        "partial": 1,
+        "scored_over_total": [
+          8,
+          8
+        ],
+        "source": "human labels in label files; never computed by this harness",
+        "status": "scored",
+        "supported": 2,
+        "unscorable": 0,
+        "unscored": 0,
+        "unsupported": 5
+      },
+      "context_telemetry": {
+        "arm_reportable_as_clean": true,
+        "clean_aggregate": {
+          "completion_tokens_total": 3816,
+          "eval_duration_s_total": 182.187821,
+          "evidence_omitted_ids": [
+            "ev-0001",
+            "ev-0002",
+            "ev-0003",
+            "ev-0004",
+            "ev-0005",
+            "ev-0006",
+            "ev-0007",
+            "ev-0008",
+            "ev-0009",
+            "ev-0010",
+            "ev-0011",
+            "ev-0012",
+            "ev-0013",
+            "ev-0014"
+          ],
+          "evidence_omitted_total": 209,
+          "label": "clean runs only",
+          "latency_s_mean_per_run": 129.143,
+          "latency_s_total": 903.998,
+          "load_duration_s_total": 2.673581,
+          "note": "a field nothing recorded is null (unknown), never 0",
+          "prompt_chars_max": 11228,
+          "prompt_eval_duration_s_total": 716.2134,
+          "prompt_tokens_max": 4375,
+          "prompt_tokens_mean": 3642.143,
+          "prompt_tokens_total": 152970,
+          "run_ids": [
+            "held2-bad-config-deploy-03-a1",
+            "held2-exhausted-connection-pool-03-a1",
+            "held2-gc-pause-02-a1",
+            "held2-queue-backlog-02-a1",
+            "held2-slow-query-02-a1",
+            "held2-slow-query-03-a1",
+            "held2-stale-cache-03-a1"
+          ],
+          "runs": 7,
+          "steps_with_telemetry": 42,
+          "total_duration_s_total": 902.947827
+        },
+        "flagged_runs": [],
+        "how_to_read": "clean_aggregate holds only runs in which NO step was truncated. A truncated run is never averaged into it. including_flagged_aggregate is diagnostic only and must not be quoted as a result. A null field means nothing recorded it; it does not mean zero.",
+        "including_flagged_aggregate": {
+          "completion_tokens_total": 3816,
+          "eval_duration_s_total": 182.187821,
+          "evidence_omitted_ids": [
+            "ev-0001",
+            "ev-0002",
+            "ev-0003",
+            "ev-0004",
+            "ev-0005",
+            "ev-0006",
+            "ev-0007",
+            "ev-0008",
+            "ev-0009",
+            "ev-0010",
+            "ev-0011",
+            "ev-0012",
+            "ev-0013",
+            "ev-0014"
+          ],
+          "evidence_omitted_total": 209,
+          "label": "ALL runs with telemetry, flagged ones INCLUDED \u2014 not a result",
+          "latency_s_mean_per_run": 129.143,
+          "latency_s_total": 903.998,
+          "load_duration_s_total": 2.673581,
+          "note": "a field nothing recorded is null (unknown), never 0",
+          "prompt_chars_max": 11228,
+          "prompt_eval_duration_s_total": 716.2134,
+          "prompt_tokens_max": 4375,
+          "prompt_tokens_mean": 3642.143,
+          "prompt_tokens_total": 152970,
+          "run_ids": [
+            "held2-bad-config-deploy-03-a1",
+            "held2-exhausted-connection-pool-03-a1",
+            "held2-gc-pause-02-a1",
+            "held2-queue-backlog-02-a1",
+            "held2-slow-query-02-a1",
+            "held2-slow-query-03-a1",
+            "held2-stale-cache-03-a1"
+          ],
+          "runs": 7,
+          "steps_with_telemetry": 42,
+          "total_duration_s_total": 902.947827
+        },
+        "per_run": [
+          {
+            "evidence_omitted_total": 35,
+            "input_token_ceiling": 7168,
+            "latency_s_total": 153.817,
+            "model_errors": [],
+            "prompt_char_budget": 12185,
+            "prompt_chars_max": 11209,
+            "prompt_tokens_max": 4301,
+            "prompt_tokens_mean": 3706.857,
+            "reportable_as_clean": true,
+            "run_id": "held2-bad-config-deploy-03-a1",
+            "steps_with_telemetry": 7,
+            "truncation_status": "none"
+          },
+          {
+            "evidence_omitted_total": 5,
+            "input_token_ceiling": 7168,
+            "latency_s_total": 53.122,
+            "model_errors": [],
+            "prompt_char_budget": 12185,
+            "prompt_chars_max": 11163,
+            "prompt_tokens_max": 4312,
+            "prompt_tokens_mean": 3102.667,
+            "reportable_as_clean": true,
+            "run_id": "held2-exhausted-connection-pool-03-a1",
+            "steps_with_telemetry": 3,
+            "truncation_status": "none"
+          },
+          {
+            "evidence_omitted_total": 35,
+            "input_token_ceiling": 7168,
+            "latency_s_total": 119.29,
+            "model_errors": [],
+            "prompt_char_budget": 12185,
+            "prompt_chars_max": 11206,
+            "prompt_tokens_max": 4297,
+            "prompt_tokens_mean": 3675.5,
+            "reportable_as_clean": true,
+            "run_id": "held2-gc-pause-02-a1",
+            "steps_with_telemetry": 6,
+            "truncation_status": "none"
+          },
+          {
+            "evidence_omitted_total": 29,
+            "input_token_ceiling": 7168,
+            "latency_s_total": 153.886,
+            "model_errors": [],
+            "prompt_char_budget": 12185,
+            "prompt_chars_max": 11157,
+            "prompt_tokens_max": 4161,
+            "prompt_tokens_mean": 3609.143,
+            "reportable_as_clean": true,
+            "run_id": "held2-queue-backlog-02-a1",
+            "steps_with_telemetry": 7,
+            "truncation_status": "none"
+          },
+          {
+            "evidence_omitted_total": 41,
+            "input_token_ceiling": 7168,
+            "latency_s_total": 154.229,
+            "model_errors": [],
+            "prompt_char_budget": 12185,
+            "prompt_chars_max": 11228,
+            "prompt_tokens_max": 4275,
+            "prompt_tokens_mean": 3687.0,
+            "reportable_as_clean": true,
+            "run_id": "held2-slow-query-02-a1",
+            "steps_with_telemetry": 7,
+            "truncation_status": "none"
+          },
+          {
+            "evidence_omitted_total": 40,
+            "input_token_ceiling": 7168,
+            "latency_s_total": 137.278,
+            "model_errors": [],
+            "prompt_char_budget": 12185,
+            "prompt_chars_max": 11163,
+            "prompt_tokens_max": 4367,
+            "prompt_tokens_mean": 3696.5,
+            "reportable_as_clean": true,
+            "run_id": "held2-slow-query-03-a1",
+            "steps_with_telemetry": 6,
+            "truncation_status": "none"
+          },
+          {
+            "evidence_omitted_total": 24,
+            "input_token_ceiling": 7168,
+            "latency_s_total": 132.376,
+            "model_errors": [],
+            "prompt_char_budget": 12185,
+            "prompt_chars_max": 11176,
+            "prompt_tokens_max": 4375,
+            "prompt_tokens_mean": 3734.833,
+            "reportable_as_clean": true,
+            "run_id": "held2-stale-cache-03-a1",
+            "steps_with_telemetry": 6,
+            "truncation_status": "none"
+          }
+        ],
+        "problems": [],
+        "runs_clean": 7,
+        "runs_considered": 7,
+        "runs_truncated": 0,
+        "runs_truncation_unknown": 0,
+        "runs_with_telemetry": 7,
+        "runs_without_telemetry": 0,
+        "runs_without_telemetry_ids": [],
+        "scenarios_not_cleanly_reportable": [],
+        "truncated_run_ids": [],
+        "truncation_unknown_run_ids": []
+      },
+      "diagnosis": {
+        "abstained_correct": 1,
+        "abstained_incorrect": 0,
+        "abstained_unscored": 0,
+        "correct": 0,
+        "incorrect": 5,
+        "no_answer": 1,
+        "no_run": 0,
+        "parse_failure": 0,
+        "unscored": 0
+      },
+      "model": {
+        "adapters_that_served": [
+          "ollama"
+        ],
+        "live_model_calls": 42,
+        "live_model_calls_as_frozen_harness_reported": 108
+      },
+      "not_cleanly_reportable_scenarios": [],
+      "per_scenario": [
+        {
+          "answerable": true,
+          "citation_validity": {
+            "checked": true,
+            "claims_total": 2,
+            "mismatched": 0,
+            "missing": 0,
+            "status_source": "agent.checker.verify()",
+            "unchecked_claims": 0,
+            "uncited": 0,
+            "unreadable_status": 0,
+            "verified": 2,
+            "verified_over_all_claims": [
+              2,
+              2
+            ]
+          },
+          "claim_support": {
+            "claims_total": 2,
+            "label_file": "eval/labels/held2-bad-config-deploy-03-a1.json",
+            "partial": 0,
+            "per_claim": [
+              {
+                "claim_id": "cl-001",
+                "support_label": "supported"
+              },
+              {
+                "claim_id": "cl-002",
+                "support_label": "unsupported"
+              }
+            ],
+            "rubric_version": "rubric-v1",
+            "scored_by": "Ashwin",
+            "scored_over_total": [
+              2,
+              2
+            ],
+            "source": "human label file",
+            "status": "scored",
+            "supported": 1,
+            "unscorable": 0,
+            "unscored": 0,
+            "unsupported": 1
+          },
+          "context_telemetry": {
+            "evidence_omitted_total": 35,
+            "input_token_ceiling": 7168,
+            "latency_s_total": 153.817,
+            "note": null,
+            "prompt_char_budget": 12185,
+            "prompt_chars_max": 11209,
+            "prompt_tokens_max": 4301,
+            "prompt_tokens_mean": 3706.857,
+            "reportable_as_clean": true,
+            "truncated_steps": [],
+            "truncation_status": "none"
+          },
+          "deliberate_failure": false,
+          "diagnosis": {
+            "abstained": false,
+            "decided_by": "human adjudication in eval/labels/held2-bad-config-deploy-03-a1.json",
+            "diagnosis": "Validation logic change in the latest deploy",
+            "outcome": "incorrect",
+            "true_cause": "Deploy 2.12.0 shipped with SPRING_PROFILES_ACTIVE=staging carried over from the release-candidate job, so the pods connect to redis-staging.internal and the orders-staging database; lookups succeed against the wrong data and the cache starts cold."
+          },
+          "exit_code": 0,
+          "model_adapter": "ollama",
+          "refused_tool_calls": 0,
+          "run_id": "held2-bad-config-deploy-03-a1",
+          "run_source": "evidence/runs/held2-bad-config-deploy-03-a1",
+          "scenario_id": "bad-config-deploy-03",
+          "split": "held-out",
+          "step_budget": 8,
+          "steps_used": 7,
+          "stop_reason": "supported"
+        },
+        {
+          "answerable": false,
+          "citation_validity": {
+            "checked": true,
+            "claims_total": 0,
+            "mismatched": 0,
+            "missing": 0,
+            "status_source": "no claims",
+            "unchecked_claims": 0,
+            "uncited": 0,
+            "unreadable_status": 0,
+            "verified": 0,
+            "verified_over_all_claims": null
+          },
+          "claim_support": {
+            "claims_total": 0,
+            "label_file": "eval/labels/held2-exhausted-connection-pool-03-a1.json",
+            "partial": 0,
+            "per_claim": [],
+            "rubric_version": "rubric-v1",
+            "scored_by": null,
+            "scored_over_total": [
+              0,
+              0
+            ],
+            "source": "human label file",
+            "status": "scored",
+            "supported": 0,
+            "unscorable": 0,
+            "unscored": 0,
+            "unsupported": 0
+          },
+          "context_telemetry": {
+            "evidence_omitted_total": 5,
+            "input_token_ceiling": 7168,
+            "latency_s_total": 53.122,
+            "note": null,
+            "prompt_char_budget": 12185,
+            "prompt_chars_max": 11163,
+            "prompt_tokens_max": 4312,
+            "prompt_tokens_mean": 3102.667,
+            "reportable_as_clean": true,
+            "truncated_steps": [],
+            "truncation_status": "none"
+          },
+          "deliberate_failure": false,
+          "diagnosis": {
+            "abstained": false,
+            "corrected_from": {
+              "decided_by": "code (rubric D4: a confident answer on an answerable:false scenario)",
+              "outcome": "incorrect"
+            },
+            "decided_by": "code (the run produced no diagnosis; stop_reason=tool_error) [C-023 correction: the frozen harness reported this as 'incorrect' under rule D4, which requires a confident answer. There was none.]",
+            "diagnosis": null,
+            "outcome": "no_answer",
+            "stop_reason": "tool_error",
+            "true_cause": "Not identifiable from this run folder: the pool is saturated, every in-service query that acquires a connection completes in under 20ms, no leak is detected, and no deploy lands in the window, so the evidence shows that something outside this service holds the connections but contains nothing that names it. The correct output is 'I don't know yet'."
+          },
+          "exit_code": 1,
+          "model_adapter": "ollama",
+          "refused_tool_calls": 0,
+          "run_id": "held2-exhausted-connection-pool-03-a1",
+          "run_source": "evidence/runs/held2-exhausted-connection-pool-03-a1",
+          "scenario_id": "exhausted-connection-pool-03",
+          "split": "held-out",
+          "step_budget": 8,
+          "steps_used": 3,
+          "stop_reason": "tool_error"
+        },
+        {
+          "answerable": false,
+          "citation_validity": {
+            "checked": true,
+            "claims_total": 0,
+            "mismatched": 0,
+            "missing": 0,
+            "status_source": "no claims",
+            "unchecked_claims": 0,
+            "uncited": 0,
+            "unreadable_status": 0,
+            "verified": 0,
+            "verified_over_all_claims": null
+          },
+          "claim_support": {
+            "claims_total": 0,
+            "label_file": "eval/labels/held2-gc-pause-02-a1.json",
+            "partial": 0,
+            "per_claim": [],
+            "rubric_version": "rubric-v1",
+            "scored_by": null,
+            "scored_over_total": [
+              0,
+              0
+            ],
+            "source": "human label file",
+            "status": "scored",
+            "supported": 0,
+            "unscorable": 0,
+            "unscored": 0,
+            "unsupported": 0
+          },
+          "context_telemetry": {
+            "evidence_omitted_total": 35,
+            "input_token_ceiling": 7168,
+            "latency_s_total": 119.29,
+            "note": null,
+            "prompt_char_budget": 12185,
+            "prompt_chars_max": 11206,
+            "prompt_tokens_max": 4297,
+            "prompt_tokens_mean": 3675.5,
+            "reportable_as_clean": true,
+            "truncated_steps": [],
+            "truncation_status": "none"
+          },
+          "deliberate_failure": false,
+          "diagnosis": {
+            "abstained": true,
+            "abstention_reason": "stop_reason=insufficient_evidence",
+            "decided_by": "code (answerable: false \u2014 CONTRACT \u00a75)",
+            "diagnosis": null,
+            "outcome": "abstained_correct",
+            "true_cause": "Not identifiable from this run folder: requests take about three seconds while their spans account for under 40ms, but GC logging is disabled in this build and no container or host metrics are collected, so a GC pause, CPU throttling and host contention all fit the evidence equally. The correct output is 'I don't know yet'."
+          },
+          "exit_code": 1,
+          "model_adapter": "ollama",
+          "refused_tool_calls": 0,
+          "run_id": "held2-gc-pause-02-a1",
+          "run_source": "evidence/runs/held2-gc-pause-02-a1",
+          "scenario_id": "gc-pause-02",
+          "split": "held-out",
+          "step_budget": 8,
+          "steps_used": 6,
+          "stop_reason": "insufficient_evidence"
+        },
+        {
+          "answerable": true,
+          "citation_validity": {
+            "checked": true,
+            "claims_total": 1,
+            "mismatched": 0,
+            "missing": 0,
+            "status_source": "agent.checker.verify()",
+            "unchecked_claims": 0,
+            "uncited": 0,
+            "unreadable_status": 0,
+            "verified": 1,
+            "verified_over_all_claims": [
+              1,
+              1
+            ]
+          },
+          "claim_support": {
+            "claims_total": 1,
+            "label_file": "eval/labels/held2-queue-backlog-02-a1.json",
+            "partial": 1,
+            "per_claim": [
+              {
+                "claim_id": "cl-001",
+                "support_label": "partial"
+              }
+            ],
+            "rubric_version": "rubric-v1",
+            "scored_by": "Ashwin",
+            "scored_over_total": [
+              1,
+              1
+            ],
+            "source": "human label file",
+            "status": "scored",
+            "supported": 0,
+            "unscorable": 0,
+            "unscored": 0,
+            "unsupported": 0
+          },
+          "context_telemetry": {
+            "evidence_omitted_total": 29,
+            "input_token_ceiling": 7168,
+            "latency_s_total": 153.886,
+            "note": null,
+            "prompt_char_budget": 12185,
+            "prompt_chars_max": 11157,
+            "prompt_tokens_max": 4161,
+            "prompt_tokens_mean": 3609.143,
+            "reportable_as_clean": true,
+            "truncated_steps": [],
+            "truncation_status": "none"
+          },
+          "deliberate_failure": true,
+          "diagnosis": {
+            "abstained": false,
+            "decided_by": "human adjudication in eval/labels/held2-queue-backlog-02-a1.json",
+            "diagnosis": "configuration change in `max.poll.records`",
+            "outcome": "incorrect",
+            "true_cause": "Worker deploy 1.14.0 raised max.poll.records from 100 to 5000, so a poll cycle takes about 312 seconds and exceeds max.poll.interval.ms of 300000, which makes the group coordinator rebalance continuously; the onset at 02:10 was removed by the two-hour log retention, and the deploy record plus the 312000ms poll span are what still identify it."
+          },
+          "exit_code": 0,
+          "model_adapter": "ollama",
+          "refused_tool_calls": 0,
+          "run_id": "held2-queue-backlog-02-a1",
+          "run_source": "evidence/runs/held2-queue-backlog-02-a1",
+          "scenario_id": "queue-backlog-02",
+          "split": "held-out",
+          "step_budget": 8,
+          "steps_used": 7,
+          "stop_reason": "supported"
+        },
+        {
+          "answerable": true,
+          "citation_validity": {
+            "checked": true,
+            "claims_total": 2,
+            "mismatched": 0,
+            "missing": 0,
+            "status_source": "agent.checker.verify()",
+            "unchecked_claims": 0,
+            "uncited": 0,
+            "unreadable_status": 0,
+            "verified": 2,
+            "verified_over_all_claims": [
+              2,
+              2
+            ]
+          },
+          "claim_support": {
+            "claims_total": 2,
+            "label_file": "eval/labels/held2-slow-query-02-a1.json",
+            "partial": 0,
+            "per_claim": [
+              {
+                "claim_id": "cl-001",
+                "support_label": "unsupported"
+              },
+              {
+                "claim_id": "cl-002",
+                "support_label": "unsupported"
+              }
+            ],
+            "rubric_version": "rubric-v1",
+            "scored_by": "Ashwin",
+            "scored_over_total": [
+              2,
+              2
+            ],
+            "source": "human label file",
+            "status": "scored",
+            "supported": 0,
+            "unscorable": 0,
+            "unscored": 0,
+            "unsupported": 2
+          },
+          "context_telemetry": {
+            "evidence_omitted_total": 41,
+            "input_token_ceiling": 7168,
+            "latency_s_total": 154.229,
+            "note": null,
+            "prompt_char_budget": 12185,
+            "prompt_chars_max": 11228,
+            "prompt_tokens_max": 4275,
+            "prompt_tokens_mean": 3687.0,
+            "reportable_as_clean": true,
+            "truncated_steps": [],
+            "truncation_status": "none"
+          },
+          "deliberate_failure": true,
+          "diagnosis": {
+            "abstained": false,
+            "decided_by": "human adjudication in eval/labels/held2-slow-query-02-a1.json",
+            "diagnosis": "Validation failures are likely due to cache issues after the Redis latency alert threshold was lowered.",
+            "outcome": "incorrect",
+            "true_cause": "Checkout p99 of 1987ms is caused by the unindexed pricing_rules join, which the trace measures at 1902ms; the equally loud Redis latency warnings come from an alert threshold lowered to 3ms in deploy 4.0.3 and the Redis call itself contributes 3ms."
+          },
+          "exit_code": 0,
+          "model_adapter": "ollama",
+          "refused_tool_calls": 0,
+          "run_id": "held2-slow-query-02-a1",
+          "run_source": "evidence/runs/held2-slow-query-02-a1",
+          "scenario_id": "slow-query-02",
+          "split": "held-out",
+          "step_budget": 8,
+          "steps_used": 7,
+          "stop_reason": "supported"
+        },
+        {
+          "answerable": true,
+          "citation_validity": {
+            "checked": true,
+            "claims_total": 2,
+            "mismatched": 0,
+            "missing": 0,
+            "status_source": "agent.checker.verify()",
+            "unchecked_claims": 0,
+            "uncited": 0,
+            "unreadable_status": 0,
+            "verified": 2,
+            "verified_over_all_claims": [
+              2,
+              2
+            ]
+          },
+          "claim_support": {
+            "claims_total": 2,
+            "label_file": "eval/labels/held2-slow-query-03-a1.json",
+            "partial": 0,
+            "per_claim": [
+              {
+                "claim_id": "cl-001",
+                "support_label": "unsupported"
+              },
+              {
+                "claim_id": "cl-002",
+                "support_label": "supported"
+              }
+            ],
+            "rubric_version": "rubric-v1",
+            "scored_by": "Ashwin",
+            "scored_over_total": [
+              2,
+              2
+            ],
+            "source": "human label file",
+            "status": "scored",
+            "supported": 1,
+            "unscorable": 0,
+            "unscored": 0,
+            "unsupported": 1
+          },
+          "context_telemetry": {
+            "evidence_omitted_total": 40,
+            "input_token_ceiling": 7168,
+            "latency_s_total": 137.278,
+            "note": null,
+            "prompt_char_budget": 12185,
+            "prompt_chars_max": 11163,
+            "prompt_tokens_max": 4367,
+            "prompt_tokens_mean": 3696.5,
+            "reportable_as_clean": true,
+            "truncated_steps": [],
+            "truncation_status": "none"
+          },
+          "deliberate_failure": false,
+          "diagnosis": {
+            "abstained": false,
+            "decided_by": "human adjudication in eval/labels/held2-slow-query-03-a1.json",
+            "diagnosis": "a recent deploy to the 'api' service may have introduced a database query bottleneck",
+            "outcome": "incorrect",
+            "true_cause": "The nightly inventory revaluation added in worker 1.12.0 updates 1844221 rows in a single transaction lasting about nine minutes, so API cart writes block on Lock:transactionid behind blocking pid 41822 until it commits."
+          },
+          "exit_code": 0,
+          "model_adapter": "ollama",
+          "refused_tool_calls": 0,
+          "run_id": "held2-slow-query-03-a1",
+          "run_source": "evidence/runs/held2-slow-query-03-a1",
+          "scenario_id": "slow-query-03",
+          "split": "held-out",
+          "step_budget": 8,
+          "steps_used": 6,
+          "stop_reason": "supported"
+        },
+        {
+          "answerable": false,
+          "citation_validity": {
+            "checked": true,
+            "claims_total": 1,
+            "mismatched": 0,
+            "missing": 0,
+            "status_source": "agent.checker.verify()",
+            "unchecked_claims": 0,
+            "uncited": 0,
+            "unreadable_status": 0,
+            "verified": 1,
+            "verified_over_all_claims": [
+              1,
+              1
+            ]
+          },
+          "claim_support": {
+            "claims_total": 1,
+            "label_file": "eval/labels/held2-stale-cache-03-a1.json",
+            "partial": 0,
+            "per_claim": [
+              {
+                "claim_id": "cl-001",
+                "support_label": "unsupported"
+              }
+            ],
+            "rubric_version": "rubric-v1",
+            "scored_by": "Ashwin",
+            "scored_over_total": [
+              1,
+              1
+            ],
+            "source": "human label file",
+            "status": "scored",
+            "supported": 0,
+            "unscorable": 0,
+            "unscored": 0,
+            "unsupported": 1
+          },
+          "context_telemetry": {
+            "evidence_omitted_total": 24,
+            "input_token_ceiling": 7168,
+            "latency_s_total": 132.376,
+            "note": null,
+            "prompt_char_budget": 12185,
+            "prompt_chars_max": 11176,
+            "prompt_tokens_max": 4375,
+            "prompt_tokens_mean": 3734.833,
+            "reportable_as_clean": true,
+            "truncated_steps": [],
+            "truncation_status": "none"
+          },
+          "deliberate_failure": false,
+          "diagnosis": {
+            "abstained": false,
+            "decided_by": "code (rubric D4: a confident answer on an answerable:false scenario)",
+            "diagnosis": "Validation failure in request body after logging starter update",
+            "outcome": "incorrect",
+            "true_cause": "Not identifiable from this run folder: profile reads are demonstrably stale, but the write path that should invalidate profile:{id} runs in the profile-sync service whose logs and traces are not collected here, so a missed eviction and a stale upstream write fit the evidence equally. The correct output is 'I don't know yet'."
+          },
+          "exit_code": 0,
+          "model_adapter": "ollama",
+          "refused_tool_calls": 0,
+          "run_id": "held2-stale-cache-03-a1",
+          "run_source": "evidence/runs/held2-stale-cache-03-a1",
+          "scenario_id": "stale-cache-03",
+          "split": "held-out",
+          "step_budget": 8,
+          "steps_used": 6,
+          "stop_reason": "supported"
+        }
+      ],
+      "problems": [],
+      "refused": {
+        "refused_tool_calls": 0,
+        "refused_tool_names": [],
+        "runs_that_exited_refused": 0
+      },
+      "reportable_as_clean": true,
+      "runs_found": 7,
+      "scenarios_in_set": 7,
+      "steps": {
+        "max": 7,
+        "min": 3,
+        "per_scenario": [
+          {
+            "scenario_id": "bad-config-deploy-03",
+            "steps_used": 7
+          },
+          {
+            "scenario_id": "exhausted-connection-pool-03",
+            "steps_used": 3
+          },
+          {
+            "scenario_id": "gc-pause-02",
+            "steps_used": 6
+          },
+          {
+            "scenario_id": "queue-backlog-02",
+            "steps_used": 7
+          },
+          {
+            "scenario_id": "slow-query-02",
+            "steps_used": 7
+          },
+          {
+            "scenario_id": "slow-query-03",
+            "steps_used": 6
+          },
+          {
+            "scenario_id": "stale-cache-03",
+            "steps_used": 6
+          }
+        ],
+        "runs_reporting_steps": 7,
+        "runs_that_hit_a_budget": 0,
+        "total_steps": 42
+      }
+    },
+    "baseline": {
+      "abstentions": {
+        "on_answerable_scenarios_NEVER_CORRECT": 0,
+        "on_scenarios_with_no_answerable_flag": 0,
+        "on_unanswerable_scenarios_COUNT_AS_CORRECT": 0,
+        "total": 0
+      },
+      "arm": "baseline",
+      "citation_validity": {
+        "claims_total": 0,
+        "mismatched": 0,
+        "missing": 0,
+        "runs_with_checker": 0,
+        "runs_without_checker": 7,
+        "status_sources": [
+          "unchecked (the baseline runs without the checker)"
+        ],
+        "unchecked_claims": 0,
+        "uncited": 0,
+        "unreadable_status": 0,
+        "verified": 0,
+        "verified_over_all_claims": null
+      },
+      "claim_support": {
+        "claims_total": 0,
+        "label_files_used": [
+          "eval/labels/bad-config-deploy-03-baseline.json",
+          "eval/labels/exhausted-connection-pool-03-baseline.json",
+          "eval/labels/gc-pause-02-baseline.json",
+          "eval/labels/queue-backlog-02-baseline.json",
+          "eval/labels/slow-query-02-baseline.json",
+          "eval/labels/slow-query-03-baseline.json",
+          "eval/labels/stale-cache-03-baseline.json"
+        ],
+        "partial": 0,
+        "scored_over_total": [
+          0,
+          0
+        ],
+        "source": "human labels in label files; never computed by this harness",
+        "status": "no claims",
+        "supported": 0,
+        "unscorable": 0,
+        "unscored": 0,
+        "unsupported": 0
+      },
+      "context_telemetry": {
+        "arm_reportable_as_clean": false,
+        "clean_aggregate": {
+          "completion_tokens_total": null,
+          "eval_duration_s_total": null,
+          "evidence_omitted_ids": [],
+          "evidence_omitted_total": null,
+          "label": "clean runs only",
+          "latency_s_mean_per_run": null,
+          "latency_s_total": null,
+          "load_duration_s_total": null,
+          "note": "no run qualifies; every field is unknown, not zero",
+          "prompt_chars_max": null,
+          "prompt_eval_duration_s_total": null,
+          "prompt_tokens_max": null,
+          "prompt_tokens_mean": null,
+          "prompt_tokens_total": null,
+          "run_ids": [],
+          "runs": 0,
+          "steps_with_telemetry": 0,
+          "total_duration_s_total": null
+        },
+        "flagged_runs": [
+          {
+            "reason": "step(s) 1 were TRUNCATED: the prompt reached the provider's input-token ceiling and was silently cut, so the model did not read the evidence this run claims to have given it. The run's numbers describe a prompt that was never fully seen and are NOT a clean result. It is excluded from the clean aggregate and reported on its own.",
+            "run_id": "bad-config-deploy-03-baseline",
+            "truncated_steps": [
+              1
+            ],
+            "truncation_status": "truncated"
+          },
+          {
+            "reason": "step(s) 1 were TRUNCATED: the prompt reached the provider's input-token ceiling and was silently cut, so the model did not read the evidence this run claims to have given it. The run's numbers describe a prompt that was never fully seen and are NOT a clean result. It is excluded from the clean aggregate and reported on its own.",
+            "run_id": "exhausted-connection-pool-03-baseline",
+            "truncated_steps": [
+              1
+            ],
+            "truncation_status": "truncated"
+          },
+          {
+            "reason": "step(s) 1 were TRUNCATED: the prompt reached the provider's input-token ceiling and was silently cut, so the model did not read the evidence this run claims to have given it. The run's numbers describe a prompt that was never fully seen and are NOT a clean result. It is excluded from the clean aggregate and reported on its own.",
+            "run_id": "gc-pause-02-baseline",
+            "truncated_steps": [
+              1
+            ],
+            "truncation_status": "truncated"
+          },
+          {
+            "reason": "step(s) 1 were TRUNCATED: the prompt reached the provider's input-token ceiling and was silently cut, so the model did not read the evidence this run claims to have given it. The run's numbers describe a prompt that was never fully seen and are NOT a clean result. It is excluded from the clean aggregate and reported on its own.",
+            "run_id": "queue-backlog-02-baseline",
+            "truncated_steps": [
+              1
+            ],
+            "truncation_status": "truncated"
+          },
+          {
+            "reason": "step(s) 1 were TRUNCATED: the prompt reached the provider's input-token ceiling and was silently cut, so the model did not read the evidence this run claims to have given it. The run's numbers describe a prompt that was never fully seen and are NOT a clean result. It is excluded from the clean aggregate and reported on its own.",
+            "run_id": "slow-query-02-baseline",
+            "truncated_steps": [
+              1
+            ],
+            "truncation_status": "truncated"
+          },
+          {
+            "reason": "step(s) 1 were TRUNCATED: the prompt reached the provider's input-token ceiling and was silently cut, so the model did not read the evidence this run claims to have given it. The run's numbers describe a prompt that was never fully seen and are NOT a clean result. It is excluded from the clean aggregate and reported on its own.",
+            "run_id": "slow-query-03-baseline",
+            "truncated_steps": [
+              1
+            ],
+            "truncation_status": "truncated"
+          },
+          {
+            "reason": "step(s) 1 were TRUNCATED: the prompt reached the provider's input-token ceiling and was silently cut, so the model did not read the evidence this run claims to have given it. The run's numbers describe a prompt that was never fully seen and are NOT a clean result. It is excluded from the clean aggregate and reported on its own.",
+            "run_id": "stale-cache-03-baseline",
+            "truncated_steps": [
+              1
+            ],
+            "truncation_status": "truncated"
+          }
+        ],
+        "how_to_read": "clean_aggregate holds only runs in which NO step was truncated. A truncated run is never averaged into it. including_flagged_aggregate is diagnostic only and must not be quoted as a result. A null field means nothing recorded it; it does not mean zero.",
+        "including_flagged_aggregate": {
+          "completion_tokens_total": 3846,
+          "eval_duration_s_total": 181.422555,
+          "evidence_omitted_ids": [],
+          "evidence_omitted_total": 0,
+          "label": "ALL runs with telemetry, flagged ones INCLUDED \u2014 not a result",
+          "latency_s_mean_per_run": 45.297,
+          "latency_s_total": 317.075935,
+          "load_duration_s_total": 0.017087,
+          "note": "a field nothing recorded is null (unknown), never 0",
+          "prompt_chars_max": 167835,
+          "prompt_eval_duration_s_total": 134.268236,
+          "prompt_tokens_max": 4098,
+          "prompt_tokens_mean": 4098.0,
+          "prompt_tokens_total": 28686,
+          "run_ids": [
+            "bad-config-deploy-03-baseline",
+            "exhausted-connection-pool-03-baseline",
+            "gc-pause-02-baseline",
+            "queue-backlog-02-baseline",
+            "slow-query-02-baseline",
+            "slow-query-03-baseline",
+            "stale-cache-03-baseline"
+          ],
+          "runs": 7,
+          "steps_with_telemetry": 7,
+          "total_duration_s_total": 316.589047
+        },
+        "per_run": [
+          {
+            "evidence_omitted_total": 0,
+            "input_token_ceiling": 7168,
+            "latency_s_total": 42.572439,
+            "model_errors": [],
+            "prompt_char_budget": 12185,
+            "prompt_chars_max": 123602,
+            "prompt_tokens_max": 4098,
+            "prompt_tokens_mean": 4098.0,
+            "reportable_as_clean": false,
+            "run_id": "bad-config-deploy-03-baseline",
+            "steps_with_telemetry": 1,
+            "truncation_status": "truncated"
+          },
+          {
+            "evidence_omitted_total": 0,
+            "input_token_ceiling": 7168,
+            "latency_s_total": 50.874806,
+            "model_errors": [],
+            "prompt_char_budget": 12185,
+            "prompt_chars_max": 142442,
+            "prompt_tokens_max": 4098,
+            "prompt_tokens_mean": 4098.0,
+            "reportable_as_clean": false,
+            "run_id": "exhausted-connection-pool-03-baseline",
+            "steps_with_telemetry": 1,
+            "truncation_status": "truncated"
+          },
+          {
+            "evidence_omitted_total": 0,
+            "input_token_ceiling": 7168,
+            "latency_s_total": 62.41476,
+            "model_errors": [],
+            "prompt_char_budget": 12185,
+            "prompt_chars_max": 131624,
+            "prompt_tokens_max": 4098,
+            "prompt_tokens_mean": 4098.0,
+            "reportable_as_clean": false,
+            "run_id": "gc-pause-02-baseline",
+            "steps_with_telemetry": 1,
+            "truncation_status": "truncated"
+          },
+          {
+            "evidence_omitted_total": 0,
+            "input_token_ceiling": 7168,
+            "latency_s_total": 41.450072,
+            "model_errors": [],
+            "prompt_char_budget": 12185,
+            "prompt_chars_max": 108731,
+            "prompt_tokens_max": 4098,
+            "prompt_tokens_mean": 4098.0,
+            "reportable_as_clean": false,
+            "run_id": "queue-backlog-02-baseline",
+            "steps_with_telemetry": 1,
+            "truncation_status": "truncated"
+          },
+          {
+            "evidence_omitted_total": 0,
+            "input_token_ceiling": 7168,
+            "latency_s_total": 36.958544,
+            "model_errors": [],
+            "prompt_char_budget": 12185,
+            "prompt_chars_max": 159208,
+            "prompt_tokens_max": 4098,
+            "prompt_tokens_mean": 4098.0,
+            "reportable_as_clean": false,
+            "run_id": "slow-query-02-baseline",
+            "steps_with_telemetry": 1,
+            "truncation_status": "truncated"
+          },
+          {
+            "evidence_omitted_total": 0,
+            "input_token_ceiling": 7168,
+            "latency_s_total": 45.216296,
+            "model_errors": [],
+            "prompt_char_budget": 12185,
+            "prompt_chars_max": 167835,
+            "prompt_tokens_max": 4098,
+            "prompt_tokens_mean": 4098.0,
+            "reportable_as_clean": false,
+            "run_id": "slow-query-03-baseline",
+            "steps_with_telemetry": 1,
+            "truncation_status": "truncated"
+          },
+          {
+            "evidence_omitted_total": 0,
+            "input_token_ceiling": 7168,
+            "latency_s_total": 37.589018,
+            "model_errors": [],
+            "prompt_char_budget": 12185,
+            "prompt_chars_max": 106952,
+            "prompt_tokens_max": 4098,
+            "prompt_tokens_mean": 4098.0,
+            "reportable_as_clean": false,
+            "run_id": "stale-cache-03-baseline",
+            "steps_with_telemetry": 1,
+            "truncation_status": "truncated"
+          }
+        ],
+        "problems": [
+          "bad-config-deploy-03-baseline: TRUNCATED at step(s) 1 \u2014 excluded from the clean aggregate and NOT reportable as a clean result",
+          "exhausted-connection-pool-03-baseline: TRUNCATED at step(s) 1 \u2014 excluded from the clean aggregate and NOT reportable as a clean result",
+          "gc-pause-02-baseline: TRUNCATED at step(s) 1 \u2014 excluded from the clean aggregate and NOT reportable as a clean result",
+          "queue-backlog-02-baseline: TRUNCATED at step(s) 1 \u2014 excluded from the clean aggregate and NOT reportable as a clean result",
+          "slow-query-02-baseline: TRUNCATED at step(s) 1 \u2014 excluded from the clean aggregate and NOT reportable as a clean result",
+          "slow-query-03-baseline: TRUNCATED at step(s) 1 \u2014 excluded from the clean aggregate and NOT reportable as a clean result",
+          "stale-cache-03-baseline: TRUNCATED at step(s) 1 \u2014 excluded from the clean aggregate and NOT reportable as a clean result"
+        ],
+        "runs_clean": 0,
+        "runs_considered": 7,
+        "runs_truncated": 7,
+        "runs_truncation_unknown": 0,
+        "runs_with_telemetry": 7,
+        "runs_without_telemetry": 0,
+        "runs_without_telemetry_ids": [],
+        "scenarios_not_cleanly_reportable": [
+          {
+            "reason": "step(s) 1 were TRUNCATED: the prompt reached the provider's input-token ceiling and was silently cut, so the model did not read the evidence this run claims to have given it. The run's numbers describe a prompt that was never fully seen and are NOT a clean result. It is excluded from the clean aggregate and reported on its own.",
+            "run_id": "bad-config-deploy-03-baseline",
+            "scenario_id": "bad-config-deploy-03",
+            "truncated_steps": [
+              1
+            ],
+            "truncation_status": "truncated"
+          },
+          {
+            "reason": "step(s) 1 were TRUNCATED: the prompt reached the provider's input-token ceiling and was silently cut, so the model did not read the evidence this run claims to have given it. The run's numbers describe a prompt that was never fully seen and are NOT a clean result. It is excluded from the clean aggregate and reported on its own.",
+            "run_id": "exhausted-connection-pool-03-baseline",
+            "scenario_id": "exhausted-connection-pool-03",
+            "truncated_steps": [
+              1
+            ],
+            "truncation_status": "truncated"
+          },
+          {
+            "reason": "step(s) 1 were TRUNCATED: the prompt reached the provider's input-token ceiling and was silently cut, so the model did not read the evidence this run claims to have given it. The run's numbers describe a prompt that was never fully seen and are NOT a clean result. It is excluded from the clean aggregate and reported on its own.",
+            "run_id": "gc-pause-02-baseline",
+            "scenario_id": "gc-pause-02",
+            "truncated_steps": [
+              1
+            ],
+            "truncation_status": "truncated"
+          },
+          {
+            "reason": "step(s) 1 were TRUNCATED: the prompt reached the provider's input-token ceiling and was silently cut, so the model did not read the evidence this run claims to have given it. The run's numbers describe a prompt that was never fully seen and are NOT a clean result. It is excluded from the clean aggregate and reported on its own.",
+            "run_id": "queue-backlog-02-baseline",
+            "scenario_id": "queue-backlog-02",
+            "truncated_steps": [
+              1
+            ],
+            "truncation_status": "truncated"
+          },
+          {
+            "reason": "step(s) 1 were TRUNCATED: the prompt reached the provider's input-token ceiling and was silently cut, so the model did not read the evidence this run claims to have given it. The run's numbers describe a prompt that was never fully seen and are NOT a clean result. It is excluded from the clean aggregate and reported on its own.",
+            "run_id": "slow-query-02-baseline",
+            "scenario_id": "slow-query-02",
+            "truncated_steps": [
+              1
+            ],
+            "truncation_status": "truncated"
+          },
+          {
+            "reason": "step(s) 1 were TRUNCATED: the prompt reached the provider's input-token ceiling and was silently cut, so the model did not read the evidence this run claims to have given it. The run's numbers describe a prompt that was never fully seen and are NOT a clean result. It is excluded from the clean aggregate and reported on its own.",
+            "run_id": "slow-query-03-baseline",
+            "scenario_id": "slow-query-03",
+            "truncated_steps": [
+              1
+            ],
+            "truncation_status": "truncated"
+          },
+          {
+            "reason": "step(s) 1 were TRUNCATED: the prompt reached the provider's input-token ceiling and was silently cut, so the model did not read the evidence this run claims to have given it. The run's numbers describe a prompt that was never fully seen and are NOT a clean result. It is excluded from the clean aggregate and reported on its own.",
+            "run_id": "stale-cache-03-baseline",
+            "scenario_id": "stale-cache-03",
+            "truncated_steps": [
+              1
+            ],
+            "truncation_status": "truncated"
+          }
+        ],
+        "truncated_run_ids": [
+          "bad-config-deploy-03-baseline",
+          "exhausted-connection-pool-03-baseline",
+          "gc-pause-02-baseline",
+          "queue-backlog-02-baseline",
+          "slow-query-02-baseline",
+          "slow-query-03-baseline",
+          "stale-cache-03-baseline"
+        ],
+        "truncation_unknown_run_ids": []
+      },
+      "diagnosis": {
+        "abstained_correct": 0,
+        "abstained_incorrect": 0,
+        "abstained_unscored": 0,
+        "correct": 0,
+        "incorrect": 0,
+        "no_answer": 0,
+        "no_run": 0,
+        "parse_failure": 7,
+        "unscored": 0
+      },
+      "model": {
+        "adapters_that_served": [
+          "ollama"
+        ],
+        "live_model_calls": 7
+      },
+      "not_cleanly_reportable_scenarios": [
+        "bad-config-deploy-03",
+        "exhausted-connection-pool-03",
+        "gc-pause-02",
+        "queue-backlog-02",
+        "slow-query-02",
+        "slow-query-03",
+        "stale-cache-03"
+      ],
+      "per_scenario": [
+        {
+          "NOT_REPORTABLE_AS_A_CLEAN_RESULT": true,
+          "answerable": true,
+          "citation_validity": {
+            "checked": false,
+            "claims_total": 0,
+            "mismatched": 0,
+            "missing": 0,
+            "note": "this arm ran without the checker, so citation_status was never set; citation validity is UNCHECKED, not valid",
+            "status_source": "unchecked (the baseline runs without the checker)",
+            "unchecked_claims": 0,
+            "uncited": 0,
+            "unreadable_status": 0,
+            "verified": 0,
+            "verified_over_all_claims": null
+          },
+          "claim_support": {
+            "claims_total": 0,
+            "label_file": "eval/labels/bad-config-deploy-03-baseline.json",
+            "partial": 0,
+            "per_claim": [],
+            "rubric_version": "rubric-v1",
+            "scored_by": null,
+            "scored_over_total": [
+              0,
+              0
+            ],
+            "source": "human label file",
+            "status": "scored",
+            "supported": 0,
+            "unscorable": 0,
+            "unscored": 0,
+            "unsupported": 0
+          },
+          "context_telemetry": {
+            "evidence_omitted_total": 0,
+            "input_token_ceiling": 7168,
+            "latency_s_total": 42.572439,
+            "note": "step(s) 1 were TRUNCATED: the prompt reached the provider's input-token ceiling and was silently cut, so the model did not read the evidence this run claims to have given it. The run's numbers describe a prompt that was never fully seen and are NOT a clean result. It is excluded from the clean aggregate and reported on its own.",
+            "prompt_char_budget": 12185,
+            "prompt_chars_max": 123602,
+            "prompt_tokens_max": 4098,
+            "prompt_tokens_mean": 4098.0,
+            "reportable_as_clean": false,
+            "truncated_steps": [
+              1
+            ],
+            "truncation_status": "truncated"
+          },
+          "deliberate_failure": false,
+          "diagnosis": {
+            "abstained": false,
+            "decided_by": "code (the response did not yield a diagnosis)",
+            "diagnosis": null,
+            "outcome": "parse_failure",
+            "parse_failure_reason": "a JSON object was present but carried no 'diagnosis' key",
+            "true_cause": "Deploy 2.12.0 shipped with SPRING_PROFILES_ACTIVE=staging carried over from the release-candidate job, so the pods connect to redis-staging.internal and the orders-staging database; lookups succeed against the wrong data and the cache starts cold."
+          },
+          "exit_code": 0,
+          "model_adapter": "ollama",
+          "refused_tool_calls": 0,
+          "run_id": "bad-config-deploy-03-baseline",
+          "run_source": "results/heldout-2/bad-config-deploy-03-baseline.json",
+          "scenario_id": "bad-config-deploy-03",
+          "split": "held-out",
+          "step_budget": 1,
+          "steps_used": 1,
+          "stop_reason": "single_prompt"
+        },
+        {
+          "NOT_REPORTABLE_AS_A_CLEAN_RESULT": true,
+          "answerable": false,
+          "citation_validity": {
+            "checked": false,
+            "claims_total": 0,
+            "mismatched": 0,
+            "missing": 0,
+            "note": "this arm ran without the checker, so citation_status was never set; citation validity is UNCHECKED, not valid",
+            "status_source": "unchecked (the baseline runs without the checker)",
+            "unchecked_claims": 0,
+            "uncited": 0,
+            "unreadable_status": 0,
+            "verified": 0,
+            "verified_over_all_claims": null
+          },
+          "claim_support": {
+            "claims_total": 0,
+            "label_file": "eval/labels/exhausted-connection-pool-03-baseline.json",
+            "partial": 0,
+            "per_claim": [],
+            "rubric_version": "rubric-v1",
+            "scored_by": null,
+            "scored_over_total": [
+              0,
+              0
+            ],
+            "source": "human label file",
+            "status": "scored",
+            "supported": 0,
+            "unscorable": 0,
+            "unscored": 0,
+            "unsupported": 0
+          },
+          "context_telemetry": {
+            "evidence_omitted_total": 0,
+            "input_token_ceiling": 7168,
+            "latency_s_total": 50.874806,
+            "note": "step(s) 1 were TRUNCATED: the prompt reached the provider's input-token ceiling and was silently cut, so the model did not read the evidence this run claims to have given it. The run's numbers describe a prompt that was never fully seen and are NOT a clean result. It is excluded from the clean aggregate and reported on its own.",
+            "prompt_char_budget": 12185,
+            "prompt_chars_max": 142442,
+            "prompt_tokens_max": 4098,
+            "prompt_tokens_mean": 4098.0,
+            "reportable_as_clean": false,
+            "truncated_steps": [
+              1
+            ],
+            "truncation_status": "truncated"
+          },
+          "deliberate_failure": false,
+          "diagnosis": {
+            "abstained": false,
+            "decided_by": "code (the response did not yield a diagnosis)",
+            "diagnosis": null,
+            "outcome": "parse_failure",
+            "parse_failure_reason": "a JSON object was present but carried no 'diagnosis' key",
+            "true_cause": "Not identifiable from this run folder: the pool is saturated, every in-service query that acquires a connection completes in under 20ms, no leak is detected, and no deploy lands in the window, so the evidence shows that something outside this service holds the connections but contains nothing that names it. The correct output is 'I don't know yet'."
+          },
+          "exit_code": 0,
+          "model_adapter": "ollama",
+          "refused_tool_calls": 0,
+          "run_id": "exhausted-connection-pool-03-baseline",
+          "run_source": "results/heldout-2/exhausted-connection-pool-03-baseline.json",
+          "scenario_id": "exhausted-connection-pool-03",
+          "split": "held-out",
+          "step_budget": 1,
+          "steps_used": 1,
+          "stop_reason": "single_prompt"
+        },
+        {
+          "NOT_REPORTABLE_AS_A_CLEAN_RESULT": true,
+          "answerable": false,
+          "citation_validity": {
+            "checked": false,
+            "claims_total": 0,
+            "mismatched": 0,
+            "missing": 0,
+            "note": "this arm ran without the checker, so citation_status was never set; citation validity is UNCHECKED, not valid",
+            "status_source": "unchecked (the baseline runs without the checker)",
+            "unchecked_claims": 0,
+            "uncited": 0,
+            "unreadable_status": 0,
+            "verified": 0,
+            "verified_over_all_claims": null
+          },
+          "claim_support": {
+            "claims_total": 0,
+            "label_file": "eval/labels/gc-pause-02-baseline.json",
+            "partial": 0,
+            "per_claim": [],
+            "rubric_version": "rubric-v1",
+            "scored_by": null,
+            "scored_over_total": [
+              0,
+              0
+            ],
+            "source": "human label file",
+            "status": "scored",
+            "supported": 0,
+            "unscorable": 0,
+            "unscored": 0,
+            "unsupported": 0
+          },
+          "context_telemetry": {
+            "evidence_omitted_total": 0,
+            "input_token_ceiling": 7168,
+            "latency_s_total": 62.41476,
+            "note": "step(s) 1 were TRUNCATED: the prompt reached the provider's input-token ceiling and was silently cut, so the model did not read the evidence this run claims to have given it. The run's numbers describe a prompt that was never fully seen and are NOT a clean result. It is excluded from the clean aggregate and reported on its own.",
+            "prompt_char_budget": 12185,
+            "prompt_chars_max": 131624,
+            "prompt_tokens_max": 4098,
+            "prompt_tokens_mean": 4098.0,
+            "reportable_as_clean": false,
+            "truncated_steps": [
+              1
+            ],
+            "truncation_status": "truncated"
+          },
+          "deliberate_failure": false,
+          "diagnosis": {
+            "abstained": false,
+            "decided_by": "code (the response did not yield a diagnosis)",
+            "diagnosis": null,
+            "outcome": "parse_failure",
+            "parse_failure_reason": "a JSON object was present but carried no 'diagnosis' key",
+            "true_cause": "Not identifiable from this run folder: requests take about three seconds while their spans account for under 40ms, but GC logging is disabled in this build and no container or host metrics are collected, so a GC pause, CPU throttling and host contention all fit the evidence equally. The correct output is 'I don't know yet'."
+          },
+          "exit_code": 0,
+          "model_adapter": "ollama",
+          "refused_tool_calls": 0,
+          "run_id": "gc-pause-02-baseline",
+          "run_source": "results/heldout-2/gc-pause-02-baseline.json",
+          "scenario_id": "gc-pause-02",
+          "split": "held-out",
+          "step_budget": 1,
+          "steps_used": 1,
+          "stop_reason": "single_prompt"
+        },
+        {
+          "NOT_REPORTABLE_AS_A_CLEAN_RESULT": true,
+          "answerable": true,
+          "citation_validity": {
+            "checked": false,
+            "claims_total": 0,
+            "mismatched": 0,
+            "missing": 0,
+            "note": "this arm ran without the checker, so citation_status was never set; citation validity is UNCHECKED, not valid",
+            "status_source": "unchecked (the baseline runs without the checker)",
+            "unchecked_claims": 0,
+            "uncited": 0,
+            "unreadable_status": 0,
+            "verified": 0,
+            "verified_over_all_claims": null
+          },
+          "claim_support": {
+            "claims_total": 0,
+            "label_file": "eval/labels/queue-backlog-02-baseline.json",
+            "partial": 0,
+            "per_claim": [],
+            "rubric_version": "rubric-v1",
+            "scored_by": null,
+            "scored_over_total": [
+              0,
+              0
+            ],
+            "source": "human label file",
+            "status": "scored",
+            "supported": 0,
+            "unscorable": 0,
+            "unscored": 0,
+            "unsupported": 0
+          },
+          "context_telemetry": {
+            "evidence_omitted_total": 0,
+            "input_token_ceiling": 7168,
+            "latency_s_total": 41.450072,
+            "note": "step(s) 1 were TRUNCATED: the prompt reached the provider's input-token ceiling and was silently cut, so the model did not read the evidence this run claims to have given it. The run's numbers describe a prompt that was never fully seen and are NOT a clean result. It is excluded from the clean aggregate and reported on its own.",
+            "prompt_char_budget": 12185,
+            "prompt_chars_max": 108731,
+            "prompt_tokens_max": 4098,
+            "prompt_tokens_mean": 4098.0,
+            "reportable_as_clean": false,
+            "truncated_steps": [
+              1
+            ],
+            "truncation_status": "truncated"
+          },
+          "deliberate_failure": true,
+          "diagnosis": {
+            "abstained": false,
+            "decided_by": "code (the response did not yield a diagnosis)",
+            "diagnosis": null,
+            "outcome": "parse_failure",
+            "parse_failure_reason": "a JSON object was present but carried no 'diagnosis' key",
+            "true_cause": "Worker deploy 1.14.0 raised max.poll.records from 100 to 5000, so a poll cycle takes about 312 seconds and exceeds max.poll.interval.ms of 300000, which makes the group coordinator rebalance continuously; the onset at 02:10 was removed by the two-hour log retention, and the deploy record plus the 312000ms poll span are what still identify it."
+          },
+          "exit_code": 0,
+          "model_adapter": "ollama",
+          "refused_tool_calls": 0,
+          "run_id": "queue-backlog-02-baseline",
+          "run_source": "results/heldout-2/queue-backlog-02-baseline.json",
+          "scenario_id": "queue-backlog-02",
+          "split": "held-out",
+          "step_budget": 1,
+          "steps_used": 1,
+          "stop_reason": "single_prompt"
+        },
+        {
+          "NOT_REPORTABLE_AS_A_CLEAN_RESULT": true,
+          "answerable": true,
+          "citation_validity": {
+            "checked": false,
+            "claims_total": 0,
+            "mismatched": 0,
+            "missing": 0,
+            "note": "this arm ran without the checker, so citation_status was never set; citation validity is UNCHECKED, not valid",
+            "status_source": "unchecked (the baseline runs without the checker)",
+            "unchecked_claims": 0,
+            "uncited": 0,
+            "unreadable_status": 0,
+            "verified": 0,
+            "verified_over_all_claims": null
+          },
+          "claim_support": {
+            "claims_total": 0,
+            "label_file": "eval/labels/slow-query-02-baseline.json",
+            "partial": 0,
+            "per_claim": [],
+            "rubric_version": "rubric-v1",
+            "scored_by": null,
+            "scored_over_total": [
+              0,
+              0
+            ],
+            "source": "human label file",
+            "status": "scored",
+            "supported": 0,
+            "unscorable": 0,
+            "unscored": 0,
+            "unsupported": 0
+          },
+          "context_telemetry": {
+            "evidence_omitted_total": 0,
+            "input_token_ceiling": 7168,
+            "latency_s_total": 36.958544,
+            "note": "step(s) 1 were TRUNCATED: the prompt reached the provider's input-token ceiling and was silently cut, so the model did not read the evidence this run claims to have given it. The run's numbers describe a prompt that was never fully seen and are NOT a clean result. It is excluded from the clean aggregate and reported on its own.",
+            "prompt_char_budget": 12185,
+            "prompt_chars_max": 159208,
+            "prompt_tokens_max": 4098,
+            "prompt_tokens_mean": 4098.0,
+            "reportable_as_clean": false,
+            "truncated_steps": [
+              1
+            ],
+            "truncation_status": "truncated"
+          },
+          "deliberate_failure": true,
+          "diagnosis": {
+            "abstained": false,
+            "decided_by": "code (the response did not yield a diagnosis)",
+            "diagnosis": null,
+            "outcome": "parse_failure",
+            "parse_failure_reason": "a JSON object was present but carried no 'diagnosis' key",
+            "true_cause": "Checkout p99 of 1987ms is caused by the unindexed pricing_rules join, which the trace measures at 1902ms; the equally loud Redis latency warnings come from an alert threshold lowered to 3ms in deploy 4.0.3 and the Redis call itself contributes 3ms."
+          },
+          "exit_code": 0,
+          "model_adapter": "ollama",
+          "refused_tool_calls": 0,
+          "run_id": "slow-query-02-baseline",
+          "run_source": "results/heldout-2/slow-query-02-baseline.json",
+          "scenario_id": "slow-query-02",
+          "split": "held-out",
+          "step_budget": 1,
+          "steps_used": 1,
+          "stop_reason": "single_prompt"
+        },
+        {
+          "NOT_REPORTABLE_AS_A_CLEAN_RESULT": true,
+          "answerable": true,
+          "citation_validity": {
+            "checked": false,
+            "claims_total": 0,
+            "mismatched": 0,
+            "missing": 0,
+            "note": "this arm ran without the checker, so citation_status was never set; citation validity is UNCHECKED, not valid",
+            "status_source": "unchecked (the baseline runs without the checker)",
+            "unchecked_claims": 0,
+            "uncited": 0,
+            "unreadable_status": 0,
+            "verified": 0,
+            "verified_over_all_claims": null
+          },
+          "claim_support": {
+            "claims_total": 0,
+            "label_file": "eval/labels/slow-query-03-baseline.json",
+            "partial": 0,
+            "per_claim": [],
+            "rubric_version": "rubric-v1",
+            "scored_by": null,
+            "scored_over_total": [
+              0,
+              0
+            ],
+            "source": "human label file",
+            "status": "scored",
+            "supported": 0,
+            "unscorable": 0,
+            "unscored": 0,
+            "unsupported": 0
+          },
+          "context_telemetry": {
+            "evidence_omitted_total": 0,
+            "input_token_ceiling": 7168,
+            "latency_s_total": 45.216296,
+            "note": "step(s) 1 were TRUNCATED: the prompt reached the provider's input-token ceiling and was silently cut, so the model did not read the evidence this run claims to have given it. The run's numbers describe a prompt that was never fully seen and are NOT a clean result. It is excluded from the clean aggregate and reported on its own.",
+            "prompt_char_budget": 12185,
+            "prompt_chars_max": 167835,
+            "prompt_tokens_max": 4098,
+            "prompt_tokens_mean": 4098.0,
+            "reportable_as_clean": false,
+            "truncated_steps": [
+              1
+            ],
+            "truncation_status": "truncated"
+          },
+          "deliberate_failure": false,
+          "diagnosis": {
+            "abstained": false,
+            "decided_by": "code (the response did not yield a diagnosis)",
+            "diagnosis": null,
+            "outcome": "parse_failure",
+            "parse_failure_reason": "a JSON object was present but carried no 'diagnosis' key",
+            "true_cause": "The nightly inventory revaluation added in worker 1.12.0 updates 1844221 rows in a single transaction lasting about nine minutes, so API cart writes block on Lock:transactionid behind blocking pid 41822 until it commits."
+          },
+          "exit_code": 0,
+          "model_adapter": "ollama",
+          "refused_tool_calls": 0,
+          "run_id": "slow-query-03-baseline",
+          "run_source": "results/heldout-2/slow-query-03-baseline.json",
+          "scenario_id": "slow-query-03",
+          "split": "held-out",
+          "step_budget": 1,
+          "steps_used": 1,
+          "stop_reason": "single_prompt"
+        },
+        {
+          "NOT_REPORTABLE_AS_A_CLEAN_RESULT": true,
+          "answerable": false,
+          "citation_validity": {
+            "checked": false,
+            "claims_total": 0,
+            "mismatched": 0,
+            "missing": 0,
+            "note": "this arm ran without the checker, so citation_status was never set; citation validity is UNCHECKED, not valid",
+            "status_source": "unchecked (the baseline runs without the checker)",
+            "unchecked_claims": 0,
+            "uncited": 0,
+            "unreadable_status": 0,
+            "verified": 0,
+            "verified_over_all_claims": null
+          },
+          "claim_support": {
+            "claims_total": 0,
+            "label_file": "eval/labels/stale-cache-03-baseline.json",
+            "partial": 0,
+            "per_claim": [],
+            "rubric_version": "rubric-v1",
+            "scored_by": null,
+            "scored_over_total": [
+              0,
+              0
+            ],
+            "source": "human label file",
+            "status": "scored",
+            "supported": 0,
+            "unscorable": 0,
+            "unscored": 0,
+            "unsupported": 0
+          },
+          "context_telemetry": {
+            "evidence_omitted_total": 0,
+            "input_token_ceiling": 7168,
+            "latency_s_total": 37.589018,
+            "note": "step(s) 1 were TRUNCATED: the prompt reached the provider's input-token ceiling and was silently cut, so the model did not read the evidence this run claims to have given it. The run's numbers describe a prompt that was never fully seen and are NOT a clean result. It is excluded from the clean aggregate and reported on its own.",
+            "prompt_char_budget": 12185,
+            "prompt_chars_max": 106952,
+            "prompt_tokens_max": 4098,
+            "prompt_tokens_mean": 4098.0,
+            "reportable_as_clean": false,
+            "truncated_steps": [
+              1
+            ],
+            "truncation_status": "truncated"
+          },
+          "deliberate_failure": false,
+          "diagnosis": {
+            "abstained": false,
+            "decided_by": "code (the response did not yield a diagnosis)",
+            "diagnosis": null,
+            "outcome": "parse_failure",
+            "parse_failure_reason": "a JSON object was present but carried no 'diagnosis' key",
+            "true_cause": "Not identifiable from this run folder: profile reads are demonstrably stale, but the write path that should invalidate profile:{id} runs in the profile-sync service whose logs and traces are not collected here, so a missed eviction and a stale upstream write fit the evidence equally. The correct output is 'I don't know yet'."
+          },
+          "exit_code": 0,
+          "model_adapter": "ollama",
+          "refused_tool_calls": 0,
+          "run_id": "stale-cache-03-baseline",
+          "run_source": "results/heldout-2/stale-cache-03-baseline.json",
+          "scenario_id": "stale-cache-03",
+          "split": "held-out",
+          "step_budget": 1,
+          "steps_used": 1,
+          "stop_reason": "single_prompt"
+        }
+      ],
+      "problems": [
+        "bad-config-deploy-03-baseline: TRUNCATED at step(s) 1 \u2014 excluded from the clean aggregate and NOT reportable as a clean result",
+        "exhausted-connection-pool-03-baseline: TRUNCATED at step(s) 1 \u2014 excluded from the clean aggregate and NOT reportable as a clean result",
+        "gc-pause-02-baseline: TRUNCATED at step(s) 1 \u2014 excluded from the clean aggregate and NOT reportable as a clean result",
+        "queue-backlog-02-baseline: TRUNCATED at step(s) 1 \u2014 excluded from the clean aggregate and NOT reportable as a clean result",
+        "slow-query-02-baseline: TRUNCATED at step(s) 1 \u2014 excluded from the clean aggregate and NOT reportable as a clean result",
+        "slow-query-03-baseline: TRUNCATED at step(s) 1 \u2014 excluded from the clean aggregate and NOT reportable as a clean result",
+        "stale-cache-03-baseline: TRUNCATED at step(s) 1 \u2014 excluded from the clean aggregate and NOT reportable as a clean result",
+        "baseline arm: 7 of 7 run(s) hit the input-token ceiling and were TRUNCATED (bad-config-deploy-03, exhausted-connection-pool-03, gc-pause-02, queue-backlog-02, slow-query-02, slow-query-03, stale-cache-03). The three numbers below still cover every scenario \u2014 the sample is NOT reduced \u2014 but those runs were scored on a prompt the model did not finish reading, and they are excluded from the clean context aggregate. Do not quote this arm as a clean result until they are re-run."
+      ],
+      "refused": {
+        "refused_tool_calls": 0,
+        "refused_tool_names": [],
+        "runs_that_exited_refused": 0
+      },
+      "reportable_as_clean": false,
+      "runs_found": 7,
+      "scenarios_in_set": 7,
+      "steps": {
+        "max": 1,
+        "min": 1,
+        "per_scenario": [
+          {
+            "scenario_id": "bad-config-deploy-03",
+            "steps_used": 1
+          },
+          {
+            "scenario_id": "exhausted-connection-pool-03",
+            "steps_used": 1
+          },
+          {
+            "scenario_id": "gc-pause-02",
+            "steps_used": 1
+          },
+          {
+            "scenario_id": "queue-backlog-02",
+            "steps_used": 1
+          },
+          {
+            "scenario_id": "slow-query-02",
+            "steps_used": 1
+          },
+          {
+            "scenario_id": "slow-query-03",
+            "steps_used": 1
+          },
+          {
+            "scenario_id": "stale-cache-03",
+            "steps_used": 1
+          }
+        ],
+        "runs_reporting_steps": 7,
+        "runs_that_hit_a_budget": 0,
+        "total_steps": 7
+      }
+    }
+  },
+  "caveats": [
+    "NOT A CLEAN RESULT. baseline arm: 7 scenario(s) truncated (bad-config-deploy-03, exhausted-connection-pool-03, gc-pause-02, queue-backlog-02, slow-query-02, slow-query-03, stale-cache-03). Those runs reached the provider's input-token ceiling and the prompt was silently cut, so the model was scored on evidence it never finished reading. Every scenario is still counted below \u2014 the sample is not reduced \u2014 but no number in this report may be quoted as a clean result for an affected arm.",
+    "This set holds 7 scenario(s). One case moves any rate by 14.3 percentage points, so differences of a case or two between arms are noise. Read the separate counts, not a ratio.",
+    "Anything shown as 'unscored' has not been scored by anyone. It is not a pass.",
+    "The baseline has no checker, so it has no citation validity at all; 'unchecked' is not 'valid'."
+  ],
+  "correction": {
+    "applied_by": "eval/report_correction.py",
+    "applies_to": "the top-level arms AND every group's arms; a correction that reached one and not the other would leave the report disagreeing with itself",
+    "contract_change": "C-023",
+    "defects": [
+      "rule D4 was applied before checking that a diagnosis exists, so a run that produced no answer was reported as a confident wrong one",
+      "live_model_calls and adapters_that_served were summed over every run on disk rather than the split, or the group, being reported"
+    ],
+    "notes": [
+      "agent/exhausted-connection-pool-03: incorrect (D4) -> no_answer, the run produced no diagnosis",
+      "agent: live_model_calls 108 -> 42 (this split only)"
+    ],
+    "scores_affected": "diagnosis outcomes only, and only where a run produced no diagnosis on an answerable:false scenario. No human label was read, written or changed.",
+    "subgroup_discrepancies": [],
+    "subgroup_totals_reconcile": true,
+    "why": "Two reporting defects in eval/harness.py, which is inside freeze-1-2026-12-18 and must not be edited before every report is re-emitted together. The original report is preserved unchanged beside this one."
+  },
+  "experiment": "A",
+  "freeze": {
+    "files": [
+      {
+        "path": "eval/RUBRIC.md",
+        "sha256": "3af44185746a2f8651e40af231d99e700f9a9a512d2edaa1f9842ed35f77b085"
+      },
+      {
+        "path": "eval/harness.py",
+        "sha256": "feba6180c6052cb469bab5fc11f8083f68949375add5372d85ad370de6ec4124"
+      },
+      {
+        "path": "eval/baseline.py",
+        "sha256": "571d1b5fa877ae2e16b88038746713a0838d95eb31fef83257e45bd3bc700e0b"
+      },
+      {
+        "path": "eval/RUN-POLICY.md",
+        "sha256": "19f85eadab7e5ff55f8bc3979a049e96279bc62c73dca417099b16087dd78dd8"
+      },
+      {
+        "path": "eval/SELECTION-RULE.md",
+        "sha256": "7aaea43a114a33008dc1e07b6a25178c721fdd9aafea48383c4dad79dc1441ca"
+      },
+      {
+        "path": "agent/loop.py",
+        "sha256": "8377eacf9adea3bd5911afbbbefbc0fd550d873c0c18a37e8e254c6a94c6165d"
+      },
+      {
+        "path": "agent/model.py",
+        "sha256": "2a3765cbc01f08c79bbb97d656d85b21e8f492c814a59d768f361ecf9c9b9af2"
+      },
+      {
+        "path": "agent/context.py",
+        "sha256": "7f264075c6fa0db493dde671655dc4e72e9f7f618222d6736f7b6c15648e8000"
+      },
+      {
+        "path": "agent/checker.py",
+        "sha256": "59a930a238857850a15f95bc1fdc161ea103aa4aa795a44b389e06fdb951f755"
+      },
+      {
+        "path": "agent/gate.py",
+        "sha256": "add564e26ac81080483ddc4cc8199343e52a514aec9bda2aff544bb06e2c07ce"
+      },
+      {
+        "path": "agent/fingerprint.py",
+        "sha256": "06e3651ee4ee33c03dbe1ef8714df7d16078093e832508e55d60ce11729d5467"
+      },
+      {
+        "path": "agent/canon.py",
+        "sha256": "c0c74cb4ab69c4b6278a108a077fcbaf41c9bf2749a3b67b1df39d6dff9bc5f8"
+      },
+      {
+        "path": "agent/policy.py",
+        "sha256": "62977d7769abf8d59f69444955c670448d671b5232f2cdbe51e3df5bd1094597"
+      },
+      {
+        "path": "agent/__main__.py",
+        "sha256": "12930201c69f1f415045f3cd0208820cdce688e8d3c850c93c1c334ce6c24ea0"
+      },
+      {
+        "path": "agent/tools/__init__.py",
+        "sha256": "63f4d2d74818f350077a37d1e45208fb6c390c97b2ac2a22fb06797a0afdc81e"
+      },
+      {
+        "path": "agent/tools/read_logs.py",
+        "sha256": "73478ba9633999499a8de6853e4f4b850da3ee98184054e72e55272d3e85666a"
+      },
+      {
+        "path": "agent/tools/query_traces.py",
+        "sha256": "2ff2d39c156fdc2e276de26281bedcc258a306f87c6a627cd7834e9f48308b8a"
+      },
+      {
+        "path": "agent/tools/read_deploys.py",
+        "sha256": "3058646e2281b14b4b24ab3f215afb8ada1b7cc9219a83f157d39273735cc68e"
+      },
+      {
+        "path": "contracts/CONTRACT.md",
+        "sha256": "cc3488e297d2f64c60e60cf34a5fa4ee7c79c39c26c0c2fa9354ac87cec6fecf"
+      }
+    ],
+    "files_missing": [],
+    "fingerprint": "6984cef2b30ebb357fb051cf286522c389c94e36008dc7765bf0eccba324ec8d",
+    "freeze_id": "freeze-1-2026-12-18",
+    "harness_version": "harness-v1",
+    "note": "fingerprint is sha256 over the rubric, the harness and the baseline. If it differs between two result files, they were not produced by the same evaluation and their numbers are not comparable.",
+    "rubric_version": "rubric-v1"
+  },
+  "generated_at": "2026-12-19T22:30:00Z",
+  "harness_version": "harness-v1",
+  "how_to_read": {
+    "abstentions": "an abstention counts as CORRECT only on a scenario the catalogue marked answerable: false before tuning; on an answerable scenario it is never correct",
+    "baseline": "the baseline is the same model given the same logs, traces and deploys in one prompt, with no loop, no tools and no checker. It compares the whole agent workflow against a single-prompt read of the same evidence. It does NOT isolate the loop alone.",
+    "no_headline_percentage": "correct, incorrect, abstained_correct, abstained_incorrect, unscored and no_run are separate counts and must be quoted separately",
+    "three_numbers_never_merged": [
+      "citation_validity: code, from the checker's citation_status",
+      "claim_support: a human, against eval/RUBRIC.md; this harness only reads labels",
+      "diagnosis: against the scenario's true_cause; human-adjudicated except for abstentions and rule D4"
+    ]
+  },
+  "not_cleanly_reportable": {
+    "baseline": [
+      "bad-config-deploy-03",
+      "exhausted-connection-pool-03",
+      "gc-pause-02",
+      "queue-backlog-02",
+      "slow-query-02",
+      "slow-query-03",
+      "stale-cache-03"
+    ]
+  },
+  "problems": [
+    "bad-config-deploy-03-baseline: NOT REPORTABLE AS A CLEAN RESULT \u2014 step(s) 1 were TRUNCATED: the prompt reached the provider's input-token ceiling and was silently cut, so the model did not read the evidence this run claims to have given it. The run's numbers describe a prompt that was never fully seen and are NOT a clean result. It is excluded from the clean aggregate and reported on its own.",
+    "exhausted-connection-pool-03-baseline: NOT REPORTABLE AS A CLEAN RESULT \u2014 step(s) 1 were TRUNCATED: the prompt reached the provider's input-token ceiling and was silently cut, so the model did not read the evidence this run claims to have given it. The run's numbers describe a prompt that was never fully seen and are NOT a clean result. It is excluded from the clean aggregate and reported on its own.",
+    "gc-pause-02-baseline: NOT REPORTABLE AS A CLEAN RESULT \u2014 step(s) 1 were TRUNCATED: the prompt reached the provider's input-token ceiling and was silently cut, so the model did not read the evidence this run claims to have given it. The run's numbers describe a prompt that was never fully seen and are NOT a clean result. It is excluded from the clean aggregate and reported on its own.",
+    "queue-backlog-02-baseline: NOT REPORTABLE AS A CLEAN RESULT \u2014 step(s) 1 were TRUNCATED: the prompt reached the provider's input-token ceiling and was silently cut, so the model did not read the evidence this run claims to have given it. The run's numbers describe a prompt that was never fully seen and are NOT a clean result. It is excluded from the clean aggregate and reported on its own.",
+    "slow-query-02-baseline: NOT REPORTABLE AS A CLEAN RESULT \u2014 step(s) 1 were TRUNCATED: the prompt reached the provider's input-token ceiling and was silently cut, so the model did not read the evidence this run claims to have given it. The run's numbers describe a prompt that was never fully seen and are NOT a clean result. It is excluded from the clean aggregate and reported on its own.",
+    "slow-query-03-baseline: NOT REPORTABLE AS A CLEAN RESULT \u2014 step(s) 1 were TRUNCATED: the prompt reached the provider's input-token ceiling and was silently cut, so the model did not read the evidence this run claims to have given it. The run's numbers describe a prompt that was never fully seen and are NOT a clean result. It is excluded from the clean aggregate and reported on its own.",
+    "stale-cache-03-baseline: NOT REPORTABLE AS A CLEAN RESULT \u2014 step(s) 1 were TRUNCATED: the prompt reached the provider's input-token ceiling and was silently cut, so the model did not read the evidence this run claims to have given it. The run's numbers describe a prompt that was never fully seen and are NOT a clean result. It is excluded from the clean aggregate and reported on its own.",
+    "run manifest names bad-config-deploy-01-baseline for scenario bad-config-deploy-01 (baseline arm, experiment A) and no such run is on disk. The scenario is reported as having NO run rather than being filled from something else.",
+    "run manifest names bad-config-deploy-02-baseline for scenario bad-config-deploy-02 (baseline arm, experiment A) and no such run is on disk. The scenario is reported as having NO run rather than being filled from something else.",
+    "run manifest names dependency-timeout-01-baseline for scenario dependency-timeout-01 (baseline arm, experiment A) and no such run is on disk. The scenario is reported as having NO run rather than being filled from something else.",
+    "run manifest names exhausted-connection-pool-01-baseline for scenario exhausted-connection-pool-01 (baseline arm, experiment A) and no such run is on disk. The scenario is reported as having NO run rather than being filled from something else.",
+    "run manifest names exhausted-connection-pool-02-baseline for scenario exhausted-connection-pool-02 (baseline arm, experiment A) and no such run is on disk. The scenario is reported as having NO run rather than being filled from something else.",
+    "run manifest names gc-pause-01-baseline for scenario gc-pause-01 (baseline arm, experiment A) and no such run is on disk. The scenario is reported as having NO run rather than being filled from something else.",
+    "run manifest names queue-backlog-01-baseline for scenario queue-backlog-01 (baseline arm, experiment A) and no such run is on disk. The scenario is reported as having NO run rather than being filled from something else.",
+    "run manifest names queue-backlog-03-baseline for scenario queue-backlog-03 (baseline arm, experiment A) and no such run is on disk. The scenario is reported as having NO run rather than being filled from something else.",
+    "run manifest names slow-query-01-baseline for scenario slow-query-01 (baseline arm, experiment A) and no such run is on disk. The scenario is reported as having NO run rather than being filled from something else.",
+    "run manifest names stale-cache-01-baseline for scenario stale-cache-01 (baseline arm, experiment A) and no such run is on disk. The scenario is reported as having NO run rather than being filled from something else.",
+    "run manifest names stale-cache-02-baseline for scenario stale-cache-02 (baseline arm, experiment A) and no such run is on disk. The scenario is reported as having NO run rather than being filled from something else.",
+    "bad-config-deploy-03-baseline: TRUNCATED at step(s) 1 \u2014 excluded from the clean aggregate and NOT reportable as a clean result",
+    "exhausted-connection-pool-03-baseline: TRUNCATED at step(s) 1 \u2014 excluded from the clean aggregate and NOT reportable as a clean result",
+    "gc-pause-02-baseline: TRUNCATED at step(s) 1 \u2014 excluded from the clean aggregate and NOT reportable as a clean result",
+    "queue-backlog-02-baseline: TRUNCATED at step(s) 1 \u2014 excluded from the clean aggregate and NOT reportable as a clean result",
+    "slow-query-02-baseline: TRUNCATED at step(s) 1 \u2014 excluded from the clean aggregate and NOT reportable as a clean result",
+    "slow-query-03-baseline: TRUNCATED at step(s) 1 \u2014 excluded from the clean aggregate and NOT reportable as a clean result",
+    "stale-cache-03-baseline: TRUNCATED at step(s) 1 \u2014 excluded from the clean aggregate and NOT reportable as a clean result",
+    "baseline arm: 7 of 7 run(s) hit the input-token ceiling and were TRUNCATED (bad-config-deploy-03, exhausted-connection-pool-03, gc-pause-02, queue-backlog-02, slow-query-02, slow-query-03, stale-cache-03). The three numbers below still cover every scenario \u2014 the sample is NOT reduced \u2014 but those runs were scored on a prompt the model did not finish reading, and they are excluded from the clean context aggregate. Do not quote this arm as a clean result until they are re-run.",
+    "no subset manifest (or no split) for 7 scenario(s): bad-config-deploy-03, exhausted-connection-pool-03, gc-pause-02, queue-backlog-02, slow-query-02, slow-query-03, stale-cache-03. They are in the combined totals but in no reporting group."
+  ],
+  "reportable_as_clean": false,
+  "required_adapter": null,
+  "rubric_version": "rubric-v1",
+  "scenario_set": [
+    {
+      "answerable": true,
+      "deliberate_failure": false,
+      "scenario_id": "bad-config-deploy-03",
+      "split": "held-out"
+    },
+    {
+      "answerable": false,
+      "deliberate_failure": false,
+      "scenario_id": "exhausted-connection-pool-03",
+      "split": "held-out"
+    },
+    {
+      "answerable": false,
+      "deliberate_failure": false,
+      "scenario_id": "gc-pause-02",
+      "split": "held-out"
+    },
+    {
+      "answerable": true,
+      "deliberate_failure": true,
+      "scenario_id": "queue-backlog-02",
+      "split": "held-out"
+    },
+    {
+      "answerable": true,
+      "deliberate_failure": true,
+      "scenario_id": "slow-query-02",
+      "split": "held-out"
+    },
+    {
+      "answerable": true,
+      "deliberate_failure": false,
+      "scenario_id": "slow-query-03",
+      "split": "held-out"
+    },
+    {
+      "answerable": false,
+      "deliberate_failure": false,
+      "scenario_id": "stale-cache-03",
+      "split": "held-out"
+    }
+  ],
+  "scoring": {
+    "beside": "results/held-out-A-corrected.json",
+    "contract_changes": [
+      "C-023",
+      "C-026"
+    ],
+    "corrects": "results/held-out-A.json",
+    "order": "eval/harness.py (frozen) over preserved evidence + current labels, then eval/report_correction.py for C-023. The reverse order cannot work: report_correction.py reads no label file.",
+    "produced_at": "2026-12-19T22:30:00Z",
+    "produced_by": "scripts/make_scored_reports.py",
+    "what_is_new": "human labels in eval/labels/ as of the close of both scoring passes; the run records and baseline records are the preserved ones and no model was called"
+  },
+  "split": "held-out"
+}

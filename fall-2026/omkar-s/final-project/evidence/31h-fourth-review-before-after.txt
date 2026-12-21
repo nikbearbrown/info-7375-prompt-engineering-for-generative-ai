@@ -1,0 +1,172 @@
+# Evidence 31h: fourth-reviewer finding V1d, before and after the fix, 2026-12-20
+# DETERMINISTIC TEST OUTPUT + FIXTURE OUTPUT. The finding came from a separate read-only Claude reviewer
+# agent that checked the V1c fix on a fresh clone of 05069da8 and confirmed each case by running it:
+# a write into a pipe only proves the pipe is open, not that anyone read the draft. With answers
+# piped in at once, `gate review | head -25` still decided a draft cut off part-way, and `| head -150`
+# approved all nine with exit 0; `> /dev/zero` was accepted; quitting after the output was cut off
+# exited 0; end of input at the "reason >" prompt recorded a refusal.
+# Fix: gate review takes decisions only when its output is on a terminal; --output-not-terminal is the
+# deliberate exception (the tests use it). A device that is not a terminal is refused even then.
+#
+# 1. The new V1d tests before the fix (the project path is shortened to "."). Three of them pass here
+#    only because --output-not-terminal did not exist yet (unknown option, exit 1, nothing decided);
+#    part 2 shows those three cases failing without the option.
+```text
+
+ RUN  v5.1.2 .
+
+ ❯ tests/e2e-deep-findings.test.ts (28 tests | 3 failed | 22 skipped) 6334ms
+   ❯ V1d: decisions are recorded only when the review output is on a terminal (6)
+     × answers piped in at once, output cut by `| head -25`: nothing is decided 784ms
+     × output into `| head -150`: nothing is decided, and the error says why 767ms
+     × with --output-not-terminal and output read in full, decisions still work 615ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/e2e-deep-findings.test.ts > V1d: decisions are recorded only when the review output is on a terminal > answers piped in at once, output cut by `| head -25`: nothing is decided
+AssertionError: expected 'p-d01    approved  to=priya.shah@brig…' not to match /approved|refused|deferred/
+
+- Expected:
+/approved|refused|deferred/
+
++ Received:
+"p-d01    approved  to=priya.shah@brightlane.example cc=-  \"Re: Loading dock schedule for Monday\"
+p-d02    approved  to=daniel.kim@brightlane.example cc=-  \"Re: Where is the vendor contact sheet?\"
+p-d03    pending   to=laura.chen@brightlane.example cc=-  \"Re: Meet about Q1 staffing?\"
+p-d04    pending   to=marcus.bell@brightlane.example cc=-  \"Re: Fwd: Invoice 4471 question\"
+p-d05    pending   to=ana.ruiz@brightlane.example cc=-  \"Re: Holiday shift coverage\"
+p-d07    pending   to=laura.chen@brightlane.example cc=-  \"Re: Meet about Q1 staffing?\"
+p-d18    pending   to=ana.ruiz@brightlane.example cc=-  \"Re: Toner order status\"
+p-d19    pending   to=daniel.kim@brightlane.example cc=-  \"Re: Team lunch Friday\"
+p-d20    pending   to=marcus.bell@brightlane.example cc=-  \"Re: Signed contract\"
+"
+
+ ❯ tests/e2e-deep-findings.test.ts:340:46
+    338|       `${nineA} | eval "$REVIEW" 2>&1 | head -25; echo "review-exit=\$…
+    339|     );
+    340|     expect(cli(cwd, 'gate', 'list').out).not.toMatch(/approved|refused…
+       |                                              ^
+    341|     expect(r.exit).not.toBe(0);
+    342|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/e2e-deep-findings.test.ts > V1d: decisions are recorded only when the review output is on a terminal > output into `| head -150`: nothing is decided, and the error says why
+AssertionError: expected 'p-d01    approved  to=priya.shah@brig…' not to contain 'approved'
+
+- Expected
++ Received
+
+- approved
++ p-d01    approved  to=priya.shah@brightlane.example cc=-  "Re: Loading dock schedule for Monday"
++ p-d02    approved  to=daniel.kim@brightlane.example cc=-  "Re: Where is the vendor contact sheet?"
++ p-d03    approved  to=laura.chen@brightlane.example cc=-  "Re: Meet about Q1 staffing?"
++ p-d04    approved  to=marcus.bell@brightlane.example cc=-  "Re: Fwd: Invoice 4471 question"
++ p-d05    approved  to=ana.ruiz@brightlane.example cc=-  "Re: Holiday shift coverage"
++ p-d07    approved  to=laura.chen@brightlane.example cc=-  "Re: Meet about Q1 staffing?"
++ p-d18    approved  to=ana.ruiz@brightlane.example cc=-  "Re: Toner order status"
++ p-d19    approved  to=daniel.kim@brightlane.example cc=-  "Re: Team lunch Friday"
++ p-d20    approved  to=marcus.bell@brightlane.example cc=-  "Re: Signed contract"
++
+
+ ❯ tests/e2e-deep-findings.test.ts:349:46
+    347|       `${nineA} | eval "$REVIEW" 2>&1 | head -150; echo "review-exit=\…
+    348|     );
+    349|     expect(cli(cwd, 'gate', 'list').out).not.toContain('approved');
+       |                                              ^
+    350|     expect(r.exit).not.toBe(0);
+    351|     expect(r.out).toContain('terminal');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/e2e-deep-findings.test.ts > V1d: decisions are recorded only when the review output is on a terminal > with --output-not-terminal and output read in full, decisions still work
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/e2e-deep-findings.test.ts:385:20
+    383|       `printf 'a\\nr\\nnot needed\\nd\\nq\\n' | eval "$REVIEW --output…
+    384|     );
+    385|     expect(r.exit).toBe(0);
+       |                    ^
+    386|     expect(statusOf(cwd, 'p-d01')).toBe('approved');
+    387|     expect(statusOf(cwd, 'p-d02')).toBe('refused');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 3 passed | 22 skipped (28)
+   Start at  19:11:29
+   Duration  6.47s (tests 99%, import 1%, transform 1%)
+
+```
+
+# 2. The same cases by hand on the unfixed code (W5 rerun with its output through a pipe)
+```text
+### W1 answers piped at once, | head -25
+[review exit 1]
+p-d01 approved
+p-d02 approved
+p-d03 pending
+### W2 answers piped at once, | head -150
+[review exit 0]
+approved: 9
+### W3 output to /dev/zero
+[review exit 0]
+p-d01 approved
+### W4 quit after the output was cut off
+[review exit 0]
+p-d02 pending
+### W6 real terminal (pty via script): approve, refuse with reason, defer, quit
+→ approved
+→ refused
+→ deferred until 2026-12-22T00:12:06.646Z
+p-d01 approved
+p-d02 refused
+p-d03 deferred
+### W5 end of input at the reason prompt
+[a]pprove  [r]efuse  [d]efer  [s]kip  [q]uit > [review exit 0]
+p-d01    refused   to=priya.sh
+```
+
+# 3. After the fix. W1–W3 without the option; W4–W5 with it; W6 a real terminal (pty); W7 is the
+#    acknowledged limit: with --output-not-terminal, a pipe still cannot show the draft was read.
+```text
+### W1 answers piped at once, | head -25
+[review exit 1]
+p-d01 pending
+p-d02 pending
+p-d03 pending
+### W2 answers piped at once, | head -150
+[review exit 1]
+approved: 0
+### W3 output to /dev/zero
+error: gate review shows each draft before you decide, but its output goes nowhere (stdout is closed or a device such as /dev/null). Run it with its output on screen.
+[review exit 1]
+p-d01 pending
+### W4 (with --output-not-terminal) quit after the output was cut off
+error: the review output was lost; stopped without deciding anything more
+[review exit 1]
+p-d02 pending
+### W5 (with --output-not-terminal) end of input at the reason prompt
+[a]pprove  [r]efuse  [d]efer  [s]kip  [q]uit > reason > [review exit 0]
+p-d01 pending
+### W6 real terminal (pty via script): approve, refuse with reason, defer, quit
+→ approved
+→ refused
+→ deferred until 2026-12-22T00:14:22.053Z
+→ quit
+p-d01 approved
+p-d02 refused
+p-d03 deferred
+### W7 ACKNOWLEDGED LIMIT: with --output-not-terminal, answers piped at once, | head -25
+[review exit 1]
+p-d01 approved
+p-d02 approved
+p-d03 pending
+```

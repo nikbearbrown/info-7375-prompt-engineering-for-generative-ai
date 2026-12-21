@@ -382,3 +382,119 @@ def test_gate2_marks_only_the_unconfirmed_kwh(bill, tmp_path):
     f = fields_for(kwh={"value": "600", "quote": "Generation Charge §J00 kWh x $0.21000"})   # like CF1
     run, res, _ = run_with(bill, [f, f], tmp=tmp_path)
     assert res.outcome == "cant_verify" and res.flagged == ["kwh"]
+
+
+# ---------- switch-back timing matches mass.gov (SOURCES.md; Hemanth: "yes change step 4 to that wording") ----------
+
+def test_switch_back_timing_names_both_routes():
+    step = explain.switch_back("national_grid", "Example Energy", "1-800-555-0100")[3]
+    assert step == ("If you cancel through your supplier, you go back to basic service at your next meter reading, "
+                    "as long as you ask at least 2 business days before it. If you ask your utility instead, "
+                    "the switch happens within 2 business days.")
+
+
+# ---------- closing the window deletes the bill copy (Hemanth: "yes fix the closed window bill delete") ----------
+
+def stopped_run(bill, tmp_path, gate1, gate2, replies):
+    fake = FakeClient(replies)
+    run = Run(bill, lambda pol: fake, gate1, gate2, runs_root=tmp_path)      # keep_bill=False, as in `check`
+    return run, run.execute()
+
+
+def test_ctrl_c_at_gate1_ends_stopped_and_deletes_the_bill_copy(bill, tmp_path):
+    def gate1(m, fp, pol):
+        raise KeyboardInterrupt
+    run, res = stopped_run(bill, tmp_path, gate1, None, [])
+    state = json.loads((run.dir / "state.json").read_text())
+    assert res.outcome == state["status"] == "stopped" and "Gate 1" in res.detail
+    assert not list(run.dir.glob("bill.*")) and bill.exists()        # the copy goes, the original stays
+    assert run.client.sent == []                                     # nothing was sent
+
+
+def test_lost_input_at_gate2_ends_stopped_and_deletes_the_bill_copy(bill, tmp_path):
+    def gate2(v, fp, b, pol):
+        raise EOFError                                               # input() after the window is gone
+    run, res = stopped_run(bill, tmp_path, lambda m, fp, pol: Decision("approve", "person"), gate2, [fields_for()])
+    assert res.outcome == "stopped" and "Gate 2" in res.detail
+    assert not list(run.dir.glob("bill.*"))
+
+
+def test_closing_the_terminal_at_gate1_deletes_the_bill_copy():
+    """A real hang-up: run `check` in a pseudo-terminal, wait for Gate 1, then close the terminal,
+    as closing the Terminal window does. Replay mode, P001 (synthetic), nothing is sent."""
+    import os, pty, select, shutil, signal, sys, time
+    runs = ROOT / "runs"
+    before = {p.name for p in runs.iterdir()} if runs.exists() else set()
+    pid, fd = pty.fork()
+    if pid == 0:                                                     # the child becomes the app in the window
+        os.chdir(ROOT)
+        os.execv(sys.executable, [sys.executable, "-m", "fairrate", "check", "bills/practice/P001.pdf"])
+    out, end = b"", time.monotonic() + 30
+    while b"Approve sending it" not in out and time.monotonic() < end:
+        if select.select([fd], [], [], 1)[0]:
+            try:
+                out += os.read(fd, 4096)
+            except OSError:
+                break
+    assert b"Approve sending it" in out, out[-400:]
+    os.close(fd)                                                     # the window closes
+    for _ in range(100):
+        if os.waitpid(pid, os.WNOHANG)[0]:
+            break
+        time.sleep(0.1)
+    else:
+        os.kill(pid, signal.SIGKILL)
+        pytest.fail("the run did not end after the hang-up")
+    new = [runs / n for n in {p.name for p in runs.iterdir()} - before]
+    try:
+        assert len(new) == 1
+        state = json.loads((new[0] / "state.json").read_text())
+        assert state["status"] == "stopped" and "Gate 1" in state["detail"]
+        assert not list(new[0].glob("bill.*"))
+        assert (ROOT / "bills/practice/P001.pdf").exists()
+    finally:
+        for d in new:
+            shutil.rmtree(d, ignore_errors=True)
+
+
+# ---------- review fixes, Dec 20 (Hemanth: "all real, agree with your suggestions") ----------
+
+def test_basic_service_yes_on_a_supplier_bill_goes_to_gate2_not_already_basic(bill, tmp_path):   # review #3
+    text, _ = reader.extract_text(bill)
+    f = fields_for(on_basic_service={"value": "yes", "quote": ""})       # the bill names Example Energy at $0.21
+    _, failed = checks.run_checks(f, text)
+    assert "6_basic_service_conflict" in failed and "6_no_supplier" not in failed
+    assert checks.decide(failed, 0) == ("gate2", ["on_basic_service", "supplier_name", "supplier_price"])
+    run, res, _ = run_with(bill, [f], tmp=tmp_path)
+    assert res.outcome == "cant_verify" and "on_basic_service" in res.flagged     # no person to resolve it
+    # a basic bill where the model put the basic price in supplier_price but named no supplier stays "already basic"
+    basic = fields_for(supplier_name={"value": "", "quote": ""}, on_basic_service={"value": "yes", "quote": ""})
+    assert "6_no_supplier" in checks.run_checks(basic, text)[1]
+
+
+def test_fixing_one_flagged_field_leaves_the_other_flagged(bill, tmp_path):                      # review #4
+    f = fields_for(kwh={"value": "600", "quote": "Generation Charge §J00 kWh x $0.21000"},
+                   supply_charge={"value": "$126.00", "quote": "Supply charge §126.00"})
+    seen = []
+
+    def g2(view, fp, b, pol):
+        seen.append(view["flagged"])
+        if len(seen) == 1:
+            return Decision("fix", "person", "kwh", "600")
+        if len(seen) == 2:
+            return Decision("fix", "person", "supply_charge", "$126.00")
+        return Decision("refuse", "person")
+    run, res, _ = run_with(bill, [f, f], gate2=g2, tmp=tmp_path)
+    assert seen == [["kwh", "supply_charge"], ["supply_charge"], []]   # each fix clears only its own field
+    assert res.outcome == "refused"
+
+
+def test_fix_to_a_field_not_on_the_form_changes_nothing(bill, tmp_path):                          # review #4
+    fps = []
+
+    def g2(view, fp, b, pol):
+        fps.append(fp)
+        return Decision("fix", "person", "kwhh", "900") if len(fps) == 1 else Decision("approve", "person")
+    run, res, _ = run_with(bill, [fields_for(), {"explanation": "x"}], gate2=g2, tmp=tmp_path)
+    assert fps[0] == fps[1] and "fix_ignored" in [s["step"] for s in run.steps]
+    assert res.outcome == "done" and res.claims["kwh"] == "600"

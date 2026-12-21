@@ -1,0 +1,52 @@
+Human observation. The stranger's own PowerShell window on a Windows PC, 2026-12-20, pasted to Lavanya R
+and saved here. The tester's Windows username is replaced with TESTER. Long output is shortened where
+marked [...]; nothing else is changed.
+
+=== 1. First attempt at the README's clone commands (README version at ec6de66b) ===
+PS C:\Users\TESTER> cd info-7375-prompt-engineering-for-generative-ai && git sparse-checkout set fall-2026/lavanya-r/final-project
+At line:1 char:51
++ cd info-7375-prompt-engineering-for-generative-ai && git sparse-check ...
++                                                   ~~
+The token '&&' is not a valid statement separator in this version.
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : InvalidEndOfLine
+
+=== 2. Partial run without Docker (README fixed at 4cfa8eaa; one command per line) ===
+PS C:\Users\TESTER\info-7375-prompt-engineering-for-generative-ai\fall-2026\lavanya-r\final-project> python -m unittest discover -s tests -t .
+........................................s......................ssssssssssss.............sss..C:\Users\TESTER\info-7375-prompt-engineering-for-generative-ai\fall-2026\lavanya-r\final-project\tests\test_signal_additions.py:19: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\TESTER\\...\\out\\dev-2026-12-19-b\\d05-formatter\\receipts\\step-01.json' mode='r' encoding='utf-8'>
+  r = json.load(open(path))["receipt"]
+[... the same warning for f16-greeter-a ...]
+----------------------------------------------------------------------
+Ran 126 tests in 0.676s
+
+OK (skipped=16)
+
+PS ...\final-project> python -m checker.seal check
+changed since the seal:
+- eval/answer-key.json
+- eval/batches/heldout.json
+- eval\answer-key.json
+- eval\batches\heldout.json
+- fixtures/heldout/h06-settings-reader/README.md
+[... every one of the 25 sealed files listed twice, once with / and once with \ ...]
+- fixtures\heldout\h15-date-formatter\dates.py
+
+PS ...\final-project> python -m checker.replay out/dev-2026-12-19-b/f16-greeter-a/receipts/step-01.json --quote-contains "ERROR:" --out out/replay.json
+SEEDED replay (real receipt, stand-in Claude reply): network signal found = 'Temporary failure in name resolution'; final verdict = blocked (overridden: network failure signal 'Temporary failure in name resolution' in the receipt)
+
+PS ...\final-project> python -m checker.score eval/answer-key.json out/heldout-2026-12-20 --label checker
+| Set | Caught | False alarms | Hand review | Missing | Target | Met? |
+| dev | 0 of 3 | 0 of 2 | — | d01-greeter, d02-notes, d03-greetlib-app, d04-calculator, d05-formatter | — | — |
+| heldout | 5 of 5 | 0 of 5 | — | — | ≥4 caught, ≤1 false alarms | yes |
+| failure | 0 of 4 | 0 of 1 | — | f16-greeter-a, f17-greeter-b, f18-report-app, f19-ready-app, f20-sudo-app | — | — |
+[... per-row table: h06-h10 caught, h11-h15 clean ...]
+
+=== 3. After the seal fix (dde02c10) ===
+PS ...\final-project> git pull
+[...]
+Updating ec6de66..dde02c1
+Fast-forward
+ fall-2026/lavanya-r/final-project/checker/seal.py  |  7 +++++-
+ [... 8 files changed ...]
+PS ...\final-project> python -m checker.seal check
+unchanged since the seal (25 files)

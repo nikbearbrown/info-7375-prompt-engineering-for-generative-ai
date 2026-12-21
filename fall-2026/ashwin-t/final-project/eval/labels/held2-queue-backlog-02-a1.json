@@ -1,0 +1,43 @@
+{
+  "label_file_version": "1",
+  "run_id": "held2-queue-backlog-02-a1",
+  "scenario_id": "queue-backlog-02",
+  "arm": "agent",
+  "rubric_version": "rubric-v1",
+  "scored_by": "Ashwin",
+  "scored_at": "2026-12-19T21:05:00Z",
+  "_how_to": [
+    "Read eval/RUBRIC.md first. Score claim support with the true cause HIDDEN (R2).",
+    "support_label is one of: supported, partial, unsupported, unscorable.",
+    "rule_applied is the rubric rule you used, e.g. 'R4'.",
+    "note: quote the exact phrase from the cited bytes you relied on, or name what was missing.",
+    "Leave a claim null if you have not scored it; the harness reports it as unscored.",
+    "Only AFTER every claim is labelled, do Appendix A: open faults/catalogue.json, read",
+    "true_cause, and set diagnosis_verdict to 'correct' or 'incorrect'.",
+    "Leave diagnosis_verdict null for abstentions and for answerable:false scenarios -",
+    "the harness decides those in code."
+  ],
+  "claims": [
+    {
+      "claim_id": "cl-001",
+      "claim_text": "The change in `max.poll.records` from 100 to 5000 occurred around the same time as the symptoms started.",
+      "cited_evidence": [
+        {
+          "evidence_id": "ev-0053",
+          "kind": "deploy_event",
+          "locator": {
+            "deploy_id": "dp-0001"
+          },
+          "content": "{\"change\":\"max.poll.records 100 -> 5000\",\"deploy_id\":\"dp-0001\",\"service\":\"worker\",\"ts\":\"2026-12-04T02:08:00Z\",\"version\":\"1.14.0\"}"
+        }
+      ],
+      "support_label": "partial",
+      "rule_applied": "R5",
+      "note": "The change in max.poll.records from 100 to 5000 is explicitly documented, but the citation does not establish when the symptoms started."
+    }
+  ],
+  "diagnosis_text": "configuration change in `max.poll.records`",
+  "diagnosis_verdict": "incorrect",
+  "diagnosis_note": "D2 | The diagnosis identifies the relevant configuration parameter but fails to explain how increasing the poll batch size exceeded the polling interval and triggered repeated consumer rebalancing.",
+  "abstained_override": null
+}

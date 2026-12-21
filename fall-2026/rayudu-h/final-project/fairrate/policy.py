@@ -1,7 +1,10 @@
 """The permission policy, enforced in code (packet/action-surface-map.md).
 
-Every file read, file write and network call goes through a Policy check first. A refused
-action raises Refused before anything is read, written or sent; the caller records it.
+A run's file reads, its record writes in runs/<id>/ and every network call go through a Policy
+check first. A refused action raises Refused before anything is read, written or sent; the caller
+records it. Not every write is checked (review #7, Dec 20): model.py saves each live answer to
+replay/ and its cost to spend.json, gates.py writes the run's state.json, and cli.py writes eval
+results, all without a Policy check.
 Adapted from JS5's jsagent/policy.py.
 """
 from __future__ import annotations

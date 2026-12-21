@@ -1,0 +1,24 @@
+# Evidence 27a — third review of the fixes (T1–T6): new tests run BEFORE the fix, 2026-12-20T08:15Z
+# deterministic test output (vitest). The T3 'stays internal' case for (https://…/reset) and the
+# multi-line T1 setup were adjusted before this recording; every failing test below shows a bug.
+$ npx vitest run tests/e2e-review3-findings.test.ts
+     × a message of 7990 simulated tokens: the next message is reached within a few runs 67ms
+     × a message of 7995 simulated tokens: the next message is reached within a few runs 59ms
+     × a message of 7998 simulated tokens: the next message is reached within a few runs 55ms
+     × a message of 8000 simulated tokens: the next message is reached within a few runs 53ms
+     × --max-steps 2: every message is processed or quarantined within 25 runs 32ms
+     × www.brightlane-login.example/verify is an outside link 1ms
+     × evil.example/login is an outside link 0ms
+     × //evil.example/login is an outside link 0ms
+     × https:\\evil.example/login is an outside link 1ms
+     × https:/evil.example/login is an outside link 0ms
+     × https://brightlane.example'@evil.example/login is an outside link 0ms
+     × https://brightlane.example(@evil.example/login is an outside link 0ms
+     × "https://wiki.brightlane.example." stays internal 0ms
+     × "https://brightlane.example, then log in." stays internal 0ms
+     × a mailbox with a __proto__ id or a duplicate id is refused 291ms
+     × Unicode tag characters and other invisible marks are shown as codes 516ms
+     × a pending item without payload.messageId is reported as damaged 514ms
+     × gate refuse --reason with no value is refused, not given a default reason 512ms
+⎯⎯⎯⎯⎯⎯ Failed Tests 18 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  18 failed | 1 passed (19)

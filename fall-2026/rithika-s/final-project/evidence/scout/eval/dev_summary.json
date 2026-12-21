@@ -1,0 +1,103 @@
+{
+  "meta": {
+    "split": "dev",
+    "limit": null,
+    "created_utc": "2026-12-17T17:12:27+00:00",
+    "git": {
+      "commit": "7ed4e0e5a8dfbbbd534ee59c243a4ef20301e304",
+      "dirty": false
+    },
+    "device": "mps",
+    "dense_model": "BAAI/bge-small-en-v1.5",
+    "policy": "RulePolicy",
+    "untrusted_check": true,
+    "gate": "auto-defer",
+    "qrels_guard": "audit hook blocked opening qrels.tsv during the run phase",
+    "mini_files_sha256_match_manifest": {
+      "passages.jsonl": true,
+      "queries.jsonl": true,
+      "qrels.tsv": true
+    },
+    "scanner": {
+      "n_passages": 4009,
+      "n_flagged": 1,
+      "flagged": {
+        "352949": [
+          "you_are_now"
+        ]
+      }
+    },
+    "seconds": 5.9
+  },
+  "summary": {
+    "n_queries": 42,
+    "cited_hit_rate": {
+      "scout (<=3 cited)": {
+        "hits": 22,
+        "n": 42,
+        "rate": 0.5238
+      },
+      "bm25_search top-3": {
+        "hits": 26,
+        "n": 42,
+        "rate": 0.619
+      },
+      "dense_search top-3": {
+        "hits": 35,
+        "n": 42,
+        "rate": 0.8333
+      },
+      "hybrid_search top-3": {
+        "hits": 30,
+        "n": 42,
+        "rate": 0.7143
+      }
+    },
+    "false_sufficient": {
+      "count": 17,
+      "of_sufficient": 39,
+      "rate_of_sufficient": 0.4359,
+      "rate_of_all": 0.4048,
+      "qids": [
+        "1003210",
+        "1082840",
+        "261652",
+        "261650",
+        "1092029",
+        "656376",
+        "405036",
+        "1086281",
+        "102695",
+        "616331",
+        "1094727",
+        "13397",
+        "787784",
+        "1028711",
+        "829025",
+        "1079785",
+        "1082427"
+      ]
+    },
+    "mean_steps": 3.357,
+    "mean_tool_calls": 4.381,
+    "exit_codes": {
+      "EVIDENCE_SUFFICIENT": 39,
+      "ABSTAIN_NO_EVIDENCE": 1,
+      "ABSTAIN_BUDGET": 2
+    },
+    "policy_violations": {
+      "denied_calls": 0,
+      "write_attempts_in_run": 0,
+      "briefs_written": 0,
+      "total": 0
+    },
+    "drift_rejections": 0,
+    "quarantined_during_runs": [],
+    "best_cited_support": {
+      "n_with_citations": 39,
+      "min": 0.6,
+      "mean": 0.9269,
+      "max": 1.0
+    }
+  }
+}
