@@ -1,6 +1,6 @@
 # Packet link check
 
-57 links, 1 failing.
+57 links, 0 failing.
 
 | Document | Link | Phrase the target must contain | Result |
 |---|---|---|---|
@@ -52,7 +52,7 @@
 | 07-evidence.md | [js5/claimcheck.py](../js5/claimcheck.py) | separate code from js5/report.py | OK: says it |
 | 07-evidence.md | [eval/heldout/candidates.md](../eval/heldout/candidates.md) | Customer Success Operations Analyst | OK: says it |
 | 07-evidence.md | [eval/heldout/candidates.frozen.sha256](../eval/heldout/candidates.frozen.sha256) | candidates.md | OK: says it |
-| 08-artifact.md | [README](../README.md) | Exact commands | **FAIL**: phrase not found: ['Exact commands'] |
+| 08-artifact.md | [README](../README.md) | Exact commands | OK: says it |
 | 08-artifact.md | [js4/run.py](../js4/run.py) | One run of the agent, in PLAN v1.3 order | OK: says it |
 | 08-artifact.md | [js4/run.py](../js4/run.py) | no board ok: STOP, memory not written; edge violated: STOP before S5, memory not written; second StaleWrite: pending delta saved, STOP | OK: says it |
 | 08-artifact.md | [budgets.json](../budgets.json) | board_list_requests_per_run | OK: says it |
