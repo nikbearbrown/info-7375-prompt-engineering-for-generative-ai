@@ -38,13 +38,14 @@ See [packet/brief.md §9](packet/brief.md#9-what-changed-since-the-pitch-and-why
 
 **Hosted demo (mock only):** https://productlens-ai-demo.onrender.com/ · added 2026-12-20, after the evaluation, and not covered by its results. A free Render service: the first visit after 15 idle minutes takes about a minute. Live runs are not available there.
 
-**Demo recording (4:38, recorded and narrated by Aditya on 2026-12-20):** <https://drive.google.com/file/d/1L2PKFg15axD5Cs0HhQPpHLp5K4Vd06ml/view?usp=sharing>
-- **Submitted file:** `Hasija_Aditya_INFO7375_FinalProject_demo.mp4`, in the Canvas zip and kept out of git.
-  - SHA-256 `93c9046261ba6e40113f0eed6110c3aaa9c1b13d02479cbc7cfb72c44d1cba53`.
-  - H.264 2560×1440 at 60 fps with AAC audio, 278.0 s, 184,404,529 bytes.
-- **File at the link:** the original QuickTime recording, `ProductLens_AI_explainervideo.mov` (213,865,738 bytes, the size Google Drive reports).
+**Demo recording (4:38, recorded and narrated by Aditya on 2026-12-20):** <https://drive.google.com/file/d/1uX8cTW3EhcXi_T0wiafudtcLqP4eBv-F/view?usp=sharing> (MP4)
+- **Filename:** `Hasija_Aditya_INFO7375_FinalProject_demo.mp4`. It is the file at the link (Google Drive reports the same 184,404,529 bytes) and in the Canvas zip, and it is kept out of git.
+- **SHA-256:** `93c9046261ba6e40113f0eed6110c3aaa9c1b13d02479cbc7cfb72c44d1cba53`.
+- **Format:** H.264 2560×1440 at 60 fps with AAC audio, 278.0 s.
+- **Original recording:** a stream copy, not re-encoded, of the QuickTime recording `ProductLens_AI_explainervideo.mov`.
   - SHA-256 `0147abc337789fc45c4afd57b8c687daf4f8a52e0f9f62acf7cf06e07bbec200`.
-  - The MP4 is a stream copy of it, not re-encoded: the same video and audio streams, which decode to the same 16,662 frames.
+  - Also on Google Drive: <https://drive.google.com/file/d/1L2PKFg15axD5Cs0HhQPpHLp5K4Vd06ml/view?usp=sharing>.
+  - Both files decode to the same 16,662 frames.
 - **What it covers:** Aditya recorded it following a demo script. The script shows the hosted mock demo running S01 with a planted F3 error through both gates and export verification, and points out where the loop, tools and gates are in the code. It then shows a wrong-hash approval refused in the terminal, and closes with the evaluation results, the audit, the limits and his decision. Claude Code checked the file's duration, format, decoding and checksum, but did not watch it.
 
 > **Status (2026-12-20 UTC):** built and tested offline. All 67 tests pass: the 50 contract tests (T01–T50), 3 scoring regression tests, 3 caveat tests, 8 number-check tests and 3 attribution tests. Aditya has run the live F9 and F3
