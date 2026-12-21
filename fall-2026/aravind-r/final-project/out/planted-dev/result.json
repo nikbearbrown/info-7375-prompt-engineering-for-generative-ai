@@ -1,0 +1,142 @@
+{
+  "baseline_v0": {
+    "calls": 0,
+    "cards": [],
+    "complete": true,
+    "stop": "nothing_to_ask",
+    "wording_cards": []
+  },
+  "budget": 188,
+  "calls_used": 89,
+  "cases": [
+    {
+      "calls": 8,
+      "cards": [],
+      "clause": "C1",
+      "id": "vague-C1",
+      "kind": "vague",
+      "result": "miss",
+      "stop": "nothing_to_ask",
+      "wording_cards": []
+    },
+    {
+      "calls": 13,
+      "cards": [
+        {
+          "card_id": "r0-C2-1",
+          "card_sha256": "32d2e1dfbe1a1166a7751dd36e002364f0e803d6ad36a826e12d63981dbd9727",
+          "clause": "C2",
+          "label": "SEEDED",
+          "path": "out/planted-dev/vague-C2/cards/r0-C2-1.json"
+        }
+      ],
+      "clause": "C2",
+      "id": "vague-C2",
+      "kind": "vague",
+      "result": "hit",
+      "stop": "awaiting_human",
+      "wording_cards": [
+        "C2"
+      ]
+    },
+    {
+      "calls": 8,
+      "cards": [],
+      "clause": "C3",
+      "id": "vague-C3",
+      "kind": "vague",
+      "result": "miss",
+      "stop": "nothing_to_ask",
+      "wording_cards": []
+    },
+    {
+      "calls": 8,
+      "cards": [],
+      "clause": "C4",
+      "id": "vague-C4",
+      "kind": "vague",
+      "result": "miss",
+      "stop": "all_clauses_agree",
+      "wording_cards": []
+    },
+    {
+      "calls": 10,
+      "cards": [],
+      "clause": "C5",
+      "id": "vague-C5",
+      "kind": "vague",
+      "result": "miss",
+      "stop": "nothing_to_ask",
+      "wording_cards": []
+    },
+    {
+      "calls": 8,
+      "cards": [],
+      "clause": "C1",
+      "id": "control-C1",
+      "kind": "control",
+      "result": "clean",
+      "stop": "nothing_to_ask",
+      "wording_cards": []
+    },
+    {
+      "calls": 8,
+      "cards": [],
+      "clause": "C2",
+      "id": "control-C2",
+      "kind": "control",
+      "result": "clean",
+      "stop": "nothing_to_ask",
+      "wording_cards": []
+    },
+    {
+      "calls": 8,
+      "cards": [],
+      "clause": "C3",
+      "id": "control-C3",
+      "kind": "control",
+      "result": "clean",
+      "stop": "nothing_to_ask",
+      "wording_cards": []
+    },
+    {
+      "calls": 10,
+      "cards": [],
+      "clause": "C4",
+      "id": "control-C4",
+      "kind": "control",
+      "result": "clean",
+      "stop": "nothing_to_ask",
+      "wording_cards": []
+    },
+    {
+      "calls": 8,
+      "cards": [],
+      "clause": "C5",
+      "id": "control-C5",
+      "kind": "control",
+      "result": "clean",
+      "stop": "nothing_to_ask",
+      "wording_cards": []
+    }
+  ],
+  "cases_sha256": "09a1a60f25bf5fb71b7c2296e1944cf69153544319fd2376a8b22053fcdd5c51",
+  "cases_status": "FROZEN",
+  "complete_set": true,
+  "false_flags": 0,
+  "hits": 1,
+  "items": [
+    "ES2010b",
+    "ES2007a",
+    "IS1003c",
+    "IS1005c"
+  ],
+  "label": "LIVE",
+  "pass": false,
+  "pass_bar": {
+    "false_flags": 0,
+    "hits": 5,
+    "of": 5
+  },
+  "split": "dev"
+}

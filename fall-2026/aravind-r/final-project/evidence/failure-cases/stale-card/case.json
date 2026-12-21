@@ -1,0 +1,85 @@
+{
+  "case": "stale-card",
+  "expected": "(a) refused_hash_mismatch, because the ledger's card.created digest differs; (b) refused_stale_card. Exit 2 both; (a) writes no rubric-v1.md",
+  "label": "FIXTURE",
+  "ledgers": [
+    {
+      "events": 139,
+      "path": "evidence/failure-cases/stale-card/edited/ledger.jsonl",
+      "sha256": "0b34ef4409688f40998b71a9d802f869887b5564c25991b9d0c52bbf6a833369",
+      "verifies": true
+    },
+    {
+      "events": 56,
+      "path": "evidence/failure-cases/stale-card/superseded/ledger.jsonl",
+      "sha256": "b811d901ed0300b17075260da0aa1b38fe99243f5bcb95b31f24bca01983d6be",
+      "verifies": true
+    }
+  ],
+  "notes": [
+    "In this code a card edited after creation is refused as refused_hash_mismatch (the file's display bytes or its digest no longer match the ledger record). refused_stale_card is the result for a card that is no longer active for the current rubric. Both are recorded here."
+  ],
+  "rubric_v1_written": {
+    "edited": false,
+    "superseded": true
+  },
+  "seqs": {
+    "edited: card.created": [
+      137
+    ],
+    "edited: gate.decision refused_hash_mismatch": [
+      139
+    ],
+    "superseded: gate.decision applied": [
+      55
+    ],
+    "superseded: gate.decision refused_stale_card": [
+      56
+    ]
+  },
+  "steps": [
+    {
+      "command": "python3 -m readback run --data data/ami --split dev --provider fixture --budget 150 --out-root evidence/failure-cases/stale-card --run-id edited",
+      "exit_code": 0,
+      "stderr": "evidence/failure-cases/stale-card/01-setup-run/stderr.txt",
+      "stdout": "evidence/failure-cases/stale-card/01-setup-run/stdout.txt",
+      "step": "01-setup-run"
+    },
+    {
+      "command": "python3 evidence/failure-cases/stale-card/edit_card.py evidence/failure-cases/stale-card/edited/cards/r0-C4-1.json",
+      "exit_code": 0,
+      "stderr": "evidence/failure-cases/stale-card/02-edit-card/stderr.txt",
+      "stdout": "evidence/failure-cases/stale-card/02-edit-card/stdout.txt",
+      "step": "02-edit-card"
+    },
+    {
+      "command": "python3 -m readback gate --run evidence/failure-cases/stale-card/edited --card r0-C4-1 --sha d5545c9d2251989dae24fa8c2fe87a93a7eff8c61509e2a8a96ab0c07e498535 --approve --answer A",
+      "exit_code": 2,
+      "stderr": "evidence/failure-cases/stale-card/03-gate-edited-card/stderr.txt",
+      "stdout": "evidence/failure-cases/stale-card/03-gate-edited-card/stdout.txt",
+      "step": "03-gate-edited-card"
+    },
+    {
+      "command": "python3 -m readback run --data data/ami --split dev --provider fixture --budget 150 --out-root evidence/failure-cases/stale-card --run-id superseded",
+      "exit_code": 0,
+      "stderr": "evidence/failure-cases/stale-card/04-setup-run/stderr.txt",
+      "stdout": "evidence/failure-cases/stale-card/04-setup-run/stdout.txt",
+      "step": "04-setup-run"
+    },
+    {
+      "command": "python3 -m readback gate --run evidence/failure-cases/stale-card/superseded --card r0-C4-1 --sha 4963367b9a74b8fe10ed3eb56657bc9e11cab2bf4b46f1d76982a3bdcdc87fcd --approve --answer A",
+      "exit_code": 0,
+      "stderr": "evidence/failure-cases/stale-card/05-gate-approve/stderr.txt",
+      "stdout": "evidence/failure-cases/stale-card/05-gate-approve/stdout.txt",
+      "step": "05-gate-approve"
+    },
+    {
+      "command": "python3 -m readback gate --run evidence/failure-cases/stale-card/superseded --card r0-C4-1 --sha 4963367b9a74b8fe10ed3eb56657bc9e11cab2bf4b46f1d76982a3bdcdc87fcd --approve --answer A",
+      "exit_code": 2,
+      "stderr": "evidence/failure-cases/stale-card/06-gate-old-card-again/stderr.txt",
+      "stdout": "evidence/failure-cases/stale-card/06-gate-old-card-again/stdout.txt",
+      "step": "06-gate-old-card-again"
+    }
+  ],
+  "what": "(a) edited: card file changed after creation by edit_card.py, which also rewrites its card_sha256 so the file is self-consistent; gate with the edited file's digest. (b) superseded: approve r0-C4-1, then gate the same card again after the rubric moved to v1."
+}

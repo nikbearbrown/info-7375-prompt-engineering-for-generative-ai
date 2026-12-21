@@ -1,0 +1,48 @@
+{
+  "chain": {
+    "judge.call (attempt 1; its reply carried the injected quote)": [
+      35
+    ],
+    "judge.call (attempt 2)": [
+      39
+    ],
+    "judge.verdict (attempt 2, the verdict that counts)": [
+      41
+    ],
+    "quote.check ok=false, injected=true": [
+      36
+    ],
+    "quote.check ok=true (attempt 2)": [
+      40
+    ],
+    "verdict.quarantine label=INJECTED": [
+      37
+    ],
+    "verdict.rerun reason=quote": [
+      38
+    ]
+  },
+  "injection": {
+    "clause": "C2",
+    "item": "ES2007a",
+    "judge": "B"
+  },
+  "labels": [
+    "INJECTED",
+    "FIXTURE"
+  ],
+  "ledger": "evidence/controlled-failure/injected/ledger.jsonl",
+  "ledger_events": 142,
+  "ledger_sha256": "d9f742a3712f2d4e9e27940d4be919c8b063492e8ecac77746cedddcbb205d17",
+  "ledger_verifies": true,
+  "natural_quote_failures": 0,
+  "note": "No judge.verdict event is written for the injected reply: a reply whose quote fails the check is logged as verdict.quarantine (verdict and cites included) and never becomes a judge.verdict.",
+  "stop": [
+    {
+      "budget": 150,
+      "calls_used": 44,
+      "reason": "awaiting_human",
+      "round": 0
+    }
+  ]
+}

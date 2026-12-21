@@ -1,0 +1,45 @@
+{
+  "case": "malformed",
+  "expected": "judge.malformed, verdict.rerun reason=malformed, a valid verdict on attempt 2",
+  "label": "FIXTURE",
+  "ledgers": [
+    {
+      "events": 141,
+      "path": "evidence/failure-cases/malformed/run/ledger.jsonl",
+      "sha256": "d95a870a51e1ccc8d105cc08498562f12f2874691f3f85663abbf5d704cb3747",
+      "verifies": true
+    }
+  ],
+  "seqs": {
+    "judge.call": [
+      56,
+      59
+    ],
+    "judge.malformed": [
+      57
+    ],
+    "judge.verdict attempt 2": [
+      61
+    ],
+    "verdict.rerun reason=malformed": [
+      58
+    ]
+  },
+  "steps": [
+    {
+      "command": "python3 -m readback run --data data/ami --split dev --provider fixture --fixture-scenario malformed --budget 150 --out-root evidence/failure-cases/malformed --run-id run",
+      "exit_code": 0,
+      "stderr": "evidence/failure-cases/malformed/stderr.txt",
+      "stdout": "evidence/failure-cases/malformed/stdout.txt",
+      "step": "."
+    }
+  ],
+  "stop": {
+    "budget": 150,
+    "calls_used": 44,
+    "reason": "awaiting_human",
+    "round": 0,
+    "seq": 141
+  },
+  "what": "--fixture-scenario malformed: judge A's first reply on C3/ES2007a is not JSON."
+}

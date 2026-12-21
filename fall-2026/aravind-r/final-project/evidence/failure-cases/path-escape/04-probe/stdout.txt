@@ -1,0 +1,5 @@
+denied: read item id '../../CLAUDE.md' -> unknown_item
+denied: write '../../outside.txt' -> path_escape
+denied: write absolute '/tmp/readback-outside.txt' -> path_escape
+denied: write 'rubric-v1.md' outside the gate -> reserved_for_gate
+ledger verifies: True

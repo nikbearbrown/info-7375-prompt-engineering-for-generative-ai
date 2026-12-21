@@ -1,0 +1,44 @@
+{
+  "case": "self-flip",
+  "expected": "attribution class NOISE (self_flip=true); no card; stop nothing_to_ask",
+  "label": "FIXTURE",
+  "ledgers": [
+    {
+      "events": 135,
+      "path": "evidence/failure-cases/self-flip/run/ledger.jsonl",
+      "sha256": "97f23754a719712621421ec894cac113f11801663f46ec49f9370480361363db",
+      "verifies": true
+    }
+  ],
+  "seqs": {
+    "attribution NOISE": [
+      134
+    ],
+    "card.created": [],
+    "grade verdicts C4/ES2010b": [
+      76,
+      79
+    ],
+    "regrade verdicts C4/ES2010b": [
+      130,
+      133
+    ]
+  },
+  "steps": [
+    {
+      "command": "python3 -m readback run --data data/ami --split dev --provider fixture --fixture-scenario self-flip --budget 150 --out-root evidence/failure-cases/self-flip --run-id run",
+      "exit_code": 0,
+      "stderr": "evidence/failure-cases/self-flip/stderr.txt",
+      "stdout": "evidence/failure-cases/self-flip/stdout.txt",
+      "step": "."
+    }
+  ],
+  "stop": {
+    "budget": 150,
+    "calls_used": 42,
+    "reason": "nothing_to_ask",
+    "round": 0,
+    "seq": 135
+  },
+  "what": "--fixture-scenario self-flip: judge B fails C4/ES2010b on grade and passes on regrade."
+}

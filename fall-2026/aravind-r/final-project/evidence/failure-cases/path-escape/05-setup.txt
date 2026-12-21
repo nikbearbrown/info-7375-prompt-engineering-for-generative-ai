@@ -1,0 +1,4 @@
+T=$(mktemp -d /tmp/rb-esc.XXXXXX)   # was /tmp/rb-esc.LBY0xr
+cp -R data/ami "$T/ami"
+echo "FIXTURE text outside the data root" > "$T/outside.txt"
+# then items.jsonl: ES2007a context.transcript set to "../outside.txt"

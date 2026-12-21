@@ -1,0 +1,80 @@
+{
+  "case": "heldout-second-refused",
+  "expected": "the second start is refused (lock exists), exit 2, and adds nothing to the held-out ledger",
+  "label": "FIXTURE",
+  "ledgers": [
+    {
+      "events": 139,
+      "path": "evidence/failure-cases/heldout-second-refused/tmp-copy/gated/ledger.jsonl",
+      "sha256": "8cd4b205e50da7d1d21ec1ce52c5f3e9d8891d6465a5b82d3a6d484cbe16c60a",
+      "verifies": true
+    },
+    {
+      "events": 76,
+      "path": "evidence/failure-cases/heldout-second-refused/tmp-copy/heldout/heldout-eval/ledger.jsonl",
+      "sha256": "21031da159826a09bd9fbeb563ff758a29cc900d61a94bac97608ce8152a244a",
+      "verifies": true
+    }
+  ],
+  "notes": [
+    "tmp-copy/ holds copies of the temp root's ledgers, rubric-v1.md, heldout.lock and result.json; the temp caches were not copied.",
+    "The held-out ledger's gate_approval path is the absolute temp path, as recorded."
+  ],
+  "seqs": {
+    "gated: gate.decision applied": [
+      139
+    ],
+    "heldout: events after the second attempt": 76,
+    "heldout: run.start": [
+      1
+    ],
+    "heldout: stop (first run)": [
+      76
+    ]
+  },
+  "steps": [
+    {
+      "command": "python3 -m readback run --data data/ami --split dev --provider fixture --budget 150 --out-root /tmp/rb-heldout.0s2WQh --run-id gated",
+      "exit_code": 0,
+      "stderr": "evidence/failure-cases/heldout-second-refused/01-setup-run/stderr.txt",
+      "stdout": "evidence/failure-cases/heldout-second-refused/01-setup-run/stdout.txt",
+      "step": "01-setup-run"
+    },
+    {
+      "command": "python3 -m readback gate --run /tmp/rb-heldout.0s2WQh/gated --card r0-C4-1 --sha ddf63ad72fa8849cfafb2fcf0c0cddced60a4610862b1743741e32eeccab6d3c --approve --answer A",
+      "exit_code": 0,
+      "stderr": "evidence/failure-cases/heldout-second-refused/02-gate-approve/stderr.txt",
+      "stdout": "evidence/failure-cases/heldout-second-refused/02-gate-approve/stdout.txt",
+      "step": "02-gate-approve"
+    },
+    {
+      "command": "python3 -m readback eval heldout --data data/ami --provider fixture --rubric-v1 /tmp/rb-heldout.0s2WQh/gated/rubric-v1.md --approve-sha 0 --out-root /tmp/rb-heldout.0s2WQh/heldout",
+      "exit_code": 2,
+      "stderr": "evidence/failure-cases/heldout-second-refused/03-heldout-show-manifest/stderr.txt",
+      "stdout": "evidence/failure-cases/heldout-second-refused/03-heldout-show-manifest/stdout.txt",
+      "step": "03-heldout-show-manifest"
+    },
+    {
+      "command": "python3 -m readback eval heldout --data data/ami --provider fixture --rubric-v1 /tmp/rb-heldout.0s2WQh/gated/rubric-v1.md --approve-sha bd0d449731d2a5ee2a43cff2efd5b0fc4c07d81dce3ac36fa9f3adc6ed4475d3 --out-root /tmp/rb-heldout.0s2WQh/heldout",
+      "exit_code": 0,
+      "stderr": "evidence/failure-cases/heldout-second-refused/04-heldout-first/stderr.txt",
+      "stdout": "evidence/failure-cases/heldout-second-refused/04-heldout-first/stdout.txt",
+      "step": "04-heldout-first"
+    },
+    {
+      "command": "python3 -m readback eval heldout --data data/ami --provider fixture --rubric-v1 /tmp/rb-heldout.0s2WQh/gated/rubric-v1.md --approve-sha bd0d449731d2a5ee2a43cff2efd5b0fc4c07d81dce3ac36fa9f3adc6ed4475d3 --out-root /tmp/rb-heldout.0s2WQh/heldout",
+      "exit_code": 2,
+      "stderr": "evidence/failure-cases/heldout-second-refused/05-heldout-second/stderr.txt",
+      "stdout": "evidence/failure-cases/heldout-second-refused/05-heldout-second/stdout.txt",
+      "step": "05-heldout-second"
+    }
+  ],
+  "stop": {
+    "budget": 150,
+    "calls_used": 24,
+    "reason": "all_clauses_agree",
+    "round": "heldout",
+    "seq": 76
+  },
+  "what": "On a temp out-root (temp-out-root.txt): fixture dev run, gate approve -> rubric-v1.md, held-out with a wrong --approve-sha (prints the manifest, refused), held-out once with the manifest digest, then the same command again."
+}

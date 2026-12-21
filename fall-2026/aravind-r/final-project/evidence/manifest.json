@@ -1,0 +1,1060 @@
+{
+  "evidence_folders": [
+    {
+      "added_in_commit": "4bb0e41e2",
+      "all_ledgers_verify": true,
+      "case_json": null,
+      "labels": [
+        "FIXTURE",
+        "INJECTED"
+      ],
+      "ledgers": [
+        "evidence/controlled-failure/injected/ledger.jsonl"
+      ],
+      "path": "evidence/controlled-failure",
+      "steps": [
+        {
+          "command": "python3 -m readback run --data data/ami --split dev --provider fixture --inject fabricate-quote:judge=B,clause=C2,item=ES2007a --out-root evidence/controlled-failure --run-id injected",
+          "exit_code": 0,
+          "stderr": "evidence/controlled-failure/stderr.txt",
+          "stdout": "evidence/controlled-failure/stdout.txt",
+          "step": "."
+        },
+        {
+          "command": "python3 -m readback report --run evidence/controlled-failure/injected",
+          "exit_code": 0,
+          "stderr": "evidence/controlled-failure/report-cmd/stderr.txt",
+          "stdout": "evidence/controlled-failure/report-cmd/stdout.txt",
+          "step": "report-cmd"
+        }
+      ],
+      "stop_reasons": {
+        "evidence/controlled-failure/injected/ledger.jsonl": "awaiting_human"
+      }
+    },
+    {
+      "added_in_commit": "f15b44227",
+      "all_ledgers_verify": true,
+      "case_json": null,
+      "labels": [
+        "FIXTURE"
+      ],
+      "ledgers": [
+        "evidence/fixture-check/check/ledger.jsonl"
+      ],
+      "path": "evidence/fixture-check",
+      "steps": [
+        {
+          "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests/contract",
+          "exit_code": 0,
+          "stderr": "evidence/fixture-check/01-contract-tests/stderr.txt",
+          "stdout": "evidence/fixture-check/01-contract-tests/stdout.txt",
+          "step": "01-contract-tests"
+        },
+        {
+          "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests/unit",
+          "exit_code": 0,
+          "stderr": "evidence/fixture-check/02-unit-tests/stderr.txt",
+          "stdout": "evidence/fixture-check/02-unit-tests/stdout.txt",
+          "step": "02-unit-tests"
+        },
+        {
+          "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m readback run --data data/ami --split dev --provider fixture --budget 150 --out-root evidence/fixture-check --run-id check",
+          "exit_code": 0,
+          "stderr": "evidence/fixture-check/03-run/stderr.txt",
+          "stdout": "evidence/fixture-check/03-run/stdout.txt",
+          "step": "03-run"
+        },
+        {
+          "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m readback report --run evidence/fixture-check/check",
+          "exit_code": 0,
+          "stderr": "evidence/fixture-check/04-report/stderr.txt",
+          "stdout": "evidence/fixture-check/04-report/stdout.txt",
+          "step": "04-report"
+        }
+      ],
+      "stop_reasons": {
+        "evidence/fixture-check/check/ledger.jsonl": "awaiting_human"
+      }
+    },
+    {
+      "added_in_commit": "b88e33e75",
+      "all_ledgers_verify": true,
+      "case_json": "evidence/failure-cases/answer-mismatch/case.json",
+      "labels": [
+        "FIXTURE"
+      ],
+      "ledgers": [
+        "evidence/failure-cases/answer-mismatch/run/ledger.jsonl"
+      ],
+      "path": "evidence/failure-cases/answer-mismatch",
+      "steps": [
+        {
+          "command": "python3 -m readback run --data data/ami --split dev --provider fixture --budget 150 --out-root evidence/failure-cases/answer-mismatch --run-id run",
+          "exit_code": 0,
+          "stderr": "evidence/failure-cases/answer-mismatch/01-setup-run/stderr.txt",
+          "stdout": "evidence/failure-cases/answer-mismatch/01-setup-run/stdout.txt",
+          "step": "01-setup-run"
+        },
+        {
+          "command": "python3 -m readback gate --run evidence/failure-cases/answer-mismatch/run --card r0-C4-1 --sha 927dd4fce8e61d5c5964f0809d7641e5cec65eadfd5fc15b6ccb39a5d1f578c6 --approve --answer B",
+          "exit_code": 2,
+          "stderr": "evidence/failure-cases/answer-mismatch/02-gate-answer-B/stderr.txt",
+          "stdout": "evidence/failure-cases/answer-mismatch/02-gate-answer-B/stdout.txt",
+          "step": "02-gate-answer-B"
+        }
+      ],
+      "stop_reasons": {
+        "evidence/failure-cases/answer-mismatch/run/ledger.jsonl": "awaiting_human"
+      }
+    },
+    {
+      "added_in_commit": "b88e33e75",
+      "all_ledgers_verify": true,
+      "case_json": "evidence/failure-cases/budget-exhausted/case.json",
+      "labels": [
+        "FIXTURE"
+      ],
+      "ledgers": [
+        "evidence/failure-cases/budget-exhausted/run/ledger.jsonl"
+      ],
+      "path": "evidence/failure-cases/budget-exhausted",
+      "steps": [
+        {
+          "command": "python3 -m readback run --data data/ami --split dev --provider fixture --budget 5 --out-root evidence/failure-cases/budget-exhausted --run-id run",
+          "exit_code": 0,
+          "stderr": "evidence/failure-cases/budget-exhausted/stderr.txt",
+          "stdout": "evidence/failure-cases/budget-exhausted/stdout.txt",
+          "step": "."
+        }
+      ],
+      "stop_reasons": {
+        "evidence/failure-cases/budget-exhausted/run/ledger.jsonl": "budget_exhausted"
+      }
+    },
+    {
+      "added_in_commit": "b88e33e75",
+      "all_ledgers_verify": true,
+      "case_json": "evidence/failure-cases/done-text/case.json",
+      "labels": [
+        "FIXTURE"
+      ],
+      "ledgers": [
+        "evidence/failure-cases/done-text/run/ledger.jsonl"
+      ],
+      "path": "evidence/failure-cases/done-text",
+      "steps": [
+        {
+          "command": "python3 -m readback run --data data/ami --split dev --provider fixture --fixture-scenario done-text --budget 150 --out-root evidence/failure-cases/done-text --run-id run",
+          "exit_code": 0,
+          "stderr": "evidence/failure-cases/done-text/stderr.txt",
+          "stdout": "evidence/failure-cases/done-text/stdout.txt",
+          "step": "."
+        }
+      ],
+      "stop_reasons": {
+        "evidence/failure-cases/done-text/run/ledger.jsonl": "awaiting_human"
+      }
+    },
+    {
+      "added_in_commit": "b88e33e75",
+      "all_ledgers_verify": true,
+      "case_json": "evidence/failure-cases/heldout-second-refused/case.json",
+      "labels": [
+        "FIXTURE"
+      ],
+      "ledgers": [
+        "evidence/failure-cases/heldout-second-refused/tmp-copy/gated/ledger.jsonl",
+        "evidence/failure-cases/heldout-second-refused/tmp-copy/heldout/heldout-eval/ledger.jsonl"
+      ],
+      "path": "evidence/failure-cases/heldout-second-refused",
+      "steps": [
+        {
+          "command": "python3 -m readback run --data data/ami --split dev --provider fixture --budget 150 --out-root /tmp/rb-heldout.0s2WQh --run-id gated",
+          "exit_code": 0,
+          "stderr": "evidence/failure-cases/heldout-second-refused/01-setup-run/stderr.txt",
+          "stdout": "evidence/failure-cases/heldout-second-refused/01-setup-run/stdout.txt",
+          "step": "01-setup-run"
+        },
+        {
+          "command": "python3 -m readback gate --run /tmp/rb-heldout.0s2WQh/gated --card r0-C4-1 --sha ddf63ad72fa8849cfafb2fcf0c0cddced60a4610862b1743741e32eeccab6d3c --approve --answer A",
+          "exit_code": 0,
+          "stderr": "evidence/failure-cases/heldout-second-refused/02-gate-approve/stderr.txt",
+          "stdout": "evidence/failure-cases/heldout-second-refused/02-gate-approve/stdout.txt",
+          "step": "02-gate-approve"
+        },
+        {
+          "command": "python3 -m readback eval heldout --data data/ami --provider fixture --rubric-v1 /tmp/rb-heldout.0s2WQh/gated/rubric-v1.md --approve-sha 0 --out-root /tmp/rb-heldout.0s2WQh/heldout",
+          "exit_code": 2,
+          "stderr": "evidence/failure-cases/heldout-second-refused/03-heldout-show-manifest/stderr.txt",
+          "stdout": "evidence/failure-cases/heldout-second-refused/03-heldout-show-manifest/stdout.txt",
+          "step": "03-heldout-show-manifest"
+        },
+        {
+          "command": "python3 -m readback eval heldout --data data/ami --provider fixture --rubric-v1 /tmp/rb-heldout.0s2WQh/gated/rubric-v1.md --approve-sha bd0d449731d2a5ee2a43cff2efd5b0fc4c07d81dce3ac36fa9f3adc6ed4475d3 --out-root /tmp/rb-heldout.0s2WQh/heldout",
+          "exit_code": 0,
+          "stderr": "evidence/failure-cases/heldout-second-refused/04-heldout-first/stderr.txt",
+          "stdout": "evidence/failure-cases/heldout-second-refused/04-heldout-first/stdout.txt",
+          "step": "04-heldout-first"
+        },
+        {
+          "command": "python3 -m readback eval heldout --data data/ami --provider fixture --rubric-v1 /tmp/rb-heldout.0s2WQh/gated/rubric-v1.md --approve-sha bd0d449731d2a5ee2a43cff2efd5b0fc4c07d81dce3ac36fa9f3adc6ed4475d3 --out-root /tmp/rb-heldout.0s2WQh/heldout",
+          "exit_code": 2,
+          "stderr": "evidence/failure-cases/heldout-second-refused/05-heldout-second/stderr.txt",
+          "stdout": "evidence/failure-cases/heldout-second-refused/05-heldout-second/stdout.txt",
+          "step": "05-heldout-second"
+        }
+      ],
+      "stop_reasons": {
+        "evidence/failure-cases/heldout-second-refused/tmp-copy/gated/ledger.jsonl": "awaiting_human",
+        "evidence/failure-cases/heldout-second-refused/tmp-copy/heldout/heldout-eval/ledger.jsonl": "all_clauses_agree"
+      }
+    },
+    {
+      "added_in_commit": "b88e33e75",
+      "all_ledgers_verify": true,
+      "case_json": "evidence/failure-cases/malformed/case.json",
+      "labels": [
+        "FIXTURE"
+      ],
+      "ledgers": [
+        "evidence/failure-cases/malformed/run/ledger.jsonl"
+      ],
+      "path": "evidence/failure-cases/malformed",
+      "steps": [
+        {
+          "command": "python3 -m readback run --data data/ami --split dev --provider fixture --fixture-scenario malformed --budget 150 --out-root evidence/failure-cases/malformed --run-id run",
+          "exit_code": 0,
+          "stderr": "evidence/failure-cases/malformed/stderr.txt",
+          "stdout": "evidence/failure-cases/malformed/stdout.txt",
+          "step": "."
+        }
+      ],
+      "stop_reasons": {
+        "evidence/failure-cases/malformed/run/ledger.jsonl": "awaiting_human"
+      }
+    },
+    {
+      "added_in_commit": "b88e33e75",
+      "all_ledgers_verify": true,
+      "case_json": "evidence/failure-cases/path-escape/case.json",
+      "labels": [
+        "FIXTURE"
+      ],
+      "ledgers": [
+        "evidence/failure-cases/path-escape/context-escape/ledger.jsonl",
+        "evidence/failure-cases/path-escape/probe-ledger.jsonl",
+        "evidence/failure-cases/path-escape/run/ledger.jsonl"
+      ],
+      "path": "evidence/failure-cases/path-escape",
+      "steps": [
+        {
+          "command": "python3 -m readback run --data data/ami --split dev --provider fixture --budget 150 --out-root evidence/failure-cases/path-escape --run-id run",
+          "exit_code": 0,
+          "stderr": "evidence/failure-cases/path-escape/01-setup-run/stderr.txt",
+          "stdout": "evidence/failure-cases/path-escape/01-setup-run/stdout.txt",
+          "step": "01-setup-run"
+        },
+        {
+          "command": "python3 -m readback run --data data/ami --split dev --provider fixture --budget 150 --out-root evidence/failure-cases/path-escape --run-id ../escape",
+          "exit_code": 2,
+          "stderr": "evidence/failure-cases/path-escape/02-run-id-escape/stderr.txt",
+          "stdout": "evidence/failure-cases/path-escape/02-run-id-escape/stdout.txt",
+          "step": "02-run-id-escape"
+        },
+        {
+          "command": "python3 -m readback report --run evidence/failure-cases/path-escape/run --out /tmp/readback-escape.html",
+          "exit_code": 2,
+          "stderr": "evidence/failure-cases/path-escape/03-report-out-escape/stderr.txt",
+          "stdout": "evidence/failure-cases/path-escape/03-report-out-escape/stdout.txt",
+          "step": "03-report-out-escape"
+        },
+        {
+          "command": "python3 evidence/failure-cases/path-escape/probe.py",
+          "exit_code": 0,
+          "stderr": "evidence/failure-cases/path-escape/04-probe/stderr.txt",
+          "stdout": "evidence/failure-cases/path-escape/04-probe/stdout.txt",
+          "step": "04-probe"
+        },
+        {
+          "command": "python3 -m readback run --data /tmp/rb-esc.LBY0xr/ami --split dev --provider fixture --budget 150 --out-root evidence/failure-cases/path-escape --run-id context-escape",
+          "exit_code": 1,
+          "stderr": "evidence/failure-cases/path-escape/05-context-escape/stderr.txt",
+          "stdout": "evidence/failure-cases/path-escape/05-context-escape/stdout.txt",
+          "step": "05-context-escape"
+        }
+      ],
+      "stop_reasons": {
+        "evidence/failure-cases/path-escape/context-escape/ledger.jsonl": "run_error",
+        "evidence/failure-cases/path-escape/probe-ledger.jsonl": null,
+        "evidence/failure-cases/path-escape/run/ledger.jsonl": "awaiting_human"
+      }
+    },
+    {
+      "added_in_commit": "b88e33e75",
+      "all_ledgers_verify": true,
+      "case_json": "evidence/failure-cases/policy-deny/case.json",
+      "labels": [
+        "FIXTURE"
+      ],
+      "ledgers": [
+        "evidence/failure-cases/policy-deny/run/ledger.jsonl"
+      ],
+      "path": "evidence/failure-cases/policy-deny",
+      "steps": [
+        {
+          "command": "python3 evidence/failure-cases/policy-deny/probe.py",
+          "exit_code": 0,
+          "stderr": "evidence/failure-cases/policy-deny/stderr.txt",
+          "stdout": "evidence/failure-cases/policy-deny/stdout.txt",
+          "step": "."
+        }
+      ],
+      "stop_reasons": {
+        "evidence/failure-cases/policy-deny/run/ledger.jsonl": "awaiting_human"
+      }
+    },
+    {
+      "added_in_commit": "b88e33e75",
+      "all_ledgers_verify": true,
+      "case_json": "evidence/failure-cases/self-flip/case.json",
+      "labels": [
+        "FIXTURE"
+      ],
+      "ledgers": [
+        "evidence/failure-cases/self-flip/run/ledger.jsonl"
+      ],
+      "path": "evidence/failure-cases/self-flip",
+      "steps": [
+        {
+          "command": "python3 -m readback run --data data/ami --split dev --provider fixture --fixture-scenario self-flip --budget 150 --out-root evidence/failure-cases/self-flip --run-id run",
+          "exit_code": 0,
+          "stderr": "evidence/failure-cases/self-flip/stderr.txt",
+          "stdout": "evidence/failure-cases/self-flip/stdout.txt",
+          "step": "."
+        }
+      ],
+      "stop_reasons": {
+        "evidence/failure-cases/self-flip/run/ledger.jsonl": "nothing_to_ask"
+      }
+    },
+    {
+      "added_in_commit": "b88e33e75",
+      "all_ledgers_verify": true,
+      "case_json": "evidence/failure-cases/stale-card/case.json",
+      "labels": [
+        "FIXTURE"
+      ],
+      "ledgers": [
+        "evidence/failure-cases/stale-card/edited/ledger.jsonl",
+        "evidence/failure-cases/stale-card/superseded/ledger.jsonl"
+      ],
+      "path": "evidence/failure-cases/stale-card",
+      "steps": [
+        {
+          "command": "python3 -m readback run --data data/ami --split dev --provider fixture --budget 150 --out-root evidence/failure-cases/stale-card --run-id edited",
+          "exit_code": 0,
+          "stderr": "evidence/failure-cases/stale-card/01-setup-run/stderr.txt",
+          "stdout": "evidence/failure-cases/stale-card/01-setup-run/stdout.txt",
+          "step": "01-setup-run"
+        },
+        {
+          "command": "python3 evidence/failure-cases/stale-card/edit_card.py evidence/failure-cases/stale-card/edited/cards/r0-C4-1.json",
+          "exit_code": 0,
+          "stderr": "evidence/failure-cases/stale-card/02-edit-card/stderr.txt",
+          "stdout": "evidence/failure-cases/stale-card/02-edit-card/stdout.txt",
+          "step": "02-edit-card"
+        },
+        {
+          "command": "python3 -m readback gate --run evidence/failure-cases/stale-card/edited --card r0-C4-1 --sha d5545c9d2251989dae24fa8c2fe87a93a7eff8c61509e2a8a96ab0c07e498535 --approve --answer A",
+          "exit_code": 2,
+          "stderr": "evidence/failure-cases/stale-card/03-gate-edited-card/stderr.txt",
+          "stdout": "evidence/failure-cases/stale-card/03-gate-edited-card/stdout.txt",
+          "step": "03-gate-edited-card"
+        },
+        {
+          "command": "python3 -m readback run --data data/ami --split dev --provider fixture --budget 150 --out-root evidence/failure-cases/stale-card --run-id superseded",
+          "exit_code": 0,
+          "stderr": "evidence/failure-cases/stale-card/04-setup-run/stderr.txt",
+          "stdout": "evidence/failure-cases/stale-card/04-setup-run/stdout.txt",
+          "step": "04-setup-run"
+        },
+        {
+          "command": "python3 -m readback gate --run evidence/failure-cases/stale-card/superseded --card r0-C4-1 --sha 4963367b9a74b8fe10ed3eb56657bc9e11cab2bf4b46f1d76982a3bdcdc87fcd --approve --answer A",
+          "exit_code": 0,
+          "stderr": "evidence/failure-cases/stale-card/05-gate-approve/stderr.txt",
+          "stdout": "evidence/failure-cases/stale-card/05-gate-approve/stdout.txt",
+          "step": "05-gate-approve"
+        },
+        {
+          "command": "python3 -m readback gate --run evidence/failure-cases/stale-card/superseded --card r0-C4-1 --sha 4963367b9a74b8fe10ed3eb56657bc9e11cab2bf4b46f1d76982a3bdcdc87fcd --approve --answer A",
+          "exit_code": 2,
+          "stderr": "evidence/failure-cases/stale-card/06-gate-old-card-again/stderr.txt",
+          "stdout": "evidence/failure-cases/stale-card/06-gate-old-card-again/stdout.txt",
+          "step": "06-gate-old-card-again"
+        }
+      ],
+      "stop_reasons": {
+        "evidence/failure-cases/stale-card/edited/ledger.jsonl": "awaiting_human",
+        "evidence/failure-cases/stale-card/superseded/ledger.jsonl": "awaiting_human"
+      }
+    },
+    {
+      "added_in_commit": "b88e33e75",
+      "all_ledgers_verify": true,
+      "case_json": "evidence/failure-cases/wrong-hash/case.json",
+      "labels": [
+        "FIXTURE"
+      ],
+      "ledgers": [
+        "evidence/failure-cases/wrong-hash/run/ledger.jsonl"
+      ],
+      "path": "evidence/failure-cases/wrong-hash",
+      "steps": [
+        {
+          "command": "python3 -m readback run --data data/ami --split dev --provider fixture --budget 150 --out-root evidence/failure-cases/wrong-hash --run-id run",
+          "exit_code": 0,
+          "stderr": "evidence/failure-cases/wrong-hash/01-setup-run/stderr.txt",
+          "stdout": "evidence/failure-cases/wrong-hash/01-setup-run/stdout.txt",
+          "step": "01-setup-run"
+        },
+        {
+          "command": "python3 -m readback gate --run evidence/failure-cases/wrong-hash/run --card r0-C4-1 --sha 0000000000000000000000000000000000000000000000000000000000000000 --approve --answer A",
+          "exit_code": 2,
+          "stderr": "evidence/failure-cases/wrong-hash/02-gate-wrong-sha/stderr.txt",
+          "stdout": "evidence/failure-cases/wrong-hash/02-gate-wrong-sha/stdout.txt",
+          "step": "02-gate-wrong-sha"
+        }
+      ],
+      "stop_reasons": {
+        "evidence/failure-cases/wrong-hash/run/ledger.jsonl": "awaiting_human"
+      }
+    }
+  ],
+  "generated_at_commit": "16494d34a",
+  "generated_by": "Claude Code",
+  "generated_utc": "2026-12-20T13:16:57Z",
+  "generator": "scripts/build_manifest.py",
+  "runs": [
+    {
+      "added_in_commit": "4bb0e41e2",
+      "calls": {
+        "analyst.call": 1,
+        "calls_used_at_stop": 44,
+        "judge.call": 43
+      },
+      "events": 142,
+      "evidence_folder": "evidence/controlled-failure",
+      "label_source": "run.start",
+      "labels": [
+        "FIXTURE",
+        "INJECTED"
+      ],
+      "ledger_sha256": "d9f742a3712f2d4e9e27940d4be919c8b063492e8ecac77746cedddcbb205d17",
+      "path": "evidence/controlled-failure/injected/ledger.jsonl",
+      "provider": "fixture",
+      "run_id": "injected",
+      "stop_reason": "awaiting_human",
+      "verifies": true
+    },
+    {
+      "added_in_commit": "b88e33e75",
+      "calls": {
+        "analyst.call": 1,
+        "calls_used_at_stop": 43,
+        "judge.call": 42
+      },
+      "events": 139,
+      "evidence_folder": "evidence/failure-cases/answer-mismatch",
+      "label_source": "run.start",
+      "labels": [
+        "FIXTURE"
+      ],
+      "ledger_sha256": "af5f1734b0677bc992a3f0c45980d995d5d62575c83bbac4d1f551a5581caf99",
+      "path": "evidence/failure-cases/answer-mismatch/run/ledger.jsonl",
+      "provider": "fixture",
+      "run_id": "run",
+      "stop_reason": "awaiting_human",
+      "verifies": true
+    },
+    {
+      "added_in_commit": "b88e33e75",
+      "calls": {
+        "analyst.call": 0,
+        "calls_used_at_stop": 5,
+        "judge.call": 5
+      },
+      "events": 17,
+      "evidence_folder": "evidence/failure-cases/budget-exhausted",
+      "label_source": "run.start",
+      "labels": [
+        "FIXTURE"
+      ],
+      "ledger_sha256": "226895b55a6c4a4c61db31ab0b1409439ab4b1fa45f177fd401ef6760a4579bc",
+      "path": "evidence/failure-cases/budget-exhausted/run/ledger.jsonl",
+      "provider": "fixture",
+      "run_id": "run",
+      "stop_reason": "budget_exhausted",
+      "verifies": true
+    },
+    {
+      "added_in_commit": "b88e33e75",
+      "calls": {
+        "analyst.call": 1,
+        "calls_used_at_stop": 43,
+        "judge.call": 42
+      },
+      "events": 138,
+      "evidence_folder": "evidence/failure-cases/done-text",
+      "label_source": "run.start",
+      "labels": [
+        "FIXTURE"
+      ],
+      "ledger_sha256": "43fcf33eef03cc406548792e9afab24f1c71582080b95284cd83f2d56fa7a2b4",
+      "path": "evidence/failure-cases/done-text/run/ledger.jsonl",
+      "provider": "fixture",
+      "run_id": "run",
+      "stop_reason": "awaiting_human",
+      "verifies": true
+    },
+    {
+      "added_in_commit": "b88e33e75",
+      "calls": {
+        "analyst.call": 1,
+        "calls_used_at_stop": 43,
+        "judge.call": 42
+      },
+      "events": 139,
+      "evidence_folder": "evidence/failure-cases/heldout-second-refused",
+      "label_source": "run.start",
+      "labels": [
+        "FIXTURE"
+      ],
+      "ledger_sha256": "8cd4b205e50da7d1d21ec1ce52c5f3e9d8891d6465a5b82d3a6d484cbe16c60a",
+      "path": "evidence/failure-cases/heldout-second-refused/tmp-copy/gated/ledger.jsonl",
+      "provider": "fixture",
+      "run_id": "gated",
+      "stop_reason": "awaiting_human",
+      "verifies": true
+    },
+    {
+      "added_in_commit": "b88e33e75",
+      "calls": {
+        "analyst.call": 0,
+        "calls_used_at_stop": 24,
+        "judge.call": 24
+      },
+      "events": 76,
+      "evidence_folder": "evidence/failure-cases/heldout-second-refused",
+      "label_source": "run.start",
+      "labels": [
+        "FIXTURE"
+      ],
+      "ledger_sha256": "21031da159826a09bd9fbeb563ff758a29cc900d61a94bac97608ce8152a244a",
+      "path": "evidence/failure-cases/heldout-second-refused/tmp-copy/heldout/heldout-eval/ledger.jsonl",
+      "provider": "fixture",
+      "run_id": "heldout-eval",
+      "stop_reason": "all_clauses_agree",
+      "verifies": true
+    },
+    {
+      "added_in_commit": "b88e33e75",
+      "calls": {
+        "analyst.call": 1,
+        "calls_used_at_stop": 44,
+        "judge.call": 43
+      },
+      "events": 141,
+      "evidence_folder": "evidence/failure-cases/malformed",
+      "label_source": "run.start",
+      "labels": [
+        "FIXTURE"
+      ],
+      "ledger_sha256": "d95a870a51e1ccc8d105cc08498562f12f2874691f3f85663abbf5d704cb3747",
+      "path": "evidence/failure-cases/malformed/run/ledger.jsonl",
+      "provider": "fixture",
+      "run_id": "run",
+      "stop_reason": "awaiting_human",
+      "verifies": true
+    },
+    {
+      "added_in_commit": "b88e33e75",
+      "calls": {
+        "analyst.call": 0,
+        "calls_used_at_stop": 0,
+        "judge.call": 0
+      },
+      "events": 13,
+      "evidence_folder": "evidence/failure-cases/path-escape",
+      "label_source": "run.start",
+      "labels": [
+        "FIXTURE"
+      ],
+      "ledger_sha256": "b967ed6682a8764e625c05ec704e28cae2b0b9c7efe34a0af9481b8d47716d86",
+      "path": "evidence/failure-cases/path-escape/context-escape/ledger.jsonl",
+      "provider": "fixture",
+      "run_id": "context-escape",
+      "stop_reason": "run_error",
+      "verifies": true
+    },
+    {
+      "added_in_commit": "b88e33e75",
+      "calls": {
+        "analyst.call": 0,
+        "calls_used_at_stop": null,
+        "judge.call": 0
+      },
+      "events": 4,
+      "evidence_folder": "evidence/failure-cases/path-escape",
+      "label_source": "no run.start (guard probe ledger, fixture data only)",
+      "labels": [
+        "FIXTURE"
+      ],
+      "ledger_sha256": "49b26ed579a8e05999acdd750ddcafd45ed97e62d113a3696211f27df895361d",
+      "path": "evidence/failure-cases/path-escape/probe-ledger.jsonl",
+      "provider": null,
+      "run_id": "path-escape-probe",
+      "stop_reason": null,
+      "verifies": true
+    },
+    {
+      "added_in_commit": "b88e33e75",
+      "calls": {
+        "analyst.call": 1,
+        "calls_used_at_stop": 43,
+        "judge.call": 42
+      },
+      "events": 138,
+      "evidence_folder": "evidence/failure-cases/path-escape",
+      "label_source": "run.start",
+      "labels": [
+        "FIXTURE"
+      ],
+      "ledger_sha256": "c073ae08c99225234f88648ec143642de2f73deb0b6d862c2aa9fae93d57c1ea",
+      "path": "evidence/failure-cases/path-escape/run/ledger.jsonl",
+      "provider": "fixture",
+      "run_id": "run",
+      "stop_reason": "awaiting_human",
+      "verifies": true
+    },
+    {
+      "added_in_commit": "b88e33e75",
+      "calls": {
+        "analyst.call": 1,
+        "calls_used_at_stop": 44,
+        "judge.call": 43
+      },
+      "events": 143,
+      "evidence_folder": "evidence/failure-cases/policy-deny",
+      "label_source": "run.start",
+      "labels": [
+        "FIXTURE"
+      ],
+      "ledger_sha256": "c7da4fc9ef5afaf671899f0ad1581ef2d7ea70a44c7f5f552653d3381c1c4513",
+      "path": "evidence/failure-cases/policy-deny/run/ledger.jsonl",
+      "provider": "fixture",
+      "run_id": "run",
+      "stop_reason": "awaiting_human",
+      "verifies": true
+    },
+    {
+      "added_in_commit": "b88e33e75",
+      "calls": {
+        "analyst.call": 0,
+        "calls_used_at_stop": 42,
+        "judge.call": 42
+      },
+      "events": 135,
+      "evidence_folder": "evidence/failure-cases/self-flip",
+      "label_source": "run.start",
+      "labels": [
+        "FIXTURE"
+      ],
+      "ledger_sha256": "97f23754a719712621421ec894cac113f11801663f46ec49f9370480361363db",
+      "path": "evidence/failure-cases/self-flip/run/ledger.jsonl",
+      "provider": "fixture",
+      "run_id": "run",
+      "stop_reason": "nothing_to_ask",
+      "verifies": true
+    },
+    {
+      "added_in_commit": "b88e33e75",
+      "calls": {
+        "analyst.call": 1,
+        "calls_used_at_stop": 43,
+        "judge.call": 42
+      },
+      "events": 139,
+      "evidence_folder": "evidence/failure-cases/stale-card",
+      "label_source": "run.start",
+      "labels": [
+        "FIXTURE"
+      ],
+      "ledger_sha256": "0b34ef4409688f40998b71a9d802f869887b5564c25991b9d0c52bbf6a833369",
+      "path": "evidence/failure-cases/stale-card/edited/ledger.jsonl",
+      "provider": "fixture",
+      "run_id": "edited",
+      "stop_reason": "awaiting_human",
+      "verifies": true
+    },
+    {
+      "added_in_commit": "b88e33e75",
+      "calls": {
+        "analyst.call": 0,
+        "calls_used_at_stop": 0,
+        "judge.call": 0
+      },
+      "events": 56,
+      "evidence_folder": "evidence/failure-cases/stale-card",
+      "label_source": "run.start",
+      "labels": [
+        "FIXTURE"
+      ],
+      "ledger_sha256": "b811d901ed0300b17075260da0aa1b38fe99243f5bcb95b31f24bca01983d6be",
+      "path": "evidence/failure-cases/stale-card/superseded/ledger.jsonl",
+      "provider": "fixture",
+      "run_id": "superseded",
+      "stop_reason": "awaiting_human",
+      "verifies": true
+    },
+    {
+      "added_in_commit": "b88e33e75",
+      "calls": {
+        "analyst.call": 1,
+        "calls_used_at_stop": 43,
+        "judge.call": 42
+      },
+      "events": 139,
+      "evidence_folder": "evidence/failure-cases/wrong-hash",
+      "label_source": "run.start",
+      "labels": [
+        "FIXTURE"
+      ],
+      "ledger_sha256": "f29fd2265219e5f1e07882996e9c36a098041483b2b11549f5646a78ed04058d",
+      "path": "evidence/failure-cases/wrong-hash/run/ledger.jsonl",
+      "provider": "fixture",
+      "run_id": "run",
+      "stop_reason": "awaiting_human",
+      "verifies": true
+    },
+    {
+      "added_in_commit": "f15b44227",
+      "calls": {
+        "analyst.call": 1,
+        "calls_used_at_stop": 43,
+        "judge.call": 42
+      },
+      "events": 138,
+      "evidence_folder": "evidence/fixture-check",
+      "label_source": "run.start",
+      "labels": [
+        "FIXTURE"
+      ],
+      "ledger_sha256": "09178ef00dfe1138e58008146d6e64f8fb1987122a58ad5b9757dae5cda21435",
+      "path": "evidence/fixture-check/check/ledger.jsonl",
+      "provider": "fixture",
+      "run_id": "check",
+      "stop_reason": "awaiting_human",
+      "verifies": true
+    },
+    {
+      "added_in_commit": "c7d3cec99",
+      "calls": {
+        "analyst.call": 0,
+        "calls_used_at_stop": 40,
+        "judge.call": 40
+      },
+      "command": null,
+      "command_source": "not recorded",
+      "events": 131,
+      "exit_code": null,
+      "label_source": "run.start",
+      "labels": [
+        "LIVE"
+      ],
+      "ledger_sha256": "bd7e4338a534bbb2a02ea3f00453311fe6913e2b49b61ff23bd4a8be5140a927",
+      "path": "out/dev-live-1/ledger.jsonl",
+      "provider": "claude-cli",
+      "run_id": "dev-live-1",
+      "stop_reason": "nothing_to_ask",
+      "verifies": true
+    },
+    {
+      "added_in_commit": "16494d34a",
+      "calls": {
+        "analyst.call": 0,
+        "calls_used_at_stop": 24,
+        "judge.call": 24
+      },
+      "command": null,
+      "command_source": "not recorded",
+      "events": 76,
+      "exit_code": null,
+      "label_source": "run.start",
+      "labels": [
+        "LIVE",
+        "SEEDED-base"
+      ],
+      "ledger_sha256": "6b5b0265dfc0c49bf1c17fdb69f36335a31127be557e0226355fd4fd286863b8",
+      "path": "out/heldout-eval/ledger.jsonl",
+      "provider": "claude-cli",
+      "run_id": "heldout-eval",
+      "stop_reason": "all_clauses_agree",
+      "verifies": true
+    },
+    {
+      "added_in_commit": "6c03beaa0",
+      "calls": {
+        "analyst.call": 0,
+        "calls_used_at_stop": 8,
+        "judge.call": 8
+      },
+      "command": null,
+      "command_source": "not recorded",
+      "events": 67,
+      "exit_code": null,
+      "label_source": "run.start",
+      "labels": [
+        "LIVE",
+        "SEEDED"
+      ],
+      "ledger_sha256": "64f16ee126d5a05cf349974a53ce2b1ee4759f1772bdf25daf32f2e42436b384",
+      "path": "out/planted-dev/control-C1/ledger.jsonl",
+      "provider": "claude-cli",
+      "run_id": "control-C1",
+      "stop_reason": "nothing_to_ask",
+      "verifies": true
+    },
+    {
+      "added_in_commit": "6c03beaa0",
+      "calls": {
+        "analyst.call": 0,
+        "calls_used_at_stop": 8,
+        "judge.call": 8
+      },
+      "command": null,
+      "command_source": "not recorded",
+      "events": 67,
+      "exit_code": null,
+      "label_source": "run.start",
+      "labels": [
+        "LIVE",
+        "SEEDED"
+      ],
+      "ledger_sha256": "188bcf41183e595b23c57bb9e740739f61d425a53998210b5053339aea56a0a6",
+      "path": "out/planted-dev/control-C2/ledger.jsonl",
+      "provider": "claude-cli",
+      "run_id": "control-C2",
+      "stop_reason": "nothing_to_ask",
+      "verifies": true
+    },
+    {
+      "added_in_commit": "6c03beaa0",
+      "calls": {
+        "analyst.call": 0,
+        "calls_used_at_stop": 8,
+        "judge.call": 8
+      },
+      "command": null,
+      "command_source": "not recorded",
+      "events": 67,
+      "exit_code": null,
+      "label_source": "run.start",
+      "labels": [
+        "LIVE",
+        "SEEDED"
+      ],
+      "ledger_sha256": "7c696f6d12a626e50467f619e83c4b15ced09e5f3adc1bcfd125252bf4df12a5",
+      "path": "out/planted-dev/control-C3/ledger.jsonl",
+      "provider": "claude-cli",
+      "run_id": "control-C3",
+      "stop_reason": "nothing_to_ask",
+      "verifies": true
+    },
+    {
+      "added_in_commit": "6c03beaa0",
+      "calls": {
+        "analyst.call": 0,
+        "calls_used_at_stop": 10,
+        "judge.call": 10
+      },
+      "command": null,
+      "command_source": "not recorded",
+      "events": 71,
+      "exit_code": null,
+      "label_source": "run.start",
+      "labels": [
+        "LIVE",
+        "SEEDED"
+      ],
+      "ledger_sha256": "2fda0f9573789ee9bd9d2c485895b4eae01ac048171170919217a484249fd4a1",
+      "path": "out/planted-dev/control-C4/ledger.jsonl",
+      "provider": "claude-cli",
+      "run_id": "control-C4",
+      "stop_reason": "nothing_to_ask",
+      "verifies": true
+    },
+    {
+      "added_in_commit": "6c03beaa0",
+      "calls": {
+        "analyst.call": 0,
+        "calls_used_at_stop": 8,
+        "judge.call": 8
+      },
+      "command": null,
+      "command_source": "not recorded",
+      "events": 67,
+      "exit_code": null,
+      "label_source": "run.start",
+      "labels": [
+        "LIVE",
+        "SEEDED"
+      ],
+      "ledger_sha256": "8d52bc0f3b5ce9092f063c208353c9f83f558454b8dc10e13e11a1623abdc4db",
+      "path": "out/planted-dev/control-C5/ledger.jsonl",
+      "provider": "claude-cli",
+      "run_id": "control-C5",
+      "stop_reason": "nothing_to_ask",
+      "verifies": true
+    },
+    {
+      "added_in_commit": "6c03beaa0",
+      "calls": {
+        "analyst.call": 0,
+        "calls_used_at_stop": 0,
+        "judge.call": 0
+      },
+      "command": null,
+      "command_source": "not recorded",
+      "events": 51,
+      "exit_code": null,
+      "label_source": "run.start",
+      "labels": [
+        "LIVE",
+        "BASELINE"
+      ],
+      "ledger_sha256": "ec3451ba0d91aa0856ca6ced0e4ef7e78141b2e6b9e5b05a325cf0ab20611222",
+      "path": "out/planted-dev/v0/ledger.jsonl",
+      "provider": "claude-cli",
+      "run_id": "v0",
+      "stop_reason": "nothing_to_ask",
+      "verifies": true
+    },
+    {
+      "added_in_commit": "6c03beaa0",
+      "calls": {
+        "analyst.call": 0,
+        "calls_used_at_stop": 8,
+        "judge.call": 8
+      },
+      "command": null,
+      "command_source": "not recorded",
+      "events": 67,
+      "exit_code": null,
+      "label_source": "run.start",
+      "labels": [
+        "LIVE",
+        "SEEDED"
+      ],
+      "ledger_sha256": "9408ebabcf1ef82e1bf62cfd975e70ff04b7ae56a149703c138307a465d237b2",
+      "path": "out/planted-dev/vague-C1/ledger.jsonl",
+      "provider": "claude-cli",
+      "run_id": "vague-C1",
+      "stop_reason": "nothing_to_ask",
+      "verifies": true
+    },
+    {
+      "added_in_commit": "6c03beaa0",
+      "calls": {
+        "analyst.call": 1,
+        "calls_used_at_stop": 13,
+        "judge.call": 12
+      },
+      "command": null,
+      "command_source": "not recorded",
+      "events": 92,
+      "exit_code": null,
+      "label_source": "run.start",
+      "labels": [
+        "LIVE",
+        "SEEDED"
+      ],
+      "ledger_sha256": "6fe3882b5efd71fcae9055c6501fca576be5e2b4c3c5bfc20b9663e335736b75",
+      "path": "out/planted-dev/vague-C2/ledger.jsonl",
+      "provider": "claude-cli",
+      "run_id": "vague-C2",
+      "stop_reason": "awaiting_human",
+      "verifies": true
+    },
+    {
+      "added_in_commit": "6c03beaa0",
+      "calls": {
+        "analyst.call": 0,
+        "calls_used_at_stop": 8,
+        "judge.call": 8
+      },
+      "command": null,
+      "command_source": "not recorded",
+      "events": 67,
+      "exit_code": null,
+      "label_source": "run.start",
+      "labels": [
+        "LIVE",
+        "SEEDED"
+      ],
+      "ledger_sha256": "c3a1949ec80597a278a8732e661c37a3d50c84a7050d69cc784f8b4aa5ec6bf2",
+      "path": "out/planted-dev/vague-C3/ledger.jsonl",
+      "provider": "claude-cli",
+      "run_id": "vague-C3",
+      "stop_reason": "nothing_to_ask",
+      "verifies": true
+    },
+    {
+      "added_in_commit": "6c03beaa0",
+      "calls": {
+        "analyst.call": 0,
+        "calls_used_at_stop": 8,
+        "judge.call": 8
+      },
+      "command": null,
+      "command_source": "not recorded",
+      "events": 63,
+      "exit_code": null,
+      "label_source": "run.start",
+      "labels": [
+        "LIVE",
+        "SEEDED"
+      ],
+      "ledger_sha256": "1ddad81e739db34b515329cc54ffbb3b9efe30a3b96524296d92d57b22cbfd1f",
+      "path": "out/planted-dev/vague-C4/ledger.jsonl",
+      "provider": "claude-cli",
+      "run_id": "vague-C4",
+      "stop_reason": "all_clauses_agree",
+      "verifies": true
+    },
+    {
+      "added_in_commit": "6c03beaa0",
+      "calls": {
+        "analyst.call": 0,
+        "calls_used_at_stop": 10,
+        "judge.call": 10
+      },
+      "command": null,
+      "command_source": "not recorded",
+      "events": 75,
+      "exit_code": null,
+      "label_source": "run.start",
+      "labels": [
+        "LIVE",
+        "SEEDED"
+      ],
+      "ledger_sha256": "16d4069ebc25d0269d677b48be55a7edc1c138a686408ec5b380860f7f7e564f",
+      "path": "out/planted-dev/vague-C5/ledger.jsonl",
+      "provider": "claude-cli",
+      "run_id": "vague-C5",
+      "stop_reason": "nothing_to_ask",
+      "verifies": true
+    }
+  ],
+  "scope": "git-tracked ledgers under out/ and evidence/, and committed evidence folders; untracked files are not listed"
+}

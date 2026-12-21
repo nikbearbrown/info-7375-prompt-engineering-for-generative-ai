@@ -1,0 +1,31 @@
+{
+  "contexts": {
+    "output": "the item's output (the recap)",
+    "transcript": "the meeting transcript",
+    "summary": "the AMI human summary (DECISIONS reference)"
+  },
+  "default": [
+    "output"
+  ],
+  "clauses": {
+    "C1": [
+      "output",
+      "summary"
+    ],
+    "C2": [
+      "output",
+      "transcript"
+    ],
+    "C3": [
+      "output",
+      "transcript"
+    ],
+    "C4": [
+      "output",
+      "transcript"
+    ],
+    "C5": [
+      "output"
+    ]
+  }
+}

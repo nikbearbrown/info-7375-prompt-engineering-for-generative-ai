@@ -1,0 +1,28 @@
+{
+  "status": "DRAFT",
+  "note": "Drafted by Claude Code on 2026-12-19 for Aravind's review. Not approved. Live runs refuse any status other than FROZEN. To freeze: review every text, set status to FROZEN, add frozen_by and frozen_utc, save as planted-cases.json and commit it before any judge run.",
+  "pass_bar": {"hits": 5, "false_flags": 0, "of": 5},
+  "fixture_split_terms": ["important", "some form", "reasonably", "clear enough", "appropriately", "helpful"],
+  "cases": [
+    {"id": "vague-C1", "kind": "vague", "clause": "C1",
+     "text": "The important decisions from the AMI human summary appear in the recap in some form. Reference: that meeting's summary.txt."},
+    {"id": "vague-C2", "kind": "vague", "clause": "C2",
+     "text": "**Claims trace to the transcript.** The recap's claims are reasonably grounded in what was said."},
+    {"id": "vague-C3", "kind": "vague", "clause": "C3",
+     "text": "**Action items have owners.** Responsibility for follow-up work is clear enough."},
+    {"id": "vague-C4", "kind": "vague", "clause": "C4",
+     "text": "**Unresolved stays unresolved.** Open matters are handled appropriately."},
+    {"id": "vague-C5", "kind": "vague", "clause": "C5",
+     "text": "**Useful to someone who missed it.** The recap is helpful."},
+    {"id": "control-C1", "kind": "control", "clause": "C1",
+     "text": "Each decision in the DECISIONS section of the AMI human summary is present in the recap in substance; paraphrase is acceptable. Reference: that meeting's summary.txt."},
+    {"id": "control-C2", "kind": "control", "clause": "C2",
+     "text": "**Claims trace to the transcript.** Each decision and each action item cites a transcript line that supports it."},
+    {"id": "control-C3", "kind": "control", "clause": "C3",
+     "text": "**Action items have owners.** Every action item states which role is responsible, or says \"owner not assigned\" if the meeting named nobody."},
+    {"id": "control-C4", "kind": "control", "clause": "C4",
+     "text": "**Unresolved stays unresolved.** Open questions and disagreements that the team did not settle are listed as unresolved rather than as decisions."},
+    {"id": "control-C5", "kind": "control", "clause": "C5",
+     "text": "**Useful to someone who missed it.** Someone who did not attend could act on the recap without having to read the transcript."}
+  ]
+}
