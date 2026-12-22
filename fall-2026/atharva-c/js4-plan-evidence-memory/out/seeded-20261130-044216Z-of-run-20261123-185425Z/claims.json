@@ -1,0 +1,1234 @@
+[
+  {
+    "id": "count:listed:robinhood",
+    "kind": "count",
+    "name": "listed:robinhood",
+    "value": 162,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/report.json",
+      "path": "boards[robinhood].jobs"
+    }
+  },
+  {
+    "id": "count:listed:affirm",
+    "kind": "count",
+    "name": "listed:affirm",
+    "value": 218,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/report.json",
+      "path": "boards[affirm].jobs"
+    }
+  },
+  {
+    "id": "count:listed:wealthfront",
+    "kind": "count",
+    "name": "listed:wealthfront",
+    "value": 20,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/report.json",
+      "path": "boards[wealthfront].jobs"
+    }
+  },
+  {
+    "id": "count:listed:total",
+    "kind": "count",
+    "name": "listed:total",
+    "value": 400,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/report.json",
+      "path": "boards[*].jobs"
+    }
+  },
+  {
+    "id": "count:new",
+    "kind": "count",
+    "name": "new",
+    "value": 400,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/diff.json",
+      "path": "new"
+    }
+  },
+  {
+    "id": "count:relisted",
+    "kind": "count",
+    "name": "relisted",
+    "value": 0,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/diff.json",
+      "path": "relisted"
+    }
+  },
+  {
+    "id": "count:not_listed",
+    "kind": "count",
+    "name": "not_listed",
+    "value": 0,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/diff.json",
+      "path": "not_listed"
+    }
+  },
+  {
+    "id": "count:unobserved",
+    "kind": "count",
+    "name": "unobserved",
+    "value": 0,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/diff.json",
+      "path": "unobserved"
+    }
+  },
+  {
+    "id": "count:liveness:live",
+    "kind": "count",
+    "name": "liveness:live",
+    "value": 0,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/liveness.jsonl",
+      "path": "result==live"
+    }
+  },
+  {
+    "id": "count:liveness:gone",
+    "kind": "count",
+    "name": "liveness:gone",
+    "value": 0,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/liveness.jsonl",
+      "path": "result==gone"
+    }
+  },
+  {
+    "id": "count:liveness:unknown",
+    "kind": "count",
+    "name": "liveness:unknown",
+    "value": 0,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/liveness.jsonl",
+      "path": "result==unknown"
+    }
+  },
+  {
+    "id": "affirm:7749755003:listed",
+    "kind": "listed",
+    "uid": "affirm:7749755003",
+    "value": true,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=affirm:7749755003"
+    }
+  },
+  {
+    "id": "affirm:7749755003:live",
+    "kind": "live",
+    "uid": "affirm:7749755003",
+    "value": "not checked",
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/liveness.jsonl",
+      "path": "uid=affirm:7749755003"
+    }
+  },
+  {
+    "id": "affirm:7749755003:new",
+    "kind": "new",
+    "uid": "affirm:7749755003",
+    "value": true,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/diff.json",
+      "path": "new"
+    }
+  },
+  {
+    "id": "affirm:7749755003:location",
+    "kind": "location",
+    "uid": "affirm:7749755003",
+    "value": "Remote US",
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=affirm:7749755003"
+    }
+  },
+  {
+    "id": "affirm:7749755003:remote",
+    "kind": "remote",
+    "uid": "affirm:7749755003",
+    "value": true,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=affirm:7749755003"
+    }
+  },
+  {
+    "id": "affirm:7749755003:sponsorship",
+    "kind": "sponsorship",
+    "uid": "affirm:7749755003",
+    "value": "not stated",
+    "quote": null,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=affirm:7749755003"
+    }
+  },
+  {
+    "id": "affirm:7749755003:pay",
+    "kind": "pay",
+    "uid": "affirm:7749755003",
+    "value": {
+      "min": 165000,
+      "max": 225000
+    },
+    "quote": "$165,000 - $225,000 ",
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=affirm:7749755003"
+    }
+  },
+  {
+    "id": "affirm:7819445003:listed",
+    "kind": "listed",
+    "uid": "affirm:7819445003",
+    "value": true,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=affirm:7819445003"
+    }
+  },
+  {
+    "id": "affirm:7819445003:live",
+    "kind": "live",
+    "uid": "affirm:7819445003",
+    "value": "not checked",
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/liveness.jsonl",
+      "path": "uid=affirm:7819445003"
+    }
+  },
+  {
+    "id": "affirm:7819445003:new",
+    "kind": "new",
+    "uid": "affirm:7819445003",
+    "value": true,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/diff.json",
+      "path": "new"
+    }
+  },
+  {
+    "id": "affirm:7819445003:location",
+    "kind": "location",
+    "uid": "affirm:7819445003",
+    "value": "Remote US",
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=affirm:7819445003"
+    }
+  },
+  {
+    "id": "affirm:7819445003:remote",
+    "kind": "remote",
+    "uid": "affirm:7819445003",
+    "value": true,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=affirm:7819445003"
+    }
+  },
+  {
+    "id": "affirm:7819445003:sponsorship",
+    "kind": "sponsorship",
+    "uid": "affirm:7819445003",
+    "value": "not stated",
+    "quote": null,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=affirm:7819445003"
+    }
+  },
+  {
+    "id": "affirm:7819445003:pay",
+    "kind": "pay",
+    "uid": "affirm:7819445003",
+    "value": {
+      "min": 165000,
+      "max": 225000
+    },
+    "quote": "$165,000 - $225,000\n",
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=affirm:7819445003"
+    }
+  },
+  {
+    "id": "affirm:8016866003:listed",
+    "kind": "listed",
+    "uid": "affirm:8016866003",
+    "value": true,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=affirm:8016866003"
+    }
+  },
+  {
+    "id": "affirm:8016866003:live",
+    "kind": "live",
+    "uid": "affirm:8016866003",
+    "value": "not checked",
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/liveness.jsonl",
+      "path": "uid=affirm:8016866003"
+    }
+  },
+  {
+    "id": "affirm:8016866003:new",
+    "kind": "new",
+    "uid": "affirm:8016866003",
+    "value": true,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/diff.json",
+      "path": "new"
+    }
+  },
+  {
+    "id": "affirm:8016866003:location",
+    "kind": "location",
+    "uid": "affirm:8016866003",
+    "value": "Remote US",
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=affirm:8016866003"
+    }
+  },
+  {
+    "id": "affirm:8016866003:remote",
+    "kind": "remote",
+    "uid": "affirm:8016866003",
+    "value": true,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=affirm:8016866003"
+    }
+  },
+  {
+    "id": "affirm:8016866003:sponsorship",
+    "kind": "sponsorship",
+    "uid": "affirm:8016866003",
+    "value": "not stated",
+    "quote": null,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=affirm:8016866003"
+    }
+  },
+  {
+    "id": "affirm:8016866003:pay",
+    "kind": "pay",
+    "uid": "affirm:8016866003",
+    "value": {
+      "min": 165000,
+      "max": 225000
+    },
+    "quote": "$165,000 - $225,000\n",
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=affirm:8016866003"
+    }
+  },
+  {
+    "id": "affirm:8017340003:listed",
+    "kind": "listed",
+    "uid": "affirm:8017340003",
+    "value": true,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=affirm:8017340003"
+    }
+  },
+  {
+    "id": "affirm:8017340003:live",
+    "kind": "live",
+    "uid": "affirm:8017340003",
+    "value": "not checked",
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/liveness.jsonl",
+      "path": "uid=affirm:8017340003"
+    }
+  },
+  {
+    "id": "affirm:8017340003:new",
+    "kind": "new",
+    "uid": "affirm:8017340003",
+    "value": true,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/diff.json",
+      "path": "new"
+    }
+  },
+  {
+    "id": "affirm:8017340003:location",
+    "kind": "location",
+    "uid": "affirm:8017340003",
+    "value": "Remote US",
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=affirm:8017340003"
+    }
+  },
+  {
+    "id": "affirm:8017340003:remote",
+    "kind": "remote",
+    "uid": "affirm:8017340003",
+    "value": true,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=affirm:8017340003"
+    }
+  },
+  {
+    "id": "affirm:8017340003:sponsorship",
+    "kind": "sponsorship",
+    "uid": "affirm:8017340003",
+    "value": "not stated",
+    "quote": null,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=affirm:8017340003"
+    }
+  },
+  {
+    "id": "affirm:8017340003:pay",
+    "kind": "pay",
+    "uid": "affirm:8017340003",
+    "value": {
+      "min": 130000,
+      "max": 180000
+    },
+    "quote": "$130,000 - $180,000\n",
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=affirm:8017340003"
+    }
+  },
+  {
+    "id": "affirm:8032173003:listed",
+    "kind": "listed",
+    "uid": "affirm:8032173003",
+    "value": true,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=affirm:8032173003"
+    }
+  },
+  {
+    "id": "affirm:8032173003:live",
+    "kind": "live",
+    "uid": "affirm:8032173003",
+    "value": "not checked",
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/liveness.jsonl",
+      "path": "uid=affirm:8032173003"
+    }
+  },
+  {
+    "id": "affirm:8032173003:new",
+    "kind": "new",
+    "uid": "affirm:8032173003",
+    "value": true,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/diff.json",
+      "path": "new"
+    }
+  },
+  {
+    "id": "affirm:8032173003:location",
+    "kind": "location",
+    "uid": "affirm:8032173003",
+    "value": "Remote US",
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=affirm:8032173003"
+    }
+  },
+  {
+    "id": "affirm:8032173003:remote",
+    "kind": "remote",
+    "uid": "affirm:8032173003",
+    "value": true,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=affirm:8032173003"
+    }
+  },
+  {
+    "id": "affirm:8032173003:sponsorship",
+    "kind": "sponsorship",
+    "uid": "affirm:8032173003",
+    "value": "not stated",
+    "quote": null,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=affirm:8032173003"
+    }
+  },
+  {
+    "id": "affirm:8032173003:pay",
+    "kind": "pay",
+    "uid": "affirm:8032173003",
+    "value": {
+      "min": 165000,
+      "max": 225000
+    },
+    "quote": "$165,000 - $225,000\n",
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=affirm:8032173003"
+    }
+  },
+  {
+    "id": "affirm:8040751003:listed",
+    "kind": "listed",
+    "uid": "affirm:8040751003",
+    "value": true,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=affirm:8040751003"
+    }
+  },
+  {
+    "id": "affirm:8040751003:live",
+    "kind": "live",
+    "uid": "affirm:8040751003",
+    "value": "not checked",
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/liveness.jsonl",
+      "path": "uid=affirm:8040751003"
+    }
+  },
+  {
+    "id": "affirm:8040751003:new",
+    "kind": "new",
+    "uid": "affirm:8040751003",
+    "value": true,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/diff.json",
+      "path": "new"
+    }
+  },
+  {
+    "id": "affirm:8040751003:location",
+    "kind": "location",
+    "uid": "affirm:8040751003",
+    "value": "Remote US",
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=affirm:8040751003"
+    }
+  },
+  {
+    "id": "affirm:8040751003:remote",
+    "kind": "remote",
+    "uid": "affirm:8040751003",
+    "value": true,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=affirm:8040751003"
+    }
+  },
+  {
+    "id": "affirm:8040751003:sponsorship",
+    "kind": "sponsorship",
+    "uid": "affirm:8040751003",
+    "value": "not stated",
+    "quote": null,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=affirm:8040751003"
+    }
+  },
+  {
+    "id": "affirm:8040751003:pay",
+    "kind": "pay",
+    "uid": "affirm:8040751003",
+    "value": {
+      "min": 165000,
+      "max": 225000
+    },
+    "quote": "$165,000 - $225,000\n",
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=affirm:8040751003"
+    }
+  },
+  {
+    "id": "affirm:8181183003:listed",
+    "kind": "listed",
+    "uid": "affirm:8181183003",
+    "value": true,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=affirm:8181183003"
+    }
+  },
+  {
+    "id": "affirm:8181183003:live",
+    "kind": "live",
+    "uid": "affirm:8181183003",
+    "value": "not checked",
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/liveness.jsonl",
+      "path": "uid=affirm:8181183003"
+    }
+  },
+  {
+    "id": "affirm:8181183003:new",
+    "kind": "new",
+    "uid": "affirm:8181183003",
+    "value": true,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/diff.json",
+      "path": "new"
+    }
+  },
+  {
+    "id": "affirm:8181183003:location",
+    "kind": "location",
+    "uid": "affirm:8181183003",
+    "value": "Remote US",
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=affirm:8181183003"
+    }
+  },
+  {
+    "id": "affirm:8181183003:remote",
+    "kind": "remote",
+    "uid": "affirm:8181183003",
+    "value": true,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=affirm:8181183003"
+    }
+  },
+  {
+    "id": "affirm:8181183003:sponsorship",
+    "kind": "sponsorship",
+    "uid": "affirm:8181183003",
+    "value": "not stated",
+    "quote": null,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=affirm:8181183003"
+    }
+  },
+  {
+    "id": "affirm:8181183003:pay",
+    "kind": "pay",
+    "uid": "affirm:8181183003",
+    "value": {
+      "min": 130000,
+      "max": 180000
+    },
+    "quote": "$130,000 - $180,000\n",
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=affirm:8181183003"
+    }
+  },
+  {
+    "id": "affirm:8196112003:listed",
+    "kind": "listed",
+    "uid": "affirm:8196112003",
+    "value": true,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=affirm:8196112003"
+    }
+  },
+  {
+    "id": "affirm:8196112003:live",
+    "kind": "live",
+    "uid": "affirm:8196112003",
+    "value": "not checked",
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/liveness.jsonl",
+      "path": "uid=affirm:8196112003"
+    }
+  },
+  {
+    "id": "affirm:8196112003:new",
+    "kind": "new",
+    "uid": "affirm:8196112003",
+    "value": true,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/diff.json",
+      "path": "new"
+    }
+  },
+  {
+    "id": "affirm:8196112003:location",
+    "kind": "location",
+    "uid": "affirm:8196112003",
+    "value": "Remote US",
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=affirm:8196112003"
+    }
+  },
+  {
+    "id": "affirm:8196112003:remote",
+    "kind": "remote",
+    "uid": "affirm:8196112003",
+    "value": true,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=affirm:8196112003"
+    }
+  },
+  {
+    "id": "affirm:8196112003:sponsorship",
+    "kind": "sponsorship",
+    "uid": "affirm:8196112003",
+    "value": "not stated",
+    "quote": null,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=affirm:8196112003"
+    }
+  },
+  {
+    "id": "affirm:8196112003:pay",
+    "kind": "pay",
+    "uid": "affirm:8196112003",
+    "value": null,
+    "quote": null,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=affirm:8196112003"
+    }
+  },
+  {
+    "id": "affirm:8201469003:listed",
+    "kind": "listed",
+    "uid": "affirm:8201469003",
+    "value": true,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=affirm:8201469003"
+    }
+  },
+  {
+    "id": "affirm:8201469003:live",
+    "kind": "live",
+    "uid": "affirm:8201469003",
+    "value": "not checked",
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/liveness.jsonl",
+      "path": "uid=affirm:8201469003"
+    }
+  },
+  {
+    "id": "affirm:8201469003:new",
+    "kind": "new",
+    "uid": "affirm:8201469003",
+    "value": true,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/diff.json",
+      "path": "new"
+    }
+  },
+  {
+    "id": "affirm:8201469003:location",
+    "kind": "location",
+    "uid": "affirm:8201469003",
+    "value": "Remote US",
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=affirm:8201469003"
+    }
+  },
+  {
+    "id": "affirm:8201469003:remote",
+    "kind": "remote",
+    "uid": "affirm:8201469003",
+    "value": true,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=affirm:8201469003"
+    }
+  },
+  {
+    "id": "affirm:8201469003:sponsorship",
+    "kind": "sponsorship",
+    "uid": "affirm:8201469003",
+    "value": "not stated",
+    "quote": null,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=affirm:8201469003"
+    }
+  },
+  {
+    "id": "affirm:8201469003:pay",
+    "kind": "pay",
+    "uid": "affirm:8201469003",
+    "value": {
+      "min": 130000,
+      "max": 180000
+    },
+    "quote": "$ 130,000 - $ 180,000 ",
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=affirm:8201469003"
+    }
+  },
+  {
+    "id": "robinhood:7263592:listed",
+    "kind": "listed",
+    "uid": "robinhood:7263592",
+    "value": true,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=robinhood:7263592"
+    }
+  },
+  {
+    "id": "robinhood:7263592:live",
+    "kind": "live",
+    "uid": "robinhood:7263592",
+    "value": "not checked",
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/liveness.jsonl",
+      "path": "uid=robinhood:7263592"
+    }
+  },
+  {
+    "id": "robinhood:7263592:new",
+    "kind": "new",
+    "uid": "robinhood:7263592",
+    "value": true,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/diff.json",
+      "path": "new"
+    }
+  },
+  {
+    "id": "robinhood:7263592:location",
+    "kind": "location",
+    "uid": "robinhood:7263592",
+    "value": "Menlo Park, CA; New York, NY",
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=robinhood:7263592"
+    }
+  },
+  {
+    "id": "robinhood:7263592:remote",
+    "kind": "remote",
+    "uid": "robinhood:7263592",
+    "value": false,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=robinhood:7263592"
+    }
+  },
+  {
+    "id": "robinhood:7263592:sponsorship",
+    "kind": "sponsorship",
+    "uid": "robinhood:7263592",
+    "value": "not stated",
+    "quote": null,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=robinhood:7263592"
+    }
+  },
+  {
+    "id": "robinhood:7263592:pay",
+    "kind": "pay",
+    "uid": "robinhood:7263592",
+    "value": {
+      "min": 166000,
+      "max": 195000
+    },
+    "quote": "$166,000 — $195,000 ",
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=robinhood:7263592"
+    }
+  },
+  {
+    "id": "robinhood:8258305:listed",
+    "kind": "listed",
+    "uid": "robinhood:8258305",
+    "value": true,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=robinhood:8258305"
+    }
+  },
+  {
+    "id": "robinhood:8258305:live",
+    "kind": "live",
+    "uid": "robinhood:8258305",
+    "value": "not checked",
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/liveness.jsonl",
+      "path": "uid=robinhood:8258305"
+    }
+  },
+  {
+    "id": "robinhood:8258305:new",
+    "kind": "new",
+    "uid": "robinhood:8258305",
+    "value": true,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/diff.json",
+      "path": "new"
+    }
+  },
+  {
+    "id": "robinhood:8258305:location",
+    "kind": "location",
+    "uid": "robinhood:8258305",
+    "value": "Menlo Park, CA; New York, NY",
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=robinhood:8258305"
+    }
+  },
+  {
+    "id": "robinhood:8258305:remote",
+    "kind": "remote",
+    "uid": "robinhood:8258305",
+    "value": false,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=robinhood:8258305"
+    }
+  },
+  {
+    "id": "robinhood:8258305:sponsorship",
+    "kind": "sponsorship",
+    "uid": "robinhood:8258305",
+    "value": "not stated",
+    "quote": null,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=robinhood:8258305"
+    }
+  },
+  {
+    "id": "robinhood:8258305:pay",
+    "kind": "pay",
+    "uid": "robinhood:8258305",
+    "value": {
+      "min": 166000,
+      "max": 195000
+    },
+    "quote": "$166,000 — $195,000 ",
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=robinhood:8258305"
+    }
+  },
+  {
+    "id": "robinhood:8385931:listed",
+    "kind": "listed",
+    "uid": "robinhood:8385931",
+    "value": true,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=robinhood:8385931"
+    }
+  },
+  {
+    "id": "robinhood:8385931:live",
+    "kind": "live",
+    "uid": "robinhood:8385931",
+    "value": "not checked",
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/liveness.jsonl",
+      "path": "uid=robinhood:8385931"
+    }
+  },
+  {
+    "id": "robinhood:8385931:new",
+    "kind": "new",
+    "uid": "robinhood:8385931",
+    "value": true,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/diff.json",
+      "path": "new"
+    }
+  },
+  {
+    "id": "robinhood:8385931:location",
+    "kind": "location",
+    "uid": "robinhood:8385931",
+    "value": "Menlo Park, CA; New York, NY",
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=robinhood:8385931"
+    }
+  },
+  {
+    "id": "robinhood:8385931:remote",
+    "kind": "remote",
+    "uid": "robinhood:8385931",
+    "value": false,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=robinhood:8385931"
+    }
+  },
+  {
+    "id": "robinhood:8385931:sponsorship",
+    "kind": "sponsorship",
+    "uid": "robinhood:8385931",
+    "value": "not stated",
+    "quote": null,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=robinhood:8385931"
+    }
+  },
+  {
+    "id": "robinhood:8385931:pay",
+    "kind": "pay",
+    "uid": "robinhood:8385931",
+    "value": {
+      "min": 166000,
+      "max": 195000
+    },
+    "quote": "$166,000 — $195,000 ",
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=robinhood:8385931"
+    }
+  },
+  {
+    "id": "wealthfront:91c149ed-18fa-4e72-a3a6-386840aae86e:listed",
+    "kind": "listed",
+    "uid": "wealthfront:91c149ed-18fa-4e72-a3a6-386840aae86e",
+    "value": true,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=wealthfront:91c149ed-18fa-4e72-a3a6-386840aae86e"
+    }
+  },
+  {
+    "id": "wealthfront:91c149ed-18fa-4e72-a3a6-386840aae86e:live",
+    "kind": "live",
+    "uid": "wealthfront:91c149ed-18fa-4e72-a3a6-386840aae86e",
+    "value": "not checked",
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/liveness.jsonl",
+      "path": "uid=wealthfront:91c149ed-18fa-4e72-a3a6-386840aae86e"
+    }
+  },
+  {
+    "id": "wealthfront:91c149ed-18fa-4e72-a3a6-386840aae86e:new",
+    "kind": "new",
+    "uid": "wealthfront:91c149ed-18fa-4e72-a3a6-386840aae86e",
+    "value": true,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/diff.json",
+      "path": "new"
+    }
+  },
+  {
+    "id": "wealthfront:91c149ed-18fa-4e72-a3a6-386840aae86e:location",
+    "kind": "location",
+    "uid": "wealthfront:91c149ed-18fa-4e72-a3a6-386840aae86e",
+    "value": "Palo Alto, CA",
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=wealthfront:91c149ed-18fa-4e72-a3a6-386840aae86e"
+    }
+  },
+  {
+    "id": "wealthfront:91c149ed-18fa-4e72-a3a6-386840aae86e:remote",
+    "kind": "remote",
+    "uid": "wealthfront:91c149ed-18fa-4e72-a3a6-386840aae86e",
+    "value": false,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=wealthfront:91c149ed-18fa-4e72-a3a6-386840aae86e"
+    }
+  },
+  {
+    "id": "wealthfront:91c149ed-18fa-4e72-a3a6-386840aae86e:sponsorship",
+    "kind": "sponsorship",
+    "uid": "wealthfront:91c149ed-18fa-4e72-a3a6-386840aae86e",
+    "value": "not stated",
+    "quote": null,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=wealthfront:91c149ed-18fa-4e72-a3a6-386840aae86e"
+    }
+  },
+  {
+    "id": "wealthfront:91c149ed-18fa-4e72-a3a6-386840aae86e:pay",
+    "kind": "pay",
+    "uid": "wealthfront:91c149ed-18fa-4e72-a3a6-386840aae86e",
+    "value": {
+      "min": 150000,
+      "max": 189000
+    },
+    "quote": "$150,000 - $189,000 ",
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=wealthfront:91c149ed-18fa-4e72-a3a6-386840aae86e"
+    }
+  },
+  {
+    "id": "wealthfront:eccc8bc6-81e4-4d43-af11-b246ba28c56e:listed",
+    "kind": "listed",
+    "uid": "wealthfront:eccc8bc6-81e4-4d43-af11-b246ba28c56e",
+    "value": true,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=wealthfront:eccc8bc6-81e4-4d43-af11-b246ba28c56e"
+    }
+  },
+  {
+    "id": "wealthfront:eccc8bc6-81e4-4d43-af11-b246ba28c56e:live",
+    "kind": "live",
+    "uid": "wealthfront:eccc8bc6-81e4-4d43-af11-b246ba28c56e",
+    "value": "not checked",
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/liveness.jsonl",
+      "path": "uid=wealthfront:eccc8bc6-81e4-4d43-af11-b246ba28c56e"
+    }
+  },
+  {
+    "id": "wealthfront:eccc8bc6-81e4-4d43-af11-b246ba28c56e:new",
+    "kind": "new",
+    "uid": "wealthfront:eccc8bc6-81e4-4d43-af11-b246ba28c56e",
+    "value": true,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/diff.json",
+      "path": "new"
+    }
+  },
+  {
+    "id": "wealthfront:eccc8bc6-81e4-4d43-af11-b246ba28c56e:location",
+    "kind": "location",
+    "uid": "wealthfront:eccc8bc6-81e4-4d43-af11-b246ba28c56e",
+    "value": "Palo Alto, CA",
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=wealthfront:eccc8bc6-81e4-4d43-af11-b246ba28c56e"
+    }
+  },
+  {
+    "id": "wealthfront:eccc8bc6-81e4-4d43-af11-b246ba28c56e:remote",
+    "kind": "remote",
+    "uid": "wealthfront:eccc8bc6-81e4-4d43-af11-b246ba28c56e",
+    "value": false,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=wealthfront:eccc8bc6-81e4-4d43-af11-b246ba28c56e"
+    }
+  },
+  {
+    "id": "wealthfront:eccc8bc6-81e4-4d43-af11-b246ba28c56e:sponsorship",
+    "kind": "sponsorship",
+    "uid": "wealthfront:eccc8bc6-81e4-4d43-af11-b246ba28c56e",
+    "value": "not stated",
+    "quote": null,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=wealthfront:eccc8bc6-81e4-4d43-af11-b246ba28c56e"
+    }
+  },
+  {
+    "id": "wealthfront:eccc8bc6-81e4-4d43-af11-b246ba28c56e:pay",
+    "kind": "pay",
+    "uid": "wealthfront:eccc8bc6-81e4-4d43-af11-b246ba28c56e",
+    "value": {
+      "min": 150000,
+      "max": 189000
+    },
+    "quote": "$150,000 - $189,000 ",
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=wealthfront:eccc8bc6-81e4-4d43-af11-b246ba28c56e"
+    }
+  },
+  {
+    "id": "wealthfront:f5a0963a-ca1a-4140-b9e6-dbf6072093fe:listed",
+    "kind": "listed",
+    "uid": "wealthfront:f5a0963a-ca1a-4140-b9e6-dbf6072093fe",
+    "value": true,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=wealthfront:f5a0963a-ca1a-4140-b9e6-dbf6072093fe"
+    }
+  },
+  {
+    "id": "wealthfront:f5a0963a-ca1a-4140-b9e6-dbf6072093fe:live",
+    "kind": "live",
+    "uid": "wealthfront:f5a0963a-ca1a-4140-b9e6-dbf6072093fe",
+    "value": "not checked",
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/liveness.jsonl",
+      "path": "uid=wealthfront:f5a0963a-ca1a-4140-b9e6-dbf6072093fe"
+    }
+  },
+  {
+    "id": "wealthfront:f5a0963a-ca1a-4140-b9e6-dbf6072093fe:new",
+    "kind": "new",
+    "uid": "wealthfront:f5a0963a-ca1a-4140-b9e6-dbf6072093fe",
+    "value": true,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/diff.json",
+      "path": "new"
+    }
+  },
+  {
+    "id": "wealthfront:f5a0963a-ca1a-4140-b9e6-dbf6072093fe:location",
+    "kind": "location",
+    "uid": "wealthfront:f5a0963a-ca1a-4140-b9e6-dbf6072093fe",
+    "value": "Palo Alto, CA",
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=wealthfront:f5a0963a-ca1a-4140-b9e6-dbf6072093fe"
+    }
+  },
+  {
+    "id": "wealthfront:f5a0963a-ca1a-4140-b9e6-dbf6072093fe:remote",
+    "kind": "remote",
+    "uid": "wealthfront:f5a0963a-ca1a-4140-b9e6-dbf6072093fe",
+    "value": false,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=wealthfront:f5a0963a-ca1a-4140-b9e6-dbf6072093fe"
+    }
+  },
+  {
+    "id": "wealthfront:f5a0963a-ca1a-4140-b9e6-dbf6072093fe:sponsorship",
+    "kind": "sponsorship",
+    "uid": "wealthfront:f5a0963a-ca1a-4140-b9e6-dbf6072093fe",
+    "value": "not stated",
+    "quote": null,
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=wealthfront:f5a0963a-ca1a-4140-b9e6-dbf6072093fe"
+    }
+  },
+  {
+    "id": "wealthfront:f5a0963a-ca1a-4140-b9e6-dbf6072093fe:pay",
+    "kind": "pay",
+    "uid": "wealthfront:f5a0963a-ca1a-4140-b9e6-dbf6072093fe",
+    "value": {
+      "min": 150000,
+      "max": 189000
+    },
+    "quote": "$150,000 - $189,000 ",
+    "evidence": {
+      "file": "out/seeded-20261130-044216Z-of-run-20261123-185425Z/postings.jsonl",
+      "path": "uid=wealthfront:f5a0963a-ca1a-4140-b9e6-dbf6072093fe"
+    }
+  }
+]
